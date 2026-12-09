@@ -18,11 +18,11 @@ WARNING: Shader If subshaders removal was intentional, you may have forgotten tu
 WARNING: Shader Unsupported: 'Hidden/Universal Render Pipeline/StencilDeferred' - All subshaders removed
 WARNING: Shader Did you use #pragma only_renderers and omit this platform?
 WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Launched and connected shader compiler UnityShaderCompiler after 0.08 seconds
 Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
-Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
-Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
-Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesFixture.fbx using Guid(b28fa67a0ff82c5478f27368dc627683) (FBXImporter) -> (artifact id: '5f090b4862625ba7e73349ecb3ee7e36') in 0.023018198 seconds
-Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesFloorSpotlight.fbx using Guid(1dbf28c1bb322474d981b2dc555e28b0) (FBXImporter) -> (artifact id: '70463c5cf7446f49c99accca97b62386') in 0.041401541 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.11 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesFixture.fbx using Guid(b28fa67a0ff82c5478f27368dc627683) (FBXImporter) -> (artifact id: '5f090b4862625ba7e73349ecb3ee7e36') in 0.025165572 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesFloorSpotlight.fbx using Guid(1dbf28c1bb322474d981b2dc555e28b0) (FBXImporter) -> (artifact id: '70463c5cf7446f49c99accca97b62386') in 0.026823937 seconds
 Loading style catalogs (6)
 	StyleSheets/Extensions/base/common.uss
 	UIPackageResources/StyleSheets/Default/Variables/Public/common.uss
@@ -30,9 +30,9 @@ Loading style catalogs (6)
 	StyleSheets/Extensions/fonts/inter.uss
 	StyleSheets/Extensions/base/dark.uss
 	UIPackageResources/StyleSheets/Default/Northstar/Palette/dark.uss
-Start importing Assets/DefaultVolumeProfile.asset using Guid(300c67facd15c93a797a713dfa7234c3) (NativeFormatImporter) -> (artifact id: 'f83c80639dfff31002b9ff515810ea34') in 0.001410901 seconds
-Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(e42d0009137724250b4eb7848f4660e7) (NativeFormatImporter) -> (artifact id: '4f4b0b84e0010d6036f5fd7b33bd88fd') in 0.001602759 seconds
-Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(e42d0009137724250b4eb7848f4660e7) (NativeFormatImporter) -> (artifact id: '4f4b0b84e0010d6036f5fd7b33bd88fd') in 0.001438804 seconds
+Start importing Assets/DefaultVolumeProfile.asset using Guid(470fb10710ab9002595d69e428197c78) (NativeFormatImporter) -> (artifact id: '64cefb8a30deb128516f5bc64ddb6105') in 0.001308061 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(9d8dffc3b45a3d7da841353fd56d467b) (NativeFormatImporter) -> (artifact id: '7ac359acd336a97a05a2e4f1e64c5f5a') in 0.001486164 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(9d8dffc3b45a3d7da841353fd56d467b) (NativeFormatImporter) -> (artifact id: '7ac359acd336a97a05a2e4f1e64c5f5a') in 0.001317689 seconds
 URP Global Settings Asset has been created for you. If you want to modify it, go to Project Settings > Graphics > URP Global Settings Asset
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
@@ -53,55 +53,55 @@ UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],
 
 Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
-Asset Pipeline Refresh (id=37574c432e3fa22bca256660e1da0d0d): Total: 283.825 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=4a65740b4dfefae3f96e9ec054443c1e): Total: 282.751 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	Summary:
 		Imports: total=3020 (actual=3020, local cache=0, cache server=0)
-		Asset DB Process Time: managed=651 ms, native=198171 ms
-		Asset DB Callback time: managed=901 ms, native=37838 ms
-		Scripting: domain reloads=1, domain reload time=839 ms, compile time=45387 ms, other=33 ms
+		Asset DB Process Time: managed=747 ms, native=199051 ms
+		Asset DB Callback time: managed=956 ms, native=36525 ms
+		Scripting: domain reloads=1, domain reload time=919 ms, compile time=44514 ms, other=36 ms
 		Project Asset Count: scripts=716, non-scripts=2301
 		Asset File Changes: new=6706, changed=6706, moved=0, deleted=0
 		Scan Filter Count: 1
-	InvokeCustomDependenciesCallbacks: 0.007ms
-	InvokePackagesCallback: 21390.972ms
-	ApplyChangesToAssetFolders: 0.676ms
-	Scan: 1589.554ms
-	OnSourceAssetsModified: 50.988ms
-	CategorizeAssetsWithTransientArtifact: 23.612ms
-	ProcessAssetsWithTransientArtifactChanges: 56.317ms
-	CategorizeAssets: 96.452ms
-	ImportOutOfDateAssets: 196888.299ms (-43794.164ms without children)
-		ImportManagerImport: 195286.386ms (1194.847ms without children)
-			ImportInProcess: 194065.431ms
-			UpdateCategorizedAssets: 26.108ms
-		CompileScripts: 45386.944ms
-		ReloadNativeAssets: 0.192ms
-		UnloadImportedAssets: 0.957ms
-		ReloadImportedAssets: 1.286ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.047ms
+	InvokeCustomDependenciesCallbacks: 0.006ms
+	InvokePackagesCallback: 20038.228ms
+	ApplyChangesToAssetFolders: 0.685ms
+	Scan: 1564.764ms
+	OnSourceAssetsModified: 60.993ms
+	CategorizeAssetsWithTransientArtifact: 26.824ms
+	ProcessAssetsWithTransientArtifactChanges: 58.276ms
+	CategorizeAssets: 137.737ms
+	ImportOutOfDateAssets: 197840.785ms (-42900.989ms without children)
+		ImportManagerImport: 196221.349ms (1217.174ms without children)
+			ImportInProcess: 194979.450ms
+			UpdateCategorizedAssets: 24.725ms
+		CompileScripts: 44513.820ms
+		ReloadNativeAssets: 0.138ms
+		UnloadImportedAssets: 0.893ms
+		ReloadImportedAssets: 1.298ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.109ms
 		InitializingProgressBar: 0.032ms
-		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
-		OnDemandSchedulerStart: 4.616ms
-	PostProcessAllAssets: 18008.223ms
-	Hotreload: 4.049ms
-	GatherAllCurrentPrimaryArtifactRevisions: 0.963ms
-	UnloadStreamsBegin: 14.453ms
-	PersistCurrentRevisions: 3.681ms
-	UnloadStreamsEnd: 0.166ms
-	GenerateScriptTypeHashes: 1.508ms
-	Untracked: 45696.133ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.003ms
+		OnDemandSchedulerStart: 2.133ms
+	PostProcessAllAssets: 18062.599ms
+	Hotreload: 4.198ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.943ms
+	UnloadStreamsBegin: 12.614ms
+	PersistCurrentRevisions: 4.665ms
+	UnloadStreamsEnd: 0.202ms
+	GenerateScriptTypeHashes: 1.484ms
+	Untracked: 44937.690ms
 
 Application.AssetDatabase Initial Refresh End
-Scanning for USB devices : 0.130ms
-Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: 'd9a65b3c99bcec0e2cfac0f5a5bc9233') in 0.001463269 seconds
-Start importing Packages/com.unity.render-pipelines.core/Runtime/Debug/ProbeSamplingDebugMesh.fbx using Guid(20be25aac4e22ee49a7db76fb3df6de2) (FBXImporter) -> (artifact id: 'aa0adc384738cc19bea3779914f9a75c') in 0.014053299 seconds
-Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/UnityMaterialBall.fbx using Guid(39857cfad1651644682ff5b772e6e697) (FBXImporter) -> (artifact id: 'b9e570d40626e655b78ade02c1538cf9') in 0.087655022 seconds
-Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/BackgroundMesh.fbx using Guid(b9ae429aca254fa41966db24b9e53232) (FBXImporter) -> (artifact id: '6639e21b60252850a48bdebcf39cf0fa') in 0.01718549 seconds
-Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesSpotlightModel.fbx using Guid(4e8732d4875cc0647b52b55a218072b6) (FBXImporter) -> (artifact id: '3156172e68c3a4458c89b941cf3e6c0b') in 0.026143476 seconds
-Start importing Packages/com.unity.render-pipelines.core/Editor/Resources/DebugProbe.fbx using Guid(9e1c97fc44f9a8744b61b58f72c56de4) (FBXImporter) -> (artifact id: 'f46457c27716e0957858a41d5bfed3a3') in 0.013710269 seconds
+Scanning for USB devices : 0.125ms
+Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: '162de3245f3bc79542cad4a78180f049') in 0.001369435 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/Debug/ProbeSamplingDebugMesh.fbx using Guid(20be25aac4e22ee49a7db76fb3df6de2) (FBXImporter) -> (artifact id: 'aa0adc384738cc19bea3779914f9a75c') in 0.01410934 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/UnityMaterialBall.fbx using Guid(39857cfad1651644682ff5b772e6e697) (FBXImporter) -> (artifact id: 'b9e570d40626e655b78ade02c1538cf9') in 0.086787054 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/BackgroundMesh.fbx using Guid(b9ae429aca254fa41966db24b9e53232) (FBXImporter) -> (artifact id: '6639e21b60252850a48bdebcf39cf0fa') in 0.017077219 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesSpotlightModel.fbx using Guid(4e8732d4875cc0647b52b55a218072b6) (FBXImporter) -> (artifact id: '3156172e68c3a4458c89b941cf3e6c0b') in 0.025558848 seconds
+Start importing Packages/com.unity.render-pipelines.core/Editor/Resources/DebugProbe.fbx using Guid(9e1c97fc44f9a8744b61b58f72c56de4) (FBXImporter) -> (artifact id: 'f46457c27716e0957858a41d5bfed3a3') in 0.013235919 seconds
 Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
-Asset Pipeline Refresh (id=9e329f0863a668e35a3827794b514f16): Total: 0.208 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=0dbfac6853447af9bafe4ad93c26fb8b): Total: 0.207 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 Initializing Unity extensions:
 UpdateMenuTitleForLanguage: 10
 [MODES] ModeService[none].Initialize
@@ -109,12 +109,12 @@ UpdateMenuTitleForLanguage: 10
 [MODES] Loading mode Default (0) for mode-current-id-Touchline Unity
 [Licensing::Client] Successfully resolved entitlement details
 Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 4009 unused Assets / (16.6 MB). Loaded Objects now: 4647.
-Memory consumption went from 222.4 MB to 205.8 MB.
-Total: 53.415557 ms (FindLiveObjects: 0.562298 ms CreateObjectMapping: 0.213869 ms MarkObjects: 43.487312 ms  DeleteObjects: 9.150986 ms)
+Unloading 4009 unused Assets / (16.7 MB). Loaded Objects now: 4647.
+Memory consumption went from 222.5 MB to 205.8 MB.
+Total: 48.991073 ms (FindLiveObjects: 0.674939 ms CreateObjectMapping: 0.514901 ms MarkObjects: 37.719459 ms  DeleteObjects: 10.080862 ms)
 
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4647.
-Memory consumption went from 205.1 MB to 205.1 MB.
-Total: 35.319064 ms (FindLiveObjects: 0.281234 ms CreateObjectMapping: 0.139099 ms MarkObjects: 34.886458 ms  DeleteObjects: 0.011341 ms)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4647.
+Memory consumption went from 205.3 MB to 205.3 MB.
+Total: 31.635432 ms (FindLiveObjects: 0.203770 ms CreateObjectMapping: 0.091080 ms MarkObjects: 31.329351 ms  DeleteObjects: 0.010299 ms)
 
