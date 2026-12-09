@@ -99,7 +99,7 @@ de grands championnats européens. Elles servent de garde-fous ; un écart doit
 | Possession du favori   | 52 – 62 %        |
 | Réussite des passes    | 75 – 87 %        |
 
-Vérifier aussi que **l'équipe la plus forte gagne plus souvent** (environ 45–55 %
+Vérifier aussi que **l'équipe la plus forte gagne plus souvent** (environ 52–62 %
 de victoires pour un écart net de niveau) et que les consignes tactiques ont un
 effet mesurable dans le sens attendu.
 
