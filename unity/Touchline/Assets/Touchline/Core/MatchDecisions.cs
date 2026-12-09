@@ -75,7 +75,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  bool runsBehind=mate.velocity.x*dir>1.5f&&(mate.position.x+mate.velocity.x*d/20)*dir>line+1;  
  string candidate=cutback?"cutback":wing&&forward>=-2?"cross":Math.Abs(mate.position.z-p.position.z)>29?"switch":forward>8&&mate.slot>0&&runsBehind&&(space>4||Space(mate.position+new Point(dir*ThroughSpaceAhead,0),1-p.side)>4)?"through":"pass";  
  bool aerial=candidate=="cross"?!LowCross(p,mate):candidate=="switch"||d>30;var projected=PassTarget(p,mate,candidate);if(prepared&&FootDeliveryTurn(p,projected)>Math.PI/3)continue;float safety=candidate=="cross"?CrossOutlook(p,mate,!aerial):Math.Min(Safety(p,mate.position,aerial),Safety(p,projected,aerial));if(safety<(candidate=="cross"?.12f:candidate=="through"?ThroughMinSafety:.24f+(1-t.directness)*.16f)-RoleSafetyShift(p))continue;  
- float score=10*safety+forward*(.10f+t.directness*.28f+(counter?.22f:0))+Math.Min(space,9)*.4f-Math.Abs(d-preferred)*.30f+(pressure<4?4:0)+Math.Min(m.carryTime,5)*.85f;  
+ float score=10*safety+forward*(ForwardWeightBase+t.directness*ForwardWeightPerDirectness+(counter?.22f:0))+Math.Min(space,9)*.4f-Math.Abs(d-preferred)*.30f+(pressure<4?4:0)+Math.Min(m.carryTime,5)*.85f;  
  score+=Math.Max(0,ShotQuality(mate)-quality)*28*safety;  
  if(ProtectingLead(p.side)){score+=safety*2;if(forward>12&&safety<.7f)score-=4;}  
  if(candidate=="through")score+=ThroughBonus*(.5f+t.directness);if(candidate=="cross")score+=1.5f+Math.Max(0,ShotQuality(mate,true)-.08f)*14;if(candidate=="cutback")score+=Math.Max(0,ShotQuality(mate)-quality)*20;  
@@ -226,7 +226,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  var tactic=Tactic(from.side);if(tactic.crossing=="low")return true;if(tactic.crossing=="floated")return false;  
  return Point.Distance(from.position,to.position)<22&&Safety(from,to.position)>.65f;  
  }  
- float DeliverySpeed(Actor from,Actor to,string kind)=>kind=="cross"?(LowCross(from,to)?22:Tactic(from.side).crossing=="floated"?16:18):17+Tactic(from.side).tempo*5;  
+ float DeliverySpeed(Actor from,Actor to,string kind)=>kind=="cross"?(LowCross(from,to)?22:Tactic(from.side).crossing=="floated"?16:18):PassSpeedBase+Tactic(from.side).tempo*PassSpeedPerTempo;  
  Point PassTarget(Actor from,Actor to,string kind)  
  {  
  float distance=Point.Distance(from.position,to.position),duration=Math.Max(.3f,distance/DeliverySpeed(from,to,kind));var end=to.position+to.velocity*(duration*.4f);if(kind=="through")end+=new Point(Direction(from.side)*Math.Min(5,distance*.1f),0);return new Point(Mathx.Clamp(end.x,-50.8f,50.8f),Mathx.Clamp(end.z,-32.5f,32.5f));  
@@ -246,6 +246,10 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // A clearance stays in play only through a clearly open long channel.
  public const float OpenClearanceSafety=.75f;
  public const float LongBallError=2.2f;
+ // Valeur d'une passe vers l'avant dans le score de passe : base + directness (0-1) × pente. Plus la pente est forte, plus un jeu direct rapporte.
+ public const float ForwardWeightBase=.17f,ForwardWeightPerDirectness=.14f;
+ // Vitesse d'une passe au sol (m/s) : base + tempo (0-1) × pente. Un rythme élevé accélère le jeu mais rend la réception plus difficile.
+ public const float PassSpeedBase=17.75f,PassSpeedPerTempo=3.5f;
  // Metres before skill/random scaling; preserves execution noise at default tempo.
  public const float BasePassExecutionUncertainty=1f;
  // Points de score retirés à la conduite d'un joueur qui vient d'orienter

@@ -1,3 +1,4 @@
+- Match : la force des équipes se lit dans un tableau par écart de niveau, et les consignes (ligne, pressing, passes directes, rythme) ne dominent plus : le pressing coûte de la condition, la ligne haute offre plus de courses dans le dos aux attaquants rapides ; audit `--matchup` à niveau égal.
 - Match : sans ballon, les défenseurs libres tiennent une ligne commune (écart de profondeur borné, remontée vers le plus haut) et le bloc défense-milieu reste compact ; pressing et marquage dans la surface inchangés.
 - Match : en défense, chaque attaquant dans la surface est pris par un défenseur distinct sur centre ou ballon côté, et un partenaire se présente devant le porteur dans le dernier tiers quand le hors-jeu le permet.
 - Match : une passe au sol vers un partenaire entouré de deux adversaires ou plus est moins souvent choisie, donc moins d’interceptions évitables.

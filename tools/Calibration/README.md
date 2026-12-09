@@ -78,3 +78,15 @@ initiaux de chaque équipe, échelle 0-99) : classes 0–3, 3–6, 6–10, 10+ p
 l'outsider, et le rapport buts / xG. Garde-fous visés : équilibré 38–45 % de victoires du
 favori et 25–30 % de nuls ; favori net (6–10) 55–65 % ; grand écart (10+) 70–80 %. Un seul
 lot de 200 matchs est bruité (±7 points par classe) : cumuler au moins cinq graines.
+
+## Consignes à niveau égal
+
+`dotnet run -c Release -- --matchup 100 1 sortie.csv [Ligne,Pressing,…]`
+
+Affiches entre équipes d'un même championnat à moins de 1,5 point d'écart ; une seule consigne
+du club dirigé passe de 0,2 à 0,8 (Mentalité, Pressing, Ligne, Largeur, Rythme, Passes, Contre),
+le reste est neutre. Mêmes affiches et graines pour les deux variantes : écarts appariés avec
+IC95 sur buts pour/contre, xG, tirs, possession, passes, centres, passes en profondeur subies,
+hors-jeu adverses, récupérations, fautes, condition finale et distance. Aucune consigne ne doit
+dominer : l'écart de différence de buts entre 0,2 et 0,8 doit rester sous ~0,4 but. Variable
+`MATCHUP_RANGE="0.5,0.8"` pour comparer à la valeur par défaut.

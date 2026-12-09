@@ -52,11 +52,11 @@ namespace Touchline.Core
                     bool highPress=focusX>HighPressZone&&t.pressing>=HighPressMinPressing;
                     // The engagement zone belongs to pressing intensity. Line height
                     // already positions the block; raising it must not also order a press.
-                    bool trigger=focusX< -28+t.pressing*55||Space(focus,p.side,true)<4||free||highPress;
+                    bool trigger=focusX<PressTriggerX(t.pressing)||Space(focus,p.side,true)<4||free||highPress;
                     bool closeDelay=recovering&&Point.Distance(p.position,focus)<7;
                     // Ballon perdu haut : le plus proche presse aussitôt au lieu de se replier.
                     bool press=trigger&&(!recovering||closeDelay||highPress)||transition&&t.counterPress;
-                    float radius=(5+t.pressing*18+(transition&&t.counterPress?7:0)+RolePress(p))*(1+Drive(p)*DrivePressReach);
+                    float radius=(PressRadiusBase+t.pressing*PressRadiusPerPressing+(transition&&t.counterPress?7:0)+RolePress(p))*(1+Drive(p)*DrivePressReach);
                     if(firstPress[p.side]==i&&press&&Point.Distance(p.position,focus)<radius){q=focus-new Point(dir*(closeDelay?1.4f:.65f),0);p.intent=closeDelay?"delay":"press";}
                     else if(coverPress[p.side]==i&&press&&t.pressing>.35f&&Point.Distance(p.position,focus)<(radius+3)*(1+Understanding(p.side)*UnderstandingCoverReach)){q=focus+(new Point(-dir*52.5f,0)-focus).Normalized*(4.8f-t.pressing*2);p.intent="cover";}
                     else{
@@ -101,6 +101,9 @@ namespace Touchline.Core
             }
             ResolvePlayerContacts();
         }
+        const float PressTriggerBase=-18f,PressTriggerSlope=35f; // m (repère de l'équipe) : le pressing se déclenche quand le porteur est avant cette abscisse ; 0 = milieu de terrain
+        public static float PressTriggerX(float pressing)=>PressTriggerBase+pressing*PressTriggerSlope;
+        const float PressRadiusBase=8f,PressRadiusPerPressing=12f; // m : rayon d'engagement du presseur = base + pressing (0-1) × pente
         // Meet a travelling pass at a reachable point instead of blindly running
         // to its original endpoint. Heights exclude balls still out of reach.
         public Point ReceptionTarget(Actor player)

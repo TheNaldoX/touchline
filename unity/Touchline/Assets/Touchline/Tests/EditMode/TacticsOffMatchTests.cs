@@ -44,9 +44,9 @@ namespace Touchline.Tests
         [Test]
         public void ShootMoreInstructionProducesMoreShots()
         {
-            // Tirs des trois joueurs concernés seulement, sur six matchs : le total
+            // Tirs des trois joueurs concernés seulement, sur douze matchs (six étaient trop peu après un changement de ligne/pressing) : le total
             // d'équipe sur deux matchs était trop bruité pour trancher.
-            int Shots(int shooting){int total=0;foreach(uint seed in new uint[]{3,5,7,11,13,19}){var db=Db();var c=new Career{club="a"};for(int i=8;i<=10;i++)c.tactic.withoutBall[i].shooting=shooting;var sim=Sim(db,c,seed);var ids=sim.State.actors.Where(p=>p.side==0&&p.slot>=8).Select(p=>p.id).ToHashSet();sim.PlayToEnd();total+=sim.State.events.Count(e=>e.kind=="shot"&&e.side==0&&e.player!=null&&ids.Contains(e.player));}return total;}
+            int Shots(int shooting){int total=0;foreach(uint seed in new uint[]{3,5,7,11,13,19,23,29,31,37,41,43}){var db=Db();var c=new Career{club="a"};for(int i=8;i<=10;i++)c.tactic.withoutBall[i].shooting=shooting;var sim=Sim(db,c,seed);var ids=sim.State.actors.Where(p=>p.side==0&&p.slot>=8).Select(p=>p.id).ToHashSet();sim.PlayToEnd();total+=sim.State.events.Count(e=>e.kind=="shot"&&e.side==0&&e.player!=null&&ids.Contains(e.player));}return total;}
             Assert.Greater(Shots(1),Shots(-1));
         }
 

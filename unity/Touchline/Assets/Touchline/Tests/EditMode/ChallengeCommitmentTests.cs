@@ -37,7 +37,7 @@ namespace Touchline.Tests
         {
             sim.State.awayTactic.pressing=.1f;int passive=Commitments(1000);
             sim.State.awayTactic.pressing=.9f;int aggressive=Commitments(1000);
-            Assert.Greater(aggressive,passive*1.4f);
+            Assert.Greater(aggressive,passive*1.3f); // pressing 0,1 → 0,9 : 0,80× → 1,20× du rythme de tacle (marge 1,3 pour le tirage)
         }
         [Test] public void ClearChanceInFrontOfGoalAlwaysTriggersTheChallenge()
         {

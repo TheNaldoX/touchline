@@ -104,6 +104,8 @@ namespace Touchline.Core
         public string attackFocus="balanced",crossing="mixed";
         public Slot[] withBall, withoutBall;
         public SetPieceRoutine setPieces=new SetPieceRoutine();
+        // Décalage (m) de la ligne arrière entre une ligne 0 et une ligne 1 : plus il est grand, plus la hauteur de ligne pèse sur le territoire.
+        public const float LineHeightRange=17f;
         public Tactic() { SetFormation("4-3-3"); }
         public Tactic Copy(){var copy=(Tactic)MemberwiseClone();copy.withBall=withBall?.Select(s=>s?.Copy()).ToArray();copy.withoutBall=withoutBall?.Select(s=>s?.Copy()).ToArray();copy.setPieces=(setPieces??new SetPieceRoutine()).Copy();return copy;}
         public void SetFormation(string shape)
@@ -124,7 +126,7 @@ namespace Touchline.Core
             // position. Raising the line must compress, not translate, the block.
             const float DefensiveBandEnd=35,MidfieldBandEnd=55;
             float lineShare=Mathx.Clamp((MidfieldBandEnd-p.y)/(MidfieldBandEnd-DefensiveBandEnd),0,1);
-            var x=possession?baseX+ballX*.38f+(mentality-.5f)*12:baseX*.57f-10+(line-.45f)*27*lineShare+ballX*.24f;
+            var x=possession?baseX+ballX*.38f+(mentality-.5f)*12:baseX*.57f-10+(line-.45f)*LineHeightRange*lineShare+ballX*.24f;
             if(possession&&slot>0)x=Math.Min(x,ballX+24);
             // Board left is the player's left while facing the opposing goal.
             // Local attack is +X, whose left-hand flank is world +Z. Rotate
