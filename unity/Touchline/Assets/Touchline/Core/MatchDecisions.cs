@@ -100,6 +100,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // Servir un partenaire marqué de près hors de la zone de finition, quand
  // on pourrait jouer ailleurs, revient souvent à lui faire perdre le ballon.
  if((candidate=="pass"||candidate=="switch")&&mate.position.x*dir<MarkedReceiverZone)score-=MarkedReceiverCost(space);
+ if(candidate=="pass"||candidate=="switch")score-=CrowdedReceiverCost(mate,m.actors);
  score+=PassPreference(p,candidate,d)+RolePassScore(p,mate,candidate,forward,d);if(score>bestScore){bestScore=score;best=mate;kind=candidate;}  
  }  
  float passChance=best==null?0:ShotQuality(best,kind=="cross"&&!LowCross(p,best))*Safety(p,PassTarget(p,best,kind),kind=="cross"?!LowCross(p,best):kind=="switch");  

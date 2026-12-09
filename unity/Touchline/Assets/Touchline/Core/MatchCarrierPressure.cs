@@ -77,6 +77,16 @@ namespace Touchline.Core
             if(x>CarryCrowdBoxZone)return 0;
             return Math.Max(0,OpponentsOnCarry(carrier,end)-1)*(x>CarryCrowdZone?CarryCrowdFinalPenalty:CarryCrowdPenalty);
         }
+        // Une passe au sol dans un groupe d'adversaires est coupée trop souvent :
+        // chaque défenseur de champ au-delà du premier, à moins de PassCrowdRadius m
+        // (mètres) du receveur, retire PassCrowdPenalty points au score de la passe.
+        public const float PassCrowdRadius=4f,PassCrowdPenalty=3f;
+        public static float CrowdedReceiverCost(Actor receiver,Actor[] actors)
+        {
+            int count=0;
+            foreach(var o in actors)if(!o.sentOff&&o.side!=receiver.side&&o.slot>0&&Point.Distance(o.position,receiver.position)<PassCrowdRadius)count++;
+            return Math.Max(0,count-1)*PassCrowdPenalty;
+        }
         float MarkedReceiverCost(float space)=>space<MarkedReceiverDistance?MarkedReceiverPenalty*(1-space/MarkedReceiverDistance):0;
         float CarrierControl(Actor carrier)=>Skill(carrier,"dribbling")*.5f+Skill(carrier,"ballControl")*.3f+Skill(carrier,"strength")*.2f;
 
