@@ -91,6 +91,7 @@ namespace Touchline.Core
                 if(p.intent=="shape"){float understanding=Understanding(p.side);if(understanding<0)q=Point.Lerp(q,p.position,-understanding*ShapeLagShare);}
                 targets[i]=ContactMobility(p)==0?p.position:new Point(Mathx.Clamp(q.x,-limit,limit),Mathx.Clamp(q.z,-lateralLimit,lateralLimit));
             }
+            HoldBackLine(m.actors,possession);
             for(int i=0;i<22;i++){
                 var p=m.actors[i];if(p.sentOff)continue;float maxSpeed=(4.1f+Skill(p,"sprintSpeed")*.043f)*(.74f+p.fitness*.0026f);
                 if(p.injured)maxSpeed*=.65f;if(p==owner)maxSpeed*=.80f;if(p.intent=="shape"||p.intent=="support")maxSpeed*=.76f*(1+Drive(p)*DriveShapeSpeed);
