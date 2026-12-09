@@ -1,3 +1,4 @@
+- Match : une passe au sol vers un partenaire entouré de deux adversaires ou plus est moins souvent choisie, donc moins d’interceptions évitables.
 - Android : préparation de la version 0.72-preview (code 65), regroupant les corrections validées de caméra, moteur, formation et animations.
 - Animations : accélération et freinage du torse, vigilance du gardien raccordées aux poses capturées sans déplacer les appuis.
 - Match : le gardien évite de préparer un plongeon vers une interception imaginaire quand la trajectoire passe nettement à côté du but.
