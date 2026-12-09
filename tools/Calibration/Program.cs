@@ -22,7 +22,7 @@ static partial class P{
   Console.WriteLine($"Calibration : {n} matchs demandés, graine {seed0}. Niveau du favori : moyenne des 14 meilleurs ratings initiaux ; seuil de 3 points.\n");
   Report(res);
  }
- class MatchStats{public int goals,shots,onTarget,corners,fouls,yellows,reds,pens,offsides,throws,passes,completed,goalKicks,freeKicks,homeGoals,awayGoals;public float possHome,diff,xg;public bool error;public Dictionary<string,int> ph=new Dictionary<string,int>(),ev=new Dictionary<string,int>();public string err;}
+ class MatchStats{public int goals,shots,onTarget,corners,fouls,yellows,reds,pens,offsides,throws,passes,completed,goalKicks,freeKicks,homeGoals,awayGoals;public float possHome,diff,xg,xgHome,xgAway;public bool error;public Dictionary<string,int> ph=new Dictionary<string,int>(),ev=new Dictionary<string,int>();public string err;}
  static MatchStats Play(Database db,string home,string away,uint seed,Action<Tactic> configure=null,Action<MatchState> observe=null,Action<MatchSimulation> prepare=null,Action<MatchState> sample=null){
   var st=new MatchStats();
   try{
@@ -34,6 +34,7 @@ static partial class P{
    observe?.Invoke(m);
    st.homeGoals=m.score[0];st.awayGoals=m.score[1];st.goals=m.score[0]+m.score[1];st.shots=m.shots[0]+m.shots[1];st.passes=m.passes[0]+m.passes[1];st.completed=m.completedPasses[0]+m.completedPasses[1];
    foreach(var t in m.metrics){st.onTarget+=t.shotsOnTarget;st.corners+=t.corners;st.fouls+=t.fouls;st.offsides+=t.offsides;st.throws+=t.throwIns;st.xg+=t.xg;}
+   st.xgHome=m.metrics[0].xg;st.xgAway=m.metrics[1].xg;
    foreach(var e in m.events)st.ev[e.kind]=st.ev.GetValueOrDefault(e.kind)+1;
    st.yellows=m.events.Count(e=>e.kind=="yellow");st.reds=m.events.Count(e=>e.kind=="red");
    float ph=m.metrics[0].possessionSeconds,pa=m.metrics[1].possessionSeconds;st.possHome=ph+pa>0?ph/(ph+pa):.5f;
@@ -54,6 +55,7 @@ static partial class P{
    FavouriteInterval("Favori à l'extérieur",fav.Where(x=>x.diff<0).ToArray());
   }
   foreach(var (lo,hi) in new[]{(3f,6f),(6f,100f)}){var b=ok.Where(x=>Math.Abs(x.diff)>=lo&&Math.Abs(x.diff)<hi).ToArray();if(b.Length==0)continue;double w=b.Count(x=>x.diff>0?x.homeGoals>x.awayGoals:x.awayGoals>x.homeGoals)*100.0/b.Length,dr=b.Count(x=>x.homeGoals==x.awayGoals)*100.0/b.Length;Console.WriteLine($"  écart {lo:0}–{(hi>50?"+":hi.ToString("0"))} ({b.Length} matchs) : victoires du favori {F(w)} %, nuls {F(dr)} %");}
+  StrengthReport(ok);
   Console.WriteLine($"Domicile : victoires {F(ok.Count(x=>x.homeGoals>x.awayGoals)*100.0/ok.Length)} %, nuls {F(ok.Count(x=>x.homeGoals==x.awayGoals)*100.0/ok.Length)} %");
   if(ok.Length>=2){var xgGap=new Touchline.Analysis.PairedStatistics(ok.Select(x=>(double)x.xg).ToArray(),ok.Select(x=>(double)x.goals).ToArray());
    Console.WriteLine($"Buts − xG par match : {F(xgGap.Difference)} ± {F(xgGap.HalfInterval)} (IC95 apparié approximatif). Les xG sont une estimation géométrique avant tir ; le résultat vient de la trajectoire, des interventions et du gardien, pas d'un tirage de Bernoulli selon ces xG.");}

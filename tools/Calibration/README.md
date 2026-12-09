@@ -69,3 +69,12 @@ Joue les affiches une fois sans changement (référence), puis une fois par vari
 club qui reçoit (4-3-3) : mesures appariées du joueur au poste concerné (position moyenne, tirs,
 passes, centres, distance, pressing, sorties du gardien…), de l'équipe, et des séquences après
 corner ou coup franc. Variantes : `Variant` dans `RoleAudit.cs`.
+
+## Courbe force → résultat
+
+Le rapport principal ajoute un tableau par écart de niveau (moyenne des 14 meilleurs ratings
+initiaux de chaque équipe, échelle 0-99) : classes 0–3, 3–6, 6–10, 10+ points
+(`StrengthBuckets.Lower`). Il donne victoires/nuls/défaites du favori, buts et xG du favori et de
+l'outsider, et le rapport buts / xG. Garde-fous visés : équilibré 38–45 % de victoires du
+favori et 25–30 % de nuls ; favori net (6–10) 55–65 % ; grand écart (10+) 70–80 %. Un seul
+lot de 200 matchs est bruité (±7 points par classe) : cumuler au moins cinq graines.
