@@ -113,6 +113,11 @@ Actor best=null;float bestScore=-100;string kind="pass";
  bool closeFinish=distance<8&&opening>.6f&&pressure>.65f;  
  if((!prepared||FootDeliveryTurn(p,new Point(dir*52.5f,0))<=Math.PI/3)&&p.slot>0&&closeChance&&quality*RoleShot(p)>passChance*(closeFinish?.72f:.82f)&&(clear||pressure>3.1f||closeFinish)){if(BeginFootDeliveryPreparation(p,new Point(dir*52.5f,0),"shot"))return "prepare";Shoot(p);return "shot";}  
  if((!prepared||FootDeliveryTurn(p,new Point(dir*52.5f,0))<=Math.PI/3)&&p.slot>0&&opening>.19f&&distance<27&&!t.workIntoBox&&(clear||pressure>LongShotClearSpace)&&pressure>LongShotMinSpace&&m.carryTime>LongShotSetTime&&quality*DistantShotPreference(p,distance)*RoleShot(p)>Math.Max(patientValue,passChance*.95f)){if(BeginFootDeliveryPreparation(p,new Point(dir*52.5f,0),"shot"))return "prepare";Shoot(p);return "shot";}  
+ if(p.slot>0&&OneOnOneSituation(p,out var oneOnOneKeeper)){
+ var goalPoint=new Point(dir*52.5f,0);string verdict=OneOnOneVerdict(p,oneOnOneKeeper,distance,opening,quality*RoleShot(p),passChance,clear);
+ if(verdict=="shot"&&(!prepared||FootDeliveryTurn(p,goalPoint)<=Math.PI/3)){if(BeginFootDeliveryPreparation(p,goalPoint,"shot"))return "prepare";Shoot(p);return "shot";}
+ if(verdict=="carry"){p.carryTarget=OneOnOneCarryTarget(p,oneOnOneKeeper);return "carry";}
+ }
  // Engagement : un joueur qui a orienté son corps pour frapper (préparation
  // vers le centre du but, voir ci-dessus) frappe tant que l'angle reste
  // ouvert, au lieu de repartir en conduite ; le contre fait partie du jeu.
@@ -226,7 +231,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  var tactic=Tactic(from.side);if(tactic.crossing=="low")return true;if(tactic.crossing=="floated")return false;  
  return Point.Distance(from.position,to.position)<22&&Safety(from,to.position)>.65f;  
  }  
- float DeliverySpeed(Actor from,Actor to,string kind)=>kind=="cross"?(LowCross(from,to)?22:Tactic(from.side).crossing=="floated"?16:18):PassSpeedBase+Tactic(from.side).tempo*PassSpeedPerTempo;  
+ float DeliverySpeed(Actor from,Actor to,string kind)=>kind=="throw"?ThrowSpeed:kind=="cross"?(LowCross(from,to)?22:Tactic(from.side).crossing=="floated"?16:18):PassSpeedBase+Tactic(from.side).tempo*PassSpeedPerTempo;  
  Point PassTarget(Actor from,Actor to,string kind)  
  {  
  float distance=Point.Distance(from.position,to.position),duration=Math.Max(.3f,distance/DeliverySpeed(from,to,kind));var end=to.position+to.velocity*(duration*.4f);if(kind=="through")end+=new Point(Direction(from.side)*Math.Min(5,distance*.1f),0);return new Point(Mathx.Clamp(end.x,-50.8f,50.8f),Mathx.Clamp(end.z,-32.5f,32.5f));  
@@ -250,6 +255,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  public const float ForwardWeightBase=.17f,ForwardWeightPerDirectness=.14f;
  // Vitesse d'une passe au sol (m/s) : base + tempo (0-1) × pente. Un rythme élevé accélère le jeu mais rend la réception plus difficile.
  public const float PassSpeedBase=17.75f,PassSpeedPerTempo=3.5f;
+ public const float ThrowSpeed=11f; // m/s : une rentrée de touche à deux mains, bien moins rapide qu'une passe du pied
  // Metres before skill/random scaling; preserves execution noise at default tempo.
  public const float BasePassExecutionUncertainty=1f;
  // Points de score retirés à la conduite d'un joueur qui vient d'orienter

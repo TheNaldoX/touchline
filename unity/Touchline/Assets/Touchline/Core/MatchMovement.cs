@@ -69,6 +69,7 @@ namespace Touchline.Core
                         if(recovering&&!boxMarked){q.x-=dir*5;p.intent="recover";}
                     }
                 }
+                if(!has&&owner!=null&&owner.side!=p.side&&OneOnOneChase(p,owner,ref q))p.intent="recover-chase";
                 // Against a cross the two nearest defenders attack the flight
                 // itself, like the intended receiver does, instead of standing
                 // on the attacker's body while the ball drops over them.
@@ -134,10 +135,11 @@ namespace Touchline.Core
             if(b.penalty&&b.kind=="shot"&&b.elapsed<0)return new Point(-dir*52.5f,0);
             if(b.to==p.id&&b.side==p.side&&b.elapsed>=0)return ReceptionTarget(p);
             var owner=Owner;
-            if(owner!=null&&owner.side!=p.side&&depth<17&&Math.Abs(b.position.z)<10){
+            bool rush=owner!=null&&owner.side!=p.side&&depth>=KeeperCloseAngleDepth&&KeeperRushes(p,owner,depth); // au-delà de la zone de fermeture d'angle ordinaire
+            if(owner!=null&&owner.side!=p.side&&(rush||depth<17&&Math.Abs(b.position.z)<10)){
                 float cover=Space(b.position,p.side,true);
-                if(cover>4){
-                    float advance=Mathx.Clamp(depth*.43f,1.5f,7);
+                if(cover>4||rush){
+                    float advance=Mathx.Clamp(depth*.43f,1.5f,rush?KeeperRushMaxAdvance:7);
                     // Stand on the angular bisector of the two goalposts.
                     // The same forward advance then leaves equal shot angles
                     // on either side, including an attacker approaching wide.
