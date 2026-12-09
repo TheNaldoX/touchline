@@ -1,3 +1,4 @@
+- Match : en défense, chaque attaquant dans la surface est pris par un défenseur distinct sur centre ou ballon côté, et un partenaire se présente devant le porteur dans le dernier tiers quand le hors-jeu le permet.
 - Match : une passe au sol vers un partenaire entouré de deux adversaires ou plus est moins souvent choisie, donc moins d’interceptions évitables.
 - Tactique : rôles par poste (gardien libéro, piston, latéral inversé, stoppeur, ancre, récupérateur, meneurs, box-to-box, ailier, attaquant intérieur, pivot, renard, faux neuf), consignes de frappe et de risque, combinaisons de corners et coups francs avec tireurs désignés, trois plans tactiques applicables en match en une touche, travail individuel à l'entraînement ; effets mesurés (`Calibration --roles`), réglages par défaut sans effet sur les résultats.
 - Android : préparation de la version 0.72-preview (code 65), regroupant les corrections validées de caméra, moteur, formation et animations.

@@ -18,6 +18,7 @@ namespace Touchline.Core
                 for(int i=0;i<22;i++){var p=m.actors[i];if(p.sentOff||p.side!=side||p.slot==0)continue;var d=Point.Distance(p.position,focus);if(Tactic(side).withoutBall[p.slot].y<36)d+=3;d+=(100-p.fitness)*.025f;
                     if(Tactic(side).withoutBall[p.slot].y<36&&b.position.x*Direction(side)<-30&&Math.Abs(b.position.z)<18)d-=2.65f;
                     if(d<first){second=first;coverPress[side]=firstPress[side];first=d;firstPress[side]=i;}else if(d<second){second=d;coverPress[side]=i;}}}
+            AssignBoxMarks(m.actors);AssignForwardOption(owner);
             for(int i=0;i<22;i++){
                 var p=m.actors[i];
                 // A run in behind lasts a fixed time whatever happens to the ball.
@@ -34,6 +35,7 @@ namespace Touchline.Core
                     if(owner!=null&&p!=owner&&slot.duty=="support"&&Point.Distance(p.position,owner.position)<18&&Safety(owner,p.position)<.45f){float lateral=p.position.z>=owner.position.z?1:-1;q.z+=lateral*3.5f*dir;q.x=Math.Min(q.x,bx+5);p.intent="show-for-pass";}
                     DeliverySupport(p,owner,ref q);
                     if(owner!=null&&p!=owner&&!RunBehind(p,owner,slot.duty,ref q))q.x=Math.Min(q.x,OffsideLine(p.side)-.9f);
+                    if(forwardOptionRunner[p.side]==i){q=forwardOptionSpot[p.side];p.intent="forward-option";}
                 }
                 if(!has&&p.slot>0){InstructionWithoutBall(p,t,ref q);if(slot.y<38)q.x-=LineStagger(p);}
                 q=q*dir;
@@ -61,9 +63,10 @@ namespace Touchline.Core
                         // Track a runner only inside this player's zone; retain cover.
                         bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0){float d=Point.Distance(o.position,q);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
                         if(slot.y<60)threat=CloseGoalSideMark(p,threat,m.actors,dir);
-                        if(threat!=null&&slot.y<60){q=Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p));p.intent=threat==owner?"mark-carrier":"mark";}
-                        if(focusX< -24&&slot.y<60){float behind=slot.y<38?4.2f:1.2f;q.x=dir*Math.Max(-49,Math.Min(q.x*dir,focusX-behind));}
-                        if(recovering){q.x-=dir*5;p.intent="recover";}
+                        bool boxMarked=boxMark[p.side][i]!=null;if(boxMarked){threat=boxMark[p.side][i];}
+                        if(threat!=null&&slot.y<60){q=boxMarked?Point.Lerp(q,threat.position-new Point(dir*BoxMarkGoalSide,0),BoxMarkPull):Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p));p.intent=threat==owner?"mark-carrier":"mark";}
+                        if(!boxMarked&&focusX< -24&&slot.y<60){float behind=slot.y<38?4.2f:1.2f;q.x=dir*Math.Max(-49,Math.Min(q.x*dir,focusX-behind));}
+                        if(recovering&&!boxMarked){q.x-=dir*5;p.intent="recover";}
                     }
                 }
                 // Against a cross the two nearest defenders attack the flight
