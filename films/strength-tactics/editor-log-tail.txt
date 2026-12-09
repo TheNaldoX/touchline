@@ -1,0 +1,120 @@
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Hidden/Universal Render Pipeline/ClusterDeferred' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Shader 'Hidden/Terrain/Terrain Simple': dependency 'AddPassShader' shader 'Hidden/Hidden/Terrain/Terrain Simple_AddPass' not found
+Shader 'Hidden/Terrain/Terrain Simple': dependency 'BaseMapGenShader' shader 'Hidden/Hidden/Terrain/Terrain Simple_BaseMapGen' not found
+Shader 'Hidden/Terrain/Terrain Simple': dependency 'BaseMapShader' shader 'Hidden/Universal Render Pipeline/Terrain/Lit (Base Pass)' not found
+Shader 'Universal Render Pipeline/Nature/SpeedTree7': dependency 'BillboardShader' shader 'Universal Render Pipeline/Nature/SpeedTree7 Billboard' not found
+WARNING: Shader Unsupported: 'Hidden/Universal Render Pipeline/Terrain/Lit (Base Pass)' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Hidden/Universal Render Pipeline/Terrain/Lit (Base Pass)' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Hidden/Universal Render Pipeline/StencilDeferred' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Hidden/Universal Render Pipeline/StencilDeferred' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesFixture.fbx using Guid(b28fa67a0ff82c5478f27368dc627683) (FBXImporter) -> (artifact id: '5f090b4862625ba7e73349ecb3ee7e36') in 0.023018198 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesFloorSpotlight.fbx using Guid(1dbf28c1bb322474d981b2dc555e28b0) (FBXImporter) -> (artifact id: '70463c5cf7446f49c99accca97b62386') in 0.041401541 seconds
+Loading style catalogs (6)
+	StyleSheets/Extensions/base/common.uss
+	UIPackageResources/StyleSheets/Default/Variables/Public/common.uss
+	StyleSheets/Northstar/common.uss
+	StyleSheets/Extensions/fonts/inter.uss
+	StyleSheets/Extensions/base/dark.uss
+	UIPackageResources/StyleSheets/Default/Northstar/Palette/dark.uss
+Start importing Assets/DefaultVolumeProfile.asset using Guid(300c67facd15c93a797a713dfa7234c3) (NativeFormatImporter) -> (artifact id: 'f83c80639dfff31002b9ff515810ea34') in 0.001410901 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(e42d0009137724250b4eb7848f4660e7) (NativeFormatImporter) -> (artifact id: '4f4b0b84e0010d6036f5fd7b33bd88fd') in 0.001602759 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(e42d0009137724250b4eb7848f4660e7) (NativeFormatImporter) -> (artifact id: '4f4b0b84e0010d6036f5fd7b33bd88fd') in 0.001438804 seconds
+URP Global Settings Asset has been created for you. If you want to modify it, go to Project Settings > Graphics > URP Global Settings Asset
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.Rendering.RenderPipelineGlobalSettingsUtils:TryEnsure<UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings, UnityEngine.Rendering.Universal.UniversalRenderPipeline> (UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings&,string,bool,System.Exception&) (at ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs:126)
+UnityEngine.Rendering.RenderPipelineGlobalSettingsUtils:TryEnsure<UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings, UnityEngine.Rendering.Universal.UniversalRenderPipeline> (UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings&,string,bool) (at ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs:90)
+UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings:Ensure (bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@37583deabdbe/Runtime/UniversalRenderPipelineGlobalSettings.cs:284)
+UnityEditor.Rendering.Universal.UniversalRenderPipelineGlobalSettingsPostprocessor:OnPostprocessAllAssets (string[],string[],string[],string[],bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@37583deabdbe/Editor/AssetPostProcessors/UniversalRenderPipelineGlobalSettingsPostprocessor.cs:14)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+UnityEditor.AssetPostprocessingInternal:InvokeMethod (System.Reflection.MethodInfo,object[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/AssetPostprocessor.cs:1168)
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool) (at /home/bokken/build/output/unity/unity/Editor/Mono/AssetPostprocessor.cs:395)
+
+(Filename: ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs Line: 126)
+
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=37574c432e3fa22bca256660e1da0d0d): Total: 283.825 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=3020 (actual=3020, local cache=0, cache server=0)
+		Asset DB Process Time: managed=651 ms, native=198171 ms
+		Asset DB Callback time: managed=901 ms, native=37838 ms
+		Scripting: domain reloads=1, domain reload time=839 ms, compile time=45387 ms, other=33 ms
+		Project Asset Count: scripts=716, non-scripts=2301
+		Asset File Changes: new=6706, changed=6706, moved=0, deleted=0
+		Scan Filter Count: 1
+	InvokeCustomDependenciesCallbacks: 0.007ms
+	InvokePackagesCallback: 21390.972ms
+	ApplyChangesToAssetFolders: 0.676ms
+	Scan: 1589.554ms
+	OnSourceAssetsModified: 50.988ms
+	CategorizeAssetsWithTransientArtifact: 23.612ms
+	ProcessAssetsWithTransientArtifactChanges: 56.317ms
+	CategorizeAssets: 96.452ms
+	ImportOutOfDateAssets: 196888.299ms (-43794.164ms without children)
+		ImportManagerImport: 195286.386ms (1194.847ms without children)
+			ImportInProcess: 194065.431ms
+			UpdateCategorizedAssets: 26.108ms
+		CompileScripts: 45386.944ms
+		ReloadNativeAssets: 0.192ms
+		UnloadImportedAssets: 0.957ms
+		ReloadImportedAssets: 1.286ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.047ms
+		InitializingProgressBar: 0.032ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
+		OnDemandSchedulerStart: 4.616ms
+	PostProcessAllAssets: 18008.223ms
+	Hotreload: 4.049ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.963ms
+	UnloadStreamsBegin: 14.453ms
+	PersistCurrentRevisions: 3.681ms
+	UnloadStreamsEnd: 0.166ms
+	GenerateScriptTypeHashes: 1.508ms
+	Untracked: 45696.133ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 0.130ms
+Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: 'd9a65b3c99bcec0e2cfac0f5a5bc9233') in 0.001463269 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/Debug/ProbeSamplingDebugMesh.fbx using Guid(20be25aac4e22ee49a7db76fb3df6de2) (FBXImporter) -> (artifact id: 'aa0adc384738cc19bea3779914f9a75c') in 0.014053299 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/UnityMaterialBall.fbx using Guid(39857cfad1651644682ff5b772e6e697) (FBXImporter) -> (artifact id: 'b9e570d40626e655b78ade02c1538cf9') in 0.087655022 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/BackgroundMesh.fbx using Guid(b9ae429aca254fa41966db24b9e53232) (FBXImporter) -> (artifact id: '6639e21b60252850a48bdebcf39cf0fa') in 0.01718549 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesSpotlightModel.fbx using Guid(4e8732d4875cc0647b52b55a218072b6) (FBXImporter) -> (artifact id: '3156172e68c3a4458c89b941cf3e6c0b') in 0.026143476 seconds
+Start importing Packages/com.unity.render-pipelines.core/Editor/Resources/DebugProbe.fbx using Guid(9e1c97fc44f9a8744b61b58f72c56de4) (FBXImporter) -> (artifact id: 'f46457c27716e0957858a41d5bfed3a3') in 0.013710269 seconds
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=9e329f0863a668e35a3827794b514f16): Total: 0.208 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Initializing Unity extensions:
+UpdateMenuTitleForLanguage: 10
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Touchline Unity
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4009 unused Assets / (16.6 MB). Loaded Objects now: 4647.
+Memory consumption went from 222.4 MB to 205.8 MB.
+Total: 53.415557 ms (FindLiveObjects: 0.562298 ms CreateObjectMapping: 0.213869 ms MarkObjects: 43.487312 ms  DeleteObjects: 9.150986 ms)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4647.
+Memory consumption went from 205.1 MB to 205.1 MB.
+Total: 35.319064 ms (FindLiveObjects: 0.281234 ms CreateObjectMapping: 0.139099 ms MarkObjects: 34.886458 ms  DeleteObjects: 0.011341 ms)
+
