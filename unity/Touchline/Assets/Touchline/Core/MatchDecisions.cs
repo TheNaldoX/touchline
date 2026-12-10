@@ -144,7 +144,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  bool pinned=p.slot>0&&pressure<ClearancePressure&&(p.position.x*dir< -26||p.position.x*dir<0&&Math.Abs(p.position.z)>20);
  if(pinned&&best!=null&&Safety(p,PassTarget(p,best,kind))<PinnedPassSafety)return Clear(p,dir);
  if(best!=null&&(p.slot==0||bestScore>carryScore)){if(BeginFootDeliveryPreparation(p,PassTarget(p,best,kind),kind))return "prepare";Pass(p,best,kind);return kind;}  
- if(p.slot>0&&p.position.x*dir<-26&&pressure<ClearancePressure&&(best==null||Safety(p,PassTarget(p,best,kind))<.6f))return Clear(p,dir);
+ if(p.slot>0&&p.position.x*dir<-26&&pressure<ClearancePressure&&(best==null||Safety(p,PassTarget(p,best,kind))<ClearanceFallbackSafety))return Clear(p,dir);
  if(p.slot==0&&(m.carryTime>2||pressure<3)){Flight(p,null,"clearance",new Point(dir*8,Math.Sign(p.position.z+.01f)*27),.11f,2.6f,8);Emit("clearance",p.side,p.id,Data(p).name+" allonge pour sortir du pressing.");return "clearance";}  
  return "carry";  
  }  
@@ -252,7 +252,8 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // safe pass clears instead of carrying out of his own third.
  public const float ClearancePressure=3f;
  // Below this lane safety a pinned defender clears rather than passes.
- public const float PinnedPassSafety=.7f;
+ public const float PinnedPassSafety=.6f; // 0,7 auparavant : moins de dégagements en touche
+ public const float ClearanceFallbackSafety=.5f; // sécurité (0-1) en dessous de laquelle une passe ne vaut pas mieux qu'un dégagement (0,6 auparavant)
  // A clearance stays in play only through a clearly open long channel.
  public const float OpenClearanceSafety=.75f;
  public const float LongBallError=2.2f;
