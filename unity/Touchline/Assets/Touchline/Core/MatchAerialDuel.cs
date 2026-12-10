@@ -35,7 +35,7 @@ namespace Touchline.Core
 
         // Part de têtes défensives maîtrisées (0–1) pour un joueur moyen sans adversaire sur lui. Le reste file derrière sa propre ligne de but (corner) :
         // avec des rentrées de touche à vitesse réaliste, ce sont les têtes dégagées en catastrophe, et non des lancers de 18 m/s, qui fournissent ces corners.
-        const float DefensiveHeaderControlBase=.43f;
+        const float DefensiveHeaderControlBase=.38f;
         void DistributeHeader(Actor player,Actor contestant)
         {
             var b=State.ball;var origin=b.position;float height=b.height,facing=player.angle;
