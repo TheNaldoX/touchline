@@ -7,6 +7,7 @@
 - Match : un attaquant seul devant la ligne défensive fonce vers le but, frappe de près, contourne le gardien ou sert un partenaire nettement mieux placé, les défenseurs en retard le poursuivent et le gardien sort ; les rentrées de touche sont lancées à 11 m/s au lieu de 18 (cause de ~6 touches et ~1,3 corners par match), et les têtes défensives mal maîtrisées compensent les corners ; diag : réceptions derrière la ligne → tir en 5 s, causes des touches et corners.
 - Match : la force des équipes se lit dans un tableau par écart de niveau, et les consignes (ligne, pressing, passes directes, rythme) ne dominent plus : le pressing coûte de la condition, la ligne haute offre plus de courses dans le dos aux attaquants rapides ; audit `--matchup` à niveau égal.
 - Match : sans ballon, les défenseurs libres tiennent une ligne commune (écart de profondeur borné, remontée vers le plus haut) et le bloc défense-milieu reste compact ; pressing et marquage dans la surface inchangés.
+- Direction : dividende au-delà de la réserve et plafond de transferts élargi (la trésorerie d'un grand club en jeu passif reste sous 0,5 x recettes), clubs de membres selon le pays de la base, onglets et sélecteur de la page Direction adaptés au portrait.
 - Match : en défense, chaque attaquant dans la surface est pris par un défenseur distinct sur centre ou ballon côté, et un partenaire se présente devant le porteur dans le dernier tiers quand le hors-jeu le permet.
 - Match : une passe au sol vers un partenaire entouré de deux adversaires ou plus est moins souvent choisie, donc moins d’interceptions évitables.
 - Tactique : rôles par poste (gardien libéro, piston, latéral inversé, stoppeur, ancre, récupérateur, meneurs, box-to-box, ailier, attaquant intérieur, pivot, renard, faux neuf), consignes de frappe et de risque, combinaisons de corners et coups francs avec tireurs désignés, trois plans tactiques applicables en match en une touche, travail individuel à l'entraînement ; effets mesurés (`Calibration --roles`), réglages par défaut sans effet sur les résultats.
@@ -77,6 +78,7 @@
 Une ligne par pull request, la plus récente en haut.
 
 ## À venir
+- Direction : couche Front Office (conseil et budget, stade et naming, supporteurs et billetterie, boutique, sponsors, fondation, légendes, satellites, élections), données dans la sauvegarde, tests Core.
 - Gardien : raccord progressif des mains du plongeon capturé au contact simulé, distinguant prise et parade, sans déplacer le ballon.
 - Adjoint : distingue volume et qualité des tirs pour proposer une construction plus patiente, avec preuve chiffrée, contrepartie et prise en compte d’un retard au score en fin de match.
 - Coup franc direct : le tireur peut servir un partenaire démarqué et en jeu si la passe sûre offre une occasion nettement meilleure que sa frappe.
