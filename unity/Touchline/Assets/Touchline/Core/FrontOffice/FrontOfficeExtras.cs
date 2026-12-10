@@ -108,15 +108,16 @@ namespace Touchline.Core
         {
             var s=EnsureFrontOffice(db);var sat=Satellite(id);if(sat==null||!FrontOfficeSatellites.ShareChoices.Contains(percent))throw new InvalidOperationException("Partage de salaire invalide.");sat.clubSharePercent=percent;
         }
-        // Prêt vers un satellite : le satellite peut refuser, sinon la proposition suit le circuit de prêt existant.
-        public void LoanToSatellite(Database db,string player,string satelliteId)
+        // Prêt vers un satellite : renvoie le motif du refus (null si la proposition part). Sinon la proposition suit le circuit de prêt existant.
+        public string LoanToSatellite(Database db,string player,string satelliteId)
         {
             OffPitch();var s=EnsureFrontOffice(db);var sat=Satellite(satelliteId);if(sat==null)throw new InvalidOperationException("Ce club n'est pas votre satellite.");
             var p=db.Find(player);if(p==null||p.team!=club)throw new InvalidOperationException("Ce joueur n'est pas dans votre effectif.");
-            if(!FrontOfficeSatellites.Accepts(sat,life.day,(int)p.rating,(int)Strength(db,satelliteId),ref s.seed,out string reason))throw new InvalidOperationException(reason);
+            if(!FrontOfficeSatellites.Accepts(sat,life.day,(int)p.rating,(int)Strength(db,satelliteId),ref s.seed,out string reason))return reason;
             var contract=Contract(db,player);int end=Math.Min(contract.until,world.seasonEnd);
             ProposeOutgoingLoan(db,player,satelliteId,0,new MarketTerms{loanWagePercent=100-sat.clubSharePercent,loanEndDay=end});
             if(!sat.loaned.Contains(player))sat.loaned.Add(player);
+            return null;
         }
         void FoSatellitesAndElections(Database db)
         {

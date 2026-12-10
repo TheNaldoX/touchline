@@ -158,7 +158,12 @@ namespace Touchline
                 var shares=Row(card,"inbox-thread-actions");foreach(int pct in FrontOfficeSatellites.ShareChoices){int p=pct;var b=Button(shares,p+" %",()=>RunDecision(()=>Career.SetSatelliteShare(Database,sc.club,p)));b.EnableInClassList("active",sc.clubSharePercent==p);}
                 var actions=Row(card,"inbox-thread-actions");long amount=Math.Max(10000,Career.life.revenue/200);
                 Button(actions,"Injecter "+Money(amount),()=>Confirm("Injecter des fonds ?",Money(amount)+" versés à "+name+".",()=>RunDecision(()=>Career.InjectIntoSatellite(Database,sc.club,amount))));
-                Text(card,"Pour prêter un joueur : fiche joueur, puis prêt vers ce club (mercato ouvert).","footnote");}
+                var squad=Database.Squad(Career.club).Where(pl=>!sc.loaned.Contains(pl.id)).OrderBy(pl=>pl.rating).Take(25).ToList();
+                if(squad.Count>0){
+                    var picker=new DropdownField("Joueur à prêter",squad.Select(pl=>pl.name+" · "+(int)pl.rating).ToList(),0){name="direction-loan-picker-"+sc.club};card.Add(picker);
+                    Button(card,"Prêter au club satellite",()=>{var chosen=squad[Math.Max(0,picker.index)];string refusal=null;RunDecision(()=>refusal=Career.LoanToSatellite(Database,chosen.id,sc.club));if(refusal!=null)Message(name+" : "+refusal);else Message(name+" étudie la proposition pour "+chosen.name+" : réponse sous deux jours.");}).name="direction-loan-"+sc.club;
+                }
+                Text(card,"Le satellite peut décliner : le motif s’affiche alors à l’écran. Injecter des fonds ou payer une plus grande part du salaire augmente ses chances.","footnote");}
             if(fo.satellites.Count<FrontOfficeSatellites.MaxSatellites){
                 Text(s,"S’AFFILIER","eyebrow");var own=Career.life.revenue;
                 foreach(var candidate in Database.clubs.Where(k=>k.id!=Career.club&&k.playable&&!k.reserve&&FrontOfficeSatellites.EligibilityBlocker(own,k.annualRevenue,fo.satellites.Count,fo.satellites.Any(x=>x.club==k.id),false)==null).OrderByDescending(k=>k.annualRevenue).Take(6)){var target=candidate;

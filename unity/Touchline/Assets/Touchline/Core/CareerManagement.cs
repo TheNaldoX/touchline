@@ -94,7 +94,7 @@ namespace Touchline.Core
             }
             foreach(var project in life.projects.Where(p=>p.status=="requested"&&p.due<=life.day).ToArray()){
                 var review=FoReviewFacility(project);if(review.approved){project.status="approved";project.contribution=review.contribution;Mail("Présidence","Projet soutenu","Le conseil finance la moitié du projet "+FacilityName(project.kind)+". Votre part reste à engager dans Infrastructures.",null,"facilities",FacilityMessageReference(project));}
-                else{project.status="refused";Mail("Présidence","Projet différé",review.Summary+" Nouvelle demande possible dans 30 jours.",null,"facilities");}}
+                else{project.status="refused";Mail("Présidence",review.Subject,review.Summary+" Nouvelle demande possible dans 30 jours.",null,"facilities");}}
             foreach(var project in life.projects.Where(p=>p.status=="building"&&p.due<=life.day)){project.status="complete";life.facilities.First(f=>f.kind==project.kind).level=project.level;Mail("Direction des opérations","Travaux livrés",FacilityName(project.kind)+" passe au niveau "+project.level+". Les nouvelles installations sont en service.",null,"facilities");}
             if(life.day%7==0){long wages=Payroll(db),income=RecurringAnnualIncome(db)/52,costs=AnnualOperatingCosts(db.clubs.First(t=>t.id==club),life.facilities.Sum(f=>f.level))/52;
                 var personnel=AnnualEmploymentCosts(db);Account(-personnel.playerContributions/52,"Cotisations employeur · joueurs (projection)");Account(-personnel.staffContributions/52,"Cotisations employeur · staff (projection)");Account(-personnel.otherPersonnel/52,"Autres personnels du club · projection");

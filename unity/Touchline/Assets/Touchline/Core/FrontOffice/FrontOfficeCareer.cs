@@ -73,7 +73,7 @@ namespace Touchline.Core
             long amount=FrontOfficeBoard.BudgetRequestAmount(life.revenue,multiple);var v=FrontOfficeBoard.Review(BoardProjectKind.Budget,amount,BoardContextNow());
             s.boardRequests.Add(new BoardRequestRecord{day=life.day,kind="budget",amount=amount,status=v.approved?"approved":"refused",reason=v.approved?"":v.Summary});
             if(v.approved){Account(amount,"Budget accordé par le conseil");world.debt+=amount/2;life.boardTrust=Mathx.Clamp(life.boardTrust-FoBudgetAskCost,0,100);Mail("Présidence","Budget accordé",s.chairman+" : le conseil vous accorde "+amount.ToString("N0")+" €, dont la moitié est inscrite en dette envers le propriétaire.",null,"direction");}
-            else{life.boardTrust=Mathx.Clamp(life.boardTrust-FoBudgetRefusalCost,0,100);Mail("Présidence","Budget refusé",v.Summary,null,"direction");}
+            else{life.boardTrust=Mathx.Clamp(life.boardTrust-FoBudgetRefusalCost,0,100);Mail("Présidence","Budget refusé : "+(v.titles.Count>0?v.titles[0]:"dossier"),v.Summary,null,"direction");}
             return v;
         }
 

@@ -8,7 +8,9 @@ namespace Touchline.Core
     public class BoardContext { public long cash,debt,annualRevenue,unpaidInvestments;public float confidence,stakePercent; }
     public class BoardVerdict
     {
-        public bool approved;public long contribution;public List<string> blockers=new List<string>();
+        public bool approved;public long contribution;public List<string> blockers=new List<string>(),titles=new List<string>();
+        // Objet du courrier : reprend le premier motif de refus.
+        public string Subject=>approved?"Projet soutenu":"Projet refusé : "+(titles.Count>0?titles[0]:"dossier");
         public string Summary=>approved?"Le conseil soutient ce projet.":"Le conseil refuse : "+string.Join(" ; ",blockers)+".";
     }
 
@@ -48,15 +50,15 @@ namespace Touchline.Core
         {
             var v=new BoardVerdict();long rev=Math.Max(1,c.annualRevenue);bool majority=c.stakePercent>=MajorityStake;
             // Les blocages financiers pèsent même sur un actionnaire majoritaire : le club ne peut pas payer ce qu'il n'a pas.
-            if(c.cash<0)v.blockers.Add("le club est dans le rouge (trésorerie "+c.cash.ToString("N0")+" €)");
-            else if(c.cash<=rev*MinReserveShare)v.blockers.Add("la réserve de trésorerie est insuffisante (minimum "+((long)(rev*MinReserveShare)).ToString("N0")+" €)");
-            if(c.debt>rev*DebtCeilingShare)v.blockers.Add("la dette dépasse "+(int)(DebtCeilingShare*100)+" % des recettes ("+c.debt.ToString("N0")+" €)");
-            if(c.unpaidInvestments>rev*UnpaidToleranceShare)v.blockers.Add("des investissements engagés ne sont pas réglés ("+c.unpaidInvestments.ToString("N0")+" €)");
+            if(c.cash<0){v.titles.Add("trésorerie négative");v.blockers.Add("le club est dans le rouge (trésorerie "+c.cash.ToString("N0")+" €)");}
+            else if(c.cash<=rev*MinReserveShare){v.titles.Add("réserve insuffisante");v.blockers.Add("la réserve de trésorerie est insuffisante (minimum "+((long)(rev*MinReserveShare)).ToString("N0")+" €)");}
+            if(c.debt>rev*DebtCeilingShare){v.titles.Add("dette trop élevée");v.blockers.Add("la dette dépasse "+(int)(DebtCeilingShare*100)+" % des recettes ("+c.debt.ToString("N0")+" €)");}
+            if(c.unpaidInvestments>rev*UnpaidToleranceShare){v.titles.Add("investissements non réglés");v.blockers.Add("des investissements engagés ne sont pas réglés ("+c.unpaidInvestments.ToString("N0")+" €)");}
             float need=MinConfidence(kind)-(c.stakePercent>=StakeConfidenceReliefAt?StakeConfidenceRelief:0);
-            if(!majority&&c.confidence<need)v.blockers.Add("la confiance du conseil est trop faible ("+c.confidence.ToString("0")+" / 100, minimum "+need.ToString("0")+")");
+            if(!majority&&c.confidence<need){v.titles.Add("confiance insuffisante");v.blockers.Add("la confiance du conseil est trop faible ("+c.confidence.ToString("0")+" / 100, minimum "+need.ToString("0")+")");}
             float cap=kind==BoardProjectKind.Stadium?MaxStadiumShare:kind==BoardProjectKind.Budget?.05f:MaxProjectShare;
-            if(amount>rev*cap)v.blockers.Add("le montant dépasse le plafond de "+((long)(rev*cap)).ToString("N0")+" €");
-            if(amount<=0)v.blockers.Add("montant invalide");
+            if(amount>rev*cap){v.titles.Add("montant trop élevé");v.blockers.Add("le montant dépasse le plafond de "+((long)(rev*cap)).ToString("N0")+" €");}
+            if(amount<=0){v.titles.Add("montant invalide");v.blockers.Add("montant invalide");};
             v.approved=v.blockers.Count==0;
             if(v.approved)v.contribution=(long)(amount*BoardShare(kind));
             return v;

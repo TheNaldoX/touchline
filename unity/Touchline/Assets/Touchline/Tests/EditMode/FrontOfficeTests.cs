@@ -277,7 +277,7 @@ namespace Touchline.Tests
         {
             c.life.cash=-1000;c.life.boardTrust=80;c.life.projects.Add(new FacilityProject{kind="training",level=2,cost=1000000,requested=0,due=0,status="requested",funding="board"});
             c.AdvanceDay(db);var p=c.life.projects.Last();Assert.AreEqual("refused",p.status);
-            Assert.IsTrue(c.life.messages.Any(m=>m.subject=="Projet différé"&&m.text.Contains("rouge")));
+            Assert.IsTrue(c.life.messages.Any(m=>m.subject=="Projet refusé : trésorerie négative"&&m.text.Contains("rouge")));
         }
         // ---- satellites ----
         [Test] public void SatelliteMustBeSmallerAndLimitedInNumber()
