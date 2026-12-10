@@ -51,5 +51,17 @@ namespace Touchline.Tests
                 Assert.IsFalse((bool)method.Invoke(sim,new object[]{striker}),"Cinq adversaires dépassés : jeu normal.");
             }
         }
+
+        [Test]
+        public void CommittedTeamRecoversMoreSlowlyThanANeutralOne()
+        {
+            var sim=Scenario(0,27.5f,out var carrier);var defender=sim.State.actors[11+3];
+            var method=typeof(MatchSimulation).GetMethod("TransitionRecoveryFactor",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            float Factor()=>(float)method.Invoke(sim,new object[]{defender,carrier});
+            sim.Tactic(defender.side).mentality=.5f;float neutral=Factor();
+            sim.Tactic(defender.side).mentality=.9f;float committed=Factor();
+            Assert.Less(committed,neutral,"Une équipe engagée rentre plus lentement.");
+            Assert.That(neutral,Is.InRange(.78f,.97f));
+        }
     }
 }

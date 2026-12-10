@@ -58,3 +58,6 @@ MatchTransition.cs : après récupération face à un adversaire engagé (Counte
 
 ## Contre-attaques 2 (fix/transitions-2, Claude, 2026-12, sur PR213)
 Cause : CounterOn ne dépendait que de la consigne Contre ou d'une mentalité adverse >=0,65 ; en jeu normal jamais actif. Maintenant MatchState.turnoverCounter (>=6 adversaires de champ derrière le ballon récupéré, ballon <=35 m) + repli x0,88 pendant 6 s ; tir en contre jusqu'à 26 m avec espace >=1,3 m ; dégagements : PinnedPassSafety .6, ClearanceFallbackSafety .5. Matchup Mentalité graines 1/2 : DB +0,26/+0,37, tirs contre +1,95/+2,28. Contre-attaques mesurées (>=6 dépassés, ballon gagné <=10 m) : ~3/match, ~7 % avec tir en 10 s : l'objectif 15-25 % n'est pas atteint.
+
+## Contre-attaques 3 (fix/transitions-3, Claude, 2026-12, sur PR214)
+Repli = 0,88 + (vitesse défenseur - porteur)*0,003 - 0,15*engagement (bornes .78-.97) ; frappe en contre jusqu'à 30 m (angle .15, espace .9) ; bonus +3 pour une passe vers un partenaire en course avec espace >=5 m. Contres avec tir en 10 s : 8,5 -> 13,4 % (cible 15-25 non atteinte). Mentalité DB graines 1/2/3 : +0,25/+0,05/+0,03. Courbe de force 8 graines x100 pooled : 36/51/55/81,5 % (4 graines précédentes : 41,5/58/79,5) : un peu basse, bruit ou léger aplatissement ; à surveiller.
