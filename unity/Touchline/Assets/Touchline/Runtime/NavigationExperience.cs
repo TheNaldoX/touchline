@@ -73,7 +73,7 @@ namespace Touchline
             var panel=Modal("Centre de gestion");panel.AddToClassList("club-directory");var search=new TextField("Rechercher un menu"){name="directory-search"};panel.Add(search);
             var list=Scroll(panel);list.name="directory-results";
             var groups=new[]{
-                (title:"ÉQUIPE PREMIÈRE",items:new[]{"Effectif","Tactique","Match","Calendrier","Santé","Staff et délégation"}),
+                (title:"ÉQUIPE PREMIÈRE",items:new[]{"Effectif","Statistiques","Tactique","Match","Calendrier","Santé","Staff et délégation"}),
                 (title:"CONSTRUIRE LE CLUB",items:new[]{"Recrutement","Formation","Finances","Direction","Infrastructures"}),
                 (title:"VIE DU MANAGER",items:new[]{"Messages","Presse","Carrière","Coulisses"}),
                 (title:"VOTRE PARTIE",items:new[]{"Club","Réglages","Changer de club"})};
@@ -85,7 +85,7 @@ namespace Touchline
             search.RegisterValueChangedCallback(_=>Populate());Populate();Button(panel,"Menu principal",()=>{CloseModal();ReturnToLaunchMenu();}).name="manager-main-menu";AnimateEntry(panel,true);
         }
         static string DirectoryHint(string id)=>id switch{
-            "Recrutement"=>"Transferts, prêts, contrats, agents et recruteurs", "Finances"=>"Budget, sponsors, billetterie et naming", "Direction"=>"Conseil, stade, supporteurs, boutique, fondation et légendes", "Staff et délégation"=>"Entraînement, adjoint, déléguer les responsabilités", "Santé"=>"Blessures et soins médicaux", "Infrastructures"=>"Stade, installations et projets", "Formation"=>"Centre de formation et jeunes", "Tactique"=>"Composition, onze et consignes", "Calendrier"=>"Compétitions, préparation et amicaux", "Réglages"=>"Graphismes, animations, son et taille", _=>PageLabel(id)};
+            "Recrutement"=>"Transferts, prêts, contrats, agents et recruteurs", "Finances"=>"Budget, sponsors, billetterie et naming", "Statistiques"=>"Buteurs, passeurs et meilleures notes du club", "Direction"=>"Conseil, stade, supporteurs, boutique, fondation et légendes", "Staff et délégation"=>"Entraînement, adjoint, déléguer les responsabilités", "Santé"=>"Blessures et soins médicaux", "Infrastructures"=>"Stade, installations et projets", "Formation"=>"Centre de formation et jeunes", "Tactique"=>"Composition, onze et consignes", "Calendrier"=>"Compétitions, préparation et amicaux", "Réglages"=>"Graphismes, animations, son et taille", _=>PageLabel(id)};
         void MatchOptions()
         {
             arena.Paused=true;var panel=Modal("Régie du match");panel.name="match-options";panel.AddToClassList("match-options");var settings=Scroll(panel);settings.name="match-settings";settings.AddToClassList("match-settings");Text(settings,"La rencontre est en pause pendant vos réglages.","muted");Text(settings,"Sur le terrain, pincez avec deux doigts pour zoomer. Touchez un joueur pour ouvrir sa fiche.","muted");

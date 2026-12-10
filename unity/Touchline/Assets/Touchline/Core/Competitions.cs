@@ -217,7 +217,7 @@ namespace Touchline.Core
         {
             ProcessMedicalEvents(db);
             if(world==null)return;var f=world.fixtures.FirstOrDefault(x=>x.id==world.activeFixture);
-            if(f==null||f.played)return;bool home=f.home==club;CommitFixture(f,match.score[home?0:1],match.score[home?1:0]);FoMatchPlayed(db,f);
+            if(f==null||f.played)return;bool home=f.home==club;CommitFixture(f,match.score[home?0:1],match.score[home?1:0]);FoMatchPlayed(db,f,RecordPlayerStats(db,f));
             if(home||f.neutral)Account(GateIncome(f.neutral?.5f:1),"Billetterie • "+f.league);
             foreach(var e in match.events.Where(e=>e.kind=="red"&&e.side==0))if(life.players.Any(p=>p.id==e.player)){Person(e.player).banUntil=NextFixture()?.day+1??life.day+8;Mail("Secrétariat sportif","Suspension après exclusion",db.Find(e.player).name+" manquera la prochaine rencontre, toutes compétitions confondues dans cette simulation.",e.player);}
             foreach(var contract in world.contracts.Where(c=>c.club==club&&match.used.Contains(c.player)))Account(-contract.appearanceBonus,"Prime de présence");

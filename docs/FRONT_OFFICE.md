@@ -44,5 +44,5 @@ Couche hors terrain du manager : elle relie les décisions du club (conseil, sta
 ## Limites connues
 - Les noms de président, de partenaires de naming et les destinations de tournée sont fictifs.
 - Le statut « club de membres » est simulé et non sourcé : la base n'a pas de champ de propriété, seulement `ClubData.country`. Le pays fixe la part de clubs de membres (Allemagne et Argentine 75 %, Portugal et Autriche 50 %, Espagne et Suisse 25 %, ailleurs 10 %, pays inconnu 25 %), l'empreinte stable de l'identifiant désigne lesquels. À remplacer par un champ de propriété sourcé si la base en reçoit un.
-- Les passes décisives ne sont pas suivies : le moteur n'enregistre pas le passeur avant un but, et l'ajouter toucherait le moteur de match (calibration).
+- Passes décisives et notes viennent de `PlayerStats` (matchs officiels du club du manager uniquement ; les matchs simulés des autres clubs ne sont pas suivis).
 - Écran UI compilé par la CI Unity, non essayé sur appareil.

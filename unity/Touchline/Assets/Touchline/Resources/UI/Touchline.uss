@@ -1330,3 +1330,13 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .direction-body .metric-value { font-size: 22px; white-space: normal; }
 .narrow .direction-body DropdownField { flex-direction: column; align-items: stretch; }
 .narrow .direction-body DropdownField > Label { min-width: 0; width: 100%; }
+
+/* Statistiques individuelles (fiche joueur et écran Statistiques) : colonnes étroites pour tenir sur un téléphone en portrait. */
+.stat-row { flex-wrap: nowrap; align-items: center; min-height: 34px; border-bottom-width: 1px; border-bottom-color: rgb(33,54,68); }
+.stat-head { color: #8fb3c4; font-size: 11px; }
+.stat-name { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; white-space: normal; -unity-text-align: middle-left; }
+.stat-cell { width: 38px; flex-shrink: 0; font-size: 13px; -unity-text-align: middle-right; }
+.stat-rank { width: 24px; flex-shrink: 0; font-size: 13px; }
+.stat-value { width: 96px; }
+.narrow .stat-cell { width: 33px; font-size: 12px; }
+.narrow .stat-value { width: 84px; }

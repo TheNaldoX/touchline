@@ -140,9 +140,9 @@ namespace Touchline
         {
             Text(s,"PODIUM DES LÉGENDES","eyebrow");var podium=FrontOfficeLegends.Podium(fo.legends);
             if(podium.Count==0)Text(s,"Les légendes s’écrivent match après match : aucune statistique enregistrée.","empty-state");
-            for(int i=0;i<podium.Count;i++){var r=podium[i];var c=Card(s);c.name="direction-podium-"+(i+1);Text(c,(i+1)+". "+r.name,"section-title");Text(c,r.apps+" matchs · "+r.goals+" buts · "+r.titles+" titre(s) · score "+FrontOfficeLegends.Score(r),"muted");}
+            for(int i=0;i<podium.Count;i++){var r=podium[i];var c=Card(s);c.name="direction-podium-"+(i+1);Text(c,(i+1)+". "+r.name,"section-title");Text(c,r.apps+" matchs · "+r.goals+" buts · "+r.assists+" PD · "+r.titles+" titre(s) · score "+FrontOfficeLegends.Score(r),"muted");}
             Text(s,"ONZE DE TOUS LES TEMPS","eyebrow");
-            foreach(var r in FrontOfficeLegends.AllTimeXI(fo.legends)){var c=Card(s);Text(c,r.group+" · "+r.name,"section-title");Text(c,r.apps+" matchs · "+r.goals+" buts · "+r.firstYear+"–"+r.lastYear,"muted");}
+            foreach(var r in FrontOfficeLegends.AllTimeXI(fo.legends)){var c=Card(s);Text(c,r.group+" · "+r.name,"section-title");Text(c,r.apps+" matchs · "+r.goals+" buts · "+r.assists+" PD"+(r.ratedApps>0?" · note "+(r.ratingSum/r.ratedApps).ToString("0.0",French):"")+" · "+r.firstYear+"–"+r.lastYear,"muted");}
             Text(s,"TEMPLE DE LA RENOMMÉE","eyebrow");
             var hall=fo.legends.Where(r=>r.hallOfFame).OrderBy(r=>r.inductedYear).ToList();
             if(hall.Count==0)Text(s,"Score d’entrée : "+FrontOfficeLegends.HallOfFameThreshold+". Personne n’est encore intronisé.","empty-state");

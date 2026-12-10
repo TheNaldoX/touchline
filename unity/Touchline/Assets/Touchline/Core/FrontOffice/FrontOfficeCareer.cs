@@ -221,14 +221,12 @@ namespace Touchline.Core
         }
 
         // Appelé par RecordWorldMatch (match réellement joué) : statistiques individuelles pour les légendes.
-        void FoMatchPlayed(Database db,Fixture f)
+        void FoMatchPlayed(Database db,Fixture f,List<PlayerMatchLine> lines)
         {
-            var s=frontOffice;if(s==null||match==null||f.league=="friendly")return;
-            bool home=f.home==club;int conceded=home?f.ag:f.hg;
-            foreach(var id in match.used.Distinct()){
-                var p=db.Find(id);if(p==null||p.team!=club)continue;
-                int goals=match.events.Count(e=>e.kind=="goal"&&e.side==0&&e.player==id&&!(e.text?.Contains("propre but")??false));
-                FrontOfficeLegends.Appearance(s.legends,id,p.name,p.position,world.year,goals,0,conceded==0);
+            var s=frontOffice;if(s==null||match==null||f.league=="friendly"||lines==null)return;
+            foreach(var l in lines){
+                var p=db.Find(l.id);if(p==null||p.team!=club)continue;
+                FrontOfficeLegends.Appearance(s.legends,l.id,p.name,p.position,world.year,l.goals,l.assists,l.cleanSheet,l.rating);
             }
         }
 

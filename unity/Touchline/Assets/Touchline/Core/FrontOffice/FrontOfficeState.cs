@@ -33,6 +33,7 @@ namespace Touchline.Core
     {
         public string id,name,group;       // group : GK, DF, MF, FW
         public int apps,goals,assists,cleanSheets,titles,firstYear,lastYear,seasons;
+        public float ratingSum;public int ratedApps;   // notes de match cumulées (absentes des anciennes sauvegardes : 0)
         public bool hallOfFame;public int inductedYear;
     }
     [Serializable] public class FrontOfficeState

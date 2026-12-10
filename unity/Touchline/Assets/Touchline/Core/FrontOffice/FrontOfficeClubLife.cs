@@ -62,6 +62,7 @@ namespace Touchline.Core
     // Légendes et temple de la renommée : XI de tous les temps et podium à partir des statistiques cumulées.
     public static class FrontOfficeLegends
     {
+        public const int RatingValue=1;                        // points par appréciation de note moyenne au-dessus de 6 et par match noté
         public const int GoalValue=4,DefenderGoalValue=8,AssistValue=2,AppValue=1,CleanSheetValue=3,TitleValue=15,SeasonValue=3; // points de légende
         public const int HallOfFameThreshold=250;             // score d'entrée au temple
         public static readonly Dictionary<string,int> XiShape=new Dictionary<string,int>{{"GK",1},{"DF",4},{"MF",3},{"FW",3}};
@@ -74,16 +75,18 @@ namespace Touchline.Core
             if(p.StartsWith("M")||p=="CM"||p=="DM"||p=="AM"||p=="LM"||p=="RM")return "MF";
             return "FW";
         }
-        public static int Score(LegendRecord r)=>r.apps*AppValue+r.goals*(r.group=="DF"||r.group=="GK"?DefenderGoalValue:GoalValue)+r.assists*AssistValue+r.cleanSheets*CleanSheetValue+r.titles*TitleValue+r.seasons*SeasonValue;
+        public static int Score(LegendRecord r)=>r.apps*AppValue+r.goals*(r.group=="DF"||r.group=="GK"?DefenderGoalValue:GoalValue)+r.assists*AssistValue+r.cleanSheets*CleanSheetValue+r.titles*TitleValue+r.seasons*SeasonValue+RatingBonus(r);
+        // (note moyenne - 6) x matchs notés, jamais négatif : récompense la régularité, pas un seul bon match.
+        public static int RatingBonus(LegendRecord r)=>r.ratedApps>0?(int)Math.Round(Math.Max(0f,r.ratingSum/r.ratedApps-PlayerStats.BaseRating)*r.ratedApps*RatingValue):0;
         public static LegendRecord Record(List<LegendRecord> all,string id,string name,string position,int year)
         {
             var r=all.FirstOrDefault(x=>x.id==id);
             if(r==null){r=new LegendRecord{id=id,name=name,group=Group(position),firstYear=year,lastYear=year,seasons=1};all.Add(r);}
             return r;
         }
-        public static void Appearance(List<LegendRecord> all,string id,string name,string position,int year,int goals,int assists,bool cleanSheet)
+        public static void Appearance(List<LegendRecord> all,string id,string name,string position,int year,int goals,int assists,bool cleanSheet,float rating=0)
         {
-            var r=Record(all,id,name,position,year);r.apps++;r.goals+=goals;r.assists+=assists;if(cleanSheet&&(r.group=="GK"||r.group=="DF"))r.cleanSheets++;
+            var r=Record(all,id,name,position,year);r.apps++;if(rating>0){r.ratingSum+=rating;r.ratedApps++;}r.goals+=goals;r.assists+=assists;if(cleanSheet&&(r.group=="GK"||r.group=="DF"))r.cleanSheets++;
             if(year!=r.lastYear){r.lastYear=year;r.seasons++;}
         }
         public static void Title(List<LegendRecord> all,IEnumerable<string> squadIds){foreach(var r in all)if(squadIds.Contains(r.id))r.titles++;}
