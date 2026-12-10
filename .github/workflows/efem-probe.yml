@@ -1,0 +1,17 @@
+name: efem-probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/open-data-db]
+    paths: ['.github/workflows/efem-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe EFEM search endpoint (permission granted by email to the repo owner)
+        run: |
+          UA="TouchlineOpenData/0.1 (https://github.com/TheNaldoX/touchline; permission granted by email by the EFEM owner)"
+          for q in Mbappe Greenwood "Paul Nardi"; do
+            echo "=== q=$q"; curl -sS -m 30 -A "$UA" -D - -G "https://efem.club/.well-known/search" --data-urlencode "q=$q" | head -c 3500; echo; sleep 2
+          done
+          echo "=== robots/root"; curl -sS -m 30 -A "$UA" https://efem.club/robots.txt | head -c 800; curl -sS -m 30 -A "$UA" https://efem.club/ | head -c 1500
