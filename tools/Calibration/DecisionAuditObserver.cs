@@ -41,8 +41,11 @@ namespace Touchline.Analysis
         // Un partenaire libre (outfield), à au moins minForward devant de 'from', à portée de passe.
         bool FreeForward(MatchState m,Actor from,Point origin,float minForward,float maxDistance,bool inBox,int dir)
         {
+            float first=-100,second=-100;
+            foreach(var o in m.actors)if(!o.sentOff&&o.side!=from.side){float x=o.position.x*dir;if(x>first){second=first;first=x;}else if(x>second)second=x;}
+            float offside=Math.Max(0,Math.Max(origin.x*dir,second)); // même ligne que le moteur : un partenaire hors-jeu n'est pas une option
             foreach(var t in m.actors){
-                if(t.sentOff||t.side!=from.side||t.slot<=0||t.id==from.id)continue;
+                if(t.sentOff||t.side!=from.side||t.slot<=0||t.id==from.id||t.position.x*dir>offside+.1f)continue;
                 float fwd=(t.position.x-origin.x)*dir,d=Point.Distance(t.position,origin);
                 if(fwd<minForward||d>maxDistance||d<3)continue;
                 if(inBox&&(t.position.x*dir<36||Math.Abs(t.position.z)>20.15f))continue;

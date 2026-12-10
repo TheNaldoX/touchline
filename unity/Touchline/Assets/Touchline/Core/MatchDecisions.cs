@@ -56,7 +56,7 @@ namespace Touchline.Core
  float depth=Math.Max(.5f,52.5f-p.position.x*dir);float opening=(float)(Math.Atan2(3.66f-p.position.z,depth)-Math.Atan2(-3.66f-p.position.z,depth));  
  float availableWidth=AvailableShotWidth(p);  
  bool clear=ShootingLaneClear(p,0)||ShootingLaneClear(p,availableWidth)||ShootingLaneClear(p,-availableWidth);  
- float quality=ShotQuality(p);bool counter=CounterOn(p.side)&&m.clock-m.turnoverAt<5;  
+ float quality=ShotQuality(p);bool counter=CounterOn(p.side)&&m.clock-m.turnoverAt<TransitionWindow;  
    
 Actor best=null;float bestScore=-100;string kind="pass";  
  float line=OffsideLine(p.side),preferred=8+t.directness*26+(counter?TransitionPreferredExtra:0);  

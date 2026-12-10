@@ -13,7 +13,7 @@ namespace Touchline.Core
         const float TransitionShootPerComposure=.15f, TransitionShootMin=20f, TransitionShootMax=32f; // m par point de sang-froid au-dessus de 68, bornes
         const float TransitionShotMinOpening=.15f;   // angle de tir minimal (rad) pour frapper en contre-attaque
         const float TransitionShotMinSpace=.9f;    // espace minimal autour du tireur (m) pour frapper en contre-attaque
-        const float TransitionShotPassMargin=.95f;  // le tir est choisi si sa chance vaut ce multiple de celle de la meilleure passe
+        const float TransitionShotPassMargin=1.25f;  // le tir est choisi si sa chance vaut ce multiple de celle de la meilleure passe
         const float TransitionDecisionScale=.6f;    // facteur sur le délai entre deux décisions du porteur en contre-attaque (jeu plus vif)
         const float TransitionDecisionPerVision=.004f; // s par point de vision manquant : le meneur lucide enchaîne plus vite
         const float TransitionForwardWeight=.38f;   // poids du gain vers l'avant d'une passe pendant une contre-attaque (0,22 auparavant)
@@ -21,7 +21,7 @@ namespace Touchline.Core
         const float TransitionCarrySpeedSlope=.003f, TransitionCarrySpeedMin=.97f, TransitionCarrySpeedMax=1.15f; // pente par point de (vitesse + dribble)/2 au-dessus de 70, bornes
         const float TransitionPreferredExtra=11f;   // m : longueur de passe préférée en plus pendant une contre-attaque (on joue long vers l'espace)
         const float TransitionLongForward=12f;      // gain vers l'avant (m) à partir duquel une passe de contre-attaque est valorisée
-        const float TransitionLongForwardBonus=4f;  // points de score d'une passe longue vers l'avant en contre-attaque (pondérés par la sécurité)
+        const float TransitionLongForwardBonus=6f;  // points de score d'une passe longue vers l'avant en contre-attaque (pondérés par la sécurité)
         const float TransitionRecoverySpeed=.9f;   // facteur de vitesse des défenseurs dépassés qui rentrent (replis à contre-pied, appuis perdus)
         const float TransitionRecoveryWindow=6f;    // s après la récupération pendant lesquelles le repli est ralenti
         const float TransitionRecoveryPaceSlope=.003f; // variation du facteur de repli par point de vitesse de pointe d'écart (défenseur - porteur)
@@ -31,6 +31,7 @@ namespace Touchline.Core
         const float TransitionCommitSlow=.3f;      // ralentissement du repli par unité d'engagement offensif (0-1) de l'équipe qui a perdu le ballon
         const float TransitionRunSpeed=1.05f;       // facteur de vitesse des coéquipiers qui s'élancent en contre-attaque
 
+        public const float TransitionWindow=8f;           // s après la récupération pendant lesquelles le jeu reste en mode contre-attaque (5 s auparavant : 40 % des contres n'atteignaient pas la zone de frappe en 10 s)
         const int TransitionPassedMin=6;            // adversaires de champ dépassés par le ballon pour qu'une récupération lance une contre-attaque, quelle que soit la mentalité
         const float TransitionMaxBallX=35f;         // abscisse maximale du ballon récupéré (m, repère du vainqueur) : plus loin, on est déjà dans le dernier tiers
         const float TransitionPassedMargin=2f;      // m : un adversaire est dépassé s'il est au moins à cette distance derrière le ballon
@@ -60,6 +61,6 @@ namespace Touchline.Core
         float TransitionVisionFactor(Actor p)=>Mathx.Clamp(Skill(p,"vision")/75f,.6f,1.4f);
 
         // Contre-attaque en cours pour l'équipe de p : ballon récupéré il y a moins de 5 s face à un adversaire engagé.
-        bool TransitionAttack(Actor p)=>p.slot>0&&CounterOn(p.side)&&State.clock-State.turnoverAt<5;
+        bool TransitionAttack(Actor p)=>p.slot>0&&CounterOn(p.side)&&State.clock-State.turnoverAt<TransitionWindow;
     }
 }
