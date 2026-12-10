@@ -11,7 +11,7 @@ LEAGUES = {"fra.1": "Q142", "fra.2": "Q142", "eng.1": "Q145", "eng.2": "Q145", "
            "bel.1": "Q31", "tur.1": "Q43", "sco.1": "Q145"}
 MAX_THUMB_BYTES = 30 * 1024 * 1024
 THUMB_WIDTH = 128
-FREE = [r"^CC0", r"^Public domain", r"^PD\b", r"^CC[ -]BY[ -]\d", r"^CC[ -]BY[ -]SA[ -]\d", r"^Attribution\b", r"^Copyrighted free use"]
+FREE = [r"^CC0", r"^Public domain", r"^PD\b", r"^CC[ -]BY[ -]\d", r"^CC[ -]BY[ -]SA[ -]\d"]
 def log(*a): print(*a, flush=True)
 def http(url, data=None, tries=6, accept=None):
     for i in range(tries):
