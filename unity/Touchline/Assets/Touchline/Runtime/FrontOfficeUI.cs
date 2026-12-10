@@ -14,9 +14,9 @@ namespace Touchline
         void DirectionPage()
         {
             Heading(content,"Direction");
-            var tabs=Row(content,"finance-tabs");
+            var tabs=Row(content,"finance-tabs");tabs.AddToClassList("direction-tabs");
             foreach(var tab in DirectionTabs){var captured=tab;var b=Button(tabs,tab,()=>{directionTab=captured;Build();});b.name="direction-tab-"+tab;b.EnableInClassList("active",directionTab==tab);}
-            var s=Scroll(content);s.name="direction-workspace";
+            var s=Scroll(content);s.name="direction-workspace";s.AddToClassList("direction-body");
             var fo=Career.EnsureFrontOffice(Database);
             if(fo==null){Text(s,"Le Front Office s’ouvre avec une carrière en cours.","empty-state");return;}
             switch(directionTab){
