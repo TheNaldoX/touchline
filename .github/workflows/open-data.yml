@@ -1,0 +1,17 @@
+name: open-data
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/open-data-db]
+    paths: ['tools/OpenData/**', '.github/workflows/open-data.yml']
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/OpenData/fetch_open_data.py unity/Touchline/Assets/Touchline/Resources/Data/database.json out 2>&1 | tee fetch.log
+      - run: du -sh out out/thumbs; ls out/thumbs | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: open-data, path: "out\nfetch.log", retention-days: 30 }
