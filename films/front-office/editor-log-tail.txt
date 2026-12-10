@@ -1,6 +1,3 @@
-Memory consumption went from 205.1 MB to 205.1 MB.
-Total: 34.109550 ms (FindLiveObjects: 0.276185 ms CreateObjectMapping: 0.124973 ms MarkObjects: 33.698764 ms  DeleteObjects: 0.008786 ms)
-
 TOUCHLINE_FILM_OK /github/workspace/unity/Touchline/build/film/front-office
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
@@ -13,7 +10,6 @@ Touchline.Editor.CiMatchFilm:Run () (at Assets/Touchline/Editor/CiMatchFilm.cs:1
 (Filename: Assets/Touchline/Editor/CiMatchFilm.cs Line: 170)
 
 [Licensing::Client] Successfully resolved entitlement details
-Curl error 42: Callback aborted
 [UnityConnectServicesConfig] Service configuration:
     "servicesConfigBaseUrl": "",
     "disableServicesWindow": false,
@@ -26,7 +22,11 @@ Curl error 42: Callback aborted
     "licensingServiceBaseUrl": "",
     "enableProxyAutoconfig": "false"
 
-Killing ADB server in 0.537297 seconds.
+Killing ADB server in 0.544432 seconds.
+Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: '5a2a3a2d78e981b498284c7fda661bc3') in 0.003340711 seconds
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=9166bf5ee58f44f80837b7dab2a4b20d): Total: 0.256 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 The command could not be loaded, possibly because:
   * You intended to execute a .NET application:
       The application 'build-server' does not exist.
@@ -51,11 +51,11 @@ AcceleratorClientConnectionCallback - disconnected - :0
 [40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
       ALC ILPP context 1 is unloading
 Cleanup mono
-debugger-agent: Unable to listen on 35
+debugger-agent: Unable to listen on 44
 [Package Manager] Server process was shutdown
 Checking for leaked weakptr:
   Found no leaked weakptrs.
-##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796865921586,"processId":1738,"allocatedMemory":15960150,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1085216},{"Manager":804430},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":129420},{"Material":24},{"GfxDevice":36472},{"Animation":456},{"Audio":3032},{"Font":1782565},{"FreeType":63508},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1631144},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":15457},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":1374214},{"DynamicArray":96518},{"HashMap":90483},{"Utility":2658752},{"Curl":2648},{"PoolAlloc":2048},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":468840},{"WebRequest":1149},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"Image":16384},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":353366},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4556592},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796868168016,"processId":1731,"allocatedMemory":11920945,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1085016},{"Manager":804394},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":79820},{"Material":24},{"GfxDevice":36400},{"Animation":456},{"Audio":3032},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1622952},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":832},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":16852},{"DynamicArray":96518},{"HashMap":85730},{"Utility":2658752},{"Curl":2648},{"PoolAlloc":2048},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":7320},{"WebRequest":4738},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":76517},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4549456},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
 [UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
 [UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
 [UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
@@ -91,29 +91,29 @@ Branch:                  6000.3/staging
 Build type:              Release
 Batch mode:              YES
 System name:             Linux
-Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
-Kernel version:          7.0.0-1020-azure
+Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+Kernel version:          7.0.0-1024-azure
 Architecture:            x86_64
 Available memory:        15983 MB
-Date:                    2026-12-10T01:25:22Z
+Date:                    2026-12-10T02:02:49Z
 User audibert.victor13500@gmail.com logged in successfully
 [UnityConnect::TryLogin] Request Succeeded.
 [Licensing::Module] Trying to connect to existing licensing client channel...
 [Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
-[Licensing::Module] Successfully launched the LicensingClient (PId: 5335)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-10T01:25:23.994519Z"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2268)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-10T02:02:50.57062Z"
 [SignatureVerifier] Application signature verification not supported on this platform.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.18.3+d7ffd15
-  Session Id:              fa6243669f484489890d576b8f3f580f
-  Correlation Id:          68e1515ed01b57f06be0d096ad661e2b
-  External correlation Id: 5578438429053627314
-  Machine Id:              /uNG+FivWcIF1ouTCeFJTze6fmc=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.09s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-10T01:25:24.081566Z"
-[Licensing::Module] Connected to LicensingClient (PId: 5335, launch time: 0.00, total connection time: 0.46s)
+  Session Id:              4f3b80412fb64953adc4ca0b8d5658ef
+  Correlation Id:          18b5a64178ce961e7da91c4b57aade34
+  External correlation Id: 9070685109105431953
+  Machine Id:              oGroSAIAYM3scxeB/3QEFyM+U0w=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.08s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-10T02:02:50.647568Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2268, launch time: 0.00, total connection time: 0.45s)
 [Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token xOBMD7eKvh...
+[Licensing::Module] Successfully updated the access token 06QC6k_WqS...
 [Licensing::Client] Successfully processed license management request
 [Licensing::Module] Successfully returned the entitlement license
 [Licensing::Client] Successfully queried for the EntitlementGroupsDetails
