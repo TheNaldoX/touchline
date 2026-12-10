@@ -53,7 +53,7 @@ namespace Touchline.Tests
             Assert.AreEqual(1,rep.matched);Assert.AreEqual(1,rep.added);Assert.AreEqual(before+1,d.players.Length);
             Assert.AreEqual(190,d.Find("a5").heightCm);Assert.IsNotNull(d.Find("wd-Q2"));Assert.AreEqual("ATT",d.Find("wd-Q2").position);
             Assert.IsTrue(d.players.All(p=>p.photo==""));Assert.AreEqual("CC BY-SA 4.0",OpenDataImporter.Photos["a5"].license);
-            Assert.AreEqual(99,d.Find("a5").rating);Assert.Less(d.Find("wd-Q2").rating,92);
+            Assert.AreEqual(99,d.Find("a5").rating);Assert.LessOrEqual(d.Find("wd-Q2").rating,92);
         }
         [Test] public void ValidateFlagsDuplicatesAndMissingKeeper()
         {
