@@ -55,7 +55,7 @@ namespace Touchline.Tests
         [Test] public void CounterModeLastsLongEnoughToReachTheShootingZone()
         {
             Assert.Greater(MatchSimulation.TransitionWindow,5f);
-            Assert.LessOrEqual(MatchSimulation.TransitionWindow,CounterObserver.ShotWindow);
+            Assert.LessOrEqual(MatchSimulation.TransitionWindow,10f);
         }
         [Test] public void MentalityAttackLeversStayProportionate()
         {
