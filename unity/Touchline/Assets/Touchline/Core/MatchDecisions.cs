@@ -56,7 +56,7 @@ namespace Touchline.Core
  float depth=Math.Max(.5f,52.5f-p.position.x*dir);float opening=(float)(Math.Atan2(3.66f-p.position.z,depth)-Math.Atan2(-3.66f-p.position.z,depth));  
  float availableWidth=AvailableShotWidth(p);  
  bool clear=ShootingLaneClear(p,0)||ShootingLaneClear(p,availableWidth)||ShootingLaneClear(p,-availableWidth);  
- float quality=ShotQuality(p);bool counter=t.counterAttack&&m.clock-m.turnoverAt<5;  
+ float quality=ShotQuality(p);bool counter=CounterOn(p.side)&&m.clock-m.turnoverAt<5;  
    
 Actor best=null;float bestScore=-100;string kind="pass";  
  float line=OffsideLine(p.side),preferred=8+t.directness*26;  
@@ -105,7 +105,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  }  
  float passChance=best==null?0:ShotQuality(best,kind=="cross"&&!LowCross(p,best))*Safety(p,PassTarget(p,best,kind),kind=="cross"?!LowCross(p,best):kind=="switch");  
  // Chance (xG) a distant shot must beat to be preferred to keeping the ball.
- float patientValue=LongShotPatience-t.mentality*LongShotMentalityShift+(counter?-.008f:0);  
+ float patientValue=LongShotPatience-(t.mentality-.5f)*LongShotMentalityShift+(counter?-.008f:0);  
  // A chasing defender behind the striker does not close the goal  
  // window. Take a clear central finish unless a genuinely better  
  // passing chance is available. Patient play still allows this shot.  
@@ -204,6 +204,8 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // A lofted long ball is judged on its length: weight it wrongly and it
  // sails long (more often than short) and can carry over the touchline.
  if(kind=="switch"||d>30&&kind!="cross"){var along=(end-from.position).Normalized;end+=along*((1-skill/105)*(Random()-LongBallOverhitBias)*d*LongBallLengthError);}
+ // A floated cross can be weighted too long and sail over the end line (goal kick).
+ if(kind=="cross"&&!low&&Random()<(1-skill/105)*CrossOverhitScale)end.x=Direction(from.side)*(CrossEndLine+Random()*CrossOverhitDepth);
  end.x=Mathx.Clamp(end.x,-54,54);end.z=Mathx.Clamp(end.z,-35,35);  
  Flight(from,to,kind,end,kind=="cross"&&!low?1.6f:.11f,duration,kind=="cross"?(low?.12f:tactic.crossing=="floated"?5:3.5f):kind=="throw"?1.5f:d>30?4:.08f);State.passes[from.side]++;  
  var metrics=State.metrics[from.side];metrics.passDistance+=d;metrics.forwardPassDistance+=(end.x-from.position.x)*Direction(from.side);if(d>27)metrics.longPasses++;if(kind=="cross"||kind=="cutback")metrics.crosses++;if(kind=="through")metrics.throughBalls++;  
@@ -269,11 +271,12 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // opponent needed when the lane is not clear / at all, and time (s) on
  // the ball to set the body. A shot under a closing defender is often
  // blocked, which is part of the game.
- public const float LongShotPatience=.033f,LongShotMentalityShift=.028f;
+ public const float LongShotPatience=.019f,LongShotMentalityShift=.006f;
  public const float LongShotClearSpace=2.6f,LongShotMinSpace=1.7f,LongShotSetTime=.45f;
  // Length error of a long aerial ball, as a fraction of its distance for a
  // 0-rated passer; the bias (0–1) below 0.5 makes overhitting more common.
  public const float LongBallLengthError=.8f,LongBallOverhitBias=.35f;
+ public const float CrossOverhitScale=.9f,CrossOverhitDepth=2.5f,CrossEndLine=52f; // part des centres aériens trop longs (× 1 − niveau/105), m derrière la ligne de but, m
  void Shoot(Actor p,bool header=false,bool penalty=false,bool freeKick=false)  
  {  
  float approachFacing=p.angle;  

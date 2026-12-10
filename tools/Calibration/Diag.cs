@@ -1,7 +1,7 @@
 using System;using System.Collections.Generic;using System.Linq;using System.Text.Json;using System.IO;using System.Threading.Tasks;using Touchline.Core;using Touchline.Analysis;
 static partial class P{
  const float BoxMinX=36f,BoxHalfWidth=20.15f,UnmarkedGap=2.5f,LineSpreadMax=12f,CompactMax=35f,SupportReach=20f;
- class DiagRes{public int crosses,crossUnmarked,attInBox,attUnmarked;public Touchline.Analysis.BehindLineObserver bl;public Touchline.Analysis.RestartCauseObserver ti=new Touchline.Analysis.RestartCauseObserver("throw-in"),co=new Touchline.Analysis.RestartCauseObserver("corner");public int lineFrames,ownHalfFrames,thirdFrames,oopFrames,supportFrames,compactFrames,pens;}
+ class DiagRes{public int crosses,crossUnmarked,attInBox,attUnmarked;public Touchline.Analysis.BehindLineObserver bl;public Touchline.Analysis.RestartCauseObserver ti=new Touchline.Analysis.RestartCauseObserver("throw-in"),co=new Touchline.Analysis.RestartCauseObserver("corner"),gk=new Touchline.Analysis.RestartCauseObserver("goal-kick");public int lineFrames,ownHalfFrames,thirdFrames,oopFrames,supportFrames,compactFrames,pens;}
  static void Diag(string[] a){
   int n=a.Length>0?int.Parse(a[0]):200;uint seed0=a.Length>1?uint.Parse(a[1]):1;
   var db=JsonSerializer.Deserialize<Database>(File.ReadAllText(FindDatabase()),new JsonSerializerOptions{IncludeFields=true});db.Find(db.players[0].id);
@@ -12,7 +12,7 @@ static partial class P{
   var res=new DiagRes[n];
   Parallel.For(0,n,i=>{var r=new DiagRes();res[i]=r;MatchSimulation sim=null;string key=null;
    var s=Play(db,pairs[i].Item1,pairs[i].Item2,pairs[i].Item3,prepare:x=>sim=x,sample:m=>{
-    r.bl??=new Touchline.Analysis.BehindLineObserver(sim.Direction);r.bl.Sample(m);r.ti.Sample(m);r.co.Sample(m);
+    r.bl??=new Touchline.Analysis.BehindLineObserver(sim.Direction);r.bl.Sample(m);r.ti.Sample(m);r.co.Sample(m);r.gk.Sample(m);
     var b=m.ball;
     if(b.kind=="cross"&&b.duration>0&&b.elapsed/b.duration>=.74f){string k=b.from+b.start.x+b.start.z;if(k!=key){key=k;r.crosses++;int dir=sim.Direction(b.side);bool any=false;
       foreach(var at in m.actors){if(at.sentOff||at.side!=b.side||at.slot==0||at.id==b.from)continue;if(at.position.x*dir<BoxMinX||Math.Abs(at.position.z)>BoxHalfWidth)continue;
@@ -35,7 +35,7 @@ static partial class P{
   int rc=res.Sum(r=>r.bl.Receptions),sh=res.Sum(r=>r.bl.Shots),gl=res.Sum(r=>r.bl.Goals);
   Console.WriteLine(string.Format(F,"receptions behind the line (controlled, >={0}m from own goal, goal seen under >={6} rad, |z|<={7}m, no outfield defender goalside)/m {1:0.00}, shot by receiver within {2}s {3:0.0}%, goals {4:0.00}/m ({5:0.0}% of receptions)",BehindLineObserver.MinAttackDepth,rc/(double)n,BehindLineObserver.FollowSeconds,100.0*sh/Math.Max(1,rc),gl/(double)n,100.0*gl/Math.Max(1,rc),BehindLineObserver.MinShotAngle,BehindLineObserver.MaxLateral));
   Console.WriteLine("  first outcome within 5s: "+string.Join(", ",BehindLineObserver.OutcomeLabels.Select((l,i)=>l+" "+(100.0*res.Sum(r=>r.bl.Outcomes[i])/Math.Max(1,rc)).ToString("0.0",F)+"%")));
-  foreach(var (label,pick) in new (string,Func<DiagRes,Touchline.Analysis.RestartCauseObserver>)[]{("throw-ins",r=>r.ti),("corners",r=>r.co)}){
+  foreach(var (label,pick) in new (string,Func<DiagRes,Touchline.Analysis.RestartCauseObserver>)[]{("throw-ins",r=>r.ti),("corners",r=>r.co),("goal-kicks",r=>r.gk)}){
    var causes=new SortedDictionary<string,int>();var onsets=new SortedDictionary<string,int>();
    foreach(var r in res){foreach(var kv in pick(r).Causes)causes[kv.Key]=causes.GetValueOrDefault(kv.Key)+kv.Value;foreach(var kv in pick(r).Onsets)onsets[kv.Key]=onsets.GetValueOrDefault(kv.Key)+kv.Value;}
    Console.WriteLine("loose balls/m by origin ("+label+": share leaving that way): "+string.Join(", ",onsets.Where(kv=>kv.Value>=n/10).Select(kv=>kv.Key+" "+(kv.Value/(double)n).ToString("0.00",F)+" ("+(100.0*causes.GetValueOrDefault("loose<-"+kv.Key)/kv.Value).ToString("0",F)+"%)")));

@@ -29,6 +29,14 @@ namespace Touchline.Tests
             float shift=high.Position(centreBack,false,0).x-low.Position(centreBack,false,0).x;
             Assert.AreEqual(.6f*Tactic.LineHeightRange,shift,.01f);
         }
+        [Test] public void MentalityMovesTheBlockForwardWithTheBallByTheNamedRange()
+        {
+            var cautious=new Tactic{mentality=.2f};var bold=new Tactic{mentality=.8f};
+            const int striker=6;
+            float shift=bold.Position(striker,true,20).x-cautious.Position(striker,true,20).x;
+            Assert.AreEqual(.6f*Tactic.MentalityDepthShift,shift,.01f);
+            Assert.AreEqual(0f,bold.Position(striker,false,0).x-cautious.Position(striker,false,0).x,.01f); // sans ballon : la mentalité ne bouge pas le bloc
+        }
         [Test] public void DirectnessAndTempoKeepTheirNeutralValuesAtDefault()
         {
             Assert.AreEqual(.24f,MatchSimulation.ForwardWeightBase+.5f*MatchSimulation.ForwardWeightPerDirectness,.005f);

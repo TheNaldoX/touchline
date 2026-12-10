@@ -117,6 +117,7 @@ namespace Touchline.Core
             if(shape=="3-4-2-1")withoutBall=new[]{new Slot("GK",50,5),new Slot("CB",24,25),new Slot("CB",50,24),new Slot("CB",76,25),new Slot("LM",8,48),new Slot("CM",36,46),new Slot("CM",64,46),new Slot("RM",92,48),new Slot("AM",32,68),new Slot("AM",68,68),new Slot("ST",50,83)};
             withBall=withoutBall.Select((s,i)=>new Slot(s.role,s.x,Math.Min(91,s.y+(i==0?2:s.role=="LB"||s.role=="RB"?17:9))){duty=s.role=="CB"||s.role=="DM"?"defend":s.role=="ST"?"attack":"support"}).ToArray();
         }
+        public const float MentalityDepthShift=2f; // m : avancée du bloc avec le ballon par unité de mentalité (0-1)
         public Point Position(int slot, bool possession, float ballX)
         {
             var p = (possession ? withBall : withoutBall)[slot];
@@ -126,7 +127,7 @@ namespace Touchline.Core
             // position. Raising the line must compress, not translate, the block.
             const float DefensiveBandEnd=35,MidfieldBandEnd=55;
             float lineShare=Mathx.Clamp((MidfieldBandEnd-p.y)/(MidfieldBandEnd-DefensiveBandEnd),0,1);
-            var x=possession?baseX+ballX*.38f+(mentality-.5f)*12:baseX*.57f-10+(line-.45f)*LineHeightRange*lineShare+ballX*.24f;
+            var x=possession?baseX+ballX*.38f+(mentality-.5f)*MentalityDepthShift:baseX*.57f-10+(line-.45f)*LineHeightRange*lineShare+ballX*.24f;
             if(possession&&slot>0)x=Math.Min(x,ballX+24);
             // Board left is the player's left while facing the opposing goal.
             // Local attack is +X, whose left-hand flank is world +Z. Rotate
