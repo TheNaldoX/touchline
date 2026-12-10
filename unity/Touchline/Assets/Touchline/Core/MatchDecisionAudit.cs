@@ -28,7 +28,7 @@ namespace Touchline.Core {
         public const int CarryCrowdReactCount=2;public const float CarryCrowdReactDelay=.12f,CarryCrowdReactPerPoint=.004f,CarryCrowdPassTolerance=2.5f;
         // Coureur lancé vers le but : le défenseur proche le suit plus tôt et plus fermement (conscience défensive).
         public const float RunnerMinSpeed=3.5f,RunnerReachBonus=3f,RunnerPullExtra=.25f;
-        static bool IsRunner(Actor o,int defenderDir)=>o.velocity.x*defenderDir<-RunnerMinSpeed;
+        public static bool IsRunner(Actor o,int defenderDir)=>o.velocity.x*defenderDir<-RunnerMinSpeed;
         float RunnerPull(Actor defender,Actor threat,int dir)=>threat!=null&&IsRunner(threat,dir)?RunnerPullExtra*(.5f+Skill(defender,"defensiveAwareness")*.01f):0;
     }
 }
