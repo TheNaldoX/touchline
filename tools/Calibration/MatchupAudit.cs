@@ -7,12 +7,18 @@ static partial class P{
  const float MatchupMaxGap=1.5f;   // points de rating : écart maximal entre les deux équipes d'une affiche « équilibrée »
  static readonly float MatchupLow=MatchupRange(0),MatchupHigh=MatchupRange(1); // valeurs comparées de la consigne (0,2 → 0,8 ; variable MATCHUP_RANGE="0.5,0.8" pour comparer au réglage par défaut)
  static float MatchupRange(int i){var v=Environment.GetEnvironmentVariable("MATCHUP_RANGE");return v==null?(i==0?.2f:.8f):float.Parse(v.Split(',')[i],CultureInfo.InvariantCulture);}
- static readonly string[] MatchupMeasures={"Buts pour","Buts contre","Différence de buts","xG pour","xG contre","Tirs pour","Tirs contre","Possession %","Passes réussies %","Centres","Passes profondeur subies","Hors-jeu adverses","Récupérations","Récupérations hautes","Fautes","Condition finale %","Distance courue km"};
+ static readonly string[] MatchupMeasures={"Buts pour","Buts contre","Différence de buts","xG pour","xG contre","Tirs pour","Tirs contre","Possession %","Passes réussies %","Centres","Passes profondeur subies","Hors-jeu adverses","Récupérations","Récupérations hautes","Fautes","Condition finale %","Distance courue km","Contre-attaques subies","Tirs sur contre subis"};
  static double[] MatchupRead(MatchState m){
   var a=m.metrics[0];var b=m.metrics[1];int p=m.passes[0];
   float poss=a.possessionSeconds+b.possessionSeconds>0?100*a.possessionSeconds/(a.possessionSeconds+b.possessionSeconds):50;
   return new double[]{m.score[0],m.score[1],m.score[0]-m.score[1],a.xg,b.xg,m.shots[0],m.shots[1],poss,p>0?100.0*m.completedPasses[0]/p:0,a.crosses,b.throughBalls,b.offsides,a.recoveries,a.highRecoveries,a.fouls,m.actors.Where(x=>x.side==0&&x.slot>0).Average(x=>x.fitness),a.distanceRun/1000.0};
  }
+ // Joue une affiche et ajoute aux mesures les contre-attaques de l'adversaire (camp 1) : nombre et tirs dans les 10 s.
+ static MatchStats PlayWithCounters(Database db,(string home,string away,uint seed) f,Action<Tactic> configure,Action<double[]> store){
+  CounterObserver co=null;MatchSimulation sim=null;
+  return Play(db,f.home,f.away,f.seed,configure,m=>store(MatchupRead(m).Concat(new double[]{co.Counters,co.CounterShots}).ToArray()),x=>sim=x,m=>{co??=new CounterObserver(sim.Direction,sd=>sim.Tactic(sd).counterAttack||sim.Tactic(1-sd).mentality>=MatchupCounterMentality,1);co.Sample(m);});
+ }
+ const float MatchupCounterMentality=.65f; // mentalité adverse (0–1) à partir de laquelle le moteur déclenche la contre-attaque (MentalityOpenSpaceMin = .3 sur −1…+1)
  static void AuditMatchup(string[] args){
   int count=args.Length>0?int.Parse(args[0]):100;int seed=args.Length>1?int.Parse(args[1]):1;string output=args.Length>2?args[2]:"matchup.csv";
   if(count<2)throw new ArgumentOutOfRangeException(nameof(count));
@@ -34,7 +40,7 @@ static partial class P{
   foreach(var s in settings){
    var lo=new double[count][];var hi=new double[count][];
    Parallel.For(0,count,new ParallelOptions{MaxDegreeOfParallelism=Environment.ProcessorCount},i=>{var f=fixtures[i];
-    var a=Play(db,f.home,f.away,f.seed,t=>s.set(t,MatchupLow),m=>lo[i]=MatchupRead(m));var b=Play(db,f.home,f.away,f.seed,t=>s.set(t,MatchupHigh),m=>hi[i]=MatchupRead(m));
+    var a=PlayWithCounters(db,f,t=>s.set(t,MatchupLow),r=>lo[i]=r);var b=PlayWithCounters(db,f,t=>s.set(t,MatchupHigh),r=>hi[i]=r);
     if(a.error||b.error)throw new InvalidOperationException($"{f.home}/{f.away} {a.err} {b.err}");});
    for(int i=0;i<count;i++)foreach(var (v,row) in new[]{(MatchupLow,lo[i]),(MatchupHigh,hi[i])})csv.WriteLine($"{s.name},{v.ToString(fr)},{fixtures[i].home},{fixtures[i].away},{fixtures[i].seed},"+string.Join(",",row.Select(x=>x.ToString("R",fr))));
    csv.Flush();Console.WriteLine($"### {s.name} {MatchupLow} → {MatchupHigh}\n| Mesure | Bas | Haut | Différence ± IC95 | Sens |\n|---|---:|---:|---:|---|");

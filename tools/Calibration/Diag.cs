@@ -12,7 +12,7 @@ static partial class P{
   var res=new DiagRes[n];
   Parallel.For(0,n,i=>{var r=new DiagRes();res[i]=r;MatchSimulation sim=null;string key=null;
    var s=Play(db,pairs[i].Item1,pairs[i].Item2,pairs[i].Item3,prepare:x=>sim=x,sample:m=>{
-    r.bl??=new Touchline.Analysis.BehindLineObserver(sim.Direction);r.bl.Sample(m);r.co2??=new Touchline.Analysis.CounterObserver(sim.Direction);r.co2.Sample(m);r.ti.Sample(m);r.co.Sample(m);r.gk.Sample(m);
+    r.bl??=new Touchline.Analysis.BehindLineObserver(sim.Direction);r.bl.Sample(m);r.co2??=new Touchline.Analysis.CounterObserver(sim.Direction,sd=>sim.Tactic(sd).counterAttack||sim.Tactic(1-sd).mentality>=.65f);r.co2.Sample(m);r.ti.Sample(m);r.co.Sample(m);r.gk.Sample(m);
     var b=m.ball;
     if(b.kind=="cross"&&b.duration>0&&b.elapsed/b.duration>=.74f){string k=b.from+b.start.x+b.start.z;if(k!=key){key=k;r.crosses++;int dir=sim.Direction(b.side);bool any=false;
       foreach(var at in m.actors){if(at.sentOff||at.side!=b.side||at.slot==0||at.id==b.from)continue;if(at.position.x*dir<BoxMinX||Math.Abs(at.position.z)>BoxHalfWidth)continue;

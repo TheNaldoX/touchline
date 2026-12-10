@@ -4,7 +4,7 @@ using Touchline.Core;
 
 namespace Touchline.Analysis
 {
-    // Contre-attaques : ballon gagné en jeu ouvert face à un bloc engagé (au moins CommittedMin joueurs de champ adverses
+    // Contre-attaques : ballon gagné par une équipe dont le moteur déclenche la contre-attaque (counterOn) en jeu ouvert face à un bloc engagé (au moins CommittedMin joueurs de champ adverses
     // dépassés par le ballon, récupéré avant OwnHalfMax), puis tir de l'équipe qui a récupéré dans les ShotWindow s.
     // Lecture seule : ne modifie pas l'état et ne consomme aucun hasard.
     public sealed class CounterObserver
@@ -16,10 +16,10 @@ namespace Touchline.Analysis
         public int AllShots,ShotsSoonAfterTurnover,Counters,CounterShots,CounterThird,CounterLost;
         sealed class Pending { public int side;public float time;public bool shot,third,lost; }
         readonly List<Pending> pending=new List<Pending>();
-        readonly Func<int,int> direction;
+        readonly Func<int,int> direction;readonly Func<int,bool> counterOn;readonly int onlySide;
         float prevTurnover=-100;int seen;
 
-        public CounterObserver(Func<int,int> direction){this.direction=direction;}
+        public CounterObserver(Func<int,int> direction,Func<int,bool> counterOn,int onlySide=-1){this.direction=direction;this.counterOn=counterOn;this.onlySide=onlySide;} // onlySide : ne suit que les contre-attaques de ce camp (-1 = les deux)
 
         public void Sample(MatchState state)
         {
@@ -40,7 +40,7 @@ namespace Touchline.Analysis
             if(state.turnoverAt!=prevTurnover&&state.turnoverAt>=0&&state.ball.owner!=null){
                 prevTurnover=state.turnoverAt;
                 int side=state.ball.side,dirW=direction(side);var bx=state.ball.position.x*dirW;
-                if(bx<=OwnHalfMax&&Committed(state,side,dirW,bx)){Counters++;pending.Add(new Pending{side=side,time=state.clock});}
+                if((onlySide<0||side==onlySide)&&bx<=OwnHalfMax&&counterOn(side)&&Committed(state,side,dirW,bx)){Counters++;pending.Add(new Pending{side=side,time=state.clock});}
             }
             else if(state.turnoverAt<0)prevTurnover=state.turnoverAt;
         }
