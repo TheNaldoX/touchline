@@ -8,10 +8,20 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe EFEM search endpoint (permission granted by email to the repo owner)
+      - name: Probe EFEM pages (permission granted by site author)
         run: |
-          UA="TouchlineOpenData/0.1 (https://github.com/TheNaldoX/touchline; permission granted by email by the EFEM owner)"
-          for q in Mbappe Greenwood "Paul Nardi"; do
-            echo "=== q=$q"; curl -sS -m 30 -A "$UA" -D - -G "https://efem.club/.well-known/search" --data-urlencode "q=$q" | head -c 3500; echo; sleep 2
-          done
-          echo "=== robots/root"; curl -sS -m 30 -A "$UA" https://efem.club/robots.txt | head -c 800; curl -sS -m 30 -A "$UA" https://efem.club/ | head -c 1500
+          UA="TouchlineOpenData/0.1 (https://github.com/TheNaldoX/touchline; permission granted by site author)"
+          U="https://efem.club/players/85139014-Kylian-Mbapp%C3%A9"
+          echo "=== markdown page"; curl -sS -m 30 -A "$UA" -H "Accept: text/markdown" -D - "$U" | head -c 5000; echo
+          sleep 2; curl -sS -m 30 -A "$UA" "$U" -o p.html; wc -c p.html
+          echo "=== links attrs"; grep -oE 'href="[^"]*(attribute|attr)[^"]*"' p.html | sort -u | head
+          echo "=== text"; python3 - <<'P'
+          import re,html
+          s=open('p.html',encoding='utf-8',errors='ignore').read()
+          s=re.sub(r'<script[^>]*>.*?</script>|<style.*?</style>','',s,flags=re.S)
+          t=html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)))
+          print(t[:6000])
+          m=re.findall(r'"(?:currentAbility|potentialAbility|ca|pa|attributes)"\s*:[^,}]{0,80}',s)
+          print(m[:10])
+          P
+          sleep 2; echo "=== search"; curl -sS -m 30 -A "$UA" -G "https://efem.club/.well-known/search" --data-urlencode "q=Mbappe Real Madrid" | grep -n "players/" | head -8 | cut -c1-300
