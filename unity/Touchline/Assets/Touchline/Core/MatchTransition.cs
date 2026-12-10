@@ -59,6 +59,11 @@ namespace Touchline.Core
         // Lecture du jeu du porteur (vision) : amplifie les passes de contre-attaque (0,6 à 1,4 fois).
         float TransitionVisionFactor(Actor p)=>Mathx.Clamp(Skill(p,"vision")/75f,.6f,1.4f);
 
+        const float TransitionCommitBoost=1.5f;     // gain des passes de contre-attaque par unité d'engagement offensif (0-1) de l'adversaire : un bloc très engagé laisse de vraies occasions
+
+        // Multiplicateur des bonus de passe de contre-attaque selon l'engagement de l'adversaire.
+        float TransitionCommitFactor(Actor p)=>1+Math.Max(0,MentalityCommit(Tactic(1-p.side)))*TransitionCommitBoost;
+
         // Contre-attaque en cours pour l'équipe de p : ballon récupéré il y a moins de 5 s face à un adversaire engagé.
         bool TransitionAttack(Actor p)=>p.slot>0&&CounterOn(p.side)&&State.clock-State.turnoverAt<5;
     }
