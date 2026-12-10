@@ -17,6 +17,7 @@ static class P{
  static int AppendGenerated(Database db)=>GeneratedWorld.AppendFrozen(db,UnityEngine.JsonUtility.FromJson<Database>(File.ReadAllText(Path.Combine(Path.GetDirectoryName(FindDatabase()),"generated-world-v1.json"))));
  static readonly CultureInfo FR=CultureInfo.GetCultureInfo("fr-FR");
  static string M(long v)=>(v/1e6).ToString("0.0",FR)+" M€";
+ static void FoLine(Career c){var fo=c.frontOffice;if(fo==null)return;Console.WriteLine($"  Front Office {c.world.year} : fortune {M(fo.personalFortune)}, parts {fo.stakePercent:0.#} %, abonnés {fo.followers:N0}, humeur {fo.fanMood:0}, capacité {c.world.capacity:N0}, trésorerie {M(c.life.cash)}, dette {M(c.world.debt)}, confiance {c.life.boardTrust:0}, statut {c.world.managerStatus}");}
  static int Main(string[] a){
   if(a.Length==2&&a[0]=="--export-generated"){
    if(File.Exists(a[1]))throw new IOException("Le catalogue existe déjà : ne pas remplacer une version figée.");
@@ -65,11 +66,11 @@ static class P{
      Console.WriteLine("  Postes : "+string.Join(", ",sq.GroupBy(p=>p.position).Select(g=>g.Key+" "+g.Count())));
      break;
    }
-   if(c.world.year!=snapshots.Last().year)snapshots.Add(Snap(db,c));
+   if(c.world.year!=snapshots.Last().year){snapshots.Add(Snap(db,c));FoLine(c);}
   }
   if(snapshots.Last().day!=c.life.day)snapshots.Add(Snap(db,c));
   Console.WriteLine($"{matches} matchs joués par le club, {sw.Elapsed.TotalSeconds:0} s\n");
-  Report(db,c,snapshots);
+  FoLine(c);Report(db,c,snapshots);
   if(a.Contains("--report"))ClubAiReport(db,c,snapshots);
   if(recruit>=0)RecruitReport(db,c,recruit);
   if(saveCheck)return SaveCheck(c,dbText);

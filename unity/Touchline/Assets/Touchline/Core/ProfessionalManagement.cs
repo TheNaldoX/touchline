@@ -247,7 +247,7 @@ namespace Touchline.Core
             OffPitch();var d=world.sponsors[index];if((d.status!="accepted"&&d.status!="counter")||world.sponsors.Any(x=>x.slot==d.slot&&x.status=="signed"&&x.until>life.day))throw new InvalidOperationException("Signature indisponible.");
             d.status="signed";d.annual=d.asking;d.until=life.day+365*d.years;Mail("Direction commerciale","Partenariat signé",d.name+" : les recettes seront versées chaque semaine. Engagement ferme jusqu’au terme convenu.",null,"finance");
         }
-        float TicketOccupancy(int price,float trust)=>Mathx.Clamp(.93f+(trust-70)*.003f-(price-Mathx.Clamp((float)Math.Sqrt(life.revenue)/400,8,90))*.009f,.15f,1);
+        float TicketOccupancy(int price,float trust)=>Mathx.Clamp(.93f+(trust-70)*.003f-(price-Mathx.Clamp((float)Math.Sqrt(life.revenue)/400,8,90))*.009f+FrontOfficeAttendanceBonus(),.15f,1);
         public float Occupancy=>TicketOccupancy(world.ticket,world.supporterTrust);
         public long GateIncome(float multiplier=1)=>(long)(world.capacity*(1+Level("stadium")*.04f)*Occupancy*world.ticket*.85f*multiplier);
         public TicketPriceForecast PreviewTicketPrice(int price)
@@ -258,7 +258,7 @@ namespace Touchline.Core
             return new TicketPriceForecast{price=price,availableDay=Math.Max(life.day,world.lastTicketDay+7),occupancy=occupancy,supporterTrustChange=trust-world.supporterTrust,
                 netIncome=(long)(world.capacity*(1+Level("stadium")*.04f)*occupancy*price*.85f)};
         }
-        public void SetTicketPrice(int price){OffPitch();if(price<5||price>250||life.day-world.lastTicketDay<7)throw new InvalidOperationException("Prix de 5 à 250 €, modifiable une fois par semaine.");if(price>world.ticket*1.25f)world.supporterTrust=Math.Max(0,world.supporterTrust-5);world.ticket=price;world.lastTicketDay=life.day;}
+        public void SetTicketPrice(int price){OffPitch();if(price<5||price>250||life.day-world.lastTicketDay<7)throw new InvalidOperationException("Prix de 5 à 250 €, modifiable une fois par semaine.");if(price>world.ticket*1.25f)world.supporterTrust=Math.Max(0,world.supporterTrust-5);FoTicketPriceChanging(world.ticket,price);world.ticket=price;world.lastTicketDay=life.day;}
         public void RepayDebt(long amount){OffPitch();if(amount<=0||amount>world.debt)throw new InvalidOperationException("Remboursement invalide.");Charge(amount,"Remboursement de dette");world.debt-=amount;}
         public void Press(string phase,string answer)=>PressResponses(phase,new[]{answer});
         public void PressInterview(string phase,string[] answers)
@@ -281,6 +281,7 @@ namespace Touchline.Core
         {
             SaleNegotiationDay(db);
             EnsureBoardObjective(db);
+            FrontOfficeMonth(db);
             ImportFreeAgents(db);
             ProcessAiEmployment(db);
             MarketDay(db);
@@ -324,8 +325,8 @@ namespace Touchline.Core
             if(life.day>=world.reviewDay){world.reviewDay=life.day+30;
                 ReviewBoardObjective(db);
                 if(life.cash<0){world.debt+=-life.cash;Account(-life.cash,"Avance de trésorerie du propriétaire • dette");life.boardTrust=Math.Max(0,life.boardTrust-8);}
-                if(life.boardTrust<25&&world.managerStatus=="employed"){world.managerStatus="dismissed";world.jobDay=life.day;Mail("Présidence","Fin de votre mandat","Le conseil met fin à votre contrat. Consultez les postes disponibles pour poursuivre votre carrière.",null,"jobs");}
-                if(life.day>90&&Roll()<.015f){world.owner="Consortium "+(world.year+world.serial%17);bool invest=Roll()<.6f;Account(invest?life.revenue/20:0,"Rachat • apport du nouveau propriétaire");life.boardTrust=Mathx.Clamp(life.boardTrust-5,0,100);Mail("Présidence","Changement de propriétaire",world.owner+" reprend le club. "+(invest?"Un apport de fonds est annoncé, avec des attentes renforcées.":"La priorité reste l’équilibre financier. Aucun apport immédiat."));}
+                if(life.boardTrust<FrontOfficeBoard.DismissalThreshold(frontOffice?.stakePercent??0)&&world.managerStatus=="employed"){world.managerStatus="dismissed";world.jobDay=life.day;Mail("Présidence","Fin de votre mandat","Le conseil met fin à votre contrat. Consultez les postes disponibles pour poursuivre votre carrière.",null,"jobs");}
+                if(life.day>90&&Roll()<.015f&&(frontOffice?.stakePercent??0)<FrontOfficeBoard.MajorityStake){world.owner="Consortium "+(world.year+world.serial%17);bool invest=Roll()<.6f;Account(invest?life.revenue/20:0,"Rachat • apport du nouveau propriétaire");life.boardTrust=Mathx.Clamp(life.boardTrust-5,0,100);Mail("Présidence","Changement de propriétaire",world.owner+" reprend le club. "+(invest?"Un apport de fonds est annoncé, avec des attentes renforcées.":"La priorité reste l’équilibre financier. Aucun apport immédiat."));}
                 Mail("Adjoint","Plan de travail",StaffAdvice(db),null,"training");
             }
             ReviewApproaches(db);
