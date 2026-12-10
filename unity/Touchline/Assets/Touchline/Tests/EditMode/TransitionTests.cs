@@ -31,9 +31,19 @@ namespace Touchline.Tests
                 slow.Tactic(1-side).mentality=.9f;slow.State.turnoverAt=-100;
                 Assert.AreEqual("carry",slow.Decide(striker),"Sans contre-attaque, à 25 m seul : il fonce vers le but.");
                 var counter=Scenario(side,27.5f,out striker);
-                counter.Tactic(1-side).mentality=.9f;counter.State.turnoverAt=counter.State.clock-1;
+                counter.Tactic(1-side).mentality=.9f;counter.State.turnoverAt=counter.State.clock-1;counter.State.possessionSide=side;counter.State.turnoverPassed=4; // quatre adversaires dépassés : l'espace est réellement ouvert
                 string chosen=counter.Decide(striker);
                 Assert.IsTrue(chosen=="shot"||chosen=="prepare","Contre-attaque face à un bloc engagé : il frappe sans attendre ("+chosen+").");
+            }
+        }
+
+        [Test]
+        public void CommittedOpponentAloneDoesNotTurnEveryRecoveryIntoACounter()
+        {
+            foreach(int side in new[]{0,1}){
+                var sim=Scenario(side,27.5f,out var striker);
+                sim.Tactic(1-side).mentality=.9f;sim.State.turnoverAt=sim.State.clock-1;sim.State.possessionSide=side;sim.State.turnoverPassed=1;
+                Assert.AreEqual("carry",sim.Decide(striker),"Adversaire engagé mais un seul joueur dépassé : pas de contre-attaque.");
             }
         }
 

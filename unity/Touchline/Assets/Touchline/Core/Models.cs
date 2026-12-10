@@ -217,6 +217,7 @@ namespace Touchline.Core
         public int engineVersion=2, possessionSide=-1;
         public float turnoverAt=-100, shotXg;
         public string assistFrom,assistTo;public float assistAt=-100;public int assistSide; // dernière passe vers un partenaire (passeur, receveur, instant, camp) pour créditer la passe décisive
+        public int turnoverPassed; // adversaires de champ derrière le ballon au moment de la dernière récupération (voir OutnumberedDefence)
         public bool turnoverCounter; // le dernier ballon récupéré l'a été face à un bloc dépassé (contre-attaque, voir MatchTransition)
         // Explicit match delegation only; persisted so a resumed stoppage is not reviewed twice.
         public float delegatedReviewAt, delegatedStopUntil=-1; public bool delegatedHalfReviewed;

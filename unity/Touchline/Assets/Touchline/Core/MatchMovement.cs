@@ -113,7 +113,8 @@ namespace Touchline.Core
         static float MentalityCommit(Tactic t)=>Mathx.Clamp((t.mentality-.5f)*2,-1,1);
         const float MentalityOpenSpaceMin=.3f;     // engagement adverse (−1…+1) à partir duquel le ballon récupéré lance une contre-attaque même sans consigne
         // Contre-attaque : consigne explicite, ou adversaire engagé qui a laissé de l'espace derrière lui.
-        bool CounterOn(int side)=>Tactic(side).counterAttack||MentalityCommit(Tactic(1-side))>=MentalityOpenSpaceMin||State.turnoverCounter&&State.possessionSide==side;
+        bool CounterOn(int side)=>Tactic(side).counterAttack||State.possessionSide==side&&(State.turnoverCounter||MentalityCommit(Tactic(1-side))>=MentalityOpenSpaceMin&&State.turnoverPassed>=MentalityPassedMin);
+        const int MentalityPassedMin=3;             // adversaires de champ derrière le ballon récupéré pour qu'un bloc engagé (mentalité) ouvre vraiment l'espace : sans cela l'adversaire jouait en contre à chaque récupération (possession +8 points)
         const float MentalityCounterRunBonus=10f;   // m : course supplémentaire des contre-attaquants face à un adversaire engagé à +1
         const float MentalityBlockFromY=36f;       // profondeur (0-100) à partir de laquelle un poste est « devant » l'arrière-garde
         const float MentalityTransitionDelay=2f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1

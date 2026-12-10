@@ -39,9 +39,9 @@ namespace Touchline.Core
         // Le ballon vient d'être récupéré par p face à un bloc dépassé : au moins TransitionPassedMin adversaires de champ sont derrière le ballon.
         bool OutnumberedDefence(Actor p)
         {
-            int dir=Direction(p.side);float bx=State.ball.position.x*dir;if(bx>TransitionMaxBallX)return false;
+            int dir=Direction(p.side);float bx=State.ball.position.x*dir;State.turnoverPassed=0;if(bx>TransitionMaxBallX)return false;
             int passed=0;foreach(var a in State.actors)if(!a.sentOff&&a.side!=p.side&&a.slot>0&&a.position.x*dir<bx-TransitionPassedMargin)passed++;
-            return passed>=TransitionPassedMin;
+            State.turnoverPassed=passed;return passed>=TransitionPassedMin;
         }
 
         // Repli d'un défenseur dépassé : plus lent que le porteur s'il est moins rapide, au mieux presque à sa vitesse s'il est plus rapide.
