@@ -312,6 +312,7 @@ namespace Touchline.Core
             }
             long clearance=FrontOfficeFans.ClearStock(s.shop);if(clearance>0)Account(clearance,"Boutique du club • solde de fin de saison");
             foreach(var p in s.legends)if(life.players.Any(x=>x.id==p.id)&&p.lastYear<world.year)p.lastYear=world.year;
+            FoElection(db);
         }
     }
 }

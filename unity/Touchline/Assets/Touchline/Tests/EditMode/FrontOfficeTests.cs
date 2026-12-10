@@ -279,5 +279,66 @@ namespace Touchline.Tests
             c.AdvanceDay(db);var p=c.life.projects.Last();Assert.AreEqual("refused",p.status);
             Assert.IsTrue(c.life.messages.Any(m=>m.subject=="Projet différé"&&m.text.Contains("rouge")));
         }
+        // ---- satellites ----
+        [Test] public void SatelliteMustBeSmallerAndLimitedInNumber()
+        {
+            Assert.IsNotNull(FrontOfficeSatellites.EligibilityBlocker(100,80,0,false,false));Assert.IsNotNull(FrontOfficeSatellites.EligibilityBlocker(100,10,2,false,false));
+            Assert.IsNotNull(FrontOfficeSatellites.EligibilityBlocker(100,10,0,true,false));Assert.IsNull(FrontOfficeSatellites.EligibilityBlocker(100,10,0,false,false));
+        }
+        [Test] public void AffiliationChargesTheFeeAndRegistersTheSatellite()
+        {
+            db.clubs[1].annualRevenue=20000000;c.life.cash=c.life.revenue;long cash=c.life.cash;
+            c.AffiliateSatellite(db,"c1");Assert.AreEqual(1,c.frontOffice.satellites.Count);Assert.Less(c.life.cash,cash);
+            Assert.Throws<System.InvalidOperationException>(()=>c.AffiliateSatellite(db,"c1"));
+        }
+        [Test] public void SatelliteCanDeclineThenAcceptsAfterAnInjection()
+        {
+            var sat=new SatelliteClub{club="c1",willingness=5,clubSharePercent=25};uint seed=1;int declines=0;
+            for(int i=0;i<20;i++){sat.lastDeclineDay=-999;if(!FrontOfficeSatellites.Accepts(sat,100,80,60,ref seed,out _))declines++;}
+            Assert.Greater(declines,10);
+            sat.lastDeclineDay=95;Assert.IsFalse(FrontOfficeSatellites.Accepts(sat,100,60,60,ref seed,out string why));StringAssert.Contains("récemment",why);
+            FrontOfficeSatellites.Inject(sat,50000000,20000000);Assert.Greater(sat.willingness,5);Assert.AreEqual(-999,sat.lastDeclineDay);
+        }
+        [Test] public void SatelliteRefusesBeyondItsLoanQuota()
+        {
+            var sat=new SatelliteClub{club="c1",willingness=100,clubSharePercent=100};for(int i=0;i<FrontOfficeSatellites.MaxLoansPerSatellite;i++)sat.loaned.Add("p"+i);uint seed=2;
+            Assert.IsFalse(FrontOfficeSatellites.Accepts(sat,0,60,60,ref seed,out _));
+        }
+        [Test] public void InjectionMovesMoneyToTheSatelliteAccount()
+        {
+            db.clubs[1].annualRevenue=20000000;c.life.cash=c.life.revenue;c.AffiliateSatellite(db,"c1");long cash=c.life.cash;float w=c.Satellite("c1").willingness;
+            c.InjectIntoSatellite(db,"c1",2000000);Assert.AreEqual(cash-2000000,c.life.cash);Assert.Greater(c.Satellite("c1").willingness,w);
+        }
+        // ---- élections ----
+        [Test] public void ElectionPromisesAreCappedAndLocked()
+        {
+            var e=new ElectionState{membersClub=true,nextYear=2030};
+            Assert.IsNull(FrontOfficeElections.CommitBlocker(e,"prix"));e.promises.Add(new ElectionPromise{id="prix"});e.promises.Add(new ElectionPromise{id="stade"});e.promises.Add(new ElectionPromise{id="titre"});
+            Assert.IsNotNull(FrontOfficeElections.CommitBlocker(e,"comptes"));e.promises.RemoveAt(2);e.committed=true;Assert.IsNotNull(FrontOfficeElections.CommitBlocker(e,"comptes"));
+            Assert.IsNotNull(FrontOfficeElections.CommitBlocker(new ElectionState(),"prix"));
+        }
+        [Test] public void KeptPromisesWinTheElectionAndBrokenOnesLoseIt()
+        {
+            Assert.Greater(FrontOfficeElections.Support(70,60,3,0),FrontOfficeElections.Support(70,60,0,3));
+            Assert.GreaterOrEqual(FrontOfficeElections.Support(60,60,0,0),50);Assert.Less(FrontOfficeElections.Support(30,30,0,3),50);
+        }
+        [Test] public void PromiseCheckUsesTheBaseline()
+        {
+            var now=new FrontOfficeElections.Snapshot{ticket=30,capacity=40000,academyLevel=3,titles=1,debt=0};
+            Assert.IsTrue(FrontOfficeElections.IsKept("prix",30,now));Assert.IsFalse(FrontOfficeElections.IsKept("prix",25,now));
+            Assert.IsTrue(FrontOfficeElections.IsKept("stade",30000,now));Assert.IsFalse(FrontOfficeElections.IsKept("titre",1,now));Assert.IsTrue(FrontOfficeElections.IsKept("comptes",100,now));
+        }
+        [Test] public void LostElectionChangesTheChairmanAndHurtsConfidence()
+        {
+            c.frontOffice.election=new ElectionState{membersClub=true,nextYear=c.world.year};c.frontOffice.fanMood=30;c.life.boardTrust=30;string old=c.frontOffice.chairman;
+            c.frontOffice.election.promises.Add(new ElectionPromise{id="titre",baseline=5});c.FoElectionForTests(db);
+            Assert.AreEqual("battu",c.frontOffice.election.lastOutcome);Assert.Less(c.life.boardTrust,30);Assert.AreEqual(c.world.year+4,c.frontOffice.election.nextYear);Assert.AreEqual(0,c.frontOffice.election.promises.Count);
+        }
+        [Test] public void WonElectionKeepsTheChairman()
+        {
+            c.frontOffice.election=new ElectionState{membersClub=true,nextYear=c.world.year};c.frontOffice.fanMood=80;c.life.boardTrust=70;string old=c.frontOffice.chairman;
+            c.frontOffice.election.promises.Add(new ElectionPromise{id="prix",baseline=c.world.ticket});c.FoElectionForTests(db);
+            Assert.AreEqual("réélu",c.frontOffice.election.lastOutcome);Assert.AreEqual(old,c.frontOffice.chairman);
+        }
     }
 }

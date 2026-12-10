@@ -38,3 +38,6 @@ PR179, branche feat/android-072-validated-fixes. APK0.72.0-preview.1/code65 sour
 
 ## Session 2026-10-15 (Claude, feat/tactics-offmatch)
 Rôles par poste, consignes frappe/risque, routines corners/coups francs, tireurs, 3 plans A/B/C en une touche en match, travail individuel ×1,35 progression. Core1062/1062. Hooks de 4 lignes dans MatchDecisions (seuil passe, score passe, frappe, conduite) : conflit possible avec l’agent cohérence décisions. Non fait : IA adverse avec rôles, Fold réel.
+
+## Front Office (feat/front-office)
+Couche Direction : `Core/FrontOffice/*` (logique pure, graine propre), état `Career.frontOffice` dans la sauvegarde (ancienne sauvegarde : valeurs par défaut), écran `Runtime/FrontOfficeUI.cs` (page Direction, 7 onglets). Conception et branchements : `docs/FRONT_OFFICE.md`. Tests : `Tests/EditMode/FrontOfficeTests.cs` (CoreTests). Non vérifié : rendu de l'écran sur Fold, équilibrage chiffré des coûts de stade et des fortunes.

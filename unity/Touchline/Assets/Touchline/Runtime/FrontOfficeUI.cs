@@ -9,7 +9,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string directionTab="Conseil";
-        static readonly string[] DirectionTabs={"Conseil","Stade","Supporteurs","Revenus","Vie du club","Légendes"};
+        static readonly string[] DirectionTabs={"Conseil","Stade","Supporteurs","Revenus","Vie du club","Légendes","Réseau"};
 
         void DirectionPage()
         {
@@ -25,6 +25,7 @@ namespace Touchline
                 case "Revenus":DirectionRevenue(s,fo);break;
                 case "Vie du club":DirectionClubLife(s,fo);break;
                 case "Légendes":DirectionLegends(s,fo);break;
+                case "Réseau":DirectionNetwork(s,fo);break;
                 default:DirectionBoard(s,fo);break;
             }
         }
@@ -146,6 +147,34 @@ namespace Touchline
             var hall=fo.legends.Where(r=>r.hallOfFame).OrderBy(r=>r.inductedYear).ToList();
             if(hall.Count==0)Text(s,"Score d’entrée : "+FrontOfficeLegends.HallOfFameThreshold+". Personne n’est encore intronisé.","empty-state");
             foreach(var r in hall)Text(s,r.name+" · intronisé en "+r.inductedYear,"body-text");
+        }
+        void DirectionNetwork(VisualElement s,FrontOfficeState fo)
+        {
+            Text(s,"CLUBS SATELLITES","eyebrow");
+            Text(s,"Un satellite accueille vos jeunes en prêt. Vous gardez une part du salaire ; il peut décliner s’il n’est pas bien disposé.","muted");
+            foreach(var sat in fo.satellites){var sc=sat;string name=Database.clubs.FirstOrDefault(c=>c.id==sc.club)?.name??sc.club;
+                var card=Card(s);card.name="direction-satellite-"+sc.club;Text(card,name,"section-title");
+                Text(card,"Bonne volonté "+sc.willingness.ToString("0")+" / 100 · "+sc.loaned.Count+" prêté(s) · injecté "+Money(sc.injected)+" · part de salaire payée par le club : "+sc.clubSharePercent+" %","muted");
+                var shares=Row(card,"inbox-thread-actions");foreach(int pct in FrontOfficeSatellites.ShareChoices){int p=pct;var b=Button(shares,p+" %",()=>RunDecision(()=>Career.SetSatelliteShare(Database,sc.club,p)));b.EnableInClassList("active",sc.clubSharePercent==p);}
+                var actions=Row(card,"inbox-thread-actions");long amount=Math.Max(10000,Career.life.revenue/200);
+                Button(actions,"Injecter "+Money(amount),()=>Confirm("Injecter des fonds ?",Money(amount)+" versés à "+name+".",()=>RunDecision(()=>Career.InjectIntoSatellite(Database,sc.club,amount))));
+                Text(card,"Pour prêter un joueur : fiche joueur, puis prêt vers ce club (mercato ouvert).","footnote");}
+            if(fo.satellites.Count<FrontOfficeSatellites.MaxSatellites){
+                Text(s,"S’AFFILIER","eyebrow");var own=Career.life.revenue;
+                foreach(var candidate in Database.clubs.Where(k=>k.id!=Career.club&&k.playable&&!k.reserve&&FrontOfficeSatellites.EligibilityBlocker(own,k.annualRevenue,fo.satellites.Count,fo.satellites.Any(x=>x.club==k.id),false)==null).OrderByDescending(k=>k.annualRevenue).Take(6)){var target=candidate;
+                    var card=Card(s);card.name="direction-affiliate-"+target.id;Text(card,target.name,"section-title");Text(card,"Droit d’affiliation "+Money(FrontOfficeSatellites.AffiliationFee(target.annualRevenue)),"muted");
+                    Button(card,"Devenir satellite",()=>Confirm("Affiliation",target.name,()=>RunDecision(()=>Career.AffiliateSatellite(Database,target.id))));}
+            }
+            Text(s,"ÉLECTIONS DES MEMBRES","eyebrow");var e=fo.election;
+            if(!e.membersClub){Text(s,"Le club n’est pas une association de membres : pas d’élection du président (club simulé).","empty-state");return;}
+            var el=Card(s);el.name="direction-election";Text(el,"Prochaine élection : "+e.nextYear,"section-title");
+            Text(el,"Soutien actuel estimé : "+FrontOfficeElections.Support(fo.fanMood,Career.life.boardTrust,e.promises.Count(p=>FrontOfficeElections.IsKept(p.id,p.baseline,Career.ElectionSnapshot())),e.promises.Count(p=>!FrontOfficeElections.IsKept(p.id,p.baseline,Career.ElectionSnapshot()))).ToString("0")+" %"+(string.IsNullOrEmpty(e.lastOutcome)?"":" · dernière élection : "+e.lastOutcome+" ("+e.lastSupport.ToString("0")+" %)"),"muted");
+            foreach(var pr in e.promises)Text(el,"• "+FrontOfficeElections.Label(pr.id)+(FrontOfficeElections.IsKept(pr.id,pr.baseline,Career.ElectionSnapshot())?" · tenue à ce jour":" · à tenir"),"body-text");
+            if(!e.committed){
+                var row=Card(s);Text(row,"Programme de promesses (trois au plus)","section-title");
+                foreach(var id in FrontOfficeElections.PromiseIds){var pid=id;bool blocked=FrontOfficeElections.CommitBlocker(e,pid)!=null;Button(row,FrontOfficeElections.Label(pid),()=>RunDecision(()=>Career.CommitPromise(Database,pid))).SetEnabled(!blocked);}
+                Button(row,"Déposer le programme",()=>RunDecision(()=>Career.LockElectionProgramme(Database))).SetEnabled(e.promises.Count>0);
+            }else Text(el,"Programme déposé : il sera jugé à l’élection.","footnote");
         }
     }
 }
