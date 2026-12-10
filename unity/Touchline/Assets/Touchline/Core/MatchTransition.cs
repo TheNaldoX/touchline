@@ -25,6 +25,7 @@ namespace Touchline.Core
         const float TransitionRecoveryMin=.78f,TransitionRecoveryMax=.97f; // bornes du facteur de repli
         const float TransitionRunnerSpace=5f;       // espace libre (m) autour d'un partenaire lancé pour que la passe vers lui soit valorisée
         const float TransitionRunnerBonus=3f;       // points de score d'une passe vers un partenaire lancé dans l'espace en contre-attaque
+        const float TransitionCommitSlow=.15f;      // ralentissement du repli par unité d'engagement offensif (0-1) de l'équipe qui a perdu le ballon
         const float TransitionRunSpeed=1.05f;       // facteur de vitesse des coéquipiers qui s'élancent en contre-attaque
 
         const int TransitionPassedMin=6;            // adversaires de champ dépassés par le ballon pour qu'une récupération lance une contre-attaque, quelle que soit la mentalité
@@ -43,7 +44,7 @@ namespace Touchline.Core
         float TransitionRecoveryFactor(Actor defender,Actor carrier)
         {
             float gap=carrier==null?0:Skill(defender,"sprintSpeed")-Skill(carrier,"sprintSpeed");
-            return Mathx.Clamp(TransitionRecoverySpeed+gap*TransitionRecoveryPaceSlope,TransitionRecoveryMin,TransitionRecoveryMax);
+            return Mathx.Clamp(TransitionRecoverySpeed+gap*TransitionRecoveryPaceSlope-TransitionCommitSlow*Math.Max(0,MentalityCommit(Tactic(defender.side))),TransitionRecoveryMin,TransitionRecoveryMax);
         }
 
         // Contre-attaque en cours pour l'équipe de p : ballon récupéré il y a moins de 5 s face à un adversaire engagé.
