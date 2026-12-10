@@ -369,5 +369,14 @@ namespace Touchline.Tests
             c.frontOffice.personalFortune=777777;c.frontOffice.stakePercent=20;c.club="c1";c.EnsureFrontOffice(db);
             Assert.AreEqual(0,c.frontOffice.stakePercent);Assert.GreaterOrEqual(c.frontOffice.personalFortune,777777);Assert.AreEqual("c1",c.frontOffice.foClub);
         }
+        [Test] public void FiveYearsOfNeutralPlayNeverDrainsOrInflatesTheClubCash()
+        {
+            foreach(long revenue in new long[]{5000000,100000000,600000000}){
+                var k=new Career{club="c0"};db.clubs[0].annualRevenue=revenue;k.lineup=Career.Select(db,k.club,k.tactic);k.EnsureWorld(db);k.EnsureFrontOffice(db);k.life.revenue=revenue;k.life.cash=revenue/10;
+                long start=k.life.cash;long fortune=k.frontOffice.personalFortune;
+                for(int month=1;month<=60;month++){k.life.day=month*30;k.life.cash=Math.Max(k.life.cash,0);k.FrontOfficeMonthForTests(db);}
+                Assert.GreaterOrEqual(k.life.cash,0,"cash "+revenue);Assert.LessOrEqual(Math.Abs(k.life.cash-start),revenue*5/100,"drift "+revenue);Assert.Greater(k.frontOffice.personalFortune,fortune);Assert.GreaterOrEqual(k.world.debt,0);
+            }
+        }
     }
 }

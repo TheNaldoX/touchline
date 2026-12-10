@@ -16,7 +16,7 @@ namespace Touchline.Core
         public const float MinAttendanceBonus=-.20f,MaxAttendanceBonus=.10f;
         public const float AttendanceNoise=.03f;        // variation aléatoire par match (+/- 3 %)
         public const float PriceShock=40,MaxPriceShock=15; // humeur perdue par hausse de prix relative
-        public const float MatchMoodStep=1.5f,MoodDrift=.05f,MonthlyResultStep=4f,MonthlyPriceStep=20f;
+        public const float MatchMoodStep=.6f,MoodDrift=.12f,MonthlyResultStep=1.2f,MonthlyPriceStep=12f;
         public const float FormSmoothing=.2f;           // lissage des points par match
 
         public static List<SupporterGroup> DefaultGroups()=>new List<SupporterGroup>{

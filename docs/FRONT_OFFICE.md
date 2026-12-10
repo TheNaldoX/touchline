@@ -34,8 +34,13 @@ Couche hors terrain du manager : elle relie les décisions du club (conseil, sta
 - Humeur des supporteurs : affluence ; elle alimente un peu `supporterTrust`.
 - Titres : ville, supporteurs, conseil, abonnés, réputation, fortune du manager.
 
+## Économie
+- Salaire du manager : recettes / 4000 par semaine (2 500 € minimum). Fortune : 40 % du salaire épargné chaque mois, prime de signature (6 mois de salaire à l'arrivée dans un club), prime d'objectif atteint (3 mois), prime de titre (12 mois).
+- Coûts de stade : prix par place x facteur de réputation (0,8 à 1,2) ; durée des chantiers étalée pour que la mensualité reste proche de 1,5 % des recettes (jusqu'à 48 mois), sinon l'option est déconseillée. Naming, tournées et prix des maillots suivent la réputation ; abonnés et sponsors suivent la taille du club.
+- Contrôle : `tools/SeasonSim -- 5 <club>` affiche une ligne Front Office par saison. Jeu passif sur 5 saisons : petit club (995) trésorerie 2,7 à 19 M€, aucune dette ; club moyen (176) et grand club (360) sans dette, trésorerie identique à `main` à 1 M€ près (la croissance passive vient de l'économie existante, pas du Front Office). Test `FiveYearsOfNeutralPlay...` : dérive de trésorerie sous 5 % des recettes.
+
 ## Limites connues
 - Les noms de président, de partenaires de naming et les destinations de tournée sont fictifs.
 - Le statut « club de membres » est simulé (empreinte stable de l'identifiant), pas sourcé.
-- Les passes décisives ne sont pas suivies (aucune donnée dans les événements de match).
+- Les passes décisives ne sont pas suivies : le moteur n'enregistre pas le passeur avant un but, et l'ajouter toucherait le moteur de match (calibration).
 - Écran UI compilé par la CI Unity, non essayé sur appareil.

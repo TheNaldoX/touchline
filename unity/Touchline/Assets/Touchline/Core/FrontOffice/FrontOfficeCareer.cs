@@ -11,7 +11,7 @@ namespace Touchline.Core
         static readonly string[] FoChairmen={"Marc Delaunay","Hélène Vasseur","Jean-Paul Roussel","Sophie Marchetti","Antoine Girard"};
         static readonly string[] FoNamingBrands={"Arena Novalys","Horizon Park","Alto Stadium","Stade Meridian"};
         public const int FoMonthDays=FrontOfficeStadium.DaysPerMonth;
-        public const float FoConfidenceMoodStep=.02f,FoSupporterTrustBlend=.03f,FoTitleConfidence=10,FoTitleGoodwill=10,FoTitleFollowers=.08f;
+        public const float FoConfidenceMoodStep=.01f,FoSupporterTrustBlend=.03f,FoTitleConfidence=10,FoTitleGoodwill=10,FoTitleFollowers=.08f;
         public const int FoBudgetCooldownDays=60;
         public const float FoBudgetRefusalCost=1,FoBudgetAskCost=3;
 
