@@ -230,6 +230,15 @@ namespace Touchline.Tests
         }
 
         // ---- légendes ----
+        [Test] public void RichClubGetsTransferRoomAboveTheRevenuePercentageButAPoorOneDoesNot()
+        {
+            long revenue=800000000;
+            Assert.AreEqual(0,FrontOfficeBoard.SurplusTransferRoom(revenue/10,revenue));   // sous la réserve de 12 % : rien en plus
+            long room=FrontOfficeBoard.SurplusTransferRoom(revenue/4,revenue);             // 200 M€ de trésorerie
+            Assert.AreEqual((long)((revenue/4-revenue*FrontOfficeBoard.TransferReserveShare)*FrontOfficeBoard.SurplusTransferShare),room);
+            Assert.Greater(room,0);Assert.Less(FrontOfficeBoard.SurplusTransferRoom(revenue/4,revenue),FrontOfficeBoard.SurplusTransferRoom(revenue/2,revenue));
+            Assert.Greater(FrontOfficeBoard.SurplusTransferRoom(revenue/8,revenue)+1,0);   // la marge ne devient jamais négative
+        }
         [Test] public void LegendsBuildAnAllTimeXIAndPodium()
         {
             var all=new System.Collections.Generic.List<LegendRecord>();

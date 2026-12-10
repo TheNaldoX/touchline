@@ -102,12 +102,13 @@ namespace Touchline.Core
         public static long NextFortune(long fortune,long annualRevenue)=>fortune+MonthlySavings(annualRevenue)+(long)(fortune*MonthlyReturn);
 
         // Surplus de trésorerie : au-delà d'une réserve de 25 % des recettes (trois mois), le conseil verse un dividende
-        // de 60 % de l'excédent en fin de saison, et 30 % de l'excédent s'ajoute au plafond de transferts de la saison
+        // de 60 % de l'excédent en fin de saison, et une part de la trésorerie s'ajoute au plafond de transferts de la saison (SurplusTransferRoom)
         // (un grand club dépense ce qu'il gagne au lieu d'accumuler).
-        public const float SurplusReserveShare=.25f,SurplusDividendShare=.6f,SurplusTransferShare=.3f;
+        public const float SurplusReserveShare=.25f,SurplusDividendShare=.6f,SurplusTransferShare=.4f,TransferReserveShare=.12f;
         public static long Surplus(long cash,long annualRevenue)=>Math.Max(0,cash-(long)(annualRevenue*SurplusReserveShare));
         public static long Dividend(long cash,long annualRevenue)=>(long)(Surplus(cash,annualRevenue)*SurplusDividendShare);
-        public static long SurplusTransferRoom(long cash,long annualRevenue)=>(long)(Surplus(cash,annualRevenue)*SurplusTransferShare);
+        // Marge de transferts : 40 % de la trésorerie au-delà de 12 % des recettes (réserve plus basse que celle du dividende, pour qu'un club riche puisse engager un joueur à la hauteur de ses moyens la même saison).
+        public static long SurplusTransferRoom(long cash,long annualRevenue)=>(long)(Math.Max(0,cash-(long)(annualRevenue*TransferReserveShare))*SurplusTransferShare);
 
         public static float DismissalThreshold(float stakePercent)=>stakePercent>=SecureJobStake?SecuredDismissalConfidence:DismissalConfidence;
     }
