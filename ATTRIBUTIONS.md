@@ -4,7 +4,7 @@ Notes : EFEM.club (avec autorisation). Notes EFEM.club utilisées avec l'accord 
 
 Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, CC BY, CC BY-SA), redimensionnées. Données joueurs : Wikidata (CC0).
 
-Notes, potentiel et valeurs : modèle ouvert Touchline (docs/open-data.md), sans donnée EA, SoFIFA, Transfermarkt ni Football Manager.
+Notes des joueurs non couverts par EFEM : données historiques du projet (hors périmètre de cette PR) ; joueurs ajoutés : modèle ouvert Touchline (docs/open-data.md).
 
 | Joueur | Auteur | Licence | Fichier |
 |---|---|---|---|
