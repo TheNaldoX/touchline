@@ -9,7 +9,7 @@ COMMONS = "https://commons.wikimedia.org/w/api.php"
 LEAGUES = {"fra.1": "Q142", "fra.2": "Q142", "eng.1": "Q145", "eng.2": "Q145", "esp.1": "Q29", "esp.2": "Q29",
            "ger.1": "Q183", "ger.2": "Q183", "ita.1": "Q38", "ita.2": "Q38", "por.1": "Q45", "ned.1": "Q55",
            "bel.1": "Q31", "tur.1": "Q43", "sco.1": "Q145"}
-MAX_THUMB_BYTES = 45 * 1024 * 1024
+MAX_THUMB_BYTES = 30 * 1024 * 1024
 THUMB_WIDTH = 128
 FREE = [r"^CC0", r"^Public domain", r"^PD\b", r"^CC[ -]BY[ -]\d", r"^CC[ -]BY[ -]SA[ -]\d", r"^Attribution\b", r"^Copyrighted free use"]
 def log(*a): print(*a, flush=True)
@@ -26,14 +26,25 @@ def http(url, data=None, tries=6, accept=None):
         except Exception as e:
             log("retry", e); time.sleep(10 * (i + 1))
     return None, ""
+import hashlib
+CACHE = os.environ.get("OPEN_DATA_CACHE", "cache")
+def cached(key, fn):
+    os.makedirs(CACHE, exist_ok=True); f = os.path.join(CACHE, hashlib.sha1(key.encode()).hexdigest())
+    if os.path.exists(f): return open(f, "rb").read()
+    body = fn()
+    if body: open(f, "wb").write(body)
+    return body
 def sparql(q):
-    time.sleep(1.5)
-    body, _ = http(SPARQL, urllib.parse.urlencode({"query": q, "format": "json"}).encode(), accept="application/sparql-results+json")
+    def go():
+        time.sleep(1.5)
+        return http(SPARQL, urllib.parse.urlencode({"query": q, "format": "json"}).encode(), accept="application/sparql-results+json")[0]
+    body = cached("sparql" + q, go)
     if body is None: return []
     return [{k: v["value"] for k, v in b.items()} for b in json.loads(body)["results"]["bindings"]]
 def qid(u): return u.rsplit("/", 1)[-1]
 STOP = {"fc", "afc", "cf", "ac", "as", "sc", "ss", "us", "rc", "sv", "vfl", "fsv", "sk", "kv", "kaa", "krc", "fk", "bk", "club", "football", "futbol", "calcio", "de", "the", "of", "1", "ssc", "ud", "cd", "sd", "ca", "olympique", "real", "associazione", "sporting"}
 def norm(s):
+    s = s.replace(".", "")
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     return " ".join(t for t in re.sub(r"[^a-z0-9 ]", " ", s).split() if t not in STOP)
 def main(dbpath, out):
@@ -45,19 +56,22 @@ def main(dbpath, out):
     # 1. clubs Wikidata par pays
     cand = {}
     for country in sorted(set(LEAGUES.values())):
-        rows = sparql('SELECT ?c ?l ?f WHERE { ?c wdt:P31 wd:Q476028; wdt:P17 wd:%s; wdt:P118 ?lg. ?c rdfs:label ?l FILTER(lang(?l)="en") OPTIONAL{?c rdfs:label ?f FILTER(lang(?f)="fr")} }' % country)
+        rows = sparql('SELECT ?c ?l ?f ?a WHERE { ?c wdt:P31 wd:Q476028; wdt:P17 wd:%s; wdt:P118 ?lg. ?c rdfs:label ?l FILTER(lang(?l)="en") OPTIONAL{?c rdfs:label ?f FILTER(lang(?f)="fr")} OPTIONAL{?c skos:altLabel ?a FILTER(lang(?a)="en")} }' % country)
         log("wd clubs", country, len(rows))
         for r in rows:
             e = cand.setdefault(qid(r["c"]), {"country": country, "names": set()})
             e["names"].add(norm(r["l"]));
             if "f" in r: e["names"].add(norm(r["f"]))
+            if "a" in r: e["names"].add(norm(r["a"]))
     match, unmatched = {}, []
     for c in clubs:
         n = norm(c["name"]); best, score = None, 0
         for q, e in cand.items():
             if e["country"] != LEAGUES[c["league"]]: continue
             for m in e["names"]:
-                s = 1.0 if m == n else difflib.SequenceMatcher(None, m, n).ratio()
+                if m == n: s = 1.0
+                elif n and m and (set(n.split()) <= set(m.split()) or set(m.split()) <= set(n.split())) and min(len(n), len(m)) >= 4: s = 0.93
+                else: s = difflib.SequenceMatcher(None, m, n).ratio()
                 if s > score: best, score = q, s
         if best and score >= 0.88 and best not in match: match[best] = c
         else: unmatched.append((c["name"], round(score, 2)))
@@ -106,7 +120,7 @@ def main(dbpath, out):
     names = list(files); meta = {}
     for i in range(0, len(names), 40):
         titles = "|".join("File:" + n for n in names[i:i + 40]); time.sleep(0.5)
-        body, _ = http(COMMONS + "?" + urllib.parse.urlencode({"action": "query", "titles": titles, "prop": "imageinfo", "iiprop": "extmetadata|mime", "format": "json", "redirects": 1}))
+        body = cached("commons" + titles, lambda: http(COMMONS + "?" + urllib.parse.urlencode({"action": "query", "titles": titles, "prop": "imageinfo", "iiprop": "extmetadata|mime|url", "iiurlwidth": THUMB_WIDTH, "format": "json", "redirects": 1}))[0])
         if not body: continue
         js = json.loads(body)["query"]; back = {}
         for k in js.get("normalized", []) + js.get("redirects", []): back[k["to"]] = k["from"]
@@ -118,17 +132,22 @@ def main(dbpath, out):
             if ii[0].get("mime") not in ("image/jpeg", "image/png"): continue
             if not any(re.search(p, lic, re.I) for p in FREE) or re.search(r"\b(NC|ND)\b", lic): continue
             artist = html.unescape(re.sub(r"<[^>]+>", "", x.get("Artist", {}).get("value", ""))).strip() or "Inconnu"
-            meta[orig[5:]] = {"title": t[5:], "license": lic, "author": artist[:120], "mime": ii[0]["mime"], "url": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_"))}
+            meta[orig[5:]] = {"title": t[5:], "license": lic, "author": artist[:120], "mime": ii[0]["mime"], "thumb": ii[0].get("thumburl"), "url": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote(t.replace(" ", "_"))}
     log("free-licence images", len(meta), "of", len(names))
     size = 0; kept = 0
-    for n, m in sorted(meta.items()):
+    order = []
+    for n, m in meta.items():
         q = files.get(n) or files.get(m["title"])
-        if q is None: continue
+        if q is None or not m.get("thumb") or players[q].get("birth", "9")[:4] < "1975": continue
+        ts = [tier.get(match[c]["league"], 9) for c in players[q]["clubs"] if c in match]
+        order.append((min(ts) if ts else 9, q, n, m))
+    for _, q, n, m in sorted(order, key=lambda t: (t[0], t[1])):
         if size > MAX_THUMB_BYTES: log("size cap reached"); break
-        time.sleep(0.4)
-        data, ct = http("https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(m["title"]) + "?width=%d" % THUMB_WIDTH)
-        if not data or not ct.startswith("image/jpeg") and not ct.startswith("image/png"): continue
-        fn = q + (".png" if "png" in ct else ".jpg"); open(out + "/thumbs/" + fn, "wb").write(data)
+        def dl():
+            time.sleep(0.4); return http(m["thumb"])[0]
+        data = cached("thumb" + m["thumb"], dl)
+        if not data or len(data) > 40000: continue
+        fn = q + (".png" if m["mime"] == "image/png" else ".jpg"); open(out + "/thumbs/" + fn, "wb").write(data)
         size += len(data); kept += 1; players[q]["photo"] = {"file": fn, **m}
     log("thumbs", kept, "bytes", size)
     res = []
