@@ -197,6 +197,7 @@ namespace Touchline.Core
         {
             if(f.played)throw new InvalidOperationException("Résultat déjà enregistré.");if(home<0||away<0)throw new ArgumentException("Score invalide.");
             f.hg=home;f.ag=away;f.played=true;
+            FoFixtureCommitted(f);
             if(f.knockout&&f.leg!=1){int h=home,a=away;var first=world.fixtures.FirstOrDefault(x=>x.tie==f.tie&&x.leg==1);if(first!=null){h+=first.ag;a+=first.hg;}
                 if(h==a){f.penHome=3+(int)(Roll()*3);f.penAway=f.penHome+(Roll()<.5f?-1:1);f.winner=f.penHome>f.penAway?f.home:f.away;}else f.winner=h>a?f.home:f.away;
             }
@@ -216,7 +217,7 @@ namespace Touchline.Core
         {
             ProcessMedicalEvents(db);
             if(world==null)return;var f=world.fixtures.FirstOrDefault(x=>x.id==world.activeFixture);
-            if(f==null||f.played)return;bool home=f.home==club;CommitFixture(f,match.score[home?0:1],match.score[home?1:0]);
+            if(f==null||f.played)return;bool home=f.home==club;CommitFixture(f,match.score[home?0:1],match.score[home?1:0]);FoMatchPlayed(db,f);
             if(home||f.neutral)Account(GateIncome(f.neutral?.5f:1),"Billetterie • "+f.league);
             foreach(var e in match.events.Where(e=>e.kind=="red"&&e.side==0))if(life.players.Any(p=>p.id==e.player)){Person(e.player).banUntil=NextFixture()?.day+1??life.day+8;Mail("Secrétariat sportif","Suspension après exclusion",db.Find(e.player).name+" manquera la prochaine rencontre, toutes compétitions confondues dans cette simulation.",e.player);}
             foreach(var contract in world.contracts.Where(c=>c.club==club&&match.used.Contains(c.player)))Account(-contract.appearanceBonus,"Prime de présence");
@@ -226,6 +227,7 @@ namespace Touchline.Core
         void NewSeason(Database db)
         {
             foreach(var d in world.divisions){var table=Table(d.id);if(table.Count>0){world.honours.Add(new Honour{year=world.year,club=table[0].club,competition=d.id});d.clubs=table.Select(t=>t.club).ToList();}}
+            FoSeasonEnd(db);
             ApplyMeritRevenue(db);
             // Direct exchanges between loaded adjacent tiers. Association-specific play-offs are documented separately.
             var exchanges=new List<Tuple<Division,Division,List<string>,List<string>>>();

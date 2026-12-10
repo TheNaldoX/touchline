@@ -47,7 +47,7 @@ namespace Touchline.Core
             SynchronizePlayerAges(db);
             life.players.RemoveAll(p=>db.Find(p.id)?.team!=club);
             foreach(var p in db.Squad(club))if(!life.players.Any(x=>x.id==p.id))life.players.Add(new PlayerLife{id=p.id,fitness=p.fitness,morale=p.morale});
-            ApplyLife(db);
+            ApplyLife(db);EnsureFrontOffice(db);
         }
         float Roll(){life.seed=unchecked(life.seed*1664525+1013904223);return (life.seed>>8)/16777216f;}
         public PlayerLife Person(string id)=>life.players.First(p=>p.id==id);
@@ -93,8 +93,8 @@ namespace Touchline.Core
                 if((world==null||world.managerStatus=="employed")&&p.promiseUntil>=0&&life.day>=p.promiseUntil){bool kept=p.appearances-p.promiseStarts>=2;p.trust=Mathx.Clamp(p.trust+(kept?5:-10),0,100);p.morale=Mathx.Clamp(p.morale+(kept?3:-7),10,100);p.promiseUntil=-1;Mail(db.Find(p.id).name,"Notre engagement",kept?"Merci de m’avoir donné ma chance. Je sais que je peux compter sur vous.":"Vous m’aviez promis du temps de jeu. J’ai besoin d’explications.",p.id,"talk");}
             }
             foreach(var project in life.projects.Where(p=>p.status=="requested"&&p.due<=life.day).ToArray()){
-                if(life.boardTrust>=55&&life.cash>life.revenue*.025&&project.cost<life.revenue*.1){project.status="approved";project.contribution=project.cost/2;Mail("Présidence","Projet soutenu","Le conseil finance la moitié du projet "+FacilityName(project.kind)+". Votre part reste à engager dans Infrastructures.",null,"facilities",FacilityMessageReference(project));}
-                else{project.status="refused";Mail("Présidence","Projet différé","Les moyens ou la confiance actuelle ne permettent pas de financer ce projet. Nouvelle demande possible dans 30 jours.",null,"facilities");}}
+                var review=FoReviewFacility(project);if(review.approved){project.status="approved";project.contribution=review.contribution;Mail("Présidence","Projet soutenu","Le conseil finance la moitié du projet "+FacilityName(project.kind)+". Votre part reste à engager dans Infrastructures.",null,"facilities",FacilityMessageReference(project));}
+                else{project.status="refused";Mail("Présidence","Projet différé",review.Summary+" Nouvelle demande possible dans 30 jours.",null,"facilities");}}
             foreach(var project in life.projects.Where(p=>p.status=="building"&&p.due<=life.day)){project.status="complete";life.facilities.First(f=>f.kind==project.kind).level=project.level;Mail("Direction des opérations","Travaux livrés",FacilityName(project.kind)+" passe au niveau "+project.level+". Les nouvelles installations sont en service.",null,"facilities");}
             if(life.day%7==0){long wages=Payroll(db),income=RecurringAnnualIncome(db)/52,costs=AnnualOperatingCosts(db.clubs.First(t=>t.id==club),life.facilities.Sum(f=>f.level))/52;
                 var personnel=AnnualEmploymentCosts(db);Account(-personnel.playerContributions/52,"Cotisations employeur · joueurs (projection)");Account(-personnel.staffContributions/52,"Cotisations employeur · staff (projection)");Account(-personnel.otherPersonnel/52,"Autres personnels du club · projection");

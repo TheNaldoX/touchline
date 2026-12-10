@@ -68,6 +68,7 @@
 Une ligne par pull request, la plus récente en haut.
 
 ## À venir
+- Direction : couche Front Office (conseil et budget, stade et naming, supporteurs et billetterie, boutique, sponsors, fondation, légendes), données dans la sauvegarde, tests Core.
 - Gardien : raccord progressif des mains du plongeon capturé au contact simulé, distinguant prise et parade, sans déplacer le ballon.
 - Adjoint : distingue volume et qualité des tirs pour proposer une construction plus patiente, avec preuve chiffrée, contrepartie et prise en compte d’un retard au score en fin de match.
 - Coup franc direct : le tireur peut servir un partenaire démarqué et en jeu si la passe sûre offre une occasion nettement meilleure que sa frappe.
