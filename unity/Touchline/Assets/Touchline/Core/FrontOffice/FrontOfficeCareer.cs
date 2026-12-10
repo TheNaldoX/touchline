@@ -20,6 +20,8 @@ namespace Touchline.Core
             if(world==null||life==null)return null;
             if(frontOffice==null)frontOffice=new FrontOfficeState();
             var s=frontOffice;
+            // Changement de club : l'état propre au club repart de zéro ; la fortune personnelle suit le manager.
+            if(!string.IsNullOrEmpty(s.foClub)&&s.foClub!=club){frontOffice=s=new FrontOfficeState{personalFortune=s.personalFortune,fortuneInitialised=true};}
             if(s.groups==null||s.groups.Count==0)s.groups=FrontOfficeFans.DefaultGroups();
             s.boardRequests??=new List<BoardRequestRecord>();s.sponsorObjectives??=new List<SponsorObjective>();s.legends??=new List<LegendRecord>();
             s.works??=new StadiumWorks();s.shop??=new ShopCollection();s.tour??=new PreseasonTour();s.foundation??=new FoundationState();
@@ -33,6 +35,7 @@ namespace Touchline.Core
                 s.lastMonth=life.day/FoMonthDays;s.statYear=world.year;s.titlesSeen=ClubTitles();
             }
             if(!s.fortuneInitialised){s.personalFortune=FrontOfficeBoard.InitialFortune(life.revenue);s.fortuneInitialised=true;}
+            if(string.IsNullOrEmpty(s.foClub)){s.foClub=club;s.personalFortune+=FrontOfficeBoard.Bonus(life.revenue,FrontOfficeBoard.SigningBonusMonths);}
             return s;
         }
         int ClubTitles()=>world?.honours?.Count(h=>h.club==club)??0;
@@ -89,14 +92,14 @@ namespace Touchline.Core
         }
 
         // ---- stade ----
-        public List<StadiumOption> StadiumExpansions(Database db){var s=EnsureFrontOffice(db);return FrontOfficeStadium.Expansions(s,world.capacity,life.revenue,world.year,life.boardTrust,BoardContextNow());}
-        public StadiumOption NewStadiumOption(Database db){var s=EnsureFrontOffice(db);return FrontOfficeStadium.NewStadium(s,world.capacity,life.revenue,world.year,BoardContextNow());}
+        public List<StadiumOption> StadiumExpansions(Database db){var s=EnsureFrontOffice(db);return FrontOfficeStadium.Expansions(s,world.capacity,life.revenue,world.year,life.reputation,BoardContextNow());}
+        public StadiumOption NewStadiumOption(Database db){var s=EnsureFrontOffice(db);return FrontOfficeStadium.NewStadium(s,world.capacity,life.revenue,world.year,BoardContextNow(),life.reputation);}
         public List<StadiumOption> StadiumRentals(Database db){var s=EnsureFrontOffice(db);return FrontOfficeStadium.Rentals(s,life.revenue);}
         public List<StadiumOption> NamingOptions(Database db)
         {
             var s=EnsureFrontOffice(db);var trad=FrontOfficeFans.Group(s,"historiques")?.mood??70;
             bool active=world.sponsors.Any(d=>d.slot=="naming"&&d.status=="signed"&&d.until>life.day);
-            return FrontOfficeStadium.Naming(s,life.revenue,life.cash,world.debt,trad,life.day,active);
+            return FrontOfficeStadium.Naming(s,life.revenue,life.cash,world.debt,trad,life.day,active,life.reputation);
         }
         public void StartStadiumWorks(Database db,string optionId)
         {
@@ -135,7 +138,7 @@ namespace Touchline.Core
         {
             OffPitch();var s=EnsureFrontOffice(db);
             if(s.shop.active||s.shop.year==world.year&&s.shop.sold>0)throw new InvalidOperationException("Une collection est déjà lancée cette saison.");
-            var c=FrontOfficeFans.Launch(world.year,style,units);long cost=c.unitCost*units;Charge(cost,"Collection de maillots • production");
+            var c=FrontOfficeFans.Launch(world.year,style,units,life.reputation);long cost=c.unitCost*units;Charge(cost,"Collection de maillots • production");
             s.shop=c;var trad=FrontOfficeFans.Group(s,"historiques");if(trad!=null)trad.mood=Mathx.Clamp(trad.mood+FrontOfficeFans.StyleTradition(style),0,100);
             Mail("Boutique du club","Nouvelle collection","Collection "+FrontOfficeFans.StyleLabel(style)+" : "+units.ToString("N0")+" maillots à "+c.unitPrice+" €. Ventes mensuelles dans Direction.",null,"direction");
         }
@@ -150,7 +153,7 @@ namespace Touchline.Core
         public void BookTour(Database db,string optionId)
         {
             OffPitch();var s=EnsureFrontOffice(db);
-            var option=FrontOfficeClubLife.Tours(life.revenue,s.followers,Preseason,s.tour.year==PreparationYear&&s.tour.status!="none"&&s.tour.status!="cancelled").FirstOrDefault(o=>o.id==optionId);
+            var option=FrontOfficeClubLife.Tours(life.revenue,s.followers,Preseason,s.tour.year==PreparationYear&&s.tour.status!="none"&&s.tour.status!="cancelled",life.reputation).FirstOrDefault(o=>o.id==optionId);
             if(option==null)throw new InvalidOperationException("Tournée inconnue.");if(!option.available)throw new InvalidOperationException(option.reason);
             Charge(option.cost,"Tournée de pré-saison • frais de voyage");
             var tour=new PreseasonTour{year=PreparationYear,destination=option.label,status="booked",cost=option.cost,fee=option.feePerMatch};
@@ -242,7 +245,7 @@ namespace Touchline.Core
                 int gained=titles-s.titlesSeen;s.titlesSeen=titles;
                 s.cityGoodwill=Mathx.Clamp(s.cityGoodwill+FoTitleGoodwill*gained,0,100);FrontOfficeFans.OnTitle(s.groups);
                 life.boardTrust=Mathx.Clamp(life.boardTrust+FoTitleConfidence*gained,0,100);life.reputation=Mathx.Clamp(life.reputation+3*gained,0,100);
-                s.personalFortune+=Career.MonthlySalary(FrontOfficeBoard.ManagerWeeklySalary(life.revenue))*6*gained;
+                s.personalFortune+=FrontOfficeBoard.Bonus(life.revenue,FrontOfficeBoard.TitleBonusMonths)*gained;
                 FrontOfficeLegends.Title(s.legends,life.players.Select(p=>p.id));
                 Mail("Présidence","Un titre pour la ville","Le titre fait vibrer la ville : supporters, conseil et partenaires sont derrière vous.",null,"direction");
             }
@@ -310,6 +313,8 @@ namespace Touchline.Core
                 if(ok){Account(o.bonus,"Bonus sponsor • "+o.deal);Mail("Direction commerciale","Objectif sponsor atteint",o.deal+" : « "+o.label+" ». Bonus de "+o.bonus.ToString("N0")+" € versé.",null,"direction");}
                 else Mail("Direction commerciale","Objectif sponsor manqué",o.deal+" : « "+o.label+" » n'est pas atteint, pas de bonus cette saison.",null,"direction");
             }
+            var target=world.boardObjectives?.LastOrDefault(o=>o.club==club&&o.season==world.year);
+            if(target!=null&&rank>0&&rank<=target.targetRank&&world.managerStatus=="employed"){s.personalFortune+=FrontOfficeBoard.Bonus(life.revenue,FrontOfficeBoard.ObjectiveBonusMonths);Mail("Présidence","Prime d'objectif","L'objectif de la saison est atteint : une prime de "+FrontOfficeBoard.Bonus(life.revenue,FrontOfficeBoard.ObjectiveBonusMonths).ToString("N0")+" € rejoint votre fortune personnelle.",null,"direction");}
             long clearance=FrontOfficeFans.ClearStock(s.shop);if(clearance>0)Account(clearance,"Boutique du club • solde de fin de saison");
             foreach(var p in s.legends)if(life.players.Any(x=>x.id==p.id)&&p.lastYear<world.year)p.lastYear=world.year;
             FoElection(db);

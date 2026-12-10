@@ -40,7 +40,7 @@ namespace Touchline.Core
         public int version=1,lastMonth=-1;public uint seed=4608337;
         // Conseil
         public string chairman;public float sellWill=15;public bool stakeOfferOpen;public long personalFortune;public float stakePercent;
-        public bool fortuneInitialised;public List<BoardRequestRecord> boardRequests=new List<BoardRequestRecord>();
+        public bool fortuneInitialised;public string foClub;public List<BoardRequestRecord> boardRequests=new List<BoardRequestRecord>();
         // Stade
         public bool ownsGround=true;public int rentedCapacity,rentUntilDay;public long rentAnnual;
         public string stadiumName;public int namingUntilDay;public StadiumWorks works=new StadiumWorks();

@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
@@ -339,6 +340,34 @@ namespace Touchline.Tests
             c.frontOffice.election=new ElectionState{membersClub=true,nextYear=c.world.year};c.frontOffice.fanMood=80;c.life.boardTrust=70;string old=c.frontOffice.chairman;
             c.frontOffice.election.promises.Add(new ElectionPromise{id="prix",baseline=c.world.ticket});c.FoElectionForTests(db);
             Assert.AreEqual("réélu",c.frontOffice.election.lastOutcome);Assert.AreEqual(old,c.frontOffice.chairman);
+        }
+        // ---- économie ----
+        [Test] public void MinorityStakeInASmallClubIsReachableAfterAFewSuccessfulSeasons()
+        {
+            long revenue=15000000;long fortune=FrontOfficeBoard.InitialFortune(revenue)+FrontOfficeBoard.Bonus(revenue,FrontOfficeBoard.SigningBonusMonths);
+            for(int season=0;season<3;season++){for(int m=0;m<12;m++)fortune=FrontOfficeBoard.NextFortune(fortune,revenue);fortune+=FrontOfficeBoard.Bonus(revenue,FrontOfficeBoard.ObjectiveBonusMonths);}
+            fortune+=FrontOfficeBoard.Bonus(revenue,FrontOfficeBoard.TitleBonusMonths);
+            Assert.GreaterOrEqual(fortune,FrontOfficeBoard.StakePrice(revenue,0,3,15));  // 3 % au moins, président réticent
+        }
+        [Test] public void MonthlyWorksPaymentsStayProportionalToClubSize()
+        {
+            foreach(long revenue in new long[]{3000000,15000000,100000000,500000000}){
+                var s=new FrontOfficeState();var o=FrontOfficeStadium.NewStadium(s,(int)Math.Max(4000,Math.Sqrt(revenue)*3),revenue,2026,new BoardContext{cash=revenue,annualRevenue=revenue,confidence=90},70);
+                if(o.verdict==Verdict.Acceptable)Assert.LessOrEqual(o.installment*12,revenue*.25f,"installment "+revenue); else Assert.AreNotEqual(Verdict.Recommended,o.verdict);
+                Assert.LessOrEqual(o.months,FrontOfficeStadium.MaxWorksMonths);
+            }
+        }
+        [Test] public void ReputationScalesCostsAndIncomes()
+        {
+            Assert.Greater(FrontOfficeStadium.ExpansionCost(8000,100),FrontOfficeStadium.ExpansionCost(8000,40));
+            Assert.Greater(FrontOfficeStadium.NamingAnnual(100000000,1000000,10,100),FrontOfficeStadium.NamingAnnual(100000000,1000000,10,40));
+            Assert.Greater(FrontOfficeFans.ShirtPriceFor(100),FrontOfficeFans.ShirtPriceFor(40));
+            Assert.Greater(FrontOfficeClubLife.Tours(100000000,1000000,true,false,100)[0].feePerMatch,FrontOfficeClubLife.Tours(100000000,1000000,true,false,40)[0].feePerMatch);
+        }
+        [Test] public void ChangingClubResetsClubStateButKeepsTheFortune()
+        {
+            c.frontOffice.personalFortune=777777;c.frontOffice.stakePercent=20;c.club="c1";c.EnsureFrontOffice(db);
+            Assert.AreEqual(0,c.frontOffice.stakePercent);Assert.GreaterOrEqual(c.frontOffice.personalFortune,777777);Assert.AreEqual("c1",c.frontOffice.foClub);
         }
     }
 }

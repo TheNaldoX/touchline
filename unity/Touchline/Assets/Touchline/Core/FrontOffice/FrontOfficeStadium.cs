@@ -16,7 +16,11 @@ namespace Touchline.Core
     public static class FrontOfficeStadium
     {
         public const int MinCapacity=4000,MaxCapacity=95000;       // places
-        public const long ExpansionSeatCost=1500,NewSeatCost=4500;  // € par place
+        public const long ExpansionSeatCost=1200,NewSeatCost=3500;  // € par place pour une réputation de 70
+        public const float MonthlyWorksShare=.015f;                // mensualité visée : 1,5 % des recettes
+        public const int MaxWorksMonths=48;
+        public static float CostFactor(float reputation)=>.8f+Mathx.Clamp(reputation,0,100)/250f; // 0,8 à 1,2
+        public static int WorksMonths(long clubShare,long revenue,int minimum)=>(int)Math.Min(MaxWorksMonths,Math.Max(minimum,(clubShare+(long)(revenue*MonthlyWorksShare)-1)/Math.Max(1,(long)(revenue*MonthlyWorksShare))));
         public const int ExpansionBaseDays=60,ExpansionSeatsPerDay=100,NewStadiumMonths=18; // durée des travaux
         public static readonly int[] ExpansionSeats={3000,8000,15000};
         public const float NewStadiumGrowth=1.4f;                  // capacité visée / capacité actuelle
@@ -41,17 +45,17 @@ namespace Touchline.Core
         public static long CouncilContribution(long cost,float share,float goodwill,long remaining)
             =>Math.Min(remaining,(long)(cost*share*(.5f+goodwill/100f)));
 
-        public static long ExpansionCost(int seats)=>seats*ExpansionSeatCost;
+        public static long ExpansionCost(int seats,float reputation=70)=>(long)(seats*ExpansionSeatCost*CostFactor(reputation)/CostFactor(70));
         public static int ExpansionDays(int seats)=>ExpansionBaseDays+seats/ExpansionSeatsPerDay;
         public static int NewStadiumSeats(int capacity)=>Math.Min(MaxCapacity,Math.Max(NewStadiumMinSeats,(int)(capacity*NewStadiumGrowth)));
 
-        public static List<StadiumOption> Expansions(FrontOfficeState s,int capacity,long revenue,int year,float confidence,BoardContext board)
+        public static List<StadiumOption> Expansions(FrontOfficeState s,int capacity,long revenue,int year,float reputation,BoardContext board)
         {
             var list=new List<StadiumOption>();long remaining=CouncilRemaining(s,year,revenue);
             foreach(int seats in ExpansionSeats){
                 if(capacity+seats>MaxCapacity)continue;
-                long cost=ExpansionCost(seats);var o=new StadiumOption{id="expansion-"+seats,label="+"+seats.ToString("N0")+" places",seats=seats,cost=cost,months=Math.Max(1,(ExpansionDays(seats)+DaysPerMonth-1)/DaysPerMonth)};
-                o.council=CouncilContribution(cost,CouncilShareExpansion,s.cityGoodwill,remaining);o.clubShare=cost-o.council;
+                long cost=ExpansionCost(seats,reputation);var o=new StadiumOption{id="expansion-"+seats,label="+"+seats.ToString("N0")+" places",seats=seats,cost=cost};
+                o.council=CouncilContribution(cost,CouncilShareExpansion,s.cityGoodwill,remaining);o.clubShare=cost-o.council;o.months=WorksMonths(o.clubShare,revenue,Math.Max(1,(ExpansionDays(seats)+DaysPerMonth-1)/DaysPerMonth));
                 var v=FrontOfficeBoard.Review(BoardProjectKind.Stadium,cost,board);
                 if(s.works.kind!="none"){o.verdict=Verdict.Blocked;o.reason="Des travaux de stade sont déjà en cours.";}
                 else if(!v.approved){o.verdict=Verdict.Blocked;o.reason=v.Summary;}
@@ -62,17 +66,17 @@ namespace Touchline.Core
             return list;
         }
 
-        public static StadiumOption NewStadium(FrontOfficeState s,int capacity,long revenue,int year,BoardContext board)
+        public static StadiumOption NewStadium(FrontOfficeState s,int capacity,long revenue,int year,BoardContext board,float reputation=70)
         {
-            int seats=NewStadiumSeats(capacity);long cost=seats*NewSeatCost;long remaining=CouncilRemaining(s,year,revenue);
-            var o=new StadiumOption{id="new",label="Nouveau stade de "+seats.ToString("N0")+" places",seats=seats,cost=cost,months=NewStadiumMonths};
-            o.council=CouncilContribution(cost,CouncilShareNew,s.cityGoodwill,remaining);o.clubShare=cost-o.council;o.installment=o.clubShare/NewStadiumMonths;
+            int seats=NewStadiumSeats(capacity);long cost=(long)(seats*NewSeatCost*CostFactor(reputation)/CostFactor(70));long remaining=CouncilRemaining(s,year,revenue);
+            var o=new StadiumOption{id="new",label="Nouveau stade de "+seats.ToString("N0")+" places",seats=seats,cost=cost};
+            o.council=CouncilContribution(cost,CouncilShareNew,s.cityGoodwill,remaining);o.clubShare=cost-o.council;o.months=WorksMonths(o.clubShare,revenue,NewStadiumMonths);o.installment=o.clubShare/o.months;
             var v=FrontOfficeBoard.Review(BoardProjectKind.Stadium,cost,board);
             if(!s.ownsGround){o.verdict=Verdict.Blocked;o.reason="Le club ne possède pas de terrain : louez d'abord un stade.";}
             else if(s.works.kind!="none"){o.verdict=Verdict.Blocked;o.reason="Des travaux de stade sont déjà en cours.";}
             else if(!v.approved){o.verdict=Verdict.Blocked;o.reason=v.Summary;}
             else if(o.installment*12>revenue*.25f){o.verdict=Verdict.Discouraged;o.reason="Les mensualités ("+o.installment.ToString("N0")+" € par mois) pèsent plus d'un quart des recettes.";}
-            else{o.verdict=Verdict.Acceptable;o.reason="Chantier de "+NewStadiumMonths+" mois, mensualités de "+o.installment.ToString("N0")+" € ; la ville apporte "+o.council.ToString("N0")+" €.";}
+            else{o.verdict=Verdict.Acceptable;o.reason="Chantier de "+o.months+" mois, mensualités de "+o.installment.ToString("N0")+" € ; la ville apporte "+o.council.ToString("N0")+" €.";}
             return o;
         }
 
@@ -104,16 +108,17 @@ namespace Touchline.Core
         public static float NamingUpfrontYears(int years)=>years<=10?.5f:years<=15?1f:2f;       // prime à la signature, en annuités
         public static float TraditionAnger(int years)=>years<=10?4f:years<=15?8f:15f;           // humeur perdue par les traditionalistes
         public static float OtherAnger(int years)=>years<=10?1f:years<=15?2f:4f;
-        public static long NamingAnnual(long revenue,long followers,int years)
+        public static float NamingReputation(float reputation)=>.7f+Mathx.Clamp(reputation,0,100)*.0043f; // 1,0 pour 70
+        public static long NamingAnnual(long revenue,long followers,int years,float reputation=70)
         {
             float reach=1+Math.Min(.25f,followers/20000000f);   // 20 M d'abonnés = +25 %
-            return Math.Max(10000,(long)(revenue*NamingBaseShare*reach*NamingTermFactor(years)));
+            return Math.Max(10000,(long)(revenue*NamingBaseShare*reach*NamingTermFactor(years)*NamingReputation(reputation)));
         }
-        public static List<StadiumOption> Naming(FrontOfficeState s,long revenue,long cash,long debt,float traditionMood,int day,bool activeNaming)
+        public static List<StadiumOption> Naming(FrontOfficeState s,long revenue,long cash,long debt,float traditionMood,int day,bool activeNaming,float reputation=70)
         {
             var list=new List<StadiumOption>();bool pressed=cash<0||debt>revenue*FrontOfficeBoard.DebtCeilingShare;
             foreach(int years in NamingYears){
-                long annual=NamingAnnual(revenue,s.followers,years);
+                long annual=NamingAnnual(revenue,s.followers,years,reputation);
                 var o=new StadiumOption{id="naming-"+years,label="Naming "+years+" ans",years=years,annualIncome=annual,upfront=(long)(annual*NamingUpfrontYears(years))};
                 if(activeNaming||s.namingUntilDay>day){o.verdict=Verdict.Blocked;o.reason="Un contrat de naming est déjà actif.";}
                 else if(years>=25&&!pressed){o.verdict=Verdict.Discouraged;o.reason="25 ans engagent le club sur une génération : colère des traditionalistes (-"+TraditionAnger(years).ToString("0")+").";}

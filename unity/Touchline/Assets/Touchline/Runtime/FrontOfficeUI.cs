@@ -122,7 +122,7 @@ namespace Touchline
         {
             Text(s,"TOURNÉE DE PRÉ-SAISON","eyebrow");
             if(fo.tour.status!="none"&&fo.tour.year==Career.PreparationYear){var t=Card(s);Text(t,fo.tour.destination,"section-title");Text(t,fo.tour.played+" / "+fo.tour.fixtureIds.Count+" matchs joués · recettes "+Money(fo.tour.revenue)+" · frais "+Money(fo.tour.cost));}
-            foreach(var o in FrontOfficeClubLife.Tours(Career.life.revenue,fo.followers,Career.Preseason,fo.tour.status!="none"&&fo.tour.year==Career.PreparationYear)){var tour=o;
+            foreach(var o in FrontOfficeClubLife.Tours(Career.life.revenue,fo.followers,Career.Preseason,fo.tour.status!="none"&&fo.tour.year==Career.PreparationYear,Career.life.reputation)){var tour=o;
                 var card=Card(s);card.name="direction-tour-"+tour.id;Text(card,tour.label,"section-title");Text(card,tour.reason,tour.available?"muted":"notice");
                 Button(card,"Réserver",()=>Confirm(tour.label,"Frais de "+Money(tour.cost)+".",()=>RunDecision(()=>Career.BookTour(Database,tour.id)))).SetEnabled(tour.available);}
             Text(s,"FONDATION DU CLUB","eyebrow");

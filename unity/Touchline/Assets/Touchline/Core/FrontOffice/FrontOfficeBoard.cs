@@ -38,7 +38,12 @@ namespace Touchline.Core
         public const long BudgetUnitShare=100;             // un montant de demande de budget = recettes / 100 x multiple
         public static readonly int[] BudgetMultiples={1,2,4};
 
-        public static long ManagerWeeklySalary(long revenue)=>Math.Max(1000,revenue/10000);
+        public const long MinManagerWeeklySalary=2500;       // € par semaine, même pour un petit club
+        public const long ManagerSalaryDivisor=4000;         // salaire hebdomadaire = recettes annuelles / 4000
+        public const int SigningBonusMonths=6,TitleBonusMonths=12,ObjectiveBonusMonths=3; // primes du manager, en mois de salaire
+        public static long ManagerWeeklySalary(long revenue)=>Math.Max(MinManagerWeeklySalary,revenue/ManagerSalaryDivisor);
+        public static long MonthlySalaryOf(long revenue)=>Career.MonthlySalary(ManagerWeeklySalary(revenue));
+        public static long Bonus(long revenue,int months)=>MonthlySalaryOf(revenue)*months;
 
         static float MinConfidence(BoardProjectKind k)=>k==BoardProjectKind.Stadium?MinConfidenceStadium:k==BoardProjectKind.Facilities?MinConfidenceFacilities:k==BoardProjectKind.Youth?MinConfidenceYouth:MinConfidenceBudget;
         static float BoardShare(BoardProjectKind k)=>k==BoardProjectKind.Stadium?BoardShareStadium:k==BoardProjectKind.Facilities?BoardShareFacilities:k==BoardProjectKind.Youth?BoardShareYouth:BoardShareBudget;

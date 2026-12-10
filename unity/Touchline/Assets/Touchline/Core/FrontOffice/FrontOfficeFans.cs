@@ -93,11 +93,12 @@ namespace Touchline.Core
         public static float StyleTradition(string style)=>style=="moderne"?-2f:style=="retro"?3f:1f;
         public static string StyleLabel(string style)=>style=="moderne"?"Moderne":style=="retro"?"Rétro":"Classique";
         public static int SuggestedUnits(long followers)=>(int)Math.Max(MinUnits,followers*ShopConversion*3);
-        public static ShopCollection Launch(int year,string style,int units)
+        public static int ShirtPriceFor(float reputation)=>(int)Math.Round(ShirtPrice*(.8f+Mathx.Clamp(reputation,0,100)/350f)); // 90 € pour une réputation de 70
+        public static ShopCollection Launch(int year,string style,int units,float reputation=70)
         {
             if(units<MinUnits)throw new ArgumentException("Production minimale : "+MinUnits+" maillots.");
             if(style!="classique"&&style!="moderne"&&style!="retro")throw new ArgumentException("Style inconnu.");
-            return new ShopCollection{year=year,style=style,unitPrice=ShirtPrice,unitCost=ShirtCost,stock=units,active=true};
+            return new ShopCollection{year=year,style=style,unitPrice=ShirtPriceFor(reputation),unitCost=ShirtCost,stock=units,active=true};
         }
         // Ventes du mois : renvoie le nombre d'unités vendues et ajuste le stock.
         public static int MonthlySales(ShopCollection c,long followers,float fanMood,int recentTitles,ref uint seed)

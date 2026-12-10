@@ -17,13 +17,13 @@ namespace Touchline.Core
         public const float TourFollowerGain=.003f;          // abonnés gagnés par match joué
         public const float TourFitnessCost=3;               // condition perdue par joueur et par match (0-100)
 
-        public static List<TourOption> Tours(long revenue,long followers,bool preseason,bool alreadyBooked)
+        public static List<TourOption> Tours(long revenue,long followers,bool preseason,bool alreadyBooked,float reputation=70)
         {
             var list=new List<TourOption>();
             var defs=new[]{("asie","Tournée en Asie",9000,3),("amerique","Tournée en Amérique du Nord",7500,3),("golfe","Tournée dans le Golfe",5000,2),("maghreb","Tournée au Maghreb",1500,2)};
             foreach(var d in defs){
                 long cost=(long)(revenue*TourCostShare*d.Item4*(d.Item3/5000f+.4f));
-                long fee=(long)(revenue*TourFeeShare*(1+Math.Min(1f,followers/10000000f))*(.6f+d.Item3/12000f));
+                long fee=(long)(revenue*TourFeeShare*(1+Math.Min(1f,followers/10000000f))*(.6f+d.Item3/12000f)*(.5f+reputation/140f));
                 var o=new TourOption{id=d.Item1,label=d.Item2,distanceKm=d.Item3,matches=d.Item4,cost=cost,feePerMatch=fee,available=preseason&&!alreadyBooked};
                 o.reason=!preseason?"Les tournées se réservent en pré-saison (juin à mi-août).":alreadyBooked?"Une tournée est déjà réservée cet été.":d.Item4+" matchs, "+fee.ToString("N0")+" € par match joué, frais de "+cost.ToString("N0")+" €.";
                 list.Add(o);
