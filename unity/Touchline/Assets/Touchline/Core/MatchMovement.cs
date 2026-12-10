@@ -114,7 +114,7 @@ namespace Touchline.Core
         bool CounterOn(int side)=>Tactic(side).counterAttack||MentalityCommit(Tactic(1-side))>=MentalityOpenSpaceMin;
         const float MentalityCounterRunBonus=10f;   // m : course supplémentaire des contre-attaquants face à un adversaire engagé à +1
         const float MentalityBlockFromY=36f;       // profondeur (0-100) à partir de laquelle un poste est « devant » l'arrière-garde
-        const float MentalityTransitionDelay=5f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1
+        const float MentalityTransitionDelay=6f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1
         const float PressRadiusBase=8f,PressRadiusPerPressing=12f; // m : rayon d'engagement du presseur = base + pressing (0-1) × pente
         // Meet a travelling pass at a reachable point instead of blindly running
         // to its original endpoint. Heights exclude balls still out of reach.
