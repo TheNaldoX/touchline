@@ -6,7 +6,7 @@ namespace Touchline.Core
     {
         public const string AerialContest="aerial-contest";
         public const float AerialContestDuration=.64f,AerialContactWindow=.04f;
-        readonly float[] aerialFractions=new float[22],aerialScores=new float[22];
+        float aerialMargin;readonly float[] aerialFractions=new float[22],aerialScores=new float[22];
 
         Actor SelectAerialDuel(out float contact,out Actor contestant)
         {
@@ -30,6 +30,7 @@ namespace Touchline.Core
                 var p=actors[i];if(p==winner||p.side==winner.side||aerialScores[i]<=challengerScore||Point.Distance(p.position,winner.position)>.95f)continue;
                 contestant=p;challengerScore=aerialScores[i];
             }
+            aerialMargin=contestant==null?AerialFreeMargin:best-challengerScore;
             return winner;
         }
 

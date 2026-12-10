@@ -79,7 +79,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  float score=10*safety+forward*(ForwardWeightBase+t.directness*ForwardWeightPerDirectness+(counter?TransitionForwardWeight:0))+Math.Min(space,9)*.4f-Math.Abs(d-preferred)*.30f+(pressure<4?4:0)+Math.Min(m.carryTime,5)*.85f;  
  score+=Math.Max(0,ShotQuality(mate)-quality)*28*safety; if(counter&&forward>=TransitionLongForward)score+=TransitionLongForwardBonus*safety*TransitionVisionFactor(p); if(counter&&mate.slot>0&&(mate.intent=="counter"||mate.intent=="run-behind")&&space>=TransitionRunnerSpace&&forward>0)score+=TransitionRunnerBonus*safety*TransitionVisionFactor(p);  
  if(ProtectingLead(p.side)){score+=safety*2;if(forward>12&&safety<.7f)score-=4;}  
- if(candidate=="switch")score+=SwitchBonus(t.width,SwitchCrowd(p));if(candidate=="through")score+=ThroughBonus*(.5f+t.directness)+(counter?TransitionThroughBonus:0);if(candidate=="cross")score+=1.5f+Math.Max(0,ShotQuality(mate,true)-.08f)*14;if(candidate=="cutback")score+=Math.Max(0,ShotQuality(mate)-quality)*20;  
+ if(candidate=="switch")score+=SwitchBonus(t.width,SwitchCrowd(p));if(candidate=="pass"||candidate=="through")score+=CentralCombinationBonus(t.width,mate.position.x*dir,mate.position.z);if(candidate=="through")score+=ThroughBonus*(.5f+t.directness)+(counter?TransitionThroughBonus:0);if(candidate=="cross")score+=1.5f+Math.Max(0,ShotQuality(mate,true)-.08f)*14;if(candidate=="cutback")score+=Math.Max(0,ShotQuality(mate)-quality)*20;  
  if(forward> -5&&mate.slot>0){  
  float flank=mate.position.z*dir;  
  if(t.attackFocus=="left")score+=flank>10?3*safety:flank< -10?-1.5f:0;  
@@ -206,7 +206,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // Tempo already changes decision cadence and ball speed (hence reception
  // difficulty). Do not also worsen an otherwise identical prepared pass.
  float error=(1-skill/105)*(Random()-.5f)*(Math.Min(14,d*.30f)+pressure*2+BasePassExecutionUncertainty)*(kind=="switch"||d>30&&kind!="cross"?LongBallError:1)*PassErrorFactor(from);
- var end=PassTarget(from,to,kind)+new Point(error,error*(Random()<.5f?-1:1));
+ var end=PassTarget(from,to,kind)+new Point(error,error*(Random()<.5f?-1:1));if(kind=="cross")crossDeliveryError=Math.Abs(error)*1.41f;
  // A lofted long ball is judged on its length: weight it wrongly and it
  // sails long (more often than short) and can carry over the touchline.
  if(kind=="switch"||d>30&&kind!="cross"){var along=(end-from.position).Normalized;end+=along*((1-skill/105)*(Random()-LongBallOverhitBias)*d*LongBallLengthError);}
@@ -284,19 +284,19 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // 0-rated passer; the bias (0–1) below 0.5 makes overhitting more common.
  public const float LongBallLengthError=.8f,LongBallOverhitBias=.35f;
  public const float CrossOverhitScale=.5f,CrossOverhitDepth=2.5f,CrossEndLine=52f; // part des centres aériens trop longs (× 1 − niveau/105), m derrière la ligne de but, m
- void Shoot(Actor p,bool header=false,bool penalty=false,bool freeKick=false)  
+ public static double[] Dbg=new double[8];float crossDeliveryError;float headerDuelMargin;bool DBG_hdr;void Shoot(Actor p,bool header=false,bool penalty=false,bool freeKick=false)  
  {  
  float approachFacing=p.angle;  
  int dir=Direction(p.side);float d=Point.Distance(p.position,new Point(dir*52.5f,0));float quality=penalty?.76f:CalibratedShotEstimate(ShotQuality(p,header));State.shotXg=quality;State.metrics[p.side].xg+=quality;
  float finishing=penalty?Skill(p,"penalties"):freeKick?FreeKickSkill(p):header?Skill(p,"headingAccuracy"):OpenPlayShotSkill(p,d);  
- float accuracy=penalty?.83f+finishing*.0012f:Mathx.Clamp(.30f+finishing/240-d/110,.15f,.74f);accuracy+=Composure(p)*ComposureShotAccuracy;bool onTarget=Random()<accuracy;  
+ float accuracy=penalty?.83f+finishing*.0012f:Mathx.Clamp(.30f+finishing/240-d/110,.15f,.74f);if(header)accuracy*=HeaderContactQuality(crossDeliveryError,headerDuelMargin);accuracy+=Composure(p)*ComposureShotAccuracy;bool onTarget=Random()<accuracy;  
  var keeper=State.actors[(1-p.side)*11];float side=keeper.position.z>0?-1:1;  
  // Finishing and room to set the body govern how precisely a player  
  // can place the shot away from the keeper, including headers.  
  float placement=ShotPlacement(p,finishing);  
  // Even accurate shots rarely find the very corner: bias the spread
  // towards the keeper (exponent > 1), so goals track expected goals.
- float z=onTarget?side*(.2f+(float)Math.Pow(Random(),ShotSpreadExponent)*(1.4f+1.5f*placement)):(Random()<.5f?-1:1)*(3.8f+Random()*4);float y=onTarget?.2f+Random()*1.9f:.8f+Random()*3;  
+ float z=onTarget?side*(.2f+(float)Math.Pow(Random(),ShotSpreadExponentFor(finishing))*(1.4f+1.5f*placement)):(Random()<.5f?-1:1)*(3.8f+Random()*4);float y=onTarget?.2f+Random()*1.9f:.8f+Random()*3;  
  // The goal has width. An accurate, set-foot shot can use the  
  // other post instead of repeatedly hitting a defender on its axis.  
  // Keep the original accuracy roll, keeper preference and finishing  
@@ -309,7 +309,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  }  
  if(penalty&&onTarget)z=(Random()<.5f?-1:1)*(1.5f+Random()*1.8f);  
  var start=header||penalty?State.ball.position:p.position+(new Point(dir*52.5f,z)-p.position).Normalized*.42f;float extend=(53.4f*dir-start.x)/(52.5f*dir-start.x);var end=new Point(dir*53.4f,start.z+(z-start.z)*extend);  
- Flight(p,null,"shot",end,State.ball.height+(y-State.ball.height)*extend,Math.Max(.28f,d/(23+Skill(p,"shotPower")*.10f)),.10f);p.action=header?"header":"kick";if(penalty){State.ball.penalty=true;State.ball.start=start;}if(header){State.ball.start=start;State.ball.releaseDelay=.12f;State.ball.elapsed=-.12f;}  
+ Flight(p,null,"shot",end,State.ball.height+(y-State.ball.height)*extend,Math.Max(.28f,d/(header?HeaderShotSpeedBase+Skill(p,"headingAccuracy")*HeaderShotSpeedPerSkill:23+Skill(p,"shotPower")*.10f)),.10f);p.action=header?"header":"kick";if(penalty){State.ball.penalty=true;State.ball.start=start;}if(header){State.ball.start=start;State.ball.releaseDelay=.12f;State.ball.elapsed=-.12f;}  
  if(header){p.angle=approachFacing;p.actionTarget=start;p.actionHeight=State.ball.startHeight;p.actionContactTime=State.ball.releaseDelay;}  
  bool lob=!header&&!penalty&&!freeKick&&d<24&&Math.Abs(keeper.position.x)<45&&Skill(p,"finishing")>65&&Random()<.45f;if(lob){State.ball.loft=2.5f;State.ball.duration*=1.3f;}  
  if(freeKick){State.ball.loft=1.5f+finishing*.006f;State.ball.duration*=1.12f;}  

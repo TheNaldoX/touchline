@@ -168,7 +168,7 @@ namespace Touchline.Core
             // A short plant before take-off keeps the prepared head contact
             // reachable rather than coasting a full sprint step beyond it.
             aerial.velocity=new Point();
-            if(attack&&HeadsForGoal(aerial)){var contact=b.position;float height=b.height;Shoot(aerial,true);BeginAerialContest(contestant,aerial,contact,height);return true;}
+            if(attack&&HeadsForGoal(aerial)){headerDuelMargin=aerialMargin;var contact=b.position;float height=b.height;Shoot(aerial,true);BeginAerialContest(contestant,aerial,contact,height);return true;}
             DistributeHeader(aerial,contestant);return true;
         }
         bool InOwnArea(Actor keeper,Point point)=>point.x*Direction(keeper.side)< -36&&Math.Abs(point.z)<20.16f;

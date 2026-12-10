@@ -1,0 +1,28 @@
+using System;
+
+namespace Touchline.Core
+{
+    // Qualité d'une tête cadrée : dépend du centreur (précision de la livraison) et du duel aérien gagné, pas seulement de la tête du receveur.
+    public sealed partial class MatchSimulation
+    {
+        public const float AerialFreeMargin=14f;          // points de duel : avance du vainqueur quand personne ne le conteste
+        const float HeaderErrorScale=4f;                  // m : écart de livraison au-delà duquel la tête est très gênée
+        const float HeaderDeliveryWeight=.35f;            // part de précision perdue pour une livraison à HeaderErrorScale (0-1)
+        const float HeaderDuelWeight=.30f;                // part de précision perdue pour un duel gagné de justesse (0-1)
+        const float HeaderDuelFullMargin=12f;             // points de duel au-delà desquels la tête est libre (0 de perte)
+        public const float HeaderShotSpeedBase=12f;       // m/s : vitesse d'une tête cadrée sans compétence (une tête reprend la vitesse du centre, pas une frappe)
+        public const float HeaderShotSpeedPerSkill=.07f;  // m/s par point de tête (0-100)
+
+        // Facteur (0-1) de la probabilité de cadrer une tête : livraison précise (mètres d'erreur) et marge du duel aérien (points).
+        public static float HeaderContactQuality(float deliveryError,float duelMargin)
+        {
+            float delivery=Mathx.Clamp(deliveryError/HeaderErrorScale,0,1);
+            float duel=1-Mathx.Clamp(duelMargin/HeaderDuelFullMargin,0,1);
+            return 1-HeaderDeliveryWeight*delivery-HeaderDuelWeight*duel;
+        }
+    
+        // Un bon finisseur place sa frappe vers les angles (exposant bas), un mauvais la laisse près du gardien (exposant haut).
+        public const float ShotSpreadExponentPoor=1.15f,ShotSpreadExponentElite=.65f; // exposant de la dispersion latérale à 35 et à 90 de finition
+        public static float ShotSpreadExponentFor(float finishing)=>ShotSpreadExponentPoor+(ShotSpreadExponentElite-ShotSpreadExponentPoor)*Mathx.Clamp((finishing-35)/55,0,1);
+    }
+}
