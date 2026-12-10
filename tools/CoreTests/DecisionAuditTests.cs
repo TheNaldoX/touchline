@@ -33,7 +33,7 @@ namespace Touchline.Tests
         [Test] public void MentalityShiftsTheBlockWithTheBallByTheDeclaredDepth()
         {
             var calm=new Tactic{mentality=.2f};var bold=new Tactic{mentality=.8f};
-            float gap=bold.Position(9,true,0).x-calm.Position(9,true,0).x;
+            float gap=bold.Position(5,true,0).x-calm.Position(5,true,0).x;
             Assert.AreEqual(.6f*Tactic.MentalityDepthShift,gap,.001f);
             Assert.LessOrEqual(Tactic.MentalityDepthShift,4f,"cost proportionate : l'avancée du bloc reste modeste");
         }
