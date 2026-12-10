@@ -36,5 +36,20 @@ namespace Touchline.Tests
                 Assert.IsTrue(chosen=="shot"||chosen=="prepare","Contre-attaque face à un bloc engagé : il frappe sans attendre ("+chosen+").");
             }
         }
+
+        [Test]
+        public void BallWonBehindSixPassedOpponentsStartsACounterWhateverTheMentality()
+        {
+            foreach(int side in new[]{0,1}){
+                var sim=Scenario(side,27.5f,out var striker);int dir=sim.Direction(side);var m=sim.State;
+                // Six adversaires de champ derrière le ballon (donc dépassés) : le ballon récupéré lance la contre-attaque.
+                int placed=0;foreach(var a in m.actors)if(a.side!=side&&a.slot>0&&placed<6){a.sentOff=false;a.position=a.previous=new Point(dir*(10f+placed),20);placed++;}
+                m.ball.position=m.ball.previous=new Point(dir*20f,0);
+                var method=typeof(MatchSimulation).GetMethod("OutnumberedDefence",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+                Assert.IsTrue((bool)method.Invoke(sim,new object[]{striker}),"Six adversaires dépassés : contre-attaque.");
+                m.actors.First(a=>a.side!=side&&a.slot>0&&!a.sentOff).sentOff=true;
+                Assert.IsFalse((bool)method.Invoke(sim,new object[]{striker}),"Cinq adversaires dépassés : jeu normal.");
+            }
+        }
     }
 }
