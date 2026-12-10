@@ -59,9 +59,9 @@ namespace Touchline.Core
         PlayerData Data(Actor p)=>roster[p.id];
         // A team does not play to the same level every week: a "match-day form"
         // shifts every attribute of a side by a few percent (about ±2.5 rating
-        // points for one standard deviation). Derived from the seed without
+        // points for one standard deviation at .045; .06 since the balance pass: more upsets in lopsided fixtures). Derived from the seed without
         // drawing from the match generator, so replays stay identical.
-        public const float MatchFormSpread=.045f;
+        public const float MatchFormSpread=.06f;
         // Playing at home (crowd, familiarity, no travel): attribute bonus.
         public const float HomeAdvantage=.02f;
         public static float MatchDayForm(uint seed,int side)

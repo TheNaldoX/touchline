@@ -7,8 +7,8 @@ namespace Touchline.Core
     // Tout est neutre à largeur 0,5 ; la consigne par défaut (0,65) reste proche de l'historique.
     public sealed partial class MatchSimulation
     {
-        const float WidthStretchPin=.35f;        // part du glissement défensif vers le ballon retirée à largeur +1 (0-1)
-        const float WidthStretchSpread=.10f;     // élargissement relatif des lignes défensives à largeur adverse +1
+        const float WidthStretchPin=.2f;        // part du glissement défensif vers le ballon retirée à largeur +1 (0-1)
+        const float WidthStretchSpread=.07f;     // élargissement relatif des lignes défensives à largeur adverse +1
         const float HalfSpaceZ=10f;              // m : axe du demi-espace (entre le couloir central et l'aile)
         const float HalfSpacePull=.5f;           // part du chemin vers le demi-espace parcourue à largeur +1 (0-1)
         const float HalfSpaceBallWide=16f;       // m : le ballon est dans le couloir quand |z| dépasse cette valeur
@@ -16,7 +16,7 @@ namespace Touchline.Core
         public const float SwitchWidthBonus=3f;  // points de score d'un changement d'aile à largeur +1 avec côté du ballon saturé
         const float SwitchCrowdRadius=10f;       // m autour du porteur pour juger l'encombrement du côté du ballon
         const int SwitchCrowdFull=3;
-        public const float CentralCombinationScore=2.5f; // points de score d'une passe vers l'axe en attaque à largeur 0 (jeu court, une-deux)
+        public const float CentralCombinationScore=1.5f; // points de score d'une passe vers l'axe en attaque à largeur 0 (jeu court, une-deux)
         const float CentralLaneZ=12f;            // m : demi-largeur de l'axe où se jouent les combinaisons
         const float CentralComboMinX=10f;        // m : le receveur doit être au moins ici, vers le but adverse (0 = ligne médiane)             // adversaires dans ce rayon pour un encombrement complet
 
