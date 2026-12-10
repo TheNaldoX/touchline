@@ -46,7 +46,7 @@ namespace Touchline.Core
         {
             // Trop excentré pour tirer (angle fermé) : centre, retrait ou conduite habituels d'un ailier.
             if(opening<OneOnOneMinOpening||passChance>Math.Max(shotWorth*OneOnOneSquareMargin,OneOnOneMinSquareChance))return null;
-            if(distance>OneOnOneShootDistance)return "carry";
+            if(distance>OneOnOneShootDistance&&!(TransitionAttack(p)&&distance<=TransitionShootDistance))return "carry";
             if(distance<OneOnOneRoundKeeperMaxGoal&&Skill(p,"dribbling")>=OneOnOneRoundMinDribbling&&Point.Distance(p.position,keeper.position)<OneOnOneRoundKeeperDistance){
                 var toKeeper=keeper.position-p.position;var toGoal=new Point(Direction(p.side)*52.5f,0)-p.position;
                 float angle=(float)Math.Acos(Mathx.Clamp(Point.Dot(toKeeper.Normalized,toGoal.Normalized),-1,1));

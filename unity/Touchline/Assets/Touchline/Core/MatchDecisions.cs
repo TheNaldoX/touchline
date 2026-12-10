@@ -78,7 +78,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  float score=10*safety+forward*(ForwardWeightBase+t.directness*ForwardWeightPerDirectness+(counter?.22f:0))+Math.Min(space,9)*.4f-Math.Abs(d-preferred)*.30f+(pressure<4?4:0)+Math.Min(m.carryTime,5)*.85f;  
  score+=Math.Max(0,ShotQuality(mate)-quality)*28*safety;  
  if(ProtectingLead(p.side)){score+=safety*2;if(forward>12&&safety<.7f)score-=4;}  
- if(candidate=="through")score+=ThroughBonus*(.5f+t.directness);if(candidate=="cross")score+=1.5f+Math.Max(0,ShotQuality(mate,true)-.08f)*14;if(candidate=="cutback")score+=Math.Max(0,ShotQuality(mate)-quality)*20;  
+ if(candidate=="through")score+=ThroughBonus*(.5f+t.directness)+(counter?TransitionThroughBonus:0);if(candidate=="cross")score+=1.5f+Math.Max(0,ShotQuality(mate,true)-.08f)*14;if(candidate=="cutback")score+=Math.Max(0,ShotQuality(mate)-quality)*20;  
  if(forward> -5&&mate.slot>0){  
  float flank=mate.position.z*dir;  
  if(t.attackFocus=="left")score+=flank>10?3*safety:flank< -10?-1.5f:0;  
@@ -123,10 +123,13 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // ouvert, au lieu de repartir en conduite ; le contre fait partie du jeu.
  bool preparedShot=prepared&&Point.Distance(p.actionTarget,new Point(dir*52.5f,0))<.01f;
  if(preparedShot&&p.slot>0&&FootDeliveryTurn(p,new Point(dir*52.5f,0))<=Math.PI/3&&opening>PreparedShotMinOpening&&distance<PreparedShotMaxDistance&&passChance<quality*PreparedShotPassMargin){Shoot(p);return "shot";}
+ if(counter&&p.slot>0&&distance<TransitionShootDistance&&opening>TransitionShotMinOpening&&clear&&pressure>TransitionShotMinSpace&&quality*RoleShot(p)>passChance*TransitionShotPassMargin&&(!prepared||FootDeliveryTurn(p,new Point(dir*52.5f,0))<=Math.PI/3)){if(BeginFootDeliveryPreparation(p,new Point(dir*52.5f,0),"shot"))return "prepare";Shoot(p);return "shot";}
  var carry=ChooseCarry(p);p.carryTarget=carry;float progress=(carry.x-p.position.x)*dir;  
  float carryScore=(p.position.x*dir>12?18:7)+Math.Min(Space(carry,1-p.side),8)*.5f+progress*.35f+(Skill(p,"dribbling")-65)*.055f-(pressure<3?5:0)-Math.Min(m.carryTime,6)*1.2f;  
   
- carryScore+=CarryPreference(p)+RoleCarry(p);  
+ carryScore+=CarryPreference(p)+RoleCarry(p);
+ // Contre-attaque : le porteur lancé attaque l'espace au lieu de temporiser.
+ if(counter&&p.slot>0&&Space(carry,1-p.side)>=TransitionCarrySpace)carryScore+=TransitionCarryBonus+Math.Min(m.carryTime,6)*1.2f;  
  // Conduire dans plusieurs adversaires coûte le ballon.
  carryScore-=CarryCrowdCost(p,carry);
  // Engagement : un joueur qui vient d'orienter son corps pour donner le
