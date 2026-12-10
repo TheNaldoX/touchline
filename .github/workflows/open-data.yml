@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/open-data-db]
-    paths: ['tools/OpenData/**', '.github/workflows/open-data.yml']
+    paths: ['tools/OpenData/fetch_open_data.py']
 permissions:
   contents: write
 jobs:
