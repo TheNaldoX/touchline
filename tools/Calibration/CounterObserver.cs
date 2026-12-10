@@ -10,7 +10,7 @@ namespace Touchline.Analysis
     public sealed class CounterObserver
     {
         public const float ShotWindow=10;     // délai maximal entre la récupération et le tir (s)
-        public const int CommittedMin=5; pour parler de bloc engagé
+        public const int CommittedMin=5;      // joueurs de champ adverses dépassés par le ballon pour parler de bloc engagé
         public const float OwnHalfMax=10;     // le ballon est gagné au plus à cette abscisse (m, repère du vainqueur) : sinon ce n'est pas une contre-attaque
         public int Counters,CounterShots;
         sealed class Pending { public int side;public float time;public bool shot; }
