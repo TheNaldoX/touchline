@@ -80,9 +80,16 @@ namespace Touchline.Core
             foreach(var op in open?.players??new OpenPlayer[0])
             {
                 if(op?.clubs==null||op.clubs.Length==0||string.IsNullOrEmpty(op.name)||!usedQids.Add(op.qid))continue;
-                string club=op.clubs[0];if(!byClub.TryGetValue(club,out var squad)){if(db.clubs.All(c=>c.id!=club))continue;squad=byClub[club]=new List<PlayerData>();}
                 string n=Norm(op.name);int by=Year(op.birth);
-                var hit=squad.FirstOrDefault(p=>SameName(Norm(p.name),n)&&(by==0||Year(p.evidence?.birthDate??p.birthDate)==0||Math.Abs(Year(p.evidence?.birthDate??p.birthDate)-by)<=1));
+                string club=op.clubs[0];List<PlayerData> squad=null;PlayerData hit=null;
+                foreach(var cid in op.clubs)
+                {
+                    if(!byClub.TryGetValue(cid,out var sq))continue;
+                    var h=sq.FirstOrDefault(p=>SameName(Norm(p.name),n)&&(by==0||Year(p.evidence?.birthDate??p.birthDate)==0||Math.Abs(Year(p.evidence?.birthDate??p.birthDate)-by)<=1));
+                    if(h!=null){club=cid;squad=sq;hit=h;break;}
+                    if(squad==null){club=cid;squad=sq;}
+                }
+                if(squad==null)continue;
                 string pos=MapPosition(op.positions);
                 if(hit!=null)
                 {

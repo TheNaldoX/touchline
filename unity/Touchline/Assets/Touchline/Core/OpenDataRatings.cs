@@ -11,6 +11,8 @@ namespace Touchline.Core
     public static class OpenDataRatings
     {
         public const int ModelVersion = 1;
+        // Points ajoutes pour que la moyenne reelle du championnat (jeunes inclus) retombe sur LeagueMeans.
+        const float AgeMixCompensation=2.5f;
         // Notes moyennes visees par championnat (tout l'effectif, 0-100). Choisies pour rester proches de l'echelle
         // sur laquelle le moteur a ete calibre ; c'est un parametre du modele, pas une donnee copiee.
         static readonly Dictionary<string, float> LeagueMeans = new Dictionary<string, float>
@@ -65,9 +67,9 @@ namespace Touchline.Core
         // Decalages (points) par groupe d'attributs : pace, phys, tech, vision, shoot, defend.
         static readonly Dictionary<string,float[]> Profiles=new Dictionary<string,float[]>
         {
-            {"CB",new float[]{-6,4,-8,-14,-26,6}},{"FB",new float[]{3,-2,-3,-5,-22,-1}},{"DM",new float[]{-5,3,-2,-2,-15,4}},
-            {"CM",new float[]{-3,-1,2,3,-10,-6}},{"AM",new float[]{0,-8,5,5,-2,-22}},{"W",new float[]{6,-9,4,0,-3,-26}},
-            {"ST",new float[]{2,1,-1,-10,6,-32}},{"GK",new float[]{-30,-20,-35,-35,-50,-50}}
+            {"CB",new float[]{0,4,-5,-9,-18,6}},{"FB",new float[]{6,0,-2,-4,-15,0}},{"DM",new float[]{0,3,-1,-1,-10,3}},
+            {"CM",new float[]{2,0,2,3,-6,-4}},{"AM",new float[]{5,-6,4,4,0,-14}},{"W",new float[]{10,-6,3,0,0,-18}},
+            {"ST",new float[]{9,0,-1,-7,6,-22}},{"GK",new float[]{-30,-20,-35,-35,-50,-50}}
         };
         static readonly string[][] Groups=
         {
@@ -100,9 +102,9 @@ namespace Touchline.Core
             if(p.age>27)map["composure"]+=Math.Min(4f,.6f*(p.age-27));
             if(p.heightCm>0){float d=p.heightCm-180;foreach(var k in new[]{"jumping","headingAccuracy","strength"})map[k]+=d*.25f;foreach(var k in new[]{"agility","acceleration"})map[k]-=d*.15f;}
             foreach(var k in GkKeys)map[k]=archetype=="GK"?p.rating+(float)Noise(p.id,Salt(k))*4f+(k=="gkKicking"?-6:0):Math.Max(5f,p.rating-55);
-            // Recentre : la moyenne des attributs principaux du poste vaut la note.
-            var keys=archetype=="GK"?GkKeys.ToList():map.Where(kv=>!GkKeys.Contains(kv.Key)).OrderByDescending(kv=>kv.Value).Take(12).Select(kv=>kv.Key).ToList();
-            float shift=p.rating-keys.Average(k=>map[k]);
+            // Recentre : la moyenne des attributs de champ vaut la note moins 1 (profil plus plat que les bases anterieures, pour garder les statistiques de match).
+            var keys=archetype=="GK"?GkKeys.ToList():map.Keys.Where(k=>!GkKeys.Contains(k)).ToList();
+            float shift=p.rating-(archetype=="GK"?0:1f)-keys.Average(k=>map[k]);
             foreach(var k in map.Keys.ToList())map[k]=Clamp((float)Math.Round(map[k]+shift));
             float Mean(params string[] ks)=>(float)Math.Round(ks.Average(k=>map[k]));
             map["pac"]=Mean("acceleration","sprintSpeed");map["sho"]=Mean("finishing","shotPower","longShots","positioning");
@@ -134,7 +136,7 @@ namespace Touchline.Core
             for(int i=0;i<squad.Count;i++)
             {
                 var p=squad[i];float z=(raw[i]-mean)/sd;
-                p.rating=Math.Max(30f,Math.Min(92f,(float)Math.Round(leagueMean+clubOffset+4.5f*z+AgeRatingOffset(p.age))));
+                p.rating=Math.Max(30f,Math.Min(92f,(float)Math.Round(leagueMean+AgeMixCompensation+clubOffset+4.5f*z+AgeRatingOffset(p.age))));
                 p.potential=Math.Min(94f,Math.Max(p.rating,(float)Math.Round(p.rating+AgeGrowth(p.age)*(.6f+.4f*(float)Unit(p.id,13)))));
                 p.value=Value(p.rating,p.potential,p.age);
                 p.valueSource="Modele ouvert Touchline v"+ModelVersion+" (non issu de Transfermarkt)";
