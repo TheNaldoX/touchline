@@ -13,12 +13,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
-        with: { path: cache, key: open-data-cache-${{ github.run_id }}, restore-keys: open-data-cache- }
+        with:
+          path: cache
+          key: open-data-cache-${{ github.run_id }}
+          restore-keys: open-data-cache-
       - run: python3 tools/OpenData/fetch_open_data.py unity/Touchline/Assets/Touchline/Resources/Data/database.json out 2>&1 | tee fetch.log
       - run: du -sh out out/thumbs; ls out/thumbs | wc -l
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: open-data, path: "out\nfetch.log", retention-days: 30 }
+        with:
+          name: open-data
+          path: |
+            out
+            fetch.log
+          retention-days: 30
       - name: Publier sur la branche data/open-data (commits normaux, jamais de force-push)
         if: success()
         run: |
