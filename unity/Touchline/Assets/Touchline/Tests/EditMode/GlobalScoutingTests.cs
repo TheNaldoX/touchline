@@ -50,7 +50,7 @@ namespace Touchline.Tests
             Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.birthDate)&&p.rosterAsOf=="2026-10-05"));
             Assert.AreEqual(players.Length,players.Select(p=>p.id).Distinct().Count());
             Assert.AreEqual(players.Length,players.Select(p=>p.name.ToLowerInvariant()+"|"+p.birthDate).Distinct().Count());
-            Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.assessment)&&!string.IsNullOrEmpty(p.salarySource)&&p.valueSource.StartsWith("Estimation")||p.valueSource.StartsWith("Modele ouvert")));
+            Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.assessment)&&!string.IsNullOrEmpty(p.salarySource)&&p.valueSource.StartsWith("Estimation")));
             var published=players.Where(p=>p.salarySource.StartsWith("Base brute publiée MLSPA2026")).ToArray();
             Assert.AreEqual(603,published.Length,"Only unique full-name and concordant MLS club matches may use the dated public salary guide.");
             Assert.IsTrue(players.Except(published).All(p=>p.salarySource.StartsWith("Estimation")),"Unknown contracts and composite image-rights costs must remain explicit estimates.");
@@ -61,9 +61,10 @@ namespace Touchline.Tests
         {
             var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
             var messi=db.Find("45843");var ronaldo=db.Find("22774");var neymar=db.Find("132948");var wang=db.Find("365941");
-            Assert.GreaterOrEqual(messi.rating,30);Assert.AreEqual("Gauche",messi.preferredFoot);
-            Assert.AreEqual("Droit",ronaldo.preferredFoot);
-                        Assert.AreEqual(414200,messi.wage,"MLSPA annual base25MUSD converted using ECB15June2026 /52; guaranteed compensation is not added twice.");
+            Assert.AreEqual(89,messi.rating);Assert.AreEqual("Gauche",messi.preferredFoot);
+            Assert.AreEqual(84,ronaldo.rating);Assert.AreEqual("Droit",ronaldo.preferredFoot);
+            Assert.AreEqual(65,wang.rating);Assert.AreEqual(82,neymar.rating);
+            Assert.AreEqual(414200,messi.wage,"MLSPA annual base25MUSD converted using ECB15June2026 /52; guaranteed compensation is not added twice.");
             Assert.Greater(ronaldo.wage,3000000,"Public contract estimates must prevent recruitment at a reserve wage.");
             Assert.AreEqual(314950,neymar.wage);StringAssert.Contains("PAS salaire de base",neymar.salarySource);
             StringAssert.Contains("Estimation",neymar.assessment);StringAssert.Contains("25/09/2026",messi.assessment);

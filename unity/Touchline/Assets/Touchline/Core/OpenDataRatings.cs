@@ -13,6 +13,7 @@ namespace Touchline.Core
         public const int ModelVersion = 1;
         // Points ajoutes pour que la moyenne reelle du championnat (jeunes inclus) retombe sur LeagueMeans.
         const float AgeMixCompensation=2.5f;
+        public const float AgeMixCompensationValue=AgeMixCompensation;
         // Notes moyennes visees par championnat (tout l'effectif, 0-100). Choisies pour rester proches de l'echelle
         // sur laquelle le moteur a ete calibre ; c'est un parametre du modele, pas une donnee copiee.
         static readonly Dictionary<string, float> LeagueMeans = new Dictionary<string, float>

@@ -19,13 +19,13 @@ namespace Touchline.Tests
             foreach(var key in new[]{"rating","potential","attributes","development","estimate"})CollectionAssert.DoesNotContain(fields,key);
             Assert.That(catalog.inputSha256,Does.Match("^[0-9a-f]{64}$"));
         }
-        [Test] public void NoProprietaryRatingOrValueSourceRemains()
+        [Test] public void EaRatingEvidenceDoesNotCertifyWageOrContract()
         {
-            var players=Load().players;
-            Assert.IsTrue(players.All(p=>p.ratingProvider!="EA SPORTS"&&string.IsNullOrEmpty(p.valueUrl)),"Les notes viennent du modele ouvert ; aucune note EA ni valeur Transfermarkt.");
+            var players=Load().players.Where(p=>p.ratingProvider=="EA SPORTS").ToArray();Assert.Greater(players.Length,100);
             Assert.IsTrue(players.All(p=>p.contractStatus=="simulation"));
             var separatelySourced=players.Where(p=>p.salaryStatus!="simulation").ToArray();Assert.Greater(separatelySourced.Length,100);
-            Assert.IsTrue(separatelySourced.All(p=>!string.IsNullOrEmpty(p.salaryUrl)&&p.salaryDate!=""));
+            Assert.IsTrue(separatelySourced.All(p=>!string.IsNullOrEmpty(p.salaryUrl)&&p.salaryProvider!="EA SPORTS"&&p.salaryDate!=""),"An EA assessment must never certify remuneration; salary references require a separate source/date.");
+            Assert.IsTrue(separatelySourced.All(p=>p.salaryStatus=="reported-base-currency-converted"||p.salaryStatus=="public-estimate-fixed-cost"||p.salaryStatus=="public-estimate-composite-contract-cost"));
             StringAssert.Contains("Estimation Touchline",ProvenanceLabels.Salary(true));
             StringAssert.Contains("non vérifié",ProvenanceLabels.Contract(true));
         }

@@ -99,7 +99,7 @@ namespace Touchline.Core
                     if(pos!=null&&hit.position==Group(pos)&&(hit.positions==null||hit.positions.Length==0||hit.positions.Length>2))hit.positions=new[]{pos};
                     if(string.IsNullOrEmpty(hit.nationality)&&op.nats?.Length>0)hit.nationality=op.nats[0];
                     career[hit.id]=new OpenCareer{caps=op.caps,topClubs=op.topClubs,careerClubs=op.careerClubs};
-                    if(op.photo?.file!=null)photoOf[hit.id]=op.photo;
+                    if(op.photo?.file!=null&&!(op.photo.license??"").StartsWith("Attribution"))photoOf[hit.id]=op.photo;
                 }
                 else if(squad.Count+added.Count(a=>a.team==club)<MinSquadBeforeAdding&&by>=1975&&pos!=null)
                 {
@@ -109,12 +109,12 @@ namespace Touchline.Core
                     if(np.age<15||np.age>42)continue;
                     squad.Add(np);added.Add(np);rep.added++;
                     career[np.id]=new OpenCareer{caps=op.caps,topClubs=op.topClubs,careerClubs=op.careerClubs};
-                    if(op.photo?.file!=null)photoOf[np.id]=op.photo;
+                    if(op.photo?.file!=null&&!(op.photo.license??"").StartsWith("Attribution"))photoOf[np.id]=op.photo;
                 }
             }
             db.players=db.players.Concat(added).ToArray();
             rep.photos=photoOf.Count;
-            Rate(db,career,rep);
+            RateAdded(db,added,career,rep);
             foreach(var p in db.players)p.photo="";
             Photos=photoOf;
             return rep;
@@ -124,6 +124,19 @@ namespace Touchline.Core
         static int FreeNumber(List<PlayerData> squad,List<PlayerData> added,string club)
         {
             var used=new HashSet<int>(squad.Select(p=>p.number));for(int n=2;n<100;n++)if(!used.Contains(n))return n;return 99;
+        }
+        // Seuls les joueurs ajoutes (et ceux sans note) sont notes par le modele ouvert ; les autres gardent leur note.
+        public static void RateAdded(Database db,List<PlayerData> added,Dictionary<string,OpenCareer> career,OpenImportReport rep=null)
+        {
+            var todo=db.players.Where(p=>added.Contains(p)||p.attributes==null||p.attributes.Length==0||p.rating<=0).ToList();
+            foreach(var g in todo.GroupBy(p=>p.team))
+            {
+                var rated=db.players.Where(p=>p.team==g.Key&&!todo.Contains(p)).Select(p=>p.rating).ToList();
+                float mean=rated.Count>0?rated.Average():60f;
+                OpenDataRatings.RateSquad(g.ToList(),mean-OpenDataRatings.AgeMixCompensationValue,.5f,career);
+                if(rep!=null)rep.rated+=g.Count();
+            }
+            if(rep!=null)foreach(var g in db.players.Join(db.clubs,p=>p.team,c=>c.id,(p,c)=>new{c.league,p.rating}).GroupBy(x=>x.league))rep.LeagueAverage[g.Key??""]=g.Average(x=>x.rating);
         }
         // Notation de tous les joueurs de la base (remplace toute note heritee).
         public static void Rate(Database db,Dictionary<string,OpenCareer> career,OpenImportReport rep=null)

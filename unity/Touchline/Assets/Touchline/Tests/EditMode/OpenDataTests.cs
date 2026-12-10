@@ -9,7 +9,7 @@ namespace Touchline.Tests
         static Database Db()
         {
             var clubs=new[]{new ClubData{id="a",name="A",league="eng.1",annualRevenue=500},new ClubData{id="b",name="B",league="eng.1",annualRevenue=100},new ClubData{id="c",name="C",league="fra.2",annualRevenue=100},new ClubData{id="d",name="D",league="fra.2",annualRevenue=50}};
-            var pl=clubs.SelectMany(c=>Enumerable.Range(0,24).Select(i=>new PlayerData{id=c.id+i,name="Joueur "+c.id+i,team=c.id,age=18+i%17,rating=99,position=i==0||i==12?"GB":i<8?"DEF":i<16?"MIL":"ATT",positions=new[]{i==0||i==12?"GK":i<8?"CB":i<16?"CM":"ST"},source="x",photo="media/ea-1.webp"})).ToArray();
+            var pl=clubs.SelectMany(c=>Enumerable.Range(0,24).Select(i=>new PlayerData{id=c.id+i,name="Joueur "+c.id+i,team=c.id,age=18+i%17,rating=99,position=i==0||i==12?"GB":i<8?"DEF":i<16?"MIL":"ATT",positions=new[]{i==0||i==12?"GK":i<8?"CB":i<16?"CM":"ST"},source="x",photo="media/ea-1.webp",attributes=new[]{new AttributeValue{key="finishing",value=50}}})).ToArray();
             return new Database{leagues=new[]{new LeagueData{id="eng.1",tier=1},new LeagueData{id="fra.2",tier=2}},clubs=clubs,players=pl};
         }
         [Test] public void RatingsAreDeterministicAndBounded()
@@ -43,7 +43,7 @@ namespace Touchline.Tests
             Assert.Greater(gk.Attribute("gkReflexes"),gk.Attribute("finishing")+20);
             Assert.Greater(st.Attribute("finishing"),st.Attribute("standingTackle")+15);
         }
-        [Test] public void ImporterMatchesNamesAddsMissingAndClearsLegacyPhotos()
+        [Test] public void ImporterKeepsExistingRatingsAndRatesOnlyAddedPlayers()
         {
             var d=Db();d.players=d.players.Where(p=>p.id!="a23").ToArray();
             var open=new OpenDataFile{players=new[]{
@@ -53,7 +53,7 @@ namespace Touchline.Tests
             Assert.AreEqual(1,rep.matched);Assert.AreEqual(1,rep.added);Assert.AreEqual(before+1,d.players.Length);
             Assert.AreEqual(190,d.Find("a5").heightCm);Assert.IsNotNull(d.Find("wd-Q2"));Assert.AreEqual("ATT",d.Find("wd-Q2").position);
             Assert.IsTrue(d.players.All(p=>p.photo==""));Assert.AreEqual("CC BY-SA 4.0",OpenDataImporter.Photos["a5"].license);
-            Assert.IsTrue(d.players.All(p=>p.rating<92));
+            Assert.AreEqual(99,d.Find("a5").rating);Assert.Less(d.Find("wd-Q2").rating,92);
         }
         [Test] public void ValidateFlagsDuplicatesAndMissingKeeper()
         {
