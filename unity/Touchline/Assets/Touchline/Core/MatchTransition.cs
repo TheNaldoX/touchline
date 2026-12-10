@@ -28,7 +28,7 @@ namespace Touchline.Core
         const float TransitionRecoveryMin=.78f,TransitionRecoveryMax=.97f; // bornes du facteur de repli
         const float TransitionRunnerSpace=5f;       // espace libre (m) autour d'un partenaire lancé pour que la passe vers lui soit valorisée
         const float TransitionRunnerBonus=2.5f;       // points de score d'une passe vers un partenaire lancé dans l'espace en contre-attaque
-        const float TransitionCommitSlow=.15f;      // ralentissement du repli par unité d'engagement offensif (0-1) de l'équipe qui a perdu le ballon
+        const float TransitionCommitSlow=.3f;      // ralentissement du repli par unité d'engagement offensif (0-1) de l'équipe qui a perdu le ballon
         const float TransitionRunSpeed=1.05f;       // facteur de vitesse des coéquipiers qui s'élancent en contre-attaque
 
         const int TransitionPassedMin=6;            // adversaires de champ dépassés par le ballon pour qu'une récupération lance une contre-attaque, quelle que soit la mentalité
