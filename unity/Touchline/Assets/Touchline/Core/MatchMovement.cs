@@ -42,7 +42,7 @@ namespace Touchline.Core
                 if(!has&&p.slot>0&&slot.y>=MentalityBlockFromY&&m.clock-m.turnoverAt<MentalityCommit(t)*MentalityTransitionDelay)q.x=Math.Max(q.x,t.Position(p.slot,true,bx).x);
                 q=q*dir;
                 if(p.slot==0){p.intent="keeper";q=KeeperTarget(p);}
-                else if(p==owner){if(Point.Distance(p.carryTarget,p.position)<1)m.decision=Math.Min(m.decision,.1f);q=p.carryTarget;p.intent="carry";if(p.controlTime>0&&!MovingFootControl(p))q=p.position;}
+                else if(p==owner){if(Point.Distance(p.carryTarget,p.position)<1)m.decision=Math.Min(m.decision,.1f);if(p.slot>0&&OpponentsOnCarry(p,p.carryTarget)>=CarryCrowdReactCount)m.decision=Math.Min(m.decision,CarryCrowdReactDelay+(100-Skill(p,"composure"))*CarryCrowdReactPerPoint);q=p.carryTarget;p.intent="carry";if(p.controlTime>0&&!MovingFootControl(p))q=p.position;}
                 // Until contact, keep the visible supporting run instead of chasing the random endpoint.
                 else if(b.to==p.id&&b.kind!="none"&&b.elapsed>=0){q=ReceptionTarget(p);p.intent="receive";}
                 else if(!has){
@@ -63,10 +63,10 @@ namespace Touchline.Core
                     else if(coverPress[p.side]==i&&press&&t.pressing>.35f&&Point.Distance(p.position,focus)<(radius+3)*(1+Understanding(p.side)*UnderstandingCoverReach)){q=focus+(new Point(-dir*52.5f,0)-focus).Normalized*(4.8f-t.pressing*2);p.intent="cover";}
                     else{
                         // Track a runner only inside this player's zone; retain cover.
-                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0){float d=Point.Distance(o.position,q);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
+                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0){float d=Point.Distance(o.position,q)-(IsRunner(o,dir)?RunnerReachBonus:0);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
                         if(slot.y<60)threat=CloseGoalSideMark(p,threat,m.actors,dir);
                         bool boxMarked=boxMark[p.side][i]!=null;if(boxMarked){threat=boxMark[p.side][i];}
-                        if(threat!=null&&slot.y<60){q=boxMarked?Point.Lerp(q,threat.position-new Point(dir*BoxMarkGoalSide,0),BoxMarkPull):Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p));p.intent=threat==owner?"mark-carrier":"mark";}
+                        if(threat!=null&&slot.y<60){q=boxMarked?Point.Lerp(q,threat.position-new Point(dir*BoxMarkGoalSide,0),BoxMarkPull):Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p)+RunnerPull(p,threat,dir));p.intent=threat==owner?"mark-carrier":"mark";}
                         if(!boxMarked&&focusX< -24&&slot.y<60){float behind=slot.y<38?4.2f:1.2f;q.x=dir*Math.Max(-49,Math.Min(q.x*dir,focusX-behind));}
                         if(recovering&&!boxMarked){q.x-=dir*5;p.intent="recover";}
                     }

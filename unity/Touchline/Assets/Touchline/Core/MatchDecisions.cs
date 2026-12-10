@@ -68,6 +68,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // Le passeur juge la position d'un coéquipier en mouvement avec un temps de retard
  // (0,3 s pour une vision de 100, 0,9 s pour 0) : un appel lancé peut déjà être hors-jeu.
  float readLag=PassReadLagMin+(100-Skill(p,"vision"))*PassReadLagPerPoint; float lineRead=line+.1f;foreach(var mate in m.actors)if(!mate.sentOff&&mate.side==p.side&&mate!=p&&mate.slot>0){float beyond=mate.position.x*dir-line;if(beyond>.1f&&beyond<2f){lineRead+=Random()*Mathx.Clamp(2.0f-Skill(p,"vision")*.013f,.1f,1.8f);break;}}
+ int freeAheadState=-1;
  foreach(var mate in m.actors){if(mate.sentOff||GroundedAction(mate)||mate==p||mate.side!=p.side||(mate.position.x-mate.velocity.x*readLag)*dir>lineRead)continue;float d=Point.Distance(p.position,mate.position);if(d<3||d>22+t.directness*36)continue;  
  float forward=(mate.position.x-p.position.x)*dir;float space=Space(mate.position,1-p.side);  
  bool wing=Math.Abs(p.position.z)>19&&p.position.x*dir>27&&mate.position.x*dir>36&&Math.Abs(mate.position.z)<13;  
@@ -94,7 +95,8 @@ Actor best=null;float bestScore=-100;string kind="pass";
  if(candidate=="through" || candidate=="pass") score += 4*safety; // PATCH 0.42: Favorise activement la possession au sol 
  }  
  if(mate.slot==0&&p.position.x*dir>0)score-=7;  
- if(forward< -4&&pressure>4&&space<pressure)score-=5;  
+ if(forward< -4&&pressure>4&&space<pressure)score-=5;
+ score-=BackwardPassCost_(p,forward,pressure,ref freeAheadState);  
  // A weak passer under pressure recognises fewer ambitious options.  
  score-=aerial?(100-Skill(p,"vision"))*.02f:0;score+=(Random()-.5f)*(1.8f-Skill(p,"vision")*.01f)*DecisionNoiseFactor(p);  
  // Servir un partenaire marqué de près hors de la zone de finition, quand
@@ -136,6 +138,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // ballon joue la passe si elle reste disponible, au lieu de repartir en
  // conduite (arrêt, pivot, puis départ dans une autre direction).
  if(prepared&&best!=null)carryScore-=PreparedDeliveryCommitment;
+ if(best!=null&&p.slot>0&&OpponentsOnCarry(p,carry)>=CarryCrowdReactCount)carryScore-=CarryCrowdPassTolerance*CarryAwareness(p);
  // In the crossing zone a wide player delivers rather than dribbling to
  // the byline every time; good crossers more readily.
  if(p.slot>0&&Math.Abs(p.position.z)>17&&p.position.x*dir>25&&kind=="cross")carryScore-=3+(Skill(p,"crossing")-60)*.06f;

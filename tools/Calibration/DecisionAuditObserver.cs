@@ -11,7 +11,7 @@ namespace Touchline.Analysis
         public static readonly string[] Labels={
             "passe en arrière alors qu'un partenaire libre est devant",
             "tir d'angle fermé alors qu'un partenaire est libre dans la surface",
-            "conduite dans >=2 adversaires",
+            "conduite dans >=2 adversaires alors qu'un partenaire est libre",
             "dégagement sans pression",
             "passe vers une zone bondée (>=3 adversaires)",
             "gardien sorti trop loin sans danger",
@@ -103,7 +103,7 @@ namespace Touchline.Analysis
                     int ahead=0;foreach(var o in m.actors){
                         if(o.sentOff||o.side==a.side||o.slot<=0)continue;
                         var rel=o.position-a.position;if(rel.Length<3f&&Point.Dot(rel,a.velocity)>.5f*rel.Length*a.velocity.Length)ahead++;}
-                    if(ahead>=2&&Gate("c"+a.id,m.clock,6f))Counts[2]++;
+                    if(ahead>=2&&FreeForward(m,a,a.position,-3,25,false,dir)&&Gate("c"+a.id,m.clock,6f))Counts[2]++;
                 }
                 if(a.slot==0){
                     float off=a.position.x*dir+52.5f;
