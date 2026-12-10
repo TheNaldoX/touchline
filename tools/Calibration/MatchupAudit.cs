@@ -16,7 +16,7 @@ static partial class P{
  // Joue une affiche et ajoute aux mesures les contre-attaques de l'adversaire (camp 1) : nombre et tirs dans les 10 s.
  static MatchStats PlayWithCounters(Database db,(string home,string away,uint seed) f,Action<Tactic> configure,Action<double[]> store){
   CounterObserver co=null;MatchSimulation sim=null;
-  return Play(db,f.home,f.away,f.seed,configure,m=>store(MatchupRead(m).Concat(new double[]{co.Counters,co.CounterShots}).ToArray()),x=>sim=x,m=>{co??=new CounterObserver(sim.Direction,sd=>sim.Tactic(sd).counterAttack||sim.Tactic(1-sd).mentality>=MatchupCounterMentality,1);co.Sample(m);});
+  return Play(db,f.home,f.away,f.seed,configure,m=>store(MatchupRead(m).Concat(new double[]{co.Counters,co.CounterShots}).ToArray()),x=>sim=x,m=>{co??=new CounterObserver(sim.Direction,sd=>sim.State.turnoverCounter||sim.Tactic(sd).counterAttack||sim.Tactic(1-sd).mentality>=MatchupCounterMentality,1);co.Sample(m);});
  }
  const float MatchupCounterMentality=.65f; // mentalité adverse (0–1) à partir de laquelle le moteur déclenche la contre-attaque (MentalityOpenSpaceMin = .3 sur −1…+1)
  static void AuditMatchup(string[] args){

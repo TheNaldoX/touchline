@@ -99,6 +99,7 @@ namespace Touchline.Core
                 var p=m.actors[i];if(p.sentOff)continue;float maxSpeed=(4.1f+Skill(p,"sprintSpeed")*.043f)*(.74f+p.fitness*.0026f);
                 if(p.injured)maxSpeed*=.65f;if(p==owner)maxSpeed*=TransitionAttack(p)?.80f*TransitionCarrySpeed:.80f;if(p.intent=="shape"||p.intent=="support")maxSpeed*=.76f*(1+Drive(p)*DriveShapeSpeed);
                 if(p.intent=="counter"&&p!=owner)maxSpeed*=TransitionRunSpeed;
+                if(State.turnoverCounter&&p.side!=possession&&State.clock-State.turnoverAt<TransitionRecoveryWindow)maxSpeed*=TransitionRecoverySpeed;
                 if(p.intent=="press")maxSpeed*=(.83f+Tactic(p.side).pressing*.17f)*(1+Drive(p)*DrivePressSpeed);
                 MoveActor(p,targets[i],maxSpeed);
                 p.fitness=Mathx.Clamp(p.fitness-(Step*State.LegacyTimeScale)*(.012f+p.velocity.Length*p.velocity.Length*.0006f)*(1.2f-Skill(p,"stamina")*.004f)*FatigueFactor(p),15,100);
@@ -111,7 +112,7 @@ namespace Touchline.Core
         static float MentalityCommit(Tactic t)=>Mathx.Clamp((t.mentality-.5f)*2,-1,1);
         const float MentalityOpenSpaceMin=.3f;     // engagement adverse (−1…+1) à partir duquel le ballon récupéré lance une contre-attaque même sans consigne
         // Contre-attaque : consigne explicite, ou adversaire engagé qui a laissé de l'espace derrière lui.
-        bool CounterOn(int side)=>Tactic(side).counterAttack||MentalityCommit(Tactic(1-side))>=MentalityOpenSpaceMin;
+        bool CounterOn(int side)=>Tactic(side).counterAttack||MentalityCommit(Tactic(1-side))>=MentalityOpenSpaceMin||State.turnoverCounter&&State.possessionSide==side;
         const float MentalityCounterRunBonus=10f;   // m : course supplémentaire des contre-attaquants face à un adversaire engagé à +1
         const float MentalityBlockFromY=36f;       // profondeur (0-100) à partir de laquelle un poste est « devant » l'arrière-garde
         const float MentalityTransitionDelay=6f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1

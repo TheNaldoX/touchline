@@ -216,6 +216,7 @@ namespace Touchline.Core
         public List<string> restartWall=new List<string>();
         public int engineVersion=2, possessionSide=-1;
         public float turnoverAt=-100, shotXg;
+        public bool turnoverCounter; // le dernier ballon récupéré l'a été face à un bloc dépassé (contre-attaque, voir MatchTransition)
         // Explicit match delegation only; persisted so a resumed stoppage is not reviewed twice.
         public float delegatedReviewAt, delegatedStopUntil=-1; public bool delegatedHalfReviewed;
         public float awayReviewAt=480, awayBaseLine=.45f, awayBaseTempo=.5f, awayBaseRisk=.5f;
