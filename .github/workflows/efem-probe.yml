@@ -8,20 +8,16 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Probe EFEM pages (permission granted by site author)
+      - name: Probe EFEM page data (permission granted by site author)
         run: |
           UA="TouchlineOpenData/0.1 (https://github.com/TheNaldoX/touchline; permission granted by site author)"
-          U="https://efem.club/players/85139014-Kylian-Mbapp%C3%A9"
-          echo "=== markdown page"; curl -sS -m 30 -A "$UA" -H "Accept: text/markdown" -D - "$U" | head -c 5000; echo
-          sleep 2; curl -sS -m 30 -A "$UA" "$U" -o p.html; wc -c p.html
-          echo "=== links attrs"; grep -oE 'href="[^"]*(attribute|attr)[^"]*"' p.html | sort -u | head
-          echo "=== text"; python3 - <<'P'
-          import re,html
+          curl -sS -m 30 -A "$UA" "https://efem.club/players/85139014-Kylian-Mbapp%C3%A9" -o p.html
+          python3 - <<'P'
+          import re
           s=open('p.html',encoding='utf-8',errors='ignore').read()
-          s=re.sub(r'<script[^>]*>.*?</script>|<style.*?</style>','',s,flags=re.S)
-          t=html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)))
-          print(t[:6000])
-          m=re.findall(r'"(?:currentAbility|potentialAbility|ca|pa|attributes)"\s*:[^,}]{0,80}',s)
-          print(m[:10])
+          m=re.search(r'\{"@context":"https://schema.org","@type":"Person".*?\}\s*</script>',s,re.S)
+          print("JSONLD",(m.group(0) if m else "none")[:3500])
+          for kw in ["Finishing","finishing","Current Ability","currentAbility","Potential","potential","Pace"]:
+              for mm in list(re.finditer(kw,s))[:2]:
+                  print("KW",kw,repr(s[max(0,mm.start()-150):mm.start()+250]))
           P
-          sleep 2; echo "=== search"; curl -sS -m 30 -A "$UA" -G "https://efem.club/.well-known/search" --data-urlencode "q=Mbappe Real Madrid" | grep -n "players/" | head -8 | cut -c1-300
