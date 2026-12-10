@@ -97,7 +97,7 @@ namespace Touchline.Core
             HoldBackLine(m.actors,possession);
             for(int i=0;i<22;i++){
                 var p=m.actors[i];if(p.sentOff)continue;float maxSpeed=(4.1f+Skill(p,"sprintSpeed")*.043f)*(.74f+p.fitness*.0026f);
-                if(p.injured)maxSpeed*=.65f;if(p==owner)maxSpeed*=.80f;if(p.intent=="shape"||p.intent=="support")maxSpeed*=.76f*(1+Drive(p)*DriveShapeSpeed);
+                if(p.injured)maxSpeed*=.65f;if(p==owner)maxSpeed*=TransitionAttack(p)?.80f*TransitionCarrySpeed:.80f;if(p.intent=="shape"||p.intent=="support")maxSpeed*=.76f*(1+Drive(p)*DriveShapeSpeed);
                 if(p.intent=="counter"&&p!=owner)maxSpeed*=TransitionRunSpeed;
                 if(p.intent=="press")maxSpeed*=(.83f+Tactic(p.side).pressing*.17f)*(1+Drive(p)*DrivePressSpeed);
                 MoveActor(p,targets[i],maxSpeed);
@@ -114,7 +114,7 @@ namespace Touchline.Core
         bool CounterOn(int side)=>Tactic(side).counterAttack||MentalityCommit(Tactic(1-side))>=MentalityOpenSpaceMin;
         const float MentalityCounterRunBonus=10f;   // m : course supplémentaire des contre-attaquants face à un adversaire engagé à +1
         const float MentalityBlockFromY=36f;       // profondeur (0-100) à partir de laquelle un poste est « devant » l'arrière-garde
-        const float MentalityTransitionDelay=3f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1
+        const float MentalityTransitionDelay=5f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1
         const float PressRadiusBase=8f,PressRadiusPerPressing=12f; // m : rayon d'engagement du presseur = base + pressing (0-1) × pente
         // Meet a travelling pass at a reachable point instead of blindly running
         // to its original endpoint. Heights exclude balls still out of reach.

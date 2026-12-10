@@ -12,8 +12,9 @@ namespace Touchline.Analysis
         public const float ShotWindow=10;     // délai maximal entre la récupération et le tir (s)
         public const int CommittedMin=5;      // joueurs de champ adverses dépassés par le ballon pour parler de bloc engagé
         public const float OwnHalfMax=10;     // le ballon est gagné au plus à cette abscisse (m, repère du vainqueur) : sinon ce n'est pas une contre-attaque
-        public int Counters,CounterShots;
-        sealed class Pending { public int side;public float time;public bool shot; }
+        public const float ThirdX=17.5f;       // le ballon atteint le dernier tiers (m, repère du vainqueur)
+        public int AllShots,ShotsSoonAfterTurnover,Counters,CounterShots,CounterThird,CounterLost;
+        sealed class Pending { public int side;public float time;public bool shot,third,lost; }
         readonly List<Pending> pending=new List<Pending>();
         readonly Func<int,int> direction;
         float prevTurnover=-100;int seen;
@@ -25,13 +26,15 @@ namespace Touchline.Analysis
             for(int i=seen;i<state.events.Count;i++){
                 var e=state.events[i];
                 if(e.kind!="shot")continue;
+                AllShots++;if(state.clock-state.turnoverAt<ShotWindow)ShotsSoonAfterTurnover++;
                 foreach(var p in pending)if(p.side==e.side&&!p.shot)p.shot=true;
             }
             seen=state.events.Count;
+            foreach(var p in pending){if(state.ball.side==p.side&&state.ball.position.x*direction(p.side)>=ThirdX)p.third=true;if(state.ball.owner!=null&&state.ball.side!=p.side)p.lost=true;}
             for(int i=pending.Count-1;i>=0;i--){
                 var p=pending[i];
                 if(state.clock-p.time<ShotWindow&&!state.halfTime&&!state.finished)continue;
-                if(p.shot)CounterShots++;
+                if(p.shot)CounterShots++;if(p.third)CounterThird++;if(p.lost)CounterLost++;
                 pending.RemoveAt(i);
             }
             if(state.turnoverAt!=prevTurnover&&state.turnoverAt>=0&&state.ball.owner!=null){
