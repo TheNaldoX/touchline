@@ -104,7 +104,7 @@ namespace Touchline.Core
             MaintainExitContact();
         }
         bool ProtectingLead(int side)=>State.Minute>=70&&State.score[side]>State.score[1-side]&&Tactic(side).mentality<.5f;
-        float DecisionInterval(Actor p)=>(1.9f-Tactic(p.side).tempo*1.05f+(100-Skill(p,"vision"))*.003f+(ProtectingLead(p.side)?.4f:0))*(TransitionAttack(p)?TransitionDecisionScale+(70-Skill(p,"vision"))*TransitionDecisionPerVision:1);
+        float DecisionInterval(Actor p)=>(1.9f-Tactic(p.side).tempo*1.05f+(100-Skill(p,"vision"))*.003f+(ProtectingLead(p.side)?.4f:0))*(TransitionAttack(p)?TransitionDecisionScale+(75-Skill(p,"vision"))*TransitionDecisionPerVision:1);
         public void ResumeHalf(){if(!State.halfTime)return;State.halfTime=false;State.period=2;PlaceKickoffPlayers(1);Restart("kickoff",1,new Point(),3);}
         public void PlayToEnd(){Advance(State.HalfDuration*2);ResumeHalf();Advance(State.HalfDuration*2);}
         void Restart(string kind,int side,Point position,float duration)

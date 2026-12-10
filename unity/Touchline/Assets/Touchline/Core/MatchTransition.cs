@@ -9,16 +9,16 @@ namespace Touchline.Core
         const float TransitionCarrySpace=6f;        // espace libre (m) autour de la cible de conduite à partir duquel le porteur attaque l'espace
         const float TransitionCarryBonus=5f;        // points de score de conduite ajoutés quand l'espace est ouvert (contre-attaque)
         const float TransitionThroughBonus=2f;      // points de score ajoutés à une passe en profondeur pendant une contre-attaque
-        const float TransitionShootDistance=26f;    // distance de frappe en contre-attaque (m) d'un joueur au sang-froid moyen (60), lancé et angle ouvert
-        const float TransitionShootPerComposure=.2f, TransitionShootMin=20f, TransitionShootMax=32f; // m par point de sang-froid au-dessus de 60, bornes
+        const float TransitionShootDistance=24f;    // distance de frappe en contre-attaque (m) d'un joueur au sang-froid moyen (68), lancé et angle ouvert
+        const float TransitionShootPerComposure=.2f, TransitionShootMin=20f, TransitionShootMax=32f; // m par point de sang-froid au-dessus de 68, bornes
         const float TransitionShotMinOpening=.15f;   // angle de tir minimal (rad) pour frapper en contre-attaque
         const float TransitionShotMinSpace=.9f;    // espace minimal autour du tireur (m) pour frapper en contre-attaque
         const float TransitionShotPassMargin=.95f;  // le tir est choisi si sa chance vaut ce multiple de celle de la meilleure passe
         const float TransitionDecisionScale=.6f;    // facteur sur le délai entre deux décisions du porteur en contre-attaque (jeu plus vif)
         const float TransitionDecisionPerVision=.004f; // s par point de vision manquant : le meneur lucide enchaîne plus vite
         const float TransitionForwardWeight=.45f;   // poids du gain vers l'avant d'une passe pendant une contre-attaque (0,22 auparavant)
-        const float TransitionCarrySpeedBase=1.05f;  // facteur de vitesse du porteur de niveau moyen (vitesse de pointe et dribble à 65) qui conduit en contre-attaque
-        const float TransitionCarrySpeedSlope=.004f, TransitionCarrySpeedMin=.97f, TransitionCarrySpeedMax=1.15f; // pente par point de (vitesse + dribble)/2 au-dessus de 65, bornes
+        const float TransitionCarrySpeedBase=1.04f;  // facteur de vitesse du porteur de niveau moyen (vitesse de pointe et dribble à 65) qui conduit en contre-attaque
+        const float TransitionCarrySpeedSlope=.004f, TransitionCarrySpeedMin=.97f, TransitionCarrySpeedMax=1.15f; // pente par point de (vitesse + dribble)/2 au-dessus de 70, bornes
         const float TransitionPreferredExtra=14f;   // m : longueur de passe préférée en plus pendant une contre-attaque (on joue long vers l'espace)
         const float TransitionLongForward=12f;      // gain vers l'avant (m) à partir duquel une passe de contre-attaque est valorisée
         const float TransitionLongForwardBonus=6f;  // points de score d'une passe longue vers l'avant en contre-attaque (pondérés par la sécurité)
@@ -51,13 +51,13 @@ namespace Touchline.Core
         }
 
         // Vitesse du porteur en contre-attaque : vitesse de pointe et dribble.
-        float TransitionCarrySpeed(Actor p)=>Mathx.Clamp(TransitionCarrySpeedBase+((Skill(p,"sprintSpeed")+Skill(p,"dribbling"))*.5f-65)*TransitionCarrySpeedSlope,TransitionCarrySpeedMin,TransitionCarrySpeedMax);
+        float TransitionCarrySpeed(Actor p)=>Mathx.Clamp(TransitionCarrySpeedBase+((Skill(p,"sprintSpeed")+Skill(p,"dribbling"))*.5f-70)*TransitionCarrySpeedSlope,TransitionCarrySpeedMin,TransitionCarrySpeedMax);
 
         // Distance de frappe en contre-attaque : le sang-froid permet de frapper avant d'être fermé.
-        float TransitionShotReach(Actor p)=>Mathx.Clamp(TransitionShootDistance+(Skill(p,"composure")-60)*TransitionShootPerComposure,TransitionShootMin,TransitionShootMax);
+        float TransitionShotReach(Actor p)=>Mathx.Clamp(TransitionShootDistance+(Skill(p,"composure")-68)*TransitionShootPerComposure,TransitionShootMin,TransitionShootMax);
 
         // Lecture du jeu du porteur (vision) : amplifie les passes de contre-attaque (0,6 à 1,4 fois).
-        float TransitionVisionFactor(Actor p)=>Mathx.Clamp(Skill(p,"vision")/70f,.6f,1.4f);
+        float TransitionVisionFactor(Actor p)=>Mathx.Clamp(Skill(p,"vision")/75f,.6f,1.4f);
 
         // Contre-attaque en cours pour l'équipe de p : ballon récupéré il y a moins de 5 s face à un adversaire engagé.
         bool TransitionAttack(Actor p)=>p.slot>0&&CounterOn(p.side)&&State.clock-State.turnoverAt<5;
