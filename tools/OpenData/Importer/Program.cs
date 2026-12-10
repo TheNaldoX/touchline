@@ -47,7 +47,7 @@ static class P
   var provPath=Path.Combine(data,"data-provenance.json");var prov=JsonNode.Parse(File.ReadAllText(provPath));var pa=prov["players"].AsArray();
   var have=pa.Select(n=>n["id"].ToString()).ToHashSet();
   foreach(var p in db.players.Where(p=>!have.Contains(p.id)))pa.Add(JsonNode.Parse(JsonSerializer.Serialize(new{id=p.id,baselineClub=p.team,identityUrl=p.source,rosterUrl="",rosterAsOf="",ratingProvider="Touchline",ratingEdition="modele ouvert v1",ratingUrl="https://github.com/TheNaldoX/touchline/blob/main/docs/open-data.md",ratingDate="2026-12-10",valueUrl="",valueDate="",referenceValue=0,salaryStatus="simulation",contractStatus="simulation"})));
-  foreach(var n in pa)if(applied.TryGetValue(n["id"].ToString(),out var eid)){n["ratingProvider"]="EFEM.club";n["ratingEdition"]="FM27 (avec autorisation de l'auteur)";n["ratingUrl"]="https://efem.club/players/"+eid;n["ratingDate"]="2026-12-10";}
+  foreach(var n in pa)if(applied.TryGetValue(n["id"].ToString(),out var eid)){n["ratingProvider"]="EFEM.club";n["ratingEdition"]="FM27";n["ratingUrl"]="https://efem.club/players/"+eid;n["ratingDate"]="2026-12-10";}
   File.WriteAllText(provPath,prov.ToJsonString(new JsonSerializerOptions{Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping}));
   string pdir=Path.Combine(a[1],"StreamingAssets","Portraits");if(Directory.Exists(pdir))Directory.Delete(pdir,true);Directory.CreateDirectory(pdir);
   var entries=OpenDataImporter.Photos.OrderBy(k=>k.Key,StringComparer.Ordinal).Select(k=>new{player=k.Key,file=k.Value.file,author=k.Value.author,license=k.Value.license}).ToList();

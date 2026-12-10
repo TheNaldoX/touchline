@@ -1,5 +1,7 @@
 # Attributions
 
+Notes : EFEM.club (avec autorisation). Notes EFEM.club utilisées avec l'accord de l'auteur du site.
+
 Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, CC BY, CC BY-SA), redimensionnées. Données joueurs : Wikidata (CC0).
 
 Notes, potentiel et valeurs : modèle ouvert Touchline (docs/open-data.md), sans donnée EA, SoFIFA, Transfermarkt ni Football Manager.
