@@ -26,8 +26,9 @@ namespace Touchline.Core
                 if(PreparingFootDelivery(p)&&(b.owner!=p.id||p.sentOff)){p.action=p.velocity.Length>.4f?"run":"idle";p.actionTime=0;}
                 if(p.sentOff){targets[i]=p.position;continue;}var dir=Direction(p.side);var has=possession==p.side;var t=Tactic(p.side);var slot=(has?t.withBall:t.withoutBall)[p.slot];var bx=b.position.x*dir;
                 var q=RoleShape(p,t.Position(p.slot,has,bx),has);p.intent=has?"support":"shape";
-                q.z+=b.position.z*dir*(has?.12f:.34f);
+                q.z+=b.position.z*dir*(has?.12f:.34f*DefensiveShiftFactor(Tactic(1-p.side).width));if(!has&&p.slot>0)q.z*=DefensiveSpreadFactor(Tactic(1-p.side).width);
                 if(!has&&p.slot>0&&slot.y<60){float danger=Mathx.Clamp((-bx-20)/22,0,1)*(1-Mathx.Clamp(Math.Abs(b.position.z)/24,0,1));q.z*=1-.45f*danger;}
+                if(has&&p.slot>0&&slot.duty!="defend"&&owner!=null&&p!=owner)q.z=HalfSpaceLane(q.z,b.position.z*dir,t.width);
                 if(has&&p.slot>0){q.x+=slot.duty=="attack"?5:slot.duty=="defend"?-5:0;InstructionWithBall(p,t,ref q);
                     if(transition&&CounterOn(p.side)&&slot.duty!="defend"){q.x+=8+Math.Max(0,MentalityCommit(Tactic(1-p.side)))*MentalityCounterRunBonus;p.intent="counter";}
                     if(slot.duty=="defend")q.x=Math.Min(q.x,bx-7);
@@ -115,7 +116,7 @@ namespace Touchline.Core
         bool CounterOn(int side)=>Tactic(side).counterAttack||MentalityCommit(Tactic(1-side))>=MentalityOpenSpaceMin||State.turnoverCounter&&State.possessionSide==side;
         const float MentalityCounterRunBonus=10f;   // m : course supplémentaire des contre-attaquants face à un adversaire engagé à +1
         const float MentalityBlockFromY=36f;       // profondeur (0-100) à partir de laquelle un poste est « devant » l'arrière-garde
-        const float MentalityTransitionDelay=3f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1
+        const float MentalityTransitionDelay=2f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1
         const float PressRadiusBase=8f,PressRadiusPerPressing=12f; // m : rayon d'engagement du presseur = base + pressing (0-1) × pente
         // Meet a travelling pass at a reachable point instead of blindly running
         // to its original endpoint. Heights exclude balls still out of reach.

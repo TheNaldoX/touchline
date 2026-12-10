@@ -123,7 +123,7 @@ namespace Touchline.Core
             State.ball.offsidePlayersMask=OffsideSnapshotKnown;
             State.ball.held=false;State.ball.keeperDistribution=false;State.ball.goalAttempt=false;State.ball.saveCredited=false;
             var m=State;var changed=m.possessionSide>=0&&m.possessionSide!=p.side;
-            if(changed){m.turnoverAt=m.clock;m.turnoverCounter=OutnumberedDefence(p);m.metrics[p.side].recoveries++;if(p.position.x*Direction(p.side)>12)m.metrics[p.side].highRecoveries++;if(Tactic(p.side).counterAttack)m.metrics[p.side].counters++;m.metrics[1-p.side].possessionChain=0;}
+            if(changed){if(m.assistSide!=p.side)m.assistFrom=null;m.turnoverAt=m.clock;m.turnoverCounter=OutnumberedDefence(p);m.metrics[p.side].recoveries++;if(p.position.x*Direction(p.side)>12)m.metrics[p.side].highRecoveries++;if(Tactic(p.side).counterAttack)m.metrics[p.side].counters++;m.metrics[1-p.side].possessionChain=0;}
             m.possessionSide=p.side;m.ball.controlOrigin=m.ball.position;m.ball.controlElapsed=0;m.ball.controlDuration=.16f+(100-Skill(p,"ballControl"))*.003f;m.ball.owner=p.id;m.ball.side=p.side;m.ball.lastTouch=p.side;m.ball.lastTouchId=p.id;m.ball.kind="none";m.ball.to=null;m.ball.directThrow=false;m.ball.goalAttempt=false;m.ball.passEligible=false;m.ball.velocity=new Point();m.carryTime=0;
             p.controlTime=.12f+(100-Skill(p,"ballControl"))*.003f;m.decision=DecisionInterval(p)*.55f;p.action="control";p.actionTime=.3f;p.carryTarget=ChooseCarry(p);PrepareBodyControl(p);
         }

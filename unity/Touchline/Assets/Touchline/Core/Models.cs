@@ -117,7 +117,7 @@ namespace Touchline.Core
             if(shape=="3-4-2-1")withoutBall=new[]{new Slot("GK",50,5),new Slot("CB",24,25),new Slot("CB",50,24),new Slot("CB",76,25),new Slot("LM",8,48),new Slot("CM",36,46),new Slot("CM",64,46),new Slot("RM",92,48),new Slot("AM",32,68),new Slot("AM",68,68),new Slot("ST",50,83)};
             withBall=withoutBall.Select((s,i)=>new Slot(s.role,s.x,Math.Min(91,s.y+(i==0?2:s.role=="LB"||s.role=="RB"?17:9))){duty=s.role=="CB"||s.role=="DM"?"defend":s.role=="ST"?"attack":"support"}).ToArray();
         }
-        public const float MentalityDepthShift=3f; // m : avancée du bloc avec le ballon par unité de mentalité (0-1)
+        public const float MentalityDepthShift=1.5f; // m : avancée du bloc avec le ballon par unité de mentalité (0-1)
         public Point Position(int slot, bool possession, float ballX)
         {
             var p = (possession ? withBall : withoutBall)[slot];
@@ -181,7 +181,7 @@ namespace Touchline.Core
         public bool goalAttempt, shotOnTarget, onTargetCounted,saveCredited;
         public int shotSide,saveSide;
     }
-    [Serializable] public class MatchEvent { public string kind, player, receiver, text; public float time, xg; public int side; public Point position; public bool hasOutgoingFitness; public float observedOutgoingFitness; }
+    [Serializable] public class MatchEvent { public string kind, player, receiver, text; public float time, xg; public int side; public Point position; public string assist; /* passeur décisif d'un but (id), null sinon ; absent des anciennes sauvegardes */ public bool hasOutgoingFitness; public float observedOutgoingFitness; }
     [Serializable] public class PendingSubstitution { public int side;public string outgoing,incoming; }
     [Serializable] public class TeamMetrics
     {
@@ -216,6 +216,7 @@ namespace Touchline.Core
         public List<string> restartWall=new List<string>();
         public int engineVersion=2, possessionSide=-1;
         public float turnoverAt=-100, shotXg;
+        public string assistFrom,assistTo;public float assistAt=-100;public int assistSide; // dernière passe vers un partenaire (passeur, receveur, instant, camp) pour créditer la passe décisive
         public bool turnoverCounter; // le dernier ballon récupéré l'a été face à un bloc dépassé (contre-attaque, voir MatchTransition)
         // Explicit match delegation only; persisted so a resumed stoppage is not reviewed twice.
         public float delegatedReviewAt, delegatedStopUntil=-1; public bool delegatedHalfReviewed;

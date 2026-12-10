@@ -11,7 +11,7 @@ namespace Touchline.Tests
         [Test] public void FreeBackwardPassIsCounted()
         {
             // Le passeur à (0,0) sans pression joue en arrière vers un coéquipier marqué alors qu'un autre est libre à 15 m devant.
-            var m=new MatchState{phase="play",actors=new[]{A("p",0,5,0,0),A("back",0,3,-12,0),A("free",0,9,15,5),A("opp",1,4,-12,1)},
+            var m=new MatchState{phase="play",actors=new[]{A("p",0,5,0,0),A("back",0,3,-12,0),A("free",0,9,15,5),A("opp",1,4,-12,1),A("d1",1,2,40,20),A("d2",1,3,45,-20)},
                 ball=new BallState{kind="pass",from="p",start=new Point(0,0),end=new Point(-12,0),duration=1,elapsed=.1f,side=0}};
             var o=new DecisionAuditObserver(Dir);o.Sample(m);
             Assert.AreEqual(1,o.Counts[0]);
@@ -22,6 +22,45 @@ namespace Touchline.Tests
                 ball=new BallState{kind="pass",from="p",start=new Point(0,0),end=new Point(-12,0),duration=1,elapsed=.1f,side=0}};
             var o=new DecisionAuditObserver(Dir);o.Sample(m);
             Assert.AreEqual(0,o.Counts[0]);
+        }
+        [Test] public void OffsideTeammateIsNotAFreeForwardOption()
+        {
+            // Coup franc : le seul partenaire libre devant est hors-jeu (derniers adversaires à x=5 et x=8, lui à x=15) : la passe en arrière est logique.
+            var m=new MatchState{phase="play",actors=new[]{A("p",0,5,0,0),A("back",0,3,-12,0),A("off",0,9,15,5),A("opp",1,4,-12,1),A("d1",1,2,5,20),A("d2",1,3,8,-20)},
+                ball=new BallState{kind="pass",from="p",start=new Point(0,0),end=new Point(-12,0),duration=1,elapsed=.1f,side=0}};
+            var o=new DecisionAuditObserver(Dir);o.Sample(m);
+            Assert.AreEqual(0,o.Counts[0]);
+        }
+        [Test] public void WidthStretchesDefenceSwitchesAndIsNeutralAtHalf()
+        {
+            Assert.AreEqual(1f,MatchSimulation.DefensiveShiftFactor(.5f),1e-6f);
+            Assert.AreEqual(1f,MatchSimulation.DefensiveSpreadFactor(.5f),1e-6f);
+            Assert.Less(MatchSimulation.DefensiveShiftFactor(.8f),MatchSimulation.DefensiveShiftFactor(.2f));   // attaque large : la défense glisse moins vers le ballon
+            Assert.Greater(MatchSimulation.DefensiveSpreadFactor(.8f),MatchSimulation.DefensiveSpreadFactor(.2f)); // et s'écarte
+            Assert.AreEqual(0f,MatchSimulation.SwitchBonus(.5f,1f),1e-6f);
+            Assert.Greater(MatchSimulation.SwitchBonus(.8f,1f),MatchSimulation.SwitchBonus(.8f,.3f)); // côté encombré : changement d'aile plus tentant
+            Assert.Less(MatchSimulation.SwitchBonus(.2f,1f),0f);                                      // attaque étroite : on garde le ballon du même côté
+        }
+        [Test] public void GoalEventCarriesTheAssisterAndOldEventsStayValid()
+        {
+            var events=new System.Collections.Generic.List<MatchEvent>{
+                new MatchEvent{kind="goal",player="a",assist="b"},new MatchEvent{kind="goal",player="a"},new MatchEvent{kind="shot",player="c"}};
+            var lines=MatchContributions.Count(events);
+            Assert.AreEqual(2,lines["a"].goals);Assert.AreEqual(1,lines["b"].assists);Assert.IsFalse(lines.ContainsKey("c"));
+            var back=UnityEngine.JsonUtility.FromJson<MatchEvent>("{\"kind\":\"goal\",\"player\":\"a\"}"); // ancienne sauvegarde sans passeur
+            Assert.IsNull(back.assist);
+            var round=UnityEngine.JsonUtility.FromJson<MatchEvent>(UnityEngine.JsonUtility.ToJson(events[0]));
+            Assert.AreEqual("b",round.assist);
+        }
+        [Test] public void CounterModeLastsLongEnoughToReachTheShootingZone()
+        {
+            Assert.Greater(MatchSimulation.TransitionWindow,5f);
+            Assert.LessOrEqual(MatchSimulation.TransitionWindow,CounterObserver.ShotWindow);
+        }
+        [Test] public void MentalityAttackLeversStayProportionate()
+        {
+            Assert.LessOrEqual(Tactic.MentalityDepthShift,2f);
+            Assert.LessOrEqual(MatchSimulation.LongShotMentalityShift,.004f);
         }
         [Test] public void RunnerIsAnAttackerMovingTowardTheDefendersGoal()
         {

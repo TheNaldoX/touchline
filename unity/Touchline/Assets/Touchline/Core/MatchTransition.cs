@@ -13,7 +13,7 @@ namespace Touchline.Core
         const float TransitionShootPerComposure=.15f, TransitionShootMin=20f, TransitionShootMax=32f; // m par point de sang-froid au-dessus de 68, bornes
         const float TransitionShotMinOpening=.15f;   // angle de tir minimal (rad) pour frapper en contre-attaque
         const float TransitionShotMinSpace=.9f;    // espace minimal autour du tireur (m) pour frapper en contre-attaque
-        const float TransitionShotPassMargin=1.25f;  // le tir est choisi si sa chance vaut ce multiple de celle de la meilleure passe
+        const float TransitionShotPassMargin=.8f;  // le tir est choisi si sa chance vaut ce multiple de celle de la meilleure passe
         const float TransitionDecisionScale=.6f;    // facteur sur le délai entre deux décisions du porteur en contre-attaque (jeu plus vif)
         const float TransitionDecisionPerVision=.004f; // s par point de vision manquant : le meneur lucide enchaîne plus vite
         const float TransitionForwardWeight=.38f;   // poids du gain vers l'avant d'une passe pendant une contre-attaque (0,22 auparavant)
