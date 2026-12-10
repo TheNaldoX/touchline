@@ -36,6 +36,14 @@ namespace Touchline
         const float LaneHalfLength=18f,LaneHalfWidth=12f; // m : couloirs de passe gardés autour du regard (paysage)
         const float PortraitMinimumDistance=38f,MinimumDistance=46f,WideDistance=70f; // m à zoom 1
         public const float PortraitFocusFollow=.8f,PortraitFocusLimit=27f; // part de l'écart latéral du ballon suivie, borne (m)
+        // Anticipation de la caméra : le regard devance le ballon de LookAheadSeconds x vitesse horizontale (m/s), borné à LookAheadMax m.
+        // La caméra amortie (SmoothDamp) lisse ensuite le déplacement ; un ballon immobile ou tenu ne décale rien.
+        public const float LookAheadSeconds=.2f,LookAheadMax=4f;
+        public static Vector3 LookAhead(float velocityX,float velocityZ)
+        {
+            var ahead=new Vector3(velocityX,0,velocityZ)*LookAheadSeconds;
+            return Vector3.ClampMagnitude(ahead,LookAheadMax);
+        }
         // Point regardé par la caméra télé : suit la longueur, n'accompagne qu'une partie de l'écart latéral.
         public static Vector3 LiveTarget(Vector3 ball,bool portrait,bool setPiece)
         {

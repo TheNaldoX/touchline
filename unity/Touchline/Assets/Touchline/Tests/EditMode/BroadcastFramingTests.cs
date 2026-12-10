@@ -115,6 +115,12 @@ namespace Touchline.Tests
         }
         [TestCase("Entraînement","entrainement")][TestCase("Prêts et agents","PRETS")]
         public void MenuSearchAcceptsUnaccentedQueries(string title,string query)=>Assert.IsTrue(TouchlineApp.DirectoryMatches(title,query));
+        [Test] public void LookAheadLeadsTheBallAndIsBounded()
+        {
+            Assert.AreEqual(Vector3.zero,BroadcastFraming.LookAhead(0,0));
+            Assert.AreEqual(2f,BroadcastFraming.LookAhead(10,0).x,.001f);
+            Assert.AreEqual(BroadcastFraming.LookAheadMax,BroadcastFraming.LookAhead(60,80).magnitude,.001f);
+        }
         static void Check(Camera c,Vector3 world){var p=c.WorldToViewportPoint(world);Assert.Greater(p.z,0);Assert.Less(p.z,c.farClipPlane-1,"A fitted point must not be culled by the far plane");Assert.That(p.x,Is.InRange(.10f,.9f));Assert.That(p.y,Is.InRange(.10f,.9f));}
     }
 }

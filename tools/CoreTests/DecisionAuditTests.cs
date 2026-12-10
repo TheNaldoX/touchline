@@ -30,6 +30,13 @@ namespace Touchline.Tests
             Assert.IsFalse(MatchSimulation.IsRunner(still,1));
             Assert.IsFalse(MatchSimulation.IsRunner(away,1));
         }
+        [Test] public void MentalityShiftsTheBlockWithTheBallByTheDeclaredDepth()
+        {
+            var calm=new Tactic{mentality=.2f};var bold=new Tactic{mentality=.8f};
+            float gap=bold.Position(9,true,0).x-calm.Position(9,true,0).x;
+            Assert.AreEqual(.6f*Tactic.MentalityDepthShift,gap,.001f);
+            Assert.LessOrEqual(Tactic.MentalityDepthShift,4f,"cost proportionate : l'avancée du bloc reste modeste");
+        }
         [Test] public void ConstantsKeepTheCorrectionsBounded()
         {
             Assert.Greater(MatchSimulation.BackwardPassCost,0);
