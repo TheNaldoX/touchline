@@ -17,7 +17,7 @@ jobs:
           path: cache-efem
           key: efem-cache-${{ github.run_id }}
           restore-keys: efem-cache-
-      - run: python3 tools/OpenData/fetch_efem.py unity/Touchline/Assets/Touchline/Resources/Data/database.json out-efem 300 2>&1 | tee efem.log
+      - run: python3 tools/OpenData/fetch_efem.py unity/Touchline/Assets/Touchline/Resources/Data/database.json out-efem 170 2>&1 | tee efem.log
       - uses: actions/cache/save@v4
         if: always()
         with:
