@@ -67,9 +67,22 @@ namespace Touchline.Core
         public static readonly string[] PromiseIds={"prix","stade","formation","titre","comptes"};
         public static string Label(string id)=>id=="prix"?"Ne pas augmenter le prix des places":id=="stade"?"Agrandir ou rénover le stade":id=="formation"?"Investir dans le centre de formation":id=="titre"?"Remporter un titre":"Réduire la dette du club";
 
-        public static bool IsMembersClub(string clubId)
+        // La base ne dit pas qui possède un club (ni association de membres, ni société) : seul le pays (ClubData.country, noms français)
+        // est connu. Le pays fixe donc la part de clubs de membres (tradition : 50+1 allemand, associations espagnoles et argentines),
+        // et l'empreinte stable de l'identifiant désigne lesquels. Sans pays connu : 25 % comme avant. Simulé, pas sourcé.
+        public const int DefaultMembersPercent=10,UnknownCountryMembersPercent=25;
+        public static int MembersPercent(string country)
         {
-            unchecked{int h=17;foreach(char ch in clubId??"")h=h*31+ch;return Math.Abs(h)%4==0;}
+            switch(country){
+                case null:case "":case "Tous":return UnknownCountryMembersPercent;
+                case "Allemagne":case "Argentine":return 75;
+                case "Portugal":case "Autriche":return 50;
+                case "Espagne":case "Suisse":return 25;
+                default:return DefaultMembersPercent;}
+        }
+        public static bool IsMembersClub(string clubId,string country=null)
+        {
+            unchecked{int h=17;foreach(char ch in clubId??"")h=h*31+ch;return Math.Abs(h%100)<MembersPercent(country);}
         }
         public class Snapshot { public int ticket,capacity,academyLevel,titles;public long debt; }
         public static float Baseline(string id,Snapshot s)=>id=="prix"?s.ticket:id=="stade"?s.capacity:id=="formation"?s.academyLevel:id=="titre"?s.titles:s.debt;
@@ -124,12 +137,12 @@ namespace Touchline.Core
             var s=frontOffice;
             foreach(var sat in s.satellites){FrontOfficeSatellites.Monthly(sat);sat.loaned.RemoveAll(id=>db.Find(id)?.team!=sat.club&&!(outgoingLoans?.Any(o=>o.player==id&&(o.status=="pending"||o.status=="accepted"))??false));}
             var e=s.election;
-            if(e.nextYear==0){e.membersClub=FrontOfficeElections.IsMembersClub(club);e.nextYear=world.year+FrontOfficeElections.TermYears;}
+            if(e.nextYear==0){e.membersClub=FrontOfficeElections.IsMembersClub(club,db.clubs?.FirstOrDefault(x=>x.id==club)?.country);e.nextYear=world.year+FrontOfficeElections.TermYears;}
         }
         public FrontOfficeElections.Snapshot ElectionSnapshot()=>new FrontOfficeElections.Snapshot{ticket=world.ticket,capacity=world.capacity,academyLevel=Level("academy"),titles=ClubTitles(),debt=world.debt};
         public void CommitPromise(Database db,string id)
         {
-            OffPitch();var s=EnsureFrontOffice(db);var e=s.election;if(e.nextYear==0){e.membersClub=FrontOfficeElections.IsMembersClub(club);e.nextYear=world.year+FrontOfficeElections.TermYears;}
+            OffPitch();var s=EnsureFrontOffice(db);var e=s.election;if(e.nextYear==0){e.membersClub=FrontOfficeElections.IsMembersClub(club,db.clubs?.FirstOrDefault(x=>x.id==club)?.country);e.nextYear=world.year+FrontOfficeElections.TermYears;}
             string blocker=FrontOfficeElections.CommitBlocker(e,id);if(blocker!=null)throw new InvalidOperationException(blocker);
             e.promises.Add(new ElectionPromise{id=id,baseline=FrontOfficeElections.Baseline(id,ElectionSnapshot())});
         }

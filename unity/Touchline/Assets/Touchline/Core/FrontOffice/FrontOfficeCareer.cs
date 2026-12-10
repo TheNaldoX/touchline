@@ -316,6 +316,7 @@ namespace Touchline.Core
             var target=world.boardObjectives?.LastOrDefault(o=>o.club==club&&o.season==world.year);
             if(target!=null&&rank>0&&rank<=target.targetRank&&world.managerStatus=="employed"){s.personalFortune+=FrontOfficeBoard.Bonus(life.revenue,FrontOfficeBoard.ObjectiveBonusMonths);Mail("Présidence","Prime d'objectif","L'objectif de la saison est atteint : une prime de "+FrontOfficeBoard.Bonus(life.revenue,FrontOfficeBoard.ObjectiveBonusMonths).ToString("N0")+" € rejoint votre fortune personnelle.",null,"direction");}
             long clearance=FrontOfficeFans.ClearStock(s.shop);if(clearance>0)Account(clearance,"Boutique du club • solde de fin de saison");
+            if(s.stakePercent<FrontOfficeBoard.MajorityStake){long dividend=FrontOfficeBoard.Dividend(life.cash,life.revenue);if(dividend>0){Account(-dividend,"Dividende aux actionnaires");Mail("Présidence","Dividende de fin de saison","La trésorerie dépasse la réserve de sécurité : "+dividend.ToString("N0")+" € sont versés aux actionnaires. Le conseil laisse en plus une partie de l'excédent aux transferts de la saison.",null,"direction");}}
             foreach(var p in s.legends)if(life.players.Any(x=>x.id==p.id)&&p.lastYear<world.year)p.lastYear=world.year;
             FoElection(db);
         }

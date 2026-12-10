@@ -1325,3 +1325,8 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .direction-body .inbox-thread-actions > Button { flex-grow: 1; min-width: 30%; }
 .narrow .direction-body .metric-card, .compact .direction-body .metric-card { width: 100%; min-width: 0; }
 .narrow .direction-body DropdownField { margin: 4px 0; }
+/* Direction sur téléphone en portrait (412 unités logiques, 904 px sur l'écran plié ramené à l'échelle) : trois onglets par ligne, sélecteur empilé, valeurs qui tiennent. */
+.narrow .direction-tabs > Button { flex-basis: 30%; min-width: 0; padding: 4px 2px; }
+.direction-body .metric-value { font-size: 22px; white-space: normal; }
+.narrow .direction-body DropdownField { flex-direction: column; align-items: stretch; }
+.narrow .direction-body DropdownField > Label { min-width: 0; width: 100%; }

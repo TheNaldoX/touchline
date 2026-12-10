@@ -193,7 +193,7 @@ namespace Touchline.Tests
         }
         [Test] public void SponsorObjectiveBonusIsPaidAtSeasonEnd()
         {
-            c.life.cash=c.life.revenue;c.world.sponsors.Add(new CommercialDeal{name="Test · naming",slot="naming",status="signed",annual=1000000,until=9999});
+            c.life.cash=c.life.revenue/10;c.world.sponsors.Add(new CommercialDeal{name="Test · naming",slot="naming",status="signed",annual=1000000,until=9999});
             c.life.day=30;c.FrontOfficeMonthForTests(db);var o=c.frontOffice.sponsorObjectives.First(x=>x.slot=="naming");
             c.frontOffice.statAttendance=100;c.frontOffice.statCapacity=100;long cash=c.life.cash;c.FoSeasonEndForTests(db);
             Assert.AreEqual("achieved",o.status);Assert.AreEqual(cash+o.bonus,c.life.cash);
@@ -377,6 +377,45 @@ namespace Touchline.Tests
                 for(int month=1;month<=60;month++){k.life.day=month*30;k.life.cash=Math.Max(k.life.cash,0);k.FrontOfficeMonthForTests(db);}
                 Assert.GreaterOrEqual(k.life.cash,0,"cash "+revenue);Assert.LessOrEqual(Math.Abs(k.life.cash-start),revenue*5/100,"drift "+revenue);Assert.Greater(k.frontOffice.personalFortune,fortune);Assert.GreaterOrEqual(k.world.debt,0);
             }
+        }
+
+        // ---- économie d'un grand club en jeu neutre ----
+        [Test] public void SurplusBeyondTheReserveIsPaidOutAndBoundsCashOverFiveYears()
+        {
+            Assert.AreEqual(0,FrontOfficeBoard.Dividend(100,1000));Assert.AreEqual(0,FrontOfficeBoard.Surplus(250,1000));
+            long revenue=600000000;c.life.revenue=revenue;c.life.cash=revenue*80/100;long before=c.life.cash;
+            c.FoSeasonEndForTests(db);
+            Assert.AreEqual(before-FrontOfficeBoard.Dividend(before,revenue),c.life.cash);Assert.Less(c.life.cash,before);
+            // Cinq saisons passives à +30 % des recettes de résultat net : sans dividende 1,75 x recettes, avec dividende sous 0,5 x.
+            c.life.cash=revenue/4;
+            for(int year=0;year<5;year++){c.life.cash+=revenue*30/100;c.world.year++;c.FoSeasonEndForTests(db);}
+            Assert.LessOrEqual(c.life.cash,revenue/2);Assert.GreaterOrEqual(c.life.cash,revenue/4);
+        }
+        [Test] public void NoDividendBelowTheReserveOrForAMajorityOwnerAndSurplusRaisesTheTransferCeiling()
+        {
+            long revenue=100000000;c.life.revenue=revenue;c.life.cash=revenue/5;c.FoSeasonEndForTests(db);Assert.AreEqual(revenue/5,c.life.cash);
+            c.life.cash=revenue*2;c.frontOffice.stakePercent=FrontOfficeBoard.MajorityStake;c.FoSeasonEndForTests(db);Assert.AreEqual(revenue*2,c.life.cash);
+            c.frontOffice.stakePercent=0;c.world.transferSpent=0;
+            c.life.cash=revenue*3/10;long normal=c.TransferBudget;c.life.cash=revenue*2;long rich=c.TransferBudget;
+            Assert.Greater(rich,normal);Assert.Greater(rich,revenue*12/100);
+        }
+
+        // ---- clubs de membres ----
+        [Test] public void MembersClubFollowsTheCountryTraditionAndIsStable()
+        {
+            int de=0,en=0,unknown=0;
+            for(int i=0;i<2000;i++){string id="club"+i;bool a=FrontOfficeElections.IsMembersClub(id,"Allemagne"),b=FrontOfficeElections.IsMembersClub(id,"Angleterre");
+                if(a)de++;if(b)en++;if(FrontOfficeElections.IsMembersClub(id))unknown++;
+                if(b)Assert.IsTrue(a,"Monotone : membre en Angleterre implique membre en Allemagne pour le même identifiant.");
+                Assert.AreEqual(a,FrontOfficeElections.IsMembersClub(id,"Allemagne"));}
+            Assert.That(de,Is.InRange(1350,1650));Assert.That(en,Is.InRange(120,280));Assert.That(unknown,Is.InRange(420,580));
+            Assert.AreEqual(FrontOfficeElections.UnknownCountryMembersPercent,FrontOfficeElections.MembersPercent(null));
+        }
+        [Test] public void ElectionUsesTheClubCountryFromTheDatabase()
+        {
+            db.clubs[0].country="Allemagne";bool expected=FrontOfficeElections.IsMembersClub("c0","Allemagne");
+            var k=new Career{club="c0"};k.lineup=Career.Select(db,k.club,k.tactic);k.EnsureWorld(db);k.EnsureFrontOffice(db);k.frontOffice.election.nextYear=0;k.frontOffice.election.membersClub=!expected;k.life.day=30;k.FrontOfficeMonthForTests(db);
+            Assert.AreEqual(expected,k.frontOffice.election.membersClub);
         }
     }
 }
