@@ -51,7 +51,10 @@ static class P
             foreach(var (key,col) in EaFcMapping.Direct)if(int.TryParse(d.GetValueOrDefault(col),out var v))r.stat[col]=v;
             if(r.overall>0&&!string.IsNullOrEmpty(r.club)&&!string.IsNullOrEmpty(r.position))ea.Add(r);
         }
-        R($"EA : {ea.Count} joueurs masculins, {ea.Select(r=>r.club+"|"+r.league).Distinct().Count()} clubs");
+        // Doublons du jeu de donnees EA (meme nom et meme naissance listes dans deux clubs, ex : pret) : on garde la meilleure note puis l'identifiant le plus bas.
+        int eaDup=0;
+        ea=ea.GroupBy(r=>OpenDataImporter.Norm(r.FullName)+"|"+r.birth).SelectMany(g=>{if(g.Key.EndsWith("|"))return g.AsEnumerable();var l=g.OrderByDescending(r=>r.overall).ThenBy(r=>long.Parse(r.id)).ToList();eaDup+=l.Count-1;return l.Take(1);}).ToList();
+        R($"EA : {ea.Count} joueurs masculins ({eaDup} doublons nom+naissance retires), {ea.Select(r=>r.club+"|"+r.league).Distinct().Count()} clubs");
 
         // 2. Appariement des clubs : joueurs communs (nom + naissance) et similarite du nom
         var gamePlayersByLast=db.players.GroupBy(p=>LastTok(p.name)).ToDictionary(g=>g.Key,g=>g.ToList());
@@ -145,14 +148,20 @@ static class P
                 if(hit==null)foreach(var p in oldSquad){if(used.Contains(p.id))continue;int c=Compat(r,p);if(c>best&&BirthOk(r,p)){best=c;hit=p;}}
                 if(hit==null&&gameByBirth.TryGetValue(r.birth,out var same))foreach(var p in same){if(used.Contains(p.id))continue;int c=Compat(r,p);if(c>=2&&c>best){best=c;hit=p;}}
                 PlayerData np;
-                if(hit!=null){np=hit;matchedExisting++;if(hit.team!=team)movedClub++;}
+                if(hit!=null){np=hit;matchedExisting++;if(hit.team!=team){movedClub++;hit.rosterSource="EA SPORTS FC 27 (jeu de données communautaire)";hit.rosterAsOf=SnapshotDate;}}
                 else
                 {
-                    np=new PlayerData{id="ea-"+r.id,name=r.FullName,surname=r.last,givenNames=r.first,age=OpenDataImporter.AgeAt(r.birth,OpenDataImporter.ReferenceDate),source="EA SPORTS FC 27 (jeu de données communautaire)",fitness=100,morale=75};addedNew++;
+                    np=new PlayerData{id="ea-"+r.id,name=r.FullName,surname=r.last,givenNames=r.first,age=OpenDataImporter.AgeAt(r.birth,OpenDataImporter.ReferenceDate),source="EA SPORTS FC 27 (jeu de données communautaire)",rosterSource="EA SPORTS FC 27 (jeu de données communautaire)",rosterAsOf=SnapshotDate,fitness=100,morale=75};addedNew++;
                     np.nationality=r.nationality;
                 }
                 used.Add(np.id);eaOf[np.id]=r;np.team=team;squad.Add(np);
             }
+            squads[team]=squad;
+        }
+        // Phase 2 : complements (anciens joueurs non apparies) une fois tous les joueurs EA attribues, pour ne pas voler un transfert.
+        foreach(var kv in clubMap)
+        {
+            string team=kv.Value;var squad=squads[team];var oldSquad=gameSquadOld.GetValueOrDefault(team)??new List<PlayerData>();
             foreach(var p in oldSquad.Where(p=>!used.Contains(p.id)).OrderByDescending(p=>p.rating).ToList())
             {
                 var dup=squad.FirstOrDefault(q=>NameMatch.Compat(q.name,p.name)>=2&&Math.Abs(q.age-p.age)<=1&&(eaOf.ContainsKey(q.id)||!string.IsNullOrEmpty(Born(q))));
@@ -160,7 +169,7 @@ static class P
                 if(keepIds.Contains(p.id)||squad.Count<MinSquad){used.Add(p.id);squad.Add(p);keptFill++;}else dropped++;
             }
             foreach(var grp in new[]{"GB","DEF","MIL","ATT"})if(!squad.Any(p=>p.position==grp)){var fillP=oldSquad.Where(p=>!used.Contains(p.id)&&p.position==grp).OrderByDescending(p=>p.rating).FirstOrDefault();if(fillP!=null){used.Add(fillP.id);squad.Add(fillP);keptFill++;dropped--;}}
-            squads[team]=squad;
+
         }
         // Joueurs des clubs sans EA : inchanges (sauf ceux deja deplaces vers un club apparie)
         var rest=db.players.Where(p=>!used.Contains(p.id)&&!gameToEa.ContainsKey(p.team)).ToList();
@@ -219,6 +228,12 @@ static class P
             WageModel.ScaleSquad(kv.Value,clubById[kv.Key].annualRevenue);
             foreach(var p in kv.Value)if(refSalary.Contains(p.id)||!eaOf.ContainsKey(p.id))p.wage=before2[p.id];
             foreach(var p in eaPlayers.Where(p=>!refSalary.Contains(p.id)))p.salarySource="Estimation Touchline : note, valeur Transfermarkt et revenus du club";
+        }
+        // Joueurs sans valeur ou salaire (ajouts Wikidata anterieurs) : valeur du modele ouvert, salaire par la courbe de note.
+        foreach(var p in squads.Values.SelectMany(s=>s).Concat(rest))
+        {
+            if(p.value<=0){p.value=OpenDataRatings.Value(p.rating,p.potential,p.age);p.valueSource="Estimation Touchline d'après la note et l'âge";}
+            if(p.wage<=0){p.wage=Math.Max(WageModel.MinWage,(long)Math.Round(WageModel.Raw(p.rating,p.value)/50)*50);p.salarySource="Estimation Touchline : note et valeur";}
         }
         db.players=squads.Values.SelectMany(s=>s).Concat(rest).OrderBy(p=>p.id,StringComparer.Ordinal).ToArray();
         var dbIssues=OpenDataImporter.Validate(db);

@@ -1,10 +1,12 @@
 # Attributions
 
+Notes : EA SPORTS FC 27 (jeu de données communautaire), valeurs et carrières : Transfermarkt (jeu de données salimt/football-datasets). Touchline est un projet personnel, hors ligne et non distribué ; ces données ne sont pas versionnées (seule la base convertie l'est).
+
 Notes : EFEM.club / FMInside (avec autorisation). Notes utilisées avec l'accord des auteurs des sites.
 
 Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, CC BY, CC BY-SA), redimensionnées. Données joueurs : Wikidata (CC0).
 
-Notes des joueurs non couverts par EFEM : données historiques du projet (hors périmètre de cette PR) ; joueurs ajoutés : modèle ouvert Touchline (docs/open-data.md).
+Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon modèle ouvert Touchline (docs/open-data.md).
 
 | Joueur | Auteur | Licence | Fichier |
 |---|---|---|---|

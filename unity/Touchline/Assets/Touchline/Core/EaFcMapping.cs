@@ -110,8 +110,8 @@ namespace Touchline.Core
     // de la masse salariale du club (35 % des revenus, ordre de grandeur du jeu) : la richesse du club fixe le niveau global.
     public static class WageModel
     {
-        public const double TargetWageRatio=.35,MinScale=.4,MaxScale=2.5;
-        public const long MinWage=1500;
+        public const double TargetWageRatio=.35,MinScale=.1,MaxScale=3;
+        public const long MinWage=300;
         public static double RatingCurve(float rating)=>Math.Max(MinWage,7850.0*Math.Exp(.23*(rating-70)));
         public static double Raw(float rating,long value)
         {

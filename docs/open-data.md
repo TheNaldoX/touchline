@@ -1,7 +1,7 @@
 # Données ouvertes (joueurs, clubs, portraits)
 
 Sources : Wikidata (CC0) pour identité, naissance, nationalité, poste, taille, carrière ; Wikimedia Commons pour les portraits
-(CC0, domaine public, CC BY, CC BY-SA ; NC et ND exclues). Les portraits et les données ajoutées par ce lot n'utilisent ni EA, ni SoFIFA, ni Transfermarkt. Les notes existantes sont conservées, sauf remplacement par les notes EFEM.club (voir plus bas). Auteurs et licences : `ATTRIBUTIONS.md` (racine) et ligne « Photo : auteur, licence » du profil.
+(CC0, domaine public, CC BY, CC BY-SA ; NC et ND exclues). Les portraits restent issus de Wikidata/Commons. Depuis le lot EA + Transfermarkt (section « EA SPORTS FC 27 et Transfermarkt » ci-dessous), les notes viennent d'abord d'EA, puis d'EFEM.club, puis du modèle ouvert. Auteurs et licences : `ATTRIBUTIONS.md` (racine) et ligne « Photo : auteur, licence » du profil.
 
 Chaîne : `.github/workflows/open-data.yml` (`tools/OpenData/fetch_open_data.py`, agent utilisateur descriptif, limité en débit,
 mis en cache) publie `data/open-data` ; `tools/OpenData/Importer` (`dotnet run -c Release -- <dossier données> unity/Touchline/Assets/Touchline`)
@@ -32,3 +32,23 @@ robots.txt n'interdit pas les chemins mais déclare `ai-train=no, use=reference`
 (CSV ou JSON, par exemple `tools/OpenData/fminside-export.*`) ou une exemption Cloudflare pour l'agent utilisateur `TouchlineOpenData`. Règle de fusion prévue : FMInside d'abord pour attributs et potentiel s'il est plus riche, sinon EFEM ; écarts > 5 points journalisés.
 
 Crédit : « Notes : EFEM.club / FMInside (avec autorisation) ».
+
+## EA SPORTS FC 27 et Transfermarkt (v2, projet personnel)
+
+Touchline est un projet personnel, hors ligne, non distribué. Le propriétaire a décidé de fonder la base sur deux jeux de données qu'il fournit (non versionnés dans le dépôt, jamais committés) :
+`players.csv` (EA SPORTS FC 27, jeu de données communautaire, 17 849 joueurs masculins ; aucune colonne de potentiel) et `datalake/transfermarkt/*.csv` (jeu de données salimt/football-datasets, instantané de septembre 2025).
+Notes : EA SPORTS FC 27 (jeu de données communautaire), valeurs et carrières : Transfermarkt (jeu de données salimt/football-datasets).
+
+Chaîne : `tools/DbImport` (`dotnet run -c Release -- <players.csv> <dossier transfermarkt> unity/Touchline/Assets/Touchline [rapport.md]`) ; à relancer sur la base de `feat/open-data-db` (l'importeur est déterministe). Logique testée dans `Core/EaFcMapping.cs`, `Core/EaTmMatching.cs`.
+Le rapport (clubs appariés, clubs sans équivalent, moyennes par championnat, échantillon) est `tools/DbImport/Reports/ea-tm-report.md`.
+
+Précédence : EA d'abord ; EFEM (ou le modèle ouvert) seulement pour les joueurs absents d'EA ; photos Wikidata et crédits conservés (portraits rattachés à l'identifiant conservé du joueur).
+- Clubs : appariement un pour un par joueurs communs (nom compatible + date de naissance) et similarité du nom (jetons, abréviations, préfixes), rapport complet. Aucun club n'est ajouté : un club ajouté à un championnat exige un calendrier (fixtures publiés) ; les clubs EA sans équivalent sont listés.
+- Effectifs : pour un club apparié, effectif = joueurs EA (36 maximum, 3 gardiens au moins) ; un joueur existant apparié (identifiant, photo, numéro conservés, même s'il change de club) garde son identifiant ; les nouveaux ont l'identifiant `ea-<player_id>`. Les anciens joueurs non appariés ne sont gardés que pour atteindre 22 joueurs, couvrir un poste (gardien, défense, milieu, attaque), ou s'ils portent un portrait, une référence salariale ou une référence de joueur libre. Les clubs sans équivalent EA gardent leur effectif.
+- Note = note EA (30-94) : l'échelle du jeu est l'échelle EA, sur laquelle le moteur a été calibré. Attributs : les 34 attributs détaillés EA et les 6 notes de carte (`pac sho pas dri def phy`) sont repris tels quels (table `EaFcMapping.Direct`), soit les 40 clés du jeu. `AttributeSlope` (1 = valeurs EA brutes) permet d'aplatir le profil si la calibration l'exigeait ; il vaut 1 (voir les rapports de calibration).
+- Postes : poste EA et alternatifs ; groupe GB/DEF/MIL/ATT. Pied : EA. Naissance : EA.
+- Transfermarkt : fusion par date de naissance exacte et nom compatible (ou club proche + nationalité). Apporte valeur de marché (dernière cotation), échéance de contrat (`contractUntil`, retenue seulement si >= 2027 : un contrat plus ancien est un instantané périmé ; utilisée à l'initialisation des contrats IA), sélections et buts en équipe nationale (`caps`, `capGoals` : plus grand nombre de matchs d'une équipe nationale, approximation), propension aux blessures (`injuryProneness` : jours manqués par an sur 21/22-25/26, 25 j/an = 1,0, borné 0,6-1,6 ; donnée enregistrée, pas encore lue par le moteur), taille. Les fichiers `transfer_history` et `player_performances` du jeu de données sont des pointeurs Git LFS vides : l'historique de transferts et de carrière n'est donc pas importé.
+- Valeur : cotation Transfermarkt si le joueur est apparié ; sinon régression `ln(valeur) = a + b*note + c*max(0,age-29) + d*max(0,22-age)` ajustée sur les joueurs EA appariés (coefficients dans le rapport).
+- Potentiel (aucune source) : `PotentialModel` (v1). `potentiel = note + marge(age) * facteur_championnat * (0,35 + 0,30 * u) + bonus_valeur`, plafonné à note + 22 et 94 ; marge = croissance par âge de `OpenDataRatings.AgeGrowth` (14 à 18 ans, 0 après 27 ans) ; facteur_championnat 1 pour les cinq grands championnats, 0,92 autres D1, 0,85 D2, 0,8 en dessous ; u = aléa déterministe (hachage de l'identifiant) ; bonus_valeur = 0,8 * min(14, max(0, note impliquée par la valeur - note)) * poids d'âge (1 jusqu'à 21 ans, nul à partir de 27 ans), la note impliquée étant l'inverse de la courbe de valeur. 30 ans et plus : potentiel = note. Un jeune cher obtient donc un potentiel élevé.
+- Salaires (hebdomadaires) : `WageModel`. Brut = moyenne géométrique d'une courbe de note (7 850 * exp(0,23 * (note - 70))) et du salaire déduit de la valeur ; puis l'effectif du club est mis à l'échelle pour que la masse salariale annuelle vaille 35 % des revenus du club (facteur borné 0,4 à 2,5), ce qui donne la richesse du club. Les références salariales publiées (MLSPA, estimations Capology) sont conservées.
+- Provenance : `ratingProvider` « EA SPORTS » / « FC 27 », `valueUrl` Transfermarkt ; libellé d'évaluation : « Notes : EA SPORTS FC 27 (jeu de données communautaire), valeurs et carrières : Transfermarkt (jeu de données salimt/football-datasets) ».

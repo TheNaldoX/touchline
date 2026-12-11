@@ -44,10 +44,10 @@ namespace Touchline.Tests
             var worldLeagues=db.leagues.Where(l=>l.scoutingOnly).Select(l=>l.id).ToArray();
             var worldClubs=db.clubs.Where(c=>worldLeagues.Contains(c.league)).ToArray();
             var ids=worldClubs.Select(c=>c.id).ToArray();var players=db.players.Where(p=>ids.Contains(p.team)).ToArray();
-            Assert.AreEqual(15,worldLeagues.Length);Assert.AreEqual(286,worldClubs.Length);Assert.AreEqual(8560,players.Length);
+            Assert.AreEqual(15,worldLeagues.Length);Assert.AreEqual(286,worldClubs.Length);Assert.AreEqual(8559,players.Length);
             Assert.IsTrue(worldClubs.All(c=>!c.playable));
             Assert.IsFalse(worldClubs.Any(c=>c.name=="TBD Home"||c.name=="TBD Away"),"Fixture placeholders are not clubs to scout or finance.");
-            Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.birthDate)&&p.rosterAsOf=="2026-10-05"));
+            Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.birthDate)&&(p.rosterAsOf=="2026-10-05"||p.rosterAsOf=="2026-09-12")));
             Assert.AreEqual(players.Length,players.Select(p=>p.id).Distinct().Count());
             Assert.AreEqual(players.Length,players.Select(p=>p.name.ToLowerInvariant()+"|"+p.birthDate).Distinct().Count());
             Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.assessment)&&!string.IsNullOrEmpty(p.salarySource)&&p.valueSource.StartsWith("Estimation")||p.valueSource.StartsWith("Transfermarkt")));
