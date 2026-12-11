@@ -1,0 +1,37 @@
+name: fmi-probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/open-data-db]
+    paths: ['.github/workflows/fmi-probe.yml']
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe FMInside (permission granted by site author)
+        run: |
+          UA="TouchlineOpenData/0.1 (https://github.com/TheNaldoX/touchline; permission granted by site author)"
+          echo "=== robots"; curl -sS -m 30 -A "$UA" https://fminside.net/robots.txt | head -c 1500; echo
+          sleep 2; echo "=== /players"; curl -sS -m 30 -A "$UA" -D - https://fminside.net/players -o pl.html | head -8; wc -c pl.html
+          python3 - <<'P'
+          import re,html
+          s=open('pl.html',encoding='utf-8',errors='ignore').read()
+          print("TITLE",re.findall(r'<title>(.*?)</title>',s)[:1])
+          L=sorted(set(re.findall(r'href="([^"]*)"',s)))
+          print("LINKS",len(L)); print("PLAYERLINKS",[l for l in L if 'player' in l][:12]); print("PAGING",[l for l in L if re.search(r'page|league|club|competition|\?',l)][:20])
+          t=html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S))))
+          print("TEXT",t[:1200])
+          pl=[l for l in L if re.search(r'/players/[^/]+/\d+|/player/\d+|/players/\d+',l)]
+          open('first.txt','w').write("\n".join(pl[:3]))
+          P
+          F=$(head -1 first.txt); echo "first player link: $F"
+          if [ -n "$F" ]; then sleep 2; case "$F" in http*) U="$F";; *) U="https://fminside.net$F";; esac; curl -sS -m 30 -A "$UA" "$U" -o p.html; wc -c p.html
+          python3 - <<'P'
+          import re,html
+          s=open('p.html',encoding='utf-8',errors='ignore').read()
+          t=html.unescape(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',s,flags=re.S))))
+          print("PTEXT",t[:3500])
+          for kw in ["Finishing","Current Ability","currentAbility","Potential","\"ca\"","Pace"]:
+              for m in list(re.finditer(kw,s))[:1]: print("KW",kw,repr(s[max(0,m.start()-200):m.start()+300]))
+          P
+          fi
