@@ -1,0 +1,33 @@
+name: career-history
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/db-complete]
+    paths: ['tools/OpenData/build_career_history.py', '.github/workflows/career-history.yml']
+permissions:
+  contents: write
+jobs:
+  reduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Telecharger les deux CSV (Git LFS, miroir media.githubusercontent.com)
+        run: |
+          mkdir -p src
+          B=https://media.githubusercontent.com/media/salimt/football-datasets/main/datalake/transfermarkt
+          curl -fL --retry 5 --retry-delay 10 -A "TouchlineOpenData (personal project)" -o src/transfer_history.csv "$B/transfer_history/transfer_history.csv"
+          curl -fL --retry 5 --retry-delay 10 -A "TouchlineOpenData (personal project)" -o src/player_performances.csv "$B/player_performances/player_performances.csv"
+          ls -l src; head -c 200 src/transfer_history.csv
+      - name: Reduire aux joueurs du jeu
+        run: |
+          mkdir -p out
+          python3 tools/OpenData/build_career_history.py unity/Touchline/Assets/Touchline/Resources/Data/database.json src/transfer_history.csv src/player_performances.csv out/career-history.json.gz | tee out/career-history.log
+          ls -l out
+      - name: Publier career/ sur data/open-data
+        run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --branch data/open-data "$U" dd
+          mkdir -p dd/career; cp out/career-history.json.gz out/career-history.log dd/career/
+          git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
+          git -C dd add -A; git -C dd commit -qm "career-history ${{ github.run_id }}"; git -C dd push -q origin data/open-data
