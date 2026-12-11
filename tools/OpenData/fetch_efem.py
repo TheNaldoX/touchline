@@ -9,6 +9,8 @@ CACHE = os.environ.get("EFEM_CACHE", "cache-efem")
 LEAGUE_ORDER = ["eng.1", "esp.1", "ger.1", "ita.1", "fra.1", "por.1", "ned.1", "bel.1", "tur.1", "sco.1", "eng.2", "fra.2", "esp.2", "ger.2", "ita.2"]
 STOP = {"fc", "afc", "cf", "ac", "as", "sc", "ss", "us", "rc", "sv", "vfl", "fsv", "sk", "club", "de", "the", "of", "1", "ssc", "ud", "cd", "sd", "ca"}
 last = [0.0]
+interval = [1.2]
+ok_run = [0]
 def log(*a): print(*a, flush=True)
 def norm(s):
     s = unicodedata.normalize("NFKD", html.unescape(s).replace(".", "")).encode("ascii", "ignore").decode().lower()
@@ -16,21 +18,26 @@ def norm(s):
 def get(url):
     f = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest())
     if os.path.exists(f): return open(f, encoding="utf-8").read()
-    for i in range(5):
-        wait = 1.1 - (time.time() - last[0])
+    for i in range(8):
+        wait = interval[0] - (time.time() - last[0])
         if wait > 0: time.sleep(wait)
         last[0] = time.time()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=60) as r: body = r.read().decode("utf-8", "ignore")
-            os.makedirs(CACHE, exist_ok=True); open(f, "w", encoding="utf-8").write(body); return body
+            os.makedirs(CACHE, exist_ok=True); open(f, "w", encoding="utf-8").write(body)
+            ok_run[0] += 1
+            if ok_run[0] % 20 == 0: interval[0] = max(1.2, interval[0] * .9)
+            return body
         except urllib.error.HTTPError as e:
-            log("HTTP", e.code, url[:90], "retry-after", e.headers.get("Retry-After"))
             if e.code == 404: return ""
-            time.sleep(int(e.headers.get("Retry-After", "0") or 0) or 15 * (i + 1))
+            if e.code == 429:
+                ok_run[0] = 0; interval[0] = min(10.0, interval[0] * 1.6)
+                log("429, interval now", round(interval[0], 1)); time.sleep(int(e.headers.get("Retry-After", "10") or 10) + interval[0]); continue
+            log("HTTP", e.code, url[:90]); time.sleep(15 * (i + 1))
         except Exception as ex:
             log("ERR", repr(ex)[:120], url[:90]); time.sleep(15 * (i + 1))
-    return ""
+    return None
 ROW = re.compile(r'\[([^\]]*)\]\((https://efem\.club/players/(\d+)-[^ )]*)(?: "([^"]*)")?\)\s*\|\s*\[([^\]]*)\]\([^)]*\)\s*\|\s*(\d+)')
 def candidates(text):
     c = {}
@@ -77,9 +84,11 @@ def main(dbpath, outdir, budget_min=290):
     def save(): json.dump({"source": "EFEM.club (avec autorisation de l'auteur)", "players": res, "unmatched": miss}, open(outf, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for n, p in enumerate(todo):
         if time.time() - t0 > budget_min * 60: log("budget reached at", n); break
-        club = clubs[p["team"]]["name"]; found = None
+        club = clubs[p["team"]]["name"]; found = None; failed = False
         for q in (p["name"], p["name"] + " " + club):
-            cands = candidates(get(SEARCH + urllib.parse.quote(q)))
+            txt = get(SEARCH + urllib.parse.quote(q))
+            if txt is None: failed = True; break
+            cands = candidates(txt)
             ok = [(k, c) for k, c in cands.items() if c["name"] and c["club"] and sim_name(c["name"], p["name"]) and club_ok(c["club"], club) and c["age"] and abs(c["age"] - p["age"]) <= 1]
             if ok: found = ok[0]; break
             for k, c in [(k, c) for k, c in cands.items() if not c["club"]][:2]:
@@ -88,6 +97,7 @@ def main(dbpath, outdir, budget_min=290):
                 pg = get(c["url"]); d0 = parse_page(pg) if pg else None
                 if d0 and d0.get("club") and club_ok(d0["club"], club) and d0.get("age") and abs(d0["age"] - p["age"]) <= 1: found = (k, c); break
             if found: break
+        if failed: continue
         if not found: miss.append(p["id"]); continue
         k, c = found; page = get(c["url"]); d = parse_page(page) if page else None
         if not d or not d["scalars"].get("currentAbility") and not d.get("Current Ability"): miss.append(p["id"]); continue
