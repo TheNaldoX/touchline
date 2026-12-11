@@ -14,6 +14,10 @@ namespace Touchline.Core
         public string[] positions;
         public int age, number, unavailableDays,heightCm,weightKg;
         public string physiqueSource;
+        // Transfermarkt (importeur DbImport) : identifiant, echeance de contrat (AAAA-MM-JJ), selections et buts en equipe nationale, propension aux blessures (0 = inconnue, 1 = moyenne).
+        public string tmId,contractUntil;
+        public int caps,capGoals;
+        public float injuryProneness;
         public float development, performanceModifier;
         public float rating, potential, fitness = 100, morale = 75;
         public long value, wage;
