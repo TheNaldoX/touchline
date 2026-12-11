@@ -1340,3 +1340,10 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .stat-value { width: 96px; }
 .narrow .stat-cell { width: 33px; font-size: 12px; }
 .narrow .stat-value { width: 84px; }
+
+/* Familiarite des postes : vert naturel, jaune accompli, orange competent (echelle FM). */
+.position-badges { flex-direction: row; flex-wrap: wrap; margin: 4px 0; }
+.position-badge { min-width: 44px; padding: 4px 8px; margin: 0 6px 6px 0; border-radius: 6px; font-size: 13px; -unity-text-align: middle-center; color: rgb(16,24,32); }
+.position-natural { background-color: rgb(110,200,130); }
+.position-accomplished { background-color: rgb(232,208,110); }
+.position-competent { background-color: rgb(240,160,90); }

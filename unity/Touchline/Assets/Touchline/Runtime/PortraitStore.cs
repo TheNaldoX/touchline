@@ -9,7 +9,7 @@ namespace Touchline
     public sealed class PortraitStore : MonoBehaviour
     {
         const int CacheLimit=24,ConcurrentLimit=3;
-        [Serializable] class Entry { public string player,file; }
+        [Serializable] class Entry { public string player,file,author,license; }
         [Serializable] class Catalog { public Entry[] entries; }
         sealed class LoadRequest
         {
@@ -22,7 +22,7 @@ namespace Touchline
         readonly Dictionary<string,LoadRequest> pending=new Dictionary<string,LoadRequest>();
         readonly Dictionary<string,LoadRequest> active=new Dictionary<string,LoadRequest>();
         readonly Queue<LoadRequest> queue=new Queue<LoadRequest>();
-        Dictionary<string,string> files;
+        Dictionary<string,string> files,credits;
         bool destroyed,cancelling,pumping;
         public int CachedCount=>cache.Count;
         public int ActiveLoadCount=>active.Count;
@@ -31,15 +31,17 @@ namespace Touchline
         public int RequestsStarted { get; private set; }
         public int TexturesDecoded { get; private set; }
         public bool Contains(string id){EnsureCatalog();return id!=null&&files.ContainsKey(id);}
+        // Credit de la photo (Wikimedia Commons), ou null.
+        public string Credit(string id){EnsureCatalog();return id!=null&&credits.TryGetValue(id,out var c)?c:null;}
         void EnsureCatalog()
         {
             if(files!=null)return;
-            files=new Dictionary<string,string>();
+            files=new Dictionary<string,string>();credits=new Dictionary<string,string>();
             var data=Resources.Load<TextAsset>("Data/portraits");
             var entries=data==null?null:JsonUtility.FromJson<Catalog>(data.text)?.entries;
             if(entries==null)return;
             foreach(var entry in entries)
-                if(entry!=null&&!string.IsNullOrEmpty(entry.player)&&!string.IsNullOrEmpty(entry.file))files[entry.player]=entry.file;
+                if(entry!=null&&!string.IsNullOrEmpty(entry.player)&&!string.IsNullOrEmpty(entry.file)){files[entry.player]=entry.file;if(!string.IsNullOrEmpty(entry.author))credits[entry.player]="Photo : "+entry.author+", "+entry.license;}
         }
         public void Load(string id,Action<Texture2D> complete)
         {

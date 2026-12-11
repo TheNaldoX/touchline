@@ -1,0 +1,36 @@
+name: efem-fetch
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/open-data-db]
+    paths: ['tools/OpenData/fetch_efem.py', '.github/workflows/efem-fetch.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: cache-efem
+          key: efem-cache-${{ github.run_id }}
+          restore-keys: efem-cache-
+      - name: Reprise depuis data/open-data
+        run: |
+          mkdir -p out-efem; git fetch -q origin data/open-data && git show origin/data/open-data:efem/efem-players.json > out-efem/prior.json || rm -f out-efem/prior.json
+      - run: python3 tools/OpenData/fetch_efem.py unity/Touchline/Assets/Touchline/Resources/Data/database.json out-efem 330 2>&1 | tee efem.log
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: cache-efem
+          key: efem-cache-${{ github.run_id }}
+      - name: Publier efem/ sur data/open-data
+        if: always()
+        run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --branch data/open-data "$U" dd
+          mkdir -p dd/efem; cp out-efem/efem-players.json dd/efem/; cp efem.log dd/efem/efem.log
+          git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
+          git -C dd add -A; git -C dd commit -qm "efem ${{ github.run_id }}"; git -C dd push -q origin data/open-data

@@ -57,6 +57,7 @@ namespace Touchline
                 ProfileFact(value,"Référence Transfermarkt importée",Money(source.referenceValue));ProfileFact(value,"Date de cette estimation",ProvenanceLabels.Date(source.valueDate));
                 Text(value,"Référence historique du jeu de données importé ; pas une nouvelle vérification de la cote actuelle. L’ancienneté peut rendre cette estimation peu représentative.","footnote");ProvenanceLink(value,source.valueUrl,"Voir la référence de valorisation");
             }else Text(value,player.valueSource??"Aucune cote externe datée n’est documentée pour ce joueur. Estimation de simulation.","footnote");
+            ProfileRealCareer(body,player);
             var salary=ProvenanceCard(body,"SALAIRE",ProvenanceLabels.Salary(contract?.estimated,source));if(contract?.estimated!=false&&!string.IsNullOrEmpty(player.salarySource))Text(salary,player.salarySource,"footnote");
             if(!string.IsNullOrEmpty(source?.salaryUrl)){
                 ProfileFact(salary,"Référence",source.salaryProvider);ProfileFact(salary,"Date du relevé",ProvenanceLabels.Date(source.salaryDate));
@@ -66,6 +67,23 @@ namespace Touchline
             }
             ProvenanceCard(body,"CONTRAT",ProvenanceLabels.Contract(contract?.estimated));
             Text(body,"Les sources sont consultables en ligne ; les indications de provenance restent disponibles hors connexion.","footnote");
+        }
+        RealCareerHistory realCareer;
+        // Historique reel (Transfermarkt, jeu de donnees importe) : transferts et saisons par club, lecture seule.
+        void ProfileRealCareer(VisualElement body,PlayerData player)
+        {
+            if(realCareer==null){var asset=Resources.Load<TextAsset>("Data/career-history");realCareer=asset==null?new RealCareerHistory(""):RealCareerHistory.FromGzip(asset.bytes);}
+            var history=realCareer.Find(player.tmId);if(history==null||(history.transfers.Count==0&&history.seasons.Count==0))return;
+            var card=ProvenanceCard(body,"HISTORIQUE RÉEL","Parcours avant votre carrière, d’après Transfermarkt (jeu de données salimt/football-datasets, instantané de septembre 2025). Lecture seule : il n’alimente ni les statistiques ni les contrats du jeu.");
+            card.name="player-real-career";
+            if(history.transfers.Count>0){
+                Text(card,"Transferts","eyebrow");
+                foreach(var t in history.transfers.AsEnumerable().Reverse().Take(12))ProfileFact(card,ProvenanceLabels.Date(t.date),t.from+" → "+t.to+(t.type=="Loan"?" (prêt)":t.fee>0?" · "+Money(t.fee):""));
+            }
+            if(history.seasons.Count>0){
+                Text(card,"Saisons par club (matchs · buts · passes décisives · minutes)","eyebrow");
+                foreach(var s in history.seasons.AsEnumerable().Reverse().Take(16))ProfileFact(card,s.season+" · "+s.club,s.apps+" · "+s.goals+" · "+s.assists+(s.minutes>0?" · "+s.minutes.ToString("N0",French)+" min":""));
+            }
         }
         VisualElement ProvenanceCard(VisualElement parent,string heading,string description)
         {
