@@ -25,9 +25,11 @@ def get(url):
             with urllib.request.urlopen(req, timeout=60) as r: body = r.read().decode("utf-8", "ignore")
             os.makedirs(CACHE, exist_ok=True); open(f, "w", encoding="utf-8").write(body); return body
         except urllib.error.HTTPError as e:
+            log("HTTP", e.code, url[:90], "retry-after", e.headers.get("Retry-After"))
             if e.code == 404: return ""
             time.sleep(int(e.headers.get("Retry-After", "0") or 0) or 15 * (i + 1))
-        except Exception: time.sleep(15 * (i + 1))
+        except Exception as ex:
+            log("ERR", repr(ex)[:120], url[:90]); time.sleep(15 * (i + 1))
     return ""
 ROW = re.compile(r'\[([^\]]*)\]\((https://efem\.club/players/(\d+)-[^ )]*)(?: "([^"]*)")?\)\s*\|\s*\[([^\]]*)\]\([^)]*\)\s*\|\s*(\d+)')
 def candidates(text):
