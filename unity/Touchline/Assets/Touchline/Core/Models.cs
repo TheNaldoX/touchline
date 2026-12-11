@@ -12,6 +12,8 @@ namespace Touchline.Core
         public string surname,givenNames,birthDate;
         public PlayerIdentityEvidence evidence;
         public string[] positions;
+        // Familiarite par poste, un caractere (N, A, C) par entree de positions ; vide = ancien format (voir PositionFamiliarity).
+        public string positionLevels;
         public int age, number, unavailableDays,heightCm,weightKg;
         public string physiqueSource;
         // Transfermarkt (importeur DbImport) : identifiant, echeance de contrat (AAAA-MM-JJ), selections et buts en equipe nationale, propension aux blessures (0 = inconnue, 1 = moyenne).
@@ -36,11 +38,23 @@ namespace Touchline.Core
             return Math.Min(99,rating+development);
         }
         public bool Goalkeeper => FootballPositions.Matches(this, "GK");
+        // Niveau de familiarite avec un poste : N, A, C, ou '\0' si le poste n'est pas dans le repertoire.
+        public char Familiarity(string role)
+        {
+            role = FootballPositions.Canonical(role);
+            if (string.IsNullOrEmpty(role)) return '\0';
+            if (positions != null)
+                for (int i = 0; i < positions.Length; i++)
+                    if (FootballPositions.Canonical(positions[i]) == role)
+                        return !string.IsNullOrEmpty(positionLevels) && i < positionLevels.Length ? positionLevels[i] : i == 0 ? PositionFamiliarity.Natural : PositionFamiliarity.Accomplished;
+            return FootballPositions.Canonical(position) == role ? PositionFamiliarity.Natural : '\0';
+        }
         public float Fit(string role)
         {
             // Compare aliases at the boundary without rewriting imported or saved positions.
             role = FootballPositions.Canonical(role);
-            if (!string.IsNullOrEmpty(role) && (FootballPositions.Canonical(position) == role || (positions?.Any(p => FootballPositions.Canonical(p) == role) ?? false))) return 1;
+            float known = PositionFamiliarity.FitOf(Familiarity(role));
+            if (known > 0) return known;
             if (Goalkeeper || role == "GK") return .25f;
             var group = role == "ST" || role == "LW" || role == "RW" ? "ATT" : role == "CB" || role == "LB" || role == "RB" ? "DEF" : "MIL";
             return position == group ? .86f : .65f;

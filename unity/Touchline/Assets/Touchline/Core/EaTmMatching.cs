@@ -55,7 +55,7 @@ namespace Touchline.Core
     // Donnees Transfermarkt (jeu de donnees salimt/football-datasets) utiles au jeu.
     [Serializable] public class TmProfile
     {
-        public string id,name,birth,club,citizenship,contractExpires;
+        public string id,name,birth,club,citizenship,contractExpires,position;
         public int heightCm,caps,capGoals;
         public long value;public string valueDate;
         public float injuryDaysPerYear=-1;   // -1 : aucune ligne de blessure

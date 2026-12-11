@@ -14,7 +14,7 @@ using Touchline.Core;
 static class P
 {
     const string SnapshotDate="2026-09-12";           // snapshot_date du jeu de donnees EA
-    const int MaxSquad=36,MinSquad=22,MinContractYear=2027,TrimAbove=36,TrimTarget=30;
+    const int MinForwards=3,MinDefenders=6,MaxSquad=36,MinSquad=22,MinContractYear=2027,TrimAbove=36,TrimTarget=30;
     // Championnat EA -> championnat du jeu (bonus d'appariement et rapport ; l'appariement ne depend pas de cette table).
     static readonly Dictionary<string,string> LeagueMap=new Dictionary<string,string>
     {
@@ -28,6 +28,12 @@ static class P
     static string Born(PlayerData p)=>!string.IsNullOrEmpty(p.evidence?.birthDate)?p.evidence.birthDate:p.birthDate;
     static string LastTok(string n){var t=NameMatch.Tokens(n);return t.Length==0?"":t[t.Length-1];}
 
+    static string Composition(IEnumerable<List<PlayerData>> clubs)
+    {
+        var l=clubs.Where(c=>c.Count>0).ToList();double n=l.Count;
+        string Avg(string g)=>(l.Sum(c=>c.Count(p=>p.position==g))/n).ToString("F1",CultureInfo.InvariantCulture);
+        return $"{n} clubs, GB {Avg("GB")} DEF {Avg("DEF")} MIL {Avg("MIL")} ATT {Avg("ATT")} ; < {MinForwards} ATT : {l.Count(c=>c.Count(p=>p.position=="ATT")<MinForwards)} ; < {MinDefenders} DEF : {l.Count(c=>c.Count(p=>p.position=="DEF")<MinDefenders)}";
+    }
     static void Main(string[] a)
     {
         var opt=new JsonSerializerOptions{IncludeFields=true,DefaultIgnoreCondition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull};
@@ -119,7 +125,7 @@ static class P
         {
             string club=d.GetValueOrDefault("current_club_name");if(club=="Retired"||club=="Unknown"||club=="---"||string.IsNullOrEmpty(d["date_of_birth"]))continue;
             string nm=System.Text.RegularExpressions.Regex.Replace(d["player_name"]??"",@"\s*\(\d+\)$","");
-            var p=new TmProfile{id=d["player_id"],name=nm,birth=d["date_of_birth"],club=club,citizenship=d.GetValueOrDefault("citizenship")?.Replace("  ",","),contractExpires=d.GetValueOrDefault("contract_expires")};
+            var p=new TmProfile{id=d["player_id"],name=nm,birth=d["date_of_birth"],club=club,citizenship=d.GetValueOrDefault("citizenship")?.Replace("  ",","),contractExpires=d.GetValueOrDefault("contract_expires"),position=d.GetValueOrDefault("position")};
             if(float.TryParse(d.GetValueOrDefault("height"),NumberStyles.Float,CultureInfo.InvariantCulture,out var h)&&h>=150&&h<=215)p.heightCm=(int)h;
             profiles.Add(p);tmById[p.id]=p;
         }
@@ -216,17 +222,6 @@ static class P
             }
             var seen=new HashSet<int>();foreach(var p in squad)if(!seen.Add(p.number)){int n=2;while(seen.Contains(n))n++;p.number=n;seen.Add(n);}
         }
-        // Clubs EA presque sans attaquant (EA classe les ailiers en RM/LM/CAM) : promotion des meilleurs joueurs ayant ST/CF/LW/RW parmi leurs postes, jusqu'a 3.
-        var promoted=new List<string>();
-        foreach(var kv in squads)
-        {
-            var sq=kv.Value;if(sq.Count(p=>p.position=="ATT")>=2)continue;
-            foreach(var p in sq.Where(p=>p.position!="ATT"&&p.positions!=null&&p.positions.Any(x=>x=="ST"||x=="CF"||x=="LW"||x=="RW")).OrderByDescending(p=>p.rating).Take(3-sq.Count(p=>p.position=="ATT")).ToList())
-            {
-                string f=p.positions.First(x=>x=="ST"||x=="CF"||x=="LW"||x=="RW");p.positions=new[]{f}.Concat(p.positions.Where(x=>x!=f)).ToArray();p.position="ATT";promoted.Add(p.name+" ("+clubById[kv.Key].name+")");
-            }
-        }
-        R($"Attaquants rattaches par poste secondaire EA : {promoted.Count} ({string.Join(", ",promoted.Take(30))})");
         int tmMatched=0,tmValue=0;var tmOf=new Dictionary<string,TmProfile>();
         foreach(var p in squads.Values.SelectMany(s=>s).Concat(rest))
         {
@@ -238,6 +233,41 @@ static class P
             if(p.heightCm==0&&t.heightCm>0){p.heightCm=t.heightCm;p.physiqueSource="Transfermarkt (jeu de données salimt/football-datasets)";}
             if(t.value>0&&(r!=null||p.value==0)){p.value=t.value;p.valueSource="Transfermarkt (jeu de données salimt/football-datasets), "+t.valueDate;tmValue++;}
         }
+        // Postes : Transfermarkt detaille (principal) sinon EA ; alternatifs EA et voisins avec familiarite (Core/PositionFamiliarity).
+        int mainFromTm=0;
+        foreach(var p in squads.Values.SelectMany(s=>s).Where(p=>eaOf.ContainsKey(p.id)))
+        {
+            var r=eaOf[p.id];tmOf.TryGetValue(p.id,out var t);string tmPos=t?.position;
+            var alts=(r.alternates??"").Split(new[]{' '},StringSplitOptions.RemoveEmptyEntries);
+            PositionFamiliarity.Assign(r.position,alts,tmPos,p.preferredFoot,null,out var pos,out var lev);
+            if(PositionFamiliarity.FromTransfermarkt(tmPos)!="")mainFromTm++;
+            p.positions=pos;p.positionLevels=lev;p.position=EaFcMapping.Group(pos[0]);
+        }
+        R($"Postes : principal issu du poste Transfermarkt detaille pour {mainFromTm} joueurs EA, sinon EA");
+        // Clubs EA presque sans attaquant (EA classe les ailiers en RM/LM/CAM) : promotion des meilleurs joueurs ayant ST/CF/LW/RW parmi leurs postes, jusqu'a MinForwards.
+        var promoted=new List<string>();
+        foreach(var kv in squads)
+        {
+            var sq=kv.Value;if(sq.Count(p=>p.position=="ATT")>=MinForwards)continue;
+            foreach(var p in sq.Where(p=>p.position!="ATT"&&p.positions!=null&&p.positions.Any(x=>x=="ST"||x=="CF"||x=="LW"||x=="RW")).OrderByDescending(p=>p.rating).Take(MinForwards-sq.Count(p=>p.position=="ATT")).ToList())
+            {
+                string f=p.positions.First(x=>x=="ST"||x=="CF"||x=="LW"||x=="RW");PositionFamiliarity.Assign(p.positions[0],p.positions.Skip(1),null,p.preferredFoot,f,out var pp,out var pl);p.positions=pp;p.positionLevels=pl;p.position="ATT";promoted.Add(p.name+" ("+clubById[kv.Key].name+")");
+            }
+        }
+        R($"Attaquants rattaches par poste secondaire EA : {promoted.Count} ({string.Join(", ",promoted.Take(30))})");
+        // Meme garde-fou en defense : un club EA a moins de MinDefenders defenseurs rattache ses meilleurs joueurs ayant CB/LB/RB/LWB/RWB parmi leurs postes.
+        var promotedDef=new List<string>();bool IsDefRole(string x)=>x=="CB"||x=="LB"||x=="RB"||x=="LWB"||x=="RWB";
+        foreach(var kv in squads)
+        {
+            var sq=kv.Value;if(!sq.Any(p=>eaOf.ContainsKey(p.id))||sq.Count(p=>p.position=="DEF")>=MinDefenders)continue;
+            foreach(var p in sq.Where(p=>p.position!="DEF"&&p.position!="GB"&&p.positions!=null&&p.positions.Any(IsDefRole)).OrderByDescending(p=>p.rating).Take(MinDefenders-sq.Count(p=>p.position=="DEF")).ToList())
+            {
+                string f=p.positions.First(IsDefRole);PositionFamiliarity.Assign(p.positions[0],p.positions.Skip(1),null,p.preferredFoot,f,out var pp,out var pl);p.positions=pp;p.positionLevels=pl;p.position="DEF";promotedDef.Add(p.name+" ("+clubById[kv.Key].name+")");
+            }
+        }
+        R($"Defenseurs rattaches par poste secondaire EA : {promotedDef.Count} ({string.Join(", ",promotedDef.Take(30))})");
+        var composition=Composition(squads.Values);
+        R("Composition des clubs EA (moyenne de joueurs GB/DEF/MIL/ATT ; clubs avec moins de "+MinForwards+" attaquants ; moins de "+MinDefenders+" defenseurs) : "+composition);
         // Valeur des joueurs EA sans cotation TM : regression ln(valeur) ~ note, age (joueurs EA apparies a TM).
         var train=squads.Values.SelectMany(s=>s).Where(p=>eaOf.ContainsKey(p.id)&&tmOf.TryGetValue(p.id,out var t)&&t.value>0).ToList();
         var coef=Fit(train);

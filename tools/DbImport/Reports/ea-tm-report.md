@@ -3,11 +3,13 @@ Clubs : 649 apparies / 670 EA ; 185 clubs du jeu sans EA
 Transfermarkt : 66362 profils actifs
 Effectifs reduits : 43 clubs, 558 joueurs retires (Hapoel Be'er, Riga FC, Athletico-PR, Atlético-MG, Chapecoense, Corinthians, Coritiba, Cruzeiro, Flamengo, Fluminense, Grêmio, Palmeiras, Red Bull Bragantino, Santos, São Paulo, Vasco da Gama, Vitória, Athletic, Atlético Goianiense, Avaí, Botafogo-SP, CRB, Ceará, Cuiabá, Juventude, Londrina, Novorizontino, Náutico, Operário PR, Sport, Vila Nova, Avispa Fukuoka, Gamba Osaka, JEF United Ichihara-Chiba, Kashiwa Reysol, Kyoto Sanga, Tokyo Verdy 1969, Vissel Kobe, Colo Colo, Orense, Universidad Católica (Quito), Golden Arrows, Mamelodi Sundowns)
 Joueurs : apparies a un joueur existant 12660 (dont changement de club 664), nouveaux EA 4634, anciens gardes en complement 211, supprimes 2995, clubs sans EA conserves 5410
-Attaquants rattaches par poste secondaire EA : 17 (Kiko Bondoso (Moreirense), Michael Dacosta Gonzalez (Moreirense), Craig Goodwin (Adelaide United), Anselmo (Adelaide United), Michael Olise (Bayern Munich), Luis Díaz (Bayern Munich), Simone D'Uffizi (Ascoli), Andrea Silipo (Ascoli), Younes Namli (PEC Zwolle), Dylan Mbayo (PEC Zwolle), Wes Burns (Leicester City), Conor Chaplin (Leicester City), Stephy Mavididi (Leicester City), Deabeas Owusu (Shenzhen Xinpengcheng), Albion Ademi (Shenzhen Xinpengcheng), Madih Talal (Chennaiyin FC), Brison Fernandes (Chennaiyin FC))
+Postes : principal issu du poste Transfermarkt detaille pour 12044 joueurs EA, sinon EA
+Attaquants rattaches par poste secondaire EA : 4 (Deabeas Owusu (Shenzhen Xinpengcheng), Madih Talal (Chennaiyin FC), Brison Fernandes (Chennaiyin FC), Ninthoi Meetei (Punjab FC))
+Defenseurs rattaches par poste secondaire EA : 14 (Eduard Atuesta (Orlando City SC), Andrea Oliveri (Ascoli), Drey Wright (Dundee), Jeff Hardeveld (Telstar), José Gragera (Burgos), Alexander Gogic (St Mirren), Ismeal Kabia (St Mirren), Maurice Neubauer (Hannover 96), Bastian Allgeier (Hannover 96), Fran Tudor (Raków Częstochowa), Jean Carlos (Raków Częstochowa), Nicolae Pîrvulescu (FC Corvinul 1921 Hunedoara), Ryan Williams (Bengaluru FC), Ninthoi Meetei (Punjab FC))
+Composition des clubs EA (moyenne de joueurs GB/DEF/MIL/ATT ; clubs avec moins de 3 attaquants ; moins de 6 defenseurs) : 649 clubs, GB 3.0 DEF 8.9 MIL 8.3 ATT 6.7 ; < 3 ATT : 1 ; < 6 DEF : 0
 Regression valeur : ln(v) = -1.496 + 0.2257*note + -0.201*max(0,age-29) + 0.075*max(0,22-age) (n=11542)
 Doublons retires : 1
 Portraits : 339 conserves, 0 retires (joueur supprime)
-Historique reel : 13849 joueurs, 111834 transferts, 160198 saisons-clubs ; 2584 Ko (gzip)
 Joueurs 21834 -> 22914, clubs 834 ; controles : 0 problemes
 TM : 13874 joueurs apparies ; EA apparies a TM 12073/17293 (69.8 %) ; valeurs TM appliquees 11542
 Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
