@@ -18,7 +18,7 @@ namespace Touchline.Core
     {
         // Echelle : droite de regression CA EFEM -> note du jeu, ajustee pour conserver moyenne et ecart-type des notes
         // des joueurs apparies (tools/OpenData/Importer l'affiche, voir docs/open-data.md).
-        public const float CaMean=65f,CaSd=12f,RatingMean=63.5f,RatingSd=9f;
+        public const float CaMean=76.8f,CaSd=4.7f,RatingMean=75.7f,RatingSd=5.2f;
         public static float ToRating(float ca)=>Math.Max(30f,Math.Min(94f,(float)Math.Round(RatingMean+(ca-CaMean)*RatingSd/CaSd)));
         // Attribut de jeu -> formule sur les attributs EFEM (moyenne ponderee).
         static readonly Dictionary<string,(string key,float w)[]> Map=new Dictionary<string,(string,float)[]>
