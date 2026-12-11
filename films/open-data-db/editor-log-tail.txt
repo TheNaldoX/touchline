@@ -1,7 +1,3 @@
-Memory consumption went from 205.8 MB to 205.8 MB.
-Total: 27.047482 ms (FindLiveObjects: 0.233571 ms CreateObjectMapping: 0.075163 ms MarkObjects: 26.729053 ms  DeleteObjects: 0.008572 ms)
-
-TOUCHLINE_FILM_OK /github/workspace/unity/Touchline/build/film/open-data-db
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
 UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
@@ -13,7 +9,7 @@ Touchline.Editor.CiMatchFilm:Run () (at Assets/Touchline/Editor/CiMatchFilm.cs:1
 (Filename: Assets/Touchline/Editor/CiMatchFilm.cs Line: 170)
 
 [Licensing::Client] Successfully resolved entitlement details
-Curl error 42: Callback aborted
+Curl error 23: Failure writing output to destination, passed 13 returned 0
 [UnityConnectServicesConfig] Service configuration:
     "servicesConfigBaseUrl": "",
     "disableServicesWindow": false,
@@ -26,7 +22,11 @@ Curl error 42: Callback aborted
     "licensingServiceBaseUrl": "",
     "enableProxyAutoconfig": "false"
 
-Killing ADB server in 0.446517 seconds.
+Killing ADB server in 0.465471 seconds.
+Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: '4f96635628317ad7d1e9388b8bfeaf9a') in 0.003034114 seconds
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=824d4c78c705554ea90e182c5203fa46): Total: 0.116 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
 The command could not be loaded, possibly because:
   * You intended to execute a .NET application:
       The application 'build-server' does not exist.
@@ -51,11 +51,11 @@ AcceleratorClientConnectionCallback - disconnected - :0
 [40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
       ALC ILPP context 1 is unloading
 Cleanup mono
-debugger-agent: Unable to listen on 35
+debugger-agent: Unable to listen on 44
 [Package Manager] Server process was shutdown
 Checking for leaked weakptr:
   Found no leaked weakptrs.
-##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796933372421,"processId":1746,"allocatedMemory":16481128,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1085376},{"Manager":804394},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":129420},{"Material":24},{"GfxDevice":36472},{"Animation":456},{"Audio":3032},{"Font":1782565},{"FreeType":63508},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1631144},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":15457},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":1748480},{"DynamicArray":96518},{"HashMap":90483},{"Utility":2658752},{"Curl":2628},{"PoolAlloc":2048},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":615288},{"WebRequest":1309},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"Image":16384},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":353366},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4556592},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1796976093249,"processId":1744,"allocatedMemory":12059187,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1085136},{"Manager":804430},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":79820},{"Material":24},{"GfxDevice":36400},{"Animation":456},{"Audio":3032},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1622952},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":832},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":125275},{"DynamicArray":96518},{"HashMap":86502},{"Utility":2658752},{"Curl":2648},{"PoolAlloc":2048},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":39720},{"WebRequest":1069},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":76517},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4549616},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
 [UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
 [UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
 [UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
@@ -91,29 +91,29 @@ Branch:                  6000.3/staging
 Build type:              Release
 Batch mode:              YES
 System name:             Linux
-Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
-Kernel version:          7.0.0-1024-azure
+Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
+Kernel version:          7.0.0-1020-azure
 Architecture:            x86_64
 Available memory:        15983 MB
-Date:                    2026-12-10T20:09:33Z
+Date:                    2026-12-11T08:01:34Z
 User audibert.victor13500@gmail.com logged in successfully
 [UnityConnect::TryLogin] Request Succeeded.
 [Licensing::Module] Trying to connect to existing licensing client channel...
 [Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
-[Licensing::Module] Successfully launched the LicensingClient (PId: 5303)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-10T20:09:34.511918Z"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2330)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-11T08:01:35.851386Z"
 [SignatureVerifier] Application signature verification not supported on this platform.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.18.3+d7ffd15
-  Session Id:              8780500c14a04ff794a30b20b6ec220a
-  Correlation Id:          380bbebd4adc685e3e52bc44d722dc3a
-  External correlation Id: 498486615411013004
-  Machine Id:              qtTZ/W/R5qf1H6VGQl0YcX4yn8c=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.25s, validation: 0.04s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-10T20:09:34.553544Z"
-[Licensing::Module] Connected to LicensingClient (PId: 5303, launch time: 0.00, total connection time: 0.29s)
+  Session Id:              0715c43d924248be93a162c5c9b19911
+  Correlation Id:          3a011776e3a9f4b167d5cd65fa9bd022
+  External correlation Id: 8681561585112121307
+  Machine Id:              WhZ6kGZ2sqZaRkPLAr12CxYOXGg=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.08s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-11T08:01:35.93572Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2330, launch time: 0.00, total connection time: 0.46s)
 [Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token PuZ0mstR3p...
+[Licensing::Module] Successfully updated the access token usJd-S_t8j...
 [Licensing::Client] Successfully processed license management request
 [Licensing::Module] Successfully returned the entitlement license
 [Licensing::Client] Successfully queried for the EntitlementGroupsDetails
