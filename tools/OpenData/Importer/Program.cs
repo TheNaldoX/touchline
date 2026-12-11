@@ -31,10 +31,10 @@ static class P
    double Sd(System.Collections.Generic.IEnumerable<double> x){var l=x.ToList();double m=l.Average();return Math.Sqrt(l.Average(t=>(t-m)*(t-m)));}
    var cas=list.Select(t=>(double)t.e.ca).ToList();var rs=list.Select(t=>(double)t.p.rating).ToList();
    Console.WriteLine($"EFEM fit (a reporter dans EfemRatings) : CaMean={cas.Average():F1} CaSd={Sd(cas):F1} RatingMean={rs.Average():F1} RatingSd={Sd(rs):F1} n={list.Count}");
-   var before=list.ToDictionary(t=>t.p.id,t=>t.p.rating);
+   var prev=list.ToDictionary(t=>t.p.id,t=>t.p.rating);
    foreach(var t in list)if(EfemRatings.Apply(t.p,t.e))applied[t.p.id]=t.efemId;
-   Console.WriteLine($"EFEM appliques {applied.Count} / {list.Count}; ecart moyen de note {list.Where(t=>applied.ContainsKey(t.p.id)).Average(t=>t.p.rating-before[t.p.id]):F2}");
-   File.WriteAllLines(Path.Combine(a[0],"efem-before-after.tsv"),list.Where(t=>applied.ContainsKey(t.p.id)).Select(t=>$"{t.p.id}\t{t.p.name}\t{t.p.team}\t{t.p.age}\t{before[t.p.id]}\t{t.p.rating}"));
+   Console.WriteLine($"EFEM appliques {applied.Count} / {list.Count}; ecart moyen de note {list.Where(t=>applied.ContainsKey(t.p.id)).Average(t=>t.p.rating-prev[t.p.id]):F2}");
+   File.WriteAllLines(Path.Combine(a[0],"efem-before-after.tsv"),list.Where(t=>applied.ContainsKey(t.p.id)).Select(t=>$"{t.p.id}\t{t.p.name}\t{t.p.team}\t{t.p.age}\t{prev[t.p.id]}\t{t.p.rating}"));
   }
   var issues=OpenDataImporter.Validate(db);
   Console.WriteLine($"joueurs {before} -> {db.players.Length}, clubs {db.clubs.Length}, apparies {rep.matched}, ajoutes {rep.added}, photos {rep.photos}");
