@@ -22,3 +22,13 @@ Résultats sur la branche `data/open-data` (`efem/efem-players.json`). `Core/Efe
 chaque attribut du jeu = moyenne pondérée d'attributs EFEM (0-100), conservé relativement à la CA autour de la nouvelle note (pente 0,9) ; potentiel = moyenne des potentiels EFEM max et prédit.
 Les joueurs non appariés gardent leur note actuelle ; les 15 joueurs ajoutés sans note sont notés par le modèle ouvert (`OpenDataRatings`), qui n'est plus appliqué globalement.
 Crédit : `ATTRIBUTIONS.md` et libellé d'évaluation du profil (« Notes : EFEM.club (avec autorisation) »).
+
+## Notes FMInside
+
+Notes FMInside utilisées avec l'accord de l'auteur du site (accord reçu par e-mail par le propriétaire du projet, décembre 2026).
+
+État : https://fminside.net répond HTTP 403 (page « Sorry, you have been blocked » de Cloudflare) aux requêtes automatisées issues des exécuteurs GitHub Actions, avec un agent utilisateur descriptif ;
+robots.txt n'interdit pas les chemins mais déclare `ai-train=no, use=reference`. Aucun contournement n'est tenté : l'intégration attend un export fourni par l'auteur
+(CSV ou JSON, par exemple `tools/OpenData/fminside-export.*`) ou une exemption Cloudflare pour l'agent utilisateur `TouchlineOpenData`. Règle de fusion prévue : FMInside d'abord pour attributs et potentiel s'il est plus riche, sinon EFEM ; écarts > 5 points journalisés.
+
+Crédit : « Notes : EFEM.club / FMInside (avec autorisation) ».

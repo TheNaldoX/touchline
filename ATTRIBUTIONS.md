@@ -1,6 +1,6 @@
 # Attributions
 
-Notes : EFEM.club (avec autorisation). Notes EFEM.club utilisées avec l'accord de l'auteur du site.
+Notes : EFEM.club / FMInside (avec autorisation). Notes utilisées avec l'accord des auteurs des sites.
 
 Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, CC BY, CC BY-SA), redimensionnées. Données joueurs : Wikidata (CC0).
 

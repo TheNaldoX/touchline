@@ -78,8 +78,20 @@ def main(dbpath, outdir, budget_min=290):
     db = json.load(open(dbpath, encoding="utf-8")); clubs = {c["id"]: c for c in db["clubs"]}
     order = {l: i for i, l in enumerate(LEAGUE_ORDER)}
     todo = [p for p in db["players"] if p["team"] in clubs and clubs[p["team"]]["league"] in order]
-    todo.sort(key=lambda p: (order[clubs[p["team"]]["league"]], p["team"], p["id"]))
-    log("players to look up", len(todo)); res = {}; miss = []; nraw = 0
+    # Priorite : 5 grands championnats d'abord, et dans chaque club les 22 meilleurs (premiere equipe) avant les autres.
+    rank = {}
+    for t in sorted({p["team"] for p in todo}):
+        for i, p in enumerate(sorted([q for q in todo if q["team"] == t], key=lambda q: -q.get("rating", 0))): rank[p["id"]] = i
+    big5 = {"eng.1", "esp.1", "ger.1", "ita.1", "fra.1"}
+    todo.sort(key=lambda p: (0 if clubs[p["team"]]["league"] in big5 and rank[p["id"]] < 22 else 1 if rank[p["id"]] < 22 else 2 if clubs[p["team"]]["league"] in big5 else 3, order[clubs[p["team"]]["league"]], p["team"], rank[p["id"]]))
+    res = {}; miss = []; nraw = 0
+    prior = os.path.join(outdir, "prior.json")
+    if os.path.exists(prior):
+        old = json.load(open(prior, encoding="utf-8")); res = old.get("players", {}); miss = old.get("unmatched", [])
+        for d in res.values(): d["raw"] = None
+    done = set(res) | set(miss)
+    todo = [p for p in todo if p["id"] not in done]
+    log("players to look up", len(todo), "already done", len(done))
     outf = os.path.join(outdir, "efem-players.json")
     def save(): json.dump({"source": "EFEM.club (avec autorisation de l'auteur)", "players": res, "unmatched": miss}, open(outf, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for n, p in enumerate(todo):
