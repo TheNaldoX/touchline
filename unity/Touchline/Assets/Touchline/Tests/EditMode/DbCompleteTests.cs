@@ -40,5 +40,20 @@ namespace Touchline.Tests
             Assert.AreEqual(10e6*2.45,r["c0"],10e6*.05);Assert.AreEqual(10e6*.41,r["c15"],10e6*.03);
             Assert.AreEqual(4e6,r["res"],1000);
         }
+        [Test] public void RealCareerHistoryRoundTripsAndFindsOnePlayerAmongMany()
+        {
+            string text=RealCareerHistory.Encode("10",new[]{new RealTransfer{date="2020-07-01",from="A",to="B",fee=5000000,type="Transfer"}},new[]{new RealSeason{season="20/21",club="B",apps=30,goals=4,assists=7,minutes=2500}})
+                +RealCareerHistory.Encode("11",new RealTransfer[0],new[]{new RealSeason{season="21/22",club="C",apps=1,goals=0,assists=0,minutes=0}});
+            var h=new RealCareerHistory(text);var c=h.Find("10");
+            Assert.AreEqual(2,h.Count);Assert.AreEqual(1,c.transfers.Count);Assert.AreEqual(5000000,c.transfers[0].fee);Assert.AreEqual("B",c.transfers[0].to);
+            Assert.AreEqual(1,c.seasons.Count);Assert.AreEqual(2500,c.seasons[0].minutes);Assert.AreEqual(7,c.seasons[0].assists);
+            Assert.AreEqual(0,h.Find("11").transfers.Count);Assert.AreEqual("C",h.Find("11").seasons[0].club);Assert.IsNull(h.Find("12"));Assert.IsNull(h.Find(null));
+        }
+        [Test] public void RealCareerHistoryReadsGzipAndToleratesEmptyInput()
+        {
+            string text=RealCareerHistory.Encode("7",new[]{new RealTransfer{date="2019-01-01",from="X",to="Y",fee=0,type="Loan"}},new RealSeason[0]);
+            byte[] gz;using(var ms=new System.IO.MemoryStream()){using(var z=new System.IO.Compression.GZipStream(ms,System.IO.Compression.CompressionMode.Compress)){var b=System.Text.Encoding.UTF8.GetBytes(text);z.Write(b,0,b.Length);}gz=ms.ToArray();}
+            Assert.AreEqual("Loan",RealCareerHistory.FromGzip(gz).Find("7").transfers[0].type);Assert.AreEqual(0,RealCareerHistory.FromGzip(null).Count);
+        }
     }
 }

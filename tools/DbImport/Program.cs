@@ -335,6 +335,25 @@ static class P
             File.WriteAllText(portPath,pj.ToJsonString(enc));R($"Portraits : {arr.Count} conserves, {portDropped} retires (joueur supprime)");
         }
 
+        // 7b. Historique reel (transferts, saisons par club) : fichier reduit par .github/workflows/career-history.yml (branche data/open-data), joueurs du jeu uniquement.
+        if(a.Length>4&&File.Exists(Path.Combine(a[4],"career-history.json.gz")))
+        {
+            var tmIds=db.players.Where(p=>!string.IsNullOrEmpty(p.tmId)).GroupBy(p=>p.tmId).ToDictionary(g=>g.Key,g=>g.First());
+            JsonNode doc;using(var fs=File.OpenRead(Path.Combine(a[4],"career-history.json.gz")))using(var gz=new System.IO.Compression.GZipStream(fs,System.IO.Compression.CompressionMode.Decompress))doc=JsonNode.Parse(gz);
+            var sb=new StringBuilder();int kept2=0,nT=0,nS=0;
+            foreach(var kv in doc["players"].AsObject().OrderBy(k=>k.Key,StringComparer.Ordinal))
+            {
+                if(!tmIds.ContainsKey(kv.Key))continue;
+                var ts=kv.Value["t"].AsArray().Select(x=>new RealTransfer{date=x[0].ToString(),from=x[1].ToString(),to=x[2].ToString(),fee=(long)x[3],type=x[4].ToString()}).ToList();
+                var ss=kv.Value["s"].AsArray().Select(x=>new RealSeason{season=x[0].ToString(),club=x[1].ToString(),apps=(int)x[2],goals=(int)x[3],assists=(int)x[4],minutes=(int)x[5]}).ToList();
+                if(ts.Count==0&&ss.Count==0)continue;
+                sb.Append(RealCareerHistory.Encode(kv.Key,ts,ss));kept2++;nT+=ts.Count;nS+=ss.Count;
+            }
+            string outPath=Path.Combine(data,"career-history.bytes");
+            using(var fo=File.Create(outPath))using(var gzo=new System.IO.Compression.GZipStream(fo,System.IO.Compression.CompressionLevel.SmallestSize))gzo.Write(Encoding.UTF8.GetBytes(sb.ToString()));
+            R($"Historique reel : {kept2} joueurs, {nT} transferts, {nS} saisons-clubs ; {new FileInfo(outPath).Length/1024} Ko (gzip)");
+            string meta=outPath+".meta";if(!File.Exists(meta))File.WriteAllText(meta,"fileFormatVersion: 2\nguid: "+Guid.NewGuid().ToString("N")+"\nTextScriptImporter:\n  externalObjects: {}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n");
+        }
         // 8. Rapport
         R($"Joueurs {playersBefore} -> {db.players.Length}, clubs {db.clubs.Length} ; controles : {dbIssues.Count} problemes");foreach(var i in dbIssues.Take(15))R("  "+i);
         int eaCount=db.players.Count(p=>eaOf.ContainsKey(p.id));

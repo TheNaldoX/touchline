@@ -7,6 +7,7 @@ Attaquants rattaches par poste secondaire EA : 17 (Kiko Bondoso (Moreirense), Mi
 Regression valeur : ln(v) = -1.496 + 0.2257*note + -0.201*max(0,age-29) + 0.075*max(0,22-age) (n=11542)
 Doublons retires : 1
 Portraits : 339 conserves, 0 retires (joueur supprime)
+Historique reel : 13849 joueurs, 111834 transferts, 160198 saisons-clubs ; 2584 Ko (gzip)
 Joueurs 21834 -> 22914, clubs 834 ; controles : 0 problemes
 TM : 13874 joueurs apparies ; EA apparies a TM 12073/17293 (69.8 %) ; valeurs TM appliquees 11542
 Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
