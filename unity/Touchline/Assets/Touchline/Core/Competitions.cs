@@ -129,8 +129,8 @@ namespace Touchline.Core
                 foreach(var x in imported){var f=AddFixture(name,x.home,x.away,DayOf(DateTime.Parse(x.date,System.Globalization.CultureInfo.InvariantCulture).Date));f.date=x.date;f.published=true;f.source=x.source;f.venue=x.venue;}
             }return;}
             // Qualification is derived from the simulated domestic hierarchy, not an official access list.
-            var rankings=world.divisions.Where(d=>!d.id.EndsWith(".2")&&!d.id.EndsWith(".3")&&!d.id.EndsWith(".4")).SelectMany(d=>d.clubs.Select((id,i)=>new{id,rank=i})).OrderBy(x=>x.rank).ThenByDescending(x=>Strength(db,x.id)).Select(x=>x.id).Distinct().ToList();
-            foreach(var id in world.divisions.SelectMany(d=>d.clubs))if(!rankings.Contains(id))rankings.Add(id);
+            var rankings=world.divisions.Where(d=>!d.id.EndsWith(".2")&&!d.id.EndsWith(".3")&&!d.id.EndsWith(".4")&&db.leagues?.FirstOrDefault(l=>l.id==d.id)?.outsideEurope!=true).SelectMany(d=>d.clubs.Select((id,i)=>new{id,rank=i})).OrderBy(x=>x.rank).ThenByDescending(x=>Strength(db,x.id)).Select(x=>x.id).Distinct().ToList();
+            foreach(var id in world.divisions.Where(d=>db.leagues?.FirstOrDefault(l=>l.id==d.id)?.outsideEurope!=true).SelectMany(d=>d.clubs))if(!rankings.Contains(id))rankings.Add(id);
             for(int c=0;c<3;c++){
                 string name=new[]{"ucl","uel","uecl"}[c];var ids=rankings.Skip(c*36).Take(36).ToList();if(ids.Count<36)continue;
                 var cup=new Tournament{id=name,european=true,entrants=ids,stage=-1};world.cups.Add(cup);

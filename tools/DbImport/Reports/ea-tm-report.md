@@ -1,34 +1,22 @@
 EA : 17849 joueurs masculins (0 doublons nom+naissance retires), 670 clubs
-Clubs : 530 apparies / 670 EA ; 185 clubs du jeu sans EA
+Clubs : 649 apparies / 670 EA ; 185 clubs du jeu sans EA
 Transfermarkt : 66362 profils actifs
-Joueurs : apparies a un joueur existant 12630 (dont changement de club 634), nouveaux EA 1547, anciens gardes en complement 212, supprimes 3020, clubs sans EA conserves 5972
-Regression valeur : ln(v) = -1.516 + 0.2264*note + -0.211*max(0,age-29) + 0.076*max(0,22-age) (n=9937)
+Effectifs reduits : 43 clubs, 558 joueurs retires (Hapoel Be'er, Riga FC, Athletico-PR, Atlético-MG, Chapecoense, Corinthians, Coritiba, Cruzeiro, Flamengo, Fluminense, Grêmio, Palmeiras, Red Bull Bragantino, Santos, São Paulo, Vasco da Gama, Vitória, Athletic, Atlético Goianiense, Avaí, Botafogo-SP, CRB, Ceará, Cuiabá, Juventude, Londrina, Novorizontino, Náutico, Operário PR, Sport, Vila Nova, Avispa Fukuoka, Gamba Osaka, JEF United Ichihara-Chiba, Kashiwa Reysol, Kyoto Sanga, Tokyo Verdy 1969, Vissel Kobe, Colo Colo, Orense, Universidad Católica (Quito), Golden Arrows, Mamelodi Sundowns)
+Joueurs : apparies a un joueur existant 12660 (dont changement de club 664), nouveaux EA 4634, anciens gardes en complement 211, supprimes 2995, clubs sans EA conserves 5410
+Attaquants rattaches par poste secondaire EA : 17 (Kiko Bondoso (Moreirense), Michael Dacosta Gonzalez (Moreirense), Craig Goodwin (Adelaide United), Anselmo (Adelaide United), Michael Olise (Bayern Munich), Luis Díaz (Bayern Munich), Simone D'Uffizi (Ascoli), Andrea Silipo (Ascoli), Younes Namli (PEC Zwolle), Dylan Mbayo (PEC Zwolle), Wes Burns (Leicester City), Conor Chaplin (Leicester City), Stephy Mavididi (Leicester City), Deabeas Owusu (Shenzhen Xinpengcheng), Albion Ademi (Shenzhen Xinpengcheng), Madih Talal (Chennaiyin FC), Brison Fernandes (Chennaiyin FC))
+Regression valeur : ln(v) = -1.496 + 0.2257*note + -0.201*max(0,age-29) + 0.075*max(0,22-age) (n=11542)
+Doublons retires : 1
 Portraits : 339 conserves, 0 retires (joueur supprime)
-Joueurs 21834 -> 20361, clubs 715 (inchange) ; controles : 29 problemes
-  doublon 99|carlos lopez|2004
-  doublon 17313|kauan|2006
-  effectif trop grand 10357 53
-  effectif trop grand 819 45
-  sans ATT 375
-  effectif trop grand 2022 42
-  effectif trop grand 2029 45
-  effectif trop grand 3458 44
-  effectif trop grand 3445 48
-  effectif trop grand 7102 41
-  effectif trop grand 17333 42
-  effectif trop grand 9318 51
-  effectif trop grand 7635 46
-  effectif trop grand 2026 48
-  effectif trop grand 2674 49
-TM : 12353 joueurs apparies ; EA apparies a TM 10406/14177 (73.4 %) ; valeurs TM appliquees 9937
-Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
+Joueurs 21834 -> 22914, clubs 834 ; controles : 0 problemes
+TM : 13874 joueurs apparies ; EA apparies a TM 12073/17293 (69.8 %) ; valeurs TM appliquees 11542
+Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
 ## Moyennes de note par championnat (avant -> apres)
   eng.1 : 75.6 -> 75.3
   esp.1 : 73.3 -> 73.6
   ita.1 : 71.8 -> 72.9
   ger.1 : 72.0 -> 72.0
+  bra.1 : 69.3 -> 71.9
   fra.1 : 70.2 -> 71.3
-  bra.1 : 69.3 -> 69.4
   eng.2 : 65.5 -> 68.6
   mex.1 : 67.5 -> 68.2
   por.1 : 65.6 -> 67.7
@@ -40,34 +28,45 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   col.1 : 65.6 -> 66.2
   ger.2 : 62.9 -> 66.0
   bel.1 : 62.4 -> 65.7
+  pol.1 : 0.0 -> 65.3
   sco.1 : 62.9 -> 65.0
   usa.1 : 64.7 -> 64.8
+  den.1 : 0.0 -> 64.7
+  ecu.1 : 63.2 -> 64.5
   fra.2 : 60.4 -> 64.4
   aut.1 : 61.6 -> 64.3
   per.1 : 63.7 -> 64.3
-  ecu.1 : 63.2 -> 64.1
+  nor.1 : 0.0 -> 64.1
+  swe.1 : 0.0 -> 63.9
   ksa.1 : 64.8 -> 63.7
   eng.3 : 57.2 -> 63.6
+  rou.1 : 0.0 -> 63.6
   sui.1 : 62.4 -> 63.5
-  europe : 61.5 -> 63.2
   sui.2 : 63.1 -> 63.1
-  chi.1 : 61.7 -> 62.8
+  chi.1 : 61.7 -> 63.0
+  europe : 61.5 -> 62.2
+  ger.3 : 0.0 -> 62.2
+  kor.1 : 0.0 -> 61.0
   eng.4 : 51.3 -> 60.3
   chn.1 : 58.4 -> 59.9
+  jpn.1 : 59.6 -> 59.8
   sco.2 : 59.6 -> 59.7
-  jpn.1 : 59.6 -> 59.5
   aus.1 : 57.5 -> 59.2
+  irl.1 : 0.0 -> 58.9
   ned.2 : 58.8 -> 58.8
   uru.1 : 56.1 -> 57.1
-  bra.2 : 53.8 -> 53.8
-  rsa.1 : 53.8 -> 53.7
+  ind.1 : 0.0 -> 55.2
+  bra.2 : 53.8 -> 54.8
+  rsa.1 : 53.8 -> 53.9
 ## Clubs EA -> jeu
   1. FC Köln|Bundesliga -> FC Cologne [ger.1] recouvrement=26 similarite=0.00
   1. FC Magdeburg|Bundesliga 2 -> 1. FC Magdeburg [ger.2] recouvrement=23 similarite=1.00
   1. FC Nürnberg|Bundesliga 2 -> 1. FC Nürnberg [ger.2] recouvrement=25 similarite=1.00
   1. FSV Mainz 05|Bundesliga -> Mainz [ger.1] recouvrement=27 similarite=0.88
+  Aalesunds FK|Eliteserien -> Aalesunds FK [nor.1] recouvrement=0 similarite=1.00
   Aberdeen|Scottish Premiership -> Aberdeen [sco.1] recouvrement=24 similarite=1.00
   Abha Club|ROSHN Saudi League -> Abha [ksa.1] recouvrement=18 similarite=1.00
+  AC Horsens|Metropolitan Division -> AC Horsens [den.1] recouvrement=0 similarite=1.00
   Académico de Viseu FC|Liga Portugal -> Académico de Viseu [por.1] recouvrement=20 similarite=1.00
   Accrington|EFL League Two -> Accrington Stanley [eng.4] recouvrement=20 similarite=0.88
   AD Ceuta FC|LALIGA HYPERMOTION -> Ceuta [esp.2] recouvrement=18 similarite=0.88
@@ -76,7 +75,8 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   AEK Athens|Hellas Liga -> AEK Athens [europe] recouvrement=24 similarite=1.00
   AFC Bournemouth|Premier League -> AFC Bournemouth [eng.1] recouvrement=26 similarite=1.00
   AFC Wimbledon|EFL League One -> AFC Wimbledon [eng.3] recouvrement=19 similarite=1.00
-  AGF|Metropolitan Division -> AGF [europe] recouvrement=18 similarite=1.00
+  AGF|Metropolitan Division -> AGF [den.1] recouvrement=18 similarite=1.00
+  AIK|Allsvenskan -> AIK [swe.1] recouvrement=0 similarite=1.00
   AJ Auxerre|Ligue 1 McDonald's -> AJ Auxerre [fra.1] recouvrement=30 similarite=1.00
   Ajax|Eredivisie -> Ajax Amsterdam [ned.1] recouvrement=24 similarite=0.88
   Al Ahli|ROSHN Saudi League -> Al Ahli [ksa.1] recouvrement=21 similarite=1.00
@@ -98,6 +98,7 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Alanyaspor|Trendyol Süper Lig -> Alanyaspor [tur.1] recouvrement=22 similarite=1.00
   Albacete BP|LALIGA HYPERMOTION -> Albacete [esp.2] recouvrement=23 similarite=0.88
   Aldosivi|LPF -> Aldosivi [arg.1] recouvrement=24 similarite=1.00
+  Aleman. Aachen|3. Liga -> Alemannia Aachen [ger.3] recouvrement=0 similarite=1.00
   Alianza Atltico|CONMEBOL Sudamericana -> Alianza Atlético [per.1] recouvrement=23 similarite=0.50
   Amed Sportif Faaliyetler|Trendyol Süper Lig -> Amed SFK [tur.1] recouvrement=18 similarite=0.46
   América de Cali|CONMEBOL Sudamericana -> América de Cali [col.1] recouvrement=20 similarite=1.00
@@ -137,12 +138,15 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Beijing FC|CSL -> BEIJING GUOAN [chn.1] recouvrement=26 similarite=0.88
   Belgrano|LPF -> Belgrano (Córdoba) [arg.1] recouvrement=22 similarite=0.88
   Benevento|Serie BKT -> Benevento [ita.2] recouvrement=16 similarite=1.00
+  Bengaluru FC|ISL -> Bengaluru FC [ind.1] recouvrement=0 similarite=1.00
   Bergamo Calcio|Serie A Enilive -> Atalanta [ita.1] recouvrement=22 similarite=0.00
   Beşiktaş|Trendyol Süper Lig -> Besiktas [tur.1] recouvrement=22 similarite=1.00
   Birmingham City|EFL Championship -> Birmingham City [eng.2] recouvrement=24 similarite=1.00
+  BK Häcken|Allsvenskan -> BK Häcken [swe.1] recouvrement=0 similarite=1.00
   Blackburn Rovers|EFL Championship -> Blackburn Rovers [eng.2] recouvrement=21 similarite=1.00
   Blackpool|EFL League One -> Blackpool [eng.3] recouvrement=19 similarite=1.00
   Boca Juniors|LPF -> Boca Juniors [arg.1] recouvrement=27 similarite=1.00
+  Bohemians|SSE Airtricity Men's Premier Division -> Bohemians [irl.1] recouvrement=0 similarite=1.00
   Bologna|Serie A Enilive -> Bologna [ita.1] recouvrement=21 similarite=1.00
   Bolton|EFL Championship -> Bolton Wanderers [eng.2] recouvrement=21 similarite=0.88
   Borussia Dortmund|Bundesliga -> Borussia Dortmund [ger.1] recouvrement=28 similarite=1.00
@@ -156,7 +160,10 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Bristol City|EFL Championship -> Bristol City [eng.2] recouvrement=20 similarite=1.00
   Bristol Rovers|EFL League Two -> Bristol Rovers [eng.4] recouvrement=24 similarite=1.00
   Bromley FC|EFL League One -> Bromley [eng.3] recouvrement=19 similarite=1.00
+  Brommapojkarna|Allsvenskan -> Brommapojkarna [swe.1] recouvrement=0 similarite=1.00
+  Brøndby IF|Metropolitan Division -> Brøndby IF [den.1] recouvrement=0 similarite=1.00
   BSC Young Boys|Brack Super League -> Young Boys [sui.1] recouvrement=15 similarite=0.92
+  Bucheon FC 1995|K League 1 -> Bucheon FC 1995 [kor.1] recouvrement=0 similarite=1.00
   Burgos CF|LALIGA HYPERMOTION -> Burgos [esp.2] recouvrement=21 similarite=1.00
   Burnley|EFL Championship -> Burnley [eng.2] recouvrement=29 similarite=1.00
   Burton Albion|EFL League One -> Burton Albion [eng.3] recouvrement=15 similarite=1.00
@@ -183,11 +190,13 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Cesena|Serie BKT -> Cesena [ita.2] recouvrement=23 similarite=1.00
   CF Cruz Azul|Liga BBVA MX -> Cruz Azul [mex.1] recouvrement=16 similarite=1.00
   CF Montréal|MLS -> CF Montréal [usa.1] recouvrement=23 similarite=1.00
+  CFR 1907 Cluj|SUPERLIGA -> CFR 1907 Cluj [rou.1] recouvrement=0 similarite=1.00
   Charlotte FC|MLS -> Charlotte FC [usa.1] recouvrement=17 similarite=1.00
   Charlton Ath|EFL Championship -> Charlton Athletic [eng.2] recouvrement=21 similarite=1.00
   Chelsea|Premier League -> Chelsea [eng.1] recouvrement=25 similarite=1.00
   Cheltenham Town|EFL League Two -> Cheltenham Town [eng.4] recouvrement=18 similarite=1.00
   Chengdu FC|CSL -> Chengdu Rongcheng [chn.1] recouvrement=26 similarite=0.88
+  Chennaiyin FC|ISL -> Chennaiyin FC [ind.1] recouvrement=0 similarite=1.00
   Chesterfield|EFL League Two -> Chesterfield [eng.4] recouvrement=20 similarite=1.00
   Chicago Fire FC|MLS -> Chicago Fire FC [usa.1] recouvrement=16 similarite=1.00
   Chongqing FC|CSL -> Chongqing Tonglianglong [chn.1] recouvrement=11 similarite=0.88
@@ -212,6 +221,7 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Córdoba CF|LALIGA HYPERMOTION -> Córdoba [esp.2] recouvrement=18 similarite=1.00
   Çorum Futbol Kulübü|Trendyol Süper Lig -> Çorum FK [tur.1] recouvrement=17 similarite=0.83
   Coventry City|Premier League -> Coventry City [eng.1] recouvrement=24 similarite=1.00
+  Cracovia|Ekstraklasa -> Cracovia [pol.1] recouvrement=0 similarite=1.00
   Crawley Town|EFL League Two -> Crawley Town [eng.4] recouvrement=19 similarite=1.00
   Cremonese|Serie BKT -> Cremonese [ita.2] recouvrement=24 similarite=1.00
   Crewe Alexandra|EFL League Two -> Crewe Alexandra [eng.4] recouvrement=20 similarite=1.00
@@ -219,17 +229,24 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Cusco FC|CONMEBOL Libertadores -> Cusco FC [per.1] recouvrement=13 similarite=1.00
   D. Alavés|LALIGA EA SPORTS -> Alavés [esp.1] recouvrement=23 similarite=0.88
   D.C. United|MLS -> D.C. United [usa.1] recouvrement=21 similarite=1.00
+  Daejeon Hana|K League 1 -> Daejeon Hana [kor.1] recouvrement=0 similarite=1.00
   Dalian Yingbo|CSL -> Dalian Yingbo [chn.1] recouvrement=22 similarite=1.00
   Defensa|LPF -> Defensa y Justicia [arg.1] recouvrement=25 similarite=0.88
+  Degerfors IF|Allsvenskan -> Degerfors IF [swe.1] recouvrement=0 similarite=1.00
   Dep. Cuenca|CONMEBOL Sudamericana -> Deportivo Cuenca [ecu.1] recouvrement=24 similarite=1.00
   Dep. Riestra|LPF -> Deportivo Riestra [arg.1] recouvrement=25 similarite=1.00
   Deportes Tolima|CONMEBOL Libertadores -> Deportes Tolima [col.1] recouvrement=28 similarite=1.00
   Derby County|EFL Championship -> Derby County [eng.2] recouvrement=23 similarite=1.00
+  Derry City|SSE Airtricity Men's Premier Division -> Derry City [irl.1] recouvrement=0 similarite=1.00
   Dijon Football Côte d’Or|Ligue 2 BKT -> Dijon FCO [fra.2] recouvrement=20 similarite=0.43
   Dinamo Zagreb|Liga Hrvatska -> Dinamo Zagreb [europe] recouvrement=25 similarite=1.00
+  Djurgårdens IF|Allsvenskan -> Djurgårdens IF [swe.1] recouvrement=0 similarite=1.00
   Doncaster|EFL League One -> Doncaster Rovers [eng.3] recouvrement=21 similarite=0.88
+  Drogheda United|SSE Airtricity Men's Premier Division -> Drogheda United [irl.1] recouvrement=0 similarite=1.00
+  Dundalk|SSE Airtricity Men's Premier Division -> Dundalk [irl.1] recouvrement=0 similarite=1.00
   Dundee FC|Scottish Premiership -> Dundee [sco.1] recouvrement=22 similarite=1.00
   Dundee United|Scottish Premiership -> Dundee United [sco.1] recouvrement=20 similarite=1.00
+  Düsseldorf|3. Liga -> Fortuna Düsseldorf [ger.3] recouvrement=0 similarite=0.88
   Dynamo Dresden|Bundesliga 2 -> Dynamo Dresden [ger.2] recouvrement=25 similarite=1.00
   Elche CF|LALIGA EA SPORTS -> Elche [esp.1] recouvrement=23 similarite=1.00
   Empoli|Serie BKT -> Empoli [ita.2] recouvrement=15 similarite=1.00
@@ -245,51 +262,72 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Excelsior|Eredivisie -> Excelsior [ned.1] recouvrement=21 similarite=1.00
   Exeter City|EFL League Two -> Exeter City [eng.4] recouvrement=19 similarite=1.00
   Eyüpspor|Trendyol Süper Lig -> Eyupspor [tur.1] recouvrement=20 similarite=1.00
-  F.C. København|Metropolitan Division -> F.C. København [europe] recouvrement=19 similarite=1.00
+  F.C. København|Metropolitan Division -> F.C. København [den.1] recouvrement=19 similarite=1.00
   Falkirk|Scottish Premiership -> Falkirk [sco.1] recouvrement=23 similarite=1.00
+  Farul Constanța|SUPERLIGA -> Farul Constanța [rou.1] recouvrement=0 similarite=1.00
   FC Alverca|Liga Portugal -> Alverca [por.1] recouvrement=25 similarite=1.00
   FC Andorra|LALIGA HYPERMOTION -> FC Andorra [esp.2] recouvrement=18 similarite=1.00
   FC Annecy|Ligue 2 BKT -> Annecy [fra.2] recouvrement=21 similarite=1.00
+  FC Anyang|K League 1 -> FC Anyang [kor.1] recouvrement=0 similarite=1.00
+  FC Argeș|SUPERLIGA -> FC Argeș [rou.1] recouvrement=0 similarite=1.00
   FC Augsburg|Bundesliga -> FC Augsburg [ger.1] recouvrement=23 similarite=1.00
   FC Barcelona|LALIGA EA SPORTS -> Barcelona [esp.1] recouvrement=23 similarite=1.00
   FC Basel 1893|Brack Super League -> FC Basel [sui.1] recouvrement=11 similarite=0.88
   FC Bayern München|Bundesliga -> Bayern Munich [ger.1] recouvrement=25 similarite=1.00
+  FC Botoșani|SUPERLIGA -> FC Botoșani [rou.1] recouvrement=0 similarite=1.00
   FC Cincinnati|MLS -> FC Cincinnati [usa.1] recouvrement=18 similarite=1.00
+  FC Corvinul 1921 Hunedoara|SUPERLIGA -> FC Corvinul 1921 Hunedoara [rou.1] recouvrement=0 similarite=1.00
   FC Dallas|MLS -> FC Dallas [usa.1] recouvrement=32 similarite=1.00
+  FC Dinamo 1948|SUPERLIGA -> FC Dinamo 1948 [rou.1] recouvrement=0 similarite=1.00
   FC Famalicão|Liga Portugal -> FC Famalicao [por.1] recouvrement=23 similarite=1.00
+  FC Goa|ISL -> FC Goa [ind.1] recouvrement=0 similarite=1.00
   FC Groningen|Eredivisie -> FC Groningen [ned.1] recouvrement=21 similarite=1.00
+  FC Hansa Rostock|3. Liga -> FC Hansa Rostock [ger.3] recouvrement=0 similarite=1.00
+  FC Ingolstadt 04|3. Liga -> FC Ingolstadt 04 [ger.3] recouvrement=0 similarite=1.00
   FC Jurez|Liga BBVA MX -> FC Juárez [mex.1] recouvrement=19 similarite=0.00
   FC Lorient|Ligue 1 McDonald's -> Lorient [fra.1] recouvrement=19 similarite=1.00
   FC Lugano|Brack Super League -> FC Lugano [sui.1] recouvrement=23 similarite=1.00
   FC Luzern|Brack Super League -> FC Luzern [sui.1] recouvrement=15 similarite=1.00
   FC Metz|Ligue 2 BKT -> Metz [fra.2] recouvrement=23 similarite=1.00
-  FC Midtjylland|Metropolitan Division -> FC Midtjylland [europe] recouvrement=23 similarite=1.00
+  FC Midtjylland|Metropolitan Division -> FC Midtjylland [den.1] recouvrement=23 similarite=1.00
   FC Nantes|Ligue 2 BKT -> Nantes [fra.2] recouvrement=22 similarite=1.00
-  FC Nordsjælland|Metropolitan Division -> FC Nordsjælland [europe] recouvrement=21 similarite=1.00
+  FC Nordsjælland|Metropolitan Division -> FC Nordsjælland [den.1] recouvrement=21 similarite=1.00
+  FC Petrolul|SUPERLIGA -> FC Petrolul [rou.1] recouvrement=0 similarite=1.00
   FC Porto|Liga Portugal -> FC Porto [por.1] recouvrement=25 similarite=1.00
+  FC Rapid 1923|SUPERLIGA -> FC Rapid 1923 [rou.1] recouvrement=0 similarite=1.00
   FC Schalke 04|Bundesliga -> Schalke 04 [ger.1] recouvrement=23 similarite=1.00
+  FC Seoul|K League 1 -> FC Seoul [kor.1] recouvrement=0 similarite=1.00
   FC Sion|Brack Super League -> FC Sion [sui.1] recouvrement=19 similarite=1.00
   FC Sochaux-Montbéliard|Ligue 2 BKT -> Sochaux [fra.2] recouvrement=19 similarite=0.88
   FC St. Gallen|Brack Super League -> St. Gallen [sui.1] recouvrement=19 similarite=1.00
   FC St. Pauli|Bundesliga 2 -> St. Pauli [ger.2] recouvrement=23 similarite=1.00
   FC Thun|Brack Super League -> FC Thun [sui.1] recouvrement=23 similarite=1.00
   FC Twente|Eredivisie -> FC Twente [ned.1] recouvrement=22 similarite=1.00
+  FC Univ. Cluj|SUPERLIGA -> FC Univ. Cluj [rou.1] recouvrement=0 similarite=1.00
   FC Utrecht|Eredivisie -> FC Utrecht [ned.1] recouvrement=27 similarite=1.00
   FC Vaduz|Brack Super League -> FC Vaduz [sui.1] recouvrement=2 similarite=1.00
+  FC Voluntari|SUPERLIGA -> FC Voluntari [rou.1] recouvrement=0 similarite=1.00
+  FC Würzburger Kickers|3. Liga -> FC Würzburger Kickers [ger.3] recouvrement=0 similarite=1.00
   FC Zürich|Brack Super League -> FC Zürich [sui.1] recouvrement=17 similarite=1.00
+  FCSB|SUPERLIGA -> FCSB [rou.1] recouvrement=0 similarite=1.00
   Fenerbahçe|Trendyol Süper Lig -> Fenerbahce [tur.1] recouvrement=21 similarite=1.00
   Ferencvárosi TC|Magyar Liga -> Ferencvaros [europe] recouvrement=24 similarite=0.88
   Feyenoord|Eredivisie -> Feyenoord Rotterdam [ned.1] recouvrement=25 similarite=0.88
   Fiorentina|Serie A Enilive -> Fiorentina [ita.1] recouvrement=19 similarite=1.00
   FK Austria Wien|Ö. Bundesliga -> Austria Vienna [aut.1] recouvrement=25 similarite=0.50
-  FK Bodø/Glimt|Eliteserien -> Bodo/Glimt [europe] recouvrement=21 similarite=0.50
+  FK Bodø/Glimt|Eliteserien -> Bodo/Glimt [nor.1] recouvrement=21 similarite=0.50
+  FK Csíkszereda|SUPERLIGA -> FK Csíkszereda [rou.1] recouvrement=0 similarite=1.00
   Fleetwood Town|EFL League Two -> Fleetwood Town [eng.4] recouvrement=21 similarite=1.00
   Fortuna Sittard|Eredivisie -> Fortuna Sittard [ned.1] recouvrement=21 similarite=1.00
   Frankfurt|Bundesliga -> Eintracht Frankfurt [ger.1] recouvrement=25 similarite=0.88
+  Fredrikstad FK|Eliteserien -> Fredrikstad FK [nor.1] recouvrement=0 similarite=1.00
   Frosinone|Serie A Enilive -> Frosinone [ita.1] recouvrement=26 similarite=1.00
   Fulham|Premier League -> Fulham [eng.1] recouvrement=21 similarite=1.00
   Fürth|Bundesliga 2 -> SpVgg Greuther Fürth [ger.2] recouvrement=22 similarite=0.83
+  GAIS|Allsvenskan -> GAIS [swe.1] recouvrement=0 similarite=1.00
   Galatasaray|Trendyol Süper Lig -> Galatasaray [tur.1] recouvrement=19 similarite=1.00
+  Galway United|SSE Airtricity Men's Premier Division -> Galway United [irl.1] recouvrement=0 similarite=1.00
+  Gangwon FC|K League 1 -> Gangwon FC [kor.1] recouvrement=0 similarite=1.00
   Gaziantep|Trendyol Süper Lig -> Gaziantep FK [tur.1] recouvrement=16 similarite=1.00
   GC Zürich|Brack Super League -> Grasshoppers [sui.1] recouvrement=16 similarite=0.00
   Gençlerbirliği|Trendyol Süper Lig -> Genclerbirligi [tur.1] recouvrement=17 similarite=1.00
@@ -297,16 +335,23 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Getafe CF|LALIGA EA SPORTS -> Getafe [esp.1] recouvrement=23 similarite=1.00
   Gil Vicente|Liga Portugal -> Gil Vicente [por.1] recouvrement=21 similarite=1.00
   Gillingham|EFL League Two -> Gillingham [eng.4] recouvrement=22 similarite=1.00
+  Gimcheon Sangmu|K League 1 -> Gimcheon Sangmu [kor.1] recouvrement=0 similarite=1.00
   Gimnasia|LPF -> Gimnasia La Plata [arg.1] recouvrement=28 similarite=0.88
   Girona FC|LALIGA HYPERMOTION -> Girona [esp.2] recouvrement=20 similarite=1.00
+  GKS Katowice|Ekstraklasa -> GKS Katowice [pol.1] recouvrement=0 similarite=1.00
   Go Ahead Eagles|Eredivisie -> Go Ahead Eagles [ned.1] recouvrement=23 similarite=1.00
+  Górnik Zabrze|Ekstraklasa -> Górnik Zabrze [pol.1] recouvrement=0 similarite=1.00
   Göztepe|Trendyol Süper Lig -> Goztepe [tur.1] recouvrement=19 similarite=1.00
   Granada CF|LALIGA HYPERMOTION -> Granada [esp.2] recouvrement=18 similarite=1.00
   Grazer AK|Ö. Bundesliga -> Grazer AK [aut.1] recouvrement=21 similarite=1.00
   Grenoble Foot 38|Ligue 2 BKT -> Grenoble [fra.2] recouvrement=20 similarite=0.83
   Grimsby Town|EFL League Two -> Grimsby Town [eng.4] recouvrement=21 similarite=1.00
+  Gwangju FC|K League 1 -> Gwangju FC [kor.1] recouvrement=0 similarite=1.00
   Hajduk Split|Liga Hrvatska -> Hajduk Split [europe] recouvrement=20 similarite=1.00
+  Halmstads BK|Allsvenskan -> Halmstads BK [swe.1] recouvrement=0 similarite=1.00
   Hamburger SV|Bundesliga -> Hamburg SV [ger.1] recouvrement=22 similarite=1.00
+  HamKam Fotball|Eliteserien -> HamKam Fotball [nor.1] recouvrement=0 similarite=1.00
+  Hammarby IF|Allsvenskan -> Hammarby IF [swe.1] recouvrement=0 similarite=1.00
   Hannover 96|Bundesliga 2 -> Hannover 96 [ger.2] recouvrement=23 similarite=1.00
   Havre AC|Ligue 1 McDonald's -> Le Havre AC [fra.1] recouvrement=19 similarite=1.00
   Hearts|Scottish Premiership -> Heart of Midlothian [sco.1] recouvrement=27 similarite=0.83
@@ -320,26 +365,42 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Huddersfield|EFL League One -> Huddersfield Town [eng.3] recouvrement=23 similarite=0.88
   Hull City|Premier League -> Hull City [eng.1] recouvrement=24 similarite=1.00
   Huracán|LPF -> Huracán [arg.1] recouvrement=18 similarite=1.00
+  Hyderabad FC|ISL -> Hyderabad FC [ind.1] recouvrement=0 similarite=1.00
   IDV|CONMEBOL Libertadores -> Independiente del Valle [ecu.1] recouvrement=28 similarite=0.00
+  IF Elfsborg|Allsvenskan -> IF Elfsborg [swe.1] recouvrement=0 similarite=1.00
+  IFK Göteborg|Allsvenskan -> IFK Göteborg [swe.1] recouvrement=0 similarite=1.00
+  IK Sirius|Allsvenskan -> IK Sirius [swe.1] recouvrement=0 similarite=1.00
+  IK Start|Eliteserien -> IK Start [nor.1] recouvrement=0 similarite=1.00
+  Incheon United|K League 1 -> Incheon United [kor.1] recouvrement=0 similarite=1.00
   Ind. Rivadavia|LPF -> Independiente Rivadavia [arg.1] recouvrement=25 similarite=1.00
   Indep. Medellín|CONMEBOL Libertadores -> Independiente Medellín [col.1] recouvrement=24 similarite=1.00
   Indep. Santa Fe|CONMEBOL Libertadores -> Independiente Santa Fe [col.1] recouvrement=21 similarite=1.00
   Independiente|LPF -> Independiente [arg.1] recouvrement=16 similarite=1.00
   Instituto|LPF -> Instituto (Córdoba) [arg.1] recouvrement=24 similarite=0.88
+  Inter Kashi|ISL -> Inter Kashi [ind.1] recouvrement=0 similarite=1.00
   Inter Miami CF|MLS -> Inter Miami CF [usa.1] recouvrement=23 similarite=1.00
   Ipswich|Premier League -> Ipswich Town [eng.1] recouvrement=24 similarite=0.88
-  Jagiellonia|Ekstraklasa -> Jagiellonia Bialystok [europe] recouvrement=21 similarite=0.88
+  Jagiellonia|Ekstraklasa -> Jagiellonia Bialystok [pol.1] recouvrement=21 similarite=0.88
+  Jahn Regensburg|3. Liga -> Jahn Regensburg [ger.3] recouvrement=0 similarite=1.00
+  Jeju United|K League 1 -> Jeju United [kor.1] recouvrement=0 similarite=1.00
+  Jeonbuk Hyundai|K League 1 -> Jeonbuk Hyundai [kor.1] recouvrement=0 similarite=1.00
   Junior|CONMEBOL Libertadores -> Atlético Junior [col.1] recouvrement=21 similarite=0.88
   Juventud|CONMEBOL Sudamericana -> Juventud [uru.1] recouvrement=11 similarite=1.00
   Juventus|Serie A Enilive -> Juventus [ita.1] recouvrement=24 similarite=1.00
   KAA Gent|1A Pro League -> KAA Gent [bel.1] recouvrement=24 similarite=1.00
   Kaiserslautern|Bundesliga 2 -> Kaiserslautern [ger.2] recouvrement=24 similarite=1.00
+  Kalmar FF|Allsvenskan -> Kalmar FF [swe.1] recouvrement=0 similarite=1.00
   Karlsruher SC|Bundesliga 2 -> Karlsruher SC [ger.2] recouvrement=19 similarite=1.00
   Kasımpaşa|Trendyol Süper Lig -> Kasimpasa [tur.1] recouvrement=18 similarite=0.00
+  Kerala Blasters|ISL -> Kerala Blasters [ind.1] recouvrement=0 similarite=1.00
+  KFUM-Kameratene|Eliteserien -> KFUM-Kameratene [nor.1] recouvrement=0 similarite=1.00
   Kilmarnock|Scottish Premiership -> Kilmarnock [sco.1] recouvrement=19 similarite=1.00
   Kocaelispor|Trendyol Süper Lig -> Kocaelispor [tur.1] recouvrement=21 similarite=1.00
   Konyaspor|Trendyol Süper Lig -> Konyaspor [tur.1] recouvrement=15 similarite=1.00
+  Korona Kielce|Ekstraklasa -> Korona Kielce [pol.1] recouvrement=0 similarite=1.00
   KRC Genk|1A Pro League -> Racing Genk [bel.1] recouvrement=19 similarite=0.50
+  Kristiansund BK|Eliteserien -> Kristiansund BK [nor.1] recouvrement=0 similarite=1.00
+  KS Wieczysta Kraków|Ekstraklasa -> KS Wieczysta Kraków [pol.1] recouvrement=0 similarite=1.00
   KV Kortrijk|1A Pro League -> KV Kortrijk [bel.1] recouvrement=20 similarite=1.00
   KV Mechelen|1A Pro League -> KV Mechelen [bel.1] recouvrement=26 similarite=1.00
   KVC Westerlo|1A Pro League -> KVC Westerlo [bel.1] recouvrement=22 similarite=1.00
@@ -354,24 +415,27 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   LDU Quito|CONMEBOL Libertadores -> Liga de Quito [ecu.1] recouvrement=23 similarite=0.50
   Le Mans FC|Ligue 1 McDonald's -> Le Mans [fra.1] recouvrement=25 similarite=1.00
   Lecce|Serie A Enilive -> Lecce [ita.1] recouvrement=22 similarite=1.00
-  Lech Poznań|Ekstraklasa -> Lech Poznan [europe] recouvrement=17 similarite=1.00
+  Lech Poznań|Ekstraklasa -> Lech Poznan [pol.1] recouvrement=17 similarite=1.00
   Leeds United|Premier League -> Leeds United [eng.1] recouvrement=25 similarite=1.00
+  Legia Warszawa|Ekstraklasa -> Legia Warszawa [pol.1] recouvrement=0 similarite=1.00
   Leicester City|EFL League One -> Leicester City [eng.3] recouvrement=21 similarite=1.00
   Levante UD|LALIGA EA SPORTS -> Levante [esp.1] recouvrement=17 similarite=1.00
   Leverkusen|Bundesliga -> Bayer Leverkusen [ger.1] recouvrement=25 similarite=0.88
   Leyton Orient|EFL League One -> Leyton Orient [eng.3] recouvrement=20 similarite=1.00
   Liaoning FC|CSL -> Liaoning Tieren [chn.1] recouvrement=18 similarite=0.88
-  Lillestrøm SK|Eliteserien -> Lillestrom [europe] recouvrement=18 similarite=0.00
+  Lillestrøm SK|Eliteserien -> Lillestrom [nor.1] recouvrement=18 similarite=0.00
   Lincoln City|EFL Championship -> Lincoln City [eng.2] recouvrement=18 similarite=1.00
   Liverpool|Premier League -> Liverpool [eng.1] recouvrement=29 similarite=1.00
   Lombardia FC|Serie A Enilive -> Internazionale [ita.1] recouvrement=24 similarite=0.00
   Lommel SK|1A Pro League -> Lommel SK [bel.1] recouvrement=21 similarite=1.00
   LOSC Lille|Ligue 1 McDonald's -> Lille [fra.1] recouvrement=20 similarite=0.88
   Luton Town|EFL League One -> Luton Town [eng.3] recouvrement=22 similarite=1.00
+  Lyngby BK|Metropolitan Division -> Lyngby BK [den.1] recouvrement=0 similarite=1.00
   M'gladbach|Bundesliga -> Borussia Mönchengladbach [ger.1] recouvrement=28 similarite=0.50
   Macar|CONMEBOL Sudamericana -> Macará [ecu.1] recouvrement=20 similarite=1.00
   Macarthur FC|Isuzu UTE A League -> Macarthur FC [aus.1] recouvrement=15 similarite=1.00
   Málaga CF|LALIGA EA SPORTS -> Málaga [esp.1] recouvrement=22 similarite=1.00
+  Malmö FF|Allsvenskan -> Malmö FF [swe.1] recouvrement=0 similarite=1.00
   Man Utd|Premier League -> Manchester United [eng.1] recouvrement=29 similarite=1.00
   Manchester City|Premier League -> Manchester City [eng.1] recouvrement=20 similarite=1.00
   Mansfield Town|EFL League One -> Mansfield Town [eng.3] recouvrement=23 similarite=1.00
@@ -384,14 +448,19 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Millonarios|CONMEBOL Sudamericana -> Millonarios [col.1] recouvrement=17 similarite=1.00
   Millwall|EFL Championship -> Millwall [eng.2] recouvrement=27 similarite=1.00
   Minnesota United|MLS -> Minnesota United FC [usa.1] recouvrement=24 similarite=1.00
-  Mjällby AIF|Allsvenskan -> Mjällby AIF [europe] recouvrement=23 similarite=1.00
+  Mjällby AIF|Allsvenskan -> Mjällby AIF [swe.1] recouvrement=23 similarite=1.00
   MK Dons|EFL League One -> Milton Keynes Dons [eng.3] recouvrement=22 similarite=0.46
   Modena|Serie BKT -> Modena [ita.2] recouvrement=18 similarite=1.00
+  Mohun Bagan SG|ISL -> Mohun Bagan SG [ind.1] recouvrement=0 similarite=1.00
+  Molde FK|Eliteserien -> Molde FK [nor.1] recouvrement=0 similarite=1.00
   Monterrey|Liga BBVA MX -> Monterrey [mex.1] recouvrement=23 similarite=1.00
   Montpellier|Ligue 2 BKT -> Montpellier [fra.2] recouvrement=12 similarite=1.00
   Monza|Serie A Enilive -> Monza [ita.1] recouvrement=21 similarite=1.00
   Moreirense FC|Liga Portugal -> Moreirense [por.1] recouvrement=15 similarite=1.00
   Motherwell|Scottish Premiership -> Motherwell [sco.1] recouvrement=21 similarite=1.00
+  Motor Lublin|Ekstraklasa -> Motor Lublin [pol.1] recouvrement=0 similarite=1.00
+  MSV Duisburg|3. Liga -> MSV Duisburg [ger.3] recouvrement=0 similarite=1.00
+  Mumbai City FC|ISL -> Mumbai City FC [ind.1] recouvrement=0 similarite=1.00
   N.E.C. Nijmegen|Eredivisie -> NEC Nijmegen [ned.1] recouvrement=27 similarite=0.46
   Nacional|CONMEBOL Libertadores -> Nacional [uru.1] recouvrement=19 similarite=1.00
   Nacional|Liga Portugal -> C.D. Nacional [por.1] recouvrement=24 similarite=0.83
@@ -404,10 +473,13 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Newell's|LPF -> Newell's Old Boys [arg.1] recouvrement=27 similarite=0.88
   Newport County|EFL League Two -> Newport County [eng.4] recouvrement=20 similarite=1.00
   Northampton|EFL League Two -> Northampton Town [eng.4] recouvrement=22 similarite=0.88
+  NorthEast United|ISL -> NorthEast United [ind.1] recouvrement=0 similarite=1.00
   Norwich|EFL Championship -> Norwich City [eng.2] recouvrement=28 similarite=0.88
   Nott'm Forest|Premier League -> Nottingham Forest [eng.1] recouvrement=21 similarite=1.00
   Notts County|EFL League One -> Notts County [eng.3] recouvrement=23 similarite=1.00
   O'Higgins|CONMEBOL Sudamericana -> O'Higgins [chi.1] recouvrement=23 similarite=1.00
+  Odense BK|Metropolitan Division -> Odense BK [den.1] recouvrement=0 similarite=1.00
+  Odisha FC|ISL -> Odisha FC [ind.1] recouvrement=0 similarite=1.00
   OGC Nice|Ligue 1 McDonald's -> Nice [fra.1] recouvrement=20 similarite=0.88
   OH Leuven|1A Pro League -> OH Leuven [bel.1] recouvrement=25 similarite=1.00
   OL|Ligue 1 McDonald's -> Lyon [fra.1] recouvrement=26 similarite=1.00
@@ -415,6 +487,7 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Olympiacos FC|Hellas Liga -> Olympiacos [europe] recouvrement=23 similarite=1.00
   OM|Ligue 1 McDonald's -> Marseille [fra.1] recouvrement=22 similarite=1.00
   Omonia FC|Liga Cyprus -> Omonia Nicosia [europe] recouvrement=18 similarite=0.88
+  Örgryte IS|Allsvenskan -> Örgryte IS [swe.1] recouvrement=0 similarite=1.00
   Orlando City|MLS -> Orlando City SC [usa.1] recouvrement=22 similarite=1.00
   Oxford United|EFL League One -> Oxford United [eng.3] recouvrement=20 similarite=1.00
   Padova|Serie BKT -> Padova [ita.2] recouvrement=23 similarite=1.00
@@ -430,15 +503,20 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Perth Glory|Isuzu UTE A League -> Perth Glory [aus.1] recouvrement=18 similarite=1.00
   Peterborough|EFL League One -> Peterborough United [eng.3] recouvrement=26 similarite=0.88
   Philadelphia|MLS -> Philadelphia Union [usa.1] recouvrement=22 similarite=0.88
+  Piast Gliwice|Ekstraklasa -> Piast Gliwice [pol.1] recouvrement=0 similarite=1.00
   Pisa|Serie BKT -> Pisa [ita.2] recouvrement=25 similarite=1.00
   Platense|LPF -> Platense [arg.1] recouvrement=29 similarite=1.00
   Plymouth Argyle|EFL League One -> Plymouth Argyle [eng.3] recouvrement=18 similarite=1.00
+  Pogoń Szczecin|Ekstraklasa -> Pogoń Szczecin [pol.1] recouvrement=0 similarite=1.00
+  Pohang Steelers|K League 1 -> Pohang Steelers [kor.1] recouvrement=0 similarite=1.00
   Port Vale|EFL League Two -> Port Vale [eng.4] recouvrement=22 similarite=1.00
   Portland Timbers|MLS -> Portland Timbers [usa.1] recouvrement=23 similarite=1.00
   Portsmouth|EFL Championship -> Portsmouth [eng.2] recouvrement=28 similarite=1.00
   Preston|EFL Championship -> Preston North End [eng.2] recouvrement=16 similarite=0.83
+  Preußen Münster|3. Liga -> Preußen Münster [ger.3] recouvrement=0 similarite=1.00
   PSV|Eredivisie -> PSV Eindhoven [ned.1] recouvrement=26 similarite=0.88
   Pumas|Liga BBVA MX -> Pumas UNAM [mex.1] recouvrement=21 similarite=0.88
+  Punjab FC|ISL -> Punjab FC [ind.1] recouvrement=0 similarite=1.00
   Qingdao Hainiu|CSL -> Qingdao Hainiu [chn.1] recouvrement=22 similarite=1.00
   Qingdao W. Coast|CSL -> Qingdao West Coast [chn.1] recouvrement=20 similarite=0.67
   QPR|EFL Championship -> Queens Park Rangers [eng.2] recouvrement=26 similarite=0.00
@@ -450,6 +528,9 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   R. Valladolid CF|LALIGA HYPERMOTION -> Real Valladolid [esp.2] recouvrement=23 similarite=0.50
   RAAL La Louvière|1A Pro League -> RAAL La Louvière [bel.1] recouvrement=21 similarite=1.00
   Racing Club|LPF -> Racing Club [arg.1] recouvrement=25 similarite=1.00
+  Radomiak Radom|Ekstraklasa -> Radomiak Radom [pol.1] recouvrement=0 similarite=1.00
+  Raków|Ekstraklasa -> Raków Częstochowa [pol.1] recouvrement=0 similarite=0.88
+  Randers FC|Metropolitan Division -> Randers FC [den.1] recouvrement=0 similarite=1.00
   Rangers|Scottish Premiership -> Rangers [sco.1] recouvrement=23 similarite=1.00
   Rayo Vallecano|LALIGA EA SPORTS -> Rayo Vallecano [esp.1] recouvrement=23 similarite=1.00
   RB Leipzig|Bundesliga -> RB Leipzig [ger.1] recouvrement=26 similarite=1.00
@@ -471,42 +552,58 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Rochdale|EFL League Two -> Rochdale [eng.4] recouvrement=21 similarite=1.00
   Rodez AF|Ligue 2 BKT -> Rodez Aveyron [fra.2] recouvrement=16 similarite=0.50
   Rosario Central|LPF -> Rosario Central [arg.1] recouvrement=30 similarite=1.00
+  Rosenborg BK|Eliteserien -> Rosenborg BK [nor.1] recouvrement=0 similarite=1.00
+  Rot-Weiss Essen|3. Liga -> Rot-Weiss Essen [ger.3] recouvrement=0 similarite=1.00
   Rotherham Utd|EFL League Two -> Rotherham United [eng.4] recouvrement=20 similarite=1.00
   Royal Antwerp FC|1A Pro League -> Antwerp [bel.1] recouvrement=21 similarite=0.88
   RSC Anderlecht|1A Pro League -> Anderlecht [bel.1] recouvrement=26 similarite=0.88
+  Saarbrücken|3. Liga -> 1. FC Saarbrücken [ger.3] recouvrement=0 similarite=1.00
   Salford City|EFL League Two -> Salford City [eng.4] recouvrement=22 similarite=1.00
   Sampdoria|Serie BKT -> Sampdoria [ita.2] recouvrement=19 similarite=1.00
   Samsunspor|Trendyol Süper Lig -> Samsunspor [tur.1] recouvrement=17 similarite=1.00
   San Diego FC|MLS -> San Diego FC [usa.1] recouvrement=23 similarite=1.00
   San Lorenzo|LPF -> San Lorenzo [arg.1] recouvrement=29 similarite=1.00
+  Sandefjord|Eliteserien -> Sandefjord Fotball [nor.1] recouvrement=0 similarite=0.88
   Santa Clara|Liga Portugal -> Santa Clara [por.1] recouvrement=18 similarite=1.00
   Santos Laguna|Liga BBVA MX -> Santos [mex.1] recouvrement=22 similarite=0.88
   Sarmiento|LPF -> Sarmiento (Junín) [arg.1] recouvrement=29 similarite=0.88
+  Sarpsborg 08|Eliteserien -> Sarpsborg 08 [nor.1] recouvrement=0 similarite=1.00
   Sassuolo|Serie A Enilive -> Sassuolo [ita.1] recouvrement=26 similarite=1.00
   SC Austria|Ö. Bundesliga -> Austria Lustenau [aut.1] recouvrement=18 similarite=0.88
   SC Braga|Liga Portugal -> Braga [por.1] recouvrement=25 similarite=1.00
   SC Cambuur|Eredivisie -> SC Cambuur [ned.1] recouvrement=22 similarite=1.00
+  SC Fortuna Köln|3. Liga -> SC Fortuna Köln [ger.3] recouvrement=0 similarite=1.00
   SC Freiburg|Bundesliga -> SC Freiburg [ger.1] recouvrement=25 similarite=1.00
   sc Heerenveen|Eredivisie -> Heerenveen [ned.1] recouvrement=20 similarite=1.00
+  SC Oțelul Galați|SUPERLIGA -> SC Oțelul Galați [rou.1] recouvrement=0 similarite=1.00
   SC Paderborn 07|Bundesliga -> SC Paderborn 07 [ger.1] recouvrement=28 similarite=1.00
   SC Telstar|Eredivisie -> Telstar [ned.1] recouvrement=20 similarite=1.00
+  SC Verl|3. Liga -> SC Verl [ger.3] recouvrement=0 similarite=1.00
   SCR Altach|Ö. Bundesliga -> SC Rheindorf Altach [aut.1] recouvrement=21 similarite=0.50
   SD Eibar|LALIGA HYPERMOTION -> Eibar [esp.2] recouvrement=19 similarite=1.00
+  Sepsi OSK|SUPERLIGA -> Sepsi OSK [rou.1] recouvrement=0 similarite=1.00
   Servette FC|Brack Super League -> Servette [sui.1] recouvrement=11 similarite=1.00
   Sevilla FC|LALIGA EA SPORTS -> Sevilla [esp.1] recouvrement=23 similarite=1.00
+  SG Sonnenhof Großaspach|3. Liga -> SG Sonnenhof Großaspach [ger.3] recouvrement=0 similarite=1.00
   Shakhtar Donetsk|Ukrayina Liha -> Shakhtar Donetsk [europe] recouvrement=22 similarite=1.00
+  Shamrock Rovers|SSE Airtricity Men's Premier Division -> Shamrock Rovers [irl.1] recouvrement=0 similarite=1.00
   Shandong Taishan|CSL -> Shandong Taishan [chn.1] recouvrement=23 similarite=1.00
   Shanghai Port FC|CSL -> Shanghai Port [chn.1] recouvrement=26 similarite=1.00
   Shanghai Shenhua|CSL -> Shanghai Shenhua [chn.1] recouvrement=27 similarite=1.00
   Sheffield Utd|EFL Championship -> Sheffield United [eng.2] recouvrement=20 similarite=1.00
   Sheffield Wed|EFL League One -> Sheffield Wednesday [eng.3] recouvrement=25 similarite=1.00
+  Shelbourne|SSE Airtricity Men's Premier Division -> Shelbourne [irl.1] recouvrement=0 similarite=1.00
   Shrewsbury|EFL League Two -> Shrewsbury Town [eng.4] recouvrement=15 similarite=0.88
+  Silkeborg IF|Metropolitan Division -> Silkeborg IF [den.1] recouvrement=0 similarite=1.00
   SJ Earthquakes|MLS -> San Jose Earthquakes [usa.1] recouvrement=18 similarite=0.46
-  SK Brann|Eliteserien -> SK Brann [europe] recouvrement=18 similarite=1.00
+  SK Brann|Eliteserien -> SK Brann [nor.1] recouvrement=18 similarite=1.00
   SK Rapid|Ö. Bundesliga -> Rapid Vienna [aut.1] recouvrement=27 similarite=0.88
   SK Sturm Graz|Ö. Bundesliga -> SK Sturm Graz [aut.1] recouvrement=20 similarite=1.00
   SL Benfica|Liga Portugal -> Benfica [por.1] recouvrement=27 similarite=0.88
+  Śląsk Wrocław|Ekstraklasa -> Śląsk Wrocław [pol.1] recouvrement=0 similarite=1.00
   Slavia Praha|Česká Liga -> Slavia Prague [europe] recouvrement=24 similarite=0.50
+  Sligo Rovers|SSE Airtricity Men's Premier Division -> Sligo Rovers [irl.1] recouvrement=0 similarite=1.00
+  Sønderjyske|Metropolitan Division -> Sønderjyske [den.1] recouvrement=0 similarite=1.00
   Sounders FC|MLS -> Seattle Sounders FC [usa.1] recouvrement=23 similarite=0.88
   Southampton|EFL Championship -> Southampton [eng.2] recouvrement=22 similarite=1.00
   Sp. Charleroi|1A Pro League -> Royal Charleroi SC [bel.1] recouvrement=15 similarite=0.50
@@ -521,6 +618,7 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   St. Johnstone|Scottish Premiership -> St Johnstone [sco.1] recouvrement=18 similarite=1.00
   St. Louis CITY SC|MLS -> St. Louis CITY SC [usa.1] recouvrement=27 similarite=1.00
   St. Mirren|Scottish Premiership -> St Mirren [sco.1] recouvrement=21 similarite=1.00
+  St. Pats|SSE Airtricity Men's Premier Division -> St Patrick's Athletic [irl.1] recouvrement=0 similarite=0.44
   Stade Brestois 29|Ligue 1 McDonald's -> Brest [fra.1] recouvrement=18 similarite=0.83
   Stade de Reims|Ligue 2 BKT -> Stade de Reims [fra.2] recouvrement=23 similarite=1.00
   Stade Rennais FC|Ligue 1 McDonald's -> Stade Rennais [fra.1] recouvrement=23 similarite=1.00
@@ -534,7 +632,9 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Sunderland|Premier League -> Sunderland [eng.1] recouvrement=22 similarite=1.00
   SV Darmstadt 98|Bundesliga 2 -> SV Darmstadt 98 [ger.2] recouvrement=27 similarite=1.00
   SV Elversberg|Bundesliga -> SV Elversberg [ger.1] recouvrement=26 similarite=1.00
+  SV Meppen|3. Liga -> SV Meppen [ger.3] recouvrement=0 similarite=1.00
   SV Oberbank Ried|Ö. Bundesliga -> SV Josko Ried [aut.1] recouvrement=19 similarite=0.50
+  SV Waldhof|3. Liga -> SV Waldhof Mannheim [ger.3] recouvrement=0 similarite=0.88
   SV Werder Bremen|Bundesliga -> Werder Bremen [ger.1] recouvrement=27 similarite=1.00
   Swansea City|EFL Championship -> Swansea City [eng.2] recouvrement=19 similarite=1.00
   Swindon Town|EFL League Two -> Swindon Town [eng.4] recouvrement=21 similarite=1.00
@@ -549,38 +649,53 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Toulouse FC|Ligue 1 McDonald's -> Toulouse [fra.1] recouvrement=20 similarite=1.00
   Trabzonspor|Trendyol Süper Lig -> Trabzonspor [tur.1] recouvrement=21 similarite=1.00
   Tranmere Rovers|EFL League Two -> Tranmere Rovers [eng.4] recouvrement=21 similarite=1.00
+  Tromsø IL|Eliteserien -> Tromsø IL [nor.1] recouvrement=0 similarite=1.00
+  TSG Hoffenheim II|3. Liga -> TSG Hoffenheim II [ger.3] recouvrement=0 similarite=1.00
   TSG Hoffenheim|Bundesliga -> TSG Hoffenheim [ger.1] recouvrement=28 similarite=1.00
   TSV Hartberg|Ö. Bundesliga -> TSV Hartberg [aut.1] recouvrement=21 similarite=1.00
+  TSV Havelse|3. Liga -> TSV Havelse [ger.3] recouvrement=0 similarite=1.00
   UD Almería|LALIGA HYPERMOTION -> Almería [esp.2] recouvrement=23 similarite=1.00
   UD Las Palmas|LALIGA HYPERMOTION -> Las Palmas [esp.2] recouvrement=24 similarite=1.00
   Udinese|Serie A Enilive -> Udinese [ita.1] recouvrement=23 similarite=1.00
+  Ulsan HD FC|K League 1 -> Ulsan HD FC [kor.1] recouvrement=0 similarite=1.00
   Uni. Católica|CONMEBOL Libertadores -> Universidad Católica [chi.1] recouvrement=22 similarite=1.00
   Union Berlin|Bundesliga -> 1. FC Union Berlin [ger.1] recouvrement=23 similarite=1.00
   Unión|LPF -> Unión (Santa Fe) [arg.1] recouvrement=19 similarite=0.83
-  Univ. Craiova|SUPERLIGA -> CSU Craiova [europe] recouvrement=22 similarite=0.50
+  Univ. Craiova|SUPERLIGA -> CSU Craiova [rou.1] recouvrement=22 similarite=0.50
   Universitario|CONMEBOL Libertadores -> Universitario [per.1] recouvrement=17 similarite=1.00
   US Boulogne|Ligue 2 BKT -> Boulogne [fra.2] recouvrement=22 similarite=1.00
   USL Dunkerque|Ligue 2 BKT -> Dunkerque [fra.2] recouvrement=19 similarite=0.88
+  UTA Arad|SUPERLIGA -> UTA Arad [rou.1] recouvrement=0 similarite=1.00
   Valencia CF|LALIGA EA SPORTS -> Valencia [esp.1] recouvrement=26 similarite=1.00
+  Vålerenga Fotball|Eliteserien -> Vålerenga Fotball [nor.1] recouvrement=0 similarite=1.00
+  Västerås SK|Allsvenskan -> Västerås SK [swe.1] recouvrement=0 similarite=1.00
   Vélez Sarsfield|LPF -> Vélez Sarsfield [arg.1] recouvrement=19 similarite=1.00
   Venezia|Serie A Enilive -> Venezia [ita.1] recouvrement=29 similarite=1.00
+  VfB Stuttgart II|3. Liga -> VfB Stuttgart II [ger.3] recouvrement=0 similarite=1.00
   VfB Stuttgart|Bundesliga -> VfB Stuttgart [ger.1] recouvrement=29 similarite=1.00
   VfL Bochum 1848|Bundesliga 2 -> VfL Bochum [ger.2] recouvrement=22 similarite=0.88
   VfL Osnabrück|Bundesliga 2 -> VfL Osnabruck [ger.2] recouvrement=22 similarite=1.00
   VfL Wolfsburg|Bundesliga 2 -> VfL Wolfsburg [ger.2] recouvrement=28 similarite=1.00
-  Viking FK|Eliteserien -> Viking FK [europe] recouvrement=23 similarite=1.00
+  Viborg FF|Metropolitan Division -> Viborg FF [den.1] recouvrement=0 similarite=1.00
+  Viking FK|Eliteserien -> Viking FK [nor.1] recouvrement=23 similarite=1.00
+  Viktoria Köln|3. Liga -> Viktoria Köln [ger.3] recouvrement=0 similarite=1.00
   Viktoria Plzeň|Česká Liga -> Viktoria Plzen [europe] recouvrement=24 similarite=1.00
   Villarreal CF|LALIGA EA SPORTS -> Villarreal [esp.1] recouvrement=22 similarite=1.00
   Vitória SC|Liga Portugal -> Vitória de Guimaraes [por.1] recouvrement=24 similarite=0.88
   Waasland-Beveren|1A Pro League -> Waasland-Beveren [bel.1] recouvrement=20 similarite=1.00
   Walsall|EFL League Two -> Walsall [eng.4] recouvrement=20 similarite=1.00
+  Waterford|SSE Airtricity Men's Premier Division -> Waterford [irl.1] recouvrement=0 similarite=1.00
   Watford|EFL Championship -> Watford [eng.2] recouvrement=22 similarite=1.00
+  Wehen Wiesbaden|3. Liga -> SV Wehen Wiesbaden [ger.3] recouvrement=0 similarite=1.00
   Well. Phoenix|Isuzu UTE A League -> Wellington Phoenix FC [aus.1] recouvrement=18 similarite=1.00
   West Brom|EFL Championship -> West Bromwich Albion [eng.2] recouvrement=17 similarite=0.92
   West Ham|EFL Championship -> West Ham United [eng.2] recouvrement=20 similarite=0.92
   Whitecaps FC|MLS -> Vancouver Whitecaps [usa.1] recouvrement=23 similarite=0.88
+  Widzew Łódź|Ekstraklasa -> Widzew Łódź [pol.1] recouvrement=0 similarite=1.00
   Wigan Athletic|EFL League One -> Wigan Athletic [eng.3] recouvrement=23 similarite=1.00
   Willem II|Eredivisie -> Willem II [ned.1] recouvrement=23 similarite=1.00
+  Wisła Kraków|Ekstraklasa -> Wisła Kraków [pol.1] recouvrement=0 similarite=1.00
+  Wisła Płock|Ekstraklasa -> Wisła Płock [pol.1] recouvrement=0 similarite=1.00
   Wolfsberger AC|Ö. Bundesliga -> Wolfsberger [aut.1] recouvrement=21 similarite=1.00
   Wolves|EFL Championship -> Wolverhampton Wanderers [eng.2] recouvrement=24 similarite=1.00
   Wrexham|EFL Championship -> Wrexham [eng.2] recouvrement=23 similarite=1.00
@@ -590,44 +705,10 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Wycombe|EFL League One -> Wycombe Wanderers [eng.3] recouvrement=21 similarite=0.88
   York City|EFL League Two -> York City [eng.4] recouvrement=19 similarite=1.00
   Yunnan Yukun|CSL -> Yunnan Yukun [chn.1] recouvrement=24 similarite=1.00
+  Zagłębie Lubin|Ekstraklasa -> Zagłębie Lubin [pol.1] recouvrement=0 similarite=1.00
   Zhejiang Pro|CSL -> Zhejiang Professional FC [chn.1] recouvrement=22 similarite=1.00
   Zulte Waregem|1A Pro League -> Zulte-Waregem [bel.1] recouvrement=22 similarite=1.00
 ## Clubs EA sans club du jeu (joueurs)
-  Aleman. Aachen|3. Liga (23)
-  Düsseldorf|3. Liga (28)
-  FC Hansa Rostock|3. Liga (28)
-  FC Ingolstadt 04|3. Liga (28)
-  FC Würzburger Kickers|3. Liga (27)
-  Jahn Regensburg|3. Liga (28)
-  MSV Duisburg|3. Liga (27)
-  Preußen Münster|3. Liga (29)
-  Rot-Weiss Essen|3. Liga (25)
-  Saarbrücken|3. Liga (28)
-  SC Fortuna Köln|3. Liga (28)
-  SC Verl|3. Liga (24)
-  SG Sonnenhof Großaspach|3. Liga (25)
-  SV Meppen|3. Liga (26)
-  SV Waldhof|3. Liga (29)
-  TSG Hoffenheim II|3. Liga (28)
-  TSV Havelse|3. Liga (29)
-  VfB Stuttgart II|3. Liga (25)
-  Viktoria Köln|3. Liga (27)
-  Wehen Wiesbaden|3. Liga (25)
-  AIK|Allsvenskan (27)
-  BK Häcken|Allsvenskan (24)
-  Brommapojkarna|Allsvenskan (25)
-  Degerfors IF|Allsvenskan (23)
-  Djurgårdens IF|Allsvenskan (19)
-  GAIS|Allsvenskan (29)
-  Halmstads BK|Allsvenskan (21)
-  Hammarby IF|Allsvenskan (22)
-  IF Elfsborg|Allsvenskan (23)
-  IFK Göteborg|Allsvenskan (26)
-  IK Sirius|Allsvenskan (24)
-  Kalmar FF|Allsvenskan (24)
-  Malmö FF|Allsvenskan (28)
-  Örgryte IS|Allsvenskan (26)
-  Västerås SK|Allsvenskan (23)
   Always Ready|CONMEBOL Libertadores (16)
   Bolívar|CONMEBOL Libertadores (28)
   Cerro Porteño|CONMEBOL Libertadores (30)
@@ -641,95 +722,11 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Olimpia|CONMEBOL Sudamericana (28)
   Puerto Cabello|CONMEBOL Sudamericana (27)
   Recoleta|CONMEBOL Sudamericana (36)
-  Cracovia|Ekstraklasa (27)
-  GKS Katowice|Ekstraklasa (30)
-  Górnik Zabrze|Ekstraklasa (27)
-  Korona Kielce|Ekstraklasa (25)
-  KS Wieczysta Kraków|Ekstraklasa (25)
-  Legia Warszawa|Ekstraklasa (27)
-  Motor Lublin|Ekstraklasa (21)
-  Piast Gliwice|Ekstraklasa (23)
-  Pogoń Szczecin|Ekstraklasa (29)
-  Radomiak Radom|Ekstraklasa (27)
-  Raków|Ekstraklasa (29)
-  Śląsk Wrocław|Ekstraklasa (24)
-  Widzew Łódź|Ekstraklasa (29)
-  Wisła Kraków|Ekstraklasa (24)
-  Wisła Płock|Ekstraklasa (25)
-  Zagłębie Lubin|Ekstraklasa (28)
-  Aalesunds FK|Eliteserien (24)
-  Fredrikstad FK|Eliteserien (24)
-  HamKam Fotball|Eliteserien (25)
-  IK Start|Eliteserien (24)
-  KFUM-Kameratene|Eliteserien (25)
-  Kristiansund BK|Eliteserien (21)
-  Molde FK|Eliteserien (25)
-  Rosenborg BK|Eliteserien (25)
-  Sandefjord|Eliteserien (26)
-  Sarpsborg 08|Eliteserien (22)
-  Tromsø IL|Eliteserien (22)
-  Vålerenga Fotball|Eliteserien (24)
   HJK Helsinki|Finnliiga (28)
   PAOK FC|Hellas Liga (30)
-  Bengaluru FC|ISL (21)
-  Chennaiyin FC|ISL (24)
-  FC Goa|ISL (24)
-  Hyderabad FC|ISL (24)
-  Inter Kashi|ISL (19)
-  Kerala Blasters|ISL (26)
-  Mohun Bagan SG|ISL (26)
-  Mumbai City FC|ISL (20)
-  NorthEast United|ISL (26)
-  Odisha FC|ISL (26)
-  Punjab FC|ISL (20)
-  Bucheon FC 1995|K League 1 (33)
-  Daejeon Hana|K League 1 (36)
-  FC Anyang|K League 1 (33)
-  FC Seoul|K League 1 (29)
-  Gangwon FC|K League 1 (38)
-  Gimcheon Sangmu|K League 1 (38)
-  Gwangju FC|K League 1 (34)
-  Incheon United|K League 1 (31)
-  Jeju United|K League 1 (27)
-  Jeonbuk Hyundai|K League 1 (36)
-  Pohang Steelers|K League 1 (34)
-  Ulsan HD FC|K League 1 (34)
   Qarabağ FK|Liga Azerbaijan (25)
   PFC Ludogorets|Liga Bulgaria (24)
   APOEL FC|Liga Cyprus (26)
-  AC Horsens|Metropolitan Division (27)
-  Brøndby IF|Metropolitan Division (30)
-  Lyngby BK|Metropolitan Division (23)
-  Odense BK|Metropolitan Division (26)
-  Randers FC|Metropolitan Division (27)
-  Silkeborg IF|Metropolitan Division (25)
-  Sønderjyske|Metropolitan Division (27)
-  Viborg FF|Metropolitan Division (23)
-  Bohemians|SSE Airtricity Men's Premier Division (26)
-  Derry City|SSE Airtricity Men's Premier Division (25)
-  Drogheda United|SSE Airtricity Men's Premier Division (27)
-  Dundalk|SSE Airtricity Men's Premier Division (27)
-  Galway United|SSE Airtricity Men's Premier Division (24)
-  Shamrock Rovers|SSE Airtricity Men's Premier Division (35)
-  Shelbourne|SSE Airtricity Men's Premier Division (24)
-  Sligo Rovers|SSE Airtricity Men's Premier Division (26)
-  St. Pats|SSE Airtricity Men's Premier Division (25)
-  Waterford|SSE Airtricity Men's Premier Division (24)
-  CFR 1907 Cluj|SUPERLIGA (20)
-  Farul Constanța|SUPERLIGA (32)
-  FC Argeș|SUPERLIGA (27)
-  FC Botoșani|SUPERLIGA (26)
-  FC Corvinul 1921 Hunedoara|SUPERLIGA (24)
-  FC Dinamo 1948|SUPERLIGA (25)
-  FC Petrolul|SUPERLIGA (22)
-  FC Rapid 1923|SUPERLIGA (29)
-  FC Univ. Cluj|SUPERLIGA (25)
-  FC Voluntari|SUPERLIGA (24)
-  FCSB|SUPERLIGA (28)
-  FK Csíkszereda|SUPERLIGA (26)
-  SC Oțelul Galați|SUPERLIGA (24)
-  Sepsi OSK|SUPERLIGA (27)
-  UTA Arad|SUPERLIGA (24)
   Buriram United|Thailand League (33)
   Dynamo Kyiv|Ukrayina Liha (37)
   Al Ain FC|United Emirates League (29)
@@ -920,33 +917,33 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Progreso [uru.1] 20 joueurs
   Racing (Montevideo) [uru.1] 26 joueurs
 ## Potentiel (joueurs EA) par age : moyenne note / potentiel / ecart
-  18- : n=433 note 59.5 pot 66.0 ecart 6.5
-  19 : n=660 note 60.6 pot 65.9 ecart 5.3
-  20 : n=901 note 62.1 pot 66.2 ecart 4.0
-  21 : n=1116 note 63.3 pot 66.3 ecart 3.0
-  22 : n=1140 note 65.1 pot 67.2 ecart 2.1
-  23 : n=1167 note 66.8 pot 68.4 ecart 1.6
-  24 : n=1056 note 68.0 pot 69.2 ecart 1.2
-  25 : n=1085 note 68.3 pot 68.8 ecart 0.5
-  26 : n=1068 note 69.0 pot 69.4 ecart 0.4
-  27 : n=939 note 69.5 pot 69.9 ecart 0.3
-  28 : n=854 note 70.0 pot 70.0 ecart 0.0
-  29 : n=826 note 69.6 pot 69.6 ecart 0.0
-  30 : n=648 note 69.8 pot 69.8 ecart 0.0
-  31 : n=574 note 69.9 pot 69.9 ecart 0.0
-  32 : n=450 note 70.1 pot 70.1 ecart 0.0
-  33 : n=417 note 69.5 pot 69.5 ecart 0.0
-  34+ : n=843 note 69.9 pot 69.9 ecart 0.0
+  18- : n=571 note 58.4 pot 64.9 ecart 6.5
+  19 : n=854 note 59.8 pot 65.1 ecart 5.2
+  20 : n=1100 note 61.4 pot 65.4 ecart 4.0
+  21 : n=1339 note 62.7 pot 65.6 ecart 3.0
+  22 : n=1370 note 64.4 pot 66.4 ecart 2.1
+  23 : n=1402 note 65.9 pot 67.4 ecart 1.6
+  24 : n=1263 note 67.1 pot 68.2 ecart 1.2
+  25 : n=1327 note 67.3 pot 67.8 ecart 0.5
+  26 : n=1298 note 68.0 pot 68.4 ecart 0.4
+  27 : n=1158 note 68.6 pot 68.9 ecart 0.3
+  28 : n=1047 note 68.9 pot 68.9 ecart 0.0
+  29 : n=997 note 68.8 pot 68.8 ecart 0.0
+  30 : n=792 note 68.9 pot 68.9 ecart 0.0
+  31 : n=701 note 69.0 pot 69.0 ecart 0.0
+  32 : n=553 note 69.0 pot 69.0 ecart 0.0
+  33 : n=499 note 68.8 pot 68.8 ecart 0.0
+  34+ : n=1022 note 69.1 pot 69.1 ecart 0.0
 ## Salaires : masse salariale / revenus (clubs EA), mediane et extremes
   min 0.15 med 0.35 max 0.41
 ## Echantillon de joueurs connus (ancienne note -> nouvelle, potentiel)
-  Kylian Mbappé (27 ans, Real Madrid) : 94/94 val 180.0M sal 664200 -> 91/92 val 180.0M sal 1130050/sem
+  Kylian Mbappé (27 ans, Real Madrid) : 94/94 val 180.0M sal 664200 -> 91/92 val 180.0M sal 1130100/sem
   Erling Haaland (26 ans, Manchester City) : 94/94 val 200.0M sal 566200 -> 91/92 val 180.0M sal 1049750/sem
   Thibaut Courtois (34 ans, Real Madrid) : 90/90 val 15.0M sal 587800 -> 90/90 val 20.0M sal 335750/sem
   Harry Kane (33 ans, Bayern Munich) : 93/93 val 60.0M sal 549150 -> 90/90 val 75.0M sal 652950/sem
   Lionel Messi (39 ans, Inter Miami CF) : 89/89 val 4.9M sal 414200 -> 89/89 val 18.0M sal 414200/sem
   Cristiano Ronaldo (41 ans, Al Nassr) : 84/84 val 2.3M sal 4007700 -> 84/84 val 12.0M sal 4007700/sem
-  Vinícius Júnior (26 ans, Real Madrid) : 90/91 val 140.0M sal 520200 -> 89/90 val 170.0M sal 872550/sem
+  Vinícius Júnior (26 ans, Real Madrid) : 90/91 val 140.0M sal 520200 -> 89/90 val 170.0M sal 872600/sem
   Jude Bellingham (23 ans, Real Madrid) : 91/95 val 130.0M sal 587800 -> 90/94 val 180.0M sal 1007300/sem
   Mohamed Salah (34 ans, Trabzonspor) : 87/88 val 22.0M sal 64300 -> 87/87 val 50.0M sal 138150/sem
   Kevin De Bruyne (35 ans, Napoli) : 86/86 val 8.0M sal 101650 -> 85/85 val 20.0M sal 91350/sem
@@ -956,7 +953,7 @@ Sources de note : EA 14177, conservees (EFEM ou modele ouvert) 6184
   Bukayo Saka (25 ans, Arsenal) : 94/94 val 110.0M sal 337750 -> 87/89 val 150.0M sal 485350/sem
   Jamal Musiala (23 ans, Bayern Munich) : 89/92 val 100.0M sal 380600 -> 87/91 val 140.0M sal 631800/sem
   Florian Wirtz (23 ans, Liverpool) : 87/91 val 100.0M sal 355100 -> 86/90 val 140.0M sal 651050/sem
-  Ousmane Dembélé (29 ans, Paris Saint-Germain) : 93/93 val 100.0M sal 480200 -> 90/90 val 90.0M sal 553150/sem
+  Ousmane Dembélé (29 ans, Paris Saint-Germain) : 93/93 val 100.0M sal 480200 -> 90/90 val 90.0M sal 553200/sem
   Gianluigi Donnarumma (27 ans, Manchester City) : 89/89 val 45.0M sal 443400 -> 89/89 val 40.0M sal 393200/sem
   Neymar (34 ans, Santos) : 82/82 val 3.0M sal 314950 -> 82/82 val 3.0M sal 314950/sem
   Luka Modric (41 ans, AC Milan) : 84/85 val 3.5M sal 236000 -> 85/85 val 4.0M sal 81700/sem

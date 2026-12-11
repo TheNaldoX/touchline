@@ -14,7 +14,7 @@ using Touchline.Core;
 static class P
 {
     const string SnapshotDate="2026-09-12";           // snapshot_date du jeu de donnees EA
-    const int MaxSquad=36,MinSquad=22,MinContractYear=2027;
+    const int MaxSquad=36,MinSquad=22,MinContractYear=2027,TrimAbove=36,TrimTarget=30;
     // Championnat EA -> championnat du jeu (bonus d'appariement et rapport ; l'appariement ne depend pas de cette table).
     static readonly Dictionary<string,string> LeagueMap=new Dictionary<string,string>
     {
@@ -92,6 +92,21 @@ static class P
         var clubMap=new Dictionary<string,string>();var usedGame=new HashSet<string>();
         foreach(var pr in pairs.OrderByDescending(x=>x.total))
             if(!clubMap.ContainsKey(pr.ea)&&usedGame.Add(pr.g))clubMap[pr.ea]=pr.g;
+        // 2b. Nouveaux championnats : clubs EA sans equivalent (et clubs "europe" apparies de ces championnats) rattaches a un championnat genere.
+        var newClubs=new List<ClubData>();var movedClubs=new List<string>();var clubShort=new Dictionary<string,string>();var newLeagueIds=new HashSet<string>(NewLeagues.Specs.Select(s=>s.id));
+        foreach(var spec in NewLeagues.Specs)
+        {
+            var members=new List<(string key,string id,bool reserve)>();
+            foreach(var ek in eaClubs.Keys.Where(k=>k.Split('|')[1]==spec.eaLeague).OrderBy(k=>k,StringComparer.Ordinal))
+            {
+                if(clubMap.TryGetValue(ek,out var gid)){if(clubById[gid].league=="europe"){movedClubs.Add(gid);members.Add((ek,gid,false));}continue;}
+                var club=NewLeagues.MakeClub(spec,ek.Split('|')[0]);clubMap[ek]=club.id;newClubs.Add(club);clubById[club.id]=club;clubShort[club.id]=NewLeagues.Short(club.name);members.Add((ek,club.id,club.reserve));
+            }
+            var revs=NewLeagues.Revenues(spec,members.Select(m=>(m.id,eaClubs[m.key].OrderByDescending(r=>r.overall).Take(14).Average(r=>(float)r.overall),m.reserve)).ToList());
+            foreach(var m in members){var c=clubById[m.id];c.league=spec.id;c.playable=true;c.annualRevenue=revs[m.id];c.financeSource="Modèle de jeu · revenus estimés selon le niveau du championnat et la force de l'effectif EA";}
+            leagueTier[spec.id]=spec.tier;
+        }
+        db.clubs=db.clubs.Concat(newClubs).ToArray();
         var gameToEa=clubMap.ToDictionary(kv=>kv.Value,kv=>kv.Key);
         var unmatchedEa=eaClubs.Keys.Where(k=>!clubMap.ContainsKey(k)).ToList();
         var unmatchedGame=db.clubs.Where(c=>!gameToEa.ContainsKey(c.id)).ToList();
@@ -173,6 +188,14 @@ static class P
         }
         // Joueurs des clubs sans EA : inchanges (sauf ceux deja deplaces vers un club apparie)
         var rest=db.players.Where(p=>!used.Contains(p.id)&&!gameToEa.ContainsKey(p.team)).ToList();
+        // Effectifs trop gros (clubs sans EA : ESPN, ex. bresiliens et japonais) : reduits a TrimTarget en gardant les meilleurs, l'equilibre des postes et la jeunesse.
+        int trimmed=0;var trimmedClubs=new List<string>();
+        foreach(var g in rest.GroupBy(p=>p.team).Where(g=>g.Count()>TrimAbove).ToList())
+        {
+            var kept=SquadTrim.Select(g.ToList(),keepIds,TrimTarget);trimmed+=g.Count()-kept.Count;trimmedClubs.Add(clubById.TryGetValue(g.Key,out var tc)?tc.name:g.Key);
+            var keptSet=new HashSet<string>(kept.Select(p=>p.id));rest.RemoveAll(p=>p.team==g.Key&&!keptSet.Contains(p.id));
+        }
+        R($"Effectifs reduits : {trimmedClubs.Count} clubs, {trimmed} joueurs retires ({string.Join(", ",trimmedClubs.Take(60))})");
         R($"Joueurs : apparies a un joueur existant {matchedExisting} (dont changement de club {movedClub}), nouveaux EA {addedNew}, anciens gardes en complement {keptFill}, supprimes {dropped}, clubs sans EA conserves {rest.Count}");
 
         // 5. Attributs, notes, TM, potentiel
@@ -193,6 +216,17 @@ static class P
             }
             var seen=new HashSet<int>();foreach(var p in squad)if(!seen.Add(p.number)){int n=2;while(seen.Contains(n))n++;p.number=n;seen.Add(n);}
         }
+        // Clubs EA presque sans attaquant (EA classe les ailiers en RM/LM/CAM) : promotion des meilleurs joueurs ayant ST/CF/LW/RW parmi leurs postes, jusqu'a 3.
+        var promoted=new List<string>();
+        foreach(var kv in squads)
+        {
+            var sq=kv.Value;if(sq.Count(p=>p.position=="ATT")>=2)continue;
+            foreach(var p in sq.Where(p=>p.position!="ATT"&&p.positions!=null&&p.positions.Any(x=>x=="ST"||x=="CF"||x=="LW"||x=="RW")).OrderByDescending(p=>p.rating).Take(3-sq.Count(p=>p.position=="ATT")).ToList())
+            {
+                string f=p.positions.First(x=>x=="ST"||x=="CF"||x=="LW"||x=="RW");p.positions=new[]{f}.Concat(p.positions.Where(x=>x!=f)).ToArray();p.position="ATT";promoted.Add(p.name+" ("+clubById[kv.Key].name+")");
+            }
+        }
+        R($"Attaquants rattaches par poste secondaire EA : {promoted.Count} ({string.Join(", ",promoted.Take(30))})");
         int tmMatched=0,tmValue=0;var tmOf=new Dictionary<string,TmProfile>();
         foreach(var p in squads.Values.SelectMany(s=>s).Concat(rest))
         {
@@ -236,10 +270,42 @@ static class P
             if(p.wage<=0){p.wage=Math.Max(WageModel.MinWage,(long)Math.Round(WageModel.Raw(p.rating,p.value)/50)*50);p.salarySource="Estimation Touchline : note et valeur";}
         }
         db.players=squads.Values.SelectMany(s=>s).Concat(rest).OrderBy(p=>p.id,StringComparer.Ordinal).ToArray();
+        // Doublons dans un club (meme nom, meme annee de naissance) : on garde le joueur EA, sinon la meilleure note ; le portrait suit le joueur conserve.
+        int dupDropped=0;var dropIds=new HashSet<string>();
+        foreach(var g in db.players.GroupBy(p=>p.team+"|"+OpenDataImporter.Norm(p.name)+"|"+Year(Born(p))).Where(g=>g.Count()>1))
+        {
+            var ordered=g.OrderByDescending(p=>eaOf.ContainsKey(p.id)).ThenByDescending(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).ToList();
+            foreach(var d in ordered.Skip(1)){dropIds.Add(d.id);dupDropped++;if(portrait.Contains(d.id)&&!portrait.Contains(ordered[0].id))remap[d.id]=ordered[0].id;}
+        }
+        if(dropIds.Count>0)db.players=db.players.Where(p=>!dropIds.Contains(p.id)).ToArray();
+        R($"Doublons retires : {dupDropped}");
         var dbIssues=OpenDataImporter.Validate(db);
         // 7. Ecriture
         var root=JsonNode.Parse(text);
         root["players"]=JsonNode.Parse(JsonSerializer.Serialize(db.players,opt));
+        var rootClubs=root["clubs"].AsArray();
+        foreach(var id in movedClubs)
+        {
+            var n=rootClubs.First(x=>x["id"].ToString()==id);var c=clubById[id];
+            n["league"]=c.league;n["initialLeague"]=c.league;n["playable"]=true;n["annualRevenue"]=c.annualRevenue;n["financeSource"]=c.financeSource;
+        }
+        foreach(var c in newClubs)
+        {
+            var n=JsonNode.Parse(JsonSerializer.Serialize(c,opt)).AsObject();n["short"]=clubShort[c.id];n["source"]="https://github.com/salimt/football-datasets";n["initialLeague"]=c.league;rootClubs.Add(n);
+        }
+        var rootLeagues=root["leagues"].AsArray();
+        foreach(var spec in NewLeagues.Specs)
+        {
+            if(rootLeagues.Any(x=>x["id"].ToString()==spec.id))continue;
+            var n=new JsonObject{["id"]=spec.id,["name"]=spec.name,["country"]=spec.country,["tier"]=spec.tier,["format"]=spec.format,
+                ["calendarSource"]="Calendrier généré par le jeu (aller-retour ; aucun calendrier officiel importé)",
+                ["rulesNote"]="Effectifs EA SPORTS FC 27 (instantané du 12/09/2026) et Transfermarkt ; la composition du championnat suit le jeu de données EA, pas la saison réelle."};
+            if(spec.outsideEurope)n["outsideEurope"]=true;rootLeagues.Add(n);
+        }
+        var rootRules=root["pyramidRules"].AsArray();
+        if(!rootRules.Any(x=>x["upper"].ToString()=="ger.2"))rootRules.Add(new JsonObject{["upper"]="ger.2",["lower"]="ger.3",["direct"]=2,["mode"]="duel",["provisionalRules"]=true,
+            ["description"]="Deux montées directes de 3. Liga ; le 3e affronte le 16e de 2. Bundesliga en aller-retour. Les équipes réserves ne montent pas. Pas de division inférieure modélisée : les relégués de 3. Liga restent dans le jeu.",
+            ["source"]="Règle modélisée d'après l'accession 3. Liga / 2. Bundesliga (provisoire)"});
         root["provenance"]="Touchline : identités ESPN et Wikidata (CC0), portraits Wikimedia Commons (licences libres) ; notes et attributs : EA SPORTS FC 27 (jeu de données communautaire) puis EFEM.club puis modèle ouvert Touchline ; valeurs, contrats, sélections et blessures : Transfermarkt (jeu de données salimt/football-datasets) ; potentiel et salaires : modèles Touchline (docs/open-data.md). Projet personnel.";
         var enc=new JsonSerializerOptions{Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
         File.WriteAllText(dbPath,root.ToJsonString(enc));
@@ -254,6 +320,9 @@ static class P
             var pl=db.Find(id);n["baselineClub"]=pl.team;
             if(tmOf.TryGetValue(id,out var t)){n["valueUrl"]="https://www.transfermarkt.com/-/profil/spieler/"+t.id;n["valueDate"]=t.valueDate??"";if(t.value>0)n["referenceValue"]=t.value;}
         }
+        var provClubs=prov["clubs"].AsArray();
+        foreach(var c in newClubs)if(!provClubs.Any(x=>x["id"].ToString()==c.id))provClubs.Add(new JsonObject{["id"]=c.id,["rosterUrl"]="",["rosterAsOf"]=SnapshotDate,["financeSource"]=c.financeSource});
+        foreach(var id in movedClubs){var n=provClubs.FirstOrDefault(x=>x["id"].ToString()==id);if(n!=null)n["financeSource"]=clubById[id].financeSource;}
         File.WriteAllText(provPath,prov.ToJsonString(enc));
         // Portraits : seuls les joueurs conserves gardent leur portrait
         string pdir=Path.Combine(a[2],"StreamingAssets","Portraits");int portDropped=0;
@@ -267,7 +336,7 @@ static class P
         }
 
         // 8. Rapport
-        R($"Joueurs {playersBefore} -> {db.players.Length}, clubs {db.clubs.Length} (inchange) ; controles : {dbIssues.Count} problemes");foreach(var i in dbIssues.Take(15))R("  "+i);
+        R($"Joueurs {playersBefore} -> {db.players.Length}, clubs {db.clubs.Length} ; controles : {dbIssues.Count} problemes");foreach(var i in dbIssues.Take(15))R("  "+i);
         int eaCount=db.players.Count(p=>eaOf.ContainsKey(p.id));
         R($"TM : {tmMatched} joueurs apparies ; EA apparies a TM {eaOf.Keys.Count(id=>tmOf.ContainsKey(id))}/{eaCount} ({100.0*eaOf.Keys.Count(id=>tmOf.ContainsKey(id))/Math.Max(1,eaCount):F1} %) ; valeurs TM appliquees {tmValue}");
         R("Sources de note : EA "+eaCount+", conservees (EFEM ou modele ouvert) "+(db.players.Length-eaCount));
