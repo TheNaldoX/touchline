@@ -1,0 +1,63 @@
+using System.Linq;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UIElements;
+using Touchline.Core;
+
+namespace Touchline
+{
+    // Statistiques individuelles : tableaux saison/carrière dans la fiche joueur et écran « Statistiques » du club.
+    public sealed partial class TouchlineApp
+    {
+        int statsSeason;
+
+        static string StatRating(PlayerStatLine l)=>l.apps>0?l.Rating.ToString("0.0",French):"-";
+        static string StatCards(PlayerStatLine l)=>l.yellows+"/"+l.reds;
+        void StatRow(VisualElement table,string label,string[] cells,bool header=false)
+        {
+            var row=Row(table,"stat-row");if(header)row.AddToClassList("stat-head");
+            Text(row,label,"stat-name");foreach(var c in cells)Text(row,c,"stat-cell");
+        }
+        // Colonnes : matchs, minutes, buts, passes décisives, note, clean sheets (gardiens et défenseurs), jaunes/rouges.
+        static readonly string[] StatColumns={"M","Min","B","PD","Note","CS","J/R"};
+        static string[] StatCells(PlayerStatLine l)=>new[]{l.apps.ToString(),l.minutes.ToString(),l.goals.ToString(),l.assists.ToString(),StatRating(l),l.group=="GK"||l.group=="DF"?l.cleanSheets.ToString():"-",StatCards(l)};
+
+        void ProfileStats(VisualElement body,PlayerData p)
+        {
+            var history=Career.PlayerStatHistory(p.id);
+            if(history.Count==0){Text(body,"Aucune statistique enregistrée : seuls les matchs officiels disputés avec votre club comptent, les amicaux et les matchs simulés des autres clubs ne sont pas suivis.","empty-state").name="profile-stats-empty";return;}
+            int year=Career.world?.year??history.Last().season;
+            var season=history.Where(l=>l.season==year).ToList();var table=Card(body);table.name="profile-stats-season";Text(table,"Saison "+year+"–"+(year+1),"section-title");
+            StatRow(table,"Club",StatColumns,true);
+            if(season.Count==0)Text(table,"Pas encore de match cette saison.","muted");
+            foreach(var l in season)StatRow(table,ClubName(l.club),StatCells(l));
+            var career=Card(body);career.name="profile-stats-career";Text(career,"Carrière","section-title");StatRow(career,"Saison",StatColumns,true);
+            foreach(var l in history)StatRow(career,l.season+"–"+(l.season+1)+" · "+ClubName(l.club),StatCells(l));
+            var total=PlayerStats.Total(history);total.group=history.Last().group;StatRow(career,"Total",StatCells(total));
+            Text(body,"Note de match calculée par Touchline (buts, passes décisives, tirs dangereux, tacles, arrêts, buts encaissés, résultat, cartons) ; ce n’est pas la note de Football Manager. J/R : jaunes/rouges.","footnote");
+        }
+
+        void StatisticsPage()
+        {
+            Heading(content,"Statistiques");
+            if(Career.world==null){Text(content,"Les statistiques s’ouvrent avec une carrière en cours.","empty-state");return;}
+            var seasons=(Career.playerStats??new List<PlayerStatLine>()).Where(l=>l.club==Career.club).Select(l=>l.season).Distinct().OrderByDescending(x=>x).Take(5).ToList();
+            if(!seasons.Contains(Career.world.year))seasons.Insert(0,Career.world.year);
+            if(!seasons.Contains(statsSeason))statsSeason=Career.world.year;
+            var tabs=Row(content,"finance-tabs");tabs.name="stats-seasons";
+            foreach(var y in seasons){var captured=y;var b=Button(tabs,y+"–"+(y+1),()=>{statsSeason=captured;Build();});b.name="stats-season-"+y;b.EnableInClassList("active",statsSeason==y);}
+            var s=Scroll(content);s.name="stats-workspace";s.AddToClassList("direction-body");
+            var all=Career.playerStats;
+            void Board(string title,List<PlayerStatLine> lines,System.Func<PlayerStatLine,string> value,string name)
+            {
+                var c=Card(s);c.name=name;Text(c,title,"section-title");
+                if(lines.Count==0){Text(c,"Aucun joueur pour l’instant.","muted");return;}
+                for(int i=0;i<lines.Count;i++){var l=lines[i];var row=Row(c,"stat-row");Text(row,(i+1)+".","stat-rank");var who=Button(row,l.name,()=>PlayerProfile(l.id,()=>Navigate("Statistiques"),"Retour aux statistiques"));who.AddToClassList("stat-name");Text(row,value(l),"stat-cell stat-value");}
+            }
+            Board("Meilleurs buteurs",PlayerStats.TopScorers(all,Career.club,statsSeason,5),l=>l.goals+" B · "+l.apps+" M","stats-scorers");
+            Board("Meilleurs passeurs",PlayerStats.TopAssisters(all,Career.club,statsSeason,5),l=>l.assists+" PD · "+l.apps+" M","stats-assisters");
+            Board("Meilleures notes (≥ "+PlayerStats.MinAppsForRanking+" matchs)",PlayerStats.BestRatings(all,Career.club,statsSeason,5),l=>StatRating(l)+" · "+l.apps+" M","stats-ratings");
+            Text(s,"Matchs officiels de votre club uniquement ; amicaux exclus. Note calculée par Touchline.","footnote");
+        }
+    }
+}

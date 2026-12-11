@@ -6,6 +6,7 @@
 //              sinon ils sont tirés comme ceux des autres clubs (instantané).
 //   --report : tableau par saison des indicateurs de l'IA des clubs (effectifs, âges,
 //              économie, transferts, champions, survie des promus, progression par âge).
+//   --manager : gestionnaire actif (ActiveManager.cs) : renouvelle et signe dans l'enveloppe ; tableau trésorerie/effectif et refus dus au plafond de transferts.
 //   --worldseed N : graine du générateur de la carrière (tirages du monde) ; 825671 par défaut.
 //   --recruit J : le club géré recrute via sa cellule (chef recruteur + un recruteur de jugement J,
 //              affectés aux besoins) ; signe les profils notés A/B que le joueur accepte. Bilan
@@ -17,6 +18,10 @@ static class P{
  static int AppendGenerated(Database db)=>GeneratedWorld.AppendFrozen(db,UnityEngine.JsonUtility.FromJson<Database>(File.ReadAllText(Path.Combine(Path.GetDirectoryName(FindDatabase()),"generated-world-v1.json"))));
  static readonly CultureInfo FR=CultureInfo.GetCultureInfo("fr-FR");
  static string M(long v)=>(v/1e6).ToString("0.0",FR)+" M€";
+ // --ledger : somme annuelle des écritures de trésorerie par libellé (les 28 premiers caractères), pour trouver d'où vient la dérive de trésorerie.
+ static void LedgerTally(Career c,SortedDictionary<string,long> sums,ref AccountEntry last){var l=c.life.ledger;int i=last==null?-1:l.LastIndexOf(last);for(int k=i+1;k<l.Count;k++){string key=l[k].label.Length>28?l[k].label.Substring(0,28):l[k].label;sums[key]=(sums.TryGetValue(key,out var v)?v:0)+l[k].amount;}if(l.Count>0)last=l[l.Count-1];}
+ static void LedgerPrint(int year,SortedDictionary<string,long> sums){Console.WriteLine($"  Écritures {year} : "+string.Join(" ; ",sums.Where(kv=>Math.Abs(kv.Value)>=1000000).OrderByDescending(kv=>Math.Abs(kv.Value)).Select(kv=>kv.Key+" "+M(kv.Value)))+$" ; net {M(sums.Values.Sum())}");sums.Clear();}
+ static void FoLine(Career c){var fo=c.frontOffice;if(fo==null)return;Console.WriteLine($"  Front Office {c.world.year} : fortune {M(fo.personalFortune)}, parts {fo.stakePercent:0.#} %, abonnés {fo.followers:N0}, humeur {fo.fanMood:0}, capacité {c.world.capacity:N0}, trésorerie {M(c.life.cash)}, dette {M(c.world.debt)}, confiance {c.life.boardTrust:0}, statut {c.world.managerStatus}");}
  static int Main(string[] a){
   if(a.Length==2&&a[0]=="--export-generated"){
    if(File.Exists(a[1]))throw new IOException("Le catalogue existe déjà : ne pas remplacer une version figée.");
@@ -42,9 +47,13 @@ static class P{
   Console.WriteLine($"Club : {db.clubs.First(x=>x.id==club).name} — {seasons} saison(s), matchs du club {(engine?"au moteur":"tirés au sort")}\n");
   if(a.Contains("--savesize")){{var f0=Environment.GetEnvironmentVariable("CALIB_SAVEFILE");if(f0!=null)File.WriteAllText(f0+".start.json",UnityEngine.JsonUtility.ToJson(c));}Console.WriteLine($"Sauvegarde initiale (format Unity) : {UnityEngine.JsonUtility.ToJson(c).Length/1e6:0.0} Mo, rosterChanges : {c.world.rosterChanges.Count}");}
   int ri=Array.IndexOf(a,"--recruit");int recruit=ri>=0?int.Parse(a[ri+1]):-1;
+  int lastReview=-2;var ledgerSums=new SortedDictionary<string,long>();AccountEntry lastEntry=null;
   var snapshots=new List<Snapshot>{Snap(db,c)};int startYear=c.world.year,matches=0;var sw=System.Diagnostics.Stopwatch.StartNew();
   for(int guard=0;guard<400*seasons+50&&c.world.year<startYear+seasons;guard++){
    if(recruit>=0)Recruit(db,c,recruit);
+   if(a.Contains("--manager"))ActiveManager.Step(db,c);
+   if(a.Contains("--trust")){var o=c.world.boardObjectives?.LastOrDefault(x=>x.club==club);if(o!=null&&o.lastReviewDay!=lastReview){lastReview=o.lastReviewDay;Console.WriteLine($"  Conseil {c.world.year} jour {c.life.day} : rang {o.lastRank}/{o.targetRank} (objectif), effet sportif {o.lastSportingChange:+0.0;-0.0;0}, confiance {c.life.boardTrust:0.0}, joués {o.played}");}}
+   if(a.Contains("--ledger"))LedgerTally(c,ledgerSums,ref lastEntry);
    try{c.AdvanceDay(db);}
    catch(InvalidOperationException e) when(e.Message.Contains("rencontre est prévue")){
      var f=c.NextFixture();if(f==null)throw;c.world.activeFixture=f.id;string opp=f.home==club?f.away:f.home;
@@ -65,13 +74,14 @@ static class P{
      Console.WriteLine("  Postes : "+string.Join(", ",sq.GroupBy(p=>p.position).Select(g=>g.Key+" "+g.Count())));
      break;
    }
-   if(c.world.year!=snapshots.Last().year)snapshots.Add(Snap(db,c));
+   if(c.world.year!=snapshots.Last().year){if(a.Contains("--ledger")){LedgerTally(c,ledgerSums,ref lastEntry);LedgerPrint(c.world.year-1,ledgerSums);}snapshots.Add(Snap(db,c));FoLine(c);if(a.Contains("--manager"))ActiveManager.EndSeason(db,c,c.world.year-1);}
   }
   if(snapshots.Last().day!=c.life.day)snapshots.Add(Snap(db,c));
   Console.WriteLine($"{matches} matchs joués par le club, {sw.Elapsed.TotalSeconds:0} s\n");
-  Report(db,c,snapshots);
+  FoLine(c);Report(db,c,snapshots);
   if(a.Contains("--report"))ClubAiReport(db,c,snapshots);
   if(recruit>=0)RecruitReport(db,c,recruit);
+  if(a.Contains("--manager"))ActiveManager.Print();
   if(saveCheck)return SaveCheck(c,dbText);
   if(a.Contains("--savesize")){var t=System.Diagnostics.Stopwatch.StartNew();var json=UnityEngine.JsonUtility.ToJson(c);{var f1=Environment.GetEnvironmentVariable("CALIB_SAVEFILE");if(f1!=null)File.WriteAllText(f1+".end.json",json);}Console.WriteLine($"\nTaille de sauvegarde (format Unity) : {json.Length/1e6:0.0} Mo, sérialisée en {t.ElapsedMilliseconds} ms ; rosterChanges : {c.world.rosterChanges.Count} joueurs, contrats : {c.world.contracts.Count}, messages : {c.life.messages.Count}");}
   int di=Array.IndexOf(a,"--dump");if(di>=0)File.WriteAllLines(a[di+1],c.world.aiTransfers.Select(t=>t.year+" "+t.player+" "+t.seller+">"+t.buyer+" "+t.fee+" "+t.wage).Concat(db.players.OrderBy(p=>p.id,StringComparer.Ordinal).Select(p=>p.id+" "+p.team+" "+p.rating.ToString("R",CultureInfo.InvariantCulture)+" "+p.wage)));
