@@ -47,6 +47,13 @@ namespace Touchline.Core
                 default: return string.IsNullOrWhiteSpace(role)?"Poste non renseigné":role;
             }
         }
+        // Repertoire ordonne avec familiarite : (poste canonique, niveau N/A/C). Anciennes donnees : principal naturel, autres accomplis.
+        public static IEnumerable<KeyValuePair<string,char>> Repertoire(PlayerData player)
+        {
+            var seen=new HashSet<string>();
+            foreach(var role in (player?.positions??Array.Empty<string>()).Where(r=>!string.IsNullOrWhiteSpace(r)))
+            { var c=Canonical(role);if(seen.Add(c))yield return new KeyValuePair<string,char>(c,player.Familiarity(c)); }
+        }
         public static string List(IEnumerable<string> roles)=>string.Join(" / ",(roles??Array.Empty<string>()).Select(Label).Distinct());
         public static string CompactList(IEnumerable<string> roles)=>string.Join(" / ",(roles??Array.Empty<string>()).Select(Short).Distinct());
     }
