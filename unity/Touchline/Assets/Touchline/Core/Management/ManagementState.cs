@@ -21,6 +21,7 @@ namespace Touchline.Core
         public int lastSnapshotDay=-1000;
         public int staffBudgetPercent,lastStaffBudgetRequest=-1000;   // relèvement de l'enveloppe du staff accordé par le conseil
         public List<PromiseRecord> promises=new List<PromiseRecord>();
+        public List<ClauseRecord> clauses=new List<ClauseRecord>();
         public uint seed;
     }
 }

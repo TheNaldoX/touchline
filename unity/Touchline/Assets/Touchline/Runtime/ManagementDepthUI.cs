@@ -122,6 +122,49 @@ namespace Touchline
             Heading(s,"Dernières conférences");
             foreach(var a in Career.world.press.AsEnumerable().Reverse().Take(6)){var card=Card(s);Text(card,(a.phase=="before"?"Avant-match":"Après-match")+" · "+Core.Career.Epoch.AddDays(a.day).ToString("dd/MM/yyyy"),"section-title");foreach(var r in a.replies??new string[0])Text(card,"« "+r+" »","muted");}
         }
-        void LockerContracts(VisualElement s){Text(s,"Bientôt.","muted");}
+        void LockerContracts(VisualElement s)
+        {
+            var life=Career.life;var rows=Career.world.contracts.Where(c=>c.club==Career.club&&!c.IsLoan&&Database.Find(c.player)?.team==Career.club).OrderBy(c=>c.until).ToList();
+            var metrics=Row(s,"metric-grid");
+            Metric(metrics,"MASSE SALARIALE",Money(Core.Career.MonthlySalary(Career.Payroll(Database)))+" / mois","Plafond du conseil : "+Money(Core.Career.MonthlySalary(Career.WageBudget)));
+            Metric(metrics,"FIN DE CONTRAT < 12 MOIS",rows.Count(c=>c.until-life.day<=365).ToString(),"Joueurs à renouveler");
+            Metric(metrics,"CLAUSES LIBÉRATOIRES",rows.Count(c=>c.releaseClause>0).ToString(),"Un club riche peut les activer");
+            Text(s,"Un renouvellement peut comporter : salaire, durée, statut, prime de présence, de but et de clean sheet, prime de signature, hausse annuelle, clause libératoire et indemnité minimale pour une division supérieure. L’agent réclame une commission selon le niveau du joueur ; le joueur évalue l’ensemble des avantages.","muted");
+            foreach(var c in rows.Take(30)){
+                var p=Database.Find(c.player);var card=Card(s);card.name="contract-"+c.player;
+                Text(card,p.name+" · "+p.age+" ans · "+Mathf.RoundToInt(p.rating),"section-title");
+                Text(card,PlayingTimeRoles.Label(c.role)+" · "+Money(Core.Career.MonthlySalary(c.wage))+" / mois · jusqu’au "+Core.Career.Epoch.AddDays(c.until).ToString("dd/MM/yyyy"));
+                var rec=Career.ClausesOf(c.player);var bits=new List<string>();
+                if(c.appearanceBonus>0)bits.Add("présence "+Money(c.appearanceBonus));if(c.releaseClause>0)bits.Add("clause libératoire "+Money(c.releaseClause));
+                if(rec!=null){if(rec.goalBonus>0)bits.Add("but "+Money(rec.goalBonus));if(rec.cleanSheetBonus>0)bits.Add("clean sheet "+Money(rec.cleanSheetBonus));if(rec.yearlyRisePercent>0)bits.Add("hausse "+rec.yearlyRisePercent.ToString("0.#")+" %/an");if(rec.minFeeHigherDivision>0)bits.Add("minimum division sup. "+Money(rec.minFeeHigherDivision));}
+                Text(card,bits.Count==0?"Aucune prime ni clause particulière.":string.Join(" · ",bits),"muted");
+                Text(card,"Humeur : "+Career.HappinessLabel(Database,c.player),"footnote");
+                var offer=Career.world.offers.LastOrDefault(o=>o.player==c.player&&o.renewal&&o.destination==Career.club);
+                if(offer!=null&&(offer.status=="pending"||offer.status=="accepted"||offer.status=="counter"||offer.status=="withdrawn"))Text(card,"Négociation : "+(offer.status=="pending"?"réponse attendue":offer.status=="accepted"?"accord de principe":offer.status=="counter"?"contre-proposition "+Money(Core.Career.MonthlySalary(offer.wage))+" / mois":"offre rejetée"),offer.status=="withdrawn"?"status-warning":"notice");
+                var actions=Row(card);var open=Button(actions,"Négocier un renouvellement",()=>ContractDepthDialog(c.player));open.name="contract-negotiate-"+c.player;open.SetEnabled(PlayerManagementAvailable);
+                if(offer!=null&&offer.status=="accepted"){var sign=Button(actions,"Signer",()=>RunDecision(()=>Career.SignTransfer(Database,c.player)));sign.name="contract-sign-"+c.player;}
+            }
+        }
+        void ContractDepthDialog(string id)
+        {
+            var p=Database.Find(id);var contract=Career.Contract(Database,id);var panel=Modal("Renouvellement · "+p.name);var form=Scroll(panel);
+            var legacy=(long)(p.wage*1.08f);var ctx=Career.ContractContextFor(Database,id,contract.role,3,true,legacy);
+            Text(form,"Ses attentes dépendent de : "+ContractModel.Reasons(ctx)+". Repère mensuel : "+Money(Core.Career.MonthlySalary(ContractModel.DemandedWeekly(ctx)))+".","muted");
+            var wage=new LongField("Salaire mensuel (€)"){value=Core.Career.MonthlySalary(ContractModel.DemandedWeekly(ctx))};form.Add(wage);
+            var years=new IntegerField("Durée (1 à 5 ans)"){value=3};form.Add(years);
+            var roles=PlayingTimeRoles.All.ToList();var role=new DropdownField("Statut promis",roles.Select(PlayingTimeRoles.Label).ToList(),Math.Max(0,roles.IndexOf(PlayingTimeRoles.Normalize(contract.role))));role.style.minHeight=48;form.Add(role);
+            var appearance=new LongField("Prime de présence (€)"){value=contract.appearanceBonus};form.Add(appearance);
+            var goal=new LongField("Prime par but (€)"){value=Career.ClausesOf(id)?.goalBonus??0};form.Add(goal);
+            var clean=new LongField("Prime de clean sheet (€)"){value=Career.ClausesOf(id)?.cleanSheetBonus??0};form.Add(clean);
+            var signing=new LongField("Prime de signature (€)"){value=0};form.Add(signing);
+            var rise=new FloatField("Hausse annuelle (0 à 20 %)"){value=0};form.Add(rise);
+            var release=new LongField("Clause libératoire (€, 0 = aucune ; au moins la valeur du joueur)"){value=contract.releaseClause};form.Add(release);
+            var minFee=new LongField("Indemnité minimale vers une division supérieure (€)"){value=Career.ClausesOf(id)?.minFeeHigherDivision??0};form.Add(minFee);
+            var quote=Text(form,"","footnote");
+            void Refresh(){long weekly=Core.Career.WeeklySalary(wage.value);quote.text="Commission de l’agent : "+Money(Career.AgentFeeQuote(Database,id,weekly,Math.Max(1,years.value)))+" ; prime de signature : "+Money(signing.value)+". Payées à la signature.";}
+            foreach(var f in new INotifyValueChanged<long>[]{wage,appearance,goal,clean,signing,release,minFee})f.RegisterValueChangedCallback(_=>Refresh());years.RegisterValueChangedCallback(_=>Refresh());Refresh();
+            Button(panel,"Envoyer à l’agent",()=>{CloseModal();RunDecision(()=>Career.ProposeTransfer(Database,id,0,Core.Career.WeeklySalary(wage.value),years.value,roles[role.index],bonus:appearance.value,clause:release.value,
+                extras:new ContractExtras{signingFee=signing.value,goalBonus=goal.value,cleanSheetBonus=clean.value,yearlyRisePercent=rise.value,minFeeHigherDivision=minFee.value}));}).name="contract-send";
+        }
     }
 }
