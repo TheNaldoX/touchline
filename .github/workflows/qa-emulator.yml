@@ -5,6 +5,10 @@
 name: QA emulator
 
 on:
+  # Pousser une branche "qa/<nom>@<id du pack Drive>" lance aussi le workflow (utile tant qu'il n'est pas sur main,
+  # car workflow_dispatch exige le fichier sur la branche par défaut) ; valeurs par défaut pour le reste.
+  push:
+    branches: ['qa/**']
   workflow_dispatch:
     inputs:
       soccer_pack_id:
@@ -40,8 +44,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.v.outputs.name }}
+      pack: ${{ steps.v.outputs.pack }}
+      apk_run_id: ${{ steps.v.outputs.apk_run_id }}
+      match_seconds: ${{ steps.v.outputs.match_seconds }}
+      profiler: ${{ steps.v.outputs.profiler }}
+    steps:
+      - id: v
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref_name }}
+          I_NAME: ${{ inputs.name }}
+          I_PACK: ${{ inputs.soccer_pack_id }}
+          I_RUN: ${{ inputs.apk_run_id }}
+          I_SECS: ${{ inputs.match_seconds }}
+          I_PROF: ${{ inputs.profiler }}
+          V_PACK: ${{ vars.SOCCER_MOCAP_DRIVE_ID }}
+        run: |
+          if [ "$EVENT" = push ]; then b="${REF#qa/}"; name="${b%%@*}"; pack=""; case "$b" in *@*) pack="${b#*@}";; esac; run=""; secs=100; prof=false
+          else name="$I_NAME"; pack="$I_PACK"; run="$I_RUN"; secs="$I_SECS"; prof="$I_PROF"; fi
+          name="$(echo "$name" | tr -c 'a-zA-Z0-9.\n-' '-')"
+          { echo "name=$name"; echo "pack=${pack:-$V_PACK}"; echo "apk_run_id=$run"; echo "match_seconds=${secs:-100}"; echo "profiler=$prof"; } >> "$GITHUB_OUTPUT"
+
   build:
-    if: inputs.apk_run_id == ''
+    needs: meta
+    if: needs.meta.outputs.apk_run_id == ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -50,7 +80,7 @@ jobs:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-          SOCCER_PACK_ID: ${{ inputs.soccer_pack_id || vars.SOCCER_MOCAP_DRIVE_ID }}
+          SOCCER_PACK_ID: ${{ needs.meta.outputs.pack }}
         run: |
           [ -n "$UNITY_LICENSE" ] && [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ] || { echo "::error::Secrets Unity manquants (voir docs/BUILD-APK.md)"; exit 1; }
           [ -n "$SOCCER_PACK_ID" ] || { echo "::error::soccer_pack_id requis pour compiler"; exit 1; }
@@ -67,7 +97,7 @@ jobs:
 
       - name: Télécharger le pack personnel
         env:
-          SOCCER_PACK_ID: ${{ inputs.soccer_pack_id || vars.SOCCER_MOCAP_DRIVE_ID }}
+          SOCCER_PACK_ID: ${{ needs.meta.outputs.pack }}
         run: |
           python -m pip install gdown==5.2.0
           python -m gdown "$SOCCER_PACK_ID" -O "$RUNNER_TEMP/soccer-mocap.zip"
@@ -105,7 +135,7 @@ jobs:
           if-no-files-found: error
 
   emulator:
-    needs: build
+    needs: [meta, build]
     if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
@@ -113,19 +143,19 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: APK QA (ce run)
-        if: inputs.apk_run_id == ''
+        if: needs.meta.outputs.apk_run_id == ''
         uses: actions/download-artifact@v4
         with:
           name: Touchline-QA-APK
           path: apk
 
       - name: APK QA (run précédent)
-        if: inputs.apk_run_id != ''
+        if: needs.meta.outputs.apk_run_id != ''
         uses: actions/download-artifact@v4
         with:
           name: Touchline-QA-APK
           path: apk
-          run-id: ${{ inputs.apk_run_id }}
+          run-id: ${{ needs.meta.outputs.apk_run_id }}
           github-token: ${{ github.token }}
 
       - name: Activer KVM
@@ -137,8 +167,8 @@ jobs:
       - name: Émulateur Android 14 x86_64 (écran du Fold déplié) et parcours du jeu
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          QA_MATCH_SECONDS: ${{ inputs.match_seconds }}
-          QA_PROFILER: ${{ inputs.profiler && '1' || '0' }}
+          QA_MATCH_SECONDS: ${{ needs.meta.outputs.match_seconds }}
+          QA_PROFILER: ${{ needs.meta.outputs.profiler == 'true' && '1' || '0' }}
         with:
           api-level: 34
           arch: x86_64
@@ -182,7 +212,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: QA-raw-${{ inputs.name }}
+          name: QA-raw-${{ needs.meta.outputs.name }}
           path: |
             qa-out/logcat-*.txt
             qa-out/*.raw
@@ -195,7 +225,7 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
         run: |
-          name="qa-$(echo '${{ inputs.name }}' | tr -c 'a-zA-Z0-9.\n-' '-')"; pub="$RUNNER_TEMP/publish"; rm -rf "$pub"
+          name="qa-${{ needs.meta.outputs.name }}"; pub="$RUNNER_TEMP/publish"; rm -rf "$pub"
           url="https://x-access-token:$TOKEN@github.com/${GITHUB_REPOSITORY}.git"
           if git ls-remote --exit-code "$url" films >/dev/null 2>&1; then git clone -q --depth 1 --branch films "$url" "$pub"
           else git init -q "$pub" && git -C "$pub" checkout -q --orphan films && git -C "$pub" remote add origin "$url"; fi
