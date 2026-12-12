@@ -10,7 +10,7 @@ namespace Touchline.Core
     [Serializable] public class PlayerProgress
     {
         public string player;
-        public float physical,technical,mental,defending,setpieces;   // points d'attributs gagnés dans l'année, appliqués à la fin de saison
+        public float physical,technical,mental,defending,setpieces,goalkeeping;   // points d'attributs gagnés dans l'année, appliqués à la fin de saison
         public List<ProgressPoint> points=new List<ProgressPoint>();
     }
     [Serializable] public class ManagementState
@@ -19,6 +19,7 @@ namespace Touchline.Core
         public List<TrainingSlot> week=new List<TrainingSlot>();
         public List<PlayerProgress> progress=new List<PlayerProgress>();
         public int lastSnapshotDay=-1000;
+        public int staffBudgetPercent,lastStaffBudgetRequest=-1000;   // relèvement de l'enveloppe du staff accordé par le conseil
         public uint seed;
     }
 }

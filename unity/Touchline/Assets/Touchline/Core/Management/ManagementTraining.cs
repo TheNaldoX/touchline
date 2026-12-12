@@ -40,7 +40,6 @@ namespace Touchline.Core
                 default:return TrainingSessions.Get(TrainingSessions.Technical,0);}
         }
         float GrowthSessionFactor()=>TrainingScheduleOn?ScheduledEffect().growth:1;
-        public float CoachQuality(string category)=>TrainingSessions.QualityFromSkill(Staff("fitness").coaching);
         public PlayerProgress ProgressOf(string player)
         {
             var m=EnsureManagement();var e=m.progress.FirstOrDefault(x=>x.player==player);
@@ -49,7 +48,7 @@ namespace Touchline.Core
         }
         void Accrue(PlayerProgress e,string category,float amount)
         {
-            switch(category){case "physical":e.physical+=amount;break;case "technical":e.technical+=amount;break;case "mental":e.mental+=amount;break;case "defending":e.defending+=amount;break;case "setpieces":e.setpieces+=amount;break;}
+            switch(category){case "physical":e.physical+=amount;break;case "technical":e.technical+=amount;break;case "mental":e.mental+=amount;break;case "defending":e.defending+=amount;break;case "setpieces":e.setpieces+=amount;break;case "goalkeeping":e.goalkeeping+=amount;break;}
         }
         // Appelé chaque jour de travail (AdvanceDay) : progression par catégorie selon séance, coach, âge, potentiel, forme.
         void DepthDay(Database db)
@@ -61,7 +60,8 @@ namespace Touchline.Core
                 if(resting||Injury(person.id)!=null||person.restUntil>life.day||person.fitness<TrainingSessions.MinFitnessToLearn)continue;
                 float room=data.rating<data.potential?1:.3f,factor=TrainingSessions.AgeFactor(data.age)*room*(.7f+person.morale/300f)*eff.growth;
                 var e=ProgressOf(person.id);
-                if(!string.IsNullOrEmpty(eff.category))Accrue(e,eff.category,TrainingSessions.CategoryRatePerDay*eff.categoryRate*CoachQuality(eff.category)*factor);
+                string main=eff.category=="technical"&&data.Goalkeeper?"goalkeeping":eff.category;
+                if(!string.IsNullOrEmpty(main))Accrue(e,main,TrainingSessions.CategoryRatePerDay*eff.categoryRate*CoachQuality(main)*factor);
                 string individual=TrainingSessions.CategoryOfIndividual(IndividualTrainingOf(person.id));
                 if(individual!="")Accrue(e,individual,TrainingSessions.CategoryRatePerDay*TrainingSessions.IndividualRate*CoachQuality(individual)*factor);
             }
@@ -95,11 +95,11 @@ namespace Touchline.Core
         {
             if(management?.progress==null)return;
             foreach(var e in management.progress){
-                var data=db.Find(e.player);if(data==null||data.team!=club||data.attributes==null){e.physical=e.technical=e.mental=e.defending=e.setpieces=0;continue;}
+                var data=db.Find(e.player);if(data==null||data.team!=club||data.attributes==null){e.physical=e.technical=e.mental=e.defending=e.setpieces=e.goalkeeping=0;continue;}
                 float room=data.rating<data.potential?1:.3f;
                 void Apply(string category,ref float points){float gain=Math.Min(TrainingSessions.MaxAnnualCategoryGain,points)*room;points=0;if(gain<=.01f)return;
                     foreach(var a in data.attributes)if(Array.IndexOf(TrainingSessions.CategoryAttributes[category],a.key)>=0)a.value=Math.Min(99,a.value+gain);}
-                Apply("physical",ref e.physical);Apply("technical",ref e.technical);Apply("mental",ref e.mental);Apply("defending",ref e.defending);Apply("setpieces",ref e.setpieces);
+                Apply("physical",ref e.physical);Apply("technical",ref e.technical);Apply("mental",ref e.mental);Apply("defending",ref e.defending);Apply("setpieces",ref e.setpieces);Apply("goalkeeping",ref e.goalkeeping);
                 RecordProgress(data);
             }
         }
