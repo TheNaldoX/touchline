@@ -204,3 +204,4 @@ Une ligne par pull request, la plus récente en haut.
 - Import dans Git depuis Google Drive. `MatchDecisions.bak.cs` retiré (doublon compilé de `MatchDecisions.cs`).
 - Animations : les prises centrales à hauteur du buste utilisent une capture debout plutôt qu’un plongeon latéral, avec contact conservé.
 - Animations : import local des 21 captures Soccer d’Anderson Rohr et première variante de passe intérieure droite, synchronisée au ballon ; fichiers sous licence exclus du dépôt public.
+- Match : un défenseur à moins de 7 m d'un coureur lancé vise sa position anticipée (0,45 s) côté but (`track-runner`) ; « défenseur statique qui perd son coureur » 9,34 → 8,41 par match (diag graine 1 x200), calibration dans les fourchettes (buts 2,65, tirs 26,4, fautes 20,5, graine 1 x200).

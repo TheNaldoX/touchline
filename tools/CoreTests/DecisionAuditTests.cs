@@ -69,6 +69,18 @@ namespace Touchline.Tests
             Assert.IsFalse(MatchSimulation.IsRunner(still,1));
             Assert.IsFalse(MatchSimulation.IsRunner(away,1));
         }
+        [Test] public void DefenderNearARunnerAimsGoalSideOfTheAnticipatedPosition()
+        {
+            // Défenseur de l'équipe dir=1 (son but à x négatif côté repère du moteur : un coureur adverse se déplace vers x décroissant).
+            var def=new Actor{position=new Point(10,0)};var runner=new Actor{position=new Point(8,0),velocity=new Point(-6,0)};
+            var q=MatchSimulation.RunnerInterception(def,runner,new Point(10,0),1,false);
+            float spot=8-6*MatchSimulation.RunnerLeadSeconds-MatchSimulation.RunnerGoalSide;
+            Assert.AreEqual(10+(spot-10)*MatchSimulation.RunnerInterceptPull,q.x,.001f);
+            Assert.AreEqual("track-runner",def.intent);
+            var far=new Actor{position=new Point(30,0),velocity=new Point(-6,0)};var def2=new Actor{position=new Point(10,0)};
+            Assert.AreEqual(10f,MatchSimulation.RunnerInterception(def2,far,new Point(10,0),1,false).x,.001f);
+            Assert.AreEqual(10f,MatchSimulation.RunnerInterception(def2,runner,new Point(10,0),1,true).x,.001f,"un marquage de surface garde sa cible");
+        }
         [Test] public void MentalityShiftsTheBlockWithTheBallByTheDeclaredDepth()
         {
             var calm=new Tactic{mentality=.2f};var bold=new Tactic{mentality=.8f};
