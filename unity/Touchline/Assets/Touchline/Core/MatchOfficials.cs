@@ -19,7 +19,7 @@ namespace Touchline.Core
         void MedicalDuringMatch()
         {
             if(!State.professionalRules||State.restart>0||State.clock<State.nextMedicalCheck)return;State.nextMedicalCheck=State.clock+State.SecondsPerMinute;
-            foreach(var p in State.actors){if(p.sentOff||p.injured||p.velocity.Length<2)continue;float risk=.00014f*(1+(100-p.fitness)/25)*(Tactic(p.side).pressing>.75f?1.25f:1);if(Random()>=risk)continue;p.injured=true;p.fitness=Math.Max(20,p.fitness-18);p.action="hurt";p.actionTime=2;Emit("injury",p.side,p.id,Data(p).name+" ressent une douleur et demande l’intervention du staff médical.");}
+            foreach(var p in State.actors){if(p.sentOff||p.injured||p.velocity.Length<2)continue;float risk=.00014f*(1+(100-p.fitness)/25)*(Tactic(p.side).pressing>.75f?1.25f:1)*InjuryProneness.Factor(Data(p));if(Random()>=risk)continue;p.injured=true;p.fitness=Math.Max(20,p.fitness-18);p.action="hurt";p.actionTime=2;Emit("injury",p.side,p.id,Data(p).name+" ressent une douleur et demande l’intervention du staff médical.");}
         }
     }
 }

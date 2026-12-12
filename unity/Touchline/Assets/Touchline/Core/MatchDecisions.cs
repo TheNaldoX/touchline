@@ -313,7 +313,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  if(header){p.angle=approachFacing;p.actionTarget=start;p.actionHeight=State.ball.startHeight;p.actionContactTime=State.ball.releaseDelay;}  
  bool lob=!header&&!penalty&&!freeKick&&d<24&&Math.Abs(keeper.position.x)<45&&Skill(p,"finishing")>65&&Random()<.45f;if(lob){State.ball.loft=2.5f;State.ball.duration*=1.3f;}  
  if(freeKick){State.ball.loft=1.5f+finishing*.006f;State.ball.duration*=1.12f;}  
- State.ball.goalAttempt=true;State.ball.shotOnTarget=onTarget;State.ball.shotSide=p.side;State.shots[p.side]++;Emit("shot",p.side,p.id,Data(p).name+(header?" reprend de la tête !":lob?" tente de lober le gardien !":d>23?" tente sa chance de loin !":" frappe !"));  
+ State.ball.goalAttempt=true;State.ball.shotOnTarget=onTarget;State.ball.shotSide=p.side;State.shots[p.side]++;Emit("shot",p.side,p.id,Data(p).name+(header?" reprend de la tête !":lob?" tente de lober le gardien !":d>23?" tente sa chance de loin !":" frappe !"));State.events[State.events.Count-1].keyPass=AssistFor(p.side,p.id);  
  }  
  }  
 }

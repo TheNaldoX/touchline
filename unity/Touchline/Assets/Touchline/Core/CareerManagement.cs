@@ -84,7 +84,7 @@ namespace Touchline.Core
                     bool agreedRest=p.restUntil>life.day;if(agreedRest&&p.promiseUntil>=0)p.promiseUntil++;
                     float recovery=(life.training=="rest"||protectedDay||agreedRest?5:life.training=="heavy"?.7f:2.6f)+FocusRecoveryBonus();
                     p.fitness=Mathx.Clamp(p.fitness+recovery+Level("medical")*.12f,20,100);
-                    float risk=(life.training=="rest"||protectedDay||agreedRest?0:life.training=="heavy"?.0023f:.0008f)*(1+(100-p.fitness)/30)*(1-Level("medical")*.07f)*(p.rehabUntil>life.day?2:1)*FocusInjuryFactor();
+                    float risk=(life.training=="rest"||protectedDay||agreedRest?0:life.training=="heavy"?.0023f:.0008f)*(1+(100-p.fitness)/30)*(1-Level("medical")*.07f)*(p.rehabUntil>life.day?2:1)*FocusInjuryFactor()*InjuryProneness.Factor(db.Find(p.id));
                     if(Roll()<risk)OpenInjury(db,p.id,Roll()<.08f?"ligament":Roll()<.5f?"muscle":"bruise");
                     var data=db.Find(p.id);if(!agreedRest&&(world==null||world.managerStatus=="employed")&&data.age<24&&data.rating<data.potential&&life.training!="rest"){p.growth=Math.Min(data.potential-data.rating,p.growth+(.003f+Level("training")*.0015f+Level("academy")*.001f)*(p.morale/100)*(.75f+Staff("fitness").coaching/40f)*IndividualGrowth(p.id));}
                 }
@@ -184,7 +184,7 @@ namespace Touchline.Core
                 }
                 p.morale=Mathx.Clamp(p.morale+(match.score[0]>match.score[1]?2:match.score[0]<match.score[1]?-2:0),10,100);var injury=Injury(p.id);
                 if(minutes>0&&injury?.reliefUntil>=life.day&&Roll()<.28f){injury.remaining+=7;injury.relapsed=true;injury.reliefUntil=-1;Mail("Staff médical","Aggravation après le match",db.Find(p.id).name+" : le retour sous antalgie a aggravé les symptômes. Sept jours supplémentaires estimés.",p.id,"medical");}
-                if(minutes>0&&injury==null&&Roll()<.009f*(1+(100-p.fitness)/35))OpenInjury(db,p.id,Roll()<.1f?"ligament":"muscle");
+                if(minutes>0&&injury==null&&Roll()<.009f*(1+(100-p.fitness)/35)*InjuryProneness.Factor(db.Find(p.id)))OpenInjury(db,p.id,Roll()<.1f?"ligament":"muscle");
             }
             if(world==null)Account(life.revenue*(70+Level("stadium")*3)/10000,"Recettes de la rencontre de préparation");life.nextFixture=life.day+7;PreparationAfterMatch();Mail("Adjoint","Débrief de la rencontre",life.lastResult+". Le bilan physique est disponible dans Santé."+(estimatedConditionCount>0?" Condition estimée pour "+estimatedConditionCount+" joueur(s) sorti(s) : mesure de sortie absente ou inexploitable.":""));RecordWorldMatch(db);ApplyLife(db);
         }
