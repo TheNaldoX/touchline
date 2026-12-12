@@ -70,6 +70,40 @@ namespace Touchline.Tests
             Assert.AreEqual(30*FrontOfficeLegends.AssistValue+60,FrontOfficeLegends.Score(star)-FrontOfficeLegends.Score(plain));
             Assert.AreEqual("star",FrontOfficeLegends.AllTimeXI(all).First(r=>r.group=="MF").id);
         }
+        static MatchEvent Shot(int side,string player,string keyPass,float xg=.1f)=>new MatchEvent{kind="shot",side=side,player=player,keyPass=keyPass,xg=xg};
+        [Test] public void KeyPassesAreCountedForThePasserOfEachShotAndPaidModestlyInTheRating()
+        {
+            var events=new List<MatchEvent>{Shot(0,"h9","h5"),Shot(0,"h9","h5"),Shot(0,"h8","h5"),Shot(0,"h9",null),Shot(1,"a9","h4"),
+                Ev("goal",0,"h9",900,assist:"h5")};
+            var lines=PlayerStats.FromMatch(Used(),events,0,5400f,1,0,GroupOf).ToDictionary(l=>l.id);
+            Assert.AreEqual(3,lines["h5"].keyPasses);Assert.AreEqual(1,lines["h5"].assists);Assert.AreEqual(0,lines["h9"].keyPasses);Assert.AreEqual(0,lines["h4"].keyPasses);   // le tir adverse n'est pas compté
+            var plain=new PlayerMatchLine{minutes=90,assists=1};var creator=new PlayerMatchLine{minutes=90,assists=1,keyPasses=3};
+            Assert.AreEqual(PlayerStats.KeyPassBonus*2,PlayerStats.Rating(creator,"MF")-PlayerStats.Rating(plain,"MF"),.001f);          // la passe décisive ne compte pas deux fois
+            Assert.AreEqual(PlayerStats.Rating(plain,"MF"),PlayerStats.Rating(new PlayerMatchLine{minutes=90,assists=1,keyPasses=1},"MF"),.001f);
+            Assert.LessOrEqual(PlayerStats.Rating(new PlayerMatchLine{minutes=90,keyPasses=50},"MF")-PlayerStats.BaseRating,PlayerStats.KeyPassCap+.001f);
+            var all=new List<PlayerStatLine>();PlayerStats.Add(all,lines["h5"],"H5","c0","MF",2026);PlayerStats.Add(all,lines["h5"],"H5","c0","MF",2027);
+            Assert.AreEqual(3,all[0].keyPasses);Assert.AreEqual(6,PlayerStats.Total(all).keyPasses);
+        }
+        [Test] public void OldSavesWithoutKeyPassesLoadWithZero()
+        {
+            var line=JsonUtility.FromJson<PlayerStatLine>("{\"id\":\"a\",\"apps\":4,\"goals\":2,\"assists\":1}");Assert.AreEqual(0,line.keyPasses);Assert.AreEqual(1,line.assists);
+            var e=JsonUtility.FromJson<MatchEvent>("{\"kind\":\"shot\",\"player\":\"h9\"}");Assert.IsTrue(string.IsNullOrEmpty(e.keyPass));
+            var lines=PlayerStats.FromMatch(Used(),new List<MatchEvent>{new MatchEvent{kind="shot",side=0,player="h9"}},0,5400f,0,0,GroupOf);Assert.AreEqual(0,lines.Sum(l=>l.keyPasses));
+        }
+        [Test] public void SimulatedMatchRecordsTheTeammateWhoPassedBeforeAShot()
+        {
+            var db=new Database{players=Enumerable.Range(0,40).Select(i=>new PlayerData{id="kp"+i,name="K"+i,team=i<20?"a":"b",position=i%20==0?"GB":i%20<5?"DEF":i%20<9?"MIL":"ATT",rating=75}).ToArray()};
+            int shots=0,keyed=0;
+            foreach(uint seed in new uint[]{11,12})
+            {
+                var career=new Career{club="a"};career.lineup=Career.Select(db,"a",career.tactic);var sim=MatchSimulation.Create(db,career,"b",seed,2700);sim.State.professionalRules=true;
+                while(!sim.State.halfTime&&!sim.State.finished)sim.Advance(.1);sim.ResumeHalf();while(!sim.State.halfTime&&!sim.State.finished)sim.Advance(.1);
+                foreach(var e in sim.State.events.Where(e=>e.kind=="shot")){shots++;if(string.IsNullOrEmpty(e.keyPass))continue;keyed++;
+                    Assert.AreNotEqual(e.player,e.keyPass);Assert.AreEqual(e.side==0,db.Find(e.keyPass).team=="a");Assert.AreEqual(e.side==0,db.Find(e.player).team=="a");}
+                foreach(var g in sim.State.events.Where(e=>e.kind=="goal"&&!string.IsNullOrEmpty(e.assist)))Assert.AreEqual(g.side==0,db.Find(g.assist).team=="a");
+            }
+            Assert.Greater(shots,0);Assert.Greater(keyed,0);Assert.Less(keyed,shots);   // une partie des tirs seulement suit une passe
+        }
         [Test] public void OldSavesWithoutStatsStillLoad()
         {
             var old=JsonUtility.FromJson<Career>("{\"club\":\"c0\"}");

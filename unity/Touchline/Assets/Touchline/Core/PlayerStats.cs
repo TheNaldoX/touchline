@@ -9,20 +9,21 @@ namespace Touchline.Core
     {
         public string id,name,club,group;     // group : GK, DF, MF, FW
         public int season,apps,minutes,goals,assists,cleanSheets,yellows,reds,saves,tackles;
+        public int keyPasses;                 // passes menant à un tir (buts compris) ; absent des anciennes sauvegardes : 0
         public float ratingSum;               // somme des notes de match (note moyenne = ratingSum / apps)
         public float Rating=>apps>0?ratingSum/apps:0;
     }
     // Ce qu'un joueur a fait dans un match (entrée de la note).
     public sealed class PlayerMatchLine
     {
-        public string id;public int minutes,goals,ownGoals,assists,yellows,reds,saves,tackles,conceded;public float xgShot;public bool cleanSheet;public int result; // result : 1 victoire, 0 nul, -1 défaite
+        public string id;public int minutes,goals,ownGoals,assists,keyPasses,yellows,reds,saves,tackles,conceded;public float xgShot;public bool cleanSheet;public int result; // result : 1 victoire, 0 nul, -1 défaite
         public float rating;
     }
 
     public static class PlayerStats
     {
         // Note de match 0-10 simple, sans rien d'aléatoire : base 6, bonus/malus pour les actions, réduits pour un temps de jeu court.
-        public const float BaseRating=6f,GoalBonus=1.1f,DefenderGoalBonus=1.4f,AssistBonus=.7f,ShotChanceBonus=.5f,TackleBonus=.1f,TackleCap=.6f,
+        public const float BaseRating=6f,GoalBonus=1.1f,DefenderGoalBonus=1.4f,AssistBonus=.7f,ShotChanceBonus=.5f,TackleBonus=.1f,TackleCap=.6f,KeyPassBonus=.12f,KeyPassCap=.5f,
             SaveBonus=.2f,SaveCap=1.4f,ConcededMalus=.25f,DefenderConcededMalus=.15f,CleanSheetBonus=.6f,ResultBonus=.3f,YellowMalus=.3f,RedMalus=1.5f,OwnGoalMalus=.8f,
             MinRating=3f,MaxRating=10f,FullWeightMinutes=60f;
         public const int MinMinutesForRating=1,MinAppsForRanking=3;
@@ -34,6 +35,7 @@ namespace Touchline.Core
             bool gk=group=="GK",df=group=="DF";float d=0;
             d+=l.goals*(df||gk?DefenderGoalBonus:GoalBonus)+l.assists*AssistBonus+l.xgShot*ShotChanceBonus;
             d+=Math.Min(TackleCap,l.tackles*TackleBonus);
+            d+=Math.Min(KeyPassCap,Math.Max(0,l.keyPasses-l.assists)*KeyPassBonus);   // la passe décisive est déjà payée par AssistBonus
             if(gk)d+=Math.Min(SaveCap,l.saves*SaveBonus);
             if(gk||df){d-=l.conceded*(gk?ConcededMalus:DefenderConcededMalus);if(l.cleanSheet)d+=CleanSheetBonus;}
             d+=l.result*ResultBonus-l.yellows*YellowMalus-l.reds*RedMalus-l.ownGoals*OwnGoalMalus;
@@ -57,7 +59,7 @@ namespace Touchline.Core
                     case "yellow":if(e.player!=null&&lines.TryGetValue(e.player,out var y))y.yellows++;break;
                     case "save":if(e.player!=null&&lines.TryGetValue(e.player,out var s))s.saves++;break;
                     case "tackle":case "interception":if(e.player!=null&&lines.TryGetValue(e.player,out var t))t.tackles++;break;
-                    case "shot":if(e.player!=null&&lines.TryGetValue(e.player,out var h))h.xgShot+=e.xg;break;
+                    case "shot":if(e.player!=null&&lines.TryGetValue(e.player,out var h))h.xgShot+=e.xg;if(!string.IsNullOrEmpty(e.keyPass)&&lines.TryGetValue(e.keyPass,out var kp))kp.keyPasses++;break;
                     case "goal":
                         if(string.IsNullOrEmpty(e.player))break;
                         bool own=e.text!=null&&e.text.Contains("propre but");   // e.side = camp qui marque ; en cas de contre son camp, le joueur est dans l'autre camp
@@ -87,12 +89,12 @@ namespace Touchline.Core
         }
         public static void Add(List<PlayerStatLine> all,PlayerMatchLine m,string name,string club,string group,int season)
         {
-            var l=Line(all,m.id,name,club,group,season);l.apps++;l.minutes+=m.minutes;l.goals+=m.goals;l.assists+=m.assists;l.yellows+=m.yellows;l.reds+=m.reds;l.saves+=m.saves;l.tackles+=m.tackles;
+            var l=Line(all,m.id,name,club,group,season);l.apps++;l.minutes+=m.minutes;l.goals+=m.goals;l.assists+=m.assists;l.keyPasses+=m.keyPasses;l.yellows+=m.yellows;l.reds+=m.reds;l.saves+=m.saves;l.tackles+=m.tackles;
             if(m.cleanSheet&&(group=="GK"||group=="DF"))l.cleanSheets++;l.ratingSum+=m.rating;
         }
         public static PlayerStatLine Total(IEnumerable<PlayerStatLine> lines)
         {
-            var t=new PlayerStatLine();foreach(var l in lines){t.id=l.id;t.name=l.name;t.group=l.group;t.apps+=l.apps;t.minutes+=l.minutes;t.goals+=l.goals;t.assists+=l.assists;t.cleanSheets+=l.cleanSheets;t.yellows+=l.yellows;t.reds+=l.reds;t.saves+=l.saves;t.tackles+=l.tackles;t.ratingSum+=l.ratingSum;}
+            var t=new PlayerStatLine();foreach(var l in lines){t.id=l.id;t.name=l.name;t.group=l.group;t.apps+=l.apps;t.minutes+=l.minutes;t.goals+=l.goals;t.assists+=l.assists;t.keyPasses+=l.keyPasses;t.cleanSheets+=l.cleanSheets;t.yellows+=l.yellows;t.reds+=l.reds;t.saves+=l.saves;t.tackles+=l.tackles;t.ratingSum+=l.ratingSum;}
             return t;
         }
         public static List<PlayerStatLine> History(List<PlayerStatLine> all,string id)=>(all??new List<PlayerStatLine>()).Where(l=>l.id==id).OrderBy(l=>l.season).ThenBy(l=>l.club,StringComparer.Ordinal).ToList();
