@@ -1347,3 +1347,20 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .position-natural { background-color: rgb(110,200,130); }
 .position-accomplished { background-color: rgb(232,208,110); }
 .position-competent { background-color: rgb(240,160,90); }
+
+/* Ergonomie : toast, panneau détail de l'effectif (écran déplié), favoris, états vides. */
+.toast { position: absolute; left: 50%; bottom: 84px; translate: -50% 0; max-width: 88%; padding: 12px 18px; border-radius: 10px; background-color: rgb(20,52,50); border-width: 1px; border-color: rgb(86,161,145); color: rgb(226,248,240); font-size: 15px; white-space: normal; -unity-text-align: middle-center; }
+.empty-card { margin: 12px 0; padding: 18px; border-radius: 8px; border-width: 1px; border-color: rgb(37,55,69); background-color: rgb(14,29,42); }
+.empty-card > .empty-state { white-space: normal; }
+.squad-split { flex-direction: row; flex-wrap: nowrap; align-items: stretch; min-height: 120px; }
+.squad-split > .squad-list { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.squad-detail { width: 300px; flex-shrink: 0; margin-left: 10px; padding: 12px; border-radius: 8px; border-width: 1px; border-color: rgb(37,55,69); background-color: rgb(14,29,42); }
+.squad-detail-status { color: rgb(125,215,188); font-size: 13px; margin: 4px 0 8px; }
+.squad-detail-facts { flex-wrap: wrap; margin-bottom: 6px; }
+.squad-detail-fact { margin: 0 14px 8px 0; }
+.squad-detail-value { font-size: 16px; -unity-font-style: bold; }
+.squad-detail-actions { flex-wrap: wrap; margin-top: 8px; }
+.squad-detail-actions > Button { min-height: 48px; flex-grow: 1; margin: 2px; }
+.squad-player-row.squad-selected { background-color: rgb(24,60,62); border-left-width: 3px; border-left-color: rgb(131,230,200); }
+.squad-fav { min-width: 48px; min-height: 48px; padding: 0; margin: 0 2px 0 0; font-size: 22px; background-color: rgba(0,0,0,0); border-width: 0; color: rgb(146,169,184); flex-shrink: 0; }
+.squad-fav-on { color: rgb(242,201,76); }

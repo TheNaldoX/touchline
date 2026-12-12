@@ -10,7 +10,7 @@ namespace Touchline
 {
     public sealed partial class TouchlineApp
     {
-        string squadGroup="Tous",squadPosition="Tous postes",squadSort="Sélection";
+        string squadGroup="Tous",squadPosition="Tous postes",squadSort="Sélection";bool squadDescending;
         bool SquadAvailable(PlayerData p){var actor=Career.match?.actors.FirstOrDefault(a=>a.id==p.id);return Career.Available(p.id)&&actor?.sentOff!=true&&actor?.injured!=true;}
         string SquadStatus(PlayerData p)
         {
@@ -24,47 +24,81 @@ namespace Touchline
             if(m?.used.Contains(p.id)==true)return "Sorti";
             return Lineup.Contains(p.id)?"Titulaire":"Banc";
         }
+        static readonly string[] SquadSortLabels={"Sélection","Condition","Nom","Âge","Niveau","Valeur","Poste"};
+        static readonly string[] SquadGroupLabels={"Tous","Disponibles","À ménager","Indisponibles","Favoris"};
+        string squadSelected;bool squadTwoPane;Action<string> squadSelect;
+        // Vrai sur l'écran déplié : liste et fiche résumée côte à côte (pas de modale pour parcourir l'effectif).
+        bool SquadSplit=>!root.ClassListContains("narrow")&&!root.ClassListContains("short-wide");
         void Squad()
         {
-            var title=Row(content,"squad-title");Heading(title,"Votre effectif");var actions=Row(title,"squad-title-actions");Button(actions,"Comparer",()=>ComparePlayer(Lineup[0])).name="squad-compare";Button(actions,"Préparer le onze",()=>Navigate("Tactique")).AddToClassList("primary");
+            var title=Row(content,"squad-title");Heading(title,"Votre effectif");var actions=Row(title,"squad-title-actions");Button(actions,"Comparer",()=>ComparePlayer(squadSelected??Lineup[0])).name="squad-compare";Button(actions,"Préparer le onze",()=>Navigate("Tactique")).AddToClassList("primary");
             var squad=Database.Squad(Career.club);var summary=Text(content,"","muted");summary.name="squad-summary";
             var searchField=new TextField("Rechercher"){value=search,name="squad-search"};searchField.AddToClassList("squad-search");content.Add(searchField);
             var filters=Row(content,"squad-filters");
             var position=new DropdownField(new List<string>{"Tous postes","GB","DEF","MIL","ATT"},squadPosition){name="squad-position",tooltip="Filtrer les postes",formatListItemCallback=FrenchFootballPositions.Label,formatSelectedValueCallback=FrenchFootballPositions.Label};filters.Add(position);
-            var group=new DropdownField(new List<string>{"Tous","Disponibles","À ménager","Indisponibles"},squadGroup){name="squad-group",tooltip="Filtrer la disponibilité"};filters.Add(group);
-            var sort=new DropdownField(new List<string>{"Sélection","Condition","Nom"},squadSort){name="squad-sort",tooltip="Ordre de l’effectif"};filters.Add(sort);
-            var empty=Text(content,"Aucun joueur ne correspond à ces filtres.","empty-state");empty.name="squad-empty";
-            var list=new ListView{name="squad-list",fixedItemHeight=82,selectionType=SelectionType.None,virtualizationMethod=CollectionVirtualizationMethod.FixedHeight};list.AddToClassList("squad-list");content.Add(list);
+            var group=new DropdownField(new List<string>(SquadGroupLabels),squadGroup){name="squad-group",tooltip="Filtrer la disponibilité ou les favoris"};filters.Add(group);
+            var sort=new DropdownField(new List<string>(SquadSortLabels),squadSort){name="squad-sort",tooltip="Ordre de l’effectif"};filters.Add(sort);
+            var desc=Button(filters,squadDescending?"↓":"↑",null);desc.name="squad-sort-direction";desc.AddToClassList("squad-reset");desc.tooltip="Inverser l’ordre";
+            var empty=new VisualElement();empty.AddToClassList("empty-card");empty.name="squad-empty";var emptyText=Text(empty,"","empty-state");content.Add(empty);
+            squadTwoPane=SquadSplit;var split=Row(content,"squad-split");split.style.flexGrow=1;
+            var list=new ListView{name="squad-list",fixedItemHeight=82,selectionType=SelectionType.None,virtualizationMethod=CollectionVirtualizationMethod.FixedHeight};list.AddToClassList("squad-list");split.Add(list);
+            VisualElement detail=null;if(squadTwoPane){detail=new VisualElement{name="squad-detail"};detail.AddToClassList("squad-detail");split.Add(detail);}
             portraits??=gameObject.AddComponent<PortraitStore>();var visible=new List<PlayerData>();
             list.makeItem=()=>new SquadPlayerRow(this);
             list.bindItem=(element,index)=>BindSquadRow((SquadPlayerRow)element,visible[index],index);
             list.unbindItem=(element,index)=>((SquadPlayerRow)element).Release();
+            squadSelect=id=>{squadSelected=id;if(detail!=null)SquadDetail(detail,id);list.RefreshItems();};
             void Populate(){
-                var rows=squad.Where(p=>French.CompareInfo.IndexOf(p.name,search,CompareOptions.IgnoreCase|CompareOptions.IgnoreNonSpace)>=0&&(squadPosition=="Tous postes"||Core.FootballPositions.Matches(p,squadPosition)));
-                if(squadGroup=="Disponibles")rows=rows.Where(SquadAvailable);else if(squadGroup=="À ménager")rows=rows.Where(p=>SquadAvailable(p)&&PlayerFitness(p)<85);else if(squadGroup=="Indisponibles")rows=rows.Where(p=>!SquadAvailable(p));
-                var eleven=Lineup;visible=squadSort=="Nom"?rows.OrderBy(p=>p.name).ToList():squadSort=="Condition"?rows.OrderBy(p=>PlayerFitness(p)).ThenBy(p=>p.name).ToList():rows.OrderBy(p=>Array.IndexOf(eleven,p.id)<0?99:Array.IndexOf(eleven,p.id)).ThenBy(p=>p.position).ThenBy(p=>p.number).ToList();
-                summary.text=visible.Count+" / "+squad.Count+" joueurs · "+squad.Count(SquadAvailable)+" disponibles · "+squad.Count(p=>SquadAvailable(p)&&PlayerFitness(p)<85)+" à ménager";
-                empty.style.display=visible.Count==0?DisplayStyle.Flex:DisplayStyle.None;list.style.display=visible.Count==0?DisplayStyle.None:DisplayStyle.Flex;list.itemsSource=visible;list.Rebuild();
+                var eleven=Lineup;var query=new PlayerListQuery{text=search,position=squadPosition,group=(PlayerGroup)Math.Max(0,Array.IndexOf(SquadGroupLabels,squadGroup)),sort=(PlayerSort)Math.Max(0,Array.IndexOf(SquadSortLabels,squadSort)),descending=squadDescending};
+                visible=PlayerListView.Apply(squad,query,SquadAvailable,PlayerFitness,p=>{int i=Array.IndexOf(eleven,p.id);return i<0?99:i;},Career.favouritePlayers);
+                summary.text=visible.Count+" / "+squad.Count+" joueurs · "+squad.Count(SquadAvailable)+" disponibles · "+squad.Count(p=>SquadAvailable(p)&&PlayerFitness(p)<PlayerListView.RestBelowFitness)+" à ménager · "+squad.Count(p=>Career.IsFavourite(p.id))+" favori(s)";
+                emptyText.text=squadGroup=="Favoris"&&PlayerListView.ActiveFilters(query)==1?"Aucun favori. Touchez l’étoile d’un joueur pour l’épingler en haut de vos listes.":"Aucun joueur ne correspond à ces filtres. Touchez « Effacer » pour tout afficher.";
+                empty.style.display=visible.Count==0?DisplayStyle.Flex:DisplayStyle.None;split.style.display=visible.Count==0?DisplayStyle.None:DisplayStyle.Flex;
+                if(squadTwoPane&&visible.Count>0&&(squadSelected==null||!visible.Any(p=>p.id==squadSelected)))squadSelected=visible[0].id;
+                list.itemsSource=visible;list.Rebuild();if(detail!=null&&visible.Count>0)SquadDetail(detail,squadSelected);
             }
-            var reset=Button(filters,"Effacer",()=>{search="";squadPosition="Tous postes";squadGroup="Tous";squadSort="Sélection";searchField.SetValueWithoutNotify(search);position.SetValueWithoutNotify(squadPosition);group.SetValueWithoutNotify(squadGroup);sort.SetValueWithoutNotify(squadSort);Populate();});reset.name="squad-reset";reset.AddToClassList("squad-reset");
+            var reset=Button(filters,"Effacer",()=>{search="";squadPosition="Tous postes";squadGroup="Tous";squadSort="Sélection";squadDescending=false;desc.text="↑";searchField.SetValueWithoutNotify(search);position.SetValueWithoutNotify(squadPosition);group.SetValueWithoutNotify(squadGroup);sort.SetValueWithoutNotify(squadSort);Populate();});reset.name="squad-reset";reset.AddToClassList("squad-reset");
+            desc.clicked+=()=>{squadDescending=!squadDescending;desc.text=squadDescending?"↓":"↑";Populate();};
             searchField.RegisterValueChangedCallback(e=>{search=e.newValue;Populate();});position.RegisterValueChangedCallback(e=>{squadPosition=e.newValue;Populate();});group.RegisterValueChangedCallback(e=>{squadGroup=e.newValue;Populate();});sort.RegisterValueChangedCallback(e=>{squadSort=e.newValue;Populate();});Populate();
+        }
+        // Fiche résumée du panneau de droite (écran déplié) : l'essentiel et les actions fréquentes en une touche.
+        void SquadDetail(VisualElement pane,string id)
+        {
+            pane.Clear();var p=Database.Find(id);if(p==null)return;
+            Text(pane,p.name,"section-title");Text(pane,"N° "+p.number+" · "+FrenchFootballPositions.CompactList(p.positions??new[]{p.position})+" · "+p.age+" ans","muted");
+            Text(pane,SquadStatus(p)+" · condition "+PlayerFitness(p).ToString("0")+" % · moral "+p.morale.ToString("0")+" %",SquadAvailable(p)?"squad-detail-status":"status-warning");
+            var facts=Row(pane,"squad-detail-facts");
+            void Fact(string label,string value){var c=new VisualElement();c.AddToClassList("squad-detail-fact");Text(c,label,"eyebrow");Text(c,value,"squad-detail-value");facts.Add(c);}
+            Fact("VALEUR",Money(p.value));Fact("SALAIRE / MOIS",Money(Core.Career.MonthlySalary(p.wage)));if(!string.IsNullOrEmpty(p.contractUntil))Fact("CONTRAT",p.contractUntil);
+            var line=Career.PlayerStatHistory(id).LastOrDefault();
+            Text(pane,line==null?"Aucun match officiel enregistré.":"Saison "+line.season+" : "+line.apps+" match(s) · "+line.goals+" but(s) · "+line.assists+" passe(s) décisive(s) · note "+line.Rating.ToString("0.0",French),"muted");
+            var buttons=Row(pane,"squad-detail-actions");
+            Button(buttons,"Fiche complète",()=>PlayerProfile(id)).AddToClassList("primary");
+            Button(buttons,"Comparer",()=>ComparePlayer(id));
+            var star=Button(buttons,Career.IsFavourite(id)?"★ Favori":"☆ Épingler",null);star.clicked+=()=>{ToggleFavouriteUI(id);star.text=Career.IsFavourite(id)?"★ Favori":"☆ Épingler";};star.name="squad-detail-favourite";
+        }
+        // Épingle ou retire un joueur, enregistre et confirme par un toast ; ne reconstruit pas l'écran.
+        void ToggleFavouriteUI(string id)
+        {
+            bool now=Career.ToggleFavourite(id);Save();Toast((Database.Find(id)?.name??"Joueur")+(now?" ajouté aux favoris":" retiré des favoris"));
+            squadSelect?.Invoke(squadSelected);
         }
         sealed class SquadPlayerRow:VisualElement
         {
-            public string player;public int version;public readonly Image photo;public readonly Label initials,identity,detail,status,condition;public readonly ProgressBar fitness;public readonly Button open;
+            public string player;public int version;public readonly Image photo;public readonly Label initials,identity,detail,status,condition;public readonly ProgressBar fitness;public readonly Button open,star;
             public SquadPlayerRow(TouchlineApp app)
             {
                 AddToClassList("squad-player-row");var portrait=new VisualElement();portrait.AddToClassList("squad-row-portrait");Add(portrait);initials=Text(portrait,"","squad-row-initials");photo=new Image{scaleMode=ScaleMode.ScaleToFit};photo.AddToClassList("squad-row-photo");portrait.Add(photo);
                 var copy=new VisualElement();copy.AddToClassList("squad-row-copy");Add(copy);identity=Text(copy,"","squad-row-name");detail=Text(copy,"","squad-row-detail");status=Text(copy,"","squad-row-status");
-                Vector2 down=Vector2.zero;bool pressed=false;copy.RegisterCallback<PointerDownEvent>(e=>{down=e.position;pressed=true;});copy.RegisterCallback<PointerCancelEvent>(_=>pressed=false);copy.RegisterCallback<PointerUpEvent>(e=>{if(pressed&&Vector2.Distance(down,e.position)<8&&player!=null)app.PlayerProfile(player);pressed=false;});
+                Vector2 down=Vector2.zero;bool pressed=false;copy.RegisterCallback<PointerDownEvent>(e=>{down=e.position;pressed=true;});copy.RegisterCallback<PointerCancelEvent>(_=>pressed=false);copy.RegisterCallback<PointerUpEvent>(e=>{if(pressed&&Vector2.Distance(down,e.position)<8&&player!=null){if(app.squadTwoPane&&app.squadSelect!=null)app.squadSelect(player);else app.PlayerProfile(player);}pressed=false;});
                 var state=new VisualElement();state.AddToClassList("squad-row-fitness");Add(state);condition=Text(state,"","squad-row-condition");fitness=new ProgressBar{lowValue=0,highValue=100};state.Add(fitness);
-                open=Button(this,"Fiche",()=>{if(player!=null)app.PlayerProfile(player);});open.AddToClassList("squad-open");RegisterCallback<DetachFromPanelEvent>(_=>Release());
+                star=Button(this,"☆",()=>{if(player!=null)app.ToggleFavouriteUI(player);});star.AddToClassList("squad-fav");open=Button(this,"Fiche",()=>{if(player!=null)app.PlayerProfile(player);});open.AddToClassList("squad-open");RegisterCallback<DetachFromPanelEvent>(_=>Release());
             }
             public void Release(){version++;player=null;photo.image=null;photo.style.display=DisplayStyle.None;initials.style.display=DisplayStyle.Flex;}
         }
         void BindSquadRow(SquadPlayerRow row,PlayerData p,int index)
         {
-            row.Release();row.player=p.id;row.name="squad-row-"+p.id;row.open.name="squad-open-"+p.id;row.EnableInClassList("squad-even",index%2==0);row.initials.text=string.Concat(p.name.Split(' ').Where(s=>s.Length>0).Take(2).Select(s=>s.Substring(0,1)));
+            row.Release();row.player=p.id;row.name="squad-row-"+p.id;row.open.name="squad-open-"+p.id;row.EnableInClassList("squad-even",index%2==0);row.EnableInClassList("squad-selected",squadTwoPane&&p.id==squadSelected);row.open.style.display=squadTwoPane?DisplayStyle.None:DisplayStyle.Flex;bool fav=Career.IsFavourite(p.id);row.star.text=fav?"★":"☆";row.star.EnableInClassList("squad-fav-on",fav);row.star.name="squad-fav-"+p.id;row.star.tooltip=fav?"Retirer des favoris":"Épingler ce joueur";row.initials.text=string.Concat(p.name.Split(' ').Where(s=>s.Length>0).Take(2).Select(s=>s.Substring(0,1)));
             row.identity.text=p.name;row.identity.tooltip=p.name;row.detail.text=p.number+" · "+FrenchFootballPositions.CompactList(p.positions??new[]{p.position})+" · "+p.age+" ans";row.status.text=SquadStatus(p);float condition=PlayerFitness(p);row.condition.text=condition.ToString("0")+" %";row.fitness.value=condition;row.EnableInClassList("squad-warning",condition<85||!SquadAvailable(p));
             int version=row.version;portraits.Load(p.id,texture=>{if(row.player!=p.id||row.version!=version||texture==null)return;row.photo.image=texture;row.photo.style.display=DisplayStyle.Flex;row.initials.style.display=DisplayStyle.None;});
         }
