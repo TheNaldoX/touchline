@@ -29,6 +29,20 @@ namespace Touchline
         // Trajectoire lissée entre les pas de simulation (vitesse continue) ; poseVelocity
         // pilote l'allure du corps (cadence, mélange marche/course) sans paliers à 10 Hz.
         readonly MotionCurve rootCurve=new MotionCurve();Point poseVelocity;
+        readonly LocomotionFacing actionTurn=new LocomotionFacing();bool actionTurnLive;
+        const float SoftActionTurnRate=300f,TackleTurnRate=150f,ActionTurnAcceleration=900f; // °/s, °/s² : tacle, contrôle, duel, gardien
+        // Lissage critique de la position affichée (secondes de retard au plus) : supprime les à-coups
+        // d'accélération entre pas de simulation. Retard bien sous 0,15 s ; réduit près des contacts balle.
+        Vector3 rootSmoothVelocity;float rootSmoothTime=SmoothFree;
+        const float SmoothFree=.06f,SmoothCarrier=.03f,SmoothContact=.04f,SmoothStrike=.012f,SmoothRamp=.25f; // s ; SmoothRamp en s de lissage par seconde
+        void SmoothRoot(Actor actor,PlayerMotionContext context,float dt,bool reset)
+        {
+            if(reset||dt<=0||dt>.25f){rootSmoothVelocity=Vector3.zero;rootSmoothTime=SmoothFree;return;}
+            bool free=actor.action=="run"||actor.action=="idle";
+            float wanted=free?(context.carrying?SmoothCarrier:SmoothFree):(actor.action=="tackle"||actor.action=="control"||MatchSimulation.PreparingFootDelivery(actor))?SmoothContact:SmoothStrike;
+            rootSmoothTime=Mathf.MoveTowards(rootSmoothTime,wanted,SmoothRamp*dt);
+            transform.position=Vector3.SmoothDamp(lastPosition,transform.position,ref rootSmoothVelocity,rootSmoothTime,float.PositiveInfinity,dt);
+        }
         const float ActionTurnRate=600f; // °/s : plafond de rotation du corps pendant un geste (contrôle, frappe, duel)
         float gait,lean;bool initialized,leftFooted;Vector3 lastPosition;Quaternion lastRotation;
         static HumanSource source;
@@ -100,6 +114,7 @@ namespace Touchline
             var p=rootCurve.Position(actor.previous,actor.position,MatchSimulation.Step,alpha);transform.position=new Vector3(p.x,0,p.z);
             poseVelocity=rootCurve.Velocity(actor.previous,actor.position,MatchSimulation.Step,alpha);float poseSpeed=poseVelocity.Length;
             float travel=Vector3.Distance(transform.position,lastPosition);bool reset=!initialized||travel>2.5f;
+            SmoothRoot(actor,context,dt,reset);travel=Vector3.Distance(transform.position,lastPosition);
             bool wall=actor.intent=="wall"&&actor.velocity.Length<.5f;float facing=wall?Mathf.Atan2(ballPosition.x-p.x,ballPosition.z-p.z):actor.angle;
             bool defend=actor.slot>0&&context.defending&&!context.carrying&&(actor.action=="run"||actor.action=="idle")&&(actor.intent=="shape"||DefensiveReadinessIntent(actor.intent)||actor.intent=="recover"||actor.intent=="delay");
             var ballOffset=new Vector2(ballPosition.x-p.x,ballPosition.z-p.z);
@@ -111,14 +126,19 @@ namespace Touchline
             }
             mecanimFacingTarget=facing*Mathf.Rad2Deg;
             if(actor.action=="run"||actor.action=="idle"||MatchSimulation.PreparingFootDelivery(actor)||(actor.action=="keeper-hold"&&actor.actionKind==MatchSimulation.KeeperDistributionTurn)||ContinueHeaderFacing(actor,actionTime,dt,reset,facing))
-                transform.rotation=Quaternion.Euler(0,locomotionFacing.Sample(facing*Mathf.Rad2Deg,actor.velocity.Length,dt,reset),0);
+                {transform.rotation=Quaternion.Euler(0,locomotionFacing.Sample(facing*Mathf.Rad2Deg,actor.velocity.Length,dt,reset),0);actionTurnLive=false;}
             else {
                 // Contact actions retain their existing orientation timing.
                 // Same convergence, but never faster than a real quick turn: no
                 // half-turn snapped in two frames when an action starts.
                 var actionFacing=Quaternion.Euler(0,facing*Mathf.Rad2Deg,0);
-                float turnStep=Mathf.Min(Quaternion.Angle(transform.rotation,actionFacing)*(1-Mathf.Exp(-dt*16)),ActionTurnRate*dt);
-                transform.rotation=reset?actionFacing:Quaternion.RotateTowards(transform.rotation,actionFacing,turnStep);
+                // Rate-capped and eased in and out (angular acceleration), so a tackle or
+                // control never starts or ends a turn in one frame. Kicks keep the fast cap:
+                // the boot must face the ball at its fixed contact time.
+                float cap=actor.action=="kick"?ActionTurnRate:actor.action=="tackle"?TackleTurnRate:SoftActionTurnRate;
+                if(!reset&&!actionTurnLive)actionTurn.Sample(transform.eulerAngles.y,0,0,true); // départ depuis l'orientation affichée : pas de saut
+                transform.rotation=Quaternion.Euler(0,actionTurn.Sample(facing*Mathf.Rad2Deg,0,dt,reset,cap,ActionTurnAcceleration),0);
+                actionTurnLive=true;
                 locomotionFacing.Sample(transform.eulerAngles.y,actor.velocity.Length,0,true);
             }
             float run=Mathf.Clamp01(poseSpeed/7);
