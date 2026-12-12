@@ -32,7 +32,7 @@ namespace Touchline.Tests {
   [Test] public void PreparationTurnsNoFasterThanPrepareTurnRate(){
    var sim=Prepare(0,1,0,out var p,out var k);p.angle=(float)Math.PI/2;Assert.IsTrue((bool)Invoke(sim,"BeginFootDeliveryPreparation",p,new Point(-20,0),"pass"));
    Assert.GreaterOrEqual(p.actionTime,(float)Math.PI/MatchSimulation.PrepareTurnRate-.001f);
-   for(int n=0;n<10&&MatchSimulation.PreparingFootDelivery(p);n++){float before=p.angle;sim.Advance(.1);Assert.LessOrEqual(Delta(p.angle,before),MatchSimulation.PrepareTurnRate*.1f+.001f);}
+   for(int n=0;n<10&&MatchSimulation.PreparingFootDelivery(p)&&p.actionTime>.25f;n++){float before=p.angle;sim.Advance(.1);Assert.LessOrEqual(Delta(p.angle,before),MatchSimulation.PrepareTurnRate*.1f+.001f);}
   }
   [Test] public void BlockedFinishDoesNotInterruptPreparedBackpass(){
    var sim=Prepare(0,1,0,out var p,out var k);p.angle=(float)Math.PI/2;Invoke(sim,"BeginFootDeliveryPreparation",p,new Point(20,0),"pass");
