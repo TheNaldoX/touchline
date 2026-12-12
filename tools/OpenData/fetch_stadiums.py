@@ -26,13 +26,13 @@ Q = """SELECT ?club ?label ?venue ?venueLabel ?cap (GROUP_CONCAT(DISTINCT ?alt; 
   ?club rdfs:label ?label FILTER(lang(?label)="en")
   ?venue rdfs:label ?venueLabel FILTER(lang(?venueLabel)="en")
   OPTIONAL { ?venue wdt:P1083 ?cap }
-  OPTIONAL { { ?club skos:altLabel ?alt } UNION { ?club rdfs:label ?alt } FILTER(lang(?alt) IN ("en","fr","de","es","pt","pl","sv","da","nb","ro","fi","el","bg","uk","az","th","ko","ja")) FILTER(?alt != ?label) }
+  OPTIONAL { { ?club skos:altLabel ?alt } UNION { ?club rdfs:label ?alt } FILTER(lang(?alt) IN ("en","fr","de","es","pt","pl","sv","da","nb","ro","fi","el","bg","uk","az","th","ko","ja")) }
 } GROUP BY ?club ?label ?venue ?venueLabel ?cap"""
 out = {}
 for c in COUNTRIES:
     rows = sparql(Q % c)
     if rows is None: print("echec", c, flush=True); continue
-    out[c] = [{"club": r["club"]["value"].rsplit("/", 1)[-1], "label": r["label"]["value"], "aliases": r.get("aliases", {}).get("value", ""),
+    out[c] = [{"club": r["club"]["value"].rsplit("/", 1)[-1], "label": r["label"]["value"], "aliases": "|".join(sorted(set(a for a in r.get("aliases", {}).get("value", "").split("|") if a and a != r["label"]["value"]))),
                "venue": r["venue"]["value"].rsplit("/", 1)[-1], "venueLabel": r["venueLabel"]["value"], "cap": int(float(r["cap"]["value"])) if "cap" in r else 0} for r in rows]
     print(c, len(rows), "lignes", sum(1 for x in out[c] if x["cap"] > 0), "avec capacite", flush=True)
     time.sleep(2)
