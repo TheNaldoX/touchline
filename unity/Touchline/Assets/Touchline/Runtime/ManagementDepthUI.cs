@@ -81,9 +81,47 @@ namespace Touchline
             string focus=Career.IndividualTrainingOf(p.id);
             Text(body,string.IsNullOrEmpty(focus)?"Aucun travail individuel (voir Tactique, Travail individuel).":"Travail individuel : "+IndividualTrainingFocus.Labels[Math.Max(0,Array.IndexOf(IndividualTrainingFocus.Codes,focus))],"footnote");
         }
-        // Onglets complétés par les commits suivants.
-        void LockerMood(VisualElement s){Text(s,"Bientôt.","muted");}
-        void LockerPress(VisualElement s){Text(s,"Bientôt.","muted");}
+        void LockerMood(VisualElement s)
+        {
+            Career.EnsureManagement();
+            var squad=Career.life.players.Select(p=>(person:p,data:Database.Find(p.id))).Where(x=>x.data!=null&&x.data.team==Career.club).OrderBy(x=>Career.Happiness(Database,x.person.id)).ToList();
+            var metrics=Row(s,"metric-grid");
+            Metric(metrics,"HUMEUR MOYENNE",squad.Count==0?"-":Mathf.RoundToInt(squad.Average(x=>Career.Happiness(Database,x.person.id)))+" / 100","Cible vers laquelle le moral dérive");
+            Metric(metrics,"MÉCONTENTS",squad.Count(x=>Career.Happiness(Database,x.person.id)<45).ToString(),"Humeur sous 45");
+            Metric(metrics,"PROMESSES",Career.OpenPromises().Count().ToString(),"En cours");
+            Text(s,"Le moral dérive chaque jour vers l’humeur : temps de jeu par rapport au rôle, contrat, résultats de l’équipe et promesses. La personnalité change le poids de chaque raison.","muted");
+            var open=Career.Promises().OrderByDescending(r=>r.made).Take(8).ToList();
+            if(open.Count>0){Heading(s,"Registre des promesses");foreach(var r in open){var d=Database.Find(r.player);var card=Card(s);Text(card,(d?.name??r.player)+" · "+PromiseKinds.Label(r.kind),"section-title");Text(card,r.detail+" Échéance : "+Core.Career.Epoch.AddDays(r.due).ToString("dd/MM/yyyy"));Text(card,Career.PromiseProgress(Database,r),r.status=="broken"?"status-warning":r.status=="kept"?"positive":"muted");}}
+            Heading(s,"Vestiaire");
+            foreach(var x in squad.Take(14)){
+                var id=x.person.id;var card=Card(s);card.name="mood-"+id;
+                Text(card,x.data.name+" · "+Career.CareerPersonality(id)+" · "+Career.HappinessLabel(Database,id)+" ("+Mathf.RoundToInt(Career.Happiness(Database,id))+")","section-title");
+                var reasons=Career.MoodBreakdown(Database,id);Text(card,reasons.Count==0?"Aucune raison marquante.":string.Join(" · ",reasons.Select(r=>r.label+" "+r.value.ToString("+0.0;-0.0"))),"muted");
+                Text(card,"Moral "+Mathf.RoundToInt(x.person.morale)+" · confiance "+Mathf.RoundToInt(x.person.trust),"footnote");
+                var chats=Row(card);
+                foreach(var kind in PrivateChats.All){var k=kind;var b=Button(chats,PrivateChats.Label(kind),()=>RunDecision(()=>{var o=Career.PrivateChat(Database,id,k);Message(x.data.name+" : « "+o.response+" »");}));b.name="chat-"+kind+"-"+id;b.SetEnabled(PlayerManagementAvailable);}
+                var promises=Row(card);
+                var starts=Button(promises,"Promettre 2 apparitions",()=>Confirm("Promesse",x.data.name+" : 2 apparitions en match officiel sous six semaines. Une promesse rompue coûte plus de confiance qu’une promesse tenue n’en rapporte.",()=>RunDecision(()=>Career.MakePromise(Database,id,PromiseKinds.Starts,2))));starts.SetEnabled(PlayerManagementAvailable);
+                var renew=Button(promises,"Promettre un renouvellement",()=>Confirm("Promesse",x.data.name+" : proposer une prolongation avant l’échéance (six semaines).",()=>RunDecision(()=>Career.MakePromise(Database,id,PromiseKinds.Renewal,0))));renew.SetEnabled(PlayerManagementAvailable);
+                var signing=Button(promises,"Promettre un renfort",()=>SigningPromiseDialog(id,x.data.name));signing.SetEnabled(PlayerManagementAvailable);
+            }
+        }
+        void SigningPromiseDialog(string id,string name)
+        {
+            var panel=Modal("Promettre un renfort");Text(panel,name+" attend un joueur à son poste. Sans arrivée conforme d’ici six semaines, la promesse est rompue.","muted");
+            var group=new DropdownField("Poste",new List<string>{"GK","DF","MF","FW"},2);group.style.minHeight=48;panel.Add(group);var rating=new IntegerField("Note minimale"){value=70};panel.Add(rating);
+            Button(panel,"Promettre",()=>{CloseModal();RunDecision(()=>Career.MakePromise(Database,id,PromiseKinds.Signing,rating.value,group.value));});
+        }
+        void LockerPress(VisualElement s)
+        {
+            var metrics=Row(s,"metric-grid");
+            Metric(metrics,"CONSEIL",Career.life.boardTrust.ToString("0")+" / 100","Les excuses déplaisent, l’ambition est jugée sur le résultat");
+            Metric(metrics,"SUPPORTEURS",Career.world.supporterTrust.ToString("0")+" / 100","Confiance des tribunes");
+            Text(s,"Cinq réponses sont possibles à chaque question : mesuré, ambitieux, protecteur, féliciter l’adversaire ou critiquer l’arbitrage. Chaque réponse touche l’équipe, le conseil et les supporteurs différemment ; une conférence compte une fois par rencontre et par phase.","muted");
+            Button(s,"Ouvrir la salle de presse",()=>Navigate("Presse")).name="locker-open-press";
+            Heading(s,"Dernières conférences");
+            foreach(var a in Career.world.press.AsEnumerable().Reverse().Take(6)){var card=Card(s);Text(card,(a.phase=="before"?"Avant-match":"Après-match")+" · "+Core.Career.Epoch.AddDays(a.day).ToString("dd/MM/yyyy"),"section-title");foreach(var r in a.replies??new string[0])Text(card,"« "+r+" »","muted");}
+        }
         void LockerContracts(VisualElement s){Text(s,"Bientôt.","muted");}
     }
 }
