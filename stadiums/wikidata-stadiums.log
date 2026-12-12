@@ -1,9 +1,9 @@
+retry 502 15
 Germany 217 lignes 202 avec capacite
 Sweden 125 lignes 88 avec capacite
-retry 502 15
 Norway 76 lignes 54 avec capacite
 Poland 94 lignes 92 avec capacite
-Denmark 0 lignes 0 avec capacite
+Denmark 48 lignes 27 avec capacite
 Romania 179 lignes 118 avec capacite
 South Korea 59 lignes 40 avec capacite
 India 89 lignes 82 avec capacite
@@ -20,20 +20,20 @@ Bolivia 43 lignes 40 avec capacite
 Paraguay 31 lignes 28 avec capacite
 Venezuela 62 lignes 62 avec capacite
 retry 500 15
+retry 500 30
 United States 286 lignes 195 avec capacite
 Argentina 96 lignes 84 avec capacite
-retry 502 15
 Brazil 446 lignes 361 avec capacite
 Colombia 46 lignes 46 avec capacite
 Mexico 142 lignes 122 avec capacite
 Saudi Arabia 50 lignes 45 avec capacite
 Peru 173 lignes 169 avec capacite
-retry 429 120
 Chile 67 lignes 64 avec capacite
 Uruguay 43 lignes 40 avec capacite
 Ecuador 55 lignes 50 avec capacite
 South Africa 81 lignes 55 avec capacite
-China 0 lignes 0 avec capacite
+retry 502 15
+People's Republic of China 122 lignes 96 avec capacite
 Japan 88 lignes 84 avec capacite
 Australia 112 lignes 90 avec capacite
 Switzerland 63 lignes 51 avec capacite
