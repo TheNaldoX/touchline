@@ -1394,6 +1394,15 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .match-summary-draw { border-left-color: rgb(196,205,212); }
 .match-summary-loss { border-left-color: rgb(235,128,118); }
 .match-summary-stats { flex-wrap: wrap; margin: 8px 0 4px; }
-.match-summary-stat { min-width: 90px; flex-grow: 1; margin: 0 8px 6px 0; }
+.match-summary-stat { min-width: 80px; flex-grow: 1; margin: 0 8px 6px 0; }
 .match-summary-value { font-size: 16px; -unity-font-style: bold; }
 .match-summary-motm { min-height: 48px; margin: 4px 0 0; -unity-text-align: middle-left; padding: 6px 12px; }
+/* Direction : onglets sur une seule rangée défilante (plié : 3 rangées avant). */
+.direction-tabs { flex-wrap: nowrap; flex-shrink: 0; height: 56px; margin-bottom: 6px; }
+.direction-tabs .unity-scroll-view__content-container { flex-direction: row; flex-wrap: nowrap; }
+.direction-tabs .unity-scroll-view__content-container > Button { flex-grow: 0; flex-shrink: 0; min-width: 104px; min-height: 48px; margin: 2px 4px 2px 0; }
+.match-summary-stat { min-width: 70px; }
+.match-summary-motm { white-space: normal; }
+.stats-boards { flex-wrap: wrap; align-items: stretch; }
+.stats-boards > .card { flex-grow: 1; flex-basis: 30%; min-width: 240px; margin: 6px; }
+.narrow .stats-boards > .card { flex-basis: 100%; min-width: 0; margin-left: 0; margin-right: 0; }

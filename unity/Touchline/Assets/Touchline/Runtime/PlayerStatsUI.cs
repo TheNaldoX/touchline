@@ -61,9 +61,10 @@ namespace Touchline
             foreach(var y in seasons){var captured=y;var b=Button(tabs,y+"–"+(y+1),()=>{statsSeason=captured;Build();});b.name="stats-season-"+y;b.EnableInClassList("active",statsSeason==y);}
             var s=Scroll(content);s.name="stats-workspace";s.AddToClassList("direction-body");
             var all=Career.playerStats;
+            var boards=Row(s,"stats-boards");
             void Board(string title,List<PlayerStatLine> lines,System.Func<PlayerStatLine,string> value,string name)
             {
-                var c=Card(s);c.name=name;Text(c,title,"section-title");
+                var c=Card(boards);c.name=name;Text(c,title,"section-title");
                 if(lines.Count==0){Text(c,"Aucun joueur pour l’instant.","muted");return;}
                 for(int i=0;i<lines.Count;i++){var l=lines[i];var row=Row(c,"stat-row");Text(row,(i+1)+".","stat-rank");var who=Button(row,l.name,()=>PlayerProfile(l.id,()=>Navigate("Statistiques"),"Retour aux statistiques"));who.AddToClassList("stat-name");Text(row,value(l),"stat-cell stat-value");}
             }

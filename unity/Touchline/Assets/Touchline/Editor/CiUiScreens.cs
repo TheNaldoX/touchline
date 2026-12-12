@@ -284,7 +284,7 @@ namespace Touchline.Editor
         static List<Action> BuildErgoPagesSteps()
         {
             var list=new List<Action>();string playerId=null;
-            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);playerId=squad[0].id;c.ToggleFavourite(squad[0].id);c.ToggleFavourite(squad[1].id);
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);playerId=squad[0].id;c.ToggleFavourite(squad[0].id);for(int i=2;i<5;i++)c.playerStats.Add(new PlayerStatLine{id=squad[i].id,name=squad[i].name,club=c.club,group="FW",season=c.world.year,apps=4+i,goals=6-i,assists=i-1,ratingSum=(4+i)*7f});c.ToggleFavourite(squad[1].id);
                 var opp=c.world.fixtures.First(x=>x.home==c.club||x.away==c.club);string opponent=opp.home==c.club?opp.away:opp.home;
                 c.matchSummaries.Add(new MatchSummary{day=c.life.day,league=opp.league,opponent=opponent,home=true,goalsFor=2,goalsAgainst=1,shotsFor=14,shotsAgainst=6,onTargetFor=6,onTargetAgainst=2,possessionFor=58,xgFor=1.8f,xgAgainst=.7f,motm=squad[0].id,motmName=squad[0].name,motmRating=8.1f,minutesPlayed=90,scorers=new List<string>{squad[2].name+" 23'",squad[3].name+" 67'"},opponentScorers=new List<string>{"Joueur adverse 50'"}});});
             foreach(var s in Screens){var screen=s;
@@ -295,7 +295,8 @@ namespace Touchline.Editor
                 list.Add(()=>Call("Navigate","Direction"));
                 foreach(var tab in new[]{"Conseil","Stade","Supporteurs","Revenus","Vie du club","Légendes","Réseau"}){var t=tab;list.Add(()=>{Click("direction-tab-"+t);});list.Add(()=>Capture(screen.tag+"-ergo-direction-"+t.Replace(' ','-')));}
                 list.Add(()=>Call("Navigate","Statistiques"));list.Add(()=>Capture(screen.tag+"-ergo-statistiques"));
-                list.Add(()=>{Call("Navigate","Club");App.PlayerProfile(playerId);});
+                list.Add(()=>Call("Navigate","Club"));
+                list.Add(()=>App.PlayerProfile(playerId));
                 foreach(var tab in new[]{"Vue d’ensemble","Statistiques","Contrat","Sources"}){var t=tab;list.Add(()=>Click(t));list.Add(()=>Capture(screen.tag+"-ergo-profil-"+t.Replace(' ','-').Replace('’','-')));}
             }
             return list;
