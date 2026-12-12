@@ -26,7 +26,7 @@ Q = """SELECT ?club ?label ?venue ?venueLabel ?cap (GROUP_CONCAT(DISTINCT ?alt; 
   ?club rdfs:label ?label FILTER(lang(?label)="en")
   ?venue rdfs:label ?venueLabel FILTER(lang(?venueLabel)="en")
   OPTIONAL { ?venue wdt:P1083 ?cap }
-  OPTIONAL { ?club skos:altLabel ?alt FILTER(lang(?alt) IN ("en","fr","de","es","pt")) }
+  OPTIONAL { { ?club skos:altLabel ?alt } UNION { ?club rdfs:label ?alt } FILTER(lang(?alt) IN ("en","fr","de","es","pt","pl","sv","da","nb","ro","fi","el","bg","uk","az","th","ko","ja")) FILTER(?alt != ?label) }
 } GROUP BY ?club ?label ?venue ?venueLabel ?cap"""
 out = {}
 for c in COUNTRIES:
