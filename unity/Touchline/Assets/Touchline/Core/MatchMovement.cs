@@ -22,7 +22,7 @@ namespace Touchline.Core
             for(int i=0;i<22;i++){
                 var p=m.actors[i];
                 // A run in behind lasts a fixed time whatever happens to the ball.
-                if(p.runBehind>0)p.runBehind=Math.Max(0,p.runBehind-Step);
+                if(p.runBehind>0)p.runBehind=Math.Max(0,p.runBehind-Step);if(p.overlap>0)p.overlap=Math.Max(0,p.overlap-Step);
                 if(PreparingFootDelivery(p)&&(b.owner!=p.id||p.sentOff)){p.action=p.velocity.Length>.4f?"run":"idle";p.actionTime=0;}
                 if(p.sentOff){targets[i]=p.position;continue;}var dir=Direction(p.side);var has=possession==p.side;var t=Tactic(p.side);var slot=(has?t.withBall:t.withoutBall)[p.slot];var bx=b.position.x*dir;
                 var q=RoleShape(p,t.Position(p.slot,has,bx),has);p.intent=has?"support":"shape";
@@ -35,6 +35,7 @@ namespace Touchline.Core
                     if(bx>22&&slot.duty=="attack"){q.x=Math.Min(48,Math.Max(q.x,bx+7));p.intent="run-behind";}
                     if(owner!=null&&p!=owner&&slot.duty=="support"&&Point.Distance(p.position,owner.position)<18&&Safety(owner,p.position)<.45f){float lateral=p.position.z>=owner.position.z?1:-1;q.z+=lateral*3.5f*dir;q.x=Math.Min(q.x,bx+5);p.intent="show-for-pass";}
                     DeliverySupport(p,owner,ref q);
+                    if(p.intent=="support"||p.intent=="run-behind")Overlap(p,owner,ref q);
                     if(owner!=null&&p!=owner&&!RunBehind(p,owner,slot.duty,ref q))q.x=Math.Min(q.x,OffsideLine(p.side)-.9f);
                     if(forwardOptionRunner[p.side]==i){q=forwardOptionSpot[p.side];p.intent="forward-option";}
                 }

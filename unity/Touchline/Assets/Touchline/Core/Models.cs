@@ -181,6 +181,7 @@ namespace Touchline.Core
         public float angle, stride, actionTime, fitness=100;
         public float duelCooldown, controlTime, diveSide=1;
         public float runBehind; // secondes restantes d'un appel en profondeur
+        public float overlap; // secondes restantes d'un débordement de latéral
         public Point carryTarget,actionTarget;public float actionHeight=.11f,actionContactTime;public int actionSequence;
         public string actionKind;
         public string tackleOpponent;

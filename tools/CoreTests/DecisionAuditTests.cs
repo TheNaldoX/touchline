@@ -81,6 +81,19 @@ namespace Touchline.Tests
             Assert.AreEqual(10f,MatchSimulation.RunnerInterception(def2,far,new Point(10,0),1,false).x,.001f);
             Assert.AreEqual(10f,MatchSimulation.RunnerInterception(def2,runner,new Point(10,0),1,true).x,.001f,"un marquage de surface garde sa cible");
         }
+        [Test] public void FullBackOverlapsOnlyAWideNonFullBackCarrierOnHisFlank()
+        {
+            var behind=new Point(5,18);var wing=new Point(25,22);
+            var o=MatchSimulation.OverlapTarget("LB","support",20f,80f,behind,wing,"LW");
+            Assert.IsTrue(o.HasValue);
+            Assert.Greater(o.Value.x,wing.x,"le latéral dépasse le porteur");
+            Assert.Greater(o.Value.z,wing.z,"par l'extérieur");
+            Assert.IsFalse(MatchSimulation.OverlapTarget("LB","defend",20f,80f,behind,wing,"LW").HasValue);
+            Assert.IsFalse(MatchSimulation.OverlapTarget("CB","support",50f,80f,behind,wing,"LW").HasValue);
+            Assert.IsFalse(MatchSimulation.OverlapTarget("LB","support",20f,80f,behind,wing,"RB").HasValue,"pas deux latéraux ensemble");
+            Assert.IsFalse(MatchSimulation.OverlapTarget("LB","support",20f,80f,behind,new Point(25,-22),"LW").HasValue,"porteur du côté opposé");
+            Assert.IsFalse(MatchSimulation.OverlapTarget("LB","support",20f,30f,behind,wing,"LW").HasValue,"latéral épuisé");
+        }
         [Test] public void MentalityShiftsTheBlockWithTheBallByTheDeclaredDepth()
         {
             var calm=new Tactic{mentality=.2f};var bold=new Tactic{mentality=.8f};
