@@ -1410,3 +1410,5 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .profile-tabs, .narrow .profile-tabs { flex-wrap: nowrap; flex-shrink: 0; height: 56px; }
 .profile-tabs .unity-scroll-view__content-container { flex-direction: row; flex-wrap: nowrap; }
 .profile-tabs .unity-scroll-view__content-container > Button, .narrow .profile-tabs .unity-scroll-view__content-container > Button { flex-grow: 0; flex-shrink: 0; min-width: 100px; min-height: 48px; font-size: 13px; padding: 5px 12px; margin: 2px 4px 2px 0; }
+.stats-boards { align-items: flex-start; }
+.stats-boards > .card { flex-basis: 45%; }
