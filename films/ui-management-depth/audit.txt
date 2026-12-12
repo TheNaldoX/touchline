@@ -1,0 +1,57 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+
+Vestiaire : quatre onglets, staff spécialisé, progression du profil, deux formats.
+## plie-vestiaire-Entraînement · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
+   coupé « Finances » x 332–427
+   coupé « Contrats » x 367–472
+
+## plie-vestiaire-Humeur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
+   coupé « Finances » x 332–427
+   coupé « Contrats » x 367–472
+
+## plie-vestiaire-Presse · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 0 · textes 28 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
+   coupé « Finances » x 332–427
+   coupé « Contrats » x 367–472
+
+## plie-vestiaire-Contrats · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 0 · textes 31 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
+   coupé « Finances » x 332–427
+   coupé « Contrats » x 367–472
+
+## plie-staff · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 12 · < 48 dp : 0 · textes 28 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Calendrier » x 328–427
+
+## plie-profil-progression · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 0 · textes 65 · < 12 sp : 5 · plus petit texte 11.0 sp · coupés au bord : 2
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « BUREAU / LUNDI 15 JUIN »
+   coupé « Recrutement » x 366–482
+   coupé « Statistiques » x 353–454
+
+## deplie-vestiaire-Entraînement · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 19 · < 48 dp : 0 · textes 46 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-vestiaire-Humeur · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 18 · < 48 dp : 0 · textes 42 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-vestiaire-Presse · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 19 · < 48 dp : 0 · textes 35 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-vestiaire-Contrats · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 19 · < 48 dp : 0 · textes 41 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-staff · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 14 · < 48 dp : 0 · textes 35 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-profil-progression · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 41 · < 48 dp : 0 · textes 81 · < 12 sp : 5 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
