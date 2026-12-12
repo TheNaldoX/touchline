@@ -64,5 +64,12 @@ namespace Touchline.Tests
             Assert.AreEqual(0,PlayerListView.ActiveFilters(new PlayerListQuery()));
             Assert.AreEqual(3,PlayerListView.ActiveFilters(new PlayerListQuery{text="x",position="GB",group=PlayerGroup.Rest}));
         }
+        [Test] public void FormGuideReadsResultsFromTheClubPointOfView()
+        {
+            Assert.AreEqual("V",FormGuide.Letter(true,2,1));Assert.AreEqual("D",FormGuide.Letter(true,0,1));
+            Assert.AreEqual("V",FormGuide.Letter(false,0,3));Assert.AreEqual("N",FormGuide.Letter(false,1,1));
+            var seq=new[]{"V","V","N","D","V"};
+            Assert.AreEqual(10,FormGuide.Points(seq));Assert.AreEqual("3V 1N 1D",FormGuide.Summary(seq));Assert.AreEqual("0V 0N 0D",FormGuide.Summary(null));
+        }
     }
 }
