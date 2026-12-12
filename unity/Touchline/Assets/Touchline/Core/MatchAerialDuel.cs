@@ -6,7 +6,7 @@ namespace Touchline.Core
     {
         public const string AerialContest="aerial-contest";
         public const float AerialContestDuration=.64f,AerialContactWindow=.04f;
-        readonly float[] aerialFractions=new float[22],aerialScores=new float[22];
+        float aerialMargin;readonly float[] aerialFractions=new float[22],aerialScores=new float[22];
 
         Actor SelectAerialDuel(out float contact,out Actor contestant)
         {
@@ -30,9 +30,13 @@ namespace Touchline.Core
                 var p=actors[i];if(p==winner||p.side==winner.side||aerialScores[i]<=challengerScore||Point.Distance(p.position,winner.position)>.95f)continue;
                 contestant=p;challengerScore=aerialScores[i];
             }
+            aerialMargin=contestant==null?AerialFreeMargin:best-challengerScore;
             return winner;
         }
 
+        // Part de têtes défensives maîtrisées (0–1) pour un joueur moyen sans adversaire sur lui. Le reste file derrière sa propre ligne de but (corner) :
+        // avec des rentrées de touche à vitesse réaliste, ce sont les têtes dégagées en catastrophe, et non des lancers de 18 m/s, qui fournissent ces corners.
+        const float DefensiveHeaderControlBase=.38f;
         void DistributeHeader(Actor player,Actor contestant)
         {
             var b=State.ball;var origin=b.position;float height=b.height,facing=player.angle;
@@ -52,7 +56,7 @@ namespace Touchline.Core
             // direct it: a glancing contact loops behind his own goal line,
             // wide of the posts (corner), rather than finding the touchline.
             bool defending=origin.x*direction< -30;
-            float control=Mathx.Clamp(.55f+(Skill(player,"headingAccuracy")-60)*.008f-(contestant!=null?.20f:0),.20f,.92f);
+            float control=Mathx.Clamp(DefensiveHeaderControlBase+(Skill(player,"headingAccuracy")-60)*.008f-(contestant!=null?.20f:0),.20f,.92f);
             if(defending&&Random()>control){
                 float lateral=Math.Sign(origin.z+.01f)*Math.Max(Math.Abs(origin.z)+3+Random()*6,7);
                 receiver=null;end=new Point(-direction*54.5f,Mathx.Clamp(lateral,-30,30));

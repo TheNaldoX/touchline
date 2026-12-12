@@ -89,10 +89,14 @@ namespace Touchline.Core
             if(mind!=null&&mind.setPieces!=0&&(State.phase=="corner"||State.phase=="free-kick"))factor*=1-mind.setPieces*SetPieceDeliveryPrecision;
             return factor;
         }
+        const float PressingFatigueSlope=1.8f; // variation relative de la dépense physique par point de pressing au-dessus de 0,5
+        public static float PressingFatigueFactor(float pressing)=>1+PressingFatigueSlope*(pressing-.5f);
         float FatigueFactor(Actor p)
         {
-            var mind=Mind(p.side);if(mind==null)return 1;
-            return (1+Math.Max(0,Drive(p))*DriveFatigue)*(1-mind.conditioning*ConditioningFatigue);
+            // Pressing intense = efforts répétés : la fatigue grimpe avec la consigne, elle baisse avec un bloc attentiste.
+            float pressing=PressingFatigueFactor(Tactic(p.side).pressing);
+            var mind=Mind(p.side);if(mind==null)return pressing;
+            return pressing*(1+Math.Max(0,Drive(p))*DriveFatigue)*(1-mind.conditioning*ConditioningFatigue);
         }
         // Part fixe du décalage par poste : un défenseur central (poste 2) décroche
         // franchement et couvre les attaquants du hors-jeu, les autres à peine.

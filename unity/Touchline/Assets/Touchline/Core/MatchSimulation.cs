@@ -59,9 +59,9 @@ namespace Touchline.Core
         PlayerData Data(Actor p)=>roster[p.id];
         // A team does not play to the same level every week: a "match-day form"
         // shifts every attribute of a side by a few percent (about ±2.5 rating
-        // points for one standard deviation). Derived from the seed without
+        // points for one standard deviation at .045; .06 since the balance pass: more upsets in lopsided fixtures). Derived from the seed without
         // drawing from the match generator, so replays stay identical.
-        public const float MatchFormSpread=.045f;
+        public const float MatchFormSpread=.06f;
         // Playing at home (crowd, familiarity, no travel): attribute bonus.
         public const float HomeAdvantage=.02f;
         public static float MatchDayForm(uint seed,int side)
@@ -104,7 +104,7 @@ namespace Touchline.Core
             MaintainExitContact();
         }
         bool ProtectingLead(int side)=>State.Minute>=70&&State.score[side]>State.score[1-side]&&Tactic(side).mentality<.5f;
-        float DecisionInterval(Actor p)=>1.9f-Tactic(p.side).tempo*1.05f+(100-Skill(p,"vision"))*.003f+(ProtectingLead(p.side)?.4f:0);
+        float DecisionInterval(Actor p)=>(1.9f-Tactic(p.side).tempo*1.05f+(100-Skill(p,"vision"))*.003f+(ProtectingLead(p.side)?.4f:0))*(TransitionAttack(p)?TransitionDecisionScale+(75-Skill(p,"vision"))*TransitionDecisionPerVision:1);
         public void ResumeHalf(){if(!State.halfTime)return;State.halfTime=false;State.period=2;PlaceKickoffPlayers(1);Restart("kickoff",1,new Point(),3);}
         public void PlayToEnd(){Advance(State.HalfDuration*2);ResumeHalf();Advance(State.HalfDuration*2);}
         void Restart(string kind,int side,Point position,float duration)
@@ -123,7 +123,7 @@ namespace Touchline.Core
             State.ball.offsidePlayersMask=OffsideSnapshotKnown;
             State.ball.held=false;State.ball.keeperDistribution=false;State.ball.goalAttempt=false;State.ball.saveCredited=false;
             var m=State;var changed=m.possessionSide>=0&&m.possessionSide!=p.side;
-            if(changed){m.turnoverAt=m.clock;m.metrics[p.side].recoveries++;if(p.position.x*Direction(p.side)>12)m.metrics[p.side].highRecoveries++;if(Tactic(p.side).counterAttack)m.metrics[p.side].counters++;m.metrics[1-p.side].possessionChain=0;}
+            if(changed){if(m.assistSide!=p.side)m.assistFrom=null;m.turnoverAt=m.clock;m.turnoverCounter=OutnumberedDefence(p);m.metrics[p.side].recoveries++;if(p.position.x*Direction(p.side)>12)m.metrics[p.side].highRecoveries++;if(Tactic(p.side).counterAttack)m.metrics[p.side].counters++;m.metrics[1-p.side].possessionChain=0;}
             m.possessionSide=p.side;m.ball.controlOrigin=m.ball.position;m.ball.controlElapsed=0;m.ball.controlDuration=.16f+(100-Skill(p,"ballControl"))*.003f;m.ball.owner=p.id;m.ball.side=p.side;m.ball.lastTouch=p.side;m.ball.lastTouchId=p.id;m.ball.kind="none";m.ball.to=null;m.ball.directThrow=false;m.ball.goalAttempt=false;m.ball.passEligible=false;m.ball.velocity=new Point();m.carryTime=0;
             p.controlTime=.12f+(100-Skill(p,"ballControl"))*.003f;m.decision=DecisionInterval(p)*.55f;p.action="control";p.actionTime=.3f;p.carryTarget=ChooseCarry(p);PrepareBodyControl(p);
         }

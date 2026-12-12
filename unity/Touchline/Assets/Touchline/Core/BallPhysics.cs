@@ -85,7 +85,7 @@ namespace Touchline.Core
                 // entering the goal is a deflection, not an additional save.
                 if(b.saveCredited&&b.goalAttempt&&b.shotSide==attack)State.metrics[b.saveSide].saves=Math.Max(0,State.metrics[b.saveSide].saves-1);
                 State.score[attack]++;RecordOnTarget();if(own)State.metrics[b.lastTouch].ownGoals++;var player=own?b.lastTouchId:b.goalAttempt?b.from:b.lastTouchId;
-                Emit("goal",attack,player,own?"BUT ! Le ballon est dévié dans son propre but.":"BUT ! Le ballon a entièrement franchi la ligne.");
+                Emit("goal",attack,player,own?"BUT ! Le ballon est dévié dans son propre but.":"BUT ! Le ballon a entièrement franchi la ligne.");if(!own)State.events[State.events.Count-1].assist=AssistFor(attack,player);
                 RecordGoalContact(firstFlight?ReleaseSweepFraction(release.fraction,fx):fx,new Point(sign*GoalExit,z),y,attack);
                 Restart("goal",1-attack,new Point(sign*53,z),3);return true;
             }

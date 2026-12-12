@@ -1,0 +1,215 @@
+=== graine 1 ===
+Calibration : 200 matchs demandés, graine 1. Niveau du favori : moyenne des 14 meilleurs ratings initiaux ; seuil de 3 points.
+
+Matchs : 200 (erreurs : 0)
+
+| Stat par match | Moyenne | Écart-type | Fourchette |
+|---|---|---|---|
+| Buts | 2,73 | 1,85 | 2,5 – 3,0 |
+| xG | 2,58 | 1,04 | ~2,6 |
+| Tirs | 23,02 | 7,16 | 22 – 28 |
+| Tirs cadrés | 7,61 | 3,61 | 7 – 10 |
+| Corners | 8,62 | 4,00 | 8 – 11 |
+| Fautes | 21,56 | 4,43 | 20 – 26 |
+| Cartons jaunes | 3,91 | 1,67 | 3 – 5 |
+| Cartons rouges | 0,11 | 0,32 | ~0,1 |
+| Penalties | 0,25 | 0,53 | 0,20 – 0,35 |
+| Hors-jeu | 4,02 | 2,18 | 3 – 5 |
+| Touches | 52,73 | 8,45 | 35 – 50 |
+| Sorties de but | 13,28 | 4,06 | 14 – 20 |
+| Coups francs | 25,32 | 4,84 | 20 – 26 |
+| Passes | 811,30 | 77,45 | 800 – 1000 |
+| Réussite passes % | 75,71 | 2,67 | 75 – 87 |
+
+Favori net (écart ≥ 3 pts, 99 matchs) : victoires 65,66 %, nuls 23,23 %, possession 54,23 %
+  Tous les favoris : 65/99, IC95 Wilson [55.88 ; 74.27] % (incertitude d'échantillonnage seulement).
+  Favori à domicile : 36/55, IC95 Wilson [52.25 ; 76.64] % (incertitude d'échantillonnage seulement).
+  Favori à l'extérieur : 29/44, IC95 Wilson [51.14 ; 78.12] % (incertitude d'échantillonnage seulement).
+  écart 3–6 (50 matchs) : victoires du favori 56,00 %, nuls 28,00 %
+  écart 6–+ (49 matchs) : victoires du favori 75,51 %, nuls 18,37 %
+
+Courbe force → résultat (favori = meilleur niveau ; V/N/D du favori ; buts et xG par match du favori / de l'outsider) :
+| Écart (pts) | Matchs | V fav % | Nuls % | D fav % | Buts fav | Buts out | xG fav | xG out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0–3 | 101 | 29,7 | 32,7 | 37,6 | 1,1 | 1,3 | 1,2 | 1,2 |
+| 3–6 | 50 | 56,0 | 28,0 | 16,0 | 1,8 | 1,0 | 1,7 | 0,9 |
+| 6–10 | 32 | 68,8 | 21,9 | 9,4 | 2,3 | 1,1 | 2,0 | 1,0 |
+| 10–+ | 17 | 88,2 | 11,8 | 0,0 | 2,6 | 0,5 | 2,1 | 0,8 |
+Écart moyen absolu 4,0 pts ; part des matchs à écart < 3 pts : 50,5 %
+Buts / xG : 546,0 / 516,2 = 1,058 (sur 200 matchs)
+Domicile : victoires 37,00 %, nuls 28,00 %
+Buts − xG par match : 0,15 ± 0,22 (IC95 apparié approximatif). Les xG sont une estimation géométrique avant tir ; le résultat vient de la trajectoire, des interventions et du gardien, pas d'un tirage de Bernoulli selon ces xG.
+
+Phases (entrées par match) : corner 8,62, free-kick 25,32, goal 2,73, goal-kick 13,28, kickoff 3,69, penalty 0,25, play 104,04, throw-in 52,73
+=== graine 2 ===
+Calibration : 200 matchs demandés, graine 2. Niveau du favori : moyenne des 14 meilleurs ratings initiaux ; seuil de 3 points.
+
+Matchs : 200 (erreurs : 0)
+
+| Stat par match | Moyenne | Écart-type | Fourchette |
+|---|---|---|---|
+| Buts | 2,68 | 1,73 | 2,5 – 3,0 |
+| xG | 2,60 | 1,07 | ~2,6 |
+| Tirs | 22,88 | 7,40 | 22 – 28 |
+| Tirs cadrés | 7,63 | 3,67 | 7 – 10 |
+| Corners | 8,98 | 3,84 | 8 – 11 |
+| Fautes | 21,20 | 4,32 | 20 – 26 |
+| Cartons jaunes | 4,29 | 1,79 | 3 – 5 |
+| Cartons rouges | 0,16 | 0,36 | ~0,1 |
+| Penalties | 0,21 | 0,42 | 0,20 – 0,35 |
+| Hors-jeu | 4,24 | 2,34 | 3 – 5 |
+| Touches | 52,08 | 8,93 | 35 – 50 |
+| Sorties de but | 12,95 | 3,80 | 14 – 20 |
+| Coups francs | 25,24 | 4,84 | 20 – 26 |
+| Passes | 817,75 | 80,47 | 800 – 1000 |
+| Réussite passes % | 75,47 | 2,37 | 75 – 87 |
+
+Favori net (écart ≥ 3 pts, 103 matchs) : victoires 66,99 %, nuls 18,45 %, possession 55,41 %
+  Tous les favoris : 69/103, IC95 Wilson [57.44 ; 75.32] % (incertitude d'échantillonnage seulement).
+  Favori à domicile : 37/53, IC95 Wilson [56.46 ; 80.48] % (incertitude d'échantillonnage seulement).
+  Favori à l'extérieur : 32/50, IC95 Wilson [50.14 ; 75.86] % (incertitude d'échantillonnage seulement).
+  écart 3–6 (52 matchs) : victoires du favori 55,77 %, nuls 23,08 %
+  écart 6–+ (51 matchs) : victoires du favori 78,43 %, nuls 13,73 %
+
+Courbe force → résultat (favori = meilleur niveau ; V/N/D du favori ; buts et xG par match du favori / de l'outsider) :
+| Écart (pts) | Matchs | V fav % | Nuls % | D fav % | Buts fav | Buts out | xG fav | xG out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0–3 | 97 | 46,4 | 24,7 | 28,9 | 1,3 | 0,9 | 1,4 | 1,0 |
+| 3–6 | 52 | 55,8 | 23,1 | 21,2 | 1,7 | 1,1 | 1,6 | 0,9 |
+| 6–10 | 27 | 70,4 | 14,8 | 14,8 | 2,1 | 0,7 | 1,8 | 1,0 |
+| 10–+ | 24 | 87,5 | 12,5 | 0,0 | 3,3 | 0,6 | 2,6 | 0,7 |
+Écart moyen absolu 4,1 pts ; part des matchs à écart < 3 pts : 48,5 %
+Buts / xG : 535,0 / 519,8 = 1,029 (sur 200 matchs)
+Domicile : victoires 47,00 %, nuls 21,50 %
+Buts − xG par match : 0,08 ± 0,21 (IC95 apparié approximatif). Les xG sont une estimation géométrique avant tir ; le résultat vient de la trajectoire, des interventions et du gardien, pas d'un tirage de Bernoulli selon ces xG.
+
+Phases (entrées par match) : corner 8,98, free-kick 25,24, goal 2,68, goal-kick 12,95, kickoff 3,63, penalty 0,21, play 103,20, throw-in 52,08
+=== graine 3 ===
+Calibration : 200 matchs demandés, graine 3. Niveau du favori : moyenne des 14 meilleurs ratings initiaux ; seuil de 3 points.
+
+Matchs : 200 (erreurs : 0)
+
+| Stat par match | Moyenne | Écart-type | Fourchette |
+|---|---|---|---|
+| Buts | 2,63 | 1,85 | 2,5 – 3,0 |
+| xG | 2,55 | 1,16 | ~2,6 |
+| Tirs | 22,76 | 7,76 | 22 – 28 |
+| Tirs cadrés | 7,08 | 3,45 | 7 – 10 |
+| Corners | 8,83 | 3,81 | 8 – 11 |
+| Fautes | 21,02 | 4,23 | 20 – 26 |
+| Cartons jaunes | 3,89 | 1,84 | 3 – 5 |
+| Cartons rouges | 0,15 | 0,39 | ~0,1 |
+| Penalties | 0,23 | 0,49 | 0,20 – 0,35 |
+| Hors-jeu | 4,09 | 2,14 | 3 – 5 |
+| Touches | 51,79 | 10,03 | 35 – 50 |
+| Sorties de but | 13,54 | 3,89 | 14 – 20 |
+| Coups francs | 24,88 | 4,60 | 20 – 26 |
+| Passes | 818,52 | 79,26 | 800 – 1000 |
+| Réussite passes % | 75,56 | 3,00 | 75 – 87 |
+
+Favori net (écart ≥ 3 pts, 102 matchs) : victoires 50,98 %, nuls 23,53 %, possession 54,74 %
+  Tous les favoris : 52/102, IC95 Wilson [41.42 ; 60.47] % (incertitude d'échantillonnage seulement).
+  Favori à domicile : 32/48, IC95 Wilson [52.54 ; 78.32] % (incertitude d'échantillonnage seulement).
+  Favori à l'extérieur : 20/54, IC95 Wilson [25.42 ; 50.37] % (incertitude d'échantillonnage seulement).
+  écart 3–6 (51 matchs) : victoires du favori 45,10 %, nuls 25,49 %
+  écart 6–+ (51 matchs) : victoires du favori 56,86 %, nuls 21,57 %
+
+Courbe force → résultat (favori = meilleur niveau ; V/N/D du favori ; buts et xG par match du favori / de l'outsider) :
+| Écart (pts) | Matchs | V fav % | Nuls % | D fav % | Buts fav | Buts out | xG fav | xG out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0–3 | 98 | 42,9 | 27,6 | 29,6 | 1,4 | 1,1 | 1,1 | 1,0 |
+| 3–6 | 51 | 45,1 | 25,5 | 29,4 | 1,4 | 1,1 | 1,5 | 1,1 |
+| 6–10 | 29 | 55,2 | 27,6 | 17,2 | 1,9 | 1,1 | 2,0 | 0,9 |
+| 10–+ | 22 | 59,1 | 13,6 | 27,3 | 2,4 | 1,1 | 2,6 | 0,9 |
+Écart moyen absolu 4,0 pts ; part des matchs à écart < 3 pts : 49,0 %
+Buts / xG : 525,0 / 509,1 = 1,031 (sur 200 matchs)
+Domicile : victoires 48,50 %, nuls 25,50 %
+Buts − xG par match : 0,08 ± 0,23 (IC95 apparié approximatif). Les xG sont une estimation géométrique avant tir ; le résultat vient de la trajectoire, des interventions et du gardien, pas d'un tirage de Bernoulli selon ces xG.
+
+Phases (entrées par match) : corner 8,83, free-kick 24,88, goal 2,63, goal-kick 13,54, kickoff 3,59, penalty 0,23, play 103,05, throw-in 51,79
+=== graine 4 ===
+Calibration : 200 matchs demandés, graine 4. Niveau du favori : moyenne des 14 meilleurs ratings initiaux ; seuil de 3 points.
+
+Matchs : 200 (erreurs : 0)
+
+| Stat par match | Moyenne | Écart-type | Fourchette |
+|---|---|---|---|
+| Buts | 2,67 | 1,80 | 2,5 – 3,0 |
+| xG | 2,63 | 1,12 | ~2,6 |
+| Tirs | 23,04 | 6,51 | 22 – 28 |
+| Tirs cadrés | 7,51 | 3,72 | 7 – 10 |
+| Corners | 8,53 | 3,93 | 8 – 11 |
+| Fautes | 21,49 | 4,61 | 20 – 26 |
+| Cartons jaunes | 4,25 | 1,87 | 3 – 5 |
+| Cartons rouges | 0,13 | 0,36 | ~0,1 |
+| Penalties | 0,27 | 0,54 | 0,20 – 0,35 |
+| Hors-jeu | 4,02 | 2,32 | 3 – 5 |
+| Touches | 51,99 | 9,99 | 35 – 50 |
+| Sorties de but | 13,00 | 3,66 | 14 – 20 |
+| Coups francs | 25,24 | 4,53 | 20 – 26 |
+| Passes | 819,37 | 78,13 | 800 – 1000 |
+| Réussite passes % | 75,71 | 2,72 | 75 – 87 |
+
+Favori net (écart ≥ 3 pts, 109 matchs) : victoires 54,13 %, nuls 22,02 %, possession 54,35 %
+  Tous les favoris : 59/109, IC95 Wilson [44.79 ; 63.18] % (incertitude d'échantillonnage seulement).
+  Favori à domicile : 34/50, IC95 Wilson [54.19 ; 79.24] % (incertitude d'échantillonnage seulement).
+  Favori à l'extérieur : 25/59, IC95 Wilson [30.61 ; 55.07] % (incertitude d'échantillonnage seulement).
+  écart 3–6 (60 matchs) : victoires du favori 48,33 %, nuls 20,00 %
+  écart 6–+ (49 matchs) : victoires du favori 61,22 %, nuls 24,49 %
+
+Courbe force → résultat (favori = meilleur niveau ; V/N/D du favori ; buts et xG par match du favori / de l'outsider) :
+| Écart (pts) | Matchs | V fav % | Nuls % | D fav % | Buts fav | Buts out | xG fav | xG out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0–3 | 91 | 39,6 | 31,9 | 28,6 | 1,3 | 1,0 | 1,2 | 1,2 |
+| 3–6 | 60 | 48,3 | 20,0 | 31,7 | 1,5 | 1,2 | 1,5 | 1,1 |
+| 6–10 | 38 | 63,2 | 18,4 | 18,4 | 2,4 | 1,0 | 2,0 | 1,1 |
+| 10–+ | 11 | 54,5 | 45,5 | 0,0 | 2,2 | 1,0 | 2,4 | 0,6 |
+Écart moyen absolu 4,0 pts ; part des matchs à écart < 3 pts : 45,5 %
+Buts / xG : 534,0 / 526,9 = 1,013 (sur 200 matchs)
+Domicile : victoires 45,50 %, nuls 26,50 %
+Buts − xG par match : 0,04 ± 0,20 (IC95 apparié approximatif). Les xG sont une estimation géométrique avant tir ; le résultat vient de la trajectoire, des interventions et du gardien, pas d'un tirage de Bernoulli selon ces xG.
+
+Phases (entrées par match) : corner 8,53, free-kick 25,24, goal 2,67, goal-kick 13,00, kickoff 3,62, penalty 0,27, play 102,65, throw-in 51,99
+=== graine 5 ===
+Calibration : 200 matchs demandés, graine 5. Niveau du favori : moyenne des 14 meilleurs ratings initiaux ; seuil de 3 points.
+
+Matchs : 200 (erreurs : 0)
+
+| Stat par match | Moyenne | Écart-type | Fourchette |
+|---|---|---|---|
+| Buts | 2,81 | 1,84 | 2,5 – 3,0 |
+| xG | 2,69 | 1,02 | ~2,6 |
+| Tirs | 23,40 | 6,95 | 22 – 28 |
+| Tirs cadrés | 7,54 | 3,19 | 7 – 10 |
+| Corners | 8,63 | 3,66 | 8 – 11 |
+| Fautes | 20,99 | 4,86 | 20 – 26 |
+| Cartons jaunes | 3,98 | 1,81 | 3 – 5 |
+| Cartons rouges | 0,20 | 0,44 | ~0,1 |
+| Penalties | 0,30 | 0,53 | 0,20 – 0,35 |
+| Hors-jeu | 4,31 | 2,36 | 3 – 5 |
+| Touches | 52,18 | 10,03 | 35 – 50 |
+| Sorties de but | 13,49 | 4,10 | 14 – 20 |
+| Coups francs | 25,00 | 5,11 | 20 – 26 |
+| Passes | 815,67 | 82,80 | 800 – 1000 |
+| Réussite passes % | 75,47 | 2,81 | 75 – 87 |
+
+Favori net (écart ≥ 3 pts, 96 matchs) : victoires 52,08 %, nuls 25,00 %, possession 55,77 %
+  Tous les favoris : 50/96, IC95 Wilson [42.20 ; 61.80] % (incertitude d'échantillonnage seulement).
+  Favori à domicile : 33/51, IC95 Wilson [50.99 ; 76.37] % (incertitude d'échantillonnage seulement).
+  Favori à l'extérieur : 17/45, IC95 Wilson [25.11 ; 52.37] % (incertitude d'échantillonnage seulement).
+  écart 3–6 (53 matchs) : victoires du favori 39,62 %, nuls 26,42 %
+  écart 6–+ (43 matchs) : victoires du favori 67,44 %, nuls 23,26 %
+
+Courbe force → résultat (favori = meilleur niveau ; V/N/D du favori ; buts et xG par match du favori / de l'outsider) :
+| Écart (pts) | Matchs | V fav % | Nuls % | D fav % | Buts fav | Buts out | xG fav | xG out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0–3 | 104 | 42,3 | 24,0 | 33,7 | 1,3 | 1,1 | 1,3 | 1,2 |
+| 3–6 | 53 | 39,6 | 26,4 | 34,0 | 1,4 | 1,4 | 1,6 | 1,1 |
+| 6–10 | 15 | 66,7 | 20,0 | 13,3 | 2,7 | 1,3 | 2,0 | 1,2 |
+| 10–+ | 28 | 67,9 | 25,0 | 7,1 | 2,6 | 0,9 | 2,1 | 0,9 |
+Écart moyen absolu 4,0 pts ; part des matchs à écart < 3 pts : 52,0 %
+Buts / xG : 562,0 / 537,4 = 1,046 (sur 200 matchs)
+Domicile : victoires 48,50 %, nuls 24,50 %
+Buts − xG par match : 0,12 ± 0,22 (IC95 apparié approximatif). Les xG sont une estimation géométrique avant tir ; le résultat vient de la trajectoire, des interventions et du gardien, pas d'un tirage de Bernoulli selon ces xG.
+
+Phases (entrées par match) : corner 8,63, free-kick 25,00, goal 2,81, goal-kick 13,49, kickoff 3,79, penalty 0,30, play 103,54, throw-in 52,18

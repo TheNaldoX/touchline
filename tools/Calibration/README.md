@@ -69,3 +69,34 @@ Joue les affiches une fois sans changement (référence), puis une fois par vari
 club qui reçoit (4-3-3) : mesures appariées du joueur au poste concerné (position moyenne, tirs,
 passes, centres, distance, pressing, sorties du gardien…), de l'équipe, et des séquences après
 corner ou coup franc. Variantes : `Variant` dans `RoleAudit.cs`.
+
+## Courbe force → résultat
+
+Le rapport principal ajoute un tableau par écart de niveau (moyenne des 14 meilleurs ratings
+initiaux de chaque équipe, échelle 0-99) : classes 0–3, 3–6, 6–10, 10+ points
+(`StrengthBuckets.Lower`). Il donne victoires/nuls/défaites du favori, buts et xG du favori et de
+l'outsider, et le rapport buts / xG. Garde-fous visés : équilibré 38–45 % de victoires du
+favori et 25–30 % de nuls ; favori net (6–10) 55–65 % ; grand écart (10+) 70–80 %. Un seul
+lot de 200 matchs est bruité (±7 points par classe) : cumuler au moins cinq graines.
+
+## Consignes à niveau égal
+
+`dotnet run -c Release -- --matchup 100 1 sortie.csv [Ligne,Pressing,…]`
+
+Affiches entre équipes d'un même championnat à moins de 1,5 point d'écart ; une seule consigne
+du club dirigé passe de 0,2 à 0,8 (Mentalité, Pressing, Ligne, Largeur, Rythme, Passes, Contre),
+le reste est neutre. Mêmes affiches et graines pour les deux variantes : écarts appariés avec
+IC95 sur buts pour/contre, xG, tirs, possession, passes, centres, passes en profondeur subies,
+hors-jeu adverses, récupérations, fautes, condition finale et distance. Aucune consigne ne doit
+dominer : l'écart de différence de buts entre 0,2 et 0,8 doit rester sous ~0,4 but. Variable
+`MATCHUP_RANGE="0.5,0.8"` pour comparer à la valeur par défaut.
+
+## Diagnostic `--diag`
+
+`dotnet run -c Release -- --diag 200 1` mesure, sans modifier le moteur ni consommer de hasard, des situations ciblées :
+centres et attaquants libres dans la surface, dispersion de la ligne, compacité, et deux lignes ajoutées avec l'un-contre-un :
+
+- **Réceptions derrière la ligne** : ballon contrôlé sur une passe, receveur à plus de 20 m de son but, but vu sous un angle d'au moins 0,15 rad, dans la largeur de la surface (20 m),
+  aucun défenseur de champ entre lui et le but. Part des réceptions suivies d'un tir du receveur dans les 5 s (cible : 50–70 %), buts, et première issue
+  (tir, passe, balle perdue, conduite sans tir). Peu d'événements par match (≈ 0,1–0,2) : cumuler plusieurs graines avant de conclure.
+- **Remises en jeu par cause (touches, corners)** : état du ballon avant la sortie (vol de dégagement, ballon libre issu d'une passe, d'un duel, d'une rentrée…), nombre et part de ballons libres sortant en touche, selon l'événement associé et la vitesse.

@@ -47,6 +47,8 @@ namespace Touchline.Core
         public static string Assessment(PlayerProvenance record,int knowledge)
         {
             string origin=string.IsNullOrEmpty(record?.ratingProvider)?"Évaluation Touchline":record.ratingProvider+" "+record.ratingEdition;
+            if(record?.ratingProvider=="EFEM.club")origin="Notes : EFEM.club (avec autorisation)";
+            if(record?.ratingProvider=="EA SPORTS")origin="Notes : EA SPORTS FC 27 (jeu de données communautaire)"+((record.valueUrl??"").Contains("transfermarkt")?", valeurs et carrières : Transfermarkt (jeu de données salimt/football-datasets)":"");
             return origin.Trim()+" · base d’une évaluation de jeu, pas une mesure objective des performances réelles. "+(knowledge>=90?"Attributs accessibles dans votre partie.":knowledge>=40?"Observation partielle : fourchettes uniquement.":"Attributs masqués : observation nécessaire.");
         }
     }

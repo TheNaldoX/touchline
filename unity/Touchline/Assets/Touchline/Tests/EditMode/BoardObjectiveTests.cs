@@ -85,5 +85,18 @@ namespace Touchline.Tests
             c.world.boardObjectives.Clear();c.life.day=250;
             Assert.Greater(c.EnsureBoardObjective(db).targetRank,initial,"Le nouvel entraîneur ne peut effacer les cinq défaites héritées en un match.");
         }
+        [Test] public void ExpectationsScaleWithClubSizeAndAMetObjectiveCostsNoTrust()
+        {
+            // c3 est le plus riche de la division, c0 le plus pauvre, forces égales : l'objectif du riche est meilleur.
+            int poor=c.EnsureBoardObjective(db).targetRank;
+            var rich=new Career{club="c3"};rich.lineup=Career.Select(db,rich.club,rich.tactic);rich.EnsureWorld(db);
+            Assert.Less(rich.EnsureBoardObjective(db).targetRank,poor,"Un club riche doit viser plus haut qu'un petit club de la même division.");
+            // Objectif atteint (premier avec objectif 1) : le bilan mensuel est neutre, jamais négatif, sur cinq ans de bilans.
+            foreach(var f in c.world.fixtures.Where(f=>f.league=="fra.1")){f.played=true;f.hg=f.home==c.club?4:0;f.ag=f.away==c.club?4:0;}
+            c.life.day=200;c.life.boardTrust=60;c.EnsureBoardObjective(db).targetRank=1;
+            for(int month=0;month<60;month++){c.EnsureBoardObjective(db).lastReviewDay=-1;c.life.day+=30;c.ReviewBoardObjective(db);Assert.GreaterOrEqual(c.life.boardTrust,60);}
+            Assert.AreEqual(0,c.EnsureBoardObjective(db).lastSportingChange);
+            Assert.Greater(c.life.boardTrust,FrontOfficeBoard.DismissalThreshold(0));
+        }
     }
 }

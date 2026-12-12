@@ -1,0 +1,64 @@
+Base : 36 ligues, 715 clubs, 20361 joueurs (0 générés en 1 ms)
+Club : Marseille — 1 saison(s), matchs du club tirés au sort
+
+45 matchs joués par le club, 32 s
+
+| Saison | Jour | Trésorerie club | Effectif | Force top 14 | Âge moyen | Salaire médian (monde) | Transferts IA cumulés |
+|---|---|---|---|---|---|---|---|
+| 2026 | 0 | 10,1 M€ | 26 | 77,3 | 26,1 | 2350 €/sem. | 0 |
+| 2027 | 374 | 7,8 M€ | 25 | 77,1 | 26,9 | 2300 €/sem. | 697 |
+
+Clubs jouables : 384. Taille d'effectif en fin de simulation : min 23, médiane 28, max 42 (début : médiane 27).
+Clubs sous 18 joueurs : 0 ; au-dessus de 40 : 1.
+Évolution de la force (top 14) des clubs : médiane +0,3, 10 % les plus bas -0,3, 10 % les plus hauts +1,0.
+Trésorerie des clubs IA : médiane 3,1 M€, négative pour 0 / 715 (début : négative pour 0).
+Monde 2026 : 10471 joueurs, âge moyen 24.8, note moyenne 67.1, ≥80 : 463, ≤21 ans : 2793, ≥32 ans : 930
+Monde 2027 : 10797 joueurs, âge moyen 25.2, note moyenne 67.3, ≥80 : 475, ≤21 ans : 2461, ≥32 ans : 1059
+Clubs IA endettés : 18 / 384 (clubs jouables ; début 0), dette médiane des endettés 0,8 M€.
+Salaires joueurs / recettes : médiane 35 % → 36 %, clubs au-dessus de 70 % : 0 → 4.
+Résultat annuel moyen / recettes (clubs IA) : 10 % -1 %, médiane 7 %, 90 % 10 % ; en perte : 50 / 384.
+Joueurs sans club : 273 → 219.
+Plus forte progression : Jong AZ +3,1, Jong Ajax +2,2, Almere City +2,2
+Plus forte baisse : Annecy -0,7, Mansfield Town -0,7, Çorum FK -0,7
+
+Palmarès enregistré (extrait) :
+- year=2026 club=364 competition=cup-eng
+- year=2026 club=243 competition=cup-esp
+- year=2026 club=110 competition=cup-ita
+- year=2026 club=3472 competition=cup-por
+- year=2026 club=3706 competition=cup-ned
+- year=2026 club=997 competition=cup-tur
+- year=2026 club=260 competition=cup-sco
+- year=2026 club=1382 competition=cup-aut
+
+## Indicateurs IA des clubs
+
+| Saison | Effectif min / méd. / max | Clubs 22–30 | Âge moyen | ≤21 ans | ≥32 ans | Note moy. | ≥80 | Salaires/recettes méd. | > 80 % | Endettés | Dette > recettes | Tréso/recettes méd. | Transferts | Âge recrues | Max recrues/club |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026 | 21 / 27 / 36 | 81 % | 24,8 | 27 % | 9 % | 67,1 | 463 | 35 % | 0 | 0 | 0 | 12 % | 0 | — | 0 |
+| 2027 | 23 / 28 / 42 | 77 % | 25,2 | 23 % | 9 % | 67,5 | 465 | 36 % | 0 | 18 | 0 | 19 % | 697 | 22,7 | 3 |
+
+| Saison | Effectif hors partants min / méd. / max | Clubs 22–30 hors partants | Partants annoncés (total / max club) | Joueurs générés | Joueurs libres | Recrues : vendeur sous sa cible |
+|---|---|---|---|---|---|---|
+| 2026 | 21 / 27 / 36 | 81 % | 1 / 1 | 0 | 273 | 0 / 0 |
+| 2027 | 22 / 26 / 31 | 99 % | 930 / 14 | 1107 | 219 | 431 / 697 |
+
+Champions distincts en première division : 12 pour 12 titres.
+- aut.1 1/1 : RB Salzburg
+- bel.1 1/1 : Club Brugge
+- eng.1 1/1 : Liverpool
+- esp.1 1/1 : Barcelona
+- fra.1 1/1 : Toulouse
+- ger.1 1/1 : Bayern Munich
+- ita.1 1/1 : AC Milan
+- ned.1 1/1 : Feyenoord Rotterdam
+- por.1 1/1 : Braga
+- sco.1 1/1 : Rangers
+- sui.1 1/1 : Lausanne Sports
+- tur.1 1/1 : Fenerbahce
+Promus en première division maintenus la saison suivante : 0 / 0.
+Corrélation de rang de force début → fin (premières divisions) : médiane 0,98, min 0,94.
+Écart de force (top 14) entre le plus fort et le plus faible d'une première division : médiane 13,0 → 14,8.
+Progression annuelle moyenne de la note par âge : ≤20 +2,75, 21–23 +1,54, 24–26 +0,33, 27–29 +0,00, 30–32 -0,72, ≥33 -1,05
+Plus gros effectifs : Coventry City 42 (réf. 31, prêtés 0, ≤21 ans 14, sans contrat au club 0, générés 11) ; Notts County 39 (réf. 29, prêtés 0, ≤21 ans 16, sans contrat au club 0, générés 12) ; Le Havre AC 38 (réf. 27, prêtés 0, ≤21 ans 11, sans contrat au club 1, générés 5) ; Hull City 38 (réf. 31, prêtés 0, ≤21 ans 10, sans contrat au club 0, générés 8) ; Brighton & Hove Albion 36 (réf. 32, prêtés 0, ≤21 ans 8, sans contrat au club 0, générés 3)
+Trésorerie nette / recettes en fin : 5 % 7 %, médiane 19 %, 95 % 34 % ; au-dessus de 200 % : 0, sous -100 % : 0 / 384.

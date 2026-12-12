@@ -75,7 +75,7 @@ namespace Touchline.Core
         {
             float x=carrier.position.x*Direction(carrier.side);
             if(x>CarryCrowdBoxZone)return 0;
-            return Math.Max(0,OpponentsOnCarry(carrier,end)-1)*(x>CarryCrowdZone?CarryCrowdFinalPenalty:CarryCrowdPenalty);
+            return Math.Max(0,OpponentsOnCarry(carrier,end)-1)*(x>CarryCrowdZone?CarryCrowdFinalPenalty:CarryCrowdPenalty)*CarryAwareness(carrier);
         }
         // Une passe au sol dans un groupe d'adversaires est coupée trop souvent :
         // chaque défenseur de champ au-delà du premier, à moins de PassCrowdRadius m

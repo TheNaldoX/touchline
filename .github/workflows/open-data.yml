@@ -1,0 +1,38 @@
+name: open-data
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/open-data-db]
+    paths: ['tools/OpenData/fetch_open_data.py']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: open-data-cache-${{ github.run_id }}
+          restore-keys: open-data-cache-
+      - run: python3 tools/OpenData/fetch_open_data.py unity/Touchline/Assets/Touchline/Resources/Data/database.json out 2>&1 | tee fetch.log
+      - run: du -sh out out/thumbs; ls out/thumbs | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: open-data
+          path: |
+            out
+            fetch.log
+          retention-days: 30
+      - name: Publier sur la branche data/open-data (commits normaux, jamais de force-push)
+        if: success()
+        run: |
+          git config user.name "open-data-bot"; git config user.email "open-data-bot@users.noreply.github.com"
+          if git ls-remote --exit-code origin data/open-data >/dev/null 2>&1; then git clone -q --branch data/open-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd; else git init -q dd; git -C dd checkout -q -b data/open-data; git -C dd remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; fi
+          git -C dd rm -rq . 2>/dev/null || true
+          cp -r out/. dd/; cp fetch.log dd/
+          git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
+          git -C dd add -A; git -C dd commit -qm "open-data ${{ github.run_id }}" ; git -C dd push -q origin data/open-data

@@ -26,10 +26,11 @@ namespace Touchline.Core
                 if(PreparingFootDelivery(p)&&(b.owner!=p.id||p.sentOff)){p.action=p.velocity.Length>.4f?"run":"idle";p.actionTime=0;}
                 if(p.sentOff){targets[i]=p.position;continue;}var dir=Direction(p.side);var has=possession==p.side;var t=Tactic(p.side);var slot=(has?t.withBall:t.withoutBall)[p.slot];var bx=b.position.x*dir;
                 var q=RoleShape(p,t.Position(p.slot,has,bx),has);p.intent=has?"support":"shape";
-                q.z+=b.position.z*dir*(has?.12f:.34f);
+                q.z+=b.position.z*dir*(has?.12f:.34f*DefensiveShiftFactor(Tactic(1-p.side).width));if(!has&&p.slot>0)q.z*=DefensiveSpreadFactor(Tactic(1-p.side).width);
                 if(!has&&p.slot>0&&slot.y<60){float danger=Mathx.Clamp((-bx-20)/22,0,1)*(1-Mathx.Clamp(Math.Abs(b.position.z)/24,0,1));q.z*=1-.45f*danger;}
+                if(has&&p.slot>0&&slot.duty!="defend"&&owner!=null&&p!=owner)q.z=HalfSpaceLane(q.z,b.position.z*dir,t.width);
                 if(has&&p.slot>0){q.x+=slot.duty=="attack"?5:slot.duty=="defend"?-5:0;InstructionWithBall(p,t,ref q);
-                    if(transition&&t.counterAttack&&slot.duty!="defend"){q.x+=8;p.intent="counter";}
+                    if(transition&&CounterOn(p.side)&&slot.duty!="defend"){q.x+=8+Math.Max(0,MentalityCommit(Tactic(1-p.side)))*MentalityCounterRunBonus;p.intent="counter";}
                     if(slot.duty=="defend")q.x=Math.Min(q.x,bx-7);
                     if(bx>22&&slot.duty=="attack"){q.x=Math.Min(48,Math.Max(q.x,bx+7));p.intent="run-behind";}
                     if(owner!=null&&p!=owner&&slot.duty=="support"&&Point.Distance(p.position,owner.position)<18&&Safety(owner,p.position)<.45f){float lateral=p.position.z>=owner.position.z?1:-1;q.z+=lateral*3.5f*dir;q.x=Math.Min(q.x,bx+5);p.intent="show-for-pass";}
@@ -38,9 +39,11 @@ namespace Touchline.Core
                     if(forwardOptionRunner[p.side]==i){q=forwardOptionSpot[p.side];p.intent="forward-option";}
                 }
                 if(!has&&p.slot>0){InstructionWithoutBall(p,t,ref q);if(slot.y<38)q.x-=LineStagger(p);}
+                // Transition défensive lente : les joueurs engagés restent un temps à hauteur de leur position d'attaque après la perte du ballon.
+                if(!has&&p.slot>0&&slot.y>=MentalityBlockFromY&&m.clock-m.turnoverAt<MentalityCommit(t)*MentalityTransitionDelay)q.x=Math.Max(q.x,t.Position(p.slot,true,bx).x);
                 q=q*dir;
                 if(p.slot==0){p.intent="keeper";q=KeeperTarget(p);}
-                else if(p==owner){if(Point.Distance(p.carryTarget,p.position)<1)m.decision=Math.Min(m.decision,.1f);q=p.carryTarget;p.intent="carry";if(p.controlTime>0&&!MovingFootControl(p))q=p.position;}
+                else if(p==owner){if(Point.Distance(p.carryTarget,p.position)<1)m.decision=Math.Min(m.decision,.1f);if(p.slot>0&&OpponentsOnCarry(p,p.carryTarget)>=CarryCrowdReactCount)m.decision=Math.Min(m.decision,CarryCrowdReactDelay+(100-Skill(p,"composure"))*CarryCrowdReactPerPoint);q=p.carryTarget;p.intent="carry";if(p.controlTime>0&&!MovingFootControl(p))q=p.position;}
                 // Until contact, keep the visible supporting run instead of chasing the random endpoint.
                 else if(b.to==p.id&&b.kind!="none"&&b.elapsed>=0){q=ReceptionTarget(p);p.intent="receive";}
                 else if(!has){
@@ -52,23 +55,24 @@ namespace Touchline.Core
                     bool highPress=focusX>HighPressZone&&t.pressing>=HighPressMinPressing;
                     // The engagement zone belongs to pressing intensity. Line height
                     // already positions the block; raising it must not also order a press.
-                    bool trigger=focusX< -28+t.pressing*55||Space(focus,p.side,true)<4||free||highPress;
+                    bool trigger=focusX<PressTriggerX(t.pressing)||Space(focus,p.side,true)<4||free||highPress;
                     bool closeDelay=recovering&&Point.Distance(p.position,focus)<7;
                     // Ballon perdu haut : le plus proche presse aussitôt au lieu de se replier.
                     bool press=trigger&&(!recovering||closeDelay||highPress)||transition&&t.counterPress;
-                    float radius=(5+t.pressing*18+(transition&&t.counterPress?7:0)+RolePress(p))*(1+Drive(p)*DrivePressReach);
+                    float radius=(PressRadiusBase+t.pressing*PressRadiusPerPressing+(transition&&t.counterPress?7:0)+RolePress(p))*(1+Drive(p)*DrivePressReach);
                     if(firstPress[p.side]==i&&press&&Point.Distance(p.position,focus)<radius){q=focus-new Point(dir*(closeDelay?1.4f:.65f),0);p.intent=closeDelay?"delay":"press";}
                     else if(coverPress[p.side]==i&&press&&t.pressing>.35f&&Point.Distance(p.position,focus)<(radius+3)*(1+Understanding(p.side)*UnderstandingCoverReach)){q=focus+(new Point(-dir*52.5f,0)-focus).Normalized*(4.8f-t.pressing*2);p.intent="cover";}
                     else{
                         // Track a runner only inside this player's zone; retain cover.
-                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0){float d=Point.Distance(o.position,q);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
+                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0){float d=Point.Distance(o.position,q)-(IsRunner(o,dir)?RunnerReachBonus:0);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
                         if(slot.y<60)threat=CloseGoalSideMark(p,threat,m.actors,dir);
                         bool boxMarked=boxMark[p.side][i]!=null;if(boxMarked){threat=boxMark[p.side][i];}
-                        if(threat!=null&&slot.y<60){q=boxMarked?Point.Lerp(q,threat.position-new Point(dir*BoxMarkGoalSide,0),BoxMarkPull):Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p));p.intent=threat==owner?"mark-carrier":"mark";}
+                        if(threat!=null&&slot.y<60){q=boxMarked?Point.Lerp(q,threat.position-new Point(dir*BoxMarkGoalSide,0),BoxMarkPull):Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p)+RunnerPull(p,threat,dir));p.intent=threat==owner?"mark-carrier":"mark";}
                         if(!boxMarked&&focusX< -24&&slot.y<60){float behind=slot.y<38?4.2f:1.2f;q.x=dir*Math.Max(-49,Math.Min(q.x*dir,focusX-behind));}
                         if(recovering&&!boxMarked){q.x-=dir*5;p.intent="recover";}
                     }
                 }
+                if(!has&&owner!=null&&owner.side!=p.side&&OneOnOneChase(p,owner,ref q))p.intent="recover-chase";
                 // Against a cross the two nearest defenders attack the flight
                 // itself, like the intended receiver does, instead of standing
                 // on the attacker's body while the ball drops over them.
@@ -91,15 +95,30 @@ namespace Touchline.Core
                 if(p.intent=="shape"){float understanding=Understanding(p.side);if(understanding<0)q=Point.Lerp(q,p.position,-understanding*ShapeLagShare);}
                 targets[i]=ContactMobility(p)==0?p.position:new Point(Mathx.Clamp(q.x,-limit,limit),Mathx.Clamp(q.z,-lateralLimit,lateralLimit));
             }
+            HoldBackLine(m.actors,possession);
             for(int i=0;i<22;i++){
                 var p=m.actors[i];if(p.sentOff)continue;float maxSpeed=(4.1f+Skill(p,"sprintSpeed")*.043f)*(.74f+p.fitness*.0026f);
-                if(p.injured)maxSpeed*=.65f;if(p==owner)maxSpeed*=.80f;if(p.intent=="shape"||p.intent=="support")maxSpeed*=.76f*(1+Drive(p)*DriveShapeSpeed);
+                if(p.injured)maxSpeed*=.65f;if(p==owner)maxSpeed*=TransitionAttack(p)?.80f*TransitionCarrySpeed(p):.80f;if(p.intent=="shape"||p.intent=="support")maxSpeed*=.76f*(1+Drive(p)*DriveShapeSpeed);
+                if(p.intent=="counter"&&p!=owner)maxSpeed*=TransitionRunSpeed;
+                if(possession>=0&&p.side!=possession&&CounterOn(possession)&&State.clock-State.turnoverAt<TransitionRecoveryWindow)maxSpeed*=TransitionRecoveryFactor(p,owner);
                 if(p.intent=="press")maxSpeed*=(.83f+Tactic(p.side).pressing*.17f)*(1+Drive(p)*DrivePressSpeed);
                 MoveActor(p,targets[i],maxSpeed);
                 p.fitness=Mathx.Clamp(p.fitness-(Step*State.LegacyTimeScale)*(.012f+p.velocity.Length*p.velocity.Length*.0006f)*(1.2f-Skill(p,"stamina")*.004f)*FatigueFactor(p),15,100);
             }
             ResolvePlayerContacts();
         }
+        const float PressTriggerBase=-18f,PressTriggerSlope=35f; // m (repère de l'équipe) : le pressing se déclenche quand le porteur est avant cette abscisse ; 0 = milieu de terrain
+        public static float PressTriggerX(float pressing)=>PressTriggerBase+pressing*PressTriggerSlope;
+        // Mentalité (0-1, 0,5 neutre) ramenée à -1…+1 : positif = engagement offensif.
+        static float MentalityCommit(Tactic t)=>Mathx.Clamp((t.mentality-.5f)*2,-1,1);
+        const float MentalityOpenSpaceMin=.3f;     // engagement adverse (−1…+1) à partir duquel le ballon récupéré lance une contre-attaque même sans consigne
+        // Contre-attaque : consigne explicite, ou adversaire engagé qui a laissé de l'espace derrière lui.
+        bool CounterOn(int side)=>Tactic(side).counterAttack||State.possessionSide==side&&(State.turnoverCounter||MentalityCommit(Tactic(1-side))>=MentalityOpenSpaceMin&&State.turnoverPassed>=MentalityPassedMin);
+        const int MentalityPassedMin=3;             // adversaires de champ derrière le ballon récupéré pour qu'un bloc engagé (mentalité) ouvre vraiment l'espace : sans cela l'adversaire jouait en contre à chaque récupération (possession +8 points)
+        const float MentalityCounterRunBonus=10f;   // m : course supplémentaire des contre-attaquants face à un adversaire engagé à +1
+        const float MentalityBlockFromY=36f;       // profondeur (0-100) à partir de laquelle un poste est « devant » l'arrière-garde
+        const float MentalityTransitionDelay=2f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1
+        const float PressRadiusBase=8f,PressRadiusPerPressing=12f; // m : rayon d'engagement du presseur = base + pressing (0-1) × pente
         // Meet a travelling pass at a reachable point instead of blindly running
         // to its original endpoint. Heights exclude balls still out of reach.
         public Point ReceptionTarget(Actor player)
@@ -130,10 +149,11 @@ namespace Touchline.Core
             if(b.penalty&&b.kind=="shot"&&b.elapsed<0)return new Point(-dir*52.5f,0);
             if(b.to==p.id&&b.side==p.side&&b.elapsed>=0)return ReceptionTarget(p);
             var owner=Owner;
-            if(owner!=null&&owner.side!=p.side&&depth<17&&Math.Abs(b.position.z)<10){
+            bool rush=owner!=null&&owner.side!=p.side&&depth>=KeeperCloseAngleDepth&&KeeperRushes(p,owner,depth); // au-delà de la zone de fermeture d'angle ordinaire
+            if(owner!=null&&owner.side!=p.side&&(rush||depth<17&&Math.Abs(b.position.z)<10)){
                 float cover=Space(b.position,p.side,true);
-                if(cover>4){
-                    float advance=Mathx.Clamp(depth*.43f,1.5f,7);
+                if(cover>4||rush){
+                    float advance=Mathx.Clamp(depth*.43f,1.5f,rush?KeeperRushMaxAdvance:7);
                     // Stand on the angular bisector of the two goalposts.
                     // The same forward advance then leaves equal shot angles
                     // on either side, including an attacker approaching wide.

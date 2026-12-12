@@ -12,8 +12,14 @@ namespace Touchline.Core
         public string surname,givenNames,birthDate;
         public PlayerIdentityEvidence evidence;
         public string[] positions;
+        // Familiarite par poste, un caractere (N, A, C) par entree de positions ; vide = ancien format (voir PositionFamiliarity).
+        public string positionLevels;
         public int age, number, unavailableDays,heightCm,weightKg;
         public string physiqueSource;
+        // Transfermarkt (importeur DbImport) : identifiant, echeance de contrat (AAAA-MM-JJ), selections et buts en equipe nationale, propension aux blessures (0 = inconnue, 1 = moyenne).
+        public string tmId,contractUntil;
+        public int caps,capGoals;
+        public float injuryProneness;
         public float development, performanceModifier;
         public float rating, potential, fitness = 100, morale = 75;
         public long value, wage;
@@ -32,18 +38,30 @@ namespace Touchline.Core
             return Math.Min(99,rating+development);
         }
         public bool Goalkeeper => FootballPositions.Matches(this, "GK");
+        // Niveau de familiarite avec un poste : N, A, C, ou '\0' si le poste n'est pas dans le repertoire.
+        public char Familiarity(string role)
+        {
+            role = FootballPositions.Canonical(role);
+            if (string.IsNullOrEmpty(role)) return '\0';
+            if (positions != null)
+                for (int i = 0; i < positions.Length; i++)
+                    if (FootballPositions.Canonical(positions[i]) == role)
+                        return !string.IsNullOrEmpty(positionLevels) && i < positionLevels.Length ? positionLevels[i] : i == 0 ? PositionFamiliarity.Natural : PositionFamiliarity.Accomplished;
+            return FootballPositions.Canonical(position) == role ? PositionFamiliarity.Natural : '\0';
+        }
         public float Fit(string role)
         {
             // Compare aliases at the boundary without rewriting imported or saved positions.
             role = FootballPositions.Canonical(role);
-            if (!string.IsNullOrEmpty(role) && (FootballPositions.Canonical(position) == role || (positions?.Any(p => FootballPositions.Canonical(p) == role) ?? false))) return 1;
+            float known = PositionFamiliarity.FitOf(Familiarity(role));
+            if (known > 0) return known;
             if (Goalkeeper || role == "GK") return .25f;
             var group = role == "ST" || role == "LW" || role == "RW" ? "ATT" : role == "CB" || role == "LB" || role == "RB" ? "DEF" : "MIL";
             return position == group ? .86f : .65f;
         }
     }
     [Serializable] public class ClubData { public string id, name, league, country,countrySource,countryAsOf, color, logo, financeSource,stadium,stadiumSource,capacitySource,sourceSeason,rosterSource,rosterAsOf,referenceSeason,referenceFinanceSource; public long annualRevenue,referenceRevenue;public int stadiumCapacity; public bool playable,reserve; public ClubData Copy()=>(ClubData)MemberwiseClone(); }
-    [Serializable] public class LeagueData { public string id, name, country, format, calendarSource,rulesSource,rulesNote; public int tier=1; public bool scoutingOnly; }
+    [Serializable] public class LeagueData { public string id, name, country, format, calendarSource,rulesSource,rulesNote; public int tier=1; public bool scoutingOnly; public bool outsideEurope; }
     [Serializable] public class Database
     {
         public int schema;
@@ -104,6 +122,8 @@ namespace Touchline.Core
         public string attackFocus="balanced",crossing="mixed";
         public Slot[] withBall, withoutBall;
         public SetPieceRoutine setPieces=new SetPieceRoutine();
+        // Décalage (m) de la ligne arrière entre une ligne 0 et une ligne 1 : plus il est grand, plus la hauteur de ligne pèse sur le territoire.
+        public const float LineHeightRange=17f;
         public Tactic() { SetFormation("4-3-3"); }
         public Tactic Copy(){var copy=(Tactic)MemberwiseClone();copy.withBall=withBall?.Select(s=>s?.Copy()).ToArray();copy.withoutBall=withoutBall?.Select(s=>s?.Copy()).ToArray();copy.setPieces=(setPieces??new SetPieceRoutine()).Copy();return copy;}
         public void SetFormation(string shape)
@@ -115,6 +135,7 @@ namespace Touchline.Core
             if(shape=="3-4-2-1")withoutBall=new[]{new Slot("GK",50,5),new Slot("CB",24,25),new Slot("CB",50,24),new Slot("CB",76,25),new Slot("LM",8,48),new Slot("CM",36,46),new Slot("CM",64,46),new Slot("RM",92,48),new Slot("AM",32,68),new Slot("AM",68,68),new Slot("ST",50,83)};
             withBall=withoutBall.Select((s,i)=>new Slot(s.role,s.x,Math.Min(91,s.y+(i==0?2:s.role=="LB"||s.role=="RB"?17:9))){duty=s.role=="CB"||s.role=="DM"?"defend":s.role=="ST"?"attack":"support"}).ToArray();
         }
+        public const float MentalityDepthShift=1.5f; // m : avancée du bloc avec le ballon par unité de mentalité (0-1)
         public Point Position(int slot, bool possession, float ballX)
         {
             var p = (possession ? withBall : withoutBall)[slot];
@@ -124,7 +145,7 @@ namespace Touchline.Core
             // position. Raising the line must compress, not translate, the block.
             const float DefensiveBandEnd=35,MidfieldBandEnd=55;
             float lineShare=Mathx.Clamp((MidfieldBandEnd-p.y)/(MidfieldBandEnd-DefensiveBandEnd),0,1);
-            var x=possession?baseX+ballX*.38f+(mentality-.5f)*12:baseX*.57f-10+(line-.45f)*27*lineShare+ballX*.24f;
+            var x=possession?baseX+ballX*.38f+(mentality-.5f)*MentalityDepthShift:baseX*.57f-10+(line-.45f)*LineHeightRange*lineShare+ballX*.24f;
             if(possession&&slot>0)x=Math.Min(x,ballX+24);
             // Board left is the player's left while facing the opposing goal.
             // Local attack is +X, whose left-hand flank is world +Z. Rotate
@@ -178,7 +199,7 @@ namespace Touchline.Core
         public bool goalAttempt, shotOnTarget, onTargetCounted,saveCredited;
         public int shotSide,saveSide;
     }
-    [Serializable] public class MatchEvent { public string kind, player, receiver, text; public float time, xg; public int side; public Point position; public bool hasOutgoingFitness; public float observedOutgoingFitness; }
+    [Serializable] public class MatchEvent { public string kind, player, receiver, text; public float time, xg; public int side; public Point position; public string assist; /* passeur décisif d'un but (id), null sinon ; absent des anciennes sauvegardes */ public bool hasOutgoingFitness; public float observedOutgoingFitness; }
     [Serializable] public class PendingSubstitution { public int side;public string outgoing,incoming; }
     [Serializable] public class TeamMetrics
     {
@@ -213,6 +234,9 @@ namespace Touchline.Core
         public List<string> restartWall=new List<string>();
         public int engineVersion=2, possessionSide=-1;
         public float turnoverAt=-100, shotXg;
+        public string assistFrom,assistTo;public float assistAt=-100;public int assistSide; // dernière passe vers un partenaire (passeur, receveur, instant, camp) pour créditer la passe décisive
+        public int turnoverPassed; // adversaires de champ derrière le ballon au moment de la dernière récupération (voir OutnumberedDefence)
+        public bool turnoverCounter; // le dernier ballon récupéré l'a été face à un bloc dépassé (contre-attaque, voir MatchTransition)
         // Explicit match delegation only; persisted so a resumed stoppage is not reviewed twice.
         public float delegatedReviewAt, delegatedStopUntil=-1; public bool delegatedHalfReviewed;
         public float awayReviewAt=480, awayBaseLine=.45f, awayBaseTempo=.5f, awayBaseRisk=.5f;

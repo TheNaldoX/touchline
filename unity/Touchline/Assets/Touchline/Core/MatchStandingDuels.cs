@@ -92,6 +92,7 @@ namespace Touchline.Core
         }
         // Called by the match loop before BeginStandingDuel, which stays a pure
         // reachability check. Only rolls when a poke is physically possible.
+        const float ChallengePressingBase=.75f,ChallengePressingSlope=.5f; // multiplicateur du rythme de tacle selon le pressing (0-1)
         bool CommitsToChallenge(Actor defender,Actor owner)
         {
             var b=State.ball;
@@ -101,7 +102,7 @@ namespace Touchline.Core
             float exposed=Point.Distance(owner.position,b.position);
             var t=Tactic(defender.side);
             float rate=ChallengeRatePerSecond
-                *(.55f+t.pressing*.9f)                                   // consignes : 0,55× (attentiste) à 1,45× (pressing max)
+                *(ChallengePressingBase+t.pressing*ChallengePressingSlope) // consignes : 0,80× (attentiste) à 1,20× (pressing max)
                 *(.75f+Skill(defender,"aggression")*.005f)               // tempérament : 0,75× à 1,25×
                 *(1+Math.Max(0,exposed-.45f)*2.5f);                      // ballon mal protégé : opportunité
             bool ownBox=owner.position.x*Direction(owner.side)>36&&Math.Abs(owner.position.z)<20.16f;
