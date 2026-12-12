@@ -1,0 +1,26 @@
+name: stadiums
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/db-polish]
+    paths: ['tools/OpenData/fetch_stadiums.py', '.github/workflows/stadiums.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Requetes Wikidata (CC0) par pays
+        run: |
+          mkdir -p out
+          python3 tools/OpenData/fetch_stadiums.py out/wikidata-stadiums.json 2>&1 | tee out/wikidata-stadiums.log
+          ls -l out
+      - name: Publier stadiums/ sur data/open-data
+        run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --branch data/open-data "$U" dd
+          mkdir -p dd/stadiums; cp out/wikidata-stadiums.json out/wikidata-stadiums.log dd/stadiums/
+          git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
+          git -C dd add -A; git -C dd commit -qm "stadiums ${{ github.run_id }}"; git -C dd push -q origin data/open-data
