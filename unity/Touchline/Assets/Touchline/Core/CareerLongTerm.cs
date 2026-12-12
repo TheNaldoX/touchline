@@ -51,6 +51,7 @@ namespace Touchline.Core
                 player.rating+=gain;foreach(var attribute in player.attributes??Array.Empty<AttributeValue>())attribute.value=Math.Min(99,attribute.value+gain);
                 person.growth=0;player.development=0;
             }
+            ApplyAnnualProgress(db);
             world.developmentReferences ??= new List<ClubDevelopmentReference>();
             var references=world.developmentReferences.ToDictionary(x=>x.club);
             var squads=db.players.Where(p=>p.team!="retired").GroupBy(p=>p.team).ToDictionary(g=>g.Key,g=>g.ToList());

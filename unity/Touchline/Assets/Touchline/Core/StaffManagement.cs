@@ -6,7 +6,9 @@ namespace Touchline.Core
 {
     [Serializable] public class StaffMember
     {
-        public string id,role,name,club,source,biography; public int tactics,coaching,judging,people,until; public long wage; public bool fictional=true;
+        public string id,role,name,club,source,biography; public int tactics,coaching,judging,people,until;
+        // Compétences des rôles spécialisés (0 = ancienne sauvegarde ou non applicable ; voir Core/Management/StaffDepth.cs).
+        public int judgingPotential,physio,attacking,defending,goalkeeping; public long wage; public bool fictional=true;
     }
     [Serializable] public class DelegationPlan
     {

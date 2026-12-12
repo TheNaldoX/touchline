@@ -73,7 +73,7 @@ namespace Touchline.Core
         {
             EnsureLife(db);OffPitch(allowSuspended:true,requireEmployment:false);if(match?.finished==true&&!life.recordedMatch)RecordMatch(db);
             if(life.day>=life.nextFixture)throw new InvalidOperationException("Une rencontre est prévue aujourd’hui. Jouez-la ou déléguez-la avant de continuer.");
-            life.day++;SynchronizePlayerAges(db);ProcessLoanParentWageChanges(db);StaffDay(db);
+            life.day++;SynchronizePlayerAges(db);ProcessLoanParentWageChanges(db);StaffDay(db);DepthDay(db);
             foreach(var p in life.players){var injury=Injury(p.id);
                 if(injury!=null){if(p.promiseUntil>=0)p.promiseUntil++;if(injury.treatment=="pending"&&life.day-injury.opened>=2){injury.treatment="conservative";Mail("Staff médical","Soins conservateurs engagés",db.Find(p.id).name+" : nous engageons les soins conservateurs en attendant une éventuelle autre décision.",p.id,"medical");}
                     if(injury.treatment!="pending")injury.remaining=Math.Max(0,injury.remaining-1);
@@ -86,7 +86,7 @@ namespace Touchline.Core
                     p.fitness=Mathx.Clamp(p.fitness+recovery+Level("medical")*.12f,20,100);
                     float risk=(life.training=="rest"||protectedDay||agreedRest?0:life.training=="heavy"?.0023f:.0008f)*(1+(100-p.fitness)/30)*(1-Level("medical")*.07f)*(p.rehabUntil>life.day?2:1)*FocusInjuryFactor()*InjuryProneness.Factor(db.Find(p.id));
                     if(Roll()<risk)OpenInjury(db,p.id,Roll()<.08f?"ligament":Roll()<.5f?"muscle":"bruise");
-                    var data=db.Find(p.id);if(!agreedRest&&(world==null||world.managerStatus=="employed")&&data.age<24&&data.rating<data.potential&&life.training!="rest"){p.growth=Math.Min(data.potential-data.rating,p.growth+(.003f+Level("training")*.0015f+Level("academy")*.001f)*(p.morale/100)*(.75f+Staff("fitness").coaching/40f)*IndividualGrowth(p.id));}
+                    var data=db.Find(p.id);if(!agreedRest&&(world==null||world.managerStatus=="employed")&&data.age<24&&data.rating<data.potential&&life.training!="rest"){p.growth=Math.Min(data.potential-data.rating,p.growth+(.003f+Level("training")*.0015f+Level("academy")*.001f)*(p.morale/100)*(.75f+Staff("fitness").coaching/40f)*IndividualGrowth(p.id)*GrowthSessionFactor());}
                 }
                 bool activeManager=world==null||world.managerStatus=="employed";
                 p.morale=activeManager?Mathx.Clamp(p.morale+(life.training=="heavy"&&p.fitness<75?-.4f:0),10,100):p.morale+(70-p.morale)*.01f;
