@@ -8,7 +8,7 @@ namespace Touchline.Core
         public const float OverlapOwnerLateralMin=14f;  // m : le porteur est dans le couloir (repère de l'équipe)
         public const float OverlapOwnerDepthMin=10f,OverlapOwnerDepthMax=40f; // m : abscisse du porteur (0 = ligne médiane)
         public const float OverlapReach=28f;            // m : distance maximale latéral-porteur
-        public const float OverlapLead=9f,OverlapOutside=5f; // m : avance sur le porteur ; écart vers l'extérieur
+        public const float OverlapLead=6f,OverlapOutside=5f; // m : avance sur le porteur ; écart vers l'extérieur
         public const float OverlapMinFitness=45f;       // condition physique minimale (0-100)
         public static bool IsFullBackRole(string role)=>role=="LB"||role=="RB"||role=="LWB"||role=="RWB";
         // Retourne la cible du débordement (repère de l'équipe) ou null.
@@ -21,7 +21,7 @@ namespace Touchline.Core
             if(player.x>owner.x+3||Point.Distance(player,owner)>OverlapReach)return null;
             return new Point(owner.x+OverlapLead,flank*Math.Min(31f,lateral+OverlapOutside));
         }
-        public const float OverlapRatePerSecond=.1f,OverlapSeconds=2.8f,OverlapAttackDuty=1.6f; // départs par seconde (porteur éligible), durée d'une course (s), facteur du latéral en « attack »
+        public const float OverlapRatePerSecond=.08f,OverlapSeconds=2.8f,OverlapAttackDuty=1.6f; // départs par seconde (porteur éligible), durée d'une course (s), facteur du latéral en « attack »
         void Overlap(Actor player,Actor owner,ref Point target)
         {
             if(owner==null||player==owner||player.slot==0||owner.side!=player.side)return;
