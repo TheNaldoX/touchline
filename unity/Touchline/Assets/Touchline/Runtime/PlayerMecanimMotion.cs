@@ -31,6 +31,7 @@ namespace Touchline
         const string IdleClip="Soccer Idle",JogClip="Jog Forward",DribbleClip="Dribble",KeeperIdleClip="Goalkeeper Idle";
         const string CapturedInsidePass="Rohr_08_Side_Foot_Kick";
         const string CapturedPowerKick="Rohr_09_Power_Kick",CapturedPlacedKick="Rohr_10_Penalty_Kick_01",CapturedDrivenKick="Rohr_11_Penalty_Kick_02";
+        const string VictoryClip="Victory";
         const string CapturedCelebration="Rohr_13_Goal_Celebration_02";
         const string CapturedTurnCelebration="Rohr_14_Goal_Celebration_03";
         const string CapturedThrow="Rohr_07_Throw_In",CapturedLowCatch="Rohr_17_Goalkeeper_Save_03";
@@ -68,7 +69,7 @@ namespace Touchline
             // Estimés (pas de membre dominant mesuré) : tête, tacle glissé, chute.
             {"Header",.55f},{"Receive Soccerball",.30f},{"Fallen Idle",0f},{"Standing Up",StandUpSkip},{"Soccer Header",.95f},{"Soccer Tackle",.45f},{"Soccer Trip",.70f},
             // Tacle debout (pied intérieur) : pic de vitesse du pied, comme la passe.
-            {"Soccer Pass (miroir)",.433f},
+            {"Soccer Pass (miroir)",.433f},{"Strike Forward Jog (miroir)",.467f},{"Chip (miroir)",.483f},{"Victory",0f},
             // Amortis : poitrine juste avant le recul maximal du buste (0,75 s), cuisse au plus haut du genou.
             {"Header Soccerball (1)",.65f},{"Kneeing Soccerball",.283f},{"Kneeing Soccerball (1)",.55f},
         };
@@ -137,6 +138,8 @@ namespace Touchline
                     clip=actor.actionKind=="shot"?(mecanimPoseSpeed>=RunningStrikeSpeed&&MecanimClips.ContainsKey(RunningStrikeClip)?RunningStrikeClip:leftFootedNow?"Kick Soccerball":"Kick Soccerball (1)"):actor.actionKind=="cross"||actor.actionKind=="switch"||actor.actionKind=="clearance"?"Chip":"Soccer Pass";
                     // The short-pass capture is right-footed; its mirrored clip keeps left-footed players consistent.
                     if(clip=="Soccer Pass"&&leftFootedNow&&MecanimClips.ContainsKey("Soccer Pass (miroir)"))clip="Soccer Pass (miroir)";
+                    // Frappe en course et centre : captures du pied droit, versions miroir pour les gauchers.
+                    if(leftFootedNow&&(clip==RunningStrikeClip||clip=="Chip")&&MecanimClips.ContainsKey(clip+" (miroir)"))clip+=" (miroir)";
                     // Slow right-foot deliveries only; deterministic variety, with the existing
                     // capture as fallback when the licensed personal pack is not installed.
                     if(!leftFootedNow&&ShortPass(actor)&&actor.actionHeight>0&&mecanimPoseSpeed<ReceiveMaxSpeed&&actor.actionSequence%3==2&&MecanimClips.ContainsKey(CapturedInsidePass))clip=CapturedInsidePass;
@@ -214,6 +217,7 @@ namespace Touchline
             // Gestes : nouveau geste → emplacement libre, fondu d'entrée, temps calé sur le contact.
             bool acting=MecanimAction(actor,out var clipName,out var simContact),turnGesture=false;
             string celebrationClip=(actor.actionSequence&1)==1&&MecanimClips.ContainsKey(CapturedTurnCelebration)?CapturedTurnCelebration:CapturedCelebration;
+            if(!MecanimClips.ContainsKey(celebrationClip)&&MecanimClips.ContainsKey(VictoryClip))celebrationClip=VictoryClip; // sans le pack prive : geste Mixamo « Victory »
             bool celebrating=!acting&&context.reaction==2&&context.reactionTime>=0&&context.reactionTime<3&&poseSpeed<ReceiveMaxSpeed&&(actor.action=="idle"||actor.action=="run")&&MecanimClips.ContainsKey(celebrationClip);
             if(celebrating){acting=true;clipName=celebrationClip;mecanimPhased=true;}
             if(!acting)acting=turnGesture=MecanimSharpTurn(actor,poseSpeed,carrying,out clipName);else turning=false;
