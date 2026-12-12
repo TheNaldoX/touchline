@@ -121,7 +121,7 @@ namespace Touchline.Editor
                 follow.clearFlags=CameraClearFlags.SolidColor;follow.backgroundColor=RenderSettings.fogColor;follow.targetTexture=target;follow.aspect=(float)width/height;
                 // Même post-traitement que la caméra de diffusion (étalonnage BroadcastGrade).
                 follow.GetUniversalAdditionalCameraData().renderPostProcessing=arena.MatchCamera.GetUniversalAdditionalCameraData().renderPostProcessing;
-                Vector3 focus=Vector3.zero,focusVelocity=Vector3.zero;float followHeight=3.4f,followHeightVelocity=0;int count=Mathf.RoundToInt(seconds*Fps);
+                Vector3 focus=Vector3.zero,focusVelocity=Vector3.zero;float followHeight=3.4f,followHeightVelocity=0,followBack=0,followBackVelocity=0;int count=Mathf.RoundToInt(seconds*Fps);
                 // Mesures de fluidité sur les 22 joueurs (rendu à 30 i/s) :
                 // glissement d'un pied posé (m/s), à-coup de trajectoire (variation
                 // d'accélération, m/s³) et vitesse de rotation (°/s).
@@ -156,7 +156,7 @@ namespace Touchline.Editor
                     if(fallPlayer!=null){int fallen=Array.FindIndex(sim.State.actors,a=>a.id==fallPlayer);if(fallen>=0)desired=arena.PlayerVisual(fallen).transform.position+Vector3.up*.9f;}
                     focus=i==0?desired:Vector3.SmoothDamp(focus,desired,ref focusVelocity,.35f,40,1f/Fps);
                     {var heads=new List<Vector3>(22);for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v!=null&&!sim.State.actors[k].sentOff)heads.Add(v.transform.position);}
-                     var basePosition=new Vector3(focus.x,3.4f,Mathf.Max(focus.z-12,-40));float wantedHeight=BroadcastFraming.ClearOccluders(basePosition,focus,heads,3.4f);
+                     var basePosition=new Vector3(focus.x,3.4f,Mathf.Max(focus.z-12,-40));float wantedBack=BroadcastFraming.NearCameraBackoff(basePosition,focus,heads);followBack=i==0?wantedBack:Mathf.SmoothDamp(followBack,wantedBack,ref followBackVelocity,.6f,20,1f/Fps);basePosition.z-=followBack;float wantedHeight=BroadcastFraming.ClearOccluders(basePosition,focus,heads,3.4f);
                      followHeight=i==0?wantedHeight:Mathf.SmoothDamp(followHeight,wantedHeight,ref followHeightVelocity,.5f,20,1f/Fps);basePosition.y=followHeight;follow.transform.position=basePosition;}follow.transform.LookAt(focus+Vector3.down*.2f); // caméra basse et proche, façon diffusion rapprochée
                     Capture(arena.MatchCamera,target,root,Path.Combine(broadcastDir,"frame-"+i.ToString("D4")+".jpg"));
                     if(i==0||i==count-1)diagnostics.AppendLine("frame "+i+" broadcast mean="+MeanColor(target)+" camera="+arena.MatchCamera.transform.position+" enabled="+arena.MatchCamera.enabled);

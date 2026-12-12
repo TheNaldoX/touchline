@@ -30,7 +30,7 @@ namespace Touchline
         // pilote l'allure du corps (cadence, mélange marche/course) sans paliers à 10 Hz.
         readonly MotionCurve rootCurve=new MotionCurve();Point poseVelocity;
         readonly LocomotionFacing actionTurn=new LocomotionFacing();bool actionTurnLive;
-        const float SoftActionTurnRate=300f,ActionTurnAcceleration=900f; // °/s, °/s² : tacle, contrôle, duel, gardien
+        const float SoftActionTurnRate=300f,TackleTurnRate=150f,ActionTurnAcceleration=900f; // °/s, °/s² : tacle, contrôle, duel, gardien
         // Lissage critique de la position affichée (secondes de retard au plus) : supprime les à-coups
         // d'accélération entre pas de simulation. Retard bien sous 0,15 s ; réduit près des contacts balle.
         Vector3 rootSmoothVelocity;float rootSmoothTime=SmoothFree;
@@ -135,7 +135,7 @@ namespace Touchline
                 // Rate-capped and eased in and out (angular acceleration), so a tackle or
                 // control never starts or ends a turn in one frame. Kicks keep the fast cap:
                 // the boot must face the ball at its fixed contact time.
-                float cap=actor.action=="kick"?ActionTurnRate:SoftActionTurnRate;
+                float cap=actor.action=="kick"?ActionTurnRate:actor.action=="tackle"?TackleTurnRate:SoftActionTurnRate;
                 if(!reset&&!actionTurnLive)actionTurn.Sample(transform.eulerAngles.y,0,0,true); // départ depuis l'orientation affichée : pas de saut
                 transform.rotation=Quaternion.Euler(0,actionTurn.Sample(facing*Mathf.Rad2Deg,0,dt,reset,cap,ActionTurnAcceleration),0);
                 actionTurnLive=true;

@@ -113,6 +113,19 @@ namespace Touchline
             }
             return result;
         }
+        // Recul (m) à ajouter à la caméra de suivi pour qu'aucun joueur ne passe à moins de minimum m devant elle
+        // (silhouette géante dans un coin de l'image même hors de la ligne de visée).
+        public const float NearCameraMinimum=6f,MaximumBackoff=8f; // m
+        public static float NearCameraBackoff(Vector3 camera,Vector3 subject,System.Collections.Generic.IList<Vector3> occluders)
+        {
+            var look=new Vector3(subject.x-camera.x,0,subject.z-camera.z);if(look.sqrMagnitude<.25f)return 0;look.Normalize();float back=0;
+            for(int i=0;i<occluders.Count;i++){
+                var offset=new Vector3(occluders[i].x-camera.x,0,occluders[i].z-camera.z);float distance=offset.magnitude;
+                if(distance>=NearCameraMinimum||Vector3.Dot(offset,look)<=0)continue; // derrière la caméra : invisible
+                back=Mathf.Max(back,NearCameraMinimum-distance);
+            }
+            return Mathf.Min(back,MaximumBackoff);
+        }
         static float Ramp(float from,float to,float value)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(from,to,value));
     }
 }
