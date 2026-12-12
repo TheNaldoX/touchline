@@ -205,3 +205,4 @@ Une ligne par pull request, la plus récente en haut.
 - Animations : les prises centrales à hauteur du buste utilisent une capture debout plutôt qu’un plongeon latéral, avec contact conservé.
 - Animations : import local des 21 captures Soccer d’Anderson Rohr et première variante de passe intérieure droite, synchronisée au ballon ; fichiers sous licence exclus du dépôt public.
 - Interface : effectif filtré/trié par `Core/PlayerListView` (nom sans accents, poste, groupe, tri Âge/Niveau/Valeur/Poste, ordre inversable), favoris épinglés (`Career.favouritePlayers`, étoile effectif/fiche, filtre Favoris du marché), panneau détail à droite sur écran déplié, toast non bloquant, forme V/N/D, raccourcis et joueurs suivis sur le bureau, confirmation du retrait d'offre.
+- Interface : rangée d'accès rapide (plié), fiches de résumé de match (bureau, calendrier), `Career.matchSummaries`.

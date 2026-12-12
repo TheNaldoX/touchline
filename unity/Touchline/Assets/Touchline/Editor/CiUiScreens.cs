@@ -94,6 +94,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-recruitment-cache-",StringComparison.Ordinal))return BuildRecruitmentCacheSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSnapshotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-dashboard-results-",StringComparison.Ordinal))return BuildDashboardResultsSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-ergo-pages",StringComparison.Ordinal))return BuildErgoPagesSteps();
             if(Path.GetFileName(Output).StartsWith("ui-press-interview-",StringComparison.Ordinal))return BuildPressInterviewSteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
@@ -278,6 +279,26 @@ namespace Touchline.Editor
                 list.Add(()=>{if(!Root.Q("press-room").ClassListContains("press-room-discussion"))throw new Exception("Press decor not condensed");var lastAnswer=Root.Q<Button>("press-answer-protect");if(lastAnswer.worldBound.yMax>lastAnswer.GetFirstAncestorOfType<ScrollView>().contentViewport.worldBound.yMax)throw new Exception("Final answer needs scrolling");Capture(screen.tag+"-question-3");string expected=Core.Career.PressReply(App.Career.Conference("before"),2,"ambition");Click("press-answer-ambition");if(App.Career.world.press.Count!=1||App.Career.world.press[0].replies.Length!=3||App.Career.world.press[0].replies[2]!=expected)throw new Exception("Missing complete transcript");if(Root.Q("press-interview")!=null)throw new Exception("Interview not closed");});
             }
             audit.AppendLine("Trois questions et phrases concrètes, aucun effet avant fin, trois réponses archivées, deux formats. Salle stylisée UI, pas environnement3D.");return list;
+        }
+        // Pages de l'ergonomie : bureau avec fiche de match et raccourcis, effectif, Direction (7 onglets), Statistiques, fiche joueur (onglets).
+        static List<Action> BuildErgoPagesSteps()
+        {
+            var list=new List<Action>();string playerId=null;
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);playerId=squad[0].id;c.ToggleFavourite(squad[0].id);c.ToggleFavourite(squad[1].id);
+                var opp=c.world.fixtures.First(x=>x.home==c.club||x.away==c.club);string opponent=opp.home==c.club?opp.away:opp.home;
+                c.matchSummaries.Add(new MatchSummary{day=c.life.day,league=opp.league,opponent=opponent,home=true,goalsFor=2,goalsAgainst=1,shotsFor=14,shotsAgainst=6,onTargetFor=6,onTargetAgainst=2,possessionFor=58,xgFor=1.8f,xgAgainst=.7f,motm=squad[0].id,motmName=squad[0].name,motmRating=8.1f,minutesPlayed=90,scorers=new List<string>{squad[2].name+" 23'",squad[3].name+" 67'"},opponentScorers=new List<string>{"Joueur adverse 50'"}});});
+            foreach(var s in Screens){var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Club");});
+                list.Add(()=>{Capture(screen.tag+"-ergo-bureau");Root.Q<ScrollView>("manager-dashboard").ScrollTo(Root.Q("match-summary"));});
+                list.Add(()=>{Capture(screen.tag+"-ergo-resume");Call("Navigate","Effectif");});
+                list.Add(()=>Capture(screen.tag+"-ergo-effectif"));
+                list.Add(()=>Call("Navigate","Direction"));
+                foreach(var tab in new[]{"Conseil","Stade","Supporteurs","Revenus","Vie du club","Légendes","Réseau"}){var t=tab;list.Add(()=>{Click("direction-tab-"+t);});list.Add(()=>Capture(screen.tag+"-ergo-direction-"+t.Replace(' ','-')));}
+                list.Add(()=>Call("Navigate","Statistiques"));list.Add(()=>Capture(screen.tag+"-ergo-statistiques"));
+                list.Add(()=>{Call("Navigate","Club");App.PlayerProfile(playerId);});
+                foreach(var tab in new[]{"Vue d’ensemble","Statistiques","Contrat","Sources"}){var t=tab;list.Add(()=>Click(t));list.Add(()=>Capture(screen.tag+"-ergo-profil-"+t.Replace(' ','-').Replace('’','-')));}
+            }
+            return list;
         }
         static List<Action> BuildDashboardResultsSteps()
         {

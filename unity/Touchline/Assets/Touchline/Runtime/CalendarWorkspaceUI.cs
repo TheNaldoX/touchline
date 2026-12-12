@@ -68,7 +68,7 @@ namespace Touchline
             parent.name="calendar-day-agenda";Text(parent,CalendarDate(calendarSelectedDay,"dddd dd MMMM yyyy"),"section-title");
             if(calendarSelectedDay==Career.life.day)Text(parent,"Aujourd’hui dans votre carrière","eyebrow");
             var fixtures=CalendarFixtures().Where(f=>f.day==calendarSelectedDay).ToArray();
-            foreach(var f in fixtures){var row=Card(parent,"calendar-event");Text(row,Career.CompetitionName(Database,f.league),"eyebrow");Text(row,ClubName(f.home)+"  "+(f.played?f.hg+" – "+f.ag:"—")+"  "+ClubName(f.away),"calendar-event-title");Text(row,f.played?"Rencontre jouée":f.published?"Date publiée":"Date simulée / tour conditionnel","muted");Button(row,"Détails",()=>CalendarFixtureDialog(f));}
+            foreach(var f in fixtures){var row=Card(parent,"calendar-event");Text(row,Career.CompetitionName(Database,f.league),"eyebrow");Text(row,ClubName(f.home)+"  "+(f.played?f.hg+" – "+f.ag:"—")+"  "+ClubName(f.away),"calendar-event-title");Text(row,f.played?"Rencontre jouée":f.published?"Date publiée":"Date simulée / tour conditionnel","muted");var summary=Career.SummaryFor(f);if(summary!=null)Text(row,MatchSummaryLine(summary),"muted");Button(row,"Détails",()=>CalendarFixtureDialog(f));}
             bool own=calendarCompetition=="Mon club";
             var camps=Career.camps.Where(c=>own&&(c.club==null||c.club==Career.club)&&c.status!="cancelled"&&calendarSelectedDay>=c.start&&calendarSelectedDay<c.end).ToArray();
             foreach(var camp in camps){Text(parent,"Stage · "+CampName(camp.kind),"calendar-event-title");Text(parent,CalendarDate(camp.start)+" → "+CalendarDate(camp.end)+" · "+Money(camp.cost)+" déjà réservé","muted");}
@@ -82,6 +82,7 @@ namespace Touchline
             var panel=Modal("Le rendez-vous");panel.name="calendar-fixture";var body=Scroll(panel);
             Text(body,CalendarDate(f.day,"dddd dd MMMM yyyy"),"eyebrow");Heading(body,ClubName(f.home)+" — "+ClubName(f.away));Text(body,Career.CompetitionName(Database,f.league),"section-title");
             if(f.played)Text(body,"Résultat : "+f.hg+" – "+f.ag,"display-title");if(f.penHome>0||f.penAway>0)Text(body,"Tirs au but : "+f.penHome+" – "+f.penAway);
+            var fixtureSummary=Career.SummaryFor(f);if(fixtureSummary!=null)MatchSummaryCard(body,fixtureSummary,false);
             Text(body,"Lieu : "+(string.IsNullOrEmpty(f.venue)?"Non renseigné":f.venue),"muted");Text(body,f.published?"Date publiée":"Date simulée / tour conditionnel","muted");if(!string.IsNullOrEmpty(f.source))Text(body,f.source,"footnote");
             var actions=Row(panel,"calendar-actions");Button(actions,"Club à domicile",()=>ClubProfile(f.home));Button(actions,"Club visiteur",()=>ClubProfile(f.away));
             if(CalendarOwn(f)&&!f.played&&Career.NextFixture()?.id==f.id)Button(actions,"Préparer le match",()=>{CloseModal();Navigate("Match");}).AddToClassList("primary");

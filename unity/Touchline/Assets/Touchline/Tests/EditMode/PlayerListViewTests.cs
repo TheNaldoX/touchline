@@ -71,5 +71,13 @@ namespace Touchline.Tests
             var seq=new[]{"V","V","N","D","V"};
             Assert.AreEqual(10,FormGuide.Points(seq));Assert.AreEqual("3V 1N 1D",FormGuide.Summary(seq));Assert.AreEqual("0V 0N 0D",FormGuide.Summary(null));
         }
+        [Test] public void QuickAccessPutsRecentFirstAndSkipsBarAndCurrentPage()
+        {
+            var bar=new[]{"Club","Effectif","Tactique","Messages","Plus"};
+            var r=QuickAccess.Pick(new[]{"Finances","Effectif","Réglages","Finances","Direction"},bar,"Direction",5);
+            Assert.AreEqual(new[]{"Finances","Match","Recrutement","Calendrier","Statistiques"},r.ToArray());
+            Assert.AreEqual(2,QuickAccess.Pick(null,bar,null,2).Count);
+            Assert.IsFalse(QuickAccess.Pick(new[]{"Match"},bar,"Match",8).Contains("Match"));
+        }
     }
 }

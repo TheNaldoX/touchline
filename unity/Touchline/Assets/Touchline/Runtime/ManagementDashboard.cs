@@ -65,6 +65,7 @@ namespace Touchline
         void ManagerSportingSummary(VisualElement parent)
         {
             if(Career.world==null)return;
+            var lastSummary=Career.LastMatchSummary;if(lastSummary!=null)MatchSummaryCard(parent,lastSummary);
             var grid=Row(parent,"manager-work-grid");grid.name="manager-sporting-summary";
             var results=Card(grid,"manager-work-card");results.name="manager-recent-results";Text(results,"DERNIERS RÉSULTATS","eyebrow");
             var recent=Career.world.history.Concat(Career.world.fixtures).Where(f=>f.played&&f.day<=Career.life.day&&(f.home==Career.club||f.away==Career.club)).GroupBy(f=>f.id).Select(g=>g.First()).OrderByDescending(f=>f.day).ThenByDescending(f=>f.id,StringComparer.Ordinal).Take(5).ToArray();
