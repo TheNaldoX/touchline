@@ -94,6 +94,24 @@ namespace Touchline.Tests
             Assert.IsFalse(MatchSimulation.OverlapTarget("LB","support",20f,80f,behind,new Point(25,-22),"LW").HasValue,"porteur du côté opposé");
             Assert.IsFalse(MatchSimulation.OverlapTarget("LB","support",20f,30f,behind,wing,"LW").HasValue,"latéral épuisé");
         }
+        [Test] public void CornerPlanCoversAllRoutinesAndSkewsWithCrossing()
+        {
+            Assert.AreEqual("central",MatchSimulation.ChooseCornerPlan(0f,50f));
+            Assert.AreEqual("short",MatchSimulation.ChooseCornerPlan(.999f,50f));
+            Assert.AreEqual("near",MatchSimulation.ChooseCornerPlan(MatchSimulation.CornerPlanCentral+.001f,50f));
+            Assert.AreEqual("far",MatchSimulation.ChooseCornerPlan(MatchSimulation.CornerPlanCentral+MatchSimulation.CornerPlanNear+.001f,50f));
+            // Un très bon centreur vise plus souvent le second poteau : même tirage, plan différent à la frontière.
+            float edge=MatchSimulation.CornerPlanCentral-.005f;
+            Assert.AreEqual("central",MatchSimulation.ChooseCornerPlan(edge,50f));
+            Assert.AreNotEqual("central",MatchSimulation.ChooseCornerPlan(edge,95f));
+            Assert.Greater(MatchSimulation.CornerPlanCentral,.5f,"corners variés mais le centre reste la base");
+        }
+        [Test] public void CornerDefenceGuardsGrowFromManToZonal()
+        {
+            Assert.AreEqual(0,MatchSimulation.ZoneGuardCount("auto"));
+            Assert.AreEqual(0,MatchSimulation.ZoneGuardCount("man"));
+            Assert.Less(MatchSimulation.ZoneGuardCount("mixed"),MatchSimulation.ZoneGuardCount("zonal"));
+        }
         [Test] public void MentalityShiftsTheBlockWithTheBallByTheDeclaredDepth()
         {
             var calm=new Tactic{mentality=.2f};var bold=new Tactic{mentality=.8f};

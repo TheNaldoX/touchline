@@ -117,6 +117,7 @@ namespace Touchline.Core
                 if(target!=null)Pass(p,target,delivery);
                 else Flight(p,null,"clearance",new Point(Direction(p.side)*8,Math.Sign(p.position.z+.01f)*27),.11f,2.6f,8);
             }
+            if(phase=="corner")SetCornerZones(1-p.side,spot);
             if(phase!="throw-in"){m.ball.start=spot;m.ball.fixedStart=true;p.actionTarget=spot;}
         }
         Actor FreeKickCombination(Actor taker)

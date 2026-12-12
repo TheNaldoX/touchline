@@ -111,6 +111,7 @@ namespace Touchline.Core
         {
             if(State.HalfDuration==2700)duration=kind=="goal"?45:kind=="goal-kick"?28:kind=="throw-in"?18:kind=="free-kick"?27:kind=="corner"?35:kind=="penalty"?45:duration;
             foreach(var p in State.actors)p.runBehind=0; // a stoppage ends every run in behind
+            cornerPlan=null;cornerZone=null;
             foreach(var p in State.actors)if(!string.IsNullOrEmpty(p.tackleOpponent)){p.tackleOpponent=null;if(p.action=="tackle"){p.action="idle";p.actionTime=0;}}
             foreach(var actor in State.actors)if(PreparingFootDelivery(actor)){actor.action="idle";actor.actionTime=0;}
             State.phase=kind;State.restartSide=side;State.restart=duration;State.restartTaker=null;State.restartWall=new List<string>();State.indirectRestart=false;State.ball=new BallState{position=position,previous=position,side=side,lastTouch=side};State.carryTime=0;State.turnoverAt=-100;
