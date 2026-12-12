@@ -55,7 +55,7 @@ namespace Touchline.Editor
                         if(Arg("-touchlineFilmSeconds",null)==null)seconds=GoalFilmSeconds;break;
                     }
                 }
-                if(Arg("-touchlineFilmDuel","")=="true"){
+                if(Arg("-touchlineFilmDuel","")=="true"||name.Contains("duel")){
                     var probe=NewMatch(seed);
                     bool Tackling()=>probe.State.actors.Any(p=>p.action=="tackle"&&p.actionKind==MatchSimulation.StandingDuel&&p.tackleWithdrawFrom<=0);
                     while(!probe.State.halfTime&&!probe.State.finished&&!Tackling())probe.Advance(MatchSimulation.Step);
