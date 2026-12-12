@@ -1347,3 +1347,68 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .position-natural { background-color: rgb(110,200,130); }
 .position-accomplished { background-color: rgb(232,208,110); }
 .position-competent { background-color: rgb(240,160,90); }
+
+/* Ergonomie : toast, panneau détail de l'effectif (écran déplié), favoris, états vides. */
+.toast { position: absolute; left: 50%; bottom: 84px; translate: -50% 0; max-width: 88%; padding: 12px 18px; border-radius: 10px; background-color: rgb(20,52,50); border-width: 1px; border-color: rgb(86,161,145); color: rgb(226,248,240); font-size: 15px; white-space: normal; -unity-text-align: middle-center; }
+.empty-card { margin: 12px 0; padding: 18px; border-radius: 8px; border-width: 1px; border-color: rgb(37,55,69); background-color: rgb(14,29,42); }
+.empty-card > .empty-state { white-space: normal; }
+.squad-split { flex-direction: row; flex-wrap: nowrap; align-items: stretch; min-height: 120px; }
+.squad-split > .squad-list { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.squad-detail { width: 300px; flex-shrink: 0; margin-left: 10px; padding: 12px; border-radius: 8px; border-width: 1px; border-color: rgb(37,55,69); background-color: rgb(14,29,42); }
+.squad-detail-status { color: rgb(125,215,188); font-size: 13px; margin: 4px 0 8px; }
+.squad-detail-facts { flex-wrap: wrap; margin-bottom: 6px; }
+.squad-detail-fact { margin: 0 14px 8px 0; }
+.squad-detail-value { font-size: 16px; -unity-font-style: bold; }
+.squad-detail-actions { flex-wrap: wrap; margin-top: 8px; }
+.squad-detail-actions > Button { min-height: 48px; flex-grow: 1; margin: 2px; }
+.squad-player-row.squad-selected { background-color: rgb(24,60,62); border-left-width: 3px; border-left-color: rgb(131,230,200); }
+.squad-fav { min-width: 48px; min-height: 48px; padding: 0; margin: 0 2px 0 0; font-size: 22px; background-color: rgba(0,0,0,0); border-width: 0; color: rgb(146,169,184); flex-shrink: 0; }
+.squad-fav-on { color: rgb(242,201,76); }
+.form-strip { flex-wrap: wrap; align-items: center; margin: 2px 0 8px; }
+.form-chip { width: 30px; height: 30px; margin: 0 4px 0 0; border-radius: 15px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 14px; color: rgb(10,24,30); }
+.form-win { background-color: rgb(115,216,183); }
+.form-draw { background-color: rgb(196,205,212); }
+.form-loss { background-color: rgb(235,128,118); }
+.form-strip > .muted { margin-left: 8px; }
+.quick-actions { flex-wrap: wrap; margin: 4px 0 8px; }
+.quick-action { min-height: 48px; flex-grow: 1; flex-basis: 28%; margin: 3px; padding: 6px 10px; }
+.manager-favourites { margin-top: 8px; }
+.squad-sort-dir { min-width: 48px; }
+.squad-split-on .squad-row-fitness { display: none; }
+.squad-split-on .squad-row-name { white-space: normal; }
+.squad-detail { width: 280px; overflow: hidden; }
+.squad-detail Label { margin-top: 2px; margin-bottom: 2px; }
+.squad-detail .section-title { font-size: 20px; }
+.squad-detail-facts { flex-shrink: 0; margin-top: 4px; margin-bottom: 10px; }
+.squad-detail-fact { flex-shrink: 0; }
+.squad-detail-actions { flex-shrink: 0; }
+/* Rangée d'accès rapide (plié) : défilement horizontal, cibles 48 dp. */
+.quick-bar { flex-shrink: 0; height: 52px; margin-top: 6px; }
+.quick-bar .unity-scroll-view__content-container { flex-direction: row; }
+.quick-chip { min-height: 48px; min-width: 96px; margin: 2px 4px 2px 0; padding: 4px 14px; font-size: 14px; border-radius: 24px; flex-shrink: 0; }
+.live-match .quick-bar { display: none; }
+.compact .quick-actions { display: none; }
+/* Fiche de résumé de match. */
+.match-summary { margin: 6px 0; padding: 14px; border-left-width: 4px; }
+.match-summary-win { border-left-color: rgb(115,216,183); }
+.match-summary-draw { border-left-color: rgb(196,205,212); }
+.match-summary-loss { border-left-color: rgb(235,128,118); }
+.match-summary-stats { flex-wrap: wrap; margin: 8px 0 4px; }
+.match-summary-stat { min-width: 80px; flex-grow: 1; margin: 0 8px 6px 0; }
+.match-summary-value { font-size: 16px; -unity-font-style: bold; }
+.match-summary-motm { min-height: 48px; margin: 4px 0 0; -unity-text-align: middle-left; padding: 6px 12px; }
+/* Direction : onglets sur une seule rangée défilante (plié : 3 rangées avant). */
+.direction-tabs { flex-wrap: nowrap; flex-shrink: 0; height: 56px; margin-bottom: 6px; }
+.direction-tabs .unity-scroll-view__content-container { flex-direction: row; flex-wrap: nowrap; }
+.direction-tabs .unity-scroll-view__content-container > Button { flex-grow: 0; flex-shrink: 0; min-width: 104px; min-height: 48px; margin: 2px 4px 2px 0; }
+.match-summary-stat { min-width: 70px; }
+.match-summary-motm { white-space: normal; }
+.stats-boards { flex-wrap: wrap; align-items: stretch; }
+.stats-boards > .card { flex-grow: 1; flex-basis: 30%; min-width: 240px; margin: 6px; }
+.narrow .stats-boards > .card { flex-basis: 100%; min-width: 0; margin-left: 0; margin-right: 0; }
+/* Fiche joueur : onglets sur une rangée défilante (2 rangées avant en plié). */
+.profile-tabs, .narrow .profile-tabs { flex-wrap: nowrap; flex-shrink: 0; height: 56px; }
+.profile-tabs .unity-scroll-view__content-container { flex-direction: row; flex-wrap: nowrap; }
+.profile-tabs .unity-scroll-view__content-container > Button, .narrow .profile-tabs .unity-scroll-view__content-container > Button { flex-grow: 0; flex-shrink: 0; min-width: 100px; min-height: 48px; font-size: 13px; padding: 5px 12px; margin: 2px 4px 2px 0; }
+.stats-boards { align-items: flex-start; }
+.stats-boards > .card { flex-basis: 45%; }

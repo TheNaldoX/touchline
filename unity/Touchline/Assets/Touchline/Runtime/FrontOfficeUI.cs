@@ -14,7 +14,7 @@ namespace Touchline
         void DirectionPage()
         {
             Heading(content,"Direction");
-            var tabs=Row(content,"finance-tabs");tabs.AddToClassList("direction-tabs");
+            var tabsScroll=new ScrollView(ScrollViewMode.Horizontal){name="direction-tab-scroll"};tabsScroll.AddToClassList("direction-tabs");tabsScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;content.Add(tabsScroll);var tabs=tabsScroll.contentContainer;
             foreach(var tab in DirectionTabs){var captured=tab;var b=Button(tabs,tab,()=>{directionTab=captured;Build();});b.name="direction-tab-"+tab;b.EnableInClassList("active",directionTab==tab);}
             var s=Scroll(content);s.name="direction-workspace";s.AddToClassList("direction-body");
             var fo=Career.EnsureFrontOffice(Database);

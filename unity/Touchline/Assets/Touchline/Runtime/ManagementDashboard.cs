@@ -24,6 +24,8 @@ namespace Touchline
             ManagerFixtureCard(top,fixture,employed);
             ManagerDecisionCard(top,employed);
             if(!employed){ManagerInbox(s);return;}
+            var quick=Row(s,"quick-actions");quick.name="manager-quick-actions";
+            foreach(var q in new[]{"Effectif","Tactique","Recrutement","Calendrier","Statistiques","Finances"}){var target=q;var b=Button(quick,PageLabel(q),()=>Navigate(target));b.AddToClassList("quick-action");b.name="manager-quick-"+q;}
             ManagerSportingSummary(s);
 
             var metrics=Row(s,"manager-metrics");
@@ -34,6 +36,7 @@ namespace Touchline
             float morale=life.players.Count==0?0:(float)life.players.Average(p=>p.morale);
             ManagerMetric(metrics,"VESTIAIRE",morale.ToString("0")+" %","Moral moyen · contacts","Messages",morale<50);
 
+            ManagerFavourites(s);
             var work=Row(s,"manager-work-grid");var training=Card(work,"manager-work-card");
             Text(training,"PERFORMANCE / PROCHAINE JOURNÉE","eyebrow");Text(training,"La charge du groupe","section-title");
             bool delegationRequested=life.staff?.training==true;
@@ -62,9 +65,11 @@ namespace Touchline
         void ManagerSportingSummary(VisualElement parent)
         {
             if(Career.world==null)return;
+            var lastSummary=Career.LastMatchSummary;if(lastSummary!=null)MatchSummaryCard(parent,lastSummary);
             var grid=Row(parent,"manager-work-grid");grid.name="manager-sporting-summary";
             var results=Card(grid,"manager-work-card");results.name="manager-recent-results";Text(results,"DERNIERS RÉSULTATS","eyebrow");
             var recent=Career.world.history.Concat(Career.world.fixtures).Where(f=>f.played&&f.day<=Career.life.day&&(f.home==Career.club||f.away==Career.club)).GroupBy(f=>f.id).Select(g=>g.First()).OrderByDescending(f=>f.day).ThenByDescending(f=>f.id,StringComparer.Ordinal).Take(5).ToArray();
+            if(recent.Length>0){var letters=recent.Select(f=>FormGuide.Letter(f.home==Career.club,f.hg,f.ag)).ToArray();var form=Row(results,"form-strip");form.name="manager-form";foreach(var l in letters.Reverse()){var chip=Text(form,l,"form-chip");chip.AddToClassList(l==FormGuide.Win?"form-win":l==FormGuide.Loss?"form-loss":"form-draw");}Text(form,FormGuide.Summary(letters)+" · "+FormGuide.Points(letters)+" pts","muted");}
             foreach(var f in recent){var row=Card(results,"manager-result");Text(row,ClubName(f.home)+"  "+f.hg+" – "+f.ag+"  "+ClubName(f.away),"section-title");Text(row,FixtureDay(f)+" · "+Career.CompetitionName(Database,f.league),"muted");}
             if(recent.Length==0)Text(results,"Aucun match disputé pour le moment.","muted");
             Button(results,"Calendrier et résultats",()=>Navigate("Calendrier"));
@@ -77,6 +82,16 @@ namespace Touchline
             int first=Math.Max(0,Math.Min(rank-2,table.Count-5));
             for(int i=first;i<Math.Min(table.Count,first+5);i++){var t=table[i];var row=Row(standings,"calendar-table-row");row.name="manager-standing-"+t.club;Text(row,(i+1)+". "+ClubName(t.club)+(t.club==Career.club?" · vous":""),"calendar-team");Text(row,t.played+" / "+(t.gf-t.ga)+" / "+t.points);}
             Button(standings,"Classement complet",()=>{calendarCompetition=division.id;Navigate("Calendrier");});
+        }
+        // Joueurs épinglés : état en un coup d'oeil et accès direct à la fiche.
+        void ManagerFavourites(VisualElement parent)
+        {
+            var pinned=(Career.favouritePlayers??new System.Collections.Generic.List<string>()).Select(Database.Find).Where(p=>p!=null).Take(6).ToArray();
+            var card=Card(parent,"manager-favourites");card.name="manager-favourites";Text(card,"JOUEURS SUIVIS","eyebrow");
+            if(pinned.Length==0){Text(card,"Aucun joueur épinglé. Touchez l’étoile dans l’effectif pour suivre un joueur ici.","empty-state");return;}
+            foreach(var p in pinned){var id=p.id;bool mine=p.team==Career.club;var row=Button(card,"",()=>PlayerProfile(id));row.AddToClassList("manager-message");row.name="manager-favourite-"+id;
+                Text(row,p.name+" · "+FrenchFootballPositions.CompactList(p.positions??new[]{p.position})+" · "+p.age+" ans","manager-message-title").pickingMode=PickingMode.Ignore;
+                Text(row,mine?SquadStatus(p)+" · condition "+PlayerFitness(p).ToString("0")+" %":ClubName(p.team)+" · valeur "+Money(p.value),"manager-message-meta").pickingMode=PickingMode.Ignore;}
         }
         void ManagerInbox(VisualElement parent)
         {
