@@ -1,0 +1,3642 @@
+[
+ {
+  "clip": "Baseball Pitching",
+  "frames": 157,
+  "fps": 30,
+  "duration_s": 5.233,
+  "loop": false,
+  "hips_speed_mean": 0.31,
+  "hips_net_xy_m": 0.125,
+  "hips_z_min": 0.846,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 106,
+    "mean": 0.087,
+    "p95": 0.617
+   },
+   "Right": {
+    "n": 101,
+    "mean": 0.041,
+    "p95": 0.169
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.087,
+    "p95": 0.614,
+    "belt": 0.003
+   },
+   "Right": {
+    "mean": 0.041,
+    "p95": 0.17,
+    "belt": 0.002
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "RightToeBase",
+    107,
+    276.0
+   ]
+  ],
+  "hips_accel_max": 11.5,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Chip",
+  "frames": 51,
+  "fps": 30,
+  "duration_s": 1.7,
+  "loop": false,
+  "hips_speed_mean": 3.16,
+  "hips_net_xy_m": 5.25,
+  "hips_z_min": 0.813,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 7,
+    "mean": 0.141,
+    "p95": 0.254
+   },
+   "Right": {
+    "n": 12,
+    "mean": 0.311,
+    "p95": 0.899
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.139,
+    "p95": 0.244,
+    "belt": 0.031
+   },
+   "Right": {
+    "mean": 0.291,
+    "p95": 0.898,
+    "belt": 0.098
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 19.4,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Dribble",
+  "frames": 53,
+  "fps": 30,
+  "duration_s": 1.767,
+  "loop": true,
+  "hips_speed_mean": 2.791,
+  "hips_net_xy_m": 4.835,
+  "hips_z_min": 0.898,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 7,
+    "mean": 0.078,
+    "p95": 0.156
+   },
+   "Right": {
+    "n": 12,
+    "mean": 0.682,
+    "p95": 3.059
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.072,
+    "p95": 0.152,
+    "belt": 0.038
+   },
+   "Right": {
+    "mean": 0.659,
+    "p95": 2.922,
+    "belt": 0.138
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 18.4,
+  "seam": {
+   "seam_deg": 3.7,
+   "median_step_deg": 22.9,
+   "ratio": 0.16,
+   "closed": false,
+   "foot_rel_cm": 1.7
+  },
+  "used": true,
+  "issues": [
+   [
+    "pied pose p95 3.1 m/s",
+    "defaut"
+   ]
+  ]
+ },
+ {
+  "clip": "Fallen Idle",
+  "frames": 46,
+  "fps": 30,
+  "duration_s": 1.533,
+  "loop": true,
+  "hips_speed_mean": 0.018,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.211,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 3.2
+  },
+  "slide": {
+   "Right": {
+    "n": 45,
+    "mean": 0.0,
+    "p95": 0.0
+   }
+  },
+  "slide_resid": {
+   "Right": {
+    "mean": 0.0,
+    "p95": 0.0,
+    "belt": 0.0
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 0.4,
+  "seam": {
+   "seam_deg": 0.1,
+   "median_step_deg": 1.4,
+   "ratio": 0.04,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": true,
+  "issues": [
+   [
+    "penetration 3.2 cm",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Body Block (1)",
+  "frames": 75,
+  "fps": 30,
+  "duration_s": 2.5,
+  "loop": false,
+  "hips_speed_mean": 0.962,
+  "hips_net_xy_m": 0.631,
+  "hips_z_min": 0.178,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 5.7
+  },
+  "slide": {
+   "Left": {
+    "n": 18,
+    "mean": 0.13,
+    "p95": 0.45
+   },
+   "Right": {
+    "n": 35,
+    "mean": 0.537,
+    "p95": 1.888
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.13,
+    "p95": 0.449,
+    "belt": 0.002
+   },
+   "Right": {
+    "mean": 0.534,
+    "p95": 1.876,
+    "belt": 0.019
+   }
+  },
+  "jitter_n": 5,
+  "jitter_top": [
+   [
+    "RightHand",
+    23,
+    332.0
+   ],
+   [
+    "RightShoulder",
+    51,
+    294.0
+   ],
+   [
+    "RightHand",
+    46,
+    266.0
+   ]
+  ],
+  "hips_accel_max": 32.0,
+  "used": false,
+  "issues": [
+   [
+    "penetration 5.7 cm",
+    "voulu"
+   ],
+   [
+    "pied pose p95 1.9 m/s",
+    "voulu"
+   ],
+   [
+    "5 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Body Block (2)",
+  "frames": 104,
+  "fps": 30,
+  "duration_s": 3.467,
+  "loop": false,
+  "hips_speed_mean": 0.735,
+  "hips_net_xy_m": 0.866,
+  "hips_z_min": 0.184,
+  "pen_cm": {
+   "Left": 5.8,
+   "Right": 0.5
+  },
+  "slide": {
+   "Left": {
+    "n": 44,
+    "mean": 0.181,
+    "p95": 0.735
+   },
+   "Right": {
+    "n": 34,
+    "mean": 0.055,
+    "p95": 0.246
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.181,
+    "p95": 0.736,
+    "belt": 0.0
+   },
+   "Right": {
+    "mean": 0.055,
+    "p95": 0.247,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "LeftToeBase",
+    23,
+    387.0
+   ]
+  ],
+  "hips_accel_max": 19.4,
+  "used": false,
+  "issues": [
+   [
+    "penetration 5.8 cm",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Body Block",
+  "frames": 80,
+  "fps": 30,
+  "duration_s": 2.667,
+  "loop": false,
+  "hips_speed_mean": 0.959,
+  "hips_net_xy_m": 0.734,
+  "hips_z_min": 0.169,
+  "pen_cm": {
+   "Left": 5.1,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 41,
+    "mean": 0.549,
+    "p95": 1.451
+   },
+   "Right": {
+    "n": 26,
+    "mean": 0.082,
+    "p95": 0.271
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.556,
+    "p95": 1.335,
+    "belt": 0.196
+   },
+   "Right": {
+    "mean": 0.081,
+    "p95": 0.27,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 3,
+  "jitter_top": [
+   [
+    "RightHand",
+    21,
+    632.0
+   ],
+   [
+    "LeftFoot",
+    28,
+    326.0
+   ],
+   [
+    "LeftHand",
+    61,
+    293.0
+   ]
+  ],
+  "hips_accel_max": 43.7,
+  "used": false,
+  "issues": [
+   [
+    "penetration 5.1 cm",
+    "voulu"
+   ],
+   [
+    "pied pose p95 1.5 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Catch (1)",
+  "frames": 83,
+  "fps": 30,
+  "duration_s": 2.767,
+  "loop": false,
+  "hips_speed_mean": 0.58,
+  "hips_net_xy_m": 0.573,
+  "hips_z_min": 0.707,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 47,
+    "mean": 0.14,
+    "p95": 0.755
+   },
+   "Right": {
+    "n": 45,
+    "mean": 0.12,
+    "p95": 0.551
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.132,
+    "p95": 0.751,
+    "belt": 0.016
+   },
+   "Right": {
+    "mean": 0.118,
+    "p95": 0.545,
+    "belt": 0.01
+   }
+  },
+  "jitter_n": 4,
+  "jitter_top": [
+   [
+    "LeftToeBase",
+    59,
+    271.0
+   ],
+   [
+    "RightFoot",
+    62,
+    259.0
+   ],
+   [
+    "LeftToeBase",
+    16,
+    259.0
+   ]
+  ],
+  "hips_accel_max": 27.5,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Goalkeeper Catch (2)",
+  "frames": 82,
+  "fps": 30,
+  "duration_s": 2.733,
+  "loop": false,
+  "hips_speed_mean": 1.652,
+  "hips_net_xy_m": 4.315,
+  "hips_z_min": 0.777,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 37,
+    "mean": 0.26,
+    "p95": 1.406
+   },
+   "Right": {
+    "n": 38,
+    "mean": 0.086,
+    "p95": 0.396
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.258,
+    "p95": 1.405,
+    "belt": 0.012
+   },
+   "Right": {
+    "mean": 0.086,
+    "p95": 0.395,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 7,
+  "jitter_top": [
+   [
+    "LeftLeg",
+    30,
+    674.0
+   ],
+   [
+    "RightToeBase",
+    33,
+    356.0
+   ],
+   [
+    "LeftFoot",
+    30,
+    353.0
+   ]
+  ],
+  "hips_accel_max": 31.2,
+  "used": false,
+  "issues": [
+   [
+    "pied pose p95 1.4 m/s",
+    "voulu"
+   ],
+   [
+    "7 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Catch (3)",
+  "frames": 64,
+  "fps": 30,
+  "duration_s": 2.133,
+  "loop": false,
+  "hips_speed_mean": 0.671,
+  "hips_net_xy_m": 1.22,
+  "hips_z_min": 0.813,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 43,
+    "mean": 0.12,
+    "p95": 0.694
+   },
+   "Right": {
+    "n": 45,
+    "mean": 0.082,
+    "p95": 0.327
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.12,
+    "p95": 0.694,
+    "belt": 0.0
+   },
+   "Right": {
+    "mean": 0.082,
+    "p95": 0.327,
+    "belt": 0.002
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 14.0,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Goalkeeper Catch",
+  "frames": 39,
+  "fps": 30,
+  "duration_s": 1.3,
+  "loop": false,
+  "hips_speed_mean": 0.546,
+  "hips_net_xy_m": 0.675,
+  "hips_z_min": 0.859,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 30,
+    "mean": 0.022,
+    "p95": 0.106
+   },
+   "Right": {
+    "n": 28,
+    "mean": 0.285,
+    "p95": 1.978
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.022,
+    "p95": 0.106,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.285,
+    "p95": 1.977,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 13.3,
+  "used": true,
+  "issues": [
+   [
+    "pied pose p95 2.0 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Directing (1)",
+  "frames": 232,
+  "fps": 30,
+  "duration_s": 7.733,
+  "loop": false,
+  "hips_speed_mean": 0.978,
+  "hips_net_xy_m": 0.986,
+  "hips_z_min": 0.803,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 147,
+    "mean": 0.374,
+    "p95": 2.383
+   },
+   "Right": {
+    "n": 117,
+    "mean": 0.23,
+    "p95": 1.148
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.374,
+    "p95": 2.383,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.23,
+    "p95": 1.152,
+    "belt": 0.004
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 13.1,
+  "used": false,
+  "issues": [
+   [
+    "pied pose p95 2.4 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Directing",
+  "frames": 216,
+  "fps": 30,
+  "duration_s": 7.2,
+  "loop": false,
+  "hips_speed_mean": 0.973,
+  "hips_net_xy_m": 1.843,
+  "hips_z_min": 0.813,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 113,
+    "mean": 0.139,
+    "p95": 0.635
+   },
+   "Right": {
+    "n": 97,
+    "mean": 0.147,
+    "p95": 0.347
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.138,
+    "p95": 0.634,
+    "belt": 0.005
+   },
+   "Right": {
+    "mean": 0.147,
+    "p95": 0.35,
+    "belt": 0.025
+   }
+  },
+  "jitter_n": 5,
+  "jitter_top": [
+   [
+    "RightToeBase",
+    38,
+    322.0
+   ],
+   [
+    "RightFoot",
+    61,
+    273.0
+   ],
+   [
+    "LeftHand",
+    139,
+    272.0
+   ]
+  ],
+  "hips_accel_max": 21.5,
+  "used": false,
+  "issues": [
+   [
+    "5 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Diving Save (1)",
+  "frames": 103,
+  "fps": 30,
+  "duration_s": 3.433,
+  "loop": false,
+  "hips_speed_mean": 1.261,
+  "hips_net_xy_m": 2.94,
+  "hips_z_min": 0.173,
+  "pen_cm": {
+   "Left": 5.9,
+   "Right": 1.1
+  },
+  "slide": {
+   "Left": {
+    "n": 45,
+    "mean": 0.552,
+    "p95": 1.679
+   },
+   "Right": {
+    "n": 19,
+    "mean": 0.104,
+    "p95": 0.355
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.546,
+    "p95": 1.65,
+    "belt": 0.034
+   },
+   "Right": {
+    "mean": 0.089,
+    "p95": 0.343,
+    "belt": 0.036
+   }
+  },
+  "jitter_n": 9,
+  "jitter_top": [
+   [
+    "LeftHand",
+    40,
+    524.0
+   ],
+   [
+    "LeftForeArm",
+    40,
+    372.0
+   ],
+   [
+    "LeftForeArm",
+    39,
+    364.0
+   ]
+  ],
+  "hips_accel_max": 64.1,
+  "used": false,
+  "issues": [
+   [
+    "penetration 5.9 cm",
+    "voulu"
+   ],
+   [
+    "pied pose p95 1.7 m/s",
+    "voulu"
+   ],
+   [
+    "9 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Diving Save",
+  "frames": 98,
+  "fps": 30,
+  "duration_s": 3.267,
+  "loop": false,
+  "hips_speed_mean": 1.351,
+  "hips_net_xy_m": 3.0,
+  "hips_z_min": 0.174,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 4.6
+  },
+  "slide": {
+   "Left": {
+    "n": 33,
+    "mean": 0.185,
+    "p95": 0.571
+   },
+   "Right": {
+    "n": 22,
+    "mean": 0.316,
+    "p95": 0.864
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.182,
+    "p95": 0.566,
+    "belt": 0.01
+   },
+   "Right": {
+    "mean": 0.311,
+    "p95": 0.814,
+    "belt": 0.092
+   }
+  },
+  "jitter_n": 8,
+  "jitter_top": [
+   [
+    "LeftArm",
+    40,
+    537.0
+   ],
+   [
+    "LeftShoulder",
+    39,
+    419.0
+   ],
+   [
+    "RightFoot",
+    43,
+    361.0
+   ]
+  ],
+  "hips_accel_max": 65.4,
+  "used": true,
+  "issues": [
+   [
+    "penetration 4.6 cm",
+    "voulu"
+   ],
+   [
+    "8 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Drop Kick",
+  "frames": 118,
+  "fps": 30,
+  "duration_s": 3.933,
+  "loop": false,
+  "hips_speed_mean": 0.989,
+  "hips_net_xy_m": 3.471,
+  "hips_z_min": 0.815,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 48,
+    "mean": 0.081,
+    "p95": 0.388
+   },
+   "Right": {
+    "n": 59,
+    "mean": 0.115,
+    "p95": 0.501
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.08,
+    "p95": 0.386,
+    "belt": 0.014
+   },
+   "Right": {
+    "mean": 0.115,
+    "p95": 0.499,
+    "belt": 0.004
+   }
+  },
+  "jitter_n": 2,
+  "jitter_top": [
+   [
+    "RightLeg",
+    80,
+    279.0
+   ],
+   [
+    "RightLeg",
+    55,
+    265.0
+   ]
+  ],
+  "hips_accel_max": 21.7,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Goalkeeper Idle (1)",
+  "frames": 140,
+  "fps": 30,
+  "duration_s": 4.667,
+  "loop": true,
+  "hips_speed_mean": 0.193,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.909,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 139,
+    "mean": 0.028,
+    "p95": 0.106
+   },
+   "Right": {
+    "n": 139,
+    "mean": 0.029,
+    "p95": 0.114
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.028,
+    "p95": 0.105,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.028,
+    "p95": 0.113,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 4.3,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 3.5,
+   "ratio": 0.01,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Goalkeeper Idle",
+  "frames": 101,
+  "fps": 30,
+  "duration_s": 3.367,
+  "loop": true,
+  "hips_speed_mean": 0.023,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.891,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 100,
+    "mean": 0.008,
+    "p95": 0.027
+   },
+   "Right": {
+    "n": 100,
+    "mean": 0.007,
+    "p95": 0.033
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.008,
+    "p95": 0.027,
+    "belt": 0.0
+   },
+   "Right": {
+    "mean": 0.007,
+    "p95": 0.033,
+    "belt": 0.0
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 3.5,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 1.5,
+   "ratio": 0.03,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Goalkeeper Miss",
+  "frames": 89,
+  "fps": 30,
+  "duration_s": 2.967,
+  "loop": false,
+  "hips_speed_mean": 0.327,
+  "hips_net_xy_m": 0.776,
+  "hips_z_min": 0.786,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 67,
+    "mean": 0.014,
+    "p95": 0.027
+   },
+   "Right": {
+    "n": 61,
+    "mean": 0.007,
+    "p95": 0.018
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.014,
+    "p95": 0.027,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.007,
+    "p95": 0.018,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 29.1,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Goalkeeper Overhand Throw",
+  "frames": 86,
+  "fps": 30,
+  "duration_s": 2.867,
+  "loop": false,
+  "hips_speed_mean": 1.411,
+  "hips_net_xy_m": 3.95,
+  "hips_z_min": 0.857,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 47,
+    "mean": 0.115,
+    "p95": 0.39
+   },
+   "Right": {
+    "n": 38,
+    "mean": 0.215,
+    "p95": 0.517
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.115,
+    "p95": 0.389,
+    "belt": 0.002
+   },
+   "Right": {
+    "mean": 0.215,
+    "p95": 0.519,
+    "belt": 0.002
+   }
+  },
+  "jitter_n": 14,
+  "jitter_top": [
+   [
+    "RightHand",
+    48,
+    722.0
+   ],
+   [
+    "RightHand",
+    46,
+    562.0
+   ],
+   [
+    "RightHand",
+    52,
+    468.0
+   ]
+  ],
+  "hips_accel_max": 18.4,
+  "used": true,
+  "issues": [
+   [
+    "14 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Pass",
+  "frames": 95,
+  "fps": 30,
+  "duration_s": 3.167,
+  "loop": false,
+  "hips_speed_mean": 0.707,
+  "hips_net_xy_m": 0.828,
+  "hips_z_min": 0.663,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 66,
+    "mean": 0.183,
+    "p95": 1.042
+   },
+   "Right": {
+    "n": 64,
+    "mean": 0.193,
+    "p95": 0.813
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.181,
+    "p95": 1.035,
+    "belt": 0.008
+   },
+   "Right": {
+    "mean": 0.193,
+    "p95": 0.81,
+    "belt": 0.003
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 8.2,
+  "used": true,
+  "issues": [
+   [
+    "pied pose p95 1.0 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Placing Ball (1)",
+  "frames": 240,
+  "fps": 30,
+  "duration_s": 8.0,
+  "loop": false,
+  "hips_speed_mean": 0.904,
+  "hips_net_xy_m": 3.421,
+  "hips_z_min": 0.618,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 143,
+    "mean": 0.15,
+    "p95": 1.207
+   },
+   "Right": {
+    "n": 128,
+    "mean": 0.099,
+    "p95": 0.278
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.149,
+    "p95": 1.209,
+    "belt": 0.003
+   },
+   "Right": {
+    "mean": 0.099,
+    "p95": 0.271,
+    "belt": 0.008
+   }
+  },
+  "jitter_n": 8,
+  "jitter_top": [
+   [
+    "RightToeBase",
+    176,
+    813.0
+   ],
+   [
+    "RightFoot",
+    179,
+    434.0
+   ],
+   [
+    "RightFoot",
+    176,
+    429.0
+   ]
+  ],
+  "hips_accel_max": 28.4,
+  "used": false,
+  "issues": [
+   [
+    "pied pose p95 1.2 m/s",
+    "voulu"
+   ],
+   [
+    "8 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Placing Ball",
+  "frames": 107,
+  "fps": 30,
+  "duration_s": 3.567,
+  "loop": false,
+  "hips_speed_mean": 0.859,
+  "hips_net_xy_m": 1.251,
+  "hips_z_min": 0.705,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 68,
+    "mean": 0.077,
+    "p95": 0.307
+   },
+   "Right": {
+    "n": 55,
+    "mean": 0.144,
+    "p95": 0.589
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.077,
+    "p95": 0.308,
+    "belt": 0.0
+   },
+   "Right": {
+    "mean": 0.144,
+    "p95": 0.588,
+    "belt": 0.003
+   }
+  },
+  "jitter_n": 3,
+  "jitter_top": [
+   [
+    "RightHand",
+    66,
+    307.0
+   ],
+   [
+    "RightHand",
+    65,
+    280.0
+   ],
+   [
+    "LeftFoot",
+    67,
+    244.0
+   ]
+  ],
+  "hips_accel_max": 14.2,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Goalkeeper Scoop",
+  "frames": 79,
+  "fps": 30,
+  "duration_s": 2.633,
+  "loop": false,
+  "hips_speed_mean": 1.653,
+  "hips_net_xy_m": 4.101,
+  "hips_z_min": 0.719,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 29,
+    "mean": 0.021,
+    "p95": 0.105
+   },
+   "Right": {
+    "n": 24,
+    "mean": 0.216,
+    "p95": 1.062
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.016,
+    "p95": 0.104,
+    "belt": 0.007
+   },
+   "Right": {
+    "mean": 0.21,
+    "p95": 1.049,
+    "belt": 0.019
+   }
+  },
+  "jitter_n": 3,
+  "jitter_top": [
+   [
+    "LeftFoot",
+    37,
+    261.0
+   ],
+   [
+    "LeftFoot",
+    16,
+    248.0
+   ],
+   [
+    "LeftFoot",
+    40,
+    241.0
+   ]
+  ],
+  "hips_accel_max": 15.5,
+  "used": false,
+  "issues": [
+   [
+    "pied pose p95 1.1 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Goalkeeper Sidestep (1)",
+  "frames": 16,
+  "fps": 30,
+  "duration_s": 0.533,
+  "loop": true,
+  "hips_speed_mean": 3.142,
+  "hips_net_xy_m": 1.567,
+  "hips_z_min": 0.809,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.137,
+    "p95": 0.186
+   },
+   "Right": {
+    "n": 7,
+    "mean": 0.314,
+    "p95": 0.708
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.052,
+    "p95": 0.13,
+    "belt": 0.159
+   },
+   "Right": {
+    "mean": 0.249,
+    "p95": 0.546,
+    "belt": 0.209
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "RightUpLeg",
+    8,
+    245.0
+   ]
+  ],
+  "hips_accel_max": 32.7,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 26.0,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Goalkeeper Sidestep",
+  "frames": 17,
+  "fps": 30,
+  "duration_s": 0.567,
+  "loop": true,
+  "hips_speed_mean": 2.359,
+  "hips_net_xy_m": 1.255,
+  "hips_z_min": 0.813,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 7,
+    "mean": 0.012,
+    "p95": 0.018
+   },
+   "Right": {
+    "n": 4,
+    "mean": 0.016,
+    "p95": 0.019
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.006,
+    "p95": 0.017,
+    "belt": 0.01
+   },
+   "Right": {
+    "mean": 0.01,
+    "p95": 0.025,
+    "belt": 0.014
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "LeftLeg",
+    16,
+    274.0
+   ]
+  ],
+  "hips_accel_max": 39.0,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 19.8,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Header Soccerball (1)",
+  "frames": 58,
+  "fps": 30,
+  "duration_s": 1.933,
+  "loop": false,
+  "hips_speed_mean": 0.163,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.901,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 52,
+    "mean": 0.076,
+    "p95": 0.52
+   },
+   "Right": {
+    "n": 54,
+    "mean": 0.099,
+    "p95": 0.545
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.076,
+    "p95": 0.52,
+    "belt": 0.0
+   },
+   "Right": {
+    "mean": 0.099,
+    "p95": 0.545,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 11.8,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Header Soccerball",
+  "frames": 127,
+  "fps": 30,
+  "duration_s": 4.233,
+  "loop": false,
+  "hips_speed_mean": 0.193,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.834,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 104,
+    "mean": 0.027,
+    "p95": 0.241
+   },
+   "Right": {
+    "n": 112,
+    "mean": 0.019,
+    "p95": 0.023
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.027,
+    "p95": 0.242,
+    "belt": 0.0
+   },
+   "Right": {
+    "mean": 0.019,
+    "p95": 0.023,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 9.3,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Header",
+  "frames": 44,
+  "fps": 30,
+  "duration_s": 1.467,
+  "loop": false,
+  "hips_speed_mean": 0.496,
+  "hips_net_xy_m": 0.004,
+  "hips_z_min": 0.959,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 43,
+    "mean": 0.047,
+    "p95": 0.128
+   },
+   "Right": {
+    "n": 22,
+    "mean": 0.106,
+    "p95": 0.097
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.047,
+    "p95": 0.125,
+    "belt": 0.007
+   },
+   "Right": {
+    "mean": 0.106,
+    "p95": 0.095,
+    "belt": 0.007
+   }
+  },
+  "jitter_n": 2,
+  "jitter_top": [
+   [
+    "RightLeg",
+    7,
+    269.0
+   ],
+   [
+    "LeftForeArm",
+    7,
+    254.0
+   ]
+  ],
+  "hips_accel_max": 18.8,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Jog Backward Diagonal (1)",
+  "frames": 26,
+  "fps": 30,
+  "duration_s": 0.867,
+  "loop": true,
+  "hips_speed_mean": 2.563,
+  "hips_net_xy_m": 2.132,
+  "hips_z_min": 0.932,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.135,
+    "p95": 0.338
+   },
+   "Right": {
+    "n": 7,
+    "mean": 0.066,
+    "p95": 0.117
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.132,
+    "p95": 0.331,
+    "belt": 0.027
+   },
+   "Right": {
+    "mean": 0.05,
+    "p95": 0.127,
+    "belt": 0.053
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "RightToeBase",
+    23,
+    326.0
+   ]
+  ],
+  "hips_accel_max": 24.2,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 24.2,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Jog Backward Diagonal",
+  "frames": 23,
+  "fps": 30,
+  "duration_s": 0.767,
+  "loop": true,
+  "hips_speed_mean": 2.3,
+  "hips_net_xy_m": 1.682,
+  "hips_z_min": 0.933,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.08,
+    "p95": 0.161
+   },
+   "Right": {
+    "n": 3,
+    "mean": 0.144,
+    "p95": 0.197
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.071,
+    "p95": 0.122,
+    "belt": 0.047
+   },
+   "Right": {
+    "mean": 0.086,
+    "p95": 0.13,
+    "belt": 0.079
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 18.5,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 24.0,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Jog Backward",
+  "frames": 25,
+  "fps": 30,
+  "duration_s": 0.833,
+  "loop": true,
+  "hips_speed_mean": 2.382,
+  "hips_net_xy_m": 1.904,
+  "hips_z_min": 0.929,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 5,
+    "mean": 0.135,
+    "p95": 0.252
+   },
+   "Right": {
+    "n": 5,
+    "mean": 0.098,
+    "p95": 0.166
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.111,
+    "p95": 0.203,
+    "belt": 0.107
+   },
+   "Right": {
+    "mean": 0.085,
+    "p95": 0.14,
+    "belt": 0.055
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "LeftToeBase",
+    10,
+    299.0
+   ]
+  ],
+  "hips_accel_max": 30.1,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 27.1,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Jog Forward Diagonal (1)",
+  "frames": 26,
+  "fps": 30,
+  "duration_s": 0.867,
+  "loop": true,
+  "hips_speed_mean": 2.729,
+  "hips_net_xy_m": 2.273,
+  "hips_z_min": 0.943,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 6,
+    "mean": 0.187,
+    "p95": 0.35
+   },
+   "Right": {
+    "n": 5,
+    "mean": 0.226,
+    "p95": 0.45
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.112,
+    "p95": 0.241,
+    "belt": 0.139
+   },
+   "Right": {
+    "mean": 0.16,
+    "p95": 0.402,
+    "belt": 0.105
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 21.3,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 27.3,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Jog Forward Diagonal",
+  "frames": 25,
+  "fps": 30,
+  "duration_s": 0.833,
+  "loop": true,
+  "hips_speed_mean": 2.89,
+  "hips_net_xy_m": 2.312,
+  "hips_z_min": 0.956,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.136,
+    "p95": 0.227
+   },
+   "Right": {
+    "n": 3,
+    "mean": 0.102,
+    "p95": 0.184
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.073,
+    "p95": 0.131,
+    "belt": 0.136
+   },
+   "Right": {
+    "mean": 0.063,
+    "p95": 0.125,
+    "belt": 0.066
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 19.2,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 26.0,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Jog Forward",
+  "frames": 26,
+  "fps": 30,
+  "duration_s": 0.867,
+  "loop": true,
+  "hips_speed_mean": 2.586,
+  "hips_net_xy_m": 2.155,
+  "hips_z_min": 0.967,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.116,
+    "p95": 0.193
+   },
+   "Right": {
+    "n": 3,
+    "mean": 0.021,
+    "p95": 0.045
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.082,
+    "p95": 0.129,
+    "belt": 0.078
+   },
+   "Right": {
+    "mean": 0.017,
+    "p95": 0.039,
+    "belt": 0.01
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 14.6,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 23.7,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Jog Strafe Left",
+  "frames": 22,
+  "fps": 30,
+  "duration_s": 0.733,
+  "loop": true,
+  "hips_speed_mean": 3.015,
+  "hips_net_xy_m": 2.107,
+  "hips_z_min": 0.939,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 3,
+    "mean": 0.101,
+    "p95": 0.255
+   },
+   "Right": {
+    "n": 4,
+    "mean": 0.02,
+    "p95": 0.059
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.098,
+    "p95": 0.255,
+    "belt": 0.007
+   },
+   "Right": {
+    "mean": 0.02,
+    "p95": 0.057,
+    "belt": 0.003
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 19.8,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 24.3,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Jog Strafe Right",
+  "frames": 23,
+  "fps": 30,
+  "duration_s": 0.767,
+  "loop": true,
+  "hips_speed_mean": 2.407,
+  "hips_net_xy_m": 1.759,
+  "hips_z_min": 0.981,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.345,
+    "p95": 0.495
+   },
+   "Right": {
+    "n": 4,
+    "mean": 0.209,
+    "p95": 0.381
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.348,
+    "p95": 0.489,
+    "belt": 0.167
+   },
+   "Right": {
+    "mean": 0.205,
+    "p95": 0.367,
+    "belt": 0.045
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 34.4,
+  "seam": {
+   "seam_deg": 10.6,
+   "median_step_deg": 22.2,
+   "ratio": 0.48,
+   "closed": false,
+   "foot_rel_cm": 4.5
+  },
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Kick Soccerball (1)",
+  "frames": 16,
+  "fps": 30,
+  "duration_s": 0.533,
+  "loop": false,
+  "hips_speed_mean": 0.343,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.96,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 15,
+    "mean": 0.001,
+    "p95": 0.002
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.001,
+    "p95": 0.002,
+    "belt": 0.0
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "RightToeBase",
+    2,
+    289.0
+   ]
+  ],
+  "hips_accel_max": 14.7,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Kick Soccerball",
+  "frames": 18,
+  "fps": 30,
+  "duration_s": 0.6,
+  "loop": false,
+  "hips_speed_mean": 0.182,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.933,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Right": {
+    "n": 17,
+    "mean": 0.004,
+    "p95": 0.009
+   }
+  },
+  "slide_resid": {
+   "Right": {
+    "mean": 0.004,
+    "p95": 0.01,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "LeftToeBase",
+    17,
+    444.0
+   ]
+  ],
+  "hips_accel_max": 8.3,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Kick Up Soccerball",
+  "frames": 41,
+  "fps": 30,
+  "duration_s": 1.367,
+  "loop": false,
+  "hips_speed_mean": 0.187,
+  "hips_net_xy_m": 0.098,
+  "hips_z_min": 0.936,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 11,
+    "mean": 0.261,
+    "p95": 0.818
+   },
+   "Right": {
+    "n": 39,
+    "mean": 0.112,
+    "p95": 0.836
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.257,
+    "p95": 0.806,
+    "belt": 0.022
+   },
+   "Right": {
+    "mean": 0.112,
+    "p95": 0.835,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 8.7,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Kneeing Soccerball (1)",
+  "frames": 28,
+  "fps": 30,
+  "duration_s": 0.933,
+  "loop": false,
+  "hips_speed_mean": 0.21,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.978,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 6,
+    "mean": 0.033,
+    "p95": 0.087
+   },
+   "Right": {
+    "n": 23,
+    "mean": 0.006,
+    "p95": 0.026
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.03,
+    "p95": 0.086,
+    "belt": 0.007
+   },
+   "Right": {
+    "mean": 0.006,
+    "p95": 0.026,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 9.2,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Kneeing Soccerball",
+  "frames": 20,
+  "fps": 30,
+  "duration_s": 0.667,
+  "loop": false,
+  "hips_speed_mean": 0.162,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.969,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 19,
+    "mean": 0.001,
+    "p95": 0.002
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.001,
+    "p95": 0.002,
+    "belt": 0.0
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 8.0,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Offensive Idle",
+  "frames": 318,
+  "fps": 30,
+  "duration_s": 10.6,
+  "loop": true,
+  "hips_speed_mean": 0.18,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 1.009,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 240,
+    "mean": 0.027,
+    "p95": 0.128
+   },
+   "Right": {
+    "n": 184,
+    "mean": 0.029,
+    "p95": 0.163
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.027,
+    "p95": 0.128,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.029,
+    "p95": 0.163,
+    "belt": 0.0
+   }
+  },
+  "jitter_n": 2,
+  "jitter_top": [
+   [
+    "LeftFoot",
+    53,
+    305.0
+   ],
+   [
+    "LeftFoot",
+    239,
+    272.0
+   ]
+  ],
+  "hips_accel_max": 7.2,
+  "seam": {
+   "seam_deg": 0.3,
+   "median_step_deg": 10.7,
+   "ratio": 0.03,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Receive Soccerball",
+  "frames": 155,
+  "fps": 30,
+  "duration_s": 5.167,
+  "loop": false,
+  "hips_speed_mean": 0.775,
+  "hips_net_xy_m": 2.846,
+  "hips_z_min": 0.854,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 53,
+    "mean": 0.109,
+    "p95": 0.394
+   },
+   "Right": {
+    "n": 67,
+    "mean": 0.084,
+    "p95": 0.348
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.109,
+    "p95": 0.395,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.084,
+    "p95": 0.347,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 4,
+  "jitter_top": [
+   [
+    "LeftFoot",
+    46,
+    426.0
+   ],
+   [
+    "RightToeBase",
+    4,
+    367.0
+   ],
+   [
+    "RightFoot",
+    5,
+    319.0
+   ]
+  ],
+  "hips_accel_max": 20.4,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Run Backward",
+  "frames": 20,
+  "fps": 30,
+  "duration_s": 0.667,
+  "loop": true,
+  "hips_speed_mean": 3.172,
+  "hips_net_xy_m": 2.007,
+  "hips_z_min": 0.861,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.123,
+    "p95": 0.22
+   },
+   "Right": {
+    "n": 4,
+    "mean": 0.192,
+    "p95": 0.309
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.109,
+    "p95": 0.186,
+    "belt": 0.06
+   },
+   "Right": {
+    "mean": 0.16,
+    "p95": 0.286,
+    "belt": 0.115
+   }
+  },
+  "jitter_n": 2,
+  "jitter_top": [
+   [
+    "RightHand",
+    18,
+    660.0
+   ],
+   [
+    "RightToeBase",
+    18,
+    298.0
+   ]
+  ],
+  "hips_accel_max": 36.3,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 35.7,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Scissor Kick",
+  "frames": 84,
+  "fps": 30,
+  "duration_s": 2.8,
+  "loop": false,
+  "hips_speed_mean": 0.537,
+  "hips_net_xy_m": 0.336,
+  "hips_z_min": 0.143,
+  "pen_cm": {
+   "Left": 2.1,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 24,
+    "mean": 0.13,
+    "p95": 0.347
+   },
+   "Right": {
+    "n": 29,
+    "mean": 0.123,
+    "p95": 0.269
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.124,
+    "p95": 0.356,
+    "belt": 0.058
+   },
+   "Right": {
+    "mean": 0.122,
+    "p95": 0.263,
+    "belt": 0.097
+   }
+  },
+  "jitter_n": 7,
+  "jitter_top": [
+   [
+    "RightToeBase",
+    17,
+    499.0
+   ],
+   [
+    "RightToeBase",
+    75,
+    387.0
+   ],
+   [
+    "RightLeg",
+    17,
+    368.0
+   ]
+  ],
+  "hips_accel_max": 66.7,
+  "used": false,
+  "issues": [
+   [
+    "penetration 2.1 cm",
+    "voulu"
+   ],
+   [
+    "7 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Soccer Header",
+  "frames": 72,
+  "fps": 30,
+  "duration_s": 2.4,
+  "loop": false,
+  "hips_speed_mean": 0.171,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.812,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 52,
+    "mean": 0.051,
+    "p95": 0.19
+   },
+   "Right": {
+    "n": 53,
+    "mean": 0.044,
+    "p95": 0.228
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.051,
+    "p95": 0.19,
+    "belt": 0.002
+   },
+   "Right": {
+    "mean": 0.044,
+    "p95": 0.229,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 2,
+  "jitter_top": [
+   [
+    "LeftToeBase",
+    44,
+    372.0
+   ],
+   [
+    "RightToeBase",
+    28,
+    278.0
+   ]
+  ],
+  "hips_accel_max": 27.5,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Soccer Idle",
+  "frames": 187,
+  "fps": 30,
+  "duration_s": 6.233,
+  "loop": true,
+  "hips_speed_mean": 0.33,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.876,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 70,
+    "mean": 0.038,
+    "p95": 0.131
+   },
+   "Right": {
+    "n": 75,
+    "mean": 0.051,
+    "p95": 0.211
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.038,
+    "p95": 0.13,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.051,
+    "p95": 0.211,
+    "belt": 0.002
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 21.5,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 16.6,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Soccer Pass",
+  "frames": 49,
+  "fps": 30,
+  "duration_s": 1.633,
+  "loop": false,
+  "hips_speed_mean": 0.447,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.946,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 39,
+    "mean": 0.289,
+    "p95": 1.851
+   },
+   "Right": {
+    "n": 20,
+    "mean": 0.037,
+    "p95": 0.106
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.289,
+    "p95": 1.851,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.035,
+    "p95": 0.102,
+    "belt": 0.01
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 18.3,
+  "used": true,
+  "issues": [
+   [
+    "pied pose p95 1.9 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Soccer Penalty Kick",
+  "frames": 46,
+  "fps": 30,
+  "duration_s": 1.533,
+  "loop": false,
+  "hips_speed_mean": 2.094,
+  "hips_net_xy_m": 3.116,
+  "hips_z_min": 0.875,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.082,
+    "p95": 0.123
+   },
+   "Right": {
+    "n": 11,
+    "mean": 0.086,
+    "p95": 0.18
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.073,
+    "p95": 0.141,
+    "belt": 0.053
+   },
+   "Right": {
+    "mean": 0.052,
+    "p95": 0.115,
+    "belt": 0.084
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "LeftLeg",
+    19,
+    261.0
+   ]
+  ],
+  "hips_accel_max": 17.8,
+  "used": true,
+  "issues": []
+ },
+ {
+  "clip": "Soccer Spin",
+  "frames": 39,
+  "fps": 30,
+  "duration_s": 1.3,
+  "loop": false,
+  "hips_speed_mean": 2.997,
+  "hips_net_xy_m": 3.777,
+  "hips_z_min": 0.861,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 6,
+    "mean": 0.21,
+    "p95": 0.402
+   },
+   "Right": {
+    "n": 9,
+    "mean": 0.702,
+    "p95": 3.026
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.209,
+    "p95": 0.391,
+    "belt": 0.022
+   },
+   "Right": {
+    "mean": 0.692,
+    "p95": 3.011,
+    "belt": 0.039
+   }
+  },
+  "jitter_n": 3,
+  "jitter_top": [
+   [
+    "LeftFoot",
+    18,
+    544.0
+   ],
+   [
+    "LeftToeBase",
+    11,
+    324.0
+   ],
+   [
+    "LeftToeBase",
+    33,
+    288.0
+   ]
+  ],
+  "hips_accel_max": 43.0,
+  "used": false,
+  "issues": [
+   [
+    "pied pose p95 3.0 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Soccer Tackle (1)",
+  "frames": 83,
+  "fps": 30,
+  "duration_s": 2.767,
+  "loop": false,
+  "hips_speed_mean": 1.767,
+  "hips_net_xy_m": 4.028,
+  "hips_z_min": 0.165,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 5.8
+  },
+  "slide": {
+   "Left": {
+    "n": 13,
+    "mean": 0.083,
+    "p95": 0.242
+   },
+   "Right": {
+    "n": 20,
+    "mean": 0.212,
+    "p95": 0.593
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.083,
+    "p95": 0.242,
+    "belt": 0.0
+   },
+   "Right": {
+    "mean": 0.207,
+    "p95": 0.64,
+    "belt": 0.062
+   }
+  },
+  "jitter_n": 15,
+  "jitter_top": [
+   [
+    "RightToeBase",
+    18,
+    591.0
+   ],
+   [
+    "LeftFoot",
+    16,
+    465.0
+   ],
+   [
+    "RightHand",
+    37,
+    451.0
+   ]
+  ],
+  "hips_accel_max": 62.8,
+  "used": false,
+  "issues": [
+   [
+    "penetration 5.8 cm",
+    "voulu"
+   ],
+   [
+    "15 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Soccer Tackle (2)",
+  "frames": 70,
+  "fps": 30,
+  "duration_s": 2.333,
+  "loop": false,
+  "hips_speed_mean": 0.694,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.183,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 1.7
+  },
+  "slide": {
+   "Left": {
+    "n": 29,
+    "mean": 0.124,
+    "p95": 0.566
+   },
+   "Right": {
+    "n": 28,
+    "mean": 0.082,
+    "p95": 0.458
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.124,
+    "p95": 0.566,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.082,
+    "p95": 0.459,
+    "belt": 0.001
+   }
+  },
+  "jitter_n": 9,
+  "jitter_top": [
+   [
+    "RightFoot",
+    9,
+    645.0
+   ],
+   [
+    "RightArm",
+    29,
+    419.0
+   ],
+   [
+    "RightForeArm",
+    15,
+    367.0
+   ]
+  ],
+  "hips_accel_max": 52.9,
+  "used": false,
+  "issues": [
+   [
+    "penetration 1.7 cm",
+    "voulu"
+   ],
+   [
+    "9 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Soccer Tackle",
+  "frames": 54,
+  "fps": 30,
+  "duration_s": 1.8,
+  "loop": false,
+  "hips_speed_mean": 2.692,
+  "hips_net_xy_m": 4.617,
+  "hips_z_min": 0.239,
+  "pen_cm": {
+   "Left": 2.5,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 12,
+    "mean": 0.164,
+    "p95": 0.413
+   },
+   "Right": {
+    "n": 15,
+    "mean": 0.07,
+    "p95": 0.232
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.141,
+    "p95": 0.425,
+    "belt": 0.122
+   },
+   "Right": {
+    "mean": 0.071,
+    "p95": 0.225,
+    "belt": 0.009
+   }
+  },
+  "jitter_n": 3,
+  "jitter_top": [
+   [
+    "LeftLeg",
+    3,
+    445.0
+   ],
+   [
+    "LeftToeBase",
+    17,
+    370.0
+   ],
+   [
+    "RightForeArm",
+    5,
+    315.0
+   ]
+  ],
+  "hips_accel_max": 49.3,
+  "used": true,
+  "issues": [
+   [
+    "penetration 2.5 cm",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Soccer Trip",
+  "frames": 49,
+  "fps": 30,
+  "duration_s": 1.633,
+  "loop": false,
+  "hips_speed_mean": 2.686,
+  "hips_net_xy_m": 4.256,
+  "hips_z_min": 0.187,
+  "pen_cm": {
+   "Left": 0.2,
+   "Right": 4.7
+  },
+  "slide": {
+   "Left": {
+    "n": 5,
+    "mean": 0.573,
+    "p95": 0.826
+   },
+   "Right": {
+    "n": 18,
+    "mean": 0.876,
+    "p95": 1.317
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.294,
+    "p95": 0.508,
+    "belt": 0.481
+   },
+   "Right": {
+    "mean": 0.567,
+    "p95": 1.355,
+    "belt": 0.824
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "RightHand",
+    9,
+    247.0
+   ]
+  ],
+  "hips_accel_max": 33.4,
+  "used": true,
+  "issues": [
+   [
+    "penetration 4.7 cm",
+    "voulu"
+   ],
+   [
+    "pied pose p95 1.3 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Sprint Turn",
+  "frames": 31,
+  "fps": 30,
+  "duration_s": 1.033,
+  "loop": false,
+  "hips_speed_mean": 5.481,
+  "hips_net_xy_m": 5.346,
+  "hips_z_min": 0.875,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 5,
+    "mean": 0.105,
+    "p95": 0.185
+   },
+   "Right": {
+    "n": 4,
+    "mean": 0.269,
+    "p95": 0.394
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.101,
+    "p95": 0.2,
+    "belt": 0.026
+   },
+   "Right": {
+    "mean": 0.243,
+    "p95": 0.462,
+    "belt": 0.159
+   }
+  },
+  "jitter_n": 9,
+  "jitter_top": [
+   [
+    "LeftToeBase",
+    27,
+    518.0
+   ],
+   [
+    "LeftLeg",
+    22,
+    445.0
+   ],
+   [
+    "LeftForeArm",
+    27,
+    408.0
+   ]
+  ],
+  "hips_accel_max": 28.4,
+  "used": true,
+  "issues": [
+   [
+    "9 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Stall Soccerball (1)",
+  "frames": 56,
+  "fps": 30,
+  "duration_s": 1.867,
+  "loop": false,
+  "hips_speed_mean": 0.265,
+  "hips_net_xy_m": 0.006,
+  "hips_z_min": 0.977,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 55,
+    "mean": 0.053,
+    "p95": 0.287
+   },
+   "Right": {
+    "n": 2,
+    "mean": 0.012,
+    "p95": 0.015
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.052,
+    "p95": 0.287,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.011,
+    "p95": 0.011,
+    "belt": 0.006
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "RightToeBase",
+    5,
+    413.0
+   ]
+  ],
+  "hips_accel_max": 6.2,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Stall Soccerball (2)",
+  "frames": 70,
+  "fps": 30,
+  "duration_s": 2.333,
+  "loop": false,
+  "hips_speed_mean": 0.167,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.942,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 3,
+    "mean": 0.002,
+    "p95": 0.003
+   },
+   "Right": {
+    "n": 68,
+    "mean": 0.03,
+    "p95": 0.207
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.001,
+    "p95": 0.002,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.03,
+    "p95": 0.207,
+    "belt": 0.0
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "LeftToeBase",
+    65,
+    259.0
+   ]
+  ],
+  "hips_accel_max": 6.1,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Stall Soccerball (3)",
+  "frames": 99,
+  "fps": 30,
+  "duration_s": 3.3,
+  "loop": false,
+  "hips_speed_mean": 0.075,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.932,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.097,
+    "p95": 0.137
+   },
+   "Right": {
+    "n": 98,
+    "mean": 0.001,
+    "p95": 0.002
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.055,
+    "p95": 0.071,
+    "belt": 0.079
+   },
+   "Right": {
+    "mean": 0.001,
+    "p95": 0.002,
+    "belt": 0.0
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 6.8,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Stall Soccerball",
+  "frames": 65,
+  "fps": 30,
+  "duration_s": 2.167,
+  "loop": false,
+  "hips_speed_mean": 0.162,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.963,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 64,
+    "mean": 0.002,
+    "p95": 0.005
+   },
+   "Right": {
+    "n": 3,
+    "mean": 0.183,
+    "p95": 0.217
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.002,
+    "p95": 0.005,
+    "belt": 0.0
+   },
+   "Right": {
+    "mean": 0.052,
+    "p95": 0.101,
+    "belt": 0.17
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 8.2,
+  "used": false,
+  "issues": []
+ },
+ {
+  "clip": "Standard Run",
+  "frames": 23,
+  "fps": 30,
+  "duration_s": 0.767,
+  "loop": true,
+  "hips_speed_mean": 4.417,
+  "hips_net_xy_m": 3.239,
+  "hips_z_min": 0.843,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 3,
+    "mean": 0.12,
+    "p95": 0.142
+   },
+   "Right": {
+    "n": 3,
+    "mean": 0.028,
+    "p95": 0.046
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.05,
+    "p95": 0.082,
+    "belt": 0.117
+   },
+   "Right": {
+    "mean": 0.027,
+    "p95": 0.051,
+    "belt": 0.006
+   }
+  },
+  "jitter_n": 5,
+  "jitter_top": [
+   [
+    "LeftToeBase",
+    14,
+    585.0
+   ],
+   [
+    "RightHand",
+    2,
+    395.0
+   ],
+   [
+    "RightToeBase",
+    3,
+    337.0
+   ]
+  ],
+  "hips_accel_max": 27.5,
+  "seam": {
+   "seam_deg": 0.0,
+   "median_step_deg": 40.3,
+   "ratio": 0.0,
+   "closed": true,
+   "foot_rel_cm": 0.0
+  },
+  "used": true,
+  "issues": [
+   [
+    "5 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Standing Up",
+  "frames": 51,
+  "fps": 30,
+  "duration_s": 1.7,
+  "loop": false,
+  "hips_speed_mean": 0.724,
+  "hips_net_xy_m": 0.94,
+  "hips_z_min": 0.21,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 3.2
+  },
+  "slide": {
+   "Left": {
+    "n": 20,
+    "mean": 0.149,
+    "p95": 0.352
+   },
+   "Right": {
+    "n": 26,
+    "mean": 0.206,
+    "p95": 0.51
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.132,
+    "p95": 0.272,
+    "belt": 0.105
+   },
+   "Right": {
+    "mean": 0.192,
+    "p95": 0.491,
+    "belt": 0.066
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 18.6,
+  "used": true,
+  "issues": [
+   [
+    "penetration 3.2 cm",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Strike Forward Jog",
+  "frames": 40,
+  "fps": 30,
+  "duration_s": 1.333,
+  "loop": false,
+  "hips_speed_mean": 2.419,
+  "hips_net_xy_m": 3.118,
+  "hips_z_min": 0.894,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 5,
+    "mean": 0.04,
+    "p95": 0.097
+   },
+   "Right": {
+    "n": 10,
+    "mean": 0.031,
+    "p95": 0.153
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.039,
+    "p95": 0.095,
+    "belt": 0.004
+   },
+   "Right": {
+    "mean": 0.031,
+    "p95": 0.155,
+    "belt": 0.002
+   }
+  },
+  "jitter_n": 5,
+  "jitter_top": [
+   [
+    "RightLeg",
+    12,
+    440.0
+   ],
+   [
+    "LeftToeBase",
+    10,
+    342.0
+   ],
+   [
+    "RightFoot",
+    13,
+    308.0
+   ]
+  ],
+  "hips_accel_max": 46.8,
+  "used": true,
+  "issues": [
+   [
+    "5 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Throw In",
+  "frames": 84,
+  "fps": 30,
+  "duration_s": 2.8,
+  "loop": false,
+  "hips_speed_mean": 1.224,
+  "hips_net_xy_m": 3.303,
+  "hips_z_min": 0.825,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 47,
+    "mean": 0.058,
+    "p95": 0.149
+   },
+   "Right": {
+    "n": 38,
+    "mean": 0.306,
+    "p95": 2.427
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.058,
+    "p95": 0.147,
+    "belt": 0.002
+   },
+   "Right": {
+    "mean": 0.305,
+    "p95": 2.411,
+    "belt": 0.018
+   }
+  },
+  "jitter_n": 1,
+  "jitter_top": [
+   [
+    "LeftFoot",
+    27,
+    261.0
+   ]
+  ],
+  "hips_accel_max": 26.6,
+  "used": true,
+  "issues": [
+   [
+    "pied pose p95 2.4 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Transition",
+  "frames": 24,
+  "fps": 30,
+  "duration_s": 0.8,
+  "loop": false,
+  "hips_speed_mean": 0.222,
+  "hips_net_xy_m": 0.03,
+  "hips_z_min": 0.996,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 22,
+    "mean": 0.069,
+    "p95": 0.331
+   },
+   "Right": {
+    "n": 23,
+    "mean": 0.348,
+    "p95": 1.161
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.069,
+    "p95": 0.331,
+    "belt": 0.001
+   },
+   "Right": {
+    "mean": 0.348,
+    "p95": 1.159,
+    "belt": 0.002
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 3.9,
+  "used": false,
+  "issues": [
+   [
+    "pied pose p95 1.2 m/s",
+    "voulu"
+   ]
+  ]
+ },
+ {
+  "clip": "Two Cycle Sprint",
+  "frames": 33,
+  "fps": 30,
+  "duration_s": 1.1,
+  "loop": true,
+  "hips_speed_mean": 6.363,
+  "hips_net_xy_m": 6.783,
+  "hips_z_min": 0.845,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 4,
+    "mean": 0.586,
+    "p95": 1.266
+   },
+   "Right": {
+    "n": 3,
+    "mean": 0.187,
+    "p95": 0.301
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.539,
+    "p95": 0.867,
+    "belt": 0.416
+   },
+   "Right": {
+    "mean": 0.145,
+    "p95": 0.249,
+    "belt": 0.098
+   }
+  },
+  "jitter_n": 24,
+  "jitter_top": [
+   [
+    "LeftLeg",
+    11,
+    681.0
+   ],
+   [
+    "RightFoot",
+    30,
+    665.0
+   ],
+   [
+    "LeftToeBase",
+    10,
+    620.0
+   ]
+  ],
+  "hips_accel_max": 40.1,
+  "seam": {
+   "seam_deg": 10.5,
+   "median_step_deg": 60.1,
+   "ratio": 0.17,
+   "closed": false,
+   "foot_rel_cm": 0.0
+  },
+  "used": true,
+  "issues": [
+   [
+    "pied pose p95 1.3 m/s",
+    "defaut"
+   ],
+   [
+    "24 pics articulaires",
+    "info"
+   ]
+  ]
+ },
+ {
+  "clip": "Victory",
+  "frames": 136,
+  "fps": 30,
+  "duration_s": 4.533,
+  "loop": false,
+  "hips_speed_mean": 0.07,
+  "hips_net_xy_m": 0.0,
+  "hips_z_min": 0.883,
+  "pen_cm": {
+   "Left": 0.0,
+   "Right": 0.0
+  },
+  "slide": {
+   "Left": {
+    "n": 135,
+    "mean": 0.007,
+    "p95": 0.03
+   },
+   "Right": {
+    "n": 135,
+    "mean": 0.005,
+    "p95": 0.018
+   }
+  },
+  "slide_resid": {
+   "Left": {
+    "mean": 0.007,
+    "p95": 0.03,
+    "belt": 0.0
+   },
+   "Right": {
+    "mean": 0.005,
+    "p95": 0.018,
+    "belt": 0.0
+   }
+  },
+  "jitter_n": 0,
+  "jitter_top": [],
+  "hips_accel_max": 12.2,
+  "used": false,
+  "issues": []
+ }
+]
