@@ -1,4 +1,3 @@
-retry 502 15
 Germany 217 lignes 202 avec capacite
 Sweden 125 lignes 88 avec capacite
 Norway 76 lignes 54 avec capacite
@@ -20,7 +19,6 @@ Bolivia 43 lignes 40 avec capacite
 Paraguay 31 lignes 28 avec capacite
 Venezuela 62 lignes 62 avec capacite
 retry 500 15
-retry 500 30
 United States 286 lignes 195 avec capacite
 Argentina 96 lignes 84 avec capacite
 Brazil 446 lignes 361 avec capacite
@@ -32,7 +30,6 @@ Chile 67 lignes 64 avec capacite
 Uruguay 43 lignes 40 avec capacite
 Ecuador 55 lignes 50 avec capacite
 South Africa 81 lignes 55 avec capacite
-retry 502 15
 People's Republic of China 122 lignes 96 avec capacite
 Japan 88 lignes 84 avec capacite
 Australia 112 lignes 90 avec capacite
