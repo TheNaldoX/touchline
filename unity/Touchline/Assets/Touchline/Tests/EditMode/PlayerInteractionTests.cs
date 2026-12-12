@@ -17,7 +17,7 @@ namespace Touchline.Tests
         // ---- humeur ----
         [Test] public void PlaytimeReasonFollowsTheRoleExpectation()
         {
-            Assert.Less(MoodModel.PlaytimeValue("key",.2f),-5);Assert.Greater(MoodModel.PlaytimeValue("youth",.5f),0);Assert.AreEqual(0,MoodModel.PlaytimeValue("rotation",.35f),.01f);
+            Assert.Less(MoodModel.PlaytimeValue("key",.1f),-5);Assert.Greater(MoodModel.PlaytimeValue("youth",.5f),0);Assert.AreEqual(0,MoodModel.PlaytimeValue("rotation",.2f),.01f);
         }
         [Test] public void ContractAndTeamReasonsAreBounded()
         {
@@ -32,7 +32,7 @@ namespace Touchline.Tests
         {
             c.life.matches=20;var person=c.Person(pid);person.appearances=1;var contract=c.world.contracts.First(x=>x.player==pid&&x.club==c.club);contract.role="key";
             var reasons=c.MoodBreakdown(db,pid);Assert.Less(reasons.First(r=>r.key=="playtime").value,-3);
-            c.life.matches=20;float target=c.Happiness(db,pid);Assert.Less(target,MoodModel.Baseline+3);person.morale=90;ManagementTestKit.Days(c,db,30);Assert.Less(person.morale,90);Assert.Greater(person.morale,target-.1f);
+            c.life.matches=20;float target=c.Happiness(db,pid);Assert.Less(target,MoodModel.Baseline+1);person.morale=90;ManagementTestKit.Days(c,db,30);Assert.Less(person.morale,90);Assert.Greater(person.morale,target-.1f);
         }
         [Test] public void HappinessIsClampedAndLabelled(){float h=c.Happiness(db,pid);Assert.That(h,Is.InRange(0,100));Assert.IsNotEmpty(c.HappinessLabel(db,pid));Assert.AreEqual("Ravi",MoodModel.Label(95));}
         // ---- entretiens ----

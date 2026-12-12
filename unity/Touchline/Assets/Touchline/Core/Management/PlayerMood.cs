@@ -10,7 +10,7 @@ namespace Touchline.Core
     // stocké) ; le moral du joueur dérive chaque jour vers 55 + somme des raisons, selon sa personnalité.
     public static class MoodModel
     {
-        public const float Baseline=55,DriftPerDay=.03f,MinReason=-10,MaxReason=6;
+        public const float Baseline=65,DriftPerDay=.03f,MinReason=-10,MaxReason=6;
         public const int FormMatches=5,PromiseMemoryDays=60,MinMatchesForPlaytime=5;
         // Poids d'une raison selon la personnalité (Ambitieux, Collectif, Réservé, Exigeant).
         public static float Weight(string personality,string reason)
@@ -26,9 +26,9 @@ namespace Touchline.Core
         // Part de matchs jouée attendue selon le rôle du contrat.
         public static float ExpectedShare(string role)
         {
-            switch(PlayingTimeRoles.Normalize(role)){case "key":return .8f;case "starter":return .6f;case "impact_sub":return .45f;case "youth":return .15f;default:return .35f;}
+            switch(PlayingTimeRoles.Normalize(role)){case "key":return .7f;case "starter":return .5f;case "impact_sub":return .3f;case "youth":return .08f;default:return .2f;}
         }
-        public static float PlaytimeValue(string role,float appearanceShare)=>Mathx.Clamp((appearanceShare-ExpectedShare(role))*20f,-8,4);
+        public static float PlaytimeValue(string role,float appearanceShare)=>Mathx.Clamp((appearanceShare-ExpectedShare(role))*15f,-8,4);
         // Salaire relatif à ce que vaut le joueur (1 = au prix du marché) et années restantes.
         public static float ContractValue(float wageRatio,float yearsLeft,bool starter)
         {
