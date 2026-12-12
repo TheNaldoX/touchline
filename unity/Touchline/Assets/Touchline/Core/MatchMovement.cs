@@ -184,10 +184,15 @@ namespace Touchline.Core
             return p.action=="control"&&p.actionKind=="control-foot"&&p.velocity.Length>RunningTouchSpeed
                 &&Point.Dot(p.velocity.Normalized,(p.carryTarget-p.position).Normalized)>AlignedTouchCosine;
         }
-        // Tacle debout : le défenseur plante son appui et freine franchement. Le clip joué sur place ne
-        // suit pas le déplacement du corps : tout reste de vitesse devient un glissement visible du pied d'appui.
-        public const float StandingDuelBrake=20f; // m/s² : décélération pendant la préparation et le retrait du tacle
-        public static float StandingDuelAcceleration(Actor p,float acceleration)=>p.action=="tackle"&&p.actionKind==StandingDuel&&p.actionTime>0?Math.Max(acceleration,StandingDuelBrake):acceleration;
+        // Tacle debout : le clip joué sur place ne suit pas le déplacement du corps, donc toute vitesse restante devient un
+        // glissement visible du pied d'appui. Le défenseur freine pendant la préparation (appui qui se plante) puis franchement
+        // une fois le contact résolu (retrait). La résolution du contact et des fautes garde la vitesse d'approche.
+        public const float StandingDuelPrepareBrake=0f,StandingDuelRecoverBrake=20f; // m/s² : décélération pendant la préparation / le retrait du tacle
+        public static float StandingDuelAcceleration(Actor p,float acceleration)
+        {
+            if(p.action!="tackle"||p.actionKind!=StandingDuel||p.actionTime<=0)return acceleration;
+            return Math.Max(acceleration,p.actionTime>TackleRecovery?StandingDuelPrepareBrake:StandingDuelRecoverBrake);
+        }
         void MoveActor(Actor p,Point target,float maxSpeed)
         {
             if(AdvanceKeeperLaunch(p))return;

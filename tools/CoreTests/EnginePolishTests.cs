@@ -1,3 +1,4 @@
+using System;
 using NUnit.Framework;
 using Touchline.Core;
 
@@ -26,14 +27,16 @@ namespace Touchline.Tests
         }
         [Test] public void StandingDuelBrakesHardOnlyWhileTheTackleRuns()
         {
-            var tackler=new Actor{action="tackle",actionKind=MatchSimulation.StandingDuel,actionTime=.5f};
-            Assert.AreEqual(MatchSimulation.StandingDuelBrake,MatchSimulation.StandingDuelAcceleration(tackler,6f),.001f);
+            var tackler=new Actor{action="tackle",actionKind=MatchSimulation.StandingDuel,actionTime=MatchSimulation.TackleRecovery-.1f};
+            Assert.AreEqual(MatchSimulation.StandingDuelRecoverBrake,MatchSimulation.StandingDuelAcceleration(tackler,6f),.001f);
+            tackler.actionTime=MatchSimulation.TackleRecovery+.1f;
+            Assert.AreEqual(Math.Max(6f,MatchSimulation.StandingDuelPrepareBrake),MatchSimulation.StandingDuelAcceleration(tackler,6f),.001f,"préparation : le contact garde la vitesse d'approche");
             tackler.actionTime=0;
             Assert.AreEqual(6f,MatchSimulation.StandingDuelAcceleration(tackler,6f),.001f,"action terminée : accélération normale");
             var runner=new Actor{action="run",actionTime=.5f};
             Assert.AreEqual(6f,MatchSimulation.StandingDuelAcceleration(runner,6f),.001f);
             // Un sprinteur (8 m/s) s'arrête avant la fin de la préparation et du retrait du tacle.
-            Assert.Less(8f/MatchSimulation.StandingDuelBrake,MatchSimulation.TacklePreparation+MatchSimulation.TackleRecovery);
+            Assert.Less(8f/MatchSimulation.StandingDuelRecoverBrake,MatchSimulation.TackleRecovery);
         }
         [Test] public void ComposureOnlyMattersUnderPressureForShotAccuracy()
         {
