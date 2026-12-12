@@ -92,6 +92,27 @@ namespace Touchline
             camera.farClipPlane=Mathf.Max(270,distance+150);
             void Fit(Vector3 point){var relative=point-focus;float depth=Vector3.Dot(relative,forward);distance=Mathf.Max(distance,Mathf.Abs(Vector3.Dot(relative,right))/horizontal-depth,Mathf.Abs(Vector3.Dot(relative,up))/vertical-depth);}
         }
+        // Caméra de suivi rapprochée : hauteur minimale (m) pour que la ligne caméra -> sujet passe
+        // au-dessus des têtes des joueurs placés devant le sujet (gros plan parasite au premier plan).
+        const float OccluderHeadHeight=1.9f,OccluderClearance=.4f,OccluderBand=.9f,NearCameraBand=1.6f,SubjectRadius=2.5f,MaximumOccluderHeight=9f; // m
+        public static float ClearOccluders(Vector3 camera,Vector3 subject,System.Collections.Generic.IList<Vector3> occluders,float height)
+        {
+            var from=new Vector3(camera.x,0,camera.z);var to=new Vector3(subject.x,0,subject.z);var span=to-from;float length=span.magnitude;
+            if(length<.5f)return height;
+            float result=height;
+            for(int i=0;i<occluders.Count;i++){
+                var o=new Vector3(occluders[i].x,0,occluders[i].z);
+                if(Vector3.Distance(o,to)<SubjectRadius)continue; // le sujet lui-même et ses voisins immédiats
+                float t=Mathf.Clamp01(Vector3.Dot(o-from,span)/(length*length));
+                float lateral=Vector3.Distance(o,from+span*t);
+                if(lateral>(t<.25f?NearCameraBand:OccluderBand))continue;
+                if(t>=.98f)continue;
+                // Hauteur de caméra c telle que la droite (c en t=0, sujet.y en t=1) passe à tête+marge en t.
+                float needed=(OccluderHeadHeight+OccluderClearance-subject.y*t)/(1-t);
+                result=Mathf.Max(result,Mathf.Min(needed,MaximumOccluderHeight));
+            }
+            return result;
+        }
         static float Ramp(float from,float to,float value)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(from,to,value));
     }
 }
