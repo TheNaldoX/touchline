@@ -163,7 +163,7 @@ namespace Touchline.Core
             foreach(var g in db.players.GroupBy(p=>p.team))
             {
                 if(g.Count()>maxSquad)issues.Add("effectif trop grand "+g.Key+" "+g.Count());
-                if(!g.Any(p=>p.Goalkeeper))issues.Add("sans gardien "+g.Key);
+                if(!g.Any(p=>p.Goalkeeper)&&db.clubs?.FirstOrDefault(c=>c.id==g.Key)?.playable!=false)issues.Add("sans gardien "+g.Key);   // un club de recrutement uniquement (non jouable) peut avoir un effectif EA sans gardien
                 foreach(var grp in new[]{"DEF","MIL","ATT"})if(g.Count()>=minSquad&&!g.Any(p=>p.position==grp))issues.Add("sans "+grp+" "+g.Key);
             }
             return issues;

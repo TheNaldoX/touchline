@@ -224,6 +224,26 @@ namespace Touchline.Core
             Mail("Attaché de presse","Conférence d’après-match",life.lastResult+". La salle de presse vous attend.",null,"press");
             world.activeFixture=null;WorldDay(db);
         }
+        // Anciennes sauvegardes : le catalogue a gagné des championnats (et leurs clubs et effectifs) depuis la création de la carrière.
+        // Ils sont ajoutés à l'entre-saison seulement (NewSeason), jamais en cours de saison : le calendrier, les tables et les coupes en cours restent intacts.
+        // Un championnat n'est ajouté que si au moins 2 de ses clubs ont un effectif de 11 joueurs et ne sont dans aucune division. Retourne le nombre de championnats ajoutés.
+        public int AddCatalogueDivisions(Database db)
+        {
+            int added=0;var fresh=new HashSet<string>();
+            foreach(var league in db.leagues??Array.Empty<LeagueData>())
+            {
+                if(league.scoutingOnly||world.divisions.Any(d=>d.id==league.id))continue;
+                var ids=db.clubs.Where(c=>c.league==league.id&&!world.divisions.Any(d=>d.clubs.Contains(c.id))&&db.Squad(c.id).Count>=11).Select(c=>c.id).ToList();
+                if(ids.Count<2)continue;
+                world.divisions.Add(new Division{id=league.id,clubs=ids});fresh.UnionWith(ids);added++;
+            }
+            if(added==0)return 0;
+            var registered=new HashSet<string>(world.contracts.Select(c=>c.player));
+            foreach(var p in db.players)if(fresh.Contains(p.team)&&registered.Add(p.id))world.contracts.Add(InitialAiEmployment(p));
+            EnsureAiClubAccounts(db);
+            Mail("Secrétariat sportif","Nouveaux championnats",added+(added>1?" championnats rejoignent":" championnat rejoint")+" le monde du jeu à la nouvelle saison : leurs clubs jouent un calendrier généré et peuvent croiser vos joueurs sur le marché.");
+            return added;
+        }
         void NewSeason(Database db)
         {
             foreach(var d in world.divisions){var table=Table(d.id);if(table.Count>0){world.honours.Add(new Honour{year=world.year,club=table[0].club,competition=d.id});d.clubs=table.Select(t=>t.club).ToList();}}
@@ -236,6 +256,7 @@ namespace Touchline.Core
             foreach(var e in exchanges){e.Item1.clubs.RemoveAll(x=>e.Item3.Contains(x));e.Item2.clubs.RemoveAll(x=>e.Item4.Contains(x));}
             foreach(var e in exchanges){e.Item1.clubs.AddRange(e.Item4);e.Item2.clubs.AddRange(e.Item3);foreach(var id in e.Item4)ChangeDivisionRevenue(db,id,true);foreach(var id in e.Item3)ChangeDivisionRevenue(db,id,false);}
             foreach(var d in world.divisions)foreach(var id in d.clubs)db.clubs.First(c=>c.id==id).league=d.id;
+            AddCatalogueDivisions(db);
             var summerFriendlies=world.fixtures.Where(f=>f.league=="friendly"&&!f.played).ToList();
             world.history.AddRange(world.fixtures.Where(f=>f.played&&(f.home==club||f.away==club)));if(world.history.Count>2500)world.history.RemoveRange(0,world.history.Count-2500);
             world.year++;world.transferSpent=0;Mail("Secrétariat sportif","Une nouvelle préparation estivale","Le calendrier ouvre une nouvelle saison. Réservez un stage, proposez des amicaux et préparez le mercato depuis Calendrier et Recrutement.",null,"calendar");SeasonPlayers(db);AiSummerEconomy(db);GenerateSeason(db,false);RestoreSummerPreparation(summerFriendlies);world.lastIntake=-1;CreateIntake(db);

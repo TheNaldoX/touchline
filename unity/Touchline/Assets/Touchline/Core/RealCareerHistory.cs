@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Text;
 
 namespace Touchline.Core
@@ -46,6 +47,21 @@ namespace Touchline.Core
                 else if(f[0]=="S"&&f.Length>=7)c.seasons.Add(new RealSeason{season=f[1],club=f[2],apps=(int)Num(f[3]),goals=(int)Num(f[4]),assists=(int)Num(f[5]),minutes=(int)Num(f[6])});
             }
             return c;
+        }
+        // Saisons reelles a afficher dans les statistiques de carriere : chronologiques (anciennes d'abord), une ligne par saison et club, uniquement avant la premiere saison jouee dans le jeu
+        // (firstGameSeason = annee de debut, ex. 2026 pour 2026-27 ; 0 = toutes). Lecture seule, marquee « reel » par l'interface.
+        public static List<RealSeason> SeasonRows(RealCareer career,int firstGameSeason)
+        {
+            if(career==null)return new List<RealSeason>();
+            return career.seasons.Where(s=>s.apps>0||s.minutes>0).Where(s=>firstGameSeason<=0||StartYear(s.season)<firstGameSeason&&StartYear(s.season)>0)
+                .GroupBy(s=>s.season+"|"+s.club).Select(g=>new RealSeason{season=g.First().season,club=g.First().club,apps=g.Sum(x=>x.apps),goals=g.Sum(x=>x.goals),assists=g.Sum(x=>x.assists),minutes=g.Sum(x=>x.minutes)})
+                .OrderBy(s=>StartYear(s.season)).ThenBy(s=>s.club,StringComparer.Ordinal).ToList();
+        }
+        // « 24/25 » -> 2024 ; « 99/00 » -> 1999 ; autre format -> 0.
+        public static int StartYear(string season)
+        {
+            if(string.IsNullOrEmpty(season)||season.Length<2||!int.TryParse(season.Substring(0,2),NumberStyles.Integer,CultureInfo.InvariantCulture,out var yy))return 0;
+            return yy>=50?1900+yy:2000+yy;
         }
         static long Num(string s)=>long.TryParse(s,NumberStyles.Integer,CultureInfo.InvariantCulture,out var v)?v:0;
         public static string Encode(string tmId,IEnumerable<RealTransfer> transfers,IEnumerable<RealSeason> seasons)

@@ -1,25 +1,88 @@
 EA : 17849 joueurs masculins (0 doublons nom+naissance retires), 670 clubs
-Clubs : 649 apparies / 670 EA ; 185 clubs du jeu sans EA
+Clubs : 670 apparies / 670 EA ; 185 clubs du jeu sans EA
 Transfermarkt : 66362 profils actifs
-Effectifs reduits : 43 clubs, 558 joueurs retires (Hapoel Be'er, Riga FC, Athletico-PR, Atlético-MG, Chapecoense, Corinthians, Coritiba, Cruzeiro, Flamengo, Fluminense, Grêmio, Palmeiras, Red Bull Bragantino, Santos, São Paulo, Vasco da Gama, Vitória, Athletic, Atlético Goianiense, Avaí, Botafogo-SP, CRB, Ceará, Cuiabá, Juventude, Londrina, Novorizontino, Náutico, Operário PR, Sport, Vila Nova, Avispa Fukuoka, Gamba Osaka, JEF United Ichihara-Chiba, Kashiwa Reysol, Kyoto Sanga, Tokyo Verdy 1969, Vissel Kobe, Colo Colo, Orense, Universidad Católica (Quito), Golden Arrows, Mamelodi Sundowns)
-Joueurs : apparies a un joueur existant 12660 (dont changement de club 664), nouveaux EA 4634, anciens gardes en complement 211, supprimes 2995, clubs sans EA conserves 5410
-Postes : principal issu du poste Transfermarkt detaille pour 12044 joueurs EA, sinon EA
-Attaquants rattaches par poste secondaire EA : 4 (Deabeas Owusu (Shenzhen Xinpengcheng), Madih Talal (Chennaiyin FC), Brison Fernandes (Chennaiyin FC), Ninthoi Meetei (Punjab FC))
-Defenseurs rattaches par poste secondaire EA : 14 (Eduard Atuesta (Orlando City SC), Andrea Oliveri (Ascoli), Drey Wright (Dundee), Jeff Hardeveld (Telstar), José Gragera (Burgos), Alexander Gogic (St Mirren), Ismeal Kabia (St Mirren), Maurice Neubauer (Hannover 96), Bastian Allgeier (Hannover 96), Fran Tudor (Raków Częstochowa), Jean Carlos (Raków Częstochowa), Nicolae Pîrvulescu (FC Corvinul 1921 Hunedoara), Ryan Williams (Bengaluru FC), Ninthoi Meetei (Punjab FC))
-Composition des clubs EA (moyenne de joueurs GB/DEF/MIL/ATT ; clubs avec moins de 3 attaquants ; moins de 6 defenseurs) : 649 clubs, GB 3.0 DEF 8.9 MIL 8.3 ATT 6.7 ; < 3 ATT : 1 ; < 6 DEF : 0
-Regression valeur : ln(v) = -1.496 + 0.2257*note + -0.201*max(0,age-29) + 0.075*max(0,22-age) (n=11542)
+Effectifs reduits : 42 clubs, 551 joueurs retires (Riga FC, Athletico-PR, Atlético-MG, Chapecoense, Corinthians, Coritiba, Cruzeiro, Flamengo, Fluminense, Grêmio, Palmeiras, Red Bull Bragantino, Santos, São Paulo, Vasco da Gama, Vitória, Athletic, Atlético Goianiense, Avaí, Botafogo-SP, CRB, Ceará, Cuiabá, Juventude, Londrina, Novorizontino, Náutico, Operário PR, Sport, Vila Nova, Avispa Fukuoka, Gamba Osaka, JEF United Ichihara-Chiba, Kashiwa Reysol, Kyoto Sanga, Tokyo Verdy 1969, Vissel Kobe, Colo Colo, Orense, Universidad Católica (Quito), Golden Arrows, Mamelodi Sundowns)
+Joueurs : apparies a un joueur existant 12665 (dont changement de club 669), nouveaux EA 5173, anciens gardes en complement 211, supprimes 2992, clubs sans EA conserves 5415
+Postes : principal issu du poste Transfermarkt detaille pour 12213 joueurs EA, sinon EA
+Attaquants rattaches par poste secondaire EA : 8 (Deabeas Owusu (Shenzhen Xinpengcheng), Madih Talal (Chennaiyin FC), Brison Fernandes (Chennaiyin FC), Ninthoi Meetei (Punjab FC), Joel Amoroso (Always Ready), Willie (Independiente Petrolero), Rudy Cardozo (Independiente Petrolero), Gustavo Cristaldo (Independiente Petrolero))
+Defenseurs rattaches par poste secondaire EA : 20 (Eduard Atuesta (Orlando City SC), Andrea Oliveri (Ascoli), Drey Wright (Dundee), Jeff Hardeveld (Telstar), José Gragera (Burgos), Alexander Gogic (St Mirren), Ismeal Kabia (St Mirren), Maurice Neubauer (Hannover 96), Bastian Allgeier (Hannover 96), Fran Tudor (Raków Częstochowa), Jean Carlos (Raków Częstochowa), Nicolae Pîrvulescu (FC Corvinul 1921 Hunedoara), Ryan Williams (Bengaluru FC), Ninthoi Meetei (Punjab FC), Joel Amoroso (Always Ready), Jesús Maraude (Always Ready), Rudy Cardozo (Independiente Petrolero), Gustavo Cristaldo (Independiente Petrolero), Diego Navarro (Independiente Petrolero), Maurice Cova (Carabobo FC))
+Composition des clubs EA (moyenne de joueurs GB/DEF/MIL/ATT ; clubs avec moins de 3 attaquants ; moins de 6 defenseurs) : 670 clubs, GB 3.0 DEF 8.9 MIL 8.3 ATT 6.7 ; < 3 ATT : 3 ; < 6 DEF : 1
+Regression valeur : ln(v) = -1.486 + 0.2255*note + -0.202*max(0,age-29) + 0.075*max(0,22-age) (n=11708)
+Modele note ~ valeur (v1) : note = 30.034 + 2.901*ln(valeur) + 0.760*max(0,age-30) + -0.604*max(0,24-age) + -2.360*[autre D1] + -1.766*[D2 ou moins] (n=11708, ecart-type des residus 2.96 points ; coefficients par defaut du code : ecart-type 2.96)
+  hors echantillon bra.1 : n=40, residu moyen +1.2, ecart absolu moyen 1.9
+  hors echantillon col.1 : n=40, residu moyen +1.6, ecart absolu moyen 2.5
+  hors echantillon arg.1 : n=345, residu moyen +1.7, ecart absolu moyen 2.7
+  hors echantillon uru.1 : n=30, residu moyen +2.5, ecart absolu moyen 2.8
+  hors echantillon per.1 : n=24, residu moyen +1.4, ecart absolu moyen 2.4
+  hors echantillon ecu.1 : n=19, residu moyen +1.5, ecart absolu moyen 2.2
+  hors echantillon chi.1 : n=24, residu moyen +0.5, ecart absolu moyen 2.4
+  hors echantillon chn.1 : n=236, residu moyen -3.0, ecart absolu moyen 3.9
+  hors echantillon ksa.1 : n=137, residu moyen +2.3, ecart absolu moyen 3.2
+  hors echantillon aus.1 : n=123, residu moyen -1.6, ecart absolu moyen 2.2
+  hors echantillon kor.1 : n=162, residu moyen -1.1, ecart absolu moyen 3.5
+  hors echantillon usa.1 : n=615, residu moyen -1.4, ecart absolu moyen 2.9
+  hors echantillon mex.1 : n=296, residu moyen +0.2, ecart absolu moyen 2.4
+  bra.1 : 392 joueurs notes par le modele (163 sans cotation gardes, 1 evalues a la main gardes) ; note moyenne 73.6 -> 69.8, valeur moyenne 1.72 M -> 3.25 M
+  bra.2 : 398 joueurs notes par le modele (235 sans cotation gardes, 0 evalues a la main gardes) ; note moyenne 56.0 -> 66.0, valeur moyenne 0.10 M -> 0.50 M
+  jpn.1 : 265 joueurs notes par le modele (348 sans cotation gardes, 0 evalues a la main gardes) ; note moyenne 60.7 -> 66.3, valeur moyenne 0.20 M -> 0.66 M
+  croissance annualisee mediane de ln(valeur) par age a la derniere cotation (joueurs du jeu) : 17 ans 1.29, 18 ans 0.95, 19 ans 0.68, 20 ans 0.47, 21 ans 0.43, 22 ans 0.29, 23 ans 0.20, 24 ans 0.13, 25 ans 0.10
+Potentiel et trajectoire de valeur (PotentialTrend v1) : 6019 joueurs avec trajectoire, potentiel releve 1848, abaisse 1408, inchange 2763
+  age a la derniere cotation 17- : n=28, variation moyenne -0.14
+  age a la derniere cotation 18 : n=127, variation moyenne +0.36
+  age a la derniere cotation 19 : n=323, variation moyenne +0.36
+  age a la derniere cotation 20 : n=700, variation moyenne +0.57
+  age a la derniere cotation 21 : n=889, variation moyenne +0.46
+  age a la derniere cotation 22 : n=982, variation moyenne +0.30
+  age a la derniere cotation 23 : n=1059, variation moyenne +0.26
+  age a la derniere cotation 24 : n=1101, variation moyenne +0.20
+  age a la derniere cotation 25+ : n=810, variation moyenne +0.06
 Doublons retires : 1
+Stades Wikidata : 399/436 clubs sans stade renseignes (377 avec capacite)
+  arg.1 : 26/30
+  aus.1 : 10/12
+  bol.1 : 4/4
+  bra.1 : 20/20
+  bra.2 : 20/20
+  chi.1 : 15/16
+  chn.1 : 14/16
+  col.1 : 18/20
+  den.1 : 8/8
+  ecu.1 : 13/16
+  europe : 4/6
+  ger.3 : 19/20
+  ind.1 : 10/11
+  irl.1 : 10/10
+  jpn.1 : 20/20
+  kor.1 : 12/12
+  ksa.1 : 15/18
+  mex.1 : 18/18
+  nor.1 : 11/12
+  par.1 : 4/4
+  per.1 : 16/18
+  pol.1 : 15/16
+  rou.1 : 15/15
+  rsa.1 : 11/16
+  sui.1 : 9/9
+  sui.2 : 1/1
+  swe.1 : 13/15
+  tha.1 : 1/1
+  uae.1 : 1/1
+  uru.1 : 15/16
+  usa.1 : 27/30
+  ven.1 : 4/5
+  sans stade : CF Montréal [usa.1], Toronto FC [usa.1], Vancouver Whitecaps [usa.1], Belgrano (Córdoba) [arg.1], Boca Juniors [arg.1], Central Córdoba (Santiago del Estero) [arg.1], Estudiantes de Río Cuarto [arg.1], Al Diriyah [ksa.1], Al Kholood [ksa.1], Neom SC [ksa.1], Auckland FC [aus.1], Wellington Phoenix FC [aus.1], Alianza FC [col.1], Águilas Doradas [col.1], Deportes Limache [chi.1], Albion FC [uru.1], Deportivo Moquegua [per.1], Juan Pablo II [per.1], Guayaquil City FC [ecu.1], Leones [ecu.1], Libertad (Ecuador) [ecu.1], Marumo Gallants [rsa.1], Milford FC [rsa.1], Richards Bay FC [rsa.1], Siwelele [rsa.1], TS Galaxy FC [rsa.1], Qingdao West Coast [chn.1], Wuhan Three Towns [chn.1], VfB Stuttgart II [ger.3], Halmstads BK [swe.1], Örgryte IS [swe.1], Kristiansund BK [nor.1], Legia Warszawa [pol.1], Inter Kashi [ind.1], PAOK FC [europe], APOEL FC [europe], Academia Puerto Cabello [ven.1]
 Portraits : 339 conserves, 0 retires (joueur supprime)
-Joueurs 21834 -> 22914, clubs 834 ; controles : 0 problemes
-TM : 13874 joueurs apparies ; EA apparies a TM 12073/17293 (69.8 %) ; valeurs TM appliquees 11542
-Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
+Historique reel : 13849 joueurs, 111834 transferts, 160198 saisons-clubs ; 2584 Ko (gzip)
+Joueurs 21834 -> 23463, clubs 855 ; controles : 0 problemes
+TM : 14043 joueurs apparies ; EA apparies a TM 12242/17837 (68.6 %) ; valeurs TM appliquees 11708
+Sources de note : EA 17837, conservees (EFEM ou modele ouvert) 5626
 ## Moyennes de note par championnat (avant -> apres)
   eng.1 : 75.6 -> 75.3
   esp.1 : 73.3 -> 73.6
   ita.1 : 71.8 -> 72.9
   ger.1 : 72.0 -> 72.0
-  bra.1 : 69.3 -> 71.9
   fra.1 : 70.2 -> 71.3
+  bra.1 : 69.3 -> 69.4
   eng.2 : 65.5 -> 68.6
   mex.1 : 67.5 -> 68.2
   por.1 : 65.6 -> 67.7
@@ -31,15 +94,20 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   col.1 : 65.6 -> 66.2
   ger.2 : 62.9 -> 66.0
   bel.1 : 62.4 -> 65.7
+  par.1 : 0.0 -> 65.7
   pol.1 : 0.0 -> 65.3
   sco.1 : 62.9 -> 65.0
   usa.1 : 64.7 -> 64.8
   den.1 : 0.0 -> 64.7
+  bol.1 : 0.0 -> 64.7
+  ven.1 : 0.0 -> 64.6
+  uae.1 : 0.0 -> 64.6
   ecu.1 : 63.2 -> 64.5
   fra.2 : 60.4 -> 64.4
   aut.1 : 61.6 -> 64.3
   per.1 : 63.7 -> 64.3
   nor.1 : 0.0 -> 64.1
+  tha.1 : 0.0 -> 64.0
   swe.1 : 0.0 -> 63.9
   ksa.1 : 64.8 -> 63.7
   eng.3 : 57.2 -> 63.6
@@ -47,19 +115,19 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   sui.1 : 62.4 -> 63.5
   sui.2 : 63.1 -> 63.1
   chi.1 : 61.7 -> 63.0
-  europe : 61.5 -> 62.2
+  europe : 61.5 -> 62.9
+  jpn.1 : 59.6 -> 62.2
   ger.3 : 0.0 -> 62.2
+  bra.2 : 53.8 -> 61.1
   kor.1 : 0.0 -> 61.0
   eng.4 : 51.3 -> 60.3
   chn.1 : 58.4 -> 59.9
-  jpn.1 : 59.6 -> 59.8
   sco.2 : 59.6 -> 59.7
   aus.1 : 57.5 -> 59.2
   irl.1 : 0.0 -> 58.9
   ned.2 : 58.8 -> 58.8
   uru.1 : 56.1 -> 57.1
   ind.1 : 0.0 -> 55.2
-  bra.2 : 53.8 -> 54.8
   rsa.1 : 53.8 -> 53.9
 ## Clubs EA -> jeu
   1. FC Köln|Bundesliga -> FC Cologne [ger.1] recouvrement=26 similarite=0.00
@@ -83,6 +151,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   AJ Auxerre|Ligue 1 McDonald's -> AJ Auxerre [fra.1] recouvrement=30 similarite=1.00
   Ajax|Eredivisie -> Ajax Amsterdam [ned.1] recouvrement=24 similarite=0.88
   Al Ahli|ROSHN Saudi League -> Al Ahli [ksa.1] recouvrement=21 similarite=1.00
+  Al Ain FC|United Emirates League -> Al Ain FC [uae.1] recouvrement=0 similarite=1.00
   Al Diriyah|ROSHN Saudi League -> Al Diriyah [ksa.1] recouvrement=19 similarite=1.00
   Al Ettifaq|ROSHN Saudi League -> Al Ettifaq [ksa.1] recouvrement=15 similarite=1.00
   Al Faisaly|ROSHN Saudi League -> Al Faisaly [ksa.1] recouvrement=16 similarite=1.00
@@ -103,9 +172,11 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Aldosivi|LPF -> Aldosivi [arg.1] recouvrement=24 similarite=1.00
   Aleman. Aachen|3. Liga -> Alemannia Aachen [ger.3] recouvrement=0 similarite=1.00
   Alianza Atltico|CONMEBOL Sudamericana -> Alianza Atlético [per.1] recouvrement=23 similarite=0.50
+  Always Ready|CONMEBOL Libertadores -> Always Ready [bol.1] recouvrement=0 similarite=1.00
   Amed Sportif Faaliyetler|Trendyol Süper Lig -> Amed SFK [tur.1] recouvrement=18 similarite=0.46
   América de Cali|CONMEBOL Sudamericana -> América de Cali [col.1] recouvrement=20 similarite=1.00
   Angers SCO|Ligue 1 McDonald's -> Angers [fra.1] recouvrement=20 similarite=0.88
+  APOEL FC|Liga Cyprus -> APOEL FC [europe] recouvrement=0 similarite=1.00
   Arezzo|Serie BKT -> Arezzo [ita.2] recouvrement=21 similarite=1.00
   Argentinos Jrs.|LPF -> Argentinos Juniors [arg.1] recouvrement=22 similarite=1.00
   Arminia Bielefeld|Bundesliga 2 -> Arminia Bielefeld [ger.2] recouvrement=21 similarite=1.00
@@ -148,8 +219,10 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   BK Häcken|Allsvenskan -> BK Häcken [swe.1] recouvrement=0 similarite=1.00
   Blackburn Rovers|EFL Championship -> Blackburn Rovers [eng.2] recouvrement=21 similarite=1.00
   Blackpool|EFL League One -> Blackpool [eng.3] recouvrement=19 similarite=1.00
+  Blooming|CONMEBOL Sudamericana -> Blooming [bol.1] recouvrement=0 similarite=1.00
   Boca Juniors|LPF -> Boca Juniors [arg.1] recouvrement=27 similarite=1.00
   Bohemians|SSE Airtricity Men's Premier Division -> Bohemians [irl.1] recouvrement=0 similarite=1.00
+  Bolívar|CONMEBOL Libertadores -> Bolívar [bol.1] recouvrement=0 similarite=1.00
   Bologna|Serie A Enilive -> Bologna [ita.1] recouvrement=21 similarite=1.00
   Bolton|EFL Championship -> Bolton Wanderers [eng.2] recouvrement=21 similarite=0.88
   Borussia Dortmund|Bundesliga -> Borussia Dortmund [ger.1] recouvrement=28 similarite=1.00
@@ -168,12 +241,15 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   BSC Young Boys|Brack Super League -> Young Boys [sui.1] recouvrement=15 similarite=0.92
   Bucheon FC 1995|K League 1 -> Bucheon FC 1995 [kor.1] recouvrement=0 similarite=1.00
   Burgos CF|LALIGA HYPERMOTION -> Burgos [esp.2] recouvrement=21 similarite=1.00
+  Buriram United|Thailand League -> Buriram United [tha.1] recouvrement=0 similarite=1.00
   Burnley|EFL Championship -> Burnley [eng.2] recouvrement=29 similarite=1.00
   Burton Albion|EFL League One -> Burton Albion [eng.3] recouvrement=15 similarite=1.00
   CA Osasuna|LALIGA EA SPORTS -> Osasuna [esp.1] recouvrement=23 similarite=1.00
   Cádiz CF|LALIGA HYPERMOTION -> Cádiz [esp.2] recouvrement=16 similarite=1.00
   Cagliari|Serie A Enilive -> Cagliari [ita.1] recouvrement=22 similarite=1.00
   Cambridge Utd|EFL League One -> Cambridge United [eng.3] recouvrement=21 similarite=1.00
+  Carabobo FC|CONMEBOL Sudamericana -> Carabobo FC [ven.1] recouvrement=0 similarite=1.00
+  Caracas FC|CONMEBOL Sudamericana -> Caracas FC [ven.1] recouvrement=0 similarite=1.00
   Cardiff City|EFL Championship -> Cardiff City [eng.2] recouvrement=22 similarite=1.00
   Carrarese Calcio|Serie BKT -> Carrarese [ita.2] recouvrement=17 similarite=1.00
   Casa Pia AC|Liga Portugal -> Casa Pia [por.1] recouvrement=21 similarite=1.00
@@ -190,6 +266,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Central Coast|Isuzu UTE A League -> Central Coast Mariners [aus.1] recouvrement=16 similarite=0.92
   Central Córdoba|LPF -> Central Córdoba (Santiago del Estero) [arg.1] recouvrement=22 similarite=0.85
   Cercle Brugge|1A Pro League -> Cercle Brugge KSV [bel.1] recouvrement=19 similarite=0.92
+  Cerro Porteño|CONMEBOL Libertadores -> Cerro Porteño [par.1] recouvrement=0 similarite=1.00
   Cesena|Serie BKT -> Cesena [ita.2] recouvrement=23 similarite=1.00
   CF Cruz Azul|Liga BBVA MX -> Cruz Azul [mex.1] recouvrement=16 similarite=1.00
   CF Montréal|MLS -> CF Montréal [usa.1] recouvrement=23 similarite=1.00
@@ -237,6 +314,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Defensa|LPF -> Defensa y Justicia [arg.1] recouvrement=25 similarite=0.88
   Degerfors IF|Allsvenskan -> Degerfors IF [swe.1] recouvrement=0 similarite=1.00
   Dep. Cuenca|CONMEBOL Sudamericana -> Deportivo Cuenca [ecu.1] recouvrement=24 similarite=1.00
+  Dep. La Guaira|CONMEBOL Libertadores -> Deportivo La Guaira [ven.1] recouvrement=0 similarite=1.00
   Dep. Riestra|LPF -> Deportivo Riestra [arg.1] recouvrement=25 similarite=1.00
   Deportes Tolima|CONMEBOL Libertadores -> Deportes Tolima [col.1] recouvrement=28 similarite=1.00
   Derby County|EFL Championship -> Derby County [eng.2] recouvrement=23 similarite=1.00
@@ -251,6 +329,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Dundee United|Scottish Premiership -> Dundee United [sco.1] recouvrement=20 similarite=1.00
   Düsseldorf|3. Liga -> Fortuna Düsseldorf [ger.3] recouvrement=0 similarite=0.88
   Dynamo Dresden|Bundesliga 2 -> Dynamo Dresden [ger.2] recouvrement=25 similarite=1.00
+  Dynamo Kyiv|Ukrayina Liha -> Dynamo Kyiv [europe] recouvrement=0 similarite=1.00
   Elche CF|LALIGA EA SPORTS -> Elche [esp.1] recouvrement=23 similarite=1.00
   Empoli|Serie BKT -> Empoli [ita.2] recouvrement=15 similarite=1.00
   En Avant Guingamp|Ligue 2 BKT -> Guingamp [fra.2] recouvrement=16 similarite=0.83
@@ -363,6 +442,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Henan FC|CSL -> Henan [chn.1] recouvrement=19 similarite=1.00
   Hertha BSC|Bundesliga 2 -> Hertha Berlin [ger.2] recouvrement=19 similarite=0.50
   Hibernian|Scottish Premiership -> Hibernian [sco.1] recouvrement=24 similarite=1.00
+  HJK Helsinki|Finnliiga -> HJK Helsinki [europe] recouvrement=0 similarite=1.00
   Holstein Kiel|Bundesliga 2 -> Holstein Kiel [ger.2] recouvrement=27 similarite=1.00
   Houston Dynamo|MLS -> Houston Dynamo FC [usa.1] recouvrement=16 similarite=1.00
   Huddersfield|EFL League One -> Huddersfield Town [eng.3] recouvrement=23 similarite=0.88
@@ -375,6 +455,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   IK Sirius|Allsvenskan -> IK Sirius [swe.1] recouvrement=0 similarite=1.00
   IK Start|Eliteserien -> IK Start [nor.1] recouvrement=0 similarite=1.00
   Incheon United|K League 1 -> Incheon United [kor.1] recouvrement=0 similarite=1.00
+  Ind. Petrolero|CONMEBOL Sudamericana -> Independiente Petrolero [bol.1] recouvrement=0 similarite=1.00
   Ind. Rivadavia|LPF -> Independiente Rivadavia [arg.1] recouvrement=25 similarite=1.00
   Indep. Medellín|CONMEBOL Libertadores -> Independiente Medellín [col.1] recouvrement=24 similarite=1.00
   Indep. Santa Fe|CONMEBOL Libertadores -> Independiente Santa Fe [col.1] recouvrement=21 similarite=1.00
@@ -426,6 +507,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Leverkusen|Bundesliga -> Bayer Leverkusen [ger.1] recouvrement=25 similarite=0.88
   Leyton Orient|EFL League One -> Leyton Orient [eng.3] recouvrement=20 similarite=1.00
   Liaoning FC|CSL -> Liaoning Tieren [chn.1] recouvrement=18 similarite=0.88
+  Libertad|CONMEBOL Libertadores -> Libertad [par.1] recouvrement=0 similarite=1.00
   Lillestrøm SK|Eliteserien -> Lillestrom [nor.1] recouvrement=18 similarite=0.00
   Lincoln City|EFL Championship -> Lincoln City [eng.2] recouvrement=18 similarite=1.00
   Liverpool|Premier League -> Liverpool [eng.1] recouvrement=29 similarite=1.00
@@ -487,6 +569,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   OH Leuven|1A Pro League -> OH Leuven [bel.1] recouvrement=25 similarite=1.00
   OL|Ligue 1 McDonald's -> Lyon [fra.1] recouvrement=26 similarite=1.00
   Oldham Athletic|EFL League Two -> Oldham Athletic [eng.4] recouvrement=17 similarite=1.00
+  Olimpia|CONMEBOL Sudamericana -> Olimpia [par.1] recouvrement=0 similarite=1.00
   Olympiacos FC|Hellas Liga -> Olympiacos [europe] recouvrement=23 similarite=1.00
   OM|Ligue 1 McDonald's -> Marseille [fra.1] recouvrement=22 similarite=1.00
   Omonia FC|Liga Cyprus -> Omonia Nicosia [europe] recouvrement=18 similarite=0.88
@@ -497,6 +580,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Palermo|Serie BKT -> Palermo [ita.2] recouvrement=21 similarite=1.00
   Palestino|CONMEBOL Sudamericana -> Palestino [chi.1] recouvrement=21 similarite=1.00
   Panathinaikos|Hellas Liga -> Panathinaikos [europe] recouvrement=29 similarite=1.00
+  PAOK FC|Hellas Liga -> PAOK FC [europe] recouvrement=0 similarite=1.00
   Paris FC|Ligue 1 McDonald's -> Paris FC [fra.1] recouvrement=23 similarite=1.00
   Paris SG|Ligue 1 McDonald's -> Paris Saint-Germain [fra.1] recouvrement=23 similarite=1.00
   Parma|Serie A Enilive -> Parma [ita.1] recouvrement=17 similarite=1.00
@@ -505,6 +589,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Peñarol|CONMEBOL Libertadores -> Peñarol [uru.1] recouvrement=21 similarite=1.00
   Perth Glory|Isuzu UTE A League -> Perth Glory [aus.1] recouvrement=18 similarite=1.00
   Peterborough|EFL League One -> Peterborough United [eng.3] recouvrement=26 similarite=0.88
+  PFC Ludogorets|Liga Bulgaria -> PFC Ludogorets [europe] recouvrement=0 similarite=1.00
   Philadelphia|MLS -> Philadelphia Union [usa.1] recouvrement=22 similarite=0.88
   Piast Gliwice|Ekstraklasa -> Piast Gliwice [pol.1] recouvrement=0 similarite=1.00
   Pisa|Serie BKT -> Pisa [ita.2] recouvrement=25 similarite=1.00
@@ -518,8 +603,10 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Preston|EFL Championship -> Preston North End [eng.2] recouvrement=16 similarite=0.83
   Preußen Münster|3. Liga -> Preußen Münster [ger.3] recouvrement=0 similarite=1.00
   PSV|Eredivisie -> PSV Eindhoven [ned.1] recouvrement=26 similarite=0.88
+  Puerto Cabello|CONMEBOL Sudamericana -> Academia Puerto Cabello [ven.1] recouvrement=0 similarite=0.92
   Pumas|Liga BBVA MX -> Pumas UNAM [mex.1] recouvrement=21 similarite=0.88
   Punjab FC|ISL -> Punjab FC [ind.1] recouvrement=0 similarite=1.00
+  Qarabağ FK|Liga Azerbaijan -> Qarabağ FK [europe] recouvrement=0 similarite=1.00
   Qingdao Hainiu|CSL -> Qingdao Hainiu [chn.1] recouvrement=22 similarite=1.00
   Qingdao W. Coast|CSL -> Qingdao West Coast [chn.1] recouvrement=20 similarite=0.67
   QPR|EFL Championship -> Queens Park Rangers [eng.2] recouvrement=26 similarite=0.00
@@ -548,6 +635,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Real Salt Lake|MLS -> Real Salt Lake [usa.1] recouvrement=32 similarite=1.00
   Real Sociedad B|LALIGA HYPERMOTION -> Real Sociedad II [esp.2] recouvrement=17 similarite=0.67
   Real Sociedad|LALIGA EA SPORTS -> Real Sociedad [esp.1] recouvrement=22 similarite=1.00
+  Recoleta|CONMEBOL Sudamericana -> Recoleta [par.1] recouvrement=0 similarite=1.00
   Red Bulls|MLS -> Red Bull New York [usa.1] recouvrement=22 similarite=0.88
   Red Star FC|Ligue 2 BKT -> Red Star FC 93 [fra.2] recouvrement=18 similarite=0.92
   Rio Ave FC|Liga Portugal -> Rio Ave [por.1] recouvrement=22 similarite=1.00
@@ -657,6 +745,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   TSG Hoffenheim|Bundesliga -> TSG Hoffenheim [ger.1] recouvrement=28 similarite=1.00
   TSV Hartberg|Ö. Bundesliga -> TSV Hartberg [aut.1] recouvrement=21 similarite=1.00
   TSV Havelse|3. Liga -> TSV Havelse [ger.3] recouvrement=0 similarite=1.00
+  UCV FC|CONMEBOL Libertadores -> UCV FC [ven.1] recouvrement=0 similarite=1.00
   UD Almería|LALIGA HYPERMOTION -> Almería [esp.2] recouvrement=23 similarite=1.00
   UD Las Palmas|LALIGA HYPERMOTION -> Las Palmas [esp.2] recouvrement=24 similarite=1.00
   Udinese|Serie A Enilive -> Udinese [ita.1] recouvrement=23 similarite=1.00
@@ -712,27 +801,6 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Zhejiang Pro|CSL -> Zhejiang Professional FC [chn.1] recouvrement=22 similarite=1.00
   Zulte Waregem|1A Pro League -> Zulte-Waregem [bel.1] recouvrement=22 similarite=1.00
 ## Clubs EA sans club du jeu (joueurs)
-  Always Ready|CONMEBOL Libertadores (16)
-  Bolívar|CONMEBOL Libertadores (28)
-  Cerro Porteño|CONMEBOL Libertadores (30)
-  Dep. La Guaira|CONMEBOL Libertadores (21)
-  Libertad|CONMEBOL Libertadores (28)
-  UCV FC|CONMEBOL Libertadores (21)
-  Blooming|CONMEBOL Sudamericana (25)
-  Carabobo FC|CONMEBOL Sudamericana (18)
-  Caracas FC|CONMEBOL Sudamericana (24)
-  Ind. Petrolero|CONMEBOL Sudamericana (11)
-  Olimpia|CONMEBOL Sudamericana (28)
-  Puerto Cabello|CONMEBOL Sudamericana (27)
-  Recoleta|CONMEBOL Sudamericana (36)
-  HJK Helsinki|Finnliiga (28)
-  PAOK FC|Hellas Liga (30)
-  Qarabağ FK|Liga Azerbaijan (25)
-  PFC Ludogorets|Liga Bulgaria (24)
-  APOEL FC|Liga Cyprus (26)
-  Buriram United|Thailand League (33)
-  Dynamo Kyiv|Ukrayina Liha (37)
-  Al Ain FC|United Emirates League (29)
 ## Clubs du jeu sans EA (effectif conserve)
   Athletico-PR [bra.1] 44 joueurs
   Atlético-MG [bra.1] 45 joueurs
@@ -920,23 +988,23 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Progreso [uru.1] 20 joueurs
   Racing (Montevideo) [uru.1] 26 joueurs
 ## Potentiel (joueurs EA) par age : moyenne note / potentiel / ecart
-  18- : n=571 note 58.4 pot 64.9 ecart 6.5
-  19 : n=854 note 59.8 pot 65.1 ecart 5.2
-  20 : n=1100 note 61.4 pot 65.4 ecart 4.0
-  21 : n=1339 note 62.7 pot 65.6 ecart 3.0
-  22 : n=1370 note 64.4 pot 66.4 ecart 2.1
-  23 : n=1402 note 65.9 pot 67.4 ecart 1.6
-  24 : n=1263 note 67.1 pot 68.2 ecart 1.2
-  25 : n=1327 note 67.3 pot 67.8 ecart 0.5
-  26 : n=1298 note 68.0 pot 68.4 ecart 0.4
-  27 : n=1158 note 68.6 pot 68.9 ecart 0.3
-  28 : n=1047 note 68.9 pot 68.9 ecart 0.0
-  29 : n=997 note 68.8 pot 68.8 ecart 0.0
-  30 : n=792 note 68.9 pot 68.9 ecart 0.0
-  31 : n=701 note 69.0 pot 69.0 ecart 0.0
-  32 : n=553 note 69.0 pot 69.0 ecart 0.0
-  33 : n=499 note 68.8 pot 68.8 ecart 0.0
-  34+ : n=1022 note 69.1 pot 69.1 ecart 0.0
+  18- : n=590 note 58.4 pot 64.9 ecart 6.5
+  19 : n=880 note 59.8 pot 65.1 ecart 5.3
+  20 : n=1130 note 61.4 pot 65.4 ecart 4.1
+  21 : n=1374 note 62.6 pot 65.8 ecart 3.2
+  22 : n=1394 note 64.4 pot 66.7 ecart 2.3
+  23 : n=1432 note 65.8 pot 67.6 ecart 1.8
+  24 : n=1301 note 67.0 pot 68.4 ecart 1.4
+  25 : n=1363 note 67.3 pot 68.0 ecart 0.7
+  26 : n=1335 note 68.0 pot 68.5 ecart 0.5
+  27 : n=1179 note 68.5 pot 68.9 ecart 0.3
+  28 : n=1077 note 68.9 pot 68.9 ecart 0.0
+  29 : n=1036 note 68.7 pot 68.7 ecart 0.0
+  30 : n=818 note 68.9 pot 68.9 ecart 0.0
+  31 : n=724 note 69.0 pot 69.0 ecart 0.0
+  32 : n=588 note 69.0 pot 69.0 ecart 0.0
+  33 : n=526 note 68.7 pot 68.7 ecart 0.0
+  34+ : n=1090 note 69.0 pot 69.0 ecart 0.0
 ## Salaires : masse salariale / revenus (clubs EA), mediane et extremes
   min 0.15 med 0.35 max 0.41
 ## Echantillon de joueurs connus (ancienne note -> nouvelle, potentiel)
@@ -947,7 +1015,7 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Lionel Messi (39 ans, Inter Miami CF) : 89/89 val 4.9M sal 414200 -> 89/89 val 18.0M sal 414200/sem
   Cristiano Ronaldo (41 ans, Al Nassr) : 84/84 val 2.3M sal 4007700 -> 84/84 val 12.0M sal 4007700/sem
   Vinícius Júnior (26 ans, Real Madrid) : 90/91 val 140.0M sal 520200 -> 89/90 val 170.0M sal 872600/sem
-  Jude Bellingham (23 ans, Real Madrid) : 91/95 val 130.0M sal 587800 -> 90/94 val 180.0M sal 1007300/sem
+  Jude Bellingham (23 ans, Real Madrid) : 91/95 val 130.0M sal 587800 -> 90/93 val 180.0M sal 1007300/sem
   Mohamed Salah (34 ans, Trabzonspor) : 87/88 val 22.0M sal 64300 -> 87/87 val 50.0M sal 138150/sem
   Kevin De Bruyne (35 ans, Napoli) : 86/86 val 8.0M sal 101650 -> 85/85 val 20.0M sal 91350/sem
   Lamine Yamal (19 ans, Barcelona) : 93/95 val 200.0M sal 547300 -> 90/94 val 200.0M sal 1014700/sem
@@ -960,3 +1028,14 @@ Sources de note : EA 17293, conservees (EFEM ou modele ouvert) 5621
   Gianluigi Donnarumma (27 ans, Manchester City) : 89/89 val 45.0M sal 443400 -> 89/89 val 40.0M sal 393200/sem
   Neymar (34 ans, Santos) : 82/82 val 3.0M sal 314950 -> 82/82 val 3.0M sal 314950/sem
   Luka Modric (41 ans, AC Milan) : 84/85 val 3.5M sal 236000 -> 85/85 val 4.0M sal 81700/sem
+## Jeunes connus : potentiel avant / apres la trajectoire de valeur (note, age, valeur, croissance annualisee de ln(valeur), croissance attendue a cet age, variation)
+  Lamine Yamal (19 ans) : note 90, valeur 200.0 M, croissance +0.82 (attendue 1.29) : potentiel 94 -> 94
+  Endrick (20 ans) : note 79, valeur 35.0 M, croissance -0.17 (attendue 0.95) : potentiel 87 -> 84
+  Kobbie Mainoo (21 ans) : note 81, valeur 50.0 M, croissance +1.47 (attendue 0.47) : potentiel 88 -> 91
+  Warren Zaïre-Emery (20 ans) : note 83, valeur 55.0 M, croissance -0.06 (attendue 0.68) : potentiel 91 -> 89
+  Jamal Musiala (23 ans) : note 87, valeur 140.0 M, croissance +0.16 (attendue 0.29) : potentiel 91 -> 91
+  Florian Wirtz (23 ans) : note 86, valeur 140.0 M, croissance +0.23 (attendue 0.29) : potentiel 90 -> 90
+  Gavi (22 ans) : note 83, valeur 60.0 M, croissance -0.28 (attendue 0.47) : potentiel 88 -> 86
+  Désiré Doué (21 ans) : note 86, valeur 90.0 M, croissance +1.23 (attendue 0.68) : potentiel 93 -> 94
+  Arda Güler (21 ans) : note 83, valeur 45.0 M, croissance +0.75 (attendue 0.47) : potentiel 88 -> 89
+  Franco Mastantuono (19 ans) : note 77, potentiel 83, pas de trajectoire de valeur (non apparie a Transfermarkt ou historique trop court)
