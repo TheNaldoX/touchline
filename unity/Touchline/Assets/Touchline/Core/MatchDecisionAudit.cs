@@ -29,6 +29,18 @@ namespace Touchline.Core {
         // Coureur lancé vers le but : le défenseur proche le suit plus tôt et plus fermement (conscience défensive).
         public const float RunnerMinSpeed=3.5f,RunnerReachBonus=3f,RunnerPullExtra=.25f;
         public static bool IsRunner(Actor o,int defenderDir)=>o.velocity.x*defenderDir<-RunnerMinSpeed;
+        // Défenseur proche d'un coureur lancé : il vise la position anticipée du coureur (côté but) au lieu de rester sur son poste.
+        public const float RunnerInterceptRange=7f;   // m : distance défenseur-coureur à partir de laquelle il anticipe
+        public const float RunnerLeadSeconds=.45f;    // s : anticipation de la course
+        public const float RunnerInterceptPull=.8f;   // part (0-1) du chemin vers le point d'interception
+        public const float RunnerGoalSide=1.5f;       // m : le défenseur se place entre le coureur et le but
+        public static Point RunnerInterception(Actor defender,Actor threat,Point q,int dir,bool boxMarked)
+        {
+            if(boxMarked||threat==null||!IsRunner(threat,dir)||Point.Distance(defender.position,threat.position)>RunnerInterceptRange)return q;
+            var spot=threat.position+threat.velocity*RunnerLeadSeconds-new Point(dir*RunnerGoalSide,0);
+            defender.intent="track-runner";
+            return Point.Lerp(q,spot,RunnerInterceptPull);
+        }
         float RunnerPull(Actor defender,Actor threat,int dir)=>threat!=null&&IsRunner(threat,dir)?RunnerPullExtra*(.5f+Skill(defender,"defensiveAwareness")*.01f):0;
     }
 }

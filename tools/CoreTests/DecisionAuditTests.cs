@@ -69,6 +69,64 @@ namespace Touchline.Tests
             Assert.IsFalse(MatchSimulation.IsRunner(still,1));
             Assert.IsFalse(MatchSimulation.IsRunner(away,1));
         }
+        [Test] public void DefenderNearARunnerAimsGoalSideOfTheAnticipatedPosition()
+        {
+            // Défenseur de l'équipe dir=1 (son but à x négatif côté repère du moteur : un coureur adverse se déplace vers x décroissant).
+            var def=new Actor{position=new Point(10,0)};var runner=new Actor{position=new Point(8,0),velocity=new Point(-6,0)};
+            var q=MatchSimulation.RunnerInterception(def,runner,new Point(10,0),1,false);
+            float spot=8-6*MatchSimulation.RunnerLeadSeconds-MatchSimulation.RunnerGoalSide;
+            Assert.AreEqual(10+(spot-10)*MatchSimulation.RunnerInterceptPull,q.x,.001f);
+            Assert.AreEqual("track-runner",def.intent);
+            var far=new Actor{position=new Point(30,0),velocity=new Point(-6,0)};var def2=new Actor{position=new Point(10,0)};
+            Assert.AreEqual(10f,MatchSimulation.RunnerInterception(def2,far,new Point(10,0),1,false).x,.001f);
+            Assert.AreEqual(10f,MatchSimulation.RunnerInterception(def2,runner,new Point(10,0),1,true).x,.001f,"un marquage de surface garde sa cible");
+        }
+        [Test] public void FullBackOverlapsOnlyAWideNonFullBackCarrierOnHisFlank()
+        {
+            var behind=new Point(5,18);var wing=new Point(25,22);
+            var o=MatchSimulation.OverlapTarget("LB","support",20f,80f,behind,wing,"LW");
+            Assert.IsTrue(o.HasValue);
+            Assert.Greater(o.Value.x,wing.x,"le latéral dépasse le porteur");
+            Assert.Greater(o.Value.z,wing.z,"par l'extérieur");
+            Assert.IsFalse(MatchSimulation.OverlapTarget("LB","defend",20f,80f,behind,wing,"LW").HasValue);
+            Assert.IsFalse(MatchSimulation.OverlapTarget("CB","support",50f,80f,behind,wing,"LW").HasValue);
+            Assert.IsFalse(MatchSimulation.OverlapTarget("LB","support",20f,80f,behind,wing,"RB").HasValue,"pas deux latéraux ensemble");
+            Assert.IsFalse(MatchSimulation.OverlapTarget("LB","support",20f,80f,behind,new Point(25,-22),"LW").HasValue,"porteur du côté opposé");
+            Assert.IsFalse(MatchSimulation.OverlapTarget("LB","support",20f,30f,behind,wing,"LW").HasValue,"latéral épuisé");
+        }
+        [Test] public void CornerPlanCoversAllRoutinesAndSkewsWithCrossing()
+        {
+            Assert.AreEqual("central",MatchSimulation.ChooseCornerPlan(0f,50f));
+            Assert.AreEqual("short",MatchSimulation.ChooseCornerPlan(.999f,50f));
+            Assert.AreEqual("near",MatchSimulation.ChooseCornerPlan(MatchSimulation.CornerPlanCentral+.001f,50f));
+            Assert.AreEqual("far",MatchSimulation.ChooseCornerPlan(MatchSimulation.CornerPlanCentral+MatchSimulation.CornerPlanNear+.001f,50f));
+            // Un très bon centreur vise plus souvent le second poteau : même tirage, plan différent à la frontière.
+            float edge=MatchSimulation.CornerPlanCentral-.005f;
+            Assert.AreEqual("central",MatchSimulation.ChooseCornerPlan(edge,50f));
+            Assert.AreNotEqual("central",MatchSimulation.ChooseCornerPlan(edge,95f));
+            Assert.Greater(MatchSimulation.CornerPlanCentral,.5f,"corners variés mais le centre reste la base");
+        }
+        [Test] public void CornerDefenceGuardsGrowFromManToZonal()
+        {
+            Assert.AreEqual(0,MatchSimulation.ZoneGuardCount("auto"));
+            Assert.AreEqual(0,MatchSimulation.ZoneGuardCount("man"));
+            Assert.Less(MatchSimulation.ZoneGuardCount("mixed"),MatchSimulation.ZoneGuardCount("zonal"));
+        }
+        [Test] public void MentalityShiftsPassRiskAndSparesCrosses()
+        {
+            var bold=new Tactic{mentality=1f};var careful=new Tactic{mentality=0f};var neutral=new Tactic{mentality=.5f};
+            Assert.AreEqual(0f,MatchSimulation.MentalityRiskShift(neutral,"pass"),1e-5f);
+            Assert.Greater(MatchSimulation.MentalityRiskShift(bold,"pass"),0f,"seuil abaissé");
+            Assert.Less(MatchSimulation.MentalityRiskShift(careful,"through"),0f,"seuil relevé");
+            Assert.AreEqual(0f,MatchSimulation.MentalityRiskShift(bold,"cross"));
+            Assert.LessOrEqual(MatchSimulation.MentalityRiskSafety,.15f);
+        }
+        [Test] public void FreeKickRangeGrowsWithTheTakersSkill()
+        {
+            Assert.AreEqual(MatchSimulation.FreeKickShotRange,MatchSimulation.FreeKickAutoRange(MatchSimulation.FreeKickRangeReferenceSkill),1e-4f);
+            Assert.Greater(MatchSimulation.FreeKickAutoRange(90),MatchSimulation.FreeKickAutoRange(40));
+            Assert.Less(MatchSimulation.FreeKickAutoRange(100),MatchSimulation.FreeKickExtendedRange+1,"un spécialiste ne dépasse pas la portée « frapper »");
+        }
         [Test] public void MentalityShiftsTheBlockWithTheBallByTheDeclaredDepth()
         {
             var calm=new Tactic{mentality=.2f};var bold=new Tactic{mentality=.8f};

@@ -32,7 +32,7 @@ static partial class P{
   while(fixtures.Count<count){var h=clubs[rng.Next(clubs.Length)];var c=clubs.Where(x=>x.league==h.league&&x.id!=h.id&&Math.Abs(str[x.id]-str[h.id])<MatchupMaxGap).ToArray();if(c.Length==0)continue;fixtures.Add((h.id,c[rng.Next(c.Length)].id,(uint)rng.Next()));}
   var settings=new (string name,Action<Tactic,float> set)[]{
    ("Mentalité",(t,v)=>t.mentality=v),("Pressing",(t,v)=>t.pressing=v),("Ligne",(t,v)=>t.line=v),("Largeur",(t,v)=>t.width=v),("Rythme",(t,v)=>t.tempo=v),("Passes",(t,v)=>t.directness=v),
-   ("Contre",(t,v)=>t.counterAttack=v>.5f)};
+   ("Contre",(t,v)=>t.counterAttack=v>.5f),("DefenseCorner",(t,v)=>t.setPieces.cornerDefence=v>.5f?"zonal":"man"),("DefenseCornerMixte",(t,v)=>t.setPieces.cornerDefence=v>.5f?"mixed":"man")};
   if(args.Length>3){var req=args[3].Split(',');settings=settings.Where(s=>req.Any(r=>string.Equals(r,s.name,StringComparison.OrdinalIgnoreCase))).ToArray();}
   using var csv=new StreamWriter(output);csv.WriteLine("consigne,valeur,domicile,exterieur,graine,"+string.Join(",",MatchupMeasures));
   var fr=CultureInfo.InvariantCulture;
