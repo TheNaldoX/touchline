@@ -6,6 +6,8 @@ namespace Touchline.Core
     {
         public const string FootDeliveryPreparation="prepare-kick";
         const string PreparedFootDelivery="foot-delivery-ready";
+        // rad/s : vitesse de rotation pendant la préparation d'une frappe/passe (~137 °/s). Avant : 5 rad/s (286 °/s), un demi-tour sec.
+        public const float PrepareTurnRate=2.4f;
         public static bool PreparingFootDelivery(Actor actor)=>actor!=null&&actor.action==FootDeliveryPreparation&&actor.actionTime>0;
 
         void ReconsiderPreparedBackpass(Actor player)
@@ -48,7 +50,7 @@ namespace Touchline.Core
             float braking=3+Skill(player,"acceleration")*.055f;
             player.action=FootDeliveryPreparation;player.actionKind=kind;
             player.actionTarget=destination;player.actionHeight=State.ball.height;
-            player.actionTime=Math.Max(Math.Abs(turn)/5,player.velocity.Length/braking)+Step;
+            player.actionTime=Math.Max(Math.Abs(turn)/PrepareTurnRate,player.velocity.Length/braking)+Step;
             // In prepare-kick only, this stores the initial phase duration for
             // presentation. Flight replaces it with the actual contact delay.
             player.actionContactTime=player.actionTime;player.actionSequence++;

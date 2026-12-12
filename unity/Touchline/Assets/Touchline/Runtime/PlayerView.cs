@@ -29,6 +29,20 @@ namespace Touchline
         // Trajectoire lissée entre les pas de simulation (vitesse continue) ; poseVelocity
         // pilote l'allure du corps (cadence, mélange marche/course) sans paliers à 10 Hz.
         readonly MotionCurve rootCurve=new MotionCurve();Point poseVelocity;
+        readonly LocomotionFacing actionTurn=new LocomotionFacing();bool actionTurnLive;
+        const float SoftActionTurnRate=300f,TackleTurnRate=120f,ActionTurnAcceleration=900f; // °/s, °/s² : tacle, contrôle, duel, gardien
+        // Lissage critique de la position affichée (secondes de retard au plus) : supprime les à-coups
+        // d'accélération entre pas de simulation. Retard bien sous 0,15 s ; réduit près des contacts balle.
+        Vector3 rootSmoothVelocity;float rootSmoothTime=SmoothFree;
+        const float SmoothFree=.06f,SmoothCarrier=.03f,SmoothContact=.04f,SmoothStrike=.012f,SmoothRamp=.25f; // s ; SmoothRamp en s de lissage par seconde
+        void SmoothRoot(Actor actor,PlayerMotionContext context,float dt,bool reset)
+        {
+            if(reset||dt<=0||dt>.25f){rootSmoothVelocity=Vector3.zero;rootSmoothTime=SmoothFree;return;}
+            bool free=actor.action=="run"||actor.action=="idle";
+            float wanted=free?(context.carrying?SmoothCarrier:SmoothFree):(actor.action=="tackle"||actor.action=="control"||MatchSimulation.PreparingFootDelivery(actor))?SmoothContact:SmoothStrike;
+            rootSmoothTime=Mathf.MoveTowards(rootSmoothTime,wanted,SmoothRamp*dt);
+            transform.position=Vector3.SmoothDamp(lastPosition,transform.position,ref rootSmoothVelocity,rootSmoothTime,float.PositiveInfinity,dt);
+        }
         const float ActionTurnRate=600f; // °/s : plafond de rotation du corps pendant un geste (contrôle, frappe, duel)
         float gait,lean;bool initialized,leftFooted;Vector3 lastPosition;Quaternion lastRotation;
         static HumanSource source;
@@ -100,6 +114,7 @@ namespace Touchline
             var p=rootCurve.Position(actor.previous,actor.position,MatchSimulation.Step,alpha);transform.position=new Vector3(p.x,0,p.z);
             poseVelocity=rootCurve.Velocity(actor.previous,actor.position,MatchSimulation.Step,alpha);float poseSpeed=poseVelocity.Length;
             float travel=Vector3.Distance(transform.position,lastPosition);bool reset=!initialized||travel>2.5f;
+            SmoothRoot(actor,context,dt,reset);travel=Vector3.Distance(transform.position,lastPosition);
             bool wall=actor.intent=="wall"&&actor.velocity.Length<.5f;float facing=wall?Mathf.Atan2(ballPosition.x-p.x,ballPosition.z-p.z):actor.angle;
             bool defend=actor.slot>0&&context.defending&&!context.carrying&&(actor.action=="run"||actor.action=="idle")&&(actor.intent=="shape"||DefensiveReadinessIntent(actor.intent)||actor.intent=="recover"||actor.intent=="delay");
             var ballOffset=new Vector2(ballPosition.x-p.x,ballPosition.z-p.z);
@@ -111,20 +126,25 @@ namespace Touchline
             }
             mecanimFacingTarget=facing*Mathf.Rad2Deg;
             if(actor.action=="run"||actor.action=="idle"||MatchSimulation.PreparingFootDelivery(actor)||(actor.action=="keeper-hold"&&actor.actionKind==MatchSimulation.KeeperDistributionTurn)||ContinueHeaderFacing(actor,actionTime,dt,reset,facing))
-                transform.rotation=Quaternion.Euler(0,locomotionFacing.Sample(facing*Mathf.Rad2Deg,actor.velocity.Length,dt,reset),0);
+                {transform.rotation=Quaternion.Euler(0,locomotionFacing.Sample(facing*Mathf.Rad2Deg,actor.velocity.Length,dt,reset),0);actionTurnLive=false;}
             else {
                 // Contact actions retain their existing orientation timing.
                 // Same convergence, but never faster than a real quick turn: no
                 // half-turn snapped in two frames when an action starts.
                 var actionFacing=Quaternion.Euler(0,facing*Mathf.Rad2Deg,0);
-                float turnStep=Mathf.Min(Quaternion.Angle(transform.rotation,actionFacing)*(1-Mathf.Exp(-dt*16)),ActionTurnRate*dt);
-                transform.rotation=reset?actionFacing:Quaternion.RotateTowards(transform.rotation,actionFacing,turnStep);
+                // Rate-capped and eased in and out (angular acceleration), so a tackle or
+                // control never starts or ends a turn in one frame. Kicks keep the fast cap:
+                // the boot must face the ball at its fixed contact time.
+                float cap=actor.action=="kick"?ActionTurnRate:actor.action=="tackle"?TackleTurnRate:SoftActionTurnRate;
+                if(!reset&&!actionTurnLive)actionTurn.Sample(transform.eulerAngles.y,0,0,true); // départ depuis l'orientation affichée : pas de saut
+                transform.rotation=Quaternion.Euler(0,actionTurn.Sample(facing*Mathf.Rad2Deg,0,dt,reset,cap,ActionTurnAcceleration),0);
+                actionTurnLive=true;
                 locomotionFacing.Sample(transform.eulerAngles.y,actor.velocity.Length,0,true);
             }
             float run=Mathf.Clamp01(poseSpeed/7);
             var travelDirection=poseSpeed>.2f?new Vector3(poseVelocity.x,0,poseVelocity.z).normalized:transform.forward;
             // Animation par mouvements capturés (Mecanim) : remplace la pose procédurale.
-            if(UseMecanim&&MecanimRender(actor,actionTime,dt,reset,poseSpeed,context)){MecanimLocomotionContext(actor,dt,reset,context);MecanimUprightContact(actor,dt,reset,context);MecanimBodyReceptionContact(actor,actionTime,reset);MecanimFootReceptionContact(actor,actionTime,reset,ballPosition);HandPose(actor,actionTime,dt,reset,context);MecanimFallHandClearance(actor);MecanimSignals(actor,dt,reset,context);MecanimClaimReadiness(actor,context.keeperClaim,actionTime,dt,reset,ballPosition);MecanimKeeperPlacement(actor,actionTime,ballPosition,dt,reset);MecanimKeeperDistributionContact(actor,actionTime,ballPosition,dt,reset);MecanimThrowContact(actor,actionTime,ballPosition);MecanimKeeperDiveContact(actor,actionTime);MecanimKeeperGaze(actor,actionTime,dt,reset);MecanimHeaderContact(actor,actionTime);MecanimSlideContact(actor,actionTime,ballPosition);poseAction=actor.action;poseSequence=actor.actionSequence;lastPosition=transform.position;lastRotation=transform.rotation;initialized=true;return;}
+            if(UseMecanim&&MecanimRender(actor,actionTime,dt,reset,poseSpeed,context)){MecanimLocomotionContext(actor,dt,reset,context);MecanimUprightContact(actor,dt,reset,context);MecanimBodyReceptionContact(actor,actionTime,reset);MecanimFootReceptionContact(actor,actionTime,reset,ballPosition);HandPose(actor,actionTime,dt,reset,context);MecanimFallHandClearance(actor);MecanimSignals(actor,dt,reset,context);MecanimClaimReadiness(actor,context.keeperClaim,actionTime,dt,reset,ballPosition);MecanimKeeperPlacement(actor,actionTime,ballPosition,dt,reset);MecanimKeeperDistributionContact(actor,actionTime,ballPosition,dt,reset);MecanimThrowContact(actor,actionTime,ballPosition);MecanimKeeperDiveContact(actor,actionTime);MecanimKeeperGaze(actor,actionTime,dt,reset);MecanimHeaderContact(actor,actionTime);MecanimSlideContact(actor,actionTime,ballPosition);PinSupportFoot(actor,dt,reset);poseAction=actor.action;poseSequence=actor.actionSequence;lastPosition=transform.position;lastRotation=transform.rotation;initialized=true;return;}
             var localTravel=transform.InverseTransformDirection(travelDirection);
             var previousBodyPosition=body.localPosition;var previousBodyRotation=body.localRotation;
             if(actor.action=="control"&&(reset||poseAction!="control"||poseSequence!=actor.actionSequence)){var contact=MatchSimulation.IsBodyControl(actor)?new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z):ballPosition;float lateral=transform.InverseTransformPoint(contact).x;receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;}
@@ -240,10 +260,31 @@ namespace Touchline
             BodyReceptionPreparation(actor,context);
             FinalBallContacts(actor,actionTime,alpha,ballPosition,context);
             FinalDuelContact(actor,actionTime);
+            PinSupportFoot(actor,dt,reset);
             KeepBootsAbovePitch(actor.action=="dive"?body.forward:transform.forward,actor.action=="slide"&&slideHasEntryPose&&MatchSimulation.SlidingDuelDuration-actionTime<.15f);
             HandPose(actor,actionTime,dt,reset,context);
             FinalKeeperDistributionContact(actor,actionTime,ballPosition);
             lastPosition=transform.position;lastRotation=transform.rotation;initialized=true;
+        }
+        // Appui fixé pendant une préparation de frappe : le pied posé qui bouge le
+        // moins reste à sa place sur la pelouse (jambe par IK, limitée par sa portée), puis est relâché en
+        // fondu. Le pied qui balaie vers le ballon n'est jamais épinglé.
+        const float SupportPinHeight=.12f,SupportPinRise=.08f,SupportPinRelease=.15f; // m (cheville, 1,82 m), s, s
+        int pinFoot=-1;float pinWeight;Vector3 pinPoint;
+        void PinSupportFoot(Actor actor,float dt,bool reset)
+        {
+            bool active=MatchSimulation.PreparingFootDelivery(actor); // tacle et contrôle exclus : film fluidity7, l'épingle y aggravait le glissement
+            if(reset||dt<=0){pinWeight=0;pinFoot=-1;return;}
+            float scale=transform.localScale.y;int best=-1;float bestMove=float.MaxValue;
+            if(active)for(int i=0;i<2;i++){var f=Limb(Sides[i]).foot.position;if(f.y>=SupportPinHeight*scale)continue;var d=f-previousFeet[i];d.y=0;if(d.magnitude<bestMove){bestMove=d.magnitude;best=i;}}
+            if(best>=0&&best!=pinFoot){pinFoot=best;pinPoint=previousFeet[best];pinWeight=0;}
+            if(pinFoot<0)return;
+            pinWeight=Mathf.MoveTowards(pinWeight,best>=0?1:0,dt/(best>=0?SupportPinRise:SupportPinRelease));
+            if(pinWeight<=0){pinFoot=-1;return;}
+            var side=Sides[pinFoot];var foot=Limb(side).foot;var rotation=foot.rotation;var posed=foot.position;
+            var target=Vector3.Lerp(posed,new Vector3(pinPoint.x,posed.y,pinPoint.z),pinWeight);
+            SolveLeg(side,target);foot.rotation=rotation;
+            var reached=foot.position;var miss=reached-target;miss.y=0;if(miss.sqrMagnitude>.0004f)pinPoint=new Vector3(reached.x,pinPoint.y,reached.z); // hors de portée : l'appui suit le corps au lieu de s'étirer
         }
         void SolveLeg(string side,Vector3 target,Vector3 bendPole=default)
         {
