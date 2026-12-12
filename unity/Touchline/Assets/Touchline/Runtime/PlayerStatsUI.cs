@@ -18,9 +18,9 @@ namespace Touchline
             var row=Row(table,"stat-row");if(header)row.AddToClassList("stat-head");
             Text(row,label,"stat-name");foreach(var c in cells)Text(row,c,"stat-cell");
         }
-        // Colonnes : matchs, minutes, buts, passes décisives, note, clean sheets (gardiens et défenseurs), jaunes/rouges.
-        static readonly string[] StatColumns={"M","Min","B","PD","Note","CS","J/R"};
-        static string[] StatCells(PlayerStatLine l)=>new[]{l.apps.ToString(),l.minutes.ToString(),l.goals.ToString(),l.assists.ToString(),StatRating(l),l.group=="GK"||l.group=="DF"?l.cleanSheets.ToString():"-",StatCards(l)};
+        // Colonnes : matchs, minutes, buts, passes décisives, passes clés, note, clean sheets (gardiens et défenseurs), jaunes/rouges.
+        static readonly string[] StatColumns={"M","Min","B","PD","PC","Note","CS","J/R"};
+        static string[] StatCells(PlayerStatLine l)=>new[]{l.apps.ToString(),l.minutes.ToString(),l.goals.ToString(),l.assists.ToString(),l.keyPasses.ToString(),StatRating(l),l.group=="GK"||l.group=="DF"?l.cleanSheets.ToString():"-",StatCards(l)};
 
         // Saisons réelles avant la carrière (Transfermarkt, historique importé) : au-dessus des saisons du jeu, lecture seule, marquées « réel ».
         static readonly string[] RealStatColumns={"M","Min","B","PD"};
@@ -47,7 +47,7 @@ namespace Touchline
             var career=Card(body);career.name="profile-stats-career";Text(career,"Carrière","section-title");StatRow(career,"Saison",StatColumns,true);
             foreach(var l in history)StatRow(career,l.season+"–"+(l.season+1)+" · "+ClubName(l.club),StatCells(l));
             var total=PlayerStats.Total(history);total.group=history.Last().group;StatRow(career,"Total",StatCells(total));
-            Text(body,"Note de match calculée par Touchline (buts, passes décisives, tirs dangereux, tacles, arrêts, buts encaissés, résultat, cartons) ; ce n’est pas la note de Football Manager. J/R : jaunes/rouges.","footnote");
+            Text(body,"Note de match calculée par Touchline (buts, passes décisives, tirs dangereux, tacles, arrêts, buts encaissés, résultat, cartons) ; ce n’est pas la note de Football Manager. PC : passes menant à un tir. J/R : jaunes/rouges.","footnote");
         }
 
         void StatisticsPage()

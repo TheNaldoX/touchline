@@ -199,7 +199,7 @@ namespace Touchline.Core
         public bool goalAttempt, shotOnTarget, onTargetCounted,saveCredited;
         public int shotSide,saveSide;
     }
-    [Serializable] public class MatchEvent { public string kind, player, receiver, text; public float time, xg; public int side; public Point position; public string assist; /* passeur décisif d'un but (id), null sinon ; absent des anciennes sauvegardes */ public bool hasOutgoingFitness; public float observedOutgoingFitness; }
+    [Serializable] public class MatchEvent { public string kind, player, receiver, text; public float time, xg; public int side; public Point position; public string assist; /* passeur décisif d'un but (id), null sinon ; absent des anciennes sauvegardes */ public string keyPass; /* passeur d'un tir (id), null sinon ; absent des anciennes sauvegardes */ public bool hasOutgoingFitness; public float observedOutgoingFitness; }
     [Serializable] public class PendingSubstitution { public int side;public string outgoing,incoming; }
     [Serializable] public class TeamMetrics
     {

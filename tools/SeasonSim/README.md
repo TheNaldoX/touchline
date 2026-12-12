@@ -35,3 +35,4 @@ Options de diagnostic :
   et vérifie qu'ils donnent exactement la même carrière et les mêmes joueurs ; affiche tailles et temps.
   Avec `--world`, poursuit ensuite sept journées dans les deux sauvegardes, vérifie leur identité
   et refuse tout joueur attribué à un club inexistant après traitement des contrats/prêts.
+- `--injuries` affiche par saison les blessures ouvertes au club géré (cas, graves, durée moyenne) et la fragilité moyenne de l'effectif ; `SEASONSIM_NO_PRONENESS=1` neutralise `injuryProneness` pour comparer (même graine).
