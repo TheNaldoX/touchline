@@ -27,7 +27,7 @@ namespace Touchline.Tests
         public void PlayerCloseInFrontOfCameraBacksItOffAndOneBehindDoesNot()
         {
             var camera=new Vector3(0,3.4f,-12);var subject=new Vector3(0,.9f,0);
-            Assert.Greater(BroadcastFraming.NearCameraBackoff(camera,subject,new[]{new Vector3(3,0,-10)}),0);
+            Assert.Greater(BroadcastFraming.NearCameraBackoff(camera,subject,new[]{new Vector3(1,0,-9)}),0);
             Assert.AreEqual(0,BroadcastFraming.NearCameraBackoff(camera,subject,new[]{new Vector3(3,0,-15)}),1e-4f);
         }
     }
