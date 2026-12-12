@@ -22,9 +22,22 @@ namespace Touchline
         static readonly string[] StatColumns={"M","Min","B","PD","Note","CS","J/R"};
         static string[] StatCells(PlayerStatLine l)=>new[]{l.apps.ToString(),l.minutes.ToString(),l.goals.ToString(),l.assists.ToString(),StatRating(l),l.group=="GK"||l.group=="DF"?l.cleanSheets.ToString():"-",StatCards(l)};
 
+        // Saisons réelles avant la carrière (Transfermarkt, historique importé) : au-dessus des saisons du jeu, lecture seule, marquées « réel ».
+        static readonly string[] RealStatColumns={"M","Min","B","PD"};
+        void ProfileRealSeasons(VisualElement body,PlayerData p)
+        {
+            if(realCareer==null){var asset=Resources.Load<TextAsset>("Data/career-history");realCareer=asset==null?new RealCareerHistory(""):RealCareerHistory.FromGzip(asset.bytes);}
+            var rows=RealCareerHistory.SeasonRows(realCareer.Find(p.tmId),Core.Career.ImportedRosterYear);if(rows.Count==0)return;
+            var card=Card(body);card.name="profile-stats-real";Text(card,"Saisons réelles (réel)","section-title");
+            StatRow(card,"Saison",RealStatColumns,true);
+            foreach(var s in rows)StatRow(card,s.season+" · "+s.club+" (réel)",new[]{s.apps.ToString(),s.minutes>0?s.minutes.ToString():"-",s.goals.ToString(),s.assists.ToString()});
+            Text(card,"Parcours réel avant votre carrière, d’après Transfermarkt (jeu de données salimt/football-datasets, septembre 2025), toutes compétitions cumulées. Lecture seule : ces lignes ne comptent ni dans les totaux ni dans les classements du jeu.","footnote");
+        }
+
         void ProfileStats(VisualElement body,PlayerData p)
         {
             var history=Career.PlayerStatHistory(p.id);
+            ProfileRealSeasons(body,p);
             if(history.Count==0){Text(body,"Aucune statistique enregistrée : seuls les matchs officiels disputés avec votre club comptent, les amicaux et les matchs simulés des autres clubs ne sont pas suivis.","empty-state").name="profile-stats-empty";return;}
             int year=Career.world?.year??history.Last().season;
             var season=history.Where(l=>l.season==year).ToList();var table=Card(body);table.name="profile-stats-season";Text(table,"Saison "+year+"–"+(year+1),"section-title");

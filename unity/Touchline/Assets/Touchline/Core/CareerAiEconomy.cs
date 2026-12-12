@@ -16,12 +16,14 @@ namespace Touchline.Core
     [Serializable] public class AiTransferRecord { public string player,buyer,seller;public int year;public long fee,agentFee,wage; }
     public partial class Career
     {
+        // Contrat initial d'un joueur d'un club IA : fin de contrat Transfermarkt si elle est dans 5 ans au plus, sinon échéance stable déduite de l'identifiant.
+        Employment InitialAiEmployment(PlayerData p)=>new Employment{player=p.id,club=p.team,wage=p.wage,until=DayOf(DateTime.TryParse(p.contractUntil,System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out var tmEnd)&&tmEnd.Year>world.year&&tmEnd.Year<=world.year+5?tmEnd:new DateTime(world.year+1+(int)(StableIdentity(p.id)%4),6,30)),estimated=true};
         public void EnsureAiClubAccounts(Database db)
         {
             world.aiAccounts??=new List<AiClubAccount>();world.aiTransfers??=new List<AiTransferRecord>();
             if(!world.initialAiEmployment){
                 var registered=new HashSet<string>(world.contracts.Select(c=>c.player));var clubIds=new HashSet<string>(db.clubs.Select(t=>t.id));
-                foreach(var p in db.players)if(clubIds.Contains(p.team)&&registered.Add(p.id))world.contracts.Add(new Employment{player=p.id,club=p.team,wage=p.wage,until=DayOf(DateTime.TryParse(p.contractUntil,System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out var tmEnd)&&tmEnd.Year>world.year&&tmEnd.Year<=world.year+5?tmEnd:new DateTime(world.year+1+(int)(StableIdentity(p.id)%4),6,30)),estimated=true});
+                foreach(var p in db.players)if(clubIds.Contains(p.team)&&registered.Add(p.id))world.contracts.Add(InitialAiEmployment(p));
                 world.initialAiEmployment=true;
             }
             Dictionary<string,long> grouped=null;

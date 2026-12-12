@@ -11,7 +11,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Touchline.Core;
 
-static class P
+static partial class P
 {
     const string SnapshotDate="2026-09-12";           // snapshot_date du jeu de donnees EA
     const int MinForwards=3,MinDefenders=6,MaxSquad=36,MinSquad=22,MinContractYear=2027,TrimAbove=36,TrimTarget=30;
@@ -112,6 +112,7 @@ static class P
             foreach(var m in members){var c=clubById[m.id];c.league=spec.id;c.playable=true;c.annualRevenue=revs[m.id];c.financeSource="Modèle de jeu · revenus estimés selon le niveau du championnat et la force de l'effectif EA";}
             leagueTier[spec.id]=spec.tier;
         }
+        var homeMembers=AddHomeClubs(eaClubs,clubMap,clubById,newClubs,clubShort,leagueTier);
         db.clubs=db.clubs.Concat(newClubs).ToArray();
         var gameToEa=clubMap.ToDictionary(kv=>kv.Value,kv=>kv.Key);
         var unmatchedEa=eaClubs.Keys.Where(k=>!clubMap.ContainsKey(k)).ToList();
@@ -132,8 +133,12 @@ static class P
         var tm=new TmIndex(profiles);R($"Transfermarkt : {profiles.Count} profils actifs");
         foreach(var d in Csv.Rows(Path.Combine(tmDir,"player_latest_market_value","player_latest_market_value.csv")))
             if(tmById.TryGetValue(d["player_id"],out var tp)&&double.TryParse(d["value"],NumberStyles.Float,CultureInfo.InvariantCulture,out var v)&&v>0&&string.CompareOrdinal(d["date_unix"],tp.valueDate??"")>=0){tp.value=(long)v;tp.valueDate=d["date_unix"];}
+        var hist=new Dictionary<string,List<(string date,long value)>>();   // trajectoire de valeur (joueurs nes apres 1996 : potentiel, PotentialTrend)
         foreach(var d in Csv.Rows(Path.Combine(tmDir,"player_market_value","player_market_value.csv")))
             if(tmById.TryGetValue(d["player_id"],out var tp)&&string.CompareOrdinal(d["date_unix"],tp.valueDate??"")>0&&double.TryParse(d["value"],NumberStyles.Float,CultureInfo.InvariantCulture,out var v)&&v>0){tp.value=(long)v;tp.valueDate=d["date_unix"];}
+        foreach(var d in Csv.Rows(Path.Combine(tmDir,"player_market_value","player_market_value.csv")))
+            if(tmById.TryGetValue(d["player_id"],out var tq)&&Year(tq.birth)>=1996&&double.TryParse(d["value"],NumberStyles.Float,CultureInfo.InvariantCulture,out var hv)&&hv>0)
+            {if(!hist.TryGetValue(tq.id,out var hl))hist[tq.id]=hl=new List<(string,long)>();hl.Add((d["date_unix"],(long)hv));}
         var injDays=new Dictionary<string,double>();
         string injFile=Path.Combine(tmDir,"player_injuries","player_injuries_updated_20260929.csv");if(!File.Exists(injFile))injFile=Path.Combine(tmDir,"player_injuries","player_injuries.csv");
         foreach(var d in Csv.Rows(injFile))
@@ -283,6 +288,9 @@ static class P
                 double v=Math.Exp(lv);double step=v>=1e6?1e5:v>=1e5?1e4:5e3;p.value=Math.Max(25000,(long)(Math.Round(v/step)*step));p.valueSource="Estimation Touchline d'après la note et l'âge (régression sur les cotations Transfermarkt)";
             }
         }
+        // 4. Bresil, Japon : notes tirees de la valeur Transfermarkt (clubs sans EA) ; 6. potentiel selon la trajectoire de valeur.
+        var modelRated=RateFromValue(rest,train,tmOf,clubById,leagueTier,R);
+        var potBefore=ApplyPotentialTrend(squads.Values.SelectMany(sq=>sq).Concat(rest),tmOf,hist,R);
         // 6. Salaires : par club, echelle selon les revenus ; references salariales sourcees conservees
         foreach(var kv in squads)
         {
@@ -309,6 +317,7 @@ static class P
         }
         if(dropIds.Count>0)db.players=db.players.Where(p=>!dropIds.Contains(p.id)).ToArray();
         R($"Doublons retires : {dupDropped}");
+        ApplyStadiums(db,a.Length>5?Path.Combine(a[5],"wikidata-stadiums.json"):"",opt,R);
         var dbIssues=OpenDataImporter.Validate(db);
         // 7. Ecriture
         var root=JsonNode.Parse(text);
@@ -332,6 +341,13 @@ static class P
                 ["rulesNote"]="Effectifs EA SPORTS FC 27 (instantané du 12/09/2026) et Transfermarkt ; la composition du championnat suit le jeu de données EA, pas la saison réelle."};
             if(spec.outsideEurope)n["outsideEurope"]=true;rootLeagues.Add(n);
         }
+        foreach(var kv in NewLeagues.HomeLeagues)
+        {
+            if(!newClubs.Any(c=>c.league==kv.Key)||rootLeagues.Any(x=>x["id"].ToString()==kv.Key))continue;
+            rootLeagues.Add(new JsonObject{["id"]=kv.Key,["name"]=kv.Value.name,["country"]=kv.Value.country,["tier"]=1,["scoutingOnly"]=true,["format"]="scouting-only",
+                ["calendarSource"]="Aucun calendrier importé · vivier de recrutement uniquement",["rulesNote"]="Effectifs EA SPORTS FC 27 (instantané du 12/09/2026) ; ne constituent pas une compétition jouable."});
+        }
+        SyncStadiumFields(rootClubs,db.clubs.Where(c=>!newClubs.Contains(c)));
         var rootRules=root["pyramidRules"].AsArray();
         if(!rootRules.Any(x=>x["upper"].ToString()=="ger.2"))rootRules.Add(new JsonObject{["upper"]="ger.2",["lower"]="ger.3",["direct"]=2,["mode"]="duel",["provisionalRules"]=true,
             ["description"]="Deux montées directes de 3. Liga ; le 3e affronte le 16e de 2. Bundesliga en aller-retour. Les équipes réserves ne montent pas. Pas de division inférieure modélisée : les relégués de 3. Liga restent dans le jeu.",
@@ -349,6 +365,12 @@ static class P
             n["ratingProvider"]="EA SPORTS";n["ratingEdition"]="FC 27";n["ratingUrl"]="https://github.com/salimt/football-datasets";n["ratingDate"]=SnapshotDate;
             var pl=db.Find(id);n["baselineClub"]=pl.team;
             if(tmOf.TryGetValue(id,out var t)){n["valueUrl"]="https://www.transfermarkt.com/-/profil/spieler/"+t.id;n["valueDate"]=t.valueDate??"";if(t.value>0)n["referenceValue"]=t.value;}
+        }
+        foreach(var n in pa)
+        {
+            string id=n["id"].ToString();if(!modelRated.Contains(id))continue;var t=tmOf[id];
+            n["ratingProvider"]="Touchline";n["ratingEdition"]="Modèle valeur Transfermarkt v"+ValueRatingModel.ModelVersion;n["ratingUrl"]="https://www.transfermarkt.com/-/profil/spieler/"+t.id;n["ratingDate"]=t.valueDate??"";
+            n["valueUrl"]="https://www.transfermarkt.com/-/profil/spieler/"+t.id;n["valueDate"]=t.valueDate??"";n["referenceValue"]=t.value;
         }
         var provClubs=prov["clubs"].AsArray();
         foreach(var c in newClubs)if(!provClubs.Any(x=>x["id"].ToString()==c.id))provClubs.Add(new JsonObject{["id"]=c.id,["rosterUrl"]="",["rosterAsOf"]=SnapshotDate,["financeSource"]=c.financeSource});
@@ -409,6 +431,15 @@ static class P
             if(p==null){R($"  {nm} : introuvable");continue;}
             var o=old.GetValueOrDefault(p.id);string oldTxt=old.ContainsKey(p.id)?$"{o.rating:F0}/{o.potential:F0} val {o.value/1e6:F1}M sal {o.wage}":"nouveau";
             R($"  {p.name} ({p.age} ans, {(clubById.TryGetValue(p.team,out var cl)?cl.name:p.team)}) : {oldTxt} -> {p.rating:F0}/{p.potential:F0} val {p.value/1e6:F1}M sal {p.wage}/sem");
+        }
+        R("## Jeunes connus : potentiel avant / apres la trajectoire de valeur (note, age, valeur, croissance annualisee de ln(valeur), croissance attendue a cet age, variation)");
+        foreach(var nm in new[]{"Lamine Yamal","Endrick","Mainoo","Zaire-Emery","Musiala","Wirtz","Gavi","Doue","Guler","Mastantuono"})
+        {
+            var p=db.players.Where(x=>NameMatch.Compat(nm,x.name)>=2||OpenDataImporter.Norm(x.name).Contains(OpenDataImporter.Norm(nm))).OrderByDescending(x=>x.rating).FirstOrDefault();
+            if(p==null){R($"  {nm} : introuvable");continue;}
+            if(!potBefore.TryGetValue(p.id,out var pb)||!tmOf.TryGetValue(p.id,out var tt)||!hist.TryGetValue(tt.id,out var pts)){R($"  {p.name} ({p.age} ans) : note {p.rating:F0}, potentiel {p.potential:F0}, pas de trajectoire de valeur (non apparie a Transfermarkt ou historique trop court)");continue;}
+            double g=PotentialTrend.Growth(pts);int ao=PotentialTrend.AgeAt(tt.birth,pts.Max(x=>x.date));
+            R($"  {p.name} ({p.age} ans) : note {p.rating:F0}, valeur {p.value/1e6:F1} M, croissance {g:+0.00;-0.00} (attendue {lastExpected(ao):0.00}) : potentiel {pb:F0} -> {p.potential:F0}");
         }
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(reportPath)));
         File.WriteAllText(reportPath,rep.ToString());
