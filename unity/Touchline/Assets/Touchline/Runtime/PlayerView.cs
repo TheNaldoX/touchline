@@ -260,10 +260,31 @@ namespace Touchline
             BodyReceptionPreparation(actor,context);
             FinalBallContacts(actor,actionTime,alpha,ballPosition,context);
             FinalDuelContact(actor,actionTime);
+            PinSupportFoot(actor,dt,reset);
             KeepBootsAbovePitch(actor.action=="dive"?body.forward:transform.forward,actor.action=="slide"&&slideHasEntryPose&&MatchSimulation.SlidingDuelDuration-actionTime<.15f);
             HandPose(actor,actionTime,dt,reset,context);
             FinalKeeperDistributionContact(actor,actionTime,ballPosition);
             lastPosition=transform.position;lastRotation=transform.rotation;initialized=true;
+        }
+        // Appui fixé pendant un tacle, une préparation de frappe ou un contrôle : le pied posé qui bouge le
+        // moins reste à sa place sur la pelouse (jambe par IK, limitée par sa portée), puis est relâché en
+        // fondu. Le pied qui balaie vers le ballon n'est jamais épinglé.
+        const float SupportPinHeight=.12f,SupportPinRise=.08f,SupportPinRelease=.15f; // m (cheville, 1,82 m), s, s
+        int pinFoot=-1;float pinWeight;Vector3 pinPoint;
+        void PinSupportFoot(Actor actor,float dt,bool reset)
+        {
+            bool active=actor.action=="tackle"||MatchSimulation.PreparingFootDelivery(actor)||actor.action=="control";
+            if(reset||dt<=0){pinWeight=0;pinFoot=-1;return;}
+            float scale=transform.localScale.y;int best=-1;float bestMove=float.MaxValue;
+            if(active)for(int i=0;i<2;i++){var f=Limb(Sides[i]).foot.position;if(f.y>=SupportPinHeight*scale)continue;var d=f-previousFeet[i];d.y=0;if(d.magnitude<bestMove){bestMove=d.magnitude;best=i;}}
+            if(best>=0&&best!=pinFoot){pinFoot=best;pinPoint=previousFeet[best];pinWeight=0;}
+            if(pinFoot<0)return;
+            pinWeight=Mathf.MoveTowards(pinWeight,best>=0?1:0,dt/(best>=0?SupportPinRise:SupportPinRelease));
+            if(pinWeight<=0){pinFoot=-1;return;}
+            var side=Sides[pinFoot];var foot=Limb(side).foot;var rotation=foot.rotation;var posed=foot.position;
+            var target=Vector3.Lerp(posed,new Vector3(pinPoint.x,posed.y,pinPoint.z),pinWeight);
+            SolveLeg(side,target);foot.rotation=rotation;
+            var reached=foot.position;var miss=reached-target;miss.y=0;if(miss.sqrMagnitude>.0004f)pinPoint=new Vector3(reached.x,pinPoint.y,reached.z); // hors de portée : l'appui suit le corps au lieu de s'étirer
         }
         void SolveLeg(string side,Vector3 target,Vector3 bendPole=default)
         {
