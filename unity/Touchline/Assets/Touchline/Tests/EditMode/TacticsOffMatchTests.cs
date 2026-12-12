@@ -51,6 +51,16 @@ namespace Touchline.Tests
         }
 
         [Test]
+        public void CornerDefenceSettingIsCopiedAndHasLabelsForEveryCode()
+        {
+            var t=new Tactic();t.setPieces.cornerDefence="zonal";
+            Assert.AreEqual("zonal",t.Copy().setPieces.cornerDefence);
+            Assert.AreEqual("auto",new SetPieceRoutine().cornerDefence);
+            Assert.AreEqual(SetPieceRoutine.CornerDefenceCodes.Length,SetPieceRoutine.CornerDefenceLabels.Length);
+            Assert.AreEqual(SetPieceRoutine.CornerDefenceCodes.Length,SetPieceRoutine.CornerDefenceTradeOffs.Length);
+        }
+
+        [Test]
         public void DesignatedCornerTakerIsUsedWhenOnThePitch()
         {
             var db=Db();var c=new Career{club="a"};var sim=Sim(db,c);var chosen=sim.State.actors[6];c.tactic.setPieces.cornerTaker=chosen.id;
