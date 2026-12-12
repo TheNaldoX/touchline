@@ -22,7 +22,7 @@ namespace Touchline.Core
             for(int i=0;i<22;i++){
                 var p=m.actors[i];
                 // A run in behind lasts a fixed time whatever happens to the ball.
-                if(p.runBehind>0)p.runBehind=Math.Max(0,p.runBehind-Step);if(p.overlap>0)p.overlap=Math.Max(0,p.overlap-Step);
+                if(p.runBehind>0)p.runBehind=Math.Max(0,p.runBehind-Step);if(p.overlap>0)p.overlap=Math.Max(0,p.overlap-Step);if(p.thirdMan>0)p.thirdMan=Math.Max(0,p.thirdMan-Step);
                 if(PreparingFootDelivery(p)&&(b.owner!=p.id||p.sentOff)){p.action=p.velocity.Length>.4f?"run":"idle";p.actionTime=0;}
                 if(p.sentOff){targets[i]=p.position;continue;}var dir=Direction(p.side);var has=possession==p.side;var t=Tactic(p.side);var slot=(has?t.withBall:t.withoutBall)[p.slot];var bx=b.position.x*dir;
                 var q=RoleShape(p,t.Position(p.slot,has,bx),has);p.intent=has?"support":"shape";
@@ -36,6 +36,7 @@ namespace Touchline.Core
                     if(owner!=null&&p!=owner&&slot.duty=="support"&&Point.Distance(p.position,owner.position)<18&&Safety(owner,p.position)<.45f){float lateral=p.position.z>=owner.position.z?1:-1;q.z+=lateral*3.5f*dir;q.x=Math.Min(q.x,bx+5);p.intent="show-for-pass";}
                     DeliverySupport(p,owner,ref q);
                     if(p.intent=="support"||p.intent=="run-behind")Overlap(p,owner,ref q);
+                    if(owner==null&&p.intent=="support")ThirdMan(p,ref q);
                     if(owner!=null&&p!=owner&&!RunBehind(p,owner,slot.duty,ref q))q.x=Math.Min(q.x,OffsideLine(p.side)-.9f);
                     if(forwardOptionRunner[p.side]==i){q=forwardOptionSpot[p.side];p.intent="forward-option";}
                 }
@@ -183,12 +184,16 @@ namespace Touchline.Core
             return p.action=="control"&&p.actionKind=="control-foot"&&p.velocity.Length>RunningTouchSpeed
                 &&Point.Dot(p.velocity.Normalized,(p.carryTarget-p.position).Normalized)>AlignedTouchCosine;
         }
+        // Tacle debout : le défenseur plante son appui et freine franchement. Le clip joué sur place ne
+        // suit pas le déplacement du corps : tout reste de vitesse devient un glissement visible du pied d'appui.
+        public const float StandingDuelBrake=20f; // m/s² : décélération pendant la préparation et le retrait du tacle
+        public static float StandingDuelAcceleration(Actor p,float acceleration)=>p.action=="tackle"&&p.actionKind==StandingDuel&&p.actionTime>0?Math.Max(acceleration,StandingDuelBrake):acceleration;
         void MoveActor(Actor p,Point target,float maxSpeed)
         {
             if(AdvanceKeeperLaunch(p))return;
             if(AdvanceAerialAction(p))return;
             if(AdvanceGroundAction(p))return;
-            var delta=target-p.position;float speed=Math.Min(delta.Length*2,maxSpeed);var desired=delta.Normalized*speed;var acceleration=3+Skill(p,"acceleration")*.055f;
+            var delta=target-p.position;float speed=Math.Min(delta.Length*2,maxSpeed);var desired=delta.Normalized*speed;var acceleration=3+Skill(p,"acceleration")*.055f;acceleration=StandingDuelAcceleration(p,acceleration);
             var carrier=Owner??CommittedKickerBody();
             if(carrier!=null&&p.side!=carrier.side&&p.slot>0&&TrackingCarrier(p)&&(p.action=="run"||p.action=="idle")&&Point.Distance(p.position,carrier.position)<6){
                 // The pressure waypoint moves with the carrier. Feed forward

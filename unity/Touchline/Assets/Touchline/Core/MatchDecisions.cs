@@ -247,7 +247,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  void Flight(Actor from,Actor to,string kind,Point end,float endHeight,float duration,float loft)  
  {  
  State.ball.fixedStart=false;State.ball.held=false;State.ball.keeperDistribution=false;RecordAssistCandidate(from,to,kind);  
- var b=State.ball;b.offsidePlayersMask=b.restartExemption?OffsideSnapshotKnown:OffsideSnapshotPending;b.offside=!b.restartExemption&&to!=null&&to.position.x*Direction(from.side)>OffsideLine(from.side)+.1f;b.restartExemption=false;b.penalty=false;b.goalAttempt=false;b.saveCredited=false;b.onTargetCounted=false;b.kind=kind;b.from=from.id;b.to=to?.id;b.side=from.side;b.lastTouch=from.side;b.lastTouchId=from.id;b.directThrow=kind=="throw";b.passEligible=kind!="shot"&&kind!="clearance";b.owner=null;b.setupStart=b.position;b.setupHeight=b.height;b.start=from.position+(end-from.position).Normalized*.42f;b.startHeight=b.height;b.end=end;b.endHeight=endHeight;b.duration=duration;b.releaseDelay=kind=="throw"?.5f:.18f;b.elapsed=-b.releaseDelay;b.loft=loft;  
+ var b=State.ball;b.offsidePlayersMask=b.restartExemption?OffsideSnapshotKnown:OffsideSnapshotPending;b.offside=!b.restartExemption&&to!=null&&to.position.x*Direction(from.side)>OffsideLine(from.side)+.1f;b.restartExemption=false;b.penalty=false;b.goalAttempt=false;b.freeKickShot=false;b.saveCredited=false;b.onTargetCounted=false;b.kind=kind;b.from=from.id;b.to=to?.id;b.side=from.side;b.lastTouch=from.side;b.lastTouchId=from.id;b.directThrow=kind=="throw";b.passEligible=kind!="shot"&&kind!="clearance";b.owner=null;b.setupStart=b.position;b.setupHeight=b.height;b.start=from.position+(end-from.position).Normalized*.42f;b.startHeight=b.height;b.end=end;b.endHeight=endHeight;b.duration=duration;b.releaseDelay=kind=="throw"?.5f:.18f;b.elapsed=-b.releaseDelay;b.loft=loft;  
  from.action=kind=="throw"?"throw":"kick";from.actionTime=kind=="throw"?1.1f:.64f;if(kind=="throw"){var height=Data(from).heightCm;b.startHeight=height>=145&&height<=215?height*.01f:1.8f;}from.angle=(float)Math.Atan2(end.x-from.position.x,end.z-from.position.z);from.actionTarget=b.start;from.actionHeight=b.startHeight;from.actionContactTime=b.releaseDelay;from.actionKind=kind;from.actionSequence++;State.carryTime=0;  
  }  
  public const float ShotSpreadExponent=1.6f;
@@ -289,11 +289,11 @@ Actor best=null;float bestScore=-100;string kind="pass";
  float approachFacing=p.angle;  
  int dir=Direction(p.side);float d=Point.Distance(p.position,new Point(dir*52.5f,0));float quality=penalty?.76f:CalibratedShotEstimate(ShotQuality(p,header));State.shotXg=quality;State.metrics[p.side].xg+=quality;
  float finishing=penalty?Skill(p,"penalties"):freeKick?FreeKickSkill(p):header?Skill(p,"headingAccuracy"):OpenPlayShotSkill(p,d);  
- float accuracy=penalty?.83f+finishing*.0012f:Mathx.Clamp(.30f+finishing/240-d/110,.15f,.74f);if(header)accuracy*=HeaderContactQuality(crossDeliveryError,headerDuelMargin);accuracy+=Composure(p)*ComposureShotAccuracy;bool onTarget=Random()<accuracy;  
+ float accuracy=penalty?.83f+finishing*.0012f:Mathx.Clamp(.30f+finishing/ShotFinishingDivisor-d/110,.15f,.74f);if(header)accuracy*=HeaderContactQuality(crossDeliveryError,headerDuelMargin);accuracy+=Composure(p)*ComposureShotAccuracy;if(freeKick)accuracy=FreeKickAccuracy(accuracy,finishing);else if(!penalty)accuracy+=ShotComposureAccuracyBonus(Skill(p,"composure"),Space(p.position,1-p.side,true));bool onTarget=Random()<accuracy;  
  var keeper=State.actors[(1-p.side)*11];float side=keeper.position.z>0?-1:1;  
  // Finishing and room to set the body govern how precisely a player  
  // can place the shot away from the keeper, including headers.  
- float placement=ShotPlacement(p,finishing);  
+ float placement=freeKick?FreeKickPlacement(finishing,Skill(keeper,"gkReflexes")):ShotPlacement(p,finishing);  
  // Even accurate shots rarely find the very corner: bias the spread
  // towards the keeper (exponent > 1), so goals track expected goals.
  float z=onTarget?side*(.2f+(float)Math.Pow(Random(),ShotSpreadExponentFor(finishing))*(1.4f+1.5f*placement)):(Random()<.5f?-1:1)*(3.8f+Random()*4);float y=onTarget?.2f+Random()*1.9f:.8f+Random()*3;  
@@ -312,7 +312,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  Flight(p,null,"shot",end,State.ball.height+(y-State.ball.height)*extend,Math.Max(.28f,d/(header?HeaderShotSpeedBase+Skill(p,"headingAccuracy")*HeaderShotSpeedPerSkill:23+Skill(p,"shotPower")*.10f)),.10f);p.action=header?"header":"kick";if(penalty){State.ball.penalty=true;State.ball.start=start;}if(header){State.ball.start=start;State.ball.releaseDelay=.12f;State.ball.elapsed=-.12f;}  
  if(header){p.angle=approachFacing;p.actionTarget=start;p.actionHeight=State.ball.startHeight;p.actionContactTime=State.ball.releaseDelay;}  
  bool lob=!header&&!penalty&&!freeKick&&d<24&&Math.Abs(keeper.position.x)<45&&Skill(p,"finishing")>65&&Random()<.45f;if(lob){State.ball.loft=2.5f;State.ball.duration*=1.3f;}  
- if(freeKick){State.ball.loft=1.5f+finishing*.006f;State.ball.duration*=1.12f;}  
+ if(freeKick){State.ball.freeKickShot=true;State.metrics[p.side].freeKickShots++;State.ball.loft=1.5f+finishing*.006f;State.ball.duration*=1.12f;}  
  State.ball.goalAttempt=true;State.ball.shotOnTarget=onTarget;State.ball.shotSide=p.side;State.shots[p.side]++;Emit("shot",p.side,p.id,Data(p).name+(header?" reprend de la tête !":lob?" tente de lober le gardien !":d>23?" tente sa chance de loin !":" frappe !"));State.events[State.events.Count-1].keyPass=AssistFor(p.side,p.id);  
  }  
  }  

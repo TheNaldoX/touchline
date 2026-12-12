@@ -182,6 +182,7 @@ namespace Touchline.Core
         public float duelCooldown, controlTime, diveSide=1;
         public float runBehind; // secondes restantes d'un appel en profondeur
         public float overlap; // secondes restantes d'un débordement de latéral
+        public float thirdMan; // secondes restantes d'une course de troisième homme
         public Point carryTarget,actionTarget;public float actionHeight=.11f,actionContactTime;public int actionSequence;
         public string actionKind;
         public string tackleOpponent;
@@ -197,7 +198,7 @@ namespace Touchline.Core
         public string owner, from, to, lastTouchId, kind="none";
         public int offsidePlayersMask;
         public int side, lastTouch; public bool offside, penalty, restartExemption, directThrow, passEligible,fixedStart,held,keeperDistribution;
-        public bool goalAttempt, shotOnTarget, onTargetCounted,saveCredited;
+        public bool goalAttempt, freeKickShot, shotOnTarget, onTargetCounted,saveCredited;
         public int shotSide,saveSide;
     }
     [Serializable] public class MatchEvent { public string kind, player, receiver, text; public float time, xg; public int side; public Point position; public string assist; /* passeur décisif d'un but (id), null sinon ; absent des anciennes sauvegardes */ public string keyPass; /* passeur d'un tir (id), null sinon ; absent des anciennes sauvegardes */ public bool hasOutgoingFitness; public float observedOutgoingFitness; }
@@ -206,7 +207,7 @@ namespace Touchline.Core
     {
         public float possessionSeconds, passDistance, forwardPassDistance, widthSum, lineSum, shapeSamples, defensiveSamples, pressingSeconds, distanceRun, xg, possessionChain, chainSeconds, transitionProgress, transitionSeconds;
         public int recoveries, highRecoveries, counters, crosses, throughBalls, longPasses, shotsOnTarget, saves, corners, throwIns, fouls, offsides, pressuredLosses, miscontrols, ownGoals, keeperClaims;
-        public int leftAttackPasses,rightAttackPasses,lowCrosses,aerialCrosses;
+        public int leftAttackPasses,rightAttackPasses,lowCrosses,aerialCrosses,thirdManRuns,freeKickShots,freeKickGoals;
         public float AveragePassLength(int passes)=>passes>0?passDistance/passes:0;
         public float AverageWidth=>shapeSamples>0?widthSum/shapeSamples:0;
         public float AverageLine=>defensiveSamples>0?lineSum/defensiveSamples:0;
