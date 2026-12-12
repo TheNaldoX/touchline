@@ -16,12 +16,12 @@ Metres, origine = centre du bord cote terrain au sol, partie haute a l'arriere (
 
 | Module | Triangles | Budget | Emprise L x P x H (m) | Usage |
 |---|---|---|---|---|
-| StandSingle | 100 | 150 | 22 x 8,7 x 5,4 | tribune un anneau (kit, non place pour l'instant) |
-| StandDouble | 220 | 300 | 22 x 11,2 x 11,5 | second anneau derriere les virages, palier 3 |
-| StandCorner | 250 | 350 | secteur 90 deg, rayon 1,5 a 8,7, H 5,4 | angles, paliers 1 a 3 |
+| StandSingle | 100 | 150 | 22 x 8 x 5,4 | tribune un anneau (kit, non place pour l'instant) |
+| StandDouble | 220 | 300 | 22 x 10,4 x 12,6 | second anneau derriere les virages, palier 3 |
+| StandCorner | 250 | 350 | secteur 90 deg, 8,7 x 8,7 x 4,9 | angles, paliers 1 a 3 |
 | RoofCantilever | 72 | 100 | 22 x 11,5 x 12,5 | toit sur les virages, palier 3 |
-| RoofOpen | 108 | 150 | 22 x 11,5 x 12,5 | toit ouvert sur les virages, palier 2 |
-| FloodlightMast | 88 | 120 | 9,4 x 2,4 x 36 | remplace les pylones procéduraux, paliers 1 a 3 |
+| RoofOpen | 108 | 150 | 22,3 x 11,9 x 12,7 | toit ouvert sur les virages, palier 2 |
+| FloodlightMast | 88 | 120 | 9,6 x 3 x 37 | remplace les pylones procéduraux, paliers 1 a 3 |
 | Tunnel | 72 | 100 | 4,5 x 4,2 x 3,6 | tunnel des joueurs, côté opposé à la caméra, tous paliers |
 | Dugout | 72 | 100 | 8,4 x 2,4 x 2,4 | abri de banc (kit, non place : un toit côté caméra cacherait la ligne de touche et les remplaçants) |
 | AdBoard | 24 | 30 | 6 x 0,3 x 0,9 | panneau publicitaire (kit, non place : les panneaux procéduraux portent l'atlas des clubs) |

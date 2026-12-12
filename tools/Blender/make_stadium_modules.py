@@ -127,8 +127,8 @@ def floodlight():
         a0, a1 = 2 * math.pi * k / N, 2 * math.pi * (k + 1) / N
         m.face([(r0*math.cos(a0), r0*math.sin(a0), 0), (r0*math.cos(a1), r0*math.sin(a1), 0),
                 (r1*math.cos(a1), r1*math.sin(a1), h), (r1*math.cos(a0), r1*math.sin(a0), h)], ST)
-    m.box(0, 0, 34, 9.4, .3, .2, ST); m.box(0, 0, 36, 9.4, .3, .2, ST)    # cadre de la tete (9 x 4 m)
-    for x in (-4.7, 0, 4.7): m.box(x, 0, 35, .2, .3, 4, ST)
+    m.box(0, 0, 32, 9.4, .3, .2, ST); m.box(0, 0, 36, 9.4, .3, .2, ST)    # cadre de la tete (9 x 4 m), centre a 34 m = tete des lampes existantes
+    for x in (-4.7, 0, 4.7): m.box(x, 0, 34, .2, .3, 4, ST)
     m.box(0, -1.2, 34, 1.0, 2.4, .12, ST)                                 # passerelle vers le terrain
     return m
 
