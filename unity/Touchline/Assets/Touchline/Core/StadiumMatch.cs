@@ -20,9 +20,11 @@ namespace Touchline.Core
         public static VenueCandidate Pick(string clubName,bool reserve,IEnumerable<VenueCandidate> candidates)
         {
             float min=reserve?MinReserveSimilarity:MinSimilarity;
-            return candidates.Select(c=>(c,s:Score(clubName,c))).Where(x=>x.s>=min)
+            return candidates.Where(c=>!IsTrainingGround(c.venueLabel)).Select(c=>(c,s:Score(clubName,c))).Where(x=>x.s>=min)
                 .OrderByDescending(x=>x.s).ThenByDescending(x=>x.c.cap).ThenBy(x=>x.c.venueLabel,StringComparer.Ordinal).Select(x=>x.c).FirstOrDefault();
         }
+        // Wikidata liste parfois le centre d'entrainement comme stade actuel : il n'est jamais retenu comme stade (le club reste sans stade documente plutot qu'avec un terrain d'entrainement).
+        public static bool IsTrainingGround(string venue)=>!string.IsNullOrEmpty(venue)&&System.Text.RegularExpressions.Regex.IsMatch(venue,@"training|academy|akademi|akademia",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         public static int ReliableCapacity(int cap)=>cap>=MinCapacity&&cap<=MaxCapacity?cap:0;
     }
 }

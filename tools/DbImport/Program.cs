@@ -289,7 +289,7 @@ static partial class P
             }
         }
         // 4. Bresil, Japon : notes tirees de la valeur Transfermarkt (clubs sans EA) ; 6. potentiel selon la trajectoire de valeur.
-        var modelRated=RateFromValue(rest,train,tmOf,clubById,leagueTier,R);
+        var modelRated=RateFromValue(rest,train,tmOf,clubById,leagueTier,refSalary,R);
         var potBefore=ApplyPotentialTrend(squads.Values.SelectMany(sq=>sq).Concat(rest),tmOf,hist,R);
         // 6. Salaires : par club, echelle selon les revenus ; references salariales sourcees conservees
         foreach(var kv in squads)

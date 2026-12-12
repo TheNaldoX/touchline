@@ -25,7 +25,7 @@ static partial class P
         foreach(var kv in members)
         {
             var revs=LeagueRevenueModel.Revenues(NewLeagues.HomeMedianRevenueM(kv.Key)*1e6,kv.Value.Select(m=>(m.id,(float)eaClubs[m.key].OrderByDescending(r=>r.overall).Take(14).Average(r=>(double)r.overall),false)).ToList());
-            foreach(var m in kv.Value){var c=clubById[m.id];c.annualRevenue=revs[m.id];c.financeSource="Modèle de jeu · revenus estimés selon le niveau du championnat d'origine et la force de l'effectif EA";}
+            foreach(var m in kv.Value){var c=clubById[m.id];c.annualRevenue=revs[m.id];c.financeSource="Estimation de jeu · revenus estimés selon le niveau du championnat d’origine et la force de l’effectif EA";}
             if(kv.Key!="europe")leagueTier[kv.Key]=1;
         }
         return members;
@@ -73,7 +73,7 @@ static partial class P
     }
 
     // 4. Notes tirees de la valeur Transfermarkt pour les clubs sans EA des championnats ModelLeagues (modele ValueRatingModel, ajuste ici sur les joueurs EA apparies a une cotation).
-    static HashSet<string> RateFromValue(List<PlayerData> rest,List<PlayerData> eaTrain,Dictionary<string,TmProfile> tmOf,Dictionary<string,ClubData> clubById,Dictionary<string,int> leagueTier,Action<string> R)
+    static HashSet<string> RateFromValue(List<PlayerData> rest,List<PlayerData> eaTrain,Dictionary<string,TmProfile> tmOf,Dictionary<string,ClubData> clubById,Dictionary<string,int> leagueTier,HashSet<string> protect,Action<string> R)
     {
         var rated=new HashSet<string>();
         int Tier(string lg)=>leagueTier.GetValueOrDefault(lg??"",2);
@@ -90,9 +90,10 @@ static partial class P
         }
         foreach(var g in rest.Where(p=>ModelLeagues.Contains(clubById[p.team].league)).GroupBy(p=>clubById[p.team].league).OrderBy(g=>g.Key,StringComparer.Ordinal))
         {
-            int n=0;double r0=0,r1=0,v0=0,v1=0;int kept=0;
+            int n=0,prot=0;double r0=0,r1=0,v0=0,v1=0;int kept=0;
             foreach(var p in g)
             {
+                if(protect.Contains(p.id)){prot++;continue;}   // note evaluee a la main (reference salariale sourcee) : conservee
                 if(!tmOf.TryGetValue(p.id,out var t)||t.value<=0){kept++;continue;}
                 string lg=g.Key;float old=p.rating;long oldValue=p.value;
                 p.value=t.value;p.valueSource="Transfermarkt (jeu de données salimt/football-datasets), "+t.valueDate;
@@ -104,7 +105,7 @@ static partial class P
                 p.assessment="Note dérivée de la valeur de marché Transfermarkt, de l'âge et du niveau du championnat (modèle Touchline v"+ValueRatingModel.ModelVersion+", ajusté sur les joueurs EA SPORTS FC 27 cotés) ; référence de jeu, pas attributs mesurés.";
                 n++;r0+=old;r1+=p.rating;v0+=oldValue;v1+=p.value;rated.Add(p.id);
             }
-            R($"  {g.Key} : {n} joueurs notes par le modele ({kept} sans cotation gardes) ; note moyenne {r0/Math.Max(1,n):F1} -> {r1/Math.Max(1,n):F1}, valeur moyenne {v0/Math.Max(1,n)/1e6:F2} M -> {v1/Math.Max(1,n)/1e6:F2} M");
+            R($"  {g.Key} : {n} joueurs notes par le modele ({kept} sans cotation gardes, {prot} evalues a la main gardes) ; note moyenne {r0/Math.Max(1,n):F1} -> {r1/Math.Max(1,n):F1}, valeur moyenne {v0/Math.Max(1,n)/1e6:F2} M -> {v1/Math.Max(1,n)/1e6:F2} M");
         }
         return rated;
     }

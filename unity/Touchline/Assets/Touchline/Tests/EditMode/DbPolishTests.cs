@@ -92,6 +92,12 @@ namespace Touchline.Tests
             Assert.AreEqual("Grünwalder",StadiumMatch.Pick("FC Bayern München II",true,c).venueLabel);
             Assert.IsNull(StadiumMatch.Pick("Bayern Reserves X",true,c),"Une reserve n'herite pas du stade d'un autre club");
         }
+        [Test] public void StadiumMatchPrefersARealStadiumToATrainingGround()
+        {
+            var c=new[]{V("Legia Warszawa","Legia Training Center",850),V("Legia Warszawa","Stadion Wojska Polskiego",0)};
+            Assert.AreEqual("Stadion Wojska Polskiego",StadiumMatch.Pick("Legia Warszawa",false,c).venueLabel,"Meme sans capacite renseignee");
+            Assert.IsNull(StadiumMatch.Pick("Legia Warszawa",false,new[]{c[0]}),"Un terrain d'entrainement seul n'est pas un stade");
+        }
         [Test] public void StadiumMatchKeepsTheLargestCurrentVenueAndFiltersCapacity()
         {
             var c=new[]{V("Odds BK","Stade A",5000),V("Odds BK","Stade B",12000)};

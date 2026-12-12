@@ -4,7 +4,7 @@ Notes : EA SPORTS FC 27 (jeu de données communautaire), valeurs et carrières :
 
 Notes : EFEM.club / FMInside (avec autorisation). Notes utilisées avec l'accord des auteurs des sites.
 
-Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, CC BY, CC BY-SA), redimensionnées. Données joueurs : Wikidata (CC0).
+Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, CC BY, CC BY-SA), redimensionnées. Données joueurs : Wikidata (CC0). Stades et capacités des clubs : Wikidata (CC0, propriétés P115 et P1083). Blasons des clubs sans logo : dessins originaux générés par `tools/OpenData/make_crests.py` (aucun logo réel).
 
 Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon modèle ouvert Touchline (docs/open-data.md).
 
