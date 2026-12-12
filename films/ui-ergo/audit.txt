@@ -1,13 +1,12 @@
 Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
-ÉCHEC : délai dépassé à l'étape 57
+ÉCHEC : délai dépassé à l'étape 56
 
 ## plie-bureau · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 20 · < 48 dp : 0 · textes 34 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
+   boutons visibles 19 · < 48 dp : 0 · textes 33 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
    petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « BUREAU / LUNDI 15 JUIN »
 
 ## plie-effectif · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 26 · < 48 dp : 1 · textes 66 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
-   petit bouton ×1 « ↑ » 26×48 dp
+   boutons visibles 26 · < 48 dp : 0 · textes 68 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
 
 ## plie-tactique · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
    boutons visibles 18 · < 48 dp : 0 · textes 57 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
@@ -48,8 +47,7 @@ Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tacti
    petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
 
 ## deplie-effectif · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 27 · < 48 dp : 1 · textes 77 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
-   petit bouton ×1 « ↑ » 32×48 dp
+   boutons visibles 27 · < 48 dp : 0 · textes 71 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
 
 ## deplie-tactique · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
@@ -134,13 +132,10 @@ Mentalité offensive en une touche : 0.75 · pause False
    boutons visibles 33 · < 48 dp : 0 · textes 68 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
 
 ## deplie-consignes-rapides · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 23 · < 48 dp : 0 · textes 41 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   boutons visibles 44 · < 48 dp : 0 · textes 88 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
 
 Pressing intense en deux touches : tactique liée, retour au direct, pause et vitesse préservées.
 ## deplie-match-direct · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
    boutons visibles 33 · < 48 dp : 0 · textes 68 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
 
 Mentalité offensive en une touche : 0.75 · pause False
-## deplie-banc · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 43 · < 48 dp : 0 · textes 96 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
-
