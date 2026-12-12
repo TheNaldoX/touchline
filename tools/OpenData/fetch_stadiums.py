@@ -8,7 +8,7 @@ SPARQL = "https://query.wikidata.org/sparql"
 # Pays des championnats du jeu sans stade documente, et des clubs ajoutes (docs/open-data.md).
 COUNTRIES = ["Germany", "Sweden", "Norway", "Poland", "Denmark", "Romania", "South Korea", "India", "Ireland", "Greece", "Bulgaria", "Ukraine",
              "Azerbaijan", "Finland", "Cyprus", "Thailand", "United Arab Emirates", "Bolivia", "Paraguay", "Venezuela", "United States", "Argentina",
-             "Brazil", "Colombia", "Mexico", "Saudi Arabia", "Peru", "Chile", "Uruguay", "Ecuador", "South Africa", "China", "Japan", "Australia", "Switzerland"]
+             "Brazil", "Colombia", "Mexico", "Saudi Arabia", "Peru", "Chile", "Uruguay", "Ecuador", "South Africa", "People's Republic of China", "Japan", "Australia", "Switzerland"]
 def sparql(q):
     for i in range(6):
         req = urllib.request.Request(SPARQL, data=urllib.parse.urlencode({"query": q, "format": "json"}).encode(),
@@ -21,7 +21,7 @@ def sparql(q):
             print("retry", e, flush=True); time.sleep(15 * (i + 1))
     return None
 Q = """SELECT ?club ?label ?venue ?venueLabel ?cap (GROUP_CONCAT(DISTINCT ?alt; separator="|") AS ?aliases) WHERE {
-  ?country wdt:P31 wd:Q3624078; rdfs:label "%s"@en.
+  ?country wdt:P31 ?ctype; rdfs:label "%s"@en. FILTER(?ctype IN (wd:Q3624078, wd:Q6256))
   ?club wdt:P31 wd:Q476028; wdt:P17 ?country; p:P115 ?st. ?st ps:P115 ?venue. FILTER NOT EXISTS { ?st pq:P582 ?end }
   ?club rdfs:label ?label FILTER(lang(?label)="en")
   ?venue rdfs:label ?venueLabel FILTER(lang(?venueLabel)="en")

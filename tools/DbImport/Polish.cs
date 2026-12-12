@@ -36,7 +36,7 @@ static partial class P
     {
         {"ger","Germany"},{"swe","Sweden"},{"nor","Norway"},{"pol","Poland"},{"den","Denmark"},{"rou","Romania"},{"kor","South Korea"},{"ind","India"},{"irl","Ireland"},{"usa","United States"},
         {"arg","Argentina"},{"bra","Brazil"},{"col","Colombia"},{"mex","Mexico"},{"ksa","Saudi Arabia"},{"per","Peru"},{"chi","Chile"},{"uru","Uruguay"},{"ecu","Ecuador"},{"rsa","South Africa"},
-        {"chn","China"},{"jpn","Japan"},{"aus","Australia"},{"sui","Switzerland"},{"ven","Venezuela"},{"par","Paraguay"},{"bol","Bolivia"},{"tha","Thailand"},{"uae","United Arab Emirates"}
+        {"chn","People's Republic of China"},{"jpn","Japan"},{"aus","Australia"},{"sui","Switzerland"},{"ven","Venezuela"},{"par","Paraguay"},{"bol","Bolivia"},{"tha","Thailand"},{"uae","United Arab Emirates"}
     };
     static readonly Dictionary<string,string> EuropeCountry=new Dictionary<string,string>{{"Finlande","Finland"},{"Grèce","Greece"},{"Azerbaïdjan","Azerbaijan"},{"Bulgarie","Bulgaria"},{"Chypre","Cyprus"},{"Ukraine","Ukraine"}};
     static bool NoStadium(ClubData c)=>string.IsNullOrEmpty(c.stadium)||c.stadium.Contains("documenté");
