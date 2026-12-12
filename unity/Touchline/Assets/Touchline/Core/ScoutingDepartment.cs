@@ -48,7 +48,7 @@ namespace Touchline.Core
         static string ScoutKey(StaffMember s) => string.IsNullOrEmpty(s?.id) ? "scout:" + s?.name : s.id;
         static int TraitAround(string key, string trait, int baseValue) => (int)Mathx.Clamp(baseValue + (int)(MixedIdentity(key + "/" + trait) % 7) - 3, 1, 20);
         /// <summary>Judging of potential (1–20): close to the judging of ability, stable for one person.</summary>
-        public static int ScoutPotentialJudging(StaffMember s) => s == null || s.wage <= 0 ? Math.Max(1, s?.judging ?? 1) : TraitAround(ScoutKey(s), "potential", Math.Max(1, s.judging));
+        public static int ScoutPotentialJudging(StaffMember s) => s == null || s.wage <= 0 ? Math.Max(1, s?.judging ?? 1) : s.judgingPotential > 0 ? s.judgingPotential : TraitAround(ScoutKey(s), "potential", Math.Max(1, s.judging));
         public static int ScoutAdaptability(StaffMember s) => s == null ? 10 : TraitAround(ScoutKey(s), "adaptability", Math.Max(1, s.people));
 
         IEnumerable<StaffMember> DepartmentScouts()

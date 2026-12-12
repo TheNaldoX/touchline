@@ -89,17 +89,23 @@ namespace Touchline.Core
             var ids=lineupIds?.ToArray()??Array.Empty<string>();return ids.Length==0?100:100*ids.Average(Settledness);
         }
         public static float UnderstandingFrom(float familiarity,float cohesion)=>Mathx.Clamp((familiarity-FamiliarityReference)/UnderstandingSpan*FamiliarityWeight+(cohesion-CohesionReference)/UnderstandingSpan*CohesionWeight,-1,1);
-        public float FocusRecoveryBonus()=>TrainingFocus=="recovery"?RecoveryFocusFitness:TrainingFocus=="physical"?PhysicalFocusFitness:0;
-        public float FocusInjuryFactor()=>TrainingFocus=="physical"?PhysicalInjuryFactor:TrainingFocus=="recovery"?RecoveryInjuryFactor:1;
+        public float FocusRecoveryBonus()=>TrainingScheduleOn?ScheduledEffect().fitness:TrainingFocus=="recovery"?RecoveryFocusFitness:TrainingFocus=="physical"?PhysicalFocusFitness:0;
+        public float FocusInjuryFactor()=>TrainingScheduleOn?ScheduledEffect().injury:TrainingFocus=="physical"?PhysicalInjuryFactor:TrainingFocus=="recovery"?RecoveryInjuryFactor:1;
         // Une journée d'entraînement (appelée par AdvanceDay).
         public void PreparationDay()
         {
             TrackPreparation();var prep=Preparation;string focus=TrainingFocus;bool resting=life.training=="rest";
             float gain=(focus=="tactical"?2.5f:focus=="physical"?.4f:focus=="setpieces"?.6f:focus=="recovery"?.3f:1f)*(resting?.5f:1);
             float styleRate=focus=="tactical"?.15f:focus=="balanced"?.06f:.03f;
+            bool planned=TrainingScheduleOn;SessionEffect session=planned?ScheduledEffect():default;
+            if(planned){gain=session.familiarity*(resting?.5f:1);styleRate=session.familiarity>=1.8f?.15f:session.familiarity>=.8f?.06f:.03f;}
             foreach(var f in prep.formations)if(f.formation!=tactic.formation)f.value=Math.Max(FamiliarityFloor,f.value-.25f);
             var current=FormationEntry(tactic.formation);current.value=Math.Min(100,current.value+gain);
             var target=StyleOf(tactic);for(int i=0;i<6;i++)prep.style[i]+=(target[i]-prep.style[i])*styleRate;
+            if(planned){
+                prep.conditioning=Mathx.Clamp(prep.conditioning+(session.conditioning!=0?session.conditioning:(50-prep.conditioning)*.02f),0,100);
+                prep.setPieces=Mathx.Clamp(prep.setPieces+(session.setPieces!=0?session.setPieces:(50-prep.setPieces)*.02f),0,100);return;
+            }
             prep.conditioning=Mathx.Clamp(prep.conditioning+(focus=="physical"?1.2f:focus=="recovery"?-.4f:(50-prep.conditioning)*.02f),0,100);
             prep.setPieces=Mathx.Clamp(prep.setPieces+(focus=="setpieces"?2f:(50-prep.setPieces)*.02f),0,100);
         }

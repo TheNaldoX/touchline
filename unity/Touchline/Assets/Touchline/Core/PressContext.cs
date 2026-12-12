@@ -35,7 +35,8 @@ namespace Touchline.Core
             _=>throw new ArgumentOutOfRangeException(nameof(index))};
         public static string PressReply(string phase,int index,string tone)
         {
-            if(index<0||index>2||!new[]{"calm","ambition","protect"}.Contains(tone))throw new ArgumentException("Réponse invalide.");
+            if(index<0||index>2||!PressDepth.AllTones.Contains(tone))throw new ArgumentException("Réponse invalide.");
+            if(PressDepth.IsExtra(tone))return PressDepth.Reply(tone,phase,index);
             string[][] before={
                 new[]{"Nous préparons ce match avec sérieux, sans faire de promesses sur le résultat.","Nous voulons prendre l’initiative et jouer pour gagner.","La responsabilité de la préparation m’appartient. Je fais confiance au groupe."},
                 new[]{"Nous garderons nos principes tout en surveillant les espaces laissés par l’adversaire.","Nous chercherons à imposer notre rythme et à jouer dans leur camp.","Je choisirai une organisation qui mette les joueurs dans de bonnes conditions."},
@@ -55,10 +56,11 @@ namespace Touchline.Core
                 "departure"=>new[]{"Nous discuterons directement avec le joueur et étudierons une solution compatible avec le club.","Tant qu’un joueur est ici, j’attends de lui le même engagement que de ses partenaires.","Je comprends qu’un joueur réfléchisse à son avenir. Cette discussion doit rester respectueuse et privée."},
                 "congestion"=>new[]{"Nous examinerons la fatigue avant chaque rencontre pour ajuster les choix.","Cette série exige tout l’effectif. Ceux qui entrent doivent maintenir notre niveau d’exigence.","Nous devons protéger la récupération. Je ne demanderai pas aux mêmes joueurs de tout porter."},
                 _=>null};
-            return replies==null?fallback:replies[Array.IndexOf(new[]{"calm","ambition","protect"},tone)];
+            return replies==null||PressDepth.IsExtra(tone)?fallback:replies[Array.IndexOf(new[]{"calm","ambition","protect"},tone)];
         }
         float PressMorale(PressContext c,string answer,PlayerLife p)
         {
+            if(PressDepth.IsExtra(answer))return PressDepth.Effect(answer,c.phase,c.result).team;
             if(answer=="calm")return c.phase=="after"&&c.result<0?0:.25f;
             if(answer=="protect")return c.phase=="after"&&c.result<0?2:1;
             // Ambition after a defeat can sound detached from the result to a

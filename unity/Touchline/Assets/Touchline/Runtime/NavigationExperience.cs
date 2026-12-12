@@ -11,7 +11,7 @@ namespace Touchline
         readonly List<string> backPages=new List<string>(),forwardPages=new List<string>(),recentPages=new List<string>();
         readonly Dictionary<string,Vector2[]> pageScroll=new Dictionary<string,Vector2[]>();
         string builtPage,builtScrollKey,historyClub;bool historyTravel;
-        string ScrollPageKey=>page+"/"+(page switch{"Tactique"=>tacticalTab,"Recrutement"=>recruitmentTab,"Calendrier"=>calendarTab,"Finances"=>financeTab,"Direction"=>directionTab,_=>""})+"/"+(root.ClassListContains("short-wide")?"short-wide":root.ClassListContains("narrow")?"narrow":"wide");
+        string ScrollPageKey=>page+"/"+(page switch{"Tactique"=>tacticalTab,"Recrutement"=>recruitmentTab,"Calendrier"=>calendarTab,"Finances"=>financeTab,"Direction"=>directionTab,"Vestiaire"=>lockerTab,_=>""})+"/"+(root.ClassListContains("short-wide")?"short-wide":root.ClassListContains("narrow")?"narrow":"wide");
         static string PageLabel(string id)=>id=="Club"?"Bureau":id=="Coulisses"?"Zone grise":id;
         public static bool DirectoryMatches(string label,string query)=>French.CompareInfo.IndexOf(label??"",query??"",System.Globalization.CompareOptions.IgnoreCase|System.Globalization.CompareOptions.IgnoreNonSpace)>=0;
         bool MotionEnabled=>PlayerPrefs.GetInt("reduce-motion",0)==0;
@@ -73,7 +73,7 @@ namespace Touchline
             var panel=Modal("Centre de gestion");panel.AddToClassList("club-directory");var search=new TextField("Rechercher un menu"){name="directory-search"};panel.Add(search);
             var list=Scroll(panel);list.name="directory-results";
             var groups=new[]{
-                (title:"ÉQUIPE PREMIÈRE",items:new[]{"Effectif","Statistiques","Tactique","Match","Calendrier","Santé","Staff et délégation"}),
+                (title:"ÉQUIPE PREMIÈRE",items:new[]{"Effectif","Statistiques","Tactique","Match","Calendrier","Santé","Staff et délégation","Vestiaire"}),
                 (title:"CONSTRUIRE LE CLUB",items:new[]{"Recrutement","Formation","Finances","Direction","Infrastructures"}),
                 (title:"VIE DU MANAGER",items:new[]{"Messages","Presse","Carrière","Coulisses"}),
                 (title:"VOTRE PARTIE",items:new[]{"Club","Réglages","Changer de club"})};
@@ -85,6 +85,7 @@ namespace Touchline
             search.RegisterValueChangedCallback(_=>Populate());Populate();Button(panel,"Menu principal",()=>{CloseModal();ReturnToLaunchMenu();}).name="manager-main-menu";AnimateEntry(panel,true);
         }
         static string DirectoryHint(string id)=>id switch{
+            "Vestiaire"=>"Planning d’entraînement, progression, humeur, promesses, conférences de presse et contrats",
             "Recrutement"=>"Transferts, prêts, contrats, agents et recruteurs", "Finances"=>"Budget, sponsors, billetterie et naming", "Statistiques"=>"Buteurs, passeurs et meilleures notes du club", "Direction"=>"Conseil, stade, supporteurs, boutique, fondation et légendes", "Staff et délégation"=>"Entraînement, adjoint, déléguer les responsabilités", "Santé"=>"Blessures et soins médicaux", "Infrastructures"=>"Stade, installations et projets", "Formation"=>"Centre de formation et jeunes", "Tactique"=>"Composition, onze et consignes", "Calendrier"=>"Compétitions, préparation et amicaux", "Réglages"=>"Graphismes, animations, son et taille", _=>PageLabel(id)};
         void MatchOptions()
         {

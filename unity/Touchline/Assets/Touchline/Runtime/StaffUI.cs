@@ -9,7 +9,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string staffSearch="",staffFilter="Tous";int staffPage;
-        static string StaffRole(string role)=>role=="assistant"?"Adjoint":role=="fitness"?"Préparateur physique":role=="scout"?"Recruteur":"Formation";
+        static string StaffRole(string role)=>StaffRoles.Label(role);
         void StaffPage()
         {
             Career.EnsureStaffMarket(Database);var s=Scroll(content);Heading(s,"Votre équipe derrière l’équipe");Text(s,"STAFF ET DÉLÉGATION","eyebrow");
@@ -19,12 +19,13 @@ namespace Touchline
             Text(delegations,"Vos choix tactiques sont conservés. Le staff rend compte par message ; les contrats, promotions et interventions médicales restent vos décisions.","muted");
             var budget=new LongField("Plafond hebdomadaire d’observation (€)"){value=plan.scoutingWeeklyLimit};delegations.Add(budget);Button(delegations,"Enregistrer le plafond",()=>RunDecision(()=>{if(budget.value<0||budget.value>Career.life.revenue/52)throw new InvalidOperationException("Plafond invalide.");plan.scoutingWeeklyLimit=budget.value;}));
             StaffTrainingPanel(s);
-            Heading(s,"Responsables actuels");foreach(var role in new[]{"assistant","fitness","scout","youth"}){var member=Career.Staff(role);var card=Card(s);Text(card,StaffRole(role)+" · "+member.name,"section-title");if(member.wage>0){StaffSummary(card,member);Button(card,"Contrat / agent",()=>StaffDialog(member.id));var train=PlayerManagementButton(card,"Formation · "+Money(Career.StaffTrainingCost),()=>Confirm("Former "+member.name+" ?","Programme de 45 jours, payé maintenant : "+Money(Career.StaffTrainingCost)+". La formation est nominative. Un départ ou une fin de contrat interrompt le programme ; les frais engagés restent à la charge du club.",()=>RunDecision(()=>Career.TrainStaff(role))));train.name="staff-training-start-"+role;
+            Heading(s,"Responsables actuels");StaffBudgetPanel(s);
+            foreach(var role in StaffRoles.Core.Concat(StaffRoles.Specialists)){var member=Career.Staff(role);var card=Card(s);Text(card,StaffRole(role)+" · "+member.name,"section-title");if(member.wage>0){StaffSummary(card,member);Button(card,"Contrat / agent",()=>StaffDialog(member.id));var train=PlayerManagementButton(card,"Formation · "+Money(Career.StaffTrainingCost),()=>Confirm("Former "+member.name+" ?","Programme de 45 jours, payé maintenant : "+Money(Career.StaffTrainingCost)+". La formation est nominative. Un départ ou une fin de contrat interrompt le programme ; les frais engagés restent à la charge du club.",()=>RunDecision(()=>Career.TrainStaff(role))));train.name="staff-training-start-"+role;
                 bool qualified=member.tactics>=20&&member.coaching>=20&&member.judging>=20&&member.people>=20;
                 train.SetEnabled(PlayerManagementAvailable&&!Career.StaffTrainingInProgress&&!qualified&&member.until>Career.life.day&&!string.IsNullOrEmpty(member.id)&&member.club==Career.club);
                 if(Career.StaffTrainingInProgress)train.tooltip="Une seule formation à la fois. "+Career.StaffTrainingStatus();else if(qualified)train.tooltip="Les quatre compétences ont atteint la limite de 20.";else if(string.IsNullOrEmpty(member.id)||member.club!=Career.club)train.tooltip="Le responsable doit avoir une identité vérifiable dans votre staff.";else if(member.until<=Career.life.day)train.tooltip="Renouvelez son contrat avant d’engager une formation.";
                 if(member.until>Career.life.day&&member.until<=Career.life.day+45)Text(card,"Contrat jusqu’au "+Core.Career.Epoch.AddDays(member.until).ToString("dd/MM/yyyy")+" : renouvelez-le pour éviter l’interruption du programme.","notice");Button(card,"Licencier",()=>Confirm("Rompre le contrat de "+member.name+" ?","Indemnité simulée : "+Money(Career.StaffReleaseCost(member))+". Sa délégation sera suspendue jusqu’au remplacement.",()=>RunDecision(()=>Career.FireStaff(Database,member.id))));}else Text(card,"Poste vacant : embauchez un responsable pour réactiver ses délégations.","notice");}
-            TacticalAdvicePanel(s);
+            TacticalAdvicePanel(s);ManagementAdvicePanel(s);
             Heading(s,"Marché du staff");var search=new TextField("Nom"){value=staffSearch};s.Add(search);search.RegisterValueChangedCallback(e=>staffSearch=e.newValue);Button(s,"Rechercher",()=>{staffPage=0;Build();});
             var filter=new DropdownField("Disponibilité",new List<string>{"Tous","Libres","Sous contrat","Réels"},new List<string>{"Tous","Libres","Sous contrat","Réels"}.IndexOf(staffFilter));s.Add(filter);filter.RegisterValueChangedCallback(e=>{staffFilter=e.newValue;staffPage=0;Build();});
             var candidates=Career.staffMarket.Where(m=>!plan.members.Any(x=>x.id==m.id)&&m.name.IndexOf(staffSearch,StringComparison.OrdinalIgnoreCase)>=0&&(staffFilter=="Tous"||staffFilter=="Libres"&&m.club==null||staffFilter=="Sous contrat"&&m.club!=null||staffFilter=="Réels"&&!m.fictional)).OrderBy(m=>m.fictional).ThenByDescending(m=>m.tactics).ToList();
@@ -43,6 +44,19 @@ namespace Touchline
             string rhythm=responsibility=="training"?"programme ajusté chaque jour":responsibility=="youth"?"axes et mentors réévalués chaque semaine":responsibility=="scouting"?"sélection examinée chaque semaine, selon le plafond et les places disponibles":responsibility=="lineup"?"onze proposé à l’approche du match":"conférence à la veille du match";
             return member.name+" · "+rhythm+".";
         }
+        void StaffBudgetPanel(VisualElement parent)
+        {
+            var card=Card(parent);card.name="staff-budget";Text(card,"Enveloppe salariale du staff","section-title");
+            Text(card,"Masse salariale "+Money(Core.Career.MonthlySalary(Career.StaffWeeklyPayroll()))+" / mois pour une enveloppe de "+Money(Core.Career.MonthlySalary(Career.StaffWeeklyBudget()))+" / mois (reste "+Money(Core.Career.MonthlySalary(Math.Max(0,Career.StaffBudgetLeft())))+"). L’enveloppe suit la confiance du conseil ; relèvement accordé : +"+Career.StaffBudgetRaisePercent+" %.");
+            var ask=Button(card,"Demander au conseil +10 % d’enveloppe",()=>Confirm("Enveloppe du staff","Le conseil examine la trésorerie, la dette, la réserve et sa confiance. Un refus coûte un peu de confiance.",()=>RunDecision(()=>Career.RequestStaffBudgetRaise(Database))));ask.name="staff-budget-raise";
+            ask.SetEnabled(PlayerManagementAvailable&&Career.StaffBudgetRaisePercent<Core.Career.MaxBudgetRaisePercent);
+            Text(card,"Effets : le coach de sa catégorie accélère la progression d’attributs, le kinésithérapeute réduit le risque et raccourcit les blessures, le recruteur affine les fourchettes d’évaluation (capacité et potentiel).","footnote");
+        }
+        void ManagementAdvicePanel(VisualElement parent)
+        {
+            var advice=Career.ManagementAdvice(Database);if(advice.Count==0)return;var box=Card(parent);box.name="staff-management-advice";Text(box,"Conseils de l’adjoint sur le vestiaire","section-title");
+            foreach(var a in advice){var c=Card(box);Text(c,a.title,"section-title");Text(c,a.evidence);Text(c,a.tradeoff,"muted");Text(c,"Confiance du rapport : "+a.confidence+" / 100","footnote");}
+        }
         void StaffTrainingPanel(VisualElement parent)
         {
             var card=Card(parent);card.name="staff-training-progress";Text(card,"Formation professionnelle","section-title");
@@ -52,7 +66,7 @@ namespace Touchline
         }
         void StaffSummary(VisualElement panel,StaffMember m)
         {
-            Text(panel,(m.fictional?"Fictif":"Identité réelle")+" · "+(m.club==null?"Libre":ClubName(m.club))+" · "+Money(Core.Career.MonthlySalary(m.wage))+" / mois","muted");Text(panel,"Tactique "+m.tactics+" · Entraînement "+m.coaching+" · Évaluation "+m.judging+" · Relationnel "+m.people+" / 20");Text(panel,m.biography??"Profil de simulation.","footnote");
+            Text(panel,(m.fictional?"Fictif":"Identité réelle")+" · "+(m.club==null?"Libre":ClubName(m.club))+" · "+Money(Core.Career.MonthlySalary(m.wage))+" / mois","muted");Text(panel,"Tactique "+m.tactics+" · Entraînement "+m.coaching+" · Évaluation "+m.judging+" · Relationnel "+m.people+(m.judgingPotential>0?" · Potentiel "+m.judgingPotential:"")+(Array.IndexOf(StaffRoles.Specialists,m.role)>=0?" · "+StaffRoles.SkillLabel(m.role)+" "+StaffRoles.Skill(new StaffMember{role=m.role,wage=1,physio=m.physio,attacking=m.attacking,defending=m.defending,goalkeeping=m.goalkeeping}):"")+" / 20");Text(panel,m.biography??"Profil de simulation.","footnote");
             if(m.source!=null)Text(panel,"Source : "+m.source,"footnote");
         }
         void StaffDialog(string id)

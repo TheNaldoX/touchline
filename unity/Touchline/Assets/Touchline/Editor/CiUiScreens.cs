@@ -95,6 +95,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSnapshotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-dashboard-results-",StringComparison.Ordinal))return BuildDashboardResultsSteps();
             if(Path.GetFileName(Output).StartsWith("ui-ergo-pages",StringComparison.Ordinal))return BuildErgoPagesSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-management-depth",StringComparison.Ordinal))return BuildManagementDepthSteps();
             if(Path.GetFileName(Output).StartsWith("ui-press-interview-",StringComparison.Ordinal))return BuildPressInterviewSteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
@@ -300,6 +301,21 @@ namespace Touchline.Editor
                 foreach(var tab in new[]{"Vue d’ensemble","Statistiques","Contrat","Sources"}){var t=tab;list.Add(()=>Click(t));list.Add(()=>Capture(screen.tag+"-ergo-profil-"+t.Replace(' ','-').Replace('’','-')));}
             }
             return list;
+        }
+        // Vestiaire (entraînement, humeur, presse, contrats), staff spécialisé et onglet Progression, plié et déplié.
+        static List<Action> BuildManagementDepthSteps()
+        {
+            var list=new List<Action>();string playerId=null;
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.EnsureManagement();c.SetTrainingSchedule(true);var squad=App.Database.Squad(c.club);playerId=squad[0].id;c.life.matches=12;c.Person(playerId).appearances=2;
+                c.MakePromise(App.Database,squad[1].id,PromiseKinds.Starts,2);});
+            foreach(var s in Screens){var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Vestiaire");});
+                foreach(var tab in new[]{"Entraînement","Humeur","Presse","Contrats"}){var t=tab;list.Add(()=>Click("locker-tab-"+t));list.Add(()=>Capture(screen.tag+"-vestiaire-"+t));}
+                list.Add(()=>{Call("Navigate","Staff et délégation");});list.Add(()=>Capture(screen.tag+"-staff"));
+                list.Add(()=>{Call("Navigate","Club");App.PlayerProfile(playerId);});
+                list.Add(()=>Click("Progression"));list.Add(()=>Capture(screen.tag+"-profil-progression"));
+            }
+            audit.AppendLine("Vestiaire : quatre onglets, staff spécialisé, progression du profil, deux formats.");return list;
         }
         static List<Action> BuildDashboardResultsSteps()
         {
