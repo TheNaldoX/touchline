@@ -121,6 +121,12 @@ namespace Touchline.Tests
             Assert.AreEqual(0f,MatchSimulation.MentalityRiskShift(bold,"cross"));
             Assert.LessOrEqual(MatchSimulation.MentalityRiskSafety,.15f);
         }
+        [Test] public void FreeKickRangeGrowsWithTheTakersSkill()
+        {
+            Assert.AreEqual(MatchSimulation.FreeKickShotRange,MatchSimulation.FreeKickAutoRange(MatchSimulation.FreeKickRangeReferenceSkill),1e-4f);
+            Assert.Greater(MatchSimulation.FreeKickAutoRange(90),MatchSimulation.FreeKickAutoRange(40));
+            Assert.Less(MatchSimulation.FreeKickAutoRange(100),MatchSimulation.FreeKickExtendedRange+1,"un spécialiste ne dépasse pas la portée « frapper »");
+        }
         [Test] public void MentalityShiftsTheBlockWithTheBallByTheDeclaredDepth()
         {
             var calm=new Tactic{mentality=.2f};var bold=new Tactic{mentality=.8f};

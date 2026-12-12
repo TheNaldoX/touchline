@@ -19,6 +19,7 @@ namespace Touchline.Core
         public static readonly string[] CornerTradeOffs={"Centre vers le point de penalty, le meilleur jeu de tête est visé.","Ballon tendu au premier poteau : déviation rapide, le gardien a moins de temps, mais le défenseur du premier poteau intervient souvent.","Ballon long au second poteau : plus de duels gagnés loin du gardien, ballon plus lent.","Passe courte puis jeu placé : moins de duels aériens, garde le ballon."};
         public static readonly string[] CornerDefenceCodes={"auto","man","mixed","zonal"};
         public static readonly string[] CornerDefenceLabels={"Au choix","Individuelle","Mixte","Zone"};
+        public static readonly string[] CornerDefenceTradeOffs={"Marquage individuel : chaque défenseur suit un attaquant (comportement habituel).","Marquage individuel strict : chaque défenseur suit un attaquant.","Mixte : trois gardiens de zone devant le but, les autres marquent un homme.","Zone : sept défenseurs tiennent des zones fixes (poteaux, six mètres, point de penalty) pendant le centre, au prix de joueurs lâchés."};
         public static readonly string[] FreeKickCodes={"auto","shoot","cross","short"};
         public static readonly string[] FreeKickLabels={"Au choix du tireur","Frapper au but","Centrer dans la surface","Jouer court"};
         public static readonly string[] FreeKickTradeOffs={"Frappe directe à moins de 27 m dans l'axe, sauf combinaison nettement meilleure.","Frappe toujours, jusqu'à 30 m et un peu plus excentré : plus de tirs, moins précis de loin.","Centre aérien vers les meilleurs joueurs de tête au lieu de frapper.","Passe courte : on garde le ballon mais on renonce à la frappe directe."};
@@ -51,6 +52,9 @@ namespace Touchline.Core
             if(cornerPlan==null||cornerPlanSide!=side){var taker=Find(State.restartTaker);cornerPlanSide=side;cornerPlan=ChooseCornerPlan(Random(),taker!=null?Skill(taker,"crossing"):50);}
             return cornerPlan;
         }
+        // Frappe directe « au choix du tireur » : portée (m) selon sa précision sur coup franc (0-100), 27 m à 50 ; un spécialiste tente de plus loin, un tireur moyen préfère centrer ou jouer court.
+        public const float FreeKickRangePerSkill=.06f,FreeKickRangeReferenceSkill=50f;
+        public static float FreeKickAutoRange(float skill)=>FreeKickShotRange+(skill-FreeKickRangeReferenceSkill)*FreeKickRangePerSkill;
         SetPieceRoutine Routine(int side)=>Tactic(side)?.setPieces??new SetPieceRoutine();
 
         // Tireur désigné, s'il est sur le terrain et disponible.
@@ -138,7 +142,8 @@ namespace Touchline.Core
             var routine=Routine(taker.side);float d=Point.Distance(taker.position,new Point(Direction(taker.side)*52.5f,0));float z=Math.Abs(taker.position.z);
             if(routine.freeKick=="cross"||routine.freeKick=="short")return false;
             if(routine.freeKick=="shoot")return d<FreeKickExtendedRange&&z<FreeKickExtendedWidth;
-            return d<FreeKickShotRange&&z<FreeKickShotWidth;
+            float skill=FreeKickSkill(taker);
+            return d<FreeKickAutoRange(skill)&&z<FreeKickShotWidth;
         }
         // Coup franc centré : vise les meilleurs joueurs de tête comme un corner.
         bool CrossFreeKick(Actor taker)
