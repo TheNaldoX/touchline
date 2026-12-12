@@ -38,7 +38,7 @@ namespace Touchline
                 Text(evaluation,knowledge>=40?Stars(level,baseline)+"  Niveau dans votre club":"Niveau à observer","profile-stars");
                 Text(evaluation,knowledge>=65?Stars(Career.AssessedLevel(Database,id,true),baseline)+"  Potentiel estimé · incertain":"Potentiel encore incertain","profile-potential");
             }
-            var tabs=Row(panel,"profile-tabs");var body=Scroll(panel);body.name="profile-body";body.AddToClassList("profile-body");
+            var tabsScroll=new ScrollView(ScrollViewMode.Horizontal){name="profile-tab-scroll"};tabsScroll.AddToClassList("profile-tabs");tabsScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;panel.Add(tabsScroll);var tabs=tabsScroll.contentContainer;var body=Scroll(panel);body.name="profile-body";body.AddToClassList("profile-body");
             void Show(string tab){foreach(var button in tabs.Query<Button>().ToList())button.EnableInClassList("active",button.text==tab);body.Clear();body.scrollOffset=Vector2.zero;
                 body.name="profile-body";switch(tab){case "Attributs":ProfileAttributes(body,p,knowledge);break;case "Statistiques":ProfileStats(body,p);break;case "Contrat":ProfileContract(body,p);break;case "Relations":ProfileRelations(body,p);break;case "Sources":ProfileProvenance(body,p,knowledge);break;default:ProfileOverview(body,p,knowledge);break;}
                 AnimateEntry(body);
