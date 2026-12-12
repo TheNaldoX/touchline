@@ -33,6 +33,8 @@ namespace Touchline.Tests
             Assert.AreEqual(Math.Max(6f,MatchSimulation.StandingDuelPrepareBrake),MatchSimulation.StandingDuelAcceleration(tackler,6f),.001f,"préparation : le contact garde la vitesse d'approche");
             tackler.actionTime=0;
             Assert.AreEqual(6f,MatchSimulation.StandingDuelAcceleration(tackler,6f),.001f,"action terminée : accélération normale");
+            var poke=new Actor{action="tackle",actionKind=MatchSimulation.CarrierPressurePoke,actionTime=.3f};
+            Assert.AreEqual(MatchSimulation.StandingDuelRecoverBrake,MatchSimulation.StandingDuelAcceleration(poke,6f),.001f,"chipé sous la pression : même freinage");
             var runner=new Actor{action="run",actionTime=.5f};
             Assert.AreEqual(6f,MatchSimulation.StandingDuelAcceleration(runner,6f),.001f);
             // Un sprinteur (8 m/s) s'arrête avant la fin de la préparation et du retrait du tacle.

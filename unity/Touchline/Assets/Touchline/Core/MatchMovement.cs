@@ -190,7 +190,9 @@ namespace Touchline.Core
         public const float StandingDuelPrepareBrake=0f,StandingDuelRecoverBrake=20f; // m/s² : décélération pendant la préparation / le retrait du tacle
         public static float StandingDuelAcceleration(Actor p,float acceleration)
         {
-            if(p.action!="tackle"||p.actionKind!=StandingDuel||p.actionTime<=0)return acceleration;
+            if(p.action!="tackle"||p.actionTime<=0)return acceleration;
+            if(p.actionKind==CarrierPressurePoke)return Math.Max(acceleration,StandingDuelRecoverBrake); // chipé sans clip dédié : le corps s'arrête, le pied d'appui ne glisse pas
+            if(p.actionKind!=StandingDuel)return acceleration;
             return Math.Max(acceleration,p.actionTime>TackleRecovery?StandingDuelPrepareBrake:StandingDuelRecoverBrake);
         }
         void MoveActor(Actor p,Point target,float maxSpeed)
