@@ -1371,5 +1371,14 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .form-loss { background-color: rgb(235,128,118); }
 .form-strip > .muted { margin-left: 8px; }
 .quick-actions { flex-wrap: wrap; margin: 4px 0 8px; }
-.quick-action { min-height: 48px; flex-grow: 1; flex-basis: 30%; margin: 3px; padding: 6px 10px; }
+.quick-action { min-height: 48px; flex-grow: 1; flex-basis: 28%; margin: 3px; padding: 6px 10px; }
 .manager-favourites { margin-top: 8px; }
+.squad-sort-dir { min-width: 48px; }
+.squad-split-on .squad-row-fitness { display: none; }
+.squad-split-on .squad-row-name { white-space: normal; }
+.squad-detail { width: 280px; overflow: hidden; }
+.squad-detail Label { margin-top: 2px; margin-bottom: 2px; }
+.squad-detail .section-title { font-size: 20px; }
+.squad-detail-facts { flex-shrink: 0; margin-top: 4px; margin-bottom: 10px; }
+.squad-detail-fact { flex-shrink: 0; }
+.squad-detail-actions { flex-shrink: 0; }

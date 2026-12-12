@@ -20,12 +20,12 @@ namespace Touchline
             Text(identity,Career.manager+" · Saison "+(Career.world?.year??2026)+" / "+((Career.world?.year??2026)+1),"muted");
             Button(title,"Tous les menus",MoreMenu).name="manager-directory";
 
-            var quick=Row(s,"quick-actions");quick.name="manager-quick-actions";
-            foreach(var q in new[]{"Effectif","Tactique","Recrutement","Calendrier","Statistiques","Finances"}){var target=q;var b=Button(quick,PageLabel(q),()=>Navigate(target));b.AddToClassList("quick-action");b.name="manager-quick-"+q;}
             var top=Row(s,"manager-top-grid");
             ManagerFixtureCard(top,fixture,employed);
             ManagerDecisionCard(top,employed);
             if(!employed){ManagerInbox(s);return;}
+            var quick=Row(s,"quick-actions");quick.name="manager-quick-actions";
+            foreach(var q in new[]{"Effectif","Tactique","Recrutement","Calendrier","Statistiques","Finances"}){var target=q;var b=Button(quick,PageLabel(q),()=>Navigate(target));b.AddToClassList("quick-action");b.name="manager-quick-"+q;}
             ManagerSportingSummary(s);
 
             var metrics=Row(s,"manager-metrics");

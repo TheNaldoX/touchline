@@ -38,9 +38,9 @@ namespace Touchline
             var position=new DropdownField(new List<string>{"Tous postes","GB","DEF","MIL","ATT"},squadPosition){name="squad-position",tooltip="Filtrer les postes",formatListItemCallback=FrenchFootballPositions.Label,formatSelectedValueCallback=FrenchFootballPositions.Label};filters.Add(position);
             var group=new DropdownField(new List<string>(SquadGroupLabels),squadGroup){name="squad-group",tooltip="Filtrer la disponibilité ou les favoris"};filters.Add(group);
             var sort=new DropdownField(new List<string>(SquadSortLabels),squadSort){name="squad-sort",tooltip="Ordre de l’effectif"};filters.Add(sort);
-            var desc=Button(filters,squadDescending?"↓":"↑",null);desc.name="squad-sort-direction";desc.AddToClassList("squad-reset");desc.tooltip="Inverser l’ordre";
+            var desc=Button(filters,squadDescending?"↓":"↑",null);desc.name="squad-sort-direction";desc.AddToClassList("squad-reset");desc.AddToClassList("squad-sort-dir");desc.tooltip="Inverser l’ordre";
             var empty=new VisualElement();empty.AddToClassList("empty-card");empty.name="squad-empty";var emptyText=Text(empty,"","empty-state");content.Add(empty);
-            squadTwoPane=SquadSplit;var split=Row(content,"squad-split");split.style.flexGrow=1;
+            squadTwoPane=SquadSplit;var split=Row(content,"squad-split");split.EnableInClassList("squad-split-on",squadTwoPane);split.style.flexGrow=1;
             var list=new ListView{name="squad-list",fixedItemHeight=82,selectionType=SelectionType.None,virtualizationMethod=CollectionVirtualizationMethod.FixedHeight};list.AddToClassList("squad-list");split.Add(list);
             VisualElement detail=null;if(squadTwoPane){detail=new VisualElement{name="squad-detail"};detail.AddToClassList("squad-detail");split.Add(detail);}
             portraits??=gameObject.AddComponent<PortraitStore>();var visible=new List<PlayerData>();
@@ -51,7 +51,7 @@ namespace Touchline
             void Populate(){
                 var eleven=Lineup;var query=new PlayerListQuery{text=search,position=squadPosition,group=(PlayerGroup)Math.Max(0,Array.IndexOf(SquadGroupLabels,squadGroup)),sort=(PlayerSort)Math.Max(0,Array.IndexOf(SquadSortLabels,squadSort)),descending=squadDescending};
                 visible=PlayerListView.Apply(squad,query,SquadAvailable,PlayerFitness,p=>{int i=Array.IndexOf(eleven,p.id);return i<0?99:i;},Career.favouritePlayers);
-                summary.text=visible.Count+" / "+squad.Count+" joueurs · "+squad.Count(SquadAvailable)+" disponibles · "+squad.Count(p=>SquadAvailable(p)&&PlayerFitness(p)<PlayerListView.RestBelowFitness)+" à ménager · "+squad.Count(p=>Career.IsFavourite(p.id))+" favori(s)";
+                summary.text=visible.Count+" / "+squad.Count+" joueurs · "+squad.Count(SquadAvailable)+" disponibles · "+squad.Count(p=>SquadAvailable(p)&&PlayerFitness(p)<PlayerListView.RestBelowFitness)+" à ménager"+(Career.favouritePlayers?.Count>0?" · "+squad.Count(p=>Career.IsFavourite(p.id))+" favori(s)":"");
                 emptyText.text=squadGroup=="Favoris"&&PlayerListView.ActiveFilters(query)==1?"Aucun favori. Touchez l’étoile d’un joueur pour l’épingler en haut de vos listes.":"Aucun joueur ne correspond à ces filtres. Touchez « Effacer » pour tout afficher.";
                 empty.style.display=visible.Count==0?DisplayStyle.Flex:DisplayStyle.None;split.style.display=visible.Count==0?DisplayStyle.None:DisplayStyle.Flex;
                 if(squadTwoPane&&visible.Count>0&&(squadSelected==null||!visible.Any(p=>p.id==squadSelected)))squadSelected=visible[0].id;
