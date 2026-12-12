@@ -266,14 +266,14 @@ namespace Touchline
             FinalKeeperDistributionContact(actor,actionTime,ballPosition);
             lastPosition=transform.position;lastRotation=transform.rotation;initialized=true;
         }
-        // Appui fixé pendant un tacle, une préparation de frappe ou un contrôle : le pied posé qui bouge le
+        // Appui fixé pendant une préparation de frappe : le pied posé qui bouge le
         // moins reste à sa place sur la pelouse (jambe par IK, limitée par sa portée), puis est relâché en
         // fondu. Le pied qui balaie vers le ballon n'est jamais épinglé.
         const float SupportPinHeight=.12f,SupportPinRise=.08f,SupportPinRelease=.15f; // m (cheville, 1,82 m), s, s
         int pinFoot=-1;float pinWeight;Vector3 pinPoint;
         void PinSupportFoot(Actor actor,float dt,bool reset)
         {
-            bool active=actor.action=="tackle"||MatchSimulation.PreparingFootDelivery(actor)||actor.action=="control";
+            bool active=MatchSimulation.PreparingFootDelivery(actor); // tacle et contrôle exclus : film fluidity7, l'épingle y aggravait le glissement
             if(reset||dt<=0){pinWeight=0;pinFoot=-1;return;}
             float scale=transform.localScale.y;int best=-1;float bestMove=float.MaxValue;
             if(active)for(int i=0;i<2;i++){var f=Limb(Sides[i]).foot.position;if(f.y>=SupportPinHeight*scale)continue;var d=f-previousFeet[i];d.y=0;if(d.magnitude<bestMove){bestMove=d.magnitude;best=i;}}
