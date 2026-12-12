@@ -30,7 +30,7 @@ namespace Touchline
         // pilote l'allure du corps (cadence, mélange marche/course) sans paliers à 10 Hz.
         readonly MotionCurve rootCurve=new MotionCurve();Point poseVelocity;
         readonly LocomotionFacing actionTurn=new LocomotionFacing();bool actionTurnLive;
-        const float SoftActionTurnRate=300f,TackleTurnRate=150f,ActionTurnAcceleration=900f; // °/s, °/s² : tacle, contrôle, duel, gardien
+        const float SoftActionTurnRate=300f,TackleTurnRate=120f,ActionTurnAcceleration=900f; // °/s, °/s² : tacle, contrôle, duel, gardien
         // Lissage critique de la position affichée (secondes de retard au plus) : supprime les à-coups
         // d'accélération entre pas de simulation. Retard bien sous 0,15 s ; réduit près des contacts balle.
         Vector3 rootSmoothVelocity;float rootSmoothTime=SmoothFree;

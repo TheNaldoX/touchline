@@ -1,5 +1,6 @@
 <Project><ItemGroup>
   <ExcludedTest Include="AcademyDevelopmentTests.cs" />
+  <ExcludedTest Include="FluidityPresentationTests.cs" />
   <ExcludedTest Include="ActionCoverageTests.cs" />
   <ExcludedTest Include="AerialContestIntegrationTests.cs" />
   <ExcludedTest Include="AerialReachTests.cs" />

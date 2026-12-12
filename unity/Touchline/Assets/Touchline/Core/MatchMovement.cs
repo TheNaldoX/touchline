@@ -210,7 +210,7 @@ namespace Touchline.Core
             // here would make a backpedalling defender unable to attempt a
             // legal poke visibly in front of him.
             if(carrier!=null&&p.side!=carrier.side&&p.slot>0&&(p.action=="run"||p.action=="idle")&&p.velocity.Length<3.2f&&Point.Distance(p.position,State.ball.position)<6)look=State.ball.position-p.position;
-            if(look.Length>.25f&&p.action!="kick"&&p.action!="dive"&&p.action!="header"&&p.action!="throw"){float angle=(float)Math.Atan2(look.x,look.z);float turn=angle-p.angle;while(turn>Math.PI)turn-=(float)Math.PI*2;while(turn< -Math.PI)turn+=(float)Math.PI*2;p.angle+=Mathx.Clamp(turn,-Step*5,Step*5);}
+            if(look.Length>.25f&&p.action!="kick"&&p.action!="dive"&&p.action!="header"&&p.action!="throw"){float angle=(float)Math.Atan2(look.x,look.z);float turn=angle-p.angle;while(turn>Math.PI)turn-=(float)Math.PI*2;while(turn< -Math.PI)turn+=(float)Math.PI*2;float turnRate=PreparingFootDelivery(p)?PrepareTurnRate:5;p.angle+=Mathx.Clamp(turn,-Step*turnRate,Step*turnRate);}
             bool footPreparation=PreparingFootDelivery(p);
             p.actionTime=Math.Max(0,p.actionTime-Step);if(p.actionTime==0&&!FinishKeeperAction(p)){p.action=p.velocity.Length>.4f?"run":"idle";if(footPreparation)p.actionKind=PreparedFootDelivery;}
         }
