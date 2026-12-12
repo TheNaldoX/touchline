@@ -44,7 +44,8 @@ namespace Touchline
             string dir=null,info=ReportInfo(),tail="";Texture2D shot=null;
             try{
                 dir=Path.Combine(Application.persistentDataPath,"reports",DateTime.Now.ToString("yyyyMMdd-HHmmss"));Directory.CreateDirectory(dir);
-                shot=ScreenCapture.CaptureScreenshotAsTexture();if(shot!=null)File.WriteAllBytes(Path.Combine(dir,"screenshot.png"),shot.EncodeToPNG());
+                shot=new Texture2D(Screen.width,Screen.height,TextureFormat.RGB24,false);shot.ReadPixels(new Rect(0,0,Screen.width,Screen.height),0,0);shot.Apply(); // lecture de l'écran en fin d'image (module de capture non inclus)
+                if(shot!=null)File.WriteAllBytes(Path.Combine(dir,"screenshot.png"),shot.EncodeToPNG());
                 File.WriteAllText(Path.Combine(dir,"info.txt"),info);File.WriteAllLines(Path.Combine(dir,"log.txt"),LogRing.Last(ReportLogLines));
                 tail=string.Join("\n",LogRing.Last(ReportShareLines));
                 var old=Directory.GetDirectories(Path.GetDirectoryName(dir)).OrderBy(d=>d).ToArray();for(int i=0;i<old.Length-ReportsKept;i++)Directory.Delete(old[i],true);
