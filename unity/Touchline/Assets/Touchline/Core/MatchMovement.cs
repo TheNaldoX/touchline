@@ -112,6 +112,9 @@ namespace Touchline.Core
         const float PressTriggerBase=-18f,PressTriggerSlope=35f; // m (repère de l'équipe) : le pressing se déclenche quand le porteur est avant cette abscisse ; 0 = milieu de terrain
         public static float PressTriggerX(float pressing)=>PressTriggerBase+pressing*PressTriggerSlope;
         // Mentalité (0-1, 0,5 neutre) ramenée à -1…+1 : positif = engagement offensif.
+        // Mentalité et risque : une équipe offensive (+1) accepte des passes moins sûres (seuil de sécurité abaissé de MentalityRiskSafety), donc plus de ballons perdus au milieu ; une équipe prudente (-1) relève le seuil. Hors centres.
+        public const float MentalityRiskSafety=.08f; // seuil de sécurité d'une passe (0-1) par point de mentalité (-1…+1)
+        public static float MentalityRiskShift(Tactic t,string candidate)=>candidate=="cross"?0:MentalityCommit(t)*MentalityRiskSafety;
         static float MentalityCommit(Tactic t)=>Mathx.Clamp((t.mentality-.5f)*2,-1,1);
         const float MentalityOpenSpaceMin=.3f;     // engagement adverse (−1…+1) à partir duquel le ballon récupéré lance une contre-attaque même sans consigne
         // Contre-attaque : consigne explicite, ou adversaire engagé qui a laissé de l'espace derrière lui.

@@ -112,6 +112,15 @@ namespace Touchline.Tests
             Assert.AreEqual(0,MatchSimulation.ZoneGuardCount("man"));
             Assert.Less(MatchSimulation.ZoneGuardCount("mixed"),MatchSimulation.ZoneGuardCount("zonal"));
         }
+        [Test] public void MentalityShiftsPassRiskAndSparesCrosses()
+        {
+            var bold=new Tactic{mentality=1f};var careful=new Tactic{mentality=0f};var neutral=new Tactic{mentality=.5f};
+            Assert.AreEqual(0f,MatchSimulation.MentalityRiskShift(neutral,"pass"),1e-5f);
+            Assert.Greater(MatchSimulation.MentalityRiskShift(bold,"pass"),0f,"seuil abaissé");
+            Assert.Less(MatchSimulation.MentalityRiskShift(careful,"through"),0f,"seuil relevé");
+            Assert.AreEqual(0f,MatchSimulation.MentalityRiskShift(bold,"cross"));
+            Assert.LessOrEqual(MatchSimulation.MentalityRiskSafety,.15f);
+        }
         [Test] public void MentalityShiftsTheBlockWithTheBallByTheDeclaredDepth()
         {
             var calm=new Tactic{mentality=.2f};var bold=new Tactic{mentality=.8f};
