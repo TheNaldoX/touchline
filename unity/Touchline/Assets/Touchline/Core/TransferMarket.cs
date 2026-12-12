@@ -101,7 +101,7 @@ namespace Touchline.Core
         }
         void SettleTransferFee(Database db,TransferOffer offer)
         {
-            var t=offer.terms??new MarketTerms();long immediate=offer.fee*t.upfrontPercent/100;Charge(immediate+offer.wage*2,"Signature • indemnité et prime d’agent");CreditTransferRecipient(db,offer.seller,immediate,"Cession • "+offer.player);long remaining=offer.fee-immediate;
+            var t=offer.terms??new MarketTerms();long immediate=offer.fee*t.upfrontPercent/100;Charge(immediate+ContractCosts(db,offer),"Signature • indemnité, prime d’agent et prime de signature");CreditTransferRecipient(db,offer.seller,immediate,"Cession • "+offer.player);long remaining=offer.fee-immediate;
             for(int i=0;i<t.instalments&&remaining>0;i++){long amount=i==t.instalments-1?remaining-(remaining/t.instalments)*i:remaining/t.instalments;payments.Add(new PaymentDue{club=club,counterparty=IsFinancialClub(db,offer.seller)?offer.seller:null,player=offer.player,amount=amount,due=life.day+90*(i+1),label="Échéance de transfert • "+offer.player});}
         }
     }

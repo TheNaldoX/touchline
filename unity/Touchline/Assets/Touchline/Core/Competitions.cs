@@ -221,6 +221,7 @@ namespace Touchline.Core
             if(home||f.neutral)Account(GateIncome(f.neutral?.5f:1),"Billetterie • "+f.league);
             foreach(var e in match.events.Where(e=>e.kind=="red"&&e.side==0))if(life.players.Any(p=>p.id==e.player)){Person(e.player).banUntil=NextFixture()?.day+1??life.day+8;Mail("Secrétariat sportif","Suspension après exclusion",db.Find(e.player).name+" manquera la prochaine rencontre, toutes compétitions confondues dans cette simulation.",e.player);}
             foreach(var contract in world.contracts.Where(c=>c.club==club&&match.used.Contains(c.player)))Account(-contract.appearanceBonus,"Prime de présence");
+            PayMatchClauseBonuses(db,match.used,match.events,match.score[home?1:0]);
             Mail("Attaché de presse","Conférence d’après-match",life.lastResult+". La salle de presse vous attend.",null,"press");
             world.activeFixture=null;WorldDay(db);
         }

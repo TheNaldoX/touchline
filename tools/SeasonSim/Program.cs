@@ -55,6 +55,7 @@ static class P{
   for(int guard=0;guard<400*seasons+50&&c.world.year<startYear+seasons;guard++){
    if(recruit>=0)Recruit(db,c,recruit);
    if(a.Contains("--manager"))ActiveManager.Step(db,c);
+   if(a.Contains("--depth"))DepthManager.Step(db,c);
    if(a.Contains("--trust")){var o=c.world.boardObjectives?.LastOrDefault(x=>x.club==club);if(o!=null&&o.lastReviewDay!=lastReview){lastReview=o.lastReviewDay;Console.WriteLine($"  Conseil {c.world.year} jour {c.life.day} : rang {o.lastRank}/{o.targetRank} (objectif), effet sportif {o.lastSportingChange:+0.0;-0.0;0}, confiance {c.life.boardTrust:0.0}, joués {o.played}");}}
    if(a.Contains("--ledger"))LedgerTally(c,ledgerSums,ref lastEntry);
    try{c.AdvanceDay(db);}
@@ -77,7 +78,7 @@ static class P{
      Console.WriteLine("  Postes : "+string.Join(", ",sq.GroupBy(p=>p.position).Select(g=>g.Key+" "+g.Count())));
      break;
    }
-   if(c.world.year!=snapshots.Last().year){if(a.Contains("--injuries"))InjuryLine(db,c,club,c.world.year-1,ref injSeen);if(a.Contains("--ledger")){LedgerTally(c,ledgerSums,ref lastEntry);LedgerPrint(c.world.year-1,ledgerSums);}snapshots.Add(Snap(db,c));FoLine(c);if(a.Contains("--manager"))ActiveManager.EndSeason(db,c,c.world.year-1);}
+   if(c.world.year!=snapshots.Last().year){if(a.Contains("--injuries"))InjuryLine(db,c,club,c.world.year-1,ref injSeen);if(a.Contains("--ledger")){LedgerTally(c,ledgerSums,ref lastEntry);LedgerPrint(c.world.year-1,ledgerSums);}snapshots.Add(Snap(db,c));FoLine(c);if(a.Contains("--manager"))ActiveManager.EndSeason(db,c,c.world.year-1);if(a.Contains("--depth"))DepthManager.EndSeason(db,c,c.world.year-1);}
   }
   if(snapshots.Last().day!=c.life.day)snapshots.Add(Snap(db,c));
   Console.WriteLine($"{matches} matchs joués par le club, {sw.Elapsed.TotalSeconds:0} s\n");
@@ -86,6 +87,7 @@ static class P{
   Console.WriteLine("Changements de division : "+string.Join(", ",db.clubs.Where(x=>startLeague.TryGetValue(x.id,out var l0)&&l0!=x.league).GroupBy(x=>startLeague[x.id]+">"+x.league).OrderBy(g=>g.Key).Select(g=>g.Key+" "+g.Count())));
   if(recruit>=0)RecruitReport(db,c,recruit);
   if(a.Contains("--manager"))ActiveManager.Print();
+  if(a.Contains("--depth"))DepthManager.Print();
   if(saveCheck)return SaveCheck(c,dbText);
   if(a.Contains("--savesize")){var t=System.Diagnostics.Stopwatch.StartNew();var json=UnityEngine.JsonUtility.ToJson(c);{var f1=Environment.GetEnvironmentVariable("CALIB_SAVEFILE");if(f1!=null)File.WriteAllText(f1+".end.json",json);}Console.WriteLine($"\nTaille de sauvegarde (format Unity) : {json.Length/1e6:0.0} Mo, sérialisée en {t.ElapsedMilliseconds} ms ; rosterChanges : {c.world.rosterChanges.Count} joueurs, contrats : {c.world.contracts.Count}, messages : {c.life.messages.Count}");}
   int di=Array.IndexOf(a,"--dump");if(di>=0)File.WriteAllLines(a[di+1],c.world.aiTransfers.Select(t=>t.year+" "+t.player+" "+t.seller+">"+t.buyer+" "+t.fee+" "+t.wage).Concat(db.players.OrderBy(p=>p.id,StringComparer.Ordinal).Select(p=>p.id+" "+p.team+" "+p.rating.ToString("R",CultureInfo.InvariantCulture)+" "+p.wage)));

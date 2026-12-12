@@ -47,7 +47,7 @@ namespace Touchline.Core
                 }
                 for(int i=0;i<16;i++)staffMarket.Add(new StaffMember{id="staff-free-"+i,name="Consultant "+new[]{"Dumas","Verdi","Alves","Weber"}[i%4]+" "+(i+1),role=new[]{"assistant","fitness","scout","youth"}[i%4],tactics=7+i%10,coaching=8+i%10,judging=7+i%10,people=9+i%8,wage=200+i*70,biography="Profil fictif libre de contrat."});
             }
-            EnsureVerifiedStaffCatalog(db);
+            EnsureVerifiedStaffCatalog(db);EnsureStaffDepth(db);
             if(!life.staff.marketBound){life.staff.members=staffMarket.Where(s=>s.club==club).GroupBy(s=>s.role).Select(g=>g.OrderBy(s=>s.biography!=null&&s.biography.Contains("Pro 2")&&s.role!="youth"?2:s.fictional?1:0).First()).ToList();life.staff.marketBound=true;}
             else{life.staff.members=life.staff.members.Select(s=>staffMarket.FirstOrDefault(m=>m.id==s.id)??s).Where(s=>s.club==club).ToList();}
         }
@@ -81,7 +81,7 @@ namespace Touchline.Core
         {
             OffPitch();EnsureStaffMarket(db);var o=staffOffers.LastOrDefault(x=>x.staff==id&&x.club==club&&x.status=="accepted"&&x.due+7>=life.day);if(o==null)throw new InvalidOperationException("Aucun accord valable.");var s=staffMarket.First(x=>x.id==id);if(s.club!=o.employer)throw new InvalidOperationException("L’employeur a changé : reprenez les discussions.");
             bool renewal=life.staff.members.Any(m=>m.id==id);if(!renewal&&life.staff.members.Count(m=>m.role==s.role)>=(s.role=="scout"?ScoutSlots:1))throw new InvalidOperationException(s.role=="scout"?"La cellule de recrutement est complète ("+ScoutSlots+" recruteurs pour votre budget). Libérez un poste avant d’embaucher.":"Libérez le poste avant d’embaucher son remplaçant.");
-            long payroll=life.staff.members.Where(m=>m.id!=id).Sum(m=>m.wage)+o.wage;if(payroll>Math.Max(1500,life.revenue/52/40))throw new InvalidOperationException("Le budget salarial du staff est insuffisant.");
+            long payroll=life.staff.members.Where(m=>m.id!=id).Sum(m=>m.wage)+o.wage;if(payroll>StaffWeeklyBudget())throw new InvalidOperationException("Le budget salarial du staff est insuffisant.");
             Charge(o.compensation+o.wage*2,"Contrat staff • "+s.name);s.club=club;s.wage=o.wage;s.until=life.day+365*o.years;o.status="signed";if(!renewal)life.staff.members.Add(s);Mail("Secrétariat","Contrat du staff signé",s.name+" : "+MonthlySalary(s.wage).ToString("N0")+" € par mois.",null,"staff");
         }
         void StaffMarketDay(Database db)
