@@ -13,35 +13,42 @@
    coupé « Finances » x 332–427
 
 ## plie-ergo-direction-Conseil · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 19 · < 48 dp : 0 · textes 34 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 16 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Revenus » x 361–465
 
 ## plie-ergo-direction-Stade · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 19 · < 48 dp : 0 · textes 35 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 17 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Revenus » x 361–465
 
 ## plie-ergo-direction-Supporteurs · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 19 · < 48 dp : 0 · textes 34 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 16 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Revenus » x 361–465
 
 ## plie-ergo-direction-Revenus · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 22 · < 48 dp : 0 · textes 35 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 20 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Revenus » x 361–465
 
 ## plie-ergo-direction-Vie-du-club · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 22 · < 48 dp : 0 · textes 32 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 19 · < 48 dp : 0 · textes 30 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Revenus » x 361–465
 
 ## plie-ergo-direction-Légendes · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 19 · < 48 dp : 0 · textes 27 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 16 · < 48 dp : 0 · textes 24 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Revenus » x 361–465
 
 ## plie-ergo-direction-Réseau · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 21 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 19 · < 48 dp : 0 · textes 32 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Revenus » x 361–465
 
 ## plie-ergo-statistiques · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 13 · < 48 dp : 0 · textes 23 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 21 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
    coupé « Calendrier » x 328–427
 
 ## plie-ergo-profil-Vue-d-ensemble · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
@@ -50,17 +57,17 @@
    coupé « Recrutement » x 321–437
 
 ## plie-ergo-profil-Statistiques · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 13 · < 48 dp : 0 · textes 23 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 21 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
    coupé « Calendrier » x 328–427
 
-ERREUR étape 27 : Bouton absent : Contrat
+ERREUR étape 28 : Bouton absent : Contrat
 ## plie-ergo-profil-Contrat · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 13 · < 48 dp : 0 · textes 23 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 21 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
    coupé « Calendrier » x 328–427
 
-ERREUR étape 29 : Bouton absent : Sources
+ERREUR étape 30 : Bouton absent : Sources
 ## plie-ergo-profil-Sources · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 13 · < 48 dp : 0 · textes 23 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 21 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
    coupé « Calendrier » x 328–427
 
 ## deplie-ergo-bureau · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
@@ -76,38 +83,49 @@ ERREUR étape 29 : Bouton absent : Sources
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
 
 ## deplie-ergo-direction-Conseil · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 21 · < 48 dp : 0 · textes 43 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   boutons visibles 23 · < 48 dp : 0 · textes 45 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 1
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
+   coupé « Légendes » x 767–871
 
 ## deplie-ergo-direction-Stade · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 22 · < 48 dp : 0 · textes 43 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   boutons visibles 21 · < 48 dp : 0 · textes 44 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 1
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
+   coupé « Légendes » x 767–871
 
 ## deplie-ergo-direction-Supporteurs · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 21 · < 48 dp : 0 · textes 43 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   boutons visibles 20 · < 48 dp : 0 · textes 44 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 1
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
+   coupé « Légendes » x 767–871
 
 ## deplie-ergo-direction-Revenus · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 22 · < 48 dp : 0 · textes 40 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   boutons visibles 24 · < 48 dp : 0 · textes 43 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 1
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
+   coupé « Légendes » x 767–871
 
 ## deplie-ergo-direction-Vie-du-club · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 23 · < 48 dp : 0 · textes 36 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   boutons visibles 23 · < 48 dp : 0 · textes 38 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 1
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
+   coupé « Légendes » x 767–871
 
 ## deplie-ergo-direction-Légendes · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 21 · < 48 dp : 0 · textes 34 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   boutons visibles 20 · < 48 dp : 0 · textes 33 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 1
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
+   coupé « Légendes » x 767–871
 
 ## deplie-ergo-direction-Réseau · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 23 · < 48 dp : 0 · textes 38 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   boutons visibles 22 · < 48 dp : 0 · textes 38 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 1
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
+   coupé « Légendes » x 767–871
 
 ## deplie-ergo-statistiques · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 15 · < 48 dp : 0 · textes 30 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   boutons visibles 21 · < 48 dp : 0 · textes 43 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
    petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
 
 ## deplie-ergo-profil-Vue-d-ensemble · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
    boutons visibles 40 · < 48 dp : 0 · textes 87 · < 12 sp : 3 · plus petit texte 11.0 sp · coupés au bord : 0
    petit texte ×3 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
+
+## deplie-ergo-profil-Statistiques · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 21 · < 48 dp : 0 · textes 43 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 6 »
 
