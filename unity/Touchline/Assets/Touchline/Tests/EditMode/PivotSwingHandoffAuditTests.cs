@@ -7,6 +7,9 @@ namespace Touchline.Tests {
  public class PivotSwingHandoffAuditTests {
   [TestCase(30)][TestCase(60)][TestCase(120)]
   public void GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(int fps){
+   // PivotFootwork appartient à la pose procédurale (repli, préférence match-mecanim=0) : avec Mecanim (défaut) PlayerView.Render
+   // sort avant (le yaw avance sans que le pivot démarre jamais). Ce test vise donc explicitement le repli procédural.
+   bool mecanimBefore=PlayerView.UseMecanim;PlayerView.UseMecanim=false;
    var go=new GameObject("Pivot restart audit");try{
     var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="audit-pivot",heightCm=182},0,9,Color.blue);
     var actor=new Actor{id="audit-pivot",slot=9,action="run",velocity=new Point(0,3.5f)};
@@ -22,7 +25,7 @@ namespace Touchline.Tests {
     var after=new[]{view.FootPosition(true),view.FootPosition(false)};
     Assert.AreEqual(0,(float)typeof(PlayerView).GetField("pivotTime",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(view),"Fixture must leave PivotFootwork so captured locomotion owns the restart");
     for(int i=0;i<2;i++){float jump=Vector3.Distance(before[i],after[i]);TestContext.WriteLine($"fps={fps} foot{i} restartJump={jump:0.000000}m delta={(after[i]-before[i]):F6}");Assert.Less(jump,.01f+2f/fps,"A pivot-to-run handoff must consume elapsed time rather than switch airborne ankle poses instantly");}
-   }finally{UnityEngine.Object.DestroyImmediate(go);}
+   }finally{UnityEngine.Object.DestroyImmediate(go);PlayerView.UseMecanim=mecanimBefore;}
   }
  }
 }

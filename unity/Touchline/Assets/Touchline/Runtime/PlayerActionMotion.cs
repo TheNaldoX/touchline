@@ -220,6 +220,9 @@ namespace Touchline
                 if(actor.velocity.Length<.3f)PlantBothFeet();
             }
         }
+        // Demi-écart des mains de la rentrée capturée (m) : rayon du ballon 0,11 + épaisseur de paume. 0,135 enfonçait les doigts de ~5 cm
+        // dans le ballon (surface des doigts à 0,06 m du centre, ThrowReleaseHasTwoHandsOnBallAndGroundedFeet exige 0,07 à 0,135).
+        const float ThrowGripHalfWidth=.150f;
         void MecanimThrowContact(Actor actor,float remaining,Vector3 ball)
         {
             if(actor.action!="throw"||actor.slot==0||actor.actionHeight<=0)return;
@@ -266,7 +269,7 @@ namespace Touchline
                 string side=i==0?"L":"R";
                 var hand=Limb(side).wrist;var rotation=hand.rotation;
                 bool left=personalThrow&&HumanSidesSwapped?side=="R":side=="L";
-                float halfWidth=personalThrow?.135f:gripHalfWidth; // metres: 11cm ball radius plus palm thickness; do not bury the hands in the ball.
+                float halfWidth=personalThrow?ThrowGripHalfWidth:gripHalfWidth; // metres: 11cm ball radius plus palm thickness; do not bury the hands in the ball.
                 var target=aim+transform.right*(left?-halfWidth:halfWidth)-(personalThrow?gripOffset+transform.forward*.06f:Vector3.zero);
                 SolveArm(side,Vector3.Lerp(hand.position,target,weight),-body.up);hand.rotation=rotation;
                 if(personalThrow){OrientKeeperHand(i,aim);hand.rotation=Quaternion.Slerp(rotation,hand.rotation,weight);}
