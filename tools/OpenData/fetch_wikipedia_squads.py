@@ -9,7 +9,7 @@ Une requete a la fois, pause entre requetes, agent explicite (politique d'usage 
 import json, re, sys, time, datetime, urllib.parse, urllib.request
 
 UA = "TouchlineSquadFetcher/1.0 (https://github.com/TheNaldoX/touchline; projet personnel non commercial, lecture seule)"
-PAUSE = 0.6
+PAUSE = 0.4
 SEASON = "2026–27"
 LEAGUES = {  # id du jeu -> titre de l'article de saison (Wikipedia anglais)
     "fra.1": "Ligue 1", "eng.1": "Premier League", "esp.1": "La Liga", "ger.1": "Bundesliga", "ita.1": "Serie A",
@@ -19,6 +19,7 @@ LEAGUES = {  # id du jeu -> titre de l'article de saison (Wikipedia anglais)
 API = "https://en.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
 last = [0.0]
+RESOLVED = {}
 
 def call(url, **params):
     params.update(format="json", formatversion="2", maxlag="5")
@@ -42,6 +43,7 @@ def wikitext(title):
     pages = d.get("query", {}).get("pages", [])
     if not pages or "revisions" not in pages[0]: return None, None, None
     rev = pages[0]["revisions"][0]
+    RESOLVED[title] = pages[0]["title"]
     return rev["slots"]["main"]["content"], rev.get("revid"), rev.get("timestamp")
 
 def templates(title):
@@ -140,8 +142,11 @@ def season_clubs(league_title):
     page = SEASON + " " + league_title
     text, revid, ts = wikitext(page)
     if text is None: return page, []
-    m = re.search(r"^==+\s*(Teams|Clubs|Stadiums and locations|Team changes)\s*==+\s*$", text, re.M | re.I)
-    body = text[m.start():] if m else text
+    m = re.search(r"^==\s*(Teams|Clubs|Stadiums and locations|Locations)\s*==\s*$", text, re.M | re.I)
+    body = text[m.end():] if m else text
+    if m:
+        e = re.search(r"^==[^=]", body, re.M)
+        if e: body = body[:e.start()]
     out, seen = [], set()
     for row in re.split(r"^\|-", body, flags=re.M)[1:60]:
         for cell in re.split(r"\n[|!]", row)[:3]:
@@ -182,7 +187,7 @@ def main():
     out = sys.argv[1]
     want = sys.argv[2:] or list(LEAGUES)
     result = {"source": "Wikipedia (anglais), sections « Current squad », licence CC BY-SA 4.0", "license": "CC BY-SA 4.0",
-              "fetchedAt": datetime.datetime.utcnow().strftime("%Y-%m-%d"), "leagues": {}, "clubs": [], "problems": []}
+              "fetchedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"), "leagues": {}, "clubs": [], "problems": []}
     for lg in want:
         page, titles = season_clubs(LEAGUES[lg])
         result["leagues"][lg] = {"seasonPage": page, "clubPages": titles}
@@ -190,12 +195,15 @@ def main():
         if not titles: result["problems"].append("%s : aucun club lu dans %s" % (lg, page))
         for t in titles:
             sq = club_squad(t)
+            if sq: sq["title"] = RESOLVED.get(t, t)
+            if sq and any(c["title"] == sq["title"] for c in result["clubs"]): continue
             if not sq or not sq["players"]:
                 result["problems"].append("%s : pas d'effectif lu pour %s" % (lg, t)); continue
             sq["league"] = lg; result["clubs"].append(sq)
             sys.stderr.write("  %s : %d joueurs\n" % (t, len(sq["players"])))
     enrich(result["clubs"])
     with open(out, "w", encoding="utf-8") as f: json.dump(result, f, ensure_ascii=False, indent=1)
+    for pr in result["problems"]: sys.stderr.write("PROBLEME " + pr + "\n")
     sys.stderr.write("%d clubs, %d problemes\n" % (len(result["clubs"]), len(result["problems"])))
 
 if __name__ == "__main__": main()

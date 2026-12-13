@@ -15,7 +15,7 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - name: Championnats
@@ -34,9 +34,10 @@ jobs:
             fetch.log
           retention-days: 30
       - name: Publier sur data/open-data (commits normaux, jamais de force-push)
-        if: success() && steps.lg.outputs.leagues == ''
+        if: always()
         run: |
           git clone -q --branch data/open-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd
-          mkdir -p dd/squads; cp wikipedia-squads.json fetch.log dd/squads/
+          mkdir -p dd/squads; n=wikipedia-squads; l="${{ steps.lg.outputs.leagues }}"; [ -z "$l" ] || n="wikipedia-squads-$(echo "$l" | tr ' ' '+')"
+          cp wikipedia-squads.json "dd/squads/$n.json"; cp fetch.log "dd/squads/$n.log"
           git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
           git -C dd add -A; git -C dd commit -qm "wikipedia-squads ${{ github.run_id }}" || exit 0; git -C dd push -q origin data/open-data
