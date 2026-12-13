@@ -28,6 +28,7 @@ namespace Touchline.Core
     {
         public const int MinPlayerAge=14,MaxPlayerAge=45,MinActiveToTrust=15,MaxSquad=36,YouthMaxAge=20,YouthKeepBelowRating=70;
         public const float MinMatchedShare=.5f;
+        public const long MinValue=25000;   // plancher de valeur (euros), comme DbImport : un joueur age du modele ouvert tombe sinon a 0
         public const float ClubMatchMinimum=.62f;
         public const string RosterSourceLabel="Wikipédia (CC BY-SA 4.0), effectif actuel du club";
 
@@ -204,7 +205,7 @@ namespace Touchline.Core
                 float mean=remaining.Count>0?remaining.Average(p=>p.rating):62f;
                 var list=g.Select(x=>x.p).ToList();
                 OpenDataRatings.RateSquad(list,mean-OpenDataRatings.AgeMixCompensationValue-5f,.4f,null);
-                foreach(var p in list){p.wage=Math.Max(WageModel.MinWage,(long)Math.Round(WageModel.Raw(p.rating,p.value)/50)*50);p.salarySource="Estimation Touchline : note et valeur";}
+                foreach(var p in list){p.value=Math.Max(MinValue,p.value);p.wage=Math.Max(WageModel.MinWage,(long)Math.Round(WageModel.Raw(p.rating,p.value)/50)*50);p.salarySource="Estimation Touchline : note et valeur";}
             }
             players.RemoveAll(p=>toRemove.Contains(p.id));
             foreach(var x in created)players.Add(x.p);
