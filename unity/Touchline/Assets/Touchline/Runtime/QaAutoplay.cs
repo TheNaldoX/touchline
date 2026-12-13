@@ -62,7 +62,7 @@ namespace Touchline
                 arena.Zoom(.6f);arena.ReframeCamera();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;QaShot("stadium-"+label+"-wide");arena.Zoom(-.6f);
                 arena.CameraMode();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;QaShot("stadium-"+label+"-tactical");arena.CameraMode();
             }
-            club.stadiumCapacity=capacity;club.annualRevenue=revenue;arena.Paused=paused;
+            club.stadiumCapacity=capacity;club.annualRevenue=revenue;CreateArena(sim);arena.Paused=paused;page="Match";Build();
         }
         IEnumerator QaAutoplayRoutine()
         {
@@ -82,6 +82,7 @@ namespace Touchline
             QaProbe.Context="match-start";using(QaProbe.Stage("match.all"))RunDecision(()=>StartCareerMatch(false));yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
             if(arena==null||Career.match==null){QaProbe.Mark("ERROR","match not started");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("prematch");QaProbe.Context="prematch";yield return new WaitForSecondsRealtime(3);for(int i=0;i<3;i++)yield return null;
+            if(QaProbe.IntValue("-qa-stadium",1)==1)yield return QaStadiumTour(); // au coup d'envoi : le ballon est au centre, la caméra cadre le terrain entier
             arena.SetNameDisplay(MatchNameDisplay.All);arena.SetLiveSpeed(QaProbe.IntValue("-qa-speed",5)); // x5 : le rendu logiciel de l'émulateur est trop lent pour avancer le match à x1
             if(QaProbe.IntValue("-qa-goal",1)==1)yield return QaSeekGoal();
             if(presentationPending){CancelPresentation();StartPresentedMatch();}else{CloseModal();arena.Paused=false;}
@@ -99,7 +100,6 @@ namespace Touchline
             }
             if(profiled){Profiler.enabled=false;Profiler.enableBinaryLog=false;}
             QaProbe.Dynamic=null;
-            if(QaProbe.IntValue("-qa-stadium",1)==1)yield return QaStadiumTour();
             QaProbe.Context="match-options";using(QaProbe.Stage("options.all"))MatchOptions();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;QaShot("match-options");CloseModal();
             QaProbe.Context="match-pause";arena.Paused=true;
             metrics.Report(pass);
