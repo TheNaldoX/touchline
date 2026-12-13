@@ -90,7 +90,7 @@ namespace Touchline.Tests
             var e=JsonUtility.FromJson<MatchEvent>("{\"kind\":\"shot\",\"player\":\"h9\"}");Assert.IsTrue(string.IsNullOrEmpty(e.keyPass));
             var lines=PlayerStats.FromMatch(Used(),new List<MatchEvent>{new MatchEvent{kind="shot",side=0,player="h9"}},0,5400f,0,0,GroupOf);Assert.AreEqual(0,lines.Sum(l=>l.keyPasses));
         }
-        [Test] public void SimulatedMatchRecordsTheTeammateWhoPassedBeforeAShot()
+        [Test, Category("Slow")] public void SimulatedMatchRecordsTheTeammateWhoPassedBeforeAShot()
         {
             var db=new Database{players=Enumerable.Range(0,40).Select(i=>new PlayerData{id="kp"+i,name="K"+i,team=i<20?"a":"b",position=i%20==0?"GB":i%20<5?"DEF":i%20<9?"MIL":"ATT",rating=75}).ToArray()};
             int shots=0,keyed=0;

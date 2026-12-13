@@ -72,7 +72,7 @@ jobs:
   build:
     needs: meta
     if: needs.meta.outputs.apk_run_id == ''
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.UNITY_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 120
     steps:
       - name: Vérifier les secrets Unity et le pack
@@ -86,6 +86,7 @@ jobs:
           [ -n "$SOCCER_PACK_ID" ] || { echo "::error::soccer_pack_id requis pour compiler"; exit 1; }
 
       - name: Libérer de l'espace disque
+        if: runner.environment == 'github-hosted'
         uses: jlumbroso/free-disk-space@v1.3.1
         with:
           android: false
@@ -107,11 +108,19 @@ jobs:
         run: ./tools/import-soccer-mocap.ps1 -Archive "$env:RUNNER_TEMP/soccer-mocap.zip"
 
       - name: Cache Library Unity
+        id: lib
+        if: runner.environment == 'github-hosted'
+        uses: ./.github/actions/unity-cache/restore
+
+      - name: Cache Gradle (évite les 429 Maven)
+        if: runner.environment == 'github-hosted'
         uses: actions/cache@v4
         with:
-          path: unity/Touchline/Library
-          key: Library-Android-${{ hashFiles('unity/Touchline/Packages/packages-lock.json', 'unity/Touchline/ProjectSettings/ProjectVersion.txt') }}
-          restore-keys: Library-Android-
+          path: |
+            ${{ runner.temp }}/_github_home/.gradle/caches/modules-2
+            ${{ runner.temp }}/_github_home/.gradle/wrapper
+          key: gradle-${{ hashFiles('unity/Touchline/Packages/manifest.json', 'unity/Touchline/ProjectSettings/ProjectSettings.asset') }}
+          restore-keys: gradle-
 
       - name: Build Unity Android (QA x86_64)
         uses: game-ci/unity-builder@v4
@@ -125,6 +134,13 @@ jobs:
           targetPlatform: Android
           buildMethod: Touchline.Editor.ProjectBuilder.AndroidQaCI
           allowDirtyBuild: true
+
+      - name: Enregistrer le cache Library
+        if: (success() || failure()) && runner.environment == 'github-hosted'
+        uses: ./.github/actions/unity-cache/save
+        with:
+          key: ${{ steps.lib.outputs.key }}
+          hit: ${{ steps.lib.outputs.hit }}
 
       - name: Publier l'APK QA (artefact)
         uses: actions/upload-artifact@v4

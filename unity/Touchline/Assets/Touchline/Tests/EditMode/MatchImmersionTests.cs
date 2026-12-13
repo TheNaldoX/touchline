@@ -26,7 +26,7 @@ namespace Touchline.Tests
         static string Fingerprint(MatchState m)=>string.Join(",",m.score)+"/"+string.Join(",",m.passes)+"/"+string.Join(",",m.completedPasses)+"/"+string.Join(";",m.events.Where(e=>e.kind!="assistant").Select(e=>e.kind+":"+e.time+":"+e.player))+"/"+string.Join(";",m.actors.Select(a=>a.position.x.ToString("R")+":"+a.position.z.ToString("R")+":"+a.fitness.ToString("R")));
 
         // Informational assistant messages are allowed; football events and physical results must stay identical.
-        [TestCase(11u)] [TestCase(29u)] [TestCase(83u)] public void NeutralMindsetLeavesTheEngineIdentical(uint seed)
+        [TestCase(11u)] [TestCase(29u)] [TestCase(83u)] [Category("Slow")] public void NeutralMindsetLeavesTheEngineIdentical(uint seed)
         {
             var db=Db();var plain=Sim(db,seed);var neutral=Sim(db,seed);Mind(neutral,_=>{});
             foreach(var sim in new[]{plain,neutral}){sim.Advance(sim.State.HalfDuration*.8);}

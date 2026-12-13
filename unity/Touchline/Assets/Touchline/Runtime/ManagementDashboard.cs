@@ -57,8 +57,9 @@ namespace Touchline
 
             var staff=Card(work,"manager-work-card");Text(staff,"DANS LE BUREAU DE L’ADJOINT","eyebrow");Text(staff,"Le point sportif","section-title");
             Text(staff,Career.StaffAdvice(Database),"manager-advice");
-            var staffActions=Row(staff,"manager-card-actions");Button(staffActions,"Tactique",()=>Navigate("Tactique"));Button(staffActions,"Formation",()=>Navigate("Formation"));Button(staffActions,"Recrutement",()=>Navigate("Recrutement"));
+            var staffActions=Row(staff,"manager-card-actions");Button(staffActions,"Tactique",()=>Navigate("Tactique"));Button(staffActions,"Formation",()=>Navigate("Formation"));Button(staffActions,"Recrutement",()=>Navigate("Recrutement"));Button(staffActions,"Équipes",()=>Navigate("Équipes"));Button(staffActions,"Fins de contrat",()=>Navigate("Fins de contrat"));
 
+            ChallengeProgressCard(work);
             ManagerInbox(s);
         }
 
@@ -171,6 +172,7 @@ namespace Touchline
             int integrity=life.investigations.Count(i=>i.status=="pending"&&i.alerted&&string.IsNullOrEmpty(i.response));if(integrity>0)Decision("Alertes internes",integrity+" dossier(s) attendent votre réponse","Coulisses","integrity",true);
             int commercial=Career.world?.sponsors.Count(Career.CanSignCommercialQuote)??0;if(commercial>0)Decision("Partenariats à confirmer",commercial+" proposition(s) · aucun délai imposé","Finances","commercial");
             var approaches=Career.approaches.Where(o=>o.status=="open"&&o.club!=Career.club&&o.until>=life.day).ToArray();if(approaches.Length>0)Decision("Approches de clubs",approaches.Length+" offre(s) · première échéance "+AgreementDate(approaches.Min(o=>o.until)),"Carrière","approaches",approaches.Min(o=>o.until)<=life.day+1);
+            if(Career.PendingNationalFixture()!=null)Decision("Match de sélection","Un match de sélection vous attend aujourd’hui","Sélection","national",true,()=>{nationalTab="Calendrier";Navigate("Sélection");});
             var promises=life.players.Where(p=>p.promiseUntil>=life.day&&!Career.PlayerPromiseFulfilled(p.id)).OrderBy(p=>p.promiseUntil).ToArray();if(promises.Length>0)Decision("Engagements de temps de jeu",promises.Length+" promesse(s) · première échéance "+AgreementDate(promises[0].promiseUntil),"Messages","promises",promises[0].promiseUntil<=life.day+7,()=>Conversation(promises[0].id));
             if(count==0){Text(card,"Aucune décision urgente détectée","manager-all-clear");Text(card,"Préparez votre groupe et consultez les messages de vos collaborateurs.","muted");}
             if(employed){var links=Row(card,"manager-card-actions");Button(links,"Effectif",()=>Navigate("Effectif"));Button(links,"Infrastructures",()=>Navigate("Infrastructures"));}

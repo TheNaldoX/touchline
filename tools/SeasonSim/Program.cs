@@ -44,6 +44,7 @@ static class P{
   SaveBaseline baseline=saveCheck?SaveBaseline.From(db):null;
   var c=new Career{club=club,saveBaseline=baseline,youthGenerationFromYear=withGenerated?0:Career.ImportedRosterYear+1};c.lineup=Career.Select(db,club,c.tactic);c.EnsureLife(db);
   int wsi=Array.IndexOf(a,"--worldseed");if(wsi>=0)c.life.seed=uint.Parse(a[wsi+1]);c.EnsureWorld(db);var startLeague=db.clubs.ToDictionary(x=>x.id,x=>x.league);
+  bool national=a.Contains("--national");if(national)NationalReport.Appoint(db,c,club);
   // --world : personne ne dirige le club, l'IA gère tous les effectifs (observation du monde seul).
   if(worldOnly){c.world.managerStatus="unemployed";c.life.nextFixture=int.MaxValue;}
   var simFixture=typeof(Career).GetMethod("SimulateFixture",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic);
@@ -59,7 +60,8 @@ static class P{
    if(a.Contains("--depth"))DepthManager.Step(db,c);
    if(a.Contains("--trust")){var o=c.world.boardObjectives?.LastOrDefault(x=>x.club==club);if(o!=null&&o.lastReviewDay!=lastReview){lastReview=o.lastReviewDay;Console.WriteLine($"  Conseil {c.world.year} jour {c.life.day} : rang {o.lastRank}/{o.targetRank} (objectif), effet sportif {o.lastSportingChange:+0.0;-0.0;0}, confiance {c.life.boardTrust:0.0}, joués {o.played}");}}
    if(a.Contains("--ledger"))LedgerTally(c,ledgerSums,ref lastEntry);
-   try{c.AdvanceDay(db);}
+   try{c.AdvanceDay(db);if(national)NationalReport.Sample(db,c);}
+   catch(InvalidOperationException e) when(e.Message.Contains("match de sélection")){c.PlayNationalMatch(db,a.Contains("--nationalengine"),seed++);NationalReport.Matches++;}
    catch(InvalidOperationException e) when(e.Message.Contains("rencontre est prévue")){
      var f=c.NextFixture();if(f==null)throw;c.world.activeFixture=f.id;string opp=f.home==club?f.away:f.home;
      try{c.PrepareLineup(db);}catch(InvalidOperationException ex){
@@ -86,6 +88,7 @@ static class P{
   FoLine(c);Report(db,c,snapshots);
   if(a.Contains("--report"))ClubAiReport(db,c,snapshots);
   if(a.Contains("--aidepth"))AiDepthReport.Print(db,c);
+  if(national)NationalReport.Print(db,c);
   if(a.Contains("--ailedger"))LedgerReport.Print(c);
   Console.WriteLine("Changements de division : "+string.Join(", ",db.clubs.Where(x=>startLeague.TryGetValue(x.id,out var l0)&&l0!=x.league).GroupBy(x=>startLeague[x.id]+">"+x.league).OrderBy(g=>g.Key).Select(g=>g.Key+" "+g.Count())));
   if(recruit>=0)RecruitReport(db,c,recruit);

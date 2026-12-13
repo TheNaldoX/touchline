@@ -36,3 +36,4 @@ Options de diagnostic :
   Avec `--world`, poursuit ensuite sept journées dans les deux sauvegardes, vérifie leur identité
   et refuse tout joueur attribué à un club inexistant après traitement des contrats/prêts.
 - `--injuries` affiche par saison les blessures ouvertes au club géré (cas, graves, durée moyenne) et la fragilité moyenne de l'effectif ; `SEASONSIM_NO_PRONENESS=1` neutralise `injuryProneness` pour comparer (même graine).
+- `--national` : le club dirige aussi la sélection de sa nationalité la plus représentée (matchs simulés ; `--nationalengine` les joue au moteur) et ajoute un rapport des tournois d'été : vainqueurs, joueurs absents puis au repos, condition du club géré, Elo.

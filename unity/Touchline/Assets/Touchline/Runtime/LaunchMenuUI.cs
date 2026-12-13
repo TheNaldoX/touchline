@@ -19,19 +19,33 @@ namespace Touchline
         public bool LaunchMenuVisible=>launchMenuVisible;
         public bool HasSelectedCareer=>careerSelected;
         bool LaunchMenuValidation=>Application.isEditor&&Environment.GetCommandLineArgs().Any(a=>a=="Touchline.Editor.LaunchMenuSmoke.Run");
-        string CareerFilePath {
+        // Emplacements de carrière (Core/ClubDepth/SaveSlots.cs) : l'emplacement actif sert au menu ; la carrière ouverte s'enregistre dans
+        // celui dont elle vient (loadedSlot), même si l'on parcourt un autre emplacement dans le menu.
+        SaveSlotIndex slotIndex;int loadedSlot;string launchChallengeId;
+        string SlotDirectory {
             get {
 #if UNITY_EDITOR
-                if(LaunchMenuValidation)return Path.Combine(UnityEditor.SessionState.GetString("TouchlineLaunchSaveRoot",""),"touchline-unity-career.json");
+                if(LaunchMenuValidation)return UnityEditor.SessionState.GetString("TouchlineLaunchSaveRoot","");
 #endif
-                return Path.Combine(Application.persistentDataPath,"touchline-unity-career.json");
+                return Application.persistentDataPath;
             }
+        }
+        SaveSlotIndex SlotIndex=>slotIndex??=SaveSlots.Load(SlotDirectory);
+        int ActiveSlot=>SlotIndex.active;
+        string SlotPath(int slot)=>Path.Combine(SlotDirectory,SaveSlots.FileName(slot));
+        string CareerFilePath=>SlotPath(careerSelected?loadedSlot:ActiveSlot);
+        string MenuSavePath=>SlotPath(ActiveSlot);
+        void SetActiveSlot(int slot)
+        {
+            if(slot<0||slot>=SaveSlots.Count||slot==ActiveSlot)return;SlotIndex.active=slot;
+            try{SaveSlots.Save(SlotDirectory,SlotIndex);}catch(Exception error){Debug.LogWarning("Index des emplacements : "+error.Message);}
+            RefreshLaunchSaves();
         }
         void RefreshLaunchSaves()
         {
             if(VisualValidation&&!LaunchMenuValidation){launchEntries=Array.Empty<LaunchCareerEntry>();return;}
             launchCatalogue??=Database;
-            launchEntries=new[]{LaunchCareerStorage.ReadMetadata(SavePath,"Sauvegarde principale",launchCatalogue),LaunchCareerStorage.ReadMetadata(SavePath+".backup","Sauvegarde de secours",launchCatalogue)};
+            launchEntries=new[]{LaunchCareerStorage.ReadMetadata(MenuSavePath,"Sauvegarde principale",launchCatalogue),LaunchCareerStorage.ReadMetadata(MenuSavePath+".backup","Sauvegarde de secours",launchCatalogue)};
             if(validatedPrimary&&launchEntries[0].WrittenUtc!=primaryValidatedAt)validatedPrimary=false;
         }
         void InitializeLaunchExperience()
@@ -62,6 +76,7 @@ namespace Touchline
                 Text(top,launchTab,"section-title");content=new VisualElement{name="launch-page-content"};content.AddToClassList("launch-page-content");shell.Add(content);
                 if(launchTab=="Réglages")SettingsControls(Scroll(content),true);
                 else if(launchTab=="Sauvegardes")LaunchSavesPage(content);
+                else if(launchTab=="Défis")LaunchChallengesPage(content);
                 else LaunchNewCareerPage(content);
             }else{
                 var homeScroll=Scroll(shell);homeScroll.AddToClassList("launch-home-scroll");var body=Row(homeScroll,"launch-home");var hero=new VisualElement();hero.AddToClassList("launch-hero");body.Add(hero);
@@ -80,8 +95,9 @@ namespace Touchline
                     if(!careerSelected&&resumeEntry?.Label=="Sauvegarde de secours")Text(card,"La principale est indisponible. Votre secours peut être récupéré.","status-warning");
                     var play=Button(card,(resume?.match!=null&&!resume.match.finished)||(resume==null&&resumeEntry.HasMatch&&!resumeEntry.MatchFinished)?"Reprendre le match  →":"Reprendre la carrière  →",()=>{if(careerSelected)ResumeLaunchSession();else LoadLaunchCareer(resumeEntry);});play.name="launch-resume";play.AddToClassList("primary");
                 }else Text(Card(actions,"launch-empty"),launchEntries.Any(e=>e.Exists)?"Aucune sauvegarde lisible. Les fichiers existants sont conservés ; consultez Sauvegardes avant de créer une carrière.":"Le banc vous attend. Choisissez votre club pour démarrer une carrière.","muted");
-                LaunchAction(actions,"Nouvelle carrière","Choisir un club et votre expérience de recrutement","launch-new",()=>{launchTab="Nouvelle carrière";BuildLaunchMenu();});
-                LaunchAction(actions,"Sauvegardes","Principale et secours · consulter ou récupérer","launch-saves",()=>{RefreshLaunchSaves();launchTab="Sauvegardes";BuildLaunchMenu();});
+                LaunchAction(actions,"Nouvelle carrière","Choisir un club et votre expérience de recrutement","launch-new",()=>{launchChallengeId=null;launchTab="Nouvelle carrière";BuildLaunchMenu();});
+                LaunchAction(actions,"Défis","Trois scénarios avec conditions de réussite : maintien, titre sans budget, relève","launch-challenges",()=>{launchTab="Défis";BuildLaunchMenu();});
+                LaunchAction(actions,"Sauvegardes",SaveSlots.Count+" emplacements nommés · principale et secours","launch-saves",()=>{RefreshLaunchSaves();launchTab="Sauvegardes";BuildLaunchMenu();});
                 LaunchAction(actions,"Réglages et accessibilité","Interface, graphismes, animations et son","launch-settings",()=>{launchTab="Réglages";BuildLaunchMenu();});
             }
             var footer=Row(shell,"launch-footer");Text(footer,"HORS CONNEXION · ANDROID","eyebrow");Text(footer,"Touchline "+Application.version,"muted");Button(footer,"Quitter",ConfirmLaunchQuit).name="launch-quit";
@@ -106,7 +122,8 @@ namespace Touchline
         }
         void LaunchSavesPage(VisualElement parent)
         {
-            var body=Scroll(parent);Text(body,"Deux fichiers de votre carrière sont conservés. Le secours contient la version précédente, pas un emplacement de partie supplémentaire.","muted");
+            var body=Scroll(parent);LaunchSlotsSection(body);
+            Text(body,"Emplacement actif : "+SaveSlots.NameOf(SlotIndex,ActiveSlot)+". Deux fichiers de sa carrière sont conservés : le secours contient la version précédente, pas un emplacement de partie supplémentaire.","muted");
             foreach(var entry in launchEntries){var card=Card(body,"launch-save-card");Text(card,entry.Label,"section-title");
                 if(!entry.Exists){Text(card,"Aucun fichier pour le moment.","muted");continue;}
                 Text(card,"Enregistrée le "+entry.WrittenUtc.ToLocalTime().ToString("dd MMM yyyy · HH:mm",French),"muted");
@@ -119,9 +136,61 @@ namespace Touchline
             }
             Button(body,"Actualiser la liste",()=>{RefreshLaunchSaves();BuildLaunchMenu();}).name="launch-refresh-saves";
         }
+        void LaunchSlotsSection(VisualElement body)
+        {
+            Text(body,"Emplacements de partie","section-title");
+            for(int i=0;i<SaveSlots.Count;i++){
+                int slot=i;var card=Card(body,"launch-save-card");card.name="launch-slot-"+slot;var head=Row(card,"launch-resume-heading");
+                var rename=new TextField{value=SaveSlots.NameOf(SlotIndex,slot),maxLength=SaveSlots.MaxNameLength,isDelayed=true,name="launch-slot-name-"+slot};rename.style.flexGrow=1;head.Add(rename);
+                rename.RegisterValueChangedCallback(e=>{SaveSlots.Rename(SlotIndex,slot,e.newValue);try{SaveSlots.Save(SlotDirectory,SlotIndex);}catch(Exception){}rename.SetValueWithoutNotify(SaveSlots.NameOf(SlotIndex,slot));});
+                bool open=careerSelected&&loadedSlot==slot;if(slot==ActiveSlot)Text(head,"Actif","pill");if(open)Text(head,"Ouverte","pill");
+                var entry=LaunchCareerStorage.ReadMetadata(SlotPath(slot),"Emplacement "+(slot+1),launchCatalogue??Database);
+                if(!entry.Exists)Text(card,"Emplacement vide.","muted");
+                else if(!entry.CanAttempt)Text(card,entry.Error,"status-warning");
+                else Text(card,SaveSlots.Summary(ClubName(entry.Club),entry.Manager,Core.Career.Epoch.AddDays(entry.Day),"enregistrée le "+entry.WrittenUtc.ToLocalTime().ToString("dd/MM HH:mm",French)),"muted");
+                var actions=Row(card,"academy-actions");
+                if(entry.CanAttempt){
+                    var load=Button(actions,"Charger",()=>{
+                        void Go(){SetActiveSlot(slot);RefreshLaunchSaves();var chosen=launchEntries.FirstOrDefault(e=>e.Label=="Sauvegarde principale");LoadLaunchCareer(chosen);}
+                        if(careerSelected&&!open)Confirm("Charger « "+SaveSlots.NameOf(SlotIndex,slot)+" » ?","La carrière ouverte est déjà enregistrée dans son emplacement ; celle-ci la remplace en mémoire.",Go);else Go();
+                    });load.name="launch-slot-load-"+slot;
+                }
+                Button(actions,entry.Exists?"Nouvelle carrière ici":"Nouvelle carrière",()=>{SetActiveSlot(slot);launchChallengeId=null;launchTab="Nouvelle carrière";BuildLaunchMenu();}).name="launch-slot-new-"+slot;
+                if(entry.Exists){
+                    var delete=Button(actions,"Supprimer",()=>Confirm("Supprimer « "+SaveSlots.NameOf(SlotIndex,slot)+" » ?","La carrière de cet emplacement et sa copie de secours seront supprimées définitivement.",()=>{
+                        try{SaveSlots.Delete(SlotDirectory,SlotIndex,slot);SaveSlots.Save(SlotDirectory,SlotIndex);}catch(Exception error){Message("Suppression impossible : "+error.Message);}
+                        RefreshLaunchSaves();BuildLaunchMenu();}));delete.name="launch-slot-delete-"+slot;delete.SetEnabled(!open);if(open)delete.tooltip="Cette carrière est ouverte : revenez au menu depuis un autre emplacement pour la supprimer.";
+                }
+            }
+        }
+        void LaunchChallengesPage(VisualElement parent)
+        {
+            var body=Scroll(parent);Text(body,"Un défi crée une nouvelle carrière avec une règle et une condition de réussite. Un écran de bilan s’affiche à la fin ; vous pouvez ensuite poursuivre la partie.","muted");
+            var manager=new TextField("Votre nom"){maxLength=64,value=launchDraftManager,name="launch-manager-name"};body.Add(manager);manager.RegisterValueChangedCallback(e=>launchDraftManager=e.newValue);
+            var slotNames=Enumerable.Range(0,SaveSlots.Count).Select(i=>SaveSlots.NameOf(SlotIndex,i)+(SaveSlots.Exists(SlotDirectory,i)?" · occupé":" · vide")).ToList();
+            var slotPicker=new DropdownField("Emplacement",slotNames,ActiveSlot){name="launch-slot"};body.Add(slotPicker);slotPicker.RegisterValueChangedCallback(_=>SetActiveSlot(slotPicker.index));
+            var leagues=Database.leagues.Where(l=>Database.clubs.Any(c=>c.playable&&c.league==l.id)).OrderBy(l=>l.tier).ThenBy(l=>l.country).ToArray();
+            var choices=leagues.Select(l=>l.name+" · "+l.id).ToList();int start=Math.Max(0,Array.FindIndex(leagues,l=>l.id==launchChallengeLeague));if(start==0&&launchChallengeLeague==null)start=Math.Max(0,Array.FindIndex(leagues,l=>l.id==Database.clubs.FirstOrDefault(c=>c.id==launchDraftClub)?.league));
+            var league=new DropdownField("Championnat",choices,start){name="launch-challenge-league"};body.Add(league);var list=new VisualElement{name="launch-challenge-list"};body.Add(list);
+            void Populate(){
+                list.Clear();var chosen=leagues[Math.Max(0,Math.Min(leagues.Length-1,league.index))];launchChallengeLeague=chosen.id;
+                foreach(var preset in Challenges.All){
+                    var p=preset;var card=Card(list,"launch-save-card");card.name="launch-challenge-"+p.id;Text(card,p.name,"section-title");Text(card,p.summary,"body-text");
+                    foreach(var rule in p.rules)Text(card,"• "+rule,"muted");Text(card,"Réussite : "+p.success,"muted");Text(card,"Échec : "+p.failure,"muted");
+                    string clubId=Challenges.PickClub(Database,p.id,chosen.id);
+                    if(clubId==null){Text(card,"Aucun club utilisable dans ce championnat.","status-warning");continue;}
+                    Text(card,"Club proposé : "+ClubName(clubId),"pill");
+                    Button(card,"Lancer ce défi  →",()=>{launchDraftClub=clubId;launchChallengeId=p.id;ConfirmLaunchCareer();}).name="launch-challenge-start-"+p.id;
+                }
+            }
+            league.RegisterValueChangedCallback(_=>Populate());Populate();
+        }
+        string launchChallengeLeague;
         void LaunchNewCareerPage(VisualElement parent)
         {
             var body=Scroll(parent);var draft=Card(body,"launch-draft");
+            var slotNames=Enumerable.Range(0,SaveSlots.Count).Select(i=>SaveSlots.NameOf(SlotIndex,i)+(SaveSlots.Exists(SlotDirectory,i)?" · occupé":" · vide")).ToList();
+            var slotPicker=new DropdownField("Emplacement",slotNames,ActiveSlot){name="launch-slot"};draft.Add(slotPicker);slotPicker.RegisterValueChangedCallback(_=>SetActiveSlot(slotPicker.index));
             var manager=new TextField("Votre nom"){maxLength=64,value=launchDraftManager,name="launch-manager-name"};draft.Add(manager);manager.RegisterValueChangedCallback(e=>launchDraftManager=e.newValue);
             Text(draft,"Visibilité des notes et attributs","section-title");
             var reveal=new Toggle("Tout voir sans observation"){value=launchDraftReveal,name="launch-reveal-attributes"};draft.Add(reveal);
@@ -148,7 +217,8 @@ namespace Touchline
         {
             if(string.IsNullOrWhiteSpace(launchDraftManager)){Message("Indiquez le nom de votre manager.");return;}
             var club=Database.clubs.First(c=>c.id==launchDraftClub);
-            string existing=careerSelected||launchEntries.Any(e=>e.Exists)?" La carrière principale sera remplacée uniquement après cette confirmation ; sa dernière version lisible restera dans le secours.":"";
+            string existing=launchEntries.Any(e=>e.Exists)?" La carrière de l’emplacement « "+SaveSlots.NameOf(SlotIndex,ActiveSlot)+" » sera remplacée uniquement après cette confirmation ; sa dernière version lisible restera dans le secours.":" Elle sera enregistrée dans « "+SaveSlots.NameOf(SlotIndex,ActiveSlot)+" ».";
+            if(launchChallengeId!=null)existing=" Défi : "+Challenges.Find(launchChallengeId)?.name+"."+existing;
             var panel=Modal("Démarrer avec "+club.name+" ?");panel.name="launch-new-confirmation";
             Text(panel,launchDraftManager.Trim()+" · "+(launchDraftReveal?"Attributs connus":"Observations progressives")+" · Préparation estivale 2026–2027."+existing);
             Button(panel,"Annuler",CloseModal).name="launch-new-cancel";
@@ -159,7 +229,7 @@ namespace Touchline
         // de progression est rafraîchi entre deux : aucune image ne bloque plus que l'étape la plus longue.
         System.Collections.IEnumerator CreateLaunchCareerSteps()
         {
-            var oldCareer=Career;var oldDatabase=Database;bool oldSelected=careerSelected;
+            var oldCareer=Career;var oldDatabase=Database;bool oldSelected=careerSelected;int oldSlot=loadedSlot;string challengeId=launchChallengeId;
             Database db=null;Career state=null;SaveBaseline baseline=null;
             void Progress(string text){if(launchBusyLabel!=null)launchBusyLabel.text=text;}
             string failure=null;System.Threading.Tasks.Task pending=null;
@@ -167,7 +237,7 @@ namespace Touchline
                 Progress(step);yield return null;yield return null; // laisser l'interface se redessiner avant l'étape
                 try{
                     switch(step[0]){
-                        case 'L':if(!validatedPrimary&&File.Exists(SavePath))ValidatePrimaryBeforeReplacement();using(QaProbe.Stage("career.load")){db=bootCatalogue??TouchlineCatalogue.Load();bootCatalogue=null;}break;
+                        case 'L':if((!validatedPrimary||MenuSavePath!=SavePath)&&File.Exists(MenuSavePath))ValidatePrimaryBeforeReplacement();using(QaProbe.Stage("career.load")){db=bootCatalogue??TouchlineCatalogue.Load();bootCatalogue=null;}break;
                         case 'P':pending=System.Threading.Tasks.Task.Run(()=>{using(QaProbe.Stage("career.baseline"))baseline=SaveBaseline.From(db);});break;
                         case 'C':
                             // Le monde (calendriers, contrats, jeunes : plusieurs secondes sur téléphone) est généré hors du fil principal ;
@@ -177,24 +247,25 @@ namespace Touchline
                                 using(QaProbe.Stage("career.select"))created.lineup=Core.Career.Select(db,created.club,created.tactic);
                                 using(QaProbe.Stage("career.ensureLife"))created.EnsureLife(db);
                                 using(QaProbe.Stage("career.ensureWorld"))if(!visual)created.EnsureWorld(db);
+                                if(!visual&&challengeId!=null)using(QaProbe.Stage("career.challenge"))created.StartChallenge(db,challengeId);
                             });break;
                         default:
-                            Database=db;Career=state;historyClub=null;careerSelected=true;launchMenuVisible=false;using(QaProbe.Stage("career.save"))Save();
+                            Database=db;Career=state;historyClub=null;loadedSlot=ActiveSlot;careerSelected=true;launchMenuVisible=false;using(QaProbe.Stage("career.save"))Save();
                             if(!lastCareerSaveSucceeded)throw new IOException("La nouvelle carrière n’a pas pu être enregistrée.");break;
                     }
                 }catch(Exception error){failure=error.Message;}
                 if(pending!=null){while(!pending.IsCompleted)yield return null;if(pending.IsFaulted)failure=pending.Exception.GetBaseException().Message;pending=null;}
                 if(failure!=null)break;
             }
-            if(failure!=null){Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;launchMenuVisible=true;launchBusy=false;BuildLaunchMenu();Message(failure);yield break;}
+            if(failure!=null){Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;loadedSlot=oldSlot;launchMenuVisible=true;launchBusy=false;BuildLaunchMenu();Message(failure);yield break;}
             yield return null;
-            try{if(arena!=null)Destroy(arena.gameObject);arena=null;launchCatalogue=null;launchBusy=false;page="Club";launchTab="Accueil";using(QaProbe.Stage("career.build"))Build();}
-            catch(Exception error){Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;launchMenuVisible=true;launchBusy=false;BuildLaunchMenu();Message(error.Message);}
+            try{if(arena!=null)Destroy(arena.gameObject);arena=null;launchCatalogue=null;launchBusy=false;launchChallengeId=null;page="Club";launchTab="Accueil";using(QaProbe.Stage("career.build"))Build();}
+            catch(Exception error){Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;loadedSlot=oldSlot;launchMenuVisible=true;launchBusy=false;BuildLaunchMenu();Message(error.Message);}
         }
         void ValidatePrimaryBeforeReplacement()
         {
             var original=launchCatalogue??TouchlineCatalogue.Load();
-            var prior=LaunchCareerStorage.Read(SavePath,"Sauvegarde principale",original);validatedPrimary=prior.Valid;primaryValidatedAt=prior.WrittenUtc;
+            var prior=LaunchCareerStorage.Read(MenuSavePath,"Sauvegarde principale",original);validatedPrimary=prior.Valid;primaryValidatedAt=prior.WrittenUtc;
             // prior's full state/world is not cached or retained by the menu.
         }
         void LoadLaunchCareer(LaunchCareerEntry selected)
@@ -206,9 +277,9 @@ namespace Touchline
             if(!entry.Valid){RefreshLaunchSaves();BuildLaunchMenu();Message(entry.Error??"La sauvegarde n’est plus disponible.");return;}
             var oldCareer=Career;var oldDatabase=Database;bool oldSelected=careerSelected;string oldPage=page;
             try{
-                if(selected.Path==SavePath){validatedPrimary=true;primaryValidatedAt=entry.WrittenUtc;}
+                if(selected.Path==MenuSavePath){validatedPrimary=true;primaryValidatedAt=entry.WrittenUtc;}else validatedPrimary=false;
                 entry.State.BindMatchTactic();entry.State.EnsureLife(entry.Restored);if(!VisualValidation)entry.State.EnsureWorld(entry.Restored);
-                if(arena!=null)Destroy(arena.gameObject);arena=null;Career=entry.State;Database=entry.Restored;historyClub=null;careerSelected=true;launchMenuVisible=false;launchCatalogue=null;
+                if(arena!=null)Destroy(arena.gameObject);arena=null;Career=entry.State;Database=entry.Restored;historyClub=null;loadedSlot=ActiveSlot;careerSelected=true;launchMenuVisible=false;launchCatalogue=null;
                 page=Career.match!=null?"Match":"Club";launchResumePage=page;Build();if(Career.match!=null){arena.Paused=true;}
                 // Loading itself does not rotate files. Normal play / an explicit save commits repairs.
             }catch(Exception error){if(arena!=null)Destroy(arena.gameObject);arena=null;Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;page=oldPage;launchMenuVisible=true;launchCatalogue=null;BuildLaunchMenu();Message("Cette carrière n’a pas pu être initialisée : "+error.Message);}

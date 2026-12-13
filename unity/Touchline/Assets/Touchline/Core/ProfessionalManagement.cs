@@ -47,7 +47,7 @@ namespace Touchline.Core
         }
         void InitializeEmployment(Database db){ImportFreeAgents(db);EnsureStaffMarket(db);foreach(var p in db.Squad(club))Contract(db,p.id);GenerateSponsors();}
         public long WageBudget=>GrossWageCeiling(FinanceLeague,life.revenue,(life.staff?.members.Sum(s=>s.wage)??0)*52);
-        public long TransferBudget=>Math.Max(0,Math.Min(life.cash-life.revenue/40-CommittedPurchases,life.revenue*12/100+FrontOfficeBoard.SurplusTransferRoom(life.cash,life.revenue)-world.transferSpent-(world.contracts.Where(c=>c.club==club&&c.IsLoan).Sum(c=>c.terms?.obligationFee??0))));
+        public long TransferBudget=>ChallengeNoBudget?0:Math.Max(0,Math.Min(life.cash-life.revenue/40-CommittedPurchases,life.revenue*12/100+FrontOfficeBoard.SurplusTransferRoom(life.cash,life.revenue)-world.transferSpent-(world.contracts.Where(c=>c.club==club&&c.IsLoan).Sum(c=>c.terms?.obligationFee??0))));
         public ClubBudgetSummary BudgetSummary(Database db)
         {
             var b=new ClubBudgetSummary();if(life==null||world==null||db==null)return b;
@@ -76,7 +76,7 @@ namespace Touchline.Core
             Charge(ObservationCost,"Observation individuelle de "+p.name);StartObservation(db,p,null);
             Mail(Staff("scout").name,"Observation engagée",p.name+" sera observé. Rapport attendu le "+Epoch.AddDays(ReportFor(id).due).ToString("dd/MM")+" ; l’évaluation dépend du niveau du recruteur.",id,"scout");
         }
-        public bool WindowOpen=>Date.Month==1||Date.Month==6&&Date.Day>=15||Date.Month==7||Date.Month==8||Date.Month==9&&Date.Day==1;
+        public bool WindowOpen=>(Date.Month==1||Date.Month==6&&Date.Day>=15||Date.Month==7||Date.Month==8||Date.Month==9&&Date.Day==1)&&!DeadlineClosed;
         bool OfferForManagedClub(TransferOffer offer)=>string.IsNullOrEmpty(offer.destination)||offer.destination==club;
         // Ownership remains with the parent until the return or purchase is processed,
         // even if the scheduled loan end date has passed. Empty legacy parents mean no loan.
@@ -104,7 +104,7 @@ namespace Touchline.Core
             long payroll=Payroll(db)+ReservedWages-(renewal?p.wage:0)+effectiveWage;
             if(payroll>Math.Max(WageBudget,Payroll(db)))throw new InvalidOperationException("La masse salariale dépasserait le plafond du conseil.");
             var old=world.offers.LastOrDefault(o=>o.player==id&&OfferForManagedClub(o));int attempts=old!=null&&life.day-old.due<30?old.attempts+1:1;if(attempts>3)throw new InvalidOperationException("Négociations suspendues pendant trente jours.");
-            world.offers.Add(new TransferOffer{player=id,seller=p.team,destination=club,precontract=precontract,joinDay=precontract?Contract(db,id).until+1:life.day,terms=terms,fee=renewal||precontract||p.team=="free"?0:fee,wage=wage,years=years,role=role,loan=loan&&!renewal,renewal=renewal,bonus=bonus,clause=clause,due=life.day+2,attempts=attempts,extras=loan?null:extras});
+            world.offers.Add(new TransferOffer{player=id,seller=p.team,destination=club,precontract=precontract,joinDay=precontract?Contract(db,id).until+1:life.day,terms=terms,fee=renewal||precontract||p.team=="free"?0:fee,wage=wage,years=years,role=role,loan=loan&&!renewal,renewal=renewal,bonus=bonus,clause=clause,due=life.day+(DeadlineLive?0:2),attempts=attempts,extras=loan?null:extras});
             Mail("Agent de "+p.name,"Proposition reçue","Nous étudions les conditions et le statut proposé : "+PlayingTimeRoles.Label(role)+". "+PlayingTimeRoles.Description(role)+" Réponse sous deux jours.",id,"transfer");
         }
         public void SignTransfer(Database db,string id)
@@ -122,7 +122,7 @@ namespace Touchline.Core
             var c=Contract(db,id);if(o.loan)CaptureLoanParent(c,p);else{if(!o.renewal)SettlePermanentDepartureGrowth(p);c.parentConditions=null;c.purchaseConditions=null;c.parentConditionsUnavailable=false;}c.parentUntil=c.until;c.originalWage=p.wage;c.joined=life.day;c.appearancesAtSigning=life.players.FirstOrDefault(x=>x.id==id)?.appearances??0;c.terms=o.terms??new MarketTerms{loanEndDay=Math.Min(world.seasonEnd,life.day+365)};c.parent=o.loan?o.seller:null;c.loanUntil=o.loan?c.terms.loanEndDay:0;c.club=club;c.wage=o.wage;c.until=DayOf(new DateTime(Date.Year+o.years,6,30));c.role=o.role;c.playingTime=new PlayingTimeUsage{club=c.club};c.appearanceBonus=o.bonus;c.releaseClause=o.clause;c.estimated=false;c.aiRelease=false;c.nextWage=0;c.wageChangeDay=0;RecordContractClauses(db,o);
             if(o.loan)PrepareLoanPurchase(c,o.years,false);
             p.team=club;p.wage=o.wage;AfterFinancialTermsChange(db,club,o.seller);SavePlayer(p);o.status="signed";if(!life.players.Any(x=>x.id==id))life.players.Add(new PlayerLife{id=id,fitness=p.fitness,morale=p.morale});
-            Mail("Secrétariat","Contrat signé",p.name+" rejoint votre projet. Statut promis : "+PlayingTimeRoles.Label(c.role)+". "+PlayingTimeRoles.Description(c.role)+" Les salaires et primes sont désormais dus.",id,"transfer");
+            DeadlineBreaking("deal",p.id,o.seller,"OFFICIEL · "+p.name+" signe chez vous"+(o.renewal?" (prolongation)":"")+".");Mail("Secrétariat","Contrat signé",p.name+" rejoint votre projet. Statut promis : "+PlayingTimeRoles.Label(c.role)+". "+PlayingTimeRoles.Description(c.role)+" Les salaires et primes sont désormais dus.",id,"transfer");
         }
         public void RejectOffer(string id){OffPitch();var o=world.offers.LastOrDefault(x=>x.player==id&&OfferForManagedClub(x)&&(x.status=="accepted"||x.status=="pending"));if(o==null)throw new InvalidOperationException("Aucune offre ouverte pour votre club.");o.status="withdrawn";}
         float SaleBuyerInterest(Database db,PlayerData player,ClubData buyer,long payroll,out string reason)
@@ -176,7 +176,7 @@ namespace Touchline.Core
         {
             ValidateSale(db,o);if(!WindowOpen)throw new InvalidOperationException("La fenêtre de transfert est fermée.");if(db.Squad(club).Count<=18)throw new InvalidOperationException("L’effectif deviendrait insuffisant.");var p=db.Find(o.player);
             ValidateSaleBuyer(db,o);ReceiveNpcTransfer(db,o.seller,o.fee,"Cession de "+p.name);SettlePermanentDepartureGrowth(p);p.team=o.seller;Contract(db,p.id).club=p.team;AfterFinancialTermsChange(db,club,o.seller);o.status="sold";life.players.RemoveAll(x=>x.id==p.id);SavePlayer(p);lineup=Select(db,club,tactic);
-            Mail("Secrétariat","Vente confirmée",p.name+" rejoint "+db.clubs.First(t=>t.id==o.seller).name+" pour "+o.fee.ToString("N0")+" €.",p.id,"transfer");
+            DeadlineBreaking("deal",p.id,o.seller,"OFFICIEL · "+p.name+" quitte le club pour "+db.clubs.First(t=>t.id==o.seller).name+" ("+o.fee.ToString("N0")+" €).");Mail("Secrétariat","Vente confirmée",p.name+" rejoint "+db.clubs.First(t=>t.id==o.seller).name+" pour "+o.fee.ToString("N0")+" €.",p.id,"transfer");
         }
         public void RejectSale(Database db,TransferOffer o)
         {
@@ -185,10 +185,10 @@ namespace Touchline.Core
         public void CounterSale(Database db,TransferOffer o,long amount)
         {
             ValidateSale(db,o);if(o.attempts>=3)throw new InvalidOperationException("Le club acheteur ne souhaite plus renégocier. Acceptez ou refusez sa dernière proposition.");
-            if(o.due<=life.day)throw new InvalidOperationException("L’offre expire aujourd’hui : le club n’a plus le temps de répondre à une contre-proposition.");
+            if(o.due<=life.day&&!DeadlineLive)throw new InvalidOperationException("L’offre expire aujourd’hui : le club n’a plus le temps de répondre à une contre-proposition.");
             if(amount<=o.fee||amount>1000000000L)throw new ArgumentException("Demandez un montant supérieur à l’offre actuelle, dans la limite d’un milliard d’euros.");
-            if(o.saleInitialFee<=0)o.saleInitialFee=o.fee;o.saleAsking=amount;o.saleResponseDay=life.day+1;o.attempts++;o.status="sale-pending";
-            Mail("Secrétariat","Contre-proposition transmise",amount.ToString("N0")+" € demandés pour "+db.Find(o.player).name+". Réponse attendue demain ; l’échéance initiale reste inchangée.",o.player,"transfer");
+            if(o.saleInitialFee<=0)o.saleInitialFee=o.fee;o.saleAsking=amount;o.saleResponseDay=life.day+(DeadlineLive?0:1);o.attempts++;o.status="sale-pending";
+            Mail("Secrétariat","Contre-proposition transmise",amount.ToString("N0")+" € demandés pour "+db.Find(o.player).name+". Réponse attendue "+(DeadlineLive?"à l’heure suivante":"demain")+" ; l’échéance initiale reste inchangée.",o.player,"transfer");
         }
         void SaleNegotiationDay(Database db)
         {
@@ -220,7 +220,7 @@ namespace Touchline.Core
         {
             OffPitch();string issue=YouthPromotionIssue(db,id);if(issue!=null)throw new InvalidOperationException(issue);
             var y=RequireAcademyPath(db,id);var p=db.Find(id);long wage=Math.Max(250,p.wage);
-            BeforeFinancialTermsChange(db,club);p.team=club;y.group="senior";y.mentor=null;p.wage=wage;SavePlayer(p);
+            BeforeFinancialTermsChange(db,club);p.team=club;y.group="senior";y.mentor=null;ChallengeNoteAcademy(id);p.wage=wage;SavePlayer(p);
             var contract=Contract(db,id);contract.club=club;contract.wage=wage;contract.joined=life.day;
             if(!life.players.Any(x=>x.id==id))life.players.Add(new PlayerLife{id=id,fitness=p.fitness,morale=p.morale});AfterFinancialTermsChange(db,club);
             Mail("Formation","Passage chez les professionnels",p.name+" rejoint l’entraînement de l’équipe première. Un temps de jeu adapté reste essentiel.",id,"academy");
@@ -281,19 +281,9 @@ namespace Touchline.Core
             world.supporterTrust=Mathx.Clamp(world.supporterTrust+support,0,100);
             Mail("Attaché de presse","Votre déclaration",string.Join("\n\n",replies.Select((a,i)=>PressQuestion(context,i)+"\n« "+a+" »")),null,"press");
         }
-        void ManagementDay(Database db)
+        // Reponses aux offres en attente (jour d'echeance atteint) ; appelee aussi chaque heure le jour de cloture du mercato.
+        void ResolvePendingOffers(Database db)
         {
-            SaleNegotiationDay(db);
-            EnsureBoardObjective(db);
-            FrontOfficeMonth(db);
-            ImportFreeAgents(db);
-            ProcessAiEmployment(db);
-            AiDepthDay(db);
-            InternationalDay(db);
-            AiManagersDay(db);
-            MarketDay(db);
-            if(life.day%30==0)foreach(var slot in new[]{"maillot","équipementier","naming"})if(!world.sponsors.Any(s=>s.slot==slot&&s.status!="expired")){world.sponsors.Add(new CommercialDeal{name="Horizon · "+slot+" · "+world.year,slot=slot,annual=Math.Max(10000,life.revenue*(slot=="maillot"?50:slot=="naming"?12:25)/1000),years=2});}
-            ScoutingDay(db);
             foreach(var o in world.offers.Where(o=>o.status=="pending"&&o.due<=life.day)){
                 string destination=string.IsNullOrEmpty(o.destination)?club:o.destination;var p=db.Find(o.player);
                 if(p==null||!db.clubs.Any(c=>c.id==destination)){o.status="expired";continue;}
@@ -322,6 +312,23 @@ namespace Touchline.Core
                 if(refused&&destination==club){Mail("Agent de "+p.name,"Offre rejetée",string.Join(" ",decision.reasons)+" Nous ne poursuivons pas sur ces bases ; une nouvelle proposition reste possible.",p.id,"transfer",TransferMessageReference(o));continue;}
                 if(destination==club)Mail("Agent de "+p.name,accepted?"Accord de principe":"Négociation à reprendre",accepted?"Conditions acceptées avec le statut de "+PlayingTimeRoles.Label(o.role)+". "+PlayingTimeRoles.Description(o.role)+" Vous avez sept jours pour confirmer la signature.":roleIssue!=null?roleIssue:willing?"La proposition doit être relevée : indemnité "+expectedFee.ToString("N0")+" €, salaire mensuel "+MonthlySalary(expectedWage).ToString("N0")+" €. Une clause libératoire ne doit pas être inférieure à la valeur du joueur.":"Le joueur ne juge pas le projet sportif suffisamment attractif.",p.id,"transfer",TransferMessageReference(o));
             }
+        }
+        void ManagementDay(Database db)
+        {
+            SaleNegotiationDay(db);
+            EnsureBoardObjective(db);
+            FrontOfficeMonth(db);
+            ImportFreeAgents(db);
+            ProcessAiEmployment(db);
+            AiDepthDay(db);
+            InternationalDay(db);
+            NationalDay(db);
+            RegistrationDay(db);DeadlineDay(db);MediaDay(db);
+            AiManagersDay(db);
+            MarketDay(db);
+            if(life.day%30==0)foreach(var slot in new[]{"maillot","équipementier","naming"})if(!world.sponsors.Any(s=>s.slot==slot&&s.status!="expired")){world.sponsors.Add(new CommercialDeal{name="Horizon · "+slot+" · "+world.year,slot=slot,annual=Math.Max(10000,life.revenue*(slot=="maillot"?50:slot=="naming"?12:25)/1000),years=2});}
+            ScoutingDay(db);
+            ResolvePendingOffers(db);
             foreach(var o in world.offers.Where(o=>o.status=="accepted"&&o.due+7<life.day))o.status="expired";
             foreach(var c in world.contracts.ToArray()){
                 var p=db.Find(c.player);if(p==null)continue;
@@ -331,6 +338,7 @@ namespace Touchline.Core
                 if(c.retirement>=0&&c.retirement<=life.day&&p.team!="retired"){RetireEmployment(db,p,c);life.players.RemoveAll(x=>x.id==p.id);SavePlayer(p);Mail("Secrétariat","Retraite effective",p.name+" met un terme à sa carrière.",p.id);}
             }
             AcademyDevelopmentDay(db);
+            ClubDepthDay(db);
             WarnThinSquad(db);
             if(life.day%7==0){foreach(var d in world.sponsors.Where(s=>s.status=="signed"&&s.until>life.day))Account(d.annual/52,"Partenariat • "+d.name);if(world.debt>0)Account(-world.debt/1000,"Intérêts de dette estimés");}
             foreach(var d in world.sponsors.Where(d=>d.status=="signed"&&d.until<=life.day)){d.status="expired";Mail("Direction commerciale","Partenariat terminé",d.name+" arrive à échéance. Un emplacement est à nouveau disponible.");}
