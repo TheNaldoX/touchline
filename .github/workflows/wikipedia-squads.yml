@@ -1,0 +1,34 @@
+name: wikipedia-squads
+# Effectifs actuels (Wikipedia, CC BY-SA 4.0) via l'API MediaWiki : un seul client, une requete a la fois, agent explicite.
+# Resultat : artefact + branche data/open-data (squads/wikipedia-squads.json), lu par tools/SquadSync (voir docs/open-data.md).
+on:
+  workflow_dispatch:
+    inputs:
+      leagues:
+        description: "Championnats (ids du jeu, separes par des espaces) ; vide = tous"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/OpenData/fetch_wikipedia_squads.py wikipedia-squads.json ${{ inputs.leagues }} 2>&1 | tee fetch.log | tail -n 400
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wikipedia-squads
+          path: |
+            wikipedia-squads.json
+            fetch.log
+          retention-days: 30
+      - name: Publier sur data/open-data (commits normaux, jamais de force-push)
+        if: success() && inputs.leagues == ''
+        run: |
+          git clone -q --branch data/open-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd
+          mkdir -p dd/squads; cp wikipedia-squads.json fetch.log dd/squads/
+          git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
+          git -C dd add -A; git -C dd commit -qm "wikipedia-squads ${{ github.run_id }}" || exit 0; git -C dd push -q origin data/open-data
