@@ -22,7 +22,7 @@ jobs:
       - id: p
         run: |
           l="${{ inputs.leagues }}"
-          if [ -z "$l" ] && [ "${GITHUB_EVENT_NAME}" = push ]; then n="${GITHUB_REF_NAME#squads/}"; [ "$n" = all ] || l="$(echo "$n" | tr '+' ' ')"; fi
+          if [ -z "$l" ] && [ "${GITHUB_EVENT_NAME}" = push ]; then n="${GITHUB_REF_NAME#squads/}"; case "$n" in all*) ;; *) l="$(echo "$n" | tr "+" " ")";; esac; fi
           if [ -n "$l" ]; then echo "batches=[\"$l\"]" >> "$GITHUB_OUTPUT"
           else echo 'batches=["fra.1 fra.2 por.1","eng.1 eng.2 ned.1","esp.1 esp.2 bel.1","ger.1 ger.2 tur.1","ita.1 ita.2 sco.1"]' >> "$GITHUB_OUTPUT"; fi
   fetch:
