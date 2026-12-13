@@ -41,7 +41,7 @@ namespace Touchline.Tests
             Assert.Less(System.Math.Abs(inverted.z),System.Math.Abs(neutral.z)*.5f);
         }
 
-        [Test, Category("Slow")]
+        [Test, Category("Slow"), Timeout(1800000)] // 47 matchs : dépasse les 180 s par défaut d'Unity sur un runner CI à 2 cœurs
         public void ShootMoreInstructionProducesMoreShots()
         {
             // Tirs des trois joueurs concernés seulement, sur quarante-huit matchs (six étaient trop peu après un changement de ligne/pressing) : le total
