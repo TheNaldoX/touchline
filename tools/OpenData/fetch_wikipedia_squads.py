@@ -106,10 +106,12 @@ def clean(s):
     s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
     return re.sub(r"\s+", " ", s).strip()
 
-def parse_squad(text):
+def parse_squad(text, seen=None):
     players, section = [], "squad"
     for name, parts in templates_in(text):
         low = name.lower()
+        if seen is not None and not PLAYER.match(low) and re.search(r"squad|^fs|^fb|football|player", low):
+            seen.append(name + "|" + "|".join(p.strip()[:60] for p in parts[:4]))
         if SECTION.match(low) or low.startswith("football squad") and "player" not in low:
             named, _ = params_of(parts)
             if named.get("title"): section = clean(named["title"]) or section
@@ -134,8 +136,9 @@ def club_squad(title):
                 tt, _, _ = wikitext(t)
                 if tt: texts.append(tt)
     for tx in texts:
-        pl = parse_squad(tx)
-        if pl: return {"title": title, "revid": revid, "timestamp": ts, "players": pl}
+        seen = []
+        pl = parse_squad(tx, seen)
+        if pl: return {"title": title, "revid": revid, "timestamp": ts, "players": pl, "templates": seen[:40]}
     return {"title": title, "revid": revid, "timestamp": ts, "players": []}
 
 def season_clubs(league_title):
@@ -148,6 +151,10 @@ def season_clubs(league_title):
         e = re.search(r"^==[^=]", body, re.M)
         if e: body = body[:e.start()]
     out, seen = [], set()
+    t0 = body.find("{|")
+    if t0 >= 0:
+        t1 = body.find("\n|}", t0)
+        body = body[t0:t1 if t1 > 0 else len(body)]
     for row in re.split(r"^\|-", body, flags=re.M)[1:60]:
         for cell in re.split(r"\n[|!]", row)[:3]:
             t, _ = link_title(cell)
