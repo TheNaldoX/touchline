@@ -161,10 +161,12 @@ def season_clubs(league_title):
     pe = re.search(r"^=+\s*(Personnel|Managerial|Coaching|Kits?|Sponsor)", body, re.M | re.I)
     if pe: body = body[:pe.start()]
     for row in re.split(r"^\|-", body, flags=re.M)[1:60]:
-        for cell in re.split(r"\n[|!]", row)[:3]:
+        cands = []
+        for cell in re.split(r"\n[|!]", row)[:4]:
             t, _ = link_title(cell)
-            if t and not t.startswith(("File:", "Category:", "Image:")) and t not in seen and "stadium" not in t.lower():
-                seen.add(t); out.append(t); break
+            if t and not t.startswith(("File:", "Category:", "Image:")) and "stadium" not in t.lower() and t not in seen: cands.append(t)
+        if cands:
+            seen.update(cands); out.append(cands[:3])   # une ligne = un club : premier lien, puis les suivants (ville) si pas d'effectif
     return page, out
 
 def enrich(clubs):
@@ -202,15 +204,18 @@ def main():
               "fetchedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"), "leagues": {}, "clubs": [], "problems": []}
     for lg in want:
         page, titles = season_clubs(LEAGUES[lg])
-        result["leagues"][lg] = {"seasonPage": page, "clubPages": titles}
+        result["leagues"][lg] = {"seasonPage": page, "clubPages": [c[0] for c in titles]}
         sys.stderr.write("%s : %s -> %d clubs\n" % (lg, page, len(titles)))
         if not titles: result["problems"].append("%s : aucun club lu dans %s" % (lg, page))
-        for t in titles:
-            sq = club_squad(t)
+        for cands in titles:
+            sq = None
+            for t in cands:
+                sq = club_squad(t)
+                if sq and sq["players"]: break
             if sq: sq["title"] = RESOLVED.get(t, t)
             if sq and any(c["title"] == sq["title"] for c in result["clubs"]): continue
             if not sq or not sq["players"]:
-                result["problems"].append("%s : pas d'effectif lu pour %s" % (lg, t)); continue
+                result["problems"].append("%s : pas d'effectif lu pour %s" % (lg, "/".join(cands))); continue
             sq["league"] = lg; result["clubs"].append(sq)
             sys.stderr.write("  %s : %d joueurs\n" % (t, len(sq["players"])))
     enrich(result["clubs"])
