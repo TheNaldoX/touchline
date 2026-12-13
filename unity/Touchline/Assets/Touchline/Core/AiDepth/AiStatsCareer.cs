@@ -27,7 +27,7 @@ namespace Touchline.Core
             if(world==null||aiLive==null||!aiLiveDirty)return;
             var d=AiDepth();d.statSeason=world.year;d.statRows=aiLive.Values.Select(AiStatCodec.Write).ToList();aiLiveDirty=false;
         }
-        void AiAddMatchLines(Database db,IEnumerable<PlayerMatchLine> lines,string clubId,bool estimated)
+        void AiAddMatchLines(Database db,IEnumerable<PlayerMatchLine> lines,string clubId,bool estimated,bool league=false)
         {
             var live=AiLive();AiDepth().statSeason=world.year;
             foreach(var m in lines){
@@ -35,16 +35,18 @@ namespace Touchline.Core
                 if(!live.TryGetValue(key,out var l)){l=new PlayerStatLine{id=m.id,name=p.name,club=clubId,group=PlayerStats.Group(p.position),season=world.year};live[key]=l;}
                 l.apps++;l.minutes+=m.minutes;l.goals+=m.goals;l.assists+=m.assists;l.keyPasses+=m.keyPasses;l.yellows+=m.yellows;l.reds+=m.reds;l.saves+=m.saves;l.tackles+=m.tackles;
                 if(m.cleanSheet&&(l.group=="GK"||l.group=="DF"))l.cleanSheets++;l.ratingSum+=m.rating;l.estimated|=estimated;
+                if(league)AiDiscipline(p,m,l.yellows-m.yellows,l.yellows);
             }
             aiLiveDirty=true;
         }
+        public void AiAddLinesForTests(Database db,IEnumerable<PlayerMatchLine> lines,string clubId,bool league)=>AiAddMatchLines(db,lines,clubId,true,league);
         List<PlayerData> SquadOf(Database db,string id)=>fixtureDaySquads!=null?(fixtureDaySquads.TryGetValue(id,out var s)?s:new List<PlayerData>()):db.Squad(id);
         // Match d'un autre club résolu par un simple score : lignes estimées pour les deux camps.
         void RecordAiFixtureStats(Database db,Fixture f,int homeRested,int awayRested)
         {
             if(f.league=="friendly"||world==null)return;
-            AiAddMatchLines(db,AiMatchStats.Estimate(SquadOf(db,f.home),f.hg,f.ag,homeRested,f.id+"/h",MixedIdentity),f.home,true);
-            AiAddMatchLines(db,AiMatchStats.Estimate(SquadOf(db,f.away),f.ag,f.hg,awayRested,f.id+"/a",MixedIdentity),f.away,true);
+            AiAddMatchLines(db,AiMatchStats.Estimate(SquadOf(db,f.home),f.hg,f.ag,homeRested,f.id+"/h",MixedIdentity),f.home,true,IsLeagueCompetition(f.league));
+            AiAddMatchLines(db,AiMatchStats.Estimate(SquadOf(db,f.away),f.ag,f.hg,awayRested,f.id+"/a",MixedIdentity),f.away,true,IsLeagueCompetition(f.league));
         }
         // Adversaire du club géré dans un match joué avec le moteur : lignes réelles.
         void RecordOpponentStats(Database db,Fixture f,List<PlayerMatchLine> lines)
