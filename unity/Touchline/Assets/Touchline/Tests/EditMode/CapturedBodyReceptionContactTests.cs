@@ -6,6 +6,10 @@ namespace Touchline.Tests
 {
     public class CapturedBodyReceptionContactTests
     {
+        // Le rendu lisse la position affichée (SmoothDamp) : la racine peut encore rattraper la position simulée pendant les images à progression
+        // physique nulle. La pose conservée se mesure donc dans le repère du joueur, pas dans le monde.
+        static Vector3 L(PlayerView v,bool left)=>v.transform.InverseTransformPoint(v.FootPosition(left));
+
         [TestCase(MatchSimulation.ChestControl,30)] [TestCase(MatchSimulation.ChestControl,60)] [TestCase(MatchSimulation.ChestControl,120)]
         [TestCase(MatchSimulation.ThighControl,30)] [TestCase(MatchSimulation.ThighControl,60)] [TestCase(MatchSimulation.ThighControl,120)]
         public void RepeatedZeroProgressFramesPreserveOutgoingPoseThenResume(string kind,int hz)
@@ -15,13 +19,13 @@ namespace Touchline.Tests
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="entry-clock",heightCm=180},0,9,Color.white);
                 var actor=new Actor{slot=9,action="run",velocity=new Point(0,3.5f)};float dt=1f/hz;
                 for(int i=0;i<hz;i++){actor.previous=actor.position;actor.position+=actor.velocity*dt;view.Render(actor,1,dt);}
-                var left=view.FootPosition(true);var right=view.FootPosition(false);
+                var left=L(view,true);var right=L(view,false);
                 actor.action="control";actor.actionKind=kind;actor.actionSequence=1;actor.actionTime=MatchSimulation.BodyControlDuration(kind);
                 actor.actionTarget=actor.position+new Point(.12f,.3f);actor.actionHeight=kind==MatchSimulation.ChestControl?1.4f:.94f;
                 var point=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
-                for(int i=0;i<4;i++){view.Render(actor,1,dt,point);Assert.Less(Vector3.Distance(left,view.FootPosition(true)),.001f);Assert.Less(Vector3.Distance(right,view.FootPosition(false)),.001f);}
+                for(int i=0;i<4;i++){view.Render(actor,1,dt,point);Assert.Less(Vector3.Distance(left,L(view,true)),.001f);Assert.Less(Vector3.Distance(right,L(view,false)),.001f);}
                 actor.actionTime-=.04f;view.Render(actor,1,dt,point);
-                Assert.Greater(Vector3.Distance(left,view.FootPosition(true))+Vector3.Distance(right,view.FootPosition(false)),.01f,"Resume when the physical clock advances");
+                Assert.Greater(Vector3.Distance(left,L(view,true))+Vector3.Distance(right,L(view,false)),.01f,"Resume when the physical clock advances");
             }finally{Object.DestroyImmediate(go);PlayerView.UseMecanim=old;}
         }
         [TestCase(MatchSimulation.ChestControl,160,30)] [TestCase(MatchSimulation.ChestControl,180,60)] [TestCase(MatchSimulation.ChestControl,205,120)]
