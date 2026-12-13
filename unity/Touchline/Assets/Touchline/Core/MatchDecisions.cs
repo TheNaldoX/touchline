@@ -127,7 +127,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  if(preparedShot&&p.slot>0&&FootDeliveryTurn(p,new Point(dir*52.5f,0))<=Math.PI/3&&opening>PreparedShotMinOpening&&distance<PreparedShotMaxDistance&&passChance<quality*PreparedShotPassMargin){Shoot(p);return "shot";}
  if(counter&&p.slot>0&&distance<TransitionShotReach(p)&&opening>TransitionShotMinOpening&&clear&&pressure>TransitionShotMinSpace&&quality*RoleShot(p)>passChance*TransitionShotPassMargin&&(!prepared||FootDeliveryTurn(p,new Point(dir*52.5f,0))<=Math.PI/3)){if(BeginFootDeliveryPreparation(p,new Point(dir*52.5f,0),"shot"))return "prepare";Shoot(p);return "shot";}
  var carry=ChooseCarry(p);p.carryTarget=carry;float progress=(carry.x-p.position.x)*dir;  
- float carryScore=(p.position.x*dir>12?18:7)+Math.Min(Space(carry,1-p.side),8)*.5f+progress*.35f+(Skill(p,"dribbling")-65)*.055f-(pressure<3?5:0)-Math.Min(m.carryTime,6)*1.2f;  
+ float carryScore=(p.position.x*dir>12?18:7)+Math.Min(Space(carry,1-p.side),8)*.5f+progress*.35f+(Skill(p,"dribbling")-65)*.055f-(pressure<3?5:0)-Math.Min(m.carryTime,6)*CarryTimePenalty;  
   
  carryScore+=CarryPreference(p)+RoleCarry(p);
  // Contre-attaque : le porteur lancé attaque l'espace au lieu de temporiser.
@@ -270,6 +270,8 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // Points de score retirés à la conduite d'un joueur qui vient d'orienter
  // son corps pour une passe encore jouable.
  public const float PreparedDeliveryCommitment=4f;
+ // Score de conduite perdu par seconde déjà passée avec le ballon (plafonné à 6 s) : plus il est haut, plus le porteur lâche tôt (passes par match).
+ public const float CarryTimePenalty=2.0f;
  // Engagement dans la frappe préparée : angle d'ouverture minimal (rad),
  // distance maximale au but (m), et facteur par lequel l'occasion offerte
  // à un coéquipier doit dépasser la sienne pour qu'il renonce à frapper.
