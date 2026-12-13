@@ -56,7 +56,6 @@ ned.1 : 2026–27 Eredivisie -> 20 clubs
   FC Groningen : 24 joueurs
   SC Heerenveen : 25 joueurs
   NEC Nijmegen : 42 joueurs
-retry 0: HTTP Error 429: Too Many Requests
   PEC Zwolle : 22 joueurs
   PSV Eindhoven : 34 joueurs
   Sparta Rotterdam : 45 joueurs
@@ -133,6 +132,12 @@ bel.1 : 2026–27 Belgian Pro League -> 19 clubs
   Royale Union Saint-Gilloise : 30 joueurs
   KVC Westerlo : 31 joueurs
   SV Zulte Waregem : 30 joueurs
+retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
+PROBLEME esp.1 : pas d'effectif lu pour 2025–26 Segunda División/2025–26 La Liga
+PROBLEME esp.2 : pas d'effectif lu pour 2025–26 Primera Federación
+PROBLEME bel.1 : pas d'effectif lu pour Provinces of Belgium
+60 clubs, 3 problemes
 fra.1 : 2026–27 Ligue 1 -> 20 clubs
   ES Troyes AC : 30 joueurs
   Le Mans FC : 31 joueurs
@@ -183,7 +188,6 @@ por.1 : 2026–27 Primeira Liga -> 21 clubs
   C.F. Estrela da Amadora : 35 joueurs
   F.C. Famalicão : 30 joueurs
   Gil Vicente F.C. : 33 joueurs
-retry 0: HTTP Error 429: Too Many Requests
   Moreirense F.C. : 30 joueurs
   C.D. Nacional : 32 joueurs
   FC Porto : 32 joueurs
@@ -191,7 +195,6 @@ retry 0: HTTP Error 429: Too Many Requests
   C.D. Santa Clara : 38 joueurs
   Sporting CP : 34 joueurs
   Vitória S.C. : 31 joueurs
-retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
 retry 2: HTTP Error 429: Too Many Requests
 retry 3: HTTP Error 429: Too Many Requests
@@ -259,6 +262,12 @@ tur.1 : 2026–27 Süper Lig -> 18 clubs
   Çaykur Rizespor : 36 joueurs
   Samsunspor : 40 joueurs
   Trabzonspor : 38 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+PROBLEME ger.1 : pas d'effectif lu pour 2025–26 2. Bundesliga/2025–26 Bundesliga
+PROBLEME ger.2 : pas d'effectif lu pour 2025–26 3. Liga/2025–26 Bundesliga/2026–27 Bundesliga
+54 clubs, 2 problemes
 ita.1 : 2026–27 Serie A -> 24 clubs
   Venezia FC : 53 joueurs
   Frosinone Calcio : 40 joueurs
@@ -293,7 +302,6 @@ ita.2 : 2026–27 Serie B -> 31 clubs
   FC Südtirol : 31 joueurs
   Benevento Calcio : 37 joueurs
   Carrarese Calcio 1908 : 34 joueurs
-retry 0: HTTP Error 429: Too Many Requests
   Empoli FC : 31 joueurs
   Hellas Verona FC : 48 joueurs
   SS Juve Stabia : 35 joueurs
@@ -318,7 +326,6 @@ sco.1 : 2026–27 Scottish Premiership -> 12 clubs
 retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
 retry 2: HTTP Error 429: Too Many Requests
-retry 3: HTTP Error 429: Too Many Requests
 PROBLEME ita.1 : pas d'effectif lu pour Regions of Italy
 PROBLEME ita.2 : pas d'effectif lu pour Regions of Italy
 52 clubs, 2 problemes
