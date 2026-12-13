@@ -1,4 +1,22 @@
-fra.1 : 2026–27 Ligue 1 -> 2 clubs
+fra.1 : 2026–27 Ligue 1 -> 20 clubs
   ES Troyes AC : 30 joueurs
   Le Mans FC : 31 joueurs
-2 clubs, 0 problemes
+  Angers SCO : 31 joueurs
+  AJ Auxerre : 36 joueurs
+  Stade Brestois 29 : 25 joueurs
+  Le Havre AC : 28 joueurs
+  RC Lens : 39 joueurs
+  Lille OSC : 39 joueurs
+  FC Lorient : 30 joueurs
+  Olympique Lyonnais : 41 joueurs
+  Olympique de Marseille : 30 joueurs
+  AS Monaco FC : 35 joueurs
+  OGC Nice : 36 joueurs
+  Paris FC : 30 joueurs
+  Paris Saint-Germain FC : 29 joueurs
+  Stade Rennais FC : 37 joueurs
+  RC Strasbourg Alsace : 38 joueurs
+  Toulouse FC : 30 joueurs
+PROBLEME fra.1 : pas d'effectif lu pour Le Mans
+PROBLEME fra.1 : pas d'effectif lu pour Troyes
+18 clubs, 2 problemes
