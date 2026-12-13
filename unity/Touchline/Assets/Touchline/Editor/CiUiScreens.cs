@@ -98,6 +98,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-management-depth",StringComparison.Ordinal))return BuildManagementDepthSteps();
             if(Path.GetFileName(Output).StartsWith("ui-match-life",StringComparison.Ordinal))return BuildMatchLifeSteps();
             if(Path.GetFileName(Output).StartsWith("ui-press-interview-",StringComparison.Ordinal))return BuildPressInterviewSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-tactics-redesign",StringComparison.Ordinal))return BuildTacticsRedesignSteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
             if(FocusedCell)return BuildFocusedCellSteps();
@@ -608,6 +609,24 @@ namespace Touchline.Editor
                     SetField("recruitmentTab","Négociations et prêts");Call("Navigate","Recrutement");
                 });
                 list.Add(()=>{Capture(screen.tag+"-negociation-envoyee");});
+            }
+            return list;
+        }
+
+        // Écran Tactique seul, deux formats : Composition, Rôles, Coups arrêtés, Avec/Sans ballon, Transitions.
+        static List<Action> BuildTacticsRedesignSteps()
+        {
+            audit.AppendLine("Parcours ciblé : écran Tactique, deux résolutions natives.");
+            var list=new List<Action>();list.Add(()=>{App.Career.EnsureWorld(App.Database);});
+            foreach(var s in Screens){
+                var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);SetField("tacticalTab","Composition");Call("Navigate","Tactique");});
+                list.Add(()=>{Capture(screen.tag+"-composition");Click("Rôles");});
+                list.Add(()=>{Capture(screen.tag+"-roles");Click("Coups arrêtés");});
+                list.Add(()=>{Capture(screen.tag+"-cpa");Click("Avec ballon");});
+                list.Add(()=>{Capture(screen.tag+"-avec-ballon");Click("Sans ballon");});
+                list.Add(()=>{Capture(screen.tag+"-sans-ballon");Click("Transitions");});
+                list.Add(()=>{Capture(screen.tag+"-transitions");SetField("tacticalTab","Composition");});
             }
             return list;
         }
