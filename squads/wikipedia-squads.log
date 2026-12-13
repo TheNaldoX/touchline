@@ -1,22 +1,3 @@
-fra.1 : 2026–27 Ligue 1 -> 20 clubs
-  ES Troyes AC : 30 joueurs
-  Le Mans FC : 31 joueurs
-  Angers SCO : 31 joueurs
-  AJ Auxerre : 36 joueurs
-  Stade Brestois 29 : 25 joueurs
-  Le Havre AC : 28 joueurs
-  RC Lens : 39 joueurs
-  Lille OSC : 39 joueurs
-  FC Lorient : 30 joueurs
-  Olympique Lyonnais : 41 joueurs
-  Olympique de Marseille : 30 joueurs
-  AS Monaco FC : 35 joueurs
-  OGC Nice : 36 joueurs
-  Paris FC : 30 joueurs
-  Paris Saint-Germain FC : 29 joueurs
-  Stade Rennais FC : 37 joueurs
-  RC Strasbourg Alsace : 38 joueurs
-  Toulouse FC : 30 joueurs
 eng.1 : 2026–27 Premier League -> 20 clubs
   Arsenal F.C. : 36 joueurs
   Aston Villa F.C. : 58 joueurs
@@ -38,85 +19,6 @@ eng.1 : 2026–27 Premier League -> 20 clubs
   Nottingham Forest F.C. : 57 joueurs
   Sunderland A.F.C. : 33 joueurs
   Tottenham Hotspur F.C. : 44 joueurs
-esp.1 : 2026–27 La Liga -> 21 clubs
-  Racing de Santander : 38 joueurs
-  Deportivo Alavés : 35 joueurs
-  Athletic Bilbao : 40 joueurs
-  Atlético Madrid : 34 joueurs
-  FC Barcelona : 42 joueurs
-  RC Celta de Vigo : 39 joueurs
-  Deportivo de A Coruña : 35 joueurs
-  Elche CF : 37 joueurs
-  RCD Espanyol : 37 joueurs
-  Getafe CF : 43 joueurs
-  Levante UD : 35 joueurs
-  Málaga CF : 33 joueurs
-  CA Osasuna : 31 joueurs
-  Rayo Vallecano : 34 joueurs
-  Real Betis : 35 joueurs
-  Real Madrid CF : 39 joueurs
-  Real Sociedad : 35 joueurs
-  Sevilla FC : 38 joueurs
-  Valencia CF : 40 joueurs
-  Villarreal CF : 39 joueurs
-ger.1 : 2026–27 Bundesliga -> 20 clubs
-  FC Schalke 04 : 52 joueurs
-  FC Augsburg : 35 joueurs
-  1. FC Union Berlin : 34 joueurs
-  SV Werder Bremen : 38 joueurs
-  Borussia Dortmund : 34 joueurs
-  Eintracht Frankfurt : 37 joueurs
-  SC Freiburg : 31 joueurs
-  Hamburger SV : 34 joueurs
-  TSG 1899 Hoffenheim : 38 joueurs
-  1. FC Köln : 38 joueurs
-  RB Leipzig : 36 joueurs
-  Bayer 04 Leverkusen : 39 joueurs
-  1. FSV Mainz 05 : 33 joueurs
-  Borussia Mönchengladbach : 37 joueurs
-  FC Bayern Munich : 43 joueurs
-  SC Paderborn 07 : 64 joueurs
-  VfB Stuttgart : 48 joueurs
-ita.1 : 2026–27 Serie A -> 24 clubs
-  Venezia FC : 53 joueurs
-  Frosinone Calcio : 40 joueurs
-  AC Monza : 39 joueurs
-  Atalanta BC : 42 joueurs
-  Bologna FC 1909 : 51 joueurs
-  Cagliari Calcio : 46 joueurs
-  Como 1907 : 51 joueurs
-  ACF Fiorentina : 56 joueurs
-  Genoa CFC : 49 joueurs
-  Inter Milan : 39 joueurs
-  Juventus FC : 44 joueurs
-  SS Lazio : 38 joueurs
-  US Lecce : 43 joueurs
-  AC Milan : 46 joueurs
-  SSC Napoli : 51 joueurs
-  Parma Calcio 1913 : 42 joueurs
-  AS Roma : 47 joueurs
-  US Sassuolo Calcio : 53 joueurs
-  Torino FC : 48 joueurs
-  Udinese Calcio : 38 joueurs
-fra.2 : 2026–27 Ligue 2 -> 20 clubs
-  FC Annecy : 30 joueurs
-  US Boulogne : 28 joueurs
-  Clermont Foot : 29 joueurs
-  Dijon FCO : 30 joueurs
-  USL Dunkerque : 27 joueurs
-  Grenoble Foot 38 : 29 joueurs
-  En Avant Guingamp : 27 joueurs
-  Stade Lavallois : 27 joueurs
-  FC Metz : 35 joueurs
-  Montpellier HSC : 28 joueurs
-  AS Nancy Lorraine : 32 joueurs
-  FC Nantes : 29 joueurs
-  Pau FC : 27 joueurs
-  Red Star FC : 26 joueurs
-  Stade de Reims : 50 joueurs
-  Rodez AF : 26 joueurs
-  AS Saint-Étienne : 35 joueurs
-  FC Sochaux-Montbéliard : 31 joueurs
 eng.2 : 2026–27 EFL Championship -> 24 clubs
   Birmingham City F.C. : 30 joueurs
   Blackburn Rovers F.C. : 41 joueurs
@@ -142,6 +44,53 @@ eng.2 : 2026–27 EFL Championship -> 24 clubs
   West Ham United F.C. : 32 joueurs
   Wolverhampton Wanderers F.C. : 34 joueurs
   Wrexham A.F.C. : 63 joueurs
+ned.1 : 2026–27 Eredivisie -> 20 clubs
+  ADO Den Haag : 26 joueurs
+  AFC Ajax : 34 joueurs
+  AZ Alkmaar : 37 joueurs
+  SC Cambuur : 23 joueurs
+  Excelsior Rotterdam : 22 joueurs
+  Feyenoord : 59 joueurs
+  Fortuna Sittard : 23 joueurs
+  Go Ahead Eagles : 25 joueurs
+  FC Groningen : 24 joueurs
+  SC Heerenveen : 25 joueurs
+  NEC Nijmegen : 42 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+  PEC Zwolle : 22 joueurs
+  PSV Eindhoven : 34 joueurs
+  Sparta Rotterdam : 45 joueurs
+  SC Telstar : 24 joueurs
+  FC Twente : 28 joueurs
+  FC Utrecht : 31 joueurs
+  Willem II Tilburg : 23 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
+PROBLEME ned.1 : pas d'effectif lu pour Provinces of the Netherlands
+62 clubs, 1 problemes
+esp.1 : 2026–27 La Liga -> 21 clubs
+  Racing de Santander : 38 joueurs
+  Deportivo Alavés : 35 joueurs
+  Athletic Bilbao : 40 joueurs
+  Atlético Madrid : 34 joueurs
+  FC Barcelona : 42 joueurs
+  RC Celta de Vigo : 39 joueurs
+  Deportivo de A Coruña : 35 joueurs
+  Elche CF : 37 joueurs
+  RCD Espanyol : 37 joueurs
+  Getafe CF : 43 joueurs
+  Levante UD : 35 joueurs
+  Málaga CF : 33 joueurs
+  CA Osasuna : 31 joueurs
+  Rayo Vallecano : 34 joueurs
+  Real Betis : 35 joueurs
+  Real Madrid CF : 39 joueurs
+  Real Sociedad : 35 joueurs
+  Sevilla FC : 38 joueurs
+  Valencia CF : 40 joueurs
+  Villarreal CF : 39 joueurs
 esp.2 : 2026–27 Segunda División -> 23 clubs
   CD Tenerife : 38 joueurs
   Albacete Balompié : 37 joueurs
@@ -165,82 +114,6 @@ esp.2 : 2026–27 Segunda División -> 23 clubs
   CE Sabadell FC : 33 joueurs
   Sporting de Gijón : 33 joueurs
   Real Valladolid : 40 joueurs
-ger.2 : 2026–27 2. Bundesliga -> 20 clubs
-  VfL Osnabrück : 31 joueurs
-  Hertha BSC : 30 joueurs
-  Arminia Bielefeld : 28 joueurs
-  VfL Bochum : 32 joueurs
-  Eintracht Braunschweig : 29 joueurs
-  FC Energie Cottbus : 30 joueurs
-  SV Darmstadt 98 : 34 joueurs
-  Dynamo Dresden : 30 joueurs
-  SpVgg Greuther Fürth : 31 joueurs
-  Hannover 96 : 33 joueurs
-  1. FC Heidenheim : 29 joueurs
-  1. FC Kaiserslautern : 30 joueurs
-  Karlsruher SC : 29 joueurs
-  Holstein Kiel : 66 joueurs
-  1. FC Magdeburg : 54 joueurs
-  1. FC Nürnberg : 38 joueurs
-  FC St. Pauli : 56 joueurs
-ita.2 : 2026–27 Serie B -> 31 clubs
-  SS Arezzo : 39 joueurs
-  US Avellino 1912 : 40 joueurs
-  Calcio Padova : 35 joueurs
-  Cesena FC : 40 joueurs
-  UC Sampdoria : 34 joueurs
-  US Cremonese : 40 joueurs
-  US Catanzaro 1929 : 38 joueurs
-  Ascoli Calcio 1898 FC : 36 joueurs
-  Palermo FC : 35 joueurs
-  FC Südtirol : 31 joueurs
-  Benevento Calcio : 37 joueurs
-  Carrarese Calcio 1908 : 34 joueurs
-  Empoli FC : 31 joueurs
-  Hellas Verona FC : 48 joueurs
-  SS Juve Stabia : 35 joueurs
-  Mantova 1911 : 31 joueurs
-  Modena FC 2018 : 41 joueurs
-  Pisa SC : 42 joueurs
-  LR Vicenza : 28 joueurs
-  Virtus Entella : 32 joueurs
-por.1 : 2026–27 Primeira Liga -> 21 clubs
-  C.S. Marítimo : 33 joueurs
-  Académico de Viseu F.C. : 34 joueurs
-  F.C. Alverca : 38 joueurs
-  S.L. Benfica : 35 joueurs
-  S.C. Braga : 37 joueurs
-  Casa Pia A.C. : 32 joueurs
-  G.D. Estoril Praia : 32 joueurs
-  C.F. Estrela da Amadora : 35 joueurs
-  F.C. Famalicão : 30 joueurs
-  Gil Vicente F.C. : 33 joueurs
-  Moreirense F.C. : 30 joueurs
-  C.D. Nacional : 32 joueurs
-  FC Porto : 32 joueurs
-  Rio Ave F.C. : 59 joueurs
-  C.D. Santa Clara : 38 joueurs
-  Sporting CP : 34 joueurs
-  Vitória S.C. : 31 joueurs
-ned.1 : 2026–27 Eredivisie -> 20 clubs
-  ADO Den Haag : 26 joueurs
-  AFC Ajax : 34 joueurs
-  AZ Alkmaar : 37 joueurs
-  SC Cambuur : 23 joueurs
-  Excelsior Rotterdam : 22 joueurs
-  Feyenoord : 59 joueurs
-  Fortuna Sittard : 23 joueurs
-  Go Ahead Eagles : 25 joueurs
-  FC Groningen : 24 joueurs
-  SC Heerenveen : 25 joueurs
-  NEC Nijmegen : 42 joueurs
-  PEC Zwolle : 22 joueurs
-  PSV Eindhoven : 34 joueurs
-  Sparta Rotterdam : 45 joueurs
-  SC Telstar : 24 joueurs
-  FC Twente : 28 joueurs
-  FC Utrecht : 31 joueurs
-  Willem II Tilburg : 23 joueurs
 bel.1 : 2026–27 Belgian Pro League -> 19 clubs
   RSC Anderlecht : 36 joueurs
   Royal Antwerp FC : 60 joueurs
@@ -260,6 +133,113 @@ bel.1 : 2026–27 Belgian Pro League -> 19 clubs
   Royale Union Saint-Gilloise : 30 joueurs
   KVC Westerlo : 31 joueurs
   SV Zulte Waregem : 30 joueurs
+fra.1 : 2026–27 Ligue 1 -> 20 clubs
+  ES Troyes AC : 30 joueurs
+  Le Mans FC : 31 joueurs
+  Angers SCO : 31 joueurs
+  AJ Auxerre : 35 joueurs
+  Stade Brestois 29 : 25 joueurs
+  Le Havre AC : 28 joueurs
+  RC Lens : 39 joueurs
+  Lille OSC : 39 joueurs
+  FC Lorient : 30 joueurs
+  Olympique Lyonnais : 41 joueurs
+  Olympique de Marseille : 30 joueurs
+  AS Monaco FC : 35 joueurs
+  OGC Nice : 36 joueurs
+  Paris FC : 30 joueurs
+  Paris Saint-Germain FC : 29 joueurs
+  Stade Rennais FC : 37 joueurs
+  RC Strasbourg Alsace : 38 joueurs
+  Toulouse FC : 30 joueurs
+fra.2 : 2026–27 Ligue 2 -> 20 clubs
+  FC Annecy : 30 joueurs
+  US Boulogne : 28 joueurs
+  Clermont Foot : 29 joueurs
+  Dijon FCO : 30 joueurs
+  USL Dunkerque : 27 joueurs
+  Grenoble Foot 38 : 29 joueurs
+  En Avant Guingamp : 27 joueurs
+  Stade Lavallois : 27 joueurs
+  FC Metz : 35 joueurs
+  Montpellier HSC : 28 joueurs
+  AS Nancy Lorraine : 32 joueurs
+  FC Nantes : 29 joueurs
+  Pau FC : 27 joueurs
+  Red Star FC : 26 joueurs
+  Stade de Reims : 50 joueurs
+  Rodez AF : 26 joueurs
+  AS Saint-Étienne : 35 joueurs
+  FC Sochaux-Montbéliard : 31 joueurs
+por.1 : 2026–27 Primeira Liga -> 21 clubs
+  C.S. Marítimo : 33 joueurs
+  Académico de Viseu F.C. : 34 joueurs
+  F.C. Alverca : 38 joueurs
+  F.C. Arouca : 28 joueurs
+  S.L. Benfica : 35 joueurs
+  S.C. Braga : 37 joueurs
+  Casa Pia A.C. : 32 joueurs
+  G.D. Estoril Praia : 32 joueurs
+  C.F. Estrela da Amadora : 35 joueurs
+  F.C. Famalicão : 30 joueurs
+  Gil Vicente F.C. : 33 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+  Moreirense F.C. : 30 joueurs
+  C.D. Nacional : 32 joueurs
+  FC Porto : 32 joueurs
+  Rio Ave F.C. : 59 joueurs
+  C.D. Santa Clara : 38 joueurs
+  Sporting CP : 34 joueurs
+  Vitória S.C. : 31 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
+PROBLEME fra.1 : pas d'effectif lu pour Le Mans/Stade Marie-Marvingt
+PROBLEME fra.1 : pas d'effectif lu pour Troyes/Stade de l'Aube
+PROBLEME fra.2 : pas d'effectif lu pour 2025–26 Ligue 1
+PROBLEME fra.2 : pas d'effectif lu pour 2025–26 Championnat National
+PROBLEME por.1 : pas d'effectif lu pour Liga Portugal 2
+PROBLEME por.1 : pas d'effectif lu pour 2025–26 Liga Portugal 2
+54 clubs, 6 problemes
+ger.1 : 2026–27 Bundesliga -> 20 clubs
+  FC Schalke 04 : 52 joueurs
+  FC Augsburg : 35 joueurs
+  1. FC Union Berlin : 34 joueurs
+  SV Werder Bremen : 38 joueurs
+  Borussia Dortmund : 34 joueurs
+  SV Elversberg : 28 joueurs
+  Eintracht Frankfurt : 37 joueurs
+  SC Freiburg : 31 joueurs
+  Hamburger SV : 34 joueurs
+  TSG 1899 Hoffenheim : 38 joueurs
+  1. FC Köln : 38 joueurs
+  RB Leipzig : 36 joueurs
+  Bayer 04 Leverkusen : 39 joueurs
+  1. FSV Mainz 05 : 33 joueurs
+  Borussia Mönchengladbach : 37 joueurs
+  FC Bayern Munich : 43 joueurs
+  SC Paderborn 07 : 64 joueurs
+  VfB Stuttgart : 48 joueurs
+ger.2 : 2026–27 2. Bundesliga -> 20 clubs
+  VfL Osnabrück : 31 joueurs
+  Hertha BSC : 30 joueurs
+  Arminia Bielefeld : 28 joueurs
+  VfL Bochum : 32 joueurs
+  Eintracht Braunschweig : 29 joueurs
+  FC Energie Cottbus : 30 joueurs
+  SV Darmstadt 98 : 34 joueurs
+  Dynamo Dresden : 30 joueurs
+  SpVgg Greuther Fürth : 31 joueurs
+  Hannover 96 : 33 joueurs
+  1. FC Heidenheim : 29 joueurs
+  1. FC Kaiserslautern : 30 joueurs
+  Karlsruher SC : 29 joueurs
+  Holstein Kiel : 66 joueurs
+  1. FC Magdeburg : 54 joueurs
+  1. FC Nürnberg : 38 joueurs
+  FC St. Pauli : 56 joueurs
+  VfL Wolfsburg : 34 joueurs
 tur.1 : 2026–27 Süper Lig -> 18 clubs
   Alanyaspor : 34 joueurs
   Amed S.F.K. : 30 joueurs
@@ -279,6 +259,49 @@ tur.1 : 2026–27 Süper Lig -> 18 clubs
   Çaykur Rizespor : 36 joueurs
   Samsunspor : 40 joueurs
   Trabzonspor : 38 joueurs
+ita.1 : 2026–27 Serie A -> 24 clubs
+  Venezia FC : 53 joueurs
+  Frosinone Calcio : 40 joueurs
+  AC Monza : 39 joueurs
+  Atalanta BC : 42 joueurs
+  Bologna FC 1909 : 51 joueurs
+  Cagliari Calcio : 46 joueurs
+  Como 1907 : 51 joueurs
+  ACF Fiorentina : 56 joueurs
+  Genoa CFC : 49 joueurs
+  Inter Milan : 39 joueurs
+  Juventus FC : 44 joueurs
+  SS Lazio : 38 joueurs
+  US Lecce : 43 joueurs
+  AC Milan : 46 joueurs
+  SSC Napoli : 51 joueurs
+  Parma Calcio 1913 : 42 joueurs
+  AS Roma : 47 joueurs
+  US Sassuolo Calcio : 53 joueurs
+  Torino FC : 48 joueurs
+  Udinese Calcio : 38 joueurs
+ita.2 : 2026–27 Serie B -> 31 clubs
+  SS Arezzo : 39 joueurs
+  US Avellino 1912 : 40 joueurs
+  Calcio Padova : 35 joueurs
+  Cesena FC : 40 joueurs
+  UC Sampdoria : 34 joueurs
+  US Cremonese : 40 joueurs
+  US Catanzaro 1929 : 38 joueurs
+  Ascoli Calcio 1898 FC : 36 joueurs
+  Palermo FC : 35 joueurs
+  FC Südtirol : 31 joueurs
+  Benevento Calcio : 37 joueurs
+  Carrarese Calcio 1908 : 34 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+  Empoli FC : 31 joueurs
+  Hellas Verona FC : 48 joueurs
+  SS Juve Stabia : 35 joueurs
+  Mantova 1911 : 31 joueurs
+  Modena FC 2018 : 41 joueurs
+  Pisa SC : 42 joueurs
+  LR Vicenza : 28 joueurs
+  Virtus Entella : 32 joueurs
 sco.1 : 2026–27 Scottish Premiership -> 12 clubs
   Aberdeen F.C. : 50 joueurs
   Celtic F.C. : 34 joueurs
@@ -292,37 +315,10 @@ sco.1 : 2026–27 Scottish Premiership -> 12 clubs
   Rangers F.C. : 52 joueurs
   St Johnstone F.C. : 29 joueurs
   St Mirren F.C. : 48 joueurs
-PROBLEME fra.1 : pas d'effectif lu pour Le Mans/Stade Marie-Marvingt
-PROBLEME fra.1 : pas d'effectif lu pour Troyes/Stade de l'Aube
-PROBLEME esp.1 : pas d'effectif lu pour 2025–26 Segunda División/2025–26 La Liga
-PROBLEME ger.1 : pas d'effectif lu pour 2025–26 2. Bundesliga/2025–26 Bundesliga
-PROBLEME ger.1 : pas d'effectif lu pour Spiesen-Elversberg/Waldstadion an der Kaiserlinde
-PROBLEME ger.1 : pas d'effectif lu pour Gelsenkirchen/Arena AufSchalke
-PROBLEME ita.1 : pas d'effectif lu pour Frosinone/Stadio Benito Stirpe
-PROBLEME ita.1 : pas d'effectif lu pour Monza/Stadio Brianteo
-PROBLEME ita.1 : pas d'effectif lu pour Venice/Stadio Pier Luigi Penzo
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
 PROBLEME ita.1 : pas d'effectif lu pour Regions of Italy
-PROBLEME fra.2 : pas d'effectif lu pour 2025–26 Ligue 1
-PROBLEME fra.2 : pas d'effectif lu pour 2025–26 Championnat National
-PROBLEME esp.2 : pas d'effectif lu pour 2025–26 Primera Federación
-PROBLEME ger.2 : pas d'effectif lu pour 2025–26 3. Liga/2025–26 Bundesliga/2026–27 Bundesliga
-PROBLEME ger.2 : pas d'effectif lu pour Osnabrück/Stadion an der Bremer Brücke
-PROBLEME ger.2 : pas d'effectif lu pour Wolfsburg/Volkswagen Arena
 PROBLEME ita.2 : pas d'effectif lu pour Regions of Italy
-PROBLEME ita.2 : pas d'effectif lu pour Arezzo/Stadio Città di Arezzo
-PROBLEME ita.2 : pas d'effectif lu pour Ascoli Piceno/Stadio Cino e Lillo Del Duca
-PROBLEME ita.2 : pas d'effectif lu pour Avellino/Stadio Partenio-Adriano Lombardi
-PROBLEME ita.2 : pas d'effectif lu pour Catanzaro/Stadio Nicola Ceravolo
-PROBLEME ita.2 : pas d'effectif lu pour Cesena/Stadio Dino Manuzzi
-PROBLEME ita.2 : pas d'effectif lu pour Cremona/Stadio Giovanni Zini
-PROBLEME ita.2 : pas d'effectif lu pour Padua/Stadio Euganeo
-PROBLEME ita.2 : pas d'effectif lu pour Palermo/Stadio Renzo Barbera
-PROBLEME ita.2 : pas d'effectif lu pour Bolzano/Stadio Druso
-PROBLEME por.1 : pas d'effectif lu pour Liga Portugal 2
-PROBLEME por.1 : pas d'effectif lu pour Arouca, Portugal/Estádio Municipal de Arouca
-PROBLEME por.1 : pas d'effectif lu pour Funchal/Estádio do Marítimo
-PROBLEME por.1 : pas d'effectif lu pour 2025–26 Liga Portugal 2
-PROBLEME ned.1 : pas d'effectif lu pour The Hague
-PROBLEME ned.1 : pas d'effectif lu pour Provinces of the Netherlands
-PROBLEME bel.1 : pas d'effectif lu pour Provinces of Belgium
-279 clubs, 33 problemes
+52 clubs, 2 problemes
