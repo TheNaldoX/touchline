@@ -9,6 +9,8 @@ namespace Touchline.Core
     public partial class Career
     {
         public const float AiSpecialistShare=.30f,AiCoachInfluence=.6f,AiInjuryRatePerPlayerWeek=.013f,AiSeriousInjuryShare=.07f;   // part de l'enveloppe de staff ; effet du coach sur la progression ; blessures par joueur et semaine
+        public const int AiCounterStretchPercent=125;      // un club IA accepte de payer jusqu'à 125 % de son offre pour garder un joueur, dans son plafond
+        public const float AiRenewalAgentShare=.35f;       // part des honoraires d'agent d'un renouvellement supportée par le club (hypothèse de simulation : le reste est payé par le joueur) ; sans elle les clubs IA perdent ~2 % de recettes par an
         public const int AiSpecialistMinSkill=4,AiStaffContractDays=730,AiStaffReviewDays=30,AiInjuryMinDays=3,AiInjurySpread=32,AiSeriousMinDays=60,AiSeriousSpread=120;
         static readonly string[] AiSpecialistOrder={StaffRoles.Physio,StaffRoles.CoachAttack,StaffRoles.CoachDefence,StaffRoles.CoachGk};
         static readonly float[] AiSpecialistSplit={.35f,.25f,.25f,.15f};   // répartition de l'enveloppe entre les quatre rôles
@@ -120,8 +122,8 @@ namespace Touchline.Core
                 role=rank<5?"key":rank<AiMatchStats.StarterCount?"rotation":p.age<=21?"youth":"rotation",position=group=="DF"?"DF":group=="MF"?"MF":group=="FW"?"FW":"GK",renewal=true,free=false};
             terms.decision=ContractModel.Evaluate(ctx,offer,0,extras);terms.wage=offer;
             if(terms.decision.verdict==ContractVerdict.Accept)terms.accepted=true;
-            else if(terms.decision.verdict==ContractVerdict.Counter&&terms.decision.counterWage<=Math.Min(ceilingShare,offer*115/100)){terms.accepted=true;terms.wage=Math.Max(offer,terms.decision.counterWage);}
-            if(terms.accepted){extras=AiExtras(group,terms.wage);terms.goalBonus=extras.goalBonus;terms.cleanSheetBonus=extras.cleanSheetBonus;terms.agentFee=ContractModel.AgentFee(terms.wage,terms.years,p.rating,true);
+            else if(terms.decision.verdict==ContractVerdict.Counter&&terms.decision.counterWage<=Math.Min(ceilingShare,offer*AiCounterStretchPercent/100)){terms.accepted=true;terms.wage=Math.Max(offer,terms.decision.counterWage);}
+            if(terms.accepted){extras=AiExtras(group,terms.wage);terms.goalBonus=extras.goalBonus;terms.cleanSheetBonus=extras.cleanSheetBonus;terms.agentFee=(long)(ContractModel.AgentFee(terms.wage,terms.years,p.rating,true)*AiRenewalAgentShare);
                 terms.releaseClause=AiReleaseClauseFor(p,reference.rating,MixedIdentity("clause/"+p.id+"/"+world.year));}
             return terms;
         }

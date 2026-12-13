@@ -126,7 +126,7 @@ namespace Touchline.Tests
             var generous=c.AiRenewalTermsForTests(star,team,reference,0,40000,100000);Assert.IsTrue(generous.accepted);Assert.AreEqual(40000,generous.wage);Assert.Greater(generous.goalBonus,0);Assert.AreEqual(0,generous.cleanSheetBonus);Assert.Greater(generous.agentFee,0);
             var stingy=c.AiRenewalTermsForTests(star,team,reference,0,5000,100000);Assert.IsFalse(stingy.accepted);
             var keeper=db.players.First(p=>p.team=="c1"&&p.Goalkeeper);keeper.age=27;var gk=c.AiRenewalTermsForTests(keeper,team,reference,3,keeper.wage*2,keeper.wage*10);Assert.AreEqual(0,gk.goalBonus);Assert.Greater(gk.cleanSheetBonus,0);
-            Assert.AreEqual(ContractModel.AgentFee(gk.wage,gk.years,keeper.rating,true),gk.agentFee);
+            Assert.AreEqual((long)(ContractModel.AgentFee(gk.wage,gk.years,keeper.rating,true)*Career.AiRenewalAgentShare),gk.agentFee);
         }
         [Test] public void AiTransferWageFollowsTheDemandAndIsCapped()
         {
