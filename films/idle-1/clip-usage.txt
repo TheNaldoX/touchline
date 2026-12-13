@@ -1,0 +1,12 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  Soccer Tackle : 51
+  Soccer Pass (miroir) : 42
+  Turn 180 (miroir) : 25
+  Sprint Turn : 24
+  Soccer Pass : 21
+  Sprint Turn (miroir) : 19
+  Turn 90 : 15
+  Receive Soccerball : 4
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
