@@ -93,7 +93,7 @@ namespace Touchline
         }
 
         // Plié : le terrain garde une hauteur proportionnelle à l'écran ; le terrain est fixe et le panneau dessous défile.
-        const float TacNarrowPitchShare=.36f,TacNarrowPitchMin=250f,TacNarrowPitchMax=400f; // part de la hauteur de l'écran, puis bornes (dp)
+        const float TacNarrowPitchShare=.33f,TacNarrowPitchMin=250f,TacNarrowPitchMax=400f; // part de la hauteur de l'écran, puis bornes (dp)
 
         // Le terrain remplit la zone disponible en gardant ses proportions : jamais coupé.
         void FitTacticalPitch(VisualElement holder)

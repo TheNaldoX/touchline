@@ -8,12 +8,12 @@ namespace Touchline.Core
     // mauvais timing = hors-jeu, comme dans un vrai match.
     public sealed partial class MatchSimulation
     {
-        const float RunBehindRatePerSecond=.38f;   // départs par seconde, attaquant moyen, porteur libre
+        const float RunBehindRatePerSecond=.34f;   // départs par seconde, attaquant moyen, porteur libre
         const float RunBehindSeconds=1.8f;         // durée d'une course (s)
         const float RunBehindDepth=9f;             // cible au-delà de la ligne (m)
         const float RunBehindTrigger=4f;           // distance max à la ligne pour partir (m)
         const float ThroughSpaceAhead=6f;          // un appel est servi dans l'espace devant lui (m)
-        const float PassReadLagMin=.16f,PassReadLagPerPoint=.006f; // retard de lecture du passeur (s, s par point de vision manquant)
+        const float PassReadLagMin=.30f,PassReadLagPerPoint=.006f; // retard de lecture du passeur (s, s par point de vision manquant)
         const float ThroughMinSafety=.15f;          // risque accepté pour servir un appel (0–1)
         const float ThroughBonus=1.5f;               // attrait d'une passe dans la course (points de score)
         const float RunBehindOwnerSpace=3.5f;      // espace minimal autour du porteur (m)
