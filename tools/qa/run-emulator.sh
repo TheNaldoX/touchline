@@ -6,6 +6,7 @@ APK=$1; OUT=$2; PKG=fr.personal.touchline.unity
 SECS=${QA_MATCH_SECONDS:-100}; SECS_FOLDED=${QA_MATCH_SECONDS_FOLDED:-45}; PROFILER=${QA_PROFILER:-0}
 mkdir -p "$OUT/shots" "$OUT/rec"
 adb wait-for-device
+adb shell settings put secure immersive_mode_confirmations confirmed
 for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
 { echo "abi: $(adb shell getprop ro.product.cpu.abilist | tr -d '\r')"; echo "release: $(adb shell getprop ro.build.version.release | tr -d '\r')"; adb shell wm size; adb shell wm density; adb shell getprop ro.product.model; adb shell cat /proc/meminfo | head -2; nproc; } > "$OUT/device.txt" 2>&1
 adb install -r -g "$APK" > "$OUT/install.txt" 2>&1 || { echo "INSTALL_FAILED"; cat "$OUT/install.txt"; exit 1; }
@@ -14,15 +15,16 @@ ACT=$(adb shell cmd package resolve-activity --brief "$PKG" | tail -1 | tr -d '\
 run_pass() { # nom taille densité taille-enregistrement secondes-de-match délai-max
   local pass=$1 size=$2 dens=$3 rec=$4 secs=$5 limit=$6
   adb shell wm size "$size"; adb shell wm density "$dens"; sleep 3
-  adb shell am force-stop "$PKG"; adb logcat -c; adb logcat -b all -v threadtime > "$OUT/logcat-$pass.txt" 2>&1 & local logpid=$!
-  ( tail -n +1 -F "$OUT/logcat-$pass.txt" 2>/dev/null | while read -r line; do case "$line" in *TL_QA_SHOT\ *) name=${line##*TL_QA_SHOT }; adb exec-out screencap -p < /dev/null > "$OUT/shots/${name%% *}.png";; esac; done ) & local watch=$!
-  ( n=0; while true; do adb shell screenrecord --size "$rec" --bit-rate 1500000 --time-limit 170 "/sdcard/rec-$pass-$n.mp4" < /dev/null; n=$((n+1)); done ) & local recpid=$!
+  adb shell am force-stop "$PKG"; adb logcat -c; adb logcat -b all -v threadtime > "$OUT/logcat-$pass.txt" 2>&1 < /dev/null & local logpid=$!
+  ( tail -n +1 -F "$OUT/logcat-$pass.txt" 2>/dev/null | while read -r line; do case "$line" in *TL_QA_SHOT\ *) name=${line##*TL_QA_SHOT }; adb exec-out screencap -p < /dev/null > "$OUT/shots/${name%% *}.png";; esac; done ) > /dev/null 2>&1 & local watch=$!
+  ( n=0; while true; do adb shell screenrecord --size "$rec" --bit-rate 1500000 --time-limit 170 "/sdcard/rec-$pass-$n.mp4" < /dev/null; n=$((n+1)); done ) > /dev/null 2>&1 & local recpid=$!
   local args="-qa-autoplay -qa-pass=$pass -qa-match-seconds=$secs -qa-profiler=$PROFILER"
   adb shell "am start -n $ACT -e unity '$args' -e qa '$args'" > "$OUT/start-$pass.txt" 2>&1
-  local start=$SECONDS result=timeout
+  local start=$SECONDS result=timeout relaunched=0
   while [ $((SECONDS-start)) -lt "$limit" ]; do
     if grep -q "TL_QA_DONE" "$OUT/logcat-$pass.txt"; then result=$(grep -m1 "TL_QA_DONE" "$OUT/logcat-$pass.txt" | sed 's/.*TL_QA_DONE //'); break; fi
     if [ $((SECONDS-start)) -gt 40 ] && [ -z "$(adb shell pidof "$PKG" | tr -d '\r')" ]; then result=crashed; break; fi
+    if [ $relaunched = 0 ] && [ $((SECONDS-start)) -gt 150 ] && ! grep -q "TL_QA_START" "$OUT/logcat-$pass.txt"; then relaunched=1; echo "$pass : pas de TL_QA_START après 150 s, relance" | tee -a "$OUT/result.txt"; adb shell am force-stop "$PKG"; sleep 2; adb shell "am start -n $ACT -e unity '$args' -e qa '$args'" >> "$OUT/start-$pass.txt" 2>&1; fi
     sleep 5
   done
   echo "$pass : $result après $((SECONDS-start)) s" | tee -a "$OUT/result.txt"
@@ -35,7 +37,7 @@ run_pass() { # nom taille densité taille-enregistrement secondes-de-match déla
   sleep 2; kill "$watch" 2>/dev/null; kill "$logpid" 2>/dev/null
   adb shell am force-stop "$PKG"
 }
-run_pass unfolded 2152x1840 420 1076x920 "$SECS" 900
-run_pass folded 904x2316 420 452x1158 "$SECS_FOLDED" 600
+run_pass unfolded 1076x920 210 1076x920 "$SECS" 900
+run_pass folded 452x1158 210 452x1158 "$SECS_FOLDED" 600
 adb shell wm size reset; adb shell wm density reset
-kill $(jobs -p) 2>/dev/null; pkill -f "tail -n +1 -F" 2>/dev/null; true
+kill $(jobs -p) 2>/dev/null; pkill -f "tail -n +1 -F" 2>/dev/null; pkill -f screenrecord 2>/dev/null; exit 0

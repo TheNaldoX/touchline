@@ -164,7 +164,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           ls -l /dev/kvm; nproc; free -g | head -2
 
-      - name: Émulateur Android 14 x86_64 (écran du Fold déplié) et parcours du jeu
+      - name: Émulateur Android 14 x86_64 (écran du Fold déplié, demi-résolution) et parcours du jeu
         uses: reactivecircus/android-emulator-runner@v2
         env:
           QA_MATCH_SECONDS: ${{ needs.meta.outputs.match_seconds }}
@@ -179,7 +179,7 @@ jobs:
           cores: 4
           force-avd-creation: true
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swangle_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
           pre-emulator-launch-script: bash tools/qa/avd-config.sh
           script: bash tools/qa/run-emulator.sh apk/Touchline-QA-x86_64.apk qa-out
 

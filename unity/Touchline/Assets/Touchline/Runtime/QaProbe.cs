@@ -38,7 +38,7 @@ namespace Touchline
     // et un résumé par écran à la fin. Les valeurs de ProfilerRecorder valent pour l'image précédente.
     public sealed class QaMetrics : MonoBehaviour
     {
-        const float HitchMs=50,BigHitchMs=100;const int MaxHitchLines=300,WarmupFrames=120;
+        const float HitchMs=50,BigHitchMs=100;const int MaxHitchLines=300;const float WarmupSeconds=8; // démarrage du processus (chargement), non attribué à un écran
         sealed class Bucket{public readonly List<float> ms=new List<float>();public int h50,h100,gcFrames,gcHitch;public long alloc;public float seconds;}
         readonly Dictionary<string,Bucket> buckets=new Dictionary<string,Bucket>();
         readonly List<(float t,float ms,string ctx,int gc,long alloc,double main)> hitches=new List<(float,float,string,int,long,double)>();
@@ -48,7 +48,7 @@ namespace Touchline
         void Update()
         {
             frame++;float ms=Time.unscaledDeltaTime*1000;if(frame<=2)return;
-            string ctx=frame<=WarmupFrames?"boot":(QaProbe.Dynamic!=null?QaProbe.Dynamic():QaProbe.Context);
+            string ctx=Time.realtimeSinceStartup-t0<WarmupSeconds?"boot":(QaProbe.Dynamic!=null?QaProbe.Dynamic():QaProbe.Context);
             int gc=GC.CollectionCount(0),gcd=gc-lastGc;lastGc=gc;long alloc=allocBytes.Valid?allocBytes.LastValue:-1;double main=mainThread.Valid?mainThread.LastValue/1e6:-1;
             if(!buckets.TryGetValue(ctx,out var b))buckets[ctx]=b=new Bucket();
             b.ms.Add(ms);b.seconds+=ms/1000;if(gcd>0)b.gcFrames++;if(alloc>0)b.alloc+=alloc;
