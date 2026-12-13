@@ -247,7 +247,13 @@ namespace Touchline
 
             // Gestes : nouveau geste → emplacement libre, fondu d'entrée, temps calé sur le contact.
             bool acting=MecanimAction(actor,out var clipName,out var simContact),turnGesture=false;
-            string celebrationClip=ReactionClip(actor.actionSequence,poseSpeed,context.reaction);
+            // Le geste de réaction est choisi après ReactionDecisionDelay (le buteur freine puis repart : sa vitesse à t=0 ne dit rien) puis gardé jusqu'à la fin de la réaction, sans repasser de Knee Slide à Arms Out Run.
+            string celebrationClip=null;
+            if(context.reaction!=0&&context.reactionTime>=ReactionDecisionDelay){
+                if(reactionLock!=null&&context.reaction==reactionLockSide&&context.reactionTime>=reactionLockTime)celebrationClip=reactionLock;
+                else{celebrationClip=ReactionClip(actor.actionSequence,poseSpeed,context.reaction);reactionLock=celebrationClip;reactionLockSide=context.reaction;}
+                reactionLockTime=context.reactionTime;
+            }else{reactionLock=null;reactionLockTime=-1;}
             bool celebrating=!acting&&celebrationClip!=null&&context.reactionTime>=0&&context.reactionTime<3&&(actor.action=="idle"||actor.action=="run");
             if(celebrating){acting=true;clipName=celebrationClip;mecanimPhased=true;}
             if(!acting)acting=turnGesture=MecanimSharpTurn(actor,poseSpeed,carrying,out clipName);else turning=false;
@@ -465,6 +471,8 @@ namespace Touchline
         // Buteur qui court : bras écartés. Équipe qui encaisse, à l'arrêt : abattement (tête basse, mains sur les hanches).
         const float ArmsOutMinSpeed=1.5f; // m/s : en dessous, le buteur marche ou s'arrête
         float armsOutPhase;
+        const float ReactionDecisionDelay=.25f; // s après le but : vitesse du buteur fiable pour choisir le geste
+        string reactionLock;int reactionLockSide;float reactionLockTime=-1;
         string ReactionClip(int sequence,float poseSpeed,int reaction)
         {
             if(reaction==-1)return poseSpeed<ReceiveMaxSpeed&&MecanimClips.ContainsKey(DejectedClip)?DejectedClip:null;
