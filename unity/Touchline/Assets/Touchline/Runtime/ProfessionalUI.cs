@@ -24,7 +24,7 @@ namespace Touchline
         {
             var s=Scroll(content);var f=Career.NextFixture();Heading(s,"Le rendez-vous");if(f==null){Text(s,"Aucun match restant. Continuez jusqu’à la nouvelle saison.");return;}
             var card=Card(s,"dashboard-hero");Text(card,Career.CompetitionName(Database,f.league).ToUpper(French),"eyebrow");Text(card,ClubName(f.home)+"\ncontre "+ClubName(f.away),"display-title");Text(card,FixtureDay(f)+" · "+(f.venue??"Stade de "+ClubName(f.home)));Text(card,f.published?"Calendrier publié · "+f.source:"Calendrier de votre carrière","footnote");
-            Text(s,Career.StaffAdvice(Database));var controls=Row(s);Button(controls,"Composition",()=>Navigate("Tactique"));Button(controls,"Conférence",()=>Navigate("Presse"));Button(controls,"Entrer sur le terrain",()=>RunDecision(()=>StartCareerMatch(false))).AddToClassList("primary");Button(controls,"Déléguer à l’adjoint",()=>RunDecision(()=>StartCareerMatch(true)));
+            Text(s,Career.StaffAdvice(Database));var controls=Row(s);Button(controls,"Composition",()=>Navigate("Tactique"));Button(controls,"Conférence",()=>Navigate("Presse"));Button(controls,"Entrer sur le terrain",()=>RunDecision(()=>StartCareerMatch(false))).AddToClassList("primary");Button(controls,"Déléguer à l’adjoint",()=>RunDecision(()=>StartCareerMatch(true)));Button(controls,"Match rapide",()=>RunDecision(()=>StartCareerMatch(true,true))).name="match-quick";
             var unavailable=Career.lineup.Where(id=>!Career.Available(id)).Select(id=>Database.Find(id).name).ToArray();if(unavailable.Length>0)Text(s,"À remplacer : "+string.Join(", ",unavailable)+". L’adjoint complétera le onze si vous lancez directement.","notice");
         }
         void RecruitmentPage()=>RecruitmentWorkspace();
@@ -242,6 +242,7 @@ namespace Touchline
             Text(s,"L’interface s’adapte à l’écran ouvert ou fermé. Ce réglage change les textes et les commandes, indépendamment de la qualité 3D.","muted");
             var motion=new Toggle("Réduire les animations de l’interface"){value=!MotionEnabled};s.Add(motion);motion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("reduce-motion",e.newValue?1:0);PlayerPrefs.Save();root.EnableInClassList("reduce-motion",e.newValue);});
             var volume=new Slider("Volume des hymnes",0,1){value=PlayerPrefs.GetFloat("music-volume",.55f)};s.Add(volume);volume.RegisterValueChangedCallback(e=>{PlayerPrefs.SetFloat("music-volume",e.newValue);if(anthem!=null)anthem.volume=e.newValue;});
+            NotificationSettings(s);
             Heading(s,"Dernières images en match");Text(s,MatchPerformanceText()).name="match-performance-summary";Text(s,"Les pauses et les menus ne remplacent pas cette mesure. Changer de qualité ou lancer un nouveau match réinitialise l’échantillon.","muted");Button(s,"Copier le diagnostic",()=>{GUIUtility.systemCopyBuffer=MatchDiagnostic;Message("Diagnostic copié.");});Button(s,"Exporter le diagnostic",()=>{var path=System.IO.Path.Combine(Application.persistentDataPath,"performance.txt");System.IO.File.WriteAllText(path,MatchDiagnostic);Message("Diagnostic enregistré : "+path);});Button(s,"Signaler un problème",ReportProblem).name="report-problem";
             if(!fromLaunch){
                 Heading(s,"Votre carrière");var actions=Row(s);

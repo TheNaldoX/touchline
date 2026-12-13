@@ -27,6 +27,8 @@ namespace Touchline.Core
         // Retirement chance multipliers: established (72+) and star (80+) players
         // play on longer; a player already without a club stops sooner.
         const float RetireEstablished=.7f,RetireStar=.4f,RetireWithoutClub=1.5f;
+        // Condition physique : un joueur usé (condition basse, ou longue indisponibilité à 33 ans et plus) s'arrête plus tôt.
+        const float RetireLowFitness=1.25f,RetireLowFitnessBelow=70f,RetireLongInjuryChance=.5f;const int RetireLongInjuryDays=180,RetireLongInjuryAge=33;
         static readonly float[] RetirementByAge={.04f,.10f,.18f,.28f,.40f,.55f}; // ages 31 to 36
         public bool ChoosesToRetire(PlayerData p,Employment contract)
         {
@@ -37,6 +39,8 @@ namespace Touchline.Core
             bool free=p.team=="free"||contract==null||contract.club!=p.team;
             if(!free&&(contract.until>life.day+21||contract.IsLoan))return false;
             float chance=RetirementByAge[Math.Min(age-31,RetirementByAge.Length-1)]*(p.rating>=80?RetireStar:p.rating>=72?RetireEstablished:1f)*(free&&p.team=="free"?RetireWithoutClub:1f);
+            if(p.fitness<RetireLowFitnessBelow)chance*=RetireLowFitness;
+            if(age>=RetireLongInjuryAge&&p.unavailableDays>=RetireLongInjuryDays)chance=Math.Max(chance,RetireLongInjuryChance);
             // Stable per player and season: no draw from the career generator.
             return StableIdentity("retire:"+p.id+":"+world.year)%1000<chance*1000;
         }
@@ -75,7 +79,7 @@ namespace Touchline.Core
                 }
                 if(p.age>31){p.rating=Math.Max(25,p.rating-(p.Goalkeeper?.5f:1.3f));p.potential=Math.Max(p.rating,p.potential-1);foreach(var a in p.attributes??Array.Empty<AttributeValue>()){bool physical=a.key=="sprintSpeed"||a.key=="acceleration"||a.key=="stamina";a.value=Mathx.Clamp(a.value-(physical?1.8f:p.Goalkeeper?.35f:.6f),10,99);}}
                 if(p.age>=RetirementThreshold(p)||ChoosesToRetire(p,contracts.TryGetValue(p.id,out var endingContract)?endingContract:null)||contracts.TryGetValue(p.id,out var retirementContract)&&retirementContract.retirement>=0&&retirementContract.retirement<=life.day){
-                    bool managed=p.team==club;ArchiveRetiredPlayer(p);p.team="retired";if(contracts.TryGetValue(p.id,out var employment)){employment.club="retired";CloseRetiredLoan(employment);}
+                    bool managed=p.team==club;string formerTeam=p.team;ArchiveRetiredPlayer(p);p.team="retired";SecondCareerAtRetirement(db,p,formerTeam);if(contracts.TryGetValue(p.id,out var employment)){employment.club="retired";CloseRetiredLoan(employment);}
                     life.players.RemoveAll(x=>x.id==p.id);
                     if(managed)Mail("Secrétariat","Retraite effective",p.name+" met un terme à sa carrière.",p.id);
                 }else if(p.team.StartsWith("academy-")&&p.age>=22){
