@@ -16,6 +16,12 @@ LEAGUES = {  # id du jeu -> titre de l'article de saison (Wikipedia anglais)
     "fra.2": "Ligue 2", "eng.2": "EFL Championship", "esp.2": "Segunda División", "ger.2": "2. Bundesliga", "ita.2": "Serie B",
     "por.1": "Primeira Liga", "ned.1": "Eredivisie", "bel.1": "Belgian Pro League", "tur.1": "Süper Lig", "sco.1": "Scottish Premiership",
 }
+CLUB_HINTS = {  # ville (premier lien du tableau de saison) -> article du club
+    "Frosinone": "Frosinone Calcio", "Monza": "AC Monza", "Venice": "Venezia FC", "Arezzo": "SS Arezzo", "Ascoli Piceno": "Ascoli Calcio 1898 FC",
+    "Avellino": "US Avellino 1912", "Catanzaro": "US Catanzaro 1929", "Cesena": "Cesena FC", "Cremona": "US Cremonese", "Padua": "Calcio Padova",
+    "Palermo": "Palermo FC", "Bolzano": "FC S\u00fcdtirol", "Spiesen-Elversberg": "SV Elversberg", "Wolfsburg": "VfL Wolfsburg", "Osnabr\u00fcck": "VfL Osnabr\u00fcck",
+    "Gelsenkirchen": "FC Schalke 04", "Arouca, Portugal": "F.C. Arouca", "Funchal": "C.S. Mar\u00edtimo", "The Hague": "ADO Den Haag",
+}
 API = "https://en.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
 last = [0.0]
@@ -213,12 +219,8 @@ def main():
             for t in cands:
                 sq = club_squad(t)
                 if sq and sq["players"]: break
-            if (not sq or not sq["players"]) and not re.match(r"^\d{4}|^Regions|^Provinces", cands[0]):
-                # la ligne ne donne que la ville : recherche de l'article du club (verifie par la presence d'un effectif)
-                d = call(API, action="query", list="search", srsearch="%s %s football club" % (cands[0].split(",")[0], LEAGUES[lg]), srlimit="4", srnamespace="0")
-                for hit in d.get("query", {}).get("search", []):
-                    t = hit["title"]
-                    if t in cands or re.match(r"^\d{4}", t): continue
+            if not sq or not sq["players"]:
+                for t in [CLUB_HINTS[c] for c in cands if c in CLUB_HINTS]:   # la ligne ne donne que la ville : titre connu de l'article du club
                     sq = club_squad(t)
                     if sq and sq["players"]: break
             if sq: sq["title"] = RESOLVED.get(t, t)
