@@ -144,9 +144,10 @@ namespace Touchline
         bool matchLoading;
         System.Collections.IEnumerator CreateArenaSteps(MatchSimulation sim,Action done)
         {
-            matchLoading=true;matchAnalysisTab="Statistiques";allMatchEvents=false;if(arena!=null)Destroy(arena.gameObject);
-            var created=new GameObject("Native Unity match").AddComponent<MatchArena>();arena=created;
+            matchLoading=true;matchAnalysisTab="Statistiques";allMatchEvents=false;if(arena!=null)Destroy(arena.gameObject);arena=null; // arena reste null tant que la construction n'est pas finie : l'interface ne doit pas toucher une arène à moitié prête
+            var created=new GameObject("Native Unity match").AddComponent<MatchArena>();
             var steps=created.InitializeSteps(Database,sim);while(steps.MoveNext())yield return null;
+            arena=created;
             arena.Broadcast.SetMode(MatchBroadcast.ResolveMode(PlayerPrefs.GetInt("match-view-mode",-1),PlayerPrefs.GetInt("match-highlights",1)));arena.Broadcast.QuietSpeed=PlayerPrefs.GetInt(sim.State.HalfDuration==2700?"match-quiet-speed-full":"match-quiet-speed",sim.State.HalfDuration==2700?60:12);arena.PlayerSelected=PlayerProfile;arena.SaveRequested=Save;arena.gameObject.SetActive(page=="Match");
             matchLoading=false;done?.Invoke();
         }
