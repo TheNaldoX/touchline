@@ -105,7 +105,7 @@ namespace Touchline
             bool fullClock=Career.match.HalfDuration==2700;int[] rates=fullClock?new[]{24,60,120}:new[]{8,12,24};var pacing=new DropdownField("Chrono pendant les périodes calmes",new List<string>{"×"+rates[0]+" · plus de temps pour analyser","×"+rates[1]+" · équilibré","×"+rates[2]+" · rapide"},Math.Max(0,Array.IndexOf(rates,arena.Broadcast.QuietSpeed)));settings.Add(pacing);pacing.RegisterValueChangedCallback(e=>{arena.Broadcast.QuietSpeed=rates[pacing.index];PlayerPrefs.SetInt(fullClock?"match-quiet-speed-full":"match-quiet-speed",arena.Broadcast.QuietSpeed);});
             pacing.SetEnabled(arena.Broadcast.Enabled);mode.RegisterValueChangedCallback(_=>pacing.SetEnabled(arena.Broadcast.Enabled));
             Text(settings,"Chaque action reste simulée. Les moments dangereux reviennent automatiquement en 3D. Les fiches et la tactique mettent la rencontre en pause.","muted");
-            Button(settings,"Fluidité du match",MatchPerformance);
+            Button(settings,"Fluidité du match",MatchPerformance);Button(settings,"Signaler un problème",ReportProblem).name="match-report-problem";
             Button(settings,"Déléguer la fin",()=>Confirm("Confier la fin à l’adjoint ?","Le résultat sera enregistré dans votre carrière.",()=>DelegateMatch(arena.Simulation)));
             var resume=Button(panel,"Reprendre le match",()=>{CloseModal();if(Career.match.halfTime)arena.Simulation.ResumeHalf();arena.Paused=Career.match.finished;});resume.name="match-options-resume";resume.AddToClassList("primary");
         }

@@ -19,11 +19,11 @@ namespace Touchline
         string SavePath=>CareerFilePath;
         void Awake()
         {
-            Instance=this;Application.targetFrameRate=60;Screen.sleepTimeout=SleepTimeout.NeverSleep;gameObject.AddComponent<RenderBudget>();
+            Instance=this;LogRing.Install();Application.targetFrameRate=60;Screen.sleepTimeout=SleepTimeout.NeverSleep;gameObject.AddComponent<RenderBudget>();
             Database=TouchlineCatalogue.Load();
             Career=new Career();
             document=GetComponent<UIDocument>()??gameObject.AddComponent<UIDocument>();document.panelSettings=Instantiate(Resources.Load<PanelSettings>("TouchlinePanel"));ApplyViewport();root=document.rootVisualElement;
-            root.styleSheets.Add(Resources.Load<StyleSheet>("UI/Touchline"));root.AddToClassList("app");root.RegisterCallback<GeometryChangedEvent>(e=>{bool small=!InterfaceViewport.WideLayout(e.newRect.width,e.newRect.height);bool narrow=e.newRect.width<600;bool shortWide=e.newRect.width>=InterfaceViewport.WideLayoutMinWidth&&e.newRect.height<InterfaceViewport.WideLayoutMinHeight;bool changed=small!=compact||narrow!=root.ClassListContains("narrow")||shortWide!=root.ClassListContains("short-wide");compact=small;root.EnableInClassList("narrow",narrow);root.EnableInClassList("short-wide",shortWide);if(changed)root.schedule.Execute(ReflowInterface);});InitializeLaunchExperience();
+            root.styleSheets.Add(Resources.Load<StyleSheet>("UI/Touchline"));root.AddToClassList("app");root.RegisterCallback<GeometryChangedEvent>(e=>{bool small=!InterfaceViewport.WideLayout(e.newRect.width,e.newRect.height);bool narrow=e.newRect.width<600;bool shortWide=e.newRect.width>=InterfaceViewport.WideLayoutMinWidth&&e.newRect.height<InterfaceViewport.WideLayoutMinHeight;bool changed=small!=compact||narrow!=root.ClassListContains("narrow")||shortWide!=root.ClassListContains("short-wide");compact=small;root.EnableInClassList("narrow",narrow);root.EnableInClassList("short-wide",shortWide);if(changed)root.schedule.Execute(ReflowInterface);});InitializeLaunchExperience();if(QaProbe.Requested)StartCoroutine(QaAutoplayRoutine());
         }
         void Update()
         {

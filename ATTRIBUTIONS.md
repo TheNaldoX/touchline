@@ -349,3 +349,10 @@ Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon
 | Óscar Mingueza | Yuliia Perekopaiko | CC BY-SA 4.0 | [Матч «Динамо» - «Барселона» 0-1. 2 ноября 2021 года. II — 1289659 (cropped).jpg](https://commons.wikimedia.org/wiki/File%3A%D0%9C%D0%B0%D1%82%D1%87_%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB_-_%C2%AB%D0%91%D0%B0%D1%80%D1%81%D0%B5%D0%BB%D0%BE%D0%BD%D0%B0%C2%BB_0-1._2_%D0%BD%D0%BE%D1%8F%D0%B1%D1%80%D1%8F_2021_%D0%B3%D0%BE%D0%B4%D0%B0._II_%E2%80%94_1289659_%28cropped%29.jpg) |
 | İlkay Gündoğan | User:Zafer | CC BY-SA 4.0 | [İlkay Gündoğan Galatasaray 20261123 (2) (cropped).JPG](https://commons.wikimedia.org/wiki/File%3A%C4%B0lkay_G%C3%BCndo%C4%9Fan_Galatasaray_20261123_%282%29_%28cropped%29.JPG) |
 | İrfan Kahveci | User:Zafer | CC BY-SA 4.0 | [İrfan Can Kahveci 17 Fenerbahçe 20260805 (3) (cropped).JPG](https://commons.wikimedia.org/wiki/File%3A%C4%B0rfan_Can_Kahveci_17_Fenerbah%C3%A7e_20260805_%283%29_%28cropped%29.JPG) |
+
+## Sources d'animation examinées (feat/blender-assets)
+| Source | Licence | Statut |
+|---|---|---|
+| SoccerKicks (github.com/larocs/SoccerKicks), penalties et coups francs | CC0 1.0 (LICENSE du dépôt, vérifiée) | Examinée, non intégrée : conversion vers le squelette Mixamo non faite (voir HANDOFF) |
+| CMU Graphics Lab Motion Capture Database | Conditions déjà copiées dans `Resources/Animations/CMU-terms.txt` ; site non joignable depuis cette session | Non utilisée dans ce lot |
+| HDM05 (MPI) | CC BY-SA 3.0 d'après la demande du propriétaire ; hôte non joignable, licence non vérifiée ; partage à l'identique | Non utilisée |
