@@ -6,6 +6,8 @@ Notes : EFEM.club / FMInside (avec autorisation). Notes utilisées avec l'accord
 
 Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, CC BY, CC BY-SA), redimensionnées. Données joueurs : Wikidata (CC0). Stades et capacités des clubs : Wikidata (CC0, propriétés P115 et P1083). Blasons des clubs sans logo : dessins originaux générés par `tools/OpenData/make_crests.py` (aucun logo réel).
 
+Effectifs actuels des clubs : Wikipédia (anglais), sections « Current squad » des articles de club, licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), récupérés par l'API MediaWiki (`tools/OpenData/fetch_wikipedia_squads.py`, workflow `wikipedia-squads`) ; seuls les noms, numéros, postes et mentions de prêt sont repris, avec la révision de l'article et la date du relevé affichées dans « Sources et fiabilité ». Dates de naissance : Wikidata (CC0). Les joueurs ajoutés à partir de ces listes sont notés par le modèle ouvert Touchline.
+
 Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon modèle ouvert Touchline (docs/open-data.md).
 
 | Joueur | Auteur | Licence | Fichier |

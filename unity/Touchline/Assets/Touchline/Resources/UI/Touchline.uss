@@ -470,16 +470,18 @@ Button:disabled { opacity: .45; }
 .squad-search .unity-base-field__label { min-width: 95px; }
 .squad-filters { flex-wrap: nowrap; flex-shrink: 0; margin-bottom: 8px; }
 .squad-filters > DropdownField { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0 4px 0 0; }
-.squad-list { flex-grow: 1; min-height: 80px; }
-.squad-player-row { flex-direction: row; align-items: center; height: 82px; padding: 7px 10px; border-bottom-width: 1px; border-bottom-color: rgb(37,55,69); background-color: rgb(12,25,38); }
+.squad-filters > DropdownField { min-width: 120px; }
+.squad-list { flex-grow: 1; min-height: 88px; padding-top: 0; margin-top: 0; }
+.squad-list .unity-scroll-view__content-container { padding-top: 0; margin-top: 0; }
+.squad-player-row { flex-direction: row; align-items: center; height: 88px; min-height: 88px; padding: 8px 12px; box-sizing: border-box; border-bottom-width: 1px; border-bottom-color: rgb(37,55,69); background-color: rgb(12,25,38); }
 .squad-player-row.squad-even { background-color: rgb(18,33,47); }
 .squad-row-portrait { width: 48px; height: 60px; flex-shrink: 0; margin-right: 12px; background-color: rgb(25,46,60); border-radius: 7px; overflow: hidden; justify-content: center; align-items: center; }
 .squad-row-photo { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .squad-row-initials { color: rgb(150,183,196); font-size: 18px; -unity-font-style: bold; }
-.squad-row-copy { flex-grow: 1; flex-basis: 0; min-width: 0; }
-.squad-row-name { font-size: 16px; -unity-font-style: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.squad-row-detail { font-size: 12px; color: rgb(146,169,184); }
-.squad-row-status { font-size: 12px; color: rgb(125,215,188); }
+.squad-row-copy { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; overflow: hidden; margin-right: 6px; }
+.squad-row-name { font-size: 16px; -unity-font-style: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 3px 0 1px 0; min-height: 20px; }
+.squad-row-detail { font-size: 12px; color: rgb(146,169,184); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 1px 0; }
+.squad-row-status { font-size: 12px; color: rgb(125,215,188); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 1px 0; }
 .squad-row-fitness { width: 76px; margin: 0 14px; flex-shrink: 0; }
 .squad-row-condition { font-size: 16px; -unity-text-align: middle-right; }
 .squad-row-fitness > ProgressBar { height: 7px; margin-top: 6px; }
@@ -1362,7 +1364,7 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .squad-detail-actions { flex-wrap: wrap; margin-top: 8px; }
 .squad-detail-actions > Button { min-height: 48px; flex-grow: 1; margin: 2px; }
 .squad-player-row.squad-selected { background-color: rgb(24,60,62); border-left-width: 3px; border-left-color: rgb(131,230,200); }
-.squad-fav { min-width: 48px; min-height: 48px; padding: 0; margin: 0 2px 0 0; font-size: 22px; background-color: rgba(0,0,0,0); border-width: 0; color: rgb(146,169,184); flex-shrink: 0; }
+.squad-fav { min-width: 48px; min-height: 48px; padding: 0; margin: 0 2px 0 6px; font-size: 22px; background-color: rgba(0,0,0,0); border-width: 0; color: rgb(146,169,184); flex-shrink: 0; }
 .squad-fav-on { color: rgb(242,201,76); }
 .form-strip { flex-wrap: wrap; align-items: center; margin: 2px 0 8px; }
 .form-chip { width: 30px; height: 30px; margin: 0 4px 0 0; border-radius: 15px; -unity-text-align: middle-center; -unity-font-style: bold; font-size: 14px; color: rgb(10,24,30); }
@@ -1375,7 +1377,7 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .manager-favourites { margin-top: 8px; }
 .squad-sort-dir { min-width: 48px; }
 .squad-split-on .squad-row-fitness { display: none; }
-.squad-split-on .squad-row-name { white-space: normal; }
+.squad-split-on .squad-row-name { white-space: nowrap; }
 .squad-detail { width: 280px; overflow: hidden; }
 .squad-detail Label { margin-top: 2px; margin-bottom: 2px; }
 .squad-detail .section-title { font-size: 20px; }

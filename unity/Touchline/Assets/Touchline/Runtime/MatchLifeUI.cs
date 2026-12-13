@@ -42,7 +42,7 @@ namespace Touchline
             Metric(traits,"AÉRIEN",r.aerial.ToString("0"),"Nous : "+r.ownAerial.ToString("0"));Metric(traits,"VITESSE",r.pace.ToString("0"),"Nous : "+r.ownPace.ToString("0"));
             Metric(traits,"COUPS ARRÊTÉS",r.setPieces.ToString("0"),"Nous : "+r.ownSetPieces.ToString("0"));Metric(traits,"DISCIPLINE",r.discipline.ToString("0"),"Nous : "+r.ownDiscipline.ToString("0"));
             Heading(s,"Joueurs clés");
-            foreach(var p in r.keyPlayers){var card=Card(s);Text(card,p.name+" · "+p.position+" · "+Mathf.RoundToInt(p.rating),"section-title");Text(card,p.note,"muted");}
+            foreach(var p in r.keyPlayers){var card=Card(s);Text(card,p.name+" · "+FrenchFootballPositions.Short(p.position)+" · "+Mathf.RoundToInt(p.rating),"section-title");Text(card,p.note,"muted");}
             Heading(s,"Points forts");foreach(var t in r.strengths)Text(s,"+ "+t);if(r.strengths.Count==0)Text(s,"Rien de marquant relevé.","muted");
             Heading(s,"Points faibles");foreach(var t in r.weaknesses)Text(s,"- "+t);if(r.weaknesses.Count==0)Text(s,"Aucune faille évidente.","muted");
             Heading(s,"Consignes conseillées par l’adjoint");
@@ -65,7 +65,7 @@ namespace Touchline
                 foreach(var p in Database.Squad(Career.club).OrderByDescending(p=>p.rating)){
                     var id=p.id;bool exempt=list.exempt.Contains(id),on=list.players.Contains(id);var row=Card(s);row.name="reg-"+k+"-"+id;
                     string badge=exempt?"Liste B":Career.IsClubTrained(Database,p,Career.club)?"Formé au club":Career.IsAssociationTrained(Database,p,Career.club)?"Formé dans la nation":"Non formé localement";
-                    Text(row,p.name+" · "+p.position+" · "+Mathf.RoundToInt(p.rating)+" · "+badge,"section-title");
+                    Text(row,p.name+" · "+FrenchFootballPositions.Short(p.position)+" · "+Mathf.RoundToInt(p.rating)+" · "+badge,"section-title");
                     var b=Button(row,exempt?"Inscrit d’office":on?"Retirer de la liste":"Inscrire",()=>RunDecision(()=>{if(on)Career.UnregisterPlayer(Database,k,id);else Career.RegisterPlayer(Database,k,id);}));b.SetEnabled(!exempt&&Career.WindowOpen);
                 }
             }
