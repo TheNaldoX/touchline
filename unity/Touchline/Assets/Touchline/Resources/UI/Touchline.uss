@@ -1416,7 +1416,7 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .tac-head { flex-wrap: wrap; flex-shrink: 0; justify-content: flex-start; align-items: center; margin-bottom: 2px; }
 .tac-head .heading { margin: 0 12px 0 0; font-size: 26px; }
 .tac-segment { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; background-color: rgb(14,25,38); border-radius: 10px; padding: 2px; margin: 0 8px 0 0; }
-.tac-segment > Button { min-height: 44px; min-width: 56px; margin: 0; padding: 4px 10px; font-size: 14px; border-width: 0; background-color: rgba(0,0,0,0); }
+.tac-segment > Button { min-height: 48px; min-width: 56px; margin: 0; padding: 4px 10px; font-size: 14px; border-width: 0; background-color: rgba(0,0,0,0); }
 .tac-pill { min-height: 48px; padding: 4px 14px; margin: 0 6px 0 0; border-radius: 24px; font-size: 14px; border-width: 1px; border-color: rgb(86,161,145); background-color: rgb(20,48,50); color: rgb(166,244,221); }
 .tac-pill.active { background-color: rgb(131,230,200); color: rgb(12,39,36); }
 .tac-head > .primary { margin-left: auto; min-height: 48px; padding: 4px 16px; }
@@ -1424,20 +1424,20 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .tac-tabs > Button { flex-grow: 1; flex-shrink: 1; min-width: 0; margin: 0; padding: 4px 6px; font-size: 14px; border-width: 0; background-color: rgba(0,0,0,0); -unity-text-align: middle-center; white-space: normal; }
 .tac-tabs > Button.active, .tac-segment > Button.active { background-color: rgb(28,65,60); color: rgb(166,244,221); }
 .tac-tools { flex-shrink: 0; flex-wrap: wrap; margin-bottom: 6px; }
-.tac-tools > .muted { flex-grow: 1; flex-shrink: 1; flex-basis: 240px; margin: 0 8px 0 0; }
+.tac-tools > .muted { flex-grow: 1; flex-shrink: 1; flex-basis: 160px; margin: 0 8px 0 0; }
 .tac-tools > .section-title { margin: 0 12px 0 0; font-size: 17px; }
 .tac-workspace { flex-direction: row; flex-wrap: nowrap; align-items: stretch; align-self: stretch; flex-grow: 1; flex-shrink: 1; min-height: 0; width: auto; }
 .tac-pitch-holder { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 0; align-items: center; justify-content: center; padding: 4px; }
-.tactics-workspace > .tac-side { flex-grow: 0; flex-shrink: 0; flex-basis: auto; width: 380px; min-width: 380px; max-width: 45%; padding: 0 0 0 10px; }
+.tactics-workspace > .tac-side { flex-grow: 0; flex-shrink: 0; flex-basis: auto; width: 320px; min-width: 300px; max-width: 42%; padding: 0 0 0 10px; }
 .tac-pitch { width: 100px; height: 140px; margin: 0; flex-shrink: 0; }
 .tac-field { position: absolute; left: 24px; right: 24px; top: 26px; bottom: 30px; }
-.tac-chip { position: absolute; width: 68px; align-items: center; background-color: rgba(0,0,0,0); border-width: 0; padding: 0; margin: 0; }
-.tac-dot { width: 36px; height: 36px; border-radius: 18px; border-width: 3px; background-color: rgb(14,30,28); align-items: center; justify-content: center; }
+.tac-chip { position: absolute; width: 64px; align-items: center; background-color: rgba(0,0,0,0); border-width: 0; padding: 0; margin: 0; }
+.tac-dot { width: 32px; height: 32px; border-radius: 16px; border-width: 3px; background-color: rgb(14,30,28); align-items: center; justify-content: center; }
 .tac-cond-good { border-color: rgb(110,225,150); }
 .tac-cond-mid { border-color: rgb(240,196,90); }
 .tac-cond-low { border-color: rgb(235,110,110); }
 .tac-number { font-size: 14px; -unity-font-style: bold; color: rgb(236,244,240); margin: 0; padding: 0; -unity-text-align: middle-center; }
-.tac-name { font-size: 12px; margin: 2px 0 0 0; padding: 0 4px; max-width: 68px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background-color: rgba(8,16,14,.62); border-radius: 6px; color: rgb(236,244,240); }
+.tac-name { font-size: 12px; margin: 2px 0 0 0; padding: 0 4px; max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background-color: rgba(8,16,14,.62); border-radius: 6px; color: rgb(236,244,240); }
 .tac-chip.selected-player .tac-dot { background-color: rgb(131,230,200); }
 .tac-chip.selected-player .tac-number { color: rgb(12,39,36); }
 .tac-chip.selected-player .tac-name { background-color: rgb(28,65,60); }
@@ -1486,7 +1486,8 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .unity-base-dropdown__checkmark { background-color: rgb(131,230,200); }
 /* Plié */
 .narrow .tac-head .heading { font-size: 22px; margin-right: 8px; }
-.narrow .tac-segment { flex-grow: 1; margin: 0 6px 0 0; }
+.narrow .tac-segment { flex-grow: 1; flex-basis: 100%; margin: 4px 0; }
+.narrow .tac-head > .tac-pill { margin-left: auto; margin-right: 0; }
 .narrow .tac-segment > Button { flex-grow: 1; min-width: 0; padding: 4px 4px; }
 .narrow .tac-head > .primary { margin: 4px 0 0 0; flex-basis: 100%; }
 .narrow .tac-tabs { flex-wrap: wrap; }

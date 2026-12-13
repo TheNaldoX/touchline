@@ -64,9 +64,15 @@ namespace Touchline
         void TacticsHeader()
         {
             var head=Row(content,"tactics-title");head.AddToClassList("tac-head");Heading(head,"Tactique");
+            bool narrowHead=root.ClassListContains("narrow");
+            if(narrowHead){
+            var advice=Button(head,"Adjoint",()=>{tacticalTab="Adjoint";placement=false;Build();});advice.name="tactics-adjoint";advice.AddToClassList("tac-pill");advice.tooltip="Lecture tactique de votre adjoint";advice.EnableInClassList("active",tacticalTab=="Adjoint");
+            }
             var shapes=new List<string>{"4-3-3","4-4-2","4-2-3-1","3-4-2-1"};var seg=Row(head,"tac-segment");seg.name="tactics-formation";
             foreach(var shape in shapes){string value=shape;var b=Button(seg,value,()=>{if(value==Career.tactic.formation)return;try{Career.ChangeTacticalFormation(Database,value);lineupUndo=null;SaveSoon();Build();}catch(Exception error){Message(error.Message);}});b.name="tactics-formation-"+value;b.EnableInClassList("active",value==Career.tactic.formation);}
+            if(!narrowHead){
             var advice=Button(head,"Adjoint",()=>{tacticalTab="Adjoint";placement=false;Build();});advice.name="tactics-adjoint";advice.AddToClassList("tac-pill");advice.tooltip="Lecture tactique de votre adjoint";advice.EnableInClassList("active",tacticalTab=="Adjoint");
+            }
             if(Career.match!=null){var back=Button(head,"Retour au match",()=>Navigate("Match"));back.name="tactics-return-match";back.AddToClassList("primary");}
             var tabs=Row(content,"tactics-tabs");tabs.AddToClassList("tac-tabs");
             foreach(var name in new[]{"Composition","Rôles","Avec ballon","Sans ballon","Transitions","Coups arrêtés","Plans"}){string tab=name;var b=Button(tabs,tab,()=>{tacticalTab=tab;placement=false;Build();});b.EnableInClassList("active",tab==tacticalTab);}
@@ -77,7 +83,21 @@ namespace Touchline
         {
             var ws=new VisualElement();ws.AddToClassList("tactics-workspace");ws.AddToClassList("tac-workspace");content.Add(ws);
             if(withPitch){var holder=new VisualElement();holder.AddToClassList("tac-pitch-holder");ws.Add(holder);CreateTacticalPitch(holder,withBall,allowPlacement);holder.RegisterCallback<GeometryChangedEvent>(_=>FitTacticalPitch(holder));}
-            var side=Scroll(ws);side.AddToClassList("tactics-bench");side.AddToClassList("tac-side");tacticsOuter=side;return side;
+            var side=Scroll(ws);side.AddToClassList("tactics-bench");side.AddToClassList("tac-side");tacticsOuter=side;
+            if(root.ClassListContains("narrow")){var fixedHolder=ws.Q(className:"tac-pitch-holder");ws.RegisterCallback<GeometryChangedEvent>(_=>FitNarrowWorkspace(ws,fixedHolder));ws.schedule.Execute(()=>FitNarrowWorkspace(ws,fixedHolder)).StartingIn(50);}
+            return side;
+        }
+
+        // Plié : hauteur explicite jusqu'à la barre du bas (le terrain en haut, le panneau défilant dessous).
+        // Fraction de la hauteur du plan de travail donnée au terrain.
+        const float TacNarrowPitchShare=.46f;
+        void FitNarrowWorkspace(VisualElement ws,VisualElement holder)
+        {
+            if(ws.panel==null)return;float limit=root.worldBound.yMax;
+            foreach(var bar in new[]{root.Q(className:"navigation"),root.Q(className:"quick-bar")})if(bar!=null&&bar.worldBound.yMin>ws.worldBound.yMin)limit=Mathf.Min(limit,bar.worldBound.yMin);
+            float h=Mathf.Max(220,limit-ws.worldBound.yMin-8);
+            if(Mathf.Abs(ws.resolvedStyle.height-h)>1){ws.style.height=h;ws.style.flexGrow=0;ws.style.flexShrink=0;}
+            if(holder!=null){float ph=h*TacNarrowPitchShare;if(Mathf.Abs(holder.resolvedStyle.height-ph)>1){holder.style.height=ph;holder.style.flexGrow=0;holder.style.flexShrink=0;}}
         }
 
         // Le terrain remplit la zone disponible en gardant ses proportions : jamais coupé.
