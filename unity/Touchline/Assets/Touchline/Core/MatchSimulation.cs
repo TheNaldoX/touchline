@@ -47,11 +47,27 @@ namespace Touchline.Core
             for(int i=0;i<22;i++){var id=(i<11?own:other)[i%11];m.actors[i]=new Actor{id=id,side=i/11,slot=i%11,fitness=db.Find(id).fitness};m.used.Add(id);}
             var sim=new MatchSimulation(db,m);sim.PlaceKickoffPlayers(0);sim.Restart("kickoff",0,new Point(),2);return sim;
         }
-        public static Tactic OpponentTactic(Database db,string club,string[] opposition)
+        // Match entre deux selections : 11 choisis par le manager contre le meilleur onze d'une nation adverse (les 23 de chaque camp servent aux remplacements).
+        public static MatchSimulation CreateNational(Database db,Tactic homeTactic,string home,string[] own,string away,List<PlayerData> opponentPool,List<string> homeSquad,uint seed=731,int periodSeconds=2700)
+        {
+            if(periodSeconds!=360&&periodSeconds!=2700)throw new ArgumentOutOfRangeException(nameof(periodSeconds));
+            if(home==away)throw new ArgumentException("Choisissez une autre nation.");
+            if(own.Length!=11||own.Distinct().Count()!=11||own.Any(id=>db.Find(id)==null))throw new ArgumentException("Le onze doit contenir onze joueurs distincts.");
+            var awayTactic=OpponentTactic(db,t=>Career.SelectFrom(opponentPool,t),own);var other=Career.SelectFrom(opponentPool,awayTactic);
+            var m=new MatchState{home=home,away=away,seed=seed,homeTactic=homeTactic,awayTactic=awayTactic,actors=new Actor[22],engineVersion=4,awayBaseLine=awayTactic.line,awayBaseTempo=awayTactic.tempo,awayBaseRisk=awayTactic.mentality};
+            m.homeSquad=homeSquad.ToList();m.awaySquad=opponentPool.Select(p=>p.id).ToList();
+            m.homeForm=MatchDayForm(seed,0);m.awayForm=MatchDayForm(seed,1);m.venueSide=0;
+            m.periodSeconds=periodSeconds;m.nextMedicalCheck=m.SecondsPerMinute;m.awayReviewAt=60*m.SecondsPerMinute;
+            m.awayTacticalReviewAt=15*m.SecondsPerMinute;m.awayBaseDefensiveWidth=awayTactic.defensiveWidth;m.awayBasePress=awayTactic.pressing;
+            for(int i=0;i<22;i++){var id=(i<11?own:other)[i%11];m.actors[i]=new Actor{id=id,side=i/11,slot=i%11,fitness=db.Find(id).fitness};m.used.Add(id);}
+            var sim=new MatchSimulation(db,m);sim.PlaceKickoffPlayers(0);sim.Restart("kickoff",0,new Point(),2);return sim;
+        }
+        public static Tactic OpponentTactic(Database db,string club,string[] opposition)=>OpponentTactic(db,t=>Career.Select(db,club,t),opposition);
+        static Tactic OpponentTactic(Database db,Func<Tactic,string[]> pick,string[] opposition)
         {
             var best=new Tactic();float score=float.MinValue;
-            foreach(var shape in new[]{"4-3-3","4-4-2","4-2-3-1","3-4-2-1"}){var candidate=new Tactic();candidate.SetFormation(shape);var ids=Career.Select(db,club,candidate);float fit=0;for(int i=0;i<11;i++)fit+=db.Find(ids[i]).rating*db.Find(ids[i]).Fit(candidate.withoutBall[i].role);if(fit>score){score=fit;best=candidate;}}
-            var lineup=Career.Select(db,club,best).Select(db.Find).ToArray();float difference=(float)(lineup.Average(p=>p.rating)-opposition.Select(db.Find).Average(p=>p.rating));
+            foreach(var shape in new[]{"4-3-3","4-4-2","4-2-3-1","3-4-2-1"}){var candidate=new Tactic();candidate.SetFormation(shape);var ids=pick(candidate);float fit=0;for(int i=0;i<11;i++)fit+=db.Find(ids[i]).rating*db.Find(ids[i]).Fit(candidate.withoutBall[i].role);if(fit>score){score=fit;best=candidate;}}
+            var lineup=pick(best).Select(db.Find).ToArray();float difference=(float)(lineup.Average(p=>p.rating)-opposition.Select(db.Find).Average(p=>p.rating));
             best.line=Mathx.Clamp(.45f+difference*.015f,.2f,.72f);best.pressing=Mathx.Clamp(.45f+difference*.01f+((float)lineup.Average(p=>p.Attribute("stamina"))-70)*.008f,.25f,.8f);best.directness=Mathx.Clamp(.5f-difference*.012f,.3f,.75f);best.counterAttack=difference< -3;best.counterPress=best.pressing>.65f;return best;
         }
         public int Direction(int side)=>(side==0?1:-1)*(State.period==2?-1:1);

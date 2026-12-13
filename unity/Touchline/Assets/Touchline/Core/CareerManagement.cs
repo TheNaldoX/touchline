@@ -73,6 +73,7 @@ namespace Touchline.Core
         {
             EnsureLife(db);OffPitch(allowSuspended:true,requireEmployment:false);if(match?.finished==true&&!life.recordedMatch)RecordMatch(db);
             if(life.day>=life.nextFixture)throw new InvalidOperationException("Une rencontre est prévue aujourd’hui. Jouez-la ou déléguez-la avant de continuer.");
+            if(NationalMatchBlocking())throw new InvalidOperationException("Un match de sélection est prévu aujourd’hui. Jouez-le ou simulez-le depuis l’écran Sélection avant de continuer.");
             DeadlineFinish(db);life.day++;SynchronizePlayerAges(db);ProcessLoanParentWageChanges(db);StaffDay(db);DepthDay(db);PromiseDay(db);MoodDay(db);ClauseRisesDay(db);ReleaseClauseDay(db);
             foreach(var p in life.players){var injury=Injury(p.id);
                 if(injury!=null){if(p.promiseUntil>=0)p.promiseUntil++;if(injury.treatment=="pending"&&life.day-injury.opened>=2){injury.treatment="conservative";Mail("Staff médical","Soins conservateurs engagés",db.Find(p.id).name+" : nous engageons les soins conservateurs en attendant une éventuelle autre décision.",p.id,"medical");}

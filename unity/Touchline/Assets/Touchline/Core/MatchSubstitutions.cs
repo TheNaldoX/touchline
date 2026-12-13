@@ -38,7 +38,7 @@ namespace Touchline.Core
         {
             if(side<0||side>1||slot<0||slot>10||State.finished||State.substitutions[side]>=5)throw new InvalidOperationException("Changement indisponible.");
             var p=incoming!=null&&roster.ContainsKey(incoming)?roster[incoming]:null;var windows=side==0?State.homeWindows:State.awayWindows;
-            if(p==null||p.unavailableDays>0||p.team!=(side==0?State.home:State.away)||State.used.Contains(incoming))throw new InvalidOperationException("Ce joueur ne peut pas entrer.");
+            if(p==null||p.unavailableDays>0||!State.BelongsTo(p,side)||State.used.Contains(incoming))throw new InvalidOperationException("Ce joueur ne peut pas entrer.");
             if(!State.halfTime&&!windows.Contains(State.clock)&&windows.Count>=3)throw new InvalidOperationException("Trois fenêtres de remplacement déjà utilisées.");
             if(State.actors[side*11+slot].sentOff)throw new InvalidOperationException("Un joueur exclu ne peut pas être remplacé.");
         }

@@ -27,6 +27,9 @@ Création de carrière en étapes (base de sauvegarde et monde hors fil principa
 ## feat/fm-gaps-2 (Claude, 2026-12-13)
 Discipline IA, rechutes typées, tirages de coupe, entraîneurs IA/postes vacants, histoire du club : détails dans docs/MANAGEMENT_DEPTH.md. Limites : pas d'effet sportif du changement d'entraîneur IA, pas de tête de série par tour de coupe, UI histoire compilée par la CI seulement.
 
+## feat/national-team (Claude, 2026-12-13)
+Sélections nationales + tournois d'été (Core/International/, docs/MANAGEMENT_DEPTH.md). CoreTests 1388/1388 (18 nouveaux, NationalTeamTests). Calibration 100 x graine 1 identique à main (diff vide : moteur intact ; `MatchState.BelongsTo` remplace 3 tests `team==home/away`, `Career.SelectFrom` factorise `Select`). SeasonSim 3 saisons `--world --national` : aucun plantage, CAN 2027, Euro et Copa 2028 joués, pic de ~900 joueurs absents des clubs puis ~800 au repos au retour. UI (page Sélection) compilée par la CI film/national-team seulement. Limites : voir la section du doc (pas d'arène 3D pour les matchs de sélection, onze automatique, pas de pays hôte).
+
 ## Prochain travail
 33échecs exacts dans dernièreXML : claims7, dribble2, distant-high gardien2, transitions pivot/redémarrage/tacle, boot160cm, entre autres. Ne pas desserrer contacts pour verdir. Claims : anticipation corporelle nécessaire, cible préparation limitée35cm vs impact1.05m. Distant-high : contrôler éventuel post-traitement KeeperElbowClearance après Reach, pas encore diagnostiqué. Goal celebration fixture impose largeur bras ancienne au lieu du geste capturé.
 Caméra PR14637tests/6vues, portrait rapproché mais confort rapide/Fold non validé. 8/21clips actifs, autres nécessitent raccords adaptés. Ne pas fusionner main avec dette restante.

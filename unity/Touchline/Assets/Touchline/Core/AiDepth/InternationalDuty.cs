@@ -18,12 +18,7 @@ namespace Touchline.Core
         public const float DutyFatigue=6f;                 // perte de condition d'un joueur du club gere au retour (points)
 
         // Debuts de fenetre de la saison en cours (jours absolus) : 4 septembre, 9 octobre, 13 novembre, 20 mars.
-        public IEnumerable<int> InternationalWindowStarts()
-        {
-            int y=world.year;
-            yield return DayOf(new DateTime(y,9,4));yield return DayOf(new DateTime(y,10,9));
-            yield return DayOf(new DateTime(y,11,13));yield return DayOf(new DateTime(y+1,3,20));
-        }
+        public IEnumerable<int> InternationalWindowStarts()=>WindowStartsOf(world.year);
 
         // Fenetre contenant ce jour (debut), ou -1.
         public int ActiveInternationalWindow(int day)
@@ -57,9 +52,13 @@ namespace Touchline.Core
         {
             int until=window+InternationalWindowDays;var ids=new List<string>();
             var squads=db.players.Where(p=>!string.IsNullOrEmpty(p.nationality)&&p.age>=MinCallUpAge&&p.rating>=MinCallUpRating&&p.team!=null&&p.team!="free"&&p.team!="retired"&&!p.team.StartsWith("academy-"))
-                .GroupBy(p=>p.nationality,StringComparer.Ordinal);
+                .Where(p=>NationOf(p.nationality).Length>0).GroupBy(p=>NationOf(p.nationality),StringComparer.Ordinal);
             foreach(var nation in squads){
                 int n=0;
+                if(ManagesNation&&nation.Key==ManagedNation){   // le sélectionneur choisit lui-même ses 23 (les blessés restent chez eux)
+                    foreach(var id in NationalSquadIds(db)){var q=db.Find(id);if(q!=null&&q.age>=MinCallUpAge&&q.team!=null&&q.team!="free"&&q.team!="retired"&&!(q.team==club&&Injury(id)!=null)&&!AiDepth().injuries.Any(i=>i.player==id)){ids.Add(id);n++;}}
+                    continue;
+                }
                 foreach(var p in nation.OrderByDescending(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal)){
                     if(n>=NationalSquadSize)break;
                     if(p.unavailableDays>0||(p.team==club&&Injury(p.id)!=null))continue;

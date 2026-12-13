@@ -75,7 +75,7 @@ namespace Touchline
             var groups=new[]{
                 (title:"ÉQUIPE PREMIÈRE",items:new[]{"Effectif","Équipes","Statistiques","Tactique","Match","Calendrier","Santé","Staff et délégation","Vestiaire"}),
                 (title:"CONSTRUIRE LE CLUB",items:new[]{"Recrutement","Fins de contrat","Formation","Finances","Direction","Infrastructures"}),
-                (title:"VIE DU MANAGER",items:new[]{"Messages","Presse","Vie du match","Carrière","Coulisses"}),
+                (title:"VIE DU MANAGER",items:new[]{"Messages","Presse","Vie du match","Carrière","Sélection","Coulisses"}),
                 (title:"VOTRE PARTIE",items:new[]{"Club","Réglages","Changer de club"})};
             void Entry(VisualElement parent,string id){var button=Button(parent,PageLabel(id),()=>Navigate(id));button.AddToClassList("directory-entry");button.tooltip=DirectoryHint(id);if(id==page)button.AddToClassList("active");}
             void Populate(){list.Clear();string query=search.value.Trim();int count=0;
@@ -85,6 +85,7 @@ namespace Touchline
             search.RegisterValueChangedCallback(_=>Populate());Populate();Button(panel,"Menu principal",()=>{CloseModal();ReturnToLaunchMenu();}).name="manager-main-menu";AnimateEntry(panel,true);
         }
         static string DirectoryHint(string id)=>id switch{
+            "Sélection"=>"Sélection nationale : poste, liste de 23, matchs, qualifications et tournois",
             "Équipes"=>"Première équipe, réserve et U19 : effectifs, championnats simulés, statistiques estimées et mouvements de joueurs",
             "Fins de contrat"=>"Précontrats étrangers (Bosman), joueurs à approcher, marché des joueurs libres et reconversions d’anciens joueurs",
             "Vie du match"=>"Rapport d’adversaire, inscriptions des joueurs, jour de clôture du mercato, journalistes et rumeurs",

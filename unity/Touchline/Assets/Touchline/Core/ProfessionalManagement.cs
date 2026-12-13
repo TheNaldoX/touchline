@@ -320,6 +320,7 @@ namespace Touchline.Core
             ProcessAiEmployment(db);
             AiDepthDay(db);
             InternationalDay(db);
+            NationalDay(db);
             RegistrationDay(db);DeadlineDay(db);MediaDay(db);
             AiManagersDay(db);
             MarketDay(db);

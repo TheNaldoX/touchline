@@ -167,9 +167,11 @@ namespace Touchline.Core
         public MatchState match;
         public bool revealAttributes;
         public void BindMatchTactic(){if(match!=null&&(match.actors==null||match.actors.Length!=22))match=null;if(match!=null)match.homeTactic=tactic;}
-        public static string[] Select(Database db, string club, Tactic tactic)
+        public static string[] Select(Database db, string club, Tactic tactic)=>SelectFrom(db.Squad(club),tactic);
+        // Meme choix a partir d'une liste de joueurs quelconque (selection nationale) ; la liste donnee n'est pas modifiee.
+        public static string[] SelectFrom(IEnumerable<PlayerData> pool, Tactic tactic)
         {
-            var available = db.Squad(club); var ids = new List<string>();
+            var available = pool.ToList(); var ids = new List<string>();
             foreach(var slot in tactic.withoutBall) { var p=available.OrderByDescending(x=>x.rating*x.Fit(slot.role)*(.65f+x.fitness/285)).FirstOrDefault();if(p==null)throw new InvalidOperationException("Effectif insuffisant.");ids.Add(p.id);available.Remove(p); }
             return ids.ToArray();
         }
@@ -219,6 +221,13 @@ namespace Touchline.Core
     [Serializable] public class MatchState
     {
         public string home, away;
+        // Match de selections : les 23 de chaque camp (vide pour un match de clubs, ou l'appartenance se lit sur PlayerData.team).
+        public List<string> homeSquad=new List<string>(), awaySquad=new List<string>();
+        public bool BelongsTo(PlayerData p,int side)
+        {
+            var squad=side==0?homeSquad:awaySquad;
+            return homeSquad.Count>0||awaySquad.Count>0?squad.Contains(p.id):p.team==(side==0?home:away);
+        }
         public uint seed=731;
         public float homeForm,awayForm; // forme du jour de chaque équipe (multiplicateur −/+, 0 = neutre)
         public int venueSide=-1; // côté qui reçoit (0 = club dirigé, 1 = adversaire, -1 = neutre ; ancienne sauvegarde : neutre)
