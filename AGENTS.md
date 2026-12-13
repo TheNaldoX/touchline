@@ -107,3 +107,10 @@ effet mesurable dans le sens attendu.
 
 Utiliser `.github/pull_request_template.md`. Court et factuel :
 quoi, pourquoi, comment c'est vérifié, ce qui reste incertain.
+
+## CI : quelle branche pousser (détails : `docs/CI.md`)
+- `compile/<nom>` : vérifier que Unity compile (+ `+tests` pour les tests EditMode). Résultat dans `films/compile-<nom>/`. À faire avant tout `film/`.
+- `sim/<nom>` : CoreTests, calibration 4 graines x 100, SeasonSim ; `+matchup` pour `--matchup`. Résumé dans `films/sim-<nom>/summary.md`
+  (cibles de ce fichier marquées). Remplace une calibration locale.
+- `film/<nom>` : seulement quand des images ou vidéos sont nécessaires.
+- Pour relire un cache chaud, repousser sur la **même** branche (le cache d'une branche n'est lu que par elle et par `main`).

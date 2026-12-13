@@ -1,0 +1,29 @@
+name: Restaurer le cache Library Unity
+description: Clé = version Unity + manifest/packages + ProjectSettings + réglages d'import (.meta hors scripts). Repli sur le cache le plus récent.
+outputs:
+  key:
+    description: Clé exacte (à passer à unity-cache/save)
+    value: ${{ steps.k.outputs.key }}
+  hit:
+    description: true si la clé exacte existait
+    value: ${{ steps.c.outputs.cache-hit }}
+runs:
+  using: composite
+  steps:
+    - id: k
+      shell: bash
+      run: echo "key=Library-Android-6000.3.24f1-${{ hashFiles('unity/Touchline/Packages/manifest.json', 'unity/Touchline/Packages/packages-lock.json', 'unity/Touchline/ProjectSettings/**', 'unity/Touchline/Assets/**/*.meta', '!unity/Touchline/Assets/**/*.cs.meta') }}" >> "$GITHUB_OUTPUT"
+    - id: c
+      uses: actions/cache/restore@v4
+      with:
+        path: |
+          unity/Touchline/Library
+          !unity/Touchline/Library/Bee
+        key: ${{ steps.k.outputs.key }}
+        restore-keys: |
+          Library-Android-6000.3.24f1-
+          Library-Android-
+    - shell: bash
+      run: |
+        echo "Library : clé ${{ steps.k.outputs.key }}, exact=${{ steps.c.outputs.cache-hit }}, restauré=${{ steps.c.outputs.cache-matched-key }}"
+        du -sh unity/Touchline/Library 2>/dev/null || echo "Library absente (démarrage à froid)"
