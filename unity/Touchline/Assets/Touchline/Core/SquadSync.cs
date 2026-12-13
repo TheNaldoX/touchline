@@ -159,7 +159,8 @@ namespace Touchline.Core
                 var cr=clubReports[g.Key];if(cr.skipped)continue;
                 foreach(var e in g)
                 {
-                    var np=NewPlayer(e,asOf);created.Add((np,e.game,e.club));createdNumber[np.id]=e.w.number;cr.added.Add(np.name);rep.addedIds.Add(np.id);
+                    var np=NewPlayer(e,asOf);
+                    if(rep.addedIds.Contains(np.id)||byId.ContainsKey(np.id))continue;   // meme joueur liste par deux clubs (pret) : cree une seule foiscreated.Add((np,e.game,e.club));createdNumber[np.id]=e.w.number;cr.added.Add(np.name);rep.addedIds.Add(np.id);
                 }
             }
             // Departs : joueurs du jeu dans un club suivi, ni apparies ni dans la liste (hors jeunes).
