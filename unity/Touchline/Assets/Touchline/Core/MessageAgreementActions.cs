@@ -21,7 +21,8 @@ namespace Touchline.Core
         public bool PlayerRetirementEffective(string id)
         {
             if(string.IsNullOrEmpty(id))return false;
-            if(world?.contracts?.Any(c=>c.player==id&&(c.club=="retired"||life!=null&&c.retirement>=0&&c.retirement<=life.day))==true)return true;
+            var contracts=world?.contracts;
+            if(contracts!=null)for(int i=0;i<contracts.Count;i++){var c=contracts[i];if(c.player==id&&(c.club=="retired"||life!=null&&c.retirement>=0&&c.retirement<=life.day))return true;}
             return world?.rosterChanges?.LastOrDefault(p=>p.id==id)?.team=="retired";
         }
         public TransferOffer PendingTransferAgreement(ClubMessage m)

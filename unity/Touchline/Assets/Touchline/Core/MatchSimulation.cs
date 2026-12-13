@@ -56,7 +56,7 @@ namespace Touchline.Core
         }
         public int Direction(int side)=>(side==0?1:-1)*(State.period==2?-1:1);
         public Tactic Tactic(int side)=>side==0?State.homeTactic:State.awayTactic;
-        PlayerData Data(Actor p)=>roster[p.id];
+        PlayerData Data(Actor p){if(ReferenceEquals(p.cachedRoster,roster)&&ReferenceEquals(p.cachedDataId,p.id))return p.cachedData;var d=roster[p.id];p.cachedRoster=roster;p.cachedDataId=p.id;p.cachedData=d;return d;}
         // A team does not play to the same level every week: a "match-day form"
         // shifts every attribute of a side by a few percent (about ±2.5 rating
         // points for one standard deviation at .045; .06 since the balance pass: more upsets in lopsided fixtures). Derived from the seed without
@@ -73,11 +73,13 @@ namespace Touchline.Core
         float Skill(Actor p,string key)
         {
             var data=Data(p);var role=Tactic(p.side).withoutBall[p.slot].role;
-            return Mathx.Clamp(MatchAttribute(p,data,key)*(1+data.performanceModifier)*(1+(p.side==0?State.homeForm:State.awayForm)+(p.side==State.venueSide?HomeAdvantage:0))*(.86f+data.Fit(role)*.14f)*(.93f+data.morale*.0007f)*(.87f+p.fitness*.0013f),5,99);
+            return Mathx.Clamp(MatchAttribute(p,data,key)*(1+data.performanceModifier)*(1+(p.side==0?State.homeForm:State.awayForm)+(p.side==State.venueSide?HomeAdvantage:0))*(.86f+RoleFit(p,data,role)*.14f)*(.93f+data.morale*.0007f)*(.87f+p.fitness*.0013f),5,99);
         }
         float Random(){State.seed=unchecked(State.seed*1664525+1013904223);return (State.seed>>8)/16777216f;}
         Actor Owner=>Find(State.ball.owner);
-        Actor Find(string id){if(id!=null)foreach(var p in State.actors)if(p.id==id)return p;return null;}
+        Actor findMemo;
+        // Ids are unique among the 22 actors; the memo is valid while the remembered actor still holds this exact id string.
+        Actor Find(string id){if(id!=null){var memo=findMemo;if(memo!=null&&ReferenceEquals(memo.id,id)&&ReferenceEquals(State.actors[memo.side*11+memo.slot],memo))return memo;foreach(var p in State.actors)if(p.id==id){findMemo=p;return p;}}return null;}
         void Emit(string kind,int side,string id,string text,string receiver=null){State.events.Add(new MatchEvent{kind=kind,side=side,player=id,receiver=receiver,text=text,time=State.clock,position=State.ball.position,xg=kind=="shot"?State.shotXg:0});}
         public void Advance(double seconds)
         {

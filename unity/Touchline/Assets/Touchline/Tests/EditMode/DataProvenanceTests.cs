@@ -9,7 +9,7 @@ namespace Touchline.Tests
     public sealed class DataProvenanceTests
     {
         DataProvenance Load()=>JsonUtility.FromJson<DataProvenance>(Resources.Load<TextAsset>("Data/data-provenance").text);
-        [Test] public void SidecarCoversEveryBundledPlayerAndClubWithoutNumericAbilities()
+        [Test, Category("Slow")] public void SidecarCoversEveryBundledPlayerAndClubWithoutNumericAbilities()
         {
             var catalog=Load();var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
             CollectionAssert.AreEquivalent(db.players.Select(p=>p.id),catalog.players.Select(p=>p.id));
