@@ -13,7 +13,8 @@ namespace Touchline
         bool launchMenuVisible=true,careerSelected,validatedPrimary,lastCareerSaveSucceeded,launchBusy;
         string launchTab="Accueil",launchResumePage="Club",launchDraftManager="Victor",launchDraftClub="176",launchClubQuery="",launchLeague="Toutes";
         bool launchDraftReveal;
-        Database launchCatalogue;DateTime primaryValidatedAt;
+        Database launchCatalogue,bootCatalogue; // bootCatalogue : base chargée au démarrage, encore intacte ; consommée par la première nouvelle carrière (évite un second décodage de 58 Mo)
+        DateTime primaryValidatedAt;
         LaunchCareerEntry[] launchEntries=Array.Empty<LaunchCareerEntry>();
         public bool LaunchMenuVisible=>launchMenuVisible;
         public bool HasSelectedCareer=>careerSelected;
@@ -35,7 +36,7 @@ namespace Touchline
         }
         void InitializeLaunchExperience()
         {
-            launchCatalogue=Database;
+            launchCatalogue=Database;bootCatalogue=Database;
             if(VisualValidation&&!LaunchMenuValidation){
                 // Existing scripted workspaces deliberately begin at the bureau.
                 Career=new Career();careerSelected=true;launchMenuVisible=false;
@@ -159,7 +160,7 @@ namespace Touchline
             try{
                 if(!validatedPrimary&&File.Exists(SavePath))ValidatePrimaryBeforeReplacement();
                 Database db;Career state;
-                using(QaProbe.Stage("career.load"))db=TouchlineCatalogue.Load();
+                using(QaProbe.Stage("career.load")){db=bootCatalogue??TouchlineCatalogue.Load();bootCatalogue=null;}
                 using(QaProbe.Stage("career.baseline"))state=new Career{club=launchDraftClub,manager=launchDraftManager.Trim(),revealAttributes=launchDraftReveal,saveBaseline=SaveBaseline.From(db),youthGenerationFromYear=Core.Career.ImportedRosterYear+1};
                 using(QaProbe.Stage("career.select"))state.lineup=Core.Career.Select(db,state.club,state.tactic);
                 using(QaProbe.Stage("career.ensureLife"))state.EnsureLife(db);
