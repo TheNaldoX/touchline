@@ -1476,7 +1476,7 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .tac-sheet-option { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 52px; margin: 2px 0; padding: 6px 12px; }
 .tac-check { width: 18px; height: 18px; border-radius: 9px; border-width: 2px; border-color: rgb(86,120,140); margin-right: 12px; flex-shrink: 0; }
 .tac-check.on { background-color: rgb(131,230,200); border-color: rgb(131,230,200); }
-.tac-sheet-text { font-size: 16px; white-space: normal; flex-shrink: 1; color: rgb(231,239,241); }
+.tac-sheet-text { -unity-text-align: middle-left; font-size: 16px; white-space: normal; flex-shrink: 1; color: rgb(231,239,241); }
 /* Liste déroulante native, thème sombre, largeur au contenu (écrans non migrés) */
 .unity-base-dropdown__container-outer { background-color: rgb(17,31,47); border-width: 1px; border-color: rgb(86,120,140); border-radius: 10px; min-width: 220px; }
 .unity-base-dropdown__container-inner { background-color: rgb(17,31,47); border-radius: 10px; }
@@ -1512,11 +1512,11 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .tac-gauge-mid { background-color: rgb(240,196,90); }
 .tac-gauge-low { background-color: rgb(235,110,110); }
 .tac-gauge-opponent .tac-gauge-fill { background-color: rgb(140,161,181); }
-.tac-mentality { flex-grow: 1; flex-shrink: 1; min-width: 220px; margin: 0 8px 0 0; }
-.tac-mentality-value { font-size: 13px; color: rgb(166,244,221); margin: 0; }
-.tac-slider { min-height: 48px; margin: 0; }
+.tac-mentality { flex-direction: row; align-items: center; flex-grow: 1; flex-shrink: 0; flex-basis: 100%; margin: 0; }
+.tac-mentality-value { font-size: 14px; color: rgb(166,244,221); margin: 0 8px 0 0; width: 190px; flex-shrink: 0; white-space: nowrap; }
+.tac-slider { flex-grow: 1; min-height: 48px; max-height: 48px; margin: 0; padding: 0; border-width: 0; background-color: rgba(0,0,0,0); }
 .tac-group { font-size: 17px; -unity-font-style: bold; color: rgb(227,238,241); margin: 12px 0 4px 0; }
-.tac-sheet-detail { font-size: 12px; color: rgb(140,161,181); white-space: normal; }
+.tac-sheet-detail { -unity-text-align: middle-left; font-size: 12px; color: rgb(140,161,181); white-space: normal; }
 .tac-rich { min-height: 64px; }
 .tac-rich > .tac-gauge { width: 72px; flex-shrink: 0; margin-left: 10px; }
 .tac-finding { margin: 0 8px 8px 0; border-left-width: 4px; }
@@ -1537,5 +1537,5 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .tac-stat-row { flex-wrap: nowrap; justify-content: flex-start; align-items: center; }
 .tac-stat-name { width: 86px; font-size: 15px; -unity-font-style: bold; flex-shrink: 0; }
 .narrow .tac-formation { flex-grow: 1; }
-.narrow .tac-mentality { flex-basis: 100%; margin: 0; }
+.narrow .tac-mentality-value { width: 150px; font-size: 13px; }
 .narrow .tac-gauge-box { width: 92px; }

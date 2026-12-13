@@ -91,7 +91,7 @@ namespace Touchline
         }
 
         // Plié : le terrain garde une hauteur proportionnelle à l'écran ; la page défile d'un seul bloc.
-        const float TacNarrowPitchShare=.48f,TacNarrowPitchMin=280f,TacNarrowPitchMax=460f;
+        const float TacNarrowPitchShare=.44f,TacNarrowPitchMin=280f,TacNarrowPitchMax=460f;
 
         // Le terrain remplit la zone disponible en gardant ses proportions : jamais coupé.
         void FitTacticalPitch(VisualElement holder)
