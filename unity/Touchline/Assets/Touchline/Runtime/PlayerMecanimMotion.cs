@@ -365,6 +365,7 @@ namespace Touchline
                 body.localRotation*=Quaternion.Euler(0,-yaw*(slot==0?a0:a1),0);
             }
             if(turnWeight>0)MecanimTurnYaw(turnWeight);
+            ContactLagShift(); // avant les appuis et les IK de contact : ils travaillent déjà sur le bassin décalé
             // Retargeted contacts own their supports. A standing anchor must
             // neither pull on their legs nor survive into the recovery.
             // At exact zero progress a reception still owns the outgoing
@@ -379,7 +380,6 @@ namespace Touchline
             // ends. Hand its visible feet back through the same support blend.
             MecanimStopRelease(actor,wasSettling||standingDuelWasCaptured&&actor.action!="tackle",dt,reset,context);
             standingDuelWasCaptured=actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel;
-            ContactLagShift();
             BodyReceptionPreparation(actor,context);
             MecanimStrikeSupport(actor,remaining);
             MecanimPassContact(actor,remaining);

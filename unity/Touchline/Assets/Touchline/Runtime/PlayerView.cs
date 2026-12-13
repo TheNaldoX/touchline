@@ -60,15 +60,11 @@ namespace Touchline
             rootLag=authoritative-transform.position;rootLag.y=0;
             contactRelease=Mathf.Clamp01(Mathf.SmoothDamp(contactRelease,InContactWindow(actor,ball)?1:0,ref contactReleaseVelocity,InContactWindow(actor,ball)?ContactReleaseRise:ContactReleaseFall,float.PositiveInfinity,dt));
         }
-        // Décale le bassin du retard de lissage (jamais la racine) et replante le pied d'appui, le plus éloigné du ballon, là où le clip le posait.
+        // Décale le bassin du retard de lissage (jamais la racine) ; les appuis et l'IK de contact (ensuite) replantent les pieds.
         void ContactLagShift()
         {
             if(contactRelease<=.0005f||rootLag.sqrMagnitude<1e-6f)return;
-            var left=Limb("L").foot;var right=Limb("R").foot;
-            bool supportLeft=Vector3.Distance(left.position,lastBallPosition)>Vector3.Distance(right.position,lastBallPosition);
-            var support=supportLeft?left:right;var anchor=support.position;var rotation=support.rotation;
             body.position+=rootLag*contactRelease;
-            SolveLeg(supportLeft?"L":"R",anchor);support.rotation=rotation;
         }
         const float ActionTurnRate=600f; // °/s : plafond de rotation du corps pendant un geste (contrôle, frappe, duel)
         float gait,lean;bool initialized,leftFooted;Vector3 lastPosition;Quaternion lastRotation;
