@@ -27,7 +27,7 @@ namespace Touchline.Core
                 case "4-1-4-1": return Make(Back4(),Row(S("DM",50,40)),Row(S("LM",12,56),S("CM",38,54),S("CM",62,54),S("RM",88,56)),Row(S("ST",50,81)));
                 case "4-3-1-2": return Make(Back4(),Row(S("CM",50,42),S("CM",26,52),S("CM",74,52)),Row(S("AM",50,64)),Row(S("ST",36,78),S("ST",64,78)));
                 case "4-4-1-1": return Make(Back4(),Row(S("LM",14,53),S("CM",38,49),S("CM",62,49),S("RM",86,53)),Row(S("AM",50,68)),Row(S("ST",50,82)));
-                case "4-1-2-1-2": return Make(Back4(),Row(S("DM",50,38)),Row(S("LM",14,52),S("RM",86,52)),Row(S("AM",50,62)),Row(S("ST",38,78),S("ST",62,78)));
+                case "4-1-2-1-2": return Make(Back4(),Row(S("DM",50,38)),Row(S("CM",31,50),S("CM",69,50)),Row(S("AM",50,62)),Row(S("ST",38,78),S("ST",62,78)));
                 case "4-2-2-2": return Make(Back4(),Row(S("DM",35,42),S("DM",65,42)),Row(S("AM",28,66),S("AM",72,66)),Row(S("ST",38,81),S("ST",62,81)));
                 case "3-5-2": return Make(Row(S("CB",24,25),S("CB",50,24),S("CB",76,25)),Row(S("LM",8,52),S("CM",33,47),S("DM",50,41),S("CM",67,47),S("RM",92,52)),Row(S("ST",38,80),S("ST",62,80)));
                 case "3-4-3": return Make(Row(S("CB",24,25),S("CB",50,24),S("CB",76,25)),Row(S("LM",8,48),S("CM",38,46),S("CM",62,46),S("RM",92,48)),Row(S("LW",18,76),S("ST",50,82),S("RW",82,76)));

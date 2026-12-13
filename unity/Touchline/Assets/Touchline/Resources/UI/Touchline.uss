@@ -1539,3 +1539,5 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .narrow .tac-formation { flex-grow: 1; }
 .narrow .tac-mentality-value { width: 150px; font-size: 13px; }
 .narrow .tac-gauge-box { width: 92px; }
+.narrow .tac-slider { min-height: 36px; max-height: 36px; }
+.narrow .tac-mentality .unity-base-slider__input, .narrow .tac-mentality .unity-base-slider__drag-container { border-width: 0; background-color: rgba(0,0,0,0); }
