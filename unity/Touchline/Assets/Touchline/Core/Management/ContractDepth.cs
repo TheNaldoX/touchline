@@ -158,7 +158,7 @@ namespace Touchline.Core
                 var p=db.Find(c.player);if(p==null||p.team!=club||db.Squad(club).Count<=18||PlayingCareerEnded(p))continue;
                 if(Happiness(db,p.id)>=ClauseHappyBelow&&p.rating+p.development<Strength(db,club)-4)continue;   // heureux, et pas une vedette recherchée
                 if(MixedIdentity("clause/"+p.id+"/"+life.day)%1000>=ClauseTriggerChance*1000)continue;
-                var buyer=db.clubs.Where(t=>t.id!=club&&t.annualRevenue>c.releaseClause*4).OrderBy(t=>t.id,StringComparer.Ordinal).FirstOrDefault(t=>{try{ValidateNpcPayment(db,t.id,c.releaseClause);return true;}catch(InvalidOperationException){return false;}});
+                var buyer=db.clubs.Where(t=>t.id!=club&&t.annualRevenue>c.releaseClause*4).Where(t=>t.annualRevenue>=db.clubs.First(x=>x.id==club).annualRevenue).OrderBy(t=>MixedIdentity("clausebuyer/"+p.id+"/"+t.id)).FirstOrDefault(t=>{try{ValidateNpcPayment(db,t.id,c.releaseClause);return true;}catch(InvalidOperationException){return false;}});
                 if(buyer==null)continue;
                 ReceiveNpcTransfer(db,buyer.id,c.releaseClause,"Clause libératoire de "+p.name);SettlePermanentDepartureGrowth(p);p.team=buyer.id;c.club=buyer.id;AfterFinancialTermsChange(db,club,buyer.id);
                 life.players.RemoveAll(x=>x.id==p.id);SavePlayer(p);lineup=Select(db,club,tactic);
