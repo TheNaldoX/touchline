@@ -1,0 +1,2 @@
+unfolded : crashed après 142 s
+folded : ok après 375 s
