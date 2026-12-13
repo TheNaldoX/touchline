@@ -1,0 +1,150 @@
+# Vérifie que le projet Unity compile (sans rendu, sans vidéo) et publie les erreurs de l'éditeur.
+# Déclenchement : pousser une branche "compile/<nom>" (ajouter "+tests" au nom pour lancer aussi les tests EditMode),
+# ou "Run workflow" sur main (entretient aussi le cache Library que toutes les branches peuvent relire).
+# Résultat : branche "films", dossier films/compile-<nom>/ : status.txt, editor-errors.txt, editor-log-tail.txt.
+name: Compile check
+
+on:
+  push:
+    branches: ['compile/**', main]
+    paths: ['unity/**', '.github/actions/unity-cache/**', '.github/workflows/compile.yml']
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Nom du dossier de résultats : films/compile-<nom>/'
+        required: true
+        default: 'main'
+        type: string
+      tests:
+        description: 'Lancer aussi les tests EditMode'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ${{ vars.UNITY_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    steps:
+      - name: Nom et options
+        id: name
+        env:
+          REF: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+          I_NAME: ${{ inputs.name }}
+          I_TESTS: ${{ inputs.tests }}
+        run: |
+          if [ "$EVENT" = push ]; then n="${REF#compile/}"; [ "$REF" = main ] && n=main; tests=false; case "$n" in *+tests) tests=true; n="${n%+tests}";; esac
+          else n="$I_NAME"; tests="$I_TESTS"; fi
+          n="$(echo "$n" | tr -c 'a-zA-Z0-9.\n-' '-')"
+          echo "name=$n" >> "$GITHUB_OUTPUT"; echo "tests=$tests" >> "$GITHUB_OUTPUT"
+          echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
+
+      - name: Libérer de l'espace disque
+        if: runner.environment == 'github-hosted'
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          android: false
+          large-packages: false
+
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - name: Cache Library Unity
+        id: lib
+        if: runner.environment == 'github-hosted'
+        uses: ./.github/actions/unity-cache/restore
+
+      - name: Image Unity avec journal copié
+        if: runner.environment == 'github-hosted'
+        run: |
+          cat > "$RUNNER_TEMP/unity-editor-tee" <<'SCRIPT'
+          #!/bin/bash
+          /usr/bin/unity-editor-real "$@" 2>&1 | tee -a /github/workspace/compile-editor.log
+          exit ${PIPESTATUS[0]}
+          SCRIPT
+          sed -i 's/^          //' "$RUNNER_TEMP/unity-editor-tee"
+          cat > "$RUNNER_TEMP/Dockerfile" <<'DOCKER'
+          FROM unityci/editor:ubuntu-6000.3.24f1-android-3
+          COPY unity-editor-tee /usr/bin/unity-editor-tee
+          RUN p="$(command -v unity-editor)" && mv "$p" /usr/bin/unity-editor-real && mv /usr/bin/unity-editor-tee "$p" && chmod +x "$p"
+          DOCKER
+          sed -i 's/^          //' "$RUNNER_TEMP/Dockerfile"
+          docker build -q -t touchline-unity-log:local "$RUNNER_TEMP"
+
+      - name: Compilation dans Unity
+        id: unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          customImage: ${{ runner.environment == 'github-hosted' && 'touchline-unity-log:local' || '' }}
+          projectPath: unity/Touchline
+          unityVersion: 6000.3.24f1
+          targetPlatform: Android
+          buildMethod: Touchline.Editor.CiCompileCheck.Run
+          manualExit: true
+          allowDirtyBuild: true
+
+      - name: Tests EditMode
+        id: tests
+        if: steps.name.outputs.tests == 'true' && steps.unity.outcome == 'success'
+        continue-on-error: true
+        uses: game-ci/unity-test-runner@fa6ced25861c16ef56187828c43f76d00df43a23 # v4.3.2, même version que runtime-tests.yml
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: unity/Touchline
+          unityVersion: 6000.3.24f1
+          customImage: unityci/editor:ubuntu-6000.3.24f1-android-3
+          testMode: EditMode
+          artifactsPath: compile-test-results
+          customParameters: -testFilter Touchline.Tests
+
+      - name: Enregistrer le cache Library
+        if: (success() || failure()) && runner.environment == 'github-hosted'
+        uses: ./.github/actions/unity-cache/save
+        with:
+          key: ${{ steps.lib.outputs.key }}
+          hit: ${{ steps.lib.outputs.hit }}
+
+      - name: Publication dans la branche films
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.name.outputs.name }}
+          START: ${{ steps.name.outputs.start }}
+          UNITY_OUTCOME: ${{ steps.unity.outcome }}
+          TESTS_OUTCOME: ${{ steps.tests.outcome }}
+          CACHE_HIT: ${{ steps.lib.outputs.hit }}
+        run: |
+          out="$RUNNER_TEMP/compile-out"; mkdir -p "$out"
+          log="$GITHUB_WORKSPACE/compile-editor.log"
+          if [ -f "$log" ]; then
+            grep -nE "error CS|Exception:|Exception \(|Compilation failed|compiler errors|TOUCHLINE_|warning CS" "$log" | grep -v "Licensing" | head -150 > "$out/editor-errors.txt" || true
+            tail -n 80 "$log" > "$out/editor-log-tail.txt"
+          fi
+          [ -f "$out/editor-errors.txt" ] || echo "(aucun journal d'éditeur)" > "$out/editor-errors.txt"
+          tests="non lancés"
+          if [ "$TESTS_OUTCOME" != skipped ] && [ -n "$TESTS_OUTCOME" ]; then
+            tests="$TESTS_OUTCOME"
+            x="$(find compile-test-results -name '*.xml' 2>/dev/null | head -1)"
+            [ -n "$x" ] && tests="$tests ($(grep -o '<test-run [^>]*' "$x" | grep -oE '(total|passed|failed)="[0-9]+"' | tr '\n' ' '))"
+          fi
+          { echo "compile=$UNITY_OUTCOME"; echo "tests=$tests"; echo "cache_exact_hit=${CACHE_HIT:-n/a}"
+            echo "duree_s=$(( $(date +%s) - START ))"; echo "commit=${GITHUB_SHA::7}"
+            echo "erreurs_cs=$(grep -c 'error CS' "$out/editor-errors.txt" || true)"; } > "$out/status.txt"
+          cat "$out/status.txt"
+          tools/ci/publish-films.sh "compile-$NAME" "$out"
