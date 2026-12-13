@@ -281,7 +281,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // opponent needed when the lane is not clear / at all, and time (s) on
  // the ball to set the body. A shot under a closing defender is often
  // blocked, which is part of the game.
- public const float LongShotPatience=.019f,LongShotMentalityShift=.003f;
+ public const float LongShotPatience=.015f,LongShotMentalityShift=.003f;
  public const float LongShotClearSpace=2.6f,LongShotMinSpace=1.7f,LongShotSetTime=.45f;
  // Length error of a long aerial ball, as a fraction of its distance for a
  // 0-rated passer; the bias (0–1) below 0.5 makes overhitting more common.
