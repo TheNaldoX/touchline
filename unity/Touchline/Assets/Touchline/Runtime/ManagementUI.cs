@@ -32,7 +32,8 @@ namespace Touchline
         }
         void MoreMenu()=>ClubDirectory();
         void RunDecision(Action action)=>RunDecision(action,Message);
-        void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);Save();if(!delegatingMatch)Build();}catch(Exception e){onError(e.Message);}}
+        bool deferNextSave;
+        void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);if(deferNextSave){deferNextSave=false;QueuePreferenceSave();}else Save();if(!delegatingMatch)Build();}catch(Exception e){onError(e.Message);}}
         void CloseFinishedMatch(){if(Career.match?.finished!=true)return;Career.RecordMatch(Database);Career.lineup=Career.match.actors.Where(p=>p.side==0).OrderBy(p=>p.slot).Select(p=>p.id).ToArray();Career.match=null;if(arena!=null)Destroy(arena.gameObject);arena=null;}
         void ContinueDay()
         {
@@ -59,9 +60,9 @@ namespace Touchline
             if(Career.life.day<Career.life.nextFixture)throw new InvalidOperationException("Le prochain match est prévu le "+Touchline.Core.Career.Epoch.AddDays(Career.life.nextFixture).ToString("dd MMMM",French)+". Utilisez Continuer pour avancer jour par jour.");
             if(Career.life.managerBanUntil>Career.life.day&&!delegated)throw new InvalidOperationException("Votre suspension impose de déléguer cette rencontre à l’adjoint.");
             CloseFinishedMatch();if(Career.world!=null){if(Career.world.managerStatus!="employed")throw new InvalidOperationException("Vous devez retrouver un poste.");var fixture=Career.NextFixture();if(fixture==null||fixture.day>Career.life.day)throw new InvalidOperationException("Aucun match prévu aujourd’hui.");opponent=fixture.home==Career.club?fixture.away:fixture.home;Career.world.activeFixture=fixture.id;}
-            Career.PrepareLineup(Database);var simulation=MatchSimulation.Create(Database,Career,opponent,VisualValidation?731:unchecked((uint)DateTime.UtcNow.Ticks),2700);Career.match=simulation.State;Career.ApplyMatchContext(simulation);
+            using(QaProbe.Stage("match.prepareLineup"))Career.PrepareLineup(Database);MatchSimulation simulation;using(QaProbe.Stage("match.create"))simulation=MatchSimulation.Create(Database,Career,opponent,VisualValidation?731:QaProbe.Requested&&QaProbe.IntValue("-qa-seed",0)!=0?unchecked((uint)QaProbe.IntValue("-qa-seed",0)):unchecked((uint)DateTime.UtcNow.Ticks),2700);Career.match=simulation.State;using(QaProbe.Stage("match.context"))Career.ApplyMatchContext(simulation);
             if(delegated){page="Match";CreateArena(simulation);Save();Build();DelegateMatch(simulation);return;}
-            else{CreateArena(simulation);page="Match";if(Career.world!=null){arena.Paused=true;presentationPending=true;}}Save();Build();
+            else{using(QaProbe.Stage("match.arena"))CreateArena(simulation);page="Match";if(Career.world!=null){arena.Paused=true;presentationPending=true;}deferNextSave=true;} // RunDecision fait la sauvegarde (différée, hors de l'image de construction de l'arène) puis Build : une seule fois au lieu de deux
         }
         void Dashboard()=>ManagerDashboard();
         static void Metric(VisualElement parent,string label,string value,string detail){var c=Card(parent,"metric-card");Text(c,label,"eyebrow");Text(c,value,"metric-value");Text(c,detail,"muted");}

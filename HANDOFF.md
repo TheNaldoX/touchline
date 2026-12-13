@@ -18,6 +18,9 @@ Stashes rejetés à préserver : OpponentCoach fenêtre récente, open-space-car
 
 Tactique hors match (feat/tactics-offmatch, Claude) : rôles/consignes/CPA lus via Core/MatchRoleInstructions.cs (neutres par défaut, calibration200 graine1 identique à main). Corners : un seul appel vers la zone visée, autres à11,5m comme l’historique (avant : +0,3 but/match après corner). L’IA adverse n’utilise ni rôles ni plans : avantage possible pour l’utilisateur, à surveiller.
 
+## Perf/UI (fix/perf-ui)
+Création de carrière en étapes (base de sauvegarde et monde hors fil principal), enregistrement du match différé, onglets Direction qui passent à la ligne, Dugout côté opposé caméra. QA : lignes TL_QA_STAGE/GOAL/CLIPS/STADIUM (-qa-goal, -qa-lead, -qa-seed, -qa-stadium). Restant : coût de Save (PrepareCompactSave ~1-2 s sur émulateur), arène (~1 s).
+
 ## Prochain travail
 33échecs exacts dans dernièreXML : claims7, dribble2, distant-high gardien2, transitions pivot/redémarrage/tacle, boot160cm, entre autres. Ne pas desserrer contacts pour verdir. Claims : anticipation corporelle nécessaire, cible préparation limitée35cm vs impact1.05m. Distant-high : contrôler éventuel post-traitement KeeperElbowClearance après Reach, pas encore diagnostiqué. Goal celebration fixture impose largeur bras ancienne au lieu du geste capturé.
 Caméra PR14637tests/6vues, portrait rapproché mais confort rapide/Fold non validé. 8/21clips actifs, autres nécessitent raccords adaptés. Ne pas fusionner main avec dette restante.
