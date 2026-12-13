@@ -35,6 +35,8 @@ signal.signal(signal.SIGALRM, _timeout)
 last = [0.0]
 RESOLVED = {}
 
+def api(lang): return "https://%s.wikipedia.org/w/api.php" % lang
+
 def call(url, **params):
     params.update(format="json", formatversion="2", maxlag="5")
     wait = PAUSE - (time.time() - last[0])
@@ -194,34 +196,153 @@ def season_clubs(league_title):
             seen.update(cands); out.append(cands[:3])   # une ligne = un club : premier lien, puis les suivants (ville) si pas d'effectif
     return page, out
 
+from html.parser import HTMLParser
+NATIVE = {"fra": "fr", "ger": "de", "esp": "es", "ita": "it", "por": "pt", "ned": "nl", "tur": "tr", "bel": "nl", "sco": None, "eng": None}
+SECTION_WORDS = re.compile(r"effectif|plantel|kader|plantilla|rosa\b|squadra|selectie|kadro|current squad|actual|aktuell|equipa|elenco|spelers|oyuncu", re.I)
+LOAN_WORDS = re.compile(r"pr[eê]t|leih|cedid|prestit|empr[eé]stimo|emprestad|verhuur|kiral|loan", re.I)
+FILE_PREFIX = ("file:", "fichier:", "datei:", "archivo:", "immagine:", "bestand:", "dosya:", "ficheiro:", "image:", "categor", "catégorie", "kategorie", "categoría", "categoria", "kategori")
+
+class Rows(HTMLParser):
+    """Extrait les lignes de tableaux (cellules, liens hors drapeaux, intertitre courant)."""
+    def __init__(self):
+        super().__init__(); self.rows = []; self.row = None; self.cell = None; self.head = ""; self.in_head = None; self.flag = 0; self.skip = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs); cls = a.get("class", "")
+        if tag in ("h2", "h3", "h4"): self.in_head = ""
+        if tag == "tr": self.row = {"cells": [], "links": [], "head": self.head}
+        if tag in ("td", "th") and self.row is not None: self.cell = ""
+        if "flagicon" in cls: self.flag += 1
+        if tag == "a" and self.row is not None and not self.flag:
+            t = a.get("title", ""); h = a.get("href", "")
+            if t and h.startswith("/wiki/") and not t.lower().startswith(FILE_PREFIX) and "redlink" not in h:
+                self.row["links"].append((t, self.cell))
+    def handle_endtag(self, tag):
+        if tag in ("h2", "h3", "h4") and self.in_head is not None: self.head = self.in_head.strip(); self.in_head = None
+        if tag in ("td", "th") and self.row is not None and self.cell is not None: self.row["cells"].append(re.sub(r"\s+", " ", self.cell).strip()); self.cell = None
+        if tag == "tr" and self.row is not None:
+            if self.row["cells"]: self.rows.append(self.row)
+            self.row = None
+        if tag == "span" and self.flag: self.flag -= 1
+    def handle_data(self, data):
+        if self.in_head is not None: self.in_head += data
+        if self.cell is not None: self.cell += data
+
+def pos_code(t):
+    t = re.sub(r"[^A-Za-z]", "", t).upper()
+    if t[:2] in ("GK", "GB", "TW", "PO", "TO", "KE") or t.startswith(("POR", "KEEP", "GOAL")): return "GK"
+    if t[:1] == "D" or t.startswith(("VERD", "ZAG", "BAK")): return "DF"
+    if t[:1] == "M" or t.startswith(("CEN", "ORT", "CC")): return "MF"
+    if t[:2] in ("FW", "AT", "ST", "AV", "DE", "BU", "SA", "FO") or t[:1] in ("F", "A"): return "FW"
+    return ""
+
+def native_squad(en_title, lang):
+    d = call(api("en"), action="query", prop="langlinks", lllang=lang, titles=en_title, redirects="1")
+    pages = d.get("query", {}).get("pages", [])
+    ll = pages[0].get("langlinks") if pages else None
+    if not ll: return None
+    t = ll[0]["title"]
+    d = call(api(lang), action="parse", page=t, prop="sections|revid", redirects="1")
+    secs = d.get("parse", {}).get("sections", [])
+    idx = [s["index"] for s in secs if SECTION_WORDS.search(s.get("line", "")) and s.get("toclevel", 9) <= 2]
+    if not idx: return None
+    out = None
+    for i in idx[:2]:
+        h = call(api(lang), action="parse", page=t, prop="text", section=i, redirects="1")
+        html = ((h.get("parse") or {}).get("text")) or ""
+        rp = Rows(); rp.feed(html)
+        players = []
+        for r in rp.rows:
+            cells = r["cells"]
+            num = next((re.sub(r"\D", "", c) for c in cells[:2] if re.fullmatch(r"\d{1,2}", c.strip())), None)
+            link = next((l for l in r["links"] if not re.search(r"\d{4}", l[0]) and len(l[0]) > 3), None)
+            if not link or (num is None and not any(pos_code(c) for c in cells[:4])): continue
+            pos = next((pos_code(c) for c in cells[:5] if pos_code(c) and len(re.sub(r"[^A-Za-z]", "", c)) <= 4), "")
+            raw = " ".join(cells)
+            players.append({"name": link[0].split(" (")[0], "wikiTitle": link[0], "number": num, "pos": pos, "nat": "", "section": r["head"] or "squad",
+                            "other": "", "otherRaw": ("on loan " + raw[:120]) if LOAN_WORDS.search(raw) else "", "captain": False})
+        if len(players) >= 15: out = players; break
+        out = out or players
+    if not out: return None
+    rv = call(api(lang), action="query", prop="revisions", rvprop="ids|timestamp", titles=t, redirects="1")
+    rev = ((rv.get("query", {}).get("pages") or [{}])[0].get("revisions") or [{}])[0]
+    return {"title": t, "lang": lang, "revid": rev.get("revid"), "timestamp": rev.get("timestamp"), "players": out}
+
+SINCE = os.environ.get("ARRIVALS_SINCE", "2026-05-01")   # arrivees Wikidata depuis cette date ("" = desactive)
+SPARQL = "https://query.wikidata.org/sparql"
+def recent_arrivals(club_qid, since):
+    """Joueurs dont la fonction de membre de l'equipe (P54) a commence depuis `since` et n'a pas de fin."""
+    q = """SELECT ?p ?pl ?birth ?start WHERE { ?p p:P54 ?s. ?s ps:P54 wd:%s; pq:P580 ?start. FILTER NOT EXISTS { ?s pq:P582 ?e }
+      FILTER(?start >= "%sT00:00:00Z"^^xsd:dateTime) ?p wdt:P31 wd:Q5; wdt:P569 ?birth. OPTIONAL { ?p rdfs:label ?pl FILTER(lang(?pl)="en") } }""" % (club_qid, since)
+    wait = 1.2 - (time.time() - last[0])
+    if wait > 0: time.sleep(wait)
+    req = urllib.request.Request(SPARQL + "?" + urllib.parse.urlencode({"query": q, "format": "json"}), headers={"User-Agent": UA, "Accept": "application/sparql-results+json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r: d = json.load(r)
+    except Exception as e:
+        sys.stderr.write("sparql %s: %s\n" % (club_qid, e)); return []
+    last[0] = time.time(); out = []
+    for b in d.get("results", {}).get("bindings", []):
+        out.append({"name": b.get("pl", {}).get("value", ""), "wikiTitle": None, "qid": b["p"]["value"].rsplit("/", 1)[1], "birthDate": b["birth"]["value"][:10],
+                    "number": None, "pos": "", "nat": "", "section": "Wikidata (depuis %s)" % since, "other": "", "otherRaw": "", "captain": False})
+    return [p for p in out if p["name"] and not re.fullmatch(r"Q\d+", p["name"])]
+
+def club_qid(title):
+    d = call(api("en"), action="query", prop="pageprops", ppprop="wikibase_item", titles=title, redirects="1")
+    pg = d.get("query", {}).get("pages", [])
+    return (pg[0].get("pageprops", {}) if pg else {}).get("wikibase_item")
+
+def claim_value(e, prop):
+    for c in sorted((e.get("claims") or {}).get(prop, []), key=lambda c: {"preferred": 0, "normal": 1}.get(c.get("rank"), 2)):
+        if c.get("rank") == "deprecated": continue
+        v = ((c.get("mainsnak") or {}).get("datavalue") or {}).get("value")
+        if v: return v
+    return None
+
 def enrich(clubs):
-    """Identifiant Wikidata et annee de naissance de chaque joueur lie."""
-    titles = sorted({p["wikiTitle"] for c in clubs for p in c["players"] if p.get("wikiTitle")})
+    """Identifiant Wikidata, naissance, nationalite, poste, taille et pied de chaque joueur lie (par langue de l'article)."""
     qid = {}
-    for i in range(0, len(titles), 50):
-        d = call(API, action="query", prop="pageprops", ppprop="wikibase_item", titles="|".join(titles[i:i + 50]), redirects="1")
-        q = d.get("query", {})
-        mp = {}
-        for n in q.get("normalized", []) + q.get("redirects", []): mp[n["from"]] = n["to"]
-        got = {p["title"]: p.get("pageprops", {}).get("wikibase_item") for p in q.get("pages", [])}
-        for t in titles[i:i + 50]:
-            t2 = t
-            for _ in range(2): t2 = mp.get(t2, t2)
-            if got.get(t2): qid[t] = got[t2]
-    born = {}
-    ids = sorted(set(qid.values()))
+    for lang in sorted({c.get("lang", "en") for c in clubs}):
+        titles = sorted({p["wikiTitle"] for c in clubs if c.get("lang", "en") == lang for p in c["players"] if p.get("wikiTitle")})
+        for i in range(0, len(titles), 50):
+            d = call(api(lang), action="query", prop="pageprops", ppprop="wikibase_item", titles="|".join(titles[i:i + 50]), redirects="1")
+            q = d.get("query", {}); mp = {}
+            for n in q.get("normalized", []) + q.get("redirects", []): mp[n["from"]] = n["to"]
+            got = {p["title"]: p.get("pageprops", {}).get("wikibase_item") for p in q.get("pages", [])}
+            for t in titles[i:i + 50]:
+                t2 = t
+                for _ in range(2): t2 = mp.get(t2, t2)
+                if got.get(t2): qid[(lang, t)] = got[t2]
+    for c in clubs:
+        for p in c["players"]:
+            q = qid.get((c.get("lang", "en"), p.get("wikiTitle")))
+            if q and not p.get("qid"): p["qid"] = q
+    ids = sorted({p["qid"] for c in clubs for p in c["players"] if p.get("qid")})
+    info, refs = {}, set()
     for i in range(0, len(ids), 50):
         d = call(WD, action="wbgetentities", ids="|".join(ids[i:i + 50]), props="claims")
         for k, e in (d.get("entities") or {}).items():
-            for c in sorted((e.get("claims") or {}).get("P569", []), key=lambda c: {"preferred": 0, "normal": 1}.get(c.get("rank"), 2)):
-                if c.get("rank") == "deprecated": continue
-                v = (((c.get("mainsnak") or {}).get("datavalue") or {}).get("value") or {}).get("time")
-                if v: born[k] = v[1:11]; break
+            v = claim_value(e, "P569"); r = {}
+            if v: r["birthDate"] = v["time"][1:11]
+            for prop, key in (("P27", "natQ"), ("P413", "posQ"), ("P423", "footQ")):
+                v = claim_value(e, prop)
+                if v and "id" in v: r[key] = v["id"]; refs.add(v["id"])
+            v = claim_value(e, "P2048")
+            if v and "amount" in v:
+                a = float(v["amount"]); r["heightCm"] = int(round(a * 100 if a < 3 else a))
+            info[k] = r
+    labels, refl = {}, sorted(refs)
+    for i in range(0, len(refl), 50):
+        d = call(WD, action="wbgetentities", ids="|".join(refl[i:i + 50]), props="labels", languages="en")
+        for k, e in (d.get("entities") or {}).items(): labels[k] = ((e.get("labels") or {}).get("en") or {}).get("value", "")
     for c in clubs:
         for p in c["players"]:
-            q = qid.get(p.get("wikiTitle"))
-            if q: p["qid"] = q
-            if q in born: p["birthDate"] = born[q]
+            r = info.get(p.get("qid"))
+            if not r: continue
+            if r.get("birthDate"): p["birthDate"] = r["birthDate"]
+            if r.get("natQ"): p["natName"] = labels.get(r["natQ"], "")
+            if r.get("posQ"): p["posName"] = labels.get(r["posQ"], "")
+            if r.get("footQ"): p["footName"] = labels.get(r["footQ"], "")
+            if r.get("heightCm") and 140 <= r["heightCm"] <= 215: p["heightCm"] = r["heightCm"]
 
 def main():
     out = sys.argv[1]
@@ -254,6 +375,20 @@ def main():
                 result["problems"].append("%s : pas d'effectif lu pour %s" % (lg, "/".join(cands))); continue
             sq["league"] = lg; result["clubs"].append(sq)
             sys.stderr.write("  %s : %d joueurs\n" % (t, len(sq["players"])))
+            signal.alarm(300)
+            try:
+                qc = club_qid(sq["title"]); sq["clubQid"] = qc
+                if qc and SINCE:
+                    arr = recent_arrivals(qc, SINCE)
+                    if arr: sq["players"] = sq["players"] + arr; sys.stderr.write("    arrivees Wikidata : %d\n" % len(arr))
+                for lang in sorted({l for l in (NATIVE.get(lg.split(".")[0]), "fr") if l}):
+                    nat = native_squad(sq["title"], lang)
+                    if nat and nat["players"]:
+                        nat.update(league=lg, sourceOf=sq["title"]); result["clubs"].append(nat)
+                        sys.stderr.write("    %s : %s (%d)\n" % (lang, nat["title"], len(nat["players"])))
+            except Hang: sys.stderr.write("delai depasse (extras) : %s\n" % sq["title"])
+            except Exception as e: sys.stderr.write("extras %s : %s\n" % (sq["title"], e))
+            finally: signal.alarm(0)
     os.makedirs(os.path.dirname(CACHE_PATH) or ".", exist_ok=True)
     json.dump(cache, open(CACHE_PATH, "w", encoding="utf-8"))
     enrich(result["clubs"])
