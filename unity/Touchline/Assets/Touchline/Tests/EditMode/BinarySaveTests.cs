@@ -26,7 +26,7 @@ namespace Touchline.Tests
         static byte[] Write(CareerSaveSnapshot s,string meta="{}"){var ms=new MemoryStream();SaveFile.Write(ms,meta,s);return ms.ToArray();}
         static Career Read(byte[] file,out string meta)=>SaveFile.Read(new MemoryStream(file),out meta);
         Career RoundTrip(out byte[] file){file=Write(c.CaptureSaveSnapshot(),"{\"club\":\"c0\"}");return Read(file,out _);}
-        void AssertSame(Career expected,Career actual){expected.FlushAiStats();Assert.AreEqual(JsonUtility.ToJson(expected),JsonUtility.ToJson(actual));}
+        void AssertSame(Career expected,Career actual){expected.FlushAiStats();string a=JsonUtility.ToJson(expected),b=JsonUtility.ToJson(actual);if(a!=b){int i=0;while(i<a.Length&&i<b.Length&&a[i]==b[i])i++;Assert.Fail("differs at "+i+": "+a.Substring(Math.Max(0,i-150),Math.Min(300,a.Length-Math.Max(0,i-150)))+"  VS  "+b.Substring(Math.Max(0,i-150),Math.Min(300,b.Length-Math.Max(0,i-150))));}}
 
         [Test] public void FreshCareerRoundTrips(){var back=RoundTrip(out _);AssertSame(c,back);}
         [Test] public void PlayedCareerWithChangedPlayersContractsAndMatchRoundTrips()
@@ -104,7 +104,7 @@ namespace Touchline.Tests
             if(t.IsArray){var e=t.GetElementType();var a=Array.CreateInstance(e,2);for(int i=0;i<2;i++)a.SetValue(Populate(e,depth+1),i);return a;}
             if(t.IsGenericType&&t.GetGenericTypeDefinition()==typeof(List<>)){var l=(System.Collections.IList)Activator.CreateInstance(t);for(int i=0;i<2;i++)l.Add(Populate(t.GetGenericArguments()[0],depth+1));return l;}
             if(t.IsPrimitive)return Activator.CreateInstance(t);
-            var o=Activator.CreateInstance(t,true);if(depth>4)return o;
+            object o;try{o=Activator.CreateInstance(t,true);}catch(MissingMethodException){o=System.Runtime.Serialization.FormatterServices.GetUninitializedObject(t);}if(depth>4)return o;
             foreach(var f in t.GetFields(Fl))if(!f.IsInitOnly&&!f.IsNotSerialized&&(f.IsPublic))f.SetValue(o,Populate(f.FieldType,depth+1));
             return o;
         }
@@ -148,6 +148,25 @@ namespace Touchline.Tests
             }
             Walk(typeof(Career));
             Assert.AreEqual(0,missing.Count,"Not saved: "+string.Join(", ",missing));
+        }
+        // Every field of the career graph holds a non-default value: national team, reserves and U19 (club depth), match life, challenge,
+        // save-slot related state... A field the format forgets would come back empty and differ here.
+        [Test] public void CareerWithEveryFieldFilledRoundTrips()
+        {
+            var full=(Career)Populate(typeof(Career),0);
+            var blank=new CareerWorld();foreach(var f in typeof(CareerWorld).GetFields().Where(f=>f.Name.StartsWith("compact")))f.SetValue(full.world,f.GetValue(blank)); // only the former JSON format used them
+            full.world.rosterChanges.Add((PlayerData)Populate(typeof(PlayerData),0));
+            var back=Read(Write(full.CaptureSaveSnapshot()),out _);
+            AssertSame(full,back);
+            Assert.IsNotNull(back.world.national);Assert.IsNotNull(back.world.matchLife);Assert.IsNotNull(back.challenge);
+        }
+        [Test] public void PlayedCareerWithDepthChallengeAndNationalStateRoundTrips()
+        {
+            Play(40);
+            var depth=c.Depth();depth.year=2026;depth.results.Add((DepthResult)Populate(typeof(DepthResult),0));depth.stats.Add((DepthStat)Populate(typeof(DepthStat),0));depth.approaches.Add((ContractApproach)Populate(typeof(ContractApproach),0));
+            c.challenge=(ChallengeState)Populate(typeof(ChallengeState),0);c.challenge.status="active";
+            c.world.national=(NationalState)Populate(typeof(NationalState),0);c.world.matchLife=(MatchLifeState)Populate(typeof(MatchLifeState),0);
+            AssertSame(c,RoundTrip(out _));
         }
         [Test] public void OptimizedPlayerWriterCoversEveryPlayerField()=>Assert.IsTrue(SaveFile.FastPlayerPath,"PlayerData changed: update PlayerFieldOrder and SaveWriter.Player in BinarySave.cs");
         [Test] public void BinarySaveIsMuchSmallerThanJson()
