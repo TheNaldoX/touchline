@@ -13,7 +13,7 @@ namespace NUnit.Framework
     [AttributeUsage(AttributeTargets.Method)] public sealed class TearDownAttribute : Attribute {}
     [AttributeUsage(AttributeTargets.Method)] public sealed class OneTimeSetUpAttribute : Attribute {}
     [AttributeUsage(AttributeTargets.Class)] public sealed class TestFixtureAttribute : Attribute {}
-    [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class)] public sealed class CategoryAttribute : Attribute { public CategoryAttribute(string n) {} }
+    [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class)] public sealed class CategoryAttribute : Attribute { public string Name; public CategoryAttribute(string n) { Name = n; } }
     [AttributeUsage(AttributeTargets.Method, AllowMultiple = true)] public sealed class TestCaseAttribute : Attribute
     { public object[] Arguments; public string TestName; public object ExpectedResult; public TestCaseAttribute(params object[] args) { Arguments = args ?? new object[] { null }; } }
 

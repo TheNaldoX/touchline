@@ -54,6 +54,7 @@ namespace Touchline.Core
             if(contract!=null&&d.wage>0){float ratio=Math.Max(1,contract.wage)/MarketWageOf(d);float years=Math.Max(0,contract.until-life.day)/365f;Add("contract","Contrat",MoodModel.ContractValue(ratio,years,contract.role=="key"||contract.role=="starter"));}
             Add("team","Résultats de l'équipe",MoodModel.TeamValue(RecentPointsPerGame()));
             Add("promises","Promesses",PromiseMoodValue(id));
+            Add("rumours","Rumeurs de transfert",RumourMoodValue(id));
             return list;
         }
         public float Happiness(Database db,string id)=>Mathx.Clamp(MoodModel.Baseline+MoodBreakdown(db,id).Sum(r=>r.value),0,100);

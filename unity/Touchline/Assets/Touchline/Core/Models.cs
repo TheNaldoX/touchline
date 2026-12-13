@@ -24,6 +24,7 @@ namespace Touchline.Core
         public float rating, potential, fitness = 100, morale = 75;
         public long value, wage;
         public AttributeValue[] attributes;
+        [NonSerialized] public string birthParsedFrom;[NonSerialized] public DateTime birthParsed; // PlayerChronology cache of birthDate
         public PlayerData Copy()
         {
             var copy=(PlayerData)MemberwiseClone();
@@ -191,6 +192,9 @@ namespace Touchline.Core
         public float tackleWithdrawFrom;
         public string intent="shape";
         public string action="idle";
+        // Derived caches for MatchSimulation (not part of the saved state).
+        [NonSerialized] public object cachedRoster;[NonSerialized] public string cachedDataId;[NonSerialized] public PlayerData cachedData;
+        [NonSerialized] public string[] fitPositions;[NonSerialized] public string fitLevels,fitPosition;[NonSerialized] public PlayerData fitData;[NonSerialized] public string fitRole;[NonSerialized] public float fitValue;
     }
     [Serializable] public class BallState
     {

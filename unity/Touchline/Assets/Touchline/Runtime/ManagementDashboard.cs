@@ -57,8 +57,9 @@ namespace Touchline
 
             var staff=Card(work,"manager-work-card");Text(staff,"DANS LE BUREAU DE L’ADJOINT","eyebrow");Text(staff,"Le point sportif","section-title");
             Text(staff,Career.StaffAdvice(Database),"manager-advice");
-            var staffActions=Row(staff,"manager-card-actions");Button(staffActions,"Tactique",()=>Navigate("Tactique"));Button(staffActions,"Formation",()=>Navigate("Formation"));Button(staffActions,"Recrutement",()=>Navigate("Recrutement"));
+            var staffActions=Row(staff,"manager-card-actions");Button(staffActions,"Tactique",()=>Navigate("Tactique"));Button(staffActions,"Formation",()=>Navigate("Formation"));Button(staffActions,"Recrutement",()=>Navigate("Recrutement"));Button(staffActions,"Équipes",()=>Navigate("Équipes"));Button(staffActions,"Fins de contrat",()=>Navigate("Fins de contrat"));
 
+            ChallengeProgressCard(work);
             ManagerInbox(s);
         }
 

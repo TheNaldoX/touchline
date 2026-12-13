@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   film:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.UNITY_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 90
     steps:
       - name: Nom du film
@@ -34,6 +34,7 @@ jobs:
           case "$n" in *-night|look-night*) echo "extra=-touchlineLighting=night" >> "$GITHUB_OUTPUT";; esac
 
       - name: Libérer de l'espace disque
+        if: runner.environment == 'github-hosted'
         uses: jlumbroso/free-disk-space@v1.3.1
         with:
           android: false
@@ -44,13 +45,12 @@ jobs:
           lfs: false
 
       - name: Cache Library Unity
-        uses: actions/cache@v4
-        with:
-          path: unity/Touchline/Library
-          key: Library-Android-${{ hashFiles('unity/Touchline/Packages/packages-lock.json', 'unity/Touchline/ProjectSettings/ProjectVersion.txt') }}
-          restore-keys: Library-Android-
+        id: lib
+        if: runner.environment == 'github-hosted'
+        uses: ./.github/actions/unity-cache/restore
 
       - name: Image Unity avec rendu logiciel (Mesa)
+        if: runner.environment == 'github-hosted'
         run: |
           # unity-editor est enveloppé pour recopier la sortie d'Unity dans
           # /github/workspace/film-editor.log (journal lisible après le tournage).
@@ -76,7 +76,7 @@ jobs:
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
-          customImage: touchline-unity-mesa:local
+          customImage: ${{ runner.environment == 'github-hosted' && 'touchline-unity-mesa:local' || '' }}
           projectPath: unity/Touchline
           unityVersion: 6000.3.24f1
           targetPlatform: Android
@@ -84,6 +84,13 @@ jobs:
           manualExit: ${{ steps.name.outputs.manual == 'true' }}
           allowDirtyBuild: true
           customParameters: -force-glcore -touchlineFilm=${{ steps.name.outputs.film }} ${{ steps.name.outputs.extra }}
+
+      - name: Enregistrer le cache Library
+        if: (success() || failure()) && runner.environment == 'github-hosted'
+        uses: ./.github/actions/unity-cache/save
+        with:
+          key: ${{ steps.lib.outputs.key }}
+          hit: ${{ steps.lib.outputs.hit }}
 
       - name: Encodage des vidéos et planches
         if: always()
