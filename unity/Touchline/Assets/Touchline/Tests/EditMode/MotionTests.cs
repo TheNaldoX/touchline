@@ -13,7 +13,7 @@ namespace Touchline.Tests
             Assert.IsTrue(db.players.Where(p=>p.weightKg>0).All(p=>!string.IsNullOrEmpty(p.physiqueSource)),"Une masse n'est jamais inventée : elle a une source.");
             var providers=new[]{"https://site.api.espn.com/","Taille ESPN","Transfermarkt","https://www.wikidata.org/","ESPN"};
             foreach(var p in db.players.Where(p=>p.heightCm>0)){Assert.That(p.heightCm,Is.InRange(145,215));Assert.IsTrue(providers.Any(x=>p.physiqueSource!=null&&p.physiqueSource.StartsWith(x)),p.name+" : source de taille inconnue : "+p.physiqueSource);
-                if(scoutingClubs.Contains(p.team)){Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/")||p.rosterSource.StartsWith("EA SPORTS FC 27"),p.name);Assert.That(p.rosterAsOf,Is.AnyOf("2026-09-12","2026-10-05"));}}
+                if(scoutingClubs.Contains(p.team)){Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/")||p.rosterSource.StartsWith("EA SPORTS FC 27"),p.name);Assert.That(p.rosterAsOf,Is.EqualTo("2026-09-12").Or.EqualTo("2026-10-05"));}}
             Assert.IsTrue(db.players.Any(p=>p.heightCm==0));}
         // 421406 a disparu de database.json avec l'import EA/Transfermarkt ; 382832 (Ruddy Mina) reste le cas de taille écartée.
         [TestCase("382832")] public void ImpossibleProviderHeightUnitsRemainUnknownInsteadOfInvented(string id){var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);var p=db.Find(id);Assert.IsNotNull(p);Assert.AreEqual(0,p.heightCm);StringAssert.Contains("taille incohérente écartée",p.physiqueSource);Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/"));}
