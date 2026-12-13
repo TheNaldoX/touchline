@@ -26,7 +26,9 @@ namespace Touchline
         {
             var entry=new LaunchCareerEntry{Path=path,Label=label,Exists=File.Exists(path)};if(!entry.Exists)return entry;
             try{
-                entry.WrittenUtc=File.GetLastWriteTimeUtc(path);string raw=File.ReadAllText(path);var h=JsonUtility.FromJson<Header>(raw);
+                entry.WrittenUtc=File.GetLastWriteTimeUtc(path);string raw;
+                if(SaveFile.IsBinary(path)){using(var fs=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read))raw=SaveFile.ReadMeta(fs);}else raw=File.ReadAllText(path);
+                var h=JsonUtility.FromJson<Header>(raw);
                 if(h==null||h.schema!=1||h.lineup?.Length!=11||h.lineup.Distinct().Count()!=11||!TacticValid(h.tactic)||!catalogue.clubs.Any(c=>c.id==h.club))throw new InvalidDataException();
                 if(h.life!=null&&(h.life.day<0||h.life.day>365000))throw new InvalidDataException();
                 entry.Club=h.club;entry.Manager=h.manager;entry.Day=(h.life?.day??0)+(string.IsNullOrEmpty(h.calendarEpoch)?67:0);
@@ -45,10 +47,15 @@ namespace Touchline
             if(!entry.Exists)return entry;
             try{
                 entry.WrittenUtc=File.GetLastWriteTimeUtc(path);
-                string raw=File.ReadAllText(path);
-                // JsonUtility tolerates missing fields: a random object is not a career.
-                if(!raw.TrimStart().StartsWith("{")||!raw.Contains("\"lineup\"")||!raw.Contains("\"club\""))throw new InvalidDataException();
-                var state=JsonUtility.FromJson<Career>(raw);
+                // Binary format (SaveFile) or, for careers saved by older builds, JSON (complete or compact): the next save writes binary.
+                bool binary=SaveFile.IsBinary(path);string raw=null;Career state;
+                if(binary){using(var fs=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read))state=SaveFile.Read(fs,out _);}
+                else{
+                    raw=File.ReadAllText(path);
+                    // JsonUtility tolerates missing fields: a random object is not a career.
+                    if(!raw.TrimStart().StartsWith("{")||!raw.Contains("\"lineup\"")||!raw.Contains("\"club\""))throw new InvalidDataException();
+                    state=JsonUtility.FromJson<Career>(raw);
+                }
                 if(state==null||!TacticValid(state.tactic))throw new InvalidDataException();
                 if(state.world!=null&&(state.world.divisions==null||state.world.divisions.Count==0))state.world=null;
                 var compatible=TouchlineCatalogue.ForSavedCareer(original,state);
@@ -77,12 +84,27 @@ namespace Touchline
                         ||match.actors.Any(a=>a==null||restored.Find(a.id)==null||a.side<0||a.side>1||a.slot<0||a.slot>10||!Finite(a.position.x)||!Finite(a.position.z))
                         ||match.actors.Select(a=>a.id).Distinct().Count()!=22)throw new InvalidDataException();
                 }
-                entry.CalendarMigrated=!raw.Contains("\"calendarEpoch\"");
+                entry.CalendarMigrated=binary?string.IsNullOrEmpty(state.calendarEpoch):!raw.Contains("\"calendarEpoch\"");
                 if(entry.CalendarMigrated){state.MigrateSummerEpoch();state.SynchronizePlayerAges(restored);}
-                state.saveBaseline=SaveBaseline.From(compatible);
                 entry.State=state;entry.Restored=restored;entry.Valid=true;entry.CanAttempt=true;
             }catch(Exception error){entry.Error="Ce fichier ne peut pas être repris. Il est conservé.";Debug.LogWarning("Lecture de carrière refusée : "+error.GetType().Name);}
             return entry;
+        }
+        // Header read by the launch menu without decoding the whole save (same fields as ReadMetadata expects).
+        public static string MetaJson(Career c)
+        {
+            var m=c.match;
+            return JsonUtility.ToJson(new Header{schema=c.schema,club=c.club,manager=c.manager,calendarEpoch=c.calendarEpoch,lineup=c.lineup,tactic=c.tactic,life=new HeaderLife{day=c.life?.day??0},
+                match=m==null?null:new HeaderMatch{home=m.home,away=m.away,clock=m.clock,periodSeconds=m.periodSeconds,finished=m.finished,halfTime=m.halfTime,score=m.score}});
+        }
+        // Binary save, safe against a kill at any point: the complete file is written and flushed to a temporary
+        // file next to the save, then renamed over it. Readable from any thread (the snapshot is private).
+        public static void WriteSnapshot(string path,string meta,CareerSaveSnapshot snapshot,bool primaryValidated)
+        {
+            Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
+            string temporary=path+".tmp";
+            using(var fs=new FileStream(temporary,FileMode.Create,FileAccess.Write,FileShare.None,1<<16)){SaveFile.Write(fs,meta,snapshot);fs.Flush(true);}
+            Commit(temporary,path,primaryValidated);
         }
         public static void Write(string path,string json,bool primaryValidated)
         {
@@ -90,6 +112,10 @@ namespace Touchline
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path));
             string temporary=path+".tmp";
             File.WriteAllText(temporary,json);
+            Commit(temporary,path,primaryValidated);
+        }
+        static void Commit(string temporary,string path,bool primaryValidated)
+        {
             if(!File.Exists(path)){File.Move(temporary,path);return;}
             // A damaged primary must not replace the only readable backup.
             string prior=primaryValidated?path+".backup":path+".invalid-"+DateTime.UtcNow.Ticks;

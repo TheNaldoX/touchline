@@ -39,7 +39,7 @@ namespace Touchline
                 if(failure!=null)break;
                 yield return null;
             }
-            delegatingMatch=false;CloseModal();Save();
+            delegatingMatch=false;CloseModal();SaveSoon();
             if(failure!=null){Debug.LogException(failure);Message("La simulation a été interrompue : "+failure.Message);yield break;}
             if(simulation.State.finished){Career.ProcessMedicalEvents(Database);Career.RecordMatch(Database);Navigate("Club");DelegatedMatchRecap(simulation.State);}
             else {page="Match";Build();if(arena!=null)arena.Paused=true;}

@@ -4,8 +4,9 @@ using System.Linq;
 
 namespace Touchline.Core
 {
-    [Serializable] public class MarketTerms
+    [Serializable] public class MarketTerms:ISaveCopy
     {
+        public object SaveCopy()=>MemberwiseClone();
         public int loanWagePercent=100,loanEndDay,upfrontPercent=100,instalments,obligationAppearances;
         public long optionFee,obligationFee,goalBonus;
         public float sellOnPercent,annualRise,promotionRise,relegationCut;

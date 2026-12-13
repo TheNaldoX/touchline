@@ -3,8 +3,9 @@ using System.Linq;
 
 namespace Touchline.Core
 {
-    [Serializable] public class LoanContractConditions
+    [Serializable] public class LoanContractConditions:ISaveCopy
     {
+        public object SaveCopy(){var c=(LoanContractConditions)MemberwiseClone();if(playingTime!=null)c.playingTime=playingTime.SaveCopyOf();if(terms!=null)c.terms=(MarketTerms)terms.SaveCopy();return c;}
         public string role,source;
         public PlayingTimeUsage playingTime;
         public int until,joined,appearancesAtSigning,wageChangeDay;
