@@ -136,6 +136,7 @@ namespace Touchline.Editor
                 PlayerPrefs.SetInt(StadiumLighting.PreferenceKey,Arg("-touchlineLighting","day")=="night"?StadiumLighting.Night:StadiumLighting.Day);
                 if(cameraCrossing){PlayerPrefs.SetInt("match-camera-mode",0);PlayerPrefs.SetFloat("match-camera-zoom",.85f);}
                 var root=new GameObject("CI match film");var arena=root.AddComponent<MatchArena>();arena.Initialize(db,sim);PlayerView.UseMecanim=Arg("-touchlineMecanim","1")=="1";arena.Speed=1;arena.Paused=false;arena.Broadcast.SetMode(MatchViewingMode.Full);
+                if(name.Contains("goal"))arena.SetAutomaticGoalReplays(false); // le ralenti rejoue le but dans le monde et masquerait la célébration filmée
                 if(cameraCrossing){arena.Paused=true;arena.SetAutomaticGoalReplays(false);if(arena.TacticalCamera)arena.CameraMode();}
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
                 bool portraitFilm=name.Contains("portrait");
