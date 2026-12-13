@@ -59,7 +59,7 @@ namespace Touchline.Core
                 if(count>=2||m.substitutions[1]>=5)break;
                 if(!actor.injured&&(actor.fitness>90||Data(actor).fitness-actor.fitness<6))continue;
                 var role=tactic.withoutBall[actor.slot].role;
-                var replacement=roster.Values.Where(p=>p.unavailableDays<=0&&p.team==m.away&&!m.used.Contains(p.id)&&!p.Goalkeeper&&p.Fit(role)>=.65f&&p.fitness>actor.fitness+5)
+                var replacement=roster.Values.Where(p=>p.unavailableDays<=0&&m.BelongsTo(p,1)&&!m.used.Contains(p.id)&&!p.Goalkeeper&&p.Fit(role)>=.65f&&p.fitness>actor.fitness+5)
                     .OrderByDescending(p=>p.rating*p.Fit(role)*(.55f+p.fitness*.0045f)).ThenBy(p=>p.id,StringComparer.Ordinal).FirstOrDefault();
                 if(replacement==null)continue;
                 float current=Data(actor).rating*Data(actor).Fit(role)*(.55f+actor.fitness*.0045f);

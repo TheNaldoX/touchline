@@ -18,6 +18,7 @@ namespace Touchline.Core
     {
         public int version=1,year=2026,seasonEnd=333,serial,reviewDay=30,jobDay=-1,lastIntake=-1;
         public string activeFixture,managerStatus="employed",trainingFocus="balanced",owner="Propriétaire actuel";
+        public NationalState national=new NationalState();   // selections nationales : absent des anciennes sauvegardes, instance vide
         public ClubHistoryState clubHistory=new ClubHistoryState();   // absent des anciennes sauvegardes : instance vide
         public bool enableEurope=true;public List<Division> divisions=new List<Division>();
         public List<Fixture> fixtures=new List<Fixture>();public List<Tournament> cups=new List<Tournament>();
