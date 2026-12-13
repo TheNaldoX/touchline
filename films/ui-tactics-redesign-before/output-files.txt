@@ -1,0 +1,19 @@
+total 3992
+drwxr-xr-x 2 root root   4096 Dec 13 19:00 .
+drwxr-xr-x 3 root root   4096 Dec 13 18:54 ..
+-rw-r--r-- 1 root root   3520 Dec 13 19:00 audit-progress.txt
+-rw-r--r-- 1 root root   3623 Dec 13 19:00 audit.txt
+-rw-r--r-- 1 root root 399888 Dec 13 18:59 deplie-avec-ballon.png
+-rw-r--r-- 1 root root 368986 Dec 13 18:57 deplie-composition.png
+-rw-r--r-- 1 root root 399663 Dec 13 18:58 deplie-cpa.png
+-rw-r--r-- 1 root root 399106 Dec 13 18:58 deplie-roles.png
+-rw-r--r-- 1 root root 381155 Dec 13 18:59 deplie-sans-ballon.png
+-rw-r--r-- 1 root root 330362 Dec 13 19:00 deplie-transitions.png
+-rw-r--r-- 1 root root 327483 Dec 13 18:56 plie-avec-ballon.png
+-rw-r--r-- 1 root root 286295 Dec 13 18:54 plie-composition.png
+-rw-r--r-- 1 root root 285937 Dec 13 18:55 plie-cpa.png
+-rw-r--r-- 1 root root 285830 Dec 13 18:55 plie-roles.png
+-rw-r--r-- 1 root root 308607 Dec 13 18:56 plie-sans-ballon.png
+-rw-r--r-- 1 root root 268645 Dec 13 18:56 plie-transitions.png
+-rw-r--r-- 1 root root   1218 Dec 13 19:00 progress.txt
+-rw-r--r-- 1 root root   1166 Dec 13 19:00 unity-messages.txt
