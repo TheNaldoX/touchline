@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Touchline.Core
@@ -11,24 +12,25 @@ namespace Touchline.Core
         int attributeEpoch=1;
         const int AttributeRowCapacity=48;
         readonly string[][] attributeKeys=CreateKeyRows();
-        readonly float[][] attributeValues=CreateValueRows();
+        readonly AttributeValue[][] attributeRefs=CreateRefRows();
         readonly PlayerData[] attributePlayers=new PlayerData[22];
         readonly AttributeValue[][] attributeArrays=new AttributeValue[22][];
-        readonly float[] attributeDevelopment=new float[22];
         readonly int[] attributeRowCount=new int[22];
         static string[][] CreateKeyRows(){var r=new string[22][];for(int i=0;i<22;i++)r[i]=new string[AttributeRowCapacity];return r;}
-        static float[][] CreateValueRows(){var r=new float[22][];for(int i=0;i<22;i++)r[i]=new float[AttributeRowCapacity];return r;}
+        static AttributeValue[][] CreateRefRows(){var r=new AttributeValue[22][];for(int i=0;i<22;i++)r[i]=new AttributeValue[AttributeRowCapacity];return r;}
         float MatchAttribute(Actor actor,PlayerData player,string key)
         {
             int row=actor.side*11+actor.slot;if((uint)row>=22u)return player.Attribute(key);
-            // A row stays valid while the same player keeps the same attribute array and development
-            // (neither changes during a match; a substitution or a replaced array refills the row).
-            if(!ReferenceEquals(attributePlayers[row],player)||!ReferenceEquals(attributeArrays[row],player.attributes)||attributeDevelopment[row]!=player.development){attributePlayers[row]=player;attributeArrays[row]=player.attributes;attributeDevelopment[row]=player.development;attributeRowCount[row]=0;}
+            // The row remembers which AttributeValue answers each key (null = absent, fall back to rating). Values are
+            // re-read on every call, so in-place edits of a value or of development are seen at once.
+            // A row stays valid while the same player keeps the same attribute array.
+            if(!ReferenceEquals(attributePlayers[row],player)||!ReferenceEquals(attributeArrays[row],player.attributes)){attributePlayers[row]=player;attributeArrays[row]=player.attributes;attributeRowCount[row]=0;}
             var keys=attributeKeys[row];int n=attributeRowCount[row];
-            for(int i=0;i<n;i++)if((object)keys[i]==(object)key)return attributeValues[row][i];
-            float value=player.Attribute(key);
-            if(n<AttributeRowCapacity){keys[n]=key;attributeValues[row][n]=value;attributeRowCount[row]=n+1;}
-            return value;
+            for(int i=0;i<n;i++)if((object)keys[i]==(object)key){var a=attributeRefs[row][i];return a!=null?Math.Min(99,a.value+player.development):Math.Min(99,player.rating+player.development);}
+            AttributeValue found=null;var all=player.attributes;
+            if(all!=null)foreach(var a in all)if(a.key==key){found=a;break;}
+            if(n<AttributeRowCapacity){keys[n]=key;attributeRefs[row][n]=found;attributeRowCount[row]=n+1;}
+            return found!=null?Math.Min(99,found.value+player.development):Math.Min(99,player.rating+player.development);
         }
         // Tactical fit of the actor's player for a role: valid while the player, role string and the position fields it reads are the same objects.
         float RoleFit(Actor actor,PlayerData player,string role)

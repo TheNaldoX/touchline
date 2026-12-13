@@ -7,6 +7,8 @@ sans lancer Unity, en quelques secondes :
 cd tools/CoreTests
 dotnet run -c Release                 # tous les tests
 dotnet run -c Release -- StandingDuel # filtre sur le nom
+dotnet run -c Release -- --fast      # saute les tests [Category("Slow")] (la CI lance tout)
+dotnet run -c Release -- --times 20  # affiche les 20 tests les plus longs
 ```
 
 - `NUnitShim.cs` : sous-ensemble de NUnit utilisé par les tests.
