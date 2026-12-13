@@ -77,7 +77,7 @@ namespace Touchline.Editor
                 }
                 if(name.Contains("idle")){
                     // Arrêt de jeu : IdleMinPlayers joueurs ou plus immobiles en même temps.
-                    var probe=NewMatch(seed);bool Standing()=>probe.State.clock>20&&probe.State.actors.Count(a=>!a.sentOff&&a.action=="idle"&&a.velocity.Length<.3f)>=IdleMinPlayers;
+                    var probe=NewMatch(seed);bool Standing()=>probe.State.clock>20&&(probe.State.phase=="free-kick"||probe.State.phase=="corner"||probe.State.phase=="throw-in"||probe.State.phase=="goal-kick")&&probe.State.restart>0&&probe.State.actors.Count(a=>!a.sentOff&&a.action=="idle"&&a.velocity.Length<.3f)>=IdleMinPlayers;
                     while(!probe.State.halfTime&&!probe.State.finished&&!Standing())probe.Advance(MatchSimulation.Step);
                     if(!Standing())throw new Exception("No stoppage with standing players found in first half.");
                     idleFocus=true;start=Mathf.Max(0,probe.State.clock-IdleLead);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);goalNote+=$" idle_clock={probe.State.clock:0.0}";
@@ -189,7 +189,7 @@ namespace Touchline.Editor
                      if(fi>=0&&arena.PlayerVisual(fi)!=null)desired=NearbyCentroid(arena,sim,fi,sim.State.actors[fi].id);
                      else if(idleFocus){int near=-1;float best=float.MaxValue;for(int k=0;k<22;k++){var a=sim.State.actors[k];if(a.sentOff||a.action!="idle")continue;float d=Point.Distance(a.position,sim.State.ball.position);if(d<best){best=d;near=k;}}
                          if(near>=0&&arena.PlayerVisual(near)!=null)desired=NearbyCentroid(arena,sim,near,null);}}
-                    for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v==null||sim.State.actors[k].sentOff)continue;var clipSeen=v.MecanimGestureClip;if(clipSeen==null)continue;clipUsage.TryGetValue(clipSeen,out var n);clipUsage[clipSeen]=n+1;
+                    for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v==null||sim.State.actors[k].sentOff)continue;var clipSeen=v.MecanimGestureClip;if(clipSeen==null&&sim.State.actors[k].action=="idle"&&sim.State.actors[k].velocity.Length<.3f)clipSeen="(attente) "+v.MecanimIdleVariant;if(clipSeen==null)continue;clipUsage.TryGetValue(clipSeen,out var n);clipUsage[clipSeen]=n+1;
                         if(sim.State.actors[k].id==focusId)focusTrace.AppendLine(FormattableString.Invariant($"{i}\t{sim.State.actors[k].action}\t{clipSeen}\t{sim.State.actors[k].velocity.Length:F2}\t{v.transform.eulerAngles.y:F0}"));}
                     focus=i==0?desired:Vector3.SmoothDamp(focus,desired,ref focusVelocity,.35f,40,1f/Fps);
                     {var heads=new List<Vector3>(22);for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v!=null&&!sim.State.actors[k].sentOff)heads.Add(v.transform.position);}

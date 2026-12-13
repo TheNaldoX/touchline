@@ -496,6 +496,7 @@ namespace Touchline
         bool turning;float turnFrom;int turnSlot=-1;
         // Clip du geste capturé en cours (null : déplacement seul) ; pour les films de contrôle.
         public string MecanimGestureClip=>mecanimActionKey;
+        public string MecanimIdleVariant=>IdleVariant(motionIdentity); // pour les films de contrôle
 
         bool MecanimSharpTurn(Actor actor,float poseSpeed,bool carrying,out string clip)
         {
