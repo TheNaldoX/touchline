@@ -5,8 +5,9 @@ using System.Linq;
 namespace Touchline.Core
 {
     // Statistiques individuelles par saison (une ligne par joueur, club et saison) ; l'ensemble des lignes forme l'historique de carrière.
-    [Serializable] public class PlayerStatLine
+    [Serializable] public class PlayerStatLine:ISaveCopy
     {
+        public object SaveCopy()=>MemberwiseClone();
         public string id,name,club,group;     // group : GK, DF, MF, FW
         public int season,apps,minutes,goals,assists,cleanSheets,yellows,reds,saves,tackles;
         public int keyPasses;                 // passes menant à un tir (buts compris) ; absent des anciennes sauvegardes : 0

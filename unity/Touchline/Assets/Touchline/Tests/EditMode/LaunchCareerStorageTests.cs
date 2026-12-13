@@ -63,6 +63,30 @@ namespace Touchline.Tests
             var loaded=LaunchCareerStorage.Read(path,"Principal",db);
             Assert.IsTrue(loaded.Valid,loaded.Error);Assert.AreEqual(db.players.Length,loaded.Restored.players.Length);
         }
+        [Test] public void FormerJsonSaveMigratesToBinaryOnTheNextSave()
+        {
+            var c=State();File.WriteAllText(path,JsonUtility.ToJson(c));
+            var old=LaunchCareerStorage.Read(path,"Principal",db);Assert.IsTrue(old.Valid,old.Error);Assert.IsFalse(SaveFile.IsBinary(path));
+            LaunchCareerStorage.WriteSnapshot(path,LaunchCareerStorage.MetaJson(old.State),old.State.CaptureSaveSnapshot(),true);
+            Assert.IsTrue(SaveFile.IsBinary(path));Assert.IsFalse(File.Exists(path+".tmp"));
+            var meta=LaunchCareerStorage.ReadMetadata(path,"Principal",db);Assert.IsTrue(meta.CanAttempt,meta.Error);Assert.AreEqual(old.State.club,meta.Club);
+            var back=LaunchCareerStorage.Read(path,"Principal",db);Assert.IsTrue(back.Valid,back.Error);
+            Assert.AreEqual(JsonUtility.ToJson(old.State),JsonUtility.ToJson(back.State));
+            Assert.AreEqual(db.players.Length,back.Restored.players.Length);
+            var previous=LaunchCareerStorage.Read(path+".backup","Secours",db);Assert.IsTrue(previous.Valid,"The former JSON save stays readable as the backup: "+previous.Error);
+        }
+        [Test] public void WriteInterruptedBeforeTheRenameLeavesTheSaveReadable()
+        {
+            var c=State();var snapshot=c.CaptureSaveSnapshot();var meta=LaunchCareerStorage.MetaJson(c);
+            LaunchCareerStorage.WriteSnapshot(path,meta,snapshot,true);
+            var good=File.ReadAllBytes(path);
+            File.WriteAllBytes(path+".tmp",good.Take(good.Length/2).ToArray()); // the app was killed while writing the next save
+            Assert.IsTrue(LaunchCareerStorage.Read(path,"Principal",db).Valid);
+            LaunchCareerStorage.WriteSnapshot(path,meta,snapshot,true); // the next save replaces the leftover
+            Assert.IsTrue(LaunchCareerStorage.Read(path,"Principal",db).Valid);Assert.IsFalse(File.Exists(path+".tmp"));
+            File.WriteAllBytes(path,good.Take(good.Length-7).ToArray()); // a truncated primary is refused, the backup still loads
+            Assert.IsFalse(LaunchCareerStorage.Read(path,"Principal",db).Valid);Assert.IsTrue(LaunchCareerStorage.Read(path+".backup","Secours",db).Valid);
+        }
         [TestCase(false,false)][TestCase(true,false)][TestCase(false,true)][TestCase(true,true)]
         public void LegacyFictionalTransferRestoresWithoutChangingNewCatalogue(bool compact,bool recruited)
         {

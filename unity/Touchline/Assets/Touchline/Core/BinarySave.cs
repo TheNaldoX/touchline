@@ -18,11 +18,14 @@ namespace Touchline.Core
     // loaded career equals what JsonUtility would have given. Every object type is written with its field names and
     // value kinds the first time it appears, so added, removed or reordered fields still load (missing fields keep the
     // constructor default, unknown ones are skipped).
+    // Independent copy of a data object for a save snapshot, written by hand (MemberwiseClone plus its nested objects), without reflection.
+    public interface ISaveCopy { object SaveCopy(); }
+
     internal static class SaveKind { public const byte Bool=1,Int=2,Long=3,Float=4,Double=5,String=6,Enum=7,Object=8,List=9,Array=10; }
 
     internal sealed class SaveDesc
     {
-        public byte kind;public SaveDesc elem;public Type type;
+        public byte kind;public SaveDesc elem;public Type type;public TypeCode code;
         TypeModel model;
         public TypeModel Model=>model??(model=TypeModel.Of(type));
         public bool Same(SaveDesc o)=>kind==o.kind&&(elem==null||o.elem==null?elem==o.elem:elem.Same(o.elem));
@@ -47,8 +50,8 @@ namespace Touchline.Core
             if(t.IsEnum)return new SaveDesc{kind=SaveKind.Enum,type=t};
             if(t.IsPrimitive){
                 switch(Type.GetTypeCode(t)){
-                    case TypeCode.Byte:case TypeCode.SByte:case TypeCode.Int16:case TypeCode.UInt16:case TypeCode.Int32:case TypeCode.UInt32:case TypeCode.Char:return new SaveDesc{kind=SaveKind.Int,type=t};
-                    case TypeCode.Int64:case TypeCode.UInt64:return new SaveDesc{kind=SaveKind.Long,type=t};
+                    case TypeCode.Byte:case TypeCode.SByte:case TypeCode.Int16:case TypeCode.UInt16:case TypeCode.Int32:case TypeCode.UInt32:case TypeCode.Char:return new SaveDesc{kind=SaveKind.Int,type=t,code=Type.GetTypeCode(t)};
+                    case TypeCode.Int64:case TypeCode.UInt64:return new SaveDesc{kind=SaveKind.Long,type=t,code=Type.GetTypeCode(t)};
                     default:return null;
                 }
             }
@@ -73,8 +76,10 @@ namespace Touchline.Core
     {
         public Type type;public SaveField[] fields;public Dictionary<string,int> index;
         static readonly Dictionary<Type,TypeModel> cache=new Dictionary<Type,TypeModel>();
-        // Written separately (as their own sections) or only used by the older compact format.
-        static bool Skipped(FieldInfo f)=>f.DeclaringType==typeof(CareerWorld)&&(f.Name=="rosterChanges"||f.Name=="contracts"||f.Name=="fixtures"||f.Name.StartsWith("compact",StringComparison.Ordinal));
+        // Written separately (as their own sections, from the snapshot) or only used by the older compact format.
+        internal static bool IsSkipped(FieldInfo f)=>Skipped(f);
+        static bool Skipped(FieldInfo f)=>f.DeclaringType==typeof(CareerWorld)&&(f.Name=="rosterChanges"||f.Name=="contracts"||f.Name=="fixtures"||f.Name.StartsWith("compact",StringComparison.Ordinal))
+            ||f.DeclaringType==typeof(AiDepthState)&&f.Name=="statRows";
         public static TypeModel Of(Type t)
         {
             lock(cache){
@@ -129,12 +134,15 @@ namespace Touchline.Core
             VarUInt((ulong)m.fields.Length);
             foreach(var f in m.fields){String(f.name);f.desc.Write(this);}
         }
-        void Value(object v,SaveDesc d)
+        internal void Value(object v,SaveDesc d)
         {
             switch(d.kind){
                 case SaveKind.Bool:Byte(v!=null&&(bool)v?1:0);break;
-                case SaveKind.Int:VarInt(v==null?0:Convert.ToInt64(v));break;
-                case SaveKind.Long:if(v is ulong u)VarInt(unchecked((long)u));else VarInt(v==null?0:Convert.ToInt64(v));break;
+                case SaveKind.Int:
+                    if(v==null)VarInt(0);
+                    else switch(d.code){case TypeCode.Int32:VarInt((int)v);break;case TypeCode.UInt32:VarInt((uint)v);break;case TypeCode.Byte:VarInt((byte)v);break;case TypeCode.Int16:VarInt((short)v);break;default:VarInt(Convert.ToInt64(v));break;}
+                    break;
+                case SaveKind.Long:if(v==null)VarInt(0);else if(d.code==TypeCode.Int64)VarInt((long)v);else VarInt(unchecked((long)(ulong)v));break;
                 case SaveKind.Float:Float(v==null?0f:(float)v);break;
                 case SaveKind.Double:Double(v==null?0d:(double)v);break;
                 case SaveKind.String:String((string)v);break;
@@ -287,16 +295,18 @@ namespace Touchline.Core
         }
     }
 
-    // Everything a background thread needs to write a save, captured on the main thread in a few milliseconds:
-    // the career without its three big lists already encoded, and private copies of those lists.
-    // Later changes to the live career cannot reach it, so the file is one consistent state.
+    // Everything a background thread needs to write a save, captured on the main thread without reflection on the bulk of the data:
+    // a copy of the career without its big lists, and private copies of those lists. Later changes to the live career cannot
+    // reach it, so the file is one consistent state. Encoding and compression then happen on the writing thread.
     public sealed class CareerSaveSnapshot
     {
-        internal byte[] core;internal int coreLength;
+        internal Career career;
         internal PlayerData[] players;internal int[] attributeStart;internal string[][] attributeKeys;internal float[] attributeValues;
         internal Employment[] contracts;internal Fixture[] fixtures;
+        // This season's player statistic lines: copies of the live ones (written as texts by the writer) or, when nothing changed since the last flush, the texts already built.
+        internal PlayerStatLine[] statLines;internal List<string> statRows;
         public int PlayerCount=>players?.Length??0;
-        public int CoreBytes=>coreLength;
+        public string Breakdown;  // milliseconds per step of the capture, for benchmarks
     }
 
     // Copies of mutable objects (the object itself, then every array, list and nested object it holds).
@@ -310,22 +320,26 @@ namespace Touchline.Core
         {
             lock(refFields){
                 if(refFields.TryGetValue(t,out var f))return f;
-                return refFields[t]=CompactSave.Fields(t).Where(x=>{var d=SaveDesc.Of(x.FieldType);return d!=null&&d.kind!=SaveKind.String&&(d.kind==SaveKind.List||d.kind==SaveKind.Array||d.kind==SaveKind.Object&&!x.FieldType.IsValueType);}).ToArray();
+                // Saved fields only (TypeModel leaves out the big lists written apart); strings and numbers are copied by the shallow copy.
+                return refFields[t]=TypeModel.Of(t).fields.Where(x=>x.desc.kind==SaveKind.List||x.desc.kind==SaveKind.Array||x.desc.kind==SaveKind.Object&&(!x.info.FieldType.IsValueType||References(x.info.FieldType).Length>0)).Select(x=>x.info).ToArray();
             }
         }
         public static T Of<T>(T o)where T:class=>(T)Copy(o);
+        public static object Any(object o)=>Copy(o);
         static object Copy(object o)
         {
             if(o==null)return null;
             var t=o.GetType();
+            if(!(o is IList)){
+                var c=o is ISaveCopy sc?sc.SaveCopy():shallow(o);
+                foreach(var f in References(t)){var v=f.GetValue(o);if(v!=null)f.SetValue(c,Copy(v));}
+                return c;
+            }
             if(o is string[]sa)return sa.Clone();
             if(o is float[]||o is int[])return ((Array)o).Clone();
             if(o is List<string> ls)return new List<string>(ls);
-            if(o is IList l&&!(o is Array)){var copy=(IList)Activator.CreateInstance(t,l.Count);foreach(var x in l)copy.Add(x==null||x is string||x.GetType().IsValueType?x:Copy(x));return copy;}
             if(o is Array arr){var copy=(Array)arr.Clone();var et=t.GetElementType();if(!et.IsValueType&&et!=typeof(string))for(int i=0;i<copy.Length;i++)copy.SetValue(Copy(arr.GetValue(i)),i);return copy;}
-            var c=shallow(o);
-            foreach(var f in References(t)){var v=f.GetValue(o);if(v!=null)f.SetValue(c,Copy(v));}
-            return c;
+            var l=(IList)o;var list=(IList)Activator.CreateInstance(t,l.Count);foreach(var x in l)list.Add(x==null||x is string||x.GetType().IsValueType?x:Copy(x));return list;
         }
     }
 
@@ -357,17 +371,24 @@ namespace Touchline.Core
             output.Write(Magic,0,4);output.WriteByte(Version);
             output.Write(BitConverter.GetBytes(metaBytes.Length),0,4);output.Write(metaBytes,0,metaBytes.Length);
             using(var gz=new GZipStream(output,CompressionLevel.Fastest,true)){
-                gz.WriteByte(1);gz.Write(snap.core,0,snap.coreLength);
                 var w=new SaveWriter(gz);
+                w.BeginSection();w.Byte(1);w.WriteObject(snap.career,TypeModel.Of(typeof(Career)));
                 w.BeginSection();w.Byte(2);int n=snap.players.Length;w.VarUInt((ulong)n);
                 for(int i=0;i<n;i++)w.Player(snap.players[i],snap.attributeKeys[i],snap.attributeValues,snap.attributeStart[i]);
                 w.BeginSection();w.Byte(3);var cm=TypeModel.Of(typeof(Employment));w.VarUInt((ulong)snap.contracts.Length);foreach(var e in snap.contracts)w.WriteObject(e,cm);
                 w.BeginSection();w.Byte(4);var fm=TypeModel.Of(typeof(Fixture));w.VarUInt((ulong)snap.fixtures.Length);foreach(var f in snap.fixtures)w.WriteObject(f,fm);
+                w.BeginSection();w.Byte(5);
+                var rows=snap.statRows;if(rows==null){rows=new List<string>(snap.statLines.Length);foreach(var l in snap.statLines)rows.Add(AiStatCodec.Write(l));}
+                w.VarUInt((ulong)rows.Count);foreach(var r in rows)w.String(r);
                 w.Byte(0);w.Flush();
             }
             // Written after the compressed stream: a file cut anywhere (even inside the gzip checksum) lacks it.
             output.Write(Footer,0,4);
         }
+        // Names of the fields of a type that the format writes (tests check that none is forgotten).
+        public static IEnumerable<string> SavedFields(Type t)=>TypeModel.Of(t).fields.Select(f=>f.name);
+        // Fields written as sections of their own (the three big lists, this season's statistic rows) or only used by the former compact JSON.
+        public static bool IsWrittenApart(FieldInfo f)=>TypeModel.IsSkipped(f);
         // True while the optimized player writer matches PlayerData's fields (a test fails when a field is added without updating it).
         public static bool FastPlayerPath=>SaveWriter.FastPlayers;
         // One object alone (own tables), for tests and tools: written with its schema, read back into any type with the same field names.
@@ -391,7 +412,7 @@ namespace Touchline.Core
             meta=ReadMeta(input);
             Stream payload=input.CanSeek?new Bounded(input,input.Length-4-input.Position):input;
             using(var gz=new GZipStream(payload,CompressionMode.Decompress,true)){
-                var r=new SaveReader(gz);Career career=null;List<PlayerData> players=null;List<Employment> contracts=null;List<Fixture> fixtures=null;
+                var r=new SaveReader(gz);Career career=null;List<PlayerData> players=null;List<Employment> contracts=null;List<Fixture> fixtures=null;List<string> statRows=null;
                 while(true){
                     int tag=r.Byte();
                     if(tag==0)break;
@@ -401,13 +422,14 @@ namespace Touchline.Core
                         case 2:players=r.ReadList<PlayerData>();break;
                         case 3:contracts=r.ReadList<Employment>();break;
                         case 4:fixtures=r.ReadList<Fixture>();break;
+                        case 5:{int n=(int)r.VarUInt();statRows=new List<string>(n);for(int i=0;i<n;i++)statRows.Add(r.String());break;}
                         default:throw new InvalidDataException("Section inconnue : "+tag);
                     }
                 }
                 // Read to the end of the compressed stream: a truncated file or a wrong checksum is refused here.
                 var rest=new byte[256];while(gz.Read(rest,0,rest.Length)>0){}
                 if(career==null)throw new InvalidDataException("Sauvegarde sans carrière.");
-                if(career.world!=null){career.world.rosterChanges=players??new List<PlayerData>();career.world.contracts=contracts??new List<Employment>();career.world.fixtures=fixtures??new List<Fixture>();}
+                if(career.world!=null){career.world.rosterChanges=players??new List<PlayerData>();career.world.contracts=contracts??new List<Employment>();career.world.fixtures=fixtures??new List<Fixture>();if(statRows!=null){career.world.aiDepth??=new AiDepthState();career.world.aiDepth.statRows=statRows;}}
                 return career;
             }
         }
@@ -418,10 +440,9 @@ namespace Touchline.Core
         // Main thread, a few milliseconds: see CareerSaveSnapshot. The snapshot is then written from any thread (SaveFile.Write).
         public CareerSaveSnapshot CaptureSaveSnapshot()
         {
-            FlushAiStats();
+            var sw=System.Diagnostics.Stopwatch.StartNew();long t0=0;string Lap(){long t=sw.ElapsedTicks;string r=((t-t0)*1000.0/System.Diagnostics.Stopwatch.Frequency).ToString("0.0",System.Globalization.CultureInfo.InvariantCulture);t0=t;return r;}
             var s=new CareerSaveSnapshot();
-            var ms=new MemoryStream(1<<20);var w=new SaveWriter(ms);w.BeginSection();w.WriteObject(this,TypeModel.Of(typeof(Career)));w.Flush();
-            s.core=ms.GetBuffer();s.coreLength=(int)ms.Length;
+            s.career=(Career)SaveClone.Of(this);string core=Lap();
             var roster=world?.rosterChanges;int n=roster?.Count??0;
             s.players=new PlayerData[n];s.attributeStart=new int[n];s.attributeKeys=new string[n][];
             int total=0;for(int i=0;i<n;i++)total+=roster[i]?.attributes?.Length??0;
@@ -431,12 +452,18 @@ namespace Touchline.Core
                 var attrs=p.attributes;if(attrs==null){s.attributeKeys[i]=null;continue;}
                 // Players nearly all share one key list: keep one array for them (checked key by key, never assumed).
                 bool same=last!=null&&last.Length==attrs.Length;
-                for(int k=0;k<attrs.Length;k++){var a=attrs[k]??new AttributeValue();s.attributeValues[at++]=a.value;if(same&&!string.Equals(last[k],a.key??"",StringComparison.Ordinal))same=false;}
+                for(int k=0;k<attrs.Length;k++){var a=attrs[k];if(a==null){s.attributeValues[at++]=0;same=same&&last[k]=="";continue;}s.attributeValues[at++]=a.value;if(same&&!string.Equals(last[k],a.key??"",StringComparison.Ordinal))same=false;}
                 if(!same){last=new string[attrs.Length];for(int k=0;k<attrs.Length;k++)last[k]=attrs[k]?.key??"";}
                 s.attributeKeys[i]=last;
             }
-            var c=world?.contracts;s.contracts=new Employment[c?.Count??0];for(int i=0;i<s.contracts.Length;i++)s.contracts[i]=SaveClone.Of(c[i]??new Employment());
-            var f=world?.fixtures;s.fixtures=new Fixture[f?.Count??0];for(int i=0;i<s.fixtures.Length;i++)s.fixtures[i]=SaveClone.Of(f[i]??new Fixture());
+            string pl=Lap();
+            var c=world?.contracts;s.contracts=new Employment[c?.Count??0];for(int i=0;i<s.contracts.Length;i++)s.contracts[i]=c[i]==null?new Employment():(Employment)c[i].SaveCopy();
+            var f=world?.fixtures;s.fixtures=new Fixture[f?.Count??0];for(int i=0;i<s.fixtures.Length;i++)s.fixtures[i]=f[i]==null?new Fixture():(Fixture)f[i].SaveCopy();
+            string co=Lap();
+            // The live statistic lines are copied (their texts are built by the writer); FlushAiStats would build them here, on the main thread.
+            if(world!=null&&aiLive!=null&&aiLiveDirty){s.statLines=aiLive.Values.Select(l=>(PlayerStatLine)l.SaveCopy()).ToArray();if(s.career.world?.aiDepth!=null)s.career.world.aiDepth.statSeason=world.year;}
+            else s.statRows=new List<string>(world?.aiDepth?.statRows??new List<string>());
+            s.Breakdown="carrière "+core+" | joueurs "+pl+" | contrats+matchs "+co+" | stats "+Lap();
             return s;
         }
     }
