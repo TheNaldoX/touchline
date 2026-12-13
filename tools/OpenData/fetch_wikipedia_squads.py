@@ -212,6 +212,14 @@ def main():
             for t in cands:
                 sq = club_squad(t)
                 if sq and sq["players"]: break
+            if (not sq or not sq["players"]) and not re.match(r"^\d{4}|^Regions|^Provinces", cands[0]):
+                # la ligne ne donne que la ville : recherche de l'article du club (verifie par la presence d'un effectif)
+                d = call(API, action="query", list="search", srsearch="%s %s football club" % (cands[0].split(",")[0], LEAGUES[lg]), srlimit="4", srnamespace="0")
+                for hit in d.get("query", {}).get("search", []):
+                    t = hit["title"]
+                    if t in cands or re.match(r"^\d{4}", t): continue
+                    sq = club_squad(t)
+                    if sq and sq["players"]: break
             if sq: sq["title"] = RESOLVED.get(t, t)
             if sq and any(c["title"] == sq["title"] for c in result["clubs"]): continue
             if not sq or not sq["players"]:
