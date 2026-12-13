@@ -1,0 +1,99 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+
+Parcours ciblé : écran Tactique, deux résolutions natives.
+## plie-composition · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 36 · < 48 dp : 4 · textes 69 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « 4-3-3 » 57×44 dp
+   petit bouton ×1 « 4-4-2 » 56×44 dp
+   petit bouton ×1 « 4-2-3-1 » 69×44 dp
+   petit bouton ×1 « 3-4-2-1 » 69×44 dp
+   coupé « Finances » x 332–427
+
+## plie-roles · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 45 · < 48 dp : 4 · textes 53 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « 4-3-3 » 57×44 dp
+   petit bouton ×1 « 4-4-2 » 56×44 dp
+   petit bouton ×1 « 4-2-3-1 » 69×44 dp
+   petit bouton ×1 « 3-4-2-1 » 69×44 dp
+   coupé « Finances » x 332–427
+
+## plie-cpa · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 36 · < 48 dp : 4 · textes 46 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « 4-3-3 » 57×44 dp
+   petit bouton ×1 « 4-4-2 » 56×44 dp
+   petit bouton ×1 « 4-2-3-1 » 69×44 dp
+   petit bouton ×1 « 3-4-2-1 » 69×44 dp
+   coupé « Finances » x 332–427
+
+## plie-avec-ballon · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 32 · < 48 dp : 4 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « 4-3-3 » 57×44 dp
+   petit bouton ×1 « 4-4-2 » 56×44 dp
+   petit bouton ×1 « 4-2-3-1 » 69×44 dp
+   petit bouton ×1 « 3-4-2-1 » 69×44 dp
+   coupé « Finances » x 332–427
+
+## plie-sans-ballon · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 35 · < 48 dp : 4 · textes 45 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « 4-3-3 » 57×44 dp
+   petit bouton ×1 « 4-4-2 » 56×44 dp
+   petit bouton ×1 « 4-2-3-1 » 69×44 dp
+   petit bouton ×1 « 3-4-2-1 » 69×44 dp
+   coupé « Finances » x 332–427
+
+## plie-transitions · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 4 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « 4-3-3 » 57×44 dp
+   petit bouton ×1 « 4-4-2 » 56×44 dp
+   petit bouton ×1 « 4-2-3-1 » 69×44 dp
+   petit bouton ×1 « 3-4-2-1 » 69×44 dp
+   coupé « Finances » x 332–427
+
+## deplie-composition · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 37 · < 48 dp : 4 · textes 75 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « 4-3-3 » 60×44 dp
+   petit bouton ×1 « 4-4-2 » 59×44 dp
+   petit bouton ×1 « 4-2-3-1 » 72×44 dp
+   petit bouton ×1 « 3-4-2-1 » 72×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-roles · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 48 · < 48 dp : 4 · textes 62 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « 4-3-3 » 60×44 dp
+   petit bouton ×1 « 4-4-2 » 59×44 dp
+   petit bouton ×1 « 4-2-3-1 » 72×44 dp
+   petit bouton ×1 « 3-4-2-1 » 72×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-cpa · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 38 · < 48 dp : 4 · textes 53 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « 4-3-3 » 60×44 dp
+   petit bouton ×1 « 4-4-2 » 59×44 dp
+   petit bouton ×1 « 4-2-3-1 » 72×44 dp
+   petit bouton ×1 « 3-4-2-1 » 72×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-avec-ballon · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 33 · < 48 dp : 4 · textes 71 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « 4-3-3 » 60×44 dp
+   petit bouton ×1 « 4-4-2 » 59×44 dp
+   petit bouton ×1 « 4-2-3-1 » 72×44 dp
+   petit bouton ×1 « 3-4-2-1 » 72×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-sans-ballon · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 36 · < 48 dp : 4 · textes 73 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « 4-3-3 » 60×44 dp
+   petit bouton ×1 « 4-4-2 » 59×44 dp
+   petit bouton ×1 « 4-2-3-1 » 72×44 dp
+   petit bouton ×1 « 3-4-2-1 » 72×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-transitions · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 26 · < 48 dp : 4 · textes 40 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « 4-3-3 » 60×44 dp
+   petit bouton ×1 « 4-4-2 » 59×44 dp
+   petit bouton ×1 « 4-2-3-1 » 72×44 dp
+   petit bouton ×1 « 3-4-2-1 » 72×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
