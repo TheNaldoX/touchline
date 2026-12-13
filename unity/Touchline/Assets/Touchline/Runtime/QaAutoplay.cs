@@ -15,7 +15,7 @@ namespace Touchline
         void QaShot(string name)=>QaProbe.Mark("SHOT",QaProbe.TextValue("-qa-pass","qa")+"-"+name);
         IEnumerator QaScreen(string label,Action open)
         {
-            QaProbe.Context="screen:"+label;open();yield return new WaitForSecondsRealtime(QaSettle);QaShot(label);
+            QaProbe.Context="screen:"+label;open();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;QaShot(label); // 4 images au moins : le rendu logiciel de l'émulateur peut descendre sous 1 image/s
         }
         IEnumerator QaAutoplayRoutine()
         {
@@ -23,7 +23,7 @@ namespace Touchline
             var metrics=gameObject.AddComponent<QaMetrics>();
             QaProbe.Mark("START","pass="+pass+" screen="+Screen.width+"x"+Screen.height+" dpi="+Screen.dpi+" gpu="+SystemInfo.graphicsDeviceName+" api="+SystemInfo.graphicsDeviceType+" dev="+Debug.isDebugBuild);
             QaProbe.Context="launch-menu";yield return new WaitForSecondsRealtime(3);QaShot("menu");
-            QaProbe.Context="create-career";launchDraftManager="QA";CreateLaunchCareer();yield return new WaitForSecondsRealtime(QaSettle);
+            QaProbe.Context="create-career";launchDraftManager="QA";CreateLaunchCareer();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
             if(!careerSelected){QaProbe.Mark("ERROR","career not created");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("bureau");
             foreach(var screen in new[]{"Effectif","Direction","Statistiques","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}
@@ -32,9 +32,9 @@ namespace Touchline
             // Match : on avance au jour du match, comme le bouton « Jusqu'au match ».
             if(Career.life.nextFixture!=int.MaxValue)Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);
             yield return QaScreen("lobby",()=>Navigate("Match"));
-            QaProbe.Context="match-start";RunDecision(()=>StartCareerMatch(false));yield return new WaitForSecondsRealtime(QaSettle);
+            QaProbe.Context="match-start";RunDecision(()=>StartCareerMatch(false));yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
             if(arena==null||Career.match==null){QaProbe.Mark("ERROR","match not started");QaProbe.Mark("DONE","failed");yield break;}
-            QaShot("prematch");QaProbe.Context="prematch";yield return new WaitForSecondsRealtime(3);
+            QaShot("prematch");QaProbe.Context="prematch";yield return new WaitForSecondsRealtime(3);for(int i=0;i<3;i++)yield return null;
             arena.SetNameDisplay(MatchNameDisplay.All);arena.SetLiveSpeed(QaProbe.IntValue("-qa-speed",5)); // x5 : le rendu logiciel de l'émulateur est trop lent pour avancer le match à x1
             if(presentationPending){CancelPresentation();StartPresentedMatch();}else{CloseModal();arena.Paused=false;}
             float started=Time.realtimeSinceStartup;bool profiling=QaProbe.IntValue("-qa-profiler",0)==1,profiled=false;int shots=0;
@@ -49,7 +49,7 @@ namespace Touchline
                 yield return null;
             }
             if(profiled){Profiler.enabled=false;Profiler.enableBinaryLog=false;}
-            QaProbe.Dynamic=null;QaProbe.Context="match-options";MatchOptions();yield return new WaitForSecondsRealtime(QaSettle);QaShot("match-options");CloseModal();
+            QaProbe.Dynamic=null;QaProbe.Context="match-options";MatchOptions();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;QaShot("match-options");CloseModal();
             QaProbe.Context="match-pause";arena.Paused=true;
             metrics.Report(pass);
             yield return ReportProblemRoutine(false); // bundle seul : TL_QA_REPORT
