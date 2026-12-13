@@ -5,7 +5,7 @@ using System.Linq;
 namespace Touchline.Core
 {
     [Serializable] public class ClubMessage { public int id,day;public string sender,subject,text,player,action,reference;public bool read,pinned; }
-    [Serializable] public class PlayerLife { public string id,discussionFocus;public float fitness=100,morale=75,trust=60,growth;public int lastTalk=-30,appearances,promiseUntil=-1,promiseStarts,banUntil,boostUntil=-1,rehabUntil,restUntil=-1,dutyUntil;
+    [Serializable] public class PlayerLife { public string id,discussionFocus;public float fitness=100,morale=75,trust=60,growth;public int lastTalk=-30,appearances,promiseUntil=-1,promiseStarts,banUntil,boostUntil=-1,rehabUntil,restUntil=-1,dutyUntil,yellows,yellowYear,yellowHalfYear;
         // Jour d'arrivée au club pour la cohésion (−1 = pas encore repéré, voir TrackPreparation).
         public int joinedDay=-1; public PlayerLife Copy()=>(PlayerLife)MemberwiseClone(); }
     [Serializable] public class MedicalCase { public int id,opened,remaining,total,closed=-1,responsibilityEndedDay;public string player,diagnosis,treatment="pending",responsibilityEndedReason;public bool surgery,injection,consent,relapsed;public int reliefUntil=-1; }
