@@ -32,6 +32,15 @@ namespace Touchline.Core
             return -1;
         }
 
+        public const int FirstBreakSeason=2027;   // les saisons deja generees (2026 : dates importees) ne bougent pas
+
+        // Jour de match autorise : les championnats et coupes ne se jouent pas pendant une treve (amicaux exceptes). Retourne le premier jour libre >= f.day.
+        int InternationalBreakFree(Fixture f)
+        {
+            if(world.year<FirstBreakSeason||f.league=="friendly")return f.day;
+            int w=ActiveInternationalWindow(f.day);return w<0?f.day:w+InternationalWindowDays;
+        }
+
         public bool OnInternationalDuty(string playerId){var d=AiDepth().duty;return d.window>=0&&d.called.Length>0&&(","+d.called+",").Contains(","+playerId+",");}
 
         public void InternationalDayForTests(Database db)=>InternationalDay(db);

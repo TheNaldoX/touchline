@@ -94,6 +94,7 @@ namespace Touchline.Core
         {
             var f=new Fixture{id="w"+world.year+"-"+(++world.serial),league=competition,home=h,away=a,day=day,round=round,knockout=knockout,leg=leg,tie=tie,source="Calendrier généré"};world.fixtures.Add(f);return f;
         }
+        public void GenerateSeasonForTests(Database db)=>GenerateSeason(db,false);
         void GenerateSeason(Database db,bool initial)
         {
             world.fixtures.Clear();world.cups.Clear();world.promotionPairs.Clear();world.splits.Clear();world.seasonEnd=DayOf(new DateTime(world.year+1,6,15));
@@ -170,7 +171,7 @@ namespace Touchline.Core
             // Imported dates are immutable. Only simulated cups/future seasons can be rearranged.
             foreach(var f in world.fixtures.Where(f=>!f.played).OrderByDescending(f=>f.published||f.fixedWindow).ThenBy(f=>f.league=="friendly"?1:0).ThenBy(f=>f.day)){
                 foreach(var id in new[]{f.home,f.away})if(!booked.ContainsKey(id))booked[id]=new List<int>();
-                int old=f.day;if(!f.published&&!f.fixedWindow)while(booked[f.home].Any(d=>Math.Abs(d-f.day)<3)||booked[f.away].Any(d=>Math.Abs(d-f.day)<3))f.day++;
+                int old=f.day;if(!f.published&&!f.fixedWindow){do{f.day=InternationalBreakFree(f);while(booked[f.home].Any(d=>Math.Abs(d-f.day)<3)||booked[f.away].Any(d=>Math.Abs(d-f.day)<3))f.day++;}while(InternationalBreakFree(f)!=f.day);}
                 if(old!=f.day){f.published=false;f.source="Date réaménagée par le jeu";SyncFriendlyDate(f,old);}booked[f.home].Add(f.day);booked[f.away].Add(f.day);
             }
         }

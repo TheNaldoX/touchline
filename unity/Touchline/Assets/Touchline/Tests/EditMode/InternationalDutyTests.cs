@@ -58,5 +58,12 @@ namespace Touchline.Tests
             c.life.day=Start();c.InternationalDayForTests(db);var first=c.world.aiDepth.duty.called;c.InternationalDayForTests(db);
             Assert.AreEqual(first,c.world.aiDepth.duty.called);
         }
+        [Test] public void LeagueFixturesAvoidBreaksFromTheSecondSeason()
+        {
+            c.world.year=Career.FirstBreakSeason;c.world.divisions.Clear();c.world.divisions.Add(new Division{id="fra.1",clubs=new System.Collections.Generic.List<string>{"c0","c1","c2","c3"}});
+            c.GenerateSeasonForTests(db);
+            Assert.Greater(c.world.fixtures.Count(f=>f.league=="fra.1"),0);
+            foreach(var f in c.world.fixtures.Where(f=>f.league!="friendly"))Assert.AreEqual(-1,c.ActiveInternationalWindow(f.day),f.league+" jour "+f.day);
+        }
     }
 }
