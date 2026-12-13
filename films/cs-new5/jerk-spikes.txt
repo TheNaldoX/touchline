@@ -1,0 +1,10 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+311	15	240233	control	carry	565	0.28
+312	15	240233	control	carry	666	0.79
+317	15	240233	run	carry	656	1.83
+332	15	240233	kick	support	567	3.83
+335	15	240233	kick	support	548	2.84
+338	15	240233	kick	support	549	1.85
+341	15	240233	kick	support	548	0.85
+344	15	240233	kick	support	549	0.14
+368	18	214596	run	carry	507	1.30
