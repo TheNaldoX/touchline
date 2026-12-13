@@ -1,0 +1,22 @@
+# 7 tests en échec
+## Touchline.Tests.ActionCoverageTests.CloseDribbleTouchMeetsBallAndDoesNotMoveActor(False)
+  msg: Expected: less than 0.0599999987f But was: 0.298644841f
+  at: at Touchline.Tests.ActionCoverageTests.CloseDribbleTouchMeetsBallAndDoesNotMoveActor (System.Boolean left) [0x00081] @EditMode/ActionCoverageTests.cs:110
+## Touchline.Tests.ActionCoverageTests.CloseDribbleTouchMeetsBallAndDoesNotMoveActor(True)
+  msg: Expected: less than 0.0599999987f But was: 0.298644841f
+  at: at Touchline.Tests.ActionCoverageTests.CloseDribbleTouchMeetsBallAndDoesNotMoveActor (System.Boolean left) [0x00081] @EditMode/ActionCoverageTests.cs:110
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(160)
+  msg: Hand surface meets the 11cm-radius ball Expected: in range (0.07,0.135) But was: 0.0689264461f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x00269] @EditMode/ActionCoverageTests.cs:89
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(180)
+  msg: Hand surface meets the 11cm-radius ball Expected: in range (0.07,0.135) But was: 0.0628767386f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x00269] @EditMode/ActionCoverageTests.cs:89
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(205)
+  msg: Hand surface meets the 11cm-radius ball Expected: in range (0.07,0.135) But was: 0.0652292967f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x00269] @EditMode/ActionCoverageTests.cs:89
+## Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(30)
+  msg: Gentle pivot exit must not return the ankle to an obsolete captured support anchor sauts L/R=0.185/0.022 m, delta L=(0.017, -0.004, 0.184) R=(0.004, 0.009, 0.019), yaw=25.0 Expected: less than 0.150000006f But was: 0.184911594f
+  at: at Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport (System.Int32 fps) [ @EditMode/PivotRestartAuditTests.cs:27
+## Touchline.Tests.PivotSwingHandoffAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(30)
+  msg: A pivot-to-run handoff must consume elapsed time rather than switch airborne ankle poses instantly sauts L/R=0.185/0.022 m, delta L=(0.017, -0.004, 0.184) R=(0.004, 0.009, 0.019), yaw=25.0 Expected: less than 0.0766666681f But was: 0.184911594f
+  at: at Touchline.Tests.PivotSwingHandoffAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport (System.Int32 f @EditMode/PivotSwingHandoffAuditTests.cs:27
