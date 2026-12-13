@@ -1,0 +1,45 @@
+=== unfolded ===
+Pas de résumé (parcours interrompu).
+Contextes (écran ou minute de match), triés par à-coups :
+Pires à-coups :
+  START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+
+=== folded ===
+images 362 · fps p50 5.5 · fps p5 0.4 · p99 3133.3 ms · max 4283 ms
+à-coups >50 ms : 351 · >100 ms : 335
+images avec GC : 7.2% des images, 7% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 4246 Ko par image à-coup contre 4 Ko par image normale
+Contextes (écran ou minute de match), triés par à-coups :
+  create-career             48 im  p50   6.0  p5   3.5  max   617 ms  >50:  45  >100:  42  GC: 12/12  10318 Ko/im
+  match-start               30 im  p50   0.9  p5   0.4  max  3133 ms  >50:  30  >100:  28  GC: 4/4  9942 Ko/im
+  boot                      33 im  p50   6.7  p5   3.3  max  2733 ms  >50:  30  >100:  27  GC: 3/3  8889 Ko/im
+  seek-goal                 24 im  p50   0.6  p5   0.4  max  4283 ms  >50:  24  >100:  22  GC: 3/3  6556 Ko/im
+  match:min20               22 im  p50   0.5  p5   0.4  max  2583 ms  >50:  22  >100:  22  GC: 0/0  75 Ko/im
+  screen:lobby              22 im  p50   6.7  p5   5.5  max   200 ms  >50:  22  >100:  21  GC: 0/0  12 Ko/im
+  screen:Statistiques       21 im  p50   6.0  p5   4.0  max   267 ms  >50:  20  >100:  20  GC: 0/0  82 Ko/im
+  screen:Tactique           20 im  p50   6.0  p5   5.0  max   317 ms  >50:  19  >100:  19  GC: 0/0  113 Ko/im
+  screen:Calendrier         19 im  p50   5.5  p5   4.6  max   217 ms  >50:  19  >100:  19  GC: 0/0  177 Ko/im
+  screen:Direction          20 im  p50   6.0  p5   4.0  max   283 ms  >50:  20  >100:  18  GC: 0/0  96 Ko/im
+  screen:Effectif           18 im  p50   5.5  p5   3.3  max   300 ms  >50:  18  >100:  17  GC: 0/0  129 Ko/im
+  screen:Reglages           19 im  p50   6.0  p5   2.9  max   350 ms  >50:  17  >100:  17  GC: 0/0  22 Ko/im
+  stadium-tier1             17 im  p50   0.4  p5   0.3  max  3183 ms  >50:  17  >100:  17  GC: 1/1  5108 Ko/im
+  screen:Tactique-roles     18 im  p50   5.5  p5   3.2  max   317 ms  >50:  17  >100:  16  GC: 0/0  220 Ko/im
+Pires à-coups :
+  t=168.4s 4283ms ctx=seek-goal gc=0 alloc=1079 Ko main=4288.3ms
+  t=115.4s 4050ms ctx=stadium-tier3 gc=0 alloc=11 Ko main=4050.4ms
+  t=155.7s 3183ms ctx=stadium-tier1 gc=0 alloc=5 Ko main=3188.1ms
+  t=73.5s 3133ms ctx=match-start gc=0 alloc=6 Ko main=3139.2ms
+  t=109.2s 3133ms ctx=stadium-tier3 gc=0 alloc=5 Ko main=3135.9ms
+  t=120.6s 2883ms ctx=stadium-tier3 gc=0 alloc=5 Ko main=2870.4ms
+  t=129.6s 2800ms ctx=stadium-tier1 gc=0 alloc=6 Ko main=2799.9ms
+  t=196.1s 2767ms ctx=seek-goal gc=0 alloc=1349 Ko main=2764.7ms
+  t=243.3s 2750ms ctx=match-replay:min20 gc=0 alloc=19 Ko main=2751.3ms
+  t=6.1s 2733ms ctx=boot gc=5 alloc=250989 Ko main=2734.9ms
+  START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261213-132853 files=info.txt:678,log.txt:18547,screenshot.png:167940
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261213-132856 files=info.txt:678,log.txt:18556,screenshot.png:168181
+
+Résultat des passes :
+unfolded : crashed après 122 s
+folded : ok après 273 s
+
