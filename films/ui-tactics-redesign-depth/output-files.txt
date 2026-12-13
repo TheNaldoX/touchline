@@ -1,5 +1,25 @@
-total 16
-drwxr-xr-x 2 root root 4096 Dec 13 20:39 .
-drwxr-xr-x 3 root root 4096 Dec 13 20:39 ..
--rw-r--r-- 1 root root   62 Dec 13 20:39 audit-progress.txt
--rw-r--r-- 1 root root  195 Dec 13 20:39 progress.txt
+total 6672
+drwxr-xr-x 2 root root   4096 Dec 13 20:55 .
+drwxr-xr-x 3 root root   4096 Dec 13 20:45 ..
+-rw-r--r-- 1 root root   5729 Dec 13 20:55 audit-progress.txt
+-rw-r--r-- 1 root root   5832 Dec 13 20:55 audit.txt
+-rw-r--r-- 1 root root 502294 Dec 13 20:53 deplie-adjoint.png
+-rw-r--r-- 1 root root 510846 Dec 13 20:52 deplie-avec-ballon.png
+-rw-r--r-- 1 root root 470633 Dec 13 20:50 deplie-composition.png
+-rw-r--r-- 1 root root 414483 Dec 13 20:51 deplie-cpa.png
+-rw-r--r-- 1 root root 365902 Dec 13 20:53 deplie-phases.png
+-rw-r--r-- 1 root root 404635 Dec 13 20:53 deplie-plans.png
+-rw-r--r-- 1 root root 409957 Dec 13 20:51 deplie-roles.png
+-rw-r--r-- 1 root root 483303 Dec 13 20:52 deplie-sans-ballon.png
+-rw-r--r-- 1 root root 355302 Dec 13 20:55 deplie-systemes.png
+-rw-r--r-- 1 root root 411485 Dec 13 20:48 plie-adjoint.png
+-rw-r--r-- 1 root root 346587 Dec 13 20:47 plie-avec-ballon.png
+-rw-r--r-- 1 root root 278573 Dec 13 20:46 plie-composition.png
+-rw-r--r-- 1 root root 326320 Dec 13 20:47 plie-cpa.png
+-rw-r--r-- 1 root root 281670 Dec 13 20:48 plie-phases.png
+-rw-r--r-- 1 root root 325107 Dec 13 20:48 plie-plans.png
+-rw-r--r-- 1 root root 317461 Dec 13 20:46 plie-roles.png
+-rw-r--r-- 1 root root 313513 Dec 13 20:47 plie-sans-ballon.png
+-rw-r--r-- 1 root root 248639 Dec 13 20:49 plie-systemes.png
+-rw-r--r-- 1 root root   1874 Dec 13 20:55 progress.txt
+-rw-r--r-- 1 root root   1166 Dec 13 20:55 unity-messages.txt
