@@ -15,7 +15,8 @@ namespace Touchline.Tests
         [Test] public void NewCatalogueContainsImportedPlayersWithoutFictionalExtension()
         {
             var fresh=TouchlineCatalogue.Load();
-            Assert.AreEqual(21837,fresh.players.Length);
+            // 23 463 joueurs de database.json (import EA FC 27 + Transfermarkt, 50 championnats) + 22 jeunes réels des académies OM/Nantes.
+            Assert.AreEqual(23485,fresh.players.Length);
             Assert.IsFalse(fresh.players.Any(p=>GeneratedWorld.IsGenerated(p.id)));
             Assert.IsFalse(fresh.clubs.Any(c=>GeneratedWorld.IsGenerated(c.id)));
             var academy=fresh.players.Where(p=>p.id.StartsWith("real-academy-",StringComparison.Ordinal)).ToArray();
@@ -54,8 +55,12 @@ namespace Touchline.Tests
                 Assert.AreEqual(player.age<19?"U19":"Réserve",Career.AcademyGroup(player,path));
                 StringAssert.Contains("provisoire",player.assessment.ToLowerInvariant());
             }
-            Assert.AreEqual(1,fresh.players.Count(p=>p.id=="3122300"),"Existing Yanel Zézé is not duplicated.");
-            Assert.AreEqual(1,fresh.players.Count(p=>p.id=="3131702"),"Existing Klaus Camara is not duplicated.");
+            // Yanel Zézé (3122300) et Klaus Camara (3131702) ne figurent plus dans database.json depuis l'import EA/Transfermarkt : le test
+            // vérifie donc le principe (aucun doublon d'id ni de nom, accents ignorés) sur tout le catalogue, y compris les 22 jeunes ajoutés.
+            Assert.AreEqual(fresh.players.Length,fresh.players.Select(p=>p.id).Distinct().Count(),"Aucun id en double.");
+            string Key(string n)=>new string(n.Normalize(System.Text.NormalizationForm.FormD).Where(c=>char.IsLetterOrDigit(c)).ToArray()).ToUpperInvariant();
+            foreach(var added in fresh.players.Where(p=>p.id.StartsWith("real-academy-",StringComparison.Ordinal)))
+                Assert.AreEqual(1,fresh.players.Count(p=>Key(p.name)==Key(added.name)),added.name+" n'est pas dupliqué.");
         }
         [Test] public void RealCareerDoesNotLoadLegacyExtension()
         {
