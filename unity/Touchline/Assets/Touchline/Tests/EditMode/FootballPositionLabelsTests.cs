@@ -19,5 +19,17 @@ namespace Touchline.Tests
    var all=string.Join(" ",FootballPositions.CompactList(FootballPositions.KnownCodes)+" "+FootballPositions.List(FootballPositions.KnownCodes)).Split(' ','/');
    foreach(var t in all)CollectionAssert.DoesNotContain(EnglishCodes,t.Trim());
   }
+ [Test] public void RowListShowsMainPlusTwoAndSkipsCompetentPositions()
+ {
+  var p=new PlayerData{position="MIL",positions=new[]{"CAM","LM","CM","LW","CDM","CF","RM"},positionLevels="NAACCCC"};
+  Assert.AreEqual("MOC / MG / MC",FootballPositions.RowList(p));
+  p.positionLevels="NACCCCC";Assert.AreEqual("MOC / MG",FootballPositions.RowList(p));
+  Assert.AreEqual(7,FootballPositions.CompactList(p.positions).Split('/').Length);
+ }
+ [Test] public void RowListNeverUsesEnglishCodes()
+ {
+  var p=new PlayerData{position="DEF",positions=new[]{"CB","LB","RB"}};
+  Assert.AreEqual("DC / DG / DD",FootballPositions.RowList(p).Replace("/ ","/ "));
+ }
  }
 }

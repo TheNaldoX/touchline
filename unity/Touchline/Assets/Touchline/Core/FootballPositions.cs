@@ -64,6 +64,22 @@ namespace Touchline.Core
             foreach(var role in (player?.positions??Array.Empty<string>()).Where(r=>!string.IsNullOrWhiteSpace(r)))
             { var c=Canonical(role);if(seen.Add(c))yield return new KeyValuePair<string,char>(c,player.Familiarity(c)); }
         }
+        // Liste courte des lignes d'effectif : poste principal + au plus `maxSecondary` postes naturels ou accomplis.
+        // Les postes « competents » (voisins proches) restent reserves au profil et au panneau detaille.
+        public const int RowSecondaryPositions=2;
+        public static string RowList(PlayerData player,int maxSecondary=RowSecondaryPositions)
+        {
+            if(player==null)return "—";
+            var roles=new List<string>();var seen=new HashSet<string>();
+            foreach(var r in player.positions??Array.Empty<string>())
+            {
+                if(string.IsNullOrWhiteSpace(r))continue;var c=Canonical(r);
+                if(seen.Count>0&&player.Familiarity(c)=='C')continue;
+                if(seen.Add(c)){roles.Add(r);if(roles.Count>=1+maxSecondary)break;}
+            }
+            if(roles.Count==0)roles.Add(player.position);
+            return CompactList(roles);
+        }
         public static string List(IEnumerable<string> roles)=>string.Join(" / ",(roles??Array.Empty<string>()).Select(Label).Distinct());
         public static string CompactList(IEnumerable<string> roles)=>string.Join(" / ",(roles??Array.Empty<string>()).Select(Short).Distinct());
     }
