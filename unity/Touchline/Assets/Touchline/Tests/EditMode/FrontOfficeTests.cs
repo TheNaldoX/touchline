@@ -235,7 +235,8 @@ namespace Touchline.Tests
             long revenue=800000000;
             Assert.AreEqual(0,FrontOfficeBoard.SurplusTransferRoom(revenue/10,revenue));   // sous la réserve de 12 % : rien en plus
             long room=FrontOfficeBoard.SurplusTransferRoom(revenue/4,revenue);             // 200 M€ de trésorerie
-            Assert.AreEqual((long)((revenue/4-revenue*FrontOfficeBoard.TransferReserveShare)*FrontOfficeBoard.SurplusTransferShare),room);
+            // Tolérance de 2 : la réserve est tronquée en long avant la part (float), l'attente exacte en double diffère de 1 unité sur 41,6 M.
+            Assert.AreEqual((revenue/4-revenue*(double)FrontOfficeBoard.TransferReserveShare)*FrontOfficeBoard.SurplusTransferShare,room,2);
             Assert.Greater(room,0);Assert.Less(FrontOfficeBoard.SurplusTransferRoom(revenue/4,revenue),FrontOfficeBoard.SurplusTransferRoom(revenue/2,revenue));
             Assert.Greater(FrontOfficeBoard.SurplusTransferRoom(revenue/8,revenue)+1,0);   // la marge ne devient jamais négative
         }

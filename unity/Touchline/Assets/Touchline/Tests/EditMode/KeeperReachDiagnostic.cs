@@ -38,7 +38,8 @@ namespace Touchline.Tests
                     Assert.Less(Mathf.Abs(armAfter-armLength),.001f,"IK may rotate limbs, never stretch them");
                 }finally{UnityEngine.Object.DestroyImmediate(mesh);UnityEngine.Object.DestroyImmediate(go);}
             }
-            File.WriteAllText(Path.GetFullPath("../../artifacts/unity/keeper-reach-diagnostic.json"),JsonUtility.ToJson(report,true));
+            var reportPath=Path.GetFullPath("../../artifacts/unity/keeper-reach-diagnostic.json");Directory.CreateDirectory(Path.GetDirectoryName(reportPath)); // absent sur un runner propre
+            File.WriteAllText(reportPath,JsonUtility.ToJson(report,true));
         }
     }
 }

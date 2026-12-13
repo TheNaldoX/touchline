@@ -171,7 +171,9 @@ namespace Touchline.Tests
                 Assert.Less(Quaternion.Angle(view.transform.rotation,Quaternion.Euler(0,-Mathf.Rad2Deg,0)),.02f);
                 Assert.AreEqual(new Vector3(20,0,30),view.transform.position);
                 actor.position=new Point(21,31);actor.previous=new Point(20,30);view.Render(actor,.4f,.016f);
-                Assert.Less(Vector3.Distance(new Vector3(20.4f,0,30.4f),view.transform.position),.0001f);
+                // Position affichée lissée (SmoothDamp) : elle part de l'ancienne position et rattrape l'interpolée (20,4 ; 30,4) sans la dépasser.
+                var along=new Vector3(.4f,0,.4f);var offset=view.transform.position-new Vector3(20,0,30);float progress=Vector3.Dot(offset,along)/along.sqrMagnitude;
+                Assert.That(progress,Is.InRange(-.001f,1.001f),"Entre l'ancienne position et la cible interpolée");Assert.Less(Vector3.Cross(offset,along).magnitude,.01f,"Sur la trajectoire");
             }finally{Object.DestroyImmediate(go);}
         }
         [TestCase(.1f)] [TestCase(1f)] public void KickKeepsContactOrientationWithinExistingTurnLimit(float angle)
@@ -181,9 +183,13 @@ namespace Touchline.Tests
                 var actor=new Actor{id="contact",slot=9,action="run",angle=0};view.Render(actor,1,.016f);
                 actor.action="kick";actor.angle=angle;actor.actionTime=.5f;
                 view.Render(actor,1,.016f);
-                const float contactTurnDegreesPerSecond=600f; // Existing PlayerView gesture rotation cap.
-                float expected=Mathf.Min(angle*Mathf.Rad2Deg*(1-Mathf.Exp(-.016f*16)),contactTurnDegreesPerSecond*.016f);
-                Assert.AreEqual(expected,view.transform.eulerAngles.y,.02f);
+                // Rotation de geste adoucie (PlayerView.ActionTurnAcceleration 900 °/s², plafond 600 °/s pour la frappe) : depuis le repos
+                // la première image tourne de 1/2 a dt² = 0,1152 deg (jamais d'un bond), puis le corps rejoint la cible sans dépasser le plafond.
+                const float contactTurnDegreesPerSecond=600f,turnAcceleration=900f;float target=angle*Mathf.Rad2Deg;
+                Assert.AreEqual(Mathf.Min(target,.5f*turnAcceleration*.016f*.016f),view.transform.eulerAngles.y,.02f);
+                float previous=view.transform.eulerAngles.y;
+                for(int i=0;i<90;i++){view.Render(actor,1,.016f);float now=view.transform.eulerAngles.y;Assert.LessOrEqual(now-previous,contactTurnDegreesPerSecond*.016f+.01f,"Plafond de rotation");Assert.GreaterOrEqual(now,previous-.001f,"Sans retour en arrière");previous=now;}
+                Assert.AreEqual(target,view.transform.eulerAngles.y,.1f,"Le coup de pied finit orienté vers la cible");
             }finally{Object.DestroyImmediate(go);}
         }
         [TestCase(1.98f)][TestCase(2.1f)][TestCase(2.3f)][TestCase(2.5f)][TestCase(2.61f)][TestCase(1f)][TestCase(5f)]

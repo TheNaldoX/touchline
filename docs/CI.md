@@ -2,11 +2,13 @@
 
 | Besoin | Branche à pousser | Durée | Résultat (branche `films`) |
 |---|---|---|---|
-| Le code compile-t-il ? (+ tests EditMode avec `compile/<nom>+tests`) | `compile/<nom>` | 8 à 9 min froid, ~7,5 min chaud | `films/compile-<nom>/status.txt`, `editor-errors.txt` |
+| Le code compile-t-il ? (+ tests EditMode avec `compile/<nom>+tests`) | `compile/<nom>` | 8 à 9 min froid, ~7,5 min chaud | `films/compile-<nom>/status.txt`, `editor-errors.txt`, `failures.txt` (tests EditMode en échec : nom, message, pile) |
 | Calibration, CoreTests, SeasonSim (sans Unity) ; `sim/<nom>+matchup` ajoute `--matchup` | `sim/<nom>` | ~3 min | `films/sim-<nom>/summary.md` |
 | Images, vidéos, captures d'interface | `film/<nom>` | 25 à 32 min (rendu) | `films/<nom>/` |
 | Fluidité sur émulateur | `qa/<nom>@<pack>` | | `films/qa-<nom>/` |
 | APK | `release/**`, tag `apk-*`, ou Run workflow | | artefact / Release |
+
+Les tests EditMode tournent aussi à chaque push sur `main` (+~17 min, sans bloquer la compilation : `continue-on-error`) ; ils durent ~26 min au total.
 
 Règle : `compile/` pour vérifier une compilation, `sim/` pour la calibration, `film/` seulement quand il faut des images.
 

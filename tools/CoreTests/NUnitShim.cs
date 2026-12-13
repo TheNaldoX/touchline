@@ -14,6 +14,7 @@ namespace NUnit.Framework
     [AttributeUsage(AttributeTargets.Method)] public sealed class OneTimeSetUpAttribute : Attribute {}
     [AttributeUsage(AttributeTargets.Class)] public sealed class TestFixtureAttribute : Attribute {}
     [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class)] public sealed class CategoryAttribute : Attribute { public string Name; public CategoryAttribute(string n) { Name = n; } }
+    [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class)] public sealed class TimeoutAttribute : Attribute { public int Milliseconds; public TimeoutAttribute(int ms) { Milliseconds = ms; } }
     [AttributeUsage(AttributeTargets.Method, AllowMultiple = true)] public sealed class TestCaseAttribute : Attribute
     { public object[] Arguments; public string TestName; public object ExpectedResult; public TestCaseAttribute(params object[] args) { Arguments = args ?? new object[] { null }; } }
 

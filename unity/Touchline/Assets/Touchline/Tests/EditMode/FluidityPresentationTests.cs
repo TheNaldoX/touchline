@@ -18,7 +18,9 @@ namespace Touchline.Tests
         {
             var camera=new Vector3(0,3.4f,-12);var subject=new Vector3(0,.9f,0);
             var blocking=new[]{new Vector3(.2f,0,-8)};var beside=new[]{new Vector3(6,0,-8)};var atSubject=new[]{new Vector3(1,0,0)};
-            Assert.Greater(BroadcastFraming.ClearOccluders(camera,subject,blocking,3.4f),3.4f);
+            // À 3,4 m la caméra passe déjà au-dessus de la tête (1,9 m + 0,4 m) de l'obstructeur à 8 m : la hauteur requise est 3,0 m.
+            // On teste donc avec une caméra plus basse (2,6 m), pour laquelle la remontée est bien nécessaire.
+            Assert.Greater(BroadcastFraming.ClearOccluders(camera,subject,blocking,2.6f),2.6f);
             Assert.AreEqual(3.4f,BroadcastFraming.ClearOccluders(camera,subject,beside,3.4f),1e-4f);
             Assert.AreEqual(3.4f,BroadcastFraming.ClearOccluders(camera,subject,atSubject,3.4f),1e-4f);
         }
