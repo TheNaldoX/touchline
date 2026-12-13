@@ -24,8 +24,10 @@ namespace Touchline.Tests
                 TestContext.WriteLine(string.Join("; ",names.Select((name,i)=>name+" entryStep="+steps[i].ToString("F6")+"m")));
                 Assert.Less(steps.Max(),.003f,"Elapsed zero must preserve the outgoing pose rather than snap running limbs to the slide stance");
                 var times=Enumerable.Range(1,Mathf.CeilToInt(fps*MatchSimulation.SlidingDuelContact)).Select(i=>Mathf.Min(i/(float)fps,MatchSimulation.SlidingDuelContact)).Append(MatchSimulation.SlidingDuelContact).Distinct().OrderBy(t=>t).ToArray();
-                float last=0;
-                foreach(float time in times){actor.actionTime=MatchSimulation.SlidingDuelDuration-time;view.Render(actor,1,time-last,ball);last=time;Assert.AreEqual(root,go.transform.position);}
+                float last=0;float previousGap=Vector3.Distance(root,new Vector3(actor.position.x,0,actor.position.z));
+                foreach(float time in times){actor.actionTime=MatchSimulation.SlidingDuelDuration-time;view.Render(actor,1,time-last,ball);last=time;// Le rendu lisse la position affichée (SmoothDamp) : pendant la glissade, la racine ne fait que rattraper la position simulée
+                    // (qui ne bouge plus), sans s'en éloigner ni la dépasser ; le geste ne la déplace pas.
+                    float gap=Vector3.Distance(go.transform.position,new Vector3(actor.position.x,0,actor.position.z));Assert.LessOrEqual(gap,previousGap+.0005f,"La racine converge vers la position simulée");previousGap=gap;}
                 Assert.Less(Vector3.Distance(view.BootContactPosition(side>0),ball),.03f,"The entry blend must finish before exact accepted contact");
             }finally{Object.DestroyImmediate(go);}
         }

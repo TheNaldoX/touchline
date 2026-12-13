@@ -31,7 +31,10 @@ namespace Touchline.Tests
                 for(int frame=0;frame<=fps*2;frame++){
                     var actor=Pose((float)frame/fps);string state=JsonUtility.ToJson(actor);
                     view.Render(actor,1,frame==0?0:1f/fps,new Vector3(0,.11f,4));
-                    Assert.AreEqual(state,JsonUtility.ToJson(actor));Assert.AreEqual(new Vector3(actor.position.x,0,actor.position.z),view.transform.position);
+                    Assert.AreEqual(state,JsonUtility.ToJson(actor));// Le rendu lisse la position affichée (SmoothDamp, retard bien sous 0,15 s, PlayerView.SmoothFree) : la racine suit la position
+                    // simulée sans la dépasser ni s'en écarter de plus de vitesse x 0,15 s (3 m/s ici). Le geste ne la déplace pas lui-même.
+                    Assert.Less(Vector3.Distance(new Vector3(actor.position.x,0,actor.position.z),view.transform.position),3f*.15f,"La racine suit la position simulée avec le retard de lissage");
+                    Assert.LessOrEqual(view.transform.position.z,actor.position.z+.001f,"Le lissage ne dépasse pas la position simulée");
                     bool active=Planner(view).Active;var current=feet.Select(f=>f.position).ToArray();var soles=feet.Select(f=>Sole(f,view.transform.localScale.y)).ToArray();
                     if(active){activeFrames++;for(int i=0;i<2;i++){
                         minimum=Mathf.Min(minimum,soles[i]);
