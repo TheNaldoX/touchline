@@ -1,6 +1,6 @@
 Parcours ciblé : écran Tactique, deux résolutions natives.
 ## plie-composition · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 35 · < 48 dp : 0 · textes 69 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 27 · < 48 dp : 0 · textes 54 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
    coupé « Finances » x 332–427
 
 ## plie-roles · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
