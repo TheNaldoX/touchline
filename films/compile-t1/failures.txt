@@ -1,0 +1,25 @@
+# 8 tests en échec
+## Touchline.Tests.LaunchCareerStorageTests.NewCatalogueContainsImportedPlayersWithoutFictionalExtension
+  msg: Expected: True But was: False
+  at: at Touchline.Tests.LaunchCareerStorageTests.NewCatalogueContainsImportedPlayersWithoutFictionalExtension () [0x00137] @EditMode/LaunchCareerStorageTests.cs:27
+## Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(30)
+  msg: Fixture must isolate an active pivot ; yaw des premieres images : 1.0 4.0 9.0 16.0 25.0 36.0 48.0 59.9 70.1 78.4 84.6 88.9 Expected: greater than 0.0f But was: 0.0f
+  at: at Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport (System.Int32 fps) [ @EditMode/PivotRestartAuditTests.cs:20
+## Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(60)
+  msg: Fixture must isolate an active pivot ; yaw des premieres images : 0.3 1.0 2.3 4.0 6.3 9.0 12.3 16.0 20.3 25.0 30.3 36.0 Expected: greater than 0.0f But was: 0.0f
+  at: at Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport (System.Int32 fps) [ @EditMode/PivotRestartAuditTests.cs:20
+## Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(120)
+  msg: Fixture must isolate an active pivot ; yaw des premieres images : 0.1 0.3 0.6 1.0 1.6 2.3 3.1 4.0 5.1 6.3 7.6 9.0 Expected: greater than 0.0f But was: 0.0f
+  at: at Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport (System.Int32 fps) [ @EditMode/PivotRestartAuditTests.cs:20
+## Touchline.Tests.PivotSwingHandoffAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(30)
+  msg: Fixture must isolate an active pivot ; yaw des premieres images : 1.0 4.0 9.0 16.0 25.0 36.0 48.0 59.9 70.1 78.4 84.6 88.9 Expected: greater than 0.0f But was: 0.0f
+  at: at Touchline.Tests.PivotSwingHandoffAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport (System.Int32 f @EditMode/PivotSwingHandoffAuditTests.cs:20
+## Touchline.Tests.PivotSwingHandoffAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(60)
+  msg: Fixture must isolate an active pivot ; yaw des premieres images : 0.3 1.0 2.3 4.0 6.3 9.0 12.3 16.0 20.3 25.0 30.3 36.0 Expected: greater than 0.0f But was: 0.0f
+  at: at Touchline.Tests.PivotSwingHandoffAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport (System.Int32 f @EditMode/PivotSwingHandoffAuditTests.cs:20
+## Touchline.Tests.PivotSwingHandoffAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(120)
+  msg: Fixture must isolate an active pivot ; yaw des premieres images : 0.1 0.3 0.6 1.0 1.6 2.3 3.1 4.0 5.1 6.3 7.6 9.0 Expected: greater than 0.0f But was: 0.0f
+  at: at Touchline.Tests.PivotSwingHandoffAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport (System.Int32 f @EditMode/PivotSwingHandoffAuditTests.cs:20
+## Touchline.Tests.TmpDiagMecanim.Report
+  msg: UseMecanim=True graph=True [0:0.000] [15:-0.043] [30:0.047] [45:0.032] [60:0.000] [75:0.000] [90:0.000] [105:0.000] [120:0.000]
+  at: at Touchline.Tests.TmpDiagMecanim.Report () [0x0016f] @EditMode/TmpDiagMecanim.cs:14
