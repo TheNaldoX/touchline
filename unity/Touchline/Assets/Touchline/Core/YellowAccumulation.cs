@@ -35,5 +35,16 @@ namespace Touchline.Core
             int played=world.fixtures.Count(x=>x.played&&x.league==f.league&&(x.home==club||x.away==club));
             if(played>=YellowResetRound)foreach(var p in life.players)if(p.yellowHalfYear!=world.year){p.yellowHalfYear=world.year;p.yellows=0;}
         }
+
+        public const int AiBanDaysPerMatch=7;   // un match de suspension IA = une semaine d'indisponibilite (un match par semaine)
+        // Clubs IA : exclusion = 1 match, jaunes cumules (saison, championnat et coupes confondus faute de compteur separe) = meme barème que le club gere.
+        void AiDiscipline(PlayerData p,PlayerMatchLine m,int yellowsBefore,int yellowsAfter)
+        {
+            int matches=m.reds>0?1:0;
+            if(yellowsBefore<YellowBanFirst&&yellowsAfter>=YellowBanFirst)matches=Math.Max(matches,1);
+            if(yellowsBefore<YellowBanSecond&&yellowsAfter>=YellowBanSecond)matches=Math.Max(matches,2);
+            if(matches==0||p.unavailableDays>0)return;
+            int days=matches*AiBanDaysPerMatch;p.unavailableDays=days;AiDepth().injuries.Add(new AiInjury{player=p.id,kind="ban",until=life.day+days});
+        }
     }
 }
