@@ -1,0 +1,4 @@
+2327:Assets/Touchline/Runtime/TouchlineApp.cs(93,190): error CS0163: Control cannot fall through from one case label ('case "Équipes":') to another
+2332:Assets/Touchline/Runtime/TouchlineApp.cs(93,190): error CS0163: Control cannot fall through from one case label ('case "Équipes":') to another
+2335:Scripts have compiler errors.
+2338:Scripts have compiler errors.
