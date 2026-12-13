@@ -15,7 +15,8 @@ namespace Touchline.Core
         [NonSerialized] Dictionary<string,AiClubStaff> aiStaffIndex;
 
         static int AiStaffLevel(long revenue)=>(int)Mathx.Clamp(6+(float)Math.Log10(Math.Max(1000000,revenue)/1000000.0)*4,6,18);
-        public static long AiSpecialistWage(long revenue,int skill)=>Math.Max(900,(long)(Math.Max(1000000,revenue)/52/StaffWageScaleDivisor*Math.Pow(skill/12.0,2)));
+        public const double AiSpecialistWageScale=.1,AiSpecialistWageExponent=4;public const long AiSpecialistMinWage=300;   // prix du marché (€/semaine) = 0,1 x compétence^4 : 1 500 € à 11, 10 000 € à 18
+        public static long AiSpecialistWage(long revenue,int skill)=>Math.Max(AiSpecialistMinWage,(long)(AiSpecialistWageScale*Math.Pow(skill,AiSpecialistWageExponent)));
         public static long AiSpecialistEnvelope(long revenue)=>(long)(Math.Max(1500,revenue/52/40)*AiSpecialistShare);
         // Meilleure compétence dont le salaire tient dans la part de l'enveloppe (0 = rôle non pourvu).
         public static int AiSkillForTarget(long revenue,long target,int level,int jitter)
@@ -41,22 +42,22 @@ namespace Touchline.Core
         // Lot hebdomadaire appelé par ManagementDay : blessures, clauses libératoires, bonus de saison ; revue mensuelle du staff.
         void AiDepthDay(Database db)
         {
-            if(world==null||life==null)return;var d=AiDepth();int week=life.day/7;if(week==d.lastWeek)return;d.lastWeek=week;
+            if(world==null||life==null)return;var d=AiDepth();int week=life.day/7;if(week==d.lastWeek)return;bool first=d.lastWeek<0;d.lastWeek=week;   // premier passage : l'état de départ du monde reste intact
             if(life.day-d.lastStaffReview>=AiStaffReviewDays)AiStaffReview(db);
-            AiInjuryWeek(db);AiSeedReleaseClauses(db);AiReleaseClauseWeek(db);FlushAiStats();
+            if(!first)AiInjuryWeek(db);AiSeedReleaseClauses(db);AiReleaseClauseWeek(db);FlushAiStats();
         }
 
         // ---- staff spécialisé des clubs IA ----
+        // Les salaires restent dans la projection d'exploitation des clubs IA (AnnualOperatingCosts, comme le staff existant) : seule la signature d'un contrat est débitée ici.
         void AiStaffReview(Database db)
         {
-            var d=AiDepth();int elapsed=d.lastStaffCharge<0?0:life.day-d.lastStaffCharge;d.lastStaffReview=life.day;d.lastStaffCharge=life.day;
+            var d=AiDepth();d.lastStaffReview=life.day;
             EnsureAiClubAccounts(db);var accounts=world.aiAccounts.ToDictionary(a=>a.club);var index=new Dictionary<string,AiClubStaff>(StringComparer.Ordinal);foreach(var s in d.staff)index[s.club]=s;
-            var teams=db.clubs.Where(t=>t.playable&&(t.id!=club||world.managerStatus!="employed")).OrderBy(t=>t.id,StringComparer.Ordinal).ToList();
+            var teams=db.clubs.Where(t=>t.playable&&t.id!=club).OrderBy(t=>t.id,StringComparer.Ordinal).ToList();
             var needing=teams.Where(t=>!index.TryGetValue(t.id,out var s)||s.until<=life.day).ToList();
             var committed=needing.Count>0?AiCommittedByClub(needing.Select(t=>t.id)):new Dictionary<string,long>();
             foreach(var team in teams){
                 if(!accounts.TryGetValue(team.id,out var account))continue;index.TryGetValue(team.id,out var staff);
-                if(staff!=null&&elapsed>0&&staff.wage>0){long pay=staff.wage*elapsed/7;AiEntry(account,-pay,"Staff spécialisé IA · salaires");d.staffSpent+=pay;}
                 if(staff!=null&&staff.until>life.day)continue;
                 long envelope=AiSpecialistEnvelope(team.annualRevenue);int level=AiStaffLevel(team.annualRevenue);var hired=new AiClubStaff{club=team.id,until=life.day+AiStaffContractDays};
                 for(int i=0;i<AiSpecialistOrder.Length;i++){
@@ -65,12 +66,9 @@ namespace Touchline.Core
                     switch(AiSpecialistOrder[i]){case StaffRoles.Physio:hired.physio=skill;break;case StaffRoles.CoachAttack:hired.attack=skill;break;case StaffRoles.CoachDefence:hired.defence=skill;break;default:hired.goalkeeping=skill;break;}
                     if(skill>0)hired.wage+=AiSpecialistWage(team.annualRevenue,skill);
                 }
+                if(staff==null){index[team.id]=hired;continue;}   // état de départ : le staff existe déjà, aucune signature à payer
                 long signing=hired.wage*2;
-                if(hired.wage<=0||account.cash-team.annualRevenue/20-committed.GetValueOrDefault(team.id)<signing){   // pas les moyens : rôles inchangés jusqu'à la prochaine revue
-                    if(staff==null){hired.attack=hired.defence=hired.goalkeeping=hired.physio=0;hired.wage=0;hired.until=life.day+AiStaffReviewDays;index[team.id]=hired;}
-                    else staff.until=life.day+AiStaffReviewDays;
-                    continue;
-                }
+                if(hired.wage<=0||account.cash-team.annualRevenue/20-committed.GetValueOrDefault(team.id)<signing){staff.until=life.day+AiStaffReviewDays;continue;}   // pas les moyens : rôles inchangés jusqu'à la prochaine revue
                 AiEntry(account,-signing,"Signature staff spécialisé IA");d.staffSpent+=signing;index[team.id]=hired;
             }
             d.staff=index.Values.OrderBy(s=>s.club,StringComparer.Ordinal).ToList();aiStaffIndex=null;
@@ -87,7 +85,7 @@ namespace Touchline.Core
             }
             var squads=db.players.Where(p=>p.team!=null&&p.team!="free"&&p.team!="retired"&&!p.team.StartsWith("academy-")).GroupBy(p=>p.team).ToDictionary(g=>g.Key,g=>g.ToList());
             int week=life.day/7;
-            foreach(var team in db.clubs.Where(t=>t.playable&&(t.id!=club||world.managerStatus!="employed")).OrderBy(t=>t.id,StringComparer.Ordinal)){
+            foreach(var team in db.clubs.Where(t=>t.playable&&t.id!=club).OrderBy(t=>t.id,StringComparer.Ordinal)){
                 if(!squads.TryGetValue(team.id,out var squad)||squad.Count<AiMatchStats.StarterCount)continue;
                 float expected=squad.Count*AiInjuryRatePerPlayerWeek*AiPhysioRiskFactor(team.id);int count=(int)expected;
                 if(MixedIdentity("inj/"+team.id+"/"+week)%1000<(expected-count)*1000)count++;

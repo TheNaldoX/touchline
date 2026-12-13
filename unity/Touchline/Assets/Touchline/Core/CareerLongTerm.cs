@@ -140,7 +140,7 @@ namespace Touchline.Core
                         if(contract==null){contract=new Employment{player=p.id,club=team.id};world.contracts.Add(contract);contracts.Add(p.id,contract);}
                         if(!newEmployment&&contract.until>life.day){contract.nextWage=offer;contract.wageChangeDay=contract.until+1;}else {p.wage=offer;contract.wage=offer;contract.nextWage=0;contract.wageChangeDay=0;}
                         contract.club=team.id;contract.until=life.day+365*(p.age>=31?1:p.age>=29?2:3);contract.estimated=true;contract.aiRelease=false;
-                        if(aiTerms!=null){ApplyAiTerms(contract,aiTerms);if(aiTerms.agentFee>0&&facilities.TryGetValue(team.id,out var agentAccount)){AiEntry(agentAccount,-aiTerms.agentFee,"Honoraires agent IA · renouvellement "+p.name);AiDepth().agentFeesPaid+=aiTerms.agentFee;}}
+                        if(aiTerms!=null){ApplyAiTerms(contract,aiTerms);if(aiTerms.agentFee>0&&facilities.TryGetValue(team.id,out var agentAccount)){AiEntry(agentAccount,-aiTerms.agentFee,"Honoraires agent IA · renouvellement "+p.name);AiDepth().agentFeesPaid+=aiTerms.agentFee;AiDepth().agentFeesRenewals+=aiTerms.agentFee;}}
                     }
                 }
                 // Announced non-renewals are replaced only up to the reference squad size:

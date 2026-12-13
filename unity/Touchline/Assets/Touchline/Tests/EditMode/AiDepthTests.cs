@@ -87,19 +87,22 @@ namespace Touchline.Tests
                 Assert.LessOrEqual(total,envelope);
             }
         }
-        [Test] public void AiClubsHireSpecialistsAndPayThemFromTheirAccounts()
+        [Test] public void AiClubsHireSpecialistsAndPaySigningFeesOnRenewal()
         {
             foreach(var t in db.clubs)t.annualRevenue=300000000;c.EnsureAiClubAccounts(db);foreach(var a in c.world.aiAccounts)a.cash=200000000;
             c.AiStaffReviewForTests(db);var staff=c.world.aiDepth.staff;Assert.AreEqual(3,staff.Count);Assert.IsTrue(staff.All(s=>s.club!="c0"));
             foreach(var s in staff){Assert.Greater(s.physio+s.attack+s.defence+s.goalkeeping,0);Assert.LessOrEqual(s.wage,Career.AiSpecialistEnvelope(300000000));Assert.Greater(s.until,c.life.day);}
-            Assert.Greater(c.world.aiDepth.staffSpent,0);long spent=c.world.aiDepth.staffSpent;
-            c.life.day+=Career.AiStaffReviewDays;c.AiStaffReviewForTests(db);Assert.Greater(c.world.aiDepth.staffSpent,spent);   // salaires mensuels
+            Assert.AreEqual(0,c.world.aiDepth.staffSpent);                                         // état de départ : aucune signature
+            long cash=c.world.aiAccounts.First(a=>a.club=="c1").cash;c.life.day+=Career.AiStaffReviewDays;c.AiStaffReviewForTests(db);Assert.AreEqual(0,c.world.aiDepth.staffSpent);Assert.AreEqual(cash,c.world.aiAccounts.First(a=>a.club=="c1").cash);   // salaires déjà dans la projection d'exploitation
+            c.life.day+=Career.AiStaffContractDays;c.AiStaffReviewForTests(db);Assert.Greater(c.world.aiDepth.staffSpent,0);Assert.Less(c.world.aiAccounts.First(a=>a.club=="c1").cash,cash);   // renouvellement : signature
             Assert.AreEqual(3,c.world.aiDepth.staff.Count);
         }
-        [Test] public void BrokeClubsHireNobodyAndHaveNeutralEffects()
+        [Test] public void BrokeClubsCannotRenewTheirStaffAndHaveNeutralEffectsWithoutIt()
         {
-            c.EnsureAiClubAccounts(db);foreach(var a in c.world.aiAccounts)a.cash=0;c.AiStaffReviewForTests(db);
-            Assert.IsTrue(c.world.aiDepth.staff.All(s=>s.wage==0));Assert.AreEqual(1f,c.AiCoachFactor("c1","FW"),.0001f);Assert.AreEqual(1f,c.AiPhysioRiskFactor("c1"),.0001f);
+            c.EnsureAiClubAccounts(db);c.AiStaffReviewForTests(db);var first=c.world.aiDepth.staff.First(s=>s.club=="c1");int until=first.until;
+            foreach(var a in c.world.aiAccounts)a.cash=0;c.life.day+=Career.AiStaffContractDays;c.AiStaffReviewForTests(db);
+            Assert.Less(c.world.aiDepth.staff.First(s=>s.club=="c1").until,until+Career.AiStaffContractDays);            // pas renouvelé pour deux ans
+            Assert.AreEqual(1f,c.AiCoachFactor("c9","FW"),.0001f);Assert.AreEqual(1f,c.AiPhysioRiskFactor("c9"),.0001f);   // club sans staff : neutre
         }
         [Test] public void BetterAiStaffImprovesTrainingAndReducesInjuries()
         {

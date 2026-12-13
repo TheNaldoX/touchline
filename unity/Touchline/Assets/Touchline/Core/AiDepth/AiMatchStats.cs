@@ -9,6 +9,7 @@ namespace Touchline.Core
     public static class AiMatchStats
     {
         public const int StarterCount=11,MaxSubstitutions=3,FirstSubMinute=55,SubMinuteSpread=30,MatchMinutes=90;
+        public const float ScorerSpread=20f,FinishingExponent=1f;   // plus les valeurs sont grandes, plus les buts sont répartis dans l'équipe
         public const float RestChance=.07f;                         // un titulaire du onze type est ménagé (0-1)
         public const float RedCardChance=.06f,AssistShare=.72f;     // exclusion par équipe et match ; part des buts avec passeur
         public const int ExtraKeyPassBase=5,ExtraKeyPassSpread=5;   // passes clés hors passes décisives, par équipe et match
@@ -62,17 +63,17 @@ namespace Touchline.Core
             // Buts, passes décisives, passes clés.
             float Presence(Slot s)=>s.line.minutes/(float)MatchMinutes;
             for(int g=0;g<goalsFor;g++){
-                var scorer=Choose(all,s=>{float w=ScorerWeight(s.group,s.p.position)*Presence(s)*(float)Math.Exp((s.p.rating+s.p.development-average)/8f);
-                    if(w>0&&s.group!="DF"){float finishing=s.p.Attribute("finishing");w*=(float)Math.Pow(Math.Max(20,finishing)/60f,2);}return w;},hash("goal/"+key+"/"+g));
+                var scorer=Choose(all,s=>{float w=ScorerWeight(s.group,s.p.position)*Presence(s)*(float)Math.Exp((s.p.rating+s.p.development-average)/ScorerSpread);
+                    if(w>0&&s.group!="DF"){float finishing=s.p.Attribute("finishing");w*=(float)Math.Pow(Math.Max(20,finishing)/60f,FinishingExponent);}return w;},hash("goal/"+key+"/"+g));
                 if(scorer==null)break;scorer.line.goals++;
                 if(hash("hasassist/"+key+"/"+g)%1000<AssistShare*1000){
-                    var passer=Choose(all.Where(s=>s!=scorer).ToList(),s=>AssisterWeight(s.group)*Presence(s)*(float)Math.Exp((s.p.rating+s.p.development-average)/10f),hash("assist/"+key+"/"+g));
+                    var passer=Choose(all.Where(s=>s!=scorer).ToList(),s=>AssisterWeight(s.group)*Presence(s)*(float)Math.Exp((s.p.rating+s.p.development-average)/16f),hash("assist/"+key+"/"+g));
                     if(passer!=null){passer.line.assists++;passer.line.keyPasses++;}
                 }
             }
             int extraKeyPasses=ExtraKeyPassBase+(int)(hash("kp/"+key)%ExtraKeyPassSpread);
             for(int k=0;k<extraKeyPasses;k++){
-                var passer=Choose(all,s=>AssisterWeight(s.group)*Presence(s)*(float)Math.Exp((s.p.rating+s.p.development-average)/10f),hash("kpwho/"+key+"/"+k));
+                var passer=Choose(all,s=>AssisterWeight(s.group)*Presence(s)*(float)Math.Exp((s.p.rating+s.p.development-average)/16f),hash("kpwho/"+key+"/"+k));
                 if(passer!=null)passer.line.keyPasses++;
             }
             // Cartons jaunes : plutôt défenseurs et milieux.
@@ -113,8 +114,8 @@ namespace Touchline.Core
         public List<string> statRows=new List<string>();       // saison en cours : une ligne par joueur et club
         public List<string> statArchive=new List<string>();    // saisons passées : agrégats compacts
         public List<SeasonAward> awards=new List<SeasonAward>();
-        public int statSeason=-1,lastWeek=-1,lastStaffReview=-1,lastStaffCharge=-1,lastClauseSeed=-1000;
-        public long staffSpent,agentFeesPaid,clauseSales;      // cumuls pour le contrôle de l'économie
+        public int statSeason=-1,lastWeek=-1,lastStaffReview=-1,lastClauseSeed=-1000;
+        public long staffSpent,agentFeesPaid,agentFeesRenewals,clauseSales;      // cumuls pour le contrôle de l'économie
         public int clauseTriggers;
     }
 
