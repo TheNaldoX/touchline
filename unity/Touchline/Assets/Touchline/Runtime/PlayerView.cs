@@ -35,31 +35,40 @@ namespace Touchline
         // d'accélération entre pas de simulation. Retard bien sous 0,15 s ; réduit près des contacts balle.
         Vector3 rootSmoothVelocity;float rootSmoothTime=SmoothFree;
         const float SmoothFree=.06f,SmoothCarrier=.03f,SmoothContact=.008f,SmoothStrike=.008f,SmoothRamp=.25f; // s ; SmoothRamp en s de lissage par seconde
-        // Part de la position autoritaire rendue pendant la fenêtre de contact (0 : position lissée, 1 : position simulée exacte).
-        // Elle monte et redescend à vitesse bornée (jamais d'à-coup) : le pied, épinglé par l'IK sur le point de contact autoritaire,
-        // n'a ainsi plus à compenser le retard de lissage (jusqu'à ~0,2 m à 5 m/s) au moment de l'impact.
-        float contactRelease,contactReleaseVelocity;
-        const float ContactReleaseRise=.05f,ContactReleaseFall=.1f,PressIntentRadius=2.5f; // s de lissage critique de la part (vitesse continue : pas d'à-coup si le geste est annulé en cours de montée) ; m : distance au ballon d'un pressing qui s'annonce
-        bool InContactWindow(Actor actor,PlayerMotionContext context,Vector3 ball)
+        // Fenêtre de contact : la racine reste lissée exactement comme avant (#229, aucun saut) ; seul le bassin (le Rig) et la jambe d'appui
+        // se décalent du retard de lissage, avec une part critique-amortie, pour que le pied de contact, épinglé par l'IK existante sur le point
+        // autoritaire, n'ait pas à rattraper ce retard (jusqu'à ~0,2 m à 5 m/s).
+        float contactRelease,contactReleaseVelocity;Vector3 rootLag,lastBallPosition;
+        const float ContactReleaseRise=.05f,ContactReleaseFall=.1f,PressIntentRadius=2.5f; // s de lissage critique ; m : distance au ballon d'un pressing qui s'annonce
+        bool InContactWindow(Actor actor,Vector3 ball)
         {
             switch(actor.action){case "tackle":case "slide":case "kick":case "control":case "header":case "block":return true;}
             if(MatchSimulation.PreparingFootDelivery(actor))return true;
             var toBall=new Vector2(ball.x-transform.position.x,ball.z-transform.position.z);
             // Un défenseur qui presse ou temporise près du ballon va tacler : le contact peut être immédiat (coup de pression à t=0).
-            if((actor.intent=="press"||actor.intent=="delay")&&toBall.magnitude<PressIntentRadius&&ball!=default)return true;
-            return false;
+            return (actor.intent=="press"||actor.intent=="delay")&&toBall.magnitude<PressIntentRadius&&ball!=default;
         }
         void SmoothRoot(Actor actor,PlayerMotionContext context,float dt,bool reset,Vector3 ball)
         {
-            if(reset||dt<=0||dt>.25f){rootSmoothVelocity=Vector3.zero;rootSmoothTime=SmoothFree;contactRelease=contactReleaseVelocity=0;return;}
+            lastBallPosition=ball;
+            if(reset||dt<=0||dt>.25f){rootSmoothVelocity=Vector3.zero;rootSmoothTime=SmoothFree;contactRelease=contactReleaseVelocity=0;rootLag=Vector3.zero;return;}
             bool free=actor.action=="run"||actor.action=="idle";
             float wanted=free?(context.carrying?SmoothCarrier:SmoothFree):(actor.action=="tackle"||actor.action=="control"||MatchSimulation.PreparingFootDelivery(actor))?SmoothContact:SmoothStrike;
             rootSmoothTime=Mathf.MoveTowards(rootSmoothTime,wanted,SmoothRamp*dt);
             var authoritative=transform.position;
-            var smoothed=Vector3.SmoothDamp(lastPosition,authoritative,ref rootSmoothVelocity,rootSmoothTime,float.PositiveInfinity,dt);
-            bool contact=InContactWindow(actor,context,ball);
-            contactRelease=Mathf.Clamp01(Mathf.SmoothDamp(contactRelease,contact?1:0,ref contactReleaseVelocity,contact?ContactReleaseRise:ContactReleaseFall,float.PositiveInfinity,dt));
-            transform.position=Vector3.Lerp(smoothed,authoritative,contactRelease);
+            transform.position=Vector3.SmoothDamp(lastPosition,authoritative,ref rootSmoothVelocity,rootSmoothTime,float.PositiveInfinity,dt);
+            rootLag=authoritative-transform.position;rootLag.y=0;
+            contactRelease=Mathf.Clamp01(Mathf.SmoothDamp(contactRelease,InContactWindow(actor,ball)?1:0,ref contactReleaseVelocity,InContactWindow(actor,ball)?ContactReleaseRise:ContactReleaseFall,float.PositiveInfinity,dt));
+        }
+        // Décale le bassin du retard de lissage (jamais la racine) et replante le pied d'appui, le plus éloigné du ballon, là où le clip le posait.
+        void ContactLagShift()
+        {
+            if(contactRelease<=.0005f||rootLag.sqrMagnitude<1e-6f)return;
+            var left=Limb("L").foot;var right=Limb("R").foot;
+            bool supportLeft=Vector3.Distance(left.position,lastBallPosition)>Vector3.Distance(right.position,lastBallPosition);
+            var support=supportLeft?left:right;var anchor=support.position;var rotation=support.rotation;
+            body.position+=rootLag*contactRelease;
+            SolveLeg(supportLeft?"L":"R",anchor);support.rotation=rotation;
         }
         const float ActionTurnRate=600f; // °/s : plafond de rotation du corps pendant un geste (contrôle, frappe, duel)
         float gait,lean;bool initialized,leftFooted;Vector3 lastPosition;Quaternion lastRotation;

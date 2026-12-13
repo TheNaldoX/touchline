@@ -379,6 +379,7 @@ namespace Touchline
             // ends. Hand its visible feet back through the same support blend.
             MecanimStopRelease(actor,wasSettling||standingDuelWasCaptured&&actor.action!="tackle",dt,reset,context);
             standingDuelWasCaptured=actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel;
+            ContactLagShift();
             BodyReceptionPreparation(actor,context);
             MecanimStrikeSupport(actor,remaining);
             MecanimPassContact(actor,remaining);
