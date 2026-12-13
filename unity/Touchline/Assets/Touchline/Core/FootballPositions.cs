@@ -27,15 +27,25 @@ namespace Touchline.Core
                 case "LM": return "MG"; case "RM": return "MD";
                 case "LW": return "AG"; case "RW": return "AD";
                 case "ST": return "BT"; case "CF": return "AC"; case "SS": return "SA";
+                // Codes deja francais (idempotent) et groupes du jeu.
+                case "GB": case "DC": case "DG": case "DD": case "PG": case "PD": case "MDC": case "MC": case "MOC": case "MG": case "MD": case "AG": case "AD": case "BT": case "AC": case "SA": return role;
+                case "DEF": case "MIL": case "ATT": return role;
                 default: return string.IsNullOrWhiteSpace(role)?"—":role;
             }
         }
+        // Every code the importer or the formations can produce; each must have a French short form and label (tested).
+        public static readonly string[] KnownCodes={"GK","GB","CB","LB","RB","LWB","RWB","CDM","DM","CM","CAM","AM","LM","RM","LW","RW","ST","CF","SS","DEF","MIL","ATT"};
         public static string Label(string role)
         {
             switch(role)
             {
                 case "Tous": case "Tous postes": return "Tous les postes";
                 case "GB": case "GK": return "Gardien";
+                case "DC": return "Défenseur central"; case "DG": return "Défenseur gauche"; case "DD": return "Défenseur droit";
+                case "PG": return "Piston gauche"; case "PD": return "Piston droit";
+                case "MDC": return "Milieu défensif"; case "MC": return "Milieu central"; case "MOC": return "Milieu offensif";
+                case "MG": return "Milieu gauche"; case "MD": return "Milieu droit"; case "AG": return "Ailier gauche"; case "AD": return "Ailier droit";
+                case "BT": return "Buteur"; case "AC": return "Avant-centre"; case "SA": return "Second attaquant";
                 case "DEF": return "Défenseur"; case "MIL": return "Milieu"; case "ATT": return "Attaquant";
                 case "CB": return "Défenseur central";
                 case "LB": return "Défenseur gauche"; case "RB": return "Défenseur droit";
