@@ -38,8 +38,8 @@ namespace Touchline
         // Part de la position autoritaire rendue pendant la fenêtre de contact (0 : position lissée, 1 : position simulée exacte).
         // Elle monte et redescend à vitesse bornée (jamais d'à-coup) : le pied, épinglé par l'IK sur le point de contact autoritaire,
         // n'a ainsi plus à compenser le retard de lissage (jusqu'à ~0,2 m à 5 m/s) au moment de l'impact.
-        float contactRelease;
-        const float ContactReleaseRise=.15f,ContactReleaseFall=.3f,PressIntentRadius=4f; // s pour passer de 0 à 1, s pour 1 à 0 ; m : distance au ballon d'un pressing qui s'annonce
+        float contactRelease,contactReleaseVelocity;
+        const float ContactReleaseRise=.05f,ContactReleaseFall=.1f,PressIntentRadius=4f; // s de lissage critique de la part (vitesse continue : pas d'à-coup si le geste est annulé en cours de montée) ; m : distance au ballon d'un pressing qui s'annonce
         bool InContactWindow(Actor actor,PlayerMotionContext context,Vector3 ball)
         {
             switch(actor.action){case "tackle":case "slide":case "kick":case "control":case "header":case "block":return true;}
@@ -51,15 +51,15 @@ namespace Touchline
         }
         void SmoothRoot(Actor actor,PlayerMotionContext context,float dt,bool reset,Vector3 ball)
         {
-            if(reset||dt<=0||dt>.25f){rootSmoothVelocity=Vector3.zero;rootSmoothTime=SmoothFree;contactRelease=0;return;}
+            if(reset||dt<=0||dt>.25f){rootSmoothVelocity=Vector3.zero;rootSmoothTime=SmoothFree;contactRelease=contactReleaseVelocity=0;return;}
             bool free=actor.action=="run"||actor.action=="idle";
             float wanted=free?(context.carrying?SmoothCarrier:SmoothFree):(actor.action=="tackle"||actor.action=="control"||MatchSimulation.PreparingFootDelivery(actor))?SmoothContact:SmoothStrike;
             rootSmoothTime=Mathf.MoveTowards(rootSmoothTime,wanted,SmoothRamp*dt);
             var authoritative=transform.position;
             var smoothed=Vector3.SmoothDamp(lastPosition,authoritative,ref rootSmoothVelocity,rootSmoothTime,float.PositiveInfinity,dt);
             bool contact=InContactWindow(actor,context,ball);
-            contactRelease=Mathf.MoveTowards(contactRelease,contact?1:0,dt/(contact?ContactReleaseRise:ContactReleaseFall));
-            transform.position=Vector3.Lerp(smoothed,authoritative,Mathf.SmoothStep(0,1,contactRelease));
+            contactRelease=Mathf.Clamp01(Mathf.SmoothDamp(contactRelease,contact?1:0,ref contactReleaseVelocity,contact?ContactReleaseRise:ContactReleaseFall,float.PositiveInfinity,dt));
+            transform.position=Vector3.Lerp(smoothed,authoritative,contactRelease);
         }
         const float ActionTurnRate=600f; // °/s : plafond de rotation du corps pendant un geste (contrôle, frappe, duel)
         float gait,lean;bool initialized,leftFooted;Vector3 lastPosition;Quaternion lastRotation;
