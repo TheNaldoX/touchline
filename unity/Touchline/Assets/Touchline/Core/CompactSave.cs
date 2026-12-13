@@ -420,12 +420,21 @@ namespace Touchline.Core
         // afterwards (in a finally), which puts the very same lists back.
         public bool PrepareCompactSave()
         {
+            if(!PackCompactLists())return false;
+            SwapToCompactLists();return true;
+        }
+        // Deux temps pour la sauvegarde différée : l'emballage (lent, ne fait que lire les listes vivantes) peut tourner sur un thread,
+        // l'échange des listes (instantané) se fait ensuite sur le fil principal, juste avant la sérialisation.
+        public bool PackCompactLists()
+        {
             if(world==null||saveBaseline==null||saveBaseline.Count==0||packedRoster!=null)return false;
             FlushAiStats();
-            CompactSave.Pack(this,saveBaseline);
+            CompactSave.Pack(this,saveBaseline);return true;
+        }
+        public void SwapToCompactLists()
+        {
             packedRoster=world.rosterChanges;packedContracts=world.contracts;packedFixtures=world.fixtures;
             world.rosterChanges=new List<PlayerData>();world.contracts=new List<Employment>();world.fixtures=new List<Fixture>();
-            return true;
         }
         public void RestoreAfterSave()
         {
