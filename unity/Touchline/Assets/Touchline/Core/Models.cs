@@ -24,6 +24,7 @@ namespace Touchline.Core
         public float rating, potential, fitness = 100, morale = 75;
         public long value, wage;
         public AttributeValue[] attributes;
+        [NonSerialized] public string birthParsedFrom;[NonSerialized] public DateTime birthParsed; // PlayerChronology cache of birthDate
         public PlayerData Copy()
         {
             var copy=(PlayerData)MemberwiseClone();
