@@ -121,7 +121,7 @@ def parse_squad(text):
             if not display: continue
             players.append({"name": display, "wikiTitle": title, "number": re.sub(r"\D", "", named.get("no", "")) or None,
                             "pos": clean(named.get("pos", "")), "nat": clean(named.get("nat", "")), "section": section,
-                            "other": clean(named.get("other", "")), "captain": "captain" in named.get("other", "").lower()})
+                            "other": clean(named.get("other", "")), "otherRaw": named.get("other", "").strip()[:200], "captain": "captain" in named.get("other", "").lower()})
     return players
 
 def club_squad(title):

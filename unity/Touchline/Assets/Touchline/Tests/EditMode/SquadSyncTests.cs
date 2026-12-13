@@ -1,0 +1,101 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using Touchline.Core;
+namespace Touchline.Tests
+{
+ public class SquadSyncTests
+ {
+  static PlayerData P(string id,string name,string team,string pos,float rating,int age,string birth=null,int number=0)=>new PlayerData{id=id,name=name,team=team,position=pos,positions=new[]{pos=="GB"?"GK":pos=="DEF"?"CB":pos=="MIL"?"CM":"ST"},age=age,rating=rating,birthDate=birth,number=number,nationality="France"};
+  // Deux clubs : OM (id 176, Marseille) et Lyon (id 174).
+  static (Database db,WikiSquadFile file) World()
+  {
+   var db=new Database{clubs=new[]{new ClubData{id="176",name="Marseille",league="fra.1"},new ClubData{id="174",name="Lyon",league="fra.1"}},leagues=new LeagueData[0]};
+   var list=new List<PlayerData>();int n=0;
+   void Fill(string club,string prefix){list.Add(P(prefix+"gk","Gardien "+prefix+"A",club,"GB",70,28));list.Add(P(prefix+"gk2","Gardien "+prefix+"B",club,"GB",60,22));for(int i=0;i<10;i++)list.Add(P(prefix+"d"+i,"Defenseur "+prefix+Alpha(i),club,"DEF",70,26));for(int i=0;i<8;i++)list.Add(P(prefix+"m"+i,"Milieu "+prefix+Alpha(i),club,"MIL",70,26));for(int i=0;i<5;i++)list.Add(P(prefix+"a"+i,"Attaquant "+prefix+Alpha(i),club,"ATT",70,26));}
+   Fill("176","om");Fill("174","ol");db.players=list.ToArray();
+   WikiPlayer W(string name,string pos,string section="First-team squad",string raw="",string birth=null,int num=1)=>new WikiPlayer{name=name,wikiTitle=name,pos=pos,section=section,otherRaw=raw,other=raw,number=num.ToString(),birthDate=birth,nat="FRA"};
+   List<WikiPlayer> Squad(string prefix,params WikiPlayer[] extra)
+   {
+    var l=new List<WikiPlayer>();l.Add(W("Gardien "+prefix+"A","GK"));l.Add(W("Gardien "+prefix+"B","GK"));
+    for(int i=0;i<10;i++)l.Add(W("Defenseur "+prefix+Alpha(i),"DF"));for(int i=0;i<8;i++)l.Add(W("Milieu "+prefix+Alpha(i),"MF"));for(int i=0;i<5;i++)l.Add(W("Attaquant "+prefix+Alpha(i),"FW"));
+    l.AddRange(extra);return l;
+   }
+   var file=new WikiSquadFile{fetchedAt="2026-12-13",clubs=new[]{new WikiClub{league="fra.1",title="Olympique de Marseille",revid=1,timestamp="2026-12-12T10:00:00Z",players=Squad("om").ToArray()},new WikiClub{league="fra.1",title="Olympique Lyonnais",revid=2,timestamp="2026-12-11T10:00:00Z",players=Squad("ol").ToArray()}}};
+   return (db,file);
+  }
+  static string Alpha(int i)=>((char)('A'+i)).ToString()+((char)('A'+i)).ToString();
+  static ClubSyncReport Club(SquadSyncReport r,string id)=>r.clubs.First(c=>c.clubId==id);
+
+  [Test] public void UnchangedWikipediaSquadChangesNothing()
+  {
+   var (db,file)=World();var n=db.players.Length;var rep=SquadSync.Apply(db,file,"2026-12-13");
+   Assert.AreEqual(n,db.players.Length);Assert.AreEqual(0,rep.removedIds.Count);Assert.AreEqual(0,rep.addedIds.Count);
+   Assert.AreEqual(25,Club(rep,"176").after);
+  }
+  [Test] public void DepartedPlayerIsRemovedAndNewcomerFromAnotherGameClubMoves()
+  {
+   var (db,file)=World();
+   // Defenseur omAA est parti ; l'attaquant lyonnais "Attaquant olEE" signe a l'OM.
+   file.clubs[0].players=file.clubs[0].players.Where(w=>w.name!="Defenseur omAA").Concat(new[]{new WikiPlayer{name="Attaquant olEE",wikiTitle="Attaquant olEE",pos="FW",section="First-team squad",number="99"}}).ToArray();
+   file.clubs[1].players=file.clubs[1].players.Where(w=>w.name!="Attaquant olEE").ToArray();
+   var rep=SquadSync.Apply(db,file,"2026-12-13");
+   Assert.IsNull(db.players.FirstOrDefault(p=>p.name=="Defenseur omAA"));
+   var moved=db.players.First(p=>p.name=="Attaquant olEE");Assert.AreEqual("176",moved.team);Assert.AreEqual(99,moved.number);
+   var om=Club(rep,"176");Assert.AreEqual(1,om.movedIn.Count);Assert.AreEqual(1,om.removed.Count);Assert.AreEqual(25,om.after);
+   Assert.AreEqual(1,Club(rep,"174").movedOut.Count);Assert.AreEqual(24,Club(rep,"174").after);
+   Assert.AreEqual(SquadSync.RosterSourceLabel,moved.rosterSource);Assert.AreEqual("2026-12-13",moved.rosterAsOf);
+  }
+  [Test] public void MissingPlayerIsCreatedWithOpenModelRating()
+  {
+   var (db,file)=World();
+   file.clubs[0].players=file.clubs[0].players.Concat(new[]{new WikiPlayer{name="Nouveau Joueur",wikiTitle="Nouveau Joueur (footballer, born 2005)",pos="MF",section="First-team squad",number="30",nat="FRA",birthDate="2005-03-01",qid="Q123"}}).ToArray();
+   var rep=SquadSync.Apply(db,file,"2026-12-13");
+   var p=db.players.First(x=>x.id=="wp-Q123");Assert.AreEqual("Nouveau Joueur",p.name);Assert.AreEqual("176",p.team);Assert.AreEqual("MIL",p.position);Assert.AreEqual("France",p.nationality);
+   Assert.AreEqual(21,p.age);Assert.Greater(p.rating,30);Assert.Less(p.rating,80);Assert.Greater(p.value,0);Assert.Greater(p.wage,0);Assert.AreEqual(40,p.attributes.Length);Assert.AreEqual(30,p.number);
+   Assert.AreEqual(1,Club(rep,"176").added.Count);Assert.AreEqual(1,db.players.Count(x=>x.team=="176"&&x.number==30));
+  }
+  [Test] public void LoanOutIsNeitherMovedNorCreatedAndLoanInMoves()
+  {
+   var (db,file)=World();
+   file.clubs[0].players=file.clubs[0].players.Concat(new[]{
+     new WikiPlayer{name="Pret Sorti",wikiTitle="Pret Sorti",pos="FW",section="Out on loan",otherRaw="(at [[X]])",number="40"},
+     new WikiPlayer{name="Attaquant olDD",wikiTitle="Attaquant olDD",pos="FW",section="First-team squad",otherRaw="(on loan from [[Olympique Lyonnais]])",number="41"}}).ToArray();
+   file.clubs[1].players=file.clubs[1].players.Where(w=>w.name!="Attaquant olDD").Concat(new[]{new WikiPlayer{name="Attaquant olDD",wikiTitle="Attaquant olDD",pos="FW",section="Out on loan",otherRaw="(at [[Olympique de Marseille]])"}}).ToArray();
+   var rep=SquadSync.Apply(db,file,"2026-12-13");
+   Assert.IsNull(db.players.FirstOrDefault(p=>p.name=="Pret Sorti"));
+   Assert.AreEqual("176",db.players.First(p=>p.name=="Attaquant olDD").team);
+  }
+  [Test] public void BirthYearMismatchPreventsMatchAndYoungUnlistedPlayersStay()
+  {
+   var (db,file)=World();
+   db.players.First(p=>p.name=="Milieu omAA").birthDate="1990-01-01";
+   file.clubs[0].players.First(w=>w.name=="Milieu omAA").birthDate="2000-05-05";
+   var jeune=P("om-youth","Jeune Reserviste","176","MIL",55,18);db.players=db.players.Concat(new[]{jeune}).ToArray();
+   var rep=SquadSync.Apply(db,file,"2026-12-13");
+   Assert.IsNull(db.players.FirstOrDefault(p=>p.id=="omm0"),"le joueur de 1990 n'est pas celui de 2000");
+   Assert.IsNotNull(db.players.FirstOrDefault(p=>p.id=="om-youth"));Assert.AreEqual("176",db.players.First(p=>p.id=="om-youth").team);
+  }
+  [Test] public void ShortWikipediaSquadIsSkippedAndSquadSizeStaysSane()
+  {
+   var (db,file)=World();file.clubs[1].players=file.clubs[1].players.Take(5).ToArray();var n=db.players.Count(p=>p.team=="174");
+   var rep=SquadSync.Apply(db,file,"2026-12-13");
+   Assert.IsTrue(Club(rep,"174").skipped);Assert.AreEqual(n,db.players.Count(p=>p.team=="174"));
+   // club trop grand : retour a MaxSquad
+   var (db2,file2)=World();var extra=Enumerable.Range(0,20).Select(i=>P("x"+i,"Surplus "+Alpha(i),"176","MIL",50,27)).ToArray();db2.players=db2.players.Concat(extra).ToArray();
+   SquadSync.Apply(db2,file2,"2026-12-13");Assert.LessOrEqual(db2.players.Count(p=>p.team=="176"),SquadSync.MaxSquad);
+  }
+  [Test] public void ClubNamesMatchAcrossWikipediaAndGameNames()
+  {
+   var db=new Database{clubs=new[]{new ClubData{id="1",name="Marseille",league="fra.1"},new ClubData{id="2",name="Paris Saint-Germain",league="fra.1"},new ClubData{id="3",name="AS Monaco",league="fra.1"},new ClubData{id="4",name="Lyon",league="fra.1"}}};
+   var wiki=new[]{"Olympique de Marseille","Paris Saint-Germain FC","AS Monaco FC","Olympique Lyonnais"}.Select(t=>new WikiClub{league="fra.1",title=t}).ToArray();
+   var m=SquadSync.MatchClubs(db,wiki);Assert.AreEqual(4,m.Count);Assert.AreEqual("1",m[wiki[0]].id);Assert.AreEqual("4",m[wiki[3]].id);
+  }
+  [Test] public void LoanAndSectionClassification()
+  {
+   Assert.AreEqual("Non documentée",Nationalities.Name("ZZZ"));Assert.AreEqual("France",Nationalities.Name("FRA"));
+   Assert.AreEqual("CB",SquadSync.MapWikiPosition("DF"));Assert.AreEqual("GK",SquadSync.MapWikiPosition("GK"));
+  }
+ }
+}
