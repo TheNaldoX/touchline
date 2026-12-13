@@ -117,8 +117,9 @@ static class P{
  static bool SameCareer(Career a,Career b,Func<object,string> J){
   bool ok=true;
   void Compare(string name,object x,object y){
-   if(x==null&&y!=null)x=y is string?"":CompactSave.Normalize(Activator.CreateInstance(y.GetType(),true));
-   if(y==null&&x!=null)y=x is string?"":CompactSave.Normalize(Activator.CreateInstance(x.GetType(),true));
+   object Blank(object like)=>like is string?"":like is Array arr?Array.CreateInstance(arr.GetType().GetElementType(),0):CompactSave.Normalize(Activator.CreateInstance(like.GetType(),true));
+   if(x==null&&y!=null)x=Blank(y);
+   if(y==null&&x!=null)y=Blank(x);
    if(x is System.Collections.IList lx&&y is System.Collections.IList ly){
     if(lx.Count!=ly.Count){Console.WriteLine($"  {name} : {lx.Count} contre {ly.Count} éléments");ok=false;return;}
     for(int i=0;i<lx.Count&&ok;i++)if(J(lx[i])!=J(ly[i])){Console.WriteLine($"  {name}[{i}] diffère");ok=false;}

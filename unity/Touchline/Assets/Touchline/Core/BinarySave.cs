@@ -65,7 +65,7 @@ namespace Touchline.Core
                 return new SaveDesc{kind=SaveKind.List,type=t,elem=e};
             }
             if(t.IsValueType)return new SaveDesc{kind=SaveKind.Object,type=t};
-            if(t.IsClass&&!t.IsAbstract&&t.IsSerializable&&!t.IsGenericType&&!typeof(IEnumerable).IsAssignableFrom(t)&&!typeof(UnityEngine.Object).IsAssignableFrom(t))
+            if(t.IsClass&&!t.IsAbstract&&t.IsSerializable&&!t.IsGenericType&&!typeof(IEnumerable).IsAssignableFrom(t))
                 return new SaveDesc{kind=SaveKind.Object,type=t};
             return null;
         }
