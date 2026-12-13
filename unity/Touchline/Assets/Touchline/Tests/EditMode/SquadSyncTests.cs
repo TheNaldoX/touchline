@@ -92,6 +92,14 @@ namespace Touchline.Tests
    var wiki=new[]{"Olympique de Marseille","Paris Saint-Germain FC","AS Monaco FC","Olympique Lyonnais"}.Select(t=>new WikiClub{league="fra.1",title=t}).ToArray();
    var m=SquadSync.MatchClubs(db,wiki);Assert.AreEqual(4,m.Count);Assert.AreEqual("1",m[wiki[0]].id);Assert.AreEqual("4",m[wiki[3]].id);
   }
+  [Test] public void LoanOutMarkerAndYouthSectionsAreNotActive()
+  {
+   var (db,file)=World();var before=db.players.Length;
+   file.clubs[0].players=file.clubs[0].players.Concat(new[]{
+     new WikiPlayer{name="Pret Roma",wikiTitle="Pret Roma",pos="DF",section="Current squad",otherRaw="{{small|at [[AS Roma|Roma]] until 30 June 2027}}"},
+     new WikiPlayer{name="Reserve Joueur",wikiTitle="Reserve Joueur",pos="FW",section="Reserve squad",number="41"}}).ToArray();
+   SquadSync.Apply(db,file,"2026-12-13");Assert.AreEqual(before,db.players.Length);
+  }
   [Test] public void LoanAndSectionClassification()
   {
    Assert.AreEqual("Non documentée",Nationalities.Name("ZZZ"));Assert.AreEqual("France",Nationalities.Name("FRA"));

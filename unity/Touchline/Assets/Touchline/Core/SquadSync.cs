@@ -36,7 +36,7 @@ namespace Touchline.Core
         static readonly System.Text.RegularExpressions.Regex YouthSection=new System.Text.RegularExpressions.Regex("reserve|youth|academy|under|u-?\\d\\d|b team|second team",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         static readonly System.Text.RegularExpressions.Regex LoanSection=new System.Text.RegularExpressions.Regex("loan|away|elsewhere|other players",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         static readonly System.Text.RegularExpressions.Regex LoanFrom=new System.Text.RegularExpressions.Regex("loan(ed)?\\s*(in\\b|from)|\\bfrom\\b.*loan|loan\\s*\\|\\s*from",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
-        static readonly System.Text.RegularExpressions.Regex LoanTo=new System.Text.RegularExpressions.Regex("loan(ed)?\\s*(out\\b|to\\b|at\\b)|\\bon loan\\b.*\\b(at|to)\\b|\\(at |\\(to ",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        static readonly System.Text.RegularExpressions.Regex LoanTo=new System.Text.RegularExpressions.Regex("loan(ed)?\\s*(out\\b|to\\b|at\\b)|\\bon loan\\b.*\\b(at|to)\\b|\\(at |\\(to |\\bat\\s+\\[\\[|\\bto\\s+\\[\\[|\\buntil\\b",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
         static Kind Classify(WikiPlayer w,out bool loanIn)
         {

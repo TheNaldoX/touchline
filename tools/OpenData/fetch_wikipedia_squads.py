@@ -80,7 +80,7 @@ def templates_in(text):
                 if depth == 0: break
             else: j += 1
         parts = split_top(text[i + 2:j - 2])
-        yield parts[0].strip(), parts[1:]
+        yield parts[0].strip(), parts[1:], i
         i = j
 
 def params_of(parts):
@@ -106,23 +106,30 @@ def clean(s):
     s = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", s)
     return re.sub(r"\s+", " ", s).strip()
 
+def headings(text):
+    return [(m.start(), clean(m.group(2))) for m in re.finditer(r"^(=+)\s*(.*?)\s*\1\s*$", text, re.M)]
+
 def parse_squad(text, seen=None):
-    players, section = [], "squad"
-    for name, parts in templates_in(text):
+    players, section = [], ""
+    hs = headings(text)
+    for name, parts, pos in templates_in(text):
         low = name.lower()
         if seen is not None and not PLAYER.match(low) and re.search(r"squad|^fs|^fb|football|player", low):
             seen.append(name + "|" + "|".join(p.strip()[:60] for p in parts[:4]))
         if SECTION.match(low) or low.startswith("football squad") and "player" not in low:
             named, _ = params_of(parts)
-            if named.get("title"): section = clean(named["title"]) or section
-            if low.endswith("start") and not named.get("title"): section = "squad"
+            section = clean(named.get("title", "")) if named.get("title") else ""
             continue
         if PLAYER.match(low):
             named, _ = params_of(parts)
             title, display = link_title(named.get("name", ""))
             if not display: continue
+            head = ""
+            for hp, ht in hs:
+                if hp < pos: head = ht
+                else: break
             players.append({"name": display, "wikiTitle": title, "number": re.sub(r"\D", "", named.get("no", "")) or None,
-                            "pos": clean(named.get("pos", "")), "nat": clean(named.get("nat", "")), "section": section,
+                            "pos": clean(named.get("pos", "")), "nat": clean(named.get("nat", "")), "section": section or head or "squad",
                             "other": clean(named.get("other", "")), "otherRaw": named.get("other", "").strip()[:200], "captain": "captain" in named.get("other", "").lower()})
     return players
 
