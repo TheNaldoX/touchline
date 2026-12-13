@@ -95,9 +95,9 @@ namespace Touchline.Core
             return rounds;
         }
         // Groupes de 3 a 5 : double aller-retour a 3 ou 4 (6 journees), simple a 5 (5 journees).
-        void AddGroupFixtures(NationalCompetition c,NationalGroup g,IList<int> days,bool neutral)
+        void AddGroupFixtures(NationalCompetition c,NationalGroup g,IList<int> days,bool neutral,bool single=false)
         {
-            var rounds=RoundRobin(g.nations);int legs=g.nations.Count>=5?1:2,r=0;
+            var rounds=RoundRobin(g.nations);int legs=single||g.nations.Count>=5?1:2,r=0;
             for(int leg=0;leg<legs;leg++)foreach(var pairs in rounds){
                 foreach(var p in pairs)AddNational(c.id,g.name,leg==0?p.Item1:p.Item2,leg==0?p.Item2:p.Item1,days[Math.Min(r,days.Count-1)],r+1,false,neutral);
                 r++;
@@ -219,7 +219,7 @@ namespace Touchline.Core
                 string id=kind+year;if(n.comps.Any(c=>c.id==id)||n.honours.Any(h=>h.comp==id)||life.day<start-TournamentSetupDays||life.day>=start)continue;
                 var field=TournamentField(kind,year);int g=GroupCountFor(field.Count);if(g==0)continue;
                 var c=new NationalCompetition{id=id,kind=kind,year=year,field=field.Take(4*g).ToList()};c.groups=DealGroups(c.field,g);n.comps.Add(c);
-                var days=new List<int>{start,start+GroupGapDays,start+2*GroupGapDays};foreach(var group in c.groups)AddGroupFixtures(c,group,days,true);
+                var days=new List<int>{start,start+GroupGapDays,start+2*GroupGapDays};foreach(var group in c.groups)AddGroupFixtures(c,group,days,true,true);
                 AddNationalNews(TournamentLabel(kind)+" "+year+" : tirage au sort effectué ("+c.field.Count+" nations, "+g+" groupes).");
                 if(n.managed!=""&&c.field.Contains(n.managed))Mail("Fédération","Tirage de "+TournamentLabel(kind)+" "+year,"Votre sélection est qualifiée. Groupe "+c.groups.First(x=>x.nations.Contains(n.managed)).name+" : "+string.Join(", ",c.groups.First(x=>x.nations.Contains(n.managed)).nations.Select(NationLabel))+". Confirmez votre liste de 23 avant le premier match.",null,"national");
             }

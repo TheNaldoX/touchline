@@ -139,7 +139,7 @@ namespace Touchline.Core
         public List<string> NationalSquadIds(Database db)
         {
             var n=Nat;if(n.managed=="")return new List<string>();
-            var valid=n.squad.Where(id=>{var p=db.Find(id);return p!=null&&NationOf(p.nationality)==n.managed&&p.team!="retired";}).Distinct().Take(NationalSquadSize).ToList();
+            var valid=n.squad.Where(id=>{var p=db.Find(id);return p!=null&&NationOf(p.nationality)==n.managed&&p.team!="retired"&&!p.team.StartsWith("academy-");}).Distinct().Take(NationalSquadSize).ToList();
             if(valid.Count<MinNationalSquad){valid=AutoPickNationalSquad(db,n.managed);n.squad=valid.ToList();}else if(valid.Count!=n.squad.Count)n.squad=valid.ToList();
             return valid;
         }
@@ -148,7 +148,7 @@ namespace Touchline.Core
             var n=Nat;if(n.managed=="")throw new InvalidOperationException("Vous ne dirigez aucune sélection.");var list=ids.Distinct().ToList();
             if(list.Count>NationalSquadSize)throw new InvalidOperationException("La liste compte "+NationalSquadSize+" joueurs au plus.");
             if(list.Count<MinNationalSquad)throw new InvalidOperationException("Retenez au moins "+MinNationalSquad+" joueurs.");
-            foreach(var id in list){var p=db.Find(id);if(p==null||NationOf(p.nationality)!=n.managed||p.team=="retired")throw new InvalidOperationException("Joueur non éligible : "+(p?.name??id)+".");}
+            foreach(var id in list){var p=db.Find(id);if(p==null||NationOf(p.nationality)!=n.managed||p.team=="retired"||p.team.StartsWith("academy-"))throw new InvalidOperationException("Joueur non éligible : "+(p?.name??id)+".");}
             if(!list.Any(id=>db.Find(id).Goalkeeper))throw new InvalidOperationException("Retenez au moins un gardien.");
             n.squad=list;n.lineup.Clear();
         }
@@ -177,7 +177,9 @@ namespace Touchline.Core
         {
             var f=PendingNationalFixture()??throw new InvalidOperationException("Aucun match de sélection à enregistrer.");
             if(state==null||!state.finished)throw new InvalidOperationException("Le match n’est pas terminé.");
-            bool home=f.home==Nat.managed;CommitNational(f,state.score[home?0:1],state.score[home?1:0],true);AfterManagedNational(db,f);
+            bool home=f.home==Nat.managed;CommitNational(f,state.score[home?0:1],state.score[home?1:0],true);
+            foreach(var e in state.events.Where(e=>e.kind=="goal"&&e.side==0&&!string.IsNullOrEmpty(e.player))){var scorer=db.Find(e.player);if(scorer!=null){scorer.capGoals++;if(scorer.team==club)SavePlayer(scorer);}}   // buts en sélection (le côté 0 est toujours votre sélection)
+            AfterManagedNational(db,f);
         }
         public void SimulateManagedNational(Database db)
         {
