@@ -1,6 +1,6 @@
 compile=success
 tests=non lancés
-cache_exact_hit=n/a
-duree_s=534
-commit=4bae05d
+cache_exact_hit=true
+duree_s=441
+commit=22d0c00
 erreurs_cs=0
