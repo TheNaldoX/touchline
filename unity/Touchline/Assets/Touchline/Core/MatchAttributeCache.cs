@@ -4,33 +4,39 @@ namespace Touchline.Core
 {
     public sealed partial class MatchSimulation
     {
-        // A derived, per-fixed-step cache. Fitness, morale, tactical fit and
-        // performance modifiers are still read on every Skill evaluation.
-        // Kept opt-in for repeatable profiling: the interleaved desktop audit
-        // did not demonstrate a speedup, so production avoids this cache.
-        public bool CacheAttributeReads=false;
-        bool readingAttributes;
-        int attributeEpoch;
-        struct AttributeSample { public int epoch;public PlayerData player;public float value; }
-        readonly Dictionary<string,AttributeSample>[] attributeSamples=CreateAttributeSamples();
-        static Dictionary<string,AttributeSample>[] CreateAttributeSamples()
-        {
-            var rows=new Dictionary<string,AttributeSample>[22];
-            for(int i=0;i<rows.Length;i++)rows[i]=new Dictionary<string,AttributeSample>(32);
-            return rows;
-        }
+        // Per-tick derived caches (results identical to the direct reads, no RNG involved).
+        // Attribute reads: per actor, keyed by the key string reference (call sites pass
+        // interned literals), valid for one fixed step. Tactical fit: one value per actor and
+        // step. Kept always on: they only avoid repeating pure lookups inside a step.
+        public bool CacheAttributeReads=true;
+        int attributeEpoch=1;
+        const int AttributeRowCapacity=48;
+        readonly string[][] attributeKeys=CreateKeyRows();
+        readonly float[][] attributeValues=CreateValueRows();
+        readonly PlayerData[] attributePlayers=new PlayerData[22];
+        readonly int[] attributeRowEpoch=new int[22];
+        readonly int[] attributeRowCount=new int[22];
+        static string[][] CreateKeyRows(){var r=new string[22][];for(int i=0;i<22;i++)r[i]=new string[AttributeRowCapacity];return r;}
+        static float[][] CreateValueRows(){var r=new float[22][];for(int i=0;i<22;i++)r[i]=new float[AttributeRowCapacity];return r;}
         float MatchAttribute(Actor actor,PlayerData player,string key)
         {
-            if(!readingAttributes)return player.Attribute(key);
-            var row=attributeSamples[actor.side*11+actor.slot];
-            if(row.TryGetValue(key,out var sample)&&sample.epoch==attributeEpoch&&ReferenceEquals(sample.player,player))return sample.value;
-            float value=player.Attribute(key);row[key]=new AttributeSample{epoch=attributeEpoch,player=player,value=value};return value;
+            int row=actor.side*11+actor.slot;if((uint)row>=22u)return player.Attribute(key);
+            if(attributeRowEpoch[row]!=attributeEpoch||!ReferenceEquals(attributePlayers[row],player)){attributeRowEpoch[row]=attributeEpoch;attributePlayers[row]=player;attributeRowCount[row]=0;}
+            var keys=attributeKeys[row];int n=attributeRowCount[row];
+            for(int i=0;i<n;i++)if((object)keys[i]==(object)key)return attributeValues[row][i];
+            float value=player.Attribute(key);
+            if(n<AttributeRowCapacity){keys[n]=key;attributeValues[row][n]=value;attributeRowCount[row]=n+1;}
+            return value;
+        }
+        float RoleFit(Actor actor,PlayerData player,string role)
+        {
+            if(actor.fitEpoch==attributeEpoch&&ReferenceEquals(actor.fitData,player)&&ReferenceEquals(actor.fitRole,role))return actor.fitValue;
+            float fit=player.Fit(role);actor.fitEpoch=attributeEpoch;actor.fitData=player;actor.fitRole=role;actor.fitValue=fit;return fit;
         }
         void Tick()
         {
-            if(!CacheAttributeReads){TickCore();return;}
-            readingAttributes=CacheAttributeReads;attributeEpoch++;
-            try{TickCore();}finally{readingAttributes=false;}
+            attributeEpoch++;
+            TickCore();
         }
     }
 }
