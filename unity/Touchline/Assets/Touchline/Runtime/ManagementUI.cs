@@ -33,12 +33,12 @@ namespace Touchline
         void MoreMenu()=>ClubDirectory();
         void RunDecision(Action action)=>RunDecision(action,Message);
         bool deferNextSave;
-        void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);if(deferNextSave){deferNextSave=false;QueuePreferenceSave();}else Save();if(!delegatingMatch)Build();}catch(Exception e){onError(e.Message);}}
+        void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);if(deferNextSave){deferNextSave=false;QueuePreferenceSave();}else SaveSoon();if(!delegatingMatch)Build();}catch(Exception e){onError(e.Message);}}
         void CloseFinishedMatch(){if(Career.match?.finished!=true)return;Career.RecordMatch(Database);Career.lineup=Career.match.actors.Where(p=>p.side==0).OrderBy(p=>p.slot).Select(p=>p.id).ToArray();Career.match=null;if(arena!=null)Destroy(arena.gameObject);arena=null;}
         void ContinueDay()
         {
             if(Time.unscaledTime<continueAllowedAt)return;continueAllowedAt=Time.unscaledTime+.4f;
-            try{CloseFinishedMatch();int before=Career.life.serial;Career.AdvanceDay(Database);newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();page="Club";Save();Build();var go=root.Q<Button>("manager-continue");if(go!=null){go.SetEnabled(false);go.schedule.Execute(()=>go.SetEnabled(true)).StartingIn(400);}}
+            try{CloseFinishedMatch();int before=Career.life.serial;Career.AdvanceDay(Database);newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();page="Club";SaveSoon();Build();var go=root.Q<Button>("manager-continue");if(go!=null){go.SetEnabled(false);go.schedule.Execute(()=>go.SetEnabled(true)).StartingIn(400);}}
             catch(Exception e){Message(e.Message);if(Career.life.day>=Career.life.nextFixture)Button(modal.Q(className:"modal-panel"),"Préparer le match",()=>Navigate("Match"));}
         }
         void AdvanceToMatch()
@@ -51,7 +51,7 @@ namespace Touchline
                     if(Career.life.messages.Any(m=>m.id>serial&&Career.MessageNeedsDecision(m))){decision=true;break;}}
                 newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();}
             catch(Exception e){failure=e.Message;}
-            page="Club";Save();Build();
+            page="Club";SaveSoon();Build();
             if(failure!=null)Message(failure);else if(!decision&&Career.life.day>=Career.life.nextFixture)Navigate("Match");
         }
         void StartCareerMatch(bool delegated)
@@ -61,7 +61,7 @@ namespace Touchline
             if(Career.life.managerBanUntil>Career.life.day&&!delegated)throw new InvalidOperationException("Votre suspension impose de déléguer cette rencontre à l’adjoint.");
             CloseFinishedMatch();if(Career.world!=null){if(Career.world.managerStatus!="employed")throw new InvalidOperationException("Vous devez retrouver un poste.");var fixture=Career.NextFixture();if(fixture==null||fixture.day>Career.life.day)throw new InvalidOperationException("Aucun match prévu aujourd’hui.");opponent=fixture.home==Career.club?fixture.away:fixture.home;Career.world.activeFixture=fixture.id;}
             using(QaProbe.Stage("match.prepareLineup"))Career.PrepareLineup(Database);MatchSimulation simulation;using(QaProbe.Stage("match.create"))simulation=MatchSimulation.Create(Database,Career,opponent,VisualValidation?731:QaProbe.Requested&&QaProbe.IntValue("-qa-seed",0)!=0?unchecked((uint)QaProbe.IntValue("-qa-seed",0)):unchecked((uint)DateTime.UtcNow.Ticks),2700);Career.match=simulation.State;using(QaProbe.Stage("match.context"))Career.ApplyMatchContext(simulation);
-            if(delegated){page="Match";CreateArena(simulation);Save();Build();DelegateMatch(simulation);return;}
+            if(delegated){page="Match";CreateArena(simulation);SaveSoon();Build();DelegateMatch(simulation);return;}
             else{
                 // Arène construite sur plusieurs images derrière un écran « Préparation du match » ; la page Match s'ouvre à la fin.
                 deferNextSave=true;var loading=Modal("Préparation du match");Text(loading,"Mise en place du stade, des joueurs et des tribunes…","muted");

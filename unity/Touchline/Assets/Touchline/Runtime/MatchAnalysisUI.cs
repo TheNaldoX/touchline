@@ -54,7 +54,7 @@ namespace Touchline
             Text(parent,staff.fictional?"Adjoint fictif · compétences de simulation":"Identité réelle · compétences estimées pour la simulation","footnote");
             Text(parent,"Les conseils tiennent compte des joueurs actuellement sur le terrain. L’adjoint signale aussi le compromis associé à chaque changement.","muted");
             var advice=Career.TacticalReport(Database);foreach(var item in advice){var card=Card(parent);Text(card,item.title,"section-title");Text(card,item.evidence);Text(card,item.tradeoff,"muted");Text(card,"Confiance de l’analyse : "+item.confidence+" / 100","footnote");
-                var apply=Button(card,"Appliquer ce conseil",()=>{try{Career.ApplyStaffAdvice(Database,item.key);Save();MatchAnalysis();}catch(Exception e){Message(e.Message);}});apply.name="apply-match-advice-"+item.key;apply.SetEnabled(Career.life.managerBanUntil<=Career.life.day);}
+                var apply=Button(card,"Appliquer ce conseil",()=>{try{Career.ApplyStaffAdvice(Database,item.key);SaveSoon();MatchAnalysis();}catch(Exception e){Message(e.Message);}});apply.name="apply-match-advice-"+item.key;apply.SetEnabled(Career.life.managerBanUntil<=Career.life.day);}
             if(advice.Count==0)Text(parent,"Aucune contradiction majeure détectée dans les consignes. Cela ne prédit pas le résultat.");
             ChanceReviewPanel(parent,m);
             AssistantObservations(parent,m);

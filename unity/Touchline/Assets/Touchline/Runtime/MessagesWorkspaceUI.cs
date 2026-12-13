@@ -52,7 +52,7 @@ namespace Touchline
             {
                 var button=Button(filters,name,()=>{inboxFilter=name;foreach(var b in filters.Query<Button>().ToList())b.EnableInClassList("active",b.text==name);PopulateInbox(list);body.scrollOffset=Vector2.zero;});button.AddToClassList("inbox-primary-filter");button.EnableInClassList("active",inboxFilter==name);
             }
-            var mark=Button(directActions,"Marquer ces messages lus",()=>{var unread=FilteredMessages().Where(m=>!m.read).ToArray();if(unread.Length==0)return;foreach(var m in unread)m.read=true;Save();RefreshManagerReadState();RefreshInboxReadState();});mark.name="inbox-mark-visible-read";mark.tooltip="Marque uniquement les messages correspondant aux filtres d’état, catégorie et recherche actuels. Une décision reste à traiter.";
+            var mark=Button(directActions,"Marquer ces messages lus",()=>{var unread=FilteredMessages().Where(m=>!m.read).ToArray();if(unread.Length==0)return;foreach(var m in unread)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();});mark.name="inbox-mark-visible-read";mark.tooltip="Marque uniquement les messages correspondant aux filtres d’état, catégorie et recherche actuels. Une décision reste à traiter.";
             tools.Add(filters);IVisualElementScheduledItem pendingSearch=null;
             category.RegisterValueChangedCallback(e=>{inboxCategory=e.newValue;pendingSearch?.Pause();PopulateInbox(list);body.scrollOffset=Vector2.zero;});
             search.RegisterValueChangedCallback(e=>{inboxSearch=e.newValue;pendingSearch?.Pause();mark.SetEnabled(false);pendingSearch=search.schedule.Execute(()=>{PopulateInbox(list);body.scrollOffset=Vector2.zero;}).StartingIn(120);});PopulateInbox(list);
@@ -92,9 +92,9 @@ namespace Touchline
         void OpenMessageThread(int id)
         {
             var selected=Career.life.messages.FirstOrDefault(m=>m.id==id);if(selected==null){Message("Ce message n’est plus dans l’historique conservé.");return;}
-            if(!selected.read){selected.read=true;Save();}RefreshManagerReadState();RefreshInboxReadState();var panel=Modal(Database.Find(selected.player)?.name??selected.sender);panel.name="inbox-conversation";
-            var actions=Row(panel,"inbox-thread-actions");var pin=Button(actions,selected.pinned?"Désépingler":"Épingler",()=>{selected.pinned=!selected.pinned;Save();OpenMessageThread(id);});pin.name="inbox-pin";
-            Button(actions,"Marquer la conversation lue",()=>{var unread=Career.life.messages.Where(m=>!m.read&&Career.MessageThreadKey(m)==Career.MessageThreadKey(selected)).ToArray();if(unread.Length==0)return;foreach(var m in unread)m.read=true;Save();RefreshManagerReadState();RefreshInboxReadState();OpenMessageThread(id);}).name="inbox-mark-thread-read";
+            if(!selected.read){selected.read=true;SaveSoon();}RefreshManagerReadState();RefreshInboxReadState();var panel=Modal(Database.Find(selected.player)?.name??selected.sender);panel.name="inbox-conversation";
+            var actions=Row(panel,"inbox-thread-actions");var pin=Button(actions,selected.pinned?"Désépingler":"Épingler",()=>{selected.pinned=!selected.pinned;SaveSoon();OpenMessageThread(id);});pin.name="inbox-pin";
+            Button(actions,"Marquer la conversation lue",()=>{var unread=Career.life.messages.Where(m=>!m.read&&Career.MessageThreadKey(m)==Career.MessageThreadKey(selected)).ToArray();if(unread.Length==0)return;foreach(var m in unread)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();OpenMessageThread(id);}).name="inbox-mark-thread-read";
             var scroll=Scroll(panel);scroll.name="inbox-thread-scroll";var thread=Career.life.messages.Where(m=>Career.MessageThreadKey(m)==Career.MessageThreadKey(selected)).OrderBy(m=>m.day).ThenBy(m=>m.id).ToArray();
             var shown=thread.TakeLast(30).ToList();if(!shown.Contains(selected)){shown.RemoveAt(0);shown.Add(selected);shown=shown.OrderBy(m=>m.id).ToList();}
             if(thread.Length>30)Text(scroll,"Les 30 derniers échanges sont affichés, ainsi que le message sélectionné.","footnote");

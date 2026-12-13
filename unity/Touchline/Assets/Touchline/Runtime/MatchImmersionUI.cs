@@ -50,7 +50,7 @@ namespace Touchline
             var grid=Row(card,"team-talk-tones");grid.style.flexWrap=Wrap.Wrap;
             foreach(var tone in TeamTalks.Tones){
                 string chosen=tone;var b=Button(grid,TeamTalks.Label(tone),()=>{
-                    try{lastTalkReactions=Career.GiveTeamTalk(Database,chosen,talkRecipient);lastTalkError=null;Save();}
+                    try{lastTalkReactions=Career.GiveTeamTalk(Database,chosen,talkRecipient);lastTalkError=null;SaveSoon();}
                     catch(Exception e){lastTalkError=e.Message;}
                     refresh();});
                 // Two columns leave room for French labels on the folded screen.
@@ -75,7 +75,7 @@ namespace Touchline
             var card=Card(parent,"instruction-card");card.name="touchline-shouts";Text(card,"Depuis la touche","section-title");
             var row=Row(card,"instruction-options");row.style.flexWrap=Wrap.Wrap;
             foreach(var kind in MatchSimulation.ShoutKinds){
-                string chosen=kind;var b=Button(row,MatchSimulation.ShoutLabel(kind),()=>{try{sim.Shout(chosen);Save();CloseModal();}catch(Exception e){Message(e.Message);}});
+                string chosen=kind;var b=Button(row,MatchSimulation.ShoutLabel(kind),()=>{try{sim.Shout(chosen);SaveSoon();CloseModal();}catch(Exception e){Message(e.Message);}});
                 b.name="shout-"+kind;b.tooltip=MatchSimulation.ShoutTradeoff(kind);b.style.minHeight=ImmersionTouchTarget;b.style.fontSize=13;b.style.flexGrow=1;b.style.flexBasis=Length.Percent(45);b.SetEnabled(sim.CanShout());
             }
             var mind=m.mindset[0];

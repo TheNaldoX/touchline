@@ -18,7 +18,7 @@ namespace Touchline
             for(int i=0;i<labels.Length;i++){int index=i;buttons[i]=Button(row,labels[i],()=>{apply(index);for(int j=0;j<buttons.Length;j++)buttons[j].EnableInClassList("active",j==index);});buttons[i].EnableInClassList("active",i==selected);if(name!=null)buttons[i].name=name+"-"+i;}
             return buttons;
         }
-        void TacticChanged(){Career.BindMatchTactic();Save();}
+        void TacticChanged(){Career.BindMatchTactic();SaveSoon();}
 
         void RolesTab()
         {
@@ -67,8 +67,8 @@ namespace Touchline
                 Text(card,"Plan "+letter+(plan.used?" · "+plan.name:" · vide"),"section-title");
                 if(plan.used&&plan.tactic!=null)Text(card,plan.tactic.formation+" · mentalité "+PhoneShortcuts.MentalityLabels[PhoneShortcuts.NearestMentality(plan.tactic.mentality)].ToLowerInvariant()+" · "+plan.tactic.withoutBall.Count(x=>!string.IsNullOrEmpty(x.playerRole))+" rôle(s) défini(s)","muted");
                 var name=new TextField("Nom"){value=plan.used?plan.name:"",name="plan-name-"+i};card.Add(name);var actions=Row(card,"instruction-options");
-                Button(actions,"Enregistrer l'actuelle",()=>RunDecision(()=>{Career.SaveTacticPlan(index,name.value);Save();Build();})).name="plan-save-"+i;
-                var apply=Button(actions,"Appliquer",()=>RunDecision(()=>{Career.ApplyTacticPlan(Database,index);Save();Build();}));apply.name="plan-apply-"+i;apply.SetEnabled(plan.used);}
+                Button(actions,"Enregistrer l'actuelle",()=>RunDecision(()=>{Career.SaveTacticPlan(index,name.value);SaveSoon();Build();})).name="plan-save-"+i;
+                var apply=Button(actions,"Appliquer",()=>RunDecision(()=>{Career.ApplyTacticPlan(Database,index);SaveSoon();Build();}));apply.name="plan-apply-"+i;apply.SetEnabled(plan.used);}
         }
 
         // Plans en une touche pendant le match (affiché seulement si un plan existe).
@@ -86,7 +86,7 @@ namespace Touchline
             foreach(var p in Database.Squad(Career.club).OrderBy(p=>p.age).ThenByDescending(p=>p.potential-p.rating)){
                 var row=Row(scroll,"bench-player");var label=new Label(p.name+" · "+p.age+" ans"+(p.age<24&&p.rating<p.potential?" · marge "+(p.potential-p.rating).ToString("0"):" · progression terminée"));label.AddToClassList("bench-detail");row.Add(label);
                 var choice=new DropdownField(IndividualTrainingFocus.Labels.ToList(),Math.Max(0,Array.IndexOf(IndividualTrainingFocus.Codes,Career.IndividualTrainingOf(p.id)))){name="individual-"+p.id};row.Add(choice);
-                choice.RegisterValueChangedCallback(_=>RunDecision(()=>{Career.SetIndividualTraining(p.id,IndividualTrainingFocus.Codes[choice.index]);Save();}));}
+                choice.RegisterValueChangedCallback(_=>RunDecision(()=>{Career.SetIndividualTraining(p.id,IndividualTrainingFocus.Codes[choice.index]);SaveSoon();}));}
         }
     }
 }

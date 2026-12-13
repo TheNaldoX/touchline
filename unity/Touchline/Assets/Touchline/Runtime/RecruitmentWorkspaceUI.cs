@@ -83,9 +83,9 @@ namespace Touchline
                 AddToClassList("recruit-player-row");var portrait=new VisualElement();portrait.AddToClassList("recruit-portrait");Add(portrait);initials=Text(portrait,"","squad-row-initials");photo=new Image{scaleMode=ScaleMode.ScaleToFit};photo.AddToClassList("recruit-photo");portrait.Add(photo);
                 var copy=new VisualElement();copy.AddToClassList("recruit-copy");Add(copy);identity=Text(copy,"","recruit-player-name");detail=Text(copy,"","recruit-player-detail");var actions=Row(this,"recruit-player-actions");
                 open=Button(actions,"Fiche",()=>{if(player!=null)app.PlayerProfile(player);});
-                observe=Button(actions,"Observer",()=>{if(player==null)return;try{app.Career.Scout(app.Database,player);app.Save();refresh();}catch(Exception e){app.Message(e.Message);}});
+                observe=Button(actions,"Observer",()=>{if(player==null)return;try{app.Career.Scout(app.Database,player);app.SaveSoon();refresh();}catch(Exception e){app.Message(e.Message);}});
                 agent=Button(actions,"Agent / offre",()=>{if(player!=null)app.TransferDialog(player);});
-                shortlist=Button(actions,"☆",()=>{if(player==null)return;app.Career.ToggleShortlist(player);app.Save();refresh();});shortlist.AddToClassList("recruit-star");
+                shortlist=Button(actions,"☆",()=>{if(player==null)return;app.Career.ToggleShortlist(player);app.SaveSoon();refresh();});shortlist.AddToClassList("recruit-star");
                 RegisterCallback<DetachFromPanelEvent>(_=>Release());
             }
             public void Release(){version++;player=null;photo.image=null;photo.style.display=DisplayStyle.None;initials.style.display=DisplayStyle.Flex;}
