@@ -12,8 +12,8 @@ namespace Touchline
     // Une colonne, téléphone plié ou déplié. Les matchs de sélection joués « au moteur » tournent sans arène 3D (résultat et buteurs seulement).
     public sealed partial class TouchlineApp
     {
-        string nationalTab="Poste",squadGroup="Tous",nationalComp,nationalGroup;
-        List<string> squadDraft;int squadShown=40;
+        string nationalTab="Poste",nationalSquadGroup="Tous",nationalComp,nationalGroup;
+        List<string> nationalSquadDraft;int nationalSquadShown=40;
         static readonly string[] NationalTabs={"Poste","Liste","Calendrier","Classements","Tournoi","Actualités"};
         static readonly string[] SquadGroups={"Tous","Gardiens","Défenseurs","Milieux","Attaquants"};
         static string NationalDate(int day)=>Core.Career.Epoch.AddDays(day).ToString("dd MMM yyyy",French);
@@ -56,25 +56,25 @@ namespace Touchline
         void NationalSquadTab(VisualElement s)
         {
             if(!Career.ManagesNation){Text(s,"Dirigez une sélection pour composer la liste de 23.","muted");return;}
-            string nation=Career.ManagedNation;squadDraft??=Career.NationalSquadIds(Database).ToList();squadDraft.RemoveAll(id=>Database.Find(id)==null);
+            string nation=Career.ManagedNation;nationalSquadDraft??=Career.NationalSquadIds(Database).ToList();nationalSquadDraft.RemoveAll(id=>Database.Find(id)==null);
             var next=Career.InternationalWindowStarts().Where(d=>d>=Career.life.day).Cast<int?>().FirstOrDefault();
-            Text(s,"Liste de "+Core.Career.NationLabel(nation)+" : "+squadDraft.Count+" / "+Core.Career.NationalSquadSize,"section-title");
+            Text(s,"Liste de "+Core.Career.NationLabel(nation)+" : "+nationalSquadDraft.Count+" / "+Core.Career.NationalSquadSize,"section-title");
             Text(s,next.HasValue?"Prochaine fenêtre le "+NationalDate(next.Value)+" : les convoqués quittent leur club pendant "+Core.Career.InternationalWindowDays+" jours.":"Plus de fenêtre cette saison.","muted");
             var actions=Row(s,"manager-card-actions");
-            var save=Button(actions,"Valider la liste",()=>RunDecision(()=>{Career.SetNationalSquad(Database,squadDraft);squadDraft=null;}));save.AddToClassList("primary");save.name="national-squad-save";
-            Button(actions,"Liste automatique",()=>{squadDraft=null;Career.NationalStateView.squad.Clear();squadDraft=Career.NationalSquadIds(Database).ToList();Build();});
-            var filter=new DropdownField("Poste",SquadGroups.ToList(),Math.Max(0,Array.IndexOf(SquadGroups,squadGroup))){name="national-squad-filter"};s.Add(filter);filter.RegisterValueChangedCallback(_=>{squadGroup=filter.value;squadShown=40;Build();});
+            var save=Button(actions,"Valider la liste",()=>RunDecision(()=>{Career.SetNationalSquad(Database,nationalSquadDraft);nationalSquadDraft=null;}));save.AddToClassList("primary");save.name="national-squad-save";
+            Button(actions,"Liste automatique",()=>{nationalSquadDraft=null;Career.NationalStateView.squad.Clear();nationalSquadDraft=Career.NationalSquadIds(Database).ToList();Build();});
+            var filter=new DropdownField("Poste",SquadGroups.ToList(),Math.Max(0,Array.IndexOf(SquadGroups,nationalSquadGroup))){name="national-squad-filter"};s.Add(filter);filter.RegisterValueChangedCallback(_=>{nationalSquadGroup=filter.value;nationalSquadShown=40;Build();});
             var injured=new HashSet<string>(Career.life.players.Where(p=>Career.Injury(p.id)!=null).Select(p=>p.id).Concat(Career.world.aiDepth.injuries.Select(i=>i.player)));
             string Wanted(PlayerData p){var g=PlayerStats.Group(p.position);return g=="GK"?"Gardiens":g=="DF"?"Défenseurs":g=="MF"?"Milieux":"Attaquants";}
-            var pool=Career.NationPool(Database,nation).Where(p=>squadGroup=="Tous"||Wanted(p)==squadGroup).ToList();
-            foreach(var p in pool.Take(squadShown)){
-                var captured=p;bool picked=squadDraft.Contains(p.id);var row=Card(s);var line=Row(row);
+            var pool=Career.NationPool(Database,nation).Where(p=>nationalSquadGroup=="Tous"||Wanted(p)==nationalSquadGroup).ToList();
+            foreach(var p in pool.Take(nationalSquadShown)){
+                var captured=p;bool picked=nationalSquadDraft.Contains(p.id);var row=Card(s);var line=Row(row);
                 Text(line,p.name,"section-title");Text(line,Wanted(p)+" · "+Mathf.RoundToInt(p.rating+p.development),"muted");
                 Text(row,ClubName(p.team)+" · "+p.age+" ans · "+p.caps+" sél."+(injured.Contains(p.id)?" · blessé":""),"muted");
-                var b=Button(row,picked?"Retirer de la liste":"Retenir",()=>{if(squadDraft.Contains(captured.id))squadDraft.Remove(captured.id);else if(squadDraft.Count<Core.Career.NationalSquadSize)squadDraft.Add(captured.id);else{Message("La liste compte déjà "+Core.Career.NationalSquadSize+" joueurs.");return;}Build();});
+                var b=Button(row,picked?"Retirer de la liste":"Retenir",()=>{if(nationalSquadDraft.Contains(captured.id))nationalSquadDraft.Remove(captured.id);else if(nationalSquadDraft.Count<Core.Career.NationalSquadSize)nationalSquadDraft.Add(captured.id);else{Message("La liste compte déjà "+Core.Career.NationalSquadSize+" joueurs.");return;}Build();});
                 if(picked)b.AddToClassList("primary");
             }
-            if(pool.Count>squadShown)Button(s,"Afficher plus ("+(pool.Count-squadShown)+")",()=>{squadShown+=40;Build();});
+            if(pool.Count>nationalSquadShown)Button(s,"Afficher plus ("+(pool.Count-nationalSquadShown)+")",()=>{nationalSquadShown+=40;Build();});
         }
 
         void NationalCalendarTab(VisualElement s)
