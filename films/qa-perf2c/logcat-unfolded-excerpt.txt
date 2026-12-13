@@ -1,0 +1,16 @@
+12-13 08:45:58.324  4776  4826 I Unity   : TL_QA_STAGE catalogue.text ms=273 alloc_kb=0
+12-13 08:46:00.434  4776  4826 I Unity   : TL_QA_STAGE catalogue.parse ms=2109 alloc_kb=0
+12-13 08:46:00.573  4776  4826 I Unity   : TL_QA_START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+12-13 08:46:01.257  4776  4826 I Unity   : TL_QA_HITCH t=0.7 dt=300ms ctx=boot gcd=2 alloc=292 main=304.9ms
+12-13 08:46:01.579  4776  4826 I Unity   : TL_QA_HITCH t=1.0 dt=317ms ctx=boot gcd=0 alloc=3932 main=312.4ms
+12-13 08:46:01.642  4776  4826 I Unity   : TL_QA_HITCH t=1.1 dt=67ms ctx=boot gcd=0 alloc=3316 main=73.2ms
+12-13 08:46:02.025  4776  4826 I Unity   : TL_QA_HITCH t=1.5 dt=383ms ctx=boot gcd=0 alloc=3292 main=382.7ms
+12-13 08:46:02.215  4776  4826 I Unity   : TL_QA_HITCH t=1.6 dt=200ms ctx=boot gcd=0 alloc=3316 main=190.5ms
+12-13 08:46:02.521  4776  4826 I Unity   : TL_QA_HITCH t=1.9 dt=300ms ctx=boot gcd=0 alloc=3732 main=305.6ms
+12-13 08:46:06.250   548   605 I ActivityManager: Killing 4286:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-13 08:46:23.614   152   152 I lowmemorykiller: lmkd data connection established
+12-13 08:46:23.654   152   152 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-13 08:46:23.654   152   152 I lowmemorykiller: Properties reinitilized
+12-13 08:46:23.654  6586  6586 I lowmemorykiller: lmkd updated properties successfully
+12-13 08:46:23.654   152   152 I lowmemorykiller: lmkd data connection dropped
+12-13 08:46:23.654   152   152 I lowmemorykiller: closing lmkd data connection
