@@ -1,61 +1,61 @@
-[455/550    0s] CopyFiles Library/ScriptAssemblies/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.pdb
-[456/550    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.pdb
-[457/550    0s] CopyFiles Library/ScriptAssemblies/Unity.RenderPipelines.Core.ShaderLibrary.pdb
-[458/550    0s] CopyFiles Library/ScriptAssemblies/UnityEngine.UI.pdb
-[459/550    0s] CopyFiles Library/ScriptAssemblies/Unity.PerformanceTesting.Editor.dll
-[460/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Rendering.LightTransport.Editor.dll
-[461/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Mathematics.Editor.pdb
-[462/550    0s] CopyFiles Library/ScriptAssemblies/Unity.RenderPipelines.Universal.Shaders.pdb
-[463/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Burst.Editor.pdb
-[464/550    0s] CopyFiles Library/ScriptAssemblies/UnityEditor.UI.dll
-[465/550    0s] CopyFiles Library/ScriptAssemblies/Unity.PerformanceTesting.pdb
-[466/550    0s] CopyFiles Library/ScriptAssemblies/Unity.RenderPipelines.GPUDriven.Runtime.pdb
-[467/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Mathematics.pdb
-[468/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Collections.Editor.pdb
-[469/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Collections.Editor.dll
-[470/550    0s] CopyFiles Library/ScriptAssemblies/Unity.PerformanceTesting.Editor.pdb
-[471/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Searcher.Editor.dll
-[472/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Searcher.Editor.pdb
-[473/550    0s] CopyFiles Library/ScriptAssemblies/Unity.RenderPipelines.Core.Runtime.Shared.pdb
-[474/550    0s] CopyFiles Library/ScriptAssemblies/Touchline.Core.pdb
-[475/550    0s] CopyFiles Library/ScriptAssemblies/Unity.RenderPipelines.Core.Runtime.pdb
-[476/550    0s] CopyFiles Library/ScriptAssemblies/Unity.RenderPipeline.Universal.ShaderLibrary.pdb
-[477/550    0s] CopyFiles Library/ScriptAssemblies/Unity.ShaderGraph.Utilities.dll
-[478/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Rendering.LightTransport.Editor.pdb
-[479/550    0s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Unity.TextMeshPro.Editor.dll (+pdb)
-Processing assembly Library/Bee/artifacts/1300b0aE.dag/Unity.TextMeshPro.Editor.dll, with 147 defines and 276 references
-processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
-running Unity.Jobs.CodeGen.JobsILPostProcessor
-running zzzUnity.Burst.CodeGen.BurstILPostProcessor
-[480/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Mathematics.Editor.dll
-[481/550    0s] CopyFiles Library/ScriptAssemblies/Unity.Burst.pdb
-[482/550    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.pdb
-[483/550    0s] CopyFiles Library/ScriptAssemblies/Unity.TextMeshPro.Editor.dll
-[484/550    0s] CopyFiles Library/ScriptAssemblies/Unity.InternalAPIEngineBridge.004.pdb
-[485/550    0s] CopyFiles Library/ScriptAssemblies/Unity.RenderPipelines.Universal.Config.Runtime.pdb
-[486/550 ## Script Compilation Error for: Csc Library/Bee/artifacts/1300b0aE.dag/Touchline.Runtime.dll (+2 others)
-## CmdLine: "/opt/unity/Editor/Data/NetCoreRuntime/dotnet" exec "/opt/unity/Editor/Data/DotNetSdkRoslyn/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1300b0aE.dag/Touchline.Runtime.rsp" "@Library/Bee/artifacts/1300b0aE.dag/Touchline.Runtime.rsp2"
-## Output:
-Assets/Touchline/Runtime/SquadUI.cs(13,16): error CS0102: The type 'TouchlineApp' already contains a definition for 'squadGroup'
-rences
-processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
-running Unity.Jobs.CodeGen.JobsILPostProcessor
-running zzzUnity.Burst.CodeGen.BurstILPostProcessor
-Assets/Touchline/Runtime/SquadUI.cs(13,16): error CS0102: The type 'TouchlineApp' already contains a definition for 'squadGroup'
-Total cache size 19161896
-AssetDatabase: script compilation time: 44.155633s
-Total cache size after purge 19161896, took 00:00:00.0636562
-Scripts have compiler errors.
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4740.
+Memory consumption went from 207.0 MB to 207.0 MB.
+Total: 34.090316 ms (FindLiveObjects: 0.294253 ms CreateObjectMapping: 0.114894 ms MarkObjects: 33.662832 ms  DeleteObjects: 0.016948 ms)
 
-Aborting batchmode due to failure:
-Scripts have compiler errors.
+TOUCHLINE_FILM_OK /github/workspace/unity/Touchline/build/film/national-team
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Touchline.Editor.CiMatchFilm:Run () (at Assets/Touchline/Editor/CiMatchFilm.cs:174)
 
+(Filename: Assets/Touchline/Editor/CiMatchFilm.cs Line: 174)
 
-SDL leaked 2 allocations
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Killing ADB server in 0.278553 seconds.
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application 'build-server' does not exist.
+  * You intended to execute a .NET SDK command:
+      No .NET SDKs were found.
+
+Download a .NET SDK:
+https://aka.ms/dotnet-download
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-root-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-root channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
 [40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
       Application is shutting down...
 [40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
       ALC ILPP context 1 is unloading
+Cleanup mono
+debugger-agent: Unable to listen on 35
+[Package Manager] Server process was shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797171002904,"processId":1740,"allocatedMemory":17657786,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1084616},{"Manager":804394},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":129420},{"Material":24},{"GfxDevice":36616},{"Animation":456},{"Audio":3032},{"Font":1782565},{"FreeType":63508},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1631144},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":15457},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":2411265},{"DynamicArray":96518},{"HashMap":90605},{"Utility":2658752},{"Curl":2648},{"PoolAlloc":2048},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":834456},{"WebRequest":552},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"Image":16384},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":354390},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4851504},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
 [UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
 [UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
 [UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
@@ -94,26 +94,26 @@ System name:             Linux
 Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
 Kernel version:          7.0.0-1020-azure
 Architecture:            x86_64
-Available memory:        15983 MB
-Date:                    2026-12-13T13:32:22Z
+Available memory:        15982 MB
+Date:                    2026-12-13T14:10:03Z
 User audibert.victor13500@gmail.com logged in successfully
 [UnityConnect::TryLogin] Request Succeeded.
 [Licensing::Module] Trying to connect to existing licensing client channel...
 [Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
-[Licensing::Module] Successfully launched the LicensingClient (PId: 5063)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-13T13:32:23.759197Z"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 5340)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-13T14:10:04.763968Z"
 [SignatureVerifier] Application signature verification not supported on this platform.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.18.3+d7ffd15
-  Session Id:              7152c251d20544d7b405585ef6c5e1fe
-  Correlation Id:          b452f72682bc7ceba92558f3e9e7d814
-  External correlation Id: 74493738849668336
-  Machine Id:              viNzQ/RUmiaHz0H4NAeYsfoyLTU=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.11s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-13T13:32:23.864969Z"
-[Licensing::Module] Connected to LicensingClient (PId: 5063, launch time: 0.00, total connection time: 0.48s)
+  Session Id:              f5f8b5f7dac24d9b977ca2e8336ecc57
+  Correlation Id:          e788d46c23bce6daf3960327d329d98a
+  External correlation Id: 3232296626309443528
+  Machine Id:              hAIBR4vR7atswOExSdlNXzHEQ5s=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.08s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-13T14:10:04.848769Z"
+[Licensing::Module] Connected to LicensingClient (PId: 5340, launch time: 0.00, total connection time: 0.46s)
 [Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token omruihoB0e...
+[Licensing::Module] Successfully updated the access token jr9skOiVHP...
 [Licensing::Client] Successfully processed license management request
 [Licensing::Module] Successfully returned the entitlement license
 [Licensing::Client] Successfully queried for the EntitlementGroupsDetails
