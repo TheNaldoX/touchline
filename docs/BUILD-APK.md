@@ -41,3 +41,27 @@ Pousser une branche `film/<nom>` lance le workflow **Match film** : Unity rend
 logiciel, puis publie dans la branche `films`, dossier `films/<nom>/` :
 `broadcast.mp4`, `follow.mp4`, planches d'images et `metrics.txt` (glissement des
 pieds, à-coups de trajectoire, vitesse de rotation, par action).
+
+## Voir et mesurer le vrai jeu (émulateur Android, workflow QA emulator)
+Le workflow `.github/workflows/qa-emulator.yml` compile un APK **QA** (`ProjectBuilder.AndroidQaCI` : x86_64, build de développement,
+GLES3, jamais distribué ; l'APK normal reste ARM64) puis le joue dans un émulateur Android 14 avec KVM (écran du Fold déplié
+2152x1840, puis plié 904x2316 via `wm size`). Lancement : **Actions → QA emulator → Run workflow** (`soccer_pack_id` pour compiler,
+ou `apk_run_id` d'un run précédent pour rejouer sans recompiler) ou, tant que le fichier n'est pas sur `main`, pousser une branche
+`qa/<nom>@<id du pack Drive>`.
+
+Le jeu lancé avec `-qa-autoplay` (argument Unity `-e unity "..."` ou extra d'intent `qa`) crée une carrière, visite bureau, effectif,
+Direction, Statistiques, Tactique (Composition, Rôles), Calendrier, Réglages, joue un match en vitesse réelle avec tous les noms
+affichés (`-qa-match-seconds=N`), sans toucher simulé, et écrit dans logcat les lignes `TL_QA_SHOT`, `TL_QA_HITCH`, `TL_QA_CTX`,
+`TL_QA_SUMMARY`, `TL_QA_DONE` (`Runtime/QaProbe.cs`, `Runtime/QaAutoplay.cs`). `tools/qa/run-emulator.sh` enregistre l'écran
+(`screenrecord`, segments de 170 s), prend une capture à chaque `TL_QA_SHOT` et collecte logcat.
+
+Résultat dans la branche `films`, dossier `films/qa-<nom>/` : `unfolded.mp4`, `folded.mp4`, planches (`*-contact-sheet.jpg` pour la
+vidéo, `*-screens-sheet.jpg` pour les captures), PNG, `metrics.txt` (fps p50/p5, à-coups > 50 et > 100 ms, contexte = écran ou minute
+de match, part des à-coups avec ramasse-miettes, allocations par image), extraits logcat. L'émulateur (rendu logiciel) est bien plus lent
+qu'un téléphone : lire les mesures en **relatif** (quels écrans ou moments accrochent, le GC en est-il la cause), pas en fps absolus.
+Option `profiler` : fichier `.raw` du profileur Unity (30 s de match) dans l'artefact `QA-raw-<nom>`.
+
+## Signaler un problème (dans le jeu)
+Réglages et Régie du match : bouton **Signaler un problème**. Enregistre dans `<données persistantes>/reports/<date>/` une capture,
+`log.txt` (200 derniers messages Unity, `LogRing`), `info.txt` (version, appareil, page, minute de match, fluidité), puis ouvre la feuille de
+partage Android (texte avec les 60 dernières lignes + capture insérée dans Pictures/Touchline pour obtenir un `content://`, Android 10+).

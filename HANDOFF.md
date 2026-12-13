@@ -104,3 +104,5 @@ Core/PlayerListView.cs (filtre/tri/favoris) et Core/FormGuide.cs, tests PlayerLi
 
 ## Gestion approfondie (feat/management-depth, Claude, 2026-12)
 Voir docs/MANAGEMENT_DEPTH.md. Core/Management/*, état `Career.management`, page Vestiaire (Entraînement, Humeur, Presse, Contrats), onglet Progression du profil, rôles de staff spécialisés. Tests : TrainingDepth/StaffDepth/PlayerInteraction/ContractDepth (CoreTests). `SeasonSim -- 1 360 --manager --depth`. Non vu sur appareil ; l'IA adverse n'utilise pas ces systèmes ; contrats : demandes de salaire plus hautes pour les cadres (renouvellements du gestionnaire actif 8 -> 5, refus de plafond salarial en hausse).
+## Outils QA (feat/qa-tools, Claude, 2026-12)
+Émulateur Android en CI (`qa-emulator.yml`, `tools/qa/`, `Runtime/QaProbe.cs`, `QaAutoplay.cs`, `ProjectBuilder.AndroidQaCI`), métriques de fluidité par écran/minute, bouton « Signaler un problème » (`Runtime/ProblemReport.cs`). Mode d'emploi : docs/BUILD-APK.md. Résultats et limites : voir la PR. L'APK normal n'est pas modifié (ARM64 seul) ; le build QA x86_64 ne doit jamais être distribué.

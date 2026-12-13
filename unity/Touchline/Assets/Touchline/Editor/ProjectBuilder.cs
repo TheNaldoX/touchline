@@ -62,6 +62,18 @@ namespace Touchline.Editor
             if(report.summary.result!=BuildResult.Succeeded){Debug.LogError("Echec du build Android : "+report.summary.result);EditorApplication.Exit(1);}
             VerifySoccerContent(report,output);Debug.Log("TOUCHLINE_ANDROID_OK "+output);
         }
+        // Build QA (workflow qa-emulator.yml) : x86_64 pour l'émulateur Android avec KVM, build de développement
+        // (le profileur donne les allocations par image), GLES3 seul (rendu logiciel de l'émulateur). Jamais distribué.
+        public static void AndroidQaCI()
+        {
+            SoccerMocapImport.Export();Configure();ApplyCiKeystore();
+            PlayerSettings.Android.targetArchitectures=AndroidArchitecture.X86_64;
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android,false);PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,new[]{UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3});
+            var output=Path.GetFullPath("build/AndroidQa/Touchline-QA-x86_64.apk");Directory.CreateDirectory(Path.GetDirectoryName(output));
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{Root+"/Scenes/Touchline.unity"},locationPathName=output,target=BuildTarget.Android,options=BuildOptions.Development});
+            if(report.summary.result!=BuildResult.Succeeded){Debug.LogError("Echec du build QA : "+report.summary.result);EditorApplication.Exit(1);}
+            VerifySoccerContent(report,output);Debug.Log("TOUCHLINE_ANDROID_QA_OK "+output);
+        }
         static void VerifySoccerContent(BuildReport report,string output)
         {
             var paths=report.packedAssets.SelectMany(p=>p.contents).Select(p=>p.sourceAssetPath).Where(p=>!string.IsNullOrEmpty(p)).Distinct().ToArray();
