@@ -220,13 +220,10 @@ namespace Touchline
                 if(actor.velocity.Length<.3f)PlantBothFeet();
             }
         }
-        // Demi-écart des mains sur le ballon d'une rentrée (m) : rayon du ballon 0,11 + épaisseur de paume. À 0,095 la surface des doigts
-        // restait à 0,06 m du centre (enfoncée de ~5 cm) ; ThrowReleaseHasTwoHandsOnBallAndGroundedFeet exige 0,07 à 0,135.
-        const float ThrowHandHalfWidth=.110f;
         void MecanimThrowContact(Actor actor,float remaining,Vector3 ball)
         {
             if(actor.action!="throw"||actor.slot==0||actor.actionHeight<=0)return;
-            const float approachSeconds=.25f,recoverySeconds=.25f,gripHalfWidth=ThrowHandHalfWidth; // seconds and metres
+            const float approachSeconds=.25f,recoverySeconds=.25f,gripHalfWidth=.095f; // seconds and metres
             float elapsed=1.1f-remaining,contact=actor.actionContactTime>0?actor.actionContactTime:.5f;
             float weight=1-Mathf.SmoothStep(0,1,Mathf.Abs(elapsed-contact)/(elapsed<=contact?approachSeconds:recoverySeconds));
             if(weight<=0)return;
@@ -287,7 +284,7 @@ namespace Touchline
             var aim=elapsed<=contact?ball:Vector3.Lerp(release,transform.TransformPoint(new Vector3(0,1.05f,.48f)),follow);
             float pickup=elapsed<=contact?1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.3f,1.1f,ball.y/transform.localScale.y)):0;
             body.localPosition+=Vector3.down*(.43f*pickup);Rotate("spine02",Mathf.Lerp(elapsed<contact?-8+wind*7:16*follow,52,pickup),0,0);
-            SolveArm("L",aim+transform.right*ThrowHandHalfWidth);SolveArm("R",aim-transform.right*ThrowHandHalfWidth);PlantBothFeet(.19f);
+            SolveArm("L",aim+transform.right*.095f);SolveArm("R",aim-transform.right*.095f);PlantBothFeet(.19f);
         }
         void FinalBallContacts(Actor actor,float remaining,float alpha,Vector3 ball,PlayerMotionContext context)
         {
