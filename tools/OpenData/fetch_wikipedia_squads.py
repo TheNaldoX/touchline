@@ -6,7 +6,7 @@ Pour chaque championnat : article de saison (liste des clubs), puis article de c
 section « Current squad » (modeles {{Football squad player}} de l'article ou des modeles transclus).
 Une requete a la fois, pause entre requetes, agent explicite (politique d'usage de l'API Wikimedia).
 """
-import json, os, re, sys, time, datetime, urllib.parse, urllib.request
+import json, os, re, signal, sys, time, datetime, urllib.parse, urllib.request
 
 UA = "TouchlineSquadFetcher/1.0 (https://github.com/TheNaldoX/touchline; projet personnel non commercial, lecture seule)"
 PAUSE = 0.4
@@ -28,6 +28,10 @@ CACHE_PATH = os.environ.get("SQUAD_CACHE", "cache/squads-cache.json")   # repris
 BUDGET = float(os.environ.get("BUDGET_MIN", "32")) * 60   # le lot s'arrete proprement (resultat partiel + cache) avant la limite du job
 START = time.time()
 cache = {}
+
+class Hang(BaseException): pass
+def _timeout(*a): raise Hang()
+signal.signal(signal.SIGALRM, _timeout)
 last = [0.0]
 RESOLVED = {}
 
@@ -117,7 +121,7 @@ def clean(s):
     return re.sub(r"\s+", " ", s).strip()
 
 def headings(text):
-    return [(m.start(), clean(m.group(2))) for m in re.finditer(r"^(=+)\s*(.*?)\s*\1\s*$", text, re.M)]
+    return [(m.start(), clean(m.group(2))) for m in re.finditer(r"^(={2,6})[ \t]*([^=\n][^\n]*?)[ \t]*\1[ \t]*$", text, re.M)]
 
 def parse_squad(text, seen=None):
     players, section = [], ""
@@ -146,7 +150,11 @@ def parse_squad(text, seen=None):
 def club_squad(title):
     key = title + "|" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     if key in cache: return cache[key]
-    r = club_squad_uncached(title)
+    signal.alarm(150)   # un article qui bloque (analyse ou reseau) ne doit pas bloquer le lot
+    try: r = club_squad_uncached(title)
+    except Hang:
+        sys.stderr.write("delai depasse : %s\n" % title); r = None
+    finally: signal.alarm(0)
     if r and r["players"]: cache[key] = r
     return r
 
