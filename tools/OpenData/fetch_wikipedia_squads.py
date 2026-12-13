@@ -227,6 +227,8 @@ class Rows(HTMLParser):
         if self.in_head is not None: self.in_head += data
         if self.cell is not None: self.cell += data
 
+NOT_PLAYER = re.compile(r"[ée]quipe|national|selecci|nazionale|sele[cç]|elftal|mannschaft|tak[ıi]m|olympi|moins de|football club|\bF\.?C\.?\b|\bC\.?F\.?\b|football$|voetbal|futbol|calcio|fu[sß]ball", re.I)
+
 def pos_code(t):
     t = re.sub(r"[^A-Za-z]", "", t).upper()
     if t[:2] in ("GK", "GB", "TW", "PO", "TO", "KE") or t.startswith(("POR", "KEEP", "GOAL")): return "GK"
@@ -254,7 +256,7 @@ def native_squad(en_title, lang):
         for r in rp.rows:
             cells = r["cells"]
             num = next((re.sub(r"\D", "", c) for c in cells[:2] if re.fullmatch(r"\d{1,2}", c.strip())), None)
-            link = next((l for l in r["links"] if not re.search(r"\d{4}", l[0]) and len(l[0]) > 3), None)
+            link = next((l for l in r["links"] if not re.search(r"\d{4}", l[0]) and len(l[0]) > 3 and not NOT_PLAYER.search(l[0])), None)
             if not link or (num is None and not any(pos_code(c) for c in cells[:4])): continue
             pos = next((pos_code(c) for c in cells[:5] if pos_code(c) and len(re.sub(r"[^A-Za-z]", "", c)) <= 4), "")
             raw = " ".join(cells)
@@ -293,10 +295,14 @@ def recent_arrivals(club_qid, since):
     wait = 1.2 - (time.time() - last[0])
     if wait > 0: time.sleep(wait)
     req = urllib.request.Request(SPARQL + "?" + urllib.parse.urlencode({"query": q, "format": "json"}), headers={"User-Agent": UA, "Accept": "application/sparql-results+json"})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r: d = json.load(r)
-    except Exception as e:
-        sys.stderr.write("sparql %s: %s\n" % (club_qid, e)); return []
+    d = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: d = json.load(r)
+            break
+        except Exception as e:
+            sys.stderr.write("sparql %s (essai %d): %s\n" % (club_qid, attempt, e)); time.sleep(8 * (attempt + 1))
+    if d is None: return []
     last[0] = time.time(); out = []
     for b in d.get("results", {}).get("bindings", []):
         out.append({"name": b.get("pl", {}).get("value", ""), "wikiTitle": None, "qid": b["p"]["value"].rsplit("/", 1)[1], "birthDate": b["birth"]["value"][:10],
