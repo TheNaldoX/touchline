@@ -6,8 +6,7 @@ namespace Touchline.Core
     {
         // Per-tick derived caches (results identical to the direct reads, no RNG involved).
         // Attribute reads: per actor, keyed by the key string reference (call sites pass
-        // interned literals), valid while the player, attribute array and development are unchanged. Tactical fit: one value per actor and
-        // step. Kept always on: they only avoid repeating pure lookups inside a step.
+        // interned literals), valid while the player, attribute array and development are unchanged. Tactical fit: one value per actor and role. Kept always on: they only avoid repeating pure lookups inside a step.
         public bool CacheAttributeReads=true;
         int attributeEpoch=1;
         const int AttributeRowCapacity=48;
@@ -31,10 +30,11 @@ namespace Touchline.Core
             if(n<AttributeRowCapacity){keys[n]=key;attributeValues[row][n]=value;attributeRowCount[row]=n+1;}
             return value;
         }
+        // Tactical fit of the actor's player for a role: valid while the player, role string and the position fields it reads are the same objects.
         float RoleFit(Actor actor,PlayerData player,string role)
         {
-            if(actor.fitEpoch==attributeEpoch&&ReferenceEquals(actor.fitData,player)&&ReferenceEquals(actor.fitRole,role))return actor.fitValue;
-            float fit=player.Fit(role);actor.fitEpoch=attributeEpoch;actor.fitData=player;actor.fitRole=role;actor.fitValue=fit;return fit;
+            if(ReferenceEquals(actor.fitData,player)&&ReferenceEquals(actor.fitRole,role)&&ReferenceEquals(actor.fitPositions,player.positions)&&ReferenceEquals(actor.fitLevels,player.positionLevels)&&ReferenceEquals(actor.fitPosition,player.position))return actor.fitValue;
+            float fit=player.Fit(role);actor.fitData=player;actor.fitRole=role;actor.fitPositions=player.positions;actor.fitLevels=player.positionLevels;actor.fitPosition=player.position;actor.fitValue=fit;return fit;
         }
         void Tick()
         {

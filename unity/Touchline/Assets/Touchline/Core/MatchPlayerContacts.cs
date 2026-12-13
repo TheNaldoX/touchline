@@ -19,7 +19,11 @@ namespace Touchline.Core
                     Point normal=distance>.0001f?delta/distance:new Point((i+j)%2==0?1:-1,0);
                     float correction=BodySeparation-distance;
                     if(iteration==0){
-                        var start=a.previous-b.previous;var travel=delta-start;float speed2=Point.Dot(travel,travel);
+                        var start=a.previous-b.previous;
+                        // The relative path stays more than BodySeparation (+1 cm margin against rounding) away along one axis: no sweep hit and no overlap.
+                        const float SweepMargin=BodySeparation+.01f;
+                        if(start.x>SweepMargin&&delta.x>SweepMargin||start.x< -SweepMargin&&delta.x< -SweepMargin||start.z>SweepMargin&&delta.z>SweepMargin||start.z< -SweepMargin&&delta.z< -SweepMargin)continue;
+                        var travel=delta-start;float speed2=Point.Dot(travel,travel);
                         float c=Point.Dot(start,start)-BodySeparation*BodySeparation;
                         float approach=Point.Dot(start,travel);float discriminant=approach*approach-speed2*c;
                         if(c>0&&speed2>.000001f&&approach<0&&discriminant>=0){

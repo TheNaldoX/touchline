@@ -191,7 +191,7 @@ namespace Touchline.Core
         public string action="idle";
         // Derived caches for MatchSimulation (not part of the saved state).
         [NonSerialized] public object cachedRoster;[NonSerialized] public string cachedDataId;[NonSerialized] public PlayerData cachedData;
-        [NonSerialized] public int fitEpoch;[NonSerialized] public PlayerData fitData;[NonSerialized] public string fitRole;[NonSerialized] public float fitValue;
+        [NonSerialized] public string[] fitPositions;[NonSerialized] public string fitLevels,fitPosition;[NonSerialized] public PlayerData fitData;[NonSerialized] public string fitRole;[NonSerialized] public float fitValue;
     }
     [Serializable] public class BallState
     {
