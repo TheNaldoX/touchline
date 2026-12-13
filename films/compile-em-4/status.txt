@@ -1,0 +1,6 @@
+compile=failure
+tests=non lancés
+cache_exact_hit=true
+duree_s=290
+commit=abc5087
+erreurs_cs=15

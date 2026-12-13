@@ -1,0 +1,17 @@
+1651:Assets/Touchline/Core/MatchSimulation.cs(100,9): error CS0106: The modifier 'public' is not valid for this item
+1652:Assets/Touchline/Core/MatchSimulation.cs(126,9): error CS0106: The modifier 'public' is not valid for this item
+1653:Assets/Touchline/Core/MatchSimulation.cs(127,9): error CS0106: The modifier 'public' is not valid for this item
+1654:Assets/Touchline/Core/MatchSimulation.cs(161,9): error CS0106: The modifier 'public' is not valid for this item
+1655:Assets/Touchline/Core/MatchSimulation.cs(174,2): error CS1513: } expected
+1660:Assets/Touchline/Core/MatchSimulation.cs(100,9): error CS0106: The modifier 'public' is not valid for this item
+1661:Assets/Touchline/Core/MatchSimulation.cs(126,9): error CS0106: The modifier 'public' is not valid for this item
+1662:Assets/Touchline/Core/MatchSimulation.cs(127,9): error CS0106: The modifier 'public' is not valid for this item
+1663:Assets/Touchline/Core/MatchSimulation.cs(161,9): error CS0106: The modifier 'public' is not valid for this item
+1664:Assets/Touchline/Core/MatchSimulation.cs(174,2): error CS1513: } expected
+1704:Assets/Touchline/Core/MatchSimulation.cs(100,9): error CS0106: The modifier 'public' is not valid for this item
+1705:Assets/Touchline/Core/MatchSimulation.cs(126,9): error CS0106: The modifier 'public' is not valid for this item
+1706:Assets/Touchline/Core/MatchSimulation.cs(127,9): error CS0106: The modifier 'public' is not valid for this item
+1707:Assets/Touchline/Core/MatchSimulation.cs(161,9): error CS0106: The modifier 'public' is not valid for this item
+1708:Assets/Touchline/Core/MatchSimulation.cs(174,2): error CS1513: } expected
+1711:Scripts have compiler errors.
+1714:Scripts have compiler errors.
