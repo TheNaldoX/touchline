@@ -65,7 +65,7 @@ namespace Touchline
             else{
                 // Arène construite sur plusieurs images derrière un écran « Préparation du match » ; la page Match s'ouvre à la fin.
                 deferNextSave=true;var loading=Modal("Préparation du match");Text(loading,"Mise en place du stade, des joueurs et des tribunes…","muted");
-                StartCoroutine(CreateArenaSteps(simulation,()=>{CloseModal();page="Match";if(Career.world!=null){arena.Paused=true;presentationPending=true;}Build();QueuePreferenceSave();});
+                StartCoroutine(CreateArenaSteps(simulation,()=>{CloseModal();page="Match";if(Career.world!=null){arena.Paused=true;presentationPending=true;}Build();QueuePreferenceSave();}));
             } // RunDecision fait la sauvegarde (différée, hors de l'image de construction de l'arène) puis Build : une seule fois au lieu de deux
         }
         void Dashboard()=>ManagerDashboard();
