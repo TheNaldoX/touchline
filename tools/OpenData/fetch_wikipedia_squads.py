@@ -188,7 +188,8 @@ def enrich(clubs):
     for i in range(0, len(ids), 50):
         d = call(WD, action="wbgetentities", ids="|".join(ids[i:i + 50]), props="claims")
         for k, e in (d.get("entities") or {}).items():
-            for c in (e.get("claims") or {}).get("P569", []):
+            for c in sorted((e.get("claims") or {}).get("P569", []), key=lambda c: {"preferred": 0, "normal": 1}.get(c.get("rank"), 2)):
+                if c.get("rank") == "deprecated": continue
                 v = (((c.get("mainsnak") or {}).get("datavalue") or {}).get("value") or {}).get("time")
                 if v: born[k] = v[1:11]; break
     for c in clubs:

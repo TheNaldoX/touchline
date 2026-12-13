@@ -52,6 +52,8 @@ namespace Touchline.Core
         {
             var t=string.IsNullOrWhiteSpace(w.wikiTitle)?w.name:w.wikiTitle;int i=t.IndexOf(" (",StringComparison.Ordinal);return (i>0?t.Substring(0,i):t).Trim();
         }
+        public const int MaxPlausibleBirthYearError=40;
+        static bool FullDate(string d)=>!string.IsNullOrEmpty(d)&&d.Length==10&&d[5]!='0'&&!d.EndsWith("-00")&&DateTime.TryParse(d,CultureInfo.InvariantCulture,DateTimeStyles.None,out _);
         static int BirthYear(string d)=>d!=null&&d.Length>=4&&int.TryParse(d.Substring(0,4),out var y)?y:0;
         static int PlayerYear(PlayerData p)=>BirthYear(!string.IsNullOrEmpty(p.evidence?.birthDate)?p.evidence.birthDate:p.birthDate);
 
@@ -114,8 +116,12 @@ namespace Touchline.Core
                 foreach(var n in names)foreach(var k in NameKeys(n))if(index.TryGetValue(k,out var l))foreach(var p in l)seen.Add(p);
                 foreach(var p in seen)
                 {
-                    int compat=names.Max(n=>NameMatch.Compat(n,p.name));if(compat==0)continue;
-                    int py=PlayerYear(p);bool bothYears=yearW>0&&py>0;
+                    int compat=names.Max(n=>NameMatch.Compat(n,p.name));
+                    int py=PlayerYear(p);bool bothYears=yearW>0&&py>0&&Math.Abs(yearW-py)<MaxPlausibleBirthYearError;   // ecart enorme = erreur de saisie Wikidata : date ignoree
+                    // meme date de naissance complete et un nom de famille en commun (orthographe differente : Tomasso/Tommaso, Frank/Franck) : meme joueur
+                    bool sameDay=compat==0&&FullDate(e.w.birthDate)&&FullDate(!string.IsNullOrEmpty(p.evidence?.birthDate)?p.evidence.birthDate:p.birthDate)&&e.w.birthDate==(!string.IsNullOrEmpty(p.evidence?.birthDate)?p.evidence.birthDate:p.birthDate)&&names.Any(n=>NameKeys(n).Any(k=>k.Length>=4&&NameKeys(p.name).Contains(k)));
+                    if(sameDay)compat=2;
+                    if(compat==0)continue;
                     if(bothYears&&yearW!=py)continue;
                     bool sameClub=p.team==e.game.id;bool yearOk=bothYears&&yearW==py;
                     if(compat==1&&!sameClub&&!yearOk)continue;           // meme nom de famille et initiale : seulement avec l'annee de naissance ou dans le meme club

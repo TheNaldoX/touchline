@@ -101,6 +101,15 @@ namespace Touchline.Tests
    file.clubs[0].players=file.clubs[0].players.Concat(new[]{new WikiPlayer{name="Academie Joueur",wikiTitle="Academie Joueur",pos="MF",section="Current squad",number="77"}}).ToArray();
    SquadSync.Apply(db,file,"2026-12-13");Assert.AreEqual(before,db.players.Length,"numero >= 50 : pas cree");
   }
+  [Test] public void SameBirthDateAndSurnameMatchesDespiteSpellingAndWikidataTypos()
+  {
+   var (db,file)=World();
+   db.players.First(p=>p.name=="Milieu omAA").name="Andre-Franck Zambo Milieuom";db.players.First(p=>p.id=="omm0").birthDate="1995-11-16";db.players.First(p=>p.id=="omm0").evidence=new PlayerIdentityEvidence{birthDate="1995-11-16"};
+   var w=file.clubs[0].players.First(x=>x.name=="Milieu omAA");w.name="Frank Milieuom";w.wikiTitle="Frank Milieuom";w.birthDate="1995-11-16";
+   var other=file.clubs[0].players.First(x=>x.name=="Milieu omBB");other.birthDate="1899-03-07";db.players.First(p=>p.id=="omm1").birthDate="1999-03-07";   // faute de siecle Wikidata
+   var rep=SquadSync.Apply(db,file,"2026-12-13");
+   Assert.AreEqual(0,rep.addedIds.Count);Assert.AreEqual(0,rep.removedIds.Count);
+  }
   [Test] public void LoanAndSectionClassification()
   {
    Assert.AreEqual("Non documentée",Nationalities.Name("ZZZ"));Assert.AreEqual("France",Nationalities.Name("FRA"));
