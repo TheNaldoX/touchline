@@ -107,8 +107,8 @@ namespace Touchline.Tests
             Assert.AreEqual(bought.wage,loaded.Restored.Find(bought.id).wage);
             Assert.IsFalse(original.players.Any(p=>GeneratedWorld.IsGenerated(p.id)));
             Assert.AreEqual(raw,File.ReadAllText(path),"Reading must not rewrite a personal save.");
-            Assert.IsTrue(loaded.State.PrepareCompactSave());
-            File.WriteAllText(path,JsonUtility.ToJson(loaded.State));loaded.State.RestoreAfterSave();
+            // The former save (complete or compact JSON) is written back in the binary format, which must restore the same career.
+            LaunchCareerStorage.WriteSnapshot(path,LaunchCareerStorage.MetaJson(loaded.State),loaded.State.CaptureSaveSnapshot(),true);Assert.IsTrue(SaveFile.IsBinary(path));
             var again=LaunchCareerStorage.Read(path,"Principal",original);
             Assert.IsTrue(again.Valid,again.Error);Assert.AreEqual(bought.wage,again.Restored.Find(bought.id).wage);
         }
