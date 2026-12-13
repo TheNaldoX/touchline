@@ -141,6 +141,7 @@ jobs:
           if [ "$TESTS_OUTCOME" != skipped ] && [ -n "$TESTS_OUTCOME" ]; then
             tests="$TESTS_OUTCOME"
             x="$(find compile-test-results -name '*.xml' 2>/dev/null | head -1)"
+            [ -n "$x" ] && python3 tools/ci/nunit-failures.py "$x" "$out/failures.txt" 200000 || true
             [ -n "$x" ] && tests="$tests ($(grep -o '<test-run [^>]*' "$x" | grep -oE '(total|passed|failed)="[0-9]+"' | tr '\n' ' '))"
           fi
           { echo "compile=$UNITY_OUTCOME"; echo "tests=$tests"; echo "cache_exact_hit=${CACHE_HIT:-n/a}"
