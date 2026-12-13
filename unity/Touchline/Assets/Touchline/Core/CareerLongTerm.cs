@@ -70,7 +70,7 @@ namespace Touchline.Core
                 // Managed players develop through daily training; do not apply the AI increment twice.
                 if((p.team!=club||world.managerStatus!="employed")&&p.team!="free"&&!p.team.StartsWith("academy-")&&p.age<=26){
                     float training=facilities.TryGetValue(p.team,out var infrastructure)?1+(infrastructure.training-1)*.06f:1;
-                    float gain=Math.Min(Math.Max(0,p.potential-p.rating),(p.age<22?2.8f:p.age<25?1.8f:.7f)*(.8f+StableIdentity(p.id)%41/100f)*training);
+                    float gain=Math.Min(Math.Max(0,p.potential-p.rating),(p.age<22?2.8f:p.age<25?1.8f:.7f)*(.8f+StableIdentity(p.id)%41/100f)*training*AiCoachFactor(p.team,PlayerStats.Group(p.position)));
                     p.rating+=gain;foreach(var a in p.attributes??Array.Empty<AttributeValue>())a.value=Math.Min(99,a.value+gain);
                 }
                 if(p.age>31){p.rating=Math.Max(25,p.rating-(p.Goalkeeper?.5f:1.3f));p.potential=Math.Max(p.rating,p.potential-1);foreach(var a in p.attributes??Array.Empty<AttributeValue>()){bool physical=a.key=="sprintSpeed"||a.key=="acceleration"||a.key=="stamina";a.value=Mathx.Clamp(a.value-(physical?1.8f:p.Goalkeeper?.35f:.6f),10,99);}}
@@ -129,12 +129,18 @@ namespace Touchline.Core
                         float level=(float)Math.Pow(1.075,p.rating-reference.rating),resources=Mathx.Clamp(team.annualRevenue/(float)reference.revenue,.45f,2);
                         double expected=reference.wage*level*resources*(AiWagePremiumMin+AiWagePremiumRange*AiAmbition(team.id));if(!newEmployment)expected=Math.Max(expected,p.wage*(p.age<30?1.02:.95));
                         double share=Math.Max(p.wage,reference.wage*level)/Math.Max(1,weights);long offer=Math.Max(250,(long)Math.Min(expected,wageCeiling*share));
-                        if(!newEmployment&&p.wage>0&&offer<p.wage*(p.age>=VeteranRenewalAge?VeteranAcceptedWageShare:AcceptedWageShare)){contract.aiRelease=true;departing.Add(p);continue;}
+                        AiContractTerms aiTerms=null;
+                        if(!newEmployment&&p.wage>0){
+                            aiTerms=AiRenewalTerms(p,team,reference,live.Count(x=>x.rating>p.rating),offer,(long)(wageCeiling*share));
+                            if(!aiTerms.accepted||offer<p.wage*(p.age>=VeteranRenewalAge?VeteranAcceptedWageShare:AcceptedWageShare)*.9){contract.aiRelease=true;departing.Add(p);continue;}
+                            offer=aiTerms.wage;
+                        }
                         p.value=Math.Max(25000,(long)(reference.value*level*(p.age>30?.55f:1)));
                         p.salarySource="Projection de carrière : contrat estimé, niveau et plafond salarial du club";p.valueSource="Estimation de simulation, hors cotation réelle";
                         if(contract==null){contract=new Employment{player=p.id,club=team.id};world.contracts.Add(contract);contracts.Add(p.id,contract);}
                         if(!newEmployment&&contract.until>life.day){contract.nextWage=offer;contract.wageChangeDay=contract.until+1;}else {p.wage=offer;contract.wage=offer;contract.nextWage=0;contract.wageChangeDay=0;}
                         contract.club=team.id;contract.until=life.day+365*(p.age>=31?1:p.age>=29?2:3);contract.estimated=true;contract.aiRelease=false;
+                        if(aiTerms!=null){ApplyAiTerms(contract,aiTerms);if(aiTerms.agentFee>0&&facilities.TryGetValue(team.id,out var agentAccount)){AiEntry(agentAccount,-aiTerms.agentFee,"Honoraires agent IA · renouvellement "+p.name);AiDepth().agentFeesPaid+=aiTerms.agentFee;AiDepth().agentFeesRenewals+=aiTerms.agentFee;}}
                     }
                 }
                 // Announced non-renewals are replaced only up to the reference squad size:
