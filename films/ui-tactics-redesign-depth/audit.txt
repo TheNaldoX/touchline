@@ -2,7 +2,7 @@ Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tacti
 
 Parcours ciblé : écran Tactique, deux résolutions natives.
 ## plie-composition · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 22 · < 48 dp : 0 · textes 52 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
+   boutons visibles 25 · < 48 dp : 0 · textes 55 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
    coupé « Sans ballon » x 318–418
 
@@ -23,29 +23,29 @@ Parcours ciblé : écran Tactique, deux résolutions natives.
    coupé « Sans ballon » x 318–418
 
 ## plie-sans-ballon · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 26 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 3
+   boutons visibles 30 · < 48 dp : 0 · textes 42 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 3
    coupé « Finances » x 332–427
    coupé « Composition » x -4–103
    coupé « Phases » x 392–480
 
 ## plie-phases · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 23 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 3
+   boutons visibles 23 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 3
    coupé « Finances » x 332–427
    coupé « Composition » x -92–16
    coupé « Coups arrêtés » x 392–510
 
 ## plie-plans · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 26 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
+   boutons visibles 28 · < 48 dp : 0 · textes 39 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
    coupé « Sans ballon » x -2–98
 
 ## plie-adjoint · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 18 · < 48 dp : 0 · textes 31 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
+   boutons visibles 18 · < 48 dp : 0 · textes 32 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
    coupé « Sans ballon » x 318–418
 
 ## plie-systemes · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 36 · < 48 dp : 0 · textes 57 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 3
+   boutons visibles 40 · < 48 dp : 0 · textes 61 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 3
    coupé « Finances » x 332–427
    coupé « Composition » x -4–103
    coupé « Phases » x 392–480
