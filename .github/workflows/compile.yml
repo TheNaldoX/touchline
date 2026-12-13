@@ -20,6 +20,11 @@ on:
         required: false
         default: false
         type: boolean
+      filter:
+        description: 'Filtre des tests EditMode (ex. Touchline.Tests.PivotRestartAuditTests ; plusieurs : séparés par ;)'
+        required: false
+        default: 'Touchline.Tests'
+        type: string
 
 permissions:
   contents: write
@@ -111,7 +116,7 @@ jobs:
           customImage: unityci/editor:ubuntu-6000.3.24f1-android-3
           testMode: EditMode
           artifactsPath: compile-test-results
-          customParameters: -testFilter Touchline.Tests
+          customParameters: -testFilter ${{ inputs.filter || 'Touchline.Tests' }}
 
       - name: Enregistrer le cache Library
         if: (success() || failure()) && runner.environment == 'github-hosted'
