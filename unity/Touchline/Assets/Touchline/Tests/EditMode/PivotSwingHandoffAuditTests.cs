@@ -24,7 +24,7 @@ namespace Touchline.Tests {
     var before=new[]{view.FootPosition(true),view.FootPosition(false)};actor.velocity=new Point(.6f,0);actor.position=actor.previous=actor.position+actor.velocity/fps;view.Render(actor,1,1f/fps);
     var after=new[]{view.FootPosition(true),view.FootPosition(false)};
     Assert.AreEqual(0,(float)typeof(PlayerView).GetField("pivotTime",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(view),"Fixture must leave PivotFootwork so captured locomotion owns the restart");
-    for(int i=0;i<2;i++){float jump=Vector3.Distance(before[i],after[i]);TestContext.WriteLine($"fps={fps} foot{i} restartJump={jump:0.000000}m delta={(after[i]-before[i]):F6}");Assert.Less(jump,.01f+2f/fps,"A pivot-to-run handoff must consume elapsed time rather than switch airborne ankle poses instantly");}
+    string detail=$" sauts L/R={Vector3.Distance(before[0],after[0]):0.000}/{Vector3.Distance(before[1],after[1]):0.000} m, delta L={(after[0]-before[0]):F3} R={(after[1]-before[1]):F3}, yaw={view.transform.eulerAngles.y:0.0}";for(int i=0;i<2;i++){float jump=Vector3.Distance(before[i],after[i]);TestContext.WriteLine($"fps={fps} foot{i} restartJump={jump:0.000000}m delta={(after[i]-before[i]):F6}");Assert.Less(jump,.01f+2f/fps,"A pivot-to-run handoff must consume elapsed time rather than switch airborne ankle poses instantly"+detail);}
    }finally{UnityEngine.Object.DestroyImmediate(go);PlayerView.UseMecanim=mecanimBefore;}
   }
  }
