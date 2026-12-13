@@ -1,0 +1,21 @@
+name: Enregistrer le cache Library Unity
+description: À appeler avec if success() || failure() ; ne fait rien si la clé exacte existait déjà.
+inputs:
+  key:
+    required: true
+  hit:
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        sudo du -sh unity/Touchline/Library 2>/dev/null; sudo du -sh unity/Touchline/Library/* 2>/dev/null | sort -h | tail -8
+        sudo chmod -R a+rX unity/Touchline/Library 2>/dev/null || true
+    - if: inputs.hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: |
+          unity/Touchline/Library
+          !unity/Touchline/Library/Bee
+        key: ${{ inputs.key }}
