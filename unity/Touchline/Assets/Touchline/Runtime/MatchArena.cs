@@ -64,7 +64,7 @@ namespace Touchline
             renderBudget=TouchlineApp.Instance==null?null:TouchlineApp.Instance.GetComponent<RenderBudget>();renderBudget?.ResetMatchSample();
             var root=new GameObject("Stadium · metres");root.transform.SetParent(transform);world=root.transform;
             // Bandes de tonte claire/sombre ; la texture de grain les assombrit en moyenne (compensé).
-            turfGrain=PitchTurf.FieldTexture();turf=TurfMaterial(DarkStripe);white=PlayerView.Material(MarkingWhite);
+            yield return null;turfGrain=PitchTurf.FieldTexture();turf=TurfMaterial(DarkStripe);white=PlayerView.Material(MarkingWhite);
             // Après-midi : l'ombre du toit d'en face sur la pelouse est simulée (matières assombries,
             // sans ombre portée reçue) car elle dépasse la distance des ombres temps réel.
             var career=TouchlineApp.Instance!=null?TouchlineApp.Instance.Career:null;var fixture=career?.world?.fixtures?.Find(f=>f.id==career.world.activeFixture);
@@ -72,14 +72,14 @@ namespace Touchline
             float shadeEdge=floodlit?float.NegativeInfinity:StadiumLighting.RoofShadowEdge(),shadeEndX=floodlit?float.NegativeInfinity:StadiumLighting.RoofShadowEndX();
             CreatePitchSurface(false,shadeEdge,shadeEndX);yield return null;
             Surface(StadiumGeometry.Surround(false,shadeEdge,shadeEndX),PlayerView.Material(SurroundGreen),false);
-            var wear=PitchTurf.WearMaterial();if(wear!=null)Surface(PitchTurf.WearPatches(),wear,false,false); // usure : multipliée sur le gazon, sous les lignes
+            yield return null;var wear=PitchTurf.WearMaterial();if(wear!=null)Surface(PitchTurf.WearPatches(),wear,false,false); // usure : multipliée sur le gazon, sous les lignes
             Surface(StadiumGeometry.PitchMarkings(false,shadeEdge,shadeEndX),white,false);
-            if(!floodlit){CreatePitchSurface(true,shadeEdge,shadeEndX);
+            yield return null;if(!floodlit){CreatePitchSurface(true,shadeEdge,shadeEndX);
                 Surface(StadiumGeometry.Surround(true,shadeEdge,shadeEndX),StadiumLighting.ShadedMaterial(SurroundGreen),false,false);
                 Surface(StadiumGeometry.PitchMarkings(true,shadeEdge,shadeEndX),StadiumLighting.ShadedMaterial(MarkingWhite),false,false);}
             // Cadres ronds et vernis (un maillage pour les deux buts) ; filet gris clair : ses mailles
             // fines laissent voir le fond, il ne doit pas paraître plus blanc et plein que les montants.
-            var frame=PlayerView.Material(GoalFrameWhite);frame.SetFloat("_Smoothness",GoalFrameSmoothness);Surface(StadiumGeometry.GoalFrames(),frame,false);
+            yield return null;var frame=PlayerView.Material(GoalFrameWhite);frame.SetFloat("_Smoothness",GoalFrameSmoothness);Surface(StadiumGeometry.GoalFrames(),frame,false);
             var netMaterial=PlayerView.Material(NetGrey);
             for(int sign=-1;sign<=1;sign+=2){
                 var net=StadiumGeometry.GoalNet(sign);Surface(net,netMaterial,false);netRipples[(sign+1)/2]=new GoalNetRipple(net,sign);
@@ -87,9 +87,9 @@ namespace Touchline
             yield return null;concreteTexture=StadiumSurfaceTexture.Concrete();var stands=StadiumLighting.StandLight(floodlit);var concrete=ConcreteMaterial(stands);var seats=PlayerView.Material(new Color(.23f,.31f,.36f)*stands);
             // Tribune d'en face : à l'ombre du toit l'après-midi (couleurs assombries).
             var far=stands*StadiumLighting.FarStandShade(floodlit);var farConcrete=ConcreteMaterial(far);var farSeats=PlayerView.Material(new Color(.23f,.31f,.36f)*far);
-            for(int side=-1;side<=1;side+=2){Surface(StadiumGeometry.Stand(side,false),side<0?farConcrete:concrete,true);Surface(StadiumGeometry.Stand(side,true),side<0?farSeats:seats,true);Surface(StadiumGeometry.EndStand(side),seats,true);}
+            yield return null;for(int side=-1;side<=1;side+=2){Surface(StadiumGeometry.Stand(side,false),side<0?farConcrete:concrete,true);Surface(StadiumGeometry.Stand(side,true),side<0?farSeats:seats,true);Surface(StadiumGeometry.EndStand(side),seats,true);}
             // Le toit, le second anneau et le mur du fond projettent aussi une ombre réelle (joueurs proches de la caméra).
-            Surface(StadiumGeometry.UpperStand(),farSeats,true);Surface(StadiumGeometry.StadiumShell(),ConcreteMaterial(far),true);
+            yield return null;Surface(StadiumGeometry.UpperStand(),farSeats,true);Surface(StadiumGeometry.StadiumShell(),ConcreteMaterial(far),true);
             yield return null;int stadiumTier=StadiumModules.TierOf(Array.Find(database.clubs,c=>c.id==simulation.State.home));if(!StadiumModules.ReplacesMasts(stadiumTier))Surface(StadiumGeometry.FloodlightMasts(),concrete,false);Surface(StadiumGeometry.FloodlightLamps(),StadiumLighting.LampMaterial(floodlit),false);
             var homeClub=Array.Find(database.clubs,c=>c.id==simulation.State.home);var awayClub=Array.Find(database.clubs,c=>c.id==simulation.State.away);
             if(!ColorUtility.TryParseHtmlString(homeClub?.color,out var homeColor))homeColor=new Color(.2f,.42f,.57f);
@@ -110,7 +110,7 @@ namespace Touchline
             StadiumSky.Create(world,floodlit,out var skyDome,out skyTexture,out _);stadiumMeshes.Add(skyDome); // ciel dégradé et horizon (pas en qualité basse)
             players=new PlayerView[22];var m=simulation.State;var homeStrip=MatchKitPalette.Home(homeColor);var awayStrip=MatchKitPalette.Away(homeStrip,awayColor);
             var kits=MatchKit.ForMatch(simulation.State.home,homeStrip,simulation.State.away,awayStrip,awayColor);
-            yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%3==2)yield return null;}
+            yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%2==1)yield return null;}
             var football=FootballBallMesh.Create(white,PlayerView.Material(new Color(.025f,.032f,.04f)));football.transform.SetParent(world,false);ball=football.transform;
             tacticalMaterial=PlayerView.Material(new Color(.75f,.9f,.25f));tacticalLines=new LineRenderer[11];for(int i=0;i<11;i++){var marker=new GameObject("Tactical intention "+i);marker.transform.SetParent(world);var line=marker.AddComponent<LineRenderer>();line.sharedMaterial=tacticalMaterial;line.positionCount=2;line.widthMultiplier=.075f;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.enabled=false;tacticalLines[i]=line;}
             yield return null;BuildContactShadows();BuildGoalReplay();MatchCamera.enabled=true;Ready=true;
