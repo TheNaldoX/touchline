@@ -96,6 +96,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-dashboard-results-",StringComparison.Ordinal))return BuildDashboardResultsSteps();
             if(Path.GetFileName(Output).StartsWith("ui-ergo-pages",StringComparison.Ordinal))return BuildErgoPagesSteps();
             if(Path.GetFileName(Output).StartsWith("ui-management-depth",StringComparison.Ordinal))return BuildManagementDepthSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-match-life",StringComparison.Ordinal))return BuildMatchLifeSteps();
             if(Path.GetFileName(Output).StartsWith("ui-press-interview-",StringComparison.Ordinal))return BuildPressInterviewSteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
@@ -316,6 +317,17 @@ namespace Touchline.Editor
                 list.Add(()=>Click("Progression"));list.Add(()=>Capture(screen.tag+"-profil-progression"));
             }
             audit.AppendLine("Vestiaire : quatre onglets, staff spécialisé, progression du profil, deux formats.");return list;
+        }
+        // Vie du match (adversaire, inscriptions, clôture, médias), plié et déplié. Capture lancée par une branche film/ui-match-life.
+        static List<Action> BuildMatchLifeSteps()
+        {
+            var list=new List<Action>();
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.EnsureSquadLists(App.Database);c.Media();});
+            foreach(var s in Screens){var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Vie du match");});
+                foreach(var tab in new[]{"Adversaire","Inscriptions","Clôture","Médias"}){var t=tab;list.Add(()=>Click("matchlife-tab-"+t));list.Add(()=>Capture(screen.tag+"-vie-du-match-"+t.Replace('ô','o').Replace('é','e')));}
+            }
+            audit.AppendLine("Vie du match : quatre onglets, deux formats.");return list;
         }
         static List<Action> BuildDashboardResultsSteps()
         {
