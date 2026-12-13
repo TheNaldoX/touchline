@@ -271,8 +271,8 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // son corps pour une passe encore jouable.
  public const float PreparedDeliveryCommitment=4f;
  // Score de conduite perdu par seconde déjà passée avec le ballon (plafonné à 6 s). Le jeu de passes dépend surtout de la durée des conduites :
- // 1,2 donnait ~787 passes par match, 1,8 vise 820-860 (cible 800-1000) sans perdre les tirs ni les buts.
- public const float CarryTimePenalty=1.8f;
+ // 1,2 donnait ~787 passes par match, 1,9 vise 820-860 (cible 800-1000) sans perdre les tirs ni les buts.
+ public const float CarryTimePenalty=1.9f;
  // Engagement dans la frappe préparée : angle d'ouverture minimal (rad),
  // distance maximale au but (m), et facteur par lequel l'occasion offerte
  // à un coéquipier doit dépasser la sienne pour qu'il renonce à frapper.
@@ -281,7 +281,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // opponent needed when the lane is not clear / at all, and time (s) on
  // the ball to set the body. A shot under a closing defender is often
  // blocked, which is part of the game.
- public const float LongShotPatience=.019f,LongShotMentalityShift=.003f;
+ public const float LongShotPatience=.017f,LongShotMentalityShift=.003f;
  public const float LongShotClearSpace=2.6f,LongShotMinSpace=1.7f,LongShotSetTime=.45f;
  // Length error of a long aerial ball, as a fraction of its distance for a
  // 0-rated passer; the bias (0–1) below 0.5 makes overhitting more common.
