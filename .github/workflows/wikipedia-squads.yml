@@ -2,6 +2,8 @@ name: wikipedia-squads
 # Effectifs actuels (Wikipedia, CC BY-SA 4.0) via l'API MediaWiki : un seul client, une requete a la fois, agent explicite.
 # Resultat : artefact + branche data/open-data (squads/wikipedia-squads.json), lu par tools/SquadSync (voir docs/open-data.md).
 on:
+  push:
+    branches: ['squads/**']   # squads/all, ou squads/fra.1+fra.2 pour des championnats precis
   workflow_dispatch:
     inputs:
       leagues:
@@ -16,7 +18,13 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/OpenData/fetch_wikipedia_squads.py wikipedia-squads.json ${{ inputs.leagues }} 2>&1 | tee fetch.log | tail -n 400
+      - name: Championnats
+        id: lg
+        run: |
+          l="${{ inputs.leagues }}"
+          if [ -z "$l" ] && [ "${GITHUB_EVENT_NAME}" = push ]; then n="${GITHUB_REF_NAME#squads/}"; [ "$n" = all ] || l="$(echo "$n" | tr '+' ' ')"; fi
+          echo "leagues=$l" >> "$GITHUB_OUTPUT"
+      - run: python3 tools/OpenData/fetch_wikipedia_squads.py wikipedia-squads.json ${{ steps.lg.outputs.leagues }} 2>&1 | tee fetch.log | tail -n 400
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -26,7 +34,7 @@ jobs:
             fetch.log
           retention-days: 30
       - name: Publier sur data/open-data (commits normaux, jamais de force-push)
-        if: success() && inputs.leagues == ''
+        if: success() && steps.lg.outputs.leagues == ''
         run: |
           git clone -q --branch data/open-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd
           mkdir -p dd/squads; cp wikipedia-squads.json fetch.log dd/squads/
