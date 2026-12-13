@@ -1,0 +1,47 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  Sprint Turn (miroir) : 48
+  Sprint Turn : 48
+  Soccer Pass (miroir) : 26
+  Turn 90 (miroir) : 15
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+116	run	Sprint Turn	3.73	133
+117	run	Sprint Turn	3.73	144
+118	run	Sprint Turn	3.73	154
+119	run	Sprint Turn	2.84	165
+120	run	Sprint Turn	2.84	175
+121	run	Sprint Turn	2.84	182
+122	run	Sprint Turn	1.96	188
+123	run	Sprint Turn	1.96	187
+124	run	Sprint Turn	1.96	187
+125	run	Sprint Turn	1.08	186
+126	run	Sprint Turn	1.08	185
+127	run	Sprint Turn	1.08	186
+128	idle	Sprint Turn	0.26	185
+129	idle	Sprint Turn	0.26	182
+130	idle	Sprint Turn	0.26	180
+131	run	Sprint Turn	0.57	181
+132	run	Sprint Turn	0.57	184
+133	run	Sprint Turn	0.57	189
+134	run	Sprint Turn	1.26	196
+135	run	Sprint Turn	1.26	205
+136	run	Sprint Turn	1.26	215
+137	run	Sprint Turn	1.97	225
+138	run	Sprint Turn	1.97	232
+139	run	Sprint Turn	1.97	231
+155	run	Turn 90 (miroir)	2.23	261
+156	run	Turn 90 (miroir)	2.23	258
+157	run	Turn 90 (miroir)	2.23	253
+158	run	Turn 90 (miroir)	1.54	246
+159	run	Turn 90 (miroir)	1.54	237
+160	run	Turn 90 (miroir)	1.54	226
+161	run	Turn 90 (miroir)	0.66	215
+162	run	Turn 90 (miroir)	0.66	206
+163	run	Turn 90 (miroir)	0.66	198
+164	idle	Turn 90 (miroir)	2.48	193
+165	idle	Turn 90 (miroir)	2.48	190
+166	idle	Turn 90 (miroir)	2.48	189
+167	run	Turn 90 (miroir)	3.09	189
+168	run	Turn 90 (miroir)	3.09	189
+169	run	Turn 90 (miroir)	3.09	190
