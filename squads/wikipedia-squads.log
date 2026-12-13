@@ -65,7 +65,6 @@ ger.1 : 2026–27 Bundesliga -> 20 clubs
   1. FC Union Berlin : 34 joueurs
   SV Werder Bremen : 38 joueurs
   Borussia Dortmund : 34 joueurs
-  SV Elversberg : 28 joueurs
   Eintracht Frankfurt : 37 joueurs
   SC Freiburg : 31 joueurs
   Hamburger SV : 34 joueurs
@@ -184,7 +183,6 @@ ger.2 : 2026–27 2. Bundesliga -> 20 clubs
   1. FC Magdeburg : 54 joueurs
   1. FC Nürnberg : 38 joueurs
   FC St. Pauli : 56 joueurs
-  VfL Wolfsburg : 34 joueurs
 ita.2 : 2026–27 Serie B -> 31 clubs
   SS Arezzo : 39 joueurs
   US Avellino 1912 : 40 joueurs
@@ -210,7 +208,6 @@ por.1 : 2026–27 Primeira Liga -> 21 clubs
   C.S. Marítimo : 33 joueurs
   Académico de Viseu F.C. : 34 joueurs
   F.C. Alverca : 38 joueurs
-  F.C. Arouca : 28 joueurs
   S.L. Benfica : 35 joueurs
   S.C. Braga : 37 joueurs
   Casa Pia A.C. : 32 joueurs
@@ -295,34 +292,37 @@ sco.1 : 2026–27 Scottish Premiership -> 12 clubs
   Rangers F.C. : 52 joueurs
   St Johnstone F.C. : 29 joueurs
   St Mirren F.C. : 48 joueurs
-PROBLEME fra.1 : pas d'effectif lu pour Le Mans
-PROBLEME fra.1 : pas d'effectif lu pour Troyes
-PROBLEME esp.1 : pas d'effectif lu pour 2025–26 Segunda División
-PROBLEME ger.1 : pas d'effectif lu pour 2025–26 2. Bundesliga
-PROBLEME ger.1 : pas d'effectif lu pour Gelsenkirchen
-PROBLEME ita.1 : pas d'effectif lu pour Frosinone
-PROBLEME ita.1 : pas d'effectif lu pour Monza
-PROBLEME ita.1 : pas d'effectif lu pour Venice
+PROBLEME fra.1 : pas d'effectif lu pour Le Mans/Stade Marie-Marvingt
+PROBLEME fra.1 : pas d'effectif lu pour Troyes/Stade de l'Aube
+PROBLEME esp.1 : pas d'effectif lu pour 2025–26 Segunda División/2025–26 La Liga
+PROBLEME ger.1 : pas d'effectif lu pour 2025–26 2. Bundesliga/2025–26 Bundesliga
+PROBLEME ger.1 : pas d'effectif lu pour Spiesen-Elversberg/Waldstadion an der Kaiserlinde
+PROBLEME ger.1 : pas d'effectif lu pour Gelsenkirchen/Arena AufSchalke
+PROBLEME ita.1 : pas d'effectif lu pour Frosinone/Stadio Benito Stirpe
+PROBLEME ita.1 : pas d'effectif lu pour Monza/Stadio Brianteo
+PROBLEME ita.1 : pas d'effectif lu pour Venice/Stadio Pier Luigi Penzo
 PROBLEME ita.1 : pas d'effectif lu pour Regions of Italy
 PROBLEME fra.2 : pas d'effectif lu pour 2025–26 Ligue 1
 PROBLEME fra.2 : pas d'effectif lu pour 2025–26 Championnat National
 PROBLEME esp.2 : pas d'effectif lu pour 2025–26 Primera Federación
-PROBLEME ger.2 : pas d'effectif lu pour 2025–26 3. Liga
-PROBLEME ger.2 : pas d'effectif lu pour Osnabrück
+PROBLEME ger.2 : pas d'effectif lu pour 2025–26 3. Liga/2025–26 Bundesliga/2026–27 Bundesliga
+PROBLEME ger.2 : pas d'effectif lu pour Osnabrück/Stadion an der Bremer Brücke
+PROBLEME ger.2 : pas d'effectif lu pour Wolfsburg/Volkswagen Arena
 PROBLEME ita.2 : pas d'effectif lu pour Regions of Italy
-PROBLEME ita.2 : pas d'effectif lu pour Arezzo
-PROBLEME ita.2 : pas d'effectif lu pour Ascoli Piceno
-PROBLEME ita.2 : pas d'effectif lu pour Avellino
-PROBLEME ita.2 : pas d'effectif lu pour Catanzaro
-PROBLEME ita.2 : pas d'effectif lu pour Cesena
-PROBLEME ita.2 : pas d'effectif lu pour Cremona
-PROBLEME ita.2 : pas d'effectif lu pour Padua
-PROBLEME ita.2 : pas d'effectif lu pour Palermo
-PROBLEME ita.2 : pas d'effectif lu pour Bolzano
+PROBLEME ita.2 : pas d'effectif lu pour Arezzo/Stadio Città di Arezzo
+PROBLEME ita.2 : pas d'effectif lu pour Ascoli Piceno/Stadio Cino e Lillo Del Duca
+PROBLEME ita.2 : pas d'effectif lu pour Avellino/Stadio Partenio-Adriano Lombardi
+PROBLEME ita.2 : pas d'effectif lu pour Catanzaro/Stadio Nicola Ceravolo
+PROBLEME ita.2 : pas d'effectif lu pour Cesena/Stadio Dino Manuzzi
+PROBLEME ita.2 : pas d'effectif lu pour Cremona/Stadio Giovanni Zini
+PROBLEME ita.2 : pas d'effectif lu pour Padua/Stadio Euganeo
+PROBLEME ita.2 : pas d'effectif lu pour Palermo/Stadio Renzo Barbera
+PROBLEME ita.2 : pas d'effectif lu pour Bolzano/Stadio Druso
 PROBLEME por.1 : pas d'effectif lu pour Liga Portugal 2
-PROBLEME por.1 : pas d'effectif lu pour Funchal
+PROBLEME por.1 : pas d'effectif lu pour Arouca, Portugal/Estádio Municipal de Arouca
+PROBLEME por.1 : pas d'effectif lu pour Funchal/Estádio do Marítimo
 PROBLEME por.1 : pas d'effectif lu pour 2025–26 Liga Portugal 2
 PROBLEME ned.1 : pas d'effectif lu pour The Hague
 PROBLEME ned.1 : pas d'effectif lu pour Provinces of the Netherlands
 PROBLEME bel.1 : pas d'effectif lu pour Provinces of Belgium
-282 clubs, 30 problemes
+279 clubs, 33 problemes
