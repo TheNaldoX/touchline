@@ -13,7 +13,7 @@ namespace Touchline.Core
         const float RunBehindDepth=9f;             // cible au-delà de la ligne (m)
         const float RunBehindTrigger=4f;           // distance max à la ligne pour partir (m)
         const float ThroughSpaceAhead=6f;          // un appel est servi dans l'espace devant lui (m)
-        const float PassReadLagMin=.30f,PassReadLagPerPoint=.006f; // retard de lecture du passeur (s, s par point de vision manquant)
+        const float PassReadLagMin=.22f,PassReadLagPerPoint=.006f; // retard de lecture du passeur (s, s par point de vision manquant)
         const float ThroughMinSafety=.15f;          // risque accepté pour servir un appel (0–1)
         const float ThroughBonus=1.5f;               // attrait d'une passe dans la course (points de score)
         const float RunBehindOwnerSpace=3.5f;      // espace minimal autour du porteur (m)
