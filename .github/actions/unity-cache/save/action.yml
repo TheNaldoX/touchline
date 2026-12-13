@@ -10,7 +10,7 @@ runs:
   steps:
     - shell: bash
       run: |
-        sudo du -sh unity/Touchline/Library 2>/dev/null; sudo du -sh unity/Touchline/Library/* 2>/dev/null | sort -h | tail -8
+        { sudo du -sh unity/Touchline/Library; sudo du -sh unity/Touchline/Library/* | sort -h | tail -8; du -sh "$RUNNER_TEMP/_github_home/.gradle" "$RUNNER_TEMP/_github_home"; } 2>&1 || true
         sudo chmod -R a+rX unity/Touchline/Library 2>/dev/null || true
     - if: inputs.hit != 'true'
       uses: actions/cache/save@v4
