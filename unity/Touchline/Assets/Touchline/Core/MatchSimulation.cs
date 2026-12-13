@@ -77,7 +77,9 @@ namespace Touchline.Core
         }
         float Random(){State.seed=unchecked(State.seed*1664525+1013904223);return (State.seed>>8)/16777216f;}
         Actor Owner=>Find(State.ball.owner);
-        Actor Find(string id){if(id!=null)foreach(var p in State.actors)if(p.id==id)return p;return null;}
+        Actor findMemo;
+        // Ids are unique among the 22 actors; the memo is valid while the remembered actor still holds this exact id string.
+        Actor Find(string id){if(id!=null){var memo=findMemo;if(memo!=null&&ReferenceEquals(memo.id,id)&&ReferenceEquals(State.actors[memo.side*11+memo.slot],memo))return memo;foreach(var p in State.actors)if(p.id==id){findMemo=p;return p;}}return null;}
         void Emit(string kind,int side,string id,string text,string receiver=null){State.events.Add(new MatchEvent{kind=kind,side=side,player=id,receiver=receiver,text=text,time=State.clock,position=State.ball.position,xg=kind=="shot"?State.shotXg:0});}
         public void Advance(double seconds)
         {

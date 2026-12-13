@@ -13,6 +13,8 @@ namespace Touchline.Core
             for(int iteration=0;iteration<4;iteration++)
                 for(int i=0;i<actors.Length;i++)for(int j=i+1;j<actors.Length;j++){
                     var a=actors[i];var b=actors[j];if(a.sentOff||b.sentOff)continue;
+                    // After the swept first pass, a pair with an axis gap of at least BodySeparation has distance >= BodySeparation: no correction.
+                    if(iteration>0){float gx=a.position.x-b.position.x,gz=a.position.z-b.position.z;if(gx>=BodySeparation||-gx>=BodySeparation||gz>=BodySeparation||-gz>=BodySeparation)continue;}
                     var delta=a.position-b.position;float distance=delta.Length;
                     Point normal=distance>.0001f?delta/distance:new Point((i+j)%2==0?1:-1,0);
                     float correction=BodySeparation-distance;
