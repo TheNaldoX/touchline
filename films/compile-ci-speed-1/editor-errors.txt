@@ -1,10 +1,1 @@
-680:Start importing Packages/com.unity.ai.navigation/ValidationExceptions.json using Guid(203bedb65db239c4aa5d9cf073cd3b73) (TextScriptImporter) -> (artifact id: 'b0adf71f88467c8339d665a36ccdf3e8') in 0.002668765 seconds
-5962:Start importing Packages/com.unity.test-framework.performance/ValidationExceptions.json using Guid(a23a55c69f9544b56a85639e7258ea1d) (TextScriptImporter) -> (artifact id: '0de6bb025ea649b84fc90771cdd733ed') in 0.000745258 seconds
-5969:Start importing Packages/com.unity.burst/ValidationExceptions.json using Guid(f383c015504b380698ba4a8681b1223e) (TextScriptImporter) -> (artifact id: 'd7164317e9bba999a6db22150e9b8517') in 0.000580823 seconds
-6023:Start importing Packages/com.unity.render-pipelines.universal/ValidationExceptions.json using Guid(3afe581e949e3cc489c978bd8e000c4b) (TextScriptImporter) -> (artifact id: '8676c928f375d84056c4d7aea32a74f8') in 0.000722819 seconds
-6028:Start importing Packages/com.unity.searcher/ValidationExceptions.json using Guid(8a0fd4a8e3885488e9afc7e5e7ead9c6) (TextScriptImporter) -> (artifact id: '217c3114d5f41579590338b584649c06') in 0.000771845 seconds
-6066:Start importing Packages/com.unity.mathematics/ValidationExceptions.json using Guid(5ed727127196a4ecc90e24e2cd7af338) (TextScriptImporter) -> (artifact id: '4cc76c19a2de3daa0998756408ae203b') in 0.000786295 seconds
-6074:Start importing Packages/com.unity.collections/pvpExceptions.json using Guid(fee59c2b2318a7e4fa7a2c2af28d9553) (TextScriptImporter) -> (artifact id: 'b3fc5991a944805a1264cd70468482ad') in 0.001074889 seconds
-6082:Start importing Packages/com.unity.collections/ValidationExceptions.json using Guid(6fe576033d6a2424c888d599967457a2) (TextScriptImporter) -> (artifact id: 'b8a1a3c61391e93450a34b7ee0eb7ab9') in 0.000763963 seconds
-6278:UnityEngine.Rendering.RenderPipelineGlobalSettingsUtils:TryEnsure<UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings, UnityEngine.Rendering.Universal.UniversalRenderPipeline> (UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings&,string,bool,System.Exception&) (at ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs:126)
-6360:TOUCHLINE_COMPILE_OK
+1792:TOUCHLINE_COMPILE_OK
