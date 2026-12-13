@@ -1,27 +1,36 @@
 Parcours ciblé : écran Tactique, deux résolutions natives.
 ## plie-composition · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 27 · < 48 dp : 0 · textes 54 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 28 · < 48 dp : 0 · textes 56 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Sans ballon » x 318–418
 
 ## plie-roles · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 45 · < 48 dp : 0 · textes 53 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 43 · < 48 dp : 0 · textes 51 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Sans ballon » x 318–418
 
 ## plie-cpa · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 36 · < 48 dp : 0 · textes 46 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 38 · < 48 dp : 0 · textes 47 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 3
    coupé « Finances » x 332–427
+   coupé « Avec ballon » x -23–77
+   coupé « Plans » x 392–480
 
 ## plie-avec-ballon · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 32 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 33 · < 48 dp : 0 · textes 44 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 2
    coupé « Finances » x 332–427
+   coupé « Sans ballon » x 318–418
 
 ## plie-sans-ballon · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 35 · < 48 dp : 0 · textes 45 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 33 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 3
    coupé « Finances » x 332–427
+   coupé « Composition » x -4–103
+   coupé « Transitions » x 392–489
 
 ## plie-transitions · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 24 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 23 · < 48 dp : 0 · textes 31 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 3
    coupé « Finances » x 332–427
+   coupé « Composition » x -101–6
+   coupé « Coups arrêtés » x 392–510
 
 ## deplie-composition · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
    boutons visibles 37 · < 48 dp : 0 · textes 74 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
