@@ -1,0 +1,33 @@
+=== unfolded ===
+Pas de résumé (parcours interrompu).
+Contextes (écran ou minute de match), triés par à-coups :
+Pires à-coups :
+
+=== folded ===
+images 210 · fps p50 3.2 · fps p5 1.8 · p99 9516.7 ms · max 12367 ms
+à-coups >50 ms : 210 · >100 ms : 210
+images avec GC : 2.9% des images, 3% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 5667 Ko par image à-coup contre 0 Ko par image normale
+Contextes (écran ou minute de match), triés par à-coups :
+  boot                     118 im  p50   4.3  p5   0.8  max 12367 ms  >50: 118  >100: 118  GC: 5/5  9620 Ko/im
+  match:min00               84 im  p50   2.9  p5   2.2  max  4383 ms  >50:  84  >100:  84  GC: 0/0  32 Ko/im
+  match-options              8 im  p50   3.3  p5   1.6  max   617 ms  >50:   8  >100:   8  GC: 1/1  6526 Ko/im
+Pires à-coups :
+  t=20.2s 12367ms ctx=boot gc=13 alloc=903598 Ko main=12358.1ms
+  t=30.5s 10250ms ctx=boot gc=0 alloc=2281 Ko main=10247.7ms
+  t=64.8s 9517ms ctx=boot gc=3 alloc=163160 Ko main=9524.7ms
+  t=39.3s 8800ms ctx=boot gc=0 alloc=1842 Ko main=8805.8ms
+  t=7.9s 7517ms ctx=boot gc=1 alloc=159 Ko main=7524.8ms
+  t=95.7s 4383ms ctx=match:min00 gc=0 alloc=22 Ko main=4386.0ms
+  t=66.0s 1217ms ctx=boot gc=1 alloc=51955 Ko main=1209.2ms
+  t=42.8s 700ms ctx=boot gc=0 alloc=3 Ko main=706.2ms
+  t=104.6s 633ms ctx=match:min00 gc=0 alloc=7 Ko main=632.0ms
+  t=115.1s 617ms ctx=match-options gc=1 alloc=51914 Ko main=617.5ms
+  START pass=folded screen=904x2316 dpi=420 gpu=Android Emulator OpenGL ES Translator (Google SwiftShader) api=OpenGLES3 dev=True
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261213-002248 files=info.txt:596,log.txt:18094,screenshot.png:92474
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261213-002248 files=info.txt:596,log.txt:18193,screenshot.png:92474
+
+Résultat des passes :
+unfolded : timeout après 903 s
+folded : timeout après 603 s
+

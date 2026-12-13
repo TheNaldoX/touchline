@@ -1,0 +1,51 @@
+12-13 00:05:46.338   547   608 I ActivityManager: Killing 4278:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-13 00:05:52.414   154   154 I lowmemorykiller: lmkd data connection established
+12-13 00:05:52.452   154   154 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-13 00:05:52.452   154   154 I lowmemorykiller: Properties reinitilized
+12-13 00:05:52.452  5776  5776 I lowmemorykiller: lmkd updated properties successfully
+12-13 00:05:52.452   154   154 I lowmemorykiller: lmkd data connection dropped
+12-13 00:05:52.452   154   154 I lowmemorykiller: closing lmkd data connection
+12-13 00:10:51.634   154   154 I lowmemorykiller: lmkd data connection established
+12-13 00:10:51.668   154   154 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-13 00:10:51.668   154   154 I lowmemorykiller: Properties reinitilized
+12-13 00:10:51.668  7021  7021 I lowmemorykiller: lmkd updated properties successfully
+12-13 00:10:51.668   154   154 I lowmemorykiller: lmkd data connection dropped
+12-13 00:10:51.668   154   154 I lowmemorykiller: closing lmkd data connection
+12-13 00:13:44.934  1677  1708 W TimedProcessReaper: Killing process to refresh configuration
+12-13 00:15:28.968   547   585 I ActivityManager: Killing 1784:com.google.process.gservices/u0a128 (adj 975): empty #17
+12-13 00:15:28.969   547   585 I ActivityManager: Killing 4095:com.google.android.gm/u0a140 (adj 935): empty #18
+12-13 00:15:28.969   547   585 I ActivityManager: Killing 1894:com.google.android.youtube/u0a138 (adj 945): empty #19
+12-13 00:15:28.969   547   585 I ActivityManager: Killing 5053:com.google.android.googlequicksearchbox/u0a132 (adj 945): empty #20
+12-13 00:15:28.969   547   585 I ActivityManager: Killing 1842:com.google.android.apps.youtube.music/u0a156 (adj 955): empty #21
+12-13 00:15:28.970   547   585 I ActivityManager: Killing 2640:com.google.android.tts/u0a150 (adj 999): empty #22
+12-13 00:15:28.970   547   585 I ActivityManager: Killing 3770:com.google.android.rkpdapp/u0a185 (adj 999): empty #23
+12-13 00:15:28.970   547   585 I ActivityManager: Killing 2225:com.google.process.gapps/u0a128 (adj 999): empty #24
+12-13 00:15:28.970   547   585 I ActivityManager: Killing 2260:com.google.android.as.oss/u0a120 (adj 999): empty #25
+12-13 00:15:28.970   547   585 I ActivityManager: Killing 2188:android.process.media/u0a87 (adj 999): empty #26
+12-13 00:15:28.970   547   585 I ActivityManager: Killing 3098:com.google.android.apps.wallpaper/u0a161 (adj 999): empty #27
+12-13 00:15:28.971   547   585 I ActivityManager: Killing 2994:com.google.android.deskclock/u0a153 (adj 955): empty #28
+12-13 00:15:28.971   547   585 I ActivityManager: Killing 2963:com.android.chrome/u0a149 (adj 999): empty #29
+12-13 00:15:28.971   547   585 I ActivityManager: Killing 3962:com.google.android.configupdater/u0a129 (adj 999): empty #30
+12-13 00:15:28.971   547   585 I ActivityManager: Killing 2127:com.google.android.partnersetup/u0a124 (adj 965): empty #31
+12-13 00:15:28.971   547   585 I ActivityManager: Killing 5241:com.google.android.webview/u0a133 (adj 999): empty #32
+12-13 00:15:28.971   547   585 I ActivityManager: Killing 2814:com.google.android.documentsui/u0a98 (adj 999): empty #33
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 2166:com.android.providers.calendar/u0a90 (adj 999): empty #34
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 4013:com.google.android.packageinstaller/u0a94 (adj 999): empty #35
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 1822:com.google.android.devicelockcontroller/u0a181 (adj 999): empty #36
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 3924:com.android.shell/2000 (adj 999): empty #37
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 3829:com.android.dynsystem:dynsystem/1000 (adj 999): empty #38
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 3776:com.android.dynsystem/1000 (adj 999): empty #39
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 1961:com.android.managedprovisioning/u0a99 (adj 999): empty #40
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 2539:com.android.imsserviceentitlement/u0a117 (adj 999): empty #41
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 3673:com.android.camera2/u0a147 (adj 999): empty #42
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 3393:com.google.android.webview:webview_service/u0a133 (adj 999): empty #43
+12-13 00:15:28.972   547   585 I ActivityManager: Killing 3603:com.google.android.onetimeinitializer/u0a125 (adj 999): empty #44
+12-13 00:15:28.973   547   585 I ActivityManager: Killing 1432:com.android.cellbroadcastreceiver/u0a91 (adj 999): empty #45
+12-13 00:15:28.973   547   585 I ActivityManager: Killing 3224:com.android.carrierdefaultapp/u0a106 (adj 999): empty #46
+12-13 00:15:28.973   547   585 I ActivityManager: Killing 1850:com.google.android.googlesdksetup/u0a157 (adj 999): empty #47
+12-13 00:15:28.973   547   585 I ActivityManager: Killing 2701:com.android.externalstorage/u0a85 (adj 999): empty #48
+12-13 00:15:28.973   547   585 I ActivityManager: Killing 2454:com.android.localtransport/1000 (adj 999): empty #49
+12-13 00:15:28.973   547   585 I ActivityManager: Killing 1910:com.android.printspooler/u0a104 (adj 999): empty #50
+12-13 00:15:28.973   547   585 I ActivityManager: Killing 1863:com.android.carrierconfig/u0a163 (adj 999): empty #51
+12-13 00:15:28.973   547   585 I ActivityManager: Killing 1981:com.android.keychain/1000 (adj 999): empty #52
+12-13 00:15:28.973   547   585 I ActivityManager: Killing 1311:com.android.bluetooth/1002 (adj 999): empty #53

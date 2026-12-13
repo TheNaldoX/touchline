@@ -1,0 +1,2 @@
+unfolded : timeout après 903 s
+folded : timeout après 603 s
