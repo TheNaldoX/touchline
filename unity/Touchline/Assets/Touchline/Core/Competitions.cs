@@ -94,6 +94,7 @@ namespace Touchline.Core
         {
             var f=new Fixture{id="w"+world.year+"-"+(++world.serial),league=competition,home=h,away=a,day=day,round=round,knockout=knockout,leg=leg,tie=tie,source="Calendrier généré"};world.fixtures.Add(f);return f;
         }
+        public void GenerateSeasonForTests(Database db)=>GenerateSeason(db,false);
         void GenerateSeason(Database db,bool initial)
         {
             world.fixtures.Clear();world.cups.Clear();world.promotionPairs.Clear();world.splits.Clear();world.seasonEnd=DayOf(new DateTime(world.year+1,6,15));
@@ -170,7 +171,7 @@ namespace Touchline.Core
             // Imported dates are immutable. Only simulated cups/future seasons can be rearranged.
             foreach(var f in world.fixtures.Where(f=>!f.played).OrderByDescending(f=>f.published||f.fixedWindow).ThenBy(f=>f.league=="friendly"?1:0).ThenBy(f=>f.day)){
                 foreach(var id in new[]{f.home,f.away})if(!booked.ContainsKey(id))booked[id]=new List<int>();
-                int old=f.day;if(!f.published&&!f.fixedWindow)while(booked[f.home].Any(d=>Math.Abs(d-f.day)<3)||booked[f.away].Any(d=>Math.Abs(d-f.day)<3))f.day++;
+                int old=f.day;if(!f.published&&!f.fixedWindow){do{f.day=InternationalBreakFree(f);while(booked[f.home].Any(d=>Math.Abs(d-f.day)<3)||booked[f.away].Any(d=>Math.Abs(d-f.day)<3))f.day++;}while(InternationalBreakFree(f)!=f.day);}
                 if(old!=f.day){f.published=false;f.source="Date réaménagée par le jeu";SyncFriendlyDate(f,old);}booked[f.home].Add(f.day);booked[f.away].Add(f.day);
             }
         }
@@ -221,6 +222,7 @@ namespace Touchline.Core
             if(f==null||f.played)return;bool home=f.home==club;CommitFixture(f,match.score[home?0:1],match.score[home?1:0]);FoMatchPlayed(db,f,RecordPlayerStats(db,f));
             if(home||f.neutral)Account(GateIncome(f.neutral?.5f:1),"Billetterie • "+f.league);
             foreach(var e in match.events.Where(e=>e.kind=="red"&&e.side==0))if(life.players.Any(p=>p.id==e.player)){Person(e.player).banUntil=NextFixture()?.day+1??life.day+8;Mail("Secrétariat sportif","Suspension après exclusion",db.Find(e.player).name+" manquera la prochaine rencontre, toutes compétitions confondues dans cette simulation.",e.player);}
+            ApplyYellowCards(db,f,match.events);
             foreach(var contract in world.contracts.Where(c=>c.club==club&&match.used.Contains(c.player)))Account(-contract.appearanceBonus,"Prime de présence");
             PayMatchClauseBonuses(db,match.used,match.events,match.score[home?1:0]);
             Mail("Attaché de presse","Conférence d’après-match",life.lastResult+". La salle de presse vous attend.",null,"press");

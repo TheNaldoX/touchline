@@ -287,6 +287,7 @@ namespace Touchline.Core
             ImportFreeAgents(db);
             ProcessAiEmployment(db);
             AiDepthDay(db);
+            InternationalDay(db);
             MarketDay(db);
             if(life.day%30==0)foreach(var slot in new[]{"maillot","équipementier","naming"})if(!world.sponsors.Any(s=>s.slot==slot&&s.status!="expired")){world.sponsors.Add(new CommercialDeal{name="Horizon · "+slot+" · "+world.year,slot=slot,annual=Math.Max(10000,life.revenue*(slot=="maillot"?50:slot=="naming"?12:25)/1000),years=2});}
             ScoutingDay(db);

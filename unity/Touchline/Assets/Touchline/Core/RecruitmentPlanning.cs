@@ -34,7 +34,7 @@ namespace Touchline.Core
         {
             var person = life.players.FirstOrDefault(x => x.id == p.id);
             var injury = Injury(p.id);
-            return p.unavailableDays <= 0 && (person == null || person.restUntil <= life.day && person.banUntil <= life.day)
+            return p.unavailableDays <= 0 && (person == null || person.restUntil <= life.day && person.banUntil <= life.day && person.dutyUntil <= life.day)
                 && (injury == null || injury.reliefUntil >= life.day);
         }
         long RecruitmentWageRoom(Database db) => MonthlySalary(Math.Max(0, WageBudget - Payroll(db) - ReservedWages));

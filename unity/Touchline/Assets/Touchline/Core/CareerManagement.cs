@@ -5,7 +5,7 @@ using System.Linq;
 namespace Touchline.Core
 {
     [Serializable] public class ClubMessage { public int id,day;public string sender,subject,text,player,action,reference;public bool read,pinned; }
-    [Serializable] public class PlayerLife { public string id,discussionFocus;public float fitness=100,morale=75,trust=60,growth;public int lastTalk=-30,appearances,promiseUntil=-1,promiseStarts,banUntil,boostUntil=-1,rehabUntil,restUntil=-1;
+    [Serializable] public class PlayerLife { public string id,discussionFocus;public float fitness=100,morale=75,trust=60,growth;public int lastTalk=-30,appearances,promiseUntil=-1,promiseStarts,banUntil,boostUntil=-1,rehabUntil,restUntil=-1,dutyUntil,yellows,yellowYear,yellowHalfYear;
         // Jour d'arrivée au club pour la cohésion (−1 = pas encore repéré, voir TrackPreparation).
         public int joinedDay=-1; public PlayerLife Copy()=>(PlayerLife)MemberwiseClone(); }
     [Serializable] public class MedicalCase { public int id,opened,remaining,total,closed=-1,responsibilityEndedDay;public string player,diagnosis,treatment="pending",responsibilityEndedReason;public bool surgery,injection,consent,relapsed;public int reliefUntil=-1; }
@@ -63,8 +63,8 @@ namespace Touchline.Core
             return msg;
         }
         public MedicalCase Injury(string id)=>life.medical.LastOrDefault(c=>c.player==id&&c.closed<0&&string.IsNullOrEmpty(c.responsibilityEndedReason));
-        public bool Available(string id){var p=Person(id);var injury=Injury(id);return p.restUntil<=life.day&&p.banUntil<=life.day&&(injury==null||injury.reliefUntil>=life.day);}
-        public void ApplyLife(Database db){if(life==null)return;CloseMissingMedicalResponsibilities(db);foreach(var p in life.players){var data=db.Find(p.id);if(data==null)continue;data.fitness=Mathx.Clamp(p.fitness+(p.boostUntil>=life.day?5:0),15,100);data.morale=p.morale;data.development=(int)p.growth;data.performanceModifier=(p.boostUntil>=life.day?.02f:0)+SettlingModifier(p.id);data.unavailableDays=Available(p.id)?0:Math.Max(1,Math.Max(p.restUntil-life.day,Math.Max(p.banUntil-life.day,Injury(p.id)?.remaining??0)));}}
+        public bool Available(string id){var p=Person(id);var injury=Injury(id);return p.restUntil<=life.day&&p.banUntil<=life.day&&p.dutyUntil<=life.day&&(injury==null||injury.reliefUntil>=life.day);}
+        public void ApplyLife(Database db){if(life==null)return;CloseMissingMedicalResponsibilities(db);foreach(var p in life.players){var data=db.Find(p.id);if(data==null)continue;data.fitness=Mathx.Clamp(p.fitness+(p.boostUntil>=life.day?5:0),15,100);data.morale=p.morale;data.development=(int)p.growth;data.performanceModifier=(p.boostUntil>=life.day?.02f:0)+SettlingModifier(p.id);data.unavailableDays=Available(p.id)?0:Math.Max(1,Math.Max(p.restUntil-life.day,Math.Max(Math.Max(p.banUntil-life.day,p.dutyUntil-life.day),Injury(p.id)?.remaining??0)));}}
         void Charge(long cost,string label){if(cost<0||cost>life.cash)throw new InvalidOperationException("La trésorerie ne couvre pas cette dépense.");Account(-cost,label);}
         void Account(long amount,string label){if(amount>0&&(label.StartsWith("Rachat")||label.StartsWith("Avance de trésorerie"))){var account=world?.aiAccounts?.FirstOrDefault(a=>a.club==club);if(account!=null)account.externalFunding+=amount;}life.cash+=amount;life.ledger.Add(new AccountEntry{day=life.day,label=label,amount=amount});if(life.ledger.Count>180)life.ledger.RemoveAt(0);}
         void RequireEmployment(){if(world!=null&&world.managerStatus!="employed")throw new InvalidOperationException("Vous n’êtes plus en poste. Les décisions de ce club appartiennent à sa nouvelle direction.");}
