@@ -36,6 +36,13 @@ namespace Touchline
         const string CapturedTurnCelebration="Rohr_14_Goal_Celebration_03";
         const string CapturedThrow="Rohr_07_Throw_In",CapturedLowCatch="Rohr_17_Goalkeeper_Save_03";
         const string RunClip="Standard Run",SprintClip="Two Cycle Sprint",JogBackClip="Jog Backward",RunBackClip="Run Backward",StrafeLeftClip="Jog Strafe Left",StrafeRightClip="Jog Strafe Right";
+        // Clips créés par édition des courbes FBX (tools/FbxCurves) ; chacun a un repli sur le clip d'origine si absent.
+        const string IdleLookClip="Soccer Idle Look Around",IdleShiftClip="Soccer Idle Weight Shift",DejectedClip="Dejected Idle";
+        const string FistPumpClip="Celebration Fist Pump",ArmsOutRunClip="Celebration Arms Out Run",KneeSlideClip="Celebration Knee Slide";
+        const string Turn180Clip="Turn 180",Turn90Clip="Turn 90";
+        const string JogSlowClip="Jog Forward Slow",JogFastClip="Jog Forward Fast",RunSlowClip="Standard Run Slow",RunFastClip="Standard Run Fast";
+        // Rapport vitesse du clip / clip d'origine (intervalles entiers à 30 images/s : 25/29, 25/22, 22/26, 22/19).
+        const float JogSlowFactor=25f/29f,JogFastFactor=25f/22f,RunSlowFactor=22f/26f,RunFastFactor=22f/19f;
         public static bool MecanimReady=>MecanimClips.ContainsKey(IdleClip)&&MecanimClips.ContainsKey(JogClip);
 
         // Vitesse (m/s) à laquelle le clip de course/conduite est joué à vitesse 1.
@@ -48,7 +55,7 @@ namespace Touchline
         const float DirectionTurnAngle=12f;           // ° : en dessous, le côté du pas chassé ne change pas (évite le scintillement gauche/droite)
         const float BackwardSmoothing=6f;              // 1/s : lissage de la direction de course
         // Entrées du mixeur : déplacements, puis deux emplacements de gestes.
-        const int IdleInput=0,JogInput=1,DribbleInput=2,RunInput=3,SprintInput=4,JogBackInput=5,RunBackInput=6,StrafeLeftInput=7,StrafeRightInput=8,ActionInput=9,MixerInputs=11;
+        const int IdleInput=0,JogInput=1,DribbleInput=2,RunInput=3,SprintInput=4,JogBackInput=5,RunBackInput=6,StrafeLeftInput=7,StrafeRightInput=8,ActionInput=9,JogSlowInput=11,JogFastInput=12,RunSlowInput=13,RunFastInput=14,MixerInputs=15;
         const float LoopRateMin=.7f,LoopRateMax=2.6f; // cadence relative ; au-delà, le verrouillage des pieds absorbe l'écart
         const float MoveBlendFrom=.25f,MoveBlendTo=1.3f;     // m/s : de l'arrêt à la course
         const float ActionFadeIn=.10f,ActionFadeOut=.22f;     // s
@@ -75,7 +82,7 @@ namespace Touchline
         };
 
         Animator mecanimAnimator;PlayableGraph mecanimGraph;AnimationMixerPlayable mecanimMixer;
-        AnimationClipPlayable idlePlayable,jogPlayable,dribblePlayable,runPlayable,sprintPlayable,jogBackPlayable,runBackPlayable;
+        AnimationClipPlayable idlePlayable,jogPlayable,dribblePlayable,runPlayable,sprintPlayable,jogBackPlayable,runBackPlayable,jogSlowPlayable,jogFastPlayable,runSlowPlayable,runFastPlayable;
         readonly AnimationClipPlayable[] actionPlayables=new AnimationClipPlayable[2];
         readonly string[] actionNames=new string[2]; // Cached once per gesture; Unity Object.name allocates on every read.
         readonly float[] actionWeights=new float[2];readonly bool[] actionLive=new bool[2];
@@ -91,20 +98,36 @@ namespace Touchline
             if(mecanimAnimator==null){mecanimAnimator=body.gameObject.GetComponent<Animator>();if(mecanimAnimator==null)mecanimAnimator=body.gameObject.AddComponent<Animator>();}
             mecanimAnimator.avatar=HumanoidAvatar();mecanimAnimator.applyRootMotion=false;mecanimAnimator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
             // Courbes de lacet des virages mesurées avant la création du graphe du joueur.
-            ClipYawCurve(SprintTurnClip);ClipYawCurve(SprintTurnClip+" (miroir)");turning=false;turnSlot=-1;
+            foreach(var turnClip in new[]{SprintTurnClip,Turn180Clip,Turn90Clip}){ClipYawCurve(turnClip);ClipYawCurve(turnClip+" (miroir)");}turning=false;turnSlot=-1;
             mecanimGraph=PlayableGraph.Create("Touchline player "+PlayerId);mecanimGraph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
             var output=AnimationPlayableOutput.Create(mecanimGraph,"Body",mecanimAnimator);
             mecanimMixer=AnimationMixerPlayable.Create(mecanimGraph,MixerInputs);output.SetSourcePlayable(mecanimMixer);
             AnimationClipPlayable Loop(string name,string fallback=IdleClip){var clip=MecanimClips.TryGetValue(name,out var c)?c:MecanimClips[fallback];var p=AnimationClipPlayable.Create(mecanimGraph,clip);p.SetApplyFootIK(true);
                 // Phase de départ propre à chaque joueur : pas de foulées synchronisées.
                 p.SetTime(clip.length*((motionIdentity%97)/97f));return p;}
-            idlePlayable=Loop(keeper&&MecanimClips.ContainsKey(KeeperIdleClip)?KeeperIdleClip:IdleClip);jogPlayable=Loop(JogClip);dribblePlayable=Loop(MecanimClips.ContainsKey(DribbleClip)?DribbleClip:JogClip);
+            idlePlayable=Loop(keeper&&MecanimClips.ContainsKey(KeeperIdleClip)?KeeperIdleClip:keeper?IdleClip:IdleVariant(motionIdentity));jogPlayable=Loop(JogClip);dribblePlayable=Loop(MecanimClips.ContainsKey(DribbleClip)?DribbleClip:JogClip);
             runPlayable=Loop(RunClip,JogClip);sprintPlayable=Loop(SprintClip,RunClip);jogBackPlayable=Loop(JogBackClip,JogClip);runBackPlayable=Loop(RunBackClip,JogBackClip);
             mecanimGraph.Connect(idlePlayable,0,mecanimMixer,IdleInput);mecanimGraph.Connect(jogPlayable,0,mecanimMixer,JogInput);mecanimGraph.Connect(dribblePlayable,0,mecanimMixer,DribbleInput);
             mecanimGraph.Connect(runPlayable,0,mecanimMixer,RunInput);mecanimGraph.Connect(sprintPlayable,0,mecanimMixer,SprintInput);mecanimGraph.Connect(jogBackPlayable,0,mecanimMixer,JogBackInput);mecanimGraph.Connect(runBackPlayable,0,mecanimMixer,RunBackInput);
+            // Variantes de cadence : mêmes boucles rééchantillonnées, même phase de départ que le clip d'origine (voir MecanimRender).
+            jogSlowPlayable=Loop(JogSlowClip,JogClip);jogFastPlayable=Loop(JogFastClip,JogClip);runSlowPlayable=Loop(RunSlowClip,RunClip);runFastPlayable=Loop(RunFastClip,RunClip);
+            mecanimGraph.Connect(jogSlowPlayable,0,mecanimMixer,JogSlowInput);mecanimGraph.Connect(jogFastPlayable,0,mecanimMixer,JogFastInput);mecanimGraph.Connect(runSlowPlayable,0,mecanimMixer,RunSlowInput);mecanimGraph.Connect(runFastPlayable,0,mecanimMixer,RunFastInput);
             strafeLeftPlayable=Loop(StrafeLeftClip,JogClip);strafeRightPlayable=Loop(StrafeRightClip,JogClip);mecanimGraph.Connect(strafeLeftPlayable,0,mecanimMixer,StrafeLeftInput);mecanimGraph.Connect(strafeRightPlayable,0,mecanimMixer,StrafeRightInput);
             for(int i=0;i<2;i++){actionWeights[i]=0;actionLive[i]=false;}activeAction=-1;mecanimActionKey=null;mecanimActionSequence=-1;
             return true;
+        }
+
+        // Cadence de lecture d'une variante : sa durée est celle du clip d'origine divisée par `factor`, donc rate/factor garde la même fréquence de foulée (même phase) ; sans le clip, le repli est le clip d'origine.
+        float VariantRate(string clip,float rate,float factor)=>MecanimClips.ContainsKey(clip)?rate/factor:rate;
+        // Attente propre à chaque joueur : la moitié garde l'attente d'origine, un quart regarde autour, un quart change d'appui.
+        public static string IdleVariant(int identity){int v=(identity/7)%4;return v==2?IdleLookClip:v==3?IdleShiftClip:IdleClip;}
+        // Poids des trois cadences (lente / d'origine / rapide) d'une boucle selon la vitesse réelle : la plus proche de la
+        // vitesse naturelle de chaque variante domine, avec fondu continu entre voisines. La somme vaut 1.
+        public static void SpeedVariantWeights(float speed,float slowNatural,float natural,float fastNatural,out float slow,out float normal,out float fast)
+        {
+            slow=fast=0;
+            if(speed<natural)slow=Mathf.SmoothStep(0,1,Mathf.InverseLerp(natural,slowNatural,speed));else fast=Mathf.SmoothStep(0,1,Mathf.InverseLerp(natural,fastNatural,speed));
+            normal=1-slow-fast;
         }
 
         void DisposeMecanim(){if(mecanimGraph.IsValid())mecanimGraph.Destroy();}
@@ -201,6 +224,10 @@ namespace Touchline
             dribbleBlend=Mathf.Lerp(dribbleBlend,carrying?1:0,k);
             float Rate(float natural)=>Mathf.Clamp(poseSpeed/natural,LoopRateMin,LoopRateMax);
             jogPlayable.SetSpeed(Rate(JogNaturalSpeed));dribblePlayable.SetSpeed(Rate(DribbleNaturalSpeed));runPlayable.SetSpeed(Rate(RunNaturalSpeed));sprintPlayable.SetSpeed(Rate(SprintNaturalSpeed));
+            // Variantes : même fréquence de foulée que le clip d'origine (vitesse = durée relative), poids selon la vitesse.
+            float jogRate=Rate(JogNaturalSpeed),runRate=Rate(RunNaturalSpeed);
+            jogSlowPlayable.SetSpeed(VariantRate(JogSlowClip,jogRate,JogSlowFactor));jogFastPlayable.SetSpeed(VariantRate(JogFastClip,jogRate,JogFastFactor));
+            runSlowPlayable.SetSpeed(VariantRate(RunSlowClip,runRate,RunSlowFactor));runFastPlayable.SetSpeed(VariantRate(RunFastClip,runRate,RunFastFactor));
             jogBackPlayable.SetSpeed(Rate(JogBackNaturalSpeed));runBackPlayable.SetSpeed(Rate(RunBackNaturalSpeed));strafeLeftPlayable.SetSpeed(Rate(StrafeLeftNaturalSpeed));strafeRightPlayable.SetSpeed(Rate(StrafeRightNaturalSpeed));
             // Direction de course par rapport au regard : avant, arrière (repli) ou de côté
             // (pas chassés d'un défenseur qui reste face au jeu). Poids = cos² / sin².
@@ -216,9 +243,8 @@ namespace Touchline
 
             // Gestes : nouveau geste → emplacement libre, fondu d'entrée, temps calé sur le contact.
             bool acting=MecanimAction(actor,out var clipName,out var simContact),turnGesture=false;
-            string celebrationClip=(actor.actionSequence&1)==1&&MecanimClips.ContainsKey(CapturedTurnCelebration)?CapturedTurnCelebration:CapturedCelebration;
-            if(!MecanimClips.ContainsKey(celebrationClip)&&MecanimClips.ContainsKey(VictoryClip))celebrationClip=VictoryClip; // sans le pack prive : geste Mixamo « Victory »
-            bool celebrating=!acting&&context.reaction==2&&context.reactionTime>=0&&context.reactionTime<3&&poseSpeed<ReceiveMaxSpeed&&(actor.action=="idle"||actor.action=="run")&&MecanimClips.ContainsKey(celebrationClip);
+            string celebrationClip=ReactionClip(actor.actionSequence,poseSpeed,context.reaction);
+            bool celebrating=!acting&&celebrationClip!=null&&context.reactionTime>=0&&context.reactionTime<3&&(actor.action=="idle"||actor.action=="run");
             if(celebrating){acting=true;clipName=celebrationClip;mecanimPhased=true;}
             if(!acting)acting=turnGesture=MecanimSharpTurn(actor,poseSpeed,carrying,out clipName);else turning=false;
             // Un geste garde le clip choisi à son début, même si la vitesse change ensuite.
@@ -231,7 +257,7 @@ namespace Touchline
                 mecanimGraph.Connect(actionPlayables[slot],0,mecanimMixer,ActionInput+slot);actionLive[slot]=true;if(activeAction>=0)actionLive[activeAction]=false;
                 actionNames[slot]=clipName;activeAction=slot;mecanimActionKey=key;mecanimActionSequence=actor.actionSequence;mecanimActionElapsed=0;
                 mecanimActionContact=(ClipContact.TryGetValue(clipName,out var c)?c:clip.length*.4f)-simContact;
-                if(celebrating){mecanimActionContact=0;celebrationEntryTime=reset?0:context.reactionTime;}
+                if(celebrating){mecanimActionContact=0;celebrationEntryTime=reset?0:context.reactionTime;armsOutPhase=0;}
                 if(PersonalFacing(clipName))ClipYawCurve(clipName);
                 if(turnGesture)mecanimActionContact=TurnClipStart(clipName);
                 if(turnSlot==slot)turnSlot=-1;if(turnGesture)turnSlot=slot;
@@ -244,6 +270,8 @@ namespace Touchline
                 // The turning variant includes its own landing. Fit all of it
                 // into the existing three-second reaction before fading out.
                 if(celebrating)mecanimActionElapsed=context.reactionTime*(clipName==CapturedTurnCelebration?MecanimClips[clipName].length/3f:1f);
+                // Course bras écartés : la foulée du clip suit la vitesse réelle (boucle de quatre cycles, fermée).
+                if(celebrating&&clipName==ArmsOutRunClip){armsOutPhase=reset?0:armsOutPhase+Mathf.Max(0,dt)*Mathf.Clamp(poseSpeed/RunNaturalSpeed,LoopRateMin,LoopRateMax);mecanimActionElapsed=Mathf.Repeat(armsOutPhase,Mathf.Max(.05f,length-.04f));}
                 if(actor.action=="fall"&&mecanimActionKey=="Soccer Trip")mecanimActionElapsed=Mathf.Max(0,MatchSimulation.ContactFallDuration-remaining);
                 if(actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel&&actor.tackleWithdrawFrom>0){
                     float withdrawal=Mathf.Min(actor.tackleWithdrawFrom,MatchSimulation.TackleRecovery*.35f);
@@ -274,7 +302,7 @@ namespace Touchline
                 if(celebrating&&i==activeAction){
                     // The turning clip needs a longer entry when joined after
                     // a shot, so its rotated pelvis does not snap into place.
-                    float entrySeconds=actionClip==CapturedTurnCelebration?.55f:.25f;
+                    float entrySeconds=actionClip==CapturedTurnCelebration?.55f:actionClip==KneeSlideClip?.4f:.25f;
                     actionWeights[i]=Mathf.SmoothStep(0,1,(context.reactionTime-celebrationEntryTime)/entrySeconds)*(1-Mathf.SmoothStep(0,1,(context.reactionTime-2.6f)/.4f));
                 }
                 // Do not start headers or body receptions before their physical action clock advances.
@@ -305,8 +333,11 @@ namespace Touchline
             float sideShare=Mathf.Clamp01(sideBlend),backShare=Mathf.Min(Mathf.Clamp01(backwardBlend),1-sideShare);
             float forward=free*(1-sideShare-backShare),back=free*backShare,lateral=free*sideShare;
             mecanimMixer.SetInputWeight(IdleInput,locomotion*(1-moveBlend));
-            mecanimMixer.SetInputWeight(JogInput,forward*(1-toRun));
-            mecanimMixer.SetInputWeight(RunInput,forward*toRun*(1-toSprint));
+            SpeedVariantWeights(poseSpeed,JogNaturalSpeed*JogSlowFactor,JogNaturalSpeed,JogNaturalSpeed*JogFastFactor,out float jogSlow,out float jogNormal,out float jogFast);
+            SpeedVariantWeights(poseSpeed,RunNaturalSpeed*RunSlowFactor,RunNaturalSpeed,RunNaturalSpeed*RunFastFactor,out float runSlow,out float runNormal,out float runFast);
+            float jogShare=forward*(1-toRun),runShare=forward*toRun*(1-toSprint);
+            mecanimMixer.SetInputWeight(JogInput,jogShare*jogNormal);mecanimMixer.SetInputWeight(JogSlowInput,jogShare*jogSlow);mecanimMixer.SetInputWeight(JogFastInput,jogShare*jogFast);
+            mecanimMixer.SetInputWeight(RunInput,runShare*runNormal);mecanimMixer.SetInputWeight(RunSlowInput,runShare*runSlow);mecanimMixer.SetInputWeight(RunFastInput,runShare*runFast);
             mecanimMixer.SetInputWeight(SprintInput,forward*toRun*toSprint);
             mecanimMixer.SetInputWeight(JogBackInput,back*(1-toRunBack));
             mecanimMixer.SetInputWeight(RunBackInput,back*toRunBack);
@@ -425,6 +456,28 @@ namespace Touchline
         // nouvelle direction (« Sprint Turn », 60° à droite ; miroir à gauche). Le lacet
         // visible suit celui du clip, mis à l'échelle de l'angle réel du virage, puis
         // rejoint l'orientation de présentation au fondu de sortie (toujours interpolé).
+        // Réaction à un but (scoreur : -1 = équipe qui encaisse, 2 = buteur) : clip choisi, ou null (pas de geste).
+        // Buteur à l'arrêt : captures du pack privé, puis poing levé et glissade à genoux (variété par numéro de geste), repli sur l'ancien choix.
+        // Buteur qui court : bras écartés. Équipe qui encaisse, à l'arrêt : abattement (tête basse, mains sur les hanches).
+        const float ArmsOutMinSpeed=1.5f; // m/s : en dessous, le buteur marche ou s'arrête
+        float armsOutPhase;
+        string ReactionClip(int sequence,float poseSpeed,int reaction)
+        {
+            if(reaction==-1)return poseSpeed<ReceiveMaxSpeed&&MecanimClips.ContainsKey(DejectedClip)?DejectedClip:null;
+            if(reaction!=2)return null;
+            if(poseSpeed>=ReceiveMaxSpeed)return poseSpeed>=ArmsOutMinSpeed&&MecanimClips.ContainsKey(ArmsOutRunClip)?ArmsOutRunClip:null;
+            return CelebrationClip(sequence);
+        }
+        string CelebrationClip(int sequence)
+        {
+            int pick=((sequence%4)+4)%4;
+            string wanted=pick==2?FistPumpClip:pick==3?KneeSlideClip:null;
+            if(wanted!=null&&MecanimClips.ContainsKey(wanted))return wanted;
+            string celebration=(sequence&1)==1&&MecanimClips.ContainsKey(CapturedTurnCelebration)?CapturedTurnCelebration:CapturedCelebration;
+            if(!MecanimClips.ContainsKey(celebration)&&MecanimClips.ContainsKey(VictoryClip))celebration=VictoryClip; // sans le pack prive : geste Mixamo « Victory »
+            return MecanimClips.ContainsKey(celebration)?celebration:null;
+        }
+
         const string SprintTurnClip="Sprint Turn";
         const float SprintTurnClipSide=1f;          // +1 : le clip d'origine tourne vers la droite (lacet mesuré +60°)
         const float SharpTurnMinSpeed=2.5f;         // m/s : en dessous, le pivot ordinaire suffit
@@ -443,17 +496,30 @@ namespace Touchline
         bool MecanimSharpTurn(Actor actor,float poseSpeed,bool carrying,out string clip)
         {
             clip=null;
-            if(actor.action!="run"||carrying){turning=false;return false;}
+            if(actor.action!="run"&&actor.action!="idle"||carrying){turning=false;return false;}
             if(turning){
                 // Le virage dure jusqu'à la fin du clip, fondu de sortie compris.
                 if(activeAction>=0&&activeAction==turnSlot&&actionLive[activeAction]&&mecanimActionKey!=null&&mecanimActionContact+mecanimActionElapsed<MecanimClips[mecanimActionKey].length-ActionFadeOut){clip=mecanimActionKey;return true;}
                 turning=false;return false;
             }
             float delta=Mathf.DeltaAngle(transform.eulerAngles.y,mecanimFacingTarget);
-            if(poseSpeed<SharpTurnMinSpeed||Mathf.Abs(delta)<SharpTurnMinAngle||Mathf.Abs(delta)>SharpTurnMaxAngle||backwardBlend>SharpTurnMaxBackward||sideBlend>SharpTurnMaxSide)return false;
-            clip=(delta>=0)==(SprintTurnClipSide>0)?SprintTurnClip:SprintTurnClip+" (miroir)";
+            if(backwardBlend>SharpTurnMaxBackward||sideBlend>SharpTurnMaxSide)return false;
+            string turnClip=TurnClipFor(actor.action=="run",poseSpeed,delta);
+            if(turnClip==null)return false;
+            clip=(delta>=0)==(SprintTurnClipSide>0)?turnClip:turnClip+" (miroir)";
             if(!MecanimClips.ContainsKey(clip)||ClipYawCurve(clip)==null){clip=null;return false;}
             turning=true;turnFrom=transform.eulerAngles.y;return true;
+        }
+
+        // Clip de virage selon la vitesse et l'écart de cap : virage en course (Sprint Turn) à partir de SharpTurnMinSpeed,
+        // sinon demi-tour sur place (Turn 180) ou quart de tour (Turn 90) ; null si le pivot ordinaire suffit ou si le clip manque.
+        const float ReverseTurnMinAngle=135f,SpotTurnMinAngle=65f; // ° d'écart entre le regard et la nouvelle direction
+        string TurnClipFor(bool running,float poseSpeed,float delta)
+        {
+            float angle=Mathf.Abs(delta);
+            if(poseSpeed>=SharpTurnMinSpeed)return running&&angle>=SharpTurnMinAngle&&angle<=SharpTurnMaxAngle?SprintTurnClip:null;
+            string clip=angle>=ReverseTurnMinAngle?Turn180Clip:angle>=SpotTurnMinAngle?Turn90Clip:null;
+            return clip!=null&&MecanimClips.ContainsKey(clip)?clip:null;
         }
 
         // Instant du clip de virage où il commence (un peu avant le début de sa rotation).

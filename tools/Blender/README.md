@@ -5,6 +5,7 @@ Outils Blender (module Python `bpy` 5.x, aucun GPU requis). Un seul processus a 
 | Script | Role |
 |---|---|
 | `audit_clips.py <dossier> <rapport.md> [rapport.json]` | Audit des 67 clips Mixamo (images/fps, vitesse du bassin, glissement des pieds d'appui, penetration, raccord de boucle, pics articulaires). Rapport : `Reports/clip-audit.md`. |
+| `../FbxCurves/` | Edition des courbes dans les FBX (sans export Blender), voir son README. |
 | `fbx_roundtrip.py <in.fbx> <out.fbx>` | Test d'aller-retour FBX (import puis export Blender). Resultat : non sur pour les clips Mixamo, voir le rapport. |
 | `make_stadium_modules.py <dossier>` | Genere les modules de stade (FBX + `manifest.json`) dans `unity/Touchline/Assets/Touchline/Resources/Models/Stadium/`. |
 | `render_previews.py <dossier>` | Apercus Workbench (`Previews/`). |

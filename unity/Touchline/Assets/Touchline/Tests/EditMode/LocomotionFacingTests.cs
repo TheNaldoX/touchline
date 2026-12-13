@@ -186,5 +186,20 @@ namespace Touchline.Tests
                 Assert.AreEqual(expected,view.transform.eulerAngles.y,.02f);
             }finally{Object.DestroyImmediate(go);}
         }
+        [TestCase(1.98f)][TestCase(2.1f)][TestCase(2.3f)][TestCase(2.5f)][TestCase(2.61f)][TestCase(1f)][TestCase(5f)]
+        public void SpeedVariantWeightsSumToOneAndFollowSpeed(float speed)
+        {
+            PlayerView.SpeedVariantWeights(speed,1.98f,2.3f,2.61f,out float slow,out float normal,out float fast);
+            Assert.AreEqual(1f,slow+normal+fast,1e-5f);Assert.That(slow,Is.InRange(0f,1f));Assert.That(fast,Is.InRange(0f,1f));
+            Assert.IsTrue(slow==0||fast==0,"Only the two neighbouring cadences blend");
+            if(speed<=1.98f)Assert.AreEqual(1f,slow,1e-5f);if(speed>=2.61f)Assert.AreEqual(1f,fast,1e-5f);if(Mathf.Approximately(speed,2.3f))Assert.AreEqual(1f,normal,1e-5f);
+        }
+        [Test]
+        public void IdleVariantsKeepHalfOfThePlayersOnTheOriginalIdle()
+        {
+            var counts=new System.Collections.Generic.Dictionary<string,int>();
+            for(int id=0;id<2800;id++){string name=PlayerView.IdleVariant(id);counts[name]=counts.TryGetValue(name,out int n)?n+1:1;}
+            Assert.AreEqual(3,counts.Count);Assert.AreEqual(1400,counts["Soccer Idle"]);Assert.AreEqual(700,counts["Soccer Idle Look Around"]);Assert.AreEqual(700,counts["Soccer Idle Weight Shift"]);
+        }
     }
 }

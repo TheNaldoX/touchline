@@ -91,3 +91,24 @@ Piste si le proprietaire veut quand meme corriger : editer les courbes directeme
 | Transition | no | 24 | 30 | 0.22 | 0.07/0.33 | 0.35/1.16 | 0.0/0.0 | 0 | - | pied pose p95 1.2 m/s [voulu] |
 | Two Cycle Sprint | yes | 33 | 30 | 6.36 | 0.59/1.27 | 0.19/0.30 | 0.0/0.0 | 24 | 10.5 deg (x0.2) | pied pose p95 1.3 m/s [defaut]; 24 pics articulaires [info] |
 | Victory | no | 136 | 30 | 0.07 | 0.01/0.03 | 0.01/0.02 | 0.0/0.0 | 0 | - | - |
+
+
+## Mise a jour feat/fbx-curves (courbes editees dans les FBX)
+Les 3 clips au defaut mineur ont ete corriges par edition directe des courbes (`tools/FbxCurves`, lecture/ecriture FBX identique a l'octet, aucun export Blender) : approche du pied d'appui amortie et jambe recalculee par IK (bassin et orientation du pied inchanges), boucle fermee (derniere image = premiere). Dribble pied droit p95 3,06 -> 0,20 m/s, Two Cycle Sprint pied gauche 1,27 -> 0,81 m/s, raccords 3,7 / 10,6 / 10,5 deg -> fermes. Audit relance sur les 79 clips (12 nouveaux, tous sans penetration ni pied d'appui qui glisse hors geste voulu) ; la glissade a genoux patine pendant la descente (voulu).
+| clip | used | fr | fps | hips m/s | slide L mean/p95 | slide R mean/p95 | pen cm L/R | jitter | seam (ratio) | issues |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Celebration Arms Out Run | no | 89 | 30 | 4.42 | 0.12/0.14 | 0.03/0.05 | 0.0/0.0 | 16 | - | 16 pics articulaires [info] |
+| Celebration Fist Pump | no | 100 | 30 | 0.28 | 0.05/0.18 | 0.06/0.24 | 0.0/0.0 | 0 | - | - |
+| Celebration Knee Slide | no | 96 | 30 | 0.00 | 0.09/0.70 | 0.07/0.54 | 0.0/0.0 | 0 | - | - |
+| Dejected Idle | no | 187 | 30 | 0.33 | 0.04/0.13 | 0.05/0.21 | 0.0/0.0 | 0 | 0.0 deg (x0.0) closed | - |
+| Dribble | yes | 53 | 30 | 2.79 | 0.08/0.16 | 0.13/0.20 | 0.0/0.0 | 0 | 0.0 deg (x0.0) closed | - |
+| Jog Forward Fast | no | 23 | 30 | 2.94 | 0.11/0.15 | 0.03/0.03 | 0.0/0.1 | 0 | 0.0 deg (x0.0) closed | - |
+| Jog Forward Slow | no | 30 | 30 | 2.23 | 0.11/0.18 | 0.04/0.09 | 0.0/0.0 | 0 | 0.0 deg (x0.0) closed | - |
+| Jog Strafe Right | yes | 23 | 30 | 2.41 | 0.33/0.45 | 0.21/0.38 | 0.0/0.0 | 0 | 0.0 deg (x0.0) closed | - |
+| Soccer Idle Look Around | no | 187 | 30 | 0.33 | 0.04/0.13 | 0.05/0.21 | 0.0/0.0 | 0 | 0.0 deg (x0.0) closed | - |
+| Soccer Idle Weight Shift | no | 187 | 30 | 0.33 | 0.04/0.13 | 0.05/0.21 | 0.0/0.0 | 0 | 0.0 deg (x0.0) closed | - |
+| Standard Run Fast | no | 20 | 30 | 5.12 | 0.15/0.18 | 0.07/0.11 | 0.0/0.1 | 3 | 0.0 deg (x0.0) closed | - |
+| Standard Run Slow | no | 27 | 30 | 3.74 | 0.13/0.20 | 0.05/0.09 | 0.0/0.0 | 2 | 0.0 deg (x0.0) closed | - |
+| Turn 180 | no | 34 | 30 | 0.00 | 0.00/0.00 | 0.00/0.00 | 0.0/0.0 | 0 | - | - |
+| Turn 90 | no | 24 | 30 | 0.00 | 0.00/0.00 | 0.00/0.00 | 0.0/0.0 | 1 | - | - |
+| Two Cycle Sprint | yes | 33 | 30 | 6.36 | 0.48/0.81 | 0.19/0.30 | 0.0/0.0 | 25 | 0.0 deg (x0.0) closed | 25 pics articulaires [info] |
