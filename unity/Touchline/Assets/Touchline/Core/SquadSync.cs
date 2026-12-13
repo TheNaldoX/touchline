@@ -55,6 +55,12 @@ namespace Touchline.Core
         static int BirthYear(string d)=>d!=null&&d.Length>=4&&int.TryParse(d.Substring(0,4),out var y)?y:0;
         static int PlayerYear(PlayerData p)=>BirthYear(!string.IsNullOrEmpty(p.evidence?.birthDate)?p.evidence.birthDate:p.birthDate);
 
+        // Noms de clubs trop differents pour la similarite (article Wikipedia -> nom du jeu).
+        static readonly Dictionary<string,string> ClubAliases=new Dictionary<string,string>
+        {
+            {"Rodez AF","Rodez Aveyron"},{"Hertha BSC","Hertha Berlin"},{"KRC Genk","Racing Genk"},{"Oud-Heverlee Leuven","OH Leuven"},{"Vitória S.C.","Vitória de Guimaraes"},
+            {"Kasımpaşa S.K.","Kasimpasa"},{"Amed S.F.K.","Amed SFK"},{"Erzurumspor F.K.","Erzurum BB"},{"1. FC Köln","FC Cologne"},{"FC Schalke 04","Schalke 04"},
+        };
         // Appariement club Wikipedia -> club du jeu (un pour un, meilleur score d'abord, meme championnat de preference).
         public static Dictionary<WikiClub,ClubData> MatchClubs(Database db,IEnumerable<WikiClub> wiki,SquadSyncReport rep=null)
         {
@@ -62,7 +68,7 @@ namespace Touchline.Core
             foreach(var w in wiki)
                 foreach(var c in db.clubs.Where(c=>!c.reserve))
                 {
-                    float s=ClubNameMatch.Similarity(w.title,c.name);
+                    float s=ClubNameMatch.Similarity(ClubAliases.TryGetValue(w.title??"",out var al)?al:w.title,c.name);
                     if(s<ClubMatchMinimum)continue;
                     if(c.league==w.league)s+=.15f;else if(!string.IsNullOrEmpty(w.league)&&LeagueCountry(c.league)!=LeagueCountry(w.league))s-=.35f;
                     pairs.Add((s,w,c));
@@ -97,6 +103,8 @@ namespace Touchline.Core
                 {
                     var k=Classify(w,out var li);entries.Add(new Entry{club=kv.Key,game=kv.Value,w=w,kind=k,loanIn=li});
                 }
+            // Un meme joueur peut figurer deux fois dans un article (effectif et jeunes, ou prets) : on garde l'entree active, sinon la premiere.
+            entries=entries.GroupBy(e=>e.club.title+"|"+OpenDataImporter.Norm(TitleName(e.w))).Select(g=>g.OrderBy(e=>e.kind==Kind.Active?0:e.kind==Kind.LoanOut?1:2).First()).ToList();
             // 1. Appariement joueur par joueur (meilleur score global d'abord, un joueur du jeu = une entree).
             var cand=new List<(float s,Entry e,PlayerData p)>();
             foreach(var e in entries)
@@ -153,19 +161,6 @@ namespace Touchline.Core
                 }
                 else cr.kept.Add(p.name);
             }
-            // Ajouts : entrees actives sans joueur du jeu.
-            foreach(var g in entries.Where(e=>e.kind==Kind.Active&&e.match==null).GroupBy(e=>e.game.id))
-            {
-                var cr=clubReports[g.Key];if(cr.skipped)continue;
-                foreach(var e in g)
-                {
-                    // numeros hauts ou absents = jeunes ou joueurs hors effectif professionnel : non crees
-                    if(!int.TryParse(e.w.number,out var shirt)||shirt<1||shirt>MaxCreatedNumber)continue;
-                    // un joueur liste par deux clubs (pret) n'est cree qu'une fois
-                    var np=NewPlayer(e,asOf);
-                    if(rep.addedIds.Contains(np.id)||byId.ContainsKey(np.id))continue;created.Add((np,e.game,e.club));createdNumber[np.id]=e.w.number;cr.added.Add(np.name);rep.addedIds.Add(np.id);
-                }
-            }
             // Departs : joueurs du jeu dans un club suivi, ni apparies ni dans la liste (hors jeunes).
             var listed=new HashSet<string>(entries.Where(e=>e.match!=null).Select(e=>e.match.id));
             foreach(var cr in rep.clubs.Where(c=>!c.skipped))
@@ -176,6 +171,21 @@ namespace Touchline.Core
                     if(p.age<=YouthMaxAge&&p.rating<YouthKeepBelowRating){cr.kept.Add(p.name+" (jeune, hors liste)");continue;}
                     if(removeAllowed!=null&&!removeAllowed(cr.clubId,p)){cr.kept.Add(p.name+" (conservé)");continue;}
                     toRemove.Add(p.id);cr.removed.Add(p.name);rep.removedIds.Add(p.id);
+                }
+            }
+            // Ajouts : entrees actives sans joueur du jeu.
+            int squadSize(string club)=>players.Count(p=>p.team==club&&!toRemove.Contains(p.id))+created.Count(x=>x.club.id==club);
+            foreach(var g in entries.Where(e=>e.kind==Kind.Active&&e.match==null).GroupBy(e=>e.game.id))
+            {
+                var cr=clubReports[g.Key];if(cr.skipped)continue;
+                foreach(var e in g.OrderBy(x=>int.TryParse(x.w.number,out var sn)?sn:999))
+                {
+                    if(squadSize(g.Key)>=MaxSquad)break;   // plus de place : les numeros les plus bas (effectif professionnel) d'abord
+                    // numeros hauts ou absents = jeunes ou joueurs hors effectif professionnel : non crees
+                    if(!int.TryParse(e.w.number,out var shirt)||shirt<1||shirt>MaxCreatedNumber)continue;
+                    // un joueur liste par deux clubs (pret) n'est cree qu'une fois
+                    var np=NewPlayer(e,asOf);
+                    if(rep.addedIds.Contains(np.id)||byId.ContainsKey(np.id))continue;created.Add((np,e.game,e.club));createdNumber[np.id]=e.w.number;cr.added.Add(np.name);rep.addedIds.Add(np.id);
                 }
             }
             // Joueurs du jeu apparies uniquement a une entree « pret » ou « jeune » : restent ou ils sont.
