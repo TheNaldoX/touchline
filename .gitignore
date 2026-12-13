@@ -65,3 +65,5 @@ desktop.ini
 
 # Outils .NET hors Unity : leurs projets sont versionnés
 !tools/**/*.csproj
+__pycache__/
+*.pyc

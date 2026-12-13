@@ -17,6 +17,7 @@ JOBS = {
 for name, (side, plants, seam) in JOBS.items():
     p = os.path.join(D, name + ".fbx")
     c = fbxanim.Clip(p)
+    if abs(c.R[:, :, :][:, 0] - c.R[:, :, :][:, -1]).max() < 1e-3: print(name, "deja corrige, ignore"); continue
     worst = 0.0
     for kw, kp, lift in plants: worst = max(worst, edits.plant_blend(c, side, kw, kp, lift))
     edits.close_seam(c, seam)
