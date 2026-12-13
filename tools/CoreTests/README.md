@@ -1,6 +1,6 @@
 # Tests du Core hors Unity
 
-Exécute les tests EditMode qui ne dépendent que de `Touchline.Core` (620 tests à ce jour),
+Exécute les tests EditMode qui ne dépendent que de `Touchline.Core` (plus de 1400 tests à ce jour),
 sans lancer Unity, en quelques secondes :
 
 ```

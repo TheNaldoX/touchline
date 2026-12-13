@@ -128,3 +128,5 @@ Staff spécialisé IA (`AiClubStaff`, enveloppe 30 % de recettes/52/40, effets p
 
 ## Profondeur du club (feat/club-depth, Claude, 2026-12-13)
 Réserve/U19 simulés en bloc, fin de contrat (Bosman, rappels, libres), reconversions, notifications locales, match rapide, 5 emplacements, 3 défis : docs/CLUB_DEPTH.md. Moteur intact (Calibration 1x100 identique). Hooks : `ClubDepthDay` dans ManagementDay, `TransferBudget` (défi sans budget), `RecordWorldMatch` (défi), retraites (2 appels), `PromoteYouth`. Limites : UI vue par la CI seulement, notifications sans alarme programmée, adversaires réserve = force estimée sans effectif.
+## Vie du match (feat/match-life, Claude, 2026-12-13)
+Inscriptions/homegrown, jour de clôture horaire, rapport d'adversaire, médias et rumeurs : docs/MATCH_LIFE.md, Core/MatchLife/, Runtime/MatchLifeUI.cs, tests MatchLifeTests (31). Moteur inchangé (seul `OpponentTactic` devient public). Limites : parcours de formation dérivé de l'identifiant tant qu'un joueur n'a pas bougé, UI compilée par la CI seulement, listes IA non sauvegardées et sans effet sur leur force. Suite possible : effets sportifs des listes IA, captures film/ui-match-life.

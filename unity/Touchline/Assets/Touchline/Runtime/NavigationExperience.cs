@@ -75,7 +75,7 @@ namespace Touchline
             var groups=new[]{
                 (title:"ÉQUIPE PREMIÈRE",items:new[]{"Effectif","Équipes","Statistiques","Tactique","Match","Calendrier","Santé","Staff et délégation","Vestiaire"}),
                 (title:"CONSTRUIRE LE CLUB",items:new[]{"Recrutement","Fins de contrat","Formation","Finances","Direction","Infrastructures"}),
-                (title:"VIE DU MANAGER",items:new[]{"Messages","Presse","Carrière","Coulisses"}),
+                (title:"VIE DU MANAGER",items:new[]{"Messages","Presse","Vie du match","Carrière","Coulisses"}),
                 (title:"VOTRE PARTIE",items:new[]{"Club","Réglages","Changer de club"})};
             void Entry(VisualElement parent,string id){var button=Button(parent,PageLabel(id),()=>Navigate(id));button.AddToClassList("directory-entry");button.tooltip=DirectoryHint(id);if(id==page)button.AddToClassList("active");}
             void Populate(){list.Clear();string query=search.value.Trim();int count=0;
@@ -87,6 +87,7 @@ namespace Touchline
         static string DirectoryHint(string id)=>id switch{
             "Équipes"=>"Première équipe, réserve et U19 : effectifs, championnats simulés, statistiques estimées et mouvements de joueurs",
             "Fins de contrat"=>"Précontrats étrangers (Bosman), joueurs à approcher, marché des joueurs libres et reconversions d’anciens joueurs",
+            "Vie du match"=>"Rapport d’adversaire, inscriptions des joueurs, jour de clôture du mercato, journalistes et rumeurs",
             "Vestiaire"=>"Planning d’entraînement, progression, humeur, promesses, conférences de presse et contrats",
             "Recrutement"=>"Transferts, prêts, contrats, agents et recruteurs", "Finances"=>"Budget, sponsors, billetterie et naming", "Statistiques"=>"Buteurs, passeurs et meilleures notes du club", "Direction"=>"Conseil, stade, supporteurs, boutique, fondation et légendes", "Staff et délégation"=>"Entraînement, adjoint, déléguer les responsabilités", "Santé"=>"Blessures et soins médicaux", "Infrastructures"=>"Stade, installations et projets", "Formation"=>"Centre de formation et jeunes", "Tactique"=>"Composition, onze et consignes", "Calendrier"=>"Compétitions, préparation et amicaux", "Réglages"=>"Graphismes, animations, son et taille", _=>PageLabel(id)};
         void MatchOptions()
