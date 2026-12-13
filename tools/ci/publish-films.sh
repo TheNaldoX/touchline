@@ -2,7 +2,7 @@
 # Publie le contenu de <source> dans films/<nom>/ de la branche "films" (même convention que match-film.yml).
 # Usage : tools/ci/publish-films.sh <nom> <dossier source>   (GITHUB_TOKEN et GITHUB_REPOSITORY requis)
 set -u
-name="$1"; src="$2"; pub="$(mktemp -d)/publish"
+name="$1"; src="$(cd "$2" && pwd)"; pub="$(mktemp -d)/publish"
 url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 if git ls-remote --exit-code "$url" films >/dev/null 2>&1; then git clone -q --depth 1 --branch films "$url" "$pub"
 else git init -q "$pub" && git -C "$pub" checkout -q --orphan films && git -C "$pub" remote add origin "$url"; fi

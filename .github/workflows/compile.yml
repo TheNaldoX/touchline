@@ -132,7 +132,7 @@ jobs:
           out="$RUNNER_TEMP/compile-out"; mkdir -p "$out"
           log="$GITHUB_WORKSPACE/compile-editor.log"
           if [ -f "$log" ]; then
-            grep -nE "error CS|Exception|Compilation failed|TOUCHLINE_|warning CS" "$log" | grep -v "Licensing" | head -150 > "$out/editor-errors.txt" || true
+            grep -nE "error CS|Exception:|Exception \(|Compilation failed|compiler errors|TOUCHLINE_|warning CS" "$log" | grep -v "Licensing" | head -150 > "$out/editor-errors.txt" || true
             tail -n 80 "$log" > "$out/editor-log-tail.txt"
           fi
           [ -f "$out/editor-errors.txt" ] || echo "(aucun journal d'éditeur)" > "$out/editor-errors.txt"
