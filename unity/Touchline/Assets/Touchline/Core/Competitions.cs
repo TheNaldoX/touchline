@@ -8,7 +8,7 @@ namespace Touchline.Core
     {
         public string id,league,home,away,date,venue,source,winner,tie;
         public int day,round,hg,ag,penHome,penAway,leg;
-        public bool published,played,knockout,neutral,fixedWindow;
+        public bool published,played,knockout,neutral,fixedWindow,replay;
     }
     [Serializable] public class Standing { public string club;public int played,won,draw,lost,gf,ga,points; }
     [Serializable] public class Division { public string id;public List<string> clubs=new List<string>(); }
@@ -97,6 +97,7 @@ namespace Touchline.Core
         public void GenerateSeasonForTests(Database db)=>GenerateSeason(db,false);
         void GenerateSeason(Database db,bool initial)
         {
+            cupDb=db;
             world.fixtures.Clear();world.cups.Clear();world.promotionPairs.Clear();world.splits.Clear();world.seasonEnd=DayOf(new DateTime(world.year+1,6,15));
             foreach(var division in world.divisions){
                 var imported=initial&&world.year==2026?(db.fixtures??Array.Empty<Fixture>()).Where(f=>f.league==division.id&&division.clubs.Contains(f.home)&&division.clubs.Contains(f.away)).ToArray():Array.Empty<Fixture>();
@@ -143,17 +144,18 @@ namespace Touchline.Core
         }
         void ScheduleCup(Tournament cup,List<string> ids,int day,bool twoLegs)
         {
-            cup.seeds.Clear();if(!cup.european&&ids.Count>1){ids=ids.ToList();for(int j=ids.Count-1;j>0;j--){int k=(int)(Roll()*(j+1));var tmp=ids[j];ids[j]=ids[k];ids[k]=tmp;}int rounds=(int)Math.Ceiling(Math.Log(cup.entrants.Count,2));int first=DayOf(new DateTime(world.year,10,6)),last=DayOf(new DateTime(world.year+1,5,20));day=Math.Max(day,first+(last-first)*cup.stage/Math.Max(1,rounds-1));}if(ids.Count==1){FinishCup(cup,ids[0]);return;}
+            cup.seeds.Clear();if(!cup.european&&ids.Count>1){ids=ids.ToList();for(int j=ids.Count-1;j>0;j--){int k=(int)(Roll()*(j+1));var tmp=ids[j];ids[j]=ids[k];ids[k]=tmp;}ids=CupDrawOrder(ids);int rounds=(int)Math.Ceiling(Math.Log(cup.entrants.Count,2));int first=DayOf(new DateTime(world.year,10,6)),last=DayOf(new DateTime(world.year+1,5,20));day=Math.Max(day,first+(last-first)*cup.stage/Math.Max(1,rounds-1));}if(ids.Count==1){FinishCup(cup,ids[0]);return;}
             if(cup.european&&world.year==2026){int stage=Math.Min(4,Math.Max(0,cup.stage));int[] months={2,3,4,4,6};int[] days=cup.id=="ucl"?new[]{17,10,7,28,5}:new[]{18,11,8,29,cup.id=="uecl"?2:26};if(cup.id=="uel"&&stage==4)months[4]=5;day=DayOf(new DateTime(2027,months[stage],days[stage]));}
             // Byes reduce non-power-of-two fields before the next complete round.
             int power=1;while(power*2<ids.Count)power*=2;int games=ids.Count==power*2?ids.Count/2:ids.Count-power;
             for(int i=0;i<games;i++){
-                var h=ids[i];var a=ids[ids.Count-1-i];string tie=cup.id+"-"+cup.stage+"-"+i;
+                var h=ids[i];var a=ids[ids.Count-1-i];string tie=cup.id+"-"+cup.stage+"-"+i;if(!cup.european&&ClubTier(a)>ClubTier(h)){var swap=h;h=a;a=swap;}
                 var f=AddFixture(cup.id,h,a,day,cup.stage,true,twoLegs?1:0,tie);f.neutral=ids.Count==2;f.fixedWindow=cup.european&&world.year==2026;if(f.fixedWindow)f.source="Créneau UEFA 2026/27 · affiche issue de votre carrière";
                 if(f.neutral&&f.fixedWindow)f.venue=cup.id=="ucl"?"Estadio Metropolitano, Madrid":cup.id=="uel"?"Stadion Frankfurt":"Beşiktaş Park, Istanbul";
                 if(twoLegs){var second=AddFixture(cup.id,a,h,day+7,cup.stage,true,2,tie);second.fixedWindow=f.fixedWindow;second.source=f.source;}
             }
             cup.seeds.AddRange(ids.Skip(games).Take(ids.Count-games*2));
+            if(!cup.european)AnnounceCupDraw(cup,day);
         }
         void FinishCup(Tournament cup,string winner){cup.finished=true;world.honours.Add(new Honour{year=world.year,club=winner,competition=cup.id});if(winner==club){Account(life.revenue/100,"Prime de titre • "+cup.id);Mail("Présidence","Un trophée pour le club","Félicitations pour ce titre. Il rejoint le palmarès de votre carrière.");}}
         void ProgressCups()
@@ -200,13 +202,14 @@ namespace Touchline.Core
             if(f.played)throw new InvalidOperationException("Résultat déjà enregistré.");if(home<0||away<0)throw new ArgumentException("Score invalide.");
             f.hg=home;f.ag=away;f.played=true;
             FoFixtureCommitted(f);
+            if(f.knockout&&f.leg==0&&!f.replay&&home==away&&CupHasReplay(f)){ScheduleReplay(f);return;}
             if(f.knockout&&f.leg!=1){int h=home,a=away;var first=world.fixtures.FirstOrDefault(x=>x.tie==f.tie&&x.leg==1);if(first!=null){h+=first.ag;a+=first.hg;}
                 if(h==a){f.penHome=3+(int)(Roll()*3);f.penAway=f.penHome+(Roll()<.5f?-1:1);f.winner=f.penHome>f.penAway?f.home:f.away;}else f.winner=h>a?f.home:f.away;
             }
         }
         void WorldDay(Database db)
         {
-            if(world==null)return;
+            if(world==null)return;cupDb=db;
             var due=world.fixtures.Where(f=>!f.played&&f.day<=life.day&&(world.managerStatus!="employed"||f.home!=club&&f.away!=club)).OrderBy(f=>f.day).ToArray();
             if(due.Length>0)fixtureDaySquads=db.players.GroupBy(p=>p.team??"").ToDictionary(g=>g.Key,g=>g.ToList());
             try{foreach(var f in due){SimulateFixture(db,f);if(f.home==club)Account(GateIncome(),"Billetterie • match dirigé par le successeur");}}
