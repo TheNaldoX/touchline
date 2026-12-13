@@ -25,11 +25,13 @@ namespace Touchline
             if(!compact&&Career.world!=null)items=new[]{"Club","Effectif","Tactique","Match","Calendrier","Recrutement","Formation","Finances","Direction","Messages","Plus"};
             foreach(var item in items){if(!compact&&Career.world!=null&&(item=="Effectif"||item=="Recrutement"))Text(nav,item=="Effectif"?"SPORTIF":"DÉVELOPPEMENT","nav-group");string label=PageLabel(item);var b=Button(nav,label,()=>{if(item=="Plus")MoreMenu();else Navigate(item);});b.name="manager-nav-"+item;b.tooltip=item=="Plus"?"Tous les menus et recherche":DirectoryHint(item);if(item==page||item=="Plus"&&!items.Contains(page))b.AddToClassList("active");if(item=="Messages"&&Career.life.messages.Any(m=>!m.read)){b.AddToClassList("unread-nav");int unread=Career.life.messages.Count(m=>!m.read);b.tooltip=unread+" message(s) non lu(s)";if(!compact){var badge=Text(b,unread>99?"99+":unread.ToString(),"manager-nav-badge");badge.pickingMode=PickingMode.Ignore;}}}
             if(!compact){var spacer=new VisualElement();spacer.style.flexGrow=1;nav.Add(spacer);Text(nav,"CARRIÈRE "+(Career.world?.year??2026),"nav-caption");Button(nav,"Changer de club",()=>Navigate("Changer de club"));Text(nav,"Hors connexion","nav-caption");}
-            if(compact&&page!="Match"){var strip=new ScrollView(ScrollViewMode.Horizontal){name="quick-bar"};strip.AddToClassList("quick-bar");strip.horizontalScrollerVisibility=ScrollerVisibility.Hidden;
-                foreach(var id in QuickAccess.Pick(recentPages,items,page,8)){var target=id;var chip=Button(strip.contentContainer,PageLabel(id),()=>Navigate(target));chip.AddToClassList("quick-chip");chip.name="quick-chip-"+id;chip.tooltip=DirectoryHint(id);}
+            if(compact&&page!="Match"){var strip=new VisualElement{name="quick-bar"};strip.AddToClassList("quick-bar");
+                foreach(var id in QuickAccess.Pick(recentPages,items,page,QuickBarChips)){var target=id;var chip=Button(strip,PageLabel(id),()=>Navigate(target));chip.AddToClassList("quick-chip");chip.name="quick-chip-"+id;chip.tooltip=DirectoryHint(id);}
                 shell.Add(strip);}
             content=new VisualElement();content.AddToClassList("content");shell.Add(content);
         }
+        // Puces de la rangée d'accès rapide (plié) : quatre tiennent côte à côte sans qu'aucune soit coupée ; le reste est dans « Plus ».
+        const int QuickBarChips=4;
         void MoreMenu()=>ClubDirectory();
         void RunDecision(Action action)=>RunDecision(action,Message);
         bool deferNextSave;
