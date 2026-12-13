@@ -25,7 +25,7 @@ namespace Touchline.Core
         public List<PromotionPair> promotionPairs=new List<PromotionPair>();public List<SplitGroup> splits=new List<SplitGroup>();
         public List<PlayerData> rosterChanges=new List<PlayerData>();
         public List<ClubDevelopmentReference> developmentReferences=new List<ClubDevelopmentReference>();
-        public List<AiClubAccount> aiAccounts=new List<AiClubAccount>();public List<AiTransferRecord> aiTransfers=new List<AiTransferRecord>();public bool initialAiEmployment;
+        public AiDepthState aiDepth=new AiDepthState();public List<AiClubAccount> aiAccounts=new List<AiClubAccount>();public List<AiTransferRecord> aiTransfers=new List<AiTransferRecord>();public bool initialAiEmployment;
         public List<Employment> contracts=new List<Employment>();public List<ScoutReport> reports=new List<ScoutReport>();
         public List<ScoutMission> scoutMissions=new List<ScoutMission>();
         public List<TransferOffer> offers=new List<TransferOffer>();public List<YouthPath> youth=new List<YouthPath>();
@@ -192,6 +192,7 @@ namespace Touchline.Core
             if(homeRested>0)home=Strength(db,f.home,homeRested);if(awayRested>0)away=Strength(db,f.away,awayRested);
             float diff=(home-away)/22;
             CommitFixture(f,Poisson(Mathx.Clamp(1.45f+diff,.25f,3.4f)),Poisson(Mathx.Clamp(1.1f-diff,.25f,3.1f)));
+            RecordAiFixtureStats(db,f,homeRested,awayRested);
         }
         public void CommitFixture(Fixture f,int home,int away)
         {
@@ -248,6 +249,7 @@ namespace Touchline.Core
         void NewSeason(Database db)
         {
             foreach(var d in world.divisions){var table=Table(d.id);if(table.Count>0){world.honours.Add(new Honour{year=world.year,club=table[0].club,competition=d.id});d.clubs=table.Select(t=>t.club).ToList();}}
+            AiStatsSeasonEnd(db);
             FoSeasonEnd(db);
             ApplyMeritRevenue(db);
             // Direct exchanges between loaded adjacent tiers. Association-specific play-offs are documented separately.

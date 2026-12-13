@@ -15,7 +15,7 @@ namespace Touchline.Core
     {
         public int price,availableDay;public float occupancy,supporterTrustChange;public long netIncome;
     }
-    [Serializable] public class Employment { public string player,club,parent,role="rotation";public int until,parentUntil,loanUntil,retirement=-1,joined,appearancesAtSigning,wageChangeDay;public long wage,appearanceBonus,releaseClause,originalWage,nextWage;public bool estimated=true,aiRelease,loanAppearanceTracking,loanAppearanceHistoryEstimated;public PlayingTimeUsage playingTime;public MarketTerms terms;public LoanContractConditions parentConditions,purchaseConditions;public bool parentConditionsUnavailable;public string conditionsSource; public bool IsLoan=>!string.IsNullOrEmpty(parent); }
+    [Serializable] public class Employment { public string player,club,parent,role="rotation";public int until,parentUntil,loanUntil,retirement=-1,joined,appearancesAtSigning,wageChangeDay;public long wage,appearanceBonus,releaseClause,originalWage,nextWage,goalBonus,cleanSheetBonus;public bool estimated=true,aiRelease,loanAppearanceTracking,loanAppearanceHistoryEstimated;public PlayingTimeUsage playingTime;public MarketTerms terms;public LoanContractConditions parentConditions,purchaseConditions;public bool parentConditionsUnavailable;public string conditionsSource; public bool IsLoan=>!string.IsNullOrEmpty(parent); }
     [Serializable] public class ScoutReport { public string player,club,scout,mission;public int started,due,confidence,judging,lastObserved,depth;public float estimate,potential,uncertainty,potentialUncertainty;public string advice;public AttributeValue[] observedAttributes;public bool attributesObserved; }
     [Serializable] public class TransferOffer { public string player,seller,status="pending",role,saleReason;public int due,years,attempts;public long fee,wage,bonus,clause;public bool loan,renewal,precontract;public int joinDay;public string destination;public MarketTerms terms;public long saleInitialFee,saleAsking;public int saleResponseDay;public ContractExtras extras; }
     [Serializable] public class YouthPath { public string player,mentor,focus="balanced",group="academy";public int minutes,lastReview,loanAppearances,loanReviewedThrough=-1;public float progress; public string trainingLoad="standard"; public int trainingSessions,seniorMinutes,trackedLoanMinutes,lastAcademyDay=-1; }
@@ -286,6 +286,7 @@ namespace Touchline.Core
             FrontOfficeMonth(db);
             ImportFreeAgents(db);
             ProcessAiEmployment(db);
+            AiDepthDay(db);
             MarketDay(db);
             if(life.day%30==0)foreach(var slot in new[]{"maillot","équipementier","naming"})if(!world.sponsors.Any(s=>s.slot==slot&&s.status!="expired")){world.sponsors.Add(new CommercialDeal{name="Horizon · "+slot+" · "+world.year,slot=slot,annual=Math.Max(10000,life.revenue*(slot=="maillot"?50:slot=="naming"?12:25)/1000),years=2});}
             ScoutingDay(db);

@@ -410,6 +410,7 @@ namespace Touchline.Core
         public bool PrepareCompactSave()
         {
             if(world==null||saveBaseline==null||saveBaseline.Count==0||packedRoster!=null)return false;
+            FlushAiStats();
             CompactSave.Pack(this,saveBaseline);
             packedRoster=world.rosterChanges;packedContracts=world.contracts;packedFixtures=world.fixtures;
             world.rosterChanges=new List<PlayerData>();world.contracts=new List<Employment>();world.fixtures=new List<Fixture>();

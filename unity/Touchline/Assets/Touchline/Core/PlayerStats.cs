@@ -11,6 +11,7 @@ namespace Touchline.Core
         public int season,apps,minutes,goals,assists,cleanSheets,yellows,reds,saves,tackles;
         public int keyPasses;                 // passes menant à un tir (buts compris) ; absent des anciennes sauvegardes : 0
         public float ratingSum;               // somme des notes de match (note moyenne = ratingSum / apps)
+        public bool estimated;                // vrai si une partie des matchs vient d'une estimation (match des autres clubs résolu sans le moteur)
         public float Rating=>apps>0?ratingSum/apps:0;
     }
     // Ce qu'un joueur a fait dans un match (entrée de la note).
@@ -119,8 +120,9 @@ namespace Touchline.Core
             string GroupOf(string id)=>PlayerStats.Group(db.Find(id)?.position);
             var lines=PlayerStats.FromMatch(match.used,match.events,0,match.HalfDuration*2f,gf,ga,GroupOf);
             foreach(var l in lines){var p=db.Find(l.id);if(p==null||p.team!=club)continue;PlayerStats.Add(playerStats,l,p.name,club,GroupOf(l.id),world.year);}
+            RecordOpponentStats(db,f,PlayerStats.FromMatch(match.used,match.events,1,match.HalfDuration*2f,ga,gf,GroupOf));
             return lines;
         }
-        public List<PlayerStatLine> PlayerStatHistory(string id)=>PlayerStats.History(playerStats,id);
+        public List<PlayerStatLine> PlayerStatHistory(string id)=>AnyPlayerStatHistory(id);
     }
 }
