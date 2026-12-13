@@ -109,7 +109,7 @@ namespace Touchline
             var panel=Modal(won?"Défi réussi":"Défi terminé");panel.name="challenge-end";Text(panel,preset.name,"section-title");
             var body=Scroll(panel);foreach(var line in Career.ChallengeReport(Database).Skip(2))Text(body,line,"muted");
             Text(body,won?"Bravo : vous pouvez poursuivre cette carrière librement.":"Vous pouvez poursuivre la carrière ou revenir au menu pour tenter un autre défi.","body-text");
-            Button(panel,"Poursuivre la carrière",()=>{Career.AcknowledgeChallenge();CloseModal();Save();}).AddToClassList("primary");
+            Button(panel,"Poursuivre la carrière",()=>{Career.AcknowledgeChallenge();CloseModal();SaveSoon();}).AddToClassList("primary");
             Button(panel,"Menu principal",()=>{Career.AcknowledgeChallenge();CloseModal();ReturnToLaunchMenu();});
         }
     }

@@ -61,7 +61,7 @@ namespace Touchline.Core
 
         // ---- Unity-compatible field model ---------------------------------
         static readonly Dictionary<Type,FieldInfo[]> fieldCache=new Dictionary<Type,FieldInfo[]>();
-        static FieldInfo[] Fields(Type t)
+        internal static FieldInfo[] Fields(Type t)
         {
             lock(fieldCache){
                 if(fieldCache.TryGetValue(t,out var f))return f;

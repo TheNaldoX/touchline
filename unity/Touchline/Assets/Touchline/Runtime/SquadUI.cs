@@ -80,7 +80,7 @@ namespace Touchline
         // Épingle ou retire un joueur, enregistre et confirme par un toast ; ne reconstruit pas l'écran.
         void ToggleFavouriteUI(string id)
         {
-            bool now=Career.ToggleFavourite(id);Save();Toast((Database.Find(id)?.name??"Joueur")+(now?" ajouté aux favoris":" retiré des favoris"));
+            bool now=Career.ToggleFavourite(id);SaveSoon();Toast((Database.Find(id)?.name??"Joueur")+(now?" ajouté aux favoris":" retiré des favoris"));
             squadSelect?.Invoke(squadSelected);
         }
         sealed class SquadPlayerRow:VisualElement

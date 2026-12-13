@@ -30,6 +30,7 @@ namespace Touchline.Core
         public string club;
         public List<PlayingTimeGame> games=new List<PlayingTimeGame>();
         public void Add(bool started,float minutes){if(games==null)games=new List<PlayingTimeGame>();games.Add(new PlayingTimeGame{started=started,minutes=(int)Math.Floor(Mathx.Clamp(minutes,0,130)+.001f)});while(games.Count>12)games.RemoveAt(0);}
+        public PlayingTimeUsage SaveCopyOf(){var c=(PlayingTimeUsage)MemberwiseClone();if(games!=null){c.games=new List<PlayingTimeGame>(games.Count);for(int i=0;i<games.Count;i++)c.games.Add(games[i]==null?null:new PlayingTimeGame{started=games[i].started,minutes=games[i].minutes});}return c;}
         public PlayingTimeUsage Copy()=>new PlayingTimeUsage{club=club,games=(games??new List<PlayingTimeGame>()).Select(g=>new PlayingTimeGame{started=g.started,minutes=g.minutes}).ToList()};
     }
     public partial class Career

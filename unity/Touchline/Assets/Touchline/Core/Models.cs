@@ -33,6 +33,15 @@ namespace Touchline.Core
             copy.evidence=evidence==null?null:new PlayerIdentityEvidence{birthDate=evidence.birthDate};
             return copy;
         }
+        // Instantané de sauvegarde : valeurs et tableaux de petite taille copiés, attributs laissés à null (copiés à part, voir BinarySave).
+        public PlayerData CopyWithoutAttributes()
+        {
+            var copy=(PlayerData)MemberwiseClone();
+            copy.positions=positions?.ToArray();
+            copy.evidence=evidence==null?null:new PlayerIdentityEvidence{birthDate=evidence.birthDate};
+            copy.attributes=null;
+            return copy;
+        }
         public float Attribute(string key)
         {
             if (attributes != null) foreach (var a in attributes) if (a.key == key) return Math.Min(99,a.value+development);

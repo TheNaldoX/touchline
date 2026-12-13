@@ -25,6 +25,7 @@ static class P{
  static void InjuryLine(Database db,Career c,string club,int year,ref int seen){var cases=c.life.medical;int n=cases.Count-seen;seen=cases.Count;var fresh=cases.Skip(cases.Count-n).ToArray();var squad=db.players.Where(p=>p.team==club).ToArray();Console.WriteLine($"  Blessures {year} : {n} cas ({fresh.Count(x=>x.surgery)} graves), durée moyenne {(n>0?fresh.Average(x=>x.total):0):0.0} j ; fragilité moyenne de l'effectif {(squad.Length>0?squad.Average(p=>p.injuryProneness):0):0.00}");}
  static void FoLine(Career c){var fo=c.frontOffice;if(fo==null)return;Console.WriteLine($"  Front Office {c.world.year} : fortune {M(fo.personalFortune)}, parts {fo.stakePercent:0.#} %, abonnés {fo.followers:N0}, humeur {fo.fanMood:0}, capacité {c.world.capacity:N0}, trésorerie {M(c.life.cash)}, dette {M(c.world.debt)}, confiance {c.life.boardTrust:0}, statut {c.world.managerStatus}");}
  static int Main(string[] a){
+  {int bf=Array.IndexOf(a,"--benchfile");if(bf>=0)return BenchFile(a[bf+1]);}
   if(a.Length==2&&a[0]=="--export-generated"){
    if(File.Exists(a[1]))throw new IOException("Le catalogue existe déjà : ne pas remplacer une version figée.");
    var generated=new Database{leagues=Array.Empty<LeagueData>(),clubs=Array.Empty<ClubData>(),players=Array.Empty<PlayerData>()};GeneratedWorld.Expand(generated);
@@ -33,7 +34,7 @@ static class P{
   }
   int seasons=a.Length>0&&int.TryParse(a[0],out var s)?s:3;string club=a.Length>1&&!a[1].StartsWith("--")?a[1]:"176";bool engine=a.Contains("--engine"),worldOnly=a.Contains("--world");
   int si=Array.IndexOf(a,"--seed");uint seed=si>=0?uint.Parse(a[si+1]):1;
-  bool saveCheck=a.Contains("--savecheck");string dbText=File.ReadAllText(FindDatabase());
+  bool saveCheck=a.Contains("--savecheck")||a.Contains("--savebench");string dbText=File.ReadAllText(FindDatabase());
   // --savecheck : base lue comme dans Unity (JsonUtility simulé), pour comparer les formats de sauvegarde à l'identique.
   var db=saveCheck?UnityEngine.JsonUtility.FromJson<Database>(dbText):JsonSerializer.Deserialize<Database>(dbText,new JsonSerializerOptions{IncludeFields=true});
   // Catalogue importé, sauf diagnostic explicite de la version 0.61.
@@ -93,7 +94,7 @@ static class P{
   if(recruit>=0)RecruitReport(db,c,recruit);
   if(a.Contains("--manager"))ActiveManager.Print();
   if(a.Contains("--depth"))DepthManager.Print();
-  if(saveCheck)return SaveCheck(c,dbText);
+  if(saveCheck)return a.Contains("--savebench")?SaveBench(c,dbText):SaveCheck(c,dbText);
   if(a.Contains("--savesize")){var t=System.Diagnostics.Stopwatch.StartNew();var json=UnityEngine.JsonUtility.ToJson(c);{var f1=Environment.GetEnvironmentVariable("CALIB_SAVEFILE");if(f1!=null)File.WriteAllText(f1+".end.json",json);}Console.WriteLine($"\nTaille de sauvegarde (format Unity) : {json.Length/1e6:0.0} Mo, sérialisée en {t.ElapsedMilliseconds} ms ; rosterChanges : {c.world.rosterChanges.Count} joueurs, contrats : {c.world.contracts.Count}, messages : {c.life.messages.Count}");}
   int di=Array.IndexOf(a,"--dump");if(di>=0)File.WriteAllLines(a[di+1],c.world.aiTransfers.Select(t=>t.year+" "+t.player+" "+t.seller+">"+t.buyer+" "+t.fee+" "+t.wage).Concat(db.players.OrderBy(p=>p.id,StringComparer.Ordinal).Select(p=>p.id+" "+p.team+" "+p.rating.ToString("R",CultureInfo.InvariantCulture)+" "+p.wage)));
   return 0;
@@ -114,6 +115,66 @@ static class P{
   s.yearTransfers=(c.world.aiTransfers??new List<AiTransferRecord>()).Where(t=>t.year==s.year).ToList();
   foreach(var cl in db.clubs.Where(x=>x.playable))s.league[cl.id]=cl.league;foreach(var p in db.players)if(p.team!=null&&p.team!="retired")s.people[p.id]=(p.age,p.rating,p.team);
   s.free=s.freeAgents;s.transfers=c.world.aiTransfers?.Count??0;return s;
+ }
+ // Égalité champ par champ (listes élément par élément) pour ne pas construire deux chaînes JSON de 100 Mo.
+ static bool SameCareer(Career a,Career b,Func<object,string> J){
+  bool ok=true;
+  void Compare(string name,object x,object y){
+   object Blank(object like)=>like is string?"":like is Array arr?Array.CreateInstance(arr.GetType().GetElementType(),0):CompactSave.Normalize(Activator.CreateInstance(like.GetType(),true));
+   if(x==null&&y!=null)x=Blank(y);
+   if(y==null&&x!=null)y=Blank(x);
+   if(x is System.Collections.IList lx&&y is System.Collections.IList ly){
+    if(lx.Count!=ly.Count){Console.WriteLine($"  {name} : {lx.Count} contre {ly.Count} éléments");ok=false;return;}
+    for(int i=0;i<lx.Count&&ok;i++)if(J(lx[i])!=J(ly[i])){Console.WriteLine($"  {name}[{i}] diffère");ok=false;}
+   }else if(J(x)!=J(y)){Console.WriteLine("  "+name+" diffère");ok=false;}
+  }
+  foreach(var f in typeof(Career).GetFields(BindingFlags.Public|BindingFlags.Instance).Where(f=>!f.IsNotSerialized&&f.Name!="world"))Compare(f.Name,f.GetValue(a),f.GetValue(b));
+  foreach(var f in typeof(CareerWorld).GetFields(BindingFlags.Public|BindingFlags.Instance).Where(f=>!f.IsNotSerialized&&!f.Name.StartsWith("compact")))Compare("world."+f.Name,f.GetValue(a.world),f.GetValue(b.world));
+  return ok;
+ }
+ // --savebench : coût d'une sauvegarde, anciens formats (JSON complet, JSON compact) contre le format binaire (SaveFile).
+ // Pour chaque format : temps sur le fil appelant, octets alloués (tous fils), taille ; puis rechargement et égalité des carrières.
+ static int SaveBench(Career c,string dbText){
+  var keep=Environment.GetEnvironmentVariable("BENCH_SAVEFILE");if(keep!=null){using(var fs=File.Create(keep))SaveFile.Write(fs,"{}",c.CaptureSaveSnapshot());Console.WriteLine("Carrière écrite : "+keep);}
+  var J=(Func<object,string>)(o=>UnityEngine.JsonUtility.ToJson(o));var sw=new System.Diagnostics.Stopwatch();
+  long Alloc()=>GC.GetTotalAllocatedBytes(true);
+  string Mb(long b)=>(b/1e6).ToString("0.0",CultureInfo.InvariantCulture)+" Mo";
+  GC.Collect();for(int warm=0;warm<2;warm++){J(c);if(c.PrepareCompactSave())c.RestoreAfterSave();var w=c.CaptureSaveSnapshot();using(var m=new MemoryStream())SaveFile.Write(m,"{}",w);}
+  GC.Collect();long a0=Alloc();sw.Restart();string full=J(c);long tFull=sw.ElapsedMilliseconds,aFull=Alloc()-a0;
+  GC.Collect();a0=Alloc();sw.Restart();bool packed=c.PrepareCompactSave();string compact;try{compact=J(c);}finally{if(packed)c.RestoreAfterSave();}long tCompact=sw.ElapsedMilliseconds,aCompact=Alloc()-a0;
+  CareerSaveSnapshot snap=null;long tSnap=long.MaxValue,aSnap=0;
+  for(int run=0;run<5;run++){GC.Collect();a0=Alloc();sw.Restart();var s1=c.CaptureSaveSnapshot();long t=sw.ElapsedMilliseconds;if(t<tSnap){tSnap=t;aSnap=Alloc()-a0;snap=s1;}}
+  string file=Path.Combine(Path.GetTempPath(),"tl-savebench-"+Guid.NewGuid().ToString("N")+".sav");
+  a0=Alloc();sw.Restart();using(var fs=new FileStream(file,FileMode.Create,FileAccess.Write)){SaveFile.Write(fs,"{}",snap);fs.Flush(true);}long tWrite=sw.ElapsedMilliseconds,aWrite=Alloc()-a0;long size=new FileInfo(file).Length;
+  Console.WriteLine($"\nSauvegarde — {c.world.rosterChanges.Count} joueurs modifiés, {c.world.contracts.Count} contrats, {c.world.fixtures.Count} matchs");
+  Console.WriteLine($"JSON complet   : {full.Length/1e6:0.0} M caractères ({Mb(full.Length*2L)} en mémoire), {tFull} ms sur le fil principal, {Mb(aFull)} alloués");
+  Console.WriteLine($"JSON compact   : {compact.Length/1e6:0.0} M caractères ({Mb(compact.Length*2L)} en mémoire), {tCompact} ms sur le fil principal (compactage inclus), {Mb(aCompact)} alloués");
+  Console.WriteLine($"Binaire        : fichier {Mb(size)} (gzip), instantané {tSnap} ms sur le fil principal ({Mb(aSnap)} alloués), écriture {tWrite} ms hors fil principal ({Mb(aWrite)} alloués)");
+  sw.Restart();Career back;using(var fs=File.OpenRead(file))back=SaveFile.Read(fs,out _);long tLoad=sw.ElapsedMilliseconds;
+  Console.WriteLine("  instantané (ms) : "+snap.Breakdown);
+  Console.WriteLine($"Chargement binaire : {tLoad} ms (JSON complet : voir --savecheck)");
+  File.Delete(file);
+  bool same=SameCareer(back,c,J);Console.WriteLine(same?"Rechargement binaire identique à la carrière en mémoire.":"ÉCHEC : le rechargement binaire diffère.");
+  // Ancien format -> binaire : une carrière lue depuis le JSON (complet et compact) puis enregistrée en binaire redonne la même carrière.
+  foreach(var (name,json) in new[]{("complet",full),("compact",compact)}){
+   var pristine=UnityEngine.JsonUtility.FromJson<Database>(dbText);var old=UnityEngine.JsonUtility.FromJson<Career>(json);
+   if(!CareerSaveRestore.TryRestore(pristine,old,out _)){Console.WriteLine("ÉCHEC : restauration JSON "+name);same=false;continue;}
+   using(var m=new MemoryStream()){SaveFile.Write(m,"{}",old.CaptureSaveSnapshot());m.Position=0;var migrated=SaveFile.Read(m,out _);bool ok=SameCareer(migrated,old,J);Console.WriteLine($"Migration JSON {name} -> binaire : "+(ok?"identique":"ÉCHEC"));same&=ok;}
+  }
+  return same?0:1;
+ }
+ // --benchfile fichier.sav : instantané d'une carrière déjà écrite (BENCH_SAVEFILE=... avec --savebench), sans resimuler ; détail par champ.
+ static int BenchFile(string path){
+  Career c;using(var fs=File.OpenRead(path))c=SaveFile.Read(fs,out _);
+  long Alloc()=>GC.GetTotalAllocatedBytes(true);var sw=new System.Diagnostics.Stopwatch();
+  CareerSaveSnapshot best=null;long bestMs=long.MaxValue,bestAlloc=0;
+  for(int run=0;run<7;run++){GC.Collect();long a0=Alloc();sw.Restart();var s1=c.CaptureSaveSnapshot();long t=sw.ElapsedTicks*1000/System.Diagnostics.Stopwatch.Frequency;if(t<bestMs){bestMs=t;bestAlloc=Alloc()-a0;best=s1;}}
+  Console.WriteLine($"Instantané : {bestMs} ms (meilleur de 7), {bestAlloc/1e6:0.0} Mo alloués ; {best.Breakdown}");
+  var model=TypeModel.Of(typeof(Career));var rows=new List<(string,double)>();
+  void Time(string name,object v,SaveDesc d){var w=new SaveWriter(Stream.Null);w.BeginSection();var t=System.Diagnostics.Stopwatch.StartNew();w.Value(v,d);w.Flush();rows.Add((name,t.Elapsed.TotalMilliseconds));}
+  foreach(var f in model.fields){if(f.name=="world"){foreach(var wf in TypeModel.Of(typeof(CareerWorld)).fields)Time("world."+wf.name,wf.info.GetValue(c.world),wf.desc);}else Time(f.name,f.info.GetValue(c),f.desc);}
+  foreach(var r in rows.OrderByDescending(r=>r.Item2).Take(12))Console.WriteLine($"  {r.Item1,-28}{r.Item2,8:0.0} ms");
+  return 0;
  }
  static int SaveCheck(Career c,string dbText){
   var J=(Func<object,string>)(o=>UnityEngine.JsonUtility.ToJson(o));var sw=System.Diagnostics.Stopwatch.StartNew();

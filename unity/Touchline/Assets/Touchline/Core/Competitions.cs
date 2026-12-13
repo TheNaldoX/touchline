@@ -4,11 +4,12 @@ using System.Linq;
 
 namespace Touchline.Core
 {
-    [Serializable] public class Fixture
+    [Serializable] public class Fixture:ISaveCopy
     {
         public string id,league,home,away,date,venue,source,winner,tie;
         public int day,round,hg,ag,penHome,penAway,leg;
         public bool published,played,knockout,neutral,fixedWindow,replay;
+        public object SaveCopy()=>MemberwiseClone();
     }
     [Serializable] public class Standing { public string club;public int played,won,draw,lost,gf,ga,points; }
     [Serializable] public class Division { public string id;public List<string> clubs=new List<string>(); }

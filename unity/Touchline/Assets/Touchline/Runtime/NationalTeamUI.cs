@@ -109,7 +109,7 @@ namespace Touchline
                 yield return null;
             }
             CloseModal();
-            try{Career.RecordNationalMatch(Database,sim.State);Save();Build();var last=Career.NationalStateView.fixtures.Where(f=>f.played&&f.viaEngine).OrderByDescending(f=>f.day).First();Message(Core.Career.NationLabel(last.home)+" "+last.hg+" – "+last.ag+" "+Core.Career.NationLabel(last.away)+(last.penHome+last.penAway>0?" ("+last.penHome+"-"+last.penAway+" tab)":""));}
+            try{Career.RecordNationalMatch(Database,sim.State);SaveSoon();Build();var last=Career.NationalStateView.fixtures.Where(f=>f.played&&f.viaEngine).OrderByDescending(f=>f.day).First();Message(Core.Career.NationLabel(last.home)+" "+last.hg+" – "+last.ag+" "+Core.Career.NationLabel(last.away)+(last.penHome+last.penAway>0?" ("+last.penHome+"-"+last.penAway+" tab)":""));}
             catch(Exception e){Message(e.Message);}
         }
 
