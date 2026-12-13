@@ -33,7 +33,7 @@ namespace Touchline.Editor
                     case 10:if(app.Career.lineup[9]!=benchId)throw new Exception("Direct selection failed");Capture("remplacement");Click("Sans ballon");break;
                     case 11:Click("Très haute");break;
                     case 12:if(app.Career.tactic.line!=1)throw new Exception("Instruction not applied");Capture("sans-ballon");Click("Avec ballon");break;
-                    case 13:Capture("avec-ballon");Click("Transitions");break;
+                    case 13:Capture("avec-ballon");Click("Phases");break;
                     case 14:Capture("transitions");Click("Composition");Resize(1080,2520);break;
                     case 15:Capture("portrait");drag=Root.Q("tactical-slot-8");Pointer(EventType.MouseDown,drag.worldBound.center);break;
                     case 16:Pointer(EventType.MouseUp,drag.worldBound.center);break;

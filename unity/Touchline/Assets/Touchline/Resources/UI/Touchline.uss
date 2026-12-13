@@ -1500,3 +1500,42 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .narrow .tac-side { flex-grow: 0; width: auto; min-width: 0; max-width: none; padding: 6px 0 0 0; }
 .narrow .tac-grid > .instruction-card { flex-basis: 100%; margin-right: 0; }
 .narrow .tac-field { left: 18px; right: 18px; }
+
+/* ===== Tactique : approfondissement (système, mentalité, jauges, analyse) ===== */
+.tac-formation { flex-direction: row; flex-wrap: nowrap; align-items: center; flex-shrink: 1; margin: 0 8px 0 0; }
+.tac-formation > .tac-pill { margin: 0; }
+.tac-gauge-box { width: 104px; margin-left: 8px; }
+.tac-gauge-label { font-size: 12px; color: rgb(140,161,181); margin: 0 0 2px 0; white-space: nowrap; }
+.tac-gauge { height: 8px; border-radius: 4px; background-color: rgb(30,48,66); overflow: hidden; margin: 2px 0; }
+.tac-gauge-fill { height: 100%; border-radius: 4px; }
+.tac-gauge-good { background-color: rgb(110,225,150); }
+.tac-gauge-mid { background-color: rgb(240,196,90); }
+.tac-gauge-low { background-color: rgb(235,110,110); }
+.tac-gauge-opponent .tac-gauge-fill { background-color: rgb(140,161,181); }
+.tac-mentality { flex-grow: 1; flex-shrink: 1; min-width: 220px; margin: 0 8px 0 0; }
+.tac-mentality-value { font-size: 13px; color: rgb(166,244,221); margin: 0; }
+.tac-slider { min-height: 48px; margin: 0; }
+.tac-group { font-size: 17px; -unity-font-style: bold; color: rgb(227,238,241); margin: 12px 0 4px 0; }
+.tac-sheet-detail { font-size: 12px; color: rgb(140,161,181); white-space: normal; }
+.tac-rich { min-height: 64px; }
+.tac-rich > .tac-gauge { width: 72px; flex-shrink: 0; margin-left: 10px; }
+.tac-finding { margin: 0 8px 8px 0; border-left-width: 4px; }
+.tac-finding-good { border-left-color: rgb(110,225,150); }
+.tac-finding-bad { border-left-color: rgb(240,196,90); }
+.tac-finding .section-title { font-size: 16px; margin-bottom: 4px; }
+.tac-suggestion { font-size: 13px; color: rgb(167,222,204); white-space: normal; margin-top: 4px; }
+.tac-versus { flex-wrap: nowrap; justify-content: space-around; align-items: center; margin-bottom: 8px; }
+.tac-mini-box { align-items: center; }
+.tac-mini { background-color: rgb(36,77,55); border-width: 1px; border-color: rgb(147,176,140); }
+.tac-mini-dot { position: absolute; width: 8px; height: 8px; border-radius: 4px; margin-left: -4px; margin-top: -4px; background-color: rgb(236,244,240); }
+.tac-duel { margin: 6px 0 2px 0; }
+.tac-duel-head { flex-wrap: nowrap; justify-content: space-between; }
+.tac-verdict { font-size: 12px; -unity-font-style: bold; margin: 0; padding: 1px 8px; border-radius: 8px; }
+.tac-verdict-good { background-color: rgb(28,65,60); color: rgb(110,225,150); }
+.tac-verdict-bad { background-color: rgb(80,40,40); color: rgb(235,150,150); }
+.tac-verdict-even { background-color: rgb(40,55,72); color: rgb(190,205,218); }
+.tac-stat-row { flex-wrap: nowrap; justify-content: flex-start; align-items: center; }
+.tac-stat-name { width: 86px; font-size: 15px; -unity-font-style: bold; flex-shrink: 0; }
+.narrow .tac-formation { flex-grow: 1; }
+.narrow .tac-mentality { flex-basis: 100%; margin: 0; }
+.narrow .tac-gauge-box { width: 92px; }

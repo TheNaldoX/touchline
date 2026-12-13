@@ -62,7 +62,7 @@ namespace Touchline
         void PlansTab()
         {
             var scroll=Scroll(content);tacticsOuter=scroll;var plans=Career.TacticPlans();
-            Text(scroll,"Enregistrez jusqu'à trois tactiques complètes (système, consignes, rôles, coups de pied arrêtés). En match, une touche sur A, B ou C sous la mentalité.","muted");var grid=Grid(scroll);
+            Text(scroll,"Enregistrez jusqu'à trois tactiques complètes (système, consignes, rôles, coups de pied arrêtés). En match, une touche sur A, B ou C sous la mentalité.","muted");var grid=Grid(scroll);PresetsSection(grid);
             for(int i=0;i<plans.Length;i++){int index=i;var plan=plans[i];var card=Card(grid,"instruction-card");char letter=(char)('A'+i);
                 Text(card,"Plan "+letter+(plan.used?" · "+plan.name:" · vide"),"section-title");
                 if(plan.used&&plan.tactic!=null)Text(card,plan.tactic.formation+" · mentalité "+PhoneShortcuts.MentalityLabels[PhoneShortcuts.NearestMentality(plan.tactic.mentality)].ToLowerInvariant()+" · "+plan.tactic.withoutBall.Count(x=>!string.IsNullOrEmpty(x.playerRole))+" rôle(s) défini(s)","muted");

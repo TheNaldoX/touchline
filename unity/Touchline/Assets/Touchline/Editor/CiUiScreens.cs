@@ -625,8 +625,12 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-roles");Click("Coups arrêtés");});
                 list.Add(()=>{Capture(screen.tag+"-cpa");Click("Avec ballon");});
                 list.Add(()=>{Capture(screen.tag+"-avec-ballon");Click("Sans ballon");});
-                list.Add(()=>{Capture(screen.tag+"-sans-ballon");Click("Transitions");});
-                list.Add(()=>{Capture(screen.tag+"-transitions");SetField("tacticalTab","Composition");});
+                list.Add(()=>{Capture(screen.tag+"-sans-ballon");Click("Phases");});
+                list.Add(()=>{Capture(screen.tag+"-phases");Click("Plans");});
+                list.Add(()=>{Capture(screen.tag+"-plans");Click("Adjoint");});
+                list.Add(()=>{Capture(screen.tag+"-adjoint");Click("Sans ballon");});
+                list.Add(()=>{Click("Système 4-3-3");});
+                list.Add(()=>{Capture(screen.tag+"-systemes");Root.Q("tactics-formation-sheet")?.RemoveFromHierarchy();SetField("tacticalTab","Composition");});
             }
             return list;
         }
