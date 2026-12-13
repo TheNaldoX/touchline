@@ -26,7 +26,7 @@ namespace Touchline.Core
 
     public static class SquadSync
     {
-        public const int MaxCreatedNumber=49,MinActiveToTrust=18,MaxSquad=36,YouthMaxAge=20,YouthKeepBelowRating=70;
+        public const int MinPlayerAge=14,MaxPlayerAge=45,MaxCreatedNumber=49,MinActiveToTrust=18,MaxSquad=36,YouthMaxAge=20,YouthKeepBelowRating=70;
         public const float ClubMatchMinimum=.62f;
         public const string RosterSourceLabel="Wikipédia (CC BY-SA 4.0), effectif actuel du club";
 
@@ -61,7 +61,7 @@ namespace Touchline.Core
         static readonly Dictionary<string,string> ClubAliases=new Dictionary<string,string>
         {
             {"Rodez AF","Rodez Aveyron"},{"Hertha BSC","Hertha Berlin"},{"KRC Genk","Racing Genk"},{"Oud-Heverlee Leuven","OH Leuven"},{"Vitória S.C.","Vitória de Guimaraes"},
-            {"Kasımpaşa S.K.","Kasimpasa"},{"Amed S.F.K.","Amed SFK"},{"Erzurumspor F.K.","Erzurum BB"},{"1. FC Köln","FC Cologne"},{"FC Schalke 04","Schalke 04"},
+            {"Kasımpaşa S.K.","Kasimpasa"},{"Amed S.F.K.","Amed SFK"},{"Erzurumspor F.K.","Erzurum BB"},{"1. FC Köln","FC Cologne"},{"FC Schalke 04","Schalke 04"},{"Deportivo Alavés","Alavés"},{"Deportivo de A Coruña","Deportivo"},
         };
         // Appariement club Wikipedia -> club du jeu (un pour un, meilleur score d'abord, meme championnat de preference).
         public static Dictionary<WikiClub,ClubData> MatchClubs(Database db,IEnumerable<WikiClub> wiki,SquadSyncReport rep=null)
@@ -95,6 +95,13 @@ namespace Touchline.Core
         // Applique la mise a jour. Modifie db.players (nouvelle instance de tableau) ; ne touche ni aux clubs ni aux championnats.
         public static SquadSyncReport Apply(Database db,WikiSquadFile file,string asOf,Func<string,PlayerData,bool> removeAllowed=null)
         {
+            // Date de naissance invraisemblable pour un joueur en activite (lien Wikipedia vers un homonyme) : ignoree, avec l'identifiant Wikidata.
+            int refYear=BirthYear(asOf);
+            foreach(var w in file.clubs.SelectMany(c=>c.players))
+            {
+                int y=BirthYear(w.birthDate);
+                if(y>0&&refYear>0&&(refYear-y<MinPlayerAge||refYear-y>MaxPlayerAge)){w.birthDate=null;w.qid=null;}
+            }
             var rep=new SquadSyncReport{asOf=asOf};var players=db.players.ToList();var byId=players.ToDictionary(p=>p.id);
             var clubMap=MatchClubs(db,file.clubs,rep);
             var index=new Dictionary<string,List<PlayerData>>();

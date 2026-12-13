@@ -110,6 +110,13 @@ namespace Touchline.Tests
    var rep=SquadSync.Apply(db,file,"2026-12-13");
    Assert.AreEqual(0,rep.addedIds.Count);Assert.AreEqual(0,rep.removedIds.Count);
   }
+  [Test] public void ImplausibleWikidataBirthDateOfNamesakeIsIgnored()
+  {
+   var (db,file)=World();
+   file.clubs[0].players=file.clubs[0].players.Concat(new[]{new WikiPlayer{name="Homonyme Nouveau",wikiTitle="Homonyme Nouveau",pos="MF",section="Current squad",number="30",birthDate="1960-06-03",qid="Q1"}}).ToArray();
+   SquadSync.Apply(db,file,"2026-12-13");
+   var p=db.players.First(x=>x.name=="Homonyme Nouveau");Assert.AreEqual(24,p.age);Assert.Greater(p.rating,40);Assert.Greater(p.value,0);
+  }
   [Test] public void LoanAndSectionClassification()
   {
    Assert.AreEqual("Non documentée",Nationalities.Name("ZZZ"));Assert.AreEqual("France",Nationalities.Name("FRA"));
