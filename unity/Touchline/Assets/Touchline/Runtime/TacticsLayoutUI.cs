@@ -79,26 +79,20 @@ namespace Touchline
         }
 
         // Terrain à gauche (déplié) ou en haut (plié), puis un unique panneau défilant.
-        ScrollView TacticsWorkspace(bool withPitch,bool withBall,bool allowPlacement)
+        VisualElement TacticsWorkspace(bool withPitch,bool withBall,bool allowPlacement)
         {
+            if(root.ClassListContains("narrow")){
+                var page=Scroll(content);tacticsOuter=page;
+                if(withPitch){var top=new VisualElement();top.AddToClassList("tac-pitch-holder");top.style.flexGrow=0;top.style.flexShrink=0;top.style.height=Mathf.Clamp(root.resolvedStyle.height*TacNarrowPitchShare,TacNarrowPitchMin,TacNarrowPitchMax);page.Add(top);CreateTacticalPitch(top,withBall,allowPlacement);top.RegisterCallback<GeometryChangedEvent>(_=>FitTacticalPitch(top));}
+                var below=new VisualElement();below.AddToClassList("tactics-bench");below.AddToClassList("tac-side");page.Add(below);return below;
+            }
             var ws=new VisualElement();ws.AddToClassList("tactics-workspace");ws.AddToClassList("tac-workspace");content.Add(ws);
             if(withPitch){var holder=new VisualElement();holder.AddToClassList("tac-pitch-holder");ws.Add(holder);CreateTacticalPitch(holder,withBall,allowPlacement);holder.RegisterCallback<GeometryChangedEvent>(_=>FitTacticalPitch(holder));}
-            var side=Scroll(ws);side.AddToClassList("tactics-bench");side.AddToClassList("tac-side");tacticsOuter=side;
-            if(root.ClassListContains("narrow")){var fixedHolder=ws.Q(className:"tac-pitch-holder");ws.RegisterCallback<GeometryChangedEvent>(_=>FitNarrowWorkspace(ws,fixedHolder));ws.schedule.Execute(()=>FitNarrowWorkspace(ws,fixedHolder)).StartingIn(50);}
-            return side;
+            var side=Scroll(ws);side.AddToClassList("tactics-bench");side.AddToClassList("tac-side");tacticsOuter=side;return side;
         }
 
-        // Plié : hauteur explicite jusqu'à la barre du bas (le terrain en haut, le panneau défilant dessous).
-        // Fraction de la hauteur du plan de travail donnée au terrain.
-        const float TacNarrowPitchShare=.46f;
-        void FitNarrowWorkspace(VisualElement ws,VisualElement holder)
-        {
-            if(ws.panel==null)return;float limit=root.worldBound.yMax;
-            foreach(var bar in new[]{root.Q(className:"navigation"),root.Q(className:"quick-bar")})if(bar!=null&&bar.worldBound.yMin>ws.worldBound.yMin)limit=Mathf.Min(limit,bar.worldBound.yMin);
-            float h=Mathf.Max(220,limit-ws.worldBound.yMin-8);
-            if(Mathf.Abs(ws.resolvedStyle.height-h)>1){ws.style.height=h;ws.style.flexGrow=0;ws.style.flexShrink=0;}
-            if(holder!=null){float ph=h*TacNarrowPitchShare;if(Mathf.Abs(holder.resolvedStyle.height-ph)>1){holder.style.height=ph;holder.style.flexGrow=0;holder.style.flexShrink=0;}}
-        }
+        // Plié : le terrain garde une hauteur proportionnelle à l'écran ; la page défile d'un seul bloc.
+        const float TacNarrowPitchShare=.45f,TacNarrowPitchMin=280f,TacNarrowPitchMax=460f;
 
         // Le terrain remplit la zone disponible en gardant ses proportions : jamais coupé.
         void FitTacticalPitch(VisualElement holder)
