@@ -1,0 +1,157 @@
+# Simulation sans Unity : tools/CoreTests, tools/Calibration (4 graines x 100 en parallèle), tools/SeasonSim (2 saisons),
+# et --matchup facultatif. Déclenchement : pousser une branche "sim/<nom>" (ajouter "+matchup" au nom pour le matchup)
+# ou "Run workflow" sur main. Résultat : branche "films", dossier films/sim-<nom>/summary.md (+ sorties brutes).
+name: Simulation
+
+on:
+  push:
+    branches: ['sim/**']
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Nom du dossier de résultats : films/sim-<nom>/'
+        required: true
+        default: 'main'
+        type: string
+      matches:
+        description: 'Matchs par graine de calibration'
+        required: false
+        default: '100'
+        type: string
+      matchup:
+        description: 'Lancer aussi --matchup (100 matchs)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sim-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: '1'
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      name: ${{ steps.v.outputs.name }}
+      matches: ${{ steps.v.outputs.matches }}
+      matchup: ${{ steps.v.outputs.matchup }}
+    steps:
+      - id: v
+        env:
+          REF: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+          I_NAME: ${{ inputs.name }}
+          I_MATCHES: ${{ inputs.matches }}
+          I_MATCHUP: ${{ inputs.matchup }}
+        run: |
+          if [ "$EVENT" = push ]; then n="${REF#sim/}"; mu=false; case "$n" in *+matchup) mu=true; n="${n%+matchup}";; esac; m=100
+          else n="$I_NAME"; mu="$I_MATCHUP"; m="${I_MATCHES:-100}"; fi
+          n="$(echo "$n" | tr -c 'a-zA-Z0-9.\n-' '-')"
+          { echo "name=$n"; echo "matches=$m"; echo "matchup=$mu"; } >> "$GITHUB_OUTPUT"
+
+  coretests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: CoreTests
+        working-directory: tools/CoreTests
+        run: |
+          set +e; dotnet run -c Release 2>&1 | tee "$RUNNER_TEMP/coretests.txt"; rc=${PIPESTATUS[0]}
+          echo "exit=$rc" >> "$RUNNER_TEMP/coretests.txt"; mkdir -p "$GITHUB_WORKSPACE/out"; cp "$RUNNER_TEMP/coretests.txt" "$GITHUB_WORKSPACE/out/"
+          exit 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sim-coretests
+          path: out/coretests.txt
+
+  calibration:
+    needs: meta
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Calibration graine ${{ matrix.seed }}
+        working-directory: tools/Calibration
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          dotnet run -c Release -- ${{ needs.meta.outputs.matches }} ${{ matrix.seed }} 2>&1 | tee "$GITHUB_WORKSPACE/out/calib-seed-${{ matrix.seed }}.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sim-calib-${{ matrix.seed }}
+          path: out/calib-seed-${{ matrix.seed }}.txt
+
+  seasonsim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: SeasonSim 2 saisons
+        working-directory: tools/SeasonSim
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          set +e; dotnet run -c Release -- 2 2>&1 | tee "$GITHUB_WORKSPACE/out/seasonsim.txt"; rc=${PIPESTATUS[0]}; echo "exit=$rc" >> "$GITHUB_WORKSPACE/out/seasonsim.txt"; exit 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sim-seasonsim
+          path: out/seasonsim.txt
+
+  matchup:
+    needs: meta
+    if: needs.meta.outputs.matchup == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Matchup
+        working-directory: tools/Calibration
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          dotnet run -c Release -- --matchup 100 1 "$RUNNER_TEMP/matchup.csv" 2>&1 | tee "$GITHUB_WORKSPACE/out/matchup.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sim-matchup
+          path: out/matchup.txt
+
+  publish:
+    needs: [meta, coretests, calibration, seasonsim, matchup]
+    if: always() && needs.meta.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sim-*
+          path: parts
+          merge-multiple: true
+      - name: Résumé et publication dans la branche films
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NAME: ${{ needs.meta.outputs.name }}
+        run: |
+          python3 tools/ci/sim_summary.py parts "$NAME" >/dev/null
+          cat parts/summary.md >> "$GITHUB_STEP_SUMMARY"
+          tools/ci/publish-films.sh "sim-$NAME" parts
