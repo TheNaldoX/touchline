@@ -70,7 +70,7 @@ namespace Touchline
             var metrics=gameObject.AddComponent<QaMetrics>();
             QaProbe.Mark("START","pass="+pass+" screen="+Screen.width+"x"+Screen.height+" dpi="+Screen.dpi+" gpu="+SystemInfo.graphicsDeviceName+" api="+SystemInfo.graphicsDeviceType+" dev="+Debug.isDebugBuild);
             QaProbe.Context="launch-menu";yield return new WaitForSecondsRealtime(3);QaShot("menu");
-            QaProbe.Context="create-career";launchDraftManager="QA";CreateLaunchCareer();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
+            QaProbe.Context="create-career";launchDraftManager="QA";launchBusy=true;yield return CreateLaunchCareerSteps();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
             if(!careerSelected){QaProbe.Mark("ERROR","career not created");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("bureau");
             foreach(var screen in new[]{"Effectif","Direction","Statistiques","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}

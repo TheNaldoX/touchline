@@ -10,7 +10,7 @@ namespace Touchline
 {
     public sealed partial class TouchlineApp
     {
-        bool launchMenuVisible=true,careerSelected,validatedPrimary,lastCareerSaveSucceeded,launchBusy;
+        Label launchBusyLabel;bool launchMenuVisible=true,careerSelected,validatedPrimary,lastCareerSaveSucceeded,launchBusy;
         string launchTab="Accueil",launchResumePage="Club",launchDraftManager="Victor",launchDraftClub="176",launchClubQuery="",launchLeague="Toutes";
         bool launchDraftReveal;
         Database launchCatalogue,bootCatalogue; // bootCatalogue : base chargée au démarrage, encore intacte ; consommée par la première nouvelle carrière (évite un second décodage de 58 Mo)
@@ -56,7 +56,7 @@ namespace Touchline
             if(brandTexture!=null){var brand=new Image{image=brandTexture,scaleMode=ScaleMode.ScaleToFit,uv=new Rect(.055f,.22f,.89f,.56f),name="launch-brand-image",tooltip="Touchline"};brand.AddToClassList("launch-brand-image");header.Add(brand);}
             else Text(header,"T /  TOUCHLINE","launch-brand");
             Text(header,"VOTRE HISTOIRE COMMENCE ICI","launch-kicker");
-            if(launchBusy){var loading=Card(shell,"launch-loading");Heading(loading,"Préparer votre carrière");Text(loading,"Initialisation du club, des effectifs et du calendrier…","muted");return;}
+            if(launchBusy){var loading=Card(shell,"launch-loading");Heading(loading,"Préparer votre carrière");launchBusyLabel=Text(loading,"Initialisation du club, des effectifs et du calendrier…","muted");return;}
             if(launchTab!="Accueil"){
                 var top=Row(shell,"launch-page-heading");Button(top,"‹  Menu principal",()=>{launchTab="Accueil";BuildLaunchMenu();}).name="launch-back";
                 Text(top,launchTab,"section-title");content=new VisualElement{name="launch-page-content"};content.AddToClassList("launch-page-content");shell.Add(content);
@@ -154,21 +154,37 @@ namespace Touchline
             Button(panel,"Annuler",CloseModal).name="launch-new-cancel";
             var confirm=Button(panel,"Créer cette carrière",()=>{CloseModal();launchBusy=true;BuildLaunchMenu();root.schedule.Execute(CreateLaunchCareer).StartingIn(60);});confirm.name="launch-new-confirm";confirm.AddToClassList("primary");
         }
-        void CreateLaunchCareer()
+        void CreateLaunchCareer()=>StartCoroutine(CreateLaunchCareerSteps());
+        // Création en étapes : chaque étape lourde (décodage, base de sauvegarde, monde, écriture) a sa propre image, et le texte
+        // de progression est rafraîchi entre deux : aucune image ne bloque plus que l'étape la plus longue.
+        System.Collections.IEnumerator CreateLaunchCareerSteps()
         {
             var oldCareer=Career;var oldDatabase=Database;bool oldSelected=careerSelected;
-            try{
-                if(!validatedPrimary&&File.Exists(SavePath))ValidatePrimaryBeforeReplacement();
-                Database db;Career state;
-                using(QaProbe.Stage("career.load")){db=bootCatalogue??TouchlineCatalogue.Load();bootCatalogue=null;}
-                using(QaProbe.Stage("career.baseline"))state=new Career{club=launchDraftClub,manager=launchDraftManager.Trim(),revealAttributes=launchDraftReveal,saveBaseline=SaveBaseline.From(db),youthGenerationFromYear=Core.Career.ImportedRosterYear+1};
-                using(QaProbe.Stage("career.select"))state.lineup=Core.Career.Select(db,state.club,state.tactic);
-                using(QaProbe.Stage("career.ensureLife"))state.EnsureLife(db);
-                using(QaProbe.Stage("career.ensureWorld"))if(!VisualValidation)state.EnsureWorld(db);
-                Database=db;Career=state;historyClub=null;careerSelected=true;launchMenuVisible=false;using(QaProbe.Stage("career.save"))Save();
-                if(!lastCareerSaveSucceeded)throw new IOException("La nouvelle carrière n’a pas pu être enregistrée.");
-                if(arena!=null)Destroy(arena.gameObject);arena=null;launchCatalogue=null;launchBusy=false;page="Club";launchTab="Accueil";using(QaProbe.Stage("career.build"))Build();
-            }catch(Exception error){Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;launchMenuVisible=true;launchBusy=false;BuildLaunchMenu();Message(error.Message);}
+            Database db=null;Career state=null;SaveBaseline baseline=null;
+            void Progress(string text){if(launchBusyLabel!=null)launchBusyLabel.text=text;}
+            string failure=null;
+            foreach(var step in new[]{"Lecture de la base…","Préparation des sauvegardes…","Création du monde…","Enregistrement…"}){
+                Progress(step);yield return null;yield return null; // laisser l'interface se redessiner avant l'étape
+                try{
+                    switch(step[0]){
+                        case 'L':if(!validatedPrimary&&File.Exists(SavePath))ValidatePrimaryBeforeReplacement();using(QaProbe.Stage("career.load")){db=bootCatalogue??TouchlineCatalogue.Load();bootCatalogue=null;}break;
+                        case 'P':using(QaProbe.Stage("career.baseline"))baseline=SaveBaseline.From(db);break;
+                        case 'C':
+                            state=new Career{club=launchDraftClub,manager=launchDraftManager.Trim(),revealAttributes=launchDraftReveal,saveBaseline=baseline,youthGenerationFromYear=Core.Career.ImportedRosterYear+1};
+                            using(QaProbe.Stage("career.select"))state.lineup=Core.Career.Select(db,state.club,state.tactic);
+                            using(QaProbe.Stage("career.ensureLife"))state.EnsureLife(db);
+                            using(QaProbe.Stage("career.ensureWorld"))if(!VisualValidation)state.EnsureWorld(db);break;
+                        default:
+                            Database=db;Career=state;historyClub=null;careerSelected=true;launchMenuVisible=false;using(QaProbe.Stage("career.save"))Save();
+                            if(!lastCareerSaveSucceeded)throw new IOException("La nouvelle carrière n’a pas pu être enregistrée.");break;
+                    }
+                }catch(Exception error){failure=error.Message;}
+                if(failure!=null)break;
+            }
+            if(failure!=null){Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;launchMenuVisible=true;launchBusy=false;BuildLaunchMenu();Message(failure);yield break;}
+            yield return null;
+            try{if(arena!=null)Destroy(arena.gameObject);arena=null;launchCatalogue=null;launchBusy=false;page="Club";launchTab="Accueil";using(QaProbe.Stage("career.build"))Build();}
+            catch(Exception error){Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;launchMenuVisible=true;launchBusy=false;BuildLaunchMenu();Message(error.Message);}
         }
         void ValidatePrimaryBeforeReplacement()
         {
