@@ -148,7 +148,7 @@ namespace Touchline.Tests
         {
             var p=db.players.First(x=>x.team=="c0");p.rating=78;c.playerStats.Add(new PlayerStatLine{id=p.id,club="c0",apps=Career.LegendApps+10,season=2026});
             Assert.IsTrue(c.IsClubLegend(p,"c0",true));Assert.IsFalse(c.IsClubLegend(db.players.First(x=>x.team=="c1"),"c0",true));
-            c.EnsureStaffMarket(db);int tries=0;PlayerData legend=p;
+            c.EnsureStaffMarket(db);PlayerData legend=p;
             for(int i=0;i<40&&!c.Depth().secondCareers.Any(s=>s.player==legend.id);i++){c.world.year=2026+i;c.SecondCareerAtRetirement(db,legend,"c0");}   // chance elevee (legende), annee differente = tirage different
             var s2=c.Depth().secondCareers.FirstOrDefault(s=>s.player==p.id);Assert.IsNotNull(s2);Assert.IsTrue(s2.legend);
             Assert.IsTrue(c.life.messages.Any(m=>m.subject.StartsWith("Légende du club")));
