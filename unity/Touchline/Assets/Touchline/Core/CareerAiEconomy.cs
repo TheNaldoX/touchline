@@ -17,6 +17,14 @@ namespace Touchline.Core
     public partial class Career
     {
         // Contrat initial d'un joueur d'un club IA : fin de contrat Transfermarkt si elle est dans 5 ans au plus, sinon échéance stable déduite de l'identifiant.
+        // Applique un pret deja en cours de la base importee : contrat du club d'accueil, retour au club parent a la date de fin.
+        void ApplyInitialLoans(Database db)
+        {
+            if(db.initialLoans==null)return;var loans=db.initialLoans.Where(l=>l!=null&&l.player!=null).GroupBy(l=>l.player).ToDictionary(g=>g.Key,g=>g.Last());
+            foreach(var c in world.contracts)
+                if(loans.TryGetValue(c.player,out var l)&&!c.IsLoan&&c.club!=l.parent&&db.Find(c.player)?.team==c.club&&DateTime.TryParse(l.until,System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out var end))
+                {c.parent=l.parent;c.parentUntil=Math.Max(c.until,DayOf(end));c.until=c.parentUntil;c.loanUntil=DayOf(end);c.originalWage=c.wage;}
+        }
         Employment InitialAiEmployment(PlayerData p)=>new Employment{player=p.id,club=p.team,wage=p.wage,until=DayOf(DateTime.TryParse(p.contractUntil,System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out var tmEnd)&&tmEnd.Year>world.year&&tmEnd.Year<=world.year+5?tmEnd:new DateTime(world.year+1+(int)(StableIdentity(p.id)%4),6,30)),estimated=true};
         public void EnsureAiClubAccounts(Database db)
         {
@@ -24,7 +32,7 @@ namespace Touchline.Core
             if(!world.initialAiEmployment){
                 var registered=new HashSet<string>(world.contracts.Select(c=>c.player));var clubIds=new HashSet<string>(db.clubs.Select(t=>t.id));
                 foreach(var p in db.players)if(clubIds.Contains(p.team)&&registered.Add(p.id))world.contracts.Add(InitialAiEmployment(p));
-                world.initialAiEmployment=true;
+                ApplyInitialLoans(db);world.initialAiEmployment=true;
             }
             Dictionary<string,long> grouped=null;
             var known=new HashSet<string>(world.aiAccounts.Select(a=>a.club));

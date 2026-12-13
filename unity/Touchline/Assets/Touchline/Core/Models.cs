@@ -72,6 +72,8 @@ namespace Touchline.Core
     }
     [Serializable] public class ClubData { public string id, name, league, country,countrySource,countryAsOf, color, logo, financeSource,stadium,stadiumSource,capacitySource,sourceSeason,rosterSource,rosterAsOf,referenceSeason,referenceFinanceSource; public long annualRevenue,referenceRevenue;public int stadiumCapacity; public bool playable,reserve; public ClubData Copy()=>(ClubData)MemberwiseClone(); }
     [Serializable] public class LeagueData { public string id, name, country, format, calendarSource,rulesSource,rulesNote; public int tier=1; public bool scoutingOnly; public bool outsideEurope; }
+    // Pret deja en cours dans la base importee (joueur prete par `parent` au club `team` de PlayerData jusqu'a `until`, AAAA-MM-JJ).
+    [Serializable] public class InitialLoan { public string player,parent,until; }
     [Serializable] public class Database
     {
         public int schema;
@@ -82,6 +84,7 @@ namespace Touchline.Core
         public Fixture[] fixtures;
         public PyramidRule[] pyramidRules;
         public FreeAgentReference[] freeAgents;public int freeAgentCatalogVersion;
+        public InitialLoan[] initialLoans;
         [NonSerialized] PlayerData[] indexedPlayers;
         [NonSerialized] Dictionary<string,int> playerIndex;
         public PlayerData Find(string id)

@@ -267,6 +267,23 @@ def native_squad(en_title, lang):
     rev = ((rv.get("query", {}).get("pages") or [{}])[0].get("revisions") or [{}])[0]
     return {"title": t, "lang": lang, "revid": rev.get("revid"), "timestamp": rev.get("timestamp"), "players": out}
 
+SEASON_PAGES = {"Olympique de Marseille": [("en", "2026\u201327 Olympique de Marseille season"), ("fr", "Saison 2026-2027 de l'Olympique de Marseille")]}
+TRANSFER_HEADS = re.compile(r"transfer|arriv|mercato|incoming|signing|d[eé]part|in\b|out\b", re.I)
+
+def season_links(club_title):
+    """Liens des sections de transferts de l'article de saison du club (verification des arrivees, jamais ajoutes automatiquement)."""
+    out = []
+    for lang, page in SEASON_PAGES.get(club_title, []):
+        d = call(api(lang), action="query", prop="revisions", rvprop="content|timestamp", rvslots="main", titles=page, redirects="1")
+        pg = d.get("query", {}).get("pages", [])
+        if not pg or "revisions" not in pg[0]: out.append({"lang": lang, "page": page, "missing": True}); continue
+        text = pg[0]["revisions"][0]["slots"]["main"]["content"]; hs = headings(text) + [(len(text), "")]
+        for (a, h), (b, _) in zip(hs, hs[1:]):
+            if TRANSFER_HEADS.search(h):
+                links = sorted({m.group(1).strip() for m in re.finditer(r"\[\[([^\]|#]+)", text[a:b]) if not m.group(1).lower().startswith(FILE_PREFIX)})
+                out.append({"lang": lang, "page": page, "section": h, "timestamp": pg[0]["revisions"][0].get("timestamp"), "links": links[:120]})
+    return out
+
 SINCE = os.environ.get("ARRIVALS_SINCE", "2026-05-01")   # arrivees Wikidata depuis cette date ("" = desactive)
 SPARQL = "https://query.wikidata.org/sparql"
 def recent_arrivals(club_qid, since):
@@ -378,6 +395,8 @@ def main():
             signal.alarm(300)
             try:
                 qc = club_qid(sq["title"]); sq["clubQid"] = qc
+                sl = season_links(sq["title"])
+                if sl: sq["seasonLinks"] = sl
                 if qc and SINCE:
                     arr = recent_arrivals(qc, SINCE)
                     if arr: sq["players"] = sq["players"] + arr; sys.stderr.write("    arrivees Wikidata : %d\n" % len(arr))

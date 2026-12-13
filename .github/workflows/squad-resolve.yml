@@ -1,0 +1,33 @@
+name: squad-resolve
+# Ou jouent maintenant les joueurs absents des listes de club (tools/SquadSync/Reports/absent-players.json) ?
+# Wikipedia (infobox) + Wikidata (P54). Resultat : data/open-data:squads/resolved.json. Declenchement : branche squads-resolve/<nom>.
+on:
+  push:
+    branches: ['squads-resolve/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: resolve-cache-${{ github.run_id }}
+          restore-keys: resolve-cache-
+      - run: BUDGET_MIN=38 python3 tools/OpenData/resolve_players.py tools/SquadSync/Reports/absent-players.json resolved.json 2>&1 | tail -n 100
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resolved
+          path: resolved.json
+      - name: Publier sur data/open-data
+        if: always()
+        run: |
+          git clone -q --branch data/open-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd
+          mkdir -p dd/squads; cp resolved.json dd/squads/resolved.json
+          git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
+          git -C dd add -A; git -C dd commit -qm "squad-resolve ${{ github.run_id }}" || exit 0; git -C dd push -q origin data/open-data
