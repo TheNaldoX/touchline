@@ -39,7 +39,7 @@ namespace Touchline
         // Elle monte et redescend à vitesse bornée (jamais d'à-coup) : le pied, épinglé par l'IK sur le point de contact autoritaire,
         // n'a ainsi plus à compenser le retard de lissage (jusqu'à ~0,2 m à 5 m/s) au moment de l'impact.
         float contactRelease,contactReleaseVelocity;
-        const float ContactReleaseRise=.05f,ContactReleaseFall=.1f,PressIntentRadius=4f; // s de lissage critique de la part (vitesse continue : pas d'à-coup si le geste est annulé en cours de montée) ; m : distance au ballon d'un pressing qui s'annonce
+        const float ContactReleaseRise=.05f,ContactReleaseFall=.1f,PressIntentRadius=2.5f; // s de lissage critique de la part (vitesse continue : pas d'à-coup si le geste est annulé en cours de montée) ; m : distance au ballon d'un pressing qui s'annonce
         bool InContactWindow(Actor actor,PlayerMotionContext context,Vector3 ball)
         {
             switch(actor.action){case "tackle":case "slide":case "kick":case "control":case "header":case "block":return true;}
@@ -47,7 +47,7 @@ namespace Touchline
             var toBall=new Vector2(ball.x-transform.position.x,ball.z-transform.position.z);
             // Un défenseur qui presse ou temporise près du ballon va tacler : le contact peut être immédiat (coup de pression à t=0).
             if((actor.intent=="press"||actor.intent=="delay")&&toBall.magnitude<PressIntentRadius&&ball!=default)return true;
-            return context.carrying&&toBall.magnitude<1f; // conduite de balle : touches proches
+            return false;
         }
         void SmoothRoot(Actor actor,PlayerMotionContext context,float dt,bool reset,Vector3 ball)
         {
