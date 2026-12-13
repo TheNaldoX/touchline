@@ -35,7 +35,7 @@ namespace Touchline
             QaProbe.Context="match-start";RunDecision(()=>StartCareerMatch(false));yield return new WaitForSecondsRealtime(QaSettle);
             if(arena==null||Career.match==null){QaProbe.Mark("ERROR","match not started");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("prematch");QaProbe.Context="prematch";yield return new WaitForSecondsRealtime(3);
-            arena.SetNameDisplay(MatchNameDisplay.All);arena.SetLiveSpeed(1);
+            arena.SetNameDisplay(MatchNameDisplay.All);arena.SetLiveSpeed(QaProbe.IntValue("-qa-speed",5)); // x5 : le rendu logiciel de l'émulateur est trop lent pour avancer le match à x1
             if(presentationPending){CancelPresentation();StartPresentedMatch();}else{CloseModal();arena.Paused=false;}
             float started=Time.realtimeSinceStartup;bool profiling=QaProbe.IntValue("-qa-profiler",0)==1,profiled=false;int shots=0;
             QaProbe.Dynamic=()=>{var m=Career.match;if(arena==null||m==null)return "match";return (arena.GoalReplayActive?"match-replay":arena.Paused?"match-paused":"match")+":min"+(Mathf.FloorToInt(m.clock/m.SecondsPerMinute)/10*10).ToString("00");};
@@ -53,8 +53,7 @@ namespace Touchline
             QaProbe.Context="match-pause";arena.Paused=true;
             metrics.Report(pass);
             yield return ReportProblemRoutine(false); // bundle seul : TL_QA_REPORT
-            QaProbe.Context="share";ReportProblem();yield return new WaitForSecondsRealtime(4);QaShot("share-sheet");
-            QaProbe.Mark("DONE","ok");
+            QaProbe.Context="share";ReportProblem();QaProbe.Mark("DONE","ok"); // la feuille de partage met le jeu en pause : le script la capture après DONE
         }
     }
 }

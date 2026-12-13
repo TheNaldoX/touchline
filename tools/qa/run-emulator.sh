@@ -7,6 +7,7 @@ SECS=${QA_MATCH_SECONDS:-100}; SECS_FOLDED=${QA_MATCH_SECONDS_FOLDED:-45}; PROFI
 mkdir -p "$OUT/shots" "$OUT/rec"
 adb wait-for-device
 adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell settings put global hide_error_dialogs 1 # le rendu logiciel bloque des images de plusieurs secondes : pas de boîte « ne répond pas »
 for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
 { echo "abi: $(adb shell getprop ro.product.cpu.abilist | tr -d '\r')"; echo "release: $(adb shell getprop ro.build.version.release | tr -d '\r')"; adb shell wm size; adb shell wm density; adb shell getprop ro.product.model; adb shell cat /proc/meminfo | head -2; nproc; } > "$OUT/device.txt" 2>&1
 adb install -r -g "$APK" > "$OUT/install.txt" 2>&1 || { echo "INSTALL_FAILED"; cat "$OUT/install.txt"; exit 1; }
@@ -29,7 +30,7 @@ run_pass() { # nom taille densité taille-enregistrement secondes-de-match déla
   done
   echo "$pass : $result après $((SECONDS-start)) s" | tee -a "$OUT/result.txt"
   adb exec-out screencap -p < /dev/null > "$OUT/shots/$pass-final.png"
-  adb shell pkill -2 screenrecord; sleep 4; kill "$recpid" 2>/dev/null
+  sleep 5; adb exec-out screencap -p < /dev/null > "$OUT/shots/$pass-final.png"; adb shell pkill -2 screenrecord; sleep 4; kill "$recpid" 2>/dev/null
   for f in $(adb shell ls /sdcard/rec-$pass-*.mp4 | tr -d '\r'); do adb pull "$f" "$OUT/rec/" > /dev/null; done
   # Profileur Unity (facultatif) : lisible par run-as car le build de développement est déboguable.
   adb exec-out run-as "$PKG" cat "files/qa-$pass.raw" < /dev/null > "$OUT/qa-$pass.raw" 2>/dev/null; [ -s "$OUT/qa-$pass.raw" ] || rm -f "$OUT/qa-$pass.raw"
@@ -37,7 +38,7 @@ run_pass() { # nom taille densité taille-enregistrement secondes-de-match déla
   sleep 2; kill "$watch" 2>/dev/null; kill "$logpid" 2>/dev/null
   adb shell am force-stop "$PKG"
 }
-run_pass unfolded 1076x920 210 1076x920 "$SECS" 900
-run_pass folded 452x1158 210 452x1158 "$SECS_FOLDED" 600
+run_pass unfolded 720x616 140 720x616 "$SECS" 900
+run_pass folded 302x772 140 302x772 "$SECS_FOLDED" 600
 adb shell wm size reset; adb shell wm density reset
 kill $(jobs -p) 2>/dev/null; pkill -f "tail -n +1 -F" 2>/dev/null; pkill -f screenrecord 2>/dev/null; exit 0
