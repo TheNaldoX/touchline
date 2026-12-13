@@ -129,13 +129,19 @@ namespace Touchline.Core
         public float width = .65f, line = .45f, tempo = .5f, pressing = .5f, directness = .5f;
         public float defensiveWidth=.45f, mentality=.5f;
         public bool counterPress, counterAttack, workIntoBox;
+        // Consignes de phase (valeurs neutres par défaut = comportement historique) : hauteur du pressing (0 bas - 1 haut),
+        // piège du hors-jeu, relance du gardien (mixed | short | long).
+        public float pressHeight=.5f;public bool offsideTrap;public string keeperDistribution="mixed";
+        // Système défensif optionnel ("" = le même) et ses postes rangés dans l'ordre des postes avec ballon.
+        public string defensiveFormation="";public Slot[] defensiveSlots;
+        public const float PressHeightRange=10f,OffsideTrapAdvance=2.5f; // m : décalage du bloc haut, avance de la ligne avec piège
         public string attackFocus="balanced",crossing="mixed";
         public Slot[] withBall, withoutBall;
         public SetPieceRoutine setPieces=new SetPieceRoutine();
         // Décalage (m) de la ligne arrière entre une ligne 0 et une ligne 1 : plus il est grand, plus la hauteur de ligne pèse sur le territoire.
         public const float LineHeightRange=17f;
         public Tactic() { SetFormation("4-3-3"); }
-        public Tactic Copy(){var copy=(Tactic)MemberwiseClone();copy.withBall=withBall?.Select(s=>s?.Copy()).ToArray();copy.withoutBall=withoutBall?.Select(s=>s?.Copy()).ToArray();copy.setPieces=(setPieces??new SetPieceRoutine()).Copy();return copy;}
+        public Tactic Copy(){var copy=(Tactic)MemberwiseClone();copy.withBall=withBall?.Select(s=>s?.Copy()).ToArray();copy.withoutBall=withoutBall?.Select(s=>s?.Copy()).ToArray();copy.setPieces=(setPieces??new SetPieceRoutine()).Copy();copy.defensiveSlots=defensiveSlots?.Select(s=>s?.Copy()).ToArray();return copy;}
         public void SetFormation(string shape)
         {
             formation = shape;
@@ -143,19 +149,29 @@ namespace Touchline.Core
             withBall = withoutBall.Select((s,i) => new Slot(s.role,s.x,Math.Min(91,s.y+(i==0?2:i==1||i==4?17:9)))).ToArray();
             if(shape=="4-2-3-1")withoutBall=new[]{new Slot("GK",50,5),new Slot("LB",13,28),new Slot("CB",37,25),new Slot("CB",63,25),new Slot("RB",87,28),new Slot("DM",35,43),new Slot("DM",65,43),new Slot("LW",15,66),new Slot("AM",50,64),new Slot("RW",85,66),new Slot("ST",50,82)};
             if(shape=="3-4-2-1")withoutBall=new[]{new Slot("GK",50,5),new Slot("CB",24,25),new Slot("CB",50,24),new Slot("CB",76,25),new Slot("LM",8,48),new Slot("CM",36,46),new Slot("CM",64,46),new Slot("RM",92,48),new Slot("AM",32,68),new Slot("AM",68,68),new Slot("ST",50,83)};
+            var extra=Formations.Extra(shape);if(extra!=null)withoutBall=extra;
             withBall=withoutBall.Select((s,i)=>new Slot(s.role,s.x,Math.Min(91,s.y+(i==0?2:s.role=="LB"||s.role=="RB"?17:9))){duty=s.role=="CB"||s.role=="DM"?"defend":s.role=="ST"?"attack":"support"}).ToArray();
+            RefreshDefensiveShape();
+        }
+        // Choisit le système utilisé sans ballon ("" ou le système principal : aucun).
+        public void SetDefensiveFormation(string shape){defensiveFormation=shape==formation||!Formations.IsKnown(shape)?"":shape;RefreshDefensiveShape();}
+        void RefreshDefensiveShape()
+        {
+            if(string.IsNullOrEmpty(defensiveFormation)||defensiveFormation==formation||!Formations.IsKnown(defensiveFormation)){defensiveFormation="";defensiveSlots=null;return;}
+            var other=Formations.WithoutBall(defensiveFormation);var map=Formations.MatchShapes(withoutBall,other);
+            defensiveSlots=new Slot[withoutBall.Length];for(int i=0;i<defensiveSlots.Length;i++)defensiveSlots[i]=other[map[i]];
         }
         public const float MentalityDepthShift=1.5f; // m : avancée du bloc avec le ballon par unité de mentalité (0-1)
         public Point Position(int slot, bool possession, float ballX)
         {
-            var p = (possession ? withBall : withoutBall)[slot];
+            var p = (possession ? withBall : defensiveSlots!=null&&defensiveSlots.Length==withoutBall.Length ? defensiveSlots : withoutBall)[slot];
             var baseX=-52.5f+p.y*1.05f;
             // Board depth is 0–100. Defenders follow the line fully; midfield
             // follows progressively less, while forwards keep their engagement
             // position. Raising the line must compress, not translate, the block.
             const float DefensiveBandEnd=35,MidfieldBandEnd=55;
             float lineShare=Mathx.Clamp((MidfieldBandEnd-p.y)/(MidfieldBandEnd-DefensiveBandEnd),0,1);
-            var x=possession?baseX+ballX*.38f+(mentality-.5f)*MentalityDepthShift:baseX*.57f-10+(line-.45f)*LineHeightRange*lineShare+ballX*.24f;
+            var x=possession?baseX+ballX*.38f+(mentality-.5f)*MentalityDepthShift:baseX*.57f-10+(line-.45f)*LineHeightRange*lineShare+ballX*.24f+(pressHeight-.5f)*PressHeightRange*(1-lineShare)+(offsideTrap?OffsideTrapAdvance*lineShare:0);
             if(possession&&slot>0)x=Math.Min(x,ballX+24);
             // Board left is the player's left while facing the opposing goal.
             // Local attack is +X, whose left-hand flank is world +Z. Rotate

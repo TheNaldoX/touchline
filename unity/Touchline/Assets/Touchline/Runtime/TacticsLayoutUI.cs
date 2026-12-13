@@ -13,6 +13,8 @@ namespace Touchline
     {
         // Largeur / hauteur du terrain affiché (les postes sont des pourcentages).
         const float TacPitchAspect=.72f;
+        // Vrai sur l'onglet Sans ballon (hors placement) : le terrain montre le système défensif choisi.
+        bool pitchDefensiveView;
         // Seuils de condition (0 à 100) pour la couleur de l'anneau des joueurs.
         const float TacConditionGood=80f,TacConditionMid=60f;
         // Au plus 5 choix et ce nombre de caractères : boutons visibles ensemble, sinon feuille de choix.
@@ -26,7 +28,7 @@ namespace Touchline
             if(options.Count<=TacChipMaxOptions&&options.Sum(o=>o.Length)<=TacChipMaxChars)
             {var buttons=Segmented(parent,options.ToArray(),index,apply,name);buttons[0].parent.AddToClassList("tac-choice");return buttons[0].parent;}
             int current=Mathf.Clamp(index,0,options.Count-1);var field=new Button{name=name};field.AddToClassList("tac-picker");parent.Add(field);
-            void Refresh(){field.text=label+" : "+options[current]+"  ›";}Refresh();
+            void Refresh(){field.text=label+" : "+options[current];}Refresh();
             field.clicked+=()=>OpenChoiceSheet(label,options,current,i=>{current=i;Refresh();apply(i);});
             return field;
         }
@@ -45,10 +47,11 @@ namespace Touchline
 
         void Tactics()
         {
-            if(arena!=null)arena.Paused=true;selectedSlot=Mathf.Clamp(selectedSlot,0,10);if(tacticalFeedbackState!=TacticalSelectionState())tacticalFeedback=null;
+            pitchDefensiveView=false;if(arena!=null)arena.Paused=true;selectedSlot=Mathf.Clamp(selectedSlot,0,10);if(tacticalFeedbackState!=TacticalSelectionState())tacticalFeedback=null;
             TacticsHeader();
-            if(tacticalTab=="Adjoint"){var advice=Scroll(content);Heading(advice,"Lecture de votre adjoint");TacticalAdvicePanel(advice);var fold=advice.Q<Foldout>();if(fold!=null)fold.value=true;return;}
-            if(tacticalTab=="Rôles"){RolesTab();return;}if(tacticalTab=="Coups arrêtés"){SetPiecesTab();return;}if(tacticalTab=="Plans"){PlansTab();return;}
+            if(tacticalTab=="Transitions")tacticalTab="Phases";
+            if(tacticalTab=="Adjoint"){var advice=Scroll(content);Heading(advice,"Lecture de votre adjoint");TacticalAdvicePanel(advice);var fold=advice.Q<Foldout>();if(fold!=null)fold.value=true;TacticsInsight(advice);return;}
+            if(tacticalTab=="Phases"){PhasesTab();return;}if(tacticalTab=="Rôles"){RolesTab();return;}if(tacticalTab=="Coups arrêtés"){SetPiecesTab();return;}if(tacticalTab=="Plans"){PlansTab();return;}
             if(tacticalTab!="Composition"){TacticalInstructions();return;}
             var toolbar=Row(content,"tactics-tools");toolbar.AddToClassList("tac-tools");
             Text(toolbar,Career.match==null?"Glissez pour permuter. Touchez un poste, puis un remplaçant.":"Glissez pour permuter. Préparez les entrées du banc au prochain arrêt de jeu.","muted");
@@ -64,14 +67,14 @@ namespace Touchline
         void TacticsHeader()
         {
             var head=Row(content,"tactics-title");head.AddToClassList("tac-head");Heading(head,"Tactique");
-            var shapes=new List<string>{"4-3-3","4-4-2","4-2-3-1","3-4-2-1"};var seg=Row(head,"tac-segment");seg.name="tactics-formation";
-            foreach(var shape in shapes){string value=shape;var b=Button(seg,value,()=>{if(value==Career.tactic.formation)return;try{Career.ChangeTacticalFormation(Database,value);lineupUndo=null;SaveSoon();Build();}catch(Exception error){Message(error.Message);}});b.name="tactics-formation-"+value;b.EnableInClassList("active",value==Career.tactic.formation);}
+            TacticsFormationControl(head);
             var advice=Button(head,"Adjoint",()=>{tacticalTab="Adjoint";placement=false;Build();});advice.name="tactics-adjoint";advice.AddToClassList("tac-pill");advice.tooltip="Lecture tactique de votre adjoint";advice.EnableInClassList("active",tacticalTab=="Adjoint");
+            TacticsMentality(head);
             if(Career.match!=null){var back=Button(head,"Retour au match",()=>Navigate("Match"));back.name="tactics-return-match";back.AddToClassList("primary");}
             VisualElement tabs;ScrollView strip=null;
             if(root.ClassListContains("narrow")){strip=new ScrollView(ScrollViewMode.Horizontal);strip.horizontalScrollerVisibility=ScrollerVisibility.Hidden;strip.verticalScrollerVisibility=ScrollerVisibility.Hidden;strip.AddToClassList("tac-tab-strip");content.Add(strip);tabs=strip.contentContainer;tabs.AddToClassList("tac-tabs");}
             else{tabs=Row(content,"tactics-tabs");tabs.AddToClassList("tac-tabs");}
-            foreach(var name in new[]{"Composition","Rôles","Avec ballon","Sans ballon","Transitions","Coups arrêtés","Plans"}){string tab=name;var b=Button(tabs,tab,()=>{tacticalTab=tab;placement=false;Build();});b.EnableInClassList("active",tab==tacticalTab);if(strip!=null&&tab==tacticalTab)strip.schedule.Execute(()=>strip.ScrollTo(b)).StartingIn(30);}
+            foreach(var name in new[]{"Composition","Rôles","Avec ballon","Sans ballon","Phases","Coups arrêtés","Plans"}){string tab=name;var b=Button(tabs,tab,()=>{tacticalTab=tab;placement=false;Build();});b.EnableInClassList("active",tab==tacticalTab);if(strip!=null&&tab==tacticalTab)strip.schedule.Execute(()=>strip.ScrollTo(b)).StartingIn(30);}
         }
 
         // Terrain à gauche (déplié) ou en haut (plié), puis un unique panneau défilant.
@@ -88,7 +91,7 @@ namespace Touchline
         }
 
         // Plié : le terrain garde une hauteur proportionnelle à l'écran ; la page défile d'un seul bloc.
-        const float TacNarrowPitchShare=.48f,TacNarrowPitchMin=280f,TacNarrowPitchMax=460f;
+        const float TacNarrowPitchShare=.44f,TacNarrowPitchMin=280f,TacNarrowPitchMax=460f;
 
         // Le terrain remplit la zone disponible en gardant ses proportions : jamais coupé.
         void FitTacticalPitch(VisualElement holder)
@@ -101,7 +104,7 @@ namespace Touchline
         void CreateTacticalPitch(VisualElement parent,bool withBall,bool allowPlacement)
         {
             tacticalPitch=new VisualElement{name="tactical-pitch"};tacticalPitch.AddToClassList("pitch");tacticalPitch.AddToClassList("tactics-board");tacticalPitch.AddToClassList("tac-pitch");parent.Add(tacticalPitch);PitchLines(tacticalPitch);
-            tacticalField=new VisualElement{pickingMode=PickingMode.Ignore};tacticalField.AddToClassList("tac-field");tacticalPitch.Add(tacticalField);var slots=withBall?Career.tactic.withBall:Career.tactic.withoutBall;
+            tacticalField=new VisualElement{pickingMode=PickingMode.Ignore};tacticalField.AddToClassList("tac-field");tacticalPitch.Add(tacticalField);var slots=withBall?Career.tactic.withBall:pitchDefensiveView&&Career.tactic.defensiveSlots!=null&&Career.tactic.defensiveSlots.Length==11?Career.tactic.defensiveSlots:Career.tactic.withoutBall;
             for(int i=0;i<11;i++){
                 int index=i;var p=Database.Find(Lineup[i]);float condition=PlayerFitness(p);
                 var chip=new VisualElement{name="tactical-slot-"+i,focusable=true,tooltip=p.name+" · "+FrenchFootballPositions.Short(slots[i].role)+" · "+condition.ToString("0")+" %"};chip.AddToClassList("tac-chip");chip.EnableInClassList("selected-player",i==selectedSlot);tacticalField.Add(chip);tacticalTokens[i]=chip;Position(chip,slots[i]);
@@ -137,17 +140,13 @@ namespace Touchline
         void TacticalInstructions()
         {
             bool narrow=root.ClassListContains("narrow");
-            if(tacticalTab=="Transitions"){
-                var scroll=Scroll(content);tacticsOuter=scroll;var grid=Grid(scroll);
-                InstructionToggle(grid,"Après la perte","Contre-pressing",Career.tactic.counterPress,v=>Career.tactic.counterPress=v,"Presser immédiatement pour récupérer ; demande plus d’efforts et peut ouvrir des espaces.");
-                InstructionToggle(grid,"À la récupération","Contre-attaque",Career.tactic.counterAttack,v=>Career.tactic.counterAttack=v,"Accélérer vers l’avant lorsque l’adversaire est désorganisé.");return;
-            }
             bool with=tacticalTab=="Avec ballon";var tools=Row(content,"tactics-tools");tools.AddToClassList("tac-tools");Text(tools,with?"Organisation en possession":"Organisation défensive","section-title");
             var move=new Toggle("Déplacer les postes"){value=placement};tools.Add(move);move.RegisterValueChangedCallback(e=>{placement=e.newValue;Build();});
             if(narrow){var preview=Button(tools,phasePitchVisible?"Masquer le terrain":"Voir le terrain",()=>{phasePitchVisible=!phasePitchVisible;Build();});preview.name="phase-pitch-preview";preview.SetEnabled(!placement);}
+            pitchDefensiveView=!with&&!placement;
             var side=TacticsWorkspace(!narrow||placement||phasePitchVisible,with,placement);
             Text(side,placement?"Glissez un poste vers sa nouvelle zone. Seule cette phase est modifiée.":"Activez Déplacer les postes pour ajuster la structure. Les permutations se font dans Composition.","muted");
-            if(with)DeliveryInstructions(side);
+            if(with)DeliveryInstructions(side);else DefensiveShapeCard(side);
             if(with){InstructionChoice(side,"Largeur offensive",new[]{"Étroite","Resserrée","Normale","Large","Très large"},Career.tactic.width,v=>Career.tactic.width=v,"Écarte les joueurs pour ouvrir les couloirs, au prix de soutiens plus éloignés.");InstructionChoice(side,"Rythme",new[]{"Très patient","Patient","Normal","Rapide","Très rapide"},Career.tactic.tempo,v=>Career.tactic.tempo=v,"Accélère la circulation et les décisions ; exige plus de qualité technique.");InstructionChoice(side,"Longueur des passes",new[]{"Très courtes","Courtes","Mixtes","Directes","Très directes"},Career.tactic.directness,v=>Career.tactic.directness=v,"Privilégie les relais proches ou des transmissions plus longues.");InstructionChoice(side,"Prise de risque",new[]{"Très prudente","Prudente","Équilibrée","Offensive","Très offensive"},Career.tactic.mentality,v=>Career.tactic.mentality=v,"Fait avancer davantage de joueurs, avec moins de couverture derrière eux.");InstructionToggle(side,"Dernier tiers","Construire dans la surface",Career.tactic.workIntoBox,v=>Career.tactic.workIntoBox=v,"Cherche une meilleure position avant de tirer ; réduit les tentatives lointaines.");}
             else{InstructionChoice(side,"Ligne défensive",new[]{"Très basse","Basse","Normale","Haute","Très haute"},Career.tactic.line,v=>Career.tactic.line=v,"Rapproche la défense du milieu, mais laisse davantage de profondeur dans son dos.");InstructionChoice(side,"Déclenchement du pressing",new[]{"Rare","Mesuré","Normal","Fréquent","Très intense"},Career.tactic.pressing,v=>Career.tactic.pressing=v,"Augmente la pression sur le porteur et la fatigue de votre équipe.");InstructionChoice(side,"Largeur du bloc",new[]{"Très resserré","Resserré","Normal","Large","Très large"},Career.tactic.defensiveWidth,v=>Career.tactic.defensiveWidth=v,"Protège l’axe ou les côtés ; écarter le bloc ouvre davantage d’intervalles au centre.");}
         }
