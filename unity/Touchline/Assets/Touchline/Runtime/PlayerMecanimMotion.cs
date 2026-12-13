@@ -16,9 +16,13 @@ namespace Touchline
         // Réglage : animations capturées (true) ou animation procédurale historique.
         public static bool UseMecanim=true;
 
+        // QA : les 12 clips ajoutés doivent être chargés par Resources.LoadAll("Animations/Mixamo") (ligne TL_QA_CLIPS dans logcat).
+        static readonly string[] QaNewClips={"Jog Forward Slow","Jog Forward Fast","Standard Run Slow","Standard Run Fast","Soccer Idle Look Around","Soccer Idle Weight Shift","Turn 180","Turn 90","Celebration Fist Pump","Celebration Arms Out Run","Celebration Knee Slide","Dejected Idle"};
+        static void QaClipReport(Dictionary<string,AnimationClip> loaded){var missing=new List<string>();foreach(var n in QaNewClips)if(!loaded.ContainsKey(n))missing.Add(n);QaProbe.Mark("CLIPS","loaded="+loaded.Count+" new="+(QaNewClips.Length-missing.Count)+"/"+QaNewClips.Length+(missing.Count>0?" missing="+string.Join("|",missing):""));}
         static Dictionary<string,AnimationClip> mecanimClips;
         static Dictionary<string,AnimationClip> MecanimClips{get{
             if(mecanimClips==null){mecanimClips=new Dictionary<string,AnimationClip>();foreach(var clip in Resources.LoadAll<AnimationClip>("Animations/Mixamo"))if(clip!=null&&!clip.name.StartsWith("__preview__"))mecanimClips[clip.name]=clip;
+                if(QaProbe.Requested)QaClipReport(mecanimClips);
                 // Load only the selected gestures, not the entire personal capture library.
                 var soccerPass=Resources.Load<AnimationClip>("Animations/RohrSoccer/"+CapturedInsidePass);
                 if(soccerPass!=null&&soccerPass.humanMotion)mecanimClips[CapturedInsidePass]=soccerPass;

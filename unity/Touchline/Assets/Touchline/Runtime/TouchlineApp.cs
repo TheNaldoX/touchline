@@ -55,9 +55,9 @@ namespace Touchline
             try{
                 // Compact format: only what the career changed is written (a few
                 // MB instead of 40-90 MB). The live lists are put back right after.
-                string json;bool compact=Career.PrepareCompactSave();
-                try{json=JsonUtility.ToJson(Career);}finally{if(compact)Career.RestoreAfterSave();}
-                LaunchCareerStorage.Write(SavePath,json,validatedPrimary);validatedPrimary=true;primaryValidatedAt=File.GetLastWriteTimeUtc(SavePath);lastCareerSaveSucceeded=true;}
+                string json;bool compact;using(QaProbe.Stage("save.prepare"))compact=Career.PrepareCompactSave();
+                try{using(QaProbe.Stage("save.json"))json=JsonUtility.ToJson(Career);}finally{using(QaProbe.Stage("save.restore"))if(compact)Career.RestoreAfterSave();}
+                using(QaProbe.Stage("save.write"))LaunchCareerStorage.Write(SavePath,json,validatedPrimary);validatedPrimary=true;primaryValidatedAt=File.GetLastWriteTimeUtc(SavePath);lastCareerSaveSucceeded=true;}
             catch(Exception error){Debug.LogWarning("Échec de sauvegarde : "+error.Message);}
         }
         void Navigate(string destination){if(launchMenuVisible||!careerSelected||delegatingMatch)return;bool hadMatch=Career.match!=null;RecordNavigation(destination);if(arena!=null)arena.Paused=true;if(destination!="Match")CloseFinishedMatch();page=destination;Build();if(hadMatch||queuedPreferenceSave)Save();}

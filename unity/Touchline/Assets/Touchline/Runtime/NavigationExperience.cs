@@ -89,7 +89,7 @@ namespace Touchline
             "Recrutement"=>"Transferts, prêts, contrats, agents et recruteurs", "Finances"=>"Budget, sponsors, billetterie et naming", "Statistiques"=>"Buteurs, passeurs et meilleures notes du club", "Direction"=>"Conseil, stade, supporteurs, boutique, fondation et légendes", "Staff et délégation"=>"Entraînement, adjoint, déléguer les responsabilités", "Santé"=>"Blessures et soins médicaux", "Infrastructures"=>"Stade, installations et projets", "Formation"=>"Centre de formation et jeunes", "Tactique"=>"Composition, onze et consignes", "Calendrier"=>"Compétitions, préparation et amicaux", "Réglages"=>"Graphismes, animations, son et taille", _=>PageLabel(id)};
         void MatchOptions()
         {
-            arena.Paused=true;var panel=Modal("Régie du match");panel.name="match-options";panel.AddToClassList("match-options");var settings=Scroll(panel);settings.name="match-settings";settings.AddToClassList("match-settings");Text(settings,"La rencontre est en pause pendant vos réglages.","muted");Text(settings,"Sur le terrain, pincez avec deux doigts pour zoomer. Touchez un joueur pour ouvrir sa fiche.","muted");
+            arena.Paused=true;VisualElement panel;using(QaProbe.Stage("options.modal"))panel=Modal("Régie du match");panel.name="match-options";panel.AddToClassList("match-options");var settings=Scroll(panel);settings.name="match-settings";settings.AddToClassList("match-settings");Text(settings,"La rencontre est en pause pendant vos réglages.","muted");Text(settings,"Sur le terrain, pincez avec deux doigts pour zoomer. Touchez un joueur pour ouvrir sa fiche.","muted");
             var cameraMode=new DropdownField("Caméra",new List<string>{"Vue TV","Vue tactique"},arena.TacticalCamera?1:0){name="match-camera-choice"};settings.Add(cameraMode);
             cameraMode.RegisterValueChangedCallback(_=>{if((cameraMode.index==1)!=arena.TacticalCamera)arena.CameraMode();arena.ReframeCamera();});
             var camera=Row(settings);Button(camera,"Éloigner",()=>{arena.Zoom(.1f);arena.ReframeCamera();}).name="match-zoom-out";Button(camera,"Rapprocher",()=>{arena.Zoom(-.1f);arena.ReframeCamera();}).name="match-zoom-in";
@@ -105,8 +105,9 @@ namespace Touchline
             bool fullClock=Career.match.HalfDuration==2700;int[] rates=fullClock?new[]{24,60,120}:new[]{8,12,24};var pacing=new DropdownField("Chrono pendant les périodes calmes",new List<string>{"×"+rates[0]+" · plus de temps pour analyser","×"+rates[1]+" · équilibré","×"+rates[2]+" · rapide"},Math.Max(0,Array.IndexOf(rates,arena.Broadcast.QuietSpeed)));settings.Add(pacing);pacing.RegisterValueChangedCallback(e=>{arena.Broadcast.QuietSpeed=rates[pacing.index];PlayerPrefs.SetInt(fullClock?"match-quiet-speed-full":"match-quiet-speed",arena.Broadcast.QuietSpeed);});
             pacing.SetEnabled(arena.Broadcast.Enabled);mode.RegisterValueChangedCallback(_=>pacing.SetEnabled(arena.Broadcast.Enabled));
             Text(settings,"Chaque action reste simulée. Les moments dangereux reviennent automatiquement en 3D. Les fiches et la tactique mettent la rencontre en pause.","muted");
-            Button(settings,"Fluidité du match",MatchPerformance);Button(settings,"Signaler un problème",ReportProblem).name="match-report-problem";
+            Button(settings,"Fluidité du match",MatchPerformance);
             Button(settings,"Déléguer la fin",()=>Confirm("Confier la fin à l’adjoint ?","Le résultat sera enregistré dans votre carrière.",()=>DelegateMatch(arena.Simulation)));
+            Button(panel,"Signaler un problème",ReportProblem).name="match-report-problem"; // hors du défilement : toujours visible
             var resume=Button(panel,"Reprendre le match",()=>{CloseModal();if(Career.match.halfTime)arena.Simulation.ResumeHalf();arena.Paused=Career.match.finished;});resume.name="match-options-resume";resume.AddToClassList("primary");
         }
     }

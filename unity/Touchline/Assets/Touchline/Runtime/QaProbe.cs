@@ -18,6 +18,14 @@ namespace Touchline
         public static Func<string> Dynamic;  // contexte calculé à chaque image (minute de match…)
         public static int IntValue(string name,int fallback){var t=Tokens.FirstOrDefault(x=>x.StartsWith(name+"=",StringComparison.Ordinal));return t!=null&&int.TryParse(t.Substring(name.Length+1),out var v)?v:fallback;}
         public static string TextValue(string name,string fallback){var t=Tokens.FirstOrDefault(x=>x.StartsWith(name+"=",StringComparison.Ordinal));return t!=null?t.Substring(name.Length+1):fallback;}
+        // Durée et octets alloués d'une étape (ligne TL_QA_STAGE), seulement en mode QA : sert à localiser les à-coups.
+        public readonly struct StageTimer:IDisposable
+        {
+            readonly string name;readonly long t0,a0;
+            public StageTimer(string n){name=n;t0=System.Diagnostics.Stopwatch.GetTimestamp();a0=GC.GetAllocatedBytesForCurrentThread();}
+            public void Dispose(){if(name==null)return;Mark("STAGE",name+" ms="+((System.Diagnostics.Stopwatch.GetTimestamp()-t0)*1000/System.Diagnostics.Stopwatch.Frequency)+" alloc_kb="+(GC.GetAllocatedBytesForCurrentThread()-a0)/1024);}
+        }
+        public static StageTimer Stage(string name)=>new StageTimer(Requested?name:null);
         // Lignes lues par le script de l'émulateur (adb logcat) : captures d'écran, fin de parcours.
         public static void Mark(string kind,string text)=>Debug.Log("TL_QA_"+kind+" "+text);
         static string[] ReadTokens()

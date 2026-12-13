@@ -23,14 +23,25 @@ namespace Touchline.Core
         public int Count=>leaves.Count;
         public static SaveBaseline From(Database pristine)
         {
-            var b=new SaveBaseline();var shared=new Dictionary<string,string[]>(StringComparer.Ordinal);var shape=CompactSave.PlayerShape;
+            var b=new SaveBaseline();var shared=new Dictionary<string,string[]>(StringComparer.Ordinal);var shape=CompactSave.PlayerShape;string[] lastKeys=null;
             foreach(var p in pristine?.players??Array.Empty<PlayerData>()){
                 if(p?.id==null||b.leaves.ContainsKey(p.id))continue;
                 b.leaves[p.id]=CompactSave.LeafBits(p,shape);b.texts[p.id]=CompactSave.LeafTexts(p,shape);
-                if(p.attributes!=null&&p.attributes.All(a=>a!=null)){
-                    var keys=p.attributes.Select(a=>a.key??"").ToArray();string signature=string.Join("\n",keys);
-                    if(!shared.TryGetValue(signature,out var interned))shared[signature]=interned=keys;
-                    b.attributeKeys[p.id]=interned;b.attributes[p.id]=p.attributes.Select(a=>a.value).ToArray();
+                var attrs=p.attributes;bool complete=attrs!=null;
+                if(complete)for(int i=0;i<attrs.Length;i++)if(attrs[i]==null){complete=false;break;}
+                if(complete){
+                    // Les joueurs partagent presque tous la même liste de clés : comparaison élément par élément avec la précédente
+                    // (sans LINQ ni string.Join par joueur : c'était l'essentiel des allocations de la création de carrière).
+                    string[] interned=null;
+                    if(lastKeys!=null&&lastKeys.Length==attrs.Length){interned=lastKeys;for(int i=0;i<attrs.Length;i++)if(!string.Equals(lastKeys[i],attrs[i].key??"",StringComparison.Ordinal)){interned=null;break;}}
+                    if(interned==null){
+                        var keys=new string[attrs.Length];for(int i=0;i<keys.Length;i++)keys[i]=attrs[i].key??"";
+                        string signature=string.Join("\n",keys);
+                        if(!shared.TryGetValue(signature,out interned))shared[signature]=interned=keys;
+                    }
+                    lastKeys=interned;
+                    var values=new float[attrs.Length];for(int i=0;i<values.Length;i++)values[i]=attrs[i].value;
+                    b.attributeKeys[p.id]=interned;b.attributes[p.id]=values;
                 }
             }
             return b;
