@@ -98,7 +98,8 @@ namespace Touchline.Tests
    file.clubs[0].players=file.clubs[0].players.Concat(new[]{
      new WikiPlayer{name="Pret Roma",wikiTitle="Pret Roma",pos="DF",section="Current squad",otherRaw="{{small|at [[AS Roma|Roma]] until 30 June 2027}}"},
      new WikiPlayer{name="Reserve Joueur",wikiTitle="Reserve Joueur",pos="FW",section="Reserve squad",number="41"}}).ToArray();
-   SquadSync.Apply(db,file,"2026-12-13");Assert.AreEqual(before,db.players.Length);
+   file.clubs[0].players=file.clubs[0].players.Concat(new[]{new WikiPlayer{name="Academie Joueur",wikiTitle="Academie Joueur",pos="MF",section="Current squad",number="77"}}).ToArray();
+   SquadSync.Apply(db,file,"2026-12-13");Assert.AreEqual(before,db.players.Length,"numero >= 50 : pas cree");
   }
   [Test] public void LoanAndSectionClassification()
   {

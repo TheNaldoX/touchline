@@ -26,7 +26,7 @@ namespace Touchline.Core
 
     public static class SquadSync
     {
-        public const int MinActiveToTrust=18,MaxSquad=36,YouthMaxAge=20,YouthKeepBelowRating=70;
+        public const int MaxCreatedNumber=49,MinActiveToTrust=18,MaxSquad=36,YouthMaxAge=20,YouthKeepBelowRating=70;
         public const float ClubMatchMinimum=.62f;
         public const string RosterSourceLabel="Wikipédia (CC BY-SA 4.0), effectif actuel du club";
 
@@ -159,6 +159,8 @@ namespace Touchline.Core
                 var cr=clubReports[g.Key];if(cr.skipped)continue;
                 foreach(var e in g)
                 {
+                    // numeros hauts ou absents = jeunes ou joueurs hors effectif professionnel : non crees
+                    if(!int.TryParse(e.w.number,out var shirt)||shirt<1||shirt>MaxCreatedNumber)continue;
                     // un joueur liste par deux clubs (pret) n'est cree qu'une fois
                     var np=NewPlayer(e,asOf);
                     if(rep.addedIds.Contains(np.id)||byId.ContainsKey(np.id))continue;created.Add((np,e.game,e.club));createdNumber[np.id]=e.w.number;cr.added.Add(np.name);rep.addedIds.Add(np.id);
