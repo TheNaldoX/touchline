@@ -87,7 +87,6 @@ namespace Touchline.Core
         {
             var m=Media();var r=new Rumour{id=m.nextRumour++,day=life.day,until=life.day+RumourDays,player=p.id,club=interested.id,journalist=j.name,strength=Mathx.Clamp(strength,.1f,1f)};
             m.rumours.Add(r);Publish("rumour",j,j.outlet+" : "+interested.name+" suivrait "+p.name+" de près.",p.id,interested.id,r.strength);
-            var life_p=life.players.FirstOrDefault(x=>x.id==p.id);if(life_p!=null)life_p.morale=Mathx.Clamp(life_p.morale-r.strength*1.5f,10,100);   // petit choc immediat ; l'humeur porte le reste
             if(m.rumours.Count>MediaFeedMax)m.rumours.RemoveAll(x=>!x.Live(life.day)&&m.rumours.Count>MediaFeedMax);
             return r;
         }
