@@ -1,0 +1,9 @@
+/home/runner/work/touchline/touchline/unity/Touchline/Assets/Touchline/Tests/EditMode/TmpDiagMecanim.cs(8,15): error CS0246: The type or namespace name 'GameObject' could not be found (are you missing a using directive or an assembly reference?) [/home/runner/work/touchline/touchline/tools/CoreTests/CoreTests.csproj]
+/home/runner/work/touchline/touchline/unity/Touchline/Assets/Touchline/Tests/EditMode/TmpDiagMecanim.cs(9,27): error CS0246: The type or namespace name 'PlayerView' could not be found (are you missing a using directive or an assembly reference?) [/home/runner/work/touchline/touchline/tools/CoreTests/CoreTests.csproj]
+/home/runner/work/touchline/touchline/unity/Touchline/Assets/Touchline/Tests/EditMode/TmpDiagMecanim.cs(9,85): error CS0117: 'Color' does not contain a definition for 'yellow' [/home/runner/work/touchline/touchline/tools/CoreTests/CoreTests.csproj]
+/home/runner/work/touchline/touchline/unity/Touchline/Assets/Touchline/Tests/EditMode/TmpDiagMecanim.cs(10,18): error CS0246: The type or namespace name 'PlayerView' could not be found (are you missing a using directive or an assembly reference?) [/home/runner/work/touchline/touchline/tools/CoreTests/CoreTests.csproj]
+/home/runner/work/touchline/touchline/unity/Touchline/Assets/Touchline/Tests/EditMode/TmpDiagMecanim.cs(11,56): error CS0103: The name 'PlayerView' does not exist in the current context [/home/runner/work/touchline/touchline/tools/CoreTests/CoreTests.csproj]
+/home/runner/work/touchline/touchline/unity/Touchline/Assets/Touchline/Tests/EditMode/TmpDiagMecanim.cs(15,20): error CS0117: 'Object' does not contain a definition for 'DestroyImmediate' [/home/runner/work/touchline/touchline/tools/CoreTests/CoreTests.csproj]
+
+The build failed. Fix the build errors and run again.
+exit=1
