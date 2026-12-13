@@ -26,7 +26,7 @@ namespace Touchline.Core
         public List<PromotionPair> promotionPairs=new List<PromotionPair>();public List<SplitGroup> splits=new List<SplitGroup>();
         public List<PlayerData> rosterChanges=new List<PlayerData>();
         public List<ClubDevelopmentReference> developmentReferences=new List<ClubDevelopmentReference>();
-        public AiDepthState aiDepth=new AiDepthState();public List<AiClubAccount> aiAccounts=new List<AiClubAccount>();public List<AiTransferRecord> aiTransfers=new List<AiTransferRecord>();public bool initialAiEmployment;
+        public MatchLifeState matchLife=new MatchLifeState();public AiDepthState aiDepth=new AiDepthState();public List<AiClubAccount> aiAccounts=new List<AiClubAccount>();public List<AiTransferRecord> aiTransfers=new List<AiTransferRecord>();public bool initialAiEmployment;
         public List<Employment> contracts=new List<Employment>();public List<ScoutReport> reports=new List<ScoutReport>();
         public List<ScoutMission> scoutMissions=new List<ScoutMission>();
         public List<TransferOffer> offers=new List<TransferOffer>();public List<YouthPath> youth=new List<YouthPath>();

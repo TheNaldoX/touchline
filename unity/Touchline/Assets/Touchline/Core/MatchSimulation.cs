@@ -47,7 +47,7 @@ namespace Touchline.Core
             for(int i=0;i<22;i++){var id=(i<11?own:other)[i%11];m.actors[i]=new Actor{id=id,side=i/11,slot=i%11,fitness=db.Find(id).fitness};m.used.Add(id);}
             var sim=new MatchSimulation(db,m);sim.PlaceKickoffPlayers(0);sim.Restart("kickoff",0,new Point(),2);return sim;
         }
-        static Tactic OpponentTactic(Database db,string club,string[] opposition)
+        public static Tactic OpponentTactic(Database db,string club,string[] opposition)
         {
             var best=new Tactic();float score=float.MinValue;
             foreach(var shape in new[]{"4-3-3","4-4-2","4-2-3-1","3-4-2-1"}){var candidate=new Tactic();candidate.SetFormation(shape);var ids=Career.Select(db,club,candidate);float fit=0;for(int i=0;i<11;i++)fit+=db.Find(ids[i]).rating*db.Find(ids[i]).Fit(candidate.withoutBall[i].role);if(fit>score){score=fit;best=candidate;}}
