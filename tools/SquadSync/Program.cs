@@ -57,7 +57,8 @@ static class P
         var sb=new StringBuilder();
         sb.AppendLine("# Mise à jour des effectifs (Wikipédia)").AppendLine();
         sb.AppendLine($"Source : {file.source} ; relevé du {asOf} ; licence {file.license}. Clubs lus : {rep.clubs.Count(c=>!c.skipped)} ; clubs ignorés : {rep.clubs.Count(c=>c.skipped)}.");
-        sb.AppendLine($"Joueurs : {rep.clubs.Sum(c=>c.added.Count)} ajoutés, {rep.removedIds.Count} retirés, {rep.clubs.Sum(c=>c.movedIn.Count)} déplacés entre clubs du jeu.").AppendLine();
+        foreach(var c in rep.clubs.Where(c=>c.skipped))sb.AppendLine($"- ignoré : {c.clubName} ({c.wikiTitle}) : {c.skipReason}");
+        sb.AppendLine($"Joueurs : {rep.clubs.Sum(c=>c.added.Count)} ajoutés, {rep.clubs.Sum(c=>c.absent.Count)} absents de la liste (conservés), {rep.clubs.Sum(c=>c.movedIn.Count)} déplacés entre clubs du jeu.").AppendLine();
         var om=rep.clubs.FirstOrDefault(c=>c.clubId=="176");
         if(om!=null)
         {
@@ -66,17 +67,17 @@ static class P
             sb.AppendLine("- Arrivées (déplacés depuis un autre club du jeu) : "+(om.movedIn.Count==0?"aucune":string.Join(", ",om.movedIn)));
             sb.AppendLine("- Ajoutés (absents de la base) : "+(om.added.Count==0?"aucun":string.Join(", ",om.added)));
             sb.AppendLine("- Départs vers un club du jeu : "+(om.movedOut.Count==0?"aucun":string.Join(", ",om.movedOut)));
-            sb.AppendLine("- Retirés (partis, destination hors jeu ou inconnue) : "+(om.removed.Count==0?"aucun":string.Join(", ",om.removed))).AppendLine();
+            sb.AppendLine("- Absents de la liste Wikipédia (conservés, à vérifier) : "+(om.absent.Count==0?"aucun":string.Join(", ",om.absent))).AppendLine();
         }
-        sb.AppendLine("## Par club").AppendLine().AppendLine("| Club | Avant | Après | Ajoutés | Retirés | Arrivées | Départs | Non appariés |").AppendLine("|---|---|---|---|---|---|---|---|");
+        sb.AppendLine("## Par club").AppendLine().AppendLine("| Club | Avant | Après | Ajoutés | Absents | Arrivées | Départs | Non appariés |").AppendLine("|---|---|---|---|---|---|---|---|");
         foreach(var c in rep.clubs.OrderBy(c=>c.clubName,StringComparer.Ordinal))
-            sb.AppendLine(c.skipped?$"| {c.clubName} | {c.before} | {c.after} | ignoré : {c.skipReason} | | | | |":$"| {c.clubName} | {c.before} | {c.after} | {c.added.Count} | {c.removed.Count} | {c.movedIn.Count} | {c.movedOut.Count} | {c.unmatched.Count} |");
+            sb.AppendLine(c.skipped?$"| {c.clubName} | {c.before} | {c.after} | ignoré : {c.skipReason} | | | | |":$"| {c.clubName} | {c.before} | {c.after} | {c.added.Count} | {c.absent.Count} | {c.movedIn.Count} | {c.movedOut.Count} | {c.unmatched.Count} |");
         sb.AppendLine().AppendLine("## Détail par club").AppendLine();
         foreach(var c in rep.clubs.Where(c=>!c.skipped).OrderBy(c=>c.clubName,StringComparer.Ordinal))
         {
             sb.AppendLine($"### {c.clubName} ({c.wikiTitle}) {c.before} -> {c.after}");
             if(c.added.Count>0)sb.AppendLine("- ajoutés : "+string.Join(", ",c.added));
-            if(c.removed.Count>0)sb.AppendLine("- retirés : "+string.Join(", ",c.removed));
+            if(c.absent.Count>0)sb.AppendLine("- absents de la liste (conservés) : "+string.Join(", ",c.absent));
             if(c.movedIn.Count>0)sb.AppendLine("- arrivées : "+string.Join(", ",c.movedIn));
             if(c.movedOut.Count>0)sb.AppendLine("- départs : "+string.Join(", ",c.movedOut));
             var un=c.unmatched.Where(u=>!u.EndsWith("(créé)")).ToList();if(un.Count>0)sb.AppendLine("- non ajoutés (prêtés hors du club) : "+string.Join(", ",un));

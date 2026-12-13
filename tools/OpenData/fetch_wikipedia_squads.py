@@ -6,7 +6,7 @@ Pour chaque championnat : article de saison (liste des clubs), puis article de c
 section « Current squad » (modeles {{Football squad player}} de l'article ou des modeles transclus).
 Une requete a la fois, pause entre requetes, agent explicite (politique d'usage de l'API Wikimedia).
 """
-import json, re, sys, time, datetime, urllib.parse, urllib.request
+import json, os, re, sys, time, datetime, urllib.parse, urllib.request
 
 UA = "TouchlineSquadFetcher/1.0 (https://github.com/TheNaldoX/touchline; projet personnel non commercial, lecture seule)"
 PAUSE = 0.4
@@ -24,6 +24,10 @@ CLUB_HINTS = {  # ville (premier lien du tableau de saison) -> article du club
 }
 API = "https://en.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
+CACHE_PATH = os.environ.get("SQUAD_CACHE", "cache/squads-cache.json")   # reprise : un club deja lu aujourd'hui n'est pas relu
+BUDGET = float(os.environ.get("BUDGET_MIN", "32")) * 60   # le lot s'arrete proprement (resultat partiel + cache) avant la limite du job
+START = time.time()
+cache = {}
 last = [0.0]
 RESOLVED = {}
 
@@ -140,6 +144,13 @@ def parse_squad(text, seen=None):
     return players
 
 def club_squad(title):
+    key = title + "|" + datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    if key in cache: return cache[key]
+    r = club_squad_uncached(title)
+    if r and r["players"]: cache[key] = r
+    return r
+
+def club_squad_uncached(title):
     text, revid, ts = wikitext(title)
     if text is None: return None
     texts = [text]
@@ -209,12 +220,18 @@ def main():
     want = sys.argv[2:] or list(LEAGUES)
     result = {"source": "Wikipedia (anglais), sections « Current squad », licence CC BY-SA 4.0", "license": "CC BY-SA 4.0",
               "fetchedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"), "leagues": {}, "clubs": [], "problems": []}
+    global cache
+    try: cache = json.load(open(CACHE_PATH, encoding="utf-8"))
+    except Exception: cache = {}
+    result["incomplete"] = []
     for lg in want:
         page, titles = season_clubs(LEAGUES[lg])
         result["leagues"][lg] = {"seasonPage": page, "clubPages": [c[0] for c in titles]}
         sys.stderr.write("%s : %s -> %d clubs\n" % (lg, page, len(titles)))
         if not titles: result["problems"].append("%s : aucun club lu dans %s" % (lg, page))
         for cands in titles:
+            if time.time() - START > BUDGET:
+                result["incomplete"].append("%s : budget de temps atteint avant %s" % (lg, cands[0])); continue
             sq = None
             for t in cands:
                 sq = club_squad(t)
@@ -229,6 +246,8 @@ def main():
                 result["problems"].append("%s : pas d'effectif lu pour %s" % (lg, "/".join(cands))); continue
             sq["league"] = lg; result["clubs"].append(sq)
             sys.stderr.write("  %s : %d joueurs\n" % (t, len(sq["players"])))
+    os.makedirs(os.path.dirname(CACHE_PATH) or ".", exist_ok=True)
+    json.dump(cache, open(CACHE_PATH, "w", encoding="utf-8"))
     enrich(result["clubs"])
     with open(out, "w", encoding="utf-8") as f: json.dump(result, f, ensure_ascii=False, indent=1)
     for pr in result["problems"]: sys.stderr.write("PROBLEME " + pr + "\n")

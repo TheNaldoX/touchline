@@ -15,7 +15,7 @@ namespace Touchline.Core
     {
         public string clubId,clubName,wikiTitle;public bool skipped;public string skipReason;
         public int before,after;
-        public List<string> added=new List<string>(),removed=new List<string>(),movedIn=new List<string>(),movedOut=new List<string>(),unmatched=new List<string>(),kept=new List<string>();
+        public List<string> added=new List<string>(),absent=new List<string>(),removed=new List<string>(),movedIn=new List<string>(),movedOut=new List<string>(),unmatched=new List<string>(),kept=new List<string>();
     }
     public class SquadSyncReport
     {
@@ -26,7 +26,8 @@ namespace Touchline.Core
 
     public static class SquadSync
     {
-        public const int MinPlayerAge=14,MaxPlayerAge=45,MaxCreatedNumber=49,MinActiveToTrust=18,MaxSquad=36,YouthMaxAge=20,YouthKeepBelowRating=70;
+        public const int MinPlayerAge=14,MaxPlayerAge=45,MinActiveToTrust=15,MaxSquad=36,YouthMaxAge=20,YouthKeepBelowRating=70;
+        public const float MinMatchedShare=.5f;
         public const float ClubMatchMinimum=.62f;
         public const string RosterSourceLabel="Wikipédia (CC BY-SA 4.0), effectif actuel du club";
 
@@ -156,7 +157,10 @@ namespace Touchline.Core
                 var wc=kv.Key;var c=kv.Value;var cr=new ClubSyncReport{clubId=c.id,clubName=c.name,wikiTitle=wc.title};clubReports[c.id]=cr;rep.clubs.Add(cr);
                 var own=squads.TryGetValue(c.id,out var l0)?l0:new List<PlayerData>();cr.before=own.Count;
                 var mine=entries.Where(e=>e.club==wc).ToList();
-                if(mine.Count(e=>e.kind==Kind.Active)<MinActiveToTrust){cr.skipped=true;cr.skipReason="effectif Wikipédia trop court ("+mine.Count(e=>e.kind==Kind.Active)+" joueurs actifs)";cr.after=own.Count;continue;}
+                int active=mine.Count(e=>e.kind==Kind.Active);
+                int matchedOwn=own.Count(pl=>mine.Any(e=>e.match==pl));
+                if(active<MinActiveToTrust){cr.skipped=true;cr.skipReason="effectif Wikipédia trop court ("+active+" joueurs actifs)";cr.after=own.Count;continue;}
+                if(own.Count>0&&matchedOwn<MinMatchedShare*own.Count){cr.skipped=true;cr.skipReason="liste Wikipédia peu concordante ("+matchedOwn+"/"+own.Count+" joueurs de l'effectif reconnus)";cr.after=own.Count;continue;}
             }
             // Deplacements et ajouts.
             foreach(var e in entries)
@@ -174,18 +178,11 @@ namespace Touchline.Core
                 }
                 else cr.kept.Add(p.name);
             }
-            // Departs : joueurs du jeu dans un club suivi, ni apparies ni dans la liste (hors jeunes).
+            // Joueurs du jeu absents de la liste : jamais supprimes ni deplaces (seul un appariement positif dans un autre club deplace) ; signales dans le rapport.
             var listed=new HashSet<string>(entries.Where(e=>e.match!=null).Select(e=>e.match.id));
             foreach(var cr in rep.clubs.Where(c=>!c.skipped))
-            {
                 foreach(var p in squads.TryGetValue(cr.clubId,out var l1)?l1:new List<PlayerData>())
-                {
-                    if(p.team!=cr.clubId||listed.Contains(p.id))continue;
-                    if(p.age<=YouthMaxAge&&p.rating<YouthKeepBelowRating){cr.kept.Add(p.name+" (jeune, hors liste)");continue;}
-                    if(removeAllowed!=null&&!removeAllowed(cr.clubId,p)){cr.kept.Add(p.name+" (conservé)");continue;}
-                    toRemove.Add(p.id);cr.removed.Add(p.name);rep.removedIds.Add(p.id);
-                }
-            }
+                    if(p.team==cr.clubId&&!listed.Contains(p.id))cr.absent.Add(p.name);
             // Ajouts : entrees actives sans joueur du jeu.
             int squadSize(string club)=>players.Count(p=>p.team==club&&!toRemove.Contains(p.id))+created.Count(x=>x.club.id==club);
             foreach(var g in entries.Where(e=>e.kind==Kind.Active&&e.match==null).GroupBy(e=>e.game.id))
@@ -194,8 +191,6 @@ namespace Touchline.Core
                 foreach(var e in g.OrderBy(x=>int.TryParse(x.w.number,out var sn)?sn:999))
                 {
                     if(squadSize(g.Key)>=MaxSquad)break;   // plus de place : les numeros les plus bas (effectif professionnel) d'abord
-                    // numeros hauts ou absents = jeunes ou joueurs hors effectif professionnel : non crees
-                    if(!int.TryParse(e.w.number,out var shirt)||shirt<1||shirt>MaxCreatedNumber)continue;
                     // un joueur liste par deux clubs (pret) n'est cree qu'une fois
                     var np=NewPlayer(e,asOf);
                     if(rep.addedIds.Contains(np.id)||byId.ContainsKey(np.id))continue;created.Add((np,e.game,e.club));createdNumber[np.id]=e.w.number;cr.added.Add(np.name);rep.addedIds.Add(np.id);
@@ -230,17 +225,7 @@ namespace Touchline.Core
                 var cr=clubReports[g.Key];cr.after=g.Count();
                 foreach(var p in g)if(listed.Contains(p.id)||created.Any(x=>x.p==p)){p.rosterSource=RosterSourceLabel;p.rosterAsOf=asOf;}
             }
-            // 4. Taille : au-dela de MaxSquad, on retire d'abord les moins bons joueurs hors liste (jeunes) puis les moins bien notes non listes.
-            foreach(var cr in rep.clubs.Where(c=>!c.skipped))
-            {
-                var squad=players.Where(p=>p.team==cr.clubId).ToList();
-                while(squad.Count>MaxSquad)
-                {
-                    var victim=squad.Where(p=>!listed.Contains(p.id)&&!created.Any(x=>x.p==p)).OrderBy(p=>p.rating).FirstOrDefault()??squad.Where(p=>!created.Any(x=>x.p==p)).OrderBy(p=>p.rating).First();
-                    squad.Remove(victim);players.Remove(victim);cr.removed.Add(victim.name+" (effectif > "+MaxSquad+")");rep.removedIds.Add(victim.id);
-                }
-                cr.after=squad.Count;
-            }
+            foreach(var cr in rep.clubs.Where(c=>!c.skipped))cr.after=players.Count(p=>p.team==cr.clubId);
             // Statistiques de non-appariement (lecture humaine) : entrees actives creees = non appariees.
             foreach(var cr in rep.clubs)foreach(var n in cr.added)cr.unmatched.Add(n+" (créé)");
             db.players=players.OrderBy(p=>p.id,StringComparer.Ordinal).ToArray();

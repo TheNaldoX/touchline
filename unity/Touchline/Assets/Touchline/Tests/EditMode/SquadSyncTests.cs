@@ -41,9 +41,9 @@ namespace Touchline.Tests
    file.clubs[0].players=file.clubs[0].players.Where(w=>w.name!="Defenseur omAA").Concat(new[]{new WikiPlayer{name="Attaquant olEE",wikiTitle="Attaquant olEE",pos="FW",section="First-team squad",number="99"}}).ToArray();
    file.clubs[1].players=file.clubs[1].players.Where(w=>w.name!="Attaquant olEE").ToArray();
    var rep=SquadSync.Apply(db,file,"2026-12-13");
-   Assert.IsNull(db.players.FirstOrDefault(p=>p.name=="Defenseur omAA"));
+   Assert.IsNotNull(db.players.FirstOrDefault(p=>p.name=="Defenseur omAA"),"jamais supprime parce qu'absent");Assert.AreEqual("176",db.players.First(p=>p.name=="Defenseur omAA").team);
    var moved=db.players.First(p=>p.name=="Attaquant olEE");Assert.AreEqual("176",moved.team);Assert.AreEqual(99,moved.number);
-   var om=Club(rep,"176");Assert.AreEqual(1,om.movedIn.Count);Assert.AreEqual(1,om.removed.Count);Assert.AreEqual(25,om.after);
+   var om=Club(rep,"176");Assert.AreEqual(1,om.movedIn.Count);Assert.AreEqual(0,om.removed.Count);Assert.AreEqual(1,om.absent.Count);Assert.AreEqual(26,om.after);
    Assert.AreEqual(1,Club(rep,"174").movedOut.Count);Assert.AreEqual(24,Club(rep,"174").after);
    Assert.AreEqual(SquadSync.RosterSourceLabel,moved.rosterSource);Assert.AreEqual("2026-12-13",moved.rosterAsOf);
   }
@@ -74,7 +74,7 @@ namespace Touchline.Tests
    file.clubs[0].players.First(w=>w.name=="Milieu omAA").birthDate="2000-05-05";
    var jeune=P("om-youth","Jeune Reserviste","176","MIL",55,18);db.players=db.players.Concat(new[]{jeune}).ToArray();
    var rep=SquadSync.Apply(db,file,"2026-12-13");
-   Assert.IsNull(db.players.FirstOrDefault(p=>p.id=="omm0"),"le joueur de 1990 n'est pas celui de 2000");
+   Assert.GreaterOrEqual(Club(rep,"176").absent.Count,1,"le joueur de 1990 n'est pas celui de 2000 : absent de la liste, conserve");Assert.IsNotNull(db.players.FirstOrDefault(p=>p.id=="omm0"));
    Assert.IsNotNull(db.players.FirstOrDefault(p=>p.id=="om-youth"));Assert.AreEqual("176",db.players.First(p=>p.id=="om-youth").team);
   }
   [Test] public void ShortWikipediaSquadIsSkippedAndSquadSizeStaysSane()
@@ -82,9 +82,10 @@ namespace Touchline.Tests
    var (db,file)=World();file.clubs[1].players=file.clubs[1].players.Take(5).ToArray();var n=db.players.Count(p=>p.team=="174");
    var rep=SquadSync.Apply(db,file,"2026-12-13");
    Assert.IsTrue(Club(rep,"174").skipped);Assert.AreEqual(n,db.players.Count(p=>p.team=="174"));
-   // club trop grand : retour a MaxSquad
-   var (db2,file2)=World();var extra=Enumerable.Range(0,20).Select(i=>P("x"+i,"Surplus "+Alpha(i),"176","MIL",50,27)).ToArray();db2.players=db2.players.Concat(extra).ToArray();
-   SquadSync.Apply(db2,file2,"2026-12-13");Assert.LessOrEqual(db2.players.Count(p=>p.team=="176"),SquadSync.MaxSquad);
+   // liste trop peu concordante : club ignore
+   var (db2,file2)=World();file2.clubs[0].players=file2.clubs[0].players.Select(w=>{var c=new WikiPlayer{name="Zorglub"+w.number+w.pos,wikiTitle="Zorglub"+w.number+w.pos,pos=w.pos,section=w.section,number=w.number};return c;}).ToArray();
+   var n2=db2.players.Count(p=>p.team=="176");var rep2=SquadSync.Apply(db2,file2,"2026-12-13");
+   Assert.IsTrue(Club(rep2,"176").skipped);Assert.AreEqual(n2,db2.players.Count(p=>p.team=="176"));Assert.AreEqual(0,rep2.addedIds.Count);
   }
   [Test] public void ClubNamesMatchAcrossWikipediaAndGameNames()
   {
@@ -99,7 +100,7 @@ namespace Touchline.Tests
      new WikiPlayer{name="Pret Roma",wikiTitle="Pret Roma",pos="DF",section="Current squad",otherRaw="{{small|at [[AS Roma|Roma]] until 30 June 2027}}"},
      new WikiPlayer{name="Reserve Joueur",wikiTitle="Reserve Joueur",pos="FW",section="Reserve squad",number="41"}}).ToArray();
    file.clubs[0].players=file.clubs[0].players.Concat(new[]{new WikiPlayer{name="Academie Joueur",wikiTitle="Academie Joueur",pos="MF",section="Current squad",number="77"}}).ToArray();
-   SquadSync.Apply(db,file,"2026-12-13");Assert.AreEqual(before,db.players.Length,"numero >= 50 : pas cree");
+   SquadSync.Apply(db,file,"2026-12-13");Assert.AreEqual(before+1,db.players.Length,"numero >= 50 dans la liste de l'effectif : cree");
   }
   [Test] public void SameBirthDateAndSurnameMatchesDespiteSpellingAndWikidataTypos()
   {

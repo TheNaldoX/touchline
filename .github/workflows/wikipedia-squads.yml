@@ -1,43 +1,79 @@
 name: wikipedia-squads
-# Effectifs actuels (Wikipedia, CC BY-SA 4.0) via l'API MediaWiki : un seul client, une requete a la fois, agent explicite.
-# Resultat : artefact + branche data/open-data (squads/wikipedia-squads.json), lu par tools/SquadSync (voir docs/open-data.md).
+# Effectifs actuels (Wikipedia, CC BY-SA 4.0) via l'API MediaWiki : un client par lot, une requete a la fois, agent explicite.
+# Lots de championnats (jobs paralleles de 40 min au plus, cache de reprise), puis fusion -> data/open-data:squads/wikipedia-squads.json,
+# lu par tools/SquadSync (voir docs/open-data.md). Declenchement : branche squads/all, squads/<ids separes par +>, ou workflow_dispatch.
 on:
   push:
-    branches: ['squads/**']   # squads/all, ou squads/fra.1+fra.2 pour des championnats precis
+    branches: ['squads/**']
   workflow_dispatch:
     inputs:
       leagues:
-        description: "Championnats (ids du jeu, separes par des espaces) ; vide = tous"
+        description: "Championnats (ids du jeu, separes par des espaces) ; vide = tous les lots"
         required: false
         default: ""
 permissions:
   contents: write
 jobs:
-  fetch:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    outputs:
+      batches: ${{ steps.p.outputs.batches }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Championnats
-        id: lg
+      - id: p
         run: |
           l="${{ inputs.leagues }}"
           if [ -z "$l" ] && [ "${GITHUB_EVENT_NAME}" = push ]; then n="${GITHUB_REF_NAME#squads/}"; [ "$n" = all ] || l="$(echo "$n" | tr '+' ' ')"; fi
-          echo "leagues=$l" >> "$GITHUB_OUTPUT"
-      - run: python3 tools/OpenData/fetch_wikipedia_squads.py wikipedia-squads.json ${{ steps.lg.outputs.leagues }} 2>&1 | tee fetch.log | tail -n 400
+          if [ -n "$l" ]; then echo "batches=[\"$l\"]" >> "$GITHUB_OUTPUT"
+          else echo 'batches=["fra.1 fra.2 por.1","eng.1 eng.2 ned.1","esp.1 esp.2 bel.1","ger.1 ger.2 tur.1","ita.1 ita.2 sco.1"]' >> "$GITHUB_OUTPUT"; fi
+  fetch:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: ${{ fromJson(needs.plan.outputs.batches) }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: k
+        run: echo "key=$(echo '${{ matrix.batch }}' | tr ' .' '--')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: squads-cache-${{ steps.k.outputs.key }}-${{ github.run_id }}
+          restore-keys: squads-cache-${{ steps.k.outputs.key }}-
+      - run: BUDGET_MIN=32 python3 tools/OpenData/fetch_wikipedia_squads.py part.json ${{ matrix.batch }} 2>&1 | tee fetch.log | tail -n 200
       - uses: actions/upload-artifact@v4
         if: always()
+        with:
+          name: part-${{ steps.k.outputs.key }}
+          path: |
+            part.json
+            fetch.log
+  merge:
+    needs: fetch
+    if: always() && needs.fetch.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+      - run: |
+          python3 tools/OpenData/merge_squads.py wikipedia-squads.json parts/*/part.json
+          cat parts/*/fetch.log > fetch.log
+      - uses: actions/upload-artifact@v4
         with:
           name: wikipedia-squads
           path: |
             wikipedia-squads.json
             fetch.log
-          retention-days: 30
       - name: Publier sur data/open-data (commits normaux, jamais de force-push)
-        if: always()
         run: |
           git clone -q --branch data/open-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd
-          mkdir -p dd/squads; n=wikipedia-squads; l="${{ steps.lg.outputs.leagues }}"; [ -z "$l" ] || n="wikipedia-squads-$(echo "$l" | tr ' ' '+')"
-          cp wikipedia-squads.json "dd/squads/$n.json"; cp fetch.log "dd/squads/$n.log"
+          n=wikipedia-squads; [ "$(ls -d parts/*/ | wc -l)" -ge 5 ] || n="wikipedia-squads-partial-${GITHUB_REF_NAME//\//-}"
+          mkdir -p dd/squads; cp wikipedia-squads.json "dd/squads/$n.json"; cp fetch.log "dd/squads/$n.log"
           git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
           git -C dd add -A; git -C dd commit -qm "wikipedia-squads ${{ github.run_id }}" || exit 0; git -C dd push -q origin data/open-data
