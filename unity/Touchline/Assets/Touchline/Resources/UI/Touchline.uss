@@ -1411,3 +1411,92 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .profile-tabs .unity-scroll-view__content-container > Button, .narrow .profile-tabs .unity-scroll-view__content-container > Button { flex-grow: 0; flex-shrink: 0; min-width: 100px; min-height: 48px; font-size: 13px; padding: 5px 12px; margin: 2px 4px 2px 0; }
 .stats-boards { align-items: flex-start; }
 .stats-boards > .card { flex-basis: 45%; }
+
+/* ===== Tactique (classes tac-) : en-tête compact, terrain à l'échelle, panneau latéral unique ===== */
+.tac-head { flex-wrap: wrap; flex-shrink: 0; justify-content: flex-start; align-items: center; margin-bottom: 2px; }
+.tac-head .heading { margin: 0 12px 0 0; font-size: 26px; }
+.tac-segment { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; background-color: rgb(14,25,38); border-radius: 10px; padding: 2px; margin: 0 8px 0 0; }
+.tac-segment > Button { min-height: 48px; min-width: 56px; margin: 0; padding: 4px 10px; font-size: 14px; border-width: 0; background-color: rgba(0,0,0,0); }
+.tac-pill { min-height: 48px; padding: 4px 14px; margin: 0 6px 0 0; border-radius: 24px; font-size: 14px; border-width: 1px; border-color: rgb(86,161,145); background-color: rgb(20,48,50); color: rgb(166,244,221); }
+.tac-pill.active { background-color: rgb(131,230,200); color: rgb(12,39,36); }
+.tac-head > .primary { margin-left: auto; min-height: 48px; padding: 4px 16px; }
+.tac-tabs { flex-wrap: nowrap; flex-shrink: 0; justify-content: space-between; margin: 0 0 6px 0; padding: 2px; background-color: rgb(14,25,38); border-radius: 10px; }
+.tac-tabs > Button { flex-grow: 1; flex-shrink: 1; min-width: 0; margin: 0; padding: 4px 6px; font-size: 14px; border-width: 0; background-color: rgba(0,0,0,0); -unity-text-align: middle-center; white-space: normal; }
+.tac-tabs > Button.active, .tac-segment > Button.active { background-color: rgb(28,65,60); color: rgb(166,244,221); }
+.tac-tools { flex-shrink: 0; flex-wrap: wrap; margin-bottom: 6px; }
+.tac-tools > .muted { flex-grow: 1; flex-shrink: 1; flex-basis: 160px; margin: 0 8px 0 0; }
+.tac-tools > .section-title { margin: 0 12px 0 0; font-size: 17px; }
+.tac-workspace { flex-direction: row; flex-wrap: nowrap; align-items: stretch; align-self: stretch; flex-grow: 1; flex-shrink: 1; min-height: 0; width: auto; }
+.tac-pitch-holder { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 0; align-items: center; justify-content: center; padding: 4px; }
+.tactics-workspace > .tac-side { flex-grow: 0; flex-shrink: 0; flex-basis: auto; width: 320px; min-width: 300px; max-width: 42%; padding: 0 0 0 10px; }
+.tac-pitch { width: 100px; height: 140px; margin: 0; flex-shrink: 0; }
+.tac-field { position: absolute; left: 24px; right: 24px; top: 26px; bottom: 30px; }
+.tac-chip { position: absolute; width: 64px; align-items: center; background-color: rgba(0,0,0,0); border-width: 0; padding: 0; margin: 0; }
+.tac-dot { width: 32px; height: 32px; border-radius: 16px; border-width: 3px; background-color: rgb(14,30,28); align-items: center; justify-content: center; }
+.tac-cond-good { border-color: rgb(110,225,150); }
+.tac-cond-mid { border-color: rgb(240,196,90); }
+.tac-cond-low { border-color: rgb(235,110,110); }
+.tac-number { font-size: 14px; -unity-font-style: bold; color: rgb(236,244,240); margin: 0; padding: 0; -unity-text-align: middle-center; }
+.tac-name { font-size: 12px; margin: 2px 0 0 0; padding: 0 4px; max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background-color: rgba(8,16,14,.62); border-radius: 6px; color: rgb(236,244,240); }
+.tac-chip.selected-player .tac-dot { background-color: rgb(131,230,200); }
+.tac-chip.selected-player .tac-number { color: rgb(12,39,36); }
+.tac-chip.selected-player .tac-name { background-color: rgb(28,65,60); }
+.tac-chip.drop-player .tac-dot { border-color: rgb(255,217,127); background-color: rgb(82,77,37); }
+.tac-chip.unavailable-player { opacity: .55; }
+.tac-chip.unavailable-player .tac-dot { border-color: rgb(226,125,125); border-style: solid; }
+.tac-selected { padding: 12px; margin: 0 0 8px 0; }
+.tac-selected-head { flex-wrap: nowrap; align-items: flex-start; }
+.tac-grow { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.tac-selected .section-title { font-size: 18px; margin-bottom: 2px; }
+.tac-selected-head .tac-pill { margin: 0; }
+.tac-facts { flex-wrap: wrap; justify-content: flex-start; margin: 4px 0; }
+.tac-fact { font-size: 13px; color: rgb(151,208,176); white-space: normal; flex-shrink: 1; margin: 0; }
+.tac-label { font-size: 13px; color: rgb(140,161,181); margin: 8px 0 2px 0; }
+.tac-choice { flex-wrap: wrap; justify-content: flex-start; }
+.tac-choice > Button { min-width: 64px; min-height: 48px; font-size: 13px; }
+.tac-picker { min-height: 48px; margin: 2px 0; -unity-text-align: middle-left; font-size: 14px; }
+.tac-side > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container > TextField { margin: 4px 0; min-height: 48px; }
+.tac-side Toggle { min-height: 48px; margin: 4px 0; }
+.tac-bench-list { margin-top: 4px; }
+.tac-assign { background-color: rgb(28,65,60); border-color: rgb(86,161,145); color: rgb(166,244,221); -unity-font-style: bold; min-width: 82px; }
+.tac-grid { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+.tac-grid > .instruction-card { flex-grow: 1; flex-shrink: 0; flex-basis: 340px; margin: 0 8px 8px 0; }
+.tac-grid > .instruction-card > Toggle { margin: 4px 0; min-height: 48px; }
+.tac-role-slots { flex-wrap: wrap; margin-bottom: 8px; }
+.tactics-workspace > .tac-side .instruction-card { margin: 0 0 8px 0; padding: 12px; }
+.tac-side .instruction-card > Toggle { min-height: 48px; margin: 4px 0; }
+.instruction-options { flex-wrap: wrap; }
+.instruction-options > Button { min-width: 64px; }
+/* Feuille de choix sombre (remplace la liste déroulante native) */
+.tac-sheet-backdrop { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(3,10,18,.72); justify-content: flex-end; align-items: center; }
+.tac-sheet-panel { width: 100%; max-width: 560px; max-height: 75%; background-color: rgb(17,31,47); border-top-left-radius: 18px; border-top-right-radius: 18px; border-width: 1px; border-color: rgb(45,65,85); padding: 14px 14px 18px 14px; }
+.tac-sheet-head { flex-wrap: nowrap; flex-shrink: 0; }
+.tac-sheet-head .heading { font-size: 20px; margin: 0; }
+.tac-sheet-list { flex-shrink: 1; min-height: 60px; }
+.tac-sheet-option { flex-direction: row; align-items: center; justify-content: flex-start; min-height: 52px; margin: 2px 0; padding: 6px 12px; }
+.tac-check { width: 18px; height: 18px; border-radius: 9px; border-width: 2px; border-color: rgb(86,120,140); margin-right: 12px; flex-shrink: 0; }
+.tac-check.on { background-color: rgb(131,230,200); border-color: rgb(131,230,200); }
+.tac-sheet-text { font-size: 16px; white-space: normal; flex-shrink: 1; color: rgb(231,239,241); }
+/* Liste déroulante native, thème sombre, largeur au contenu (écrans non migrés) */
+.unity-base-dropdown__container-outer { background-color: rgb(17,31,47); border-width: 1px; border-color: rgb(86,120,140); border-radius: 10px; min-width: 220px; }
+.unity-base-dropdown__container-inner { background-color: rgb(17,31,47); border-radius: 10px; }
+.unity-base-dropdown__item { min-height: 48px; padding: 6px 14px; color: rgb(231,239,241); background-color: rgb(17,31,47); white-space: nowrap; flex-direction: row; align-items: center; }
+.unity-base-dropdown__item:hover, .unity-base-dropdown__item:focus { background-color: rgb(28,65,60); }
+.unity-base-dropdown__label { color: rgb(231,239,241); font-size: 15px; white-space: nowrap; flex-shrink: 0; }
+.unity-base-dropdown__checkmark { background-color: rgb(131,230,200); }
+/* Plié */
+.narrow .tac-head .heading { display: none; }
+.narrow .tac-segment { flex-grow: 1; flex-basis: 0; margin: 0 6px 0 0; }
+.narrow .tac-segment > Button { flex-grow: 1; min-width: 0; padding: 4px 2px; }
+.narrow .tac-head > .tac-pill { margin: 0; }
+.narrow .tac-head > .primary { margin: 4px 0 0 0; flex-basis: 100%; }
+.narrow .tac-tab-strip { flex-grow: 0; flex-shrink: 0; min-height: 52px; max-height: 56px; margin-bottom: 4px; background-color: rgb(14,25,38); border-radius: 10px; }
+.narrow .tac-tabs { flex-direction: row; flex-wrap: nowrap; padding: 2px; }
+.narrow .tac-tabs > Button { flex-grow: 0; flex-shrink: 0; flex-basis: auto; min-width: 88px; padding: 4px 12px; font-size: 14px; white-space: nowrap; }
+.narrow .tac-tools > .muted { display: none; }
+.narrow .tac-tools > Button { flex-grow: 1; flex-basis: 45%; }
+.narrow .tac-workspace { flex-direction: column; }
+.narrow .tac-pitch-holder { flex-grow: 0; flex-basis: auto; padding: 2px; }
+.narrow .tac-side { flex-grow: 0; width: auto; min-width: 0; max-width: none; padding: 6px 0 0 0; }
+.narrow .tac-grid > .instruction-card { flex-basis: 100%; margin-right: 0; }
+.narrow .tac-field { left: 18px; right: 18px; }
