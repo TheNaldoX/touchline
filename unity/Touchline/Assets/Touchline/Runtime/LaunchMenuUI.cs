@@ -162,23 +162,28 @@ namespace Touchline
             var oldCareer=Career;var oldDatabase=Database;bool oldSelected=careerSelected;
             Database db=null;Career state=null;SaveBaseline baseline=null;
             void Progress(string text){if(launchBusyLabel!=null)launchBusyLabel.text=text;}
-            string failure=null;
+            string failure=null;System.Threading.Tasks.Task pending=null;
             foreach(var step in new[]{"Lecture de la base…","Préparation des sauvegardes…","Création du monde…","Enregistrement…"}){
                 Progress(step);yield return null;yield return null; // laisser l'interface se redessiner avant l'étape
                 try{
                     switch(step[0]){
                         case 'L':if(!validatedPrimary&&File.Exists(SavePath))ValidatePrimaryBeforeReplacement();using(QaProbe.Stage("career.load")){db=bootCatalogue??TouchlineCatalogue.Load();bootCatalogue=null;}break;
-                        case 'P':using(QaProbe.Stage("career.baseline"))baseline=SaveBaseline.From(db);break;
+                        case 'P':pending=System.Threading.Tasks.Task.Run(()=>{using(QaProbe.Stage("career.baseline"))baseline=SaveBaseline.From(db);});break;
                         case 'C':
-                            state=new Career{club=launchDraftClub,manager=launchDraftManager.Trim(),revealAttributes=launchDraftReveal,saveBaseline=baseline,youthGenerationFromYear=Core.Career.ImportedRosterYear+1};
-                            using(QaProbe.Stage("career.select"))state.lineup=Core.Career.Select(db,state.club,state.tactic);
-                            using(QaProbe.Stage("career.ensureLife"))state.EnsureLife(db);
-                            using(QaProbe.Stage("career.ensureWorld"))if(!VisualValidation)state.EnsureWorld(db);break;
+                            // Le monde (calendriers, contrats, jeunes : plusieurs secondes sur téléphone) est généré hors du fil principal ;
+                            // Core n'utilise aucune API Unity et l'interface n'y touche pas pendant l'écran de préparation.
+                            var created=new Career{club=launchDraftClub,manager=launchDraftManager.Trim(),revealAttributes=launchDraftReveal,saveBaseline=baseline,youthGenerationFromYear=Core.Career.ImportedRosterYear+1};state=created;bool visual=VisualValidation;
+                            pending=System.Threading.Tasks.Task.Run(()=>{
+                                using(QaProbe.Stage("career.select"))created.lineup=Core.Career.Select(db,created.club,created.tactic);
+                                using(QaProbe.Stage("career.ensureLife"))created.EnsureLife(db);
+                                using(QaProbe.Stage("career.ensureWorld"))if(!visual)created.EnsureWorld(db);
+                            });break;
                         default:
                             Database=db;Career=state;historyClub=null;careerSelected=true;launchMenuVisible=false;using(QaProbe.Stage("career.save"))Save();
                             if(!lastCareerSaveSucceeded)throw new IOException("La nouvelle carrière n’a pas pu être enregistrée.");break;
                     }
                 }catch(Exception error){failure=error.Message;}
+                if(pending!=null){while(!pending.IsCompleted)yield return null;if(pending.IsFaulted)failure=pending.Exception.GetBaseException().Message;pending=null;}
                 if(failure!=null)break;
             }
             if(failure!=null){Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;launchMenuVisible=true;launchBusy=false;BuildLaunchMenu();Message(failure);yield break;}
