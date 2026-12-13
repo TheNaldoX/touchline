@@ -7,7 +7,7 @@ namespace Touchline.Core
         public void ChangeTacticalFormation(Database db,string formation)
         {
             RequireEmployment();if(life?.managerBanUntil>life?.day)throw new InvalidOperationException("Votre adjoint gère les choix tactiques pendant votre suspension.");
-            if(!new[]{"4-3-3","4-4-2","4-2-3-1","3-4-2-1"}.Contains(formation))throw new ArgumentException("Système inconnu.");
+            if(!Formations.IsKnown(formation))throw new ArgumentException("Système inconnu.");
             if(match?.finished==true)throw new InvalidOperationException("Le match est terminé.");
             if(tactic.formation==formation)return;
             var next=new Tactic();next.SetFormation(formation);

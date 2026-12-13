@@ -41,8 +41,9 @@ namespace Touchline.Core
             var plan=plans[slot].tactic.Copy();if(plan.formation!=tactic.formation)ChangeTacticalFormation(db,plan.formation);
             var current=tactic;bool sameShape=current.withoutBall.Length==plan.withoutBall?.Length&&current.withBall.Length==plan.withBall?.Length;
             current.width=plan.width;current.line=plan.line;current.tempo=plan.tempo;current.pressing=plan.pressing;current.directness=plan.directness;current.defensiveWidth=plan.defensiveWidth;current.mentality=plan.mentality;
-            current.counterPress=plan.counterPress;current.counterAttack=plan.counterAttack;current.workIntoBox=plan.workIntoBox;current.attackFocus=plan.attackFocus;current.crossing=plan.crossing;current.setPieces=plan.setPieces??new SetPieceRoutine();
+            current.pressHeight=plan.pressHeight;current.offsideTrap=plan.offsideTrap;current.keeperDistribution=plan.keeperDistribution??"mixed";current.counterPress=plan.counterPress;current.counterAttack=plan.counterAttack;current.workIntoBox=plan.workIntoBox;current.attackFocus=plan.attackFocus;current.crossing=plan.crossing;current.setPieces=plan.setPieces??new SetPieceRoutine();
             if(sameShape){current.withBall=plan.withBall;current.withoutBall=plan.withoutBall;}
+            current.SetDefensiveFormation(plan.defensiveFormation);
             BindMatchTactic();
         }
 

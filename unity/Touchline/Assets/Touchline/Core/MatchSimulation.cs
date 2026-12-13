@@ -66,7 +66,7 @@ namespace Touchline.Core
         static Tactic OpponentTactic(Database db,Func<Tactic,string[]> pick,string[] opposition)
         {
             var best=new Tactic();float score=float.MinValue;
-            foreach(var shape in new[]{"4-3-3","4-4-2","4-2-3-1","3-4-2-1"}){var candidate=new Tactic();candidate.SetFormation(shape);var ids=pick(candidate);float fit=0;for(int i=0;i<11;i++)fit+=db.Find(ids[i]).rating*db.Find(ids[i]).Fit(candidate.withoutBall[i].role);if(fit>score){score=fit;best=candidate;}}
+            foreach(var shape in Formations.All){var candidate=new Tactic();candidate.SetFormation(shape);var ids=pick(candidate);float fit=0;for(int i=0;i<11;i++)fit+=db.Find(ids[i]).rating*db.Find(ids[i]).Fit(candidate.withoutBall[i].role);if(fit>score){score=fit;best=candidate;}}
             var lineup=pick(best).Select(db.Find).ToArray();float difference=(float)(lineup.Average(p=>p.rating)-opposition.Select(db.Find).Average(p=>p.rating));
             best.line=Mathx.Clamp(.45f+difference*.015f,.2f,.72f);best.pressing=Mathx.Clamp(.45f+difference*.01f+((float)lineup.Average(p=>p.Attribute("stamina"))-70)*.008f,.25f,.8f);best.directness=Mathx.Clamp(.5f-difference*.012f,.3f,.75f);best.counterAttack=difference< -3;best.counterPress=best.pressing>.65f;return best;
         }

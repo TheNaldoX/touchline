@@ -131,6 +131,7 @@ jobs:
         run: |
           mkdir -p "$GITHUB_WORKSPACE/out"
           dotnet run -c Release -- --matchup 100 1 "$RUNNER_TEMP/matchup.csv" 2>&1 | tee "$GITHUB_WORKSPACE/out/matchup.txt"
+          dotnet run -c Release -- --formations 100 1 "$RUNNER_TEMP/formations.csv" 2>&1 | tee -a "$GITHUB_WORKSPACE/out/matchup.txt"
       - uses: actions/upload-artifact@v4
         with:
           name: sim-matchup

@@ -19,6 +19,11 @@ namespace Touchline.Core
             if(Math.Abs(offset.Length-(float)Math.Sqrt(.52f*.52f+.20f*.20f))>.03f)return fallback;
             return new Point(offset.x*.52f+offset.z*.20f,offset.z*.52f-offset.x*.20f).Normalized;
         }
+        // Consigne de relance du gardien : courte (jeu au sol proche), longue (loin), sinon selon le jeu direct (historique).
+        public const float ShortDistributionMax=24f,LongDistributionMin=14f,ShortDistributionPreferred=10f,LongDistributionPreferred=34f;
+        public static float KeeperPreferredDistance(Tactic t)=>t.keeperDistribution=="short"?ShortDistributionPreferred:t.keeperDistribution=="long"?LongDistributionPreferred:10+t.directness*22;
+        static float KeeperMaxDistance(Tactic t)=>t.keeperDistribution=="short"?ShortDistributionMax:38f;
+        static float KeeperMinDistance(Tactic t)=>t.keeperDistribution=="long"?LongDistributionMin:0f;
         bool BeginHandDistribution(Actor keeper)
         {
             if(!InOwnArea(keeper,keeper.position))return false;
@@ -27,13 +32,13 @@ namespace Touchline.Core
             foreach(var mate in State.actors){
                 if(mate==keeper||mate.side!=keeper.side||mate.sentOff||mate.slot==0)continue;
                 float distance=Point.Distance(keeper.position,mate.position),progress=(mate.position.x-keeper.position.x)*direction;
-                if(distance<6||distance>38||progress<3||mate.position.x*direction>OffsideLine(keeper.side)-.3f)continue;
+                if(distance<6||distance>38||distance>KeeperMaxDistance(tactic)||distance<KeeperMinDistance(tactic)||progress<3||mate.position.x*direction>OffsideLine(keeper.side)-.3f)continue;
                 string candidate=distance>20||tactic.counterAttack&&progress>16?"keeper-throw":"keeper-roll";
                 var end=mate.position+mate.velocity*(distance/(candidate=="keeper-roll"?12:18)*.3f);
                 end.x=Mathx.Clamp(end.x,-50,50);end.z=Mathx.Clamp(end.z,-32,32);
                 float space=Space(end,1-keeper.side,true),safety=HandDistributionSafety(keeper,end,candidate=="keeper-throw");
                 if(space<4||safety<.72f)continue;
-                float score=safety*10+Math.Min(space,10)*.4f+progress*(tactic.counterAttack?.24f:.10f)-Math.Abs(distance-(10+tactic.directness*22))*.18f;
+                float score=safety*10+Math.Min(space,10)*.4f+progress*(tactic.counterAttack?.24f:.10f)-Math.Abs(distance-KeeperPreferredDistance(tactic))*.18f;
                 if(score<=best)continue;best=score;receiver=mate;target=end;kind=candidate;
             }
             if(receiver==null)return false;
