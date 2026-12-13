@@ -1,0 +1,3 @@
+
+1371/1371 tests réussis en 106s
+exit=0
