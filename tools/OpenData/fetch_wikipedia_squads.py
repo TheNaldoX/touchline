@@ -215,7 +215,7 @@ class Rows(HTMLParser):
         if tag == "a" and self.row is not None and not self.flag:
             t = a.get("title", ""); h = a.get("href", "")
             if t and h.startswith("/wiki/") and not t.lower().startswith(FILE_PREFIX) and "redlink" not in h:
-                self.row["links"].append((t, self.cell))
+                self.row["links"].append((t, len(self.row["cells"])))
     def handle_endtag(self, tag):
         if tag in ("h2", "h3", "h4") and self.in_head is not None: self.head = self.in_head.strip(); self.in_head = None
         if tag in ("td", "th") and self.row is not None and self.cell is not None: self.row["cells"].append(re.sub(r"\s+", " ", self.cell).strip()); self.cell = None
@@ -228,6 +228,11 @@ class Rows(HTMLParser):
         if self.cell is not None: self.cell += data
 
 NOT_PLAYER = re.compile(r"[ée]quipe|national|selecci|nazionale|sele[cç]|elftal|mannschaft|tak[ıi]m|olympi|moins de|football club|\bF\.?C\.?\b|\bC\.?F\.?\b|football$|voetbal|futbol|calcio|fu[sß]ball", re.I)
+
+def in_cell(link, cells):
+    """Le lien est celui du joueur : son titre (sans parenthese) est le texte de sa cellule (et non un club d'origine ou une selection)."""
+    i = link[1]; c = (cells[i] if i < len(cells) else "").lower().strip(); b = link[0].split(" (")[0].lower().strip()
+    return len(c) >= 3 and (b in c or c in b)
 
 def pos_code(t):
     t = re.sub(r"[^A-Za-z]", "", t).upper()
@@ -256,7 +261,7 @@ def native_squad(en_title, lang):
         for r in rp.rows:
             cells = r["cells"]
             num = next((re.sub(r"\D", "", c) for c in cells[:2] if re.fullmatch(r"\d{1,2}", c.strip())), None)
-            link = next((l for l in r["links"] if not re.search(r"\d{4}", l[0]) and len(l[0]) > 3 and not NOT_PLAYER.search(l[0])), None)
+            link = next((l for l in r["links"] if not re.search(r"\d{4}", l[0]) and len(l[0]) > 3 and not NOT_PLAYER.search(l[0]) and in_cell(l, cells)), None)
             if not link or (num is None and not any(pos_code(c) for c in cells[:4])): continue
             pos = next((pos_code(c) for c in cells[:5] if pos_code(c) and len(re.sub(r"[^A-Za-z]", "", c)) <= 4), "")
             raw = " ".join(cells)
