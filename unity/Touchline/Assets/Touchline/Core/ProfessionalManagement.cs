@@ -45,7 +45,7 @@ namespace Touchline.Core
         }
         void InitializeEmployment(Database db){ImportFreeAgents(db);EnsureStaffMarket(db);foreach(var p in db.Squad(club))Contract(db,p.id);GenerateSponsors();}
         public long WageBudget=>GrossWageCeiling(FinanceLeague,life.revenue,(life.staff?.members.Sum(s=>s.wage)??0)*52);
-        public long TransferBudget=>Math.Max(0,Math.Min(life.cash-life.revenue/40-CommittedPurchases,life.revenue*12/100+FrontOfficeBoard.SurplusTransferRoom(life.cash,life.revenue)-world.transferSpent-(world.contracts.Where(c=>c.club==club&&c.IsLoan).Sum(c=>c.terms?.obligationFee??0))));
+        public long TransferBudget=>ChallengeNoBudget?0:Math.Max(0,Math.Min(life.cash-life.revenue/40-CommittedPurchases,life.revenue*12/100+FrontOfficeBoard.SurplusTransferRoom(life.cash,life.revenue)-world.transferSpent-(world.contracts.Where(c=>c.club==club&&c.IsLoan).Sum(c=>c.terms?.obligationFee??0))));
         public ClubBudgetSummary BudgetSummary(Database db)
         {
             var b=new ClubBudgetSummary();if(life==null||world==null||db==null)return b;
@@ -218,7 +218,7 @@ namespace Touchline.Core
         {
             OffPitch();string issue=YouthPromotionIssue(db,id);if(issue!=null)throw new InvalidOperationException(issue);
             var y=RequireAcademyPath(db,id);var p=db.Find(id);long wage=Math.Max(250,p.wage);
-            BeforeFinancialTermsChange(db,club);p.team=club;y.group="senior";y.mentor=null;p.wage=wage;SavePlayer(p);
+            BeforeFinancialTermsChange(db,club);p.team=club;y.group="senior";y.mentor=null;ChallengeNoteAcademy(id);p.wage=wage;SavePlayer(p);
             var contract=Contract(db,id);contract.club=club;contract.wage=wage;contract.joined=life.day;
             if(!life.players.Any(x=>x.id==id))life.players.Add(new PlayerLife{id=id,fitness=p.fitness,morale=p.morale});AfterFinancialTermsChange(db,club);
             Mail("Formation","Passage chez les professionnels",p.name+" rejoint l’entraînement de l’équipe première. Un temps de jeu adapté reste essentiel.",id,"academy");
@@ -329,6 +329,7 @@ namespace Touchline.Core
                 if(c.retirement>=0&&c.retirement<=life.day&&p.team!="retired"){RetireEmployment(db,p,c);life.players.RemoveAll(x=>x.id==p.id);SavePlayer(p);Mail("Secrétariat","Retraite effective",p.name+" met un terme à sa carrière.",p.id);}
             }
             AcademyDevelopmentDay(db);
+            ClubDepthDay(db);
             WarnThinSquad(db);
             if(life.day%7==0){foreach(var d in world.sponsors.Where(s=>s.status=="signed"&&s.until>life.day))Account(d.annual/52,"Partenariat • "+d.name);if(world.debt>0)Account(-world.debt/1000,"Intérêts de dette estimés");}
             foreach(var d in world.sponsors.Where(d=>d.status=="signed"&&d.until<=life.day)){d.status="expired";Mail("Direction commerciale","Partenariat terminé",d.name+" arrive à échéance. Un emplacement est à nouveau disponible.");}

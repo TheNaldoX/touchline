@@ -31,11 +31,11 @@ namespace Touchline.Core
         {
             bool alreadyRetired=p.team=="retired";
             string owner=c.parent,employer=c.club;
-            ArchiveRetiredPlayer(p);
+            string formerTeam=string.IsNullOrEmpty(owner)?employer:owner;ArchiveRetiredPlayer(p);
             // Old saves may already have lost the borrower identity. Do not invent
             // an earlier ledger or refund; close only their remaining loan state.
             if(!alreadyRetired)BeforeFinancialTermsChange(db,owner,employer);
-            p.team="retired";c.club="retired";CloseRetiredLoan(c);
+            p.team="retired";c.club="retired";CloseRetiredLoan(c);if(!alreadyRetired)SecondCareerAtRetirement(db,p,formerTeam);
             if(!alreadyRetired)AfterFinancialTermsChange(db,owner,employer);
             SavePlayer(p);
             if(notify&&!alreadyRetired){life.players.RemoveAll(x=>x.id==p.id);Mail("Secrétariat","Retraite effective",p.name+" met un terme à sa carrière. Les clauses de prêt ne provoquent pas d’achat ; les frais déjà payés ne sont pas remboursés.",p.id);}
