@@ -23,7 +23,7 @@ namespace Touchline.Core
     
         // Un bon finisseur place sa frappe vers les angles (exposant bas), un mauvais la laisse près du gardien (exposant haut).
         public const float ShotSpreadExponentPoor=1.15f,ShotSpreadExponentElite=.65f; // exposant de la dispersion latérale à 35 et à 90 de finition
-        public const float ShotFinishingDivisor=225f; // cadrage : finition / 225 (240 avant) ; un finisseur à 70 gagne 2,1 points
+        public const float ShotFinishingDivisor=205f; // cadrage : finition / 205 (225 avant) ; un finisseur à 70 gagne 2,1 points
         public const float ShotComposureReference=40f,ShotComposureAccuracy=.12f,ShotComposurePressureRange=4f; // m : sous 4 m d'un adversaire, un joueur lucide (composure > 40) cadre mieux, un nerveux moins bien
         public static float ShotComposureAccuracyBonus(float composure,float nearestOpponent)=>(composure-ShotComposureReference)/100f*ShotComposureAccuracy*Mathx.Clamp((ShotComposurePressureRange-nearestOpponent)/ShotComposurePressureRange,0,1);
         // Coup franc direct : le mur dévie ou bloque une partie des frappes d'un tireur imprécis (précision de coup franc 0-100) ;
