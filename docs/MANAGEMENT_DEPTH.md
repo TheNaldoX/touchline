@@ -43,3 +43,9 @@ Tout passe par des lots : tick hebdomadaire `AiDepthDay` (appelé par `Managemen
 - Stockage : saison en cours = une chaîne compacte par joueur et club (`AiDepthState.statRows`, écrite à la sauvegarde et chaque semaine), saisons passées = agrégats compacts (`statArchive`, 3 saisons, joueurs de 3 matchs ou plus ou buteurs), récompenses gardées 6 saisons.
 - Lectures : `LeagueLeaders` (buts, passes, notes, clean sheets d'un championnat), `AnyPlayerStatHistory` (fiche de n'importe quel joueur, aussi `PlayerStatHistory`), écran Statistiques (classements du championnat et trophées).
 - Fin de saison : meilleur joueur, meilleur jeune (21 ans ou moins), buteur et passeur par division ; message « Trophées de la saison » dans la boîte de réception (championnat du club et joueurs du club récompensés ailleurs).
+
+## Trêves internationales (`Core/AiDepth/InternationalDuty.cs`)
+- Quatre fenêtres par saison (4 septembre, 9 octobre, 13 novembre, 20 mars), 6 jours. Au premier jour, chaque nationalité convoque ses 23 meilleurs joueurs de niveau 62 ou plus, 18 ans ou plus, hors blessés et hors académie. Un seul passage par fenêtre sur la base (quelques ms), aucun travail par joueur ensuite.
+- Club géré : `PlayerLife.dutyUntil` rend les convoqués indisponibles (`Available`, `ApplyLife`, recrutement), +3 de moral, message « Trêve internationale » dans la boîte de réception. Retour : -6 de condition, une sélection de plus (`PlayerData.caps`), 2 % x `InjuryProneness` de blessure (type muscle).
+- Autres clubs : `unavailableDays` rejoué chaque jour (robuste au rechargement) donc `Strength` baisse ; au retour 2 % de blessure de 14 à 34 jours (`AiDepthState.injuries`). Les sélections des joueurs IA ne sont pas enregistrées (taille de sauvegarde).
+- Limites : les rencontres ne sont pas déplacées hors des fenêtres ; pas de tournois d'été ni de sélection à diriger ; nationalité = champ `PlayerData.nationality` du catalogue.

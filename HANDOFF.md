@@ -18,6 +18,9 @@ Stashes rejetés à préserver : OpponentCoach fenêtre récente, open-space-car
 
 Tactique hors match (feat/tactics-offmatch, Claude) : rôles/consignes/CPA lus via Core/MatchRoleInstructions.cs (neutres par défaut, calibration200 graine1 identique à main). Corners : un seul appel vers la zone visée, autres à11,5m comme l’historique (avant : +0,3 but/match après corner). L’IA adverse n’utilise ni rôles ni plans : avantage possible pour l’utilisateur, à surveiller.
 
+## feat/fm-gaps (Claude, 2026-12-13)
+Audit FM dans la PR. Ajout : trêves internationales (Core/AiDepth/InternationalDuty.cs, 6 tests, CoreTests 1352/1352, Calibration 1x100 inchangée car moteur intact). Buteurs IA : médiane 22, max 29 sur 20 divisions (saison 2026) : plausible, non modifié. Manque restant : sélection à diriger, calendrier sans rencontres en trêve, inscription/homegrown, historique du club, rapport d'adversaire.
+
 ## Prochain travail
 33échecs exacts dans dernièreXML : claims7, dribble2, distant-high gardien2, transitions pivot/redémarrage/tacle, boot160cm, entre autres. Ne pas desserrer contacts pour verdir. Claims : anticipation corporelle nécessaire, cible préparation limitée35cm vs impact1.05m. Distant-high : contrôler éventuel post-traitement KeeperElbowClearance après Reach, pas encore diagnostiqué. Goal celebration fixture impose largeur bras ancienne au lieu du geste capturé.
 Caméra PR14637tests/6vues, portrait rapproché mais confort rapide/Fold non validé. 8/21clips actifs, autres nécessitent raccords adaptés. Ne pas fusionner main avec dette restante.
