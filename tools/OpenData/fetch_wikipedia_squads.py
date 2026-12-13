@@ -151,10 +151,8 @@ def season_clubs(league_title):
         e = re.search(r"^==[^=]", body, re.M)
         if e: body = body[:e.start()]
     out, seen = [], set()
-    t0 = body.find("{|")
-    if t0 >= 0:
-        t1 = body.find("\n|}", t0)
-        body = body[t0:t1 if t1 > 0 else len(body)]
+    pe = re.search(r"^=+\s*(Personnel|Managerial|Coaching|Kits?|Sponsor)", body, re.M | re.I)
+    if pe: body = body[:pe.start()]
     for row in re.split(r"^\|-", body, flags=re.M)[1:60]:
         for cell in re.split(r"\n[|!]", row)[:3]:
             t, _ = link_title(cell)
