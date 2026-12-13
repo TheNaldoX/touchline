@@ -18,8 +18,14 @@ Stashes rejetés à préserver : OpponentCoach fenêtre récente, open-space-car
 
 Tactique hors match (feat/tactics-offmatch, Claude) : rôles/consignes/CPA lus via Core/MatchRoleInstructions.cs (neutres par défaut, calibration200 graine1 identique à main). Corners : un seul appel vers la zone visée, autres à11,5m comme l’historique (avant : +0,3 but/match après corner). L’IA adverse n’utilise ni rôles ni plans : avantage possible pour l’utilisateur, à surveiller.
 
+## feat/fm-gaps (Claude, 2026-12-13)
+Audit FM dans la PR. Ajout : trêves internationales (Core/AiDepth/InternationalDuty.cs, 6 tests, CoreTests 1352/1352, Calibration 1x100 inchangée car moteur intact). Buteurs IA : médiane 22, max 29 sur 20 divisions (saison 2026) : plausible, non modifié. Manque restant : sélection à diriger, calendrier sans rencontres en trêve, inscription/homegrown, historique du club, rapport d'adversaire.
+
 ## Perf/UI (fix/perf-ui)
 Création de carrière en étapes (base de sauvegarde et monde hors fil principal), enregistrement du match différé, onglets Direction qui passent à la ligne, Dugout côté opposé caméra. QA : lignes TL_QA_STAGE/GOAL/CLIPS/STADIUM (-qa-goal, -qa-lead, -qa-seed, -qa-stadium). Restant : coût de Save (PrepareCompactSave ~1-2 s sur émulateur), arène (~1 s).
+
+## feat/fm-gaps-2 (Claude, 2026-12-13)
+Discipline IA, rechutes typées, tirages de coupe, entraîneurs IA/postes vacants, histoire du club : détails dans docs/MANAGEMENT_DEPTH.md. Limites : pas d'effet sportif du changement d'entraîneur IA, pas de tête de série par tour de coupe, UI histoire compilée par la CI seulement.
 
 ## Prochain travail
 33échecs exacts dans dernièreXML : claims7, dribble2, distant-high gardien2, transitions pivot/redémarrage/tacle, boot160cm, entre autres. Ne pas desserrer contacts pour verdir. Claims : anticipation corporelle nécessaire, cible préparation limitée35cm vs impact1.05m. Distant-high : contrôler éventuel post-traitement KeeperElbowClearance après Reach, pas encore diagnostiqué. Goal celebration fixture impose largeur bras ancienne au lieu du geste capturé.

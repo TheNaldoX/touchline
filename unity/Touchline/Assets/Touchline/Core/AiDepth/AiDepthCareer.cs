@@ -83,7 +83,7 @@ namespace Touchline.Core
             foreach(var injury in d.injuries.ToArray()){
                 var p=db.Find(injury.player);if(p==null){d.injuries.Remove(injury);continue;}
                 int left=injury.until-life.day;
-                if(left<=0){p.unavailableDays=0;SavePlayer(p);d.injuries.Remove(injury);}else p.unavailableDays=left;
+                if(left<=0){p.unavailableDays=0;SavePlayer(p);d.injuries.Remove(injury);if(injury.kind!="ban"&&!string.IsNullOrEmpty(injury.type))d.recent.Add(new AiInjury{player=injury.player,type=injury.type,until=life.day});}else p.unavailableDays=left;
             }
             var squads=db.players.Where(p=>p.team!=null&&p.team!="free"&&p.team!="retired"&&!p.team.StartsWith("academy-")).GroupBy(p=>p.team).ToDictionary(g=>g.Key,g=>g.ToList());
             int week=life.day/7;
@@ -98,8 +98,24 @@ namespace Touchline.Core
                     bool serious=MixedIdentity("injs/"+p.id+"/"+week)%1000<AiSeriousInjuryShare*1000;uint h=MixedIdentity("injd/"+p.id+"/"+week);
                     float days=serious?AiSeriousMinDays+h%AiSeriousSpread:AiInjuryMinDays+h%AiInjurySpread;
                     days*=1-physio/20f*PhysioExtraRecoveryShare;   // même économie que PhysioSavesADay, en moyenne
-                    int total=Math.Max(1,(int)days);p.unavailableDays=total;d.injuries.Add(new AiInjury{player=p.id,until=life.day+total});SavePlayer(p);
+                    int total=Math.Max(1,(int)days);string type=serious?"ligament":MixedIdentity("injt/"+p.id+"/"+week)%1000<AiMuscleShare*1000?"muscle":"bruise";p.unavailableDays=total;d.injuries.Add(new AiInjury{player=p.id,type=type,until=life.day+total});SavePlayer(p);
                 }
+            }
+            AiRelapseWeek(db,week);
+        }
+
+        public const float AiMuscleShare=.65f;   // part des blessures legeres IA qui sont musculaires (le reste : contusions)
+        // Rechutes IA : un joueur de retour reste expose pendant la fenetre de son type.
+        void AiRelapseWeek(Database db,int week)
+        {
+            var d=AiDepth();
+            foreach(var r in d.recent.ToArray()){
+                int since=life.day-r.until;if(since>=RelapseWindow(r.type)){d.recent.Remove(r);continue;}
+                var p=db.Find(r.player);if(p==null||p.team==null||p.team=="free"||p.team=="retired"||p.unavailableDays>0)continue;
+                float risk=AiRelapseWeeklyBase*RelapseMultiplier(r.type,since)*InjuryProneness.Factor(p);
+                if(MixedIdentity("rel/"+r.player+"/"+week)%1000>=risk*1000)continue;
+                int days=Math.Max(1,(int)((r.type=="ligament"?AiSeriousMinDays:r.type=="muscle"?AiInjuryMinDays+AiInjurySpread/2:AiInjuryMinDays)*RelapseDurationFactor));
+                p.unavailableDays=days;d.injuries.Add(new AiInjury{player=p.id,type=r.type,until=life.day+days});d.recent.Remove(r);SavePlayer(p);
             }
         }
 

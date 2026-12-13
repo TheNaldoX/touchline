@@ -105,10 +105,22 @@ namespace Touchline.Core
 
     // ---- état sauvegardé : compact (une chaîne par joueur) ----
     [Serializable] public class AiClubStaff { public string club;public int attack,defence,goalkeeping,physio,until;public long wage; }
-    [Serializable] public class AiInjury { public string player;public int until; }
+    [Serializable] public class AiInjury { public string player,kind,type;public int until; }   // kind : "" blessure, "ban" suspension
     [Serializable] public class SeasonAward { public int season;public string league,kind,player,club;public float value; }
+    // Treve internationale en cours (jour de debut de la fenetre, jour de retour, identifiants des convoques separes par des virgules).
+    [Serializable] public class DutyState { public int window=-1,until=-1;public string called=""; }
+    // Entraineurs des clubs IA : poste vacant apres un limogeage (jusqu'a la nomination), derniere nomination par club.
+    [Serializable] public class AiVacancy { public string club;public int since;}
+    [Serializable] public class AiAppointment { public string club;public int day;}
+    [Serializable] public class AiSacking { public int season,day;public string club;}
     [Serializable] public class AiDepthState
     {
+        public List<AiVacancy> vacancies=new List<AiVacancy>();
+        public List<AiAppointment> appointments=new List<AiAppointment>();
+        public List<AiSacking> sackings=new List<AiSacking>();
+        public int lastManagerMonth=-1;
+        public DutyState duty=new DutyState();
+        public List<AiInjury> recent=new List<AiInjury>();      // blessures terminees recemment (risque de rechute)
         public List<AiClubStaff> staff=new List<AiClubStaff>();
         public List<AiInjury> injuries=new List<AiInjury>();
         public List<string> statRows=new List<string>();       // saison en cours : une ligne par joueur et club
