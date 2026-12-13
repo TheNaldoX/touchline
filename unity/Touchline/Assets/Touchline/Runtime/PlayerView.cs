@@ -34,15 +34,13 @@ namespace Touchline
         // Lissage critique de la position affichée (secondes de retard au plus) : supprime les à-coups
         // d'accélération entre pas de simulation. Retard bien sous 0,15 s ; réduit près des contacts balle.
         Vector3 rootSmoothVelocity;float rootSmoothTime=SmoothFree;
-        const float SmoothFree=.06f,SmoothCarrier=.03f,SmoothContact=.04f,SmoothStrike=.012f,SmoothRamp=.25f,SmoothRampToContact=1f; // s ; SmoothRamp en s de lissage par seconde
+        const float SmoothFree=.06f,SmoothCarrier=.03f,SmoothContact=.04f,SmoothStrike=.012f,SmoothRamp=.25f; // s ; SmoothRamp en s de lissage par seconde
         void SmoothRoot(Actor actor,PlayerMotionContext context,float dt,bool reset)
         {
             if(reset||dt<=0||dt>.25f){rootSmoothVelocity=Vector3.zero;rootSmoothTime=SmoothFree;return;}
             bool free=actor.action=="run"||actor.action=="idle";
             float wanted=free?(context.carrying?SmoothCarrier:SmoothFree):(actor.action=="tackle"||actor.action=="control"||MatchSimulation.PreparingFootDelivery(actor))?SmoothContact:SmoothStrike;
-            // Montée lente (pas de saut visible), descente rapide : sinon le lissage de course (0,06 s) retarde la racine de 10 à 20 cm au moment
-            // du contact balle d'un tacle, d'une glissade ou d'une frappe lancés depuis la course.
-            rootSmoothTime=Mathf.MoveTowards(rootSmoothTime,wanted,(wanted<rootSmoothTime?SmoothRampToContact:SmoothRamp)*dt);
+            rootSmoothTime=Mathf.MoveTowards(rootSmoothTime,wanted,SmoothRamp*dt);
             transform.position=Vector3.SmoothDamp(lastPosition,transform.position,ref rootSmoothVelocity,rootSmoothTime,float.PositiveInfinity,dt);
         }
         const float ActionTurnRate=600f; // °/s : plafond de rotation du corps pendant un geste (contrôle, frappe, duel)
