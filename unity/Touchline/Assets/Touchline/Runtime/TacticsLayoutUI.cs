@@ -64,18 +64,14 @@ namespace Touchline
         void TacticsHeader()
         {
             var head=Row(content,"tactics-title");head.AddToClassList("tac-head");Heading(head,"Tactique");
-            bool narrowHead=root.ClassListContains("narrow");
-            if(narrowHead){
-            var advice=Button(head,"Adjoint",()=>{tacticalTab="Adjoint";placement=false;Build();});advice.name="tactics-adjoint";advice.AddToClassList("tac-pill");advice.tooltip="Lecture tactique de votre adjoint";advice.EnableInClassList("active",tacticalTab=="Adjoint");
-            }
             var shapes=new List<string>{"4-3-3","4-4-2","4-2-3-1","3-4-2-1"};var seg=Row(head,"tac-segment");seg.name="tactics-formation";
             foreach(var shape in shapes){string value=shape;var b=Button(seg,value,()=>{if(value==Career.tactic.formation)return;try{Career.ChangeTacticalFormation(Database,value);lineupUndo=null;SaveSoon();Build();}catch(Exception error){Message(error.Message);}});b.name="tactics-formation-"+value;b.EnableInClassList("active",value==Career.tactic.formation);}
-            if(!narrowHead){
             var advice=Button(head,"Adjoint",()=>{tacticalTab="Adjoint";placement=false;Build();});advice.name="tactics-adjoint";advice.AddToClassList("tac-pill");advice.tooltip="Lecture tactique de votre adjoint";advice.EnableInClassList("active",tacticalTab=="Adjoint");
-            }
             if(Career.match!=null){var back=Button(head,"Retour au match",()=>Navigate("Match"));back.name="tactics-return-match";back.AddToClassList("primary");}
-            var tabs=Row(content,"tactics-tabs");tabs.AddToClassList("tac-tabs");
-            foreach(var name in new[]{"Composition","Rôles","Avec ballon","Sans ballon","Transitions","Coups arrêtés","Plans"}){string tab=name;var b=Button(tabs,tab,()=>{tacticalTab=tab;placement=false;Build();});b.EnableInClassList("active",tab==tacticalTab);}
+            VisualElement tabs;ScrollView strip=null;
+            if(root.ClassListContains("narrow")){strip=new ScrollView(ScrollViewMode.Horizontal);strip.horizontalScrollerVisibility=ScrollerVisibility.Hidden;strip.verticalScrollerVisibility=ScrollerVisibility.Hidden;strip.AddToClassList("tac-tab-strip");content.Add(strip);tabs=strip.contentContainer;tabs.AddToClassList("tac-tabs");}
+            else{tabs=Row(content,"tactics-tabs");tabs.AddToClassList("tac-tabs");}
+            foreach(var name in new[]{"Composition","Rôles","Avec ballon","Sans ballon","Transitions","Coups arrêtés","Plans"}){string tab=name;var b=Button(tabs,tab,()=>{tacticalTab=tab;placement=false;Build();});b.EnableInClassList("active",tab==tacticalTab);if(strip!=null&&tab==tacticalTab)strip.schedule.Execute(()=>strip.ScrollTo(b)).StartingIn(30);}
         }
 
         // Terrain à gauche (déplié) ou en haut (plié), puis un unique panneau défilant.
@@ -92,7 +88,7 @@ namespace Touchline
         }
 
         // Plié : le terrain garde une hauteur proportionnelle à l'écran ; la page défile d'un seul bloc.
-        const float TacNarrowPitchShare=.45f,TacNarrowPitchMin=280f,TacNarrowPitchMax=460f;
+        const float TacNarrowPitchShare=.48f,TacNarrowPitchMin=280f,TacNarrowPitchMax=460f;
 
         // Le terrain remplit la zone disponible en gardant ses proportions : jamais coupé.
         void FitTacticalPitch(VisualElement holder)

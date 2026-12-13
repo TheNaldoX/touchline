@@ -1485,13 +1485,16 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .unity-base-dropdown__label { color: rgb(231,239,241); font-size: 15px; white-space: nowrap; flex-shrink: 0; }
 .unity-base-dropdown__checkmark { background-color: rgb(131,230,200); }
 /* Plié */
-.narrow .tac-head .heading { font-size: 22px; margin-right: 8px; }
-.narrow .tac-segment { flex-grow: 1; flex-basis: 100%; margin: 4px 0; }
-.narrow .tac-head > .tac-pill { margin-left: auto; margin-right: 0; }
-.narrow .tac-segment > Button { flex-grow: 1; min-width: 0; padding: 4px 4px; }
+.narrow .tac-head .heading { display: none; }
+.narrow .tac-segment { flex-grow: 1; flex-basis: 0; margin: 0 6px 0 0; }
+.narrow .tac-segment > Button { flex-grow: 1; min-width: 0; padding: 4px 2px; }
+.narrow .tac-head > .tac-pill { margin: 0; }
 .narrow .tac-head > .primary { margin: 4px 0 0 0; flex-basis: 100%; }
-.narrow .tac-tabs { flex-wrap: wrap; }
-.narrow .tac-tabs > Button { flex-grow: 1; flex-basis: 24%; font-size: 13px; }
+.narrow .tac-tab-strip { flex-grow: 0; flex-shrink: 0; min-height: 52px; max-height: 56px; margin-bottom: 4px; background-color: rgb(14,25,38); border-radius: 10px; }
+.narrow .tac-tabs { flex-direction: row; flex-wrap: nowrap; padding: 2px; }
+.narrow .tac-tabs > Button { flex-grow: 0; flex-shrink: 0; flex-basis: auto; min-width: 88px; padding: 4px 12px; font-size: 14px; white-space: nowrap; }
+.narrow .tac-tools > .muted { display: none; }
+.narrow .tac-tools > Button { flex-grow: 1; flex-basis: 45%; }
 .narrow .tac-workspace { flex-direction: column; }
 .narrow .tac-pitch-holder { flex-grow: 0; flex-basis: auto; padding: 2px; }
 .narrow .tac-side { flex-grow: 0; width: auto; min-width: 0; max-width: none; padding: 6px 0 0 0; }
