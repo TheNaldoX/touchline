@@ -62,7 +62,6 @@ namespace Touchline.Tests
             var c=State();File.WriteAllText(path,JsonUtility.ToJson(c));
             var loaded=LaunchCareerStorage.Read(path,"Principal",db);
             Assert.IsTrue(loaded.Valid,loaded.Error);Assert.AreEqual(db.players.Length,loaded.Restored.players.Length);
-            Assert.IsNotNull(loaded.State.saveBaseline);
         }
         [TestCase(false,false)][TestCase(true,false)][TestCase(false,true)][TestCase(true,true)]
         public void LegacyFictionalTransferRestoresWithoutChangingNewCatalogue(bool compact,bool recruited)

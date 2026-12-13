@@ -47,36 +47,40 @@ namespace Touchline
         void OnApplicationPause(bool pause){PresentationApplicationPause(pause);applicationSuspended=pause;if(pause){if(arena!=null)arena.Paused=true;if(anthem!=null)anthem.Pause();Save();}}
         void OnApplicationQuit(){Save();}
         bool VisualValidation=>Application.isEditor&&Environment.GetCommandLineArgs().Any(a=>a=="-runTests"||a=="Touchline.Editor.MotionContinuityFilm.Run"||a=="Touchline.Editor.ReceptionTransitionReview.Run"||a=="Touchline.Editor.StopStepReview.Run"||a=="Touchline.Editor.LocomotionFacingReview.Run"||a=="Touchline.Editor.PlayerStyleReview.Run"||a=="Touchline.Editor.PlayerEvidenceReview.Run"||a=="Touchline.Editor.KeeperTimelineReview.Run"||a=="Touchline.Editor.KeeperClaimReview.Run"||a=="Touchline.Editor.GroundedFinishReview.Run"||a=="Touchline.Editor.AcademyWorkspaceSmoke.Run"||a=="Touchline.Editor.PrematchPresentationSmoke.Run"||a=="Touchline.Editor.PrematchProgrammeSmoke.Run"||a=="Touchline.Editor.StaffTrainingWorkspaceSmoke.Run"||a=="Touchline.Editor.MatchFixtureOrderSmoke.Run"||a=="Touchline.Editor.ExitRestartViewportReview.Run"||a=="Touchline.Editor.LaunchMenuSmoke.Run"||a=="Touchline.Editor.LoanNegotiationSmoke.Run"||a=="Touchline.Editor.PlayingTimeWorkspaceSmoke.Run"||a=="Touchline.Editor.SlidingContactReplay.Run"||a=="Touchline.Editor.EditorStaffCatalogSmoke.Run"||a=="Touchline.Editor.GoalReplayUISmoke.Run"||a=="Touchline.Editor.GoalReplaySettingsSmoke.Run"||a=="Touchline.Editor.FullMatchReview.Run"||a=="Touchline.Editor.NavigationPersistenceSmoke.Run"||a=="Touchline.Editor.MatchPlayerLabelsSmoke.Run"||a=="Touchline.Editor.SummerBoundarySmoke.Run"||a=="Touchline.Editor.CalendarWorkspaceSmoke.Run"||a=="Touchline.Editor.MatchDelegationSmoke.Run"||a=="Touchline.Editor.MessageDestinationSmoke.Run"||a=="Touchline.Editor.AcademyDensitySmoke.Run"||a=="Touchline.Editor.StaffDelegationFeedbackSmoke.Run"||a=="Touchline.Editor.ProfileScrollIntegritySmoke.Run"||a=="Touchline.Editor.TacticalBenchSearchSmoke.Run"||a=="Touchline.Editor.InboxWorkspaceSmoke.Run"||a=="Touchline.Editor.RecruitmentDensitySmoke.Run"||a=="Touchline.Editor.PlayerWorkspaceSmoke.Run"||a=="Touchline.Editor.ManagementSmoke.Run"||a=="Touchline.Editor.MatchBroadcastSmoke.Run"||a=="Touchline.Editor.MatchFilmSmoke.Run"||a=="Touchline.Editor.ProfileSmoke.Run"||a=="Touchline.Editor.MatchExperienceSmoke.Run"||a=="Touchline.Editor.NativeSmoke.Run"||a=="Touchline.Editor.MotionCapture.Run"||a=="Touchline.Editor.ProfessionalSmoke.Run"||a=="Touchline.Editor.ErgonomicsSmoke.Run"||a=="Touchline.Editor.TacticsSmoke.Run"||a=="Touchline.Editor.CiUiScreens.Run");
-        // Sauvegarde différée (préférences, début de match) : l'emballage compact (PrepareCompactSave, 1 à 2 s sur téléphone) tourne sur un
-        // thread pendant que l'interface continue ; la sérialisation JSON, la restauration et l'écriture (fichier temporaire puis
-        // renommage, voir LaunchCareerStorage.Write) restent sur le fil principal. Un Save() synchrone survenant entre-temps annule
-        // la version différée. Si l'emballage échoue (liste modifiée par l'interface pendant ce temps), on retombe sur Save().
-        bool saveRunning;System.Threading.Tasks.Task<bool> saveTask;
+        // Sauvegarde : un instantané cohérent est pris sur le fil principal (quelques ms : carrière sans ses trois grandes listes déjà
+        // encodée, copies privées des joueurs modifiés, contrats et matchs), puis compressé et écrit (fichier temporaire, vidage sur
+        // disque, renommage, voir LaunchCareerStorage.WriteSnapshot) sur un autre fil pour la sauvegarde différée (préférences, début
+        // de match). Plus de JsonUtility ni de chaîne de dizaines de Mo. Un Save() synchrone survenant entre-temps attend la fin de
+        // l'écriture en cours puis enregistre l'état le plus récent.
+        bool saveRunning;System.Threading.Tasks.Task saveTask;
         System.Collections.IEnumerator SaveDeferredRoutine()
         {
             var career=Career;
-            if(!careerSelected||launchMenuVisible||career==null||career.world==null||career.saveBaseline==null){Save();yield break;}
-            saveRunning=true;queuedPreferenceSave=false;var task=System.Threading.Tasks.Task.Run(()=>{using(QaProbe.Stage("save.prepare.thread"))return career.PackCompactLists();});saveTask=task;
+            if(!careerSelected||launchMenuVisible||career==null||career.world==null||saveRunning){if(!saveRunning)Save();yield break;}
+            CareerSaveSnapshot snapshot=null;string meta=null;
+            try{using(QaProbe.Stage("save.snapshot")){snapshot=career.CaptureSaveSnapshot();meta=LaunchCareerStorage.MetaJson(career);}}
+            catch(Exception error){Debug.LogWarning("Échec de sauvegarde : "+error.Message);}
+            if(snapshot==null)yield break;
+            string path=SavePath;bool primaryValid=validatedPrimary;
+            saveRunning=true;queuedPreferenceSave=false;SaveRequestCount++;lastCareerSaveSucceeded=false;
+            var task=System.Threading.Tasks.Task.Run(()=>{using(QaProbe.Stage("save.write.thread"))LaunchCareerStorage.WriteSnapshot(path,meta,snapshot,primaryValid);});saveTask=task;
             while(!task.IsCompleted)yield return null;
-            if(!saveRunning)yield break; // un Save() synchrone a déjà tout fait
             saveRunning=false;saveTask=null;
-            if(task.IsFaulted||career!=Career||launchMenuVisible){try{career.RestoreAfterSave();}catch(Exception){}if(career==Career)Save();yield break;}
-            if(task.Result)career.SwapToCompactLists();
-            SaveCore(task.Result);
+            if(task.IsFaulted){Debug.LogWarning("Échec de sauvegarde : "+task.Exception?.GetBaseException().Message);yield break;}
+            validatedPrimary=true;primaryValidatedAt=File.GetLastWriteTimeUtc(path);lastCareerSaveSucceeded=true;
         }
-        public void Save()=>SaveCore(false);
-        void SaveCore(bool packed)
+        public void Save()=>SaveCore();
+        void SaveCore()
         {
-            if(saveRunning){saveRunning=false;try{saveTask?.Wait();}catch(Exception){}saveTask=null;try{Career.RestoreAfterSave();}catch(Exception){}packed=false;}
+            if(saveRunning){try{saveTask?.Wait();}catch(Exception){}saveRunning=false;saveTask=null;}
             if(!careerSelected||launchMenuVisible)return;
             SaveRequestCount++;queuedPreferenceSave=false;lastCareerSaveSucceeded=false;
             if(VisualValidation&&!LaunchMenuValidation){lastCareerSaveSucceeded=true;return;}
             try{
-                // Compact format: only what the career changed is written (a few
-                // MB instead of 40-90 MB). The live lists are put back right after.
-                string json;bool compact;using(QaProbe.Stage("save.prepare"))compact=packed||Career.PrepareCompactSave();
-                try{using(QaProbe.Stage("save.json"))json=JsonUtility.ToJson(Career);}finally{using(QaProbe.Stage("save.restore"))if(compact)Career.RestoreAfterSave();}
-                using(QaProbe.Stage("save.write"))LaunchCareerStorage.Write(SavePath,json,validatedPrimary);validatedPrimary=true;primaryValidatedAt=File.GetLastWriteTimeUtc(SavePath);lastCareerSaveSucceeded=true;}
+                CareerSaveSnapshot snapshot;string meta;
+                using(QaProbe.Stage("save.snapshot")){snapshot=Career.CaptureSaveSnapshot();meta=LaunchCareerStorage.MetaJson(Career);}
+                using(QaProbe.Stage("save.write"))LaunchCareerStorage.WriteSnapshot(SavePath,meta,snapshot,validatedPrimary);
+                validatedPrimary=true;primaryValidatedAt=File.GetLastWriteTimeUtc(SavePath);lastCareerSaveSucceeded=true;}
             catch(Exception error){Debug.LogWarning("Échec de sauvegarde : "+error.Message);}
         }
         void Navigate(string destination){if(launchMenuVisible||!careerSelected||delegatingMatch)return;bool hadMatch=Career.match!=null;RecordNavigation(destination);if(arena!=null)arena.Paused=true;if(destination!="Match")CloseFinishedMatch();page=destination;Build();if(hadMatch||queuedPreferenceSave)Save();}
