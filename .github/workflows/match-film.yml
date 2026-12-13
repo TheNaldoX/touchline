@@ -108,7 +108,13 @@ jobs:
             ffmpeg -v error -y -framerate 30 -i "$src/$cam/frame-%04d.jpg" -vf "fps=2,scale=480:-1,tile=4x5" -frames:v 1 "$out/$cam-sheet.jpg"
             ffmpeg -v error -y -framerate 30 -i "$src/$cam/frame-%04d.jpg" -vf "select='not(mod(n\,15))',scale=480:-1,tile=4x5" -frames:v 1 "$out/$cam-sheet-all.jpg" || true
           done
-          cp "$src/info.txt" "$src/metrics.txt" "$src/unity-messages.txt" "$src/clip-timing.csv" "$out/" 2>/dev/null || true
+          # Planches rapprochées autour de l'image clé (but, demi-tour, arrêt) : follow-key-a (3 s, 1 image sur 3) et follow-key-b (5 s suivantes, 1 sur 5).
+          if [ -f "$src/key-frame.txt" ]; then
+            k=$(cat "$src/key-frame.txt"); s0=$((k>10?k-10:0)); s1=$((s0+90))
+            ffmpeg -v error -y -framerate 30 -i "$src/follow/frame-%04d.jpg" -vf "select='between(n\,$s0\,$((s0+89)))*not(mod(n-$s0\,3))',scale=320:-1,tile=5x6" -frames:v 1 "$out/follow-key-a.jpg" || true
+            ffmpeg -v error -y -framerate 30 -i "$src/follow/frame-%04d.jpg" -vf "select='between(n\,$s1\,$((s1+149)))*not(mod(n-$s1\,5))',scale=320:-1,tile=5x6" -frames:v 1 "$out/follow-key-b.jpg" || true
+          fi
+          cp "$src/info.txt" "$src/metrics.txt" "$src/clip-usage.txt" "$src/key-frame.txt" "$src/unity-messages.txt" "$src/clip-timing.csv" "$out/" 2>/dev/null || true
           ls -la "$out"
 
       - name: Publication dans la branche films

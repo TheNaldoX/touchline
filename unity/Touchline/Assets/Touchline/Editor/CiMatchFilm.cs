@@ -18,12 +18,18 @@ namespace Touchline.Editor
     // -touchlineFilmHome / -touchlineFilmAway (identifiants de clubs), -touchlineFilmSeed.
     // Nom contenant « goal » : le film commence GoalLead s avant le premier but du
     // club recevant marqué après le départ demandé (graines suivantes essayées si la
-    // première mi-temps n'en a pas), pour voir le filet, le ralenti et les tribunes.
+    // première mi-temps n'en a pas) et suit le buteur et ses voisins jusqu'à la fin de la célébration.
+    // Nom contenant « turn » : un joueur qui fait demi-tour à basse vitesse (Turn 180 / 90), suivi.
+    // Nom contenant « idle » : un arrêt de jeu où beaucoup de joueurs attendent debout (variantes d'attente).
+    // Chaque mode écrit key-frame.txt (image clé) pour les planches rapprochées, et clip-usage.txt (clips Mecanim vus).
     public static class CiMatchFilm
     {
         const int Fps=30,Width=960,Height=540;
-        const float GoalLead=6f;          // s de jeu filmées avant le but
-        const float GoalFilmSeconds=24f;  // s : but, ralenti (≤ 8 s) et célébration
+        const float GoalLead=3f;          // s de jeu filmées avant le but
+        const float GoalFilmSeconds=11f;  // s : 3 s avant le but + 8 s après (célébration, abattement)
+        const float SpotTurnMaxSpeed=2.5f,TurnLookback=.6f,TurnLead=1.2f,IdleLead=.5f; // m/s ; s ; s ; s
+        const int IdleMinPlayers=9; // joueurs debout pour un arrêt de jeu filmé
+        const float NearFocusRadius=12f; // m : voisins cadrés avec le joueur suivi
         const uint GoalSeedAttempts=24;   // graines essayées pour trouver un but
         static string Arg(string key,string fallback)=>Environment.GetCommandLineArgs().FirstOrDefault(a=>a.StartsWith(key+"="))?.Substring(key.Length+1)??fallback;
 
@@ -44,16 +50,38 @@ namespace Touchline.Editor
                 if(db.Find(db.Squad(home).FirstOrDefault()?.id??"")==null||!db.Squad(away).Any())throw new Exception("Clubs introuvables : "+home+" / "+away);
                 MatchSimulation NewMatch(uint matchSeed){var career=new Career{club=home};career.lineup=Career.Select(db,home,career.tactic);
                     var match=MatchSimulation.Create(db,career,away,matchSeed,2700);match.State.professionalRules=true;match.State.venueSide=0;return match;}
-                string goalNote="";
+                string goalNote="";string focusId=null;bool idleFocus=false;int keyFrame=-1;
                 if(name.Contains("goal")){
                     for(uint attempt=0;attempt<GoalSeedAttempts;attempt++){
                         var probe=NewMatch(seed+attempt);while(probe.State.clock<start&&!probe.State.halfTime&&!probe.State.finished)probe.Advance(MatchSimulation.Step);
                         int before=probe.State.score[0]; // buts du club recevant (tribunes les plus grandes)
                         while(!probe.State.halfTime&&!probe.State.finished&&probe.State.score[0]==before)probe.Advance(MatchSimulation.Step);
                         if(probe.State.score[0]==before)continue;
-                        goalNote=$" goal_clock={probe.State.clock:0.0} goal_seed={seed+attempt}";seed+=attempt;start=Mathf.Max(0,probe.State.clock-GoalLead);
+                        goalNote=$" goal_clock={probe.State.clock:0.0} goal_seed={seed+attempt}";seed+=attempt;start=Mathf.Max(0,probe.State.clock-GoalLead);keyFrame=Mathf.RoundToInt(GoalLead*Fps);focusId=probe.State.events.LastOrDefault(e=>e.kind=="goal"&&e.side==0)?.player;
                         if(Arg("-touchlineFilmSeconds",null)==null)seconds=GoalFilmSeconds;break;
                     }
+                }
+                if(name.Contains("turn")){
+                    // Demi-tour à basse vitesse : l'écart de cap sur TurnLookback s (≥135° : Turn 180, ≥65° : Turn 90), hors porteur.
+                    var probe=NewMatch(seed);int lag=Mathf.RoundToInt(TurnLookback/MatchSimulation.Step);var history=new List<float[]>();string id180=null,id90=null;float t180=0,t90=0;
+                    while(!probe.State.halfTime&&!probe.State.finished&&id180==null){
+                        probe.Advance(MatchSimulation.Step);var angles=probe.State.actors.Select(a=>a.angle).ToArray();history.Add(angles);if(history.Count>lag+1)history.RemoveAt(0);
+                        if(history.Count<=lag||probe.State.clock<20)continue;
+                        for(int k=0;k<angles.Length;k++){var a=probe.State.actors[k];if(a.sentOff||(a.action!="run"&&a.action!="idle")||a.id==probe.State.ball.owner||a.velocity.Length>=SpotTurnMaxSpeed)continue;
+                            float turned=Mathf.Abs(Mathf.DeltaAngle(history[0][k]*Mathf.Rad2Deg,angles[k]*Mathf.Rad2Deg));
+                            if(turned>=135f&&id180==null){id180=a.id;t180=probe.State.clock;}else if(turned>=65f&&turned<135f&&id90==null){id90=a.id;t90=probe.State.clock;}}
+                    }
+                    focusId=id180??id90;float turnClock=id180!=null?t180:t90;if(focusId==null)throw new Exception("No low-speed turn found in first half.");
+                    start=Mathf.Max(0,turnClock-TurnLead);keyFrame=Mathf.RoundToInt((turnClock-start)*Fps);goalNote+=$" turn_clock={turnClock:0.0} turn_player={focusId} kind={(id180!=null?"180":"90")}";
+                    if(Arg("-touchlineFilmSeconds",null)==null)seconds=8;
+                }
+                if(name.Contains("idle")){
+                    // Arrêt de jeu : IdleMinPlayers joueurs ou plus immobiles en même temps.
+                    var probe=NewMatch(seed);bool Standing()=>probe.State.clock>20&&(probe.State.phase=="free-kick"||probe.State.phase=="corner"||probe.State.phase=="throw-in"||probe.State.phase=="goal-kick")&&probe.State.restart>0&&probe.State.actors.Count(a=>!a.sentOff&&a.action=="idle"&&a.velocity.Length<.3f)>=IdleMinPlayers;
+                    while(!probe.State.halfTime&&!probe.State.finished&&!Standing())probe.Advance(MatchSimulation.Step);
+                    if(!Standing())throw new Exception("No stoppage with standing players found in first half.");
+                    idleFocus=true;start=Mathf.Max(0,probe.State.clock-IdleLead);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);goalNote+=$" idle_clock={probe.State.clock:0.0}";
+                    if(Arg("-touchlineFilmSeconds",null)==null)seconds=10;
                 }
                 if(Arg("-touchlineFilmDuel","")=="true"||name.Contains("duel")){
                     var probe=NewMatch(seed);
@@ -108,6 +136,7 @@ namespace Touchline.Editor
                 PlayerPrefs.SetInt(StadiumLighting.PreferenceKey,Arg("-touchlineLighting","day")=="night"?StadiumLighting.Night:StadiumLighting.Day);
                 if(cameraCrossing){PlayerPrefs.SetInt("match-camera-mode",0);PlayerPrefs.SetFloat("match-camera-zoom",.85f);}
                 var root=new GameObject("CI match film");var arena=root.AddComponent<MatchArena>();arena.Initialize(db,sim);PlayerView.UseMecanim=Arg("-touchlineMecanim","1")=="1";arena.Speed=1;arena.Paused=false;arena.Broadcast.SetMode(MatchViewingMode.Full);
+                if(name.Contains("goal"))arena.SetAutomaticGoalReplays(false); // le ralenti rejoue le but dans le monde et masquerait la célébration filmée
                 if(cameraCrossing){arena.Paused=true;arena.SetAutomaticGoalReplays(false);if(arena.TacticalCamera)arena.CameraMode();}
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
                 bool portraitFilm=name.Contains("portrait");
@@ -117,7 +146,7 @@ namespace Touchline.Editor
                 {var probe=new GameObject("Probe camera").AddComponent<Camera>();probe.enabled=false;probe.clearFlags=CameraClearFlags.SolidColor;probe.backgroundColor=Color.red;probe.cullingMask=0;probe.targetTexture=target;
                  Capture(probe,target,root,Path.Combine(output,"probe-red.jpg"));diagnostics.AppendLine("probe-red mean="+MeanColor(target));UnityEngine.Object.DestroyImmediate(probe.gameObject);}
                 // Caméra « télé » rapprochée : basse, sur le côté, qui suit l'action en douceur.
-                var follow=new GameObject("Follow camera").AddComponent<Camera>();follow.enabled=false;follow.fieldOfView=32;follow.nearClipPlane=.15f;follow.farClipPlane=270;
+                var follow=new GameObject("Follow camera").AddComponent<Camera>();follow.enabled=false;follow.fieldOfView=focusId!=null||idleFocus?22:32;follow.nearClipPlane=.15f;follow.farClipPlane=270;
                 follow.clearFlags=CameraClearFlags.SolidColor;follow.backgroundColor=RenderSettings.fogColor;follow.targetTexture=target;follow.aspect=(float)width/height;
                 // Même post-traitement que la caméra de diffusion (étalonnage BroadcastGrade).
                 follow.GetUniversalAdditionalCameraData().renderPostProcessing=arena.MatchCamera.GetUniversalAdditionalCameraData().renderPostProcessing;
@@ -129,7 +158,7 @@ namespace Touchline.Editor
                 var prevFoot=new Vector3[2];var curFoot=new Vector3[2];var supportByAction=new Dictionary<string,List<float>>();var slides=new List<float>();var slidesByAction=new Dictionary<string,List<float>>();var yawByAction=new Dictionary<string,List<float>>();var jerks=new List<float>();var yawRates=new List<float>();float dt=1f/Fps;
                 const float FootTraceThreshold=4f; // m/s: locate the most visible grounded-foot jumps in this editor diagnostic
                 var footEvents=new System.Text.StringBuilder("frame\tactor\tid\tfoot\taction\tspeed_m_s\tprevious_y\tcurrent_y\tscreen_x\tscreen_y_from_bottom\n");
-                Vector3 previousCamera=Vector3.zero;float largestCameraStep=0;
+                Vector3 previousCamera=Vector3.zero;float largestCameraStep=0;var clipUsage=new Dictionary<string,int>();var focusTrace=new System.Text.StringBuilder("frame\taction\tgesture_clip\tspeed_m_s\tyaw_deg\n");
                 for(int i=0;i<count;i++){
                     if(cameraCrossing){
                         // Aller-retour devant l'ancien seuil x=28 m ; scène fixe pour isoler le recul caméra.
@@ -156,6 +185,12 @@ namespace Touchline.Editor
                     var owner=sim.State.ball.owner==null?-1:Array.FindIndex(sim.State.actors,a=>a.id==sim.State.ball.owner);
                     if(owner>=0){var visual=arena.PlayerVisual(owner);if(visual!=null)desired=Vector3.Lerp(visual.transform.position+Vector3.up*.9f,desired,.3f);}
                     if(fallPlayer!=null){int fallen=Array.FindIndex(sim.State.actors,a=>a.id==fallPlayer);if(fallen>=0)desired=arena.PlayerVisual(fallen).transform.position+Vector3.up*.9f;}
+                    {int fi=focusId==null?-1:Array.FindIndex(sim.State.actors,a=>a.id==focusId);
+                     if(fi>=0&&arena.PlayerVisual(fi)!=null)desired=NearbyCentroid(arena,sim,fi,sim.State.actors[fi].id);
+                     else if(idleFocus){int near=-1;float best=float.MaxValue;for(int k=0;k<22;k++){var a=sim.State.actors[k];if(a.sentOff||a.action!="idle")continue;float d=Point.Distance(a.position,sim.State.ball.position);if(d<best){best=d;near=k;}}
+                         if(near>=0&&arena.PlayerVisual(near)!=null)desired=NearbyCentroid(arena,sim,near,null);}}
+                    for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v==null||sim.State.actors[k].sentOff)continue;var clipSeen=v.MecanimGestureClip;if(clipSeen==null&&sim.State.actors[k].action=="idle"&&sim.State.actors[k].velocity.Length<.3f)clipSeen="(attente) "+v.MecanimIdleVariant;if(clipSeen==null)continue;clipUsage.TryGetValue(clipSeen,out var n);clipUsage[clipSeen]=n+1;
+                        if(sim.State.actors[k].id==focusId)focusTrace.AppendLine(FormattableString.Invariant($"{i}\t{sim.State.actors[k].action}\t{clipSeen}\t{sim.State.actors[k].velocity.Length:F2}\t{v.transform.eulerAngles.y:F0}"));}
                     focus=i==0?desired:Vector3.SmoothDamp(focus,desired,ref focusVelocity,.35f,40,1f/Fps);
                     {var heads=new List<Vector3>(22);for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v!=null&&!sim.State.actors[k].sentOff)heads.Add(v.transform.position);}
                      var basePosition=new Vector3(focus.x,3.4f,Mathf.Max(focus.z-12,-40));float wantedBack=BroadcastFraming.NearCameraBackoff(basePosition,focus,heads);followBack=i==0?wantedBack:Mathf.SmoothDamp(followBack,wantedBack,ref followBackVelocity,.3f,20,1f/Fps);basePosition.z-=followBack;float wantedHeight=BroadcastFraming.ClearOccluders(basePosition,focus,heads,3.4f);
@@ -165,6 +200,8 @@ namespace Touchline.Editor
                     if(!cameraCrossing)Capture(follow,target,root,Path.Combine(followDir,"frame-"+i.ToString("D4")+".jpg")); // le diagnostic mesure seulement la caméra du match
                     if(arena.Paused&&!cameraCrossing)arena.Paused=false; // pas d'arrêt de diffusion pendant le tournage normal
                 }
+                File.WriteAllText(Path.Combine(output,"clip-usage.txt"),"clips Mecanim d'action (image-joueur, 22 joueurs) :\n"+string.Join("\n",clipUsage.OrderByDescending(x=>x.Value).Select(x=>"  "+x.Key+" : "+x.Value))+"\n\ntrace du joueur suivi :\n"+focusTrace);
+                if(keyFrame>=0)File.WriteAllText(Path.Combine(output,"key-frame.txt"),keyFrame.ToString());
                 File.WriteAllText(Path.Combine(output,"foot-events.txt"),footEvents.ToString());
                 string Stats(List<float> values){if(values.Count==0)return "—";values.Sort();return $"moyenne {values.Average():0.00} · médiane {values[values.Count/2]:0.00} · p95 {values[(int)(values.Count*.95f)]:0.00} · max {values[values.Count-1]:0.00} (n={values.Count})";}
                 File.WriteAllText(Path.Combine(output,"metrics.txt"),"pied posé, glissement (m/s) : "+Stats(slides)+"\nà-coup de trajectoire (m/s³) : "+Stats(jerks)+"\nrotation (°/s) : "+Stats(yawRates)+"\n\nglissement par action :\n"+string.Join("\n",slidesByAction.OrderByDescending(x=>x.Value.Count).Select(x=>"  "+x.Key+" : "+Stats(x.Value)))+"\n\nglissement du pied d'appui par action :\n"+string.Join("\n",supportByAction.OrderByDescending(x=>x.Value.Count).Select(x=>"  "+x.Key+" : "+Stats(x.Value)))+"\n\nrotation par action :\n"+string.Join("\n",yawByAction.OrderByDescending(x=>x.Value.Count).Select(x=>"  "+x.Key+" : "+Stats(x.Value)))+"\n");
@@ -173,6 +210,14 @@ namespace Touchline.Editor
                 arena.MatchCamera.targetTexture=null;target.Release();UnityEngine.Object.DestroyImmediate(target);UnityEngine.Object.DestroyImmediate(follow.gameObject);UnityEngine.Object.DestroyImmediate(root);
                 Debug.Log("TOUCHLINE_FILM_OK "+output);File.WriteAllText(logPath,log.ToString());EditorApplication.Exit(0);
             }catch(Exception e){Debug.LogException(e);if(logPath!=null)File.WriteAllText(logPath,log.ToString());EditorApplication.Exit(1);}
+        }
+
+        // Joueur suivi (75 %) + voisins à moins de NearFocusRadius (25 %) : cadre le buteur et ses coéquipiers/adversaires proches.
+        static Vector3 NearbyCentroid(MatchArena arena,MatchSimulation sim,int index,string excludeId)
+        {
+            var main=arena.PlayerVisual(index).transform.position+Vector3.up*.9f;Vector3 sum=Vector3.zero;int n=0;
+            for(int k=0;k<22;k++){if(k==index||sim.State.actors[k].sentOff)continue;var v=arena.PlayerVisual(k);if(v==null)continue;if(Vector3.Distance(v.transform.position,main)<NearFocusRadius){sum+=v.transform.position+Vector3.up*.9f;n++;}}
+            return n==0?main:Vector3.Lerp(main,sum/n,.25f);
         }
 
         static string MeanColor(RenderTexture target)
