@@ -1,10 +1,10 @@
-total 84
-drwxr-xr-x 4 root root  4096 Dec 13 13:29 .
-drwxr-xr-x 3 root root  4096 Dec 13 13:10 ..
-drwxr-xr-x 2 root root 20480 Dec 13 13:29 broadcast
-drwxr-xr-x 2 root root 20480 Dec 13 13:29 follow
--rw-r--r-- 1 root root  1856 Dec 13 13:29 foot-events.txt
--rw-r--r-- 1 root root   430 Dec 13 13:29 info.txt
--rw-r--r-- 1 root root  1465 Dec 13 13:29 metrics.txt
--rw-r--r-- 1 root root  8790 Dec 13 13:10 probe-red.jpg
--rw-r--r-- 1 root root    79 Dec 13 13:29 unity-messages.txt
+total 76
+drwxr-xr-x 4 root root  4096 Dec 13 14:06 .
+drwxr-xr-x 3 root root  4096 Dec 13 13:37 ..
+drwxr-xr-x 2 root root 20480 Dec 13 14:06 broadcast
+drwxr-xr-x 2 root root 20480 Dec 13 14:06 follow
+-rw-r--r-- 1 root root  1856 Dec 13 14:06 foot-events.txt
+-rw-r--r-- 1 root root   430 Dec 13 14:06 info.txt
+-rw-r--r-- 1 root root  1465 Dec 13 14:06 metrics.txt
+-rw-r--r-- 1 root root  8790 Dec 13 13:37 probe-red.jpg
+-rw-r--r-- 1 root root    79 Dec 13 14:06 unity-messages.txt
