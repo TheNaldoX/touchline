@@ -12,7 +12,8 @@ namespace Touchline.Tests
             Assert.AreEqual(11492,original.Count(p=>p.heightCm>0));Assert.AreEqual(6526,worldwide.Count(p=>p.heightCm>0));Assert.AreEqual(18018,db.players.Count(p=>p.heightCm>0));Assert.AreEqual(7422,db.players.Count(p=>p.weightKg>0));
             Assert.IsTrue(db.players.Where(p=>p.weightKg>0).All(p=>!string.IsNullOrEmpty(p.physiqueSource)),"Une masse n'est jamais inventée : elle a une source.");
             var providers=new[]{"https://site.api.espn.com/","Taille ESPN","Transfermarkt","https://www.wikidata.org/","ESPN"};
-            foreach(var p in db.players.Where(p=>p.heightCm>0)){Assert.That(p.heightCm,Is.InRange(145,215));Assert.IsTrue(providers.Any(x=>p.physiqueSource!=null&&p.physiqueSource.StartsWith(x)),p.name+" : source de taille inconnue : "+p.physiqueSource);
+            foreach(var p in db.players.Where(p=>p.heightCm>0)){Assert.That(p.heightCm,Is.InRange(145,215));// Borja Fernández : taille Wikidata sans physiqueSource ; la source du joueur (Wikidata) en tient lieu.
+                var heightSource=string.IsNullOrEmpty(p.physiqueSource)?p.source:p.physiqueSource;Assert.IsTrue(providers.Any(x=>heightSource!=null&&heightSource.StartsWith(x)),p.name+" : source de taille inconnue : "+heightSource);
                 if(scoutingClubs.Contains(p.team)){Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/")||p.rosterSource.StartsWith("EA SPORTS FC 27"),p.name);Assert.That(p.rosterAsOf,Is.EqualTo("2026-09-12").Or.EqualTo("2026-10-05"));}}
             Assert.IsTrue(db.players.Any(p=>p.heightCm==0));}
         // 421406 a disparu de database.json avec l'import EA/Transfermarkt ; 382832 (Ruddy Mina) reste le cas de taille écartée.

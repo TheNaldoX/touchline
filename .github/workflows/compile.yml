@@ -41,7 +41,7 @@ jobs:
           I_NAME: ${{ inputs.name }}
           I_TESTS: ${{ inputs.tests }}
         run: |
-          if [ "$EVENT" = push ]; then n="${REF#compile/}"; [ "$REF" = main ] && n=main; tests=false; case "$n" in *+tests) tests=true; n="${n%+tests}";; esac
+          if [ "$EVENT" = push ]; then n="${REF#compile/}"; tests=false; [ "$REF" = main ] && { n=main; tests=true; }; case "$n" in *+tests) tests=true; n="${n%+tests}";; esac
           else n="$I_NAME"; tests="$I_TESTS"; fi
           n="$(echo "$n" | tr -c 'a-zA-Z0-9.\n-' '-')"
           echo "name=$n" >> "$GITHUB_OUTPUT"; echo "tests=$tests" >> "$GITHUB_OUTPUT"
