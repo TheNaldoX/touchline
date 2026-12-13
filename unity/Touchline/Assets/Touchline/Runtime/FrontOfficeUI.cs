@@ -14,7 +14,7 @@ namespace Touchline
         void DirectionPage()
         {
             Heading(content,"Direction");
-            var tabsScroll=new ScrollView(ScrollViewMode.Horizontal){name="direction-tab-scroll"};tabsScroll.AddToClassList("direction-tabs");tabsScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;content.Add(tabsScroll);var tabs=tabsScroll.contentContainer;
+            var tabs=new VisualElement{name="direction-tab-scroll"};tabs.AddToClassList("direction-tabs");content.Add(tabs); // rangée qui passe à la ligne : les 7 onglets restent visibles (l'ancien défilement horizontal masquait Légendes et Réseau)
             foreach(var tab in DirectionTabs){var captured=tab;var b=Button(tabs,tab,()=>{directionTab=captured;Build();});b.name="direction-tab-"+tab;b.EnableInClassList("active",directionTab==tab);}
             var s=Scroll(content);s.name="direction-workspace";s.AddToClassList("direction-body");
             var fo=Career.EnsureFrontOffice(Database);

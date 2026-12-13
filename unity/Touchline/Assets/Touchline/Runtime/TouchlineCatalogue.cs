@@ -11,7 +11,7 @@ namespace Touchline
     {
         public static Database Load()
         {
-            var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
+            Database db;string raw;using(QaProbe.Stage("catalogue.text"))raw=Resources.Load<TextAsset>("Data/database").text;using(QaProbe.Stage("catalogue.parse"))db=JsonUtility.FromJson<Database>(raw);
             var academy=Resources.Load<TextAsset>("Data/real-academy");
             if(academy!=null)RealAcademyCatalogue.Append(db,JsonUtility.FromJson<Database>(academy.text));
             return db;

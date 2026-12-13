@@ -32,12 +32,14 @@ namespace Touchline.Core
         const float CornerX=60f,CornerZ=44.5f;      // coin interieur des virages d'angle, hors tribunes existantes
         const float EndRoofFront=59f,BehindEndWall=72.5f,TunnelFront=-37f;
         const float ModuleWidth=22f;
+        const float DugoutX=15f,DugoutFront=-37f; // abris de touche : cote oppose a la camera TV (z<0), de part et d'autre du tunnel, derriere la ligne de touche : ils ne masquent jamais la touche cote camera. Les bancs bas du cote camera restent procéduraux. AdBoard non place : StadiumGeometry.PerimeterBoards couvre deja le pourtour.
         // Emplacements des modules pour un palier. Palier 0 : tribunes actuelles seules + tunnel ; 1 : angles + pylones ; 2 : toits ouverts sur les virages ; 3 : toits en porte-a-faux et second anneau derriere les virages.
         public static List<ModulePlacement> Placements(int tier)
         {
             var list=new List<ModulePlacement>();
             list.Add(new ModulePlacement("Tunnel",0,TunnelFront,0,-1));
             if(tier<1)return list;
+            for(int side=-1;side<=1;side+=2)list.Add(new ModulePlacement("Dugout",side*DugoutX,DugoutFront,0,-1));
             for(int sx=-1;sx<=1;sx+=2)for(int sz=-1;sz<=1;sz+=2){
                 float inv=.70710678f;
                 list.Add(new ModulePlacement("StandCorner",sx*CornerX,sz*CornerZ,sx*inv,sz*inv));

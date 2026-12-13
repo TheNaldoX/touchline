@@ -158,11 +158,15 @@ namespace Touchline
             var oldCareer=Career;var oldDatabase=Database;bool oldSelected=careerSelected;
             try{
                 if(!validatedPrimary&&File.Exists(SavePath))ValidatePrimaryBeforeReplacement();
-                var db=TouchlineCatalogue.Load();
-                var state=new Career{club=launchDraftClub,manager=launchDraftManager.Trim(),revealAttributes=launchDraftReveal,saveBaseline=SaveBaseline.From(db),youthGenerationFromYear=Core.Career.ImportedRosterYear+1};state.lineup=Core.Career.Select(db,state.club,state.tactic);state.EnsureLife(db);if(!VisualValidation)state.EnsureWorld(db);
-                Database=db;Career=state;historyClub=null;careerSelected=true;launchMenuVisible=false;Save();
+                Database db;Career state;
+                using(QaProbe.Stage("career.load"))db=TouchlineCatalogue.Load();
+                using(QaProbe.Stage("career.baseline"))state=new Career{club=launchDraftClub,manager=launchDraftManager.Trim(),revealAttributes=launchDraftReveal,saveBaseline=SaveBaseline.From(db),youthGenerationFromYear=Core.Career.ImportedRosterYear+1};
+                using(QaProbe.Stage("career.select"))state.lineup=Core.Career.Select(db,state.club,state.tactic);
+                using(QaProbe.Stage("career.ensureLife"))state.EnsureLife(db);
+                using(QaProbe.Stage("career.ensureWorld"))if(!VisualValidation)state.EnsureWorld(db);
+                Database=db;Career=state;historyClub=null;careerSelected=true;launchMenuVisible=false;using(QaProbe.Stage("career.save"))Save();
                 if(!lastCareerSaveSucceeded)throw new IOException("La nouvelle carrière n’a pas pu être enregistrée.");
-                if(arena!=null)Destroy(arena.gameObject);arena=null;launchCatalogue=null;launchBusy=false;page="Club";launchTab="Accueil";Build();
+                if(arena!=null)Destroy(arena.gameObject);arena=null;launchCatalogue=null;launchBusy=false;page="Club";launchTab="Accueil";using(QaProbe.Stage("career.build"))Build();
             }catch(Exception error){Career=oldCareer;Database=oldDatabase;careerSelected=oldSelected;launchMenuVisible=true;launchBusy=false;BuildLaunchMenu();Message(error.Message);}
         }
         void ValidatePrimaryBeforeReplacement()
