@@ -47,8 +47,12 @@ namespace Touchline
         public Action SaveRequested;
         Material turf,white;Mesh pitchMesh;Texture2D turfGrain,boardAtlas,skyTexture,concreteTexture;readonly System.Collections.Generic.List<Mesh> stadiumMeshes=new System.Collections.Generic.List<Mesh>();
         LineRenderer[] tacticalLines;bool showTactics;Material tacticalMaterial;
-        public void Initialize(Database database,MatchSimulation simulation)
+        // Construction en étapes : l'application la répartit sur plusieurs images (écran de préparation) ; Initialize l'exécute d'un trait.
+        public bool Ready{get;private set;}
+        public void Initialize(Database database,MatchSimulation simulation){var steps=InitializeSteps(database,simulation);while(steps.MoveNext()){}}
+        public System.Collections.IEnumerator InitializeSteps(Database database,MatchSimulation simulation)
         {
+            Ready=false;
             Simulation=simulation;this.database=database;Broadcast=new MatchBroadcast(simulation);wasQuiet=false;
             goalNet.Reset();ResetGoalReplay(simulation.State);
             exitRestart.Reset();exitSample=default;showingExit=exitWasRepositioned=false;
@@ -66,7 +70,7 @@ namespace Touchline
             var career=TouchlineApp.Instance!=null?TouchlineApp.Instance.Career:null;var fixture=career?.world?.fixtures?.Find(f=>f.id==career.world.activeFixture);
             bool floodlit=StadiumLighting.Floodlit(PlayerPrefs.GetInt(StadiumLighting.PreferenceKey,StadiumLighting.Auto),fixture);
             float shadeEdge=floodlit?float.NegativeInfinity:StadiumLighting.RoofShadowEdge(),shadeEndX=floodlit?float.NegativeInfinity:StadiumLighting.RoofShadowEndX();
-            CreatePitchSurface(false,shadeEdge,shadeEndX);
+            CreatePitchSurface(false,shadeEdge,shadeEndX);yield return null;
             Surface(StadiumGeometry.Surround(false,shadeEdge,shadeEndX),PlayerView.Material(SurroundGreen),false);
             var wear=PitchTurf.WearMaterial();if(wear!=null)Surface(PitchTurf.WearPatches(),wear,false,false); // usure : multipliée sur le gazon, sous les lignes
             Surface(StadiumGeometry.PitchMarkings(false,shadeEdge,shadeEndX),white,false);
@@ -80,42 +84,43 @@ namespace Touchline
             for(int sign=-1;sign<=1;sign+=2){
                 var net=StadiumGeometry.GoalNet(sign);Surface(net,netMaterial,false);netRipples[(sign+1)/2]=new GoalNetRipple(net,sign);
             }
-            concreteTexture=StadiumSurfaceTexture.Concrete();var stands=StadiumLighting.StandLight(floodlit);var concrete=ConcreteMaterial(stands);var seats=PlayerView.Material(new Color(.23f,.31f,.36f)*stands);
+            yield return null;concreteTexture=StadiumSurfaceTexture.Concrete();var stands=StadiumLighting.StandLight(floodlit);var concrete=ConcreteMaterial(stands);var seats=PlayerView.Material(new Color(.23f,.31f,.36f)*stands);
             // Tribune d'en face : à l'ombre du toit l'après-midi (couleurs assombries).
             var far=stands*StadiumLighting.FarStandShade(floodlit);var farConcrete=ConcreteMaterial(far);var farSeats=PlayerView.Material(new Color(.23f,.31f,.36f)*far);
             for(int side=-1;side<=1;side+=2){Surface(StadiumGeometry.Stand(side,false),side<0?farConcrete:concrete,true);Surface(StadiumGeometry.Stand(side,true),side<0?farSeats:seats,true);Surface(StadiumGeometry.EndStand(side),seats,true);}
             // Le toit, le second anneau et le mur du fond projettent aussi une ombre réelle (joueurs proches de la caméra).
             Surface(StadiumGeometry.UpperStand(),farSeats,true);Surface(StadiumGeometry.StadiumShell(),ConcreteMaterial(far),true);
-            int stadiumTier=StadiumModules.TierOf(Array.Find(database.clubs,c=>c.id==simulation.State.home));if(!StadiumModules.ReplacesMasts(stadiumTier))Surface(StadiumGeometry.FloodlightMasts(),concrete,false);Surface(StadiumGeometry.FloodlightLamps(),StadiumLighting.LampMaterial(floodlit),false);
+            yield return null;int stadiumTier=StadiumModules.TierOf(Array.Find(database.clubs,c=>c.id==simulation.State.home));if(!StadiumModules.ReplacesMasts(stadiumTier))Surface(StadiumGeometry.FloodlightMasts(),concrete,false);Surface(StadiumGeometry.FloodlightLamps(),StadiumLighting.LampMaterial(floodlit),false);
             var homeClub=Array.Find(database.clubs,c=>c.id==simulation.State.home);var awayClub=Array.Find(database.clubs,c=>c.id==simulation.State.away);
             if(!ColorUtility.TryParseHtmlString(homeClub?.color,out var homeColor))homeColor=new Color(.2f,.42f,.57f);
             if(!ColorUtility.TryParseHtmlString(awayClub?.color,out var awayColor))awayColor=new Color(.65f,.3f,.2f);
             boardAtlas=StadiumAtmosphere.BoardAtlas(homeColor,awayColor);var boards=StadiumLighting.BoardMaterial(floodlit,boardAtlas);Surface(StadiumGeometry.PerimeterBoards(),boards,false);
             Surface(StadiumGeometry.TechnicalArea(),concrete,false); StadiumModules.Build(world,stadiumTier,stands,homeColor,null); // modules Blender selon capacite/recettes (repli : stade procedural seul) // drapeaux de coin : StadiumFlags (BuildAtmosphere)
-            var crowdMesh=StadiumAtmosphere.CrowdWithBenches(simulation.State.home,simulation.State.away,StadiumAtmosphere.DefaultOccupancy,out var crowdRig);stadiumMeshes.Add(crowdMesh);
+            yield return null;var crowdMesh=StadiumAtmosphere.CrowdWithBenches(simulation.State.home,simulation.State.away,StadiumAtmosphere.DefaultOccupancy,out var crowdRig);stadiumMeshes.Add(crowdMesh);
             var crowd=new GameObject(crowdMesh.name);crowd.transform.SetParent(world,false);crowd.AddComponent<MeshFilter>().sharedMesh=crowdMesh;
             var crowdRenderer=crowd.AddComponent<MeshRenderer>();crowdRenderer.sharedMaterials=Array.ConvertAll(StadiumAtmosphere.Palette(homeColor,awayColor),c=>PlayerView.Material(c*stands));
             crowdRenderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;crowdRenderer.receiveShadows=false;BuildAtmosphere(crowdMesh,crowdRig,crowdRenderer.sharedMaterials);
-            var upperMesh=StadiumAtmosphere.UpperCrowd(simulation.State.home,simulation.State.away,StadiumAtmosphere.DefaultOccupancy,out var upperRig);stadiumMeshes.Add(upperMesh);BuildUpperReaction(upperMesh,upperRig);
+            yield return null;var upperMesh=StadiumAtmosphere.UpperCrowd(simulation.State.home,simulation.State.away,StadiumAtmosphere.DefaultOccupancy,out var upperRig);stadiumMeshes.Add(upperMesh);BuildUpperReaction(upperMesh,upperRig);
             var upper=new GameObject(upperMesh.name);upper.transform.SetParent(world,false);upper.AddComponent<MeshFilter>().sharedMesh=upperMesh;
             var upperRenderer=upper.AddComponent<MeshRenderer>();upperRenderer.sharedMaterials=floodlit?crowdRenderer.sharedMaterials:Array.ConvertAll(StadiumAtmosphere.Palette(homeColor,awayColor),c=>PlayerView.Material(c*far));upperRenderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;upperRenderer.receiveShadows=false;
-            var sky=StadiumLighting.Apply(world,floodlit);var floodlightNode=world.Find(StadiumLighting.FloodlightName);floodlight=floodlit&&floodlightNode!=null?floodlightNode.GetComponent<Light>():null;RenderSettings.fogStartDistance=110;RenderSettings.fogEndDistance=240;
+            yield return null;var sky=StadiumLighting.Apply(world,floodlit);var floodlightNode=world.Find(StadiumLighting.FloodlightName);floodlight=floodlit&&floodlightNode!=null?floodlightNode.GetComponent<Light>():null;RenderSettings.fogStartDistance=110;RenderSettings.fogEndDistance=240;
             MatchCamera=new GameObject("Broadcast camera").AddComponent<Camera>();MatchCamera.transform.SetParent(world);MatchCamera.fieldOfView=46;MatchCamera.nearClipPlane=.15f;MatchCamera.farClipPlane=270;MatchCamera.clearFlags=CameraClearFlags.SolidColor;MatchCamera.backgroundColor=sky;MatchCamera.tag="MainCamera";MatchCamera.gameObject.AddComponent<AudioListener>();MatchCamera.transform.position=new Vector3(0,19,29);
+            MatchCamera.enabled=false; // pas d'image du stade à demi construit : réactivée en fin de construction
             BroadcastGrade.Attach(world,MatchCamera,floodlit);
             StadiumSky.Create(world,floodlit,out var skyDome,out skyTexture,out _);stadiumMeshes.Add(skyDome); // ciel dégradé et horizon (pas en qualité basse)
             players=new PlayerView[22];var m=simulation.State;var homeStrip=MatchKitPalette.Home(homeColor);var awayStrip=MatchKitPalette.Away(homeStrip,awayColor);
             var kits=MatchKit.ForMatch(simulation.State.home,homeStrip,simulation.State.away,awayStrip,awayColor);
-            for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);}
+            yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%3==2)yield return null;}
             var football=FootballBallMesh.Create(white,PlayerView.Material(new Color(.025f,.032f,.04f)));football.transform.SetParent(world,false);ball=football.transform;
             tacticalMaterial=PlayerView.Material(new Color(.75f,.9f,.25f));tacticalLines=new LineRenderer[11];for(int i=0;i<11;i++){var marker=new GameObject("Tactical intention "+i);marker.transform.SetParent(world);var line=marker.AddComponent<LineRenderer>();line.sharedMaterial=tacticalMaterial;line.positionCount=2;line.widthMultiplier=.075f;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.enabled=false;tacticalLines[i]=line;}
-            BuildContactShadows();BuildGoalReplay();
+            yield return null;BuildContactShadows();BuildGoalReplay();MatchCamera.enabled=true;Ready=true;
         }
         void Update()=>RenderFrame(Time.unscaledDeltaTime);
         // Explicit elapsed time also permits deterministic footage and replay
         // validation. Production calls this once per rendered frame.
         public void RenderFrame(float frameDelta)
         {
-            if(Simulation==null)return;
+            if(Simulation==null||!Ready)return;
             if(float.IsNaN(frameDelta)||float.IsInfinity(frameDelta)||frameDelta<=0)return;
             AdvanceAtmosphere(Mathf.Min(.1f,frameDelta));
             if(GoalReplayActive){if(!Paused)AdvanceGoalReplay(frameDelta);else ReframeGoalReplayCamera();return;}

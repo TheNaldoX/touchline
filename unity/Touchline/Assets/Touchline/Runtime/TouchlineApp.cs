@@ -27,7 +27,7 @@ namespace Touchline
         }
         void Update()
         {
-            if(!launchMenuVisible&&careerSelected&&queuedPreferenceSave&&Time.unscaledTime>=preferenceSaveAt)Save();
+            if(!launchMenuVisible&&careerSelected&&queuedPreferenceSave&&!saveRunning&&Time.unscaledTime>=preferenceSaveAt)StartCoroutine(SaveDeferredRoutine());
             bool resized=ApplyViewport();var safe=Screen.safeArea;
             if(resized||safe!=lastSafe){lastSafe=safe;float scale=1/document.panelSettings.scale;
                 if(document.panelSettings.targetTexture!=null)safe=new Rect(0,0,viewportWidth,viewportHeight);
@@ -47,15 +47,34 @@ namespace Touchline
         void OnApplicationPause(bool pause){PresentationApplicationPause(pause);applicationSuspended=pause;if(pause){if(arena!=null)arena.Paused=true;if(anthem!=null)anthem.Pause();Save();}}
         void OnApplicationQuit(){Save();}
         bool VisualValidation=>Application.isEditor&&Environment.GetCommandLineArgs().Any(a=>a=="-runTests"||a=="Touchline.Editor.MotionContinuityFilm.Run"||a=="Touchline.Editor.ReceptionTransitionReview.Run"||a=="Touchline.Editor.StopStepReview.Run"||a=="Touchline.Editor.LocomotionFacingReview.Run"||a=="Touchline.Editor.PlayerStyleReview.Run"||a=="Touchline.Editor.PlayerEvidenceReview.Run"||a=="Touchline.Editor.KeeperTimelineReview.Run"||a=="Touchline.Editor.KeeperClaimReview.Run"||a=="Touchline.Editor.GroundedFinishReview.Run"||a=="Touchline.Editor.AcademyWorkspaceSmoke.Run"||a=="Touchline.Editor.PrematchPresentationSmoke.Run"||a=="Touchline.Editor.PrematchProgrammeSmoke.Run"||a=="Touchline.Editor.StaffTrainingWorkspaceSmoke.Run"||a=="Touchline.Editor.MatchFixtureOrderSmoke.Run"||a=="Touchline.Editor.ExitRestartViewportReview.Run"||a=="Touchline.Editor.LaunchMenuSmoke.Run"||a=="Touchline.Editor.LoanNegotiationSmoke.Run"||a=="Touchline.Editor.PlayingTimeWorkspaceSmoke.Run"||a=="Touchline.Editor.SlidingContactReplay.Run"||a=="Touchline.Editor.EditorStaffCatalogSmoke.Run"||a=="Touchline.Editor.GoalReplayUISmoke.Run"||a=="Touchline.Editor.GoalReplaySettingsSmoke.Run"||a=="Touchline.Editor.FullMatchReview.Run"||a=="Touchline.Editor.NavigationPersistenceSmoke.Run"||a=="Touchline.Editor.MatchPlayerLabelsSmoke.Run"||a=="Touchline.Editor.SummerBoundarySmoke.Run"||a=="Touchline.Editor.CalendarWorkspaceSmoke.Run"||a=="Touchline.Editor.MatchDelegationSmoke.Run"||a=="Touchline.Editor.MessageDestinationSmoke.Run"||a=="Touchline.Editor.AcademyDensitySmoke.Run"||a=="Touchline.Editor.StaffDelegationFeedbackSmoke.Run"||a=="Touchline.Editor.ProfileScrollIntegritySmoke.Run"||a=="Touchline.Editor.TacticalBenchSearchSmoke.Run"||a=="Touchline.Editor.InboxWorkspaceSmoke.Run"||a=="Touchline.Editor.RecruitmentDensitySmoke.Run"||a=="Touchline.Editor.PlayerWorkspaceSmoke.Run"||a=="Touchline.Editor.ManagementSmoke.Run"||a=="Touchline.Editor.MatchBroadcastSmoke.Run"||a=="Touchline.Editor.MatchFilmSmoke.Run"||a=="Touchline.Editor.ProfileSmoke.Run"||a=="Touchline.Editor.MatchExperienceSmoke.Run"||a=="Touchline.Editor.NativeSmoke.Run"||a=="Touchline.Editor.MotionCapture.Run"||a=="Touchline.Editor.ProfessionalSmoke.Run"||a=="Touchline.Editor.ErgonomicsSmoke.Run"||a=="Touchline.Editor.TacticsSmoke.Run"||a=="Touchline.Editor.CiUiScreens.Run");
-        public void Save()
+        // Sauvegarde différée (préférences, début de match) : l'emballage compact (PrepareCompactSave, 1 à 2 s sur téléphone) tourne sur un
+        // thread pendant que l'interface continue ; la sérialisation JSON, la restauration et l'écriture (fichier temporaire puis
+        // renommage, voir LaunchCareerStorage.Write) restent sur le fil principal. Un Save() synchrone survenant entre-temps annule
+        // la version différée. Si l'emballage échoue (liste modifiée par l'interface pendant ce temps), on retombe sur Save().
+        bool saveRunning;System.Threading.Tasks.Task<bool> saveTask;
+        System.Collections.IEnumerator SaveDeferredRoutine()
         {
+            var career=Career;
+            if(!careerSelected||launchMenuVisible||career==null||career.world==null||career.saveBaseline==null){Save();yield break;}
+            saveRunning=true;queuedPreferenceSave=false;var task=System.Threading.Tasks.Task.Run(()=>{using(QaProbe.Stage("save.prepare.thread"))return career.PackCompactLists();});saveTask=task;
+            while(!task.IsCompleted)yield return null;
+            if(!saveRunning)yield break; // un Save() synchrone a déjà tout fait
+            saveRunning=false;saveTask=null;
+            if(task.IsFaulted||career!=Career||launchMenuVisible){try{career.RestoreAfterSave();}catch(Exception){}if(career==Career)Save();yield break;}
+            if(task.Result)career.SwapToCompactLists();
+            SaveCore(task.Result);
+        }
+        public void Save()=>SaveCore(false);
+        void SaveCore(bool packed)
+        {
+            if(saveRunning){saveRunning=false;try{saveTask?.Wait();}catch(Exception){}saveTask=null;try{Career.RestoreAfterSave();}catch(Exception){}packed=false;}
             if(!careerSelected||launchMenuVisible)return;
             SaveRequestCount++;queuedPreferenceSave=false;lastCareerSaveSucceeded=false;
             if(VisualValidation&&!LaunchMenuValidation){lastCareerSaveSucceeded=true;return;}
             try{
                 // Compact format: only what the career changed is written (a few
                 // MB instead of 40-90 MB). The live lists are put back right after.
-                string json;bool compact;using(QaProbe.Stage("save.prepare"))compact=Career.PrepareCompactSave();
+                string json;bool compact;using(QaProbe.Stage("save.prepare"))compact=packed||Career.PrepareCompactSave();
                 try{using(QaProbe.Stage("save.json"))json=JsonUtility.ToJson(Career);}finally{using(QaProbe.Stage("save.restore"))if(compact)Career.RestoreAfterSave();}
                 using(QaProbe.Stage("save.write"))LaunchCareerStorage.Write(SavePath,json,validatedPrimary);validatedPrimary=true;primaryValidatedAt=File.GetLastWriteTimeUtc(SavePath);lastCareerSaveSucceeded=true;}
             catch(Exception error){Debug.LogWarning("Échec de sauvegarde : "+error.Message);}
@@ -121,6 +140,16 @@ namespace Touchline
             Mark();
         }
         void UpdatePendingBanner(){if(matchPending==null)return;int count=Career.match?.pendingSubstitutions?.Count(p=>p.side==0)??0;matchPending.style.display=count>0?DisplayStyle.Flex:DisplayStyle.None;matchPending.text=count+" changement(s) préparé(s) · prochain arrêt de jeu · Modifier";}
+        // Version en étapes de CreateArena (une étape par image) : le lancement du match n'est plus une seule image de plus d'une seconde.
+        bool matchLoading;
+        System.Collections.IEnumerator CreateArenaSteps(MatchSimulation sim,Action done)
+        {
+            matchLoading=true;matchAnalysisTab="Statistiques";allMatchEvents=false;if(arena!=null)Destroy(arena.gameObject);
+            var created=new GameObject("Native Unity match").AddComponent<MatchArena>();arena=created;
+            var steps=created.InitializeSteps(Database,sim);while(steps.MoveNext())yield return null;
+            arena.Broadcast.SetMode(MatchBroadcast.ResolveMode(PlayerPrefs.GetInt("match-view-mode",-1),PlayerPrefs.GetInt("match-highlights",1)));arena.Broadcast.QuietSpeed=PlayerPrefs.GetInt(sim.State.HalfDuration==2700?"match-quiet-speed-full":"match-quiet-speed",sim.State.HalfDuration==2700?60:12);arena.PlayerSelected=PlayerProfile;arena.SaveRequested=Save;arena.gameObject.SetActive(page=="Match");
+            matchLoading=false;done?.Invoke();
+        }
         void CreateArena(MatchSimulation sim){matchAnalysisTab="Statistiques";allMatchEvents=false;if(arena!=null)Destroy(arena.gameObject);arena=new GameObject("Native Unity match").AddComponent<MatchArena>();arena.Initialize(Database,sim);arena.Broadcast.SetMode(MatchBroadcast.ResolveMode(PlayerPrefs.GetInt("match-view-mode",-1),PlayerPrefs.GetInt("match-highlights",1)));arena.Broadcast.QuietSpeed=PlayerPrefs.GetInt(sim.State.HalfDuration==2700?"match-quiet-speed-full":"match-quiet-speed",sim.State.HalfDuration==2700?60:12);arena.PlayerSelected=PlayerProfile;arena.SaveRequested=Save;arena.gameObject.SetActive(page=="Match");}
         public bool PointerOverInterface(Vector2 screenPoint){var element=root.panel.Pick(RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(screenPoint.x,Screen.height-screenPoint.y)));return element!=null&&element!=root&&element!=content;}
         VisualElement Modal(string title){CloseModal();modal=new VisualElement();modal.AddToClassList("modal-backdrop");root.Add(modal);if(!launchMenuVisible&&Career?.life!=null)ShowManagerNotifications();var panel=Row(modal,"modal-panel");var top=Row(panel);Heading(top,title);Button(top,"Fermer",CloseModal);AnimateEntry(panel,true);return panel;}

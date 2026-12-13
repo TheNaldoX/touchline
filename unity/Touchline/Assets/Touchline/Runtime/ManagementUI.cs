@@ -62,7 +62,11 @@ namespace Touchline
             CloseFinishedMatch();if(Career.world!=null){if(Career.world.managerStatus!="employed")throw new InvalidOperationException("Vous devez retrouver un poste.");var fixture=Career.NextFixture();if(fixture==null||fixture.day>Career.life.day)throw new InvalidOperationException("Aucun match prévu aujourd’hui.");opponent=fixture.home==Career.club?fixture.away:fixture.home;Career.world.activeFixture=fixture.id;}
             using(QaProbe.Stage("match.prepareLineup"))Career.PrepareLineup(Database);MatchSimulation simulation;using(QaProbe.Stage("match.create"))simulation=MatchSimulation.Create(Database,Career,opponent,VisualValidation?731:QaProbe.Requested&&QaProbe.IntValue("-qa-seed",0)!=0?unchecked((uint)QaProbe.IntValue("-qa-seed",0)):unchecked((uint)DateTime.UtcNow.Ticks),2700);Career.match=simulation.State;using(QaProbe.Stage("match.context"))Career.ApplyMatchContext(simulation);
             if(delegated){page="Match";CreateArena(simulation);Save();Build();DelegateMatch(simulation);return;}
-            else{using(QaProbe.Stage("match.arena"))CreateArena(simulation);page="Match";if(Career.world!=null){arena.Paused=true;presentationPending=true;}deferNextSave=true;} // RunDecision fait la sauvegarde (différée, hors de l'image de construction de l'arène) puis Build : une seule fois au lieu de deux
+            else{
+                // Arène construite sur plusieurs images derrière un écran « Préparation du match » ; la page Match s'ouvre à la fin.
+                deferNextSave=true;var loading=Modal("Préparation du match");Text(loading,"Mise en place du stade, des joueurs et des tribunes…","muted");
+                StartCoroutine(CreateArenaSteps(simulation,()=>{CloseModal();page="Match";if(Career.world!=null){arena.Paused=true;presentationPending=true;}Build();QueuePreferenceSave();});
+            } // RunDecision fait la sauvegarde (différée, hors de l'image de construction de l'arène) puis Build : une seule fois au lieu de deux
         }
         void Dashboard()=>ManagerDashboard();
         static void Metric(VisualElement parent,string label,string value,string detail){var c=Card(parent,"metric-card");Text(c,label,"eyebrow");Text(c,value,"metric-value");Text(c,detail,"muted");}

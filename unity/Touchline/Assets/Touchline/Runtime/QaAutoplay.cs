@@ -56,7 +56,7 @@ namespace Touchline
             int capacity=club.stadiumCapacity;long revenue=club.annualRevenue;bool paused=arena.Paused;
             foreach(var (label,cap,rev) in new[]{("tier3",80000,250000000L),("tier1",20000,10000000L)}){
                 club.stadiumCapacity=cap;club.annualRevenue=rev;QaProbe.Context="stadium-"+label;
-                CreateArena(sim);arena.Paused=true;page="Match";Build();arena.SetNameDisplay(MatchNameDisplay.Off);
+                CreateArena(sim);arena.Paused=true;page="Match";Build();if(presentationPending){CancelPresentation();CloseModal();}arena.SetNameDisplay(MatchNameDisplay.Off);
                 QaProbe.Mark("STADIUM",label+" tier="+StadiumModules.TierOf(club));
                 yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;QaShot("stadium-"+label+"-tv");
                 arena.Zoom(.6f);arena.ReframeCamera();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;QaShot("stadium-"+label+"-wide");arena.Zoom(-.6f);
@@ -79,7 +79,7 @@ namespace Touchline
             // Match : on avance au jour du match, comme le bouton « Jusqu'au match ».
             if(Career.life.nextFixture!=int.MaxValue)Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);
             yield return QaScreen("lobby",()=>Navigate("Match"));
-            QaProbe.Context="match-start";using(QaProbe.Stage("match.all"))RunDecision(()=>StartCareerMatch(false));yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
+            QaProbe.Context="match-start";using(QaProbe.Stage("match.all")){RunDecision(()=>StartCareerMatch(false));float loadStart=Time.realtimeSinceStartup;while((matchLoading||arena==null)&&Time.realtimeSinceStartup-loadStart<180)yield return null;}yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
             if(arena==null||Career.match==null){QaProbe.Mark("ERROR","match not started");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("prematch");QaProbe.Context="prematch";yield return new WaitForSecondsRealtime(3);for(int i=0;i<3;i++)yield return null;
             if(QaProbe.IntValue("-qa-stadium",1)==1)yield return QaStadiumTour(); // au coup d'envoi : le ballon est au centre, la caméra cadre le terrain entier
