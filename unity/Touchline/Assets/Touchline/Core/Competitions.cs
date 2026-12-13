@@ -18,6 +18,7 @@ namespace Touchline.Core
     {
         public int version=1,year=2026,seasonEnd=333,serial,reviewDay=30,jobDay=-1,lastIntake=-1;
         public string activeFixture,managerStatus="employed",trainingFocus="balanced",owner="Propriétaire actuel";
+        public ClubHistoryState clubHistory=new ClubHistoryState();   // absent des anciennes sauvegardes : instance vide
         public bool enableEurope=true;public List<Division> divisions=new List<Division>();
         public List<Fixture> fixtures=new List<Fixture>();public List<Tournament> cups=new List<Tournament>();
         public List<Honour> honours=new List<Honour>();public List<Fixture> history=new List<Fixture>();
@@ -222,7 +223,7 @@ namespace Touchline.Core
         {
             ProcessMedicalEvents(db);
             if(world==null)return;var f=world.fixtures.FirstOrDefault(x=>x.id==world.activeFixture);
-            if(f==null||f.played)return;bool home=f.home==club;CommitFixture(f,match.score[home?0:1],match.score[home?1:0]);FoMatchPlayed(db,f,RecordPlayerStats(db,f));
+            if(f==null||f.played)return;bool home=f.home==club;CommitFixture(f,match.score[home?0:1],match.score[home?1:0]);var playedLines=RecordPlayerStats(db,f);FoMatchPlayed(db,f,playedLines);RecordClubMatch(db,f,playedLines);
             if(home||f.neutral)Account(GateIncome(f.neutral?.5f:1),"Billetterie • "+f.league);
             foreach(var e in match.events.Where(e=>e.kind=="red"&&e.side==0))if(life.players.Any(p=>p.id==e.player)){Person(e.player).banUntil=NextFixture()?.day+1??life.day+8;Mail("Secrétariat sportif","Suspension après exclusion",db.Find(e.player).name+" manquera la prochaine rencontre, toutes compétitions confondues dans cette simulation.",e.player);}
             ApplyYellowCards(db,f,match.events);
@@ -253,6 +254,7 @@ namespace Touchline.Core
         }
         void NewSeason(Database db)
         {
+            RecordClubSeason(db);ManagerSeasonReputation(db);
             foreach(var d in world.divisions){var table=Table(d.id);if(table.Count>0){world.honours.Add(new Honour{year=world.year,club=table[0].club,competition=d.id});d.clubs=table.Select(t=>t.club).ToList();}}
             AiStatsSeasonEnd(db);
             FoSeasonEnd(db);
