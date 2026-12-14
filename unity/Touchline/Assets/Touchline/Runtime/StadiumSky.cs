@@ -28,10 +28,10 @@ namespace Touchline
 
         MeshRenderer view;int frames;
 
-        public static StadiumSky Create(Transform parent,bool night,out Mesh mesh,out Texture2D texture,out Material material)
+        public static StadiumSky Create(Transform parent,bool night,out Mesh mesh,out Texture2D texture,out Material material,float overcast=0)
         {
             var go=new GameObject("Sky backdrop");go.transform.SetParent(parent,false);
-            mesh=Dome();texture=Texture(night);
+            mesh=Dome();texture=Texture(night,overcast);
             material=StadiumLighting.UnlitMaterial(Color.white,texture);material.name="Sky backdrop";
             material.renderQueue=BackgroundQueue;material.SetFloat("_ZWrite",0);material.SetFloat("_Cull",(float)CullMode.Off);
             go.AddComponent<MeshFilter>().sharedMesh=mesh;
@@ -132,12 +132,13 @@ namespace Touchline
             if(elevation<0)color=night?NightNearHills:DayNearHills; // sous l'horizon : sol lointain (caché par le stade)
             color.a=1;return color;
         }
-        public static Texture2D Texture(bool night)
+        // overcast 0–1 : ciel gris de temps couvert (MatchWeatherView.SkyPixel), 0 = ciel habituel.
+        public static Texture2D Texture(bool night,float overcast=0)
         {
             var texture=new Texture2D(Width,Height,TextureFormat.RGB24,false){name=night?"Night sky":"Afternoon sky",wrapModeU=TextureWrapMode.Repeat,wrapModeV=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
             var pixels=new Color32[Width*Height];
             var columns=new Skyline[Width];for(int x=0;x<Width;x++)columns[x]=Column(x);
-            for(int y=0;y<Height;y++)for(int x=0;x<Width;x++)pixels[y*Width+x]=Pixel(night,x,y,columns[x]);
+            for(int y=0;y<Height;y++)for(int x=0;x<Width;x++)pixels[y*Width+x]=MatchWeatherView.SkyPixel(Pixel(night,x,y,columns[x]),overcast);
             texture.SetPixels32(pixels);texture.Apply(false,true);return texture;
         }
         // Bruit de valeur lissé, périodique sur Width px en x (raccord invisible du tour d'horizon) :

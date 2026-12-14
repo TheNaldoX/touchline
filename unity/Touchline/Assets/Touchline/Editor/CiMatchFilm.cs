@@ -139,6 +139,10 @@ namespace Touchline.Editor
                 var broadcastDir=Path.Combine(output,"broadcast");var followDir=Path.Combine(output,"follow");Directory.CreateDirectory(broadcastDir);Directory.CreateDirectory(followDir);
                 // -touchlineLighting=night : éclairage de soirée (projecteurs) ; sinon après-midi.
                 PlayerPrefs.SetInt(StadiumLighting.PreferenceKey,Arg("-touchlineLighting","day")=="night"?StadiumLighting.Night:StadiumLighting.Day);
+                // -touchlineWeather=rain|storm|cloudy|cold|… : météo imposée au match filmé (effets 3D : MatchWeatherView).
+                string filmWeather=Arg("-touchlineWeather","");PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,1);
+                if(filmWeather!="")sim.State.weather=new MatchWeather{kind=filmWeather,temperature=filmWeather=="cold"?-3:filmWeather=="heat"?33:12,wind=filmWeather=="storm"?10:filmWeather=="wind"?10:4,pitch=filmWeather=="rain"?"humide":filmWeather=="storm"?"lourd":filmWeather=="cold"?"gelé":"sec"};
+                diagnostics.AppendLine("weather="+(sim.State.weather?.Summary??"none"));
                 if(cameraCrossing){PlayerPrefs.SetInt("match-camera-mode",0);PlayerPrefs.SetFloat("match-camera-zoom",.85f);}
                 var root=new GameObject("CI match film");var arena=root.AddComponent<MatchArena>();arena.Initialize(db,sim);PlayerView.UseMecanim=Arg("-touchlineMecanim","1")=="1";arena.Speed=1;arena.Paused=false;arena.Broadcast.SetMode(MatchViewingMode.Full);
                 if(name.Contains("goal"))arena.SetAutomaticGoalReplays(false); // le ralenti rejoue le but dans le monde et masquerait la célébration filmée
