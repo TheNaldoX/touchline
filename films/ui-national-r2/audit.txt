@@ -1,0 +1,162 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+ÉCHEC : délai dépassé à l'étape 36
+
+Match de sélection : pré-match, Tactique en contexte national, arène 3D et Régie.
+## plie-national-avant-match · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 47 · < 48 dp : 47 · textes 72 · < 12 sp : 72 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « ‹ » 14×14 dp
+   petit bouton ×1 « › » 14×14 dp
+   petit bouton ×1 « Continuer  → » 40×14 dp
+   petit bouton ×1 « Bureau » 46×14 dp
+   petit bouton ×1 « Effectif » 46×14 dp
+   petit bouton ×1 « Tactique » 46×14 dp
+   petit bouton ×1 « Match » 46×14 dp
+   petit bouton ×2 « Calendrier » 46×14 dp
+   petit bouton ×1 « Recrutement » 46×14 dp
+   petit bouton ×1 « Formation » 46×14 dp
+   petit bouton ×1 « Finances » 46×14 dp
+   petit bouton ×1 « Direction » 46×14 dp
+   petit bouton ×1 « Messages » 46×14 dp
+   petit bouton ×1 « Plus » 46×14 dp
+   petit bouton ×1 « Changer de club » 46×14 dp
+   petit bouton ×1 « Poste » 22×14 dp
+   petit bouton ×1 « Liste » 21×14 dp
+   petit bouton ×1 « Classements » 38×14 dp
+   petit bouton ×1 « Tournoi » 26×14 dp
+   petit bouton ×1 « Actualités » 32×14 dp
+   petit bouton ×1 « Jouer en 3D » 336×14 dp
+   petit bouton ×1 « Jouer sans arène (rapide) » 336×14 dp
+   petit bouton ×1 « Simuler le match » 336×14 dp
+   petit bouton ×1 « Mike Maignan · GK · 87 » 336×14 dp
+   petit bouton ×1 « Theo Hernández · DF · 82 » 336×14 dp
+   petit texte ×12 [unity-text-element.unity-button 3.8 sp] ex. « Bureau »
+   petit texte ×33 [unity-text-element.unity-button 4.4 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-button 7.9 sp] ex. « ‹ »
+   petit texte ×1 [unity-text-element.unity-label 3.2 sp] ex. « 8 »
+   petit texte ×7 [unity-text-element.unity-label 3.5 sp] ex. « TOUCHLINE / SÉLECTION »
+   petit texte ×1 [unity-text-element.unity-label 3.8 sp] ex. « sam. 05 sept. 2026 »
+   petit texte ×1 [unity-text-element.unity-label 4.1 sp] ex. « Onze : Maignan, Hernández, Saliba, Upamecano, K… »
+   petit texte ×9 [unity-text-element.unity-label 4.7 sp] ex. « 05 sept. 2026 · Amical · France  –  Argentine »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Marseille »
+   petit texte ×4 [unity-text-element.unity-label 6.2 sp] ex. « Match du jour »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Sélection nationale »
+
+## plie-national-tactique · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 61 · < 48 dp : 61 · textes 129 · < 12 sp : 129 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « ‹ » 14×14 dp
+   petit bouton ×1 « › » 14×14 dp
+   petit bouton ×1 « Continuer  → » 40×14 dp
+   petit bouton ×1 « Bureau » 46×14 dp
+   petit bouton ×1 « Effectif » 46×14 dp
+   petit bouton ×1 « Tactique » 46×14 dp
+   petit bouton ×1 « Match » 46×14 dp
+   petit bouton ×1 « Calendrier » 46×14 dp
+   petit bouton ×1 « Recrutement » 46×14 dp
+   petit bouton ×1 « Formation » 46×14 dp
+   petit bouton ×1 « Finances » 46×14 dp
+   petit bouton ×1 « Direction » 46×14 dp
+   petit bouton ×1 « Messages » 46×14 dp
+   petit bouton ×1 « Plus » 46×14 dp
+   petit bouton ×1 « Changer de club » 46×14 dp
+   petit bouton ×1 « Système 4-3-3 » 40×14 dp
+   petit bouton ×1 « Adjoint » 23×14 dp
+   petit bouton ×1 « Composition » 55×14 dp
+   petit bouton ×1 « Rôles » 41×14 dp
+   petit bouton ×1 « Avec ballon » 53×14 dp
+   petit bouton ×1 « Sans ballon » 53×14 dp
+   petit bouton ×1 « Phases » 44×14 dp
+   petit bouton ×1 « Coups arrêtés » 58×14 dp
+   petit bouton ×1 « Plans » 40×14 dp
+   petit bouton ×1 « Club » 160×14 dp
+   petit texte ×14 [unity-text-element.unity-button 3.5 sp] ex. « Club »
+   petit texte ×19 [unity-text-element.unity-button 3.8 sp] ex. « Bureau »
+   petit texte ×11 [unity-text-element.unity-button 4.1 sp] ex. « Système 4-3-3 »
+   petit texte ×3 [unity-text-element.unity-button 4.4 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-button 7.9 sp] ex. « ‹ »
+   petit texte ×1 [unity-text-element.unity-label 3.2 sp] ex. « 8 »
+   petit texte ×31 [unity-text-element.unity-label 3.5 sp] ex. « TOUCHLINE / TACTIQUE »
+   petit texte ×6 [unity-text-element.unity-label 3.8 sp] ex. « sam. 05 sept. 2026 »
+   petit texte ×27 [unity-text-element.unity-label 4.1 sp] ex. « Mentalité · Équilibrée »
+   petit texte ×2 [unity-text-element.unity-label 5.3 sp] ex. « Marseille »
+   petit texte ×12 [unity-text-element.unity-label 7.3 sp] ex. « ↕ »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Tactique »
+
+## deplie-national-avant-match · 2184×1968 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 2839 · hauteur 2558
+   boutons visibles 47 · < 48 dp : 47 · textes 72 · < 12 sp : 72 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « ‹ » 14×14 dp
+   petit bouton ×1 « › » 14×14 dp
+   petit bouton ×1 « Continuer  → » 40×14 dp
+   petit bouton ×1 « Bureau » 46×14 dp
+   petit bouton ×1 « Effectif » 46×14 dp
+   petit bouton ×1 « Tactique » 46×14 dp
+   petit bouton ×1 « Match » 46×14 dp
+   petit bouton ×2 « Calendrier » 46×14 dp
+   petit bouton ×1 « Recrutement » 46×14 dp
+   petit bouton ×1 « Formation » 46×14 dp
+   petit bouton ×1 « Finances » 46×14 dp
+   petit bouton ×1 « Direction » 46×14 dp
+   petit bouton ×1 « Messages » 46×14 dp
+   petit bouton ×1 « Plus » 46×14 dp
+   petit bouton ×1 « Changer de club » 46×14 dp
+   petit bouton ×1 « Poste » 22×14 dp
+   petit bouton ×1 « Liste » 21×14 dp
+   petit bouton ×1 « Classements » 38×14 dp
+   petit bouton ×1 « Tournoi » 26×14 dp
+   petit bouton ×1 « Actualités » 32×14 dp
+   petit bouton ×1 « Jouer en 3D » 756×14 dp
+   petit bouton ×1 « Jouer sans arène (rapide) » 756×14 dp
+   petit bouton ×1 « Simuler le match » 756×14 dp
+   petit bouton ×1 « Mike Maignan · GK · 87 » 756×14 dp
+   petit bouton ×1 « Theo Hernández · DF · 82 » 756×14 dp
+   petit texte ×12 [unity-text-element.unity-button 3.8 sp] ex. « Bureau »
+   petit texte ×33 [unity-text-element.unity-button 4.4 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-button 7.9 sp] ex. « ‹ »
+   petit texte ×1 [unity-text-element.unity-label 3.2 sp] ex. « 8 »
+   petit texte ×7 [unity-text-element.unity-label 3.5 sp] ex. « TOUCHLINE / SÉLECTION »
+   petit texte ×1 [unity-text-element.unity-label 3.8 sp] ex. « sam. 05 sept. 2026 »
+   petit texte ×1 [unity-text-element.unity-label 4.1 sp] ex. « Onze : Maignan, Hernández, Saliba, Upamecano, K… »
+   petit texte ×9 [unity-text-element.unity-label 4.7 sp] ex. « 05 sept. 2026 · Amical · France  –  Argentine »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Marseille »
+   petit texte ×4 [unity-text-element.unity-label 6.2 sp] ex. « Match du jour »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Sélection nationale »
+
+## deplie-national-tactique · 2184×1968 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 2839 · hauteur 2558
+   boutons visibles 61 · < 48 dp : 61 · textes 129 · < 12 sp : 129 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « ‹ » 14×14 dp
+   petit bouton ×1 « › » 14×14 dp
+   petit bouton ×1 « Continuer  → » 40×14 dp
+   petit bouton ×1 « Bureau » 46×14 dp
+   petit bouton ×1 « Effectif » 46×14 dp
+   petit bouton ×1 « Tactique » 46×14 dp
+   petit bouton ×1 « Match » 46×14 dp
+   petit bouton ×1 « Calendrier » 46×14 dp
+   petit bouton ×1 « Recrutement » 46×14 dp
+   petit bouton ×1 « Formation » 46×14 dp
+   petit bouton ×1 « Finances » 46×14 dp
+   petit bouton ×1 « Direction » 46×14 dp
+   petit bouton ×1 « Messages » 46×14 dp
+   petit bouton ×1 « Plus » 46×14 dp
+   petit bouton ×1 « Changer de club » 46×14 dp
+   petit bouton ×1 « Système 4-3-3 » 40×14 dp
+   petit bouton ×1 « Adjoint » 23×14 dp
+   petit bouton ×1 « Composition » 115×14 dp
+   petit bouton ×1 « Rôles » 101×14 dp
+   petit bouton ×1 « Avec ballon » 113×14 dp
+   petit bouton ×1 « Sans ballon » 113×14 dp
+   petit bouton ×1 « Phases » 104×14 dp
+   petit bouton ×1 « Coups arrêtés » 118×14 dp
+   petit bouton ×1 « Plans » 101×14 dp
+   petit bouton ×1 « Club » 370×14 dp
+   petit texte ×14 [unity-text-element.unity-button 3.5 sp] ex. « Club »
+   petit texte ×19 [unity-text-element.unity-button 3.8 sp] ex. « Bureau »
+   petit texte ×11 [unity-text-element.unity-button 4.1 sp] ex. « Système 4-3-3 »
+   petit texte ×3 [unity-text-element.unity-button 4.4 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-button 7.9 sp] ex. « ‹ »
+   petit texte ×1 [unity-text-element.unity-label 3.2 sp] ex. « 8 »
+   petit texte ×31 [unity-text-element.unity-label 3.5 sp] ex. « TOUCHLINE / TACTIQUE »
+   petit texte ×6 [unity-text-element.unity-label 3.8 sp] ex. « sam. 05 sept. 2026 »
+   petit texte ×27 [unity-text-element.unity-label 4.1 sp] ex. « Mentalité · Équilibrée »
+   petit texte ×2 [unity-text-element.unity-label 5.3 sp] ex. « Marseille »
+   petit texte ×12 [unity-text-element.unity-label 7.3 sp] ex. « ↕ »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Tactique »
+
