@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Profiling;
 using Touchline.Core;
@@ -75,12 +76,23 @@ namespace Touchline
             QaProbe.Context="create-career";launchDraftManager="QA";launchBusy=true;yield return CreateLaunchCareerSteps();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
             if(!careerSelected){QaProbe.Mark("ERROR","career not created");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("bureau");
+            if(QaProbe.TextValue("-qa-scenario","")=="national"){yield return QaNationalRoutine(metrics,pass);yield break;} // parcours « sélection » (QaNationalScenario.cs)
             foreach(var screen in new[]{"Effectif","Direction","Statistiques","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}
             yield return QaScreen("Tactique-roles",()=>{tacticalTab="Rôles";Navigate("Tactique");});tacticalTab="Composition";
             yield return QaScreen("Tactique-phases",()=>{tacticalTab="Phases";Navigate("Tactique");});
             yield return QaScreen("Tactique-sans-ballon",()=>{tacticalTab="Sans ballon";Navigate("Tactique");});
             yield return QaScreen("Tactique-systeme",()=>{tacticalTab="Composition";Navigate("Tactique");OpenFormationSheet();});CloseModal();
             foreach(var screen in new[]{"Équipes","Fins de contrat","Vie du match","Sélection"}){var target=screen;yield return QaScreen(target.Replace(' ','-').Replace("é","e").Replace("É","E"),()=>Navigate(target));}
+            // Recrutement : quelques cibles suivies, deux observations et une journée de détection tenue tout de suite.
+            try{var targets=Database.players.Where(p=>p.team!=Career.club&&Database.clubs.Any(c=>c.id==p.team&&c.playable)).OrderByDescending(p=>p.value).Take(4).ToList();
+                foreach(var t in targets)if(!Career.shortlist.Contains(t.id))Career.ToggleShortlist(t.id);foreach(var t in targets.Take(2))try{Career.Scout(Database,t.id);}catch(Exception){}
+                var trial=Career.ActiveYouthTrial??Career.OrganiseYouthTrial(Database,Career.HomeCountry(Database));trial.day=Career.life.day;Career.YouthTrialsDay(Database);}catch(Exception e){QaProbe.Mark("ERROR","recrutement "+e.Message);}
+            yield return QaScreen("Recrutement-suivis",()=>{recruitmentTab="Suivis";Navigate("Recrutement");});
+            yield return QaScreen("Recrutement-detection",()=>{recruitmentTab="Détection";Navigate("Recrutement");});
+            yield return QaScreen("Recrutement-marche",()=>{recruitmentTab="Marché";Navigate("Recrutement");});
+            var squadPair=Database.Squad(Career.club).Where(p=>!p.Goalkeeper).OrderByDescending(p=>p.rating).Take(2).ToArray();
+            if(squadPair.Length==2){yield return QaScreen("Profil-radar",()=>{profileStartTab="Attributs";PlayerProfile(squadPair[0].id);});CloseModal();
+                yield return QaScreen("Comparaison-radar",()=>ComparePlayers(squadPair[0].id,squadPair[1].id));CloseModal();}
             yield return QaScreen("Reglages",()=>Navigate("Réglages"));
             // Match : on avance au jour du match, comme le bouton « Jusqu'au match ».
             if(Career.life.nextFixture!=int.MaxValue)Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);

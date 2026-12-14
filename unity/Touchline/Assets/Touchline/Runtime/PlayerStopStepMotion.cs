@@ -9,6 +9,9 @@ namespace Touchline
         bool movedBeforeStop;Vector3 stoppingRoot;
         float standingSupportWeight;
         readonly Vector3[] standingSupportTargets=new Vector3[2];
+        // Un pas de replacement lève le pied puis le repose : l'appui au sol s'efface et revient avec la même arche (sinus nul
+        // aux deux bouts), au lieu de basculer d'un coup au début et à la fin du pas (bassin et genou sautaient d'une image).
+        static float StepGroundingWeight(float step)=>step>0?1-Mathf.Sin(Mathf.Clamp01(step)*Mathf.PI):1;
         void MecanimStandingSupport(Actor actor,float speed,float dt,bool reset)
         {
             bool stationary=actor.action=="idle"||actor.action=="run";
@@ -30,7 +33,7 @@ namespace Touchline
             for(int i=0;i<2;i++){
                 var leg=Limb(Sides[i]);float low=float.PositiveInfinity;
                 foreach(var vertex in receptionBootVertices)low=Mathf.Min(low,leg.foot.TransformPoint(vertex).y);
-                float drop=footStep[i]>0?0:Mathf.Clamp(low-StandingSoleClearance,0,MaximumSupportDrop)*standingSupportWeight;
+                float drop=Mathf.Clamp(low-StandingSoleClearance,0,MaximumSupportDrop)*standingSupportWeight*StepGroundingWeight(footStep[i]);
                 var target=standingSupportTargets[i]=leg.foot.position-Vector3.up*drop;
                 float reach=Vector3.Distance(leg.upperLeg.position,leg.lowerLeg.position)+Vector3.Distance(leg.lowerLeg.position,leg.foot.position)-.005f;
                 var delta=leg.upperLeg.position-target;

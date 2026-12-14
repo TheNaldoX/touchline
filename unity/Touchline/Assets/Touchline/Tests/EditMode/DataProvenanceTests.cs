@@ -19,6 +19,11 @@ namespace Touchline.Tests
             foreach(var key in new[]{"rating","potential","attributes","development","estimate"})CollectionAssert.DoesNotContain(fields,key);
             Assert.That(catalog.inputSha256,Does.Match("^[0-9a-f]{64}$"));
         }
+        [Test, Category("Slow")] public void ReleasedPlayersStayInTheGameAsFreeAgents()
+        {
+            var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
+            foreach(var id in new[]{"144130","ea-219581"})Assert.AreEqual("free",db.players.Single(p=>p.id==id).team,id);
+        }
         [Test] public void EaRatingEvidenceDoesNotCertifyWageOrContract()
         {
             var players=Load().players.Where(p=>p.ratingProvider=="EA SPORTS").ToArray();Assert.Greater(players.Length,100);
