@@ -23,7 +23,9 @@ jobs:
           path: cache
           key: resolve-more-${{ matrix.shard }}-${{ github.run_id }}
           restore-keys: resolve-more-${{ matrix.shard }}-
-      - run: SHARD=${{ matrix.shard }} NSHARDS=4 BUDGET_MIN=38 python3 tools/OpenData/resolve_more.py part.json tools/SquadSync/Reports/unresolved-players.json tools/SquadSync/Reports/extra-players.json 2>&1 | tail -n 80
+      - name: Reprise (resultats deja obtenus)
+        run: git fetch -q --depth=1 origin data/open-data && git show FETCH_HEAD:squads/resolved2.json > seed.json || echo '{}' > seed.json
+      - run: SEED=seed.json SHARD=${{ matrix.shard }} NSHARDS=4 BUDGET_MIN=38 python3 tools/OpenData/resolve_more.py part.json tools/SquadSync/Reports/unresolved-players.json tools/SquadSync/Reports/extra-players.json 2>&1 | tail -n 80
       - uses: actions/upload-artifact@v4
         if: always()
         with:

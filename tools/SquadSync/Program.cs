@@ -33,6 +33,16 @@ static class P
             AbsentResolver.Apply(db,rep,res);
             File.WriteAllText(Path.Combine(reports,"unresolved-players.json"),JsonSerializer.Serialize(rep.unresolvedPlayers,jopt));
         }
+        // Identifiants d'avant l'import EA rendus a des joueurs crees (Reports/restore-ids.json : {"wp-...":{"id":"...","source":"..."}}).
+        var restoreIds=new Dictionary<string,(string id,string source)>();
+        string restorePath=Path.Combine(Path.GetDirectoryName(Path.GetFullPath(a[2])),"restore-ids.json");
+        if(File.Exists(restorePath))foreach(var kv in JsonSerializer.Deserialize<Dictionary<string,Dictionary<string,string>>>(File.ReadAllText(restorePath)))
+        {
+            var pl=db.players.FirstOrDefault(x=>x.id==kv.Key);if(pl==null||db.players.Any(x=>x.id==kv.Value["id"]))continue;
+            restoreIds[kv.Key]=(kv.Value["id"],kv.Value["source"]);pl.id=kv.Value["id"];pl.source=kv.Value["source"];
+            foreach(var l in db.initialLoans??new InitialLoan[0])if(l.player==kv.Key)l.player=kv.Value["id"];
+        }
+        if(restoreIds.Count>0)db.players=db.players.OrderBy(x=>x.id,StringComparer.Ordinal).ToArray();
         var issues=OpenDataImporter.Validate(db);
         var enc=new JsonSerializerOptions{Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
         var root=JsonNode.Parse(text);
@@ -49,6 +59,7 @@ static class P
         string Day(WikiClub w)=>!string.IsNullOrEmpty(w.timestamp)&&w.timestamp.Length>=10?w.timestamp.Substring(0,10):asOf;
         var removed=new HashSet<string>(rep.removedIds);
         for(int i=pa.Count-1;i>=0;i--)if(removed.Contains(pa[i]["id"].ToString()))pa.RemoveAt(i);
+        foreach(var n in pa)if(restoreIds.TryGetValue(n["id"].ToString(),out var ri)){n["id"]=ri.id;n["identityUrl"]=ri.source;}
         var haveP=pa.ToDictionary(n=>n["id"].ToString());
         foreach(var cr in rep.clubs.Where(c=>!c.skipped))
         {

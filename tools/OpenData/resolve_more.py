@@ -169,8 +169,12 @@ def main():
     items = [i for i in items if zlib.crc32((i.get("club") or "").encode()) % nsh == sh]       # un club = un lot (cache des articles de saison)
     items.sort(key=lambda i: (i.get("club") or "", i["id"]))
     budget = float(os.environ.get("BUDGET_MIN", "36")) * 60; res = {}
+    seed = {}
+    if os.environ.get("SEED") and os.path.exists(os.environ["SEED"]):
+        seed = {k: v for k, v in json.load(open(os.environ["SEED"], encoding="utf-8")).items() if v.get("status") in ("found", "notfound")}
     signal.signal(signal.SIGALRM, alarm)
     for n, it in enumerate(items):
+        if it["id"] in seed: res[it["id"]] = seed[it["id"]]; continue
         if time.time() - F.START > budget: res[it["id"]] = {"status": "budget"}; continue
         signal.alarm(150)
         try: res[it["id"]] = resolve(it)
