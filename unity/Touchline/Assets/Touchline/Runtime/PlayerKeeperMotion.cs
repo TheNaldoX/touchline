@@ -56,7 +56,10 @@ namespace Touchline
                 OrientKeeperHand(i,ball);
             }}
             // Prise basse dans l'axe sans capture dédiée : le gardien se plie aux hanches et fléchit les genoux, pieds au sol.
-            bool lowGather=!parry&&mecanimActionKey=="Goalkeeper Catch"&&actor.actionHeight<CompactChestHeight&&KeeperCompactCatch.Weight(transform.InverseTransformPoint(ball))>=.9999f;
+            // La flexion suit le poids compact (continu de .48 à .95 m de côté) : un seuil à 1 la retirait d'un coup quand le ballon
+            // sortait de la zone compacte pendant l'action, et l'ajustement de portée sautait de ~0,8 m.
+            float gatherWeight=!parry&&mecanimActionKey=="Goalkeeper Catch"&&actor.actionHeight<CompactChestHeight?KeeperCompactCatch.Weight(transform.InverseTransformPoint(ball)):0;
+            bool lowGather=gatherWeight>0;
             if(lowGather){
                 for(int i=0;i<2;i++){
                     var leg=Limb(Sides[i]);var rotation=keeperGroundRotations[i]=leg.foot.rotation;
@@ -67,9 +70,9 @@ namespace Touchline
                 // Flexion et accroupi portés par le bassin du squelette (pas par le conteneur du corps) : la pose reste continue
                 // avec le plongeon voisin, dont le conteneur ne bouge que du résidu de portée.
                 var hips=bones["root"];
-                hips.RotateAround(hips.position,transform.right,LowGatherFoldDegrees*low*weight);
+                hips.RotateAround(hips.position,transform.right,LowGatherFoldDegrees*low*weight*gatherWeight);
                 Reach();
-                var crouch=(ball-HeldBallPosition)*weight;
+                var crouch=(ball-HeldBallPosition)*weight*gatherWeight;
                 crouch.y=Mathf.Max(crouch.y,Mathf.Min(0,LowGatherMinHipHeight*transform.localScale.y-hips.position.y));
                 hips.position+=Vector3.ClampMagnitude(crouch,LowGatherMaxCrouch);
             }
@@ -97,7 +100,7 @@ namespace Touchline
                 Reach();
             }
             if(lowGather){
-                float supportWeight=Mathf.Clamp01(weight*LowGatherSupportRate);
+                float supportWeight=Mathf.Clamp01(weight*LowGatherSupportRate)*gatherWeight;
                 for(int i=0;i<2;i++){
                     var leg=Limb(Sides[i]);
                     SolveCapturedSupport(Sides[i],Vector3.Lerp(leg.foot.position,keeperGroundFeet[i],supportWeight),transform.forward);
@@ -105,7 +108,7 @@ namespace Touchline
                 }
                 Reach();
             }
-            KeepBootsAbovePitch(lowGather?transform.forward:body.forward,true);MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();
+            KeepBootsAbovePitch(Vector3.Slerp(body.forward,transform.forward,gatherWeight),true);MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();
         }
         const float CompactChestHeight=.75f;       // m : en dessous, la prise dans l'axe est une prise basse
         const float LowGatherFoldDegrees=70;       // ° de flexion du buste aux hanches pour un ballon au ras du sol
