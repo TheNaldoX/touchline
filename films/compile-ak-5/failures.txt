@@ -1,0 +1,34 @@
+# 11 tests en échec
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(160)
+  msg: feet L=(0.11, 0.22, -0.58) R=(-0.03, 0.07, 0.39) rig=(0.00, -0.06, 0.00) root=(0.00, 0.00, 0.00) mecanim=True Expected: in range (0.04,0.14) But was: 0.219100609f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x0036e] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(180)
+  msg: feet L=(0.13, 0.25, -0.65) R=(-0.04, 0.08, 0.37) rig=(0.00, -0.02, 0.00) root=(0.00, 0.00, 0.00) mecanim=True Expected: in range (0.04,0.14) But was: 0.245238259f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x0036e] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(205)
+  msg: feet L=(0.14, 0.28, -0.74) R=(-0.04, 0.09, 0.43) rig=(0.00, -0.02, 0.00) root=(0.00, 0.00, 0.00) mecanim=True Expected: in range (0.04,0.14) But was: 0.277910143f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x0036e] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.AnimationContactTests.BootGeometryDoesNotPenetrateBallAtStrike(160)
+  msg: The boot must still make contact; boot=(-0.04, 0.07, 0.03) closest=(-0.01, 0.06, 0.22) root=(0.00, 0.00, 0.00) ball=(0.00, 0.11, 0.42) bootLocal=(-0.04, 0.08, 0.04) Expected: less than 0.140000001f But was: 0.202001795f
+  at: at Touchline.Tests.AnimationContactTests.BootGeometryDoesNotPenetrateBallAtStrike (System.Int32 height) [0x0019b] @EditMode/AnimationContactTests.cs:20
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(1.1f,0.0f)
+  msg: The gather ends at the same physical held point Expected: less than 0.0399999991f But was: 0.0716501251f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:35
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(1.8f,0.5f)
+  msg: The gather ends at the same physical held point Expected: less than 0.0399999991f But was: 0.0716501251f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:35
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(2.2f,1.0f)
+  msg: The gather ends at the same physical held point Expected: less than 0.0399999991f But was: 0.0716501251f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:35
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(2.2f,0.2f)
+  msg: The gather ends at the same physical held point Expected: less than 0.0399999991f But was: 0.0716501251f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:35
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.22f,30)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.633005321f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.6f,60)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.632790089f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.177905723f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
