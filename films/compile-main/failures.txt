@@ -1,0 +1,103 @@
+# 34 tests en échec
+## Touchline.Tests.BodyReceptionFootEntryAuditTests.CoreGeneratedZeroProgressReceptionPreservesBothOutgoingAnkles("control-chest",60)
+  msg: At physical progression zero, the body control must not reposition an outgoing ankle Expected: less than 0.0399999991f But was: 0.0531638712f
+  at: at Touchline.Tests.BodyReceptionFootEntryAuditTests.CoreGeneratedZeroProgressReceptionPreservesBothOutgoingAnkles (Syste @EditMode/BodyReceptionFootEntryAuditTests.cs:26
+## Touchline.Tests.BodyReceptionFootEntryAuditTests.CoreGeneratedZeroProgressReceptionPreservesBothOutgoingAnkles("control-thigh",60)
+  msg: At physical progression zero, the body control must not reposition an outgoing ankle Expected: less than 0.0399999991f But was: 0.0531638712f
+  at: at Touchline.Tests.BodyReceptionFootEntryAuditTests.CoreGeneratedZeroProgressReceptionPreservesBothOutgoingAnkles (Syste @EditMode/BodyReceptionFootEntryAuditTests.cs:26
+## Touchline.Tests.CapturedBodyReceptionContactTests.RepeatedZeroProgressFramesPreserveOutgoingPoseThenResume("control-chest",60)
+  msg: Expected: less than 0.00100000005f But was: 0.0370863378f
+  at: at Touchline.Tests.CapturedBodyReceptionContactTests.RepeatedZeroProgressFramesPreserveOutgoingPoseThenResume (System.St @EditMode/CapturedBodyReceptionContactTests.cs:26
+## Touchline.Tests.CapturedBodyReceptionContactTests.RepeatedZeroProgressFramesPreserveOutgoingPoseThenResume("control-chest",120)
+  msg: Expected: less than 0.00100000005f But was: 0.0261601806f
+  at: at Touchline.Tests.CapturedBodyReceptionContactTests.RepeatedZeroProgressFramesPreserveOutgoingPoseThenResume (System.St @EditMode/CapturedBodyReceptionContactTests.cs:26
+## Touchline.Tests.CapturedBodyReceptionContactTests.RepeatedZeroProgressFramesPreserveOutgoingPoseThenResume("control-thigh",60)
+  msg: Expected: less than 0.00100000005f But was: 0.0370863378f
+  at: at Touchline.Tests.CapturedBodyReceptionContactTests.RepeatedZeroProgressFramesPreserveOutgoingPoseThenResume (System.St @EditMode/CapturedBodyReceptionContactTests.cs:26
+## Touchline.Tests.CapturedBodyReceptionContactTests.RepeatedZeroProgressFramesPreserveOutgoingPoseThenResume("control-thigh",120)
+  msg: Expected: less than 0.00100000005f But was: 0.0261601806f
+  at: at Touchline.Tests.CapturedBodyReceptionContactTests.RepeatedZeroProgressFramesPreserveOutgoingPoseThenResume (System.St @EditMode/CapturedBodyReceptionContactTests.cs:26
+## Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames(160,30,1)
+  msg: Expected: less than 0.00300000003f But was: 0.0972573757f
+  at: at Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames (System.Int32 @EditMode/CapturedSlideContactTests.cs:25
+## Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames(160,30,-1)
+  msg: Expected: less than 0.00300000003f But was: 0.0972573757f
+  at: at Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames (System.Int32 @EditMode/CapturedSlideContactTests.cs:25
+## Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames(182,60,1)
+  msg: Expected: less than 0.00300000003f But was: 0.0607438087f
+  at: at Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames (System.Int32 @EditMode/CapturedSlideContactTests.cs:25
+## Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames(182,60,-1)
+  msg: Expected: less than 0.00300000003f But was: 0.0607438087f
+  at: at Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames (System.Int32 @EditMode/CapturedSlideContactTests.cs:25
+## Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames(205,120,1)
+  msg: Expected: less than 0.00300000003f But was: 0.0324990749f
+  at: at Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames (System.Int32 @EditMode/CapturedSlideContactTests.cs:25
+## Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames(205,120,-1)
+  msg: Expected: less than 0.00300000003f But was: 0.0324990749f
+  at: at Touchline.Tests.CapturedSlideContactTests.PhysicalEntryAndContactRemainStableDuringRepeatedPausedFrames (System.Int32 @EditMode/CapturedSlideContactTests.cs:25
+## Touchline.Tests.DirectionalCaptureTests.MovingBootSolesRemainAbovePitchWhileAnklesArticulate(1.0f)
+  msg: Ankles should articulate instead of rigid skiing Expected: greater than 5.0f But was: 2.86216283f
+  at: at Touchline.Tests.DirectionalCaptureTests.MovingBootSolesRemainAbovePitchWhileAnklesArticulate (System.Single speed) [0 @EditMode/DirectionalCaptureTests.cs:27
+## Touchline.Tests.FootPreparationPresentationTests.BrakingTurnPreservesActorAndContinuousGroundedSupports(30,200,-1)
+  msg: A stopped pivot must step through its supports Expected: less than 0.135000005f But was: 0.142596617f
+  at: at Touchline.Tests.FootPreparationPresentationTests.BrakingTurnPreservesActorAndContinuousGroundedSupports (System.Int32 @EditMode/FootPreparationPresentationTests.cs:37
+## Touchline.Tests.HeaderZeroProgressEntryTests.ActualCoreHeaderPreservesOutgoingFeetAtZeroPhysicalProgress(30)
+  msg: At header entry the physical jump progress is still zero. Expected: less than 0.0399999991f But was: 0.0716591254f
+  at: at Touchline.Tests.HeaderZeroProgressEntryTests.ActualCoreHeaderPreservesOutgoingFeetAtZeroPhysicalProgress (System.Int3 @EditMode/HeaderZeroProgressEntryTests.cs:37
+## Touchline.Tests.HeaderZeroProgressEntryTests.ActualCoreHeaderPreservesOutgoingFeetAtZeroPhysicalProgress(60)
+  msg: At header entry the physical jump progress is still zero. Expected: less than 0.0399999991f But was: 0.0531511456f
+  at: at Touchline.Tests.HeaderZeroProgressEntryTests.ActualCoreHeaderPreservesOutgoingFeetAtZeroPhysicalProgress (System.Int3 @EditMode/HeaderZeroProgressEntryTests.cs:37
+## Touchline.Tests.HeaderZeroProgressEntryTests.DelayedPhysicalHeaderStartKeepsTheLastRunningSupports(30,160)
+  msg: Expected: less than 0.00400000019f But was: 0.0291582346f
+  at: at Touchline.Tests.HeaderZeroProgressEntryTests.DelayedPhysicalHeaderStartKeepsTheLastRunningSupports (System.Int32 fps, @EditMode/HeaderZeroProgressEntryTests.cs:22
+## Touchline.Tests.HeaderZeroProgressEntryTests.DelayedPhysicalHeaderStartKeepsTheLastRunningSupports(60,182)
+  msg: Expected: less than 0.00400000019f But was: 0.0184845924f
+  at: at Touchline.Tests.HeaderZeroProgressEntryTests.DelayedPhysicalHeaderStartKeepsTheLastRunningSupports (System.Int32 fps, @EditMode/HeaderZeroProgressEntryTests.cs:22
+## Touchline.Tests.HeaderZeroProgressEntryTests.DelayedPhysicalHeaderStartKeepsTheLastRunningSupports(120,205)
+  msg: Expected: less than 0.00400000019f But was: 0.0210912079f
+  at: at Touchline.Tests.HeaderZeroProgressEntryTests.DelayedPhysicalHeaderStartKeepsTheLastRunningSupports (System.Int32 fps, @EditMode/HeaderZeroProgressEntryTests.cs:22
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.22f,30)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.633005321f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.6f,60)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.632790089f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactGazeTests.CapturedCatchGazeMovesAndReleasesContinuously(120,0.22f)
+  msg: Pause holds the head Expected: less than 0.00999999978f But was: 0.16785875f
+  at: at Touchline.Tests.KeeperCompactGazeTests.CapturedCatchGazeMovesAndReleasesContinuously (System.Int32 fps, System.Single @EditMode/KeeperCompactGazeTests.cs:42
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.19382076f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
+## Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates(160,1,0)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 15.2574968f But was: 20.3549118f
+  at: at Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates (System.Int3 @EditMode/LocomotionRestartSupportTests.cs:20
+## Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates(182,-1,90)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 4.33230686f But was: 6.88564014f
+  at: at Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates (System.Int3 @EditMode/LocomotionRestartSupportTests.cs:20
+## Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates(205,1,180)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 10.550272f But was: 10.7730474f
+  at: at Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates (System.Int3 @EditMode/LocomotionRestartSupportTests.cs:20
+## Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup(False)
+  msg: The support sole must retain its approach placement instead of switching to the recording's plant point Expected: less than 0.200000003f But was: 0.297860175f
+  at: at Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup (System.Boolean le @EditMode/MotionContinuityRegressionTests.cs:54
+## Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup(True)
+  msg: The support sole must retain its approach placement instead of switching to the recording's plant point Expected: less than 0.200000003f But was: 0.312723905f
+  at: at Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup (System.Boolean le @EditMode/MotionContinuityRegressionTests.cs:54
+## Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty
+  msg: Expected: 11543 But was: 11520
+  at: at Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty () [0x000f5] @EditMode/MotionTests.cs:13
+## Touchline.Tests.SimulationTests.AllImportedClubsAndPlayersRemainAvailable
+  msg: Expected: 15913 But was: 15884
+  at: at Touchline.Tests.SimulationTests.AllImportedClubsAndPlayersRemainAvailable () [0x00194] @EditMode/SimulationTests.cs:32
+## Touchline.Tests.SlidingRecoveryContinuityTests.RecoveryJointMotionHasNoFrameRateDependentJump(215,1)
+  msg: A fixed discontinuity must not amplify with render frequency Expected: less than or equal to 2.52811265f But was: 2.62395334f
+  at: at Touchline.Tests.SlidingRecoveryContinuityTests.RecoveryJointMotionHasNoFrameRateDependentJump (System.Int32 height, S @EditMode/SlidingRecoveryContinuityTests.cs:19
+## Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump(160,1,0)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 10.6177235f But was: 12.0108957f
+  at: at Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump (System.Int32 height, System @EditMode/SlidingRunHandoffTests.cs:20
+## Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump(182,-1,90)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 4.82049894f But was: 6.91910982f
+  at: at Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump (System.Int32 height, System @EditMode/SlidingRunHandoffTests.cs:20
+## Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump(205,1,180)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 11.6522579f But was: 14.2240677f
+  at: at Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump (System.Int32 height, System @EditMode/SlidingRunHandoffTests.cs:20
