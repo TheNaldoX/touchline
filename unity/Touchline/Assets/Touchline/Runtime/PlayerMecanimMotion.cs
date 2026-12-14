@@ -388,8 +388,6 @@ namespace Touchline
             T("m381");
             MecanimStrikeSupport(actor,remaining);
             T("m382");
-            MecanimKickSupportAnchor(actor,remaining,reset);
-            T("anchor");
             MecanimPassContact(actor,remaining);
             T("m383");
             if(actor.action=="tackle"||actor.action=="block"){
@@ -456,21 +454,6 @@ namespace Touchline
         }
         static bool PersonalStrike(string clip)=>clip==CapturedPowerKick||clip==CapturedPlacedKick||clip==CapturedDrivenKick;
         static bool PersonalFacing(string clip)=>PersonalStrike(clip)||clip==CapturedThrow||clip==CapturedLowCatch;
-        // Appui de frappe : le pied d'appui garde la place qu'il avait à l'approche (projeté au sol par la capture) jusqu'au
-        // contact, puis rejoint la capture pendant l'accompagnement, au lieu de glisser vers le point d'appui de l'enregistrement.
-        const float KickAnchorHold=.18f,KickAnchorRelease=.25f; // s : contact moteur de la frappe, fondu de retour
-        int kickAnchorSequence=-1;Vector3 kickAnchor;
-        void MecanimKickSupportAnchor(Actor actor,float remaining,bool reset)
-        {
-            if(actor.action!="kick"){kickAnchorSequence=-1;return;}
-            bool rigLeft=HumanSidesSwapped?!leftFootedNow:leftFootedNow;int support=rigLeft?1:0;var leg=Limb(Sides[support]);var foot=leg.foot;
-            if(reset||kickAnchorSequence!=actor.actionSequence){kickAnchorSequence=actor.actionSequence;kickAnchor=reset?foot.position:previousFeet[support];}
-            float elapsed=.64f-remaining,weight=1-Mathf.SmoothStep(0,1,(elapsed-KickAnchorHold)/KickAnchorRelease);
-            if(weight<=0)return;
-            var rotation=foot.rotation;var posed=foot.position;
-            var target=new Vector3(Mathf.Lerp(posed.x,kickAnchor.x,weight),posed.y,Mathf.Lerp(posed.z,kickAnchor.z,weight));
-            SolveCapturedSupport(Sides[support],target,leg.lowerLeg.position-leg.upperLeg.position);foot.rotation=rotation;
-        }
         void MecanimStrikeSupport(Actor actor,float remaining)
         {
             if(actor.action!="kick"||!PersonalStrike(mecanimActionKey))return;
@@ -657,13 +640,15 @@ namespace Touchline
                 SolveCapturedSupport(side,target,kneePole);foot.rotation=rotation;
             }
         }
-        const float KneeForwardBias=.10f; // part de la longueur de cuisse ajoutée vers l'avant au pôle du genou
+        const float KneeForwardBias=.10f,KneePoleClearRatio=.25f; // part de la cuisse ajoutée vers l'avant ; écart relatif du genou à l'axe hanche-cible au-delà duquel la capture décide seule
         void SolveCapturedSupport(string side,Vector3 target,Vector3 pole,float surfaceRadius=.075f)
         {
             var leg=Limb(side);var hip=leg.upperLeg.position;
             // Jambe capturée presque tendue : la projection du genou sur le plan de la jambe change de signe d'une image à l'autre et
-            // le genou basculait d'avant en arrière. Un léger biais vers l'avant du joueur (sens anatomique de flexion) lève l'ambiguïté.
-            pole+=transform.forward*(KneeForwardBias*pole.magnitude);
+            // le genou basculait d'avant en arrière. Un léger biais vers l'avant du joueur (sens anatomique de flexion) lève l'ambiguïté,
+            // seulement quand le genou capturé est proche de cet axe (aucun effet sur un genou nettement fléchi).
+            float clarity=Vector3.ProjectOnPlane(pole,target-hip).magnitude/Mathf.Max(1e-4f,pole.magnitude);
+            pole+=transform.forward*(KneeForwardBias*pole.magnitude*(1-Mathf.SmoothStep(0,1,clarity/KneePoleClearRatio)));
             float upper=Vector3.Distance(hip,leg.lowerLeg.position),lower=Vector3.Distance(leg.lowerLeg.position,leg.foot.position);
             var direction=(target-hip).normalized;float distance=Mathf.Clamp(Vector3.Distance(target,hip),.10f,upper+lower-.005f);
             float along=(upper*upper+distance*distance-lower*lower)/(2*distance),lift=Mathf.Sqrt(Mathf.Max(0,upper*upper-along*along));

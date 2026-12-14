@@ -34,6 +34,30 @@ namespace Touchline.Tests
             }finally{Object.DestroyImmediate(go);PlayerView.DebugTrace=null;}
             Assert.Fail("diag");
         }
+        [TestCase(205)]
+        public void Thigh(int stature)
+        {
+            var go=new GameObject("diag thigh");
+            try{
+                bool left=true;string kind=MatchSimulation.ThighControl;
+                var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="body-control",heightCm=stature,preferredFoot="Left"},0,9,Color.white);view.DebugState=view.FootLockState;
+                PlayerView.DebugBone="lowerleg01.L";
+                float height=stature*.01f*.52f,duration=MatchSimulation.BodyControlDuration(kind);
+                var actor=new Actor{slot=9,action="control",actionKind=kind,actionSequence=1,actionHeight=height,actionTarget=new Point(.12f,.30f)};
+                var point=new Vector3(actor.actionTarget.x,height,.30f);float best=0;string bestText="",lastTrace="";Vector3 last=default;
+                for(int frame=0;frame<=80;frame++){
+                    float time=frame*.01f;actor.actionTime=Mathf.Max(0,duration-time);if(time>duration)actor.action="idle";
+                    var ball=new BallState{setupHeight=height,controlDuration=duration,controlElapsed=time};
+                    var ballPoint=Vector3.Lerp(point,new Vector3(point.x,.11f,.4f),MatchSimulation.BodyControlProgress(actor,ball));
+                    PlayerView.DebugTrace=new StringBuilder();view.Render(actor,1,.01f,ballPoint);string trace=PlayerView.DebugTrace.ToString();PlayerView.DebugTrace=null;
+                    var touch=view.ThighContactPosition(left);float d=frame>0?Vector3.Distance(touch,last):0;last=touch;
+                    if(d>best){best=d;bestText=$"frame={frame} step={d:F3} touch={touch}\nPREV {lastTrace}\nCUR {trace}";}
+                    lastTrace=trace;
+                }
+                TestContext.WriteLine(bestText);
+            }finally{Object.DestroyImmediate(go);PlayerView.DebugTrace=null;}
+            Assert.Fail("diag");
+        }
         [TestCase(215,1)]
         public void SlideRecovery(int height,int side)
         {
