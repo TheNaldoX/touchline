@@ -56,6 +56,7 @@ namespace Touchline
             else if(!texture.IsCreated()){texture.Create();surface.MarkDirtyRepaint();}
             arena.MatchCamera.targetTexture=texture;
             arena.MatchCamera.aspect=width/(float)height;arena.ReframeCamera();
+            if(arena.CinematicShot!=null){arena.ApplyCinematicShot();names.Hide();locator?.Hide();restartCut?.Hide();return;} // plan d'avant-match bord terrain (PitchsideShots)
             names.Refresh();
             locator.Refresh();
             restartCut?.Refresh();

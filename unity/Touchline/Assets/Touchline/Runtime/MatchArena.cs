@@ -183,8 +183,12 @@ namespace Touchline
         public void CameraMode(){tactical=!tactical;cameraReset=true;PlayerPrefs.SetInt("match-camera-mode",tactical?1:0);}
         public bool TacticalOverlayVisible=>showTactics;
         public bool TacticalCamera=>tactical;
+        // Plan imposé (présentation d'avant-match bord terrain) : position et point visé, en mètres.
+        public Func<(Vector3 position,Vector3 look)> CinematicShot;
+        public void ApplyCinematicShot(){var shot=CinematicShot();MatchCamera.transform.SetPositionAndRotation(shot.position,Quaternion.LookRotation(shot.look-shot.position,Vector3.up));}
         public void ReframeCamera(float delta=0)
         {
+            if(CinematicShot!=null){ApplyCinematicShot();return;}
             if(Simulation==null||ball==null||QuietPresentation)return; if(GoalReplayActive){ReframeGoalReplayCamera();return;}
             int direction=ball.position.x>=0?1:-1;var center=tactical?new Vector3(0,.6f,0):focus;
             BroadcastFraming.Apply(MatchCamera,center,ball.position,tactical,true,direction,zoom);
