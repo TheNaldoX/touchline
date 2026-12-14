@@ -297,7 +297,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  float approachFacing=p.angle;  
  int dir=Direction(p.side);float d=Point.Distance(p.position,new Point(dir*52.5f,0));float quality=penalty?.76f:CalibratedShotEstimate(ShotQuality(p,header));State.shotXg=quality;State.metrics[p.side].xg+=quality;
  float finishing=penalty?Skill(p,"penalties"):freeKick?FreeKickSkill(p):header?Skill(p,"headingAccuracy"):OpenPlayShotSkill(p,d);  
- float execution=penalty||freeKick?finishing:ShotExecutionSkill(finishing);float accuracy=penalty?.83f+finishing*.0012f:Mathx.Clamp(.30f+execution/ShotFinishingDivisor-d/110,.15f,.74f);if(header)accuracy*=HeaderContactQuality(crossDeliveryError,headerDuelMargin);accuracy+=Composure(p)*ComposureShotAccuracy;if(freeKick)accuracy=FreeKickAccuracy(accuracy,finishing);else if(!penalty)accuracy+=ShotComposureAccuracyBonus(Skill(p,"composure"),Space(p.position,1-p.side,true));bool onTarget=Random()<accuracy;  
+ float execution=penalty||freeKick?finishing:ShotExecutionSkill(finishing);float aim=penalty||freeKick?finishing:ShotAimSkill(finishing);float accuracy=penalty?.83f+finishing*.0012f:Mathx.Clamp(.30f+aim/ShotFinishingDivisor-d/110,.15f,.74f);if(header)accuracy*=HeaderContactQuality(crossDeliveryError,headerDuelMargin);accuracy+=Composure(p)*ComposureShotAccuracy;if(freeKick)accuracy=FreeKickAccuracy(accuracy,finishing);else if(!penalty)accuracy+=ShotComposureAccuracyBonus(Skill(p,"composure"),Space(p.position,1-p.side,true));bool onTarget=Random()<accuracy;  
  var keeper=State.actors[(1-p.side)*11];float side=keeper.position.z>0?-1:1;  
  // Finishing and room to set the body govern how precisely a player  
  // can place the shot away from the keeper, including headers.  

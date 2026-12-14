@@ -29,6 +29,14 @@ namespace Touchline.Tests
         }
 
         [Test]
+        public void ShotAimKeepsTheAverageShooterAccuracy()
+        {
+            Assert.AreEqual(MatchSimulation.ShotAimPivot,MatchSimulation.ShotAimSkill(MatchSimulation.ShotAimPivot),1e-4,"le tireur moyen cadre comme sans aplatissement");
+            Assert.Greater(MatchSimulation.ShotAimSkill(70),MatchSimulation.ShotExecutionSkill(70),"le cadrage n'est pas tiré vers le pivot de placement");
+            Assert.AreEqual(MatchSimulation.ShotExecutionSkill(90)-MatchSimulation.ShotExecutionSkill(50),MatchSimulation.ShotAimSkill(90)-MatchSimulation.ShotAimSkill(50),1e-3,"même écart aplati");
+        }
+
+        [Test]
         public void PlayersInTheShotCorridorDelayTheKeeper()
         {
             var from=new Point(30,0);var end=new Point(53.4f,1);var keeper=new Point(51,0);

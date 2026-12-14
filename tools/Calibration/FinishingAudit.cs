@@ -9,7 +9,7 @@ static partial class P{
  static readonly float[] FinishingSkillBins={0,60,68,76,84};          // finition (ou frappes lointaines au-delà de 20 m), 0–99
  static readonly float[] FinishingKeeperBins={0,66,72,78,84};         // note générale du gardien adverse, 0–99
  const float FinishingClearGap=6f;                                    // points : écart « net » de la courbe force → résultat
- class ShotRow{public float dist,xg,skill,keeper,gap;public bool aimed,goal,header;}
+ class ShotRow{public float dist,xg,skill,keeper,gap;public bool aimed,goal,header,freeKick;}
  static int Bin(float[] lower,float v){int k=0;for(int i=1;i<lower.Length;i++)if(v>=lower[i])k=i;return k;}
  static void AuditFinishing(string[] a){
   int n=a.Length>0?int.Parse(a[0]):200;int seed0=a.Length>1?int.Parse(a[1]):1;float minGap=a.Length>2?float.Parse(a[2],CultureInfo.InvariantCulture):0;
@@ -20,13 +20,13 @@ static partial class P{
   var rng=new Random(seed0);var pairs=new List<(string,string,uint)>();
   while(pairs.Count<n){var h=clubs[rng.Next(clubs.Length)];var cands=clubs.Where(c=>c.league==h.league&&c.id!=h.id).ToArray();if(cands.Length==0)continue;var w=cands[rng.Next(cands.Length)];uint s=(uint)rng.Next();if(Math.Abs(str[h.id]-str[w.id])>=minGap)pairs.Add((h.id,w.id,s));}
   var res=new MatchStats[n];var shots=new List<ShotRow>[n];
-  Parallel.For(0,n,new ParallelOptions{MaxDegreeOfParallelism=Environment.ProcessorCount},i=>{var (h,w,s)=pairs[i];var rows=shots[i]=new List<ShotRow>();float gap=str[h]-str[w];int seen=0;var aimed=new List<bool>();
-   res[i]=Play(db,h,w,s,sample:m=>{while(seen<m.events.Count){if(m.events[seen].kind=="shot")aimed.Add(m.ball.shotOnTarget);seen++;}},observe:m=>{
+  Parallel.For(0,n,new ParallelOptions{MaxDegreeOfParallelism=Environment.ProcessorCount},i=>{var (h,w,s)=pairs[i];var rows=shots[i]=new List<ShotRow>();float gap=str[h]-str[w];int seen=0;var aimed=new List<bool>();var fk=new List<bool>();
+   res[i]=Play(db,h,w,s,sample:m=>{while(seen<m.events.Count){if(m.events[seen].kind=="shot"){aimed.Add(m.ball.shotOnTarget);fk.Add(m.ball.freeKickShot);}seen++;}},observe:m=>{
     ShotRow last=null;string who=null;int k=0;
     foreach(var e in m.events){
-     if(e.kind=="shot"){bool on=k<aimed.Count&&aimed[k];k++;last=null;who=null;if(e.xg>=.75f)continue; // penalty : xG fixe 0,76
+     if(e.kind=="shot"){bool on=k<aimed.Count&&aimed[k];bool free=k<fk.Count&&fk[k];k++;last=null;who=null;if(e.xg>=.75f)continue; // penalty : xG fixe 0,76
       float d=Math.Min(Point.Distance(e.position,new Point(52.5f,0)),Point.Distance(e.position,new Point(-52.5f,0)));var p=db.Find(e.player);var kp=db.Find(m.actors[(1-e.side)*11].id);bool head=e.text!=null&&e.text.Contains("tête");
-      last=new ShotRow{dist=d,xg=e.xg,skill=p.Attribute(head?"headingAccuracy":d>20?"longShots":"finishing"),keeper=kp.rating,gap=e.side==0?gap:-gap,aimed=on,header=head};who=e.player;rows.Add(last);}
+      last=new ShotRow{dist=d,xg=e.xg,skill=p.Attribute(head?"headingAccuracy":d>20?"longShots":"finishing"),keeper=kp.rating,gap=e.side==0?gap:-gap,aimed=on,header=head,freeKick=free};who=e.player;rows.Add(last);}
      else if(e.kind=="goal"&&last!=null&&e.player==who){last.goal=true;last=null;}
     }});
    res[i].diff=gap;});
@@ -38,6 +38,8 @@ static partial class P{
     Console.WriteLine(string.Format(inv,"| {0}{1} | {2:F2} | {3:F1} | {4:F2} | {5:F2} | {6:F2} |",lower[k],k+1<lower.Length?"–"+lower[k+1]:"+",(double)b.Length/n,100.0*b.Count(x=>x.aimed)/b.Length,100*xg/b.Length,100*g/b.Length,g/Math.Max(.001,xg)));}
    Console.WriteLine();}
   Table("Distance (m), tous tirs",FinishingDistanceBins,x=>x.dist,x=>true);
+  Table("Distance (m), jeu ouvert (sans coups francs directs)",FinishingDistanceBins,x=>x.dist,x=>!x.freeKick);
+  Table("Distance (m), coups francs directs",FinishingDistanceBins,x=>x.dist,x=>x.freeKick);
   Table("Niveau du tireur, tirs au pied <= 20 m",FinishingSkillBins,x=>x.skill,x=>!x.header&&x.dist<=20);
   Table("Niveau du tireur (frappes lointaines), tirs > 20 m",FinishingSkillBins,x=>x.skill,x=>!x.header&&x.dist>20);
   Table("Note du gardien adverse, tirs au pied <= 20 m",FinishingKeeperBins,x=>x.keeper,x=>!x.header&&x.dist<=20);
