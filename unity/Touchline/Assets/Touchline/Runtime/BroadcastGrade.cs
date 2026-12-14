@@ -69,6 +69,9 @@ namespace Touchline
             if(amount<=0||profile==null||!profile.TryGet<ColorAdjustments>(out var colour))return;
             colour.saturation.Override(Mathf.Lerp(colour.saturation.value,OvercastSaturation,amount));colour.contrast.Override(Mathf.Lerp(colour.contrast.value,OvercastContrast,amount));
         }
+        // Plan rapproché (interview) : net jusqu'à start m de la caméra, flou maximal à end m ; ResetFocus rend les valeurs du match.
+        public void Focus(float start,float end){if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)){dof.gaussianStart.Override(start);dof.gaussianEnd.Override(end);}}
+        public void ResetFocus()=>Focus(DofStart,DofEnd);
         void Apply()
         {
             int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality);
