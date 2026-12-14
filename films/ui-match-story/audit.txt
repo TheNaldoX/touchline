@@ -1,0 +1,16 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+ÉCHEC : 5 étape(s) en échec
+
+Parcours ciblé : commentaire, cartes et météo du match, deux résolutions natives.
+ERREUR étape 1 : Object reference not set to an instance of an object
+ERREUR étape 3 : Commentaire absent
+ERREUR étape 5 : Cartes absentes
+## plie-zones · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 0 · textes 49 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Vestiaire » x 401–466
+
+ERREUR étape 9 : Commentaire absent
+ERREUR étape 11 : Cartes absentes
+## deplie-zones · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 28 · < 48 dp : 0 · textes 49 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
