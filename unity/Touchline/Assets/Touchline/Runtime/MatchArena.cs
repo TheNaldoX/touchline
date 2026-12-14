@@ -213,7 +213,7 @@ namespace Touchline
         static readonly Color BallWhite=new Color(.94f,.94f,.92f); // ballon : blanc propre, plus vif que la peinture des lignes
         const float BallSmoothness=.62f; // cuir synthétique verni : reflet net du soleil et des projecteurs
  // peinture laquée des montants (reflet net)
-        static readonly Color LightStripe=new Color(.17f,.32f,.12f),DarkStripe=new Color(.13f,.27f,.095f); // tonte (avant grain) : vert naturel, moins bleuté et moins saturé
+        static readonly Color LightStripe=new Color(.16f,.36f,.1f),DarkStripe=new Color(.11f,.28f,.07f); // tonte (avant grain) : vert franc peu bleuté, bandes contrastées (écart ≈ 22 %) lisibles en vue de diffusion
         const float DefaultZoom=.85f; // cadrage télé par défaut, plus serré (joueurs plus lisibles) ; réglable au pincement
         // Qualité moyenne et haute : brins en relief (PitchTurf.DetailMaterial) ; « économie » : matière Lit simple.
         Texture2D turfDetailAlbedo,turfDetailNormal;
