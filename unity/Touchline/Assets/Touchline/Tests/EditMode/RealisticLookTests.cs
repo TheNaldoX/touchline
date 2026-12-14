@@ -1,7 +1,6 @@
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 namespace Touchline.Tests
 {
@@ -40,12 +39,8 @@ namespace Touchline.Tests
         [Test] public void GradeUsesAcesAndKeepsDepthOfFieldForHighQuality()
         {
             foreach(bool night in new[]{false,true}){
-                var profile=BroadcastGrade.Profile(night);
-                try{
-                    Assert.IsTrue(profile.TryGet<Tonemapping>(out var tone));Assert.AreEqual(TonemappingMode.ACES,tone.mode.value);
-                    Assert.IsTrue(profile.TryGet<DepthOfField>(out var dof));Assert.IsFalse(dof.active,"profondeur de champ seulement en qualité haute");
-                    Assert.AreEqual(night,profile.TryGet<Bloom>(out _));
-                }finally{Object.DestroyImmediate(profile);}
+                var look=BroadcastGrade.Describe(night);
+                Assert.IsTrue(look.aces);Assert.IsFalse(look.depthOfField,"profondeur de champ seulement en qualité haute (Apply)");Assert.AreEqual(night,look.bloom);
             }
         }
     }

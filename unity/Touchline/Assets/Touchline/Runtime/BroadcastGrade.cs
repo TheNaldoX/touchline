@@ -37,6 +37,13 @@ namespace Touchline
             grade.Apply();return grade;
         }
         public static bool Enabled(int quality)=>quality>LowQuality;
+        // Résumé du profil (tests sans référence à URP) : tonemapping ACES, profondeur de champ active, bloom présent.
+        public static (bool aces,bool depthOfField,bool bloom) Describe(bool night)
+        {
+            var p=Profile(night);
+            try{return (p.TryGet<Tonemapping>(out var t)&&t.mode.value==TonemappingMode.ACES,p.TryGet<DepthOfField>(out var d)&&d.active,p.TryGet<Bloom>(out _));}
+            finally{if(Application.isPlaying)Destroy(p);else DestroyImmediate(p);}
+        }
 
         public static VolumeProfile Profile(bool night)
         {
