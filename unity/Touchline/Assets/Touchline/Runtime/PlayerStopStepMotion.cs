@@ -20,24 +20,20 @@ namespace Touchline
             if(reset&&MatchSimulation.IsBodyControl(actor))desired=1;
             const float SupportBlendRate=8; // weight per second, shared by both geometric solver passes.
             standingSupportWeight=reset?desired:Mathf.MoveTowards(standingSupportWeight,desired,Mathf.Max(0,dt)*SupportBlendRate);
-            if(standingSupportWeight<=0){standingPelvisDrop=0;standingFootDrop[0]=standingFootDrop[1]=0;return;}
+            if(standingSupportWeight<=0){standingPelvisDrop=0;return;}
             if(receptionBootVertices==null)receptionBootVertices=FootballBootMesh.Shared.vertices;
             const float StandingSoleClearance=.01f,MaximumSupportDrop=.20f; // metres; preserve the captured ankle orientation.
             // Refine once from the visible mesh after solving both supports:
             // reaching the ankle target alone does not guarantee a grounded
             // sole in the resulting pose. Do not advance time twice.
             const float MaximumPelvisDrop=.10f; // metres per rendered pose, shared between refinements.
-            float remainingPelvisDrop=MaximumPelvisDrop;float dropLeft=0,dropRight=0;
+            float remainingPelvisDrop=MaximumPelvisDrop;
             for(int refinement=0;refinement<2;refinement++){
             float pelvisDrop=0;
             for(int i=0;i<2;i++){
                 var leg=Limb(Sides[i]);float low=float.PositiveInfinity;
                 foreach(var vertex in receptionBootVertices)low=Mathf.Min(low,leg.foot.TransformPoint(vertex).y);
                 float drop=Mathf.Clamp(low-StandingSoleClearance,0,MaximumSupportDrop)*standingSupportWeight*StepGroundingWeight(footStep[i]);
-                // Un pied encore haut (relèvement après une glissade) n'est pas plaqué au sol plus vite que SupportDropSpeed.
-                float applied=i==0?dropLeft:dropRight;
-                if(!reset)drop=Mathf.Min(drop,Mathf.Max(0,standingFootDrop[i]+SupportDropSpeed*Mathf.Max(0,dt)-applied));
-                if(i==0)dropLeft+=drop;else dropRight+=drop;
                 var target=standingSupportTargets[i]=leg.foot.position-Vector3.up*drop;
                 float reach=Vector3.Distance(leg.upperLeg.position,leg.lowerLeg.position)+Vector3.Distance(leg.lowerLeg.position,leg.foot.position)-.005f;
                 var delta=leg.upperLeg.position-target;
@@ -61,11 +57,9 @@ namespace Touchline
                 body.position-=Vector3.up*(pelvisHeld-pelvisTotal);pelvisTotal=pelvisHeld;
                 for(int i=0;i<2;i++){var leg=Limb(Sides[i]);var rotation=leg.foot.rotation;SolveCapturedSupport(Sides[i],standingSupportTargets[i],leg.lowerLeg.position-leg.upperLeg.position);leg.foot.rotation=rotation;}
             }
-            standingPelvisDrop=pelvisTotal;standingFootDrop[0]=dropLeft;standingFootDrop[1]=dropRight;
+            standingPelvisDrop=pelvisTotal;
         }
         const float PelvisRiseSpeed=.5f; // m/s : remontée maximale du bassin abaissé pour les appuis
-        const float SupportDropSpeed=1f; // m/s : vitesse maximale à laquelle l'appui debout rabat un pied vers le sol
-        readonly float[] standingFootDrop=new float[2]; // m : rabattement appliqué à chaque pied à l'image précédente
         float standingPelvisDrop;       // m : abaissement appliqué à l'image précédente
         const float StopReleaseDuration=.12f; // seconds: hand grounded supports back to the captured stride.
         float stopReleaseRemaining;

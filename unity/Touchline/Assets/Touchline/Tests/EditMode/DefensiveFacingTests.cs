@@ -61,7 +61,7 @@ namespace Touchline.Tests
                 var previous=view.FootPosition(left);actor.previous=actor.position;actor.velocity=new Point();actor.action="kick";actor.actionKind="clearance";actor.actionSequence=1;actor.angle=0;
                 var ball=new Vector3(actor.position.x,.11f,actor.position.z+.42f);actor.actionTarget=new Point(ball.x,ball.z);actor.actionHeight=.11f;
                 for(int frame=0;frame<=18;frame++){actor.actionTime=.64f-frame*.01f;view.Render(actor,1,.01f,ball);if(frame==0)Assert.Less(Vector3.Distance(previous,view.FootPosition(left)),.15f);}
-                Assert.Less(Vector3.Distance(view.BootContactPosition(left),ball),.06f);
+                Assert.Less(Vector3.Distance(view.BootContactPosition(view.KickingFootIsRigLeft),ball),.06f);
             }finally{Object.DestroyImmediate(go);}
         }
     }

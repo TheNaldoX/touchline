@@ -123,7 +123,7 @@ namespace Touchline.Tests
                     Assert.Less(Vector3.Distance(view.HeldBallPosition,ball),.17f,"Contact at lateral offset "+x);
                     // La continuité se mesure dans la bande de fondu, entre deux poses du même geste : à la sortie de la zone compacte
                     // (.48 m) une prise basse passe de la prise repliée au plongeon, geste choisi une fois au début de l'action.
-                    if(step>0&&view.MecanimGestureClip==previousClip){Assert.Less(Vector3.Distance(body.localPosition,previous),.055f);Assert.Less(Quaternion.Angle(body.localRotation,previousRotation),4);}
+                    if(step>0&&view.MecanimGestureClip==previousClip){Assert.Less(Vector3.Distance(body.localPosition,previous),.055f,$"step {step} x={x:F2} clip={view.MecanimGestureClip} {previous:F3}->{body.localPosition:F3} {view.MotionDiagnostics}");Assert.Less(Quaternion.Angle(body.localRotation,previousRotation),4);}
                     Assert.GreaterOrEqual(view.FootPosition(true).y,.05f);Assert.GreaterOrEqual(view.FootPosition(false).y,.05f);
                     previous=body.localPosition;previousRotation=body.localRotation;previousClip=view.MecanimGestureClip;
                 }

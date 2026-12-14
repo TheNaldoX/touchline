@@ -14,7 +14,7 @@ namespace Touchline.Tests
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="geometry",heightCm=height,preferredFoot="Right"},0,9,Color.white);
                 var actor=new Actor{action="kick",actionTime=.46f,actionSequence=1,actionTarget=new Point(0,.42f),actionHeight=.11f};var ball=new Vector3(0,.11f,.42f);view.Render(actor,1,.01f,ball);
                 var sphere=ballObject.AddComponent<SphereCollider>();sphere.radius=.11f;ballObject.transform.position=ball;
-                var boot=go.GetComponentsInChildren<MeshFilter>().First(f=>f.transform.parent.name=="foot.R");var collider=boot.gameObject.AddComponent<MeshCollider>();collider.sharedMesh=boot.sharedMesh;collider.convex=true;
+                var boot=go.GetComponentsInChildren<MeshFilter>().First(f=>f.transform.parent.name==(view.KickingFootIsRigLeft?"foot.L":"foot.R"));var collider=boot.gameObject.AddComponent<MeshCollider>();collider.sharedMesh=boot.sharedMesh;collider.convex=true;
                 bool intersects=Physics.ComputePenetration(collider,boot.transform.position,boot.transform.rotation,sphere,ball,Quaternion.identity,out var direction,out float depth);
                 Assert.IsTrue(!intersects||depth<.015f,"The shoe cuts into the ball by "+depth+" metres");
                 Assert.Less(Vector3.Distance(collider.ClosestPoint(ball),ball),.14f,"The boot must still make contact; boot="+boot.transform.position+" closest="+collider.ClosestPoint(ball)+" root="+go.transform.position+" ball="+ball+" bootLocal="+go.transform.InverseTransformPoint(boot.transform.position));
