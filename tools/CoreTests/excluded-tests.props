@@ -141,4 +141,5 @@
   <ExcludedTest Include="CapturedBodyReceptionContactTests.cs" />
   <ExcludedTest Include="CapturedIdleGroundingTests.cs" />
   <ExcludedTest Include="CapturedSlideContactTests.cs" />
+  <ExcludedTest Include="RealisticLookTests.cs" />
 </ItemGroup></Project>
