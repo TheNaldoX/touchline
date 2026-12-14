@@ -63,12 +63,12 @@ namespace Touchline
                     dense.Add(d);names.Add(s.name);
                 }else beardCount=0;
                 shapeNames=names.ToArray();
-                for(int level=0;level<LodLevels;level++){
-                    var parts=level==0?source.parts:lods[level]?.parts;var map=level==0?null:lods[level]?.source;
-                    if(parts==null||parts.Length==0){lodMeshes[level]=lodMeshes[level-1];lodTriangles[level]=lodTriangles[level-1];continue;}
-                    lodMeshes[level]=BuildGeometry(parts,map,level,beardCount>0&&level<LodLevels-1?shapes.beard:null,dense,total);
-                    int tris=0;for(int s=0;s<lodMeshes[level].subMeshCount;s++)tris+=(int)lodMeshes[level].GetIndexCount(s)/3;
-                    lodTriangles[level]=tris+2*(int)FootballBootMesh.Shared.GetIndexCount(0)/3;
+                for(int lod=0;lod<LodLevels;lod++){
+                    var parts=lod==0?source.parts:lods[lod]?.parts;var map=lod==0?null:lods[lod]?.source;
+                    if(parts==null||parts.Length==0){lodMeshes[lod]=lodMeshes[lod-1];lodTriangles[lod]=lodTriangles[lod-1];continue;}
+                    lodMeshes[lod]=BuildGeometry(parts,map,lod,beardCount>0&&lod<LodLevels-1?shapes.beard:null,dense,total);
+                    int tris=0;for(int s=0;s<lodMeshes[lod].subMeshCount;s++)tris+=(int)lodMeshes[lod].GetIndexCount(s)/3;
+                    lodTriangles[lod]=tris+2*(int)FootballBootMesh.Shared.GetIndexCount(0)/3;
                 }
             }
             return lodMeshes[Mathf.Clamp(level,0,LodLevels-1)];
