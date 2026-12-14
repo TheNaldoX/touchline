@@ -51,7 +51,7 @@ namespace Touchline
                 // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné.
                 // La préparation vise déjà le point d'interception pour ce décalage (les mains restent près du corps) : la prise enregistrée
                 // reprend la même pose au lieu de la faire sauter. Les appuis restent plantés.
-                const float MaximumClaimStretch=.7f; // m
+                const float MaximumClaimStretch=1f; // m
                 Vector3 goalL=l,goalR=r;
                 if(sample.active&&!claim){
                     var full=new Vector3(sample.target.x,sample.height,sample.target.z)-body.up*.075f;

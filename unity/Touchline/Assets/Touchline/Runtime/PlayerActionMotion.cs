@@ -221,7 +221,6 @@ namespace Touchline
             }
         }
         // Pied d'appui arrière du clip : sur la pointe, la cheville reste à 0,22 m. Au lâcher, la semelle se pose à plat (cap en lacet conservé).
-        public string ThrowDebug="never";
         Quaternion FlatThrowFoot(Quaternion rotation,float weight){var flat=Vector3.ProjectOnPlane(rotation*Vector3.forward,Vector3.up);return Quaternion.Slerp(rotation,flat.sqrMagnitude>.01f?Quaternion.LookRotation(flat,Vector3.up):transform.rotation,weight);}
         void MecanimThrowContact(Actor actor,float remaining,Vector3 ball)
         {
@@ -229,7 +228,6 @@ namespace Touchline
             const float approachSeconds=.25f,recoverySeconds=.25f,gripHalfWidth=.135f; // seconds and metres; wrist centres sit one ball radius plus palm thickness from the ball centre (.095 buried the fingers 5 cm into the ball)
             float elapsed=1.1f-remaining,contact=actor.actionContactTime>0?actor.actionContactTime:.5f;
             float weight=1-Mathf.SmoothStep(0,1,Mathf.Abs(elapsed-contact)/(elapsed<=contact?approachSeconds:recoverySeconds));
-            ThrowDebug="w="+weight+" el="+elapsed+" key="+mecanimActionKey;
             if(weight<=0)return;
             var leftFoot=Limb("L").foot.position;var rightFoot=Limb("R").foot.position;float lowering=0;
             for(int i=0;i<2;i++){
@@ -256,10 +254,8 @@ namespace Touchline
                 float sole=target.y+(center.y-extent)*transform.localScale.y;
                 target.y+=(.01f-sole)*weight;
                 SolveLeg(side,target,leg.lowerLeg.position-leg.upperLeg.position);foot.rotation=rotation;
-                ThrowDebug+=" | "+side+" hip="+hipPosition+" tgt="+target+" got="+foot.position+" reach="+legReach+" flat="+flat.magnitude+" max="+maximumFlat;
             }
             var aim=elapsed<=contact?ball:new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
-            ThrowDebug+=" cap="+(mecanimActionKey==CapturedThrow);
             if(mecanimActionKey==CapturedThrow){
                 // The source performer crouches. At release, extend within this player's
                 // leg lengths instead of lifting their feet to reach the simulated release.
