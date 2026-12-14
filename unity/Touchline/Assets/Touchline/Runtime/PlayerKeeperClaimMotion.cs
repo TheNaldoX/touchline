@@ -6,6 +6,7 @@ namespace Touchline
     public sealed partial class PlayerView
     {
         Vector3 claimStretchApplied;float mecanimClaimWeight;Vector3 mecanimClaimAim,mecanimClaimLeft,mecanimClaimRight,mecanimClaimRoot;bool mecanimClaimTracked;
+        const float ClaimGripMetres=.075f; // m : du milieu des poignets au centre du ballon tenu au-dessus des mains
         void MecanimClaimReadiness(Actor actor,KeeperClaimAnticipationSample sample,float remaining,float dt,bool reset,Vector3 ballPosition)
         {
             const float readinessRate=5; // blend weight per second
@@ -39,7 +40,10 @@ namespace Touchline
             else {var travel=transform.position-mecanimClaimRoot;mecanimClaimLeft+=travel;mecanimClaimRight+=travel;}
             // HeldBallPosition adds the palm-to-ball forward offset. Holding must
             // meet the authoritative ball instead of leaving the arms in idle.
-            var center=mecanimClaimAim-(holding?transform.forward*.06f:body.up*.075f);
+            var center=mecanimClaimAim-(holding?transform.forward*.06f:body.up*ClaimGripMetres);
+            // Les mains visent sous le ballon (paumes, pas poignets) : HeldBallPosition doit compter le même décalage, sinon le ballon
+            // tenu s'affichait 7,5 cm sous le point d'impact accepté (réclamation haute à 2,2 m : 0,19 m d'écart).
+            if(!holding)gripOffset=body.up*(ClaimGripMetres*mecanimClaimWeight);
             var l=Vector3.Lerp(left.position,center+body.right*.11f,mecanimClaimWeight);
             var r=Vector3.Lerp(right.position,center-body.right*.11f,mecanimClaimWeight);
             if(coldClaim){mecanimClaimLeft=l;mecanimClaimRight=r;}

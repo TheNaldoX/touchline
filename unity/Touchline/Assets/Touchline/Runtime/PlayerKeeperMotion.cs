@@ -55,6 +55,18 @@ namespace Touchline
                 SolveArm(Sides[i],Vector3.Lerp(limb.wrist.position,target,weight),limb.lowerArm.position-limb.upperArm.position);
                 OrientKeeperHand(i,ball);
             }}
+            // Prise basse dans l'axe sans capture dédiée : le gardien se plie aux hanches et fléchit les genoux, pieds au sol.
+            bool lowGather=!parry&&mecanimActionKey=="Goalkeeper Catch"&&actor.actionHeight<CompactChestHeight&&KeeperCompactCatch.Weight(transform.InverseTransformPoint(ball))>=.9999f;
+            if(lowGather){
+                for(int i=0;i<2;i++){
+                    var leg=Limb(Sides[i]);var rotation=keeperGroundRotations[i]=leg.foot.rotation;
+                    float extent=Mathf.Abs((rotation*Vector3.right).y)*.057f+Mathf.Abs((rotation*Vector3.up).y)*.085f+Mathf.Abs((rotation*Vector3.forward).y)*.145f;
+                    var target=leg.foot.position;target.y=.01f-((rotation*new Vector3(0,.02f,.075f)).y-extent)*transform.localScale.y;keeperGroundFeet[i]=target;
+                }
+                float low=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(LowGatherFullHeight,LowGatherNoFoldHeight,actor.actionHeight));
+                var hips=(Limb("L").upperLeg.position+Limb("R").upperLeg.position)*.5f;
+                body.RotateAround(hips,transform.right,LowGatherFoldDegrees*low*weight);
+            }
             Reach();
             // Retarget only residual reach, with a continuous envelope; never alter the simulated ball.
             var anchor=parry?Limb(Sides[near]).wrist.position+transform.forward*.06f:HeldBallPosition;
@@ -78,8 +90,22 @@ namespace Touchline
                 for(int i=0;i<2;i++){var leg=Limb(Sides[i]);var rotation=leg.foot.rotation;SolveCapturedSupport(Sides[i],Vector3.Lerp(leg.foot.position,keeperGroundFeet[i],supportWeight),body.forward);leg.foot.rotation=rotation;}
                 Reach();
             }
-            KeepBootsAbovePitch(body.forward,true);MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();
+            if(lowGather){
+                float supportWeight=Mathf.Clamp01(weight*LowGatherSupportRate);
+                for(int i=0;i<2;i++){
+                    var leg=Limb(Sides[i]);
+                    SolveCapturedSupport(Sides[i],Vector3.Lerp(leg.foot.position,keeperGroundFeet[i],supportWeight),transform.forward);
+                    leg.foot.rotation=Quaternion.Slerp(leg.foot.rotation,keeperGroundRotations[i],supportWeight);
+                }
+                Reach();
+            }
+            KeepBootsAbovePitch(lowGather?transform.forward:body.forward,true);MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();
         }
+        const float CompactChestHeight=.75f;       // m : en dessous, la prise dans l'axe est une prise basse
+        const float LowGatherFoldDegrees=70;       // ° de flexion du buste aux hanches pour un ballon au ras du sol
+        const float LowGatherFullHeight=.2f,LowGatherNoFoldHeight=1.1f; // m : hauteur de ballon à flexion complète / sans flexion (même plage que KeeperCompactCatch.Body)
+        const float LowGatherSupportRate=4;        // les appuis sont plantés avant que les mains aient fini de descendre
+        readonly Quaternion[] keeperGroundRotations=new Quaternion[2];
         void MecanimKeeperGroundSupport(Actor actor,float elapsed)
         {
             var local=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z));
