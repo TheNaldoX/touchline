@@ -33,7 +33,7 @@ namespace Touchline.Core
         public static float FreeKickPlacement(float freeKickSkill,float keeperReflexes)=>Mathx.Clamp((freeKickSkill-FreeKickSkillFloor)/FreeKickSkillSpan,0,1)*(1-FreeKickKeeperReach*Mathx.Clamp((keeperReflexes-FreeKickKeeperReferenceReflexes)/FreeKickKeeperReflexSpan,-1,1));
         // Placement d'une frappe (hors coups de pied arrêtés) : l'écart de finition au pivot ne compte qu'en partie. À 1, les finisseurs
         // sous 68 marquaient 0,4 but par xG et ceux au-dessus de 84 1,14 : les grands écarts de niveau étaient amplifiés deux fois (occasions puis conversion).
-        public const float ShotExecutionPivot=64f,ShotExecutionSensitivity=.3f; // finition moyenne des tireurs (0–99) ; part de l'écart au pivot conservée (0–1)
+        public const float ShotExecutionPivot=58f,ShotExecutionSensitivity=.3f; // finition moyenne des tireurs (0–99) ; part de l'écart au pivot conservée (0–1)
         public static float ShotExecutionSkill(float finishing)=>ShotExecutionPivot+(finishing-ShotExecutionPivot)*ShotExecutionSensitivity;
         // Temps de réaction du gardien (s) : 0,19 s à 75 de réflexes, 0,002 s par point (formule inchangée, regroupée ici), plancher 0,14 s (hypothèse du balayage de contact).
         public const float KeeperReactionReference=.19f,KeeperReactionReferenceReflexes=75f,KeeperReactionPerPoint=.002f,KeeperReactionFloor=.14f;
@@ -53,7 +53,7 @@ namespace Touchline.Core
         public const float DistantShotNear=14f,DistantShotFar=25f,DistantShotSpeedGain=.25f;
         public static float DistantShotSpeedFactor(float distance)=>1+DistantShotSpeedGain*Mathx.Clamp((distance-DistantShotNear)/(DistantShotFar-DistantShotNear),0,1);
         // Une frappe lointaine (flottante, plongeante) se lit plus tard : retard de réaction du gardien nul à DistantShotNear m, DistantShotReadDelay s à DistantShotFar m et au-delà.
-        public const float DistantShotReadDelay=.12f;
+        public const float DistantShotReadDelay=.07f;
         public static float DistantShotReadDelayFor(float distance)=>DistantShotReadDelay*Mathx.Clamp((distance-DistantShotNear)/(DistantShotFar-DistantShotNear),0,1);
         public static float ShotSpreadExponentFor(float finishing)=>ShotSpreadExponentPoor+(ShotSpreadExponentElite-ShotSpreadExponentPoor)*Mathx.Clamp((finishing-35)/55,0,1);
     }
