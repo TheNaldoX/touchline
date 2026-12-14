@@ -43,7 +43,7 @@ namespace Touchline
             CloseScene(false);tvTweens.Clear();tvSceneTime=0;tvSceneDone=done;talkingUntil=-1;sceneHead=null;
             tvScene=new VisualElement{name=name};tvScene.AddToClassList("imm-scene");root.Add(tvScene);
             tvSceneLast=Time.realtimeSinceStartup;tvSceneTimer=tvScene.schedule.Execute(TickScene).Every(0);
-            var skip=Button(tvScene,"Passer ▸",()=>CloseScene(true));skip.name=name+"-skip";skip.AddToClassList("imm-skip");
+            var skip=Button(tvScene,"Passer →",()=>CloseScene(true));skip.name=name+"-skip";skip.AddToClassList("imm-skip");
             return tvScene;
         }
         void TickScene()
@@ -114,7 +114,7 @@ namespace Touchline
                 card.Clear();
                 try{Career.PressInterview("before",replies);Career.ApplyLife(Database);SaveSoon();Text(card,"Déclaration enregistrée : la presse, le vestiaire et la pression en tiennent compte.","imm-question-text");}
                 catch(Exception e){Text(card,e.Message,"status-warning");}
-                Button(card,"Continuer ▸",()=>CloseScene(true)).name="imm-interview-continue";
+                Button(card,"Continuer →",()=>CloseScene(true)).name="imm-interview-continue";
             }
             Show();ApplyScene();
         }
@@ -154,7 +154,7 @@ namespace Touchline
             void Talk(string tone){
                 List<TalkReaction> reactions;
                 try{reactions=Career.GiveTeamTalk(Database,tone,null);SaveSoon();}
-                catch(Exception e){card.Clear();Text(card,e.Message,"status-warning");Button(card,"Continuer ▸",()=>CloseScene(true)).name="imm-locker-continue";return;}
+                catch(Exception e){card.Clear();Text(card,e.Message,"status-warning");Button(card,"Continuer →",()=>CloseScene(true)).name="imm-locker-continue";return;}
                 talkingUntil=tvSceneTime+1.8f;float start=tvSceneTime+.6f;int k=0;
                 foreach(var r in reactions){
                     if(!seated.TryGetValue(r.player,out var fig))continue;float score=r.composure+r.drive;var bubble=fig.Q<Label>("imm-bubble");
@@ -167,7 +167,7 @@ namespace Touchline
                 card.Clear();TvInk(Text(card,"« "+TeamTalks.Label(tone)+" »","imm-question-eyebrow"),id.accent);
                 var summary=reactions.GroupBy(r=>r.label).OrderByDescending(g=>g.Count()).Select(g=>g.Count()+" "+g.Key.ToLower(French));
                 Text(card,"Réactions : "+string.Join(" · ",summary)+".","imm-question-text");
-                Button(card,moment==TeamTalks.HalfTime?"Retour au match ▸":"Coup d’envoi ▸",()=>CloseScene(true)).name="imm-locker-continue";
+                Button(card,moment==TeamTalks.HalfTime?"Retour au match →":"Coup d’envoi →",()=>CloseScene(true)).name="imm-locker-continue";
             }
             ApplyScene();
         }
