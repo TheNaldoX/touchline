@@ -388,6 +388,8 @@ namespace Touchline.Core
         }
         // Retraite : team "retired". Club du jeu : deplacement (pret : contrat vers l'ancien club). Club hors jeu : retire de la base (« a l'etranger »).
         // Page non trouvee ou sans club : reste en place, liste dans « non resolus » par club.
+        public const string RecentSince="2026-06";
+        static readonly Regex NotAClub=new Regex(@"national|regional|\bunder\b|\bU-?\d\d\b|Olympic (football )?team|\bB$|\bII$|\bIII$|Reserves?|Youth|Academy|Castilla|Jong |Primavera|Retired|Free agent|Unattached|\bFortuna$",RegexOptions.IgnoreCase);
         public static void Apply(Database db,SquadSyncReport rep,IDictionary<string,ResolvedPlayer> resolved)
         {
             var players=db.players.ToList();var byId=players.ToDictionary(p=>p.id);var remove=new HashSet<string>();
@@ -398,12 +400,15 @@ namespace Touchline.Core
                     if(!byId.TryGetValue(id,out var p))continue;
                     if(resolved==null||!resolved.TryGetValue(id,out var r)||r.status!="found"){rep.unresolved.Add(cr.clubName+" : "+p.name+" (page introuvable)");continue;}
                     if(r.retired){p.team="retired";rep.retired.Add(cr.clubName+" : "+p.name);continue;}
-                    string raw=!string.IsNullOrWhiteSpace(r.currentClub)?r.currentClub:r.p54Club;
+                    bool fromInfobox=!string.IsNullOrWhiteSpace(r.currentClub);
+                    string raw=fromInfobox?r.currentClub:r.p54Club;
                     if(string.IsNullOrWhiteSpace(raw)){rep.unresolved.Add(cr.clubName+" : "+p.name+" (aucun club courant)");continue;}
+                    if(NotAClub.IsMatch(raw)){rep.unresolved.Add(cr.clubName+" : "+p.name+" ("+raw+")");continue;}
                     var club=SquadSync.FindClub(db,raw);
+                    // Wikidata (P54 sans fin) : seule une arrivee posterieure a la base EA (septembre 2026) fait foi ; une vieille ligne ne contredit pas la base.
+                    if(!fromInfobox&&string.CompareOrdinal(r.p54Start??"",RecentSince)<0&&club?.id!=p.team){rep.unresolved.Add(cr.clubName+" : "+p.name+" (Wikidata : "+raw+" depuis "+(r.p54Start??"?")+")");continue;}
                     if(club==null)
                     {
-                        if(Regex.IsMatch(raw,@"\b(B|II|III|U-?\d\d|Reserves?|Youth|Academy)\b|Castilla|Jong |Primavera|Retired|Free agent|Unattached",RegexOptions.IgnoreCase)){rep.unresolved.Add(cr.clubName+" : "+p.name+" ("+raw+")");continue;}
                         remove.Add(p.id);rep.abroad.Add(cr.clubName+" : "+p.name+" -> "+raw);continue;
                     }
                     if(club.id==p.team){rep.resolvedKept.Add(cr.clubName+" : "+p.name);continue;}

@@ -163,5 +163,18 @@ namespace Touchline.Tests
    Assert.IsNull(db.players.FirstOrDefault(p=>p.id==ids[2]));Assert.AreEqual(1,rep.abroad.Count);
    Assert.AreEqual("retired",db.players.First(p=>p.id==ids[3]).team);Assert.AreEqual("176",db.players.First(p=>p.id==ids[4]).team);Assert.AreEqual(1,rep.unresolved.Count);
   }
+  [Test] public void OldWikidataLineOrNationalTeamNeverMovesOrRemovesAPlayer()
+  {
+   var (db,file)=World();
+   file.clubs[0].players=file.clubs[0].players.Where(w=>w.name!="Defenseur omAA"&&w.name!="Defenseur omBB"&&w.name!="Defenseur omCC").ToArray();
+   var rep=SquadSync.Apply(db,file,"2026-12-13");var ids=Club(rep,"176").absentIds;Assert.AreEqual(3,ids.Count);
+   AbsentResolver.Apply(db,rep,new Dictionary<string,ResolvedPlayer>
+   {
+    [ids[0]]=new ResolvedPlayer{status="found",p54Club="Galatasaray S.K.",p54Start="2024-07-01"},
+    [ids[1]]=new ResolvedPlayer{status="found",p54Club="France national under-21 football team",p54Start="2026-09-01"},
+    [ids[2]]=new ResolvedPlayer{status="found",p54Club="Galatasaray S.K.",p54Start="2026-08-30"},
+   });
+   Assert.AreEqual(2,rep.unresolved.Count);Assert.AreEqual(1,rep.abroad.Count);Assert.AreEqual(24,db.players.Count(p=>p.team=="176"));
+  }
  }
 }
