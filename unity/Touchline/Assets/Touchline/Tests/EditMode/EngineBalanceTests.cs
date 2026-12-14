@@ -45,6 +45,8 @@ namespace Touchline.Tests
             Assert.AreEqual(1f,MatchSimulation.DistantShotSpeedFactor(8),1e-5);Assert.AreEqual(1f,MatchSimulation.DistantShotSpeedFactor(MatchSimulation.DistantShotNear),1e-5);
             Assert.Greater(MatchSimulation.DistantShotSpeedFactor(22),MatchSimulation.DistantShotSpeedFactor(18));
             Assert.AreEqual(1+MatchSimulation.DistantShotSpeedGain,MatchSimulation.DistantShotSpeedFactor(32),1e-5);
+            Assert.AreEqual(0,MatchSimulation.DistantShotReadDelayFor(10),1e-5,"de près, le gardien lit la frappe normalement");
+            Assert.Greater(MatchSimulation.DistantShotReadDelayFor(24),MatchSimulation.DistantShotReadDelayFor(18));Assert.AreEqual(MatchSimulation.DistantShotReadDelay,MatchSimulation.DistantShotReadDelayFor(30),1e-5);
         }
 
         [Test]
