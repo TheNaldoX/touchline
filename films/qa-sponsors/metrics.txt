@@ -1,56 +1,56 @@
 === unfolded ===
-images 117 · fps p50 1.9 · fps p5 1.0 · p99 1200.0 ms · max 1233 ms
-à-coups >50 ms : 106 · >100 ms : 92
-images avec GC : 13.7% des images, 15% des à-coups >50 ms (si proches : le GC n'explique pas)
-allocation moyenne : 4944 Ko par image à-coup contre 230 Ko par image normale
+images 142 · fps p50 2.5 · fps p5 1.3 · p99 900.0 ms · max 1000 ms
+à-coups >50 ms : 131 · >100 ms : 116
+images avec GC : 9.9% des images, 11% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 3982 Ko par image à-coup contre 430 Ko par image normale
 Contextes (écran ou minute de match), triés par à-coups :
-  create-career             60 im  p50   2.0  p5   1.0  max  1200 ms  >50:  54  >100:  47  GC: 15/15  8555 Ko/im
-  screen:sponsors-tous       9 im  p50   1.9  p5   1.2  max   833 ms  >50:   9  >100:   9  GC: 0/0  377 Ko/im
-  screen:sponsors-messages    10 im  p50   1.9  p5   1.0  max  1033 ms  >50:  10  >100:   8  GC: 0/0  173 Ko/im
-  boot                      10 im  p50   1.7  p5   0.8  max  1233 ms  >50:   9  >100:   8  GC: 1/1  522 Ko/im
-  screen:sponsors-maillot    10 im  p50   2.1  p5   1.0  max  1000 ms  >50:   9  >100:   8  GC: 0/0  61 Ko/im
-  screen:sponsors-offre      9 im  p50   2.0  p5   0.9  max  1100 ms  >50:   8  >100:   6  GC: 0/0  68 Ko/im
-  screen:sponsors-reponse     9 im  p50   1.8  p5   0.9  max  1067 ms  >50:   7  >100:   6  GC: 0/0  193 Ko/im
+  create-career             72 im  p50   2.5  p5   1.3  max  1000 ms  >50:  67  >100:  61  GC: 13/13  7002 Ko/im
+  boot                      16 im  p50   2.5  p5   1.3  max   800 ms  >50:  16  >100:  15  GC: 1/1  898 Ko/im
+  screen:sponsors-maillot    12 im  p50   2.5  p5   1.3  max   767 ms  >50:  11  >100:   9  GC: 0/0  36 Ko/im
+  screen:sponsors-reponse    11 im  p50   2.3  p5   1.2  max   833 ms  >50:  10  >100:   8  GC: 0/0  162 Ko/im
+  screen:sponsors-offre     10 im  p50   2.3  p5   1.3  max   767 ms  >50:  10  >100:   8  GC: 0/0  44 Ko/im
+  screen:sponsors-tous      11 im  p50   2.7  p5   1.3  max   767 ms  >50:   9  >100:   8  GC: 0/0  305 Ko/im
+  screen:sponsors-messages    10 im  p50   2.1  p5   1.1  max   900 ms  >50:   8  >100:   7  GC: 0/0  193 Ko/im
 Pires à-coups :
-  t=4.0s 1233ms ctx=boot gc=0 alloc=0 Ko main=1221.1ms
-  t=34.5s 1200ms ctx=create-career gc=1 alloc=22495 Ko main=1218.1ms
-  t=52.6s 1100ms ctx=screen:sponsors-offre gc=0 alloc=0 Ko main=1124.6ms
-  t=56.0s 1067ms ctx=screen:sponsors-reponse gc=0 alloc=0 Ko main=1052.3ms
-  t=13.5s 1033ms ctx=create-career gc=1 alloc=8441 Ko main=1030.7ms
-  t=32.4s 1033ms ctx=create-career gc=0 alloc=11126 Ko main=1046.0ms
-  t=59.3s 1033ms ctx=screen:sponsors-messages gc=0 alloc=3 Ko main=978.9ms
-  t=8.5s 1000ms ctx=create-career gc=0 alloc=5286 Ko main=989.7ms
-  t=12.4s 1000ms ctx=create-career gc=0 alloc=5689 Ko main=980.8ms
-  t=36.0s 1000ms ctx=create-career gc=0 alloc=0 Ko main=997.6ms
+  t=32.4s 1000ms ctx=create-career gc=1 alloc=22495 Ko main=1005.6ms
+  t=59.3s 900ms ctx=screen:sponsors-messages gc=0 alloc=0 Ko main=900.5ms
+  t=56.5s 867ms ctx=screen:sponsors-messages gc=0 alloc=3 Ko main=893.1ms
+  t=57.4s 867ms ctx=screen:sponsors-messages gc=0 alloc=0 Ko main=890.6ms
+  t=54.1s 833ms ctx=screen:sponsors-reponse gc=0 alloc=3 Ko main=813.2ms
+  t=1.7s 800ms ctx=boot gc=2 alloc=0 Ko main=784.1ms
+  t=2.6s 800ms ctx=boot gc=0 alloc=3 Ko main=825.0ms
+  t=11.5s 800ms ctx=create-career gc=0 alloc=2284 Ko main=820.4ms
+  t=12.3s 767ms ctx=create-career gc=0 alloc=1407 Ko main=769.8ms
+  t=24.5s 767ms ctx=create-career gc=1 alloc=50627 Ko main=763.7ms
   START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
 
 === folded ===
-images 155 · fps p50 3.3 · fps p5 1.7 · p99 700.0 ms · max 1567 ms
-à-coups >50 ms : 151 · >100 ms : 142
-images avec GC : 7.1% des images, 7% des à-coups >50 ms (si proches : le GC n'explique pas)
-allocation moyenne : 4212 Ko par image à-coup contre 367 Ko par image normale
+images 180 · fps p50 4.3 · fps p5 2.1 · p99 666.7 ms · max 1367 ms
+à-coups >50 ms : 173 · >100 ms : 159
+images avec GC : 6.1% des images, 6% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 3677 Ko par image à-coup contre 165 Ko par image normale
 Contextes (écran ou minute de match), triés par à-coups :
-  create-career             73 im  p50   3.3  p5   1.9  max   700 ms  >50:  72  >100:  69  GC: 8/8  6756 Ko/im
-  boot                      21 im  p50   3.3  p5   1.7  max  1567 ms  >50:  20  >100:  17  GC: 3/3  6490 Ko/im
-  screen:sponsors-messages    12 im  p50   3.0  p5   2.7  max   367 ms  >50:  12  >100:  12  GC: 0/0  152 Ko/im
-  screen:sponsors-maillot    13 im  p50   3.0  p5   1.4  max   700 ms  >50:  12  >100:  11  GC: 0/0  43 Ko/im
-  screen:sponsors-tous      12 im  p50   3.0  p5   1.9  max   533 ms  >50:  12  >100:  11  GC: 0/0  288 Ko/im
-  screen:sponsors-reponse    12 im  p50   3.0  p5   1.7  max   600 ms  >50:  12  >100:  11  GC: 0/0  145 Ko/im
-  screen:sponsors-offre     12 im  p50   3.0  p5   1.8  max   567 ms  >50:  11  >100:  11  GC: 0/0  39 Ko/im
+  create-career             80 im  p50   4.3  p5   2.5  max   667 ms  >50:  79  >100:  73  GC: 8/8  6141 Ko/im
+  boot                      27 im  p50   4.3  p5   2.0  max  1367 ms  >50:  24  >100:  22  GC: 3/3  5121 Ko/im
+  screen:sponsors-messages    14 im  p50   4.3  p5   2.3  max   433 ms  >50:  14  >100:  14  GC: 0/0  141 Ko/im
+  screen:sponsors-maillot    16 im  p50   4.3  p5   2.5  max   400 ms  >50:  15  >100:  13  GC: 0/0  27 Ko/im
+  screen:sponsors-offre     15 im  p50   4.3  p5   2.0  max   500 ms  >50:  14  >100:  13  GC: 0/0  25 Ko/im
+  screen:sponsors-reponse    14 im  p50   3.8  p5   2.1  max   467 ms  >50:  14  >100:  12  GC: 0/0  120 Ko/im
+  screen:sponsors-tous      14 im  p50   3.8  p5   1.9  max   533 ms  >50:  13  >100:  12  GC: 0/0  239 Ko/im
 Pires à-coups :
-  t=5.4s 1567ms ctx=boot gc=2 alloc=112250 Ko main=1554.5ms
-  t=26.8s 700ms ctx=create-career gc=0 alloc=22191 Ko main=691.3ms
-  t=36.5s 700ms ctx=screen:sponsors-maillot gc=0 alloc=3 Ko main=691.3ms
-  t=38.1s 633ms ctx=screen:sponsors-maillot gc=0 alloc=3 Ko main=638.9ms
-  t=6.6s 600ms ctx=boot gc=0 alloc=6703 Ko main=585.0ms
-  t=7.2s 600ms ctx=boot gc=0 alloc=9177 Ko main=607.0ms
-  t=16.0s 600ms ctx=create-career gc=0 alloc=1160 Ko main=587.2ms
-  t=45.3s 600ms ctx=screen:sponsors-reponse gc=0 alloc=3 Ko main=622.1ms
-  t=9.0s 567ms ctx=create-career gc=0 alloc=3165 Ko main=551.2ms
-  t=41.7s 567ms ctx=screen:sponsors-offre gc=0 alloc=0 Ko main=545.2ms
+  t=4.9s 1367ms ctx=boot gc=2 alloc=112250 Ko main=1365.9ms
+  t=23.7s 667ms ctx=create-career gc=0 alloc=22191 Ko main=654.4ms
+  t=28.2s 533ms ctx=screen:sponsors-tous gc=0 alloc=3 Ko main=523.3ms
+  t=38.1s 500ms ctx=screen:sponsors-offre gc=0 alloc=3 Ko main=509.1ms
+  t=5.4s 500ms ctx=boot gc=0 alloc=5708 Ko main=511.4ms
+  t=29.3s 500ms ctx=screen:sponsors-tous gc=0 alloc=0 Ko main=488.3ms
+  t=1.2s 467ms ctx=boot gc=0 alloc=0 Ko main=484.9ms
+  t=11.3s 467ms ctx=create-career gc=0 alloc=676 Ko main=478.0ms
+  t=35.5s 467ms ctx=screen:sponsors-offre gc=0 alloc=4 Ko main=459.0ms
+  t=42.4s 467ms ctx=screen:sponsors-reponse gc=0 alloc=3 Ko main=467.8ms
   START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
 
 Résultat des passes :
-unfolded : ok après 82 s
-folded : ok après 66 s
+unfolded : ok après 76 s
+folded : ok après 56 s
 

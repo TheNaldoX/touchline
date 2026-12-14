@@ -1,103 +1,117 @@
-12-14 11:03:52.366   544   983 I am_proc_died: [0,1044,WebViewLoader-x86_64,-700,0]
-12-14 11:04:08.664   544  1929 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10147; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
-12-14 11:04:08.690   544   574 I am_wtf  : [0,544,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10147; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
-12-14 11:04:09.492   544   573 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
-12-14 11:04:09.629  1809  2999 W libc    : Access denied finding property "ro.hardware.chipname"
-12-14 11:04:10.547   544   599 I ActivityManager: Killing 3969:com.android.intentresolver/u0a92 (adj 0): change com.android.intentresolver
-12-14 11:04:10.547   544   599 I am_kill : [0,3969,com.android.intentresolver,0,change com.android.intentresolver]
-12-14 11:04:10.987   544   599 I ActivityManager: Killing 4024:com.android.nfc/1027 (adj 0): change com.android.nfc
-12-14 11:04:10.987   544   599 I am_kill : [0,4024,com.android.nfc,0,change com.android.nfc]
-12-14 11:04:14.438   544   599 I ActivityManager: Killing 2732:com.google.android.gm/u0a142 (adj 0): change com.google.android.gm
-12-14 11:04:14.438   544   599 I am_kill : [0,2732,com.google.android.gm,0,change com.google.android.gm]
-12-14 11:04:15.776  3709  3831 I Unity   : TL_QA_STAGE catalogue.text ms=1034 alloc_kb=0
-12-14 11:04:15.841   544   825 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10119; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<fbed66e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
-12-14 11:04:17.513   544   599 I ActivityManager: Killing 4423:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
-12-14 11:04:17.513   544   599 I am_kill : [0,4423,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
-12-14 11:04:17.921  3546  3569 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:17.921  3546  3569 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:18.839  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:19.187  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:19.303  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:19.545  1914  2244 I ContentCaptureHelper: Setting logging level to DEBUG
-12-14 11:04:19.802  1194  1235 D ModelWriter: removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=2 removedPackages=[com.android.nfc] removedComponents=[]]
-12-14 11:04:20.572  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:20.658  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:20.659  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:20.700  3546  3569 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:20.700  3546  3569 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:20.821  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:21.778  3546  3569 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:21.779  3546  3569 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:21.990  3709  3831 I Unity   : TL_QA_STAGE catalogue.parse ms=6201 alloc_kb=0
-12-14 11:04:22.584  3709  3831 I Unity   : TL_QA_START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
-12-14 11:04:22.585  3709  3831 I Unity   : TL_QA_QUALITY render-quality=0
-12-14 11:04:22.940  3546  4663 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:22.940  3546  4663 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:23.099   544  1282 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10131; uidState: CEM ; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
-12-14 11:04:23.100   544   574 I am_wtf  : [0,544,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10131; uidState: CEM ; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
-12-14 11:04:23.107  4713  4814 I BugleDataModel: ForwardSyncBatchExecutor: Starting batch for messages. lowerBoundTimeMillis: -1, upperBoundTimeMillis: 1797246261832, maxMessagesToUpdate: 80, maxMessagesToScan: 4000, batchId: afbb8b32-5eae-40fe-bac2-f1ad6ce9b572, syncId: 4b8f70a8-29f3-4614-963d-f2eee29fe3c8, bugle_conversation_matching: false, firstFullSyncStartTimestamp: 1797246261832, syncReason: 7
-12-14 11:04:26.581  3709  3831 I Unity   : TL_QA_SHOT unfolded-menu
-12-14 11:04:27.101  3546  3569 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:27.101  3546  3569 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:27.615  3709  3831 I Unity   : TL_QA_STAGE career.load ms=0 alloc_kb=0
-12-14 11:04:31.530  3546  3569 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:31.530  3546  3569 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:31.688   544  1282 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10132; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<fbed66e android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
-12-14 11:04:37.614  3709  5008 I Unity   : TL_QA_STAGE career.baseline ms=8443 alloc_kb=0
-12-14 11:04:38.759  3709  5008 I Unity   : TL_QA_STAGE career.select ms=3 alloc_kb=0
-12-14 11:04:39.128  3709  5008 I Unity   : TL_QA_STAGE career.ensureLife ms=362 alloc_kb=0
-12-14 11:04:41.399  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:41.934  1809  5084 W libc    : Access denied finding property "ro.hardware.chipname"
-12-14 11:04:42.590  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:42.590  1143  1173 W libc    : Access denied finding property "ro.vendor.aware_available"
-12-14 11:04:43.622  3546  3560 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:43.622  3546  3560 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:48.299  3546  3871 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:48.299  3546  3871 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:52.935  3546  3569 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:52.940  3546  3569 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:54.869  3709  5008 I Unity   : TL_QA_STAGE career.ensureWorld ms=15737 alloc_kb=0
-12-14 11:04:56.000  3709  3831 I Unity   : TL_QA_STAGE save.snapshot ms=171 alloc_kb=0
-12-14 11:04:56.484  3546  3560 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:04:56.484  3546  3560 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:04:57.044  3709  3831 I Unity   : TL_QA_STAGE save.write ms=1043 alloc_kb=0
-12-14 11:04:57.045  3709  3831 I Unity   : TL_QA_STAGE career.save ms=1216 alloc_kb=0
-12-14 11:04:57.198  3709  3831 I Unity   : TL_QA_STAGE career.build ms=152 alloc_kb=0
-12-14 11:05:00.180  3546  3560 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:05:00.194  3546  3560 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:05:01.757  3709  3831 I Unity   : TL_QA_SHOT unfolded-bureau
-12-14 11:05:01.757  3709  3831 I Unity   : TL_QA_SPONSORS club=176 shirt=CMA CGM stadium=Stade Vélodrome offers=6
-12-14 11:05:01.817  3709  3831 I Unity   : TL_QA_STAGE screen.sponsors-tous ms=59 alloc_kb=0
-12-14 11:05:06.275  3709  3831 I Unity   : TL_QA_SHOT unfolded-sponsors-tous
-12-14 11:05:06.308  3709  3831 I Unity   : TL_QA_STAGE screen.sponsors-maillot ms=31 alloc_kb=0
-12-14 11:05:11.056  3709  3831 I Unity   : TL_QA_SHOT unfolded-sponsors-maillot
-12-14 11:05:11.173  3709  3831 I Unity   : TL_QA_STAGE screen.sponsors-offre ms=116 alloc_kb=0
-12-14 11:05:16.083  3709  3831 I Unity   : TL_QA_SHOT unfolded-sponsors-offre
-12-14 11:05:16.083  3709  3831 I Unity   : TL_QA_SPONSORS after=accepted asking=1177943
-12-14 11:05:16.123  3709  3831 I Unity   : TL_QA_STAGE screen.sponsors-reponse ms=28 alloc_kb=0
-12-14 11:05:19.467  1809  2801 W libc    : Access denied finding property "ro.hardware.chipname"
-12-14 11:05:20.801  3709  3831 I Unity   : TL_QA_SHOT unfolded-sponsors-reponse
-12-14 11:05:20.817  3709  3831 I Unity   : TL_QA_STAGE screen.sponsors-messages ms=15 alloc_kb=0
-12-14 11:05:26.385  3709  3831 I Unity   : TL_QA_SHOT unfolded-sponsors-messages
-12-14 11:05:26.393  3709  3831 I Unity   : TL_QA_SUMMARY pass=unfolded frames=117 fps_p50=1.9 fps_p5=1.0 p99_ms=1200.0 max_ms=1233 hitch50=106 hitch100=92 gc_frames=16 hitch50_with_gc=16 gc_frame_share=13.7% hitch_with_gc_share=15% alloc_kb_per_hitch=4944 alloc_kb_per_normal=230
-12-14 11:05:26.397  3709  3831 I Unity   : TL_QA_CTX name=create-career frames=60 s=31.7 fps_p50=2.0 fps_p5=1.0 max_ms=1200 hitch50=54 hitch100=47 gc_frames=15 hitch_with_gc=15 alloc_kb_per_frame=8555
-12-14 11:05:26.397  3709  3831 I Unity   : TL_QA_CTX name=screen:sponsors-tous frames=9 s=4.5 fps_p50=1.9 fps_p5=1.2 max_ms=833 hitch50=9 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=377
-12-14 11:05:26.397  3709  3831 I Unity   : TL_QA_CTX name=screen:sponsors-messages frames=10 s=5.6 fps_p50=1.9 fps_p5=1.0 max_ms=1033 hitch50=10 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=173
-12-14 11:05:26.397  3709  3831 I Unity   : TL_QA_CTX name=boot frames=10 s=5.7 fps_p50=1.7 fps_p5=0.8 max_ms=1233 hitch50=9 hitch100=8 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=522
-12-14 11:05:26.398  3709  3831 I Unity   : TL_QA_CTX name=screen:sponsors-maillot frames=10 s=4.8 fps_p50=2.1 fps_p5=1.0 max_ms=1000 hitch50=9 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=61
-12-14 11:05:26.398  3709  3831 I Unity   : TL_QA_CTX name=screen:sponsors-offre frames=9 s=5.0 fps_p50=2.0 fps_p5=0.9 max_ms=1100 hitch50=8 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=68
-12-14 11:05:26.398  3709  3831 I Unity   : TL_QA_CTX name=screen:sponsors-reponse frames=9 s=4.7 fps_p50=1.8 fps_p5=0.9 max_ms=1067 hitch50=7 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=193
-12-14 11:05:26.399  3709  3831 I Unity   : TL_QA_TOP t=4.0 dt=1233ms ctx=boot gcd=0 alloc_kb=0 main=1221.1ms
-12-14 11:05:26.399  3709  3831 I Unity   : TL_QA_TOP t=34.5 dt=1200ms ctx=create-career gcd=1 alloc_kb=22495 main=1218.1ms
-12-14 11:05:26.399  3709  3831 I Unity   : TL_QA_TOP t=52.6 dt=1100ms ctx=screen:sponsors-offre gcd=0 alloc_kb=0 main=1124.6ms
-12-14 11:05:26.399  3709  3831 I Unity   : TL_QA_TOP t=56.0 dt=1067ms ctx=screen:sponsors-reponse gcd=0 alloc_kb=0 main=1052.3ms
-12-14 11:05:26.399  3709  3831 I Unity   : TL_QA_TOP t=13.5 dt=1033ms ctx=create-career gcd=1 alloc_kb=8441 main=1030.7ms
-12-14 11:05:26.401  3709  3831 I Unity   : TL_QA_TOP t=32.4 dt=1033ms ctx=create-career gcd=0 alloc_kb=11126 main=1046.0ms
-12-14 11:05:26.401  3709  3831 I Unity   : TL_QA_TOP t=59.3 dt=1033ms ctx=screen:sponsors-messages gcd=0 alloc_kb=3 main=978.9ms
-12-14 11:05:26.401  3709  3831 I Unity   : TL_QA_TOP t=8.5 dt=1000ms ctx=create-career gcd=0 alloc_kb=5286 main=989.7ms
-12-14 11:05:26.402  3709  3831 I Unity   : TL_QA_TOP t=12.4 dt=1000ms ctx=create-career gcd=0 alloc_kb=5689 main=980.8ms
-12-14 11:05:26.402  3709  3831 I Unity   : TL_QA_TOP t=36.0 dt=1000ms ctx=create-career gcd=0 alloc_kb=0 main=997.6ms
-12-14 11:05:26.402  3709  3831 I Unity   : TL_QA_DONE ok
-12-14 11:05:27.050  3546  5761 W libc    : Access denied finding property "persist.adb.tls_server.enable"
-12-14 11:05:27.051  3546  5761 W libc    : Access denied finding property "service.adb.tls.port"
-12-14 11:05:39.878   544   573 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-14 11:32:15.358   548   996 I am_proc_died: [0,1050,WebViewLoader-x86_64,-700,0]
+12-14 11:32:22.607   548   577 I am_wtf  : [0,548,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10119; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<7fb17cc android.intent.action.LOCKED_BOOT_COMPLETED/u0,reasonCode:LOCKED_BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-14 11:32:28.973   548  2028 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10119; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<aac4900 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 11:32:28.976   548   577 I am_wtf  : [0,548,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10119; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<aac4900 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-14 11:32:31.501   548   576 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-14 11:32:31.580   548   600 I ActivityManager: Killing 3935:com.android.intentresolver/u0a92 (adj 0): change com.android.intentresolver
+12-14 11:32:31.581   548   600 I am_kill : [0,3935,com.android.intentresolver,0,change com.android.intentresolver]
+12-14 11:32:32.218  3244  3286 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:32:32.231  3244  3286 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:32:32.361   548   600 I ActivityManager: Killing 4017:com.android.nfc/1027 (adj 0): change com.android.nfc
+12-14 11:32:32.361   548   600 I am_kill : [0,4017,com.android.nfc,0,change com.android.nfc]
+12-14 11:32:32.578   548  1752 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10119; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<aac4900 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 11:32:32.657   548   577 I am_wtf  : [0,548,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10119; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<aac4900 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-14 11:32:32.819  1548  3735 W libc    : Access denied finding property "ro.hardware.chipname"
+12-14 11:32:34.324   548   600 I ActivityManager: Killing 2791:com.google.android.gm/u0a142 (adj 0): change com.google.android.gm
+12-14 11:32:34.325   548   600 I am_kill : [0,2791,com.google.android.gm,0,change com.google.android.gm]
+12-14 11:32:36.114  3244  3650 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:32:36.114  3244  3650 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:32:36.706  1189  1232 D ModelWriter: removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=2 removedPackages=[com.android.nfc] removedComponents=[]]
+12-14 11:32:36.880  3773  3992 I Unity   : TL_QA_STAGE catalogue.text ms=544 alloc_kb=0
+12-14 11:32:37.387  3244  3275 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:32:37.387  3244  3275 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:32:37.446   548   600 I ActivityManager: Killing 4553:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-14 11:32:37.446   548   600 I am_kill : [0,4553,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-14 11:32:38.399  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:38.498  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:38.561  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:38.731  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:39.811  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:39.894  3244  3650 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:32:39.895  3244  3650 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:32:39.929  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:40.186  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:40.775  3773  3992 I Unity   : TL_QA_STAGE catalogue.parse ms=3888 alloc_kb=0
+12-14 11:32:41.072  3773  3992 I Unity   : TL_QA_START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+12-14 11:32:41.074  3773  3992 I Unity   : TL_QA_QUALITY render-quality=0
+12-14 11:32:41.587   548  1007 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10131; uidState: CEM ; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 11:32:41.634  4748  4856 I BugleDataModel: ForwardSyncBatchExecutor: Starting batch for messages. lowerBoundTimeMillis: -1, upperBoundTimeMillis: 1797247960342, maxMessagesToUpdate: 80, maxMessagesToScan: 4000, batchId: 8b203882-d32e-4cb7-8abf-68b995215c3d, syncId: 4d934a79-c01f-4acb-a5dd-c63ddc7574a6, bugle_conversation_matching: false, firstFullSyncStartTimestamp: 1797247960342, syncReason: 7
+12-14 11:32:41.731  3244  3275 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:32:41.749  3244  3275 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:32:43.306  1548  4851 W libc    : Access denied finding property "ro.hardware.chipname"
+12-14 11:32:44.091  3773  3992 I Unity   : TL_QA_SHOT unfolded-menu
+12-14 11:32:44.836  3773  3992 I Unity   : TL_QA_STAGE career.load ms=0 alloc_kb=0
+12-14 11:32:51.954  3244  3275 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:32:51.982  3244  3275 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:32:52.623  1148  1183 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:52.755  1148  1183 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:52.768  1148  1183 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:32:53.545  3244  3266 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:32:53.545  3244  3266 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:32:57.602  3773  5006 I Unity   : TL_QA_STAGE career.baseline ms=12030 alloc_kb=0
+12-14 11:32:58.551  3773  5007 I Unity   : TL_QA_STAGE career.select ms=5 alloc_kb=0
+12-14 11:32:58.655  3773  5007 I Unity   : TL_QA_STAGE career.ensureLife ms=103 alloc_kb=0
+12-14 11:33:01.023  3244  3275 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:33:01.026  3244  3275 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:33:01.682  3244  3650 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:33:01.682  3244  3650 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:33:06.917   548   576 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-14 11:33:11.625  3244  3650 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 11:33:11.625  3244  3650 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 11:33:11.670  3773  5007 I Unity   : TL_QA_STAGE career.ensureWorld ms=13014 alloc_kb=0
+12-14 11:33:12.549  3773  3992 I Unity   : TL_QA_STAGE save.snapshot ms=92 alloc_kb=0
+12-14 11:33:12.968   548  1704 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10132; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 11:33:13.460  3773  3992 I Unity   : TL_QA_STAGE save.write ms=909 alloc_kb=0
+12-14 11:33:13.460  3773  3992 I Unity   : TL_QA_STAGE career.save ms=1003 alloc_kb=0
+12-14 11:33:13.631  3773  3992 I Unity   : TL_QA_STAGE career.build ms=168 alloc_kb=0
+12-14 11:33:17.663  3773  3992 I Unity   : TL_QA_SHOT unfolded-bureau
+12-14 11:33:17.663  3773  3992 I Unity   : TL_QA_SPONSORS club=176 shirt=CMA CGM stadium=Stade Vélodrome offers=6
+12-14 11:33:17.808  3773  3992 I Unity   : TL_QA_STAGE screen.sponsors-tous ms=143 alloc_kb=0
+12-14 11:33:21.899  3773  3992 I Unity   : TL_QA_SHOT unfolded-sponsors-tous
+12-14 11:33:21.937  3773  3992 I Unity   : TL_QA_STAGE screen.sponsors-maillot ms=35 alloc_kb=0
+12-14 11:33:24.417   548   576 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-14 11:33:26.682  3773  3992 I Unity   : TL_QA_SHOT unfolded-sponsors-maillot
+12-14 11:33:26.800  3773  3992 I Unity   : TL_QA_STAGE screen.sponsors-offre ms=117 alloc_kb=0
+12-14 11:33:31.008  3773  3992 I Unity   : TL_QA_SHOT unfolded-sponsors-offre
+12-14 11:33:31.008  3773  3992 I Unity   : TL_QA_SPONSORS after=accepted asking=1177943
+12-14 11:33:31.048  3773  3992 I Unity   : TL_QA_STAGE screen.sponsors-reponse ms=39 alloc_kb=0
+12-14 11:33:34.360   548   623 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10145; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 11:33:35.562  1148  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:35.574  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:35.626  3773  3992 I Unity   : TL_QA_SHOT unfolded-sponsors-reponse
+12-14 11:33:35.644  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:35.657  1148  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:35.702  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:35.709  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:35.710   548   600 I ActivityManager: Killing 4631:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-14 11:33:35.710   548   600 I am_kill : [0,4631,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-14 11:33:35.717  3773  3992 I Unity   : TL_QA_STAGE screen.sponsors-messages ms=90 alloc_kb=0
+12-14 11:33:35.725  1148  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:35.831  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:35.869  1148  1192 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:35.910  1148  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:38.560  1148  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:38.697  1148  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:38.933  1148  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 11:33:40.362  3773  3992 I Unity   : TL_QA_SHOT unfolded-sponsors-messages
+12-14 11:33:40.368  3773  3992 I Unity   : TL_QA_SUMMARY pass=unfolded frames=142 fps_p50=2.5 fps_p5=1.3 p99_ms=900.0 max_ms=1000 hitch50=131 hitch100=116 gc_frames=14 hitch50_with_gc=14 gc_frame_share=9.9% hitch_with_gc_share=11% alloc_kb_per_hitch=3982 alloc_kb_per_normal=430
+12-14 11:33:40.372  3773  3992 I Unity   : TL_QA_CTX name=create-career frames=72 s=28.7 fps_p50=2.5 fps_p5=1.3 max_ms=1000 hitch50=67 hitch100=61 gc_frames=13 hitch_with_gc=13 alloc_kb_per_frame=7002
+12-14 11:33:40.373  3773  3992 I Unity   : TL_QA_CTX name=boot frames=16 s=7.0 fps_p50=2.5 fps_p5=1.3 max_ms=800 hitch50=16 hitch100=15 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=898
+12-14 11:33:40.374  3773  3992 I Unity   : TL_QA_CTX name=screen:sponsors-maillot frames=12 s=4.8 fps_p50=2.5 fps_p5=1.3 max_ms=767 hitch50=11 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=36
+12-14 11:33:40.374  3773  3992 I Unity   : TL_QA_CTX name=screen:sponsors-reponse frames=11 s=4.6 fps_p50=2.3 fps_p5=1.2 max_ms=833 hitch50=10 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=162
+12-14 11:33:40.376  3773  3992 I Unity   : TL_QA_CTX name=screen:sponsors-offre frames=10 s=4.3 fps_p50=2.3 fps_p5=1.3 max_ms=767 hitch50=10 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=44
+12-14 11:33:40.376  3773  3992 I Unity   : TL_QA_CTX name=screen:sponsors-tous frames=11 s=4.3 fps_p50=2.7 fps_p5=1.3 max_ms=767 hitch50=9 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=305
+12-14 11:33:40.383  3773  3992 I Unity   : TL_QA_CTX name=screen:sponsors-messages frames=10 s=4.7 fps_p50=2.1 fps_p5=1.1 max_ms=900 hitch50=8 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=193
+12-14 11:33:40.384  3773  3992 I Unity   : TL_QA_TOP t=32.4 dt=1000ms ctx=create-career gcd=1 alloc_kb=22495 main=1005.6ms
+12-14 11:33:40.386  3773  3992 I Unity   : TL_QA_TOP t=59.3 dt=900ms ctx=screen:sponsors-messages gcd=0 alloc_kb=0 main=900.5ms
+12-14 11:33:40.387  3773  3992 I Unity   : TL_QA_TOP t=56.5 dt=867ms ctx=screen:sponsors-messages gcd=0 alloc_kb=3 main=893.1ms
+12-14 11:33:40.387  3773  3992 I Unity   : TL_QA_TOP t=57.4 dt=867ms ctx=screen:sponsors-messages gcd=0 alloc_kb=0 main=890.6ms
+12-14 11:33:40.387  3773  3992 I Unity   : TL_QA_TOP t=54.1 dt=833ms ctx=screen:sponsors-reponse gcd=0 alloc_kb=3 main=813.2ms
+12-14 11:33:40.388  3773  3992 I Unity   : TL_QA_TOP t=1.7 dt=800ms ctx=boot gcd=2 alloc_kb=0 main=784.1ms
+12-14 11:33:40.389  3773  3992 I Unity   : TL_QA_TOP t=2.6 dt=800ms ctx=boot gcd=0 alloc_kb=3 main=825.0ms
+12-14 11:33:40.389  3773  3992 I Unity   : TL_QA_TOP t=11.5 dt=800ms ctx=create-career gcd=0 alloc_kb=2284 main=820.4ms
+12-14 11:33:40.389  3773  3992 I Unity   : TL_QA_TOP t=12.3 dt=767ms ctx=create-career gcd=0 alloc_kb=1407 main=769.8ms
+12-14 11:33:40.389  3773  3992 I Unity   : TL_QA_TOP t=24.5 dt=767ms ctx=create-career gcd=1 alloc_kb=50627 main=763.7ms
+12-14 11:33:40.390  3773  3992 I Unity   : TL_QA_DONE ok
+12-14 11:33:43.036  1548  2876 W libc    : Access denied finding property "ro.hardware.chipname"
+12-14 11:33:43.889   548   576 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
