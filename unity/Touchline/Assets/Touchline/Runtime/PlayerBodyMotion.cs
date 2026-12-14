@@ -40,7 +40,7 @@ namespace Touchline
                     if(receptionBootVertices==null)receptionBootVertices=FootballBootMesh.Shared.vertices;
                     low=float.PositiveInfinity;foreach(var vertex in receptionBootVertices)low=Mathf.Min(low,foot.TransformPoint(vertex).y);
                 }
-                if(low<.01f){var target=foot.position;target.y+=.01f-low;var pole=preserveCurrentPlane?Limb(Sides[i]).lowerLeg.position-Limb(Sides[i]).upperLeg.position:bendPole;SolveLeg(Sides[i],target,pole);foot.rotation=rotation;}
+                if(low<.01f){var target=foot.position;target.y+=.01f-low;var pole=preserveCurrentPlane?StableKneePole(Limb(Sides[i]).lowerLeg.position-Limb(Sides[i]).upperLeg.position,Limb(Sides[i]).upperLeg.position,target):bendPole;SolveLeg(Sides[i],target,pole);foot.rotation=rotation;}
             }
         }
         void CapturedBody(Actor actor,float alpha,float dt,bool reset,bool actionChanged)

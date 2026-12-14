@@ -8,10 +8,11 @@ namespace Touchline.Core
         public string[] TacticalEleven=>match==null?lineup:match.actors.Where(a=>a.side==0).OrderBy(a=>a.slot).Select(a=>a.id).ToArray();
         public string LineupRestriction(Database db,int slot,string incoming)
         {
-            if(world!=null&&world.managerStatus!="employed")return "Vous n’êtes plus en poste dans ce club.";
+            bool nationalMatch=match!=null&&match.homeSquad.Count>0;   // match de sélection : le banc est la liste convoquée, même sans club
+            if(!nationalMatch&&world!=null&&world.managerStatus!="employed")return "Vous n’êtes plus en poste dans ce club.";
             if(slot<0||slot>10)return "Poste invalide.";var nat=world?.national??new NationalState();
-            var p=db.Find(incoming);if(p==null||(nat.tacticSwapped?!NationalSquadIds(db).Contains(incoming):p.team!=club))return "Ce joueur n’appartient pas à votre effectif.";
-            if(!Available(incoming))return "Joueur indisponible.";
+            var p=db.Find(incoming);if(p==null||(nationalMatch?!match.homeSquad.Contains(incoming):nat.tacticSwapped?!NationalSquadIds(db).Contains(incoming):p.team!=club))return "Ce joueur n’appartient pas à votre effectif.";
+            if(nationalMatch?InjuredIds().Contains(incoming):!Available(incoming))return "Joueur indisponible.";   // en sélection, la convocation (dutyUntil) et les règles du club ne comptent pas
             if(match==null)return null;
             if(match.finished)return "Le match est terminé.";
             var target=match.actors.First(a=>a.side==0&&a.slot==slot);if(target.sentOff)return "Un joueur exclu ne peut pas être remplacé.";

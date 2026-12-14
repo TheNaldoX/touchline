@@ -40,6 +40,13 @@ namespace Touchline
         // autoritaire, n'ait pas à rattraper ce retard (jusqu'à ~0,2 m à 5 m/s).
         float contactRelease,contactReleaseVelocity;Vector3 rootLag,lastBallPosition;
         const float ContactReleaseRise=.05f,ContactReleaseFall=.1f,PressIntentRadius=2.5f; // s de lissage critique ; m : distance au ballon d'un pressing qui s'annonce
+        Point lastAuthoritative;float lastAlpha=-1;readonly PausedPoseCache pauseInputs=new PausedPoseCache();const float HoldPositionTolerance=1e-5f; // m : position simulée affichée considérée inchangée
+        // Geste à son instant d'entrée : réception du corps, glissade ou duel aérien dont l'horloge physique n'a pas encore avancé.
+        public static bool ZeroProgressEntry(Actor actor,float remaining)=>
+            MatchSimulation.IsBodyControl(actor)&&remaining>=MatchSimulation.BodyControlDuration(actor.actionKind)-ZeroProgressEpsilon||
+            actor.action=="slide"&&remaining>=MatchSimulation.SlidingDuelDuration-ZeroProgressEpsilon||
+            actor.action=="header"&&remaining>=MatchSimulation.AerialContestDuration-ZeroProgressEpsilon;
+        const float ZeroProgressEpsilon=.00001f; // s
         bool InContactWindow(Actor actor,Vector3 ball)
         {
             // Réception du corps à progression physique nulle : la pose sortante (appuis) est conservée, le décalage commence avec le geste.
@@ -136,7 +143,21 @@ namespace Touchline
             gripOffset=Vector3.zero;
             if(initialized)for(int i=0;i<2;i++){previousFeet[i]=Limb(Sides[i]).foot.position;previousFootRotations[i]=Limb(Sides[i]).foot.rotation;}
             rootCurve.Observe(actor.previous,actor.position,MatchSimulation.Step);
-            var p=rootCurve.Position(actor.previous,actor.position,MatchSimulation.Step,alpha);transform.position=new Vector3(p.x,0,p.z);
+            var p=rootCurve.Position(actor.previous,actor.position,MatchSimulation.Step,alpha);
+            // Image sans aucune progression physique (geste à progression nulle, position simulée inchangée) : rien n'est dû au temps
+            // d'affichage seul. La pose entière, la racine lissée et les états (appuis, fondus) restent ceux de l'image précédente.
+            // Image en pause (dt nul, mêmes entrées que l'image précédente) : même règle, la pose ne bouge pas.
+            bool inputsChanged=pauseInputs.NeedsUpdate(0,actor,ballPosition,context);
+            bool sameRoot=Mathf.Abs(p.x-lastAuthoritative.x)<=HoldPositionTolerance&&Mathf.Abs(p.z-lastAuthoritative.z)<=HoldPositionTolerance;
+            bool sameInstant=sameRoot&&alpha==lastAlpha; // même instant simulé : ni la position ni l'interpolation n'ont avancé
+            bool physicalHold=initialized&&sameInstant&&(ZeroProgressEntry(actor,actionTime)||dt<=0&&!inputsChanged);
+            lastAuthoritative=p;lastAlpha=alpha;
+            if(physicalHold){
+                // En pause, la racine rejoint la position simulée comme avant (SmoothRoot sans durée), la pose reste celle de l'image précédente.
+                if(dt<=0){transform.position=new Vector3(p.x,0,p.z);rootSmoothVelocity=Vector3.zero;rootSmoothTime=SmoothFree;contactRelease=contactReleaseVelocity=0;rootLag=Vector3.zero;lastPosition=transform.position;}
+                return;
+            }
+            transform.position=new Vector3(p.x,0,p.z);
             poseVelocity=rootCurve.Velocity(actor.previous,actor.position,MatchSimulation.Step,alpha);float poseSpeed=poseVelocity.Length;
             float travel=Vector3.Distance(transform.position,lastPosition);bool reset=!initialized||travel>2.5f;
             SmoothRoot(actor,context,dt,reset,ballPosition);travel=Vector3.Distance(transform.position,lastPosition);

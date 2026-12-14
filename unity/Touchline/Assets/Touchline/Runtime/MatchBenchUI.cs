@@ -25,7 +25,7 @@ namespace Touchline
                 foreach(var pending in m.pendingSubstitutions.Where(p=>p.side==0).ToArray()){
                     var row=Row(list,"bench-pending");Text(row,Database.Find(pending.incoming).name+" pour "+Database.Find(pending.outgoing).name,"muted");Button(row,"Annuler",()=>{arena.Simulation.CancelSubstitution(pending.outgoing);SaveSoon();Populate();UpdatePendingBanner();}).name="bench-cancel";
                 }
-                var candidates=Database.Squad(Career.club).Where(p=>!m.used.Contains(p.id)).OrderByDescending(p=>p.Fit(role)).ThenByDescending(p=>p.fitness).ToArray();
+                var candidates=(m.homeSquad.Count>0?m.homeSquad.Select(Database.Find).Where(p=>p!=null):Database.Squad(Career.club)).Where(p=>!m.actors.Any(a=>a.side==0&&a.id==p.id)).Where(p=>!m.used.Contains(p.id)).OrderByDescending(p=>p.Fit(role)).ThenByDescending(p=>p.fitness).ToArray();
                 foreach(var player in candidates){
                     var row=Card(list,"bench-candidate");var copy=new VisualElement();copy.AddToClassList("bench-copy");row.Add(copy);Text(copy,player.name,"section-title");float fit=player.Fit(role);
                     Text(copy,FrenchFootballPositions.Label(player.position)+" · "+Mathf.RoundToInt(player.fitness)+" % · "+(player.Familiarity(role)!='\0'?"Poste : "+Core.PositionFamiliarity.Label(player.Familiarity(role)).ToLower(System.Globalization.CultureInfo.GetCultureInfo("fr-FR")):fit>=.8f?"Adaptation possible":"Poste inhabituel"),"muted");
