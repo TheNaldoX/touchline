@@ -1,61 +1,61 @@
-  Built-in packages:
-    com.unity.modules.androidjni@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.androidjni)
-    com.unity.modules.animation@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.animation)
-    com.unity.modules.audio@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.audio)
-    com.unity.modules.jsonserialize@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.jsonserialize)
-    com.unity.modules.physics@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.physics)
-    com.unity.modules.ui@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.ui)
-    com.unity.modules.uielements@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.uielements)
-    com.unity.modules.unitywebrequest@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.unitywebrequest)
-    com.unity.modules.unitywebrequesttexture@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.unitywebrequesttexture)
-    com.unity.render-pipelines.universal@17.3.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.render-pipelines.universal@37583deabdbe)
-    com.unity.test-framework@1.6.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.test-framework@0bd5c5194236)
-    com.unity.ext.nunit@2.0.5 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.ext.nunit@ec2d0043d6fc)
-    com.unity.modules.imgui@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.imgui)
-    com.unity.render-pipelines.core@17.3.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829)
-    com.unity.shadergraph@17.3.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.shadergraph@fb62bf22eacd)
-    com.unity.render-pipelines.universal-config@17.0.3 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.render-pipelines.universal-config@dbe3fd082d8f)
-    com.unity.modules.imageconversion@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.imageconversion)
-    com.unity.modules.hierarchycore@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.hierarchycore)
-    com.unity.ugui@2.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.ugui@ac1faea181f8)
-    com.unity.modules.terrain@1.0.0 (location: /github/workspace/unity/Touchline/Library/PackageCache/com.unity.modules.terrain)
-[Subsystems] No new subsystems found in resolved package list.
-[Package Manager] Done registering packages in 0.00 seconds
-[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
-[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[14]
-      Now listening on: http://unix:/tmp/ilpp.sock-60f11f3e062968258b52b65472a6fc38
-[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
-      Application started. Press Ctrl+C to shut down.
-[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
-      Hosting environment: Production
-[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
-      Content root path: /github/workspace/unity/Touchline/
-[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Hosting.Diagnostics[1]
-      Request starting HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc -
-[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
-      Executing endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
-[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
-      Executed endpoint 'gRPC - /UnityILPP.PostProcessing/Ping'
-[40m[32minfo[39m[22m[49m: Microsoft.AspNetCore.Hosting.Diagnostics[2]
-      Request finished HTTP/2 POST http://ilpp/UnityILPP.PostProcessing/Ping application/grpc - - 200 - application/grpc 60.7225ms
-Starting: /opt/unity/Editor/Data/Tools/BuildPipeline/bee_backend --ipc --defer-dag-verification --dagfile="Library/Bee/1300b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
-WorkingDir: /github/workspace/unity/Touchline
-Total cache size 540572
-Internal build system error. Request cancelled while reading the binlog.
-The backend process appears to still be running.
-Caught exception:
-Cannot access a closed pipe.
-AssetDatabase: script compilation time: 0.811681s
-Total cache size after purge 540572, took 00:00:00.0105216
-Scripts have compiler errors.
+Touchline.InterviewSet:Measure () (at Assets/Touchline/Runtime/InterviewSet.cs:156)
+Touchline.InterviewSet:Assemble (string,UnityEngine.Color,UnityEngine.Color,UnityEngine.Color,UnityEngine.Color,UnityEngine.Color,string,System.Collections.Generic.IList`1<string>,int) (at Assets/Touchline/Runtime/InterviewSet.cs:81)
+Touchline.InterviewSet:Build (UnityEngine.Transform,Touchline.BroadcastGrade,string,UnityEngine.Color,UnityEngine.Color,UnityEngine.Color,UnityEngine.Color,UnityEngine.Color,string,System.Collections.Generic.IList`1<string>,int) (at Assets/Touchline/Runtime/InterviewSet.cs:62)
+Touchline.TouchlineApp:ShowInterview3D (System.Action,Touchline.Core.PressContext,Touchline.Core.BroadcastIdentity) (at Assets/Touchline/Runtime/ImmersionScenes.cs:139)
+Touchline.TouchlineApp:ShowInterview (System.Action) (at Assets/Touchline/Runtime/ImmersionScenes.cs:96)
+Touchline.TouchlineApp:FilmInterview () (at Assets/Touchline/Runtime/ImmersionScenes.cs:250)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+Touchline.Editor.CiUiScreens:Call (string,object[]) (at Assets/Touchline/Editor/CiUiScreens.cs:67)
+Touchline.Editor.CiUiScreens/<>c__DisplayClass105_0:<BuildImmersionFilmSteps>b__4 () (at Assets/Touchline/Editor/CiUiScreens.cs:1063)
+Touchline.Editor.CiUiScreens:Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1005)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
 
-Aborting batchmode due to failure:
-Scripts have compiler errors.
+(Filename: Assets/Touchline/Runtime/InterviewSet.cs Line: 156)
 
+TOUCHLINE_UI_SCREENS_OK /github/workspace/unity/Touchline/build/film/ui-imm-interview-3d3
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Touchline.Editor.CiUiScreens:Finish (string) (at Assets/Touchline/Editor/CiUiScreens.cs:1018)
+Touchline.Editor.CiUiScreens:Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1002)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
 
-SDL leaked 2 allocations
+(Filename: Assets/Touchline/Editor/CiUiScreens.cs Line: 1018)
+
+Killing ADB server in 0.175658 seconds.
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application 'build-server' does not exist.
+  * You intended to execute a .NET SDK command:
+      No .NET SDKs were found.
+
+Download a .NET SDK:
+https://aka.ms/dotnet-download
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-root-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-root channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
 [40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
       Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+Cleanup mono
+debugger-agent: Unable to listen on 44
+[Package Manager] Server process was shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797291610308,"processId":1732,"allocatedMemory":12443400,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1084616},{"Manager":804522},{"VertexData":8},{"Geometry":408},{"Texture":296},{"Shader":96236},{"Material":24},{"GfxDevice":36904},{"Animation":456},{"Audio":2656},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1622952},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":9595},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":164798},{"DynamicArray":96607},{"HashMap":88246},{"Utility":2658752},{"Curl":2648},{"PoolAlloc":2048},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":51096},{"WebRequest":4463},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":84683},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4844498},{"EditorGi":328},{"UnityConnect":29432},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
 [UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
 [UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
 [UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
@@ -95,25 +95,25 @@ Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
 Kernel version:          7.0.0-1020-azure
 Architecture:            x86_64
 Available memory:        15983 MB
-Date:                    2026-12-14T22:37:26Z
+Date:                    2026-12-14T23:40:10Z
 User audibert.victor13500@gmail.com logged in successfully
 [UnityConnect::TryLogin] Request Succeeded.
 [Licensing::Module] Trying to connect to existing licensing client channel...
 [Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
-[Licensing::Module] Successfully launched the LicensingClient (PId: 1915)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-14T22:37:27.861156Z"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2366)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-14T23:40:12.097309Z"
 [SignatureVerifier] Application signature verification not supported on this platform.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.18.3+d7ffd15
-  Session Id:              1b836b29e5e34da4a88d89a17c647986
-  Correlation Id:          046e5a14bcaa708e4651fe7cca2b1795
-  External correlation Id: 7718625390751187443
-  Machine Id:              pDT8oeXC7bki97Hbls6sPI7Fx3Y=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.09s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-14T22:37:27.950641Z"
-[Licensing::Module] Connected to LicensingClient (PId: 1915, launch time: 0.00, total connection time: 0.47s)
+  Session Id:              e5b16caa481c462fae2d435249b22611
+  Correlation Id:          1fe6f8209c1d10fb1c01b9444c6dc0e2
+  External correlation Id: 3305595163133311072
+  Machine Id:              9LAa6WEvzeR6d1FzpwyQq/ceboc=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.25s, validation: 0.04s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-14T23:40:12.135747Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2366, launch time: 0.00, total connection time: 0.29s)
 [Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token G1YwPd3fE_...
+[Licensing::Module] Successfully updated the access token 3gRBycUx1-...
 [Licensing::Client] Successfully processed license management request
 [Licensing::Module] Successfully returned the entitlement license
 [Licensing::Client] Successfully queried for the EntitlementGroupsDetails
