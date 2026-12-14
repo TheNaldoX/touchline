@@ -9,7 +9,8 @@ namespace Touchline.Tests
     {
         [Test] public void ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty(){var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);var scoutingLeagues=db.leagues.Where(l=>l.scoutingOnly).Select(l=>l.id).ToArray();var scoutingClubs=db.clubs.Where(c=>scoutingLeagues.Contains(c.league)).Select(c=>c.id).ToArray();var original=db.players.Where(p=>!scoutingClubs.Contains(p.team)).ToArray();var worldwide=db.players.Where(p=>scoutingClubs.Contains(p.team)).ToArray();// Comptes après l'import EA FC 27 + Transfermarkt (30 championnats d'origine, 50 au total) ; la taille et la masse viennent de
             // ESPN, de Transfermarkt ou de Wikidata selon le joueur, toujours avec leur source ; l'inconnu reste à 0.
-            Assert.AreEqual(11492,original.Count(p=>p.heightCm>0));Assert.AreEqual(6526,worldwide.Count(p=>p.heightCm>0));Assert.AreEqual(18018,db.players.Count(p=>p.heightCm>0));Assert.AreEqual(7422,db.players.Count(p=>p.weightKg>0));
+            // Mise à jour des effectifs (PR #252) : des joueurs ont changé de groupe (clubs d'origine 11 540, autres 6 478) ; le total reste 18 018.
+            Assert.AreEqual(11540,original.Count(p=>p.heightCm>0));Assert.AreEqual(6478,worldwide.Count(p=>p.heightCm>0));Assert.AreEqual(18018,db.players.Count(p=>p.heightCm>0));Assert.AreEqual(7422,db.players.Count(p=>p.weightKg>0));
             Assert.IsTrue(db.players.Where(p=>p.weightKg>0).All(p=>!string.IsNullOrEmpty(p.physiqueSource)),"Une masse n'est jamais inventée : elle a une source.");
             var providers=new[]{"https://site.api.espn.com/","Taille ESPN","Transfermarkt","https://www.wikidata.org/","ESPN"};
             foreach(var p in db.players.Where(p=>p.heightCm>0)){Assert.That(p.heightCm,Is.InRange(145,215));// Borja Fernández : taille Wikidata sans physiqueSource ; la source du joueur (Wikidata) en tient lieu.

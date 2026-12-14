@@ -15,16 +15,16 @@ namespace Touchline.Tests
         [Test] public void NewCatalogueContainsImportedPlayersWithoutFictionalExtension()
         {
             var fresh=TouchlineCatalogue.Load();
-            // 23 463 joueurs de database.json (import EA FC 27 + Transfermarkt, 50 championnats) + 22 jeunes réels des académies OM/Nantes.
-            Assert.AreEqual(23485,fresh.players.Length);
+            // 24 226 joueurs de database.json (23 463 avant la mise à jour des effectifs, PR #252) (import EA FC 27 + Transfermarkt, 50 championnats) + 22 jeunes réels des académies OM/Nantes.
+            Assert.AreEqual(24248,fresh.players.Length);
             Assert.IsFalse(fresh.players.Any(p=>GeneratedWorld.IsGenerated(p.id)));
             Assert.IsFalse(fresh.clubs.Any(c=>GeneratedWorld.IsGenerated(c.id)));
             var academy=fresh.players.Where(p=>p.id.StartsWith("real-academy-",StringComparison.Ordinal)).ToArray();
             Assert.AreEqual(22,academy.Length);
             Assert.AreEqual(12,academy.Count(p=>p.team=="academy-176"));
             Assert.AreEqual(10,academy.Count(p=>p.team=="academy-165"));
-            // Sources publiques après l'import : ESPN, EA SPORTS FC 27 (jeu de données communautaire) ou Wikidata ; jamais vide.
-            Assert.IsTrue(fresh.players.Except(academy).All(p=>!string.IsNullOrEmpty(p.source)&&(p.source.StartsWith("https://www.espn.com/",StringComparison.Ordinal)||p.source.StartsWith("EA SPORTS FC 27",StringComparison.Ordinal)||p.source.StartsWith("https://www.wikidata.org/",StringComparison.Ordinal))));
+            // Sources publiques après l'import : ESPN, EA SPORTS FC 27 (jeu de données communautaire), Wikidata ou Wikipédia (effectifs ajoutés par la mise à jour PR #252, CC BY-SA) ; jamais vide.
+            Assert.IsTrue(fresh.players.Except(academy).All(p=>!string.IsNullOrEmpty(p.source)&&(p.source.StartsWith("https://www.espn.com/",StringComparison.Ordinal)||p.source.StartsWith("EA SPORTS FC 27",StringComparison.Ordinal)||p.source.StartsWith("https://www.wikidata.org/",StringComparison.Ordinal)||p.source.StartsWith("https://en.wikipedia.org/",StringComparison.Ordinal))));
             Assert.IsTrue(academy.All(p=>(p.team=="academy-176"&&new Uri(p.rosterSource).Host=="www.om.fr"||p.team=="academy-165"&&new Uri(p.rosterSource).Host=="www.fcnantes.com")&&
                 (new Uri(p.source).Host=="www.fff.fr"||new Uri(p.source).Host=="media.fff.fr"||new Uri(p.source).Host=="mediterranee.fff.fr"||new Uri(p.source).Host=="provence.fff.fr"||new Uri(p.source).Host=="www.mondial-football-montaigu.fr")&&
                 PlayerChronology.TryAge(p,new DateTime(2026,6,15),out var age)&&age==p.age));

@@ -58,6 +58,8 @@ namespace Touchline.Tests
         }
         [TestCase(-1)] [TestCase(1)] public void KeeperReplantsFeetBeforeStandingUp(int side)
         {
+            // L'accroupissement de la racine (Rig) est une pose procédurale ; le clip capturé (Mecanim, défaut) porte le sien dans les os et laisse Rig à 0.
+            bool mecanimBefore=PlayerView.UseMecanim;PlayerView.UseMecanim=false;
             var go=new GameObject("Dive recovery");try{
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="recovering"},0,0,Color.yellow);
                 var actor=new Actor{action="dive",diveSide=side,actionSequence=1,actionTarget=new Point(side*.8f,.3f),actionHeight=.5f};
@@ -67,7 +69,7 @@ namespace Touchline.Tests
                     if(i>=90){Assert.Greater(view.FootPosition(true).y,.025f);Assert.Greater(view.FootPosition(false).y,.025f);}
                 }
                 Assert.That(crouch,Is.LessThan(-.12f));Assert.That(go.transform.Find("Rig").localPosition.y,Is.EqualTo(0).Within(.01f));
-            }finally{Object.DestroyImmediate(go);}
+            }finally{Object.DestroyImmediate(go);PlayerView.UseMecanim=mecanimBefore;}
         }
         [Test] public void HeaderContactMetadataComesFromTheReleasedBall()
         {

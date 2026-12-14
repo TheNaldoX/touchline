@@ -27,7 +27,10 @@ namespace Touchline.Tests
                     foreach(bool left in new[]{true,false})Assert.Less(Vector3.Distance(view.FootPosition(left),neutral.FootPosition(left)),.003f,"Torso response preserves captured feet");
                     float tilt=Quaternion.Angle(spine.localRotation,normalSpine.localRotation);
                     if(frame==fps/2)accelerating=tilt;if(frame==fps*5/2)braking=tilt;
-                    if(frame==fps/2){var rotation=spine.localRotation;context.simulationClock=100+clock;view.Render(actor,1,0,default,context);Assert.Less(Quaternion.Angle(rotation,spine.localRotation),.01f);}
+                    if(frame==fps/2){var rotation=spine.localRotation;context.simulationClock=100+clock;view.Render(actor,1,0,default,context);Assert.Less(Quaternion.Angle(rotation,spine.localRotation),.01f);
+                        // Un rendu à dt=0 réinitialise le lissage de la racine (SmoothRoot) : la référence reçoit le même rendu, sinon les deux racines
+                        // diffèrent de leur retard de lissage (3 à 6 cm) pour une raison étrangère à la réponse du torse mesurée ici.
+                        context.simulationClock=100;neutral.Render(actor,1,0,default,context);}
                 }
                 Assert.Greater(accelerating,1,"Acceleration visibly tips the captured torso");Assert.Greater(braking,1,"Braking visibly changes torso balance");
             }finally{UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(reference);}

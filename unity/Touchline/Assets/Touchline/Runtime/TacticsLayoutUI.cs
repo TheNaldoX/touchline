@@ -81,8 +81,10 @@ namespace Touchline
         VisualElement TacticsWorkspace(bool withPitch,bool withBall,bool allowPlacement)
         {
             if(root.ClassListContains("narrow")){
+                // Le terrain reste fixe en haut de la page ; seul le panneau dessous défile (fiche du joueur, remplaçants).
+                VisualElement top=null;
+                if(withPitch){top=new VisualElement();top.AddToClassList("tac-pitch-holder");top.style.flexGrow=0;top.style.flexShrink=0;top.style.height=Mathf.Clamp(root.resolvedStyle.height*TacNarrowPitchShare,TacNarrowPitchMin,TacNarrowPitchMax);content.Add(top);CreateTacticalPitch(top,withBall,allowPlacement);var fitted=top;top.RegisterCallback<GeometryChangedEvent>(_=>FitTacticalPitch(fitted));}
                 var page=Scroll(content);tacticsOuter=page;
-                if(withPitch){var top=new VisualElement();top.AddToClassList("tac-pitch-holder");top.style.flexGrow=0;top.style.flexShrink=0;top.style.height=Mathf.Clamp(root.resolvedStyle.height*TacNarrowPitchShare,TacNarrowPitchMin,TacNarrowPitchMax);page.Add(top);CreateTacticalPitch(top,withBall,allowPlacement);top.RegisterCallback<GeometryChangedEvent>(_=>FitTacticalPitch(top));}
                 var below=new VisualElement();below.AddToClassList("tactics-bench");below.AddToClassList("tac-side");page.Add(below);return below;
             }
             var ws=new VisualElement();ws.AddToClassList("tactics-workspace");ws.AddToClassList("tac-workspace");content.Add(ws);
@@ -90,8 +92,8 @@ namespace Touchline
             var side=Scroll(ws);side.AddToClassList("tactics-bench");side.AddToClassList("tac-side");tacticsOuter=side;return side;
         }
 
-        // Plié : le terrain garde une hauteur proportionnelle à l'écran ; la page défile d'un seul bloc.
-        const float TacNarrowPitchShare=.44f,TacNarrowPitchMin=280f,TacNarrowPitchMax=460f;
+        // Plié : le terrain garde une hauteur proportionnelle à l'écran ; le terrain est fixe et le panneau dessous défile.
+        const float TacNarrowPitchShare=.33f,TacNarrowPitchMin=250f,TacNarrowPitchMax=400f; // part de la hauteur de l'écran, puis bornes (dp)
 
         // Le terrain remplit la zone disponible en gardant ses proportions : jamais coupé.
         void FitTacticalPitch(VisualElement holder)
