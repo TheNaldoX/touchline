@@ -1,0 +1,55 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+
+Match de sélection : pré-match, Tactique en contexte national, arène 3D et Régie.
+## national-match-3d · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 13 · < 48 dp : 13 · textes 23 · < 12 sp : 23 · plus petit texte 3.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 42×14 dp
+   petit bouton ×1 « ×1 » 14×14 dp
+   petit bouton ×1 « Noms : ballon » 34×14 dp
+   petit bouton ×1 « Prudente » 126×14 dp
+   petit bouton ×1 « Équilibrée » 126×14 dp
+   petit bouton ×1 « Offensive » 126×14 dp
+   petit bouton ×1 « Reprendre » 58×14 dp
+   petit bouton ×1 « Consignes » 56×14 dp
+   petit bouton ×1 « Banc » 45×14 dp
+   petit bouton ×1 « Analyse » 51×14 dp
+   petit bouton ×1 « Options du match » 72×14 dp
+   petit bouton ×1 « Bureau » 49×14 dp
+   petit bouton ×1 « Avant-match » 62×14 dp
+   petit texte ×6 [unity-text-element.unity-button 4.1 sp] ex. « Vue : Temps forts »
+   petit texte ×7 [unity-text-element.unity-button 4.4 sp] ex. « Reprendre »
+   petit texte ×7 [unity-text-element.unity-label 3.5 sp] ex. « EN PAUSE · Engagement »
+   petit texte ×1 [unity-text-element.unity-label 3.8 sp] ex. « Mentalité »
+   petit texte ×2 [unity-text-element.unity-label 4.7 sp] ex. « France »
+
+## national-regie · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 20 · < 48 dp : 20 · textes 43 · < 12 sp : 43 · plus petit texte 3.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 42×14 dp
+   petit bouton ×1 « ×1 » 14×14 dp
+   petit bouton ×1 « Noms : ballon » 34×14 dp
+   petit bouton ×1 « Prudente » 126×14 dp
+   petit bouton ×1 « Équilibrée » 126×14 dp
+   petit bouton ×1 « Offensive » 126×14 dp
+   petit bouton ×1 « Reprendre » 58×14 dp
+   petit bouton ×1 « Consignes » 56×14 dp
+   petit bouton ×1 « Banc » 45×14 dp
+   petit bouton ×1 « Analyse » 51×14 dp
+   petit bouton ×1 « Options du match » 72×14 dp
+   petit bouton ×1 « Bureau » 49×14 dp
+   petit bouton ×1 « Avant-match » 62×14 dp
+   petit bouton ×1 « Fermer » 25×14 dp
+   petit bouton ×1 « Éloigner » 27×14 dp
+   petit bouton ×1 « Rapprocher » 35×14 dp
+   petit bouton ×1 « Fluidité du match » 214×14 dp
+   petit bouton ×1 « Déléguer la fin » 214×14 dp
+   petit bouton ×1 « Signaler un problème » 218×14 dp
+   petit bouton ×1 « Reprendre le match » 218×14 dp
+   petit texte ×6 [unity-text-element.unity-base-popup-field__text 5.0 sp] ex. « Vue TV »
+   petit texte ×6 [unity-text-element.unity-button 4.1 sp] ex. « Vue : Temps forts »
+   petit texte ×14 [unity-text-element.unity-button 4.4 sp] ex. « Reprendre »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « EN PAUSE · Engagement »
+   petit texte ×8 [unity-text-element.unity-label 3.8 sp] ex. « Mentalité »
+   petit texte ×5 [unity-text-element.unity-label 4.1 sp] ex. « La rencontre est en pause pendant vos réglages. »
+   petit texte ×2 [unity-text-element.unity-label 4.7 sp] ex. « France »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Régie du match »
+
