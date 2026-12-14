@@ -127,7 +127,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  if(preparedShot&&p.slot>0&&FootDeliveryTurn(p,new Point(dir*52.5f,0))<=Math.PI/3&&opening>PreparedShotMinOpening&&distance<PreparedShotMaxDistance&&passChance<quality*PreparedShotPassMargin){Shoot(p);return "shot";}
  if(counter&&p.slot>0&&distance<TransitionShotReach(p)&&opening>TransitionShotMinOpening&&clear&&pressure>TransitionShotMinSpace&&quality*RoleShot(p)>passChance*TransitionShotPassMargin&&(!prepared||FootDeliveryTurn(p,new Point(dir*52.5f,0))<=Math.PI/3)){if(BeginFootDeliveryPreparation(p,new Point(dir*52.5f,0),"shot"))return "prepare";Shoot(p);return "shot";}
  var carry=ChooseCarry(p);p.carryTarget=carry;float progress=(carry.x-p.position.x)*dir;  
- float carryScore=(p.position.x*dir>12?18:7)+Math.Min(Space(carry,1-p.side),8)*.5f+progress*.35f+(Skill(p,"dribbling")-65)*.055f-(pressure<3?5:0)-Math.Min(m.carryTime,6)*CarryTimePenalty;  
+ float carryScore=(p.position.x*dir>12?18:7)+Math.Min(Space(carry,1-p.side),8)*.5f+progress*.35f+(Skill(p,"dribbling")-65)*.055f-(pressure<3?5:0)-Math.Min(m.carryTime,6)*(p.position.x*dir>CarryAttackZoneX?CarryTimePenaltyAttack:CarryTimePenaltyBuildUp);  
   
  carryScore+=CarryPreference(p)+RoleCarry(p);
  // Contre-attaque : le porteur lancé attaque l'espace au lieu de temporiser.
@@ -272,7 +272,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  public const float PreparedDeliveryCommitment=4f;
  // Score de conduite perdu par seconde déjà passée avec le ballon (plafonné à 6 s). Le jeu de passes dépend surtout de la durée des conduites :
  // 1,2 donnait ~787 passes par match, 1,9 vise 820-860 (cible 800-1000) sans perdre les tirs ni les buts.
- public const float CarryTimePenalty=1.9f;
+ public const float CarryTimePenaltyBuildUp=9.0f,CarryTimePenaltyAttack=1.6f,CarryAttackZoneX=12f; // en relance et au milieu (x*dir <= 12 m) le porteur lâche tôt (passes par match) ; en zone d'attaque la conduite garde son poids d'origine (tirs, penalties, corners)
  // Engagement dans la frappe préparée : angle d'ouverture minimal (rad),
  // distance maximale au but (m), et facteur par lequel l'occasion offerte
  // à un coéquipier doit dépasser la sienne pour qu'il renonce à frapper.
@@ -281,7 +281,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // opponent needed when the lane is not clear / at all, and time (s) on
  // the ball to set the body. A shot under a closing defender is often
  // blocked, which is part of the game.
- public const float LongShotPatience=.017f,LongShotMentalityShift=.003f;
+ public const float LongShotPatience=.019f,LongShotMentalityShift=.003f;
  public const float LongShotClearSpace=2.6f,LongShotMinSpace=1.7f,LongShotSetTime=.45f;
  // Length error of a long aerial ball, as a fraction of its distance for a
  // 0-rated passer; the bias (0–1) below 0.5 makes overhitting more common.

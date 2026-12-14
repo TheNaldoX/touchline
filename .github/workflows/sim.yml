@@ -1,4 +1,4 @@
-# Simulation sans Unity : tools/CoreTests, tools/Calibration (4 graines x 100 en parallèle), tools/SeasonSim (2 saisons),
+# Simulation sans Unity : tools/CoreTests, tools/Calibration (8 graines x 100 en parallèle), tools/SeasonSim (2 saisons),
 # et --matchup facultatif. Déclenchement : pousser une branche "sim/<nom>" (ajouter "+matchup" au nom pour le matchup)
 # ou "Run workflow" sur main. Résultat : branche "films", dossier films/sim-<nom>/summary.md (+ sorties brutes).
 name: Simulation
@@ -82,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seed: [1, 2, 3, 4]
+        seed: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
