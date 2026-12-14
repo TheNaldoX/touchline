@@ -1,0 +1,19 @@
+# 6 tests en échec
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(30)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.286765486f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(60)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.265412956f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(120)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.257199496f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.22f,30)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.633005321f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.6f,60)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.632790089f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.19382076f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
