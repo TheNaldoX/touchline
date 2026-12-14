@@ -1705,8 +1705,8 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .tv-intro-facts { justify-content: center; margin-top: 34px; }
 .tv-intro-fact { font-size: 18px; padding: 6px 14px; margin: 4px 6px; border-left-width: 4px; background-color: rgba(0,0,0,.35); }
 .tv-intro-team { flex-direction: row; align-items: center; justify-content: center; padding: 70px 24px 44px; }
-.tv-intro-team-head { width: 32%; padding: 0 24px; align-items: flex-start; }
-.tv-intro-team-name { font-size: 38px; -unity-font-style: bold; white-space: normal; margin: 0 0 8px; }
+.tv-intro-team-head { width: 36%; padding: 0 20px; align-items: flex-start; }
+.tv-intro-team-name { font-size: 30px; -unity-font-style: bold; white-space: normal; margin: 0 0 8px; }
 .tv-intro-team-meta { font-size: 18px; -unity-font-style: bold; white-space: normal; }
 .tv-intro-pitch { position: relative; width: 44%; height: 100%; background-color: rgba(20,84,56,.95); border-width: 2px; border-color: rgba(255,255,255,.55); border-radius: 4px; }
 .tv-intro-anchor { position: absolute; align-items: center; }

@@ -1020,18 +1020,21 @@ namespace Touchline.Editor
         // Générique TV (film/ui-tv…) : vidéo image par image à 30 i/s (horloge du générique positionnée à chaque image),
         // pour un vrai match de Ligue 1 (le prochain du club) et un vrai match de Premier League du calendrier,
         // puis quelques captures pliées/dépliées. Le workflow encode tv-*/frame-%04d.jpg en MP4.
-        const int TvFilmFps=30;const float TvFilmSeconds=12f;const int TvFilmWidth=1092,TvFilmHeight=984; // moitié de l'écran déplié
+        const int TvFilmFps=24; // 24 i/s : un clip tient dans le délai du tournage logiciel (~9 s par image)
+        const float TvFilmSeconds=12f;const int TvFilmWidth=1092,TvFilmHeight=984; // moitié de l'écran déplié
         static List<Action> BuildTvIntroSteps()
         {
             var list=new List<Action>();
             Fixture Ligue1()=>App.Career.NextFixture();
             Fixture PremierLeague()=>App.Career.world.fixtures.Where(f=>f.league=="eng.1"&&!f.played).OrderBy(f=>f.day).First();
             list.Add(()=>{App.Career.EnsureWorld(App.Database);});
+            string film=Path.GetFileName(Output);
             foreach(var (clip,pick) in new (string,Func<Fixture>)[]{("tv-ligue1",Ligue1),("tv-premier-league",PremierLeague)}){
+                if(film.Contains("-pl")&&clip=="tv-ligue1"||film.Contains("-l1")&&clip=="tv-premier-league")continue; // un clip par film (délai)
                 string folder=null;int frames=Mathf.RoundToInt(TvFilmSeconds*TvFilmFps);
                 list.Add(()=>{Resize(TvFilmWidth,TvFilmHeight);var f=pick();audit.AppendLine(clip+" : "+f.league+" "+f.home+" - "+f.away+" ("+f.id+")");folder=Path.Combine(Output,clip);Directory.CreateDirectory(folder);Call("FilmTvIntro",f);});list.Add(()=>{});
                 for(int i=0;i<=frames;i++){int index=i;list.Add(()=>{if(index>0)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));if(index<frames)Call("TvIntroSeek",(float)index/TvFilmFps);});}
-                foreach(var s in Screens){var screen=s;foreach(var t in new[]{3.7f,6.1f,10.4f}){var time=t;
+                foreach(var s in Screens){var screen=s;foreach(var t in new[]{3.7f,6.1f}){var time=t;
                     list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{});
                     list.Add(()=>Call("TvIntroSeek",time));
                     list.Add(()=>Capture(screen.tag+"-"+clip+"-"+time.ToString("0.0",CultureInfo.InvariantCulture)));}}

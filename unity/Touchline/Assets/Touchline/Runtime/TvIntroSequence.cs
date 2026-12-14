@@ -34,7 +34,7 @@ namespace Touchline
         const float TvWipeStagger=.12f;    // entre deux volets (s)
         const float TvWipeDuration=1f;     // traversée d'un volet (s)
         const float TvMaxFrameStep=.1f;    // pas de temps maximal par image (s) : pas de saut après une image lente
-        const float TvBackdropOpacity=.94f;// fond du générique : laisse deviner le stade 3D derrière
+        const float TvBackdropOpacity=.97f;// fond du générique : laisse deviner le stade 3D derrière
         const float TvWipeAngle=14f;       // inclinaison des volets (degrés)
 
         sealed class TvTween{public float start,dur,a0,a1,s0,s1;public Vector2 from,to;public Func<float,float> ease;}
@@ -137,7 +137,7 @@ namespace Touchline
                 }catch(Exception e){Debug.LogWarning("Générique TV : "+e.Message);}
                 team.coach=team.club==Career.club&&!string.IsNullOrWhiteSpace(Career.manager)?Career.manager:"non communiqué";
                 int rank=briefing!=null&&briefing.HasResults?briefing.table.FindIndex(r=>r.club==team.club):-1;
-                team.rank=rank>=0?(rank+1)+(rank==0?"er":"e")+" · "+briefing.table[rank].points+" pts":"Classement à venir";
+                team.rank=rank>=0?(rank+1)+(rank==0?"er":"e")+" · "+briefing.table[rank].points+" pts":"à venir";
                 team.form=f!=null&&Career.world!=null?PrematchBriefing.Form(Career,f,team.club):"";
             }
             return d;
