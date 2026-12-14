@@ -9,7 +9,8 @@ namespace Touchline.Core
     // Mise a jour des effectifs depuis les sections « Current squad » de Wikipedia (CC BY-SA 4.0), recuperees par
     // tools/OpenData/fetch_wikipedia_squads.py. Logique pure et testee ; l'outil tools/SquadSync lit/ecrit les fichiers.
     [Serializable] public class WikiPlayer { public string name,wikiTitle,number,pos,nat,section,other,otherRaw,qid,birthDate,natName,posName,footName; public int heightCm; public bool captain; }
-    [Serializable] public class WikiClub { public string league,title,timestamp,lang,sourceOf,clubQid; public long revid; public WikiPlayer[] players=Array.Empty<WikiPlayer>(); }
+    [Serializable] public class WikiClub { public string league,title,timestamp,lang,sourceOf,clubQid; public long revid; public SeasonLink[] seasonLinks=Array.Empty<SeasonLink>(); public WikiPlayer[] players=Array.Empty<WikiPlayer>(); }
+    [Serializable] public class SeasonLink { public string lang,page,section,timestamp; public string[] links=Array.Empty<string>(); }
     [Serializable] public class WikiSquadFile { public string source,license,fetchedAt; public WikiClub[] clubs=Array.Empty<WikiClub>(); public string[] problems=Array.Empty<string>(); }
 
     [Serializable] public class ResolvedPlayer { public string status,qid,title,currentClub,currentClubRaw,p54Qid,p54Start,p54Club; public bool loan,retired; }
@@ -38,7 +39,7 @@ namespace Touchline.Core
         public const string RosterSourceLabel="Wikipédia (CC BY-SA 4.0), effectif actuel du club";
 
         enum Kind { Active, LoanOut, Youth }
-        sealed class Entry { public WikiClub club;public ClubData game;public WikiPlayer w;public Kind kind;public bool loanIn;public PlayerData match;public float score;public ClubData dest,parent;public string until; }
+        sealed class Entry { public WikiClub club;public ClubData game;public WikiPlayer w;public Kind kind;public bool loanIn;public PlayerData match;public float score;public ClubData dest,parent;public string until;public bool corroborated; }
 
         static readonly System.Text.RegularExpressions.Regex YouthSection=new System.Text.RegularExpressions.Regex("reserve|youth|academy|under|u-?\\d\\d|b team|second team|retired|\\bEDS\\b",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
         static readonly System.Text.RegularExpressions.Regex LoanSection=new System.Text.RegularExpressions.Regex("loan|away|elsewhere|other players",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
@@ -123,6 +124,12 @@ namespace Touchline.Core
                 }
             // Un meme joueur peut figurer deux fois dans un article (effectif et jeunes, ou prets) : on garde l'entree active, sinon la premiere.
             entries=entries.GroupBy(e=>e.club.title+"|"+OpenDataImporter.Norm(TitleName(e.w))).Select(g=>g.OrderBy(e=>e.kind==Kind.Active?0:e.kind==Kind.LoanOut?1:2).First()).ToList();
+            // Arrivee Wikidata confirmee par l'article de saison du club (section de transferts) : elle l'emporte sur la liste d'un autre club.
+            foreach(var e in entries.Where(e=>(e.w.section??"").StartsWith("Wikidata")))
+            {
+                var linked=new HashSet<string>(e.club.seasonLinks.SelectMany(l=>l.links??Array.Empty<string>()).Select(t=>OpenDataImporter.Norm(t)));
+                e.corroborated=linked.Contains(OpenDataImporter.Norm(TitleName(e.w)));
+            }
             foreach(var e in entries)
             {
                 string o=(e.w.other??"").Trim();
@@ -148,7 +155,7 @@ namespace Touchline.Core
                     bool sameClub=p.team==e.game.id;bool yearOk=bothYears&&yearW==py;
                     if(compat==1&&!sameClub&&!yearOk)continue;           // meme nom de famille et initiale : seulement avec l'annee de naissance ou dans le meme club
                     if(compat==2&&!sameClub&&!yearOk&&NameMatch.Tokens(p.name).Length<2)continue;
-                    float s=compat*10+(sameClub?5:0)+(yearOk?6:0)+(int.TryParse(e.w.number,out var no)&&no==p.number?1:0)+(e.kind==Kind.Active?.5f:0);
+                    float s=compat*10+(sameClub?5:0)+(yearOk?6:0)+(int.TryParse(e.w.number,out var no)&&no==p.number?1:0)+(e.kind==Kind.Active?.5f:0)+(e.corroborated?20f:0);
                     cand.Add((s,e,p));
                 }
             }
@@ -286,6 +293,7 @@ namespace Touchline.Core
             }
             return bs>=DestMinimum?best:null;
         }
+        static readonly System.Text.RegularExpressions.Regex ClubToken=new System.Text.RegularExpressions.Regex(@"\b(KV|FC|AFC|FK|SK|SV|CF|CD|UD|RC|AS|AC|SS|US|OGC|OSC|SC|BK|IF|FF)\b");
         static readonly System.Text.RegularExpressions.Regex YouthName=new System.Text.RegularExpressions.Regex(@"\b(B|II|III|U-?\d\d|Castilla|Reserves?|Youth|Academy|Jong|Primavera|Under-?\d\d)\b",System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
         // Plusieurs sources pour un meme club (anglais, francais, langue du pays) : la page modifiee en dernier qui est exploitable
@@ -302,25 +310,29 @@ namespace Touchline.Core
                 var sources=new List<WikiClub>{en};sources.AddRange(list.Where(c=>!string.IsNullOrEmpty(c.lang)&&c.lang!="en"&&c.sourceOf==en.title));
                 if(sources.Count==1){res.Add(en);continue;}
                 var own=clubMap.TryGetValue(en,out var g)&&squads.TryGetValue(g.id,out var l0)?l0:new List<PlayerData>();
-                bool Usable(WikiClub w)
+                // Une liste native n'est retenue que si elle est au moins aussi complete que la liste anglaise : les tableaux d'autres langues perdent parfois les joueurs sans article.
+                foreach(var w in sources)w.players=w.players.Where(p=>!ClubToken.IsMatch(TitleName(p))).ToArray();
+                (int act,float share) Stat(WikiClub w)
                 {
-                    var act=w.players.Where(p=>Classify(p,out _)==Kind.Active&&!(p.section??"").StartsWith("Wikidata")).ToList();
-                    if(act.Count<MinActiveToTrust)return false;
-                    int m=own.Count(pl=>act.Any(a=>NameMatch.Compat(TitleName(a),pl.name)>0||NameMatch.Compat(a.name,pl.name)>0));
-                    return own.Count==0||m>=MinMatchedShare*own.Count;
+                    var a=w.players.Where(p=>Classify(p,out _)==Kind.Active&&!(p.section??"").StartsWith("Wikidata")).ToList();
+                    int m=own.Count(pl=>a.Any(x=>NameMatch.Compat(TitleName(x),pl.name)>0||NameMatch.Compat(x.name,pl.name)>0));
+                    return (a.Count,own.Count==0?1f:m/(float)own.Count);
                 }
+                var stat=sources.ToDictionary(w=>w,Stat);
+                bool Basic(WikiClub w)=>stat[w].act>=MinActiveToTrust&&stat[w].share>=MinMatchedShare;
+                bool Usable(WikiClub w)=>Basic(w)&&(w==en||!Basic(en)||(stat[w].act>=.9f*stat[en].act&&stat[w].share>=stat[en].share));
                 var ok=sources.Where(Usable).OrderByDescending(w=>w.timestamp??"",StringComparer.Ordinal).ToList();
                 WikiClub chosen;
                 if(ok.Count>0)
                 {
-                    var b=ok[0];chosen=new WikiClub{league=en.league,title=en.title,timestamp=b.timestamp,revid=b.revid,lang=null,clubQid=en.clubQid,players=b.players.ToArray()};
+                    var b=ok[0];chosen=new WikiClub{league=en.league,title=en.title,timestamp=b.timestamp,revid=b.revid,lang=null,clubQid=en.clubQid,seasonLinks=en.seasonLinks,players=b.players.ToArray()};
                     if(rep!=null&&b!=en)rep.problems.Add("source retenue pour "+en.title+" : "+b.lang+" "+b.title+" ("+b.timestamp+")");
                 }
                 else
                 {
                     var seen=new HashSet<string>();var ps=new List<WikiPlayer>();
                     foreach(var w in sources.OrderByDescending(w=>w.timestamp??"",StringComparer.Ordinal))foreach(var p in w.players)if(seen.Add(string.IsNullOrEmpty(p.qid)?OpenDataImporter.Norm(TitleName(p)):p.qid))ps.Add(p);
-                    chosen=new WikiClub{league=en.league,title=en.title,timestamp=sources.Max(w=>w.timestamp??""),revid=en.revid,clubQid=en.clubQid,players=ps.ToArray()};
+                    chosen=new WikiClub{league=en.league,title=en.title,timestamp=sources.Max(w=>w.timestamp??""),revid=en.revid,clubQid=en.clubQid,seasonLinks=en.seasonLinks,players=ps.ToArray()};
                 }
                 var have=new HashSet<string>(chosen.players.Select(p=>OpenDataImporter.Norm(TitleName(p))));var haveQ=new HashSet<string>(chosen.players.Where(p=>!string.IsNullOrEmpty(p.qid)).Select(p=>p.qid));
                 var extra=sources.SelectMany(w=>w.players).Where(p=>(p.section??"").StartsWith("Wikidata")&&!have.Contains(OpenDataImporter.Norm(TitleName(p)))&&(string.IsNullOrEmpty(p.qid)||!haveQ.Contains(p.qid))).GroupBy(p=>OpenDataImporter.Norm(TitleName(p))).Select(x=>x.First());
