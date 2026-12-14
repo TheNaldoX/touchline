@@ -103,6 +103,7 @@ namespace Touchline
             QaShot("bureau");
             if(QaProbe.TextValue("-qa-scenario","")=="national"){yield return QaNationalRoutine(metrics,pass);yield break;} // parcours « sélection » (QaNationalScenario.cs)
             if(QaProbe.TextValue("-qa-scenario","")=="sponsors"){yield return QaSponsorRoutine(metrics,pass);yield break;} // parcours « partenariats » (QaSponsorScenario.cs)
+            if(QaProbe.TextValue("-qa-scenario","")=="ui"){yield return QaInterfaceRoutine(metrics,pass);yield break;} // parcours « refonte » (QaInterfaceScenario.cs)
             foreach(var screen in new[]{"Effectif","Direction","Statistiques","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}
             yield return QaScreen("Tactique-roles",()=>{tacticalTab="Rôles";Navigate("Tactique");});tacticalTab="Composition";
             yield return QaScreen("Tactique-phases",()=>{tacticalTab="Phases";Navigate("Tactique");});

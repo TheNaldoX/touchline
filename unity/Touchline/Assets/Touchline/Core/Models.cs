@@ -225,7 +225,7 @@ namespace Touchline.Core
         [NonSerialized] public string[] fitPositions;[NonSerialized] public string fitLevels,fitPosition;[NonSerialized] public PlayerData fitData;[NonSerialized] public string fitRole;[NonSerialized] public float fitValue;
     }
     [Serializable] public class BallState
-    {
+    { public float keeperScreenDelay; /* s : retard de réaction du gardien masqué sur la frappe en cours (0 hors tir) */
         public Point position, previous, start, end, setupStart, velocity, controlOrigin;
         public float verticalVelocity, controlElapsed, controlDuration;
         public float height=.11f, previousHeight=.11f, startHeight=.11f, endHeight=.11f, elapsed, duration, loft, setupHeight=.11f, releaseDelay=.18f;

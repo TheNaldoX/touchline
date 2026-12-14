@@ -7,7 +7,7 @@ namespace Touchline.Core
         Point AnticipateKeeperShot(Actor keeper,Point formationTarget)
         {
             var ball=State.ball;
-            float reaction=.14f+(100-Skill(keeper,"gkReflexes"))*.002f;
+            float reaction=KeeperReactionTime(Skill(keeper,"gkReflexes"))+ball.keeperScreenDelay;
             float dx=ball.end.x-ball.start.x;
             if(ball.kind!="shot"||ball.side==keeper.side||ball.elapsed<=reaction||Math.Abs(dx)<.0001f)return formationTarget;
             // Do not dive towards a clamped imaginary intercept when the
