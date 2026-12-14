@@ -75,6 +75,7 @@ namespace Touchline
             QaProbe.Context="create-career";launchDraftManager="QA";launchBusy=true;yield return CreateLaunchCareerSteps();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
             if(!careerSelected){QaProbe.Mark("ERROR","career not created");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("bureau");
+            if(QaProbe.TextValue("-qa-scenario","")=="national"){yield return QaNationalRoutine(metrics,pass);yield break;} // parcours « sélection » (QaNationalScenario.cs)
             foreach(var screen in new[]{"Effectif","Direction","Statistiques","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}
             yield return QaScreen("Tactique-roles",()=>{tacticalTab="Rôles";Navigate("Tactique");});tacticalTab="Composition";
             yield return QaScreen("Tactique-phases",()=>{tacticalTab="Phases";Navigate("Tactique");});

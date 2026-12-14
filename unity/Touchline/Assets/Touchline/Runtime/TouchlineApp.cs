@@ -36,7 +36,7 @@ namespace Touchline
 
             if(Input.GetKeyDown(KeyCode.Escape))LaunchBack();
             if(!launchMenuVisible&&page=="Match"&&arena!=null)RefreshBroadcastVisibility();
-            if(!launchMenuVisible&&!delegatingMatch&&page=="Match"&&arena!=null&&Time.unscaledTime-refreshAt>.2f){refreshAt=Time.unscaledTime;var m=Career.match;int medical=Career.life.medical.Count;Career.ProcessMedicalEvents(Database);if(Career.life.medical.Count>medical){arena.Paused=true;SaveSoon();if(!m.finished)MatchMedicalAlert(Career.life.medical.Skip(medical).ToArray());}UpdateMatchClock(m);if(playback!=null)playback.text=m.finished?"Retour au club":m.halfTime?"Deuxième mi-temps":arena.Paused?"Reprendre":"Pause";UpdatePendingBanner();if(arena.QuietPresentation)RefreshBroadcastData();comment.text=LiveCommentary(m);if(m.finished&&!Career.life.recordedMatch){Career.RecordMatch(Database);Save();}}
+            if(!launchMenuVisible&&!delegatingMatch&&page=="Match"&&arena!=null&&Time.unscaledTime-refreshAt>.2f){refreshAt=Time.unscaledTime;var m=Career.match;int medical=Career.life.medical.Count;Career.ProcessMedicalEvents(Database);if(Career.life.medical.Count>medical){arena.Paused=true;SaveSoon();if(!m.finished)MatchMedicalAlert(Career.life.medical.Skip(medical).ToArray());}UpdateMatchClock(m);if(playback!=null)playback.text=m.finished?FinishedMatchExit(m):m.halfTime?"Deuxième mi-temps":arena.Paused?"Reprendre":"Pause";UpdatePendingBanner();if(arena.QuietPresentation)RefreshBroadcastData();comment.text=LiveCommentary(m);if(m.finished&&!Career.life.recordedMatch){Career.RecordMatch(Database);Save();}}
         }
         bool ApplyViewport()
         {
@@ -100,7 +100,7 @@ namespace Touchline
             // Share needs within a screen, never across rebuilds after a manager decision.
             overviewCache=null;overviewKey=null;
             if(launchMenuVisible){BuildLaunchMenu();return;}
-            ObserveContractPersistence();var initializationBefore=InitializationStamp();Career.EnsureLife(Database);Career.SetTacticContext(page=="Tactique"&&tacticNational,Database);RememberPage();
+            ObserveContractPersistence();var initializationBefore=InitializationStamp();Career.EnsureLife(Database);Career.SetTacticContext(page=="Tactique"&&tacticNational||NationalMatchLive&&(page=="Match"||page=="Tactique"),Database);RememberPage();
             if(Career.world!=null&&Career.world.managerStatus!="employed"&&!new[]{"Club","Carrière","Sélection","Messages","Réglages","Changer de club"}.Contains(page))page="Carrière";
             if(page!="Match"&&presentationPending){CancelPresentation();if(anthem!=null)anthem.Stop();}
             BuildShell();
@@ -142,7 +142,7 @@ namespace Touchline
             var space=new Image{name="match-viewport",scaleMode=ScaleMode.StretchToFill};space.AddToClassList("match-viewport");content.Add(space);arena.BindViewport(space);BuildBroadcastUI(space);comment=new Label();comment.AddToClassList("commentary");content.Add(comment);
             matchPending=Button(content,"",()=>Navigate("Tactique"));matchPending.name="match-pending-substitutions";matchPending.AddToClassList("pending-match-banner");UpdatePendingBanner();
             MatchMentalityShortcut();MatchPlanShortcut();
-            var controls=Row(content,"match-controls");playback=Button(controls,"Reprendre",()=>{if(Career.match.finished){Navigate("Club");return;}if(Career.match.halfTime){arena.Simulation.ResumeHalf();arena.Paused=false;}else arena.Paused=!arena.Paused;});playback.name="match-playback";playback.AddToClassList("primary");Button(controls,"Consignes",MatchInstructionPanel).name="match-instructions-open";Button(controls,"Banc",MatchBench).name="match-bench-open";Button(controls,"Analyse",MatchAnalysis);Button(controls,"Options du match",MatchOptions);Button(controls,"Bureau",()=>Navigate("Club"));
+            var controls=Row(content,"match-controls");playback=Button(controls,"Reprendre",()=>{if(Career.match.finished){LeaveFinishedMatch();return;}if(Career.match.halfTime){arena.Simulation.ResumeHalf();arena.Paused=false;}else arena.Paused=!arena.Paused;});playback.name="match-playback";playback.AddToClassList("primary");Button(controls,"Consignes",MatchInstructionPanel).name="match-instructions-open";Button(controls,"Banc",MatchBench).name="match-bench-open";Button(controls,"Analyse",MatchAnalysis);Button(controls,"Options du match",MatchOptions);Button(controls,"Bureau",()=>Navigate("Club"));
             if(Career.match.clock==0){var intro=Button(controls,"Avant-match",()=>{presentationPending=true;ShowPresentation();});intro.name="prematch-replay";}
             if(presentationPending)ShowPresentation();
         }

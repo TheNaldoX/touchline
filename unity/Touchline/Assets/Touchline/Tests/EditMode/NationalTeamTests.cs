@@ -222,5 +222,29 @@ namespace Touchline.Tests
             sim.PlayToEnd();c.RecordMatch(db);Assert.IsTrue(f.played);Assert.IsTrue(f.viaEngine);CollectionAssert.AreEqual(club,c.lineup);Assert.AreEqual(11,c.NationalStateView.lineup.Count);
             Assert.AreEqual("#1d3f8f",Career.NationColor("France"));Assert.IsNull(Career.NationColor("c1"));
         }
+        // Parcours complet d'un match de sélection en 3D (QA : Runtime/QaNationalScenario.cs) : convocation, coup d'envoi, remplacement à la pause
+        // depuis la liste (même convoqué, même sans club), fin du match, puis résultat, Elo et calendrier mis à jour par RecordMatch.
+        [Test] public void ArenaMatchFromCallUpToEloAndCalendar()
+        {
+            c.NationalDayForTests(db);c.AppointNationalManager(db,"France");c.SetNationalSquad(db,c.NationalSquadIds(db));
+            var f=c.NextNationalFixture();c.life.day=f.day;c.life.nextFixture=int.MaxValue;c.NationalDayForTests(db);Assert.AreSame(f,c.PendingNationalFixture());
+            string opponent=f.home=="France"?f.away:f.home;float elo=c.Elo("France"),eloOpponent=c.Elo(opponent);int mails=c.life.messages.Count;
+            var sim=c.StartNationalArenaMatch(db,11);int guard=0;while(!sim.State.halfTime&&guard++<400)sim.Advance(30);Assert.IsTrue(sim.State.halfTime);
+            var onPitch=sim.State.actors.Where(a=>a.side==0).Select(a=>a.id).ToList();
+            var bench=sim.State.homeSquad.First(id=>!onPitch.Contains(id)&&!db.Find(id).Goalkeeper&&db.Find(id).team==c.club);
+            var person=c.life.players.First(x=>x.id==bench);person.dutyUntil=c.life.day+5;   // convoqué : absent du club, pas de la sélection
+            var outsider=db.players.First(p=>p.team==c.club&&p.nationality!="France").id;
+            Assert.IsNotNull(c.LineupRestriction(db,5,outsider),"un joueur du club non convoqué n'entre pas en sélection");
+            c.world.managerStatus="unemployed";Assert.IsNull(c.LineupRestriction(db,5,bench),"sélectionneur sans club, convoqué en devoir international");
+            c.AssignTacticalPlayer(db,5,bench);c.world.managerStatus="employed";
+            sim.ResumeHalf();sim.PlayToEnd();Assert.IsTrue(sim.State.used.Contains(bench)||sim.State.actors.Any(a=>a.side==0&&a.id==bench),"remplacement effectué");
+            c.RecordMatch(db);
+            Assert.IsTrue(f.played);Assert.IsTrue(f.viaEngine);Assert.IsNull(c.PendingNationalFixture());Assert.AreNotSame(f,c.NextNationalFixture());
+            bool home=f.home=="France";Assert.AreEqual(sim.State.score[home?0:1],f.hg);Assert.AreEqual(sim.State.score[home?1:0],f.ag);
+            int ours=sim.State.score[0],theirs=sim.State.score[1];
+            if(ours!=theirs||Math.Abs(elo-eloOpponent)>1)Assert.AreNotEqual(elo,c.Elo("France"),"Elo mis à jour");
+            if(ours>theirs)Assert.Greater(c.Elo("France"),elo);if(ours<theirs)Assert.Less(c.Elo("France"),elo);
+            Assert.IsTrue(c.life.messages.Skip(mails).Any(m=>m.subject.StartsWith("Sélection :")),"courrier de la fédération");
+        }
     }
 }
