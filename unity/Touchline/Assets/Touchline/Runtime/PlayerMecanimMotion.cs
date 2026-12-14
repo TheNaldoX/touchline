@@ -417,6 +417,8 @@ namespace Touchline
                 default:return 0; // Multi-clip falls, turns and variable foot controls retain their own timing.
             }
         }
+        // Côté (étiquette du maillage) du pied de frappe du geste capturé en cours ; pour les tests de contact.
+        public bool KickingFootIsRigLeft=>HumanSidesSwapped?!leftFootedNow:leftFootedNow;
         void MecanimPassContact(Actor actor,float remaining)
         {
             // Older saved actions may have no contact metadata; leave their capture untouched.
@@ -430,7 +432,10 @@ namespace Touchline
             float elapsed=duration-remaining;
             float weight=1-Mathf.SmoothStep(0,1,Mathf.Abs(elapsed-contact)/blendWindow);
             if(weight<=0)return;
-            bool rigLeft=(strike||mecanimActionKey==CapturedInsidePass)&&HumanSidesSwapped?!leftFootedNow:leftFootedNow;
+            // Les clips frappent du pied anatomique ; les os « .L » du maillage sont du côté droit quand HumanSidesSwapped. Sans cette
+            // inversion pour les clips Mixamo, la correction tirait le pied d'appui posé vers le ballon (0,2 à 0,4 m de glissement)
+            // pendant que le pied de frappe passait à côté.
+            bool rigLeft=KickingFootIsRigLeft;
             var foot=Limb(rigLeft?"L":"R").foot;
             var ball=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
             if(Vector3.ProjectOnPlane(ball-transform.position,Vector3.up).sqrMagnitude<minBallOffset*minBallOffset)return;

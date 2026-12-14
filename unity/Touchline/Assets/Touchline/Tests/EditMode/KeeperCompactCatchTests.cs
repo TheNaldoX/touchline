@@ -115,15 +115,17 @@ namespace Touchline.Tests
             try{
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="blend",heightCm=182},0,0,Color.yellow);
                 var actor=new Actor{slot=0,action="dive",actionKind="save-catch",actionSequence=1,actionTime=1,actionContactTime=.2f,actionHeight=height,diveSide=side};
-                Vector3 previous=Vector3.zero;Quaternion previousRotation=Quaternion.identity;
+                Vector3 previous=Vector3.zero;Quaternion previousRotation=Quaternion.identity;string previousClip=null;
                 for(int step=0;step<=50;step++){
                     float x=side*(.47f+step*.01f);actor.actionTarget=new Point(x,.3f);var ball=new Vector3(x,height,.3f);
                     view.ResetPresentation();view.Render(actor,1,.01f,ball);
                     var body=go.transform.Find("Rig");
                     Assert.Less(Vector3.Distance(view.HeldBallPosition,ball),.17f,"Contact at lateral offset "+x);
-                    if(step>0){Assert.Less(Vector3.Distance(body.localPosition,previous),.055f);Assert.Less(Quaternion.Angle(body.localRotation,previousRotation),4);}
+                    // La continuité se mesure dans la bande de fondu, entre deux poses du même geste : à la sortie de la zone compacte
+                    // (.48 m) une prise basse passe de la prise repliée au plongeon, geste choisi une fois au début de l'action.
+                    if(step>0&&view.MecanimGestureClip==previousClip){Assert.Less(Vector3.Distance(body.localPosition,previous),.055f);Assert.Less(Quaternion.Angle(body.localRotation,previousRotation),4);}
                     Assert.GreaterOrEqual(view.FootPosition(true).y,.05f);Assert.GreaterOrEqual(view.FootPosition(false).y,.05f);
-                    previous=body.localPosition;previousRotation=body.localRotation;
+                    previous=body.localPosition;previousRotation=body.localRotation;previousClip=view.MecanimGestureClip;
                 }
             }finally{Object.DestroyImmediate(go);}
         }

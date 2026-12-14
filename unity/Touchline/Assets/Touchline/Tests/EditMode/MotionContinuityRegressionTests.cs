@@ -37,6 +37,7 @@ namespace Touchline.Tests
         }
 
         const float MaximumPlantStep=.9f;    // m à la taille standard : un pas d'appui depuis la foulée d'approche
+        const float GroundedAnkleHeight=.10f; // m à la taille standard : cheville du pied posé à plat
         const float MaximumPlantedSlide=.05f; // m : glissement toléré du pied d'appui posé, jusqu'au contact
         [TestCase(false)][TestCase(true)]
         public void PlantFromApproachRemainsStableThroughoutKickWindup(bool left)
@@ -47,12 +48,12 @@ namespace Touchline.Tests
                 for(int frame=0;frame<50;frame++){actor.previous=actor.position;actor.position+=actor.velocity/60;view.Render(actor,1,1f/60);}
                 // Les étiquettes .L/.R du maillage peuvent être inversées par rapport aux côtés anatomiques (HumanSidesSwapped) :
                 // l'appui est le pied anatomique opposé au pied de frappe, comme dans MecanimStrikeSupport.
-                bool kickName=PlayerView.HumanSidesSwapped?!left:left;
+                bool kickName=PlayerView.HumanSidesSwapped?!left:left;Assert.AreEqual(kickName,view.KickingFootIsRigLeft);
                 var support=view.FootPosition(!kickName);actor.previous=actor.position;actor.velocity=new Point();actor.action="kick";actor.actionKind="pass";actor.actionSequence=1;
                 var ball=new Vector3(actor.position.x,.11f,actor.position.z+.42f);actor.actionTarget=new Point(ball.x,ball.z);actor.actionHeight=ball.y;
                 // À l'entrée, les deux pieds sont en l'air (phase de vol de la course à 3,5 m/s) : l'appui ne peut pas « garder sa place »,
                 // il doit faire un pas, se poser avant l'impact, puis ne plus glisser jusqu'au contact (0,18 s).
-                float groundedHeight=.125f*go.transform.localScale.y,plantedSlide=0,step=0;bool planted=false;Vector3 plant=default;int plantFrame=-1;
+                float groundedHeight=GroundedAnkleHeight*go.transform.localScale.y,plantedSlide=0,step=0;bool planted=false;Vector3 plant=default;int plantFrame=-1;
                 TestContext.WriteLine($"entry support={support.ToString("F3")} kick={view.FootPosition(kickName).ToString("F3")} root={go.transform.position.ToString("F3")} ball={ball.ToString("F3")}");
                 for(int frame=0;frame<=18;frame++){
                     actor.actionTime=.64f-frame*.01f;view.Render(actor,1,.01f,ball);
@@ -61,7 +62,7 @@ namespace Touchline.Tests
                     if(!planted&&foot.y<groundedHeight){planted=true;plant=foot;plantFrame=frame;}
                     if(planted)plantedSlide=Mathf.Max(plantedSlide,Vector3.ProjectOnPlane(foot-plant,Vector3.up).magnitude);
                     else step=Vector3.ProjectOnPlane(foot-support,Vector3.up).magnitude;
-                    if(frame%3==0)TestContext.WriteLine($"f={frame} support={foot.ToString("F3")} root={go.transform.position.ToString("F3")} {(frame%9==0?view.MotionDiagnostics:"")}");
+                    if(frame%2==0)TestContext.WriteLine($"f={frame} support={foot.ToString("F3")} kick={view.FootPosition(kickName).ToString("F3")} {(frame%9==0?view.MotionDiagnostics:"")}");
                 }
                 TestContext.WriteLine($"plantFrame={plantFrame} step={step:F3} plantedSlide={plantedSlide:F3}");
                 Assert.IsTrue(planted&&plantFrame<=14,"The support foot must be planted before the impact");
