@@ -17,6 +17,7 @@ namespace Touchline
             return button;
         }
         float PlayerFitness(PlayerData p)=>Career.match?.actors.FirstOrDefault(a=>a.id==p.id)?.fitness??p.fitness;
+        string profileStartTab; // onglet ouvert au prochain affichage d’une fiche (QA, liens directs)
         public void PlayerProfile(string id)=>PlayerProfile(id,null);
         public void PlayerProfile(string id,Action returnToContext,string returnLabel="Retour à l’analyse")
         {
@@ -43,7 +44,7 @@ namespace Touchline
                 body.name="profile-body";switch(tab){case "Attributs":ProfileAttributes(body,p,knowledge);break;case "Statistiques":ProfileStats(body,p);break;case "Progression":ProfileProgress(body,p);break;case "Contrat":ProfileContract(body,p);break;case "Relations":ProfileRelations(body,p);break;case "Sources":ProfileProvenance(body,p,knowledge);break;default:ProfileOverview(body,p,knowledge);break;}
                 AnimateEntry(body);
             }
-            foreach(var tab in new[]{"Vue d’ensemble","Attributs","Progression","Statistiques","Contrat","Relations","Sources"})Button(tabs,tab,()=>Show(tab));Show("Vue d’ensemble");
+            foreach(var tab in new[]{"Vue d’ensemble","Attributs","Progression","Statistiques","Contrat","Relations","Sources"})Button(tabs,tab,()=>Show(tab));Show(profileStartTab??"Vue d’ensemble");profileStartTab=null;
             var actions=Row(panel,"profile-actions");if(returnToContext!=null)Button(actions,returnLabel,returnToContext);Button(actions,"Comparer",()=>ComparePlayer(id)).name="profile-compare";var pin=Button(actions,Career.IsFavourite(id)?"★ Favori":"☆ Épingler",null);pin.name="profile-favourite";pin.clicked+=()=>{bool now=Career.ToggleFavourite(id);SaveSoon();pin.text=now?"★ Favori":"☆ Épingler";Toast(p.name+(now?" ajouté aux favoris":" retiré des favoris"));};if(Career.world!=null&&Career.world.managerStatus=="employed"){if(own){PlayerManagementButton(actions,Career.HasActiveLoan(id)?"Contrat de prêt":"Contrat / prolonger",()=>TransferDialog(id));PlayerManagementButton(actions,"SMS / Appeler",()=>Conversation(id)).AddToClassList("primary");}else if(p.team!="retired"){var observe=Button(actions,"Observer",()=>{try{Career.Scout(Database,id);SaveSoon();PlayerProfile(id,returnToContext,returnLabel);}catch(Exception e){Message(e.Message);}});bool observing=Career.ReportFor(id)?.confidence<90;observe.SetEnabled(PlayerManagementAvailable&&!observing&&knowledge<90);if(!PlayerManagementAvailable)observe.tooltip="L’observation pourra être lancée lorsque vos décisions de manager seront disponibles, après le match ou votre retour en poste.";observe.text=observing?"Observation en cours":knowledge>=90?"Rapport complet":report!=null?"Actualiser l’observation":"Observer";Button(actions,Career.shortlist.Contains(id)?"★ Suivi":"☆ Suivre",()=>{Career.ToggleShortlist(id);SaveSoon();PlayerProfile(id,returnToContext,returnLabel);});PlayerManagementButton(actions,"Négocier",()=>TransferDialog(id)).AddToClassList("primary");}}
         }
         static string Stars(float rating,float baseline)=>ClubRatingScale.Stars(rating,baseline);
@@ -88,6 +89,13 @@ namespace Touchline
             var announced=Career.world==null?null:Career.AnnouncedFreeAgentRelease(Database,p.id);if(announced!=null){Text(body,"Libération annoncée · "+(string.IsNullOrEmpty(announced.contractEndsOn)?"échéance contractuelle individuelle non vérifiée, disponibilité appliquée à la borne estivale de simulation":"contrat annoncé jusqu’au "+DateTime.Parse(announced.contractEndsOn).ToString("dd MMM yyyy",French)),"notice");Text(body,"Source : "+announced.sourceUrl+" · publication "+announced.announcedAt,"footnote");if(Career.CanPrecontract(Database,p.id))PlayerManagementButton(body,"Discuter d’un précontrat",()=>TransferDialog(p.id)).AddToClassList("primary");}
             if(p.team==Career.club&&Career.world!=null&&!Career.HasActiveLoan(p.id)){var row=Row(body);PlayerManagementButton(row,"Proposer un prêt",()=>YouthLoanDialog(p.id));PlayerManagementButton(row,"Proposer à la vente",()=>RunDecision(()=>Career.ListForSale(Database,p.id)));}
         }
+        // Radar FM : forme du joueur d'un coup d'œil ; la zone claire montre le haut de la fourchette du recruteur.
+        void ProfileRadar(VisualElement body,PlayerData p)
+        {
+            var axes=Career.PlayerRadar(Database,p.id);if(axes.Count(a=>a.known)<3)return;
+            var card=Card(body,"radar-card");card.name="profile-radar";Text(card,"PROFIL","eyebrow");var chart=new RadarChartElement();chart.name="profile-radar-chart";card.Add(chart);chart.SetSeries(axes);
+            if(axes.Any(a=>a.known&&a.high-a.low>=1))Text(card,"Zone claire : haut de la fourchette estimée. Elle se resserre avec les observations.","footnote");
+        }
         static void ProfileFact(VisualElement parent,string label,string value){var row=Row(parent,"profile-fact");Text(row,label,"profile-fact-label");Text(row,value,"profile-fact-value");}
         void ProfileRelations(VisualElement body,PlayerData p)
         {
@@ -98,7 +106,7 @@ namespace Touchline
         }
         void ProfileAttributes(VisualElement body,PlayerData p,int knowledge)
         {
-            bool exact=Career.revealAttributes||p.team==Career.club;Text(body,knowledge<40?"Attributs masqués · observation nécessaire":exact?"Attributs sur 20 · évaluation de simulation":"Rapport du recruteur · fourchettes estimées sur 20","muted");var columns=Row(body,"attribute-columns");
+            bool exact=Career.revealAttributes||p.team==Career.club;Text(body,knowledge<40?"Attributs masqués · observation nécessaire":exact?"Attributs sur 20 · évaluation de simulation":"Rapport du recruteur · fourchettes estimées sur 20","muted");ProfileRadar(body,p);var columns=Row(body,"attribute-columns");
             var groups=new[]{("Technique",new[]{"ballControl|Contrôle","dribbling|Dribble","shortPassing|Passes courtes","longPassing|Passes longues","finishing|Finition","shotPower|Puissance de frappe","longShots|Tirs de loin","crossing|Centres","headingAccuracy|Jeu de tête","standingTackle|Tacle debout","slidingTackle|Tacle glissé","freeKickAccuracy|Coups francs","fkAccuracy|Coups francs","penalties|Penalty","curve|Effet","volleys|Reprises"}),
                 ("Mental",new[]{"vision|Vision du jeu","composure|Sang-froid","reactions|Réactivité","positioning|Placement offensif","defensiveAwareness|Placement défensif","interceptions|Anticipation des passes","aggression|Agressivité"}),
                 ("Physique",new[]{"acceleration|Accélération","sprintSpeed|Vitesse","agility|Agilité","balance|Équilibre","stamina|Endurance","strength|Puissance","jumping|Détente"}),

@@ -1656,3 +1656,29 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .narrow .tv-key-club { width: 100%; margin-bottom: 8px; }
 .narrow .tv-sting { padding: 8px; }
 .logo-pack-path { font-size: 13px; padding: 8px; margin: 8px 0; background-color: rgb(16,32,44); border-radius: 4px; white-space: normal; }
+/* Recrutement : suivis, détection, radar */
+.narrow .recruit-workspace .recruit-tabs { flex-wrap: wrap; }
+.narrow .recruit-workspace .recruit-tabs > Button { flex-basis: 23%; flex-grow: 1; min-height: 42px; height: 42px; margin-bottom: 4px; font-size: 12px; }
+.watch-summary { margin-bottom: 4px; }
+.watch-card { padding: 12px; margin-bottom: 10px; border-left-width: 4px; border-left-color: rgb(46, 66, 81); }
+.watch-card-urgent { border-left-color: rgb(242, 198, 119); }
+.watch-head { flex-direction: row; align-items: center; }
+.watch-identity { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.watch-identity > Label { white-space: normal; }
+.watch-badges { flex-direction: row; flex-wrap: wrap; margin: 6px 0 2px; }
+.watch-badge { font-size: 12px; padding: 2px 8px; margin: 0 5px 4px 0; border-radius: 10px; background-color: rgb(36, 54, 72); color: rgb(190, 208, 222); -unity-font-style: bold; }
+.watch-badge-alert { background-color: rgb(92, 66, 20); color: rgb(255, 214, 140); }
+.watch-badge-gem { background-color: rgb(28, 78, 60); color: rgb(156, 233, 196); }
+.watch-stars { flex-direction: row; flex-wrap: wrap; margin: 4px 0; }
+.watch-star-line { font-size: 14px; color: rgb(255, 205, 90); margin-right: 14px; white-space: normal; }
+.watch-facts { flex-direction: row; flex-wrap: wrap; margin: 2px 0 4px; }
+.watch-fact { flex-basis: 24%; flex-grow: 1; min-width: 110px; margin: 0 6px 6px 0; }
+.watch-fact-value { font-size: 14px; color: rgb(232, 240, 246); white-space: normal; }
+.narrow .watch-fact { flex-basis: 45%; min-width: 0; }
+.radar-card { padding: 10px; align-items: center; }
+.radar-chart { width: 100%; max-width: 360px; height: 300px; }
+.radar-label { font-size: 11px; color: rgb(190, 208, 222); -unity-text-align: middle-center; white-space: normal; }
+.radar-legend { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.radar-legend-a { color: rgb(77, 176, 250); margin-right: 12px; }
+.radar-legend-b { color: rgb(250, 158, 64); }
+.watch-panel .recruit-hub-section { flex-basis: auto; flex-grow: 0; margin-right: 0; }

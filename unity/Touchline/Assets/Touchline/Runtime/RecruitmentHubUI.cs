@@ -37,7 +37,7 @@ namespace Touchline
             var shortcuts=Row(parent,"recruit-hub-shortcuts");
             HubAction(shortcuts,"Joueurs libres","recruit-hub-free",()=>OpenRecruitmentMarket(market:"Libres"));
             HubAction(shortcuts,"Précontrats ≤ 6 mois","recruit-hub-precontracts",()=>OpenRecruitmentMarket(market:"Fin de contrat ≤ 6 mois"));
-            HubAction(shortcuts,"Ma sélection","recruit-hub-shortlist",()=>OpenRecruitmentMarket(market:"Ma sélection"));
+            HubAction(shortcuts,"Suivis ("+Career.shortlist.Count+")","recruit-hub-shortlist",()=>{recruitmentTab="Suivis";Build();});HubAction(shortcuts,"Pépites et détection","recruit-hub-gems",()=>{recruitmentTab="Détection";Build();});
             if(Career.Staff("scout").wage<=0)Text(parent,"Aucun recruteur en poste : embauchez un membre du staff pour lancer vos missions.","recruit-hub-detail");
 
             var columns=Row(parent,"recruit-hub-columns");
