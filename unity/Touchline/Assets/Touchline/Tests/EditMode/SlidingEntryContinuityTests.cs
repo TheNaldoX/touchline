@@ -17,7 +17,8 @@ namespace Touchline.Tests
                 for(int i=0;i<warmFrames;i++){actor.previous=actor.position;actor.position+=actor.velocity*(1f/fps);actor.stride+=4.8f/fps;view.Render(actor,1,1f/fps);}
                 var bones=go.GetComponentsInChildren<Transform>();string[] names={"upperleg01.L","upperleg01.R","lowerleg01.L","lowerleg01.R","foot.L","foot.R","wrist.L","wrist.R"};
                 var joints=names.Select(n=>bones.Single(b=>b.name==n)).ToArray();var before=joints.Select(j=>go.transform.InverseTransformPoint(j.position)).ToArray();
-                var root=go.transform.position;var ball=root+new Vector3(side*.12f,.11f,.14f);
+                // Le point de contact se définit depuis la position simulée (autoritaire), pas depuis la racine affichée lissée qui la suit avec retard.
+                var root=go.transform.position;var ball=new Vector3(actor.position.x,0,actor.position.z)+new Vector3(side*.12f,.11f,.14f);
                 actor.previous=actor.position;actor.action="slide";actor.actionKind=MatchSimulation.SlidingDuel;actor.actionSequence=1;actor.actionTime=MatchSimulation.SlidingDuelDuration;actor.actionContactTime=MatchSimulation.SlidingDuelContact;actor.diveSide=side;actor.actionTarget=new Point(ball.x,ball.z);actor.actionHeight=.11f;
                 view.Render(actor,1,1f/fps,ball);
                 var steps=joints.Select((j,i)=>Vector3.Distance(before[i],go.transform.InverseTransformPoint(j.position))*go.transform.localScale.y).ToArray();
