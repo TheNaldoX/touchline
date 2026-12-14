@@ -60,6 +60,13 @@ namespace Touchline
         public static InterviewSet Build(Transform parent,BroadcastGrade grade,string manager,Color tracksuit,Color trim,Color broadcaster,Color broadcasterInk,Color broadcasterAccent,string code,IList<string> marks,int quality)
         {
             var set=new GameObject("Interview set").AddComponent<InterviewSet>();set.transform.SetParent(parent,false);set.grade=grade;
+            try{set.Assemble(manager,tracksuit,trim,broadcaster,broadcasterInk,broadcasterAccent,code,marks,quality);}
+            catch{Destroy(set.gameObject);throw;} // pas de plateau à moitié construit
+            return set;
+        }
+        void Assemble(string manager,Color tracksuit,Color trim,Color broadcaster,Color broadcasterInk,Color broadcasterAccent,string code,IList<string> marks,int quality)
+        {
+            var set=this;
             set.BuildBackdrop(broadcaster,broadcasterInk,broadcasterAccent,marks);
             var coachKit=MatchKit.Plain(tracksuit);coachKit.trim=trim;coachKit.shorts=tracksuit*.7f;coachKit.socks=tracksuit*.7f;coachKit.printFill=coachKit.printOutline=tracksuit;coachKit.key="interview-coach-"+ColorUtility.ToHtmlStringRGB(tracksuit);
             set.coach=set.Cast(new PlayerData{id="coach-"+manager,name="",surname="",heightCm=CoachHeightCm,preferredFoot="Right"},coachKit,"Soccer Idle Weight Shift",new Vector3(SetX,0,CoachZ));
@@ -75,7 +82,6 @@ namespace Touchline
             if(set.journalist!=null)set.journalist.view.transform.rotation=Quaternion.LookRotation(-toJournalist);
             set.BuildMic(broadcaster,broadcasterInk,code);
             set.Measure();set.Pose(0);
-            return set;
         }
 
         Performer Cast(PlayerData data,MatchKit kit,string idleClip,Vector3 position)
@@ -87,7 +93,7 @@ namespace Touchline
             p.head=Bone("head");p.clavicleR=Bone("clavicle.R");p.upperArmR=Bone("upperarm01.R");p.lowerArmR=Bone("lowerarm01.R");p.wristR=Bone("wrist.R");
             var clip=Clip(idleClip)??Clip("Soccer Idle");
             if(clip!=null){
-                var animator=view.RigRoot.gameObject.GetComponent<Animator>()??view.RigRoot.gameObject.AddComponent<Animator>();
+                var animator=view.RigRoot.gameObject.GetComponent<Animator>();if(animator==null)animator=view.RigRoot.gameObject.AddComponent<Animator>(); // pas de ?? : objet Unity
                 animator.avatar=view.HumanoidAvatar();animator.applyRootMotion=false;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
                 p.graph=PlayableGraph.Create("Interview "+data.id);p.graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
                 var output=AnimationPlayableOutput.Create(p.graph,"Body",animator);p.idle=AnimationClipPlayable.Create(p.graph,clip);p.idle.SetApplyFootIK(true);output.SetSourcePlayable(p.idle);

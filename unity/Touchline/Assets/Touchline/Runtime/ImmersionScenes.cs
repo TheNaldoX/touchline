@@ -93,7 +93,7 @@ namespace Touchline
         {
             var context=Career.Conference("before");if(!context.Available){done?.Invoke();return;}
             var id=MatchIdentity(Career.match);
-            if(arena!=null&&arena.Ready&&arena.World!=null){ShowInterview3D(done,context,id);return;}
+            if(arena!=null&&arena.Ready&&arena.World!=null&&ShowInterview3D(done,context,id))return;
             var scene=OpenScene("imm-interview",done);TvPaint(scene,id.primary);
             var wall=new VisualElement{pickingMode=PickingMode.Ignore};wall.AddToClassList("imm-press-wall");scene.Insert(0,wall);
             string[] marks={ClubName(Career.club).ToUpper(French),"ZONE MIXTE",id.HasBroadcaster?id.broadcaster.ToUpper(French):"TOUCHLINE TV",id.competitionName.ToUpper(French)};
@@ -130,15 +130,17 @@ namespace Touchline
         // de la scène), plan large puis champ / contrechamp, sous-titres de la question et de la réponse, bandeau du diffuseur.
         // Mêmes questions, mêmes réponses et même effet (Career.PressInterview) que l'interview d'interface.
         Label interviewSubtitle,interviewSpeaker;string interviewQuestion,interviewReply;
-        void ShowInterview3D(Action done,PressContext context,BroadcastIdentity id)
+        bool ShowInterview3D(Action done,PressContext context,BroadcastIdentity id)
         {
-            var scene=OpenScene("imm-interview",done);scene.AddToClassList("imm-scene-3d");
-            var screen=new Image{name="imm-interview-screen",scaleMode=ScaleMode.StretchToFill,pickingMode=PickingMode.Ignore};screen.AddToClassList("imm-screen");scene.Insert(0,screen);
             int quality=PlayerPrefs.GetInt("render-quality",1);var fixture=context.fixture;
             var marks=new List<string>{ClubName(Career.club),id.HasBroadcaster?id.broadcaster:"Touchline TV",id.competitionName};
             try{marks.AddRange(Career.MatchBannerTexts(Database,fixture).Where(t=>!string.IsNullOrWhiteSpace(t)&&!marks.Contains(t)).Take(3));}catch(Exception){} // partenaires : texte seulement
-            interviewSet=InterviewSet.Build(arena.World,arena.Grade,Career.manager,ClubShirt(Career.club),TvContrast(ClubShirt(Career.club)),TvColor(id.primary,new Color(.1f,.12f,.2f)),TvColor(id.ink,Color.white),TvColor(id.accent,Color.white),id.shortCode,marks,quality);
-            arena.BindViewport(screen);var set=interviewSet;arena.CinematicShot=()=>set.Shot(tvSceneTime,arena.MatchCamera);
+            CloseScene(false);InterviewSet set;
+            try{set=InterviewSet.Build(arena.World,arena.Grade,Career.manager,ClubShirt(Career.club),TvContrast(ClubShirt(Career.club)),TvColor(id.primary,new Color(.1f,.12f,.2f)),TvColor(id.ink,Color.white),TvColor(id.accent,Color.white),id.shortCode,marks,quality);}
+            catch(Exception e){Debug.LogException(e);return false;} // repli : interview d'interface
+            var scene=OpenScene("imm-interview",done);scene.AddToClassList("imm-scene-3d");interviewSet=set;
+            var screen=new Image{name="imm-interview-screen",scaleMode=ScaleMode.StretchToFill,pickingMode=PickingMode.Ignore};screen.AddToClassList("imm-screen");scene.Insert(0,screen);
+            arena.BindViewport(screen);arena.CinematicShot=()=>set.Shot(tvSceneTime,arena.MatchCamera);
             sceneCleanup=()=>{if(arena!=null){arena.CinematicShot=null;var surface=root.Q<Image>("match-viewport");if(surface!=null)arena.BindViewport(surface);}if(set!=null)Destroy(set.gameObject);if(interviewSet==set)interviewSet=null;};
             var dock=new VisualElement{pickingMode=PickingMode.Ignore};dock.AddToClassList("imm-dock");scene.Add(dock);
             var third=LowerThird(dock,id,Career.manager.ToUpper(French)+" · ENTRAÎNEUR DE "+ClubName(Career.club).ToUpper(French),"Interview d’avant-match · "+ClubName(fixture.home)+" – "+ClubName(fixture.away));
@@ -164,7 +166,7 @@ namespace Touchline
                 Button(card,"Continuer →",()=>CloseScene(true)).name="imm-interview-continue";
             }
             scenePendingAt=InterviewFirstQuestion;scenePending=Ask;
-            ApplyScene();
+            ApplyScene();return true;
         }
         // Sous-titres et pose à l'instant t (rejouable : films).
         void InterviewApply(float t)
