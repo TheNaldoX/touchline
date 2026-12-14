@@ -223,7 +223,7 @@ namespace Touchline
         void MecanimThrowContact(Actor actor,float remaining,Vector3 ball)
         {
             if(actor.action!="throw"||actor.slot==0||actor.actionHeight<=0)return;
-            const float approachSeconds=.25f,recoverySeconds=.25f,gripHalfWidth=.095f; // seconds and metres
+            const float approachSeconds=.25f,recoverySeconds=.25f,gripHalfWidth=.135f; // seconds and metres; wrist centres sit one ball radius plus palm thickness from the ball centre (.095 buried the fingers 5 cm into the ball)
             float elapsed=1.1f-remaining,contact=actor.actionContactTime>0?actor.actionContactTime:.5f;
             float weight=1-Mathf.SmoothStep(0,1,Mathf.Abs(elapsed-contact)/(elapsed<=contact?approachSeconds:recoverySeconds));
             if(weight<=0)return;
@@ -284,7 +284,7 @@ namespace Touchline
             var aim=elapsed<=contact?ball:Vector3.Lerp(release,transform.TransformPoint(new Vector3(0,1.05f,.48f)),follow);
             float pickup=elapsed<=contact?1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.3f,1.1f,ball.y/transform.localScale.y)):0;
             body.localPosition+=Vector3.down*(.43f*pickup);Rotate("spine02",Mathf.Lerp(elapsed<contact?-8+wind*7:16*follow,52,pickup),0,0);
-            SolveArm("L",aim+transform.right*.095f);SolveArm("R",aim-transform.right*.095f);PlantBothFeet(.19f);
+            SolveArm("L",aim+transform.right*.135f);SolveArm("R",aim-transform.right*.135f);PlantBothFeet(.19f); // .135 m : rayon du ballon + épaisseur de paume
         }
         void FinalBallContacts(Actor actor,float remaining,float alpha,Vector3 ball,PlayerMotionContext context)
         {

@@ -12,8 +12,13 @@ namespace Touchline
             const float handSpeed=3.6f,readyReach=.35f; // m/s; metres in front of the body while preparing
             if(reset||actor.slot!=0){mecanimClaimWeight=0;mecanimClaimTracked=false;}
             if(actor.slot!=0)return;
-            bool claim=MatchSimulation.HasRecordedKeeperClaim(actor)&&mecanimClaimWeight>0;
             bool holding=actor.action=="keeper-hold";
+            // Réclamation enregistrée sans anticipation (balle d'un autre type, vue créée tard) : les mains n'ont eu aucun temps pour monter. Elles
+            // démarrent alors à l'état que l'anticipation aurait atteint à cet instant (complet au contact), au lieu de rester au repos de l'animation
+            // et de ne jamais rejoindre le point de contact accepté (jusqu'à 1,25 m en dessous pour un ballon à 2,2 m).
+            bool coldClaim=MatchSimulation.HasRecordedKeeperClaim(actor)&&!holding&&!sample.active&&mecanimClaimWeight<=0&&!mecanimClaimTracked;
+            if(coldClaim)mecanimClaimWeight=Mathf.SmoothStep(0,1,1-(-MatchSimulation.KeeperClaimSecondsAfterContact(actor,remaining))/.35f);
+            bool claim=MatchSimulation.HasRecordedKeeperClaim(actor)&&mecanimClaimWeight>0;
             float target=holding?1:sample.active?sample.weight:claim?1:0;
             mecanimClaimWeight=Mathf.MoveTowards(mecanimClaimWeight,target,Mathf.Max(0,dt)*readinessRate);
             if(holding)mecanimClaimAim=ballPosition;
@@ -31,12 +36,14 @@ namespace Touchline
             var left=Limb("L").wrist;var right=Limb("R").wrist;
             var capturedLeft=left.position;var capturedRight=right.position;
             if(!mecanimClaimTracked){mecanimClaimLeft=left.position;mecanimClaimRight=right.position;}
+            var coldStart=coldClaim;
             else {var travel=transform.position-mecanimClaimRoot;mecanimClaimLeft+=travel;mecanimClaimRight+=travel;}
             // HeldBallPosition adds the palm-to-ball forward offset. Holding must
             // meet the authoritative ball instead of leaving the arms in idle.
             var center=mecanimClaimAim-(holding?transform.forward*.06f:body.up*.075f);
             var l=Vector3.Lerp(left.position,center+body.right*.11f,mecanimClaimWeight);
             var r=Vector3.Lerp(right.position,center-body.right*.11f,mecanimClaimWeight);
+            if(coldStart){mecanimClaimLeft=l;mecanimClaimRight=r;}
             SolveArm("L",Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt)),-body.up);
             SolveArm("R",Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt)),-body.up);
             OrientKeeperHand(0,mecanimClaimAim);OrientKeeperHand(1,mecanimClaimAim);
