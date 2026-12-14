@@ -212,9 +212,10 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // sails long (more often than short) and can carry over the touchline.
  if(kind=="switch"||d>30&&kind!="cross"){var along=(end-from.position).Normalized;end+=along*((1-skill/105)*(Random()-LongBallOverhitBias)*d*LongBallLengthError);}
  // A floated cross can be weighted too long and sail over the end line (goal kick).
- if(kind=="cross"&&!low&&Random()<(1-skill/105)*CrossOverhitScale)end.x=Direction(from.side)*(CrossEndLine+Random()*CrossOverhitDepth);
+ // Il passe au-dessus de la barre : arrivé à 1,6 m dans l'axe, il finissait dans le but sans tir ni xG (0,3 but par match).
+ bool overhit=kind=="cross"&&!low&&Random()<(1-skill/105)*CrossOverhitScale;if(overhit)end.x=Direction(from.side)*(CrossEndLine+Random()*CrossOverhitDepth);
  end.x=Mathx.Clamp(end.x,-54,54);end.z=Mathx.Clamp(end.z,-35,35);  
- Flight(from,to,kind,end,kind=="cross"&&!low?1.6f:.11f,duration,kind=="cross"?(low?.12f:tactic.crossing=="floated"?5:3.5f):kind=="throw"?1.5f:d>30?4:.08f);State.passes[from.side]++;  
+ Flight(from,to,kind,end,CrossEndHeight(kind=="cross",low,overhit),duration,kind=="cross"?(low?.12f:tactic.crossing=="floated"?5:3.5f):kind=="throw"?1.5f:d>30?4:.08f);State.passes[from.side]++;  
  var metrics=State.metrics[from.side];metrics.passDistance+=d;metrics.forwardPassDistance+=(end.x-from.position.x)*Direction(from.side);if(d>27)metrics.longPasses++;if(kind=="cross"||kind=="cutback")metrics.crosses++;if(kind=="through")metrics.throughBalls++;  
  if(kind=="cross"){if(low)metrics.lowCrosses++;else metrics.aerialCrosses++;}  
  if(end.x*Direction(from.side)>20){if(end.z*Direction(from.side)>10)metrics.leftAttackPasses++;else if(end.z*Direction(from.side)<-10)metrics.rightAttackPasses++;}  
@@ -292,6 +293,8 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // 0-rated passer; the bias (0–1) below 0.5 makes overhitting more common.
  public const float LongBallLengthError=.8f,LongBallOverhitBias=.35f;
  public const float CrossOverhitScale=.5f,CrossOverhitDepth=2.5f,CrossEndLine=52f; // part des centres aériens trop longs (× 1 − niveau/105), m derrière la ligne de but, m
+ public const float AerialCrossEndHeight=1.6f,CrossOverhitEndHeight=3.2f,GroundPassEndHeight=.11f; // m : hauteur d'arrivée d'un centre aérien, d'un centre trop long (barre à 2,44 m), d'une passe au sol
+ public static float CrossEndHeight(bool cross,bool low,bool overhit)=>!cross||low?GroundPassEndHeight:overhit?CrossOverhitEndHeight:AerialCrossEndHeight;
  public static double[] Dbg=new double[8];float crossDeliveryError;float headerDuelMargin;bool DBG_hdr;void Shoot(Actor p,bool header=false,bool penalty=false,bool freeKick=false)  
  {  
  float approachFacing=p.angle;  

@@ -20,6 +20,16 @@ namespace Touchline.Tests
         }
 
         [Test]
+        public void OverhitCrossClearsTheCrossbar()
+        {
+            const float crossbar=2.44f; // m
+            Assert.Greater(MatchSimulation.CrossEndHeight(true,false,true),crossbar,"un centre trop long passe au-dessus du but au lieu d'y entrer sans tir");
+            Assert.Less(MatchSimulation.CrossEndHeight(true,false,false),crossbar,"un centre aérien normal reste jouable de la tête");
+            Assert.AreEqual(MatchSimulation.GroundPassEndHeight,MatchSimulation.CrossEndHeight(true,true,true),1e-5,"centre à ras de terre");
+            Assert.AreEqual(MatchSimulation.GroundPassEndHeight,MatchSimulation.CrossEndHeight(false,false,false),1e-5);
+        }
+
+        [Test]
         public void FinishingGapOnlyPartlyChangesShotExecution()
         {
             Assert.AreEqual(MatchSimulation.ShotExecutionPivot,MatchSimulation.ShotExecutionSkill(MatchSimulation.ShotExecutionPivot),1e-4);

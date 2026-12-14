@@ -11,6 +11,7 @@ static partial class P{
  const float FinishingClearGap=6f;                                    // points : écart « net » de la courbe force → résultat
  class ShotRow{public float dist,xg,skill,keeper,gap;public bool aimed,goal,header;}
  static int Bin(float[] lower,float v){int k=0;for(int i=1;i<lower.Length;i++)if(v>=lower[i])k=i;return k;}
+ static readonly Dictionary<string,int> goalsWithoutShot=new(); // buts marqués directement par une action qui n'est pas un tir (centre, passe…), par type d'action
  static void AuditFinishing(string[] a){
   int n=a.Length>0?int.Parse(a[0]):200;int seed0=a.Length>1?int.Parse(a[1]):1;float minGap=a.Length>2?float.Parse(a[2],CultureInfo.InvariantCulture):0;
   var db=JsonSerializer.Deserialize<Database>(File.ReadAllText(FindDatabase()),new JsonSerializerOptions{IncludeFields=true});db.Find(db.players[0].id);
@@ -28,6 +29,7 @@ static partial class P{
       float d=Math.Min(Point.Distance(e.position,new Point(52.5f,0)),Point.Distance(e.position,new Point(-52.5f,0)));var p=db.Find(e.player);var kp=db.Find(m.actors[(1-e.side)*11].id);bool head=e.text!=null&&e.text.Contains("tête");
       last=new ShotRow{dist=d,xg=e.xg,skill=p.Attribute(head?"headingAccuracy":d>20?"longShots":"finishing"),keeper=kp.rating,gap=e.side==0?gap:-gap,aimed=on,header=head};who=e.player;rows.Add(last);}
      else if(e.kind=="goal"&&last!=null&&e.player==who){last.goal=true;last=null;}
+     else if(e.kind=="goal"){int gi=m.events.IndexOf(e);var pv=gi>0?m.events[gi-1]:null;if(pv!=null&&pv.kind!="shot"&&pv.player==e.player&&!e.text.Contains("propre but"))lock(goalsWithoutShot)goalsWithoutShot[pv.kind]=goalsWithoutShot.GetValueOrDefault(pv.kind)+1;}
     }});
    res[i].diff=gap;});
   var all=shots.SelectMany(x=>x).ToArray();var inv=CultureInfo.InvariantCulture;
@@ -42,6 +44,7 @@ static partial class P{
   Table("Niveau du tireur (frappes lointaines), tirs > 20 m",FinishingSkillBins,x=>x.skill,x=>!x.header&&x.dist>20);
   Table("Note du gardien adverse, tirs au pied <= 20 m",FinishingKeeperBins,x=>x.keeper,x=>!x.header&&x.dist<=20);
   Table($"Rôle : outsider (classe 0) / équilibré / favori (classe 2), écart net = {FinishingClearGap} pts",new[]{-100f,-FinishingClearGap+.001f,FinishingClearGap},x=>x.gap,x=>true);
+  Console.WriteLine("Buts sans tir (par match) : "+(goalsWithoutShot.Count==0?"aucun":string.Join(", ",goalsWithoutShot.OrderByDescending(x=>x.Value).Select(x=>x.Key+" "+((double)x.Value/n).ToString("F2",inv))))+"\n");
   StrengthReport(res.Where(x=>!x.error).ToArray());
  }
 }
