@@ -1,0 +1,42 @@
+Calibration : 300 matchs demandés, graine 5. Niveau du favori : moyenne des 14 meilleurs ratings initiaux ; seuil de 3 points.
+
+Matchs : 300 (erreurs : 0)
+
+| Stat par match | Moyenne | Écart-type | Fourchette |
+|---|---|---|---|
+| Buts | 2,68 | 1,69 | 2,5 – 3,0 |
+| xG | 2,58 | 1,06 | ~2,6 |
+| Tirs | 23,49 | 6,86 | 22 – 28 |
+| Tirs cadrés | 7,27 | 3,26 | 7 – 10 |
+| Corners | 8,20 | 4,22 | 8 – 11 |
+| Fautes | 20,74 | 4,28 | 20 – 26 |
+| Cartons jaunes | 3,68 | 1,68 | 3 – 5 |
+| Cartons rouges | 0,07 | 0,27 | ~0,1 |
+| Penalties | 0,20 | 0,47 | 0,20 – 0,35 |
+| Hors-jeu | 4,37 | 2,13 | 3 – 5 |
+| Touches | 50,21 | 8,70 | 35 – 50 |
+| Sorties de but | 15,40 | 4,06 | 14 – 20 |
+| Coups francs | 24,91 | 4,74 | 20 – 26 |
+| Passes | 843,12 | 83,97 | 800 – 1000 |
+| Réussite passes % | 76,99 | 2,64 | 75 – 87 |
+
+Favori net (écart ≥ 3 pts, 128 matchs) : victoires 58,59 %, nuls 24,22 %, possession 55,85 %
+  Tous les favoris : 75/128, IC95 Wilson [49.93 ; 66.75] % (incertitude d'échantillonnage seulement).
+  Favori à domicile : 42/69, IC95 Wilson [49.07 ; 71.52] % (incertitude d'échantillonnage seulement).
+  Favori à l'extérieur : 33/59, IC95 Wilson [43.29 ; 67.85] % (incertitude d'échantillonnage seulement).
+  écart 3–6 (67 matchs) : victoires du favori 55,22 %, nuls 28,36 %
+  écart 6–+ (61 matchs) : victoires du favori 62,30 %, nuls 19,67 %
+
+Courbe force → résultat (favori = meilleur niveau ; V/N/D du favori ; buts et xG par match du favori / de l'outsider) :
+| Écart (pts) | Matchs | V fav % | Nuls % | D fav % | Buts fav | Buts out | xG fav | xG out |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0–3 | 172 | 39,5 | 26,7 | 33,7 | 1,3 | 1,2 | 1,2 | 1,2 |
+| 3–6 | 67 | 55,2 | 28,4 | 16,4 | 1,9 | 0,9 | 1,8 | 1,1 |
+| 6–10 | 45 | 55,6 | 22,2 | 22,2 | 1,7 | 0,9 | 1,8 | 0,9 |
+| 10–+ | 16 | 81,3 | 12,5 | 6,3 | 2,8 | 0,8 | 2,3 | 0,8 |
+Écart moyen absolu 3,5 pts ; part des matchs à écart < 3 pts : 57,3 %
+Buts / xG : 805,0 / 773,8 = 1,040 (sur 300 matchs)
+Domicile : victoires 39,00 %, nuls 25,67 %
+Buts − xG par match : 0,10 ± 0,17 (IC95 apparié approximatif). Les xG sont une estimation géométrique avant tir ; le résultat vient de la trajectoire, des interventions et du gardien, pas d'un tirage de Bernoulli selon ces xG.
+
+Phases (entrées par match) : corner 8,20, free-kick 24,91, goal 2,68, goal-kick 15,40, kickoff 3,62, penalty 0,20, play 102,67, throw-in 50,21
