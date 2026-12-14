@@ -1,0 +1,17 @@
+1832:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS8641: 'else' cannot start a statement.
+1833:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1003: Syntax error, '(' expected
+1834:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1525: Invalid expression term 'else'
+1835:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1026: ) expected
+1836:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1002: ; expected
+1841:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS8641: 'else' cannot start a statement.
+1842:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1003: Syntax error, '(' expected
+1843:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1525: Invalid expression term 'else'
+1844:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1026: ) expected
+1845:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1002: ; expected
+1849:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS8641: 'else' cannot start a statement.
+1850:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1003: Syntax error, '(' expected
+1851:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1525: Invalid expression term 'else'
+1852:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1026: ) expected
+1853:Assets/Touchline/Runtime/PlayerKeeperClaimMotion.cs(39,37): error CS1002: ; expected
+1855:Scripts have compiler errors.
+1858:Scripts have compiler errors.
