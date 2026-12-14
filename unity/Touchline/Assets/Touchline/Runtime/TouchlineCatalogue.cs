@@ -14,6 +14,9 @@ namespace Touchline
             Database db;string raw;using(QaProbe.Stage("catalogue.text"))raw=Resources.Load<TextAsset>("Data/database").text;using(QaProbe.Stage("catalogue.parse"))db=JsonUtility.FromJson<Database>(raw);
             var academy=Resources.Load<TextAsset>("Data/real-academy");
             if(academy!=null)RealAcademyCatalogue.Append(db,JsonUtility.FromJson<Database>(academy.text));
+            // Tenues et partenaires réels 2026-27 (texte et couleurs seulement), repli sur ClubData.color.
+            var kits=Resources.Load<TextAsset>("Data/kits-2026-27");
+            if(kits!=null)KitCatalog.Shared=new KitCatalog(JsonUtility.FromJson<KitCatalogFile>(kits.text),db.clubs);
             return db;
         }
 
