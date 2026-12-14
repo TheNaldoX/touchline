@@ -1,0 +1,70 @@
+=== unfolded ===
+images 370 · fps p50 1.5 · fps p5 0.3 · p99 3666.7 ms · max 4233 ms
+à-coups >50 ms : 356 · >100 ms : 314
+images avec GC : 5.7% des images, 6% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 2217 Ko par image à-coup contre 345 Ko par image normale
+Contextes (écran ou minute de match), triés par à-coups :
+  national-match:min80     117 im  p50   0.6  p5   0.3  max  3667 ms  >50: 116  >100: 100  GC: 0/0  112 Ko/im
+  create-career             47 im  p50   2.0  p5   1.0  max  1033 ms  >50:  44  >100:  37  GC: 13/13  10771 Ko/im
+  national-match-start      30 im  p50   1.2  p5   0.3  max  4233 ms  >50:  29  >100:  26  GC: 2/2  3558 Ko/im
+  national-after            19 im  p50   2.5  p5   0.5  max  2133 ms  >50:  17  >100:  16  GC: 1/1  1184 Ko/im
+  national-match:min40      15 im  p50   0.5  p5   0.3  max  3500 ms  >50:  15  >100:  13  GC: 1/1  2228 Ko/im
+  boot                      14 im  p50   1.9  p5   1.1  max   900 ms  >50:  13  >100:  12  GC: 1/1  861 Ko/im
+  screen:sel-classements    12 im  p50   3.0  p5   1.5  max   667 ms  >50:  12  >100:  11  GC: 0/0  34 Ko/im
+  screen:sel-actualites     11 im  p50   2.7  p5   1.6  max   633 ms  >50:  11  >100:  10  GC: 0/0  26 Ko/im
+  screen:sel-messages       11 im  p50   2.7  p5   1.1  max   900 ms  >50:   9  >100:   9  GC: 0/0  68 Ko/im
+  screen:sel-poste          10 im  p50   2.1  p5   1.1  max   900 ms  >50:  10  >100:   8  GC: 0/0  60 Ko/im
+  screen:sel-bureau          9 im  p50   1.7  p5   0.9  max  1133 ms  >50:   9  >100:   8  GC: 0/0  101 Ko/im
+  national-match:min00       9 im  p50   0.5  p5   0.3  max  3867 ms  >50:   9  >100:   8  GC: 0/0  534 Ko/im
+  screen:sel-calendrier-avant    10 im  p50   1.8  p5   0.8  max  1267 ms  >50:   8  >100:   8  GC: 0/0  192 Ko/im
+  screen:sel-liste           9 im  p50   2.0  p5   1.0  max   967 ms  >50:   8  >100:   8  GC: 0/0  296 Ko/im
+Pires à-coups :
+  t=82.8s 4233ms ctx=national-match-start gc=1 alloc=44548 Ko main=4232.3ms
+  t=128.7s 4100ms ctx=national-match:min20 gc=0 alloc=1045 Ko main=4119.6ms
+  t=108.5s 3867ms ctx=national-match:min00 gc=0 alloc=1115 Ko main=3873.3ms
+  t=113.5s 3667ms ctx=national-match:min10 gc=0 alloc=1148 Ko main=3671.3ms
+  t=310.1s 3667ms ctx=national-match:min80 gc=0 alloc=11 Ko main=3687.8ms
+  t=102.1s 3600ms ctx=national-match:min00 gc=0 alloc=19 Ko main=3614.3ms
+  t=351.4s 3533ms ctx=national-match:min80 gc=0 alloc=10 Ko main=3539.8ms
+  t=160.3s 3500ms ctx=national-match:min40 gc=0 alloc=7 Ko main=3493.4ms
+  t=94.3s 3467ms ctx=national-match:min00 gc=0 alloc=21 Ko main=3432.2ms
+  t=313.7s 3467ms ctx=national-match:min80 gc=0 alloc=5 Ko main=3478.9ms
+  START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+
+=== folded ===
+images 377 · fps p50 3.3 · fps p5 0.7 · p99 2200.0 ms · max 2567 ms
+à-coups >50 ms : 360 · >100 ms : 331
+images avec GC : 4.5% des images, 5% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 2550 Ko par image à-coup contre 84 Ko par image normale
+Contextes (écran ou minute de match), triés par à-coups :
+  national-match:min80      50 im  p50   1.9  p5   0.6  max  1767 ms  >50:  46  >100:  43  GC: 0/0  228 Ko/im
+  create-career             37 im  p50   3.3  p5   1.9  max   567 ms  >50:  35  >100:  35  GC: 8/8  12609 Ko/im
+  national-after            38 im  p50   5.0  p5   1.6  max  1333 ms  >50:  37  >100:  33  GC: 1/1  593 Ko/im
+  national-match-start      30 im  p50   2.7  p5   0.6  max  2200 ms  >50:  28  >100:  26  GC: 1/1  3556 Ko/im
+  national-match:min40      28 im  p50   1.2  p5   0.6  max  1733 ms  >50:  28  >100:  26  GC: 1/1  1211 Ko/im
+  boot                      25 im  p50   3.8  p5   1.8  max  1400 ms  >50:  21  >100:  18  GC: 3/3  6518 Ko/im
+  screen:sel-classements    16 im  p50   5.0  p5   3.8  max   267 ms  >50:  16  >100:  16  GC: 0/0  24 Ko/im
+  screen:sel-poste          14 im  p50   3.8  p5   3.0  max   333 ms  >50:  14  >100:  14  GC: 0/0  39 Ko/im
+  screen:sel-bureau         13 im  p50   3.8  p5   2.3  max   433 ms  >50:  13  >100:  13  GC: 0/0  69 Ko/im
+  screen:sel-actualites     17 im  p50   5.0  p5   2.5  max   400 ms  >50:  16  >100:  12  GC: 0/0  15 Ko/im
+  national-match:min00      15 im  p50   0.7  p5   0.4  max  2233 ms  >50:  15  >100:  12  GC: 1/1  324 Ko/im
+  screen:sel-messages       15 im  p50   3.8  p5   2.1  max   467 ms  >50:  14  >100:  12  GC: 0/0  45 Ko/im
+  screen:sel-calendrier-avant    13 im  p50   3.0  p5   1.6  max   633 ms  >50:  12  >100:  12  GC: 0/0  143 Ko/im
+  screen:sel-liste          13 im  p50   3.7  p5   2.0  max   500 ms  >50:  13  >100:  11  GC: 0/0  177 Ko/im
+Pires à-coups :
+  t=77.2s 2567ms ctx=national-match:min30 gc=0 alloc=1149 Ko main=2589.6ms
+  t=79.6s 2267ms ctx=national-match:min30 gc=0 alloc=740 Ko main=2260.8ms
+  t=68.1s 2233ms ctx=national-match:min00 gc=0 alloc=833 Ko main=2255.3ms
+  t=49.7s 2200ms ctx=national-match-start gc=0 alloc=44518 Ko main=2204.4ms
+  t=57.9s 1867ms ctx=national-match:min00 gc=0 alloc=7 Ko main=1882.4ms
+  t=74.5s 1867ms ctx=national-match:min20 gc=0 alloc=588 Ko main=1869.9ms
+  t=112.7s 1867ms ctx=national-match:min70 gc=0 alloc=1444 Ko main=1873.5ms
+  t=51.6s 1800ms ctx=national-match-start gc=0 alloc=4 Ko main=1821.6ms
+  t=143.8s 1767ms ctx=national-match:min80 gc=0 alloc=29 Ko main=1754.8ms
+  t=72.5s 1733ms ctx=national-match:min20 gc=0 alloc=593 Ko main=1729.3ms
+  START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+
+Résultat des passes :
+unfolded : ok après 426 s
+folded : ok après 189 s
+

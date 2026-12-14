@@ -1,0 +1,9 @@
+abi: x86_64,arm64-v8a
+release: 14
+Physical size: 720x616
+Physical density: 140
+sdk_gphone64_x86_64
+MemTotal:        6074332 kB
+MemFree:         1187028 kB
+4
+activité : fr.personal.touchline.unity/com.unity3d.player.UnityPlayerGameActivity
