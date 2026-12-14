@@ -1,0 +1,167 @@
+12-14 01:37:52.909  4549  4682 I Unity   : TL_QA_STAGE catalogue.text ms=458 alloc_kb=0
+12-14 01:37:57.898  4549  4682 I Unity   : TL_QA_STAGE catalogue.parse ms=4988 alloc_kb=0
+12-14 01:37:58.115  4549  4682 I Unity   : TL_QA_START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+12-14 01:37:59.224  4549  4682 I Unity   : TL_QA_HITCH t=1.1 dt=533ms ctx=boot gcd=1 alloc=64 main=532.8ms
+12-14 01:37:59.729  4549  4682 I Unity   : TL_QA_HITCH t=1.6 dt=500ms ctx=boot gcd=0 alloc=3920 main=507.4ms
+12-14 01:38:00.196  4549  4682 I Unity   : TL_QA_HITCH t=2.1 dt=467ms ctx=boot gcd=0 alloc=3316 main=467.1ms
+12-14 01:38:00.686  4549  4682 I Unity   : TL_QA_HITCH t=2.6 dt=500ms ctx=boot gcd=0 alloc=3316 main=490.1ms
+12-14 01:38:00.777  4549  4682 I Unity   : TL_QA_HITCH t=2.7 dt=83ms ctx=boot gcd=0 alloc=3316 main=91.4ms
+12-14 01:38:01.618  4549  4682 I Unity   : TL_QA_HITCH t=3.5 dt=833ms ctx=boot gcd=0 alloc=3708 main=840.2ms
+12-14 01:38:01.618  4549  4682 I Unity   : TL_QA_SHOT unfolded-menu
+12-14 01:38:02.077  4549  4682 I Unity   : TL_QA_HITCH t=4.0 dt=467ms ctx=boot gcd=0 alloc=7758 main=459.5ms
+12-14 01:38:02.107  4549  4682 I Unity   : TL_QA_STAGE career.load ms=0 alloc_kb=0
+12-14 01:38:03.038  4549  4682 I Unity   : TL_QA_HITCH t=4.9 dt=917ms ctx=boot gcd=0 alloc=5252 main=931.0ms
+12-14 01:38:03.460  4549  4682 I Unity   : TL_QA_HITCH t=5.3 dt=433ms ctx=boot gcd=0 alloc=3412 main=419.7ms
+12-14 01:38:04.249  4549  4682 I Unity   : TL_QA_HITCH t=6.1 dt=733ms ctx=boot gcd=0 alloc=6737726 main=730.0ms
+12-14 01:38:04.806  4549  4682 I Unity   : TL_QA_HITCH t=6.7 dt=567ms ctx=boot gcd=0 alloc=5295026 main=556.6ms
+12-14 01:38:05.303  4549  4682 I Unity   : TL_QA_HITCH t=7.2 dt=500ms ctx=boot gcd=1 alloc=2982808 main=496.7ms
+12-14 01:38:05.438  4549  4682 I Unity   : TL_QA_HITCH t=7.3 dt=117ms ctx=boot gcd=0 alloc=659670 main=135.7ms
+12-14 01:38:06.222  4549  4682 I Unity   : TL_QA_HITCH t=8.1 dt=800ms ctx=create-career gcd=0 alloc=8298522 main=783.3ms
+12-14 01:38:06.802  4549  4682 I Unity   : TL_QA_HITCH t=8.7 dt=550ms ctx=create-career gcd=0 alloc=6326186 main=575.8ms
+12-14 01:38:06.871  4549  4682 I Unity   : TL_QA_HITCH t=8.8 dt=83ms ctx=create-career gcd=0 alloc=547054 main=73.1ms
+12-14 01:38:07.725  4549  4682 I Unity   : TL_QA_HITCH t=9.6 dt=867ms ctx=create-career gcd=0 alloc=9974030 main=853.8ms
+12-14 01:38:08.242  4549  4682 I Unity   : TL_QA_HITCH t=10.1 dt=500ms ctx=create-career gcd=1 alloc=4017550 main=516.0ms
+12-14 01:38:08.666  4549  4682 I Unity   : TL_QA_HITCH t=10.6 dt=417ms ctx=create-career gcd=0 alloc=1655094 main=425.6ms
+12-14 01:38:09.208  4549  4682 I Unity   : TL_QA_HITCH t=11.1 dt=550ms ctx=create-career gcd=0 alloc=1227460 main=541.8ms
+12-14 01:38:09.863  4549  5236 I Unity   : TL_QA_STAGE career.baseline ms=6400 alloc_kb=0
+12-14 01:38:09.867  4549  4682 I Unity   : TL_QA_HITCH t=11.7 dt=533ms ctx=create-career gcd=0 alloc=2826458 main=518.0ms
+12-14 01:38:10.214  4549  4682 I Unity   : TL_QA_HITCH t=12.1 dt=483ms ctx=create-career gcd=0 alloc=722062 main=358.2ms
+12-14 01:38:10.714  4549  4682 I Unity   : TL_QA_HITCH t=12.6 dt=500ms ctx=create-career gcd=0 alloc=3538 main=499.9ms
+12-14 01:38:10.726  4549  5236 I Unity   : TL_QA_STAGE career.select ms=2 alloc_kb=0
+12-14 01:38:11.047  4549  5236 I Unity   : TL_QA_STAGE career.ensureLife ms=320 alloc_kb=0
+12-14 01:38:11.643  4549  4682 I Unity   : TL_QA_HITCH t=13.5 dt=883ms ctx=create-career gcd=0 alloc=2145628 main=886.4ms
+12-14 01:38:12.132  4549  4682 I Unity   : TL_QA_HITCH t=14.0 dt=483ms ctx=create-career gcd=0 alloc=3553388 main=488.4ms
+12-14 01:38:12.614  4549  4682 I Unity   : TL_QA_HITCH t=14.5 dt=483ms ctx=create-career gcd=1 alloc=34117229 main=482.6ms
+12-14 01:38:12.733  4549  4682 I Unity   : TL_QA_HITCH t=14.6 dt=117ms ctx=create-career gcd=0 alloc=11535272 main=118.1ms
+12-14 01:38:13.583  4549  4682 I Unity   : TL_QA_HITCH t=15.5 dt=850ms ctx=create-career gcd=2 alloc=79446632 main=849.9ms
+12-14 01:38:14.105  4549  4682 I Unity   : TL_QA_HITCH t=16.0 dt=533ms ctx=create-career gcd=1 alloc=55057130 main=522.0ms
+12-14 01:38:14.199  4549  4682 I Unity   : TL_QA_HITCH t=16.1 dt=83ms ctx=create-career gcd=0 alloc=4633034 main=94.4ms
+12-14 01:38:15.010  4549  4682 I Unity   : TL_QA_HITCH t=16.9 dt=817ms ctx=create-career gcd=2 alloc=62142764 main=811.0ms
+12-14 01:38:15.947  4549  4682 I Unity   : TL_QA_HITCH t=17.8 dt=883ms ctx=create-career gcd=2 alloc=63975702 main=890.6ms
+12-14 01:38:16.408  4549  4682 I Unity   : TL_QA_HITCH t=18.3 dt=467ms ctx=create-career gcd=1 alloc=34426680 main=461.3ms
+12-14 01:38:16.847  4549  4682 I Unity   : TL_QA_HITCH t=18.7 dt=433ms ctx=create-career gcd=1 alloc=36142956 main=439.2ms
+12-14 01:38:17.793  4549  4682 I Unity   : TL_QA_HITCH t=19.7 dt=900ms ctx=create-career gcd=1 alloc=37142964 main=901.7ms
+12-14 01:38:18.240  4549  4682 I Unity   : TL_QA_HITCH t=20.1 dt=450ms ctx=create-career gcd=0 alloc=8678265 main=449.6ms
+12-14 01:38:18.626  4549  5236 I Unity   : TL_QA_STAGE career.ensureWorld ms=7562 alloc_kb=0
+12-14 01:38:18.667  4549  4682 I Unity   : TL_QA_HITCH t=20.6 dt=433ms ctx=create-career gcd=0 alloc=10046700 main=433.8ms
+12-14 01:38:19.063  4549  4682 I Unity   : TL_QA_HITCH t=20.9 dt=400ms ctx=create-career gcd=0 alloc=3466 main=396.1ms
+12-14 01:38:19.502  4549  4682 I Unity   : TL_QA_HITCH t=21.4 dt=450ms ctx=create-career gcd=0 alloc=3418 main=438.6ms
+12-14 01:38:19.593  4549  4682 I Unity   : TL_QA_STAGE save.snapshot ms=89 alloc_kb=0
+12-14 01:38:20.352  4549  4682 I Unity   : TL_QA_STAGE save.write ms=750 alloc_kb=0
+12-14 01:38:20.353  4549  4682 I Unity   : TL_QA_STAGE career.save ms=849 alloc_kb=0
+12-14 01:38:20.354  4549  4682 I Unity   : TL_QA_HITCH t=22.2 dt=850ms ctx=create-career gcd=1 alloc=23020657 main=852.1ms
+12-14 01:38:20.492  4549  4682 I Unity   : TL_QA_STAGE career.build ms=137 alloc_kb=0
+12-14 01:38:20.837  4549  4682 I Unity   : TL_QA_HITCH t=22.7 dt=483ms ctx=create-career gcd=0 alloc=4358866 main=482.9ms
+12-14 01:38:20.918  4549  4682 I Unity   : TL_QA_HITCH t=22.8 dt=67ms ctx=create-career gcd=0 alloc=3454 main=80.8ms
+12-14 01:38:21.784  4549  4682 I Unity   : TL_QA_HITCH t=23.7 dt=867ms ctx=create-career gcd=0 alloc=3394 main=863.3ms
+12-14 01:38:22.295  4549  4682 I Unity   : TL_QA_HITCH t=24.2 dt=517ms ctx=create-career gcd=0 alloc=3706 main=513.9ms
+12-14 01:38:22.768  4549  4682 I Unity   : TL_QA_HITCH t=24.7 dt=467ms ctx=create-career gcd=0 alloc=3524 main=473.6ms
+12-14 01:38:23.233  4549  4682 I Unity   : TL_QA_HITCH t=25.1 dt=467ms ctx=create-career gcd=0 alloc=3418 main=464.7ms
+12-14 01:38:23.676  4549  4682 I Unity   : TL_QA_HITCH t=25.6 dt=433ms ctx=create-career gcd=0 alloc=3418 main=443.3ms
+12-14 01:38:24.395  4549  4682 I Unity   : TL_QA_HITCH t=26.3 dt=733ms ctx=create-career gcd=0 alloc=3418 main=718.3ms
+12-14 01:38:25.037  4549  4682 I Unity   : TL_QA_HITCH t=26.9 dt=650ms ctx=create-career gcd=0 alloc=3418 main=642.3ms
+12-14 01:38:25.545  4549  4682 I Unity   : TL_QA_HITCH t=27.4 dt=500ms ctx=create-career gcd=0 alloc=3418 main=508.4ms
+12-14 01:38:25.546  4549  4682 I Unity   : TL_QA_SHOT unfolded-bureau
+12-14 01:38:25.711  4549  4682 I Unity   : TL_QA_STAGE screen.Effectif ms=160 alloc_kb=0
+12-14 01:38:26.130  4549  4682 I Unity   : TL_QA_HITCH t=28.0 dt=583ms ctx=screen:Effectif gcd=0 alloc=2318140 main=584.5ms
+12-14 01:38:26.814  4549  4682 I Unity   : TL_QA_HITCH t=28.7 dt=683ms ctx=screen:Effectif gcd=0 alloc=3618 main=682.3ms
+12-14 01:38:27.504  4549  4682 I Unity   : TL_QA_HITCH t=29.4 dt=667ms ctx=screen:Effectif gcd=0 alloc=3438 main=691.2ms
+12-14 01:38:28.152  4549  4682 I Unity   : TL_QA_HITCH t=30.0 dt=667ms ctx=screen:Effectif gcd=0 alloc=3438 main=648.6ms
+12-14 01:38:28.838  4549  4682 I Unity   : TL_QA_HITCH t=30.7 dt=683ms ctx=screen:Effectif gcd=0 alloc=3438 main=682.5ms
+12-14 01:38:29.350  4549  4682 I Unity   : TL_QA_HITCH t=31.2 dt=517ms ctx=screen:Effectif gcd=0 alloc=3502 main=515.0ms
+12-14 01:38:29.897  4549  4682 I Unity   : TL_QA_HITCH t=31.8 dt=550ms ctx=screen:Effectif gcd=0 alloc=3438 main=547.6ms
+12-14 01:38:30.525  4549  4682 I Unity   : TL_QA_HITCH t=32.4 dt=617ms ctx=screen:Effectif gcd=0 alloc=3438 main=627.4ms
+12-14 01:38:30.586  4549  4682 I Unity   : TL_QA_SHOT unfolded-Effectif
+12-14 01:38:30.648  4549  4682 I Unity   : TL_QA_STAGE screen.Direction ms=62 alloc_kb=0
+12-14 01:38:31.592  4549  4682 I Unity   : TL_QA_HITCH t=33.5 dt=1017ms ctx=screen:Direction gcd=0 alloc=1821234 main=1005.7ms
+12-14 01:38:32.127  4549  4682 I Unity   : TL_QA_HITCH t=34.0 dt=533ms ctx=screen:Direction gcd=0 alloc=3912 main=536.0ms
+12-14 01:38:32.627  4549  4682 I Unity   : TL_QA_HITCH t=34.5 dt=517ms ctx=screen:Direction gcd=0 alloc=3448 main=499.7ms
+12-14 01:38:32.738  4549  4682 I Unity   : TL_QA_HITCH t=34.6 dt=117ms ctx=screen:Direction gcd=0 alloc=3448 main=111.3ms
+12-14 01:38:33.710  4549  4682 I Unity   : TL_QA_HITCH t=35.6 dt=967ms ctx=screen:Direction gcd=0 alloc=3448 main=971.0ms
+12-14 01:38:34.238  4549  4682 I Unity   : TL_QA_HITCH t=36.1 dt=533ms ctx=screen:Direction gcd=0 alloc=3512 main=528.7ms
+12-14 01:38:34.654  4549  4682 I Unity   : TL_QA_HITCH t=36.5 dt=417ms ctx=screen:Direction gcd=0 alloc=3448 main=416.1ms
+12-14 01:38:35.106  4549  4682 I Unity   : TL_QA_HITCH t=37.0 dt=450ms ctx=screen:Direction gcd=0 alloc=8600 main=451.9ms
+12-14 01:38:35.649  4549  4682 I Unity   : TL_QA_HITCH t=37.5 dt=533ms ctx=screen:Direction gcd=0 alloc=3448 main=542.6ms
+12-14 01:38:35.649  4549  4682 I Unity   : TL_QA_SHOT unfolded-Direction
+12-14 01:38:35.661  4549  4682 I Unity   : TL_QA_STAGE screen.Statistiques ms=11 alloc_kb=0
+12-14 01:38:35.734  4549  4682 I Unity   : TL_QA_HITCH t=37.6 dt=67ms ctx=screen:Statistiques gcd=0 alloc=1594209 main=84.9ms
+12-14 01:38:36.703  4549  4682 I Unity   : TL_QA_HITCH t=38.6 dt=1000ms ctx=screen:Statistiques gcd=0 alloc=3634 main=968.6ms
+12-14 01:38:37.162  4549  4682 I Unity   : TL_QA_HITCH t=39.0 dt=450ms ctx=screen:Statistiques gcd=0 alloc=3490 main=459.4ms
+12-14 01:38:37.581  4549  4682 I Unity   : TL_QA_HITCH t=39.5 dt=417ms ctx=screen:Statistiques gcd=0 alloc=3478 main=419.2ms
+12-14 01:38:38.133  4549  4682 I Unity   : TL_QA_HITCH t=40.0 dt=550ms ctx=screen:Statistiques gcd=0 alloc=3478 main=551.6ms
+12-14 01:38:38.606  4549  4682 I Unity   : TL_QA_HITCH t=40.5 dt=467ms ctx=screen:Statistiques gcd=0 alloc=3542 main=473.2ms
+12-14 01:38:39.089  4549  4682 I Unity   : TL_QA_HITCH t=41.0 dt=500ms ctx=screen:Statistiques gcd=0 alloc=3478 main=482.5ms
+12-14 01:38:39.536   547   601 I ActivityManager: Killing 4254:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-14 01:38:39.588  4549  4682 I Unity   : TL_QA_HITCH t=41.5 dt=483ms ctx=screen:Statistiques gcd=0 alloc=3478 main=499.1ms
+12-14 01:38:40.593  4549  4682 I Unity   : TL_QA_HITCH t=42.5 dt=967ms ctx=screen:Statistiques gcd=0 alloc=96 main=970.0ms
+12-14 01:38:40.594  4549  4682 I Unity   : TL_QA_SHOT unfolded-Statistiques
+12-14 01:38:40.694  4549  4682 I Unity   : TL_QA_STAGE screen.Tactique ms=99 alloc_kb=0
+12-14 01:38:41.080  4549  4682 I Unity   : TL_QA_HITCH t=43.0 dt=483ms ctx=screen:Tactique gcd=0 alloc=2366609 main=486.6ms
+12-14 01:38:41.535  4549  4682 I Unity   : TL_QA_HITCH t=43.4 dt=450ms ctx=screen:Tactique gcd=0 alloc=3618 main=454.9ms
+12-14 01:38:42.236  4549  4682 I Unity   : TL_QA_HITCH t=44.1 dt=700ms ctx=screen:Tactique gcd=0 alloc=3438 main=700.2ms
+12-14 01:38:42.727  4549  4682 I Unity   : TL_QA_HITCH t=44.6 dt=500ms ctx=screen:Tactique gcd=0 alloc=3438 main=492.1ms
+12-14 01:38:43.252  4549  4682 I Unity   : TL_QA_HITCH t=45.1 dt=517ms ctx=screen:Tactique gcd=0 alloc=3438 main=522.2ms
+12-14 01:38:43.736  4549  4682 I Unity   : TL_QA_HITCH t=45.6 dt=483ms ctx=screen:Tactique gcd=0 alloc=3502 main=483.7ms
+12-14 01:38:44.262  4549  4682 I Unity   : TL_QA_HITCH t=46.1 dt=533ms ctx=screen:Tactique gcd=0 alloc=3438 main=528.8ms
+12-14 01:38:44.835  4549  4682 I Unity   : TL_QA_HITCH t=46.7 dt=567ms ctx=screen:Tactique gcd=0 alloc=3438 main=573.1ms
+12-14 01:38:44.870  4549  4682 I Unity   : TL_QA_SHOT unfolded-Tactique
+12-14 01:38:45.062  4549  4682 I Unity   : TL_QA_STAGE screen.Calendrier ms=189 alloc_kb=0
+12-14 01:38:45.764  4549  4682 I Unity   : TL_QA_HITCH t=47.6 dt=900ms ctx=screen:Calendrier gcd=0 alloc=3316163 main=894.5ms
+12-14 01:38:46.443  4549  4682 I Unity   : TL_QA_HITCH t=48.3 dt=683ms ctx=screen:Calendrier gcd=0 alloc=3638 main=678.7ms
+12-14 01:38:47.595  4549  4682 I Unity   : TL_QA_HITCH t=49.5 dt=1133ms ctx=screen:Calendrier gcd=0 alloc=0 main=1130.7ms
+12-14 01:38:47.753  4549  4682 I Unity   : TL_QA_HITCH t=49.6 dt=133ms ctx=screen:Calendrier gcd=0 alloc=3446 main=136.4ms
+12-14 01:38:48.585  4549  4682 I Unity   : TL_QA_HITCH t=50.5 dt=850ms ctx=screen:Calendrier gcd=0 alloc=3522 main=838.2ms
+12-14 01:38:49.245  4549  4682 I Unity   : TL_QA_HITCH t=51.1 dt=667ms ctx=screen:Calendrier gcd=0 alloc=3458 main=673.6ms
+12-14 01:38:49.778  4549  4682 I Unity   : TL_QA_HITCH t=51.7 dt=533ms ctx=screen:Calendrier gcd=0 alloc=3458 main=534.5ms
+12-14 01:38:49.778  4549  4682 I Unity   : TL_QA_SHOT unfolded-Calendrier
+12-14 01:38:49.833  4549  4682 I Unity   : TL_QA_STAGE screen.Tactique-roles ms=54 alloc_kb=0
+12-14 01:38:50.417  4549  4682 I Unity   : TL_QA_HITCH t=52.3 dt=617ms ctx=screen:Tactique-roles gcd=0 alloc=4004183 main=638.8ms
+12-14 01:38:50.778  4549  4682 I Unity   : TL_QA_HITCH t=52.7 dt=383ms ctx=screen:Tactique-roles gcd=0 alloc=4218 main=361.5ms
+12-14 01:38:51.336  4549  4682 I Unity   : TL_QA_HITCH t=53.2 dt=517ms ctx=screen:Tactique-roles gcd=0 alloc=3498 main=558.0ms
+12-14 01:38:51.444  4549  4682 I Unity   : TL_QA_HITCH t=53.3 dt=117ms ctx=screen:Tactique-roles gcd=0 alloc=3498 main=93.1ms
+12-14 01:38:52.569  4549  4682 I Unity   : TL_QA_HITCH t=54.5 dt=1150ms ctx=screen:Tactique-roles gcd=0 alloc=3486 main=1134.4ms
+12-14 01:38:53.207  4549  4682 I Unity   : TL_QA_HITCH t=55.1 dt=650ms ctx=screen:Tactique-roles gcd=0 alloc=3586 main=642.6ms
+12-14 01:38:53.808  4549  4682 I Unity   : TL_QA_HITCH t=55.7 dt=600ms ctx=screen:Tactique-roles gcd=0 alloc=3498 main=601.1ms
+12-14 01:38:54.474  4549  4682 I Unity   : TL_QA_HITCH t=56.4 dt=667ms ctx=screen:Tactique-roles gcd=0 alloc=3498 main=666.1ms
+12-14 01:38:54.666  4549  4682 I Unity   : TL_QA_HITCH t=56.6 dt=183ms ctx=screen:Tactique-roles gcd=0 alloc=3498 main=191.1ms
+12-14 01:38:54.669  4549  4682 I Unity   : TL_QA_SHOT unfolded-Tactique-roles
+12-14 01:38:54.722  4549  4682 I Unity   : TL_QA_STAGE screen.Reglages ms=52 alloc_kb=0
+12-14 01:38:55.542  4549  4682 I Unity   : TL_QA_HITCH t=57.4 dt=883ms ctx=screen:Reglages gcd=0 alloc=482434 main=877.8ms
+12-14 01:38:55.840  4549  4682 I Unity   : TL_QA_HITCH t=57.7 dt=283ms ctx=screen:Reglages gcd=0 alloc=3606 main=297.2ms
+12-14 01:38:56.827  4549  4682 I Unity   : TL_QA_HITCH t=58.7 dt=1000ms ctx=screen:Reglages gcd=0 alloc=3438 main=987.5ms
+12-14 01:38:57.406  4549  4682 I Unity   : TL_QA_HITCH t=59.3 dt=583ms ctx=screen:Reglages gcd=0 alloc=3450 main=578.1ms
+12-14 01:38:57.904  4549  4682 I Unity   : TL_QA_HITCH t=59.8 dt=483ms ctx=screen:Reglages gcd=0 alloc=3438 main=498.8ms
+12-14 01:38:58.397  4549  4682 I Unity   : TL_QA_HITCH t=60.3 dt=500ms ctx=screen:Reglages gcd=0 alloc=3502 main=492.8ms
+12-14 01:38:58.948  4549  4682 I Unity   : TL_QA_HITCH t=60.8 dt=550ms ctx=screen:Reglages gcd=0 alloc=3438 main=551.6ms
+12-14 01:38:59.403  4549  4682 I Unity   : TL_QA_HITCH t=61.3 dt=450ms ctx=screen:Reglages gcd=0 alloc=3438 main=454.6ms
+12-14 01:38:59.411  4549  4682 I Unity   : TL_QA_SHOT unfolded-Reglages
+12-14 01:38:59.522  4549  4682 I Unity   : TL_QA_STAGE screen.lobby ms=110 alloc_kb=0
+12-14 01:39:00.029  4549  4682 I Unity   : TL_QA_HITCH t=61.9 dt=633ms ctx=screen:lobby gcd=0 alloc=312120 main=625.4ms
+12-14 01:39:00.799  4549  4682 I Unity   : TL_QA_HITCH t=62.7 dt=717ms ctx=screen:lobby gcd=0 alloc=0 main=711.5ms
+12-14 01:39:01.342  4549  4682 I Unity   : TL_QA_HITCH t=63.2 dt=550ms ctx=screen:lobby gcd=0 alloc=3372 main=543.4ms
+12-14 01:39:01.784  4549  4682 I Unity   : TL_QA_HITCH t=63.7 dt=433ms ctx=screen:lobby gcd=0 alloc=3408 main=442.1ms
+12-14 01:39:02.354  4549  4682 I Unity   : TL_QA_HITCH t=64.2 dt=567ms ctx=screen:lobby gcd=0 alloc=3472 main=568.1ms
+12-14 01:39:02.864  4549  4682 I Unity   : TL_QA_HITCH t=64.8 dt=517ms ctx=screen:lobby gcd=0 alloc=3408 main=511.9ms
+12-14 01:39:03.334  4549  4682 I Unity   : TL_QA_HITCH t=65.2 dt=450ms ctx=screen:lobby gcd=0 alloc=3408 main=469.4ms
+12-14 01:39:03.399  4549  4682 I Unity   : TL_QA_HITCH t=65.3 dt=83ms ctx=screen:lobby gcd=0 alloc=3408 main=65.4ms
+12-14 01:39:04.442  4549  4682 I Unity   : TL_QA_HITCH t=66.3 dt=1050ms ctx=screen:lobby gcd=0 alloc=3480 main=1042.5ms
+12-14 01:39:04.444  4549  4682 I Unity   : TL_QA_SHOT unfolded-lobby
+12-14 01:39:04.639  4549  4682 I Unity   : TL_QA_STAGE match.prepareLineup ms=191 alloc_kb=0
+12-14 01:39:05.088  4549  4682 I Unity   : TL_QA_STAGE match.create ms=431 alloc_kb=0
+12-14 01:39:05.093  4549  4682 I Unity   : TL_QA_STAGE match.context ms=5 alloc_kb=0
+12-14 01:39:09.224  4549  4682 I Unity   : TL_QA_STAGE save.snapshot ms=76 alloc_kb=0
+12-14 01:39:09.233  4549  4682 I Unity   : TL_QA_HITCH t=71.1 dt=4700ms ctx=match-start gcd=2 alloc=62852200 main=4703.3ms
+12-14 01:39:10.643  4549  6543 I Unity   : TL_QA_STAGE save.write.thread ms=1410 alloc_kb=0
+12-14 01:39:10.852  4549  4682 I Unity   : TL_QA_STAGE save.snapshot ms=199 alloc_kb=0
+12-14 01:39:10.877   154   154 I lowmemorykiller: lmkd data connection established
+12-14 01:39:10.917   154   154 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-14 01:39:10.917   154   154 I lowmemorykiller: Properties reinitilized
+12-14 01:39:10.918  6545  6545 I lowmemorykiller: lmkd updated properties successfully
+12-14 01:39:10.918   154   154 I lowmemorykiller: lmkd data connection dropped
+12-14 01:39:10.918   154   154 I lowmemorykiller: closing lmkd data connection
+12-14 01:39:12.101  4549  4682 I Unity   : TL_QA_STAGE save.write ms=1245 alloc_kb=0
+12-14 01:39:15.194  4549  4682 I Unity   : TL_QA_CLIPS loaded=87 new=12/12
+12-14 01:39:15.684  4549  4682 I Unity   : TL_QA_HITCH t=77.6 dt=6533ms ctx=match-start gcd=1 alloc=54229445 main=6530.5ms
+12-14 01:39:15.943  4549  4682 I Unity   : TL_QA_HITCH t=77.8 dt=267ms ctx=match-start gcd=0 alloc=21178 main=267.7ms
+12-14 01:39:16.749   547  6565 E ActivityManager: ANR in fr.personal.touchline.unity
+12-14 01:39:16.771   547   567 I ActivityManager: Killing 4549:fr.personal.touchline.unity/u0a192 (adj 0): user request after error
