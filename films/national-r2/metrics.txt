@@ -1,0 +1,12 @@
+pied posé, glissement (m/s) : moyenne 0.46 · médiane 0.00 · p95 2.36 · max 4.86 (n=14585)
+à-coup de trajectoire (m/s³) : moyenne 0.00 · médiane 0.00 · p95 0.00 · max 0.00 (n=9812)
+rotation (°/s) : moyenne 0.00 · médiane 0.00 · p95 0.00 · max 0.00 (n=9812)
+
+glissement par action :
+  idle : moyenne 0.46 · médiane 0.00 · p95 2.36 · max 4.86 (n=14585)
+
+glissement du pied d'appui par action :
+  idle : moyenne 0.16 · médiane 0.00 · p95 1.34 · max 3.20 (n=7830)
+
+rotation par action :
+  idle : moyenne 0.00 · médiane 0.00 · p95 0.00 · max 0.00 (n=9812)
