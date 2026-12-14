@@ -254,8 +254,10 @@ namespace Touchline
                 float sole=target.y+(center.y-extent)*transform.localScale.y;
                 target.y+=(.01f-sole)*weight;
                 SolveLeg(side,target,leg.lowerLeg.position-leg.upperLeg.position);foot.rotation=rotation;
+                ThrowDebug+=" | "+side+" hip="+hipPosition+" tgt="+target+" got="+foot.position+" reach="+legReach+" flat="+flat.magnitude+" max="+maximumFlat;
             }
             var aim=elapsed<=contact?ball:new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
+            ThrowDebug+=" cap="+(mecanimActionKey==CapturedThrow);
             if(mecanimActionKey==CapturedThrow){
                 // The source performer crouches. At release, extend within this player's
                 // leg lengths instead of lifting their feet to reach the simulated release.
