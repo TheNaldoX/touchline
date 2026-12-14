@@ -38,6 +38,7 @@ namespace Touchline
         // One RGB texture with mipmaps (~8 MiB): macro variation and fine blades
         // share the existing texture sample, with no extra material/render pass.
         public const int FieldWidth=2048,FieldHeight=1024;
+        const float DryRed=1.1f,DryGreen=.96f; // multiplicateurs au centre d'une plaque sèche
         public static Color FieldPixel(float x,float z)
         {
             int gx=Mathf.RoundToInt(x/GrainTile*Size),gy=Mathf.RoundToInt(z/GrainTile*Size);
@@ -47,9 +48,11 @@ namespace Touchline
         {
             float broad=Mathf.PerlinNoise(19.3f+x*.16f,43.7f+z*.16f);
             float fine=Mathf.PerlinNoise(5.1f+x*.73f,17.2f+z*.73f);
-            float tone=grain*Mathf.Lerp(.96f,1.025f,broad)*Mathf.Lerp(.98f,1.02f,fine);
-            // Small warmer patches break the uniform green without looking muddy.
-            return new Color(tone*Mathf.Lerp(.96f,1.015f,broad),tone,tone*Mathf.Lerp(.97f,.90f,broad),1);
+            float tone=grain*Mathf.Lerp(.95f,1.03f,broad)*Mathf.Lerp(.97f,1.03f,fine);
+            // Plaques plus sèches (jaunies) et plus grasses (vert profond), à l'échelle de 10–20 m,
+            // comme une vraie pelouse vue de la tribune de presse.
+            float dry=Mathf.Clamp01((Mathf.PerlinNoise(71.7f+x*.06f,9.3f+z*.06f)-.45f)*2.2f);
+            return new Color(tone*Mathf.Lerp(.95f,1.02f,broad)*Mathf.Lerp(1,DryRed,dry),tone*Mathf.Lerp(1,DryGreen,dry),tone*Mathf.Lerp(.97f,.90f,broad),1);
         }
         public static Vector2 FieldUv(Vector3 point)=>new Vector2((point.x+HalfLength)/(2*HalfLength),(point.z+HalfWidth)/(2*HalfWidth));
         public static Texture2D FieldTexture(bool keepReadable=false)
@@ -138,6 +141,50 @@ namespace Touchline
         {
             var template=Resources.Load<Material>(WearMaterialPath);if(template==null)return null;
             var m=new Material(template){name="Pitch wear"};m.mainTexture=WearTexture();m.color=Color.white;return m;
+        }
+
+        // Détail rapproché (qualité moyenne et haute) : brins couchés dans le sens de la tonte,
+        // texture de détail de la matière Lit (Rendering/TurfDetail, mots-clés _DETAIL_MULX2 et
+        // _NORMALMAP) répétée tous les DetailTile mètres. Albédo ×2 neutre autour de 1 et relief
+        // de brins (normales) : le soleil rasant et la pluie (brillance) font vivre la pelouse.
+        // Deux lectures de texture de plus par pixel de gazon, aucun appel de rendu en plus.
+        public const string DetailMaterialPath="Rendering/TurfDetail";
+        public const float DetailTile=1.75f;                  // m couverts par une répétition
+        public const float DetailMin=.84f,DetailMax=1.12f;    // multiplicateur d'albédo (linéaire)
+        public const float DetailNormalScale=.55f;            // force du relief des brins
+        const float BladeSlope=2.2f;                         // pente maximale du relief (hauteur 0–1 par pixel)
+        const float ColorSpaceDouble=4.59479f;               // unity_ColorSpaceDouble en espace linéaire
+        public static float DetailHeight(int x,int y)=>Octave(x,y,64,11)*.45f+Octave(x*3,y,64,12)*.35f+Octave(x,y,128,13)*.2f;
+        public static Vector2 DetailTiling=>new Vector2(2*HalfLength/DetailTile,2*HalfWidth/DetailTile);
+        public static Texture2D DetailAlbedo()
+        {
+            var texture=new Texture2D(Size,Size,TextureFormat.RGB24,true){name="Turf blade detail",wrapMode=TextureWrapMode.Repeat,filterMode=FilterMode.Trilinear,anisoLevel=4};
+            var pixels=new Color32[Size*Size];
+            for(int y=0;y<Size;y++)for(int x=0;x<Size;x++){
+                float v=Mathf.LinearToGammaSpace(Mathf.Lerp(DetailMin,DetailMax,DetailHeight(x,y))/ColorSpaceDouble);
+                pixels[y*Size+x]=new Color(v,v,v*.97f); // pointes un peu plus jaunes
+            }
+            texture.SetPixels32(pixels);texture.Apply(true,true);return texture;
+        }
+        // Carte de normales (linéaire) : RGB = normale, A = x pour le décodage « DXT5nm » des plateformes de bureau.
+        public static Texture2D DetailNormal()
+        {
+            var texture=new Texture2D(Size,Size,TextureFormat.RGBA32,true,true){name="Turf blade normals",wrapMode=TextureWrapMode.Repeat,filterMode=FilterMode.Trilinear,anisoLevel=4};
+            var pixels=new Color32[Size*Size];
+            for(int y=0;y<Size;y++)for(int x=0;x<Size;x++){
+                float dx=(DetailHeight((x+1)&(Size-1),y)-DetailHeight((x+Size-1)&(Size-1),y))*BladeSlope,dy=(DetailHeight(x,(y+1)&(Size-1))-DetailHeight(x,(y+Size-1)&(Size-1)))*BladeSlope;
+                var n=new Vector3(-dx,-dy,1).normalized;float r=n.x*.5f+.5f,g=n.y*.5f+.5f,b=n.z*.5f+.5f;
+                pixels[y*Size+x]=new Color(r,g,b,r);
+            }
+            texture.SetPixels32(pixels);texture.Apply(true,true);return texture;
+        }
+        public static Material DetailMaterial(Color color,Texture field,Texture albedo,Texture normal)
+        {
+            var template=Resources.Load<Material>(DetailMaterialPath);if(template==null)return null;
+            var m=new Material(template){name="Turf (detail)"};color.a=1;m.color=color;m.mainTexture=field;
+            m.SetTexture("_DetailAlbedoMap",albedo);m.SetTexture("_DetailNormalMap",normal);m.SetFloat("_DetailNormalMapScale",DetailNormalScale);
+            m.SetTextureScale("_DetailAlbedoMap",DetailTiling);m.SetTextureScale("_DetailNormalMap",DetailTiling);
+            return m;
         }
 
         // Bruit de valeur lissé, période = Size pixels (cells cellules sur la largeur).
