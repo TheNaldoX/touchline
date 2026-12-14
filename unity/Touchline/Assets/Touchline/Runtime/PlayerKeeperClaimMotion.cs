@@ -43,26 +43,35 @@ namespace Touchline
             var l=Vector3.Lerp(left.position,center+body.right*.11f,mecanimClaimWeight);
             var r=Vector3.Lerp(right.position,center-body.right*.11f,mecanimClaimWeight);
             if(coldClaim){mecanimClaimLeft=l;mecanimClaimRight=r;}
-            SolveArm("L",Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt)),-body.up);
-            SolveArm("R",Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt)),-body.up);
-            if(!(claim&&!holding))claimStretchApplied=Vector3.zero;
-            if(claim&&!holding){
-                // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné,
-                // avec le poids de préparation (jamais en dehors d'une réclamation enregistrée).
+            var handL=Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt));var handR=Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt));
+            SolveArm("L",handL,-body.up);SolveArm("R",handR,-body.up);
+            bool stretching=(claim||sample.active)&&!holding;
+            if(!stretching)claimStretchApplied=Vector3.zero;
+            if(stretching){
+                // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné.
+                // La préparation vise déjà le point d'interception pour ce décalage (les mains restent près du corps) : la prise enregistrée
+                // reprend la même pose au lieu de la faire sauter. Les appuis restent plantés.
                 const float MaximumClaimStretch=.7f; // m
+                Vector3 goalL=l,goalR=r;
+                if(sample.active&&!claim){
+                    var full=new Vector3(sample.target.x,sample.height,sample.target.z)-body.up*.075f;
+                    goalL=full+body.right*.11f;goalR=full-body.right*.11f;
+                }
                 var residual=Vector3.zero;
                 for(int side=0;side<2;side++){
-                    var arm=Limb(Sides[side]);var goal=side==0?l:r;
+                    var arm=Limb(Sides[side]);var goal=side==0?goalL:goalR;
                     float armLength=Vector3.Distance(arm.upperArm.position,arm.lowerArm.position)+Vector3.Distance(arm.lowerArm.position,arm.wrist.position)-.01f;
                     var toGoal=goal-arm.upperArm.position;residual+=toGoal.normalized*Mathf.Max(0,toGoal.magnitude-armLength)*.5f; // dépassement de portée de chaque bras, moyenné
                 }
                 residual.y=Mathf.Max(0,residual.y); // on se grandit, jamais on ne s'affaisse
-                float stretchGather=Mathf.SmoothStep(0,1,MatchSimulation.KeeperClaimSecondsAfterContact(actor,remaining)/MatchSimulation.KeeperClaimGatherDuration); // le décalage se résorbe avec le repli de la prise
+                float stretchGather=claim?Mathf.SmoothStep(0,1,MatchSimulation.KeeperClaimSecondsAfterContact(actor,remaining)/MatchSimulation.KeeperClaimGatherDuration):0; // le décalage se résorbe avec le repli de la prise
                 var desiredStretch=Vector3.ClampMagnitude(residual,MaximumClaimStretch)*mecanimClaimWeight*(1-stretchGather);
-                // Débit borné (m/s) : la prise enregistrée qui suit une préparation ne fait pas sauter les mains ; départ à froid : tout de suite.
-                claimStretchApplied=coldClaim||reset?desiredStretch:Vector3.MoveTowards(claimStretchApplied,desiredStretch,3f*Mathf.Max(0,dt));
+                claimStretchApplied=coldClaim||reset||sample.active?desiredStretch:Vector3.MoveTowards(claimStretchApplied,desiredStretch,3f*Mathf.Max(0,dt)); // débit borné (m/s) hors préparation
+                var plantL=Limb("L").foot;var plantR=Limb("R").foot;var footL=plantL.position;var footR=plantR.position;var rotL=plantL.rotation;var rotR=plantR.rotation;
                 body.position+=claimStretchApplied;
-                SolveArm("L",l,-body.up);SolveArm("R",r,-body.up);
+                SolveLeg("L",footL);plantL.rotation=rotL;SolveLeg("R",footR);plantR.rotation=rotR;
+                bool preparing=sample.active&&!claim;
+                SolveArm("L",preparing?handL:l,-body.up);SolveArm("R",preparing?handR:r,-body.up);
             }
             OrientKeeperHand(0,mecanimClaimAim);OrientKeeperHand(1,mecanimClaimAim);
             mecanimClaimLeft=left.position;mecanimClaimRight=right.position;mecanimClaimRoot=transform.position;mecanimClaimTracked=true;
