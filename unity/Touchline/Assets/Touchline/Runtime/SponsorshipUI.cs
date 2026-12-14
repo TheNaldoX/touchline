@@ -17,14 +17,17 @@ namespace Touchline
             var w=Career.world;var kits=Career.CurrentKits(Database);
             Heading(s,"Partenariats");
             Text(s,"Marques réelles citées en texte simple ; montants, offres et durées sont simulés. Un contrat actif par emplacement.","muted");
-            var metrics=Row(s,"metric-grid");metrics.name="sponsor-metrics";
-            long annual=SponsorSlots.All.Select(Career.ActiveSponsor).Where(d=>d!=null).Sum(d=>d.annual);
-            Metric(metrics,"PARTENAIRES",Money(annual)+" / an",SponsorSlots.All.Count(x=>Career.ActiveSponsor(x)!=null)+" emplacements sur "+SponsorSlots.All.Length);
-            Metric(metrics,"STADE",Career.StadiumDisplayName(Database),Career.ActiveSponsor(SponsorSlots.Naming)!=null?"Naming actif":"Sans naming");
-            Metric(metrics,"OFFRES",w.sponsors.Count(d=>OpenOffer(d)).ToString(),"à étudier");
-            KitPreview(s,kits);
+            // Filtres en tête : une offre filtrée apparaît sans défiler, même plié.
             var chips=Row(s,"map-chips");chips.name="sponsor-slot-tabs";
             foreach(var tab in new[]{"Tous"}.Concat(SponsorSlots.All)){var t=tab;var b=Button(chips,t=="Tous"?"Tous":SponsorSlots.Label(t),()=>{sponsorSlotTab=t;Build();});b.AddToClassList("map-chip");b.EnableInClassList("active",sponsorSlotTab==t);}
+            if(sponsorSlotTab=="Tous"){
+                var metrics=Row(s,"metric-grid");metrics.name="sponsor-metrics";
+                long annual=SponsorSlots.All.Select(Career.ActiveSponsor).Where(d=>d!=null).Sum(d=>d.annual);
+                Metric(metrics,"PAR AN",Money(annual),SponsorSlots.All.Count(x=>Career.ActiveSponsor(x)!=null)+" emplacements sur "+SponsorSlots.All.Length);
+                Metric(metrics,"OFFRES",w.sponsors.Count(d=>OpenOffer(d)&&!Career.SponsorSlotLocked(d.slot)).ToString(),"à étudier");
+                Text(s,"Stade : "+Career.StadiumDisplayName(Database)+(Career.ActiveSponsor(SponsorSlots.Naming)!=null?" (naming)":""),"body-text").name="sponsor-stadium";
+                KitPreview(s,kits);
+            }
             foreach(var slot in SponsorSlots.All.Where(x=>sponsorSlotTab=="Tous"||sponsorSlotTab==x))SponsorSlotCard(s,slot);
         }
 
