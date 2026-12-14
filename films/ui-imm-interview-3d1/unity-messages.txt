@@ -1,0 +1,25 @@
+Exception: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+System.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <1d26c8856bcb48938402e0be7f5cc174>:0)
+UnityEditor.Search.SearchDatabase+<EnumerateAll>d__83.MoveNext () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:453)
+System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <33953ffc026d46eb8cea4e584475e250>:0)
+System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <33953ffc026d46eb8cea4e584475e250>:0)
+UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:428)
+UnityEditor.Search.SearchInit.IndexationOnStartup () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/SearchInit.cs:109)
+UnityEditor.EditorApplication.Internal_CallDelayFunctions () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:407)
+
+Exception: MissingComponentException: There is no 'Animator' attached to the "Rig" game object, but a script is trying to access it.
+You probably need to add a Animator to the game object "Rig". Or your script needs to check if the component is attached before using it.
+UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/UnityEngineObject.bindings.cs:1084)
+UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/BindingsHelpers.cs:61)
+UnityEngine.Animator.set_avatar (UnityEngine.Avatar value) (at <d7cefe9d977e43169c8a8658712bfe4b>:0)
+Touchline.InterviewSet.Cast (Touchline.Core.PlayerData data, Touchline.MatchKit kit, System.String idleClip, UnityEngine.Vector3 position) (at Assets/Touchline/Runtime/InterviewSet.cs:91)
+Touchline.InterviewSet.Build (UnityEngine.Transform parent, Touchline.BroadcastGrade grade, System.String manager, UnityEngine.Color tracksuit, UnityEngine.Color trim, UnityEngine.Color broadcaster, UnityEngine.Color broadcasterInk, UnityEngine.Color broadcasterAccent, System.String code, System.Collections.Generic.IList`1[T] marks, System.Int32 quality) (at Assets/Touchline/Runtime/InterviewSet.cs:65)
+Touchline.TouchlineApp.ShowInterview3D (System.Action done, Touchline.Core.PressContext context, Touchline.Core.BroadcastIdentity id) (at Assets/Touchline/Runtime/ImmersionScenes.cs:140)
+Touchline.TouchlineApp.ShowInterview (System.Action done) (at Assets/Touchline/Runtime/ImmersionScenes.cs:96)
+Touchline.TouchlineApp.FilmInterview () (at Assets/Touchline/Runtime/ImmersionScenes.cs:247)
+System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <1d26c8856bcb48938402e0be7f5cc174>:0)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1006)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
