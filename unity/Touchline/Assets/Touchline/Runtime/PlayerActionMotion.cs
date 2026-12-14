@@ -220,12 +220,14 @@ namespace Touchline
                 if(actor.velocity.Length<.3f)PlantBothFeet();
             }
         }
+        public string ThrowDebug="never";
         void MecanimThrowContact(Actor actor,float remaining,Vector3 ball)
         {
             if(actor.action!="throw"||actor.slot==0||actor.actionHeight<=0)return;
             const float approachSeconds=.25f,recoverySeconds=.25f,gripHalfWidth=.135f; // seconds and metres; wrist centres sit one ball radius plus palm thickness from the ball centre (.095 buried the fingers 5 cm into the ball)
             float elapsed=1.1f-remaining,contact=actor.actionContactTime>0?actor.actionContactTime:.5f;
             float weight=1-Mathf.SmoothStep(0,1,Mathf.Abs(elapsed-contact)/(elapsed<=contact?approachSeconds:recoverySeconds));
+            ThrowDebug="w="+weight+" el="+elapsed+" key="+mecanimActionKey;
             if(weight<=0)return;
             var leftFoot=Limb("L").foot.position;var rightFoot=Limb("R").foot.position;float lowering=0;
             for(int i=0;i<2;i++){

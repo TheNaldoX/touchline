@@ -45,7 +45,7 @@ namespace Touchline
             if(coldClaim){mecanimClaimLeft=l;mecanimClaimRight=r;}
             SolveArm("L",Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt)),-body.up);
             SolveArm("R",Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt)),-body.up);
-            if((claim||sample.active)&&!holding){
+            if(claim&&!holding){
                 // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné,
                 // avec le poids de préparation (jamais en dehors d'une réclamation enregistrée).
                 const float MaximumClaimStretch=.7f; // m
