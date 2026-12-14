@@ -1,80 +1,80 @@
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q118571844.jpg using Guid(5a73b5442b6ecdad8b29b410478e9fc9) (TextureImporter) -> (artifact id: 'be904cb0d1c1a2fb241f2afbeac19ac6') in 0.136885934 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q16648816.jpg using Guid(5a06c948bc4511219acf0ff375d065ec) (TextureImporter) -> (artifact id: 'beca58e82d494390562c1677d90a7fb2') in 0.079947631 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q13784739.jpg using Guid(5a4d7dc13ddab8a8cb07ba22a90d91fc) (TextureImporter) -> (artifact id: 'c25d7f5c6e1c8639202bb041e8844a76') in 0.075853268 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q18426157.jpg using Guid(6a6d5b349cf62ca238dc9eff894af348) (TextureImporter) -> (artifact id: 'a02a6f89712b784f5caa9e315ffae929') in 0.075703858 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q111366053.jpg using Guid(6a0e015c12fd841608fcc4dc9eb72132) (TextureImporter) -> (artifact id: 'a5e606ab1114c24ab723544355e9af85') in 0.137422311 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q113572844.jpg using Guid(7a1275a5fdab47267a09ea36b8eed205) (TextureImporter) -> (artifact id: '1d2b3aef9157c9df664a19b6357083eb') in 0.074334579 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q113173947.jpg using Guid(7a78fd9e90b8b6213b1d4b5d9efbbc1e) (TextureImporter) -> (artifact id: '71bec91821e8afc5894b6410a5245371') in 0.092774018 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q121032499.jpg using Guid(8abfdd397c7b3f98787380c3a19860db) (TextureImporter) -> (artifact id: 'eedf4a3eaae10bde5daf4f4772bbcacc') in 0.039503515 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q121068701.jpg using Guid(9a52a71cecff325d2a85ce8ac7a5b212) (TextureImporter) -> (artifact id: 'b64b3b6ce7eeb50415daa0d34852e31b') in 0.077530421 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q133701998.jpg using Guid(9af3026afc59ae9859aba1ec4871bd01) (TextureImporter) -> (artifact id: '6795116a6e33d72079dc0df0cd4bb1c1') in 0.067698261 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15285008.jpg using Guid(9ab6dd969a782ed64bb1085654d1fb2f) (TextureImporter) -> (artifact id: '49a7ada86863649d2655bb7065d153a6') in 0.072233089 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q14327453.jpg using Guid(aa7e74cb79b1503d0ad4b307312c7bd4) (TextureImporter) -> (artifact id: '4dbf2426cfec1f26f58f823173f02261') in 0.07235598 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15113326.jpg using Guid(ba4485feaa48b61c9a541719d6472188) (TextureImporter) -> (artifact id: 'ad745ecb8cbe830dc7cfa1ea4ae554d9') in 0.134610389 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q108297713.jpg using Guid(caff5fd2bb4905a628a9e9297d79950f) (TextureImporter) -> (artifact id: '24cc834d85b03b79207f652049fcf43a') in 0.066490928 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q110616805.jpg using Guid(da4c1abfdbd8d3e3498efa5ffe9ae356) (TextureImporter) -> (artifact id: '6646026d686375b7351f3be7a39347ca') in 0.072883492 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q122789696.jpg using Guid(ead187c6fa3d38516a9d97f1b24e7677) (TextureImporter) -> (artifact id: 'c7ee278b7517c7fda3a315141475953b') in 0.072060987 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q115371638.jpg using Guid(ea8ba2b91c4884c8f944d8984bb5f394) (TextureImporter) -> (artifact id: 'bb6ff89fab76f0ece02e38cdea22f197') in 0.081653776 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q106542058.jpg using Guid(0b3119c163ae52654b2a7beb9620a4db) (TextureImporter) -> (artifact id: '495d946e1ea82c0176b64309867570ec') in 0.153479343 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q16729477.jpg using Guid(0bc8408194f25d21886d54dccd01b387) (TextureImporter) -> (artifact id: '2093d13a87fbff6295dd18c6f0f65868') in 0.074819677 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q16148978.jpg using Guid(0b8b2f6796c87b200b3a1e6c1785569b) (TextureImporter) -> (artifact id: 'fc143cf22f9e16b8320da67f06391f90') in 0.091152621 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q113509374.jpg using Guid(0b1ead698a9c44181a9e09d7efcb8d7b) (TextureImporter) -> (artifact id: 'ee2ebc11cd52413b730ab7f5563b6a29') in 0.083973457 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q19282169.jpg using Guid(1b42b27e99415ed04a13e4639666c1c4) (TextureImporter) -> (artifact id: '9a5cbf6738ec6288a52f2d5c46bc29d7') in 0.134504518 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q14831282.jpg using Guid(1bf763ac07284cba6a41a210c85c9551) (TextureImporter) -> (artifact id: '60800f3e7353ec34345a00f7efa69961') in 0.072476293 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q17612806.jpg using Guid(1b683f783069526a88f0c7ba3e78fe23) (TextureImporter) -> (artifact id: '31af4c6c63746e35bec556d976b6fba4') in 0.08729054 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q107930811.jpg using Guid(3b869201d2705501481b3ed1f56b8720) (TextureImporter) -> (artifact id: '359bb475ef0cfa0aeb5ca73ba5aa4ebd') in 0.076174008 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q113464781.jpg using Guid(4b4712d0a8a34a1c18249ae402970006) (TextureImporter) -> (artifact id: '5df73b62aa8cd5f58b6c4373ffada67b') in 0.07685698 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q110654763.jpg using Guid(4be8e00ac96148e99bf0bbb5ee961665) (TextureImporter) -> (artifact id: 'b209d67edb387b3cfdd89320335485d7') in 0.072113847 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q16499882.jpg using Guid(4b1b6f2b8ec69a2fca7895298a3da797) (TextureImporter) -> (artifact id: '2d43f94b14acf7ff7c00d5b63cb7c08c') in 0.073336688 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q132432615.jpg using Guid(5b1fd8b62f4ea8d14bcaa1ea3131995b) (TextureImporter) -> (artifact id: 'fb00cc0c1e55d2cc72591f53c5fac16e') in 0.137593513 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q16910257.jpg using Guid(7b82bfbc79f4571aaac2e5b9c3e675be) (TextureImporter) -> (artifact id: '113b20b783475a4704e010e0206b2f41') in 0.077557752 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q105591986.jpg using Guid(7b9c44846c2942ff7a212ca7dd6789f4) (TextureImporter) -> (artifact id: '9d392b65d7f24b02636e098f1e1c8f6e') in 0.07365341 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q1442391.jpg using Guid(8b60e4ec5456c65358c749f9e3290cc6) (TextureImporter) -> (artifact id: '193a55eecca3955d0b08f08c047813f7') in 0.082575555 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q110969381.jpg using Guid(8b63ec28b80e04c3db4e70fba24c472e) (TextureImporter) -> (artifact id: '8fa17dc30381110e63d654f6faf6cb17') in 0.085356051 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q108188237.jpg using Guid(8b4b082b2fa4c3dde95d52c73325502d) (TextureImporter) -> (artifact id: '70579ac378afc1f85c30b2761c0c383c') in 0.12953507 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q18142105.jpg using Guid(8b5f352eba33b7b75b8903a305d43eeb) (TextureImporter) -> (artifact id: 'fea36ac055a854f33da42a6d85224635') in 0.073254708 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q114627806.jpg using Guid(9bf7af192b877bd2a9101c787a384ee8) (TextureImporter) -> (artifact id: 'c7d764c14ff62dc8e4b0db89e29072a8') in 0.069734693 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q125945.jpg using Guid(9bf87c0dab5d3173c88dd39828373aac) (TextureImporter) -> (artifact id: '1c56dd498f277b4c4ad54a29325ad258') in 0.070961875 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q110463620.jpg using Guid(aba5dda72d417dc77bb5a71a2da4dc66) (TextureImporter) -> (artifact id: '3613bbdb03d503c4e47cb90d2223b878') in 0.073565836 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q109442379.jpg using Guid(ab7ad057c8d98e415beeb492c333b140) (TextureImporter) -> (artifact id: 'c1e032fc27fb9b5936b01f59507a0938') in 0.074111719 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q116136785.jpg using Guid(ab1b257835a9a6ddd99c449adbc59753) (TextureImporter) -> (artifact id: 'de799d44ca2a5216caa50c212dc12cd1') in 0.07550129 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q131466230.jpg using Guid(bb1b891df519bfaaf9091afb6928c8f7) (TextureImporter) -> (artifact id: '8ac8a95dfa8bb89f97ccfe63bf3632c9') in 0.043771738 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q102292155.jpg using Guid(dbf58f3afa617460496d11a5bbace9f3) (TextureImporter) -> (artifact id: '88c7981ac68fab21e3335d97551a1d07') in 0.07060451 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15521306.jpg using Guid(eb157d23ffd98b59f84ab91ad0ed47ad) (TextureImporter) -> (artifact id: '3c04efcd2a3f5bdf2ca8f25dec3e5532') in 0.076639665 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q108200391.jpg using Guid(fb917956524a3ca56850e180cfa5270f) (TextureImporter) -> (artifact id: '9e22aac02e52639b3e2e385be9ff3150') in 0.074563499 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q16056053.jpg using Guid(fbb9076e93ab07df297f7a4e4cc09683) (TextureImporter) -> (artifact id: '32ec1f17951d3e236a2cb75ae2eb402f') in 0.076136586 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q115978703.jpg using Guid(fb9e997aa59882e11ba9f8809e96eefe) (TextureImporter) -> (artifact id: '33af634a813ef5e2628be6180a3eea11') in 0.086317058 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q135394518.jpg using Guid(2c52ab0fb1c7ff226930739c453bc427) (TextureImporter) -> (artifact id: '92a10fd8212cb8a43509654b596496b8') in 0.088300638 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q124434067.jpg using Guid(4cce22234bc72375983f7e064a4bad74) (TextureImporter) -> (artifact id: 'f8e9e44a8dc5b91da7fb67a6611096e1') in 0.080955873 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15220993.jpg using Guid(6cc3065ca0c4ebb7a946560f5b289bf2) (TextureImporter) -> (artifact id: '13392ebe0275ae306a322775e8a6e996') in 0.07393185 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15396247.jpg using Guid(6c7ee5bf2b2e66f2cad4df9685717aed) (TextureImporter) -> (artifact id: 'b9681a158ebe0205041e554bdece5a30') in 0.069772745 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q120509822.jpg using Guid(7c4882110ad5ca975ae4a5fe35e36e86) (TextureImporter) -> (artifact id: '7152cbbca1afacb7eebd7e7fbcfa8fec') in 0.077739418 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q130741313.jpg using Guid(7c4bbe48726f16f38904573056e4b3ee) (TextureImporter) -> (artifact id: '54a105c521ec4e96f8ac534a5e572fca') in 0.077518135 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q113254264.jpg using Guid(8cefc34f580114ab7b57909c84fa1857) (TextureImporter) -> (artifact id: 'c727f64a75a63c88134b1e15a598a5fa') in 0.075790358 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q116146104.jpg using Guid(9c4e4b72e6a558ea28064012bec476ed) (TextureImporter) -> (artifact id: 'bc8283e7f65d039f3e40398e32fe5c6a') in 0.130356935 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q106096063.jpg using Guid(ac4162866024562d1b5b425184ed7f5d) (TextureImporter) -> (artifact id: '83d3748b7f7fa8e81fe21549af1963ff') in 0.070415377 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15043990.jpg using Guid(ac1b7085cbd9b86068d97c9646243462) (TextureImporter) -> (artifact id: 'eaad1961eea41929a058fdd7840bee63') in 0.070485984 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q111479885.jpg using Guid(ccf0be11a179169c79c68b5698f98569) (TextureImporter) -> (artifact id: 'ad35f19ffd7ede01ecb6ebed53f3f8ab') in 0.063967679 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q104454.jpg using Guid(dc66f5c7c614b1dbca2048ece61f61d8) (TextureImporter) -> (artifact id: '9419bc69c3e3a6dec49e2008afa5e067') in 0.074260372 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q13444905.jpg using Guid(ec53846dda68f88318c111e8ab2ee5bf) (TextureImporter) -> (artifact id: '731e7503a2facb7030652025312339fe') in 0.074335302 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15427728.jpg using Guid(fc294d02156bbbfefb69ffe1bc54567d) (TextureImporter) -> (artifact id: '24ad1bcc7db9dd59c7a93562e1226737') in 0.090764057 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q129101.jpg using Guid(1d386a4c2a71f3b34b223328f668e4a1) (TextureImporter) -> (artifact id: 'a71f3e1bc0f7ea49352c117717310b0a') in 0.073098953 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q117661592.jpg using Guid(1df98bb2aca0a3bb89b3b8604f7e1182) (TextureImporter) -> (artifact id: '36c24d6637746cfcd40ec415d79d83ff') in 0.072809645 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q1362064.jpg using Guid(2df1ad37d84a97369a24fa81178f70d5) (TextureImporter) -> (artifact id: '36587f66639208b61daeb983858cc891') in 0.075176293 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q108518721.jpg using Guid(3d427c4ac7be4871193dd533b513f164) (TextureImporter) -> (artifact id: 'b0f8109e8da254cab7690e5d633c8abc') in 0.073850698 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15620192.jpg using Guid(3d4daa062cadd336b9367173597429ed) (TextureImporter) -> (artifact id: '7e780f2a7257661d9fb59425b4dedcf3') in 0.074439048 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q113510252.jpg using Guid(4dc1e46fc3280e15082b1cbaa44dc89d) (TextureImporter) -> (artifact id: '50db0b4263c572d0edf1aa0a12932270') in 0.071159344 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q123439972.jpg using Guid(4dc656a1b8a9a8a0a99e564cb3dc6c78) (TextureImporter) -> (artifact id: 'fad8f5917fa91e25a6e9c729f2f718af') in 0.038270628 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q1911.jpg using Guid(4dacb411a9057a3d385943d59cc1321f) (TextureImporter) -> (artifact id: '3f950678f913fe4d3c53e340e8ea322d') in 0.069657852 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q16174734.jpg using Guid(5d041ba5e2b5bd4e6aa9eef2a39ebdcb) (TextureImporter) -> (artifact id: 'cf7e87cf6d24096246a80eb98b039329') in 0.072175519 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q110458872.jpg using Guid(5dbd97fae7db7eb3f88443f7f7d8b1b1) (TextureImporter) -> (artifact id: 'a0aa1d22d650ab1528c6e420a6bd03e6') in 0.074211873 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q18637429.jpg using Guid(7db2c47cda6f06ddbb545b94fda97c4a) (TextureImporter) -> (artifact id: 'e7fce7580baacb38f76300890b4a46fe') in 0.079274585 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15113616.jpg using Guid(8d40245ae0a819838bad0d323737a783) (TextureImporter) -> (artifact id: 'a6b4a337cddc27ff3708f101baa67782') in 0.082278012 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q17484446.jpg using Guid(8d5148ce7ea5f6fdd9a94cadd3ae286b) (TextureImporter) -> (artifact id: 'd8ac658fbe8ad36c1224f507787c0abd') in 0.073679829 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q15622117.jpg using Guid(8dc18a8e5c02ec56c989d49ef84cfa5a) (TextureImporter) -> (artifact id: '339cc1861b31539f76f6d7ec0c0d7df1') in 0.070037659 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q14625183.jpg using Guid(8d22502d093351483870958b4932060d) (TextureImporter) -> (artifact id: '565fb9f34290155f1e77c58c507a4c42') in 0.115591277 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q100300095.jpg using Guid(8df403a76a8c0395a8b56e97a370d19e) (TextureImporter) -> (artifact id: '75e56faaca68ed9f2e0ae15aa777b7c2') in 0.13282522 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q18639945.jpg using Guid(ad328602de1c795c8920521b098cbb26) (TextureImporter) -> (artifact id: '41efe731e2850f1e9aa2fd2a50d55d50') in 0.130327502 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q16010783.jpg using Guid(ad0a822183a5b495da789dee982084d0) (TextureImporter) -> (artifact id: '00c96301ce605eb41e4e805baf45e9f0') in 0.07580144 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q123479947.jpg using Guid(bd214f6bc4894f8e1b5963309bf2822b) (TextureImporter) -> (artifact id: '08b2f79ec498daf55230cc5715ea91ad') in 0.098525854 seconds
-Start importing Assets/Touchline/StreamingAssets/Portraits/Q128912.jpg using Guid(bd340e57f812db4e4a15041ba6103413) (TextureImporter)
+"Assets/Touchline/Core/ProfessionalManagement.cs"
+"Assets/Touchline/Core/QuickAccess.cs"
+"Assets/Touchline/Core/RealAcademyCatalogue.cs"
+"Assets/Touchline/Core/RealCareerHistory.cs"
+"Assets/Touchline/Core/RecruitmentPlanning.cs"
+"Assets/Touchline/Core/RecruitmentRivals.cs"
+"Assets/Touchline/Core/RoleMatchOpportunities.cs"
+"Assets/Touchline/Core/ScoutReportCards.cs"
+"Assets/Touchline/Core/ScoutingDepartment.cs"
+"Assets/Touchline/Core/ScoutingGeography.cs"
+"Assets/Touchline/Core/ScoutingNetwork.cs"
+"Assets/Touchline/Core/SetPieceRoutines.cs"
+"Assets/Touchline/Core/SigningAdaptation.cs"
+"Assets/Touchline/Core/SquadSafetyNet.cs"
+"Assets/Touchline/Core/SquadSync.cs"
+"Assets/Touchline/Core/SquadTrim.cs"
+"Assets/Touchline/Core/StadiumMatch.cs"
+"Assets/Touchline/Core/StadiumPlan.cs"
+"Assets/Touchline/Core/StaffManagement.cs"
+"Assets/Touchline/Core/StaffMarket.cs"
+"Assets/Touchline/Core/StaffTrainingLifecycle.cs"
+"Assets/Touchline/Core/TacticPlans.cs"
+"Assets/Touchline/Core/TacticalFormationAssignment.cs"
+"Assets/Touchline/Core/TacticalLineup.cs"
+"Assets/Touchline/Core/TacticalPreparation.cs"
+"Assets/Touchline/Core/TacticalRoles.cs"
+"Assets/Touchline/Core/TacticsDepth/FormationStats.cs"
+"Assets/Touchline/Core/TacticsDepth/Formations.cs"
+"Assets/Touchline/Core/TacticsDepth/TacticPresets.cs"
+"Assets/Touchline/Core/TacticsDepth/TacticalAnalysis.cs"
+"Assets/Touchline/Core/TeamTalks.cs"
+"Assets/Touchline/Core/TransferMarket.cs"
+"Assets/Touchline/Core/TransferWillingness.cs"
+"Assets/Touchline/Core/ValueRatingModel.cs"
+"Assets/Touchline/Core/VerifiedStaffCatalog.cs"
+"Assets/Touchline/Core/YellowAccumulation.cs"
+-langversion:9.0
+/deterministic
+/optimize+
+/debug:portable
+/nologo
+/RuntimeMetadataVersion:v4.0.30319
+/nowarn:0169
+/nowarn:0649
+/nowarn:0282
+/nowarn:1701
+/nowarn:1702
+/utf8output
+/preferreduilang:en-US
+/additionalfile:"Library/Bee/artifacts/1300b0aE.dag/Touchline.Core.UnityAdditionalFile.txt"
+##### Custom Environment Variables
+DOTNET_MULTILEVEL_LOOKUP=0
+##### ExitCode
+1
+##### Output
+Assets/Touchline/Core/International/NationalManagement.cs(103,63): error CS0103: The name 'UnityEngine' does not exist in the current context
+Assets/Touchline/Core/International/NationalManagement.cs(103,104): error CS0103: The name 'UnityEngine' does not exist in the current context
+*** Tundra build failed (3.22 seconds), 70 items updated, 550 evaluated
+## Script Compilation Error for: Csc Library/Bee/artifacts/1300b0aE.dag/Touchline.Core.dll (+2 others)
+## CmdLine: "/opt/unity/Editor/Data/NetCoreRuntime/dotnet" exec "/opt/unity/Editor/Data/DotNetSdkRoslyn/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1300b0aE.dag/Touchline.Core.rsp" "@Library/Bee/artifacts/1300b0aE.dag/Touchline.Core.rsp2"
+## Output:
+Assets/Touchline/Core/International/NationalManagement.cs(103,63): error CS0103: The name 'UnityEngine' does not exist in the current context
+Assets/Touchline/Core/International/NationalManagement.cs(103,104): error CS0103: The name 'UnityEngine' does not exist in the current context
+
+Assets/Touchline/Core/International/NationalManagement.cs(103,63): error CS0103: The name 'UnityEngine' does not exist in the current context
+Assets/Touchline/Core/International/NationalManagement.cs(103,104): error CS0103: The name 'UnityEngine' does not exist in the current context
+Total cache size 540572
+Total cache size after purge 540572, took 00:00:00.0144021
+AssetDatabase: script compilation time: 7.074327s
+Scripts have compiler errors.
+
+Aborting batchmode due to failure:
+Scripts have compiler errors.
+
+
+SDL leaked 2 allocations
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading

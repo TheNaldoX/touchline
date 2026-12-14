@@ -1,2 +1,8 @@
-1339:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
-1349:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+1742:Assets/Touchline/Core/International/NationalManagement.cs(103,63): error CS0103: The name 'UnityEngine' does not exist in the current context
+1743:Assets/Touchline/Core/International/NationalManagement.cs(103,104): error CS0103: The name 'UnityEngine' does not exist in the current context
+1748:Assets/Touchline/Core/International/NationalManagement.cs(103,63): error CS0103: The name 'UnityEngine' does not exist in the current context
+1749:Assets/Touchline/Core/International/NationalManagement.cs(103,104): error CS0103: The name 'UnityEngine' does not exist in the current context
+1751:Assets/Touchline/Core/International/NationalManagement.cs(103,63): error CS0103: The name 'UnityEngine' does not exist in the current context
+1752:Assets/Touchline/Core/International/NationalManagement.cs(103,104): error CS0103: The name 'UnityEngine' does not exist in the current context
+1756:Scripts have compiler errors.
+1759:Scripts have compiler errors.
