@@ -1,0 +1,4 @@
+ÉCHEC DataProvenanceTests.SidecarCoversEveryBundledPlayerAndClubWithoutNumericAbilities :  — collections non équivalentes : ["100531", "101029", "101127", "101277", "101307", "101451", "101537", "101731", "10176", "101760", "101762", "101934"] / ["159312", "345926", "409261", "252136", "302862", "309638", "310134", "321097", "335320", "344520", "362476", "379070"]
+
+1502/1503 tests réussis en 57s
+exit=1
