@@ -1051,20 +1051,22 @@ namespace Touchline.Editor
         {
             var list=new List<Action>();string film=Path.GetFileName(Output);int waited=0;
             string kind=film.Contains("interview")?"interview":film.Contains("vestiaire")?"vestiaire":"presentation";
-            list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(TvFilmWidth,TvFilmHeight);Call("FilmStartMatch");});
+            // …-dolly : seulement les travellings bord terrain (4,4 à 9,3 s), à 6 i/s et en plus petit : le rendu 3D logiciel de la CI prend ~1 min par image.
+            bool dolly=film.Contains("dolly");int fps=dolly?6:ImmersionFps;float from=dolly?4.4f:0;
+            list.Add(()=>{App.Career.EnsureWorld(App.Database);if(dolly)Resize(TvFilmWidth*2/3,TvFilmHeight*2/3);else Resize(TvFilmWidth,TvFilmHeight);Call("FilmStartMatch");});
             list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;}); // attend la construction de l'arène
             list.Add(()=>{});list.Add(()=>{});
             string folder=Path.Combine(Output,"tv-imm-"+kind);
-            list.Add(()=>{Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,"fps.txt"),ImmersionFps.ToString());audit.AppendLine("immersion "+kind+" : "+App.Career.match.home+" - "+App.Career.match.away);
+            list.Add(()=>{Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,"fps.txt"),fps.ToString());audit.AppendLine("immersion "+kind+" : "+App.Career.match.home+" - "+App.Career.match.away);
                 if(kind=="interview")Call("FilmInterview");else if(kind=="vestiaire")Call("FilmLocker");});
             // (durée, instant de la réponse simulée ; -1 = aucune)
-            float length=kind=="presentation"?12f:kind=="interview"?5.2f:6f,answerAt=kind=="presentation"?-1:3f;
-            int frames=Mathf.RoundToInt(length*ImmersionFps);
+            float length=dolly?4.9f:kind=="presentation"?12f:kind=="interview"?5.2f:6f,answerAt=kind=="presentation"?-1:3f;
+            int frames=Mathf.RoundToInt(length*fps);
             for(int i=0;i<=frames;i++){int index=i;list.Add(()=>{
                 if(index>0)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));if(index>=frames)return;
-                float t=(float)index/ImmersionFps;if(answerAt>=0&&index==Mathf.RoundToInt(answerAt*ImmersionFps))Call("FilmAnswer",1);
+                float t=from+(float)index/fps;if(answerAt>=0&&index==Mathf.RoundToInt(answerAt*fps))Call("FilmAnswer",1);
                 Call(kind=="presentation"?"TvIntroSeek":"TvSceneSeek",t);});}
-            foreach(var s in Screens){var screen=s;
+            if(!dolly)foreach(var s in Screens){var screen=s;
                 list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{});
                 list.Add(()=>Call(kind=="presentation"?"TvIntroSeek":"TvSceneSeek",kind=="presentation"?6.2f:length-.2f));
                 list.Add(()=>Capture(screen.tag+"-imm-"+kind));}
