@@ -1576,7 +1576,7 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 /* Recrutement : suivis, détection, radar */
 .narrow .recruit-workspace .recruit-tabs { flex-wrap: wrap; }
 .narrow .recruit-workspace .recruit-tabs > Button { flex-basis: 23%; flex-grow: 1; min-height: 42px; height: 42px; margin-bottom: 4px; font-size: 12px; }
-.watch-summary { flex-direction: row; flex-wrap: wrap; margin-bottom: 4px; }
+.watch-summary { margin-bottom: 4px; }
 .watch-card { padding: 12px; margin-bottom: 10px; border-left-width: 4px; border-left-color: rgb(46, 66, 81); }
 .watch-card-urgent { border-left-color: rgb(242, 198, 119); }
 .watch-head { flex-direction: row; align-items: center; }

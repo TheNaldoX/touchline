@@ -13,9 +13,9 @@ namespace Touchline
 
         void ShortlistTrackingPanel(VisualElement parent)
         {
-            parent.name="watch-panel";parent.AddToClassList("watch-panel");
-            var rows=Career.ShortlistTracking(Database);int urgent=rows.Count(r=>r.urgent),alerts=rows.Count(r=>r.badges.Count>0);
-            var summary=Row(parent,"watch-summary");
+            parent.name="watch-panel";parent.AddToClassList("watch-panel");parent.AddToClassList("recruit-hub");
+            var rows=Career.ShortlistTracking(Database);int urgent=rows.Count(r=>r.urgent),alerts=rows.Count(r=>r.badges.Any(b=>b!="À observer"));
+            var summary=Row(parent,"recruit-hub-finances");summary.AddToClassList("watch-summary");
             RecruitmentMetric(summary,"Joueurs suivis",rows.Count.ToString(),"watch-count");
             RecruitmentMetric(summary,"À traiter",urgent.ToString(),"watch-urgent",urgent>0);
             RecruitmentMetric(summary,"Avec alerte",alerts.ToString(),"watch-alerts");
@@ -57,7 +57,7 @@ namespace Touchline
 
         void DetectionPanel(VisualElement parent)
         {
-            parent.name="detection-panel";parent.AddToClassList("watch-panel");float baseline=ClubRatingBaseline();
+            parent.name="detection-panel";parent.AddToClassList("watch-panel");parent.AddToClassList("recruit-hub");float baseline=ClubRatingBaseline();
             var gemsCard=Card(parent,"recruit-hub-section");gemsCard.name="detection-gems";
             Text(gemsCard,"Pépites repérées","section-title");
             Text(gemsCard,"Joueurs de "+Core.Career.GemMaxAge+" ans ou moins dont le potentiel estimé atteint quatre étoiles de votre club. Seuls les joueurs bien observés apparaissent.","recruit-hub-note");
