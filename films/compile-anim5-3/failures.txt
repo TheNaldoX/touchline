@@ -1,0 +1,86 @@
+# 28 tests en échec
+## Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface(False,"pass")
+  msg: Expected: less than 0.0549999997f But was: 0.218458176f
+  at: at Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface (System.Boolean left, System.String kind @EditMode/ActionCoverageTests.cs:75
+## Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface(True,"pass")
+  msg: Expected: less than 0.0549999997f But was: 0.218207344f
+  at: at Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface (System.Boolean left, System.String kind @EditMode/ActionCoverageTests.cs:75
+## Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface(False,"through")
+  msg: Expected: less than 0.0549999997f But was: 0.218458176f
+  at: at Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface (System.Boolean left, System.String kind @EditMode/ActionCoverageTests.cs:75
+## Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface(True,"cutback")
+  msg: Expected: less than 0.0549999997f But was: 0.218207344f
+  at: at Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface (System.Boolean left, System.String kind @EditMode/ActionCoverageTests.cs:75
+## Touchline.Tests.AnimationContactTests.BootGeometryDoesNotPenetrateBallAtStrike(160)
+  msg: The boot must still make contact; boot=(-0.04, 0.07, 0.03) closest=(-0.01, 0.06, 0.22) root=(0.00, 0.00, 0.00) ball=(0.00, 0.11, 0.42) bootLocal=(-0.04, 0.08, 0.04) Expected: less than 0.140000001f But was: 0.202001795f
+  at: at Touchline.Tests.AnimationContactTests.BootGeometryDoesNotPenetrateBallAtStrike (System.Int32 height) [0x0019b] @EditMode/AnimationContactTests.cs:20
+## Touchline.Tests.CapturedIdleGroundingTests.StationaryCapturedPoseHasAVisibleGroundedSupportAndPreservesPause(160,30)
+  msg: A planted foot must stay on the visible ground. Expected: in range (-0.005,0.035) But was: 0.0620998628f
+  at: at Touchline.Tests.CapturedIdleGroundingTests.StationaryCapturedPoseHasAVisibleGroundedSupportAndPreservesPause (System. @EditMode/CapturedIdleGroundingTests.cs:30
+## Touchline.Tests.CapturedIdleGroundingTests.StationaryCapturedPoseHasAVisibleGroundedSupportAndPreservesPause(182,60)
+  msg: A planted foot must stay on the visible ground. Expected: in range (-0.005,0.035) But was: 0.0442037545f
+  at: at Touchline.Tests.CapturedIdleGroundingTests.StationaryCapturedPoseHasAVisibleGroundedSupportAndPreservesPause (System. @EditMode/CapturedIdleGroundingTests.cs:30
+## Touchline.Tests.CapturedIdleGroundingTests.StationaryCapturedPoseHasAVisibleGroundedSupportAndPreservesPause(205,120)
+  msg: A planted foot must stay on the visible ground. Expected: in range (-0.005,0.035) But was: 0.0445302874f
+  at: at Touchline.Tests.CapturedIdleGroundingTests.StationaryCapturedPoseHasAVisibleGroundedSupportAndPreservesPause (System. @EditMode/CapturedIdleGroundingTests.cs:30
+## Touchline.Tests.DefensiveFacingTests.DefensiveRetreatIntoClearanceKeepsReleaseContact(False)
+  msg: Expected: less than 0.0599999987f But was: 0.470829308f
+  at: at Touchline.Tests.DefensiveFacingTests.DefensiveRetreatIntoClearanceKeepsReleaseContact (System.Boolean left) [0x00219] @EditMode/DefensiveFacingTests.cs:64
+## Touchline.Tests.DefensiveFacingTests.DefensiveRetreatIntoClearanceKeepsReleaseContact(True)
+  msg: Expected: less than 0.0599999987f But was: 0.357208848f
+  at: at Touchline.Tests.DefensiveFacingTests.DefensiveRetreatIntoClearanceKeepsReleaseContact (System.Boolean left) [0x00219] @EditMode/DefensiveFacingTests.cs:64
+## Touchline.Tests.FullBodyMotionTests.KickBootMeetsAuthoritativeReleasePoint(False)
+  msg: variant 0 gap 0.215855 Expected: less than 0.0599999987f But was: 0.215854958f
+  at: at Touchline.Tests.FullBodyMotionTests.KickBootMeetsAuthoritativeReleasePoint (System.Boolean left) [0x001ef] @EditMode/FullBodyMotionTests.cs:42
+## Touchline.Tests.FullBodyMotionTests.KickBootMeetsAuthoritativeReleasePoint(True)
+  msg: variant 0 gap 0.2156015 Expected: less than 0.0599999987f But was: 0.215601519f
+  at: at Touchline.Tests.FullBodyMotionTests.KickBootMeetsAuthoritativeReleasePoint (System.Boolean left) [0x001ef] @EditMode/FullBodyMotionTests.cs:42
+## Touchline.Tests.FullBodyMotionTests.LateFirstKickFrameStillMeetsBall
+  msg: Expected: less than 0.0599999987f But was: 0.276507497f
+  at: at Touchline.Tests.FullBodyMotionTests.LateFirstKickFrameStillMeetsBall () [0x00119] @EditMode/FullBodyMotionTests.cs:79
+## Touchline.Tests.FullBodyMotionTests.RunningIntoKickPreservesContactAndSmoothFirstFrame(False)
+  msg: Transition delayed the strike contact Expected: less than 0.0599999987f But was: 0.278449774f
+  at: at Touchline.Tests.FullBodyMotionTests.RunningIntoKickPreservesContactAndSmoothFirstFrame (System.Boolean left) [0x00216 @EditMode/FullBodyMotionTests.cs:69
+## Touchline.Tests.FullBodyMotionTests.RunningIntoKickPreservesContactAndSmoothFirstFrame(True)
+  msg: Transition delayed the strike contact Expected: less than 0.0599999987f But was: 0.257610917f
+  at: at Touchline.Tests.FullBodyMotionTests.RunningIntoKickPreservesContactAndSmoothFirstFrame (System.Boolean left) [0x00216 @EditMode/FullBodyMotionTests.cs:69
+## Touchline.Tests.KeeperCompactCatchTests.IntermediateSavesRetainContactAcrossTheBlendBand(-1,0.3f)
+  msg: Expected: less than 0.0549999997f But was: 0.787783861f
+  at: at Touchline.Tests.KeeperCompactCatchTests.IntermediateSavesRetainContactAcrossTheBlendBand (System.Int32 side, System.S @EditMode/KeeperCompactCatchTests.cs:126
+## Touchline.Tests.KeeperCompactCatchTests.IntermediateSavesRetainContactAcrossTheBlendBand(1,0.3f)
+  msg: Expected: less than 0.0549999997f But was: 0.777137339f
+  at: at Touchline.Tests.KeeperCompactCatchTests.IntermediateSavesRetainContactAcrossTheBlendBand (System.Int32 side, System.S @EditMode/KeeperCompactCatchTests.cs:126
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(160,False,30)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.249288648f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:60
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(160,True,120)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.244354829f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:60
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(182,False,60)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.21617803f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:60
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(182,True,30)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.221708804f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:60
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(200,False,120)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.192682698f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:60
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(200,True,60)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.192900732f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:60
+## Touchline.Tests.MotionTests.DifferentHeightsKeepFeetGroundedAndKickContact(160)
+  msg: Expected: less than 0.0450000018f But was: 0.345460087f
+  at: at Touchline.Tests.MotionTests.DifferentHeightsKeepFeetGroundedAndKickContact (System.Int32 height) [0x00139] @EditMode/MotionTests.cs:34
+## Touchline.Tests.MotionTests.DifferentHeightsKeepFeetGroundedAndKickContact(205)
+  msg: Expected: less than 0.0450000018f But was: 0.318980694f
+  at: at Touchline.Tests.MotionTests.DifferentHeightsKeepFeetGroundedAndKickContact (System.Int32 height) [0x00139] @EditMode/MotionTests.cs:34
+## Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty
+  msg: Expected: 11527 But was: 11520
+  at: at Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty () [0x000f5] @EditMode/MotionTests.cs:14
+## Touchline.Tests.SimulationTests.AllImportedClubsAndPlayersRemainAvailable
+  msg: Expected: 15909 But was: 15884
+  at: at Touchline.Tests.SimulationTests.AllImportedClubsAndPlayersRemainAvailable () [0x00194] @EditMode/SimulationTests.cs:32
+## Touchline.Tests.SlidingRecoveryContinuityTests.RecoveryJointMotionHasNoFrameRateDependentJump(215,1)
+  msg: A fixed discontinuity must not amplify with render frequency Expected: less than or equal to 2.52811265f But was: 2.64976597f
+  at: at Touchline.Tests.SlidingRecoveryContinuityTests.RecoveryJointMotionHasNoFrameRateDependentJump (System.Int32 height, S @EditMode/SlidingRecoveryContinuityTests.cs:20
+  out: t=1.6917 a=slide footL=(0.357, 0.272, -0.036) v=2.05 hips=(0.138, 1.086, 0.017) a0=Soccer Tackle@1.766w0.00L a1=- turn=0/-1 mv=0.00 step=0.00/0.00 lock=00.00/00.00 stand=0.00 stop=0 rel=0.00 pin=-1:0.00 body=0.000,0.000,0.000 yaw=0.0 | t=1.7000 a=slide footL=(0.348, 0.264, -0.042) v=2.05 hips=(0.135, 1.094, 0.022) a0=Soccer Tackle@1.766w0.00L a1=- turn=0/-1 mv=0.00 step=0.00/0.00 lock=00.00/00.00 stand=0.00 stop=0 rel=0.00 pin=-1:0.00 body=0.000,0.000,0.000 yaw=0.0 | t=1.7083 a=idle footL=(0.338, 0.246, -0.048) v=2.55 hips=(0.133, 1.102, 0.026) a0=- a1=- turn=0/-1 mv=0.00 step=0.00/0.00 lock=00.00/00.00 stand=0.07 stop=0 rel=0.00 pin=-1:0.00 body=0.000,0.000,0.000 yaw=0.0 | t=1.7167 a=idle footL=(0.328, 0.227, -0.054) v=2.65 hips=(0.130, 1.106, 0.030) a0=- a1=- turn=0/-1 mv=0.00 step=0.00/0.00 lock=00.00/11.00 stand=0.13 stop=0 rel=0.00 pin=-1:0.00 body=0.000,-0.003,0.000 yaw=0.0 | t=1.7250 a=idle footL=(0.317, 0.210, -0.059) v=2.65 hips=(0.128, 1.109, 0.033) a0=- a1=- turn=0/-1 mv=0.00 step=0.00/0.00 lock=00.00/11.00 stand=0.20 stop=0 rel=0.00 pin=-1:0.00 body=0.000,-0.006,0.000 yaw=0.0 | t=1.7333 a=idle footL=(0.306, 0.194, -0.064) v=2.65 hips=(0.125, 1.112, 0.036) a0=- a1=- turn=0/-1 mv=0.00 step=0.00/0.00 lock=00.00/11.00 stand=0.27 stop=0 rel=0.00 pin=-1:0.00 body=0.000,-0.009,0.000 yaw=0.0 | joint=0; recovery30=2.56311m/s; recovery60=2.56664m/s; recovery120=2.56682m/s | joint=1; recovery30=2.52113m/s; recovery60=2.52645m/s; recovery120=2.52724m/s | joint=2; recovery30=2.90434m/s; recovery60=2.92089m/s; recovery120=2.92465m/s | joint=3; recovery30=3.83041m/s; recovery60=4.02662m/s; recovery120=5.37745m/s | joint=4; recovery30=0.84081m/s; recovery60=1.35208m/s; recovery120=2.64977m/s |
