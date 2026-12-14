@@ -1,0 +1,13 @@
+immersion vestiaire : 176 - 180
+## plie-imm-vestiaire · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 1 · textes 75 · < 12 sp : 13 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Passer ▸ » 96×44 dp
+   petit texte ×11 [unity-text-element.unity-label 10.0 sp] ex. « LANGE »
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « L1 »
+
+## deplie-imm-vestiaire · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 16 · < 48 dp : 1 · textes 75 · < 12 sp : 13 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Passer ▸ » 96×44 dp
+   petit texte ×11 [unity-text-element.unity-label 10.0 sp] ex. « LANGE »
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « L1 »
+
