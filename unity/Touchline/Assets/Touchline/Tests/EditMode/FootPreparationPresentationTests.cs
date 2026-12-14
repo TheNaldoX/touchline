@@ -17,7 +17,7 @@ namespace Touchline.Tests
                 for(int i=0;i<fps;i++){actor.previous=actor.position;actor.position+=actor.velocity/fps;view.Render(actor,1,1f/fps);}
                 actor.action=MatchSimulation.FootDeliveryPreparation;actor.actionKind="shot";actor.actionSequence++;
                 actor.actionContactTime=1;actor.actionTime=1;
-                var left=view.FootPosition(true);var right=view.FootPosition(false);float yaw=root.transform.eulerAngles.y,maxYawRate=0,maxSettledFootStep=0;
+                var left=view.FootPosition(true);var right=view.FootPosition(false);float yaw=root.transform.eulerAngles.y,maxYawRate=0,maxSettledFootStep=0;var trace=new System.Collections.Generic.List<string>();int worst=0;
                 for(int frame=1;frame<=fps;frame++){
                     float t=(float)frame/fps;actor.angle=direction*Mathf.Min(Mathf.PI,t*5);
                     actor.actionTime=Mathf.Max(.001f,1-t);actor.velocity=new Point(0,Mathf.Max(0,4-8*t));
@@ -29,10 +29,12 @@ namespace Touchline.Tests
                     float nextYaw=root.transform.eulerAngles.y;maxYawRate=Mathf.Max(maxYawRate,Mathf.Abs(Mathf.DeltaAngle(yaw,nextYaw))*fps);yaw=nextYaw;
                     var nextLeft=view.FootPosition(true);var nextRight=view.FootPosition(false);
                     Assert.GreaterOrEqual(nextLeft.y,.025f);Assert.GreaterOrEqual(nextRight.y,.025f);
-                    if(t>.65f)maxSettledFootStep=Mathf.Max(maxSettledFootStep,Vector3.Distance(left,nextLeft),Vector3.Distance(right,nextRight));
+                    float frameStep=Mathf.Max(Vector3.Distance(left,nextLeft),Vector3.Distance(right,nextRight));trace.Add($"t={t:F3} dL={Vector3.Distance(left,nextLeft):F4} dR={Vector3.Distance(right,nextRight):F4} yaw={nextYaw:F1} L={nextLeft} R={nextRight} {view.MotionDiagnostics}");
+                    if(t>.65f&&frameStep>maxSettledFootStep){maxSettledFootStep=frameStep;worst=trace.Count-1;}
                     left=nextLeft;right=nextRight;
                 }
                 TestContext.WriteLine($"{fps}Hz {stature}cm yaw={maxYawRate:F3}deg/s settledFootStep={maxSettledFootStep:F5}m");
+                for(int i=Mathf.Max(0,worst-3);i<=Mathf.Min(trace.Count-1,worst+2);i++)TestContext.WriteLine(trace[i]);
                 Assert.LessOrEqual(maxYawRate,361,"Preparation uses the bounded locomotion turn instead of exponential contact snapping");
                 Assert.Less(maxSettledFootStep,.035f+3f/fps,"A stopped pivot must step through its supports");
                 Assert.Less(Mathf.Abs(Mathf.DeltaAngle(root.transform.eulerAngles.y,direction*180)),4);

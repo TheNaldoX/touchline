@@ -48,11 +48,12 @@ namespace Touchline.Tests
                 bool kickName=PlayerView.HumanSidesSwapped?!left:left;
                 var support=view.FootPosition(!kickName);actor.previous=actor.position;actor.velocity=new Point();actor.action="kick";actor.actionKind="pass";actor.actionSequence=1;
                 var ball=new Vector3(actor.position.x,.11f,actor.position.z+.42f);actor.actionTarget=new Point(ball.x,ball.z);actor.actionHeight=ball.y;
-                float maximumSlide=0;
+                float maximumSlide=0;TestContext.WriteLine($"entry support={support-go.transform.position} kick={view.FootPosition(kickName)-go.transform.position} ball={ball-go.transform.position} {view.MotionDiagnostics}");
                 for(int frame=0;frame<=18;frame++){
                     actor.actionTime=.64f-frame*.01f;view.Render(actor,1,.01f,ball);
                     maximumSlide=Mathf.Max(maximumSlide,Vector3.ProjectOnPlane(view.FootPosition(!kickName)-support,Vector3.up).magnitude);
                     Assert.Greater(view.FootPosition(!kickName).y,.025f);
+                    if(frame%3==0)TestContext.WriteLine($"f={frame} support={view.FootPosition(!kickName)-go.transform.position} kick={view.FootPosition(kickName)-go.transform.position} swapped={PlayerView.HumanSidesSwapped} {(frame%9==0?view.MotionDiagnostics:"")}");
                 }
                 Assert.Less(maximumSlide,.20f,"The support sole must retain its approach placement instead of switching to the recording's plant point");
                 Assert.Less(Vector3.Distance(view.InsideFootContactPosition(kickName),ball),.07f,"Support continuity must preserve the actual passing contact");
