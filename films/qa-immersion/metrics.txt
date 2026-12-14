@@ -1,0 +1,16 @@
+=== unfolded ===
+Pas de résumé (parcours interrompu).
+Contextes (écran ou minute de match), triés par à-coups :
+Pires à-coups :
+  START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+
+=== folded ===
+Pas de résumé (parcours interrompu).
+Contextes (écran ou minute de match), triés par à-coups :
+Pires à-coups :
+  START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+
+Résultat des passes :
+unfolded : crashed après 279 s
+folded : crashed après 570 s
+

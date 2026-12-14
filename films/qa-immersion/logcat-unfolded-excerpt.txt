@@ -1,0 +1,226 @@
+12-14 15:45:36.364   544   970 I am_proc_died: [0,1042,WebViewLoader-x86_64,-700,0]
+12-14 15:45:49.628   544   575 I am_wtf  : [0,544,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10120; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<f5ff23e com.google.android.apps.wellbeing.action.SCREEN_TURNING_OFF/u0,reasonCode:UNKNOWN,duration:20000,callingUid:10120>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-14 15:45:52.144   544   995 D TextToSpeechManagerPerUserService: Unbinding TTS engine: com.google.android.tts. Reason: client disconnection request
+12-14 15:45:52.265   544   574 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-14 15:45:53.223   544   619 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10148; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 15:45:54.289   544   598 I ActivityManager: Killing 3952:com.android.intentresolver/u0a92 (adj 0): change com.android.intentresolver
+12-14 15:45:54.300   544   598 I am_kill : [0,3952,com.android.intentresolver,0,change com.android.intentresolver]
+12-14 15:45:55.092   544   598 I ActivityManager: Killing 4083:com.android.nfc/1027 (adj 0): change com.android.nfc
+12-14 15:45:55.092   544   598 I am_kill : [0,4083,com.android.nfc,0,change com.android.nfc]
+12-14 15:45:56.391  1566  3692 W libc    : Access denied finding property "ro.hardware.chipname"
+12-14 15:45:56.604   544   598 I ActivityManager: Killing 2431:com.google.android.gm/u0a142 (adj 0): change com.google.android.gm
+12-14 15:45:56.604   544   598 I am_kill : [0,2431,com.google.android.gm,0,change com.google.android.gm]
+12-14 15:45:56.636  3279  3294 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:45:56.639  3279  3294 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:45:59.521  3795  4020 I Unity   : TL_QA_STAGE catalogue.text ms=450 alloc_kb=0
+12-14 15:45:59.840   544   598 I ActivityManager: Killing 4481:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-14 15:45:59.840   544   598 I am_kill : [0,4481,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-14 15:45:59.882  3279  3294 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:45:59.890  3279  3294 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:45:59.916   544  2787 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10120; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<fdec8ca android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 15:46:00.016   544   575 I am_wtf  : [0,544,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10120; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<fdec8ca android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-14 15:46:01.715  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:01.771  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:01.922  1183  1233 D ModelWriter: removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=2 removedPackages=[com.android.nfc] removedComponents=[]]
+12-14 15:46:02.355  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:02.380  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:02.426  3279  3294 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:46:02.426  3279  3294 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:46:02.715  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:03.659  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:03.665  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:04.370  3279  3294 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:46:04.375  3279  3294 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:46:05.735   544  1986 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10131; uidState: CEM ; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 15:46:05.762  4833  4965 I BugleDataModel: ForwardSyncBatchExecutor: Starting batch for messages. lowerBoundTimeMillis: -1, upperBoundTimeMillis: 1797263164437, maxMessagesToUpdate: 80, maxMessagesToScan: 4000, batchId: 9955a0c8-5e58-4aae-acc1-8f16ec62356c, syncId: 0733c004-f488-4d0a-8085-bb6d3580714a, bugle_conversation_matching: false, firstFullSyncStartTimestamp: 1797263164437, syncReason: 7
+12-14 15:46:06.161  3795  4020 I Unity   : TL_QA_STAGE catalogue.parse ms=6639 alloc_kb=0
+12-14 15:46:06.277  3279  3896 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:46:06.277  3279  3896 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:46:06.746  3795  4020 I Unity   : TL_QA_START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+12-14 15:46:06.747  3795  4020 I Unity   : TL_QA_QUALITY render-quality=0
+12-14 15:46:10.147  3795  4020 I Unity   : TL_QA_SHOT unfolded-menu
+12-14 15:46:10.461  3279  3294 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:46:10.463  3279  3294 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:46:11.060  3795  4020 I Unity   : TL_QA_STAGE career.load ms=0 alloc_kb=0
+12-14 15:46:13.469  1566  4288 W libc    : Access denied finding property "ro.hardware.chipname"
+12-14 15:46:18.069  3279  3294 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:46:18.069  3279  3294 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:46:20.356  3795  5137 I Unity   : TL_QA_STAGE career.baseline ms=8161 alloc_kb=0
+12-14 15:46:21.682  3795  5137 I Unity   : TL_QA_STAGE career.select ms=5 alloc_kb=0
+12-14 15:46:21.841  3795  5137 I Unity   : TL_QA_STAGE career.ensureLife ms=158 alloc_kb=0
+12-14 15:46:22.471  3279  3609 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:46:22.471  3279  3609 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:46:22.887  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:23.011  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:23.349  1142  1165 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:46:26.082  3279  3294 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:46:26.085  3279  3294 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:46:26.958  3279  5114 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:46:26.959  3279  5114 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:46:32.449  3795  5137 I Unity   : TL_QA_STAGE career.ensureWorld ms=10607 alloc_kb=0
+12-14 15:46:34.089  3795  4020 I Unity   : TL_QA_STAGE save.snapshot ms=163 alloc_kb=0
+12-14 15:46:34.843  3795  4020 I Unity   : TL_QA_STAGE save.write ms=752 alloc_kb=0
+12-14 15:46:34.843  3795  4020 I Unity   : TL_QA_STAGE career.save ms=918 alloc_kb=0
+12-14 15:46:34.898  3795  4020 I Unity   : TL_QA_STAGE career.build ms=52 alloc_kb=0
+12-14 15:46:36.607   544  1525 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10132; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 15:46:39.896  3795  4020 I Unity   : TL_QA_SHOT unfolded-bureau
+12-14 15:46:40.011  3795  4020 I Unity   : TL_QA_STAGE screen.Effectif ms=111 alloc_kb=0
+12-14 15:46:44.919  3795  4020 I Unity   : TL_QA_SHOT unfolded-Effectif
+12-14 15:46:44.932  3795  4020 I Unity   : TL_QA_STAGE screen.Direction ms=12 alloc_kb=0
+12-14 15:46:49.160  3795  4020 I Unity   : TL_QA_SHOT unfolded-Direction
+12-14 15:46:49.232  3795  4020 I Unity   : TL_QA_STAGE screen.Statistiques ms=70 alloc_kb=0
+12-14 15:46:52.856   544   574 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-14 15:46:54.047  3795  4020 I Unity   : TL_QA_SHOT unfolded-Statistiques
+12-14 15:46:54.327  3795  4020 I Unity   : TL_QA_STAGE screen.Tactique ms=265 alloc_kb=0
+12-14 15:46:58.854  3795  4020 I Unity   : TL_QA_SHOT unfolded-Tactique
+12-14 15:46:58.957  3795  4020 I Unity   : TL_QA_STAGE screen.Calendrier ms=102 alloc_kb=0
+12-14 15:47:03.956  3795  4020 I Unity   : TL_QA_SHOT unfolded-Calendrier
+12-14 15:47:04.029  3795  4020 I Unity   : TL_QA_STAGE screen.Tactique-roles ms=72 alloc_kb=0
+12-14 15:47:05.765  1566  3692 W libc    : Access denied finding property "ro.hardware.chipname"
+12-14 15:47:06.704   544   970 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10148; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-14 15:47:09.326  3795  4020 I Unity   : TL_QA_SHOT unfolded-Tactique-roles
+12-14 15:47:09.353  3795  4020 I Unity   : TL_QA_STAGE screen.Tactique-phases ms=26 alloc_kb=0
+12-14 15:47:15.589  3795  4020 I Unity   : TL_QA_SHOT unfolded-Tactique-phases
+12-14 15:47:15.615  3795  4020 I Unity   : TL_QA_STAGE screen.Tactique-sans-ballon ms=24 alloc_kb=0
+12-14 15:47:16.274   544   574 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-14 15:47:16.593   544   598 I ActivityManager: Killing 4593:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-14 15:47:16.593   544   598 I am_kill : [0,4593,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-14 15:47:17.049  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:17.351  1142  4706 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:17.354  1142  4706 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:17.426  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:17.485  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:17.609  3279  6117 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:47:17.609  3279  6117 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:47:17.791  1142  4706 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:17.806  1142  4706 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:18.013  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:18.298  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:18.299  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:18.461  1142  4706 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:20.597  3795  4020 I Unity   : TL_QA_SHOT unfolded-Tactique-sans-ballon
+12-14 15:47:20.759  3795  4020 I Unity   : TL_QA_STAGE screen.Tactique-systeme ms=151 alloc_kb=0
+12-14 15:47:21.774  1142  4706 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:21.885  1142  4706 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:27.060  3795  4020 I Unity   : TL_QA_SHOT unfolded-Tactique-systeme
+12-14 15:47:28.949  3795  4020 I Unity   : TL_QA_STAGE screen.Equipes ms=1887 alloc_kb=0
+12-14 15:47:31.590  1183  1183 I ContentCaptureHelper: Setting logging level to DEBUG
+12-14 15:47:34.270  3795  4020 I Unity   : TL_QA_SHOT unfolded-Equipes
+12-14 15:47:34.426  3795  4020 I Unity   : TL_QA_STAGE screen.Fins-de-contrat ms=156 alloc_kb=0
+12-14 15:47:39.018  3795  4020 I Unity   : TL_QA_SHOT unfolded-Fins-de-contrat
+12-14 15:47:39.060  3795  4020 I Unity   : TL_QA_STAGE screen.Vie-du-match ms=41 alloc_kb=0
+12-14 15:47:42.342  3279  3769 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:47:42.356  3279  3769 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:47:43.829  3795  4020 I Unity   : TL_QA_SHOT unfolded-Vie-du-match
+12-14 15:47:43.943  3795  4020 I Unity   : TL_QA_STAGE screen.Selection ms=113 alloc_kb=0
+12-14 15:47:47.856  1142  6133 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:47.892  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:47.894  1142  6133 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:47.897  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:47.906  1142  6133 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:47.926  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:47.932  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:48.023  1142  6133 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:48.247  1142  6133 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:48.247  1142  6133 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:49.079  3795  4020 I Unity   : TL_QA_SHOT unfolded-Selection
+12-14 15:47:49.547  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:50.250  3279  3769 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:47:50.250  3279  3769 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:47:50.752  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:50.756  1142  4709 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-14 15:47:50.862  3795  4020 I Unity   : TL_QA_STAGE screen.Recrutement-suivis ms=221 alloc_kb=0
+12-14 15:47:52.705  1183  1183 I ContentCaptureHelper: Setting logging level to DEBUG
+12-14 15:47:56.176  3795  4020 I Unity   : TL_QA_SHOT unfolded-Recrutement-suivis
+12-14 15:47:56.300  3795  4020 I Unity   : TL_QA_STAGE screen.Recrutement-detection ms=123 alloc_kb=0
+12-14 15:48:00.662   544   557 I ActivityManager: Process com.google.android.gms.persistent (pid 1504) has died: fg  BFGS
+12-14 15:48:00.662   544   557 I am_proc_died: [0,1504,com.google.android.gms.persistent,0,5]
+12-14 15:48:00.893   544  1845 I ActivityManager: Process com.google.android.gms (pid 1566) has died: fg  SVC 
+12-14 15:48:00.894   544  1845 I am_proc_died: [0,1566,com.google.android.gms,0,10]
+12-14 15:48:01.390  3795  4020 I Unity   : TL_QA_SHOT unfolded-Recrutement-detection
+12-14 15:48:02.177  3795  4020 I Unity   : TL_QA_STAGE screen.Recrutement-marche ms=786 alloc_kb=0
+12-14 15:48:04.954  3279  3769 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:48:04.954  3279  3769 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:48:05.960   544  1846 I ActivityManager: Process com.google.android.gms.ui (pid 4883) has died: cch+5 CEM 
+12-14 15:48:05.960   544  1846 I am_proc_died: [0,4883,com.google.android.gms.ui,905,19]
+12-14 15:48:07.344  3795  4020 I Unity   : TL_QA_SHOT unfolded-Recrutement-marche
+12-14 15:48:07.539  3795  4020 I Unity   : TL_QA_STAGE screen.Profil-radar ms=112 alloc_kb=0
+12-14 15:48:14.185  3795  4020 I Unity   : TL_QA_SHOT unfolded-Profil-radar
+12-14 15:48:14.277  3795  4020 I Unity   : TL_QA_STAGE screen.Comparaison-radar ms=90 alloc_kb=0
+12-14 15:48:20.547  3279  3769 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:48:20.547  3279  3769 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:48:20.837  3795  4020 I Unity   : TL_QA_SHOT unfolded-Comparaison-radar
+12-14 15:48:20.956  3795  4020 I Unity   : TL_QA_STAGE screen.Reglages ms=103 alloc_kb=0
+12-14 15:48:21.008  6979  7263 W libc    : Access denied finding property "ro.hardware.chipname"
+12-14 15:48:25.769  3795  4020 I Unity   : TL_QA_SHOT unfolded-Reglages
+12-14 15:48:25.799  3795  4020 I Unity   : TL_QA_STAGE screen.Pack-logos ms=29 alloc_kb=0
+12-14 15:48:28.526  3279  6474 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:48:28.526  3279  6474 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:48:30.684  3795  4020 I Unity   : TL_QA_SHOT unfolded-Pack-logos
+12-14 15:48:30.730  3795  4020 I Unity   : TL_QA_STAGE screen.lobby ms=43 alloc_kb=0
+12-14 15:48:33.013  3279  3609 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:48:33.015  3279  3609 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:48:35.260  3795  4020 I Unity   : TL_QA_SHOT unfolded-lobby
+12-14 15:48:35.290  3795  4020 I Unity   : TL_QA_STAGE match.prepareLineup ms=26 alloc_kb=0
+12-14 15:48:35.406  3795  4020 I Unity   : TL_QA_STAGE match.create ms=111 alloc_kb=0
+12-14 15:48:35.416  3795  4020 I Unity   : TL_QA_STAGE match.context ms=6 alloc_kb=0
+12-14 15:48:37.289  3795  4020 I Unity   : TL_QA_STAGE save.snapshot ms=28 alloc_kb=0
+12-14 15:48:38.154  3795  7579 I Unity   : TL_QA_STAGE save.write.thread ms=859 alloc_kb=0
+12-14 15:48:38.228  3795  4020 I Unity   : TL_QA_STAGE save.snapshot ms=73 alloc_kb=0
+12-14 15:48:39.189  3795  4020 I Unity   : TL_QA_STAGE save.write ms=960 alloc_kb=0
+12-14 15:48:40.596  3795  4020 I Unity   : TL_QA_CLIPS loaded=87 new=12/12
+12-14 15:49:22.408  3279  7782 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:49:22.408  3279  7782 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:49:35.606  3795  4020 I Unity   : TL_QA_STAGE match.all ms=60345 alloc_kb=0
+12-14 15:49:36.221  3795  4020 I Unity   : TL_QA_STAGE save.snapshot ms=21 alloc_kb=0
+12-14 15:49:37.065  3795  7816 I Unity   : TL_QA_STAGE save.write.thread ms=841 alloc_kb=0
+12-14 15:49:37.122  3795  4020 I Unity   : TL_QA_STAGE save.snapshot ms=56 alloc_kb=0
+12-14 15:49:38.032  3795  4020 I Unity   : TL_QA_STAGE save.write ms=907 alloc_kb=0
+12-14 15:49:59.375  3795  4020 I Unity   : TL_QA_SHOT unfolded-prematch
+12-14 15:50:10.096  3279  3896 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:50:10.096  3279  3896 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 15:50:20.779  3795  4020 I Unity   : TL_QA_STAGE screen.tv-generique ms=0 alloc_kb=0
+12-14 15:50:24.789   544  7902 I am_anr  : [0,3795,fr.personal.touchline.unity,816365126,App requested: Buffer processing hung up due to stuck fence. Indicates GPU hang]
+12-14 15:50:24.803   544  7901 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_8952609228948624222.txt
+12-14 15:50:24.807   215   215 I tombstoned: registered intercept for pid 3795 and type kDebuggerdJavaBacktrace
+12-14 15:50:26.118   215   215 I tombstoned: received crash request for pid 3795
+12-14 15:50:26.118   215   215 I tombstoned: found intercept fd 512 for pid 3795 and type kDebuggerdJavaBacktrace
+12-14 15:50:26.120   215   215 W tombstoned: skipping tombstone file creation due to intercept
+12-14 15:50:26.120  3795  3802 I touchline.unity: Wrote stack traces to tombstoned
+12-14 15:50:27.979   215   215 I tombstoned: registered intercept for pid 544 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.350   215   215 I tombstoned: received crash request for pid 544
+12-14 15:50:28.350   215   215 I tombstoned: found intercept fd 512 for pid 544 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.350   544   550 I system_server: Wrote stack traces to tombstoned
+12-14 15:50:28.350   215   215 W tombstoned: skipping tombstone file creation due to intercept
+12-14 15:50:28.378   215   215 I tombstoned: registered intercept for pid 1864 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.509   215   215 I tombstoned: received crash request for pid 1864
+12-14 15:50:28.509   215   215 I tombstoned: found intercept fd 512 for pid 1864 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.510  1864  1872 I or.multidisplay: Wrote stack traces to tombstoned
+12-14 15:50:28.511   215   215 W tombstoned: skipping tombstone file creation due to intercept
+12-14 15:50:28.516   215   215 I tombstoned: registered intercept for pid 1141 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.660   215   215 I tombstoned: received crash request for pid 1141
+12-14 15:50:28.663   215   215 I tombstoned: found intercept fd 512 for pid 1141 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.664  1141  1171 I m.android.phone: Wrote stack traces to tombstoned
+12-14 15:50:28.664   215   215 W tombstoned: skipping tombstone file creation due to intercept
+12-14 15:50:28.669   215   215 I tombstoned: registered intercept for pid 1118 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.712   215   215 I tombstoned: received crash request for pid 1118
+12-14 15:50:28.712   215   215 I tombstoned: found intercept fd 512 for pid 1118 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.715   215   215 W tombstoned: skipping tombstone file creation due to intercept
+12-14 15:50:28.715  1118  1130 I com.android.se: Wrote stack traces to tombstoned
+12-14 15:50:28.734   215   215 I tombstoned: registered intercept for pid 1087 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.763   215   215 I tombstoned: received crash request for pid 1087
+12-14 15:50:28.763   215   215 I tombstoned: found intercept fd 512 for pid 1087 and type kDebuggerdJavaBacktrace
+12-14 15:50:28.763   215   215 W tombstoned: skipping tombstone file creation due to intercept
+12-14 15:50:28.765  1087  1092 I rkstack.process: Wrote stack traces to tombstoned
+12-14 15:50:28.775   215   215 I tombstoned: registered intercept for pid 906 and type kDebuggerdJavaBacktrace
+12-14 15:50:29.126   215   215 I tombstoned: received crash request for pid 906
+12-14 15:50:29.126   215   215 I tombstoned: found intercept fd 512 for pid 906 and type kDebuggerdJavaBacktrace
+12-14 15:50:29.129   215   215 W tombstoned: skipping tombstone file creation due to intercept
+12-14 15:50:29.130   906   922 I ndroid.systemui: Wrote stack traces to tombstoned
+12-14 15:50:29.136   544  7902 E ActivityManager: ANR in fr.personal.touchline.unity
+12-14 15:50:29.136   544  7902 E ActivityManager: Reason: App requested: Buffer processing hung up due to stuck fence. Indicates GPU hang
+12-14 15:50:29.147   544  7902 D ActivityManager: Completed ANR of fr.personal.touchline.unity in 4359ms, latency 0ms
+12-14 15:50:29.154   544   564 I ActivityManager: Killing 3795:fr.personal.touchline.unity/u0a192 (adj 0): user request after error
+12-14 15:50:29.154   544   564 I am_kill : [0,3795,fr.personal.touchline.unity,0,user request after error]
+12-14 15:50:29.281   544  2533 I am_proc_died: [0,3795,fr.personal.touchline.unity,0,2]
+12-14 15:50:31.323  1957  1957 I ContentCaptureHelper: Setting logging level to DEBUG

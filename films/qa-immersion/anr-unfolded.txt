@@ -1,0 +1,43 @@
+12-14 15:50:29.134   544  7902 I ActivityManager: dumpStackTraces extraPids=[]
+12-14 15:50:29.134   544  7902 I ActivityManager: Done dumping
+12-14 15:50:29.136   544  7902 E ActivityManager: ANR in fr.personal.touchline.unity
+12-14 15:50:29.136   544  7902 E ActivityManager: PID: 3795
+12-14 15:50:29.136   544  7902 E ActivityManager: Reason: App requested: Buffer processing hung up due to stuck fence. Indicates GPU hang
+12-14 15:50:29.136   544  7902 E ActivityManager: ErrorId: 4e16e9f5-356d-4f1d-9389-ff173cb8b6c9
+12-14 15:50:29.136   544  7902 E ActivityManager: Frozen: false
+12-14 15:50:29.136   544  7902 E ActivityManager: Load: 6.31 / 9.64 / 4.85
+12-14 15:50:29.136   544  7902 E ActivityManager: ----- Output from /proc/pressure/memory -----
+12-14 15:50:29.136   544  7902 E ActivityManager: some avg10=0.00 avg60=0.15 avg300=0.27 total=1733497
+12-14 15:50:29.136   544  7902 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=297143
+12-14 15:50:29.136   544  7902 E ActivityManager: ----- End output from /proc/pressure/memory -----
+12-14 15:50:29.136   544  7902 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+12-14 15:50:29.136   544  7902 E ActivityManager: some avg10=11.62 avg60=28.29 avg300=30.28 total=159988375
+12-14 15:50:29.136   544  7902 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+12-14 15:50:29.136   544  7902 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+12-14 15:50:29.136   544  7902 E ActivityManager: ----- Output from /proc/pressure/io -----
+12-14 15:50:29.136   544  7902 E ActivityManager: some avg10=3.87 avg60=5.40 avg300=5.62 total=31619321
+12-14 15:50:29.136   544  7902 E ActivityManager: full avg10=2.02 avg60=1.82 avg300=0.96 total=5738789
+12-14 15:50:29.136   544  7902 E ActivityManager: ----- End output from /proc/pressure/io -----
+12-14 15:50:29.136   544  7902 E ActivityManager: 
+12-14 15:50:29.136   544  7902 E ActivityManager: CPU usage from 284166ms to -2ms ago (2026-12-14 15:45:40.622 to 2026-12-14 15:50:24.790):
+12-14 15:50:29.136   544  7902 E ActivityManager:   19% 422/surfaceflinger: 0.8% user + 18% kernel / faults: 1229 minor 1 major
+12-14 15:50:29.136   544  7902 E ActivityManager:   18% 544/system_server: 10% user + 7.9% kernel / faults: 431881 minor 188 major
+12-14 15:50:29.136   544  7902 E ActivityManager:   14% 492/media.swcodec: 1.9% user + 12% kernel / faults: 13219 minor 5 major
+12-14 15:50:29.136   544  7902 E ActivityManager:   12% 404/android.hardware.graphics.composer3-service.ranchu: 0.3% user + 12% kernel / faults: 5 minor
+12-14 15:50:29.136   544  7902 E ActivityManager:   2.7% 1619/com.google.android.inputmethod.latin: 1.8% user + 0.8% kernel / faults: 70373 minor 16 major
+12-14 15:50:29.136   544  7902 E ActivityManager:   2.5% 463/logcat: 0.1% user + 2.4% kernel / faults: 3 minor
+12-14 15:50:29.136   544  7902 E ActivityManager:   1.6% 383/android.hardware.sensors-service.multihal: 0.4% user + 1.2% kernel / faults: 6 minor
+12-14 15:50:29.136   544  7902 E ActivityManager:   1.5% 1183/com.google.android.apps.nexuslauncher: 0.5% user + 0.9% kernel / faults: 45368 minor 9 major
+12-14 15:50:29.136   544  7902 E ActivityManager:   1.5% 50/kworker/3:1-virtio_vsock: 0% user + 1.5% kernel
+12-14 15:50:29.136   544  7902 E ActivityManager:   1.2% 370/android.hardware.graphics.allocator@3.0-service.ranchu: 0% user + 1.2% kernel
+12-14 15:50:29.136   544  7902 E ActivityManager: 78% TOTAL: 20% user + 54% kernel + 2.2% iowait + 1.4% softirq
+12-14 15:50:29.136   544  7902 E ActivityManager: CPU usage from 30ms to 415ms later (2026-12-14 15:50:24.818 to 2026-12-14 15:50:25.203):
+12-14 15:50:29.136   544  7902 E ActivityManager:   167% 3795/fr.personal.touchline.unity: 24% user + 142% kernel / faults: 12950 minor 52 major
+12-14 15:50:29.136   544  7902 E ActivityManager:     69% 4222/UnityMain: 0% user + 69% kernel
+12-14 15:50:29.136   544  7902 E ActivityManager:     57% 3802/Signal Catcher: 28% user + 28% kernel
+12-14 15:50:29.136   544  7902 E ActivityManager:     40% 4214/UnityGfxDeviceW: 0% user + 40% kernel
+12-14 15:50:29.136   544  7902 E ActivityManager:   32% 544/system_server: 8.9% user + 23% kernel / faults: 554 minor
+12-14 15:50:29.136   544  7902 E ActivityManager:     17% 7903/AnrAuxiliaryTas: 5.9% user + 11% kernel
+12-14 15:50:29.136   544  7902 E ActivityManager:     11% 636/CachedAppOptimi: 2.9% user + 8.9% kernel
+12-14 15:50:29.136   544  7902 E ActivityManager:   2.6% 10/kworker/u8:1-loop33: 0% user + 2.6% kernel
+12-14 15:50:29.136   544  7902 E ActivityManager:   2.7% 224/kworker/3:2H-kblockd: 0% user + 2.7% kernel
