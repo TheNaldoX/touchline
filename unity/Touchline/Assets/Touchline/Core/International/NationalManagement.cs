@@ -100,7 +100,7 @@ namespace Touchline.Core
         public void AppointNationalManager(Database db,string nation)
         {
             var n=Nat;if(RatingOf(nation)==null)throw new InvalidOperationException("Nation inconnue.");
-            SetTacticContext(false);n.managed=nation;n.tactic=UnityEngine.JsonUtility.FromJson<Tactic>(UnityEngine.JsonUtility.ToJson(tactic));n.alone=world.managerStatus!="employed";n.appointedDay=life.day;n.federationTrust=60;n.squad.Clear();n.lineup.Clear();
+            SetTacticContext(false);n.managed=nation;n.tactic=tactic.Copy();n.alone=world.managerStatus!="employed";n.appointedDay=life.day;n.federationTrust=60;n.squad.Clear();n.lineup.Clear();
             UpdateNationalObjective(db);FillManagedFriendlies(db);AddNationalNews("Vous êtes nommé sélectionneur de "+NationLabel(nation)+".");
             Mail("Fédération","Bienvenue, sélectionneur de "+NationLabel(nation),"Classement mondial : "+NationalRank(nation)+"e. "+NationalObjectiveText()+" Composez votre liste de 23 depuis l’écran Sélection avant chaque fenêtre internationale.",null,"national");
         }
