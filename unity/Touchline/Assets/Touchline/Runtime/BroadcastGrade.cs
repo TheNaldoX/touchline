@@ -19,8 +19,8 @@ namespace Touchline
         // Exposition (IL) qui compense l'assombrissement des tons moyens par ACES ; contraste et saturation en échelles URP (−100…100).
         // Réglé hors ligne sur une image de film (ACES appliqué à l'image d'avant) : même éclat des blancs et
         // des tribunes, ombre du toit non écrasée (contraste négatif = pied de courbe relevé).
-        const float DayExposure=1.1f,DayContrast=-10,DaySaturation=-8,DayTemperature=4;
-        const float NightExposure=.9f,NightContrast=-6,NightSaturation=-4;
+        const float DayExposure=1.3f,DayContrast=-10,DaySaturation=0,DayTemperature=4;
+        const float NightExposure=1.35f,NightContrast=-6,NightSaturation=2;
         const float BloomThreshold=1.05f,BloomIntensity=.35f,BloomScatter=.55f;
         const float VignetteIntensity=.2f,VignetteSmoothness=.45f; // bords de l'image légèrement assombris (objectif de caméra)
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
