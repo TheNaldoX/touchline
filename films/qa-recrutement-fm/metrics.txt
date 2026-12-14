@@ -5,41 +5,41 @@ Pires à-coups :
   START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
 
 === folded ===
-images 502 · fps p50 4.3 · fps p5 0.4 · p99 3866.7 ms · max 5667 ms
-à-coups >50 ms : 484 · >100 ms : 446
+images 525 · fps p50 4.3 · fps p5 0.3 · p99 4833.3 ms · max 6067 ms
+à-coups >50 ms : 510 · >100 ms : 484
 images avec GC : 4.2% des images, 4% des à-coups >50 ms (si proches : le GC n'explique pas)
-allocation moyenne : 2300 Ko par image à-coup contre 183 Ko par image normale
+allocation moyenne : 2302 Ko par image à-coup contre 112 Ko par image normale
 Contextes (écran ou minute de match), triés par à-coups :
-  create-career             46 im  p50   4.3  p5   2.3  max   600 ms  >50:  44  >100:  42  GC: 7/7  10066 Ko/im
-  boot                      32 im  p50   5.0  p5   3.0  max   967 ms  >50:  32  >100:  28  GC: 4/4  5203 Ko/im
-  match:min10               29 im  p50   0.7  p5   0.4  max  3133 ms  >50:  29  >100:  27  GC: 0/0  75 Ko/im
-  match-start               30 im  p50   1.0  p5   0.4  max  2900 ms  >50:  28  >100:  22  GC: 4/4  6143 Ko/im
-  screen:Fins-de-contrat    18 im  p50   6.0  p5   3.3  max   300 ms  >50:  18  >100:  18  GC: 0/0  22 Ko/im
-  screen:Recrutement-suivis    18 im  p50   5.0  p5   1.4  max   700 ms  >50:  18  >100:  16  GC: 0/0  1541 Ko/im
-  screen:Statistiques       17 im  p50   5.0  p5   2.7  max   367 ms  >50:  16  >100:  16  GC: 0/0  92 Ko/im
-  screen:Vie-du-match       17 im  p50   5.0  p5   2.7  max   367 ms  >50:  16  >100:  16  GC: 0/0  158 Ko/im
-  screen:Direction          16 im  p50   4.3  p5   2.7  max   367 ms  >50:  16  >100:  15  GC: 0/0  114 Ko/im
-  screen:Calendrier         16 im  p50   3.8  p5   2.0  max   500 ms  >50:  15  >100:  15  GC: 0/0  204 Ko/im
-  screen:Tactique           15 im  p50   4.3  p5   3.3  max   300 ms  >50:  15  >100:  15  GC: 0/0  156 Ko/im
-  screen:Tactique-sans-ballon    15 im  p50   4.3  p5   3.3  max   300 ms  >50:  15  >100:  15  GC: 0/0  30 Ko/im
-  screen:Recrutement-detection    15 im  p50   3.8  p5   3.3  max   300 ms  >50:  15  >100:  15  GC: 0/0  117 Ko/im
-  screen:lobby              18 im  p50   5.0  p5   3.0  max   333 ms  >50:  16  >100:  14  GC: 0/0  11 Ko/im
+  seek-goal                 49 im  p50   0.6  p5   0.2  max  5400 ms  >50:  49  >100:  46  GC: 3/3  2598 Ko/im
+  create-career             40 im  p50   4.3  p5   2.3  max   533 ms  >50:  39  >100:  38  GC: 7/7  11610 Ko/im
+  boot                      32 im  p50   4.3  p5   3.0  max   933 ms  >50:  32  >100:  30  GC: 4/4  5158 Ko/im
+  match-start               30 im  p50   0.6  p5   0.3  max  3733 ms  >50:  29  >100:  24  GC: 3/3  6143 Ko/im
+  match:min60               23 im  p50   0.7  p5   0.3  max  3133 ms  >50:  23  >100:  21  GC: 0/0  50 Ko/im
+  screen:Recrutement-suivis    18 im  p50   5.0  p5   1.6  max   633 ms  >50:  18  >100:  17  GC: 1/1  1543 Ko/im
+  stadium-tier1             17 im  p50   0.3  p5   0.2  max  6067 ms  >50:  17  >100:  17  GC: 1/1  3230 Ko/im
+  screen:lobby              18 im  p50   5.0  p5   3.3  max   300 ms  >50:  17  >100:  16  GC: 0/0  11 Ko/im
+  screen:Fins-de-contrat    17 im  p50   5.0  p5   2.7  max   367 ms  >50:  17  >100:  16  GC: 0/0  16 Ko/im
+  screen:Vie-du-match       17 im  p50   5.0  p5   3.0  max   333 ms  >50:  17  >100:  16  GC: 0/0  158 Ko/im
+  screen:Recrutement-marche    16 im  p50   4.3  p5   3.0  max   333 ms  >50:  16  >100:  16  GC: 0/0  274 Ko/im
+  screen:Equipes            16 im  p50   5.0  p5   2.1  max   467 ms  >50:  16  >100:  15  GC: 0/0  2468 Ko/im
+  screen:Recrutement-detection    16 im  p50   5.0  p5   2.3  max   433 ms  >50:  16  >100:  15  GC: 0/0  112 Ko/im
+  screen:Selection          17 im  p50   5.0  p5   2.5  max   400 ms  >50:  15  >100:  15  GC: 0/0  34 Ko/im
 Pires à-coups :
-  t=166.5s 5667ms ctx=stadium-tier3 gc=0 alloc=7 Ko main=5659.9ms
-  t=160.7s 4733ms ctx=stadium-tier3 gc=0 alloc=1 Ko main=4734.8ms
-  t=173.3s 4667ms ctx=stadium-tier3 gc=0 alloc=2 Ko main=4666.2ms
-  t=206.0s 4267ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=4269.6ms
-  t=144.7s 3933ms ctx=stadium-tier3 gc=0 alloc=2 Ko main=3908.6ms
-  t=182.8s 3867ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=3869.9ms
-  t=214.9s 3733ms ctx=seek-goal gc=1 alloc=35315 Ko main=3719.8ms
-  t=220.7s 3700ms ctx=seek-goal gc=0 alloc=1045 Ko main=3690.1ms
-  t=176.8s 3367ms ctx=stadium-tier1 gc=1 alloc=32694 Ko main=3377.2ms
-  t=133.1s 3267ms ctx=prematch gc=0 alloc=5 Ko main=3288.6ms
+  t=221.2s 6067ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=6067.5ms
+  t=257.7s 5400ms ctx=seek-goal gc=0 alloc=956 Ko main=5389.6ms
+  t=147.9s 5133ms ctx=prematch gc=0 alloc=2 Ko main=5125.0ms
+  t=305.0s 4933ms ctx=seek-goal gc=0 alloc=677 Ko main=4894.8ms
+  t=207.6s 4867ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=4860.8ms
+  t=190.2s 4833ms ctx=stadium-tier3 gc=0 alloc=1 Ko main=4848.0ms
+  t=248.3s 4800ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=4819.7ms
+  t=286.6s 4733ms ctx=seek-goal gc=0 alloc=1238 Ko main=4741.5ms
+  t=166.6s 4667ms ctx=stadium-tier3 gc=0 alloc=2 Ko main=4657.7ms
+  t=139.8s 4600ms ctx=prematch gc=0 alloc=6 Ko main=4605.7ms
   START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
-  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-090746 files=info.txt:678,log.txt:19573,screenshot.png:147332
-  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-090748 files=info.txt:678,log.txt:19599,screenshot.png:147115
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-094305 files=info.txt:678,log.txt:20044,screenshot.png:156225
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-094309 files=info.txt:678,log.txt:20067,screenshot.png:156096
 
 Résultat des passes :
-unfolded : crashed après 219 s
-folded : ok après 293 s
+unfolded : crashed après 314 s
+folded : ok après 410 s
 
