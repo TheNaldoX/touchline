@@ -36,6 +36,10 @@ namespace Touchline
         void RunDecision(Action action)=>RunDecision(action,Message);
         bool deferNextSave;
         void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);if(deferNextSave){deferNextSave=false;QueuePreferenceSave();}else SaveSoon();if(!delegatingMatch)Build();}catch(Exception e){onError(e.Message);}}
+        // Match de sélection : la sortie du match mène au calendrier de la sélection (résultat, Elo), pas au bureau du club.
+        bool NationalMatchLive=>Career.match!=null&&!Career.match.finished&&Career.match.homeSquad.Count>0;
+        static string FinishedMatchExit(MatchState m)=>m.homeSquad.Count>0?"Retour à la sélection":"Retour au club";
+        void LeaveFinishedMatch(){if(Career.match?.homeSquad.Count>0){nationalTab="Calendrier";Navigate("Sélection");}else Navigate("Club");}
         void CloseFinishedMatch(){if(Career.match?.finished!=true)return;bool national=Career.match.homeSquad.Count>0;Career.RecordMatch(Database);if(!national)Career.lineup=Career.match.actors.Where(p=>p.side==0).OrderBy(p=>p.slot).Select(p=>p.id).ToArray();Career.match=null;if(arena!=null)Destroy(arena.gameObject);arena=null;}
         void ContinueDay()
         {
