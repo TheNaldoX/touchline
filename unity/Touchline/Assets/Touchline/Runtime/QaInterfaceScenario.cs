@@ -20,8 +20,9 @@ namespace Touchline
             yield return QaScreen("ui-accueil",()=>Navigate("Club"));
             yield return QaScreen("ui-plus",MoreMenu);yield return new UnityEngine.WaitForSecondsRealtime(QaSettle);CloseModal();
             yield return QaScreen("ui-effectif",()=>Navigate("Effectif"));
+            // La capture adb arrive après la marque SHOT : les fenêtres restent ouvertes QaSettle secondes de plus.
             var star=Database.Squad(Career.club).Where(p=>!p.Goalkeeper).OrderByDescending(p=>p.rating).FirstOrDefault();
-            if(star!=null){yield return QaScreen("ui-fiche",()=>PlayerProfile(star.id));yield return new UnityEngine.WaitForSecondsRealtime(QaSettle);CloseModal(); // la capture adb arrive après la marque SHOT : la fiche doit rester ouverte}
+            if(star!=null){yield return QaScreen("ui-fiche",()=>PlayerProfile(star.id));yield return new UnityEngine.WaitForSecondsRealtime(QaSettle);CloseModal();}
             yield return QaScreen("ui-tactique",()=>{tacticalTab="Composition";Navigate("Tactique");});
             yield return QaScreen("ui-recrutement",()=>{recruitmentTab="Suivis";Navigate("Recrutement");});
             yield return QaScreen("ui-finances",()=>Navigate("Finances"));
