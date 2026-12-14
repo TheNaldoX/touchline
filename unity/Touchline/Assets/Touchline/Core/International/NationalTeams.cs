@@ -10,10 +10,10 @@ namespace Touchline.Core
     {
         public const int MinNationPlayers=11;              // joueurs eligibles pour qu'une nation existe
         public const int NationStrengthPlayers=18;         // meilleurs joueurs pris pour la force d'une nation
-        public const float EloBase=1500f,EloMeanRating=68f,EloPerRating=38f,EloFloor=900f,EloCeiling=2100f;   // graine : 1500 + 38 x (moyenne des 18 meilleurs - 68)
-        public const float EloSquadBlend=.10f;             // part de la graine "effectif" reprise chaque saison
-        public const float NationalHomeElo=60f,NationalEloGoalScale=800f,NationalGoalBase=1.3f,FriendlyEloNoise=120f;   // points Elo de l'avantage du terrain ; buts attendus a force egale
-        public const float EloKFriendly=20f,EloKQualifier=35f,EloKTournament=50f;   // facteur K selon la competition
+        public const float EloBase=1500f,EloMeanRating=68f,EloPerRating=28f,EloFloor=900f,EloCeiling=2100f;   // graine : 1500 + 28 x (moyenne des 18 meilleurs - 68)
+        public const float EloSquadBlend=.25f;             // part de la graine "effectif" reprise chaque saison (limite la dérive du haut du classement)
+        public const float NationalHomeElo=100f,NationalEloGoalScale=450f,NationalGoalBase=1.3f,FriendlyEloNoise=120f;   // points Elo de l'avantage du terrain ; buts attendus a force egale
+        public const float EloKFriendly=20f,EloKQualifier=40f,EloKTournament=50f,EloKWorldCup=60f;   // facteur K (World Football Elo) : amical 20, qualification 40, phase finale continentale 50, Coupe du monde 60
         public const int MatchdayOffsetA=1,MatchdayOffsetB=4;   // deux journees par fenetre, a J+1 et J+4 de son debut
         public const int QualifierRounds=6;                // journees de qualification (trois fenetres de deux journees)
         public const int TournamentSetupDays=14;           // le tableau est tire deux semaines avant le premier match
@@ -136,8 +136,9 @@ namespace Touchline.Core
             var n=Nat;int year=world.year+1;var days=NationalMatchdays(world.year).Take(QualifierRounds).ToList();
             foreach(var kind in TournamentKinds(year))foreach(var confed in Confederations){
                 int quota=QualifierQuota(kind,confed);string id="Q"+kind+year+"-"+confed;if(quota<=0||n.comps.Any(c=>c.id==id))continue;
-                var nations=ConfedNations(confed);var c=new NationalCompetition{id=id,kind=kind,confed=confed,year=year,qualifying=true,slots=Math.Min(quota,nations.Count),field=nations};n.comps.Add(c);
-                if(nations.Count<=quota){c.qualified=nations.ToList();c.finished=true;continue;}
+                var hosts=TournamentHosts(kind,year);var nations=ConfedNations(confed).Where(x=>!hosts.Contains(x)).ToList();int open=Math.Max(0,quota-hosts.Count(x=>NationConfederation(x)==confed));   // les pays hôtes sont qualifiés d'office et prennent une place de leur confédération
+                var c=new NationalCompetition{id=id,kind=kind,confed=confed,year=year,qualifying=true,slots=Math.Min(open,nations.Count),field=nations};n.comps.Add(c);
+                if(nations.Count<=open||open<=0){c.qualified=open<=0?new List<string>():nations.ToList();c.finished=true;continue;}
                 c.groups=DealGroups(nations,(nations.Count+4)/5);foreach(var g in c.groups)AddGroupFixtures(c,g,days,false);
             }
         }
@@ -160,20 +161,28 @@ namespace Touchline.Core
             float lh=Mathx.Clamp(NationalGoalBase*(float)Math.Exp(dr/NationalEloGoalScale),.2f,4.2f),la=Mathx.Clamp(NationalGoalBase*(float)Math.Exp(-dr/NationalEloGoalScale),.2f,4.2f);
             CommitNational(f,NatPoisson(lh,"g/"+f.id+"/h"),NatPoisson(la,"g/"+f.id+"/a"),false);
         }
-        static float EloK(NationalFixture f)=>f.comp=="FR"?EloKFriendly:f.comp.StartsWith("Q")?EloKQualifier:EloKTournament;
+        static float EloK(NationalFixture f)=>f.comp=="FR"?EloKFriendly:f.comp.StartsWith("Q")?EloKQualifier:f.comp.StartsWith("WC")?EloKWorldCup:EloKTournament;
         void CommitNational(NationalFixture f,int hg,int ag,bool engine)
         {
             if(f.played)throw new InvalidOperationException("Résultat déjà enregistré.");
             f.hg=hg;f.ag=ag;f.played=true;f.viaEngine=engine;float dr=Elo(f.home)-Elo(f.away)+(f.neutral?0:NationalHomeElo);
-            if(hg>ag)f.winner=f.home;else if(ag>hg)f.winner=f.away;
-            else if(f.knockout){
-                f.winner=NatRoll("pen/"+f.id)<.5f+dr/3000f?f.home:f.away;int win=4+(int)(NatRoll("penw/"+f.id)*2);int lose=win-1-(int)(NatRoll("penl/"+f.id)*2);
-                if(lose<0)lose=0;f.penHome=f.winner==f.home?win:lose;f.penAway=f.winner==f.home?lose:win;
+            string tieWinner=hg>ag?f.home:ag>hg?f.away:null;
+            if(f.knockout){
+                if(f.leg==1)tieWinner=null;   // aller : la qualification se joue au retour
+                else{
+                    int ah=hg,aa=ag;var first=f.leg==2?Nat.fixtures.FirstOrDefault(x=>x.comp==f.comp&&x.tie==f.tie&&x.leg==1&&x.played):null;if(first!=null){ah+=first.ag;aa+=first.hg;}
+                    tieWinner=ah>aa?f.home:aa>ah?f.away:null;
+                    if(tieWinner==null){
+                        tieWinner=NatRoll("pen/"+f.id)<.5f+dr/3000f?f.home:f.away;int win=4+(int)(NatRoll("penw/"+f.id)*2);int lose=Math.Max(0,win-1-(int)(NatRoll("penl/"+f.id)*2));
+                        f.penHome=tieWinner==f.home?win:lose;f.penAway=tieWinner==f.home?lose:win;
+                    }
+                }
             }
-            float we=1f/(1f+(float)Math.Pow(10,-dr/400f)),w=f.winner==f.home?(hg==ag?.75f:1f):f.winner==f.away?(hg==ag?.25f:0f):.5f;
-            if(IsManagedFixture(f)&&f.comp!=null){float own=f.home==Nat.managed?w-we:(1-w)-(1-we);Nat.federationTrust=Mathx.Clamp(Nat.federationTrust+own*FederationTrustPerResult,0,100);}
+            f.winner=tieWinner;
+            float we=1f/(1f+(float)Math.Pow(10,-dr/400f)),w=hg>ag?1f:hg<ag?0f:f.penHome+f.penAway>0?(f.penHome>f.penAway?.75f:.25f):.5f;
+            if(IsManagedFixture(f)&&f.comp!=null){float own=f.home==Nat.managed?w-we:we-w;Nat.federationTrust=Mathx.Clamp(Nat.federationTrust+own*FederationTrustPerResult,0,100);}
             var h=RatingOf(f.home);var a=RatingOf(f.away);if(h==null||a==null)return;
-            int gd=Math.Abs(hg-ag);float multiplier=gd<=1?1f:gd==2?1.5f:(11+gd)/8f,delta=EloK(f)*multiplier*(w-we);h.elo+=delta;a.elo-=delta;h.played++;a.played++;
+            int gd=Math.Abs(hg-ag);float multiplier=gd<=1?1f:gd==2?1.5f:gd==3?1.75f:1.75f+(gd-3)/8f,delta=EloK(f)*multiplier*(w-we);h.elo+=delta;a.elo-=delta;h.played++;a.played++;
         }
 
         // ---- progression des competitions ----
@@ -192,25 +201,69 @@ namespace Touchline.Core
                 if(c.qualifying)FinishQualifier(db,c);else if(c.stage==0)StartKnockout(db,c);else AdvanceKnockout(db,c);
             }
         }
-        void FinishQualifier(Database db,NationalCompetition c)
+        public const int PlayoffPathSize=4,MaxPlayoffPaths=2,PlayoffMinSlots=4;   // barrages : voies de 4 nations (demi-finales puis finale) pour les dernières places
+        public static int PlayoffSpots(int slots,int nations)=>slots>=PlayoffMinSlots?Math.Max(0,Math.Min(MaxPlayoffPaths,(nations-slots)/PlayoffPathSize)):0;
+        static bool TwoLegPlayoffFinal(string confed)=>confed=="CAF"||confed=="AFC";   // finale aller-retour ; ailleurs match sec
+        List<string> RankedGroupTeams(NationalCompetition c)
         {
             var rows=new List<Tuple<Standing,int>>();foreach(var g in c.groups){var t=NationalTable(c.id,g.name);for(int i=0;i<t.Count;i++)rows.Add(Tuple.Create(t[i],i));}
-            c.qualified=rows.OrderBy(x=>x.Item2).ThenByDescending(x=>x.Item1.points/(float)Math.Max(1,x.Item1.played)).ThenByDescending(x=>(x.Item1.gf-x.Item1.ga)/(float)Math.Max(1,x.Item1.played)).ThenByDescending(x=>x.Item1.gf).ThenBy(x=>x.Item1.club,StringComparer.Ordinal)
-                .Take(c.slots).Select(x=>x.Item1.club).ToList();c.finished=true;
+            return rows.OrderBy(x=>x.Item2).ThenByDescending(x=>x.Item1.points/(float)Math.Max(1,x.Item1.played)).ThenByDescending(x=>(x.Item1.gf-x.Item1.ga)/(float)Math.Max(1,x.Item1.played)).ThenByDescending(x=>x.Item1.gf).ThenBy(x=>x.Item1.club,StringComparer.Ordinal).Select(x=>x.Item1.club).ToList();
+        }
+        string TieWinner(string comp,string tie)=>Nat.fixtures.Where(f=>f.comp==comp&&f.tie==tie&&f.played).OrderBy(f=>f.leg).Select(f=>f.winner).LastOrDefault();
+        void AddPlayoffTie(NationalCompetition c,string tie,string a,string b,int round,int day,bool twoLegs)
+        {
+            if(!twoLegs){AddNational(c.id,null,a,b,day,round,true,false,tie);return;}
+            AddNational(c.id,null,a,b,day,round,true,false,tie).leg=1;AddNational(c.id,null,b,a,day+1,round,true,false,tie).leg=2;
+        }
+        void FinishQualifier(Database db,NationalCompetition c)
+        {
+            var md=NationalMatchdays(c.year-1).ToList();int semiDay=md[QualifierRounds],finalDay=md[QualifierRounds+1];
+            if(c.stage==0){
+                var ranked=RankedGroupTeams(c);int ps=PlayoffSpots(c.slots,ranked.Count);
+                if(ps>0){
+                    c.playoffs=ps;c.qualified=ranked.Take(c.slots-ps).ToList();c.stage=1;var rest=ranked.Skip(c.slots-ps).Take(PlayoffPathSize*ps).ToList();
+                    for(int b=0;b<ps;b++){var p=rest.Skip(b*PlayoffPathSize).Take(PlayoffPathSize).ToList();AddPlayoffTie(c,"p"+b+"s0",p[0],p[3],1,semiDay,false);AddPlayoffTie(c,"p"+b+"s1",p[1],p[2],1,semiDay,false);}
+                    AddNationalNews("Barrages "+TournamentLabel(c.kind)+" "+c.year+" ("+c.confed+") : "+rest.Count+" nations pour "+ps+" place"+(ps>1?"s":"")+".");return;
+                }
+                c.qualified=ranked.Take(c.slots).ToList();
+            }
+            else if(c.stage==1){
+                c.stage=2;for(int b=0;b<c.playoffs;b++)AddPlayoffTie(c,"p"+b+"f",TieWinner(c.id,"p"+b+"s0"),TieWinner(c.id,"p"+b+"s1"),2,finalDay,TwoLegPlayoffFinal(c.confed));return;
+            }
+            else for(int b=0;b<c.playoffs;b++)c.qualified.Add(TieWinner(c.id,"p"+b+"f"));
+            c.finished=true;
             AddNationalNews("Qualifications "+TournamentLabel(c.kind)+" "+c.year+" ("+c.confed+") terminées : "+c.qualified.Count+" nations qualifiées.");
             if(Nat.managed!=""&&c.field.Contains(Nat.managed))ReviewQualification(db,c);
+        }
+        // Pays hôtes d'une édition : table des hôtes annoncés, sinon tirage déterministe parmi les 12 meilleures nations de la confédération.
+        public List<string> TournamentHosts(string kind,int year)
+        {
+            var n=Nat;string id=kind+year;var plan=n.hostPlans.FirstOrDefault(p=>p.comp==id);if(plan!=null)return plan.hosts;
+            var list=(KnownHostTable.TryGetValue(id,out var known)?known:new string[0]).Where(x=>RatingOf(x)!=null).ToList();
+            if(list.Count==0){
+                var pool=NationalRanking().Select(r=>r.nation).Where(x=>kind=="WC"?NationConfederation(x)!="":NationConfederation(x)==(kind=="EURO"?"UEFA":kind=="AFCON"?"CAF":"CONMEBOL")).Take(12).ToList();
+                for(int i=0;i<(kind=="EURO"?2:1)&&pool.Count>0;i++){var pick=pool[(int)(NatRoll("host/"+id+"/"+i)*pool.Count)];list.Add(pick);pool.Remove(pick);}
+            }
+            n.hostPlans.Add(new NationalHostPlan{comp=id,hosts=list});if(n.hostPlans.Count>12)n.hostPlans.RemoveAt(0);return list;
+        }
+        // Le pays hôte reçoit : son match n'est plus en terrain neutre (avantage du terrain dans l'Elo et au moteur).
+        void ApplyHost(NationalCompetition c,NationalFixture f)
+        {
+            bool homeHost=c.hosts.Contains(f.home),awayHost=c.hosts.Contains(f.away);if(!homeHost&&!awayHost)return;
+            if(!homeHost){var t=f.home;f.home=f.away;f.away=t;}f.neutral=false;
         }
         int FinalDay(NationalCompetition c)=>DayOf(new DateTime(c.year,TournamentFinalMonth,TournamentFinalDay));
         int GroupCountFor(int teams){foreach(var g in new[]{8,6,4,3,2,1})if(4*g<=teams)return g;return 0;}
         List<string> TournamentField(string kind,int year)
         {
-            var n=Nat;List<string> field;
+            var n=Nat;List<string> field;var hosts=TournamentHosts(kind,year);
             if(kind=="COPA")field=ConfedNations("CONMEBOL").Concat(ConfedNations("CONCACAF")).Take(TournamentSize(kind)).ToList();
             else{
                 field=n.comps.Where(c=>c.qualifying&&c.kind==kind&&c.year==year).SelectMany(c=>c.qualified).Distinct().ToList();
                 if(field.Count<TournamentSize(kind))field.AddRange(NationalRanking().Select(r=>r.nation).Where(x=>!field.Contains(x)&&(kind=="WC"?NationConfederation(x)!="":NationConfederation(x)==(kind=="EURO"?"UEFA":"CAF"))).Take(TournamentSize(kind)-field.Count).ToList());
             }
-            return field.OrderByDescending(Elo).ThenBy(x=>x,StringComparer.Ordinal).Take(TournamentSize(kind)).ToList();
+            field=field.Where(x=>!hosts.Contains(x)).OrderByDescending(Elo).ThenBy(x=>x,StringComparer.Ordinal).Take(TournamentSize(kind)-hosts.Count).ToList();
+            return hosts.Concat(field).ToList();
         }
         void PlanTournaments(Database db)
         {
@@ -218,8 +271,10 @@ namespace Touchline.Core
             foreach(var kind in TournamentKinds(year)){
                 string id=kind+year;if(n.comps.Any(c=>c.id==id)||n.honours.Any(h=>h.comp==id)||life.day<start-TournamentSetupDays||life.day>=start)continue;
                 var field=TournamentField(kind,year);int g=GroupCountFor(field.Count);if(g==0)continue;
-                var c=new NationalCompetition{id=id,kind=kind,year=year,field=field.Take(4*g).ToList()};c.groups=DealGroups(c.field,g);n.comps.Add(c);
+                var c=new NationalCompetition{id=id,kind=kind,year=year,field=field.Take(4*g).ToList()};c.hosts=TournamentHosts(kind,year).Where(x=>c.field.Contains(x)).ToList();
+                c.groups=DealGroups(c.field.OrderByDescending(x=>c.hosts.Contains(x)?1e6f:Elo(x)).ToList(),g);n.comps.Add(c);   // hôtes têtes de série
                 var days=new List<int>{start,start+GroupGapDays,start+2*GroupGapDays};foreach(var group in c.groups)AddGroupFixtures(c,group,days,true,true);
+                foreach(var f in n.fixtures.Where(f=>f.comp==c.id))ApplyHost(c,f);
                 AddNationalNews(TournamentLabel(kind)+" "+year+" : tirage au sort effectué ("+c.field.Count+" nations, "+g+" groupes).");
                 if(n.managed!=""&&c.field.Contains(n.managed))Mail("Fédération","Tirage de "+TournamentLabel(kind)+" "+year,"Votre sélection est qualifiée. Groupe "+c.groups.First(x=>x.nations.Contains(n.managed)).name+" : "+string.Join(", ",c.groups.First(x=>x.nations.Contains(n.managed)).nations.Select(NationLabel))+". Confirmez votre liste de 23 avant le premier match.",null,"national");
             }
@@ -237,7 +292,7 @@ namespace Touchline.Core
         void AddKnockoutRound(NationalCompetition c,List<string[]> pairs)
         {
             int rounds=Log2(c.slots),day=FinalDay(c)-KnockoutGapDays*(rounds-c.stage);
-            for(int i=0;i<pairs.Count;i++)AddNational(c.id,null,pairs[i][0],pairs[i][1],day,c.stage,true,true,"r"+c.stage+"-"+i);
+            for(int i=0;i<pairs.Count;i++)ApplyHost(c,AddNational(c.id,null,pairs[i][0],pairs[i][1],day,c.stage,true,true,"r"+c.stage+"-"+i));
         }
         void AdvanceKnockout(Database db,NationalCompetition c)
         {

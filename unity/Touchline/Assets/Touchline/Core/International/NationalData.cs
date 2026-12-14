@@ -6,19 +6,22 @@ namespace Touchline.Core
 {
     // Selections nationales : etat sauvegarde (CareerWorld.national, absent des anciennes sauvegardes : instance vide) et tables de reference.
     [Serializable] public class NationRating { public string nation;public float elo;public int played; }
-    [Serializable] public class NationalFixture { public string id,comp,home,away,group,tie,winner;public int day,round,hg,ag,penHome,penAway;public bool played,knockout,neutral,viaEngine; }
+    [Serializable] public class NationalFixture { public string id,comp,home,away,group,tie,winner;public int day,round,hg,ag,penHome,penAway,leg;public bool played,knockout,neutral,viaEngine; }   // leg : 0 match sec, 1 et 2 aller et retour
     [Serializable] public class NationalGroup { public string name;public List<string> nations=new List<string>(); }
     [Serializable] public class NationalCompetition
     {
-        public string id,kind,confed,champion,runnerUp;public int year,stage,slots;public bool qualifying,finished,absent;
+        public string id,kind,confed,champion,runnerUp;public int year,stage,slots,playoffs;public List<string> hosts=new List<string>();public bool qualifying,finished,absent;
         public List<NationalGroup> groups=new List<NationalGroup>();public List<string> field=new List<string>(),qualified=new List<string>();
     }
     [Serializable] public class NationalJob { public string nation,status="open",kind="offer",reason;public int offered,until,requirement; }
     [Serializable] public class NationalAbsence { public string nation,ids,comp;public int start,until,matches;public bool resting;public float fatigue; }
     [Serializable] public class NationalHonour { public int year;public string comp,champion,runnerUp;public int managedStage=-1; }
     [Serializable] public class NationalNews { public int day;public string text; }
+    [Serializable] public class NationalHostPlan { public string comp;public List<string> hosts=new List<string>(); }
     [Serializable] public class NationalState
     {
+        public List<NationalHostPlan> hostPlans=new List<NationalHostPlan>();
+        public Tactic tactic=new Tactic();public bool tacticSwapped;   // consignes de la sélection (ou du club pendant que l'écran Tactique édite la sélection : voir SetTacticContext)
         public bool initialized;public int seasonBuilt=-1,lastFriendlyDay=-1,lastReviewMonth=-1,serial,lastJobMonth=-1;
         public List<NationRating> ratings=new List<NationRating>();public List<NationalFixture> fixtures=new List<NationalFixture>();
         public List<NationalCompetition> comps=new List<NationalCompetition>();public List<NationalJob> jobs=new List<NationalJob>();
@@ -57,6 +60,24 @@ namespace Touchline.Core
             {"Ecuador","Équateur"},{"Chile","Chili"},{"Peru","Pérou"},{"Paraguay","Paraguay"},{"Mexico","Mexique"},{"USA","États-Unis"},{"Canada","Canada"},{"Morocco","Maroc"},{"Senegal","Sénégal"},
             {"Nigeria","Nigeria"},{"Ghana","Ghana"},{"Algeria","Algérie"},{"Tunisia","Tunisie"},{"Egypt","Égypte"},{"Cameroon","Cameroun"},{"Côte d'Ivoire","Côte d’Ivoire"},{"South Africa","Afrique du Sud"},
             {"Japan","Japon"},{"Korea Republic","Corée du Sud"},{"Saudi Arabia","Arabie saoudite"},{"Australia","Australie"},{"China PR","Chine"},{"Iran","Iran"},{"Qatar","Qatar"},{"New Zealand","Nouvelle-Zélande"}};
+        // Pays hôtes annoncés ; hors de cette table : tirage déterministe parmi les meilleures nations de la confédération.
+        static readonly Dictionary<string,string[]> KnownHostTable=new Dictionary<string,string[]>(StringComparer.Ordinal){
+            {"AFCON2027",new[]{"Kenya","Tanzania","Uganda"}},{"EURO2028",new[]{"England","Scotland","Wales","Republic of Ireland"}},{"WC2030",new[]{"Spain","Portugal","Morocco"}},
+            {"EURO2032",new[]{"Italy","Türkiye"}},{"WC2034",new[]{"Saudi Arabia"}}};
+        static readonly Dictionary<string,string> NationColors=new Dictionary<string,string>(StringComparer.Ordinal){
+            {"France","#1d3f8f"},{"Germany","#e8e8e8"},{"Spain","#c8102e"},{"England","#f2f2f2"},{"Italy","#1f5fbf"},{"Portugal","#9b1230"},{"Netherlands","#f47b20"},{"Belgium","#c8102e"},{"Switzerland","#d52b1e"},
+            {"Austria","#c8102e"},{"Sweden","#f4c20d"},{"Norway","#c8102e"},{"Denmark","#c8102e"},{"Scotland","#12306b"},{"Wales","#c8102e"},{"Republic of Ireland","#169b62"},{"Poland","#f2f2f2"},{"Croatia","#d8272e"},
+            {"Serbia","#b0242b"},{"Türkiye","#e30a17"},{"Ukraine","#f4d21d"},{"Romania","#fcd116"},{"Hungary","#c8102e"},{"Greece","#1f6fb5"},{"Brazil","#f6d016"},{"Argentina","#74acdf"},{"Uruguay","#5fa3d9"},
+            {"Colombia","#f6d016"},{"Ecuador","#f6d016"},{"Chile","#c8102e"},{"Peru","#f2f2f2"},{"Paraguay","#c8102e"},{"Mexico","#1f7a3d"},{"USA","#f2f2f2"},{"Canada","#d52b1e"},{"Morocco","#c1272d"},{"Senegal","#1f8a43"},
+            {"Nigeria","#1f8a43"},{"Ghana","#f2f2f2"},{"Algeria","#f2f2f2"},{"Tunisia","#e70013"},{"Egypt","#c8102e"},{"Cameroon","#1f8a43"},{"Côte d'Ivoire","#f77f00"},{"South Africa","#f6c800"},{"Japan","#1c3f94"},
+            {"Korea Republic","#c8102e"},{"Saudi Arabia","#0b7a3b"},{"Australia","#f6c800"},{"Iran","#f2f2f2"},{"Qatar","#8a1538"},{"New Zealand","#f2f2f2"}};
+        // Couleur principale du maillot domicile d'une sélection (null : pas une nation connue). Repli stable par nom.
+        public static string NationColor(string nation)
+        {
+            if(string.IsNullOrEmpty(nation)||NationConfederation(nation)=="")return null;
+            if(NationColors.TryGetValue(nation,out var c))return c;
+            uint h=StableIdentity("nation-color/"+nation);return "#"+(60+h%140).ToString("x2")+(60+(h>>8)%140).ToString("x2")+(60+(h>>16)%140).ToString("x2");
+        }
         public static string NationLabel(string nation)=>NationFrench.TryGetValue(nation??"",out var f)?f:nation??"";
         public static string StageLabel(int stage)=>stage<=0?"Non qualifié":stage==1?"Phase de groupes":stage==2?"Huitièmes":stage==3?"Quarts de finale":stage==4?"Demi-finales":stage==5?"Finale":"Vainqueur";
         public static string TournamentLabel(string kind)=>kind=="WC"?"Coupe du monde":kind=="EURO"?"Euro":kind=="COPA"?"Copa América":kind=="AFCON"?"CAN":kind;
