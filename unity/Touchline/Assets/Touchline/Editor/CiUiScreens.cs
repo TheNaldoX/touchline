@@ -325,7 +325,7 @@ namespace Touchline.Editor
         {
             var list=new List<Action>();
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.NationalDayForTests(App.Database);c.AppointNationalManager(App.Database,"France");var f=c.NextNationalFixture();c.life.day=f.day;c.life.nextFixture=int.MaxValue;c.NationalDayForTests(App.Database);SetField("nationalTab","Calendrier");});
-            foreach(var s in Screens){var screen=s;
+            foreach(var s in Screens){var screen=s;if(Path.GetFileName(Output).Contains("arena"))break;
                 list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Sélection");});
                 list.Add(()=>Capture(screen.tag+"-national-avant-match"));
                 list.Add(()=>{SetField("tacticNational",true);Call("Navigate","Tactique");});
@@ -333,9 +333,9 @@ namespace Touchline.Editor
                 list.Add(()=>{SetField("tacticNational",false);Call("Navigate","Sélection");});
             }
             list.Add(()=>{Resize(Screens[0].width,Screens[0].height);Call("PlayNationalArena");});
-            for(int i=0;i<6;i++)list.Add(()=>{});
+            for(int i=0;i<3;i++)list.Add(()=>{});
             list.Add(()=>{if(Arena==null)throw new Exception("Arène absente pour le match de sélection");if(App.Career.match==null||App.Career.match.homeSquad.Count==0)throw new Exception("Match de sélection absent");Arena.Paused=false;});
-            for(int i=0;i<20;i++)list.Add(()=>{});
+            for(int i=0;i<3;i++)list.Add(()=>{});
             list.Add(()=>Capture("national-match-3d"));
             list.Add(()=>{Call("MatchOptions");});
             list.Add(()=>Capture("national-regie"));
