@@ -48,6 +48,9 @@ Passes : 783 -> ~825 (4x100) : `CarryTimePenalty` 1,9 (conduite 1,2 avant), `Run
 ## feat/national-round2 (Claude, 2026-12-14)
 Sélections (2) : arène 3D, consignes et onze propres à la sélection, hôtes, barrages, Elo recalé (docs/MANAGEMENT_DEPTH.md). CoreTests 1502/1502, Calibration 20 x graine 1 identique à main, SeasonSim 3 saisons --national : sommet Elo ~2040. Écrans (arène nationale, onglet Tactique/Sélection) compilés par la CI seulement, jamais vus sur appareil : risque sur l'écran Match (présentation d'avant-match désactivée, remplacements non essayés).
 
+## Recrutement FM (feat/recrutement-fm, Claude, 2026-12-14)
+Ajouts : Suivis, Détection (pépites + journées de détection), radar fiche/comparateur, filtre Pépites, tri Potentiel ; tests ScoutingWatchTests (4). Moteur et IA intacts (hooks quotidiens du manager seulement ; la journée de détection consomme `Roll()` uniquement quand le manager l'organise). Limites : pépites limitées aux joueurs déjà observés (≥ 65 %), stagiaires sans contrat formel (comme la promotion annuelle), radar moyen par groupe d'attributs.
+
 ## Prochain travail
 33échecs exacts dans dernièreXML : claims7, dribble2, distant-high gardien2, transitions pivot/redémarrage/tacle, boot160cm, entre autres. Ne pas desserrer contacts pour verdir. Claims : anticipation corporelle nécessaire, cible préparation limitée35cm vs impact1.05m. Distant-high : contrôler éventuel post-traitement KeeperElbowClearance après Reach, pas encore diagnostiqué. Goal celebration fixture impose largeur bras ancienne au lieu du geste capturé.
 Caméra PR14637tests/6vues, portrait rapproché mais confort rapide/Fold non validé. 8/21clips actifs, autres nécessitent raccords adaptés. Ne pas fusionner main avec dette restante.
