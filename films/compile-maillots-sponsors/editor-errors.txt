@@ -1,0 +1,8 @@
+1828:Assets/Touchline/Runtime/SponsorshipUI.cs(53,64): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1829:Assets/Touchline/Runtime/SponsorshipUI.cs(60,77): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1834:Assets/Touchline/Runtime/SponsorshipUI.cs(53,64): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1835:Assets/Touchline/Runtime/SponsorshipUI.cs(60,77): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1896:Assets/Touchline/Runtime/SponsorshipUI.cs(53,64): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1897:Assets/Touchline/Runtime/SponsorshipUI.cs(60,77): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1899:Scripts have compiler errors.
+1902:Scripts have compiler errors.
