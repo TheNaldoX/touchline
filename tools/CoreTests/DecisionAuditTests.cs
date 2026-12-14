@@ -122,6 +122,20 @@ namespace Touchline.Tests
             Assert.GreaterOrEqual(careful-bold,.015f,"écart assez grand pour baisser la qualité des tirs offensifs (.003 avant : effet nul)");
             Assert.Greater(bold,0f,"une frappe sans aucune chance n'est jamais préférée");
         }
+        [Test] public void OffensiveMentalityPushesTheRestDefenceUp()
+        {
+            // Exposition à la FM : seule une mentalité offensive avance l'arrière-garde avec le ballon (espace derrière elle) ; neutre et prudente inchangées.
+            Assert.AreEqual(0f,MatchSimulation.RestDefenceAdvance(new Tactic{mentality=.5f}),1e-6f);
+            Assert.AreEqual(0f,MatchSimulation.RestDefenceAdvance(new Tactic{mentality=0f}),1e-6f);
+            Assert.AreEqual(MatchSimulation.MentalityRestDefenceAdvance,MatchSimulation.RestDefenceAdvance(new Tactic{mentality=1f}),1e-5f);
+            Assert.Greater(MatchSimulation.RestDefenceAdvance(new Tactic{mentality=.8f}),3f,"avancée visible à 0,8 (m)");
+        }
+        [Test] public void CountersCarryCloserBeforeShooting()
+        {
+            // Contre-attaque : frapper au-delà de ~26 m ne marque presque jamais (~1 %), le porteur lancé doit approcher.
+            Assert.LessOrEqual(MatchSimulation.TransitionShootMax,26f);
+            Assert.Greater(MatchSimulation.TransitionShootMin,15f);
+        }
         [Test] public void MentalityShiftsPassRiskAndSparesCrosses()
         {
             var bold=new Tactic{mentality=1f};var careful=new Tactic{mentality=0f};var neutral=new Tactic{mentality=.5f};
