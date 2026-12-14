@@ -66,7 +66,9 @@ namespace Touchline
 
             // Retour : bouton de fin de match (même action que « Retour … » sous le score).
             QaProbe.Context="national-after";
-            yield return QaScreen("sel-resultat",()=>LeaveFinishedMatch());
+            using(QaProbe.Stage("national.leave"))LeaveFinishedMatch();
+            yield return new WaitForSecondsRealtime(6); // les captures de fin de match (arène) retardent la file adb : sans attente, l'image suivante est prise trop tard
+            yield return QaSettleShot("sel-resultat");
             float eloAfter=c.Elo(QaNation);
             QaProbe.Mark("NATIONAL","after played="+fixture.played+" via_engine="+fixture.viaEngine+" score="+fixture.hg+"-"+fixture.ag+" elo="+eloBefore.ToString("0.0")+"->"+eloAfter.ToString("0.0")+" rank="+rankBefore+"->"+c.NationalRank(QaNation)+" pending="+(c.PendingNationalFixture()?.id??"none")+" next="+(c.NextNationalFixture()?.id??"none")+" page="+page+" match="+(c.match==null?"closed":"open"));
             if(!fixture.played)failure=Fail("match non enregistré au calendrier");
