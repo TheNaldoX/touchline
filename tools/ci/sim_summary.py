@@ -57,5 +57,26 @@ out += ["## SeasonSim (2 saisons)", "", "```"] + [l[:240] for l in (key or ss[-1
 
 mu = rd(f"{d}/matchup.txt").strip().splitlines()
 if mu: out += ["## Matchup (fin de sortie)", "", "```"] + [l[:200] for l in mu[-40:]] + ["```", ""]
+
+# Matchup Mentalité apparié (ment-seed-*.csv : deux lignes par affiche, valeur basse puis haute) : cumul de toutes les graines.
+mf = sorted(glob.glob(f"{d}/ment-seed-*.csv"))
+if mf:
+    import csv, math
+    lo, hi, per = [], [], []
+    for f in mf:
+        rows = list(csv.DictReader(open(f, encoding="utf-8")))
+        a, b = rows[0::2], rows[1::2]
+        lo += a; hi += b
+        dd = [float(y["Différence de buts"]) - float(x["Différence de buts"]) for x, y in zip(a, b)]
+        per.append(sum(dd) / len(dd))
+    n = len(lo)
+    out += [f"## Mentalité {lo[0]['valeur']} vers {hi[0]['valeur']} ({len(mf)} graines, {n} affiches appariées)", "",
+            "| Mesure | Bas | Haut | Différence ± IC95 |", "|---|---:|---:|---:|"]
+    for k in [c for c in lo[0] if c not in ("consigne", "valeur", "domicile", "exterieur", "graine")]:
+        x = [float(r[k]) for r in lo]; y = [float(r[k]) for r in hi]; df = [q - p for p, q in zip(x, y)]
+        mean = sum(df) / n; half = 1.96 * math.sqrt(sum((v - mean) ** 2 for v in df) / (n - 1) / n)
+        out.append(f"| {k} | {sum(x)/n:.2f} | {sum(y)/n:.2f} | {mean:+.3f} ± {half:.3f} |")
+    out += ["", "Différence de buts par graine : " + " / ".join(f"{v:+.2f}" for v in per), ""]
+    for f in mf: os.remove(f)
 open(f"{d}/summary.md", "w", encoding="utf-8").write("\n".join(out))
 print("\n".join(out))
