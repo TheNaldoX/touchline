@@ -17,7 +17,7 @@ def main():
     items = json.load(open(sys.argv[1], encoding="utf-8")); res = {}
     seed = {}
     if len(sys.argv) > 3 and os.path.exists(sys.argv[3]):
-        seed = {k: v for k, v in json.load(open(sys.argv[3], encoding="utf-8")).items() if v.get("status") in ("found", "notfound")}
+        seed = {k: v for k, v in json.load(open(sys.argv[3], encoding="utf-8")).items() if v.get("status") == "found"}
     budget = float(os.environ.get("BUDGET_MIN", "34")) * 60
     for n, it in enumerate(items):
         if it["id"] in seed: res[it["id"]] = seed[it["id"]]; continue
