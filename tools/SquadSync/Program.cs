@@ -1,4 +1,4 @@
-// Usage : dotnet run -c Release -- <Assets/Touchline> <wikipedia-squads.json> <rapport.md> [date du releve AAAA-MM-JJ]
+// Usage : dotnet run -c Release -- <Assets/Touchline> <wikipedia-squads.json> <rapport.md> [date du releve AAAA-MM-JJ] [resolved.json]
 // A lancer APRES tools/DbImport (run.sh) : met a jour les effectifs depuis Wikipedia (CC BY-SA 4.0), voir docs/open-data.md.
 // Deterministe : memes entrees, memes sorties. Ne touche ni aux clubs ni aux championnats.
 using System;
@@ -22,10 +22,14 @@ static class P
         string asOf=a.Length>3?a[3]:file.fetchedAt;
         var before=db.players.ToDictionary(p=>p.id,p=>p.team);
         var rep=SquadSync.Apply(db,file,asOf);
+        var absents=AbsentResolver.Collect(rep,db);
+        File.WriteAllText(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(a[2])),"absent-players.json"),JsonSerializer.Serialize(absents,new JsonSerializerOptions{WriteIndented=false,IncludeFields=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping}));
+        if(a.Length>4&&File.Exists(a[4]))AbsentResolver.Apply(db,rep,JsonSerializer.Deserialize<Dictionary<string,ResolvedPlayer>>(File.ReadAllText(a[4]),opt));
         var issues=OpenDataImporter.Validate(db);
         var enc=new JsonSerializerOptions{Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
         var root=JsonNode.Parse(text);
         root["players"]=JsonNode.Parse(JsonSerializer.Serialize(db.players,opt));
+        root["initialLoans"]=JsonNode.Parse(JsonSerializer.Serialize(db.initialLoans??new InitialLoan[0],opt));
         string prov0=root["provenance"]?.ToString()??"";int cut=prov0.IndexOf(" "+Attribution,StringComparison.Ordinal);if(cut>=0)prov0=prov0.Substring(0,cut);
         if(!prov0.EndsWith("."))prov0+=".";
         root["provenance"]=prov0+" "+Attribution+asOf+" (clubs lus : "+rep.clubs.Count(c=>!c.skipped)+").";
@@ -58,6 +62,7 @@ static class P
         sb.AppendLine("# Mise à jour des effectifs (Wikipédia)").AppendLine();
         sb.AppendLine($"Source : {file.source} ; relevé du {asOf} ; licence {file.license}. Clubs lus : {rep.clubs.Count(c=>!c.skipped)} ; clubs ignorés : {rep.clubs.Count(c=>c.skipped)}.");
         foreach(var c in rep.clubs.Where(c=>c.skipped))sb.AppendLine($"- ignoré : {c.clubName} ({c.wikiTitle}) : {c.skipReason}");
+        sb.AppendLine($"Prêts initiaux : {db.initialLoans?.Length??0}. Joueurs résolus via Wikidata/Wikipédia : {rep.resolvedMoved.Count} déplacés, {rep.resolvedKept.Count} confirmés, {rep.abroad.Count} à l'étranger (retirés), {rep.retired.Count} retraités, {rep.unresolved.Count} non résolus.");
         sb.AppendLine($"Joueurs : {rep.clubs.Sum(c=>c.added.Count)} ajoutés, {rep.clubs.Sum(c=>c.absent.Count)} absents de la liste (conservés), {rep.clubs.Sum(c=>c.movedIn.Count)} déplacés entre clubs du jeu.").AppendLine();
         var om=rep.clubs.FirstOrDefault(c=>c.clubId=="176");
         if(om!=null)
@@ -67,7 +72,8 @@ static class P
             sb.AppendLine("- Arrivées (déplacés depuis un autre club du jeu) : "+(om.movedIn.Count==0?"aucune":string.Join(", ",om.movedIn)));
             sb.AppendLine("- Ajoutés (absents de la base) : "+(om.added.Count==0?"aucun":string.Join(", ",om.added)));
             sb.AppendLine("- Départs vers un club du jeu : "+(om.movedOut.Count==0?"aucun":string.Join(", ",om.movedOut)));
-            sb.AppendLine("- Absents de la liste Wikipédia (conservés, à vérifier) : "+(om.absent.Count==0?"aucun":string.Join(", ",om.absent))).AppendLine();
+            sb.AppendLine("- Absents de la liste Wikipédia (conservés, à vérifier) : "+(om.absent.Count==0?"aucun":string.Join(", ",om.absent)));
+            sb.AppendLine("- Effectif complet : "+string.Join(", ",db.players.Where(p=>p.team=="176").OrderBy(p=>p.position).ThenBy(p=>p.number).Select(p=>p.name+" ("+p.number+")"))).AppendLine();
         }
         sb.AppendLine("## Par club").AppendLine().AppendLine("| Club | Avant | Après | Ajoutés | Absents | Arrivées | Départs | Non appariés |").AppendLine("|---|---|---|---|---|---|---|---|");
         foreach(var c in rep.clubs.OrderBy(c=>c.clubName,StringComparer.Ordinal))
@@ -82,6 +88,11 @@ static class P
             if(c.movedOut.Count>0)sb.AppendLine("- départs : "+string.Join(", ",c.movedOut));
             var un=c.unmatched.Where(u=>!u.EndsWith("(créé)")).ToList();if(un.Count>0)sb.AppendLine("- non ajoutés (prêtés hors du club) : "+string.Join(", ",un));
         }
+        sb.AppendLine().AppendLine("## Prêts").AppendLine();
+        foreach(var c in rep.clubs.Where(c=>c.loansOut.Count+c.loansIn.Count>0).OrderBy(c=>c.clubName,StringComparer.Ordinal))sb.AppendLine("- "+c.clubName+" : prêtés "+string.Join(", ",c.loansOut)+(c.loansIn.Count>0?" ; reçus "+string.Join(", ",c.loansIn):""));
+        sb.AppendLine().AppendLine("## Joueurs à l'étranger (retirés du jeu)").AppendLine();foreach(var x in rep.abroad)sb.AppendLine("- "+x);
+        sb.AppendLine().AppendLine("## Retraités").AppendLine();foreach(var x in rep.retired)sb.AppendLine("- "+x);
+        sb.AppendLine().AppendLine("## Non résolus (conservés dans leur club)").AppendLine();foreach(var g in rep.unresolved.GroupBy(x=>x.Split(" : ")[0]).OrderBy(g=>g.Key,StringComparer.Ordinal))sb.AppendLine("- "+g.Key+" : "+string.Join(", ",g.Select(x=>x.Substring(g.Key.Length+3))));
         sb.AppendLine().AppendLine("## Clubs Wikipédia sans club du jeu").AppendLine();foreach(var x in rep.unmatchedWikiClubs)sb.AppendLine("- "+x);
         sb.AppendLine().AppendLine("## Clubs du jeu sans page Wikipédia lue").AppendLine();foreach(var x in rep.unmatchedGameClubs)sb.AppendLine("- "+x);
         sb.AppendLine().AppendLine("## Problèmes de récupération").AppendLine();foreach(var x in file.problems??new string[0])sb.AppendLine("- "+x);

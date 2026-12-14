@@ -123,5 +123,58 @@ namespace Touchline.Tests
    Assert.AreEqual("Non documentée",Nationalities.Name("ZZZ"));Assert.AreEqual("France",Nationalities.Name("FRA"));
    Assert.AreEqual("CB",SquadSync.MapWikiPosition("DF"));Assert.AreEqual("GK",SquadSync.MapWikiPosition("GK"));
   }
+  [Test] public void LoanOutToGameClubMovesPlayerAndRecordsInitialLoan()
+  {
+   var (db,file)=World();
+   var w=file.clubs[0].players.First(x=>x.name=="Attaquant omAA");w.section="Out on loan";w.other="at Lyon until 30 June 2027";w.otherRaw="at [[Olympique Lyonnais|Lyon]] until 30 June 2027";
+   var rep=SquadSync.Apply(db,file,"2026-12-13");
+   var p=db.players.First(x=>x.name=="Attaquant omAA");Assert.AreEqual("174",p.team);
+   var l=db.initialLoans.Single();Assert.AreEqual(p.id,l.player);Assert.AreEqual("176",l.parent);Assert.AreEqual("2027-06-30",l.until);
+   Assert.AreEqual(1,Club(rep,"176").loansOut.Count);
+  }
+  [Test] public void FreshestUsableSourceIsPreferredAndStaleOneIgnored()
+  {
+   var (db,file)=World();
+   var fr=new WikiClub{league="fra.1",title="Olympique de Marseille (fr)",lang="fr",sourceOf="Olympique de Marseille",timestamp="2026-12-13T08:00:00Z",revid=9,players=file.clubs[0].players.Where(x=>x.name!="Defenseur omAA").Concat(new[]{new WikiPlayer{name="Gardien Neuf",wikiTitle="Gardien Neuf",pos="GK",section="Effectif",number="40"}}).ToArray()};
+   file.clubs=file.clubs.Concat(new[]{fr}).ToArray();
+   var merged=SquadSync.MergeSources(db,file.clubs);
+   var om=merged.First(c=>c.title=="Olympique de Marseille");Assert.IsTrue(om.players.Any(x=>x.name=="Gardien Neuf"));Assert.AreEqual(2,merged.Count);
+   // une source francaise trop courte est ignoree
+   fr.players=fr.players.Take(5).ToArray();
+   om=SquadSync.MergeSources(db,file.clubs).First(c=>c.title=="Olympique de Marseille");Assert.IsFalse(om.players.Any(x=>x.name=="Gardien Neuf"));
+  }
+  [Test] public void AbsentPlayersAreResolvedMovedKeptRemovedOrRetired()
+  {
+   var (db,file)=World();
+   file.clubs[0].players=file.clubs[0].players.Where(w=>!w.name.StartsWith("Defenseur omA")&&!w.name.StartsWith("Defenseur omB")&&w.name!="Defenseur omCC"&&w.name!="Defenseur omDD"&&w.name!="Defenseur omEE").ToArray();
+   var rep=SquadSync.Apply(db,file,"2026-12-13");
+   var ids=Club(rep,"176").absentIds;Assert.AreEqual(5,ids.Count);
+   var abs=AbsentResolver.Collect(rep,db);Assert.AreEqual(5,abs.Count);
+   var map=new Dictionary<string,ResolvedPlayer>
+   {
+    [ids[0]]=new ResolvedPlayer{status="found",currentClub="Olympique Lyonnais"},
+    [ids[1]]=new ResolvedPlayer{status="found",currentClub="Olympique Lyonnais",loan=true},
+    [ids[2]]=new ResolvedPlayer{status="found",currentClub="Galatasaray S.K."},
+    [ids[3]]=new ResolvedPlayer{status="found",retired=true},
+    [ids[4]]=new ResolvedPlayer{status="notfound"},
+   };
+   AbsentResolver.Apply(db,rep,map);
+   Assert.AreEqual("174",db.players.First(p=>p.id==ids[0]).team);Assert.AreEqual("174",db.players.First(p=>p.id==ids[1]).team);Assert.AreEqual(ids[1],db.initialLoans.Single().player);Assert.AreEqual("176",db.initialLoans.Single().parent);
+   Assert.IsNull(db.players.FirstOrDefault(p=>p.id==ids[2]));Assert.AreEqual(1,rep.abroad.Count);
+   Assert.AreEqual("retired",db.players.First(p=>p.id==ids[3]).team);Assert.AreEqual("176",db.players.First(p=>p.id==ids[4]).team);Assert.AreEqual(1,rep.unresolved.Count);
+  }
+  [Test] public void OldWikidataLineOrNationalTeamNeverMovesOrRemovesAPlayer()
+  {
+   var (db,file)=World();
+   file.clubs[0].players=file.clubs[0].players.Where(w=>w.name!="Defenseur omAA"&&w.name!="Defenseur omBB"&&w.name!="Defenseur omCC").ToArray();
+   var rep=SquadSync.Apply(db,file,"2026-12-13");var ids=Club(rep,"176").absentIds;Assert.AreEqual(3,ids.Count);
+   AbsentResolver.Apply(db,rep,new Dictionary<string,ResolvedPlayer>
+   {
+    [ids[0]]=new ResolvedPlayer{status="found",p54Club="Galatasaray S.K.",p54Start="2024-07-01"},
+    [ids[1]]=new ResolvedPlayer{status="found",p54Club="France national under-21 football team",p54Start="2026-09-01"},
+    [ids[2]]=new ResolvedPlayer{status="found",p54Club="Galatasaray S.K.",p54Start="2026-08-30"},
+   });
+   Assert.AreEqual(2,rep.unresolved.Count);Assert.AreEqual(1,rep.abroad.Count);Assert.AreEqual(24,db.players.Count(p=>p.team=="176"));
+  }
  }
 }
