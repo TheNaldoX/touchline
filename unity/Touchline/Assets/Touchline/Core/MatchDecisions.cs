@@ -272,7 +272,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  public const float PreparedDeliveryCommitment=4f;
  // Score de conduite perdu par seconde déjà passée avec le ballon (plafonné à 6 s). Le jeu de passes dépend surtout de la durée des conduites :
  // 1,2 donnait ~787 passes par match, 1,9 vise 820-860 (cible 800-1000) sans perdre les tirs ni les buts.
- public const float CarryTimePenaltyBuildUp=9.0f,CarryTimePenaltyAttack=1.6f,CarryAttackZoneX=12f; // en relance et au milieu (x*dir <= 12 m) le porteur lâche tôt (passes par match) ; en zone d'attaque la conduite garde son poids d'origine (tirs, penalties, corners)
+ public const float CarryTimePenaltyBuildUp=6.0f,CarryTimePenaltyAttack=1.5f,CarryAttackZoneX=12f; // en relance et au milieu (x*dir <= 12 m) le porteur lâche tôt (passes par match) ; en zone d'attaque la conduite garde son poids d'origine (tirs, penalties, corners)
  // Engagement dans la frappe préparée : angle d'ouverture minimal (rad),
  // distance maximale au but (m), et facteur par lequel l'occasion offerte
  // à un coéquipier doit dépasser la sienne pour qu'il renonce à frapper.
