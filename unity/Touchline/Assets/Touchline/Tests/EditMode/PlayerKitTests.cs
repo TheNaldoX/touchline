@@ -81,10 +81,10 @@ namespace Touchline.Tests
         [Test] public void HairAndBootsVaryButStayFixedPerPlayer()
         {
             var hair=new HashSet<Color>();var boots=new HashSet<Color>();
-            for(uint id=0;id<400;id++){hair.Add(PlayerView.HairColour(id*2654435761u));boots.Add(PlayerView.BootColour(id*2654435761u));}
-            var styles=new HashSet<int>();for(uint id=0;id<400;id++)styles.Add(PlayerView.HairStyle(id*2654435761u));
-            Assert.GreaterOrEqual(hair.Count,6);Assert.GreaterOrEqual(boots.Count,6);Assert.AreEqual(3,styles.Count,"Trois coupes");
-            Assert.AreEqual(PlayerView.HairColour(12345u),PlayerView.HairColour(12345u));
+            for(int id=0;id<400;id++){hair.Add(PlayerView.HairColour("p"+id));boots.Add(PlayerView.BootColour("p"+id));}
+            var styles=new HashSet<int>();for(int id=0;id<400;id++)styles.Add(PlayerLook.For("p"+id,180,75).hairStyle);
+            Assert.GreaterOrEqual(hair.Count,6);Assert.GreaterOrEqual(boots.Count,6);Assert.AreEqual(PlayerLook.HairStyles,styles.Count,"Dix coupes");
+            Assert.AreEqual(PlayerView.HairColour("p12345"),PlayerView.HairColour("p12345"));
         }
         [TestCase(-1)] [TestCase(1)] public void GoalNetBulgesUnderTheBallThenSettles(int side)
         {
