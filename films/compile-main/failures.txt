@@ -1,6 +1,6 @@
 # 11 tests en échec
 ## Touchline.Tests.FootPreparationPresentationTests.BrakingTurnPreservesActorAndContinuousGroundedSupports(30,200,-1)
-  msg: A stopped pivot must step through its supports Expected: less than 0.135000005f But was: 0.142596617f
+  msg: A stopped pivot must step through its supports Expected: less than 0.135000005f But was: 0.1425969f
   at: at Touchline.Tests.FootPreparationPresentationTests.BrakingTurnPreservesActorAndContinuousGroundedSupports (System.Int32 @EditMode/FootPreparationPresentationTests.cs:37
   out: 30Hz 200cm yaw=306.834deg/s settledFootStep=0.14260m |
 ## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.22f,30)
