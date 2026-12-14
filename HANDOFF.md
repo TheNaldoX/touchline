@@ -48,6 +48,8 @@ Passes : 783 -> ~825 (4x100) : `CarryTimePenalty` 1,9 (conduite 1,2 avant), `Run
 ## feat/national-round2 (Claude, 2026-12-14)
 Sélections (2) : arène 3D, consignes et onze propres à la sélection, hôtes, barrages, Elo recalé (docs/MANAGEMENT_DEPTH.md). CoreTests 1502/1502, Calibration 20 x graine 1 identique à main, SeasonSim 3 saisons --national : sommet Elo ~2040. Écrans (arène nationale, onglet Tactique/Sélection) compilés par la CI seulement, jamais vus sur appareil : risque sur l'écran Match (présentation d'avant-match désactivée, remplacements non essayés).
 
+## Recrutement FM (feat/recrutement-fm, Claude, 2026-12-14)
+Ajouts : Suivis, Détection (pépites + journées de détection), radar fiche/comparateur, filtre Pépites, tri Potentiel ; tests ScoutingWatchTests (4). Moteur et IA intacts (hooks quotidiens du manager seulement ; la journée de détection consomme `Roll()` uniquement quand le manager l'organise). Limites : pépites limitées aux joueurs déjà observés (≥ 65 %), stagiaires sans contrat formel (comme la promotion annuelle), radar moyen par groupe d'attributs.
 ## Météo en 3D (feat/meteo-3d, Claude, 2026-12-14)
 `Core/Original/MatchWeatherLook.cs` (choix des effets, 4 tests) -> `Runtime/MatchWeatherView.cs` : pluie = 1 maillage de traînées devant la caméra (≤1 200, 1 appel de rendu), couvert = soleil ×0,42, ombres douces, ciel/brouillard gris, étalonnage terne, pas d'ombre du toit ; pelouse mouillée/gelée ; brume. Réglage `match-weather-effects`. Films : `film/…meteo-<clear|cloudy|rain|storm|cold|…>[-night]`. Pas de neige (le coeur ne la modélise pas). Non vu sur Fold réel.
 ## Sélection de bout en bout (fix/selection-bout-en-bout, Claude, 2026-12-14)

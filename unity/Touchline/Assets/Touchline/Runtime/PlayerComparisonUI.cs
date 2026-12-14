@@ -34,6 +34,8 @@ namespace Touchline
                 int ka=Career.Knowledge(a.id),kb=Career.Knowledge(b.id);
                 var identities=Row(body,"comparison-identities");Identity(identities,a,ka);Identity(identities,b,kb);
                 if(a.id==b.id){Text(body,"Choisissez deux joueurs différents pour comparer leurs profils.","notice");return;}
+                var ra0=Career.PlayerRadar(Database,a.id);var rb0=Career.PlayerRadar(Database,b.id);
+                if(a.Goalkeeper==b.Goalkeeper&&ra0.Count(x=>x.known)>=3&&rb0.Count(x=>x.known)>=3){var radar=Card(body,"radar-card");radar.name="comparison-radar";var legend=Row(radar,"radar-legend");Text(legend,"● "+a.name,"radar-legend-a");Text(legend,"● "+b.name,"radar-legend-b");var chart=new RadarChartElement{name="comparison-radar-chart"};radar.Add(chart);chart.SetSeries(ra0,rb0);}
                 Fact("Âge",a.age+" ans",b.age+" ans");Fact("Postes",FrenchFootballPositions.List(a.positions??new[]{a.position}),FrenchFootballPositions.List(b.positions??new[]{b.position}));
                 Fact("Valeur estimée",Money(a.value),Money(b.value));Fact("Salaire / mois",Money(Core.Career.MonthlySalary(a.wage)),Money(Core.Career.MonthlySalary(b.wage)));
                 var ra=Career.ScoutReportCard(Database,a.id,CachedRecruitmentOverview());var rb=Career.ScoutReportCard(Database,b.id,CachedRecruitmentOverview());
