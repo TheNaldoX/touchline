@@ -1573,6 +1573,89 @@ Button.prematch-selected { background-color: #1D2848; border-width: 1px; border-
 .match-analysis .profile-tabs > Button { margin: 0 6px 6px 0; }
 .match-analysis .profile-tabs { height: auto; min-height: 56px; flex-shrink: 0; }
 
+/* Habillage TV par compétition (Runtime/BroadcastPackageUI.cs) : couleurs posées par le code selon BroadcastIdentity,
+   ici seulement la forme des bandeaux (tv-band-*), les tailles et les transitions. Typographie générique du jeu. */
+.tv-anim { transition-property: translate, opacity; transition-duration: .42s; transition-timing-function: ease-out-cubic; }
+.tv-enter { translate: -48px 0; opacity: 0; }
+.reduce-motion .tv-anim { transition-duration: 0s; }
+.tv-panel { border-top-width: 4px; }
+.tv-badge { width: 44px; height: 44px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden; }
+.tv-badge-pack { background-color: rgba(0,0,0,0); }
+.tv-badge-image { width: 100%; height: 100%; }
+.tv-badge-initials { font-size: 15px; -unity-font-style: bold; -unity-text-align: middle-center; margin: 0; padding: 0; }
+.tv-badge-small { width: 30px; height: 30px; border-radius: 6px; margin-right: 8px; }
+.tv-badge-small > .tv-badge-initials { font-size: 11px; }
+.tv-badge-league { width: 58px; height: 58px; margin-right: 12px; }
+.tv-badge-league > .tv-badge-initials { font-size: 19px; }
+.tv-badge-club { width: 52px; height: 52px; border-radius: 26px; }
+.prematch-crest.tv-badge { border-radius: 54px; }
+.prematch-crest > .tv-badge-initials { font-size: 30px; }
+.tv-opening { margin: 4px 0 16px; padding: 14px; border-left-width: 6px; border-radius: 4px; overflow: hidden; }
+.tv-opening-top { flex-wrap: nowrap; justify-content: flex-start; margin-bottom: 12px; }
+.tv-opening-titles { flex-grow: 1; flex-shrink: 1; }
+.tv-eyebrow { font-size: 12px; -unity-font-style: bold; letter-spacing: 2px; margin: 0 0 2px; }
+.tv-competition { font-size: 26px; -unity-font-style: bold; margin: 0; white-space: normal; }
+.tv-broadcaster { flex-wrap: nowrap; flex-shrink: 0; margin-left: 8px; }
+.tv-broadcaster-name { font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-right; margin: 0; }
+.tv-bill { flex-wrap: nowrap; padding: 12px 10px; margin: 0 -14px 12px; }
+.tv-bill-club { flex-wrap: nowrap; justify-content: flex-start; width: 43%; flex-shrink: 1; }
+.tv-bill-away { flex-direction: row-reverse; }
+.tv-bill-name { font-size: 22px; -unity-font-style: bold; margin: 0 10px; white-space: normal; flex-shrink: 1; }
+.tv-bill-away > .tv-bill-name { -unity-text-align: middle-right; }
+.tv-versus { font-size: 17px; -unity-font-style: bold; padding: 6px 10px; margin: 0 6px; border-radius: 3px; -unity-text-align: middle-center; }
+.tv-facts { justify-content: flex-start; }
+.tv-fact { font-size: 13px; padding: 4px 10px; margin: 0 8px 6px 0; border-left-width: 3px; background-color: rgba(255,255,255,.08); }
+.tv-key-figures { padding: 12px; margin: 0 0 14px; border-left-width: 6px; border-radius: 4px; }
+.tv-key-rows { flex-wrap: nowrap; align-items: stretch; }
+.tv-key-club { width: 49%; padding: 10px; border-radius: 3px; }
+.tv-key-head { flex-wrap: nowrap; justify-content: flex-start; margin-bottom: 6px; }
+.tv-key-name { font-size: 16px; -unity-font-style: bold; flex-shrink: 1; margin: 0; }
+.tv-key-line { font-size: 13px; margin: 2px 0; }
+.tv-key-note { font-size: 11px; opacity: .8; margin: 0; }
+.tv-form { justify-content: flex-start; margin: 4px 0 8px; }
+.tv-form-chip { width: 26px; height: 26px; margin: 0 4px 0 0; font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center; border-radius: 3px; color: rgb(10,16,20); }
+.tv-form-win { background-color: rgb(92,214,140); }
+.tv-form-draw { background-color: rgb(196,204,210); }
+.tv-form-loss { background-color: rgb(236,104,104); }
+.tv-watch { flex-wrap: nowrap; justify-content: flex-start; }
+.tv-watch-tag { font-size: 10px; -unity-font-style: bold; padding: 2px 6px; margin: 0 8px 0 0; border-radius: 2px; }
+.tv-watch-name { font-size: 15px; -unity-font-style: bold; flex-shrink: 1; margin: 0; }
+.tv-h2h { font-size: 13px; margin: 10px 0 0; }
+.tv-shirt { border-radius: 12px; }
+.tv-bench { padding: 10px 12px; margin: 0 0 12px; border-left-width: 4px; border-radius: 3px; }
+.tv-bench-list { justify-content: flex-start; margin: 4px 0; }
+.tv-bench-chip { font-size: 12px; -unity-font-style: bold; padding: 3px 8px; margin: 0 6px 6px 0; background-color: rgba(0,0,0,.25); border-radius: 2px; }
+.tv-coach { font-size: 12px; -unity-font-style: bold; letter-spacing: 1px; margin: 4px 0 0; }
+/* Bandeau de score du direct */
+.live-match .scoreboard.tv-scorebug { border-radius: 2px; border-bottom-width: 3px; }
+.live-match .scoreboard.tv-scorebug > .score { padding: 2px 12px; border-radius: 2px; }
+.tv-channel-bug { position: absolute; right: 10px; bottom: 10px; flex-direction: row; align-items: center; padding: 3px 8px 3px 3px; border-left-width: 3px; opacity: .88; border-radius: 2px; }
+.tv-bug-code { font-size: 11px; -unity-font-style: bold; padding: 2px 5px; margin: 0 6px 0 0; border-radius: 2px; }
+.tv-bug-name { font-size: 11px; -unity-font-style: bold; margin: 0; }
+.narrow .tv-channel-bug { right: 6px; bottom: 6px; }
+/* Bandeaux d'événements */
+.match-action-signal.tv-signal { border-left-width: 6px; }
+.tv-signal-enter { translate: 0 -24px; opacity: 0; }
+/* Styles de bandeau : la forme distingue les compétitions autant que les couleurs */
+.tv-band-slanted { border-radius: 0; border-left-width: 8px; }
+.tv-band-block { border-radius: 0; border-bottom-width: 4px; border-left-width: 0; }
+.tv-band-split { border-left-width: 6px; border-right-width: 6px; border-radius: 0; }
+.tv-band-pill { border-radius: 22px; border-left-width: 0; border-bottom-width: 3px; }
+.tv-band-underline { border-radius: 2px; border-left-width: 0; border-bottom-width: 3px; }
+.tv-band-ribbon { border-radius: 0; border-left-width: 0; border-top-width: 3px; border-bottom-width: 3px; }
+.tv-sting { position: absolute; left: 0; right: 0; top: 0; bottom: 0; justify-content: center; padding: 24px; background-color: rgba(2,8,14,.55); }
+.tv-sting > .tv-opening { max-width: 900px; width: 100%; align-self: center; }
+/* Plié */
+.narrow .tv-competition { font-size: 20px; }
+.narrow .tv-badge-league { width: 44px; height: 44px; }
+.narrow .tv-bill-club, .narrow .tv-bill-away { flex-direction: column; align-items: center; width: 40%; }
+.narrow .tv-bill-name, .narrow .tv-bill-away > .tv-bill-name { font-size: 14px; margin: 6px 0 0; -unity-text-align: middle-center; }
+.narrow .tv-badge-club { width: 40px; height: 40px; border-radius: 20px; }
+.narrow .tv-broadcaster > .tv-badge { display: none; }
+.narrow .tv-key-rows { flex-direction: column; }
+.narrow .tv-key-club { width: 100%; margin-bottom: 8px; }
+.narrow .tv-sting { padding: 8px; }
+.logo-pack-path { font-size: 13px; padding: 8px; margin: 8px 0; background-color: rgb(16,32,44); border-radius: 4px; white-space: normal; }
 /* Recrutement : suivis, détection, radar */
 .narrow .recruit-workspace .recruit-tabs { flex-wrap: wrap; }
 .narrow .recruit-workspace .recruit-tabs > Button { flex-basis: 23%; flex-grow: 1; min-height: 42px; height: 42px; margin-bottom: 4px; font-size: 12px; }
@@ -1599,3 +1682,121 @@ Button.prematch-selected { background-color: #1D2848; border-width: 1px; border-
 .radar-legend-a { color: #4EA8FF; margin-right: 12px; }
 .radar-legend-b { color: #FFB020; }
 .watch-panel .recruit-hub-section { flex-basis: auto; flex-grow: 0; margin-right: 0; }
+/* Générique TV animé (Runtime/TvIntroSequence.cs) : positions seulement, l'animation est en styles en ligne. */
+.tv-intro { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; }
+.tv-intro-bg, .tv-intro-layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.tv-intro-wipe { position: absolute; top: -30%; height: 160%; width: 45%; left: 27%; }
+.tv-intro-center { align-items: center; justify-content: center; padding: 70px 24px 50px; }
+.tv-intro-big-code { font-size: 64px; -unity-font-style: bold; padding: 8px 26px; border-radius: 3px; -unity-text-align: middle-center; }
+.tv-intro-competition { font-size: 50px; -unity-font-style: bold; margin: 16px 0 6px; -unity-text-align: middle-center; white-space: normal; }
+.tv-intro-channel { font-size: 19px; -unity-font-style: bold; letter-spacing: 3px; -unity-text-align: middle-center; }
+.tv-intro-header { position: absolute; left: 0; right: 0; top: 0; height: 58px; flex-wrap: nowrap; justify-content: flex-start; padding: 0 18px; border-bottom-width: 3px; }
+.tv-intro-code { font-size: 20px; -unity-font-style: bold; padding: 4px 10px; margin-right: 12px; border-radius: 2px; }
+.tv-intro-header-title { font-size: 18px; -unity-font-style: bold; flex-grow: 1; flex-shrink: 1; margin: 0; }
+.tv-intro-header-channel { font-size: 15px; -unity-font-style: bold; margin: 0 0 0 10px; }
+.tv-intro-bill { flex-wrap: nowrap; justify-content: center; width: 100%; }
+.tv-intro-club { width: 38%; align-items: center; }
+.tv-intro-crest { width: 150px; height: 150px; border-radius: 75px; }
+.tv-intro-crest > .tv-badge-initials { font-size: 46px; }
+.tv-intro-crest-small { width: 84px; height: 84px; border-radius: 42px; margin-bottom: 10px; }
+.tv-intro-crest-small > .tv-badge-initials { font-size: 26px; }
+.tv-intro-club-name { font-size: 34px; -unity-font-style: bold; margin-top: 16px; -unity-text-align: middle-center; white-space: normal; }
+.tv-intro-vs { font-size: 38px; -unity-font-style: bold; padding: 8px 18px; margin: 0 10px; border-radius: 3px; -unity-text-align: middle-center; }
+.tv-intro-facts { justify-content: center; margin-top: 34px; }
+.tv-intro-fact { font-size: 18px; padding: 6px 14px; margin: 4px 6px; border-left-width: 4px; background-color: rgba(0,0,0,.35); }
+.tv-intro-team { flex-direction: row; align-items: center; justify-content: center; padding: 70px 24px 44px; }
+.tv-intro-team-head { width: 36%; padding: 0 20px; align-items: flex-start; }
+.tv-intro-team-name { font-size: 30px; -unity-font-style: bold; white-space: normal; margin: 0 0 8px; }
+.tv-intro-team-meta { font-size: 18px; -unity-font-style: bold; white-space: normal; }
+.tv-intro-pitch { position: relative; width: 44%; height: 100%; background-color: rgba(20,84,56,.95); border-width: 2px; border-color: rgba(255,255,255,.55); border-radius: 4px; }
+.tv-intro-anchor { position: absolute; align-items: center; }
+.tv-intro-token { align-items: center; }
+.tv-intro-number { width: 40px; height: 40px; border-radius: 20px; font-size: 17px; -unity-font-style: bold; -unity-text-align: middle-center; margin: 0; padding: 0; border-width: 2px; border-color: rgba(255,255,255,.85); }
+.tv-intro-surname { font-size: 13px; -unity-font-style: bold; color: rgb(255,255,255); background-color: rgba(0,0,0,.7); padding: 1px 6px; margin-top: 2px; }
+.tv-intro-keys-title { font-size: 22px; -unity-font-style: bold; letter-spacing: 3px; margin-bottom: 14px; }
+.tv-intro-keys { flex-wrap: nowrap; justify-content: center; align-items: stretch; width: 100%; }
+.tv-intro-key { width: 40%; padding: 14px; margin: 0 10px; border-left-width: 5px; }
+.tv-intro-key-name { font-size: 22px; -unity-font-style: bold; margin: 0; flex-shrink: 1; }
+.tv-intro-key-line { font-size: 16px; margin: 3px 0; }
+.tv-intro-key-star { font-size: 18px; -unity-font-style: bold; margin: 0; flex-shrink: 1; }
+.tv-intro-h2h { font-size: 16px; margin-top: 16px; -unity-text-align: middle-center; white-space: normal; }
+.tv-intro-hint { position: absolute; right: 18px; bottom: 12px; font-size: 13px; }
+.narrow .tv-intro-wipe { width: 90%; left: 5%; }
+.narrow .tv-intro-big-code { font-size: 42px; }
+.narrow .tv-intro-competition { font-size: 30px; }
+.narrow .tv-intro-channel { font-size: 14px; }
+.narrow .tv-intro-header { height: 50px; padding: 0 10px; }
+.narrow .tv-intro-header-title { font-size: 13px; }
+.narrow .tv-intro-header-channel { font-size: 12px; }
+.narrow .tv-intro-bill { flex-direction: column; }
+.narrow .tv-intro-club { width: 100%; }
+.narrow .tv-intro-crest { width: 104px; height: 104px; border-radius: 52px; }
+.narrow .tv-intro-club-name { font-size: 24px; margin-top: 8px; }
+.narrow .tv-intro-vs { margin: 14px 0; font-size: 28px; }
+.narrow .tv-intro-team { flex-direction: column; padding: 72px 10px 36px; }
+.narrow .tv-intro-team-head { width: 100%; align-items: center; padding: 6px 0 10px; }
+.narrow .tv-intro-team-name { font-size: 24px; -unity-text-align: middle-center; }
+.narrow .tv-intro-team-meta { font-size: 14px; -unity-text-align: middle-center; }
+.narrow .tv-intro-crest-small { width: 54px; height: 54px; border-radius: 27px; margin-bottom: 4px; }
+.narrow .tv-intro-pitch { width: 100%; height: auto; flex-grow: 1; }
+.narrow .tv-intro-number { width: 32px; height: 32px; border-radius: 16px; font-size: 14px; }
+.narrow .tv-intro-surname { font-size: 11px; }
+.narrow .tv-intro-keys { flex-direction: column; align-items: center; }
+.narrow .tv-intro-key { width: 100%; margin: 0 0 10px; }
+/* Immersion (Runtime/ImmersionScenes.cs) : interview bord terrain et vestiaire, silhouettes procédurales. */
+.imm-scene { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; background-color: rgb(16,20,26); }
+.imm-skip { position: absolute; right: 12px; top: 12px; min-height: 44px; min-width: 96px; font-size: 14px; background-color: rgba(0,0,0,.55); color: rgb(255,255,255); }
+.imm-press-wall { position: absolute; left: 0; right: 0; top: 0; height: 62%; flex-direction: row; flex-wrap: wrap; align-content: center; justify-content: center; padding: 20px; }
+.imm-wall-mark { width: 25%; font-size: 16px; -unity-font-style: bold; letter-spacing: 2px; -unity-text-align: middle-center; margin: 14px 0; }
+.imm-interview-stage { position: absolute; left: 0; right: 0; top: 14%; height: 52%; flex-direction: row; justify-content: center; align-items: flex-end; }
+.imm-figure { align-items: center; }
+.imm-head { width: 54px; height: 64px; border-radius: 30px; background-color: rgb(214,170,140); }
+.imm-body { width: 150px; height: 170px; margin-top: 6px; border-top-left-radius: 60px; border-top-right-radius: 60px; align-items: center; }
+.imm-coach .imm-head { width: 78px; height: 92px; border-radius: 42px; }
+.imm-coach .imm-body { width: 230px; height: 230px; border-top-left-radius: 90px; border-top-right-radius: 90px; }
+.imm-tie { width: 18px; height: 120px; margin-top: 8px; border-radius: 3px; }
+.imm-mic { align-items: center; margin-left: -10px; margin-bottom: 120px; }
+.imm-mic-head { width: 44px; height: 54px; border-radius: 22px; background-color: rgb(40,40,44); border-width: 3px; border-color: rgb(150,150,156); }
+.imm-mic-flag { font-size: 14px; -unity-font-style: bold; padding: 6px 8px; margin-top: -4px; border-radius: 2px; }
+.imm-mic-stick { width: 12px; height: 120px; background-color: rgb(30,30,34); }
+.imm-lower-third { position: absolute; left: 0; right: 30%; top: 64%; flex-direction: row; align-items: center; padding: 10px 16px; border-left-width: 6px; }
+.imm-lower-title { font-size: 20px; -unity-font-style: bold; margin: 0; white-space: normal; }
+.imm-lower-subtitle { font-size: 14px; margin: 2px 0 0; white-space: normal; }
+.imm-question { position: absolute; left: 16px; right: 16px; bottom: 14px; background-color: rgba(8,10,14,.92); border-radius: 6px; padding: 12px 14px; }
+.imm-question-eyebrow { font-size: 13px; -unity-font-style: bold; letter-spacing: 2px; margin: 0 0 4px; }
+.imm-question-text { font-size: 17px; -unity-font-style: bold; white-space: normal; margin: 0 0 8px; color: rgb(255,255,255); }
+.imm-answer { min-height: 44px; white-space: normal; -unity-text-align: middle-left; font-size: 13px; margin: 3px 0; padding: 4px 10px; }
+.imm-locker-scene { background-color: rgb(46,50,58); }
+.imm-lockers { position: absolute; left: 3%; right: 3%; top: 6%; height: 34%; flex-wrap: nowrap; justify-content: space-between; align-items: stretch; }
+.imm-locker { width: 8.4%; background-color: rgb(70,76,86); border-top-width: 8px; border-radius: 3px; align-items: center; justify-content: center; }
+.imm-kit { width: 70%; height: 42%; border-radius: 6px; align-items: center; justify-content: center; }
+.imm-kit-number { font-size: 16px; -unity-font-style: bold; margin: 0; }
+.imm-bench { position: absolute; left: 2%; right: 2%; top: 28%; height: 34%; justify-content: flex-end; border-bottom-width: 22px; border-bottom-color: rgb(120,86,54); }
+.imm-seated { flex-wrap: nowrap; justify-content: space-around; align-items: flex-end; }
+.imm-player .imm-head { width: 34px; height: 40px; border-radius: 18px; }
+.imm-player .imm-body { width: 60px; height: 70px; border-top-left-radius: 26px; border-top-right-radius: 26px; }
+.imm-body-number { font-size: 18px; -unity-font-style: bold; margin-top: 10px; }
+.imm-player-name { font-size: 10px; -unity-font-style: bold; color: rgb(255,255,255); background-color: rgba(0,0,0,.6); padding: 1px 4px; margin-top: 2px; }
+.imm-bubble { font-size: 18px; -unity-font-style: bold; width: 28px; height: 28px; border-radius: 14px; background-color: rgb(235,238,242); color: rgb(30,30,30); -unity-text-align: middle-center; margin-bottom: 4px; opacity: 0; }
+.imm-bubble-up { background-color: rgb(92,214,140); }
+.imm-bubble-down { background-color: rgb(236,104,104); }
+.imm-coach-locker { position: absolute; left: 1%; width: 16%; top: 44%; }
+.imm-coach-locker .imm-head { width: 50px; height: 60px; border-radius: 28px; }
+.imm-coach-locker .imm-body { width: 130px; height: 110px; border-top-left-radius: 50px; border-top-right-radius: 50px; }
+.imm-tones { flex-wrap: wrap; }
+.imm-tone { width: 31%; min-height: 44px; font-size: 14px; margin: 3px 1%; white-space: normal; }
+.narrow .imm-wall-mark { width: 50%; font-size: 12px; }
+.narrow .imm-coach .imm-body { width: 150px; height: 170px; }
+.narrow .imm-mic { margin-bottom: 70px; }
+.narrow .imm-lower-third { right: 0; top: 58%; }
+.narrow .imm-lower-title { font-size: 15px; }
+.narrow .imm-question { left: 8px; right: 8px; }
+.narrow .imm-question-text { font-size: 14px; }
+.narrow .imm-lockers { height: 22%; }
+.narrow .imm-bench { top: 18%; height: 34%; }
+.narrow .imm-seated { flex-wrap: wrap; }
+.narrow .imm-player .imm-body { width: 44px; height: 52px; }
+.narrow .imm-player .imm-head { width: 26px; height: 30px; }
+.narrow .imm-body-number { font-size: 13px; margin-top: 6px; }
+.narrow .imm-coach-locker { top: 50%; left: 0; width: 30%; }
+.narrow .imm-tone { width: 48%; }
