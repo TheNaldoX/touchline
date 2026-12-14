@@ -1,0 +1,49 @@
+# 16 tests en échec
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(160)
+  msg: feet L=(0.11, 0.22, -0.58) R=(-0.04, 0.07, 0.32) rig=(0.00, -0.02, 0.00) root=(0.00, 0.00, 0.00) mecanim=True Expected: in range (0.04,0.14) But was: 0.219100595f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x0036e] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(180)
+  msg: feet L=(0.13, 0.25, -0.65) R=(-0.05, 0.08, 0.32) rig=(0.00, 0.00, 0.00) root=(0.00, 0.00, 0.00) mecanim=True Expected: in range (0.04,0.14) But was: 0.245238423f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x0036e] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(205)
+  msg: feet L=(0.14, 0.28, -0.74) R=(-0.05, 0.09, 0.37) rig=(0.00, 0.00, 0.00) root=(0.00, 0.00, 0.00) mecanim=True Expected: in range (0.04,0.14) But was: 0.277827293f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x0036e] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(30)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.645375788f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(60)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.647222161f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(120)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.647727787f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(30,False)
+  msg: Expected: less than 0.00100000005f But was: 0.0426191352f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(60,False)
+  msg: Expected: less than 0.00100000005f But was: 0.0426195674f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(120,False)
+  msg: Expected: less than 0.00100000005f But was: 0.0177463237f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(30,True)
+  msg: Expected: less than 0.00100000005f But was: 0.0426191352f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(60,True)
+  msg: Expected: less than 0.00100000005f But was: 0.0426195674f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(120,True)
+  msg: Expected: less than 0.00100000005f But was: 0.0177463237f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.22f,30)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.633005321f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.6f,60)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.632790089f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactGazeTests.CapturedCatchGazeMovesAndReleasesContinuously(120,0.22f)
+  msg: Pause holds the head Expected: less than 0.00999999978f But was: 0.16785875f
+  at: at Touchline.Tests.KeeperCompactGazeTests.CapturedCatchGazeMovesAndReleasesContinuously (System.Int32 fps, System.Single @EditMode/KeeperCompactGazeTests.cs:42
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.177905723f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
