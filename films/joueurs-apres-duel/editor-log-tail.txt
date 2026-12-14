@@ -1,46 +1,46 @@
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Goalkeeper Catch (2).fbx using Guid(3efaafb814a3940f1bf8e6307d93204c) (FBXImporter)Keyframe reduction: Ratio: 54.399624%;
- -> (artifact id: 'c216c6dd11938164c6be449c65d00af7') in 0.172426412 seconds
+ -> (artifact id: 'c216c6dd11938164c6be449c65d00af7') in 0.165879932 seconds
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Transition.fbx using Guid(5e10298c1141fc601b9cf3274be27632) (FBXImporter)Keyframe reduction: Ratio: 41.185902%;
- -> (artifact id: 'ff736a6126018a2c68752e255cc67c7b') in 0.128783656 seconds
+ -> (artifact id: 'ff736a6126018a2c68752e255cc67c7b') in 0.15490798 seconds
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Goalkeeper Idle.fbx using Guid(aeddbef725d8141cdb7f6f013444b803) (FBXImporter)Keyframe reduction: Ratio: 29.162226%;
- -> (artifact id: '3dd2e0736120f1b445643e11b3277411') in 0.136316305 seconds
-Start importing Assets/Touchline/Resources/Animations/Mixamo/Standard Run Slow.fbx using Guid(fe87ff7622d82f48a803d5276351bbee) (FBXImporter)Keyframe reduction: Ratio: 70.284904%;
- -> (artifact id: '29fb708ced959983853f24b6c22d1fb0') in 0.217283415 seconds
-Start importing Assets/Touchline/Resources/Animations/Mixamo/Chip.fbx using Guid(3f09928e92575ca3298b76889cb374d5) (FBXImporter)Keyframe reduction: Ratio: 65.218697%;
- -> (artifact id: '8dd1915fc77992497f7d0f1cc7dca260') in 0.132490707 seconds
+ -> (artifact id: '3dd2e0736120f1b445643e11b3277411') in 0.215329542 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Standard Run Slow.fbx using Guid(fe87ff7622d82f48a803d5276351bbee) (FBXImporter)Keyframe reduction: Ratio: 70.284897%;
+ -> (artifact id: '29fb708ced959983853f24b6c22d1fb0') in 0.25593775 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Chip.fbx using Guid(3f09928e92575ca3298b76889cb374d5) (FBXImporter)Keyframe reduction: Ratio: 65.218704%;
+ -> (artifact id: '8dd1915fc77992497f7d0f1cc7dca260') in 0.155889447 seconds
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Soccer Penalty Kick.fbx using Guid(6f630f5538f39d1c28ea90592851a8b3) (FBXImporter)Keyframe reduction: Ratio: 48.160538%;
- -> (artifact id: '5fbebb51b0bd3276c98a44f40bbd25bb') in 0.222196476 seconds
+ -> (artifact id: '5fbebb51b0bd3276c98a44f40bbd25bb') in 0.251825007 seconds
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Two Cycle Sprint.fbx using Guid(7f06a25034d36877d97fbd8fcc9bfa72) (FBXImporter)Keyframe reduction: Ratio: 84.428909%;
- -> (artifact id: 'e28e12d6d5804aa60ae71c27a74737f6') in 0.217399829 seconds
+ -> (artifact id: 'e28e12d6d5804aa60ae71c27a74737f6') in 0.262362935 seconds
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Soccer Tackle (1).fbx using Guid(8f17a757f71c9643d8f37d3917735063) (FBXImporter)Keyframe reduction: Ratio: 66.385544%;
- -> (artifact id: '37d224b5b4e423b0349177ff0937e2d2') in 0.138783764 seconds
+ -> (artifact id: '37d224b5b4e423b0349177ff0937e2d2') in 0.16097319 seconds
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Soccer Tackle (2).fbx using Guid(8f5765094bc3e4ae7ab5940c02248efd) (FBXImporter)Keyframe reduction: Ratio: 63.417580%;
- -> (artifact id: '7aadf5e9a7d536188dab6c913d4a204d') in 0.151856034 seconds
+ -> (artifact id: '7aadf5e9a7d536188dab6c913d4a204d') in 0.162450313 seconds
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Stall Soccerball (3).fbx using Guid(9fa55cab3a7292a898356b5348f8e17b) (FBXImporter)Keyframe reduction: Ratio: 27.358200%;
- -> (artifact id: '7de286c633ebf677588d86954de1804e') in 0.172404635 seconds
+ -> (artifact id: '7de286c633ebf677588d86954de1804e') in 0.163741438 seconds
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Turn 90.fbx using Guid(af2a87cf293124268b6d16180fa7c7c3) (FBXImporter)Keyframe reduction: Ratio: 30.480770%;
- -> (artifact id: '7fe3f55148e6f540a7c4bbaa09335b93') in 0.131402291 seconds
+ -> (artifact id: '7fe3f55148e6f540a7c4bbaa09335b93') in 0.150542463 seconds
 Start importing Assets/Touchline/Resources/Animations/Mixamo/Jog Forward.fbx using Guid(df3743022b9e9f07eaa9010bd010320d) (FBXImporter)Keyframe reduction: Ratio: 61.775150%;
- -> (artifact id: '4f99fa854776649feb85663bf89956a3') in 0.130678901 seconds
-Start importing Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRays.urtshader using Guid(1142bbad8b9e8c44c83a9775ff120d37) (ScriptedImporter) -> (artifact id: '10d7e97ff03e786870a89ca25b621b64') in 0.007736065 seconds
-Start importing Packages/com.unity.render-pipelines.universal/Runtime/RendererFeatures/SurfaceCacheGI/SurfaceCacheCore/RisEstimation.urtshader using Guid(713f6141bd66a134383b787f2eaa7c11) (ScriptedImporter) -> (artifact id: '96ad512633979a35c92ede5c9f7aa54b') in 0.00504291 seconds
-Start importing Assets/Touchline/Resources/Models/footballer-shapes.json using Guid(e26e2dbf934c4e6cb984f497c4fac81d) (TextScriptImporter) -> (artifact id: '907183f4aa88c08644d33ceeaa183391') in 0.001459708 seconds
-Start importing Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader using Guid(94a070d33e408384bafc1dea4a565df9) (ScriptedImporter) -> (artifact id: 'fe371a1dd3061d6ed17203b9ebafdfa6') in 0.003948218 seconds
-Start importing Packages/com.unity.render-pipelines.universal/Runtime/RendererFeatures/SurfaceCacheGI/SurfaceCacheCore/UniformEstimation.urtshader using Guid(94a39d12848d8d64ca962a72b74e7c50) (ScriptedImporter) -> (artifact id: 'ffc1b37ac3776ca686eb99fedfaa984b') in 0.003491808 seconds
-Start importing Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceTransparentRays.urtshader using Guid(6513c3b892e933c4f8d00c19d5c47532) (ScriptedImporter) -> (artifact id: 'd2851306a4064b41737db030418bfc34') in 0.002175801 seconds
-Start importing Assets/Touchline/Resources/Models/footballer-lod2.json using Guid(e5473ef8e1a14dcdafba81df612cd492) (TextScriptImporter) -> (artifact id: '2f56bb8942dfdadb649bc3308c78bb9f') in 0.000765802 seconds
-Start importing Assets/Touchline/Resources/Models/SOURCES.txt using Guid(86f94751984b80749ba5e7274c70e75e) (TextScriptImporter) -> (artifact id: '905a2b70ffea0f24d2443ef86c54226a') in 0.000601649 seconds
-Start importing Assets/Touchline/Resources/Models/footballer-lod1.json using Guid(08116d42cee847d99e2916e598d42270) (TextScriptImporter) -> (artifact id: 'fdde40991e179865a43602c457627539') in 0.001112627 seconds
-Start importing Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader using Guid(5a2a534753fbdb44e96c3c78b5a6999d) (ScriptedImporter) -> (artifact id: 'b9fc085776df63adfc05947b356004d3') in 0.003433381 seconds
-Start importing Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRaysAndFetchAttributes.urtshader using Guid(fbc59f55df2416344b008dc23753cae2) (ScriptedImporter) -> (artifact id: '672007cd75bdc28ab69c9060f9cb27ce') in 0.00260583 seconds
-Start importing Assets/Touchline/Resources/Models/Stadium/manifest.json using Guid(1c87e82c5919783a0a2a32b1dbcd6240) (TextScriptImporter) -> (artifact id: '1200237bfef2469d29d136780aed6b6b') in 0.001039538 seconds
-Start importing Packages/com.unity.render-pipelines.universal/Runtime/RendererFeatures/SurfaceCacheGI/SurfaceCacheCore/RestirCandidateTemporal.urtshader using Guid(ad3a9f9982f8c4f4a839a78955e78458) (ScriptedImporter) -> (artifact id: '5fb00bdc10981bbca36972a50edd3676') in 0.003425473 seconds
-Start importing Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader using Guid(ff2cbab5da58bf04d82c5f34037ed123) (ScriptedImporter) -> (artifact id: '8f9a361c5f510a8af807737e6dc74f3c') in 0.00383626 seconds
-Launched and connected shader compiler UnityShaderCompiler after 0.03 seconds
-Launched and connected shader compiler UnityShaderCompiler after 0.03 seconds
-Launched and connected shader compiler UnityShaderCompiler after 0.02 seconds
-Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(5ccad200770d28a8caf73afa5c5b41fd) (NativeFormatImporter) -> (artifact id: 'e68ef948ee8e9c50fbd7f3470070247e') in 0.001082157 seconds
-Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(5ccad200770d28a8caf73afa5c5b41fd) (NativeFormatImporter) -> (artifact id: 'e68ef948ee8e9c50fbd7f3470070247e') in 0.000849271 seconds
+ -> (artifact id: '4f99fa854776649feb85663bf89956a3') in 0.167142196 seconds
+Start importing Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRays.urtshader using Guid(1142bbad8b9e8c44c83a9775ff120d37) (ScriptedImporter) -> (artifact id: '10d7e97ff03e786870a89ca25b621b64') in 0.008330742 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/RendererFeatures/SurfaceCacheGI/SurfaceCacheCore/RisEstimation.urtshader using Guid(713f6141bd66a134383b787f2eaa7c11) (ScriptedImporter) -> (artifact id: '96ad512633979a35c92ede5c9f7aa54b') in 0.005218213 seconds
+Start importing Assets/Touchline/Resources/Models/footballer-shapes.json using Guid(e26e2dbf934c4e6cb984f497c4fac81d) (TextScriptImporter) -> (artifact id: '907183f4aa88c08644d33ceeaa183391') in 0.001749916 seconds
+Start importing Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader using Guid(94a070d33e408384bafc1dea4a565df9) (ScriptedImporter) -> (artifact id: 'fe371a1dd3061d6ed17203b9ebafdfa6') in 0.005654591 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/RendererFeatures/SurfaceCacheGI/SurfaceCacheCore/UniformEstimation.urtshader using Guid(94a39d12848d8d64ca962a72b74e7c50) (ScriptedImporter) -> (artifact id: 'ffc1b37ac3776ca686eb99fedfaa984b') in 0.004889996 seconds
+Start importing Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceTransparentRays.urtshader using Guid(6513c3b892e933c4f8d00c19d5c47532) (ScriptedImporter) -> (artifact id: 'd2851306a4064b41737db030418bfc34') in 0.003495868 seconds
+Start importing Assets/Touchline/Resources/Models/footballer-lod2.json using Guid(e5473ef8e1a14dcdafba81df612cd492) (TextScriptImporter) -> (artifact id: '2f56bb8942dfdadb649bc3308c78bb9f') in 0.001101935 seconds
+Start importing Assets/Touchline/Resources/Models/SOURCES.txt using Guid(86f94751984b80749ba5e7274c70e75e) (TextScriptImporter) -> (artifact id: '905a2b70ffea0f24d2443ef86c54226a') in 0.000959724 seconds
+Start importing Assets/Touchline/Resources/Models/footballer-lod1.json using Guid(08116d42cee847d99e2916e598d42270) (TextScriptImporter) -> (artifact id: 'fdde40991e179865a43602c457627539') in 0.001223626 seconds
+Start importing Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader using Guid(5a2a534753fbdb44e96c3c78b5a6999d) (ScriptedImporter) -> (artifact id: 'b9fc085776df63adfc05947b356004d3') in 0.005172706 seconds
+Start importing Packages/com.unity.render-pipelines.core/Tests/Editor/UnifiedRayTracing/TraceRaysAndFetchAttributes.urtshader using Guid(fbc59f55df2416344b008dc23753cae2) (ScriptedImporter) -> (artifact id: '672007cd75bdc28ab69c9060f9cb27ce') in 0.004009269 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/manifest.json using Guid(1c87e82c5919783a0a2a32b1dbcd6240) (TextScriptImporter) -> (artifact id: '1200237bfef2469d29d136780aed6b6b') in 0.001790708 seconds
+Start importing Packages/com.unity.render-pipelines.universal/Runtime/RendererFeatures/SurfaceCacheGI/SurfaceCacheCore/RestirCandidateTemporal.urtshader using Guid(ad3a9f9982f8c4f4a839a78955e78458) (ScriptedImporter) -> (artifact id: '5fb00bdc10981bbca36972a50edd3676') in 0.004685844 seconds
+Start importing Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader using Guid(ff2cbab5da58bf04d82c5f34037ed123) (ScriptedImporter) -> (artifact id: '8f9a361c5f510a8af807737e6dc74f3c') in 0.006013553 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.05 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.05 seconds
+Launched and connected shader compiler UnityShaderCompiler after 0.05 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(5ccad200770d28a8caf73afa5c5b41fd) (NativeFormatImporter) -> (artifact id: 'db159444b01b5b2a8632a6b904bef73a') in 0.001715175 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(5ccad200770d28a8caf73afa5c5b41fd) (NativeFormatImporter) -> (artifact id: 'db159444b01b5b2a8632a6b904bef73a') in 0.001228153 seconds
 URP Global Settings Asset has been created for you. If you want to modify it, go to Project Settings > Graphics > URP Global Settings Asset
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
@@ -61,47 +61,47 @@ UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],
 
 Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
-Asset Pipeline Refresh (id=00a6c58a12f0f4104a0f49eca62a14a9): Total: 69.668 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+Asset Pipeline Refresh (id=a7bfe65dfd1ea701984b6da260a0af74): Total: 79.024 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
 	Summary:
 		Imports: total=510 (actual=498, local cache=12, cache server=0)
-		Asset DB Process Time: managed=274 ms, native=43692 ms
-		Asset DB Callback time: managed=297 ms, native=13525 ms
-		Scripting: domain reloads=1, domain reload time=599 ms, compile time=11255 ms, other=23 ms
+		Asset DB Process Time: managed=420 ms, native=50379 ms
+		Asset DB Callback time: managed=420 ms, native=14097 ms
+		Scripting: domain reloads=1, domain reload time=715 ms, compile time=12957 ms, other=33 ms
 		Project Asset Count: scripts=729, non-scripts=2813
 		Asset File Changes: new=12, changed=552, moved=0, deleted=2
 		Scan Filter Count: 1
-	InvokeCustomDependenciesCallbacks: 0.006ms
-	InvokePackagesCallback: 13257.084ms
-	ApplyChangesToAssetFolders: 0.485ms
-	Scan: 675.810ms
-	OnSourceAssetsModified: 2.549ms
-	CategorizeAssetsWithTransientArtifact: 17.599ms
-	ProcessAssetsWithTransientArtifactChanges: 45.940ms
+	InvokeCustomDependenciesCallbacks: 0.007ms
+	InvokePackagesCallback: 13716.314ms
+	ApplyChangesToAssetFolders: 0.605ms
+	Scan: 1105.998ms
+	OnSourceAssetsModified: 2.373ms
+	CategorizeAssetsWithTransientArtifact: 16.350ms
+	ProcessAssetsWithTransientArtifactChanges: 58.674ms
 	UnregisterDeletedAssets: 0.002ms
-	CategorizeAssets: 73.478ms
-	ImportOutOfDateAssets: 43059.716ms (-8598.925ms without children)
-		ImportManagerImport: 40396.810ms (26.035ms without children)
-			ImportInProcess: 40366.103ms
-			UpdateCategorizedAssets: 4.673ms
-		CompileScripts: 11254.846ms
-		ReloadNativeAssets: 2.774ms
-		UnloadImportedAssets: 0.851ms
-		ReloadImportedAssets: 0.330ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.602ms
-		InitializingProgressBar: 0.017ms
-		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
-		OnDemandSchedulerStart: 1.411ms
-	PostProcessAllAssets: 710.095ms
-	Hotreload: 2.585ms
-	GatherAllCurrentPrimaryArtifactRevisions: 0.851ms
-	UnloadStreamsBegin: 6.516ms
-	PersistCurrentRevisions: 0.804ms
-	UnloadStreamsEnd: 0.157ms
-	GenerateScriptTypeHashes: 2.663ms
-	Untracked: 11814.013ms
+	CategorizeAssets: 101.056ms
+	ImportOutOfDateAssets: 49407.427ms (-9895.018ms without children)
+		ImportManagerImport: 46328.427ms (31.824ms without children)
+			ImportInProcess: 46292.071ms
+			UpdateCategorizedAssets: 4.532ms
+		CompileScripts: 12957.446ms
+		ReloadNativeAssets: 10.389ms
+		UnloadImportedAssets: 1.218ms
+		ReloadImportedAssets: 0.365ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.210ms
+		InitializingProgressBar: 0.032ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
+		OnDemandSchedulerStart: 2.356ms
+	PostProcessAllAssets: 1000.870ms
+	Hotreload: 3.024ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.894ms
+	UnloadStreamsBegin: 6.477ms
+	PersistCurrentRevisions: 0.841ms
+	UnloadStreamsEnd: 0.250ms
+	GenerateScriptTypeHashes: 4.935ms
+	Untracked: 13603.193ms
 
 Application.AssetDatabase Initial Refresh End
-Scanning for USB devices : 0.099ms
+Scanning for USB devices : 0.156ms
 Initializing Unity extensions:
 UpdateMenuTitleForLanguage: 10
 [MODES] ModeService[none].Initialize
@@ -109,12 +109,12 @@ UpdateMenuTitleForLanguage: 10
 [MODES] Loading mode Default (0) for mode-current-id-Touchline Unity
 [Licensing::Client] Successfully resolved entitlement details
 Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 3968 unused Assets / (5.1 MB). Loaded Objects now: 4699.
-Memory consumption went from 153.0 MB to 148.0 MB.
-Total: 11.116203 ms (FindLiveObjects: 0.373573 ms CreateObjectMapping: 0.119611 ms MarkObjects: 7.283739 ms  DeleteObjects: 3.338403 ms)
+Unloading 3968 unused Assets / (4.8 MB). Loaded Objects now: 4699.
+Memory consumption went from 153.0 MB to 148.1 MB.
+Total: 15.476606 ms (FindLiveObjects: 0.795471 ms CreateObjectMapping: 0.589564 ms MarkObjects: 10.329798 ms  DeleteObjects: 3.760741 ms)
 
 Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
 Unloading 0 unused Assets / (0 B). Loaded Objects now: 4699.
 Memory consumption went from 145.1 MB to 145.1 MB.
-Total: 6.060396 ms (FindLiveObjects: 0.213137 ms CreateObjectMapping: 0.105181 ms MarkObjects: 5.731641 ms  DeleteObjects: 0.009657 ms)
+Total: 7.834816 ms (FindLiveObjects: 0.242200 ms CreateObjectMapping: 0.089002 ms MarkObjects: 7.489394 ms  DeleteObjects: 0.013159 ms)
 

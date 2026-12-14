@@ -1,6 +1,6 @@
-total 44
-drwxr-xr-x 4 root root  4096 Dec 14 10:40 .
-drwxr-xr-x 3 root root  4096 Dec 14 10:40 ..
-drwxr-xr-x 2 root root 12288 Dec 14 12:03 broadcast
-drwxr-xr-x 2 root root 12288 Dec 14 12:03 follow
--rw-r--r-- 1 root root  8790 Dec 14 10:40 probe-red.jpg
+total 28
+drwxr-xr-x 4 root root 4096 Dec 14 12:14 .
+drwxr-xr-x 3 root root 4096 Dec 14 12:14 ..
+drwxr-xr-x 2 root root 4096 Dec 14 13:34 broadcast
+drwxr-xr-x 2 root root 4096 Dec 14 13:34 follow
+-rw-r--r-- 1 root root 8790 Dec 14 12:14 probe-red.jpg
