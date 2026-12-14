@@ -1785,7 +1785,7 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .imm-coach-locker .imm-body { width: 130px; height: 110px; border-top-left-radius: 50px; border-top-right-radius: 50px; }
 .imm-tones { flex-wrap: wrap; }
 .imm-tone { width: 31%; min-height: 44px; font-size: 14px; margin: 3px 1%; white-space: normal; }
-.imm-scene-3d { background-color: rgba(0,0,0,0); }
+.imm-scene-3d { background-color: rgb(0,0,0); }
 .imm-screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
 .imm-dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 0 12px; }
 .imm-dock .imm-lower-third { position: relative; left: 0; right: 0; top: 0; align-self: flex-start; max-width: 70%; margin-bottom: 8px; }
@@ -1793,7 +1793,7 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .imm-subtitle-speaker { font-size: 12px; -unity-font-style: bold; letter-spacing: 1px; margin: 0; }
 .imm-subtitle-text { font-size: 17px; color: rgb(255,236,140); white-space: normal; -unity-text-align: middle-center; margin: 2px 0 0; }
 .imm-dock .imm-question { position: relative; left: 0; right: 0; bottom: 0; margin: 0 16px; background-color: rgba(8,10,14,.78); }
-.narrow .imm-dock .imm-lower-third { max-width: 100%; }
+.narrow .imm-dock .imm-lower-third { max-width: 100%; top: 0; right: 0; }
 .narrow .imm-subtitle-text { font-size: 15px; }
 .narrow .imm-dock .imm-question { margin: 0 8px; }
 .narrow .imm-wall-mark { width: 50%; font-size: 12px; }

@@ -129,7 +129,7 @@ namespace Touchline
         // Interview 3D façon TV : plateau InterviewSet bord terrain filmé par la caméra du match (rendu plein écran le temps
         // de la scène), plan large puis champ / contrechamp, sous-titres de la question et de la réponse, bandeau du diffuseur.
         // Mêmes questions, mêmes réponses et même effet (Career.PressInterview) que l'interview d'interface.
-        Label interviewSubtitle,interviewSpeaker;string interviewQuestion,interviewReply;
+        Label interviewSubtitle,interviewSpeaker;string interviewQuestion,interviewReply;Image interviewScreen;
         bool ShowInterview3D(Action done,PressContext context,BroadcastIdentity id)
         {
             int quality=PlayerPrefs.GetInt("render-quality",1);var fixture=context.fixture;
@@ -140,7 +140,7 @@ namespace Touchline
             catch(Exception e){Debug.LogException(e);return false;} // repli : interview d'interface
             var scene=OpenScene("imm-interview",done);scene.AddToClassList("imm-scene-3d");interviewSet=set;
             var screen=new Image{name="imm-interview-screen",scaleMode=ScaleMode.StretchToFill,pickingMode=PickingMode.Ignore};screen.AddToClassList("imm-screen");scene.Insert(0,screen);
-            arena.BindViewport(screen);arena.CinematicShot=()=>set.Shot(tvSceneTime,arena.MatchCamera);
+            interviewScreen=screen;arena.BindViewport(screen);arena.CinematicShot=()=>set.Shot(tvSceneTime,arena.MatchCamera);
             sceneCleanup=()=>{if(arena!=null){arena.CinematicShot=null;var surface=root.Q<Image>("match-viewport");if(surface!=null)arena.BindViewport(surface);}if(set!=null)Destroy(set.gameObject);if(interviewSet==set)interviewSet=null;};
             var dock=new VisualElement{pickingMode=PickingMode.Ignore};dock.AddToClassList("imm-dock");scene.Add(dock);
             var third=LowerThird(dock,id,Career.manager.ToUpper(French)+" · ENTRAÎNEUR DE "+ClubName(Career.club).ToUpper(French),"Interview d’avant-match · "+ClubName(fixture.home)+" – "+ClubName(fixture.away));
@@ -171,6 +171,7 @@ namespace Touchline
         // Sous-titres et pose à l'instant t (rejouable : films).
         void InterviewApply(float t)
         {
+            if(arena!=null&&interviewScreen!=null&&arena.Viewport!=null&&!arena.Viewport.BoundTo(interviewScreen))arena.BindViewport(interviewScreen); // page du match reconstruite (rotation, pli)
             interviewSet.Pose(t);if(interviewSubtitle==null)return;
             bool reply=interviewReply!=null&&interviewSet.answerAt>=0&&t>=interviewSet.answerAt&&t<interviewSet.talkUntil+.4f;
             bool asked=!reply&&interviewQuestion!=null&&interviewSet.questionAt>=0&&t>=interviewSet.questionAt;

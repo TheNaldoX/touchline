@@ -2,16 +2,14 @@ using System;
 using System.Collections.Generic;
 using Touchline.Core;
 using UnityEngine;
-using UnityEngine.Animations;
-using UnityEngine.Playables;
 
 namespace Touchline
 {
     // Plateau 3D de l'interview d'avant-match, en zone mixte bord terrain : entraîneur (avatar humanoïde de PlayerView,
     // survêtement aux couleurs du club) face à un journaliste dont le micro porte les couleurs du diffuseur, panneau de
     // fond à motifs (textes du club, du diffuseur, de la compétition et des partenaires : aucun logo), projecteur de
-    // plateau. Animation : boucles d'attente Mixamo (graphe manuel, rejouable à un instant donné) + gestes et hochements
-    // procéduraux. Caméra TV : plan large, champ (entraîneur) / contrechamp (journaliste), léger tremblé à la main.
+    // plateau. Animation : attente Mixamo du pipeline des joueurs (PlayerView.Render sur un acteur immobile) + gestes
+    // et hochements procéduraux. Caméra TV : plan large, champ (entraîneur) / contrechamp (journaliste), léger tremblé à la main.
     // Repère du terrain : x le long du terrain, z en largeur ; plateau entre la ligne de touche (34 m) et les panneaux (36,5 m).
     public sealed class InterviewSet : MonoBehaviour
     {
@@ -33,8 +31,9 @@ namespace Touchline
         const float ShotHalfHeight=.42f,ShotHalfWidth=.48f;   // plan épaule : demi-hauteur et demi-largeur visibles autour de la tête
         const float HeadroomFraction=.42f;           // tête au-dessus du centre de l'image (fraction de la demi-hauteur)
         const float ChampAngle=14f;                  // caméra décalée de l'axe de l'entraîneur (trois-quarts)
-        const float ShoulderBack=.4f,ShoulderSide=.32f; // contrechamp : caméra derrière l'épaule de l'entraîneur
-        const float WideDistanceFrom=3.6f,WideDistanceTo=3.1f,WideHeight=1.45f; // plan large : lente poussée
+        const float ShoulderBack=.3f,ShoulderSide=.5f; // contrechamp : caméra derrière l'épaule de l'entraîneur
+        const float WideHalfHeightFrom=.95f,WideHalfHeightTo=.8f,WideHalfWidth=.85f,WideLook=1.55f; // plan à deux (taille-tête) : lente poussée
+        const float MinStep=1/60f,MaxStep=.1f;       // s : pas d'animation (films : instants rejoués dans n'importe quel ordre)
         const float ShakePosition=.012f,ShakeLook=.018f,ShakeSpeed=.55f; // tremblé à la main (m, m par m de distance, Hz)
         const float FocusMargin=.7f,FocusFalloff=9f;  // profondeur de champ : net jusqu'au sujet + marge, flou maximal 9 m plus loin
         // Gestes (degrés, Hz) et fondus (s).
@@ -44,7 +43,7 @@ namespace Touchline
 
         sealed class Performer
         {
-            public PlayerView view;public PlayableGraph graph;public AnimationClipPlayable idle;public float length,phase;
+            public PlayerView view;public Actor actor;public Vector3 away;public float last=-1,alpha=.25f;
             public Transform head,upperArmR,lowerArmR,wristR,clavicleR;
             public Vector3 Head=>head.position+Vector3.up*HeadCentre;
             public Vector3 Mouth=>head.position+Vector3.up*MouthBelowHead+view.transform.forward*MouthForward;
@@ -69,43 +68,30 @@ namespace Touchline
             var set=this;
             set.BuildBackdrop(broadcaster,broadcasterInk,broadcasterAccent,marks);
             var coachKit=MatchKit.Plain(tracksuit);coachKit.trim=trim;coachKit.shorts=tracksuit*.7f;coachKit.socks=tracksuit*.7f;coachKit.printFill=coachKit.printOutline=tracksuit;coachKit.key="interview-coach-"+ColorUtility.ToHtmlStringRGB(tracksuit);
-            set.coach=set.Cast(new PlayerData{id="coach-"+manager,name="",surname="",heightCm=CoachHeightCm,preferredFoot="Right"},coachKit,"Soccer Idle Weight Shift",new Vector3(SetX,0,CoachZ));
+            var toJournalist=new Vector3(-JournalistSide,0,-JournalistGap).normalized;
+            set.coach=set.Cast(new PlayerData{id="coach-"+manager,name="",surname="",heightCm=CoachHeightCm,preferredFoot="Right"},coachKit,new Vector3(SetX,0,CoachZ),Vector3.Slerp(toJournalist,Vector3.back,CoachFacingToCamera));
             if(quality>EconomyQuality){
                 var suit=new Color(.16f,.17f,.2f);var jacket=MatchKit.Plain(suit);jacket.shorts=jacket.socks=new Color(.1f,.1f,.12f);jacket.printFill=jacket.printOutline=suit;
-                set.journalist=set.Cast(new PlayerData{id="interview-journaliste",name="",surname="",heightCm=JournalistHeightCm,preferredFoot="Right"},jacket,"Soccer Idle",new Vector3(SetX-JournalistSide,0,CoachZ-JournalistGap));
+                set.journalist=set.Cast(new PlayerData{id="interview-journaliste",name="",surname="",heightCm=JournalistHeightCm,preferredFoot="Right"},jacket,new Vector3(SetX-JournalistSide,0,CoachZ-JournalistGap),-toJournalist);
                 set.key=new GameObject("Interview key light").AddComponent<Light>();set.key.transform.SetParent(set.transform,false);set.key.type=LightType.Spot;
                 set.key.intensity=KeyIntensity;set.key.range=KeyRange;set.key.spotAngle=KeyAngle;set.key.color=new Color(1,.95f,.88f);set.key.shadows=LightShadows.None;
                 set.key.transform.position=new Vector3(SetX+1.3f,2.6f,CoachZ-2.4f);set.key.transform.LookAt(new Vector3(SetX-.2f,1.4f,CoachZ-.3f));
             }
-            var toJournalist=new Vector3(-JournalistSide,0,-JournalistGap).normalized;
-            set.coach.view.transform.rotation=Quaternion.LookRotation(Vector3.Slerp(toJournalist,Vector3.back,CoachFacingToCamera));
-            if(set.journalist!=null)set.journalist.view.transform.rotation=Quaternion.LookRotation(-toJournalist);
             set.BuildMic(broadcaster,broadcasterInk,code);
             set.Measure();set.Pose(0);
         }
 
-        Performer Cast(PlayerData data,MatchKit kit,string idleClip,Vector3 position)
+        // Avatar existant (PlayerView.Build) animé par son propre pipeline Mecanim : acteur immobile, en attente.
+        Performer Cast(PlayerData data,MatchKit kit,Vector3 position,Vector3 facing)
         {
             var go=new GameObject("Interview "+data.id);go.transform.SetParent(transform,false);go.transform.position=position;
             var view=go.AddComponent<PlayerView>();view.Build(data,0,5,kit);
-            var p=new Performer{view=view};var bones=view.RigRoot.GetComponentsInChildren<Transform>();
+            var at=new Point(position.x,position.z);
+            var p=new Performer{view=view,actor=new Actor{id=data.id,side=0,slot=5,position=at,previous=at,angle=Mathf.Atan2(facing.x,facing.z)},away=position+facing*30}; // ballon loin devant : aucun regard parasite
+            var bones=view.RigRoot.GetComponentsInChildren<Transform>();
             Transform Bone(string n){foreach(var b in bones)if(b.name==n)return b;return null;}
             p.head=Bone("head");p.clavicleR=Bone("clavicle.R");p.upperArmR=Bone("upperarm01.R");p.lowerArmR=Bone("lowerarm01.R");p.wristR=Bone("wrist.R");
-            var clip=Clip(idleClip)??Clip("Soccer Idle");
-            if(clip!=null){
-                var animator=view.RigRoot.gameObject.GetComponent<Animator>();if(animator==null)animator=view.RigRoot.gameObject.AddComponent<Animator>(); // pas de ?? : objet Unity
-                animator.avatar=view.HumanoidAvatar();animator.applyRootMotion=false;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
-                p.graph=PlayableGraph.Create("Interview "+data.id);p.graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
-                var output=AnimationPlayableOutput.Create(p.graph,"Body",animator);p.idle=AnimationClipPlayable.Create(p.graph,clip);p.idle.SetApplyFootIK(true);output.SetSourcePlayable(p.idle);
-                p.length=Mathf.Max(.1f,clip.length);p.phase=(Mathf.Abs(data.id.GetHashCode())%97)/97f*p.length; // phase propre : pas d'attente synchronisée
-            }
             return p;
-        }
-        static Dictionary<string,AnimationClip> clips;
-        static AnimationClip Clip(string name)
-        {
-            if(clips==null){clips=new Dictionary<string,AnimationClip>();foreach(var c in Resources.LoadAll<AnimationClip>("Animations/Mixamo"))if(c!=null&&!c.name.StartsWith("__preview__"))clips[c.name]=c;}
-            return clips.TryGetValue(name,out var clip)?clip:null;
         }
 
         // Panneau de fond : quad face au terrain (-z), texture de mentions en damier.
@@ -200,10 +186,11 @@ namespace Touchline
             }
         }
         static float Ramp(float t,float from,float to)=>from<0||t<from?0:Mathf.Clamp01(Mathf.Min((t-from)/Blend,(to-t)/Blend));
+        // Une image du pipeline des joueurs ; l'interpolation alterne pour que l'image ne soit jamais jugée « sans progression ».
         static void Animate(Performer p,float t)
         {
-            if(p==null||!p.graph.IsValid())return;
-            p.idle.SetTime((t+p.phase)%p.length);p.graph.Evaluate(0);
+            if(p==null)return;float dt=p.last<0||t<=p.last?MinStep:Mathf.Clamp(t-p.last,MinStep,MaxStep);p.last=t;
+            p.alpha=p.alpha>.5f?.25f:.75f;p.view.Render(p.actor,p.alpha,dt,p.away);
         }
         static void Nod(Performer p,float degrees)
         {
@@ -229,8 +216,8 @@ namespace Touchline
             Vector3 position,look;
             if(t<EstablishEnd){
                 float k=Mathf.SmoothStep(0,1,t/EstablishEnd);var mid=(coach.Head+(journalist!=null?journalist.Head:coach.Head))*.5f;
-                float d=Mathf.Lerp(WideDistanceFrom,WideDistanceTo,k)/Mathf.Min(1,aspect); // portrait : plus de recul pour garder les deux
-                position=new Vector3(SetX+.9f,WideHeight,mid.z-d);look=new Vector3(mid.x,mid.y-.35f,mid.z);
+                float d=Mathf.Max(Mathf.Lerp(WideHalfHeightFrom,WideHalfHeightTo,k)/tanV,WideHalfWidth/(tanV*aspect));
+                look=new Vector3(mid.x,WideLook,mid.z);position=look+Quaternion.Euler(0,-ChampAngle,0)*Vector3.back*d;
             }else if(asking){
                 var subject=journalist.Head;var shoulder=coach.Head+coach.view.transform.right*-ShoulderSide-coach.view.transform.forward*ShoulderBack;
                 float d=Mathf.Max(Vector3.Distance(subject,shoulder),Distance(tanV,aspect));var dir=(subject-shoulder).normalized;
@@ -250,7 +237,6 @@ namespace Touchline
         void OnDestroy()
         {
             grade?.ResetFocus();
-            foreach(var p in new[]{coach,journalist})if(p!=null&&p.graph.IsValid())p.graph.Destroy();
             foreach(var o in owned)if(o!=null)Destroy(o);
         }
     }
