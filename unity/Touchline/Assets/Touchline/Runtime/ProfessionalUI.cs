@@ -238,6 +238,7 @@ namespace Touchline
         {
             Heading(s,"Votre expérience");var budget=GetComponent<RenderBudget>();var quality=new DropdownField("Rendu 3D",new List<string>{"Économie · 30 images/s","Équilibré · 60 images/s","Qualité · 60 images/s"},PlayerPrefs.GetInt("render-quality",1));s.Add(quality);quality.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("render-quality",quality.index);budget.SetQuality(quality.index);var label=s.Q<Label>("match-performance-summary");if(label!=null)label.text=MatchPerformanceText();});
             var weatherEffects=new Toggle("Météo visible dans le match (pluie, ciel couvert)"){value=MatchWeatherView.Enabled};weatherEffects.name="settings-weather-effects";s.Add(weatherEffects);weatherEffects.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,e.newValue?1:0);PlayerPrefs.Save();}); // pris en compte au prochain match
+            Button(s,"Pack de logos (habillage TV)",LogoPackScreen).name="settings-logo-pack";
             var interfaceScale=new DropdownField("Taille de l’interface",new List<string>{"Compacte","Standard","Grande"},PlayerPrefs.GetInt("interface-size",1));s.Add(interfaceScale);
             interfaceScale.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("interface-size",interfaceScale.index);PlayerPrefs.Save();});
             Text(s,"L’interface s’adapte à l’écran ouvert ou fermé. Ce réglage change les textes et les commandes, indépendamment de la qualité 3D.","muted");

@@ -1572,3 +1572,86 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .match-analysis .profile-tabs { flex-wrap: wrap; }
 .match-analysis .profile-tabs > Button { margin: 0 6px 6px 0; }
 .match-analysis .profile-tabs { height: auto; min-height: 56px; flex-shrink: 0; }
+
+/* Habillage TV par compétition (Runtime/BroadcastPackageUI.cs) : couleurs posées par le code selon BroadcastIdentity,
+   ici seulement la forme des bandeaux (tv-band-*), les tailles et les transitions. Typographie générique du jeu. */
+.tv-anim { transition-property: translate, opacity; transition-duration: .42s; transition-timing-function: ease-out-cubic; }
+.tv-enter { translate: -48px 0; opacity: 0; }
+.reduce-motion .tv-anim { transition-duration: 0s; }
+.tv-panel { border-top-width: 4px; }
+.tv-badge { width: 44px; height: 44px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 8px; overflow: hidden; }
+.tv-badge-pack { background-color: rgba(0,0,0,0); }
+.tv-badge-image { width: 100%; height: 100%; }
+.tv-badge-initials { font-size: 15px; -unity-font-style: bold; -unity-text-align: middle-center; margin: 0; padding: 0; }
+.tv-badge-small { width: 30px; height: 30px; border-radius: 6px; margin-right: 8px; }
+.tv-badge-small > .tv-badge-initials { font-size: 11px; }
+.tv-badge-league { width: 58px; height: 58px; margin-right: 12px; }
+.tv-badge-league > .tv-badge-initials { font-size: 19px; }
+.tv-badge-club { width: 52px; height: 52px; border-radius: 26px; }
+.prematch-crest.tv-badge { border-radius: 54px; }
+.prematch-crest > .tv-badge-initials { font-size: 30px; }
+.tv-opening { margin: 4px 0 16px; padding: 14px; border-left-width: 6px; border-radius: 4px; overflow: hidden; }
+.tv-opening-top { flex-wrap: nowrap; justify-content: flex-start; margin-bottom: 12px; }
+.tv-opening-titles { flex-grow: 1; flex-shrink: 1; }
+.tv-eyebrow { font-size: 12px; -unity-font-style: bold; letter-spacing: 2px; margin: 0 0 2px; }
+.tv-competition { font-size: 26px; -unity-font-style: bold; margin: 0; white-space: normal; }
+.tv-broadcaster { flex-wrap: nowrap; flex-shrink: 0; margin-left: 8px; }
+.tv-broadcaster-name { font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-right; margin: 0; }
+.tv-bill { flex-wrap: nowrap; padding: 12px 10px; margin: 0 -14px 12px; }
+.tv-bill-club { flex-wrap: nowrap; justify-content: flex-start; width: 43%; flex-shrink: 1; }
+.tv-bill-away { flex-direction: row-reverse; }
+.tv-bill-name { font-size: 22px; -unity-font-style: bold; margin: 0 10px; white-space: normal; flex-shrink: 1; }
+.tv-bill-away > .tv-bill-name { -unity-text-align: middle-right; }
+.tv-versus { font-size: 17px; -unity-font-style: bold; padding: 6px 10px; margin: 0 6px; border-radius: 3px; -unity-text-align: middle-center; }
+.tv-facts { justify-content: flex-start; }
+.tv-fact { font-size: 13px; padding: 4px 10px; margin: 0 8px 6px 0; border-left-width: 3px; background-color: rgba(255,255,255,.08); }
+.tv-key-figures { padding: 12px; margin: 0 0 14px; border-left-width: 6px; border-radius: 4px; }
+.tv-key-rows { flex-wrap: nowrap; align-items: stretch; }
+.tv-key-club { width: 49%; padding: 10px; border-radius: 3px; }
+.tv-key-head { flex-wrap: nowrap; justify-content: flex-start; margin-bottom: 6px; }
+.tv-key-name { font-size: 16px; -unity-font-style: bold; flex-shrink: 1; margin: 0; }
+.tv-key-line { font-size: 13px; margin: 2px 0; }
+.tv-key-note { font-size: 11px; opacity: .8; margin: 0; }
+.tv-form { justify-content: flex-start; margin: 4px 0 8px; }
+.tv-form-chip { width: 26px; height: 26px; margin: 0 4px 0 0; font-size: 13px; -unity-font-style: bold; -unity-text-align: middle-center; border-radius: 3px; color: rgb(10,16,20); }
+.tv-form-win { background-color: rgb(92,214,140); }
+.tv-form-draw { background-color: rgb(196,204,210); }
+.tv-form-loss { background-color: rgb(236,104,104); }
+.tv-watch { flex-wrap: nowrap; justify-content: flex-start; }
+.tv-watch-tag { font-size: 10px; -unity-font-style: bold; padding: 2px 6px; margin: 0 8px 0 0; border-radius: 2px; }
+.tv-watch-name { font-size: 15px; -unity-font-style: bold; flex-shrink: 1; margin: 0; }
+.tv-h2h { font-size: 13px; margin: 10px 0 0; }
+.tv-shirt { border-radius: 12px; }
+.tv-bench { padding: 10px 12px; margin: 0 0 12px; border-left-width: 4px; border-radius: 3px; }
+.tv-bench-list { justify-content: flex-start; margin: 4px 0; }
+.tv-bench-chip { font-size: 12px; -unity-font-style: bold; padding: 3px 8px; margin: 0 6px 6px 0; background-color: rgba(0,0,0,.25); border-radius: 2px; }
+.tv-coach { font-size: 12px; -unity-font-style: bold; letter-spacing: 1px; margin: 4px 0 0; }
+/* Bandeau de score du direct */
+.live-match .scoreboard.tv-scorebug { border-radius: 2px; border-bottom-width: 3px; }
+.live-match .scoreboard.tv-scorebug > .score { padding: 2px 12px; border-radius: 2px; }
+.tv-channel-bug { position: absolute; right: 10px; bottom: 10px; flex-direction: row; align-items: center; padding: 3px 8px 3px 3px; border-left-width: 3px; opacity: .88; border-radius: 2px; }
+.tv-bug-code { font-size: 11px; -unity-font-style: bold; padding: 2px 5px; margin: 0 6px 0 0; border-radius: 2px; }
+.tv-bug-name { font-size: 11px; -unity-font-style: bold; margin: 0; }
+.narrow .tv-channel-bug { right: 6px; bottom: 6px; }
+/* Bandeaux d'événements */
+.match-action-signal.tv-signal { border-left-width: 6px; }
+.tv-signal-enter { translate: 0 -24px; opacity: 0; }
+/* Styles de bandeau : la forme distingue les compétitions autant que les couleurs */
+.tv-band-slanted { border-radius: 0; border-left-width: 8px; }
+.tv-band-block { border-radius: 0; border-bottom-width: 4px; border-left-width: 0; }
+.tv-band-split { border-left-width: 6px; border-right-width: 6px; border-radius: 0; }
+.tv-band-pill { border-radius: 22px; border-left-width: 0; border-bottom-width: 3px; }
+.tv-band-underline { border-radius: 2px; border-left-width: 0; border-bottom-width: 3px; }
+.tv-band-ribbon { border-radius: 0; border-left-width: 0; border-top-width: 3px; border-bottom-width: 3px; }
+.tv-sting { position: absolute; left: 0; right: 0; top: 0; bottom: 0; justify-content: center; padding: 24px; background-color: rgba(2,8,14,.55); }
+.tv-sting > .tv-opening { max-width: 900px; width: 100%; align-self: center; }
+/* Plié */
+.narrow .tv-competition { font-size: 20px; }
+.narrow .tv-badge-league { width: 44px; height: 44px; }
+.narrow .tv-bill-name { font-size: 15px; margin: 0 6px; }
+.narrow .tv-badge-club { width: 38px; height: 38px; }
+.narrow .tv-broadcaster > .tv-badge { display: none; }
+.narrow .tv-key-rows { flex-direction: column; }
+.narrow .tv-key-club { width: 100%; margin-bottom: 8px; }
+.narrow .tv-sting { padding: 8px; }
+.logo-pack-path { font-size: 13px; padding: 8px; margin: 8px 0; background-color: rgb(16,32,44); border-radius: 4px; white-space: normal; }
