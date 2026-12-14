@@ -12,7 +12,7 @@ namespace Touchline
         readonly Dictionary<string,Vector2[]> pageScroll=new Dictionary<string,Vector2[]>();
         string builtPage,builtScrollKey,historyClub;bool historyTravel;
         string ScrollPageKey=>page+"/"+(page switch{"Tactique"=>tacticalTab,"Recrutement"=>recruitmentTab,"Calendrier"=>calendarTab,"Finances"=>financeTab,"Direction"=>directionTab,"Vestiaire"=>lockerTab,_=>""})+"/"+(root.ClassListContains("short-wide")?"short-wide":root.ClassListContains("narrow")?"narrow":"wide");
-        static string PageLabel(string id)=>id=="Club"?"Bureau":id=="Coulisses"?"Zone grise":id;
+        static string PageLabel(string id)=>Core.MenuCatalog.Label(id);
         public static bool DirectoryMatches(string label,string query)=>French.CompareInfo.IndexOf(label??"",query??"",System.Globalization.CompareOptions.IgnoreCase|System.Globalization.CompareOptions.IgnoreNonSpace)>=0;
         bool MotionEnabled=>PlayerPrefs.GetInt("reduce-motion",0)==0;
         public int InterfaceAnimationCount {get;private set;}
@@ -72,11 +72,7 @@ namespace Touchline
         {
             var panel=Modal("Centre de gestion");panel.AddToClassList("club-directory");var search=new TextField("Rechercher un menu"){name="directory-search"};panel.Add(search);
             var list=Scroll(panel);list.name="directory-results";
-            var groups=new[]{
-                (title:"ÉQUIPE PREMIÈRE",items:new[]{"Effectif","Équipes","Statistiques","Tactique","Match","Calendrier","Santé","Staff et délégation","Vestiaire"}),
-                (title:"CONSTRUIRE LE CLUB",items:new[]{"Recrutement","Fins de contrat","Formation","Finances","Direction","Infrastructures"}),
-                (title:"VIE DU MANAGER",items:new[]{"Messages","Presse","Vie du match","Carrière","Sélection","Coulisses"}),
-                (title:"VOTRE PARTIE",items:new[]{"Club","Réglages","Changer de club"})};
+            var groups=Core.MenuCatalog.Groups.Select(g=>(title:g.title.ToUpper(French),g.items)).ToArray(); // mêmes groupes que le menu latéral
             void Entry(VisualElement parent,string id){var button=Button(parent,PageLabel(id),()=>Navigate(id));button.AddToClassList("directory-entry");button.tooltip=DirectoryHint(id);if(id==page)button.AddToClassList("active");}
             void Populate(){list.Clear();string query=search.value.Trim();int count=0;
                 if(query.Length==0&&recentPages.Count>0){Text(list,"ACCÈS RÉCENTS","directory-caption");var recent=Row(list,"directory-grid");foreach(var id in recentPages)Entry(recent,id);}

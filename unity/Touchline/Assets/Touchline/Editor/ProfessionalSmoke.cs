@@ -18,7 +18,7 @@ namespace Touchline.Editor
         static void Tick(){if(!SessionState.GetBool("ProfessionalSmoke",false)||!EditorApplication.isPlaying||TouchlineApp.Instance==null)return;if(last==Time.frameCount)return;last=Time.frameCount;if(++frames<20)return;frames=0;
             try{var app=TouchlineApp.Instance;var root=app.GetComponent<UIDocument>().rootVisualElement;output=Path.GetFullPath("../../artifacts/unity/professional");Directory.CreateDirectory(output);
                 switch(stage++){
-                    case 0:app.GetComponent<UIDocument>().panelSettings=UnityEngine.Object.Instantiate(app.GetComponent<UIDocument>().panelSettings);app.Career.EnsureWorld(app.Database);Resize(1280,900);Click("Bureau");break;
+                    case 0:app.GetComponent<UIDocument>().panelSettings=UnityEngine.Object.Instantiate(app.GetComponent<UIDocument>().panelSettings);app.Career.EnsureWorld(app.Database);Resize(1280,900);Click("manager-nav-Club");break;
                     case 1:Capture("bureau");Click("Calendrier");break;
                     case 2:Capture("calendrier");if(!root.Query<Label>().ToList().Any(l=>l.text.Contains("2026")))throw new Exception("Calendrier absent");Click("Recrutement");break;
                     case 3:Capture("recrutement");Click("Agent / offre");break;
@@ -27,7 +27,7 @@ namespace Touchline.Editor
                     case 6:Capture("finances");Click("Presse");break;
                     case 7:Capture("presse");Click("Carrière");break;
                     case 8:Capture("carriere");Click("Réglages");break;
-                    case 9:Capture("reglages");Resize(1600,700);Click("Bureau");break;
+                    case 9:Capture("reglages");Resize(1600,700);Click("manager-nav-Club");break;
                     case 10:Capture("paysage");CheckNavigation();Resize(900,1600);break;
                     case 11:Capture("portrait");CheckNavigation();Click("Match");break;
                     case 12:Capture("avant-match");app.Career.life.day=app.Career.life.nextFixture;Click("Déléguer à l’adjoint");break;
@@ -38,6 +38,6 @@ namespace Touchline.Editor
                 }
             }catch(Exception e){SessionState.SetBool("ProfessionalSmoke",false);Debug.LogException(e);EditorApplication.Exit(1);}
         }
-        static void CheckNavigation(){var root=TouchlineApp.Instance.GetComponent<UIDocument>().rootVisualElement;foreach(var b in root.Q(className:"navigation").Query<Button>().ToList())if(b.worldBound.yMax>root.worldBound.yMax+1||b.worldBound.xMax>root.worldBound.xMax+1||b.worldBound.width<40)throw new Exception("Navigation hors écran");}
+        static void CheckNavigation(){var root=TouchlineApp.Instance.GetComponent<UIDocument>().rootVisualElement;foreach(var b in root.Q(className:"navigation").Query<Button>().ToList().Where(TouchlineApp.NavigationShown))if(b.worldBound.yMax>root.worldBound.yMax+1||b.worldBound.xMax>root.worldBound.xMax+1||b.worldBound.width<40)throw new Exception("Navigation hors écran");}
     }
 }

@@ -39,7 +39,7 @@ namespace Touchline.Tests
                 var go=new GameObject("Contact test");try{var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="contact-"+variant,preferredFoot=left?"Left":"Right"},0,9,Color.white);
                     var actor=new Actor{slot=9,id="contact-"+variant,position=new Point(4,6),previous=new Point(4,6),angle=variant*Mathf.PI/3,action="kick",actionKind="pass",actionSequence=variant+1};var direction=new Vector3(Mathf.Sin(actor.angle),0,Mathf.Cos(actor.angle));var ball=new Vector3(4,.11f,6)+direction*.42f;actor.actionTarget=new Point(ball.x,ball.z);actor.actionHeight=ball.y;go.transform.rotation=Quaternion.Euler(0,actor.angle*Mathf.Rad2Deg,0);
                     for(int frame=0;frame<=18;frame++){actor.actionTime=.64f-frame*.01f;view.Render(actor,1,.01f,ball);}
-                    bool contactSide=view.MecanimGestureClip=="Rohr_08_Side_Foot_Kick"?!left:left;float gap=Vector3.Distance(view.InsideFootContactPosition(contactSide),ball);Assert.That(gap,Is.LessThan(.06f),"variant "+variant+" gap "+gap);
+                    bool contactSide=view.KickingFootIsRigLeft;float gap=Vector3.Distance(view.InsideFootContactPosition(contactSide),ball);Assert.That(gap,Is.LessThan(.06f),"variant "+variant+" gap "+gap);
                 }finally{Object.DestroyImmediate(go);}
             }
         }
@@ -66,7 +66,7 @@ namespace Touchline.Tests
                     if(frame==0)Assert.That(Vector3.Distance(prior,view.FootPosition(left)),Is.LessThan(.15f),"Action entry snaps the boot");
                     Assert.That(view.FootPosition(left).y,Is.GreaterThan(.03f));
                 }
-                Assert.That(Vector3.Distance(view.InsideFootContactPosition(left),ball),Is.LessThan(.06f),"Transition delayed the strike contact");
+                Assert.That(Vector3.Distance(view.InsideFootContactPosition(view.KickingFootIsRigLeft),ball),Is.LessThan(.06f),"Transition delayed the strike contact");
             }finally{Object.DestroyImmediate(go);}
         }
         [Test] public void LateFirstKickFrameStillMeetsBall()
@@ -76,7 +76,7 @@ namespace Touchline.Tests
                 var actor=new Actor{slot=9,action="run",velocity=new Point(0,3)};view.Render(actor,1,1f/60);
                 actor.velocity=new Point();actor.action="kick";actor.actionKind="pass";actor.actionTime=.46f;actor.actionSequence=1;actor.actionTarget=new Point(0,.42f);actor.actionHeight=.11f;
                 var ball=new Vector3(0,.11f,.42f);view.Render(actor,1,1f/120,ball);
-                Assert.That(Vector3.Distance(view.InsideFootContactPosition(false),ball),Is.LessThan(.06f));
+                Assert.That(Vector3.Distance(view.InsideFootContactPosition(view.KickingFootIsRigLeft),ball),Is.LessThan(.06f));
             }finally{Object.DestroyImmediate(go);}
         }
         [TestCase(-.23f,false)] [TestCase(.23f,true)] public void ReceptionUsesTheFootOnTheBallSide(float lateral,bool left)

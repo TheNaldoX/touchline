@@ -24,7 +24,7 @@ public static class KeeperSubstepScenarios
             var sim=Create(side,period,out var keeper);var m=sim.State;int direction=-sim.Direction(side);
             keeper.previous=new Point(direction*49,0);keeper.position=new Point(direction*49,.08f);
             keeper.action=pose<0?"idle":"dive";keeper.actionTime=pose<0?0:1.2f-pose;
-            float reaction=.14f+(100-Skill(sim,keeper,"gkReflexes"))*.002f,elapsed=reaction+afterReaction;
+            float reaction=MatchSimulation.KeeperReactionTime(Skill(sim,keeper,"gkReflexes")),elapsed=reaction+afterReaction;
             float diving=Skill(sim,keeper,"gkDiving");
             var shot=new BallState{kind="shot",side=1-side,from="unrelated",previous=new Point(direction*startX,lateral),position=new Point(direction*(startX+3),lateral),height=.4f,previousHeight=.4f,elapsed=elapsed,velocity=new Point(direction*30,0)};
             m.ball=shot;
@@ -48,7 +48,7 @@ public static class KeeperSubstepScenarios
         foreach(int side in new[]{0,1})foreach(int period in new[]{1,2}){
             var sim=Create(side,period,out var keeper);var m=sim.State;int direction=-sim.Direction(side);
             keeper.position=keeper.previous=new Point(direction*49,0);keeper.action="idle";
-            float reaction=.14f+(100-Skill(sim,keeper,"gkReflexes"))*.002f,elapsed=reaction-.06f;
+            float reaction=MatchSimulation.KeeperReactionTime(Skill(sim,keeper,"gkReflexes")),elapsed=reaction-.06f;
             var start=new Point(direction*(47.5f-40*elapsed),.7f);
             m.ball=new BallState{kind="shot",side=1-side,from="unrelated",start=start,end=start+new Point(direction*40,0),duration=1,elapsed=elapsed,position=new Point(direction*47.5f,.7f),previous=new Point(direction*47.5f,.7f),height=.4f,previousHeight=.4f,startHeight=.4f,endHeight=.4f};
             sim.Advance(.1);bool passed=m.metrics[side].saves==0;count++;

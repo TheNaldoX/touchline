@@ -50,6 +50,7 @@ namespace Touchline
             pitchDefensiveView=false;if(arena!=null)arena.Paused=true;selectedSlot=Mathf.Clamp(selectedSlot,0,10);if(tacticalFeedbackState!=TacticalSelectionState())tacticalFeedback=null;
             TacticsHeader();TacticContextRow();
             if(tacticalTab=="Transitions")tacticalTab="Phases";
+            if(!(root.ClassListContains("narrow")&&tacticalTab=="Composition"))TacticsOverviewStrip();
             if(tacticalTab=="Adjoint"){var advice=Scroll(content);Heading(advice,"Lecture de votre adjoint");TacticalAdvicePanel(advice);var fold=advice.Q<Foldout>();if(fold!=null)fold.value=true;TacticsInsight(advice);return;}
             if(tacticalTab=="Phases"){PhasesTab();return;}if(tacticalTab=="Rôles"){RolesTab();return;}if(tacticalTab=="Coups arrêtés"){SetPiecesTab();return;}if(tacticalTab=="Plans"){PlansTab();return;}
             if(tacticalTab!="Composition"){TacticalInstructions();return;}
@@ -62,6 +63,15 @@ namespace Touchline
             var filter=new TextField("Rechercher"){value=benchSearch,name="tactics-bench-search",tooltip="Rechercher un joueur, avec ou sans accents"};side.Add(filter);filter.RegisterValueChangedCallback(e=>{benchSearch=e.newValue;PopulateTacticalBench();});
             var all=new Toggle("Inclure les titulaires pour permuter"){value=includeStarters,name="tactics-include-starters"};side.Add(all);all.RegisterValueChangedCallback(e=>{includeStarters=e.newValue;PopulateTacticalBench();});
             benchList=new VisualElement();benchList.AddToClassList("tac-bench-list");side.Add(benchList);PopulateTacticalBench();
+        }
+
+        // Bandeau de la refonte : système, mentalité, niveau, condition et absents du onze (masqué sur la composition pliée pour garder le terrain).
+        void TacticsOverviewStrip()
+        {
+            var eleven=Career.lineup.Take(11).Where(id=>id!=null).Select(Database.Find).Where(p=>p!=null).ToList();if(eleven.Count==0)return;
+            float fitness=eleven.Average(p=>PlayerFitness(p));int absent=eleven.Count(p=>!Career.Available(p.id));
+            StatStrip(content,"tactics-overview",("système",Career.tactic.formation,null),("mentalité",PhoneShortcuts.MentalityLabels[PhoneShortcuts.NearestMentality(Career.tactic.mentality)],null),
+                ("note du onze",eleven.Average(p=>p.rating).ToString("0"),null),("condition",fitness.ToString("0")+" %",fitness<TiredFitness?ToneOrange:ToneLime),("absents",absent.ToString(),absent>0?ToneRed:null));
         }
 
         void TacticsHeader()

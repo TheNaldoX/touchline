@@ -202,7 +202,10 @@ namespace Touchline
                     // chest-height cutoff incorrectly chose a sideways dive.
                     bool chest=actor.actionKind=="save-catch"&&local.y>=.75f&&KeeperCompactCatch.Weight(local)>=.9999f;
                     clip=chest?"Goalkeeper Catch":(actor.diveSide>=0)==(DiveClipSide>0)?"Goalkeeper Diving Save":"Goalkeeper Diving Save (miroir)";
-                    if(actor.actionKind=="save-catch"&&local.y>=.15f&&local.y<.75f&&KeeperCompactCatch.Weight(local)>=.9999f&&MecanimClips.ContainsKey(CapturedLowCatch))clip=CapturedLowCatch;
+                    // Prise basse dans l'axe : capture du pack privé si elle est installée ; sinon (APK de la CI, sans le pack) la prise
+                    // debout « Goalkeeper Catch », repliée par MecanimKeeperDiveContact (buste fléchi, genoux pliés, appuis au sol)
+                    // au lieu d'un plongeon latéral sur un ballon qui arrive dans les mains.
+                    if(actor.actionKind=="save-catch"&&local.y>=.15f&&local.y<.75f&&KeeperCompactCatch.Weight(local)>=.9999f)clip=MecanimClips.ContainsKey(CapturedLowCatch)?CapturedLowCatch:"Goalkeeper Catch";
                     simContact=actor.actionContactTime>0?actor.actionContactTime:.2f;break;}
                 case "claim":clip="Goalkeeper Catch";simContact=.2f;break;
             }
@@ -414,6 +417,8 @@ namespace Touchline
                 default:return 0; // Multi-clip falls, turns and variable foot controls retain their own timing.
             }
         }
+        // Côté (étiquette du maillage) du pied de frappe du geste capturé en cours ; pour les tests de contact.
+        public bool KickingFootIsRigLeft=>HumanSidesSwapped?!leftFootedNow:leftFootedNow;
         void MecanimPassContact(Actor actor,float remaining)
         {
             // Older saved actions may have no contact metadata; leave their capture untouched.
@@ -427,7 +432,10 @@ namespace Touchline
             float elapsed=duration-remaining;
             float weight=1-Mathf.SmoothStep(0,1,Mathf.Abs(elapsed-contact)/blendWindow);
             if(weight<=0)return;
-            bool rigLeft=(strike||mecanimActionKey==CapturedInsidePass)&&HumanSidesSwapped?!leftFootedNow:leftFootedNow;
+            // Les clips frappent du pied anatomique ; les os « .L » du maillage sont du côté droit quand HumanSidesSwapped. Sans cette
+            // inversion pour les clips Mixamo, la correction tirait le pied d'appui posé vers le ballon (0,2 à 0,4 m de glissement)
+            // pendant que le pied de frappe passait à côté.
+            bool rigLeft=KickingFootIsRigLeft;
             var foot=Limb(rigLeft?"L":"R").foot;
             var ball=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
             if(Vector3.ProjectOnPlane(ball-transform.position,Vector3.up).sqrMagnitude<minBallOffset*minBallOffset)return;
@@ -507,6 +515,11 @@ namespace Touchline
         public string MecanimGestureClip=>mecanimActionKey;
         public string MecanimIdleVariant=>IdleVariant(motionIdentity); // pour les films de contrôle
 
+        // Diagnostic des tests de continuité (sortie TestContext) : état des couches qui déplacent les appuis.
+        public string MotionDiagnostics{get{
+            string Slot(int i)=>actionPlayables!=null&&actionPlayables[i].IsValid()?$"{actionNames[i]}@{actionPlayables[i].GetTime():F3}w{actionWeights[i]:F2}{(actionLive[i]?"L":"")}":"-";
+            return $"a0={Slot(0)} a1={Slot(1)} turn={(turning?1:0)}/{turnSlot} mv={moveBlend:F2} step={footStep[0]:F2}/{footStep[1]:F2} lock={(footLocked[0]?1:0)}{footLockWeight[0]:F2}/{(footLocked[1]?1:0)}{footLockWeight[1]:F2} stand={standingSupportWeight:F2} stop={(stoppingSteps.Active?stoppingSteps.MovingFoot+1:0)} rel={stopReleaseRemaining:F2} pin={pinFoot}:{pinWeight:F2} body={body.localPosition.x:F3},{body.localPosition.y:F3},{body.localPosition.z:F3} yaw={Mathf.DeltaAngle(0,body.localEulerAngles.y):F1}";
+        }}
         bool MecanimSharpTurn(Actor actor,float poseSpeed,bool carrying,out string clip)
         {
             clip=null;

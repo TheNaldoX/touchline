@@ -31,7 +31,7 @@ namespace Touchline.Tests
         {
             var go=new GameObject("Stature contact");var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="height-test",heightCm=height},0,9,Color.white);
             try{var actor=new Actor{slot=9,action="kick",actionKind="pass",actionTime=.46f,actionSequence=1,actionTarget=new Point(0,.42f),actionHeight=.11f};view.Render(actor,1,1f/60,new Vector3(0,.11f,.42f));
-                var feet=go.GetComponentsInChildren<Transform>().Where(t=>t.name.StartsWith("foot.")).ToArray();Assert.AreEqual(2,feet.Length);foreach(var foot in feet)Assert.GreaterOrEqual(foot.position.y,.045f);Assert.Less(Vector3.Distance(view.InsideFootContactPosition(false),new Vector3(0,.11f,.42f)),.045f);}
+                var feet=go.GetComponentsInChildren<Transform>().Where(t=>t.name.StartsWith("foot.")).ToArray();Assert.AreEqual(2,feet.Length);foreach(var foot in feet)Assert.GreaterOrEqual(foot.position.y,.045f);Assert.Less(Vector3.Distance(view.InsideFootContactPosition(view.KickingFootIsRigLeft),new Vector3(0,.11f,.42f)),.045f);}
             finally{Object.DestroyImmediate(go);}
         }
         [Test] public void SettledWallFacesBallAndProtectsBody()

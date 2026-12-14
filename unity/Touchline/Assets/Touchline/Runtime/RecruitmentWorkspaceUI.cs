@@ -25,7 +25,9 @@ namespace Touchline
         void RecruitmentWorkspace()
         {
             content.AddToClassList("recruit-workspace");var title=Row(content,"recruit-titlebar");Heading(title,"Recrutement");if(Career.world==null)return;
-            Text(title,"Transferts : "+Money(Career.TransferBudget)+" · Plafond salarial : "+Money(Core.Career.MonthlySalary(Career.WageBudget))+" / mois","recruit-budget");
+            var activeOffers=Career.world.offers.Count(o=>(o.destination==null||o.destination==Career.club)&&(o.status=="pending"||o.status=="counter"||o.status=="accepted"||o.status=="sale"||o.status=="sale-pending"));
+            StatStrip(content,"recruit-overview",("transferts",Money(Career.TransferBudget),Career.TransferBudget<=0?ToneOrange:ToneLime),("plafond salarial / mois",Money(Core.Career.MonthlySalary(Career.WageBudget)),null),
+                ("suivis",Career.shortlist.Count.ToString(),null),("dossiers ouverts",activeOffers.ToString(),activeOffers>0?ToneBlue:null));
             var tabs=Row(content,"recruit-tabs");foreach(var tab in new[]{"Synthèse","Marché","Suivis","Missions","Rapports","Détection","Négociations et prêts"}){var b=Button(tabs,tab=="Négociations et prêts"?"Dossiers":tab,()=>{recruitmentTab=tab;Build();});b.name="recruit-tab-"+tab;b.AddToClassList(tab==recruitmentTab?"active":"recruit-tab");}
             if(recruitmentTab=="Synthèse"){RecruitmentHub(Scroll(content));return;}
             if(recruitmentTab=="Suivis"){ShortlistTrackingPanel(Scroll(content));return;}if(recruitmentTab=="Détection"){DetectionPanel(Scroll(content));return;}if(recruitmentTab=="Missions"){ScoutingMissions(Scroll(content));return;}if(recruitmentTab=="Rapports"){ScoutingReports(Scroll(content));return;}if(recruitmentTab!="Marché"){RecruitmentDossiers(Scroll(content));return;}

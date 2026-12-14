@@ -23,6 +23,11 @@ on:
         required: false
         default: false
         type: boolean
+      mentality:
+        description: 'Matchup Mentalité apparié : nombre de graines x 200 affiches (0 = non)'
+        required: false
+        default: '0'
+        type: string
 
 permissions:
   contents: write
@@ -42,6 +47,7 @@ jobs:
       name: ${{ steps.v.outputs.name }}
       matches: ${{ steps.v.outputs.matches }}
       matchup: ${{ steps.v.outputs.matchup }}
+      mentseeds: ${{ steps.v.outputs.mentseeds }}
     steps:
       - id: v
         env:
@@ -50,7 +56,10 @@ jobs:
           I_NAME: ${{ inputs.name }}
           I_MATCHES: ${{ inputs.matches }}
           I_MATCHUP: ${{ inputs.matchup }}
+          I_MENT: ${{ inputs.mentality }}
         run: |
+          k=0; [ "$EVENT" = push ] || k="${I_MENT:-0}"
+          echo "mentseeds=[$(seq -s, 1 "$k")]" >> "$GITHUB_OUTPUT"
           if [ "$EVENT" = push ]; then n="${REF#sim/}"; mu=false; case "$n" in *+matchup) mu=true; n="${n%+matchup}";; esac; m=100
           else n="$I_NAME"; mu="$I_MATCHUP"; m="${I_MATCHES:-100}"; fi
           n="$(echo "$n" | tr -c 'a-zA-Z0-9.\n-' '-')"
@@ -137,8 +146,33 @@ jobs:
           name: sim-matchup
           path: out/matchup.txt
 
+  # Écart de buts dû à la mentalité (0,2 -> 0,8), apparié, une tâche par graine : le résumé cumule toutes les affiches.
+  mentality:
+    needs: meta
+    if: needs.meta.outputs.mentseeds != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: ${{ fromJSON(needs.meta.outputs.mentseeds) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Matchup Mentalité graine ${{ matrix.seed }}
+        working-directory: tools/Calibration
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          dotnet run -c Release -- --matchup 200 ${{ matrix.seed }} "$GITHUB_WORKSPACE/out/ment-seed-${{ matrix.seed }}.csv" Mentalité > /dev/null
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sim-ment-${{ matrix.seed }}
+          path: out/ment-seed-${{ matrix.seed }}.csv
+
   publish:
-    needs: [meta, coretests, calibration, seasonsim, matchup]
+    needs: [meta, coretests, calibration, seasonsim, matchup, mentality]
     if: always() && needs.meta.result == 'success'
     runs-on: ubuntu-latest
     steps:
