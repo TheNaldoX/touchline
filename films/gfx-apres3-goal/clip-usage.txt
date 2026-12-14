@@ -1,0 +1,117 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  (attente) Soccer Idle Weight Shift : 517
+  (attente) Soccer Idle : 487
+  Dejected Idle : 380
+  Celebration Arms Out Run : 82
+  Sprint Turn (miroir) : 24
+  Chip (miroir) : 21
+  (attente) Soccer Idle Look Around : 20
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+26	kick	Chip (miroir)	5.29	60
+27	kick	Chip (miroir)	5.29	58
+28	kick	Chip (miroir)	5.29	56
+29	kick	Chip (miroir)	4.47	52
+30	kick	Chip (miroir)	4.47	48
+31	kick	Chip (miroir)	4.47	42
+32	kick	Chip (miroir)	3.64	36
+33	kick	Chip (miroir)	3.64	31
+34	kick	Chip (miroir)	3.64	27
+35	kick	Chip (miroir)	2.82	24
+36	kick	Chip (miroir)	2.82	22
+37	kick	Chip (miroir)	2.82	21
+38	kick	Chip (miroir)	1.99	21
+39	kick	Chip (miroir)	1.99	21
+40	kick	Chip (miroir)	1.99	21
+41	kick	Chip (miroir)	1.16	21
+42	kick	Chip (miroir)	1.16	21
+43	kick	Chip (miroir)	1.16	21
+44	kick	Chip (miroir)	0.34	21
+45	kick	Chip (miroir)	0.34	21
+46	kick	Chip (miroir)	0.34	21
+47	idle	(attente) Soccer Idle Weight Shift	0.00	21
+48	idle	(attente) Soccer Idle Weight Shift	0.00	21
+49	idle	(attente) Soccer Idle Weight Shift	0.00	21
+100	run	Celebration Arms Out Run	3.10	23
+101	run	Celebration Arms Out Run	2.60	20
+102	run	Celebration Arms Out Run	2.60	15
+103	run	Celebration Arms Out Run	2.60	11
+104	run	Celebration Arms Out Run	2.31	7
+105	run	Celebration Arms Out Run	2.31	1
+106	run	Celebration Arms Out Run	2.31	355
+107	run	Celebration Arms Out Run	2.26	350
+108	run	Celebration Arms Out Run	2.26	343
+109	run	Celebration Arms Out Run	2.26	338
+110	run	Celebration Arms Out Run	2.40	333
+111	run	Celebration Arms Out Run	2.40	326
+112	run	Celebration Arms Out Run	2.40	321
+113	run	Celebration Arms Out Run	2.70	316
+114	run	Celebration Arms Out Run	2.70	311
+115	run	Celebration Arms Out Run	2.70	307
+116	run	Celebration Arms Out Run	3.11	303
+117	run	Celebration Arms Out Run	3.11	298
+118	run	Celebration Arms Out Run	3.11	295
+119	run	Celebration Arms Out Run	3.60	292
+120	run	Celebration Arms Out Run	3.60	289
+121	run	Celebration Arms Out Run	3.60	287
+122	run	Celebration Arms Out Run	4.13	286
+123	run	Celebration Arms Out Run	4.13	283
+124	run	Celebration Arms Out Run	4.13	281
+125	run	Celebration Arms Out Run	4.69	280
+126	run	Celebration Arms Out Run	4.69	278
+127	run	Celebration Arms Out Run	4.69	277
+128	run	Celebration Arms Out Run	4.80	276
+129	run	Celebration Arms Out Run	4.80	276
+130	run	Celebration Arms Out Run	4.80	276
+131	run	Celebration Arms Out Run	4.80	276
+132	run	Celebration Arms Out Run	4.80	276
+133	run	Celebration Arms Out Run	4.80	276
+134	run	Celebration Arms Out Run	4.80	276
+135	run	Celebration Arms Out Run	4.80	276
+136	run	Celebration Arms Out Run	4.80	276
+137	run	Celebration Arms Out Run	4.80	276
+138	run	Celebration Arms Out Run	4.80	276
+139	run	Celebration Arms Out Run	4.80	276
+140	run	Celebration Arms Out Run	4.80	276
+141	run	Celebration Arms Out Run	4.80	276
+142	run	Celebration Arms Out Run	4.80	276
+143	run	Celebration Arms Out Run	4.80	276
+144	run	Celebration Arms Out Run	4.80	276
+145	run	Celebration Arms Out Run	4.80	276
+146	run	Celebration Arms Out Run	4.80	276
+147	run	Celebration Arms Out Run	4.80	276
+148	run	Celebration Arms Out Run	4.80	276
+149	run	Celebration Arms Out Run	4.80	276
+150	run	Celebration Arms Out Run	4.80	276
+151	run	Celebration Arms Out Run	4.80	276
+152	run	Celebration Arms Out Run	4.80	276
+153	run	Celebration Arms Out Run	4.80	276
+154	run	Celebration Arms Out Run	4.80	276
+155	run	Celebration Arms Out Run	4.80	276
+156	run	Celebration Arms Out Run	4.80	276
+157	run	Celebration Arms Out Run	4.80	276
+158	run	Celebration Arms Out Run	4.80	276
+159	run	Celebration Arms Out Run	4.80	276
+160	run	Celebration Arms Out Run	4.80	276
+161	run	Celebration Arms Out Run	4.80	276
+162	run	Celebration Arms Out Run	4.80	276
+163	run	Celebration Arms Out Run	4.80	276
+164	run	Celebration Arms Out Run	4.80	276
+165	run	Celebration Arms Out Run	4.80	276
+166	run	Celebration Arms Out Run	4.80	276
+167	run	Celebration Arms Out Run	4.80	276
+168	run	Celebration Arms Out Run	4.80	276
+169	run	Celebration Arms Out Run	4.80	276
+170	run	Celebration Arms Out Run	4.80	276
+171	run	Celebration Arms Out Run	4.80	276
+172	run	Celebration Arms Out Run	4.80	276
+173	run	Celebration Arms Out Run	4.80	276
+174	run	Celebration Arms Out Run	4.80	276
+175	run	Celebration Arms Out Run	4.80	276
+176	run	Celebration Arms Out Run	4.80	276
+177	run	Celebration Arms Out Run	4.80	276
+178	run	Celebration Arms Out Run	4.80	276
+179	run	Celebration Arms Out Run	4.80	276
+180	run	Celebration Arms Out Run	4.80	276
+181	run	Celebration Arms Out Run	4.80	276
