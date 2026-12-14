@@ -354,6 +354,7 @@ namespace Touchline
             mecanimMixer.SetInputWeight(ActionInput,a0);mecanimMixer.SetInputWeight(ActionInput+1,a1);
             body.localPosition=Vector3.zero;body.localRotation=Quaternion.identity;
             mecanimGraph.Evaluate(reset?0:Mathf.Max(0,dt));
+            T("m356");
             // Recorded run-ups do not necessarily face the actor's forward axis at impact.
             // Rotate the capture, not the actor or the authoritative ball trajectory.
             for(int slot=0;slot<2;slot++)if(PersonalFacing(actionNames[slot])&&actionPlayables[slot].IsValid()){
@@ -364,23 +365,31 @@ namespace Touchline
             }
             if(turnWeight>0)MecanimTurnYaw(turnWeight);
             ContactLagShift(); // avant les appuis et les IK de contact : ils travaillent déjà sur le bassin décalé
+            T("m366");
             // Retargeted contacts own their supports. A standing anchor must
             // neither pull on their legs nor survive into the recovery.
             // At exact zero progress a reception still owns the outgoing
             // standing anchors; release them only as cushioning actually starts.
             bool contactSupports=actor.action=="slide"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel||actor.action=="control"&&actor.actionKind=="control-foot"&&remaining<.3f-.00001f||MatchSimulation.IsBodyControl(actor)&&remaining<MatchSimulation.BodyControlDuration(actor.actionKind)-.00001f;
             MecanimFootLock(dt,reset||contactSupports||capturedContactSupports);
+            T("m372");
             capturedContactSupports=contactSupports;
             MecanimStandingSupport(actor,poseSpeed,dt,reset);
+            T("m374");
             bool wasSettling=stoppingSteps.Active;
             StopStepFootwork(actor,dt,reset,context,true);
+            T("m376");
             // The cancelled clip can still be fading when its physical timer
             // ends. Hand its visible feet back through the same support blend.
             MecanimStopRelease(actor,wasSettling||standingDuelWasCaptured&&actor.action!="tackle",dt,reset,context);
+            T("m379");
             standingDuelWasCaptured=actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel;
             BodyReceptionPreparation(actor,context);
+            T("m381");
             MecanimStrikeSupport(actor,remaining);
+            T("m382");
             MecanimPassContact(actor,remaining);
+            T("m383");
             if(actor.action=="tackle"||actor.action=="block"){
                 if(reset||poseAction!=actor.action||poseSequence!=actor.actionSequence){
                     float contactLateral=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z)).x;
@@ -396,6 +405,7 @@ namespace Touchline
             // Retargeted clips can lower a rotated boot below the pitch during
             // action recovery. Preserve the captured knee plane and foot rotation.
             KeepBootSurfacesAbovePitch(Vector3.forward,true,actor.action=="idle"||actor.action=="run");
+            T("m398");
             return true;
         }
 

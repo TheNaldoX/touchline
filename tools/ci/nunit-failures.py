@@ -19,7 +19,7 @@ for tc in ET.parse(xml_path).getroot().iter("test-case"):
     lines.extend("  at: " + s.strip()[:200] for s in stack)
     out = " | ".join((tc.findtext("output") or "").split("\n"))
     if out.strip():
-        lines.append("  out: " + out.strip()[:1500])
+        lines.append("  out: " + out.strip()[:12000])
 text = "\n".join(lines) + "\n"
 n = sum(1 for l in lines if l.startswith("## "))
 text = "# %d tests en échec\n" % n + text
