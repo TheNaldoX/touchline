@@ -1,4 +1,4 @@
-// Usage : dotnet run -c Release -- <Assets/Touchline> <wikipedia-squads.json> <rapport.md> [date du releve AAAA-MM-JJ] [resolved.json]
+// Usage : dotnet run -c Release -- <Assets/Touchline> <wikipedia-squads.json> <rapport.md> [date du releve AAAA-MM-JJ] [resolved.json] [resolved2.json]
 // A lancer APRES tools/DbImport (run.sh) : met a jour les effectifs depuis Wikipedia (CC BY-SA 4.0), voir docs/open-data.md.
 // Deterministe : memes entrees, memes sorties. Ne touche ni aux clubs ni aux championnats.
 using System;
@@ -24,7 +24,15 @@ static class P
         var rep=SquadSync.Apply(db,file,asOf);
         var absents=AbsentResolver.Collect(rep,db);
         File.WriteAllText(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(a[2])),"absent-players.json"),JsonSerializer.Serialize(absents,new JsonSerializerOptions{WriteIndented=false,IncludeFields=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping}));
-        if(a.Length>4&&File.Exists(a[4]))AbsentResolver.Apply(db,rep,JsonSerializer.Deserialize<Dictionary<string,ResolvedPlayer>>(File.ReadAllText(a[4]),opt));
+        var jopt=new JsonSerializerOptions{WriteIndented=false,IncludeFields=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
+        string reports=Path.GetDirectoryName(Path.GetFullPath(a[2]));
+        if(a.Length>4&&File.Exists(a[4]))
+        {
+            var res=JsonSerializer.Deserialize<Dictionary<string,ResolvedPlayer>>(File.ReadAllText(a[4]),opt);
+            if(a.Length>5&&File.Exists(a[5]))foreach(var kv in JsonSerializer.Deserialize<Dictionary<string,ResolvedPlayer>>(File.ReadAllText(a[5]),opt))if(kv.Value.status=="found")res[kv.Key]=kv.Value;
+            AbsentResolver.Apply(db,rep,res);
+            File.WriteAllText(Path.Combine(reports,"unresolved-players.json"),JsonSerializer.Serialize(rep.unresolvedPlayers,jopt));
+        }
         var issues=OpenDataImporter.Validate(db);
         var enc=new JsonSerializerOptions{Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
         var root=JsonNode.Parse(text);
@@ -63,6 +71,7 @@ static class P
         sb.AppendLine($"Source : {file.source} ; relevé du {asOf} ; licence {file.license}. Clubs lus : {rep.clubs.Count(c=>!c.skipped)} ; clubs ignorés : {rep.clubs.Count(c=>c.skipped)}.");
         foreach(var c in rep.clubs.Where(c=>c.skipped))sb.AppendLine($"- ignoré : {c.clubName} ({c.wikiTitle}) : {c.skipReason}");
         sb.AppendLine($"Prêts initiaux : {db.initialLoans?.Length??0}. Joueurs résolus via Wikidata/Wikipédia : {rep.resolvedMoved.Count} déplacés, {rep.resolvedKept.Count} confirmés, {rep.abroad.Count} à l'étranger (retirés), {rep.retired.Count} retraités, {rep.unresolved.Count} non résolus.");
+        sb.AppendLine($"Prêtés absents de la base, créés au club d'accueil : {rep.loanCreatedIds.Count}. Absents résolus : {rep.resolvedMoved.Count+rep.resolvedKept.Count+rep.abroad.Count+rep.retired.Count} sur {rep.resolvedMoved.Count+rep.resolvedKept.Count+rep.abroad.Count+rep.retired.Count+rep.unresolved.Count}.");
         sb.AppendLine($"Joueurs : {rep.clubs.Sum(c=>c.added.Count)} ajoutés, {rep.clubs.Sum(c=>c.absent.Count)} absents de la liste (conservés), {rep.clubs.Sum(c=>c.movedIn.Count)} déplacés entre clubs du jeu.").AppendLine();
         var om=rep.clubs.FirstOrDefault(c=>c.clubId=="176");
         if(om!=null)
