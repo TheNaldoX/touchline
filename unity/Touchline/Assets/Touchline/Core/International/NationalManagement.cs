@@ -156,7 +156,7 @@ namespace Touchline.Core
         public Tactic NationalTactic()=>Nat.tacticSwapped?tactic:Nat.tactic;
         public void SetTacticContext(bool national,Database db=null)
         {
-            var n=Nat;if(national&&(n.managed==""||n.tactic==null))national=false;if(n.tacticSwapped==national)return;
+            if(world==null)return;var n=Nat;if(national&&(n.managed==""||n.tactic==null))national=false;if(n.tacticSwapped==national)return;
             var other=n.tactic;n.tactic=tactic;tactic=other;n.tacticSwapped=national;
             if(db==null)return;
             // Le onze suit le contexte : le tableau Tactique affiche et modifie le onze de la sélection.
