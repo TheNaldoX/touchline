@@ -45,6 +45,9 @@ Passes : 783 -> ~825 (4x100) : `CarryTimePenalty` 1,9 (conduite 1,2 avant), `Run
 ## feat/national-round2 (Claude, 2026-12-14)
 Sélections (2) : arène 3D, consignes et onze propres à la sélection, hôtes, barrages, Elo recalé (docs/MANAGEMENT_DEPTH.md). CoreTests 1502/1502, Calibration 20 x graine 1 identique à main, SeasonSim 3 saisons --national : sommet Elo ~2040. Écrans (arène nationale, onglet Tactique/Sélection) compilés par la CI seulement, jamais vus sur appareil : risque sur l'écran Match (présentation d'avant-match désactivée, remplacements non essayés).
 
+## Météo en 3D (feat/meteo-3d, Claude, 2026-12-14)
+`Core/Original/MatchWeatherLook.cs` (choix des effets, 4 tests) -> `Runtime/MatchWeatherView.cs` : pluie = 1 maillage de traînées devant la caméra (≤1 200, 1 appel de rendu), couvert = soleil ×0,42, ombres douces, ciel/brouillard gris, étalonnage terne, pas d'ombre du toit ; pelouse mouillée/gelée ; brume. Réglage `match-weather-effects`. Films : `film/…meteo-<clear|cloudy|rain|storm|cold|…>[-night]`. Pas de neige (le coeur ne la modélise pas). Non vu sur Fold réel.
+
 ## Prochain travail
 33échecs exacts dans dernièreXML : claims7, dribble2, distant-high gardien2, transitions pivot/redémarrage/tacle, boot160cm, entre autres. Ne pas desserrer contacts pour verdir. Claims : anticipation corporelle nécessaire, cible préparation limitée35cm vs impact1.05m. Distant-high : contrôler éventuel post-traitement KeeperElbowClearance après Reach, pas encore diagnostiqué. Goal celebration fixture impose largeur bras ancienne au lieu du geste capturé.
 Caméra PR14637tests/6vues, portrait rapproché mais confort rapide/Fold non validé. 8/21clips actifs, autres nécessitent raccords adaptés. Ne pas fusionner main avec dette restante.
