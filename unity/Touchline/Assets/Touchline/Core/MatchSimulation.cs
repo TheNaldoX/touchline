@@ -41,6 +41,7 @@ namespace Touchline.Core
             if(own.Length!=11||own.Distinct().Count()!=11||own.Any(id=>db.Find(id)?.team!=career.club))throw new ArgumentException("Le onze doit contenir onze joueurs distincts du club.");
             var awayTactic=OpponentTactic(db,opponent,own);var other=Career.Select(db,opponent,awayTactic);
             var m=new MatchState{home=career.club,away=opponent,seed=seed,homeTactic=career.tactic,awayTactic=awayTactic,actors=new Actor[22],engineVersion=4,awayBaseLine=awayTactic.line,awayBaseTempo=awayTactic.tempo,awayBaseRisk=awayTactic.mentality};
+            m.homeCountry=db.clubs?.FirstOrDefault(c=>c.id==career.club)?.country;m.awayCountry=db.clubs?.FirstOrDefault(c=>c.id==opponent)?.country;
             m.homeForm=MatchDayForm(seed,0);m.awayForm=MatchDayForm(seed,1);m.venueSide=0; // le club dirigé reçoit, sauf calendrier contraire (ApplyMatchContext)
             m.periodSeconds=periodSeconds;m.nextMedicalCheck=m.SecondsPerMinute;m.awayReviewAt=60*m.SecondsPerMinute;
             m.awayTacticalReviewAt=15*m.SecondsPerMinute;m.awayBaseDefensiveWidth=awayTactic.defensiveWidth;m.awayBasePress=awayTactic.pressing;

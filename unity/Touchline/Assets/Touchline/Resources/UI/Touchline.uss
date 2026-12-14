@@ -1501,7 +1501,8 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .narrow .tac-side { flex-grow: 0; width: auto; min-width: 0; max-width: none; padding: 6px 0 0 0; }
 .narrow .tac-grid > .instruction-card { flex-basis: 100%; margin-right: 0; }
 .narrow .tac-field { left: 18px; right: 18px; }
-.narrow .tac-chip { width: 56px; }
+.narrow .tac-chip { width: 76px; }
+.narrow .tac-name { font-size: 11px; max-width: 76px; padding: 0 2px; }
 
 /* ===== Tactique : approfondissement (système, mentalité, jauges, analyse) ===== */
 .tac-formation { flex-direction: row; flex-wrap: nowrap; align-items: center; flex-shrink: 1; margin: 0 8px 0 0; }
@@ -1543,3 +1544,31 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .narrow .tac-gauge-box { width: 92px; }
 .narrow .tac-slider { min-height: 36px; max-height: 36px; }
 .narrow .tac-mentality .unity-base-slider__input, .narrow .tac-mentality .unity-base-slider__drag-container { border-width: 0; background-color: rgba(0,0,0,0); }
+
+/* ===== Commentaire, cartes et météo du match ===== */
+.map-weather { margin: 0 0 8px 0; }
+.map-line { flex-direction: row; align-items: flex-start; padding: 8px 10px; margin: 0 0 6px 0; border-left-width: 4px; border-left-color: rgb(58,74,92); }
+.map-line-ours { border-left-color: rgb(110,225,150); }
+.map-line-theirs { border-left-color: rgb(240,196,90); }
+.map-line-big { background-color: rgb(24,48,52); }
+.map-minute { width: 44px; flex-shrink: 0; font-size: 14px; color: rgb(140,161,181); margin: 0; }
+.map-text { flex-grow: 1; flex-shrink: 1; white-space: normal; font-size: 15px; margin: 0; }
+.map-pitch { position: relative; width: 100%; height: 280px; background-color: rgb(36,77,55); border-width: 2px; border-color: rgb(147,176,140); margin: 4px 0 6px 0; overflow: hidden; }
+.map-line-mark { position: absolute; border-width: 1px; border-color: rgba(200,225,200,.6); background-color: rgba(0,0,0,0); }
+.map-shot { position: absolute; border-width: 3px; }
+.map-shot-ours { border-color: rgb(131,230,200); }
+.map-shot-theirs { border-color: rgb(240,196,90); }
+.map-shot-goal.map-shot-ours { background-color: rgb(131,230,200); }
+.map-shot-goal.map-shot-theirs { background-color: rgb(240,196,90); }
+.map-shot-miss { opacity: .55; }
+.map-heat { position: absolute; }
+.map-chips { flex-wrap: wrap; margin: 0 0 4px 0; }
+.map-chip { min-height: 40px; margin: 0 6px 6px 0; padding: 0 14px; border-radius: 20px; }
+.map-chip.active { background-color: rgb(28,65,60); border-color: rgb(131,230,200); color: rgb(166,244,221); }
+.map-motm { margin: 0 0 8px 0; }
+.map-motm-row { flex-direction: row; align-items: center; }
+.map-rating { font-size: 34px; -unity-font-style: bold; color: rgb(131,230,200); margin: 0 14px 0 0; }
+.narrow .map-minute { width: 36px; }
+.match-analysis .profile-tabs { flex-wrap: wrap; }
+.match-analysis .profile-tabs > Button { margin: 0 6px 6px 0; }
+.match-analysis .profile-tabs { height: auto; min-height: 56px; flex-shrink: 0; }

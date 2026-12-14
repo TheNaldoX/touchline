@@ -13,13 +13,14 @@ namespace Touchline
         {
             arena.Paused=true;var m=Career.match;var panel=Modal("Lecture du match");panel.AddToClassList("match-analysis");panel.name="match-analysis";
             var order=FixtureDisplayOrder(m);var clubs=Row(panel,"analysis-clubs");Text(clubs,ClubName(order.HomeClub));Text(clubs,order.Score(m)+" · "+m.Minute+"′","analysis-score");Text(clubs,ClubName(order.AwayClub));
+            if(m.weather!=null)Text(panel,m.weather.Summary,"muted");
             var tabs=Row(panel,"profile-tabs");var body=Scroll(panel);body.name="match-analysis-body";
             string talkMoment=Career.TalkMoment();bool talkOpen=talkMoment!=null&&m.mindset!=null&&m.mindset.Length==2;
             // À la pause et au coup de sifflet final, le vestiaire s'ouvre d'abord tant que le groupe n'a pas été réuni.
             if(talkOpen&&m.mindset[0]?.talks?.Any(t=>t.StartsWith(talkMoment+"|group|",StringComparison.Ordinal))!=true){matchAnalysisTab="Vestiaire";lastTalkReactions=null;lastTalkError=null;}
             if(!talkOpen&&matchAnalysisTab=="Vestiaire")matchAnalysisTab="Statistiques";
-            void Show(string tab){matchAnalysisTab=tab;foreach(var b in tabs.Query<Button>().ToList())b.EnableInClassList("active",b.text==tab);body.Clear();body.scrollOffset=Vector2.zero;if(tab=="Temps forts")MatchTimeline(body,m);else if(tab=="Adjoint")MatchCoach(body,m);else if(tab=="Vestiaire")TeamTalkCard(body,()=>Show("Vestiaire"));else MatchStatistics(body,m);AnimateEntry(body);}
-            foreach(var tab in talkOpen?new[]{"Statistiques","Temps forts","Adjoint","Vestiaire"}:new[]{"Statistiques","Temps forts","Adjoint"})Button(tabs,tab,()=>Show(tab));Show(matchAnalysisTab);
+            void Show(string tab){matchAnalysisTab=tab;foreach(var b in tabs.Query<Button>().ToList())b.EnableInClassList("active",b.text==tab);body.Clear();body.scrollOffset=Vector2.zero;if(tab=="Temps forts")MatchTimeline(body,m);else if(tab=="Commentaire")CommentaryTab(body,m);else if(tab=="Cartes")MapsTab(body,m);else if(tab=="Adjoint")MatchCoach(body,m);else if(tab=="Vestiaire")TeamTalkCard(body,()=>Show("Vestiaire"));else MatchStatistics(body,m);AnimateEntry(body);}
+            foreach(var tab in talkOpen?new[]{"Statistiques","Commentaire","Cartes","Temps forts","Adjoint","Vestiaire"}:new[]{"Statistiques","Commentaire","Cartes","Temps forts","Adjoint"})Button(tabs,tab,()=>Show(tab));Show(matchAnalysisTab);
             var actions=Row(panel,"analysis-actions");Button(actions,"Modifier les consignes",()=>Navigate("Tactique")).SetEnabled(Career.life.managerBanUntil<=Career.life.day);
             Button(actions,m.finished?"Retour au club":m.halfTime?"Deuxième mi-temps":"Reprendre le match",()=>{CloseModal();if(m.finished){Navigate("Club");return;}if(m.halfTime)arena.Simulation.ResumeHalf();arena.Paused=false;}).AddToClassList("primary");
         }

@@ -42,7 +42,7 @@ namespace Touchline.Core
             var b=State.ball;b.position+=b.velocity*Step;
             if(b.height>BallRadius+.002f||b.verticalVelocity>0){b.verticalVelocity-=9.81f*Step;b.height+=b.verticalVelocity*Step;if(b.height<BallRadius){b.height=BallRadius;b.verticalVelocity=-b.verticalVelocity*.38f;if(b.verticalVelocity<.45f)b.verticalVelocity=0;b.velocity=b.velocity*.83f;}}
             else{b.height=BallRadius;b.verticalVelocity=0;}
-            float drag=b.height>BallRadius+.01f?.04f:GroundRollDeceleration*(b.unreceivedPass?PassRollDragFactor:1);float speed=b.velocity.Length;b.velocity=speed>drag*Step?b.velocity.Normalized*(speed-drag*Step):new Point();
+            float drag=b.height>BallRadius+.01f?.04f:GroundRollDeceleration*(State.weather?.RollFactor??1f)*(b.unreceivedPass?PassRollDragFactor:1);float speed=b.velocity.Length;b.velocity=speed>drag*Step?b.velocity.Normalized*(speed-drag*Step):new Point();
         }
         // A contested touch rarely sends the ball exactly where it was going:
         // turn a direction by up to +/- maxRadians, uniformly.
