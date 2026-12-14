@@ -1,0 +1,33 @@
+# 9 tests en échec
+## Touchline.Tests.FootPreparationPresentationTests.BrakingTurnPreservesActorAndContinuousGroundedSupports(30,200,-1)
+  msg: A stopped pivot must step through its supports Expected: less than 0.135000005f But was: 0.1425969f
+  at: at Touchline.Tests.FootPreparationPresentationTests.BrakingTurnPreservesActorAndContinuousGroundedSupports (System.Int32 @EditMode/FootPreparationPresentationTests.cs:37
+  out: 30Hz 200cm yaw=306.834deg/s settledFootStep=0.14260m |
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.22f,30)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.633005321f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.6f,60)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.632790089f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.19382076f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
+  out: Actual interception: height=2.2 gap=0.1938208 hands=(-48.48, 2.01, 0.00) impact=(-48.52, 2.20, 0.00) |
+## Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates(182,-1,90)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 4.65948534f But was: 5.18976927f
+  at: at Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates (System.Int3 @EditMode/LocomotionRestartSupportTests.cs:20
+  out: supportPitch30=-0.00125; supportPitch60=-0.00122; supportPitch120=-0.00122 | joint=0; local30=2.55487m/s; local60=1.16606m/s; local120=2.20547m/s | joint=1; local30=2.76468m/s; local60=1.17045m/s; local120=2.20508m/s | joint=2; local30=2.43040m/s; local60=2.77299m/s; local120=5.18977m/s |
+## Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup(False)
+  msg: The support sole must retain its approach placement instead of switching to the recording's plant point Expected: less than 0.200000003f But was: 0.662220478f
+  at: at Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup (System.Boolean le @EditMode/MotionContinuityRegressionTests.cs:57
+## Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup(True)
+  msg: The support sole must retain its approach placement instead of switching to the recording's plant point Expected: less than 0.200000003f But was: 0.673548281f
+  at: at Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup (System.Boolean le @EditMode/MotionContinuityRegressionTests.cs:57
+## Touchline.Tests.SlidingRecoveryContinuityTests.RecoveryJointMotionHasNoFrameRateDependentJump(215,1)
+  msg: A fixed discontinuity must not amplify with render frequency Expected: less than or equal to 2.52811265f But was: 2.62395334f
+  at: at Touchline.Tests.SlidingRecoveryContinuityTests.RecoveryJointMotionHasNoFrameRateDependentJump (System.Int32 height, S @EditMode/SlidingRecoveryContinuityTests.cs:19
+  out: joint=0; recovery30=2.56311m/s; recovery60=2.56664m/s; recovery120=2.56682m/s | joint=1; recovery30=2.52113m/s; recovery60=2.52645m/s; recovery120=2.52724m/s | joint=2; recovery30=2.90434m/s; recovery60=2.92089m/s; recovery120=2.92465m/s | joint=3; recovery30=3.83041m/s; recovery60=4.82270m/s; recovery120=5.37745m/s | joint=4; recovery30=0.84081m/s; recovery60=1.35208m/s; recovery120=2.62395m/s |
+## Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump(182,-1,90)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 4.65810299f But was: 5.12948322f
+  at: at Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump (System.Int32 height, System @EditMode/SlidingRunHandoffTests.cs:20
+  out: supportPitch30=-0.00125; supportPitch60=-0.00122; supportPitch120=-0.00122 | joint=0; local30=2.88033m/s; local60=1.16173m/s; local120=2.16804m/s | joint=1; local30=3.09588m/s; local60=1.16610m/s; local120=2.16765m/s | joint=2; local30=2.59823m/s; local60=2.77207m/s; local120=5.12948m/s |
