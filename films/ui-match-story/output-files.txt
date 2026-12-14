@@ -1,9 +1,9 @@
-total 664
-drwxr-xr-x 2 root root   4096 Dec 14 03:39 .
-drwxr-xr-x 3 root root   4096 Dec 14 03:29 ..
--rw-r--r-- 1 root root    801 Dec 14 03:39 audit-progress.txt
--rw-r--r-- 1 root root    935 Dec 14 03:39 audit.txt
--rw-r--r-- 1 root root 365870 Dec 14 03:39 deplie-zones.png
--rw-r--r-- 1 root root 284445 Dec 14 03:33 plie-zones.png
--rw-r--r-- 1 root root   1726 Dec 14 03:39 progress.txt
--rw-r--r-- 1 root root   3807 Dec 14 03:39 unity-messages.txt
+total 692
+drwxr-xr-x 2 root root   4096 Dec 14 03:58 .
+drwxr-xr-x 3 root root   4096 Dec 14 03:47 ..
+-rw-r--r-- 1 root root    727 Dec 14 03:57 audit-progress.txt
+-rw-r--r-- 1 root root    861 Dec 14 03:58 audit.txt
+-rw-r--r-- 1 root root 368815 Dec 14 03:57 deplie-zones.png
+-rw-r--r-- 1 root root 310130 Dec 14 03:51 plie-zones.png
+-rw-r--r-- 1 root root   1015 Dec 14 03:57 progress.txt
+-rw-r--r-- 1 root root   3252 Dec 14 03:58 unity-messages.txt

@@ -1,13 +1,12 @@
 Parcours ciblé : commentaire, cartes et météo du match, deux résolutions natives.
-ERREUR étape 9 : Object reference not set to an instance of an object
-ERREUR étape 11 : Commentaire absent
-ERREUR étape 13 : Cartes absentes
+ERREUR étape 2 : Commentaire absent
+ERREUR étape 4 : Cartes absentes
 ## plie-zones · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 28 · < 48 dp : 0 · textes 49 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   boutons visibles 27 · < 48 dp : 0 · textes 48 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
    coupé « Vestiaire » x 401–466
 
-ERREUR étape 17 : Commentaire absent
-ERREUR étape 19 : Cartes absentes
+ERREUR étape 8 : Commentaire absent
+ERREUR étape 10 : Cartes absentes
 ## deplie-zones · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 28 · < 48 dp : 0 · textes 49 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   boutons visibles 27 · < 48 dp : 0 · textes 48 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
 
