@@ -1,0 +1,6 @@
+Exception: NullReferenceException: Object reference not set to an instance of an object
+Touchline.Editor.CiMatchFilm.Capture (UnityEngine.Camera camera, UnityEngine.RenderTexture target, UnityEngine.GameObject root, System.String path) (at Assets/Touchline/Editor/CiMatchFilm.cs:269)
+Touchline.Editor.CiMatchFilm.Run () (at Assets/Touchline/Editor/CiMatchFilm.cs:158)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiMatchFilm:Run() (at Assets/Touchline/Editor/CiMatchFilm.cs:232)
+
