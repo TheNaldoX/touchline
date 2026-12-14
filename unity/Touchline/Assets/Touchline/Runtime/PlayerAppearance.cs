@@ -45,6 +45,10 @@ namespace Touchline
         public static int TrianglesAt(int level)=>lodTriangles[Mathf.Clamp(level,0,LodLevels-1)];
         public int Triangles=>bodyRenderer==null?0:TrianglesAt(LodLevel);
         public PlayerLook Look=>look;
+        // Épaississement du dessous de la cuisse par les formes de carrure (m, ~moitié du gonflement radial
+        // mesuré sur footballer-shapes.json : Muscle 2,4 cm, Lourd 1,2 cm, Mince -2 cm au maximum).
+        const float MuscleThighGain=.012f,HeavyThighGain=.006f,SlimThighLoss=.010f;
+        public float ThighSwell=>look==null?0:Mathf.Max(0,look.muscle*MuscleThighGain+look.heavy*HeavyThighGain-look.slim*SlimThighLoss);
 
         // Les trois maillages partagés (construits une fois pour tous les joueurs).
         Mesh SharedMesh(int level)

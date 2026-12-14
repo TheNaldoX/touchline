@@ -21,6 +21,8 @@ namespace Touchline.Core
         public static ClubKits For(string clubId,string colorHex)
         {
             var kits=Source?.Invoke(clubId);
+            // Catalogue des tenues réelles 2026-27 (Commercial/KitCatalog), s'il est chargé et connaît le club.
+            if(kits==null&&KitCatalog.Shared!=null&&KitCatalog.Shared.IsSourced(clubId))kits=KitCatalog.Shared.Get(clubId);
             return kits??Fallback(clubId,colorHex);
         }
 

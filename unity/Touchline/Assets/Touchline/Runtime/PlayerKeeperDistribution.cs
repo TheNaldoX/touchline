@@ -72,7 +72,8 @@ namespace Touchline
             float forwardSwing=Mathf.SmoothStep(0,1,(elapsed/contact-.42f)/.58f);
             float kneeLoad=Mathf.Lerp(.44f,.32f,forwardSwing);
             float backLoad=bend*(1-forwardSwing);
-            body.localPosition+=new Vector3(-.08f*backLoad,-kneeLoad*bend,-.06f*backLoad);
+            // Cuisses plus épaisses (formes Muscle/Lourd) : le bassin reste plus haut d'autant au genou fléchi.
+            body.localPosition+=new Vector3(-.08f*backLoad,(-kneeLoad+ThighSwell)*bend,-.06f*backLoad);
             Rotate("spine05",roll?Mathf.Lerp(10,50,forwardSwing)*bend:0,0,0);
             Rotate("spine02",roll?Mathf.Lerp(5,20,forwardSwing)*bend:Mathf.Lerp(-12,20,follow),Mathf.Lerp(-18,16,wind),10*backLoad);
             var release=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);

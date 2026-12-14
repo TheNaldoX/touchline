@@ -17,8 +17,12 @@ namespace Touchline.Tests
         [TestCase(1f)] [TestCase(3f)] [TestCase(6f)] public void MovingBootSolesRemainAbovePitchWhileAnklesArticulate(float speed)
         {
             var go=new GameObject("Boot sole clearance");try{var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="sole",heightCm=190},0,9,Color.white);var actor=new Actor{action="run",velocity=new Point(0,speed)};float rotation=0;
+                // La vitesse affichée vient de la corde d'un pas de simulation (MotionCurve, pas de 0,1 s) : avancer d'un pas complet
+                // toutes les FramesPerStep images et interpoler, sinon « 1 m/s » s'affichait à 0,17 m/s (pose d'attente, chevilles fixes).
+                int framesPerStep=Mathf.RoundToInt(MatchSimulation.Step*60);
                 for(int frame=0;frame<180;frame++){
-                    actor.previous=actor.position;actor.position+=actor.velocity/60;view.Render(actor,1,1f/60);
+                    if(frame%framesPerStep==0){actor.previous=actor.position;actor.position+=actor.velocity*MatchSimulation.Step;}
+                    view.Render(actor,(frame%framesPerStep+1)/(float)framesPerStep,1f/60);
                     foreach(var boot in go.GetComponentsInChildren<MeshFilter>())if(boot.name=="Football boot"){
                         foreach(var vertex in boot.sharedMesh.vertices)Assert.Greater(boot.transform.TransformPoint(vertex).y,-.01f,"Boot penetrates turf at "+speed+" m/s, frame "+frame+" ankle="+boot.transform.position+" rotation="+boot.transform.eulerAngles);
                         rotation=Mathf.Max(rotation,Quaternion.Angle(boot.transform.rotation,go.transform.rotation));

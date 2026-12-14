@@ -9,7 +9,6 @@ namespace Touchline.Core
     {
         public FrontOfficeState frontOffice;
         static readonly string[] FoChairmen={"Marc Delaunay","Hélène Vasseur","Jean-Paul Roussel","Sophie Marchetti","Antoine Girard"};
-        static readonly string[] FoNamingBrands={"Arena Novalys","Horizon Park","Alto Stadium","Stade Meridian"};
         public const int FoMonthDays=FrontOfficeStadium.DaysPerMonth;
         public const float FoConfidenceMoodStep=.01f,FoSupporterTrustBlend=.03f,FoTitleConfidence=10,FoTitleGoodwill=10,FoTitleFollowers=.08f;
         public const int FoBudgetCooldownDays=60;
@@ -125,12 +124,12 @@ namespace Touchline.Core
         {
             OffPitch();var s=EnsureFrontOffice(db);var option=NamingOptions(db).FirstOrDefault(o=>o.years==years);
             if(option==null)throw new InvalidOperationException("Durée de naming inconnue.");if(option.verdict==Verdict.Blocked)throw new InvalidOperationException(option.reason);
-            string brand=FoNamingBrands[(int)(FrontOfficeRng.Next(ref s.seed)*FoNamingBrands.Length)%FoNamingBrands.Length];
+            lastSponsorDb=db;string brand=PickNamingBrand();
             world.sponsors.RemoveAll(d=>d.slot=="naming"&&d.status!="signed"&&d.status!="expired");
-            world.sponsors.Add(new CommercialDeal{name=brand+" · naming · "+years+" ans",slot="naming",status="signed",years=years,annual=option.annualIncome,asking=option.annualIncome,until=life.day+365*years});
-            Account(option.upfront,"Prime de signature • naming du stade");s.stadiumName=brand;s.namingUntilDay=life.day+365*years;
+            world.sponsors.Add(new CommercialDeal{name=brand+" · naming · "+years+" ans",brand=brand,slot="naming",status="signed",years=years,annual=option.annualIncome,asking=option.annualIncome,startDay=life.day,until=life.day+365*years});
+            Account(option.upfront,"Prime de signature • naming du stade");s.stadiumName=NamedStadium(brand);s.namingUntilDay=life.day+365*years;
             FrontOfficeFans.OnTradition(s.groups,-FrontOfficeStadium.TraditionAnger(years));foreach(var g in s.groups)if(g.id!="historiques")g.mood=Mathx.Clamp(g.mood-FrontOfficeStadium.OtherAnger(years)*.5f,0,100);
-            Mail("Direction commerciale","Naming du stade","Le stade devient « "+brand+" » pour "+years+" ans : "+option.annualIncome.ToString("N0")+" € par an et "+option.upfront.ToString("N0")+" € à la signature. Les supporters historiques n'apprécient guère.",null,"direction");
+            Mail("Direction commerciale","Naming du stade","Le stade devient « "+s.stadiumName+" » pour "+years+" ans : "+option.annualIncome.ToString("N0")+" € par an et "+option.upfront.ToString("N0")+" € à la signature. Les supporters historiques n'apprécient guère.",null,"direction");
         }
 
         // ---- fans, boutique, réseaux sociaux ----

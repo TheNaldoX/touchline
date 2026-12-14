@@ -120,6 +120,7 @@ namespace Touchline.Core
                 if(m.status=="finishing"&&!world.reports.Any(r=>r.club==club&&r.mission==m.id&&r.confidence<90)){m.status="complete";ScoutMail(scout.name,"Mission de recrutement terminée",m.found+" profil(s) observé(s) dans cette recherche. Consultez Rapports, comparez les profils puis vérifiez les attentes avec leurs agents.");}
             }
             RecruitmentRivalsDay(db);
+            ScoutingWatchDay(db); YouthTrialsDay(db);
             ScoutingDepartmentDay(db);
             // Must run before ManagementDay resolves the pending offers of the day.
             TransferWillingnessDay(db);

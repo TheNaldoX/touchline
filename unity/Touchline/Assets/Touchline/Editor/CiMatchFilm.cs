@@ -143,6 +143,8 @@ namespace Touchline.Editor
                 string filmWeather=Arg("-touchlineWeather","");PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,1);
                 if(filmWeather!="")sim.State.weather=new MatchWeather{kind=filmWeather,temperature=filmWeather=="cold"?-3:filmWeather=="heat"?33:12,wind=filmWeather=="storm"?10:filmWeather=="wind"?10:4,pitch=filmWeather=="rain"?"humide":filmWeather=="storm"?"lourd":filmWeather=="cold"?"gelé":"sec"};
                 diagnostics.AppendLine("weather="+(sim.State.weather?.Summary??"none"));
+                // « haute » dans le nom : niveau de qualité haut (profondeur de champ…) ; sinon niveau moyen (défaut du jeu).
+                PlayerPrefs.SetInt("render-quality",name.Contains("haute")?BroadcastGrade.HighQuality:1);
                 if(cameraCrossing){PlayerPrefs.SetInt("match-camera-mode",0);PlayerPrefs.SetFloat("match-camera-zoom",.85f);}
                 var root=new GameObject("CI match film");var arena=root.AddComponent<MatchArena>();arena.Initialize(db,sim);PlayerView.UseMecanim=Arg("-touchlineMecanim","1")=="1";arena.Speed=1;arena.Paused=false;arena.Broadcast.SetMode(MatchViewingMode.Full);
                 if(name.Contains("goal"))arena.SetAutomaticGoalReplays(false); // le ralenti rejoue le but dans le monde et masquerait la célébration filmée
