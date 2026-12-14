@@ -1,0 +1,39 @@
+Base : 50 ligues, 855 clubs, 24226 joueurs (0 générés en 8 ms)
+Club : Marseille — 2 saison(s), matchs du club tirés au sort
+
+  Front Office 2027 : fortune 1,7 M€, parts 0 %, abonnés 898,480, humeur 75, capacité 27,549, trésorerie 17,3 M€, dette 0,0 M€, confiance 100, statut employed
+  Front Office 2028 : fortune 2,2 M€, parts 0 %, abonnés 937,984, humeur 67, capacité 27,549, trésorerie 29,9 M€, dette 0,0 M€, confiance 97, statut employed
+89 matchs joués par le club, 55 s
+
+  Front Office 2028 : fortune 2,2 M€, parts 0 %, abonnés 937,984, humeur 67, capacité 27,549, trésorerie 29,9 M€, dette 0,0 M€, confiance 97, statut employed
+| Saison | Jour | Trésorerie club | Effectif | Force top 14 | Âge moyen | Salaire médian (monde) | Transferts IA cumulés |
+|---|---|---|---|---|---|---|---|
+| 2026 | 0 | 10,1 M€ | 25 | 76,6 | 26,0 | 2150 €/sem. | 0 |
+| 2027 | 374 | 17,3 M€ | 25 | 76,5 | 27,1 | 2100 €/sem. | 790 |
+| 2028 | 731 | 29,9 M€ | 16 | 73,4 | 26,8 | 2257 €/sem. | 1867 |
+
+Clubs jouables : 515. Taille d'effectif en fin de simulation : min 16, médiane 29, max 37 (début : médiane 28).
+Clubs sous 18 joueurs : 1 ; au-dessus de 40 : 0.
+Évolution de la force (top 14) des clubs : médiane +0,3, 10 % les plus bas -0,7, 10 % les plus hauts +1,4.
+Trésorerie des clubs IA : médiane 2,9 M€, négative pour 0 / 855 (début : négative pour 0).
+Monde 2026 : 14734 joueurs, âge moyen 24.8, note moyenne 65.7, ≥80 : 465, ≤21 ans : 3808, ≥32 ans : 1310
+Monde 2027 : 15065 joueurs, âge moyen 25.3, note moyenne 65.9, ≥80 : 483, ≤21 ans : 3271, ≥32 ans : 1497
+Monde 2028 : 14720 joueurs, âge moyen 25.6, note moyenne 66.0, ≥80 : 527, ≤21 ans : 2725, ≥32 ans : 1448
+Clubs IA endettés : 89 / 515 (clubs jouables ; début 0), dette médiane des endettés 2,5 M€.
+Salaires joueurs / recettes : médiane 35 % → 37 %, clubs au-dessus de 70 % : 0 → 7.
+Résultat annuel moyen / recettes (clubs IA) : 10 % -11 %, médiane 4 %, 90 % 14 % ; en perte : 150 / 515.
+Joueurs sans club : 273 → 1026.
+Plus forte progression : Jong AZ +4,4, Jong PSV +3,7, Jong FC Utrecht +3,7
+Plus forte baisse : Marseille -3,1, Konyaspor -2,9, Gangwon FC -2,7
+
+Palmarès enregistré (extrait) :
+- year=2026 club=359 competition=cup-eng
+- year=2026 club=99 competition=cup-esp
+- year=2026 club=ea-ger-jahn-regensburg competition=cup-ger
+- year=2026 club=3952 competition=cup-ita
+- year=2026 club=2250 competition=cup-por
+- year=2026 club=153 competition=cup-ned
+- year=2026 club=432 competition=cup-tur
+- year=2026 club=252 competition=cup-sco
+Changements de division : eng.1>eng.2 4, eng.2>eng.1 4, eng.2>eng.3 4, eng.3>eng.2 4, eng.3>eng.4 6, eng.4>eng.3 6, esp.1>esp.2 5, esp.2>esp.1 5, fra.1>fra.2 2, fra.2>fra.1 2, ger.1>ger.2 2, ger.2>ger.1 2, ger.2>ger.3 3, ger.3>ger.2 3, ita.1>ita.2 2, ita.2>ita.1 2, ned.1>ned.2 2, ned.2>ned.1 2, sco.1>sco.2 1, sco.2>sco.1 1
+exit=0
