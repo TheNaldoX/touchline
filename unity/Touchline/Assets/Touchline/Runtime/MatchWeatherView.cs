@@ -10,6 +10,7 @@ namespace Touchline
     // (1 appel de rendu, ≤ 1 400 quads, transparence, aucune ombre), placé devant la caméra
     // qui rend et défilé vers le bas, sans calcul par particule. Tout est réglé une fois à
     // la construction du stade ; réglage « Effets météo » (PreferenceKey) pour tout couper.
+    [ExecuteAlways] // films CI (mode édition) : suivre aussi la caméra hors mode Play
     public sealed class MatchWeatherView : MonoBehaviour
     {
         public const string PreferenceKey="match-weather-effects"; // 1 actif (défaut), 0 rendu habituel
@@ -30,7 +31,7 @@ namespace Touchline
         const float HazeFogStart=.45f,HazeFogEnd=.6f;
         // Pelouse.
         const float WetDarken=.22f;                // assombrissement à pelouse détrempée
-        const float WetSmoothness=.5f;             // brillance (reflet du ciel et du soleil) à pelouse détrempée
+        const float WetSmoothness=.35f;             // brillance (reflet du ciel et du soleil) à pelouse détrempée
         static readonly Color FrostTint=new Color(.74f,.82f,.78f);
         const float FrostShare=.38f;               // part du givre dans la couleur de la pelouse gelée
 
@@ -39,10 +40,10 @@ namespace Touchline
         public const int MaxStreaks=1400;          // à densité 1 (orage) ; moitié en qualité « économie »
         const float BoxNear=3f,BoxDepth=38f,BoxHeight=26f; // volume de pluie devant la caméra
         const float HalfWidthPerDepth=1.05f,WidthMargin=3f; // largeur du volume (champ de vision large du Fold déplié)
-        const float StreakLength=.8f;              // longueur d'une traînée (flou de mouvement)
-        const float StreakWidthPerMetre=.0024f,MinStreakWidth=.012f; // largeur ∝ distance : ≈ 1,5 px partout
+        const float StreakLength=1.1f;              // longueur d'une traînée (flou de mouvement)
+        const float StreakWidthPerMetre=.0045f,MinStreakWidth=.02f; // largeur ∝ distance : ≈ 2,5 px partout (écran du Fold)
         const float FallSpeed=11f;                 // vitesse de défilement (m/s)
-        static readonly Color DayRain=new Color(.84f,.88f,.93f,.3f),NightRain=new Color(.92f,.95f,1f,.45f);
+        static readonly Color DayRain=new Color(.86f,.9f,.95f,.42f),NightRain=new Color(.92f,.95f,1f,.55f);
         const float StormAlphaBoost=1.25f;
 
         public static bool HidesRoofShadow(MatchWeatherLook look)=>look.overcast>=RoofShadeMaxOvercast;
