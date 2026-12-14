@@ -33,14 +33,16 @@ namespace Touchline.Core
             float f=2;if(Math.Abs(to.x)>GoalExit&&to.x!=from.x)f=Math.Min(f,(Math.Sign(to.x)*GoalExit-from.x)/(to.x-from.x));if(Math.Abs(to.z)>TouchExit&&to.z!=from.z)f=Math.Min(f,(Math.Sign(to.z)*TouchExit-from.z)/(to.z-from.z));return Math.Max(0,f);
         }
         // Deceleration (m/s²) of a ball rolling on cut grass (rolling resistance ~0,1 g).
-        // m/s² : décélération d'une balle qui roule sur l'herbe. 0,95 laissait une passe non reprise rouler ~100 m et sortir en touche (51 touches par match) ; 1,5 ramène ~46-48.
-        public const float GroundRollDeceleration=1.5f;
+        public const float GroundRollDeceleration=.95f;
+        // Une passe qui finit son vol sans être reprise ralentit plus vite qu'un ballon libre ordinaire (elle arrive pesée, rebondit, l'herbe la freine) : sans cela elle roulait ~100 m
+        // et sortait en touche (51 touches par match). 1,6 x 0,95 = 1,5 m/s² ramène ~47-48.
+        public const float PassRollDragFactor=1.6f;
         void RollBall()
         {
             var b=State.ball;b.position+=b.velocity*Step;
             if(b.height>BallRadius+.002f||b.verticalVelocity>0){b.verticalVelocity-=9.81f*Step;b.height+=b.verticalVelocity*Step;if(b.height<BallRadius){b.height=BallRadius;b.verticalVelocity=-b.verticalVelocity*.38f;if(b.verticalVelocity<.45f)b.verticalVelocity=0;b.velocity=b.velocity*.83f;}}
             else{b.height=BallRadius;b.verticalVelocity=0;}
-            float drag=b.height>BallRadius+.01f?.04f:GroundRollDeceleration;float speed=b.velocity.Length;b.velocity=speed>drag*Step?b.velocity.Normalized*(speed-drag*Step):new Point();
+            float drag=b.height>BallRadius+.01f?.04f:GroundRollDeceleration*(b.unreceivedPass?PassRollDragFactor:1);float speed=b.velocity.Length;b.velocity=speed>drag*Step?b.velocity.Normalized*(speed-drag*Step):new Point();
         }
         // A contested touch rarely sends the ball exactly where it was going:
         // turn a direction by up to +/- maxRadians, uniformly.
@@ -53,7 +55,7 @@ namespace Touchline.Core
         void LooseBall(Point position,Point velocity,float height,float vertical,int side,string player=null)
         {
             State.ball.held=false;State.ball.keeperDistribution=false;
-            var b=State.ball;b.owner=null;b.kind="loose";b.to=null;b.offside=false;b.passEligible=false;b.directThrow=false;b.position=position;b.height=Math.Max(BallRadius,height);b.velocity=velocity;b.verticalVelocity=vertical;b.side=side;b.lastTouch=side;b.lastTouchId=player;b.elapsed=0;
+            var b=State.ball;b.unreceivedPass=false;b.owner=null;b.kind="loose";b.to=null;b.offside=false;b.passEligible=false;b.directThrow=false;b.position=position;b.height=Math.Max(BallRadius,height);b.velocity=velocity;b.verticalVelocity=vertical;b.side=side;b.lastTouch=side;b.lastTouchId=player;b.elapsed=0;
         }
         bool GoalFrame()
         {

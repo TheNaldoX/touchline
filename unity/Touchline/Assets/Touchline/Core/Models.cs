@@ -229,6 +229,7 @@ namespace Touchline.Core
         public Point position, previous, start, end, setupStart, velocity, controlOrigin;
         public float verticalVelocity, controlElapsed, controlDuration;
         public float height=.11f, previousHeight=.11f, startHeight=.11f, endHeight=.11f, elapsed, duration, loft, setupHeight=.11f, releaseDelay=.18f;
+        public bool unreceivedPass; // la passe a fini son vol sans être reprise : roule moins loin (PassRollDragFactor), remis à faux au contact suivant
         public string owner, from, to, lastTouchId, kind="none";
         public int offsidePlayersMask;
         public int side, lastTouch; public bool offside, penalty, restartExemption, directThrow, passEligible,fixedStart,held,keeperDistribution;
