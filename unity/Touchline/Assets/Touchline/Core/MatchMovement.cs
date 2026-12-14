@@ -106,7 +106,7 @@ namespace Touchline.Core
                 if(possession>=0&&p.side!=possession&&CounterOn(possession)&&State.clock-State.turnoverAt<TransitionRecoveryWindow)maxSpeed*=TransitionRecoveryFactor(p,owner);
                 if(p.intent=="press")maxSpeed*=(.83f+Tactic(p.side).pressing*.17f)*(1+Drive(p)*DrivePressSpeed);
                 MoveActor(p,targets[i],maxSpeed);
-                p.fitness=Mathx.Clamp(p.fitness-(Step*State.LegacyTimeScale)*(.012f+p.velocity.Length*p.velocity.Length*.0006f)*(1.2f-Skill(p,"stamina")*.004f)*FatigueFactor(p),15,100);
+                p.fitness=Mathx.Clamp(p.fitness-(Step*State.LegacyTimeScale)*(.012f+p.velocity.Length*p.velocity.Length*.0006f)*(1.2f-Skill(p,"stamina")*.004f)*FatigueFactor(p)*(State.weather?.FatigueFactor??1f),15,100);
             }
             ResolvePlayerContacts();
         }

@@ -258,6 +258,8 @@ namespace Touchline.Core
         }
         public uint seed=731;
         public float homeForm,awayForm; // forme du jour de chaque équipe (multiplicateur −/+, 0 = neutre)
+        public string homeCountry,awayCountry; // pays des deux clubs (météo) ; vide dans les anciennes sauvegardes
+        public MatchWeather weather; // null = temps neutre (anciennes sauvegardes, simulations sans calendrier)
         public int venueSide=-1; // côté qui reçoit (0 = club dirigé, 1 = adversaire, -1 = neutre ; ancienne sauvegarde : neutre)
         public double remainder;
         public float clock, restart=2, decision=.7f, carryTime;
