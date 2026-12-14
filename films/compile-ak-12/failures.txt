@@ -1,0 +1,40 @@
+# 13 tests en échec
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(30)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.653429747f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(60)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.655726731f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(120)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.65626508f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(30,False)
+  msg: Expected: less than 0.00100000005f But was: 0.0422630347f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(60,False)
+  msg: Expected: less than 0.00100000005f But was: 0.0140497535f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(120,False)
+  msg: Expected: less than 0.00100000005f But was: 0.0014546701f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(30,True)
+  msg: Expected: less than 0.00100000005f But was: 0.0422630347f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(60,True)
+  msg: Expected: less than 0.00100000005f But was: 0.0140497535f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory(120,True)
+  msg: Expected: less than 0.00100000005f But was: 0.0014546701f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.ReadinessPreservesCapturedFeetAndReleasesCanceledTrajectory (System.Int3 @EditMode/KeeperClaimAnticipationTests.cs:93
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.22f,30)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.633005142f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.6f,60)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.632790089f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactGazeTests.CapturedCatchGazeMovesAndReleasesContinuously(120,0.22f)
+  msg: Pause holds the head Expected: less than 0.00999999978f But was: 0.16785875f
+  at: at Touchline.Tests.KeeperCompactGazeTests.CapturedCatchGazeMovesAndReleasesContinuously (System.Int32 fps, System.Single @EditMode/KeeperCompactGazeTests.cs:42
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.19382076f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
