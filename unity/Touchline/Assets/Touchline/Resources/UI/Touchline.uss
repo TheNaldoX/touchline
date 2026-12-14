@@ -1598,3 +1598,4 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .radar-legend { flex-direction: row; flex-wrap: wrap; justify-content: center; }
 .radar-legend-a { color: rgb(77, 176, 250); margin-right: 12px; }
 .radar-legend-b { color: rgb(250, 158, 64); }
+.watch-panel .recruit-hub-section { flex-basis: auto; flex-grow: 0; margin-right: 0; }
