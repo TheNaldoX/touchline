@@ -1,248 +1,431 @@
 {
- "105237": {
-  "status": "notfound"
- },
- "115025": {
-  "status": "notfound"
- },
  "123864": {
-  "status": "notfound"
- },
- "124204": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q117327682",
+  "title": "Lalo Aguilar",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "135422": {
   "status": "notfound"
  },
- "137397": {
-  "status": "notfound"
- },
- "138821": {
-  "status": "notfound"
- },
- "142502": {
-  "status": "notfound"
- },
- "143638": {
-  "status": "notfound"
- },
  "143883": {
-  "status": "notfound"
- },
- "143970": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q2470512",
+  "title": "Allan (footballer, born 1991)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q80958",
+  "p54Start": "2024-07-10",
+  "p54Club": "Botafogo F.R."
  },
  "144130": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q294951",
+  "title": "Christian Eriksen",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
- "146127": {
-  "status": "notfound"
+ "144720": {
+  "status": "found",
+  "qid": "Q26857965",
+  "title": "Ionuț Radu",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q8749",
+  "p54Start": "2025-06-00",
+  "p54Club": "RC Celta de Vigo"
  },
  "150215": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q2645254",
+  "title": "Josué Pesqueira",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q75684",
+  "p54Start": "2016-01-01",
+  "p54Club": "S.C. Braga"
  },
  "152014": {
-  "status": "notfound"
- },
- "159051": {
-  "status": "notfound"
- },
- "164126": {
-  "status": "notfound"
- },
- "164138": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q2626107",
+  "title": "João Pedro (footballer, born 1992)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19477",
+  "p54Start": "2024-00-00",
+  "p54Club": "Hull City A.F.C."
  },
  "167727": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q4014513",
+  "title": "Jordan Ferri",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q704",
+  "p54Start": "2012-01-01",
+  "p54Club": "Olympique Lyonnais"
  },
  "168811": {
   "status": "notfound"
  },
- "169050": {
-  "status": "notfound"
- },
  "169818": {
-  "status": "notfound"
- },
- "172751": {
-  "status": "notfound"
- },
- "177803": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q1914940",
+  "title": "Patric (Spanish footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q2609",
+  "p54Start": "2015-07-01",
+  "p54Club": "SS Lazio"
  },
  "183640": {
-  "status": "notfound"
- },
- "184551": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q1185419",
+  "title": "Bruma (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q219926",
+  "p54Start": "2026-00-00",
+  "p54Club": "Aris Thessaloniki F.C."
  },
  "185685": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q16236605",
+  "title": "Abdoulaye Touré (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q192071",
+  "p54Start": "2013-01-01",
+  "p54Club": "FC Nantes"
  },
  "191176": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q12015613",
+  "title": "Denis Vavro",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q206838",
+  "p54Start": "2026-00-00",
+  "p54Club": "FC Viktoria Plzeň"
  },
  "191448": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q18921375",
+  "title": "Jack Baird",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q319136",
+  "p54Start": "2014-01-01",
+  "p54Club": "St. Mirren F.C."
  },
  "191995": {
-  "status": "notfound"
- },
- "196680": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q18891568",
+  "title": "Vitor Hugo (footballer, born 1991)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q270995",
+  "p54Start": "2026-01-09",
+  "p54Club": "Clube Atlético Mineiro"
  },
  "197631": {
-  "status": "notfound"
- },
- "198150": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q17686992",
+  "title": "Mory Diaw",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q618990",
+  "p54Start": "2015-01-01",
+  "p54Club": "C.D. Mafra"
  },
  "198825": {
-  "status": "notfound"
- },
- "201123": {
-  "status": "notfound"
- },
- "206892": {
-  "status": "notfound"
- },
- "208518": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q16911979",
+  "title": "Ollie Watkins",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q73965",
+  "p54Start": "2026-08-30",
+  "p54Club": "Al Hilal SFC"
  },
  "209580": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q32236556",
+  "title": "Kike Barja",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q738846",
+  "p54Start": "2025-00-00",
+  "p54Club": "Basque Country regional football team"
  },
  "212231": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q26267167",
+  "title": "Viktor Tsyhankov",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q81888",
+  "p54Start": "2026-08-27",
+  "p54Club": "AFC Ajax"
  },
  "213103": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q18684859",
+  "title": "Antonin Bobichon",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q760736",
+  "p54Start": "2023-01-06",
+  "p54Club": "Stade Lavallois"
  },
- "213852": {
+ "213718": {
   "status": "notfound"
  },
  "214312": {
   "status": "notfound"
  },
- "216420": {
-  "status": "notfound"
- },
- "217267": {
-  "status": "notfound"
- },
  "218528": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q19882808",
+  "title": "Luuk Brouwers",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q875169",
+  "p54Start": "2015-01-01",
+  "p54Club": "FC Den Bosch"
  },
  "218646": {
-  "status": "notfound"
- },
- "218980": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q27671329",
+  "title": "Andreas Hanche-Olsen",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q308683",
+  "p54Start": "2026-00-00",
+  "p54Club": "Chicago Fire FC"
  },
  "220060": {
-  "status": "notfound"
- },
- "221307": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q15983214",
+  "title": "Dawid Kownacki",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q166196",
+  "p54Start": "2016-01-01",
+  "p54Club": "Poland men's national football team"
  },
  "223312": {
-  "status": "notfound"
- },
- "223451": {
-  "status": "notfound"
- },
- "224357": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q22001902",
+  "title": "Thomas Ouwejan",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q514714",
+  "p54Start": "2015-01-01",
+  "p54Club": "Netherlands national under-19 football team"
  },
  "224809": {
-  "status": "notfound"
- },
- "225430": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q20890178",
+  "title": "Leon Bailey",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19628",
+  "p54Start": "2026-09-02",
+  "p54Club": "Olympiacos F.C."
  },
  "228326": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q25425746",
+  "title": "Adrian Šemper",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q2331381",
+  "p54Start": "0000",
+  "p54Club": "Croatia national under-21 football team"
  },
  "228334": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q28325065",
+  "title": "Luka Ivanušec",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q959086",
+  "p54Start": "0000",
+  "p54Club": "NK Lokomotiva"
  },
- "229289": {
-  "status": "notfound"
+ "236097": {
+  "status": "found",
+  "qid": "Q64009356",
+  "title": "Sávio (footballer, born 1995)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1031192",
+  "p54Start": "0000",
+  "p54Club": "Campinense Clube"
  },
- "231780": {
-  "status": "notfound"
- },
- "232670": {
-  "status": "notfound"
- },
- "234376": {
+ "236136": {
   "status": "notfound"
  },
  "238016": {
-  "status": "notfound"
- },
- "238129": {
-  "status": "notfound"
- },
- "238763": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q22127681",
+  "title": "Kōki Ogawa (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1366905",
+  "p54Start": "2026-00-00",
+  "p54Club": "FC Machida Zelvia"
  },
  "239754": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q17181086",
+  "title": "Žan Žužek",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q384850",
+  "p54Start": "2014-01-01",
+  "p54Club": "NK Domžale"
  },
- "240158": {
-  "status": "notfound"
+ "241138": {
+  "status": "found",
+  "qid": "Q27064162",
+  "title": "Victor Nelsson",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q188430",
+  "p54Start": "2019-07-05",
+  "p54Club": "F.C. Copenhagen"
  },
  "242434": {
   "status": "notfound"
  },
  "243175": {
+  "status": "found",
+  "qid": "Q22963474",
+  "title": "Moïse Adiléhou",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q824450",
+  "p54Start": "2017-08-16",
+  "p54Club": "Levadiakos F.C."
+ },
+ "243385": {
   "status": "notfound"
  },
  "243535": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q28935419",
+  "title": "Alex Gogić",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19628",
+  "p54Start": "0000",
+  "p54Club": "Olympiacos F.C."
  },
- "243581": {
-  "status": "notfound"
+ "251661": {
+  "status": "found",
+  "qid": "Q108107922",
+  "title": "Álvaro Rodríguez (footballer, born 1994)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
- "243625": {
-  "status": "notfound"
- },
- "250906": {
-  "status": "notfound"
- },
- "251144": {
-  "status": "notfound"
- },
- "251556": {
-  "status": "notfound"
- },
- "255780": {
-  "status": "notfound"
- },
- "258915": {
-  "status": "notfound"
- },
- "258967": {
-  "status": "notfound"
- },
- "258973": {
-  "status": "notfound"
- },
- "259089": {
-  "status": "notfound"
+ "257489": {
+  "status": "found",
+  "qid": "Q27909473",
+  "title": "Musa Al-Taamari",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19509",
+  "p54Start": "2025-00-00",
+  "p54Club": "Stade Rennais F.C."
  },
  "259131": {
-  "status": "notfound"
- },
- "259208": {
-  "status": "notfound"
+  "status": "found",
+  "qid": "Q34058084",
+  "title": "Saša Kalajdžić",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q686826",
+  "p54Start": "0000",
+  "p54Club": "First Vienna FC"
  },
  "259520": {
-  "status": "notfound"
- },
- "259916": {
   "status": "notfound"
  },
  "259960": {
@@ -251,2404 +434,3393 @@
  "260171": {
   "status": "notfound"
  },
- "261186": {
-  "status": "budget"
- },
  "262471": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q40854285",
+  "title": "Jeredy Hilterman",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q105844",
+  "p54Start": "2024-07-02",
+  "p54Club": "Arminia Bielefeld"
  },
  "264656": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q42368767",
+  "title": "Apostolos Stamatelopoulos",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q354059",
+  "p54Start": "0000",
+  "p54Club": "Adelaide United Football Club"
  },
  "265969": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q50820392",
+  "title": "César Huerta",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q503321",
+  "p54Start": "0000",
+  "p54Club": "C.D. Guadalajara"
  },
  "266593": {
-  "status": "budget"
- },
- "267325": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q57409030",
+  "title": "Ibrahim Sadiq",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q642408",
+  "p54Start": "2026-00-00",
+  "p54Club": "Colorado Rapids"
  },
  "269844": {
-  "status": "budget"
- },
- "270564": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q61460651",
+  "title": "Gabriel Martinelli",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q73965",
+  "p54Start": "2026-09-00",
+  "p54Club": "Al Hilal SFC"
  },
  "270887": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q76761296",
+  "title": "Devid Eugene Bouah",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q2739",
+  "p54Start": "0000",
+  "p54Club": "AS Roma"
  },
  "271218": {
-  "status": "budget"
- },
- "272404": {
-  "status": "budget"
- },
- "272722": {
-  "status": "budget"
- },
- "274853": {
-  "status": "budget"
- },
- "275833": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q56250360",
+  "title": "Jordan Beyer",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q151747",
+  "p54Start": "0000",
+  "p54Club": "Fortuna Düsseldorf"
  },
  "276334": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q63718477",
+  "title": "Loïc Mbe Soh",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q483020",
+  "p54Start": "0000",
+  "p54Club": "Paris Saint-Germain FC"
  },
  "276636": {
-  "status": "budget"
- },
- "276724": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q42909631",
+  "title": "Kike Pérez",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1908962",
+  "p54Start": "0000",
+  "p54Club": "Rayo Vallecano B"
  },
  "276831": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q55956377",
+  "title": "Marius Mouandilmadji",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q128446",
+  "p54Start": "0000",
+  "p54Club": "FC Porto"
  },
- "277172": {
-  "status": "budget"
- },
- "277870": {
-  "status": "budget"
- },
- "279699": {
-  "status": "budget"
+ "279756": {
+  "status": "found",
+  "qid": "Q61594873",
+  "title": "Elias Sørensen",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19575",
+  "p54Start": "2019-08-16",
+  "p54Club": "Carlisle United F.C."
  },
  "279899": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q116992476",
+  "title": "Jesús de Miguel",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "280466": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q60047729",
+  "title": "Eros Maddy",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1770361",
+  "p54Start": "0000",
+  "p54Club": "Jong Ajax"
  },
- "280650": {
-  "status": "budget"
- },
- "280711": {
-  "status": "budget"
- },
- "28261": {
-  "status": "budget"
- },
- "282672": {
-  "status": "budget"
- },
- "283189": {
-  "status": "budget"
+ "282682": {
+  "status": "notfound"
  },
  "283699": {
-  "status": "budget"
- },
- "283859": {
-  "status": "budget"
- },
- "283930": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q60676070",
+  "title": "Imrân Louza",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q4122219",
+  "p54Start": "2026-08-28",
+  "p54Club": "Panathinaikos F.C."
  },
  "284591": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q60484119",
+  "title": "Ki-Jana Hoever",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19500",
+  "p54Start": "0000",
+  "p54Club": "Wolverhampton Wanderers F.C."
+ },
+ "284787": {
+  "status": "notfound"
  },
  "285141": {
-  "status": "budget"
+  "status": "notfound"
  },
- "285756": {
-  "status": "budget"
- },
- "286109": {
-  "status": "budget"
+ "286774": {
+  "status": "found",
+  "qid": "Q86218147",
+  "title": "Gabriel Slonina",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "286901": {
-  "status": "budget"
- },
- "288361": {
-  "status": "budget"
+  "status": "notfound"
  },
  "288897": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q66818509",
+  "title": "Vitinha",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q483020",
+  "p54Start": "2022-00-00",
+  "p54Club": "Paris Saint-Germain FC"
  },
  "290074": {
-  "status": "budget"
+  "status": "notfound"
  },
  "290135": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q98696683",
+  "title": "Lucas Calegari",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q204357",
+  "p54Start": "2026-00-00",
+  "p54Club": "LA Galaxy"
  },
  "290216": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q65766558",
+  "title": "Blaž Kramer",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q206692",
+  "p54Start": "0000",
+  "p54Club": "FC Zürich"
  },
  "290591": {
-  "status": "budget"
- },
- "291438": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q96396963",
+  "title": "Nuno Mendes (footballer, born 2002)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q483020",
+  "p54Start": "2022-00-00",
+  "p54Club": "Paris Saint-Germain FC"
  },
  "291552": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q108109586",
+  "title": "Azzedine Ounahi",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q4122219",
+  "p54Start": "2026-09-02",
+  "p54Club": "Panathinaikos F.C."
  },
  "291742": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q66432195",
+  "title": "Sami Lahssaini",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "291812": {
-  "status": "budget"
+  "status": "notfound"
  },
  "292002": {
-  "status": "budget"
- },
- "292221": {
-  "status": "budget"
- },
- "292223": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q66448895",
+  "title": "Morgan Whittaker",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q642408",
+  "p54Start": "2026-00-00",
+  "p54Club": "Colorado Rapids"
  },
  "292393": {
-  "status": "budget"
- },
- "297239": {
-  "status": "budget"
- },
- "297350": {
-  "status": "budget"
- },
- "297569": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q66712877",
+  "title": "Neraysho Kasanwirjo",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q81888",
+  "p54Start": "0000",
+  "p54Club": "AFC Ajax"
  },
  "298877": {
-  "status": "budget"
+  "status": "notfound"
  },
- "299457": {
-  "status": "budget"
- },
- "299935": {
-  "status": "budget"
- },
- "300471": {
-  "status": "budget"
- },
- "300966": {
-  "status": "budget"
- },
- "301319": {
-  "status": "budget"
+ "300216": {
+  "status": "notfound"
  },
  "303110": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q98066960",
+  "title": "Tanto Olaofe",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "303122": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q88969536",
+  "title": "Husniddin Aliqulov",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "303328": {
-  "status": "budget"
- },
- "304795": {
-  "status": "budget"
- },
- "305565": {
-  "status": "budget"
- },
- "306334": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q101247266",
+  "title": "Anthony Valencia",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q732002",
+  "p54Start": "2022-07-01",
+  "p54Club": "Royal Antwerp F.C."
  },
  "306435": {
-  "status": "budget"
- },
- "306653": {
-  "status": "budget"
- },
- "306811": {
-  "status": "budget"
- },
- "307930": {
-  "status": "budget"
+  "status": "notfound"
  },
  "308016": {
-  "status": "budget"
+  "status": "notfound"
  },
  "308139": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q99657671",
+  "title": "Yegor Prutsev",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q54834034",
+  "p54Start": "0000",
+  "p54Club": "PFC Sochi"
  },
- "308243": {
-  "status": "budget"
+ "308417": {
+  "status": "notfound"
  },
- "308276": {
-  "status": "budget"
+ "308453": {
+  "status": "notfound"
  },
- "308509": {
-  "status": "budget"
+ "308603": {
+  "status": "found",
+  "qid": "Q100708799",
+  "title": "Heorhiy Sudakov",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q131499",
+  "p54Start": "2026-00-00",
+  "p54Club": "S.L. Benfica"
  },
  "3094483": {
-  "status": "budget"
+  "status": "notfound"
  },
  "309575": {
-  "status": "budget"
- },
- "3098291": {
-  "status": "budget"
- },
- "31006": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q101070061",
+  "title": "Facundo Cáseres",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "3100742": {
-  "status": "budget"
+  "status": "notfound"
  },
  "3100786": {
-  "status": "budget"
- },
- "3100789": {
-  "status": "budget"
+  "status": "notfound"
  },
  "3100792": {
-  "status": "budget"
- },
- "310231": {
-  "status": "budget"
- },
- "310640": {
-  "status": "budget"
- },
- "310698": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q135957626",
+  "title": "Germain Milla",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q2311865",
+  "p54Start": "2022-00-00",
+  "p54Club": "RC Celta Fortuna"
  },
  "310837": {
-  "status": "budget"
- },
- "310859": {
-  "status": "budget"
+  "status": "notfound"
  },
  "311586": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q115057117",
+  "title": "Nacho Martín (footballer, born 2002)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "311996": {
-  "status": "budget"
- },
- "312141": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q104383796",
+  "title": "John Chetauya",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "3129085": {
-  "status": "budget"
+  "status": "notfound"
  },
  "313006": {
-  "status": "budget"
+  "status": "notfound"
+ },
+ "313024": {
+  "status": "found",
+  "qid": "Q47464997",
+  "title": "Alemão (footballer, born 1998)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q271574",
+  "p54Start": "2023-00-00",
+  "p54Club": "Real Oviedo"
  },
  "313053": {
-  "status": "budget"
- },
- "314183": {
-  "status": "budget"
- },
- "315460": {
-  "status": "budget"
- },
- "316278": {
-  "status": "budget"
- },
- "317493": {
-  "status": "budget"
- },
- "318374": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q103845969",
+  "title": "John Patrick (footballer, born 2003)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "319094": {
-  "status": "budget"
- },
- "321101": {
-  "status": "budget"
+  "status": "notfound"
  },
  "321999": {
-  "status": "budget"
+  "status": "notfound"
  },
- "322244": {
-  "status": "budget"
- },
- "323056": {
-  "status": "budget"
+ "322100": {
+  "status": "found",
+  "qid": "Q104903364",
+  "title": "Rui Modesto",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q196107",
+  "p54Start": "2026-00-00",
+  "p54Club": "Vancouver Whitecaps FC"
  },
  "324487": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q105956320",
+  "title": "Vando Félix",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "324643": {
-  "status": "budget"
- },
- "324766": {
-  "status": "budget"
- },
- "324811": {
-  "status": "budget"
- },
- "324895": {
-  "status": "budget"
- },
- "325043": {
-  "status": "budget"
- },
- "325600": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q107697575",
+  "title": "Fabio Tito",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "326234": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q124042029",
+  "title": "Yago Santiago",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "328005": {
-  "status": "budget"
+  "status": "notfound"
  },
- "328022": {
-  "status": "budget"
- },
- "328289": {
-  "status": "budget"
+ "328052": {
+  "status": "notfound"
  },
  "328957": {
-  "status": "budget"
+  "status": "notfound"
  },
  "328982": {
-  "status": "budget"
- },
- "329031": {
-  "status": "budget"
+  "status": "notfound"
  },
  "330170": {
-  "status": "budget"
- },
- "330230": {
-  "status": "budget"
- },
- "330271": {
-  "status": "budget"
- },
- "330607": {
-  "status": "budget"
- },
- "330722": {
-  "status": "budget"
+  "status": "notfound"
  },
  "331297": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q114436146",
+  "title": "Silas Ostrzinski",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q41420",
+  "p54Start": "2018-00-00",
+  "p54Club": "Borussia Dortmund"
  },
  "331411": {
-  "status": "budget"
+  "status": "notfound"
  },
- "331586": {
-  "status": "budget"
+ "331530": {
+  "status": "found",
+  "qid": "Q117822385",
+  "title": "Kevin Sánchez",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "331644": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q109947450",
+  "title": "Yadaly Diaby",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q196107",
+  "p54Start": "2026-00-00",
+  "p54Club": "Vancouver Whitecaps FC"
  },
- "332687": {
-  "status": "budget"
- },
- "332870": {
-  "status": "budget"
- },
- "333091": {
-  "status": "budget"
- },
- "333236": {
-  "status": "budget"
- },
- "333328": {
-  "status": "budget"
- },
- "333760": {
-  "status": "budget"
+ "332709": {
+  "status": "notfound"
  },
  "334163": {
-  "status": "budget"
- },
- "334268": {
-  "status": "budget"
- },
- "334280": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q113894431",
+  "title": "Kike Salas",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "336547": {
-  "status": "budget"
+  "status": "notfound"
  },
  "338876": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q123383036",
+  "title": "Jair Cunha",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19490",
+  "p54Start": "2025-00-00",
+  "p54Club": "Nottingham Forest F.C."
  },
  "339951": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q111609871",
+  "title": "Noah Mawete",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
- "340560": {
-  "status": "budget"
- },
- "340741": {
-  "status": "budget"
+ "341736": {
+  "status": "found",
+  "qid": "Q116447721",
+  "title": "Gustavo Puerta",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19628",
+  "p54Start": "2026-09-01",
+  "p54Club": "Olympiacos F.C."
  },
  "341774": {
-  "status": "budget"
- },
- "341950": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q110495913",
+  "title": "Alan Matturro",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q172969",
+  "p54Start": "2026-08-00",
+  "p54Club": "FC Shakhtar Donetsk"
  },
  "343579": {
-  "status": "budget"
+  "status": "notfound"
  },
  "344197": {
-  "status": "budget"
+  "status": "notfound"
  },
  "344231": {
-  "status": "budget"
- },
- "344518": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q113510074",
+  "title": "Khalil Fayad",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "345509": {
-  "status": "budget"
- },
- "345526": {
-  "status": "budget"
- },
- "346111": {
-  "status": "budget"
- },
- "346396": {
-  "status": "budget"
+  "status": "notfound"
  },
  "346458": {
-  "status": "budget"
- },
- "346661": {
-  "status": "budget"
- },
- "346792": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q113416406",
+  "title": "Mehdi Baaloudj",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "347069": {
-  "status": "budget"
+  "status": "notfound"
  },
  "347263": {
-  "status": "budget"
- },
- "347314": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q133281377",
+  "title": "Julian Oerip",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "347344": {
-  "status": "budget"
- },
- "349421": {
-  "status": "budget"
- },
- "351867": {
-  "status": "budget"
+  "status": "notfound"
  },
  "352535": {
-  "status": "budget"
- },
- "352880": {
-  "status": "budget"
+  "status": "notfound"
  },
  "352909": {
-  "status": "budget"
- },
- "353477": {
-  "status": "budget"
- },
- "353736": {
-  "status": "budget"
+  "status": "notfound"
  },
  "354041": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q131737599",
+  "title": "Tincho Conde",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "354100": {
-  "status": "budget"
+  "status": "notfound"
  },
  "354257": {
-  "status": "budget"
+  "status": "notfound"
  },
  "354402": {
-  "status": "budget"
+  "status": "notfound"
  },
- "354450": {
-  "status": "budget"
- },
- "354937": {
-  "status": "budget"
- },
- "355470": {
-  "status": "budget"
+ "354646": {
+  "status": "found",
+  "qid": "Q116760254",
+  "title": "Dani Barcia",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q8760",
+  "p54Start": "2023-00-00",
+  "p54Club": "Deportivo de A Coruña"
  },
  "355902": {
-  "status": "budget"
+  "status": "notfound"
  },
  "356107": {
-  "status": "budget"
+  "status": "notfound"
  },
- "357006": {
-  "status": "budget"
- },
- "357512": {
-  "status": "budget"
- },
- "359647": {
-  "status": "budget"
+ "357858": {
+  "status": "found",
+  "qid": "Q118918027",
+  "title": "Rafa (footballer, born 2003)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "359675": {
-  "status": "budget"
+  "status": "notfound"
  },
  "360221": {
-  "status": "budget"
- },
- "360439": {
-  "status": "budget"
- },
- "361455": {
-  "status": "budget"
+  "status": "notfound"
  },
  "361506": {
-  "status": "budget"
+  "status": "notfound"
  },
  "361534": {
-  "status": "budget"
+  "status": "notfound"
  },
  "362072": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q132303559",
+  "title": "Paul Reverson",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "362606": {
-  "status": "budget"
+  "status": "notfound"
  },
- "362901": {
-  "status": "budget"
+ "363412": {
+  "status": "notfound"
  },
- "363127": {
-  "status": "budget"
- },
- "363516": {
-  "status": "budget"
+ "364234": {
+  "status": "found",
+  "qid": "Q129188320",
+  "title": "Abdoul Karim Traoré",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q74030",
+  "p54Start": "0000",
+  "p54Club": "Football Bourg-en-Bresse Péronnas 01"
  },
  "364592": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q65029781",
+  "title": "Johan Gomez",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q308683",
+  "p54Start": "2026-00-00",
+  "p54Club": "Chicago Fire FC"
  },
- "364607": {
-  "status": "budget"
- },
- "364646": {
-  "status": "budget"
- },
- "365027": {
-  "status": "budget"
- },
- "365338": {
-  "status": "budget"
+ "364642": {
+  "status": "notfound"
  },
  "365842": {
-  "status": "budget"
- },
- "366814": {
-  "status": "budget"
- },
- "367299": {
-  "status": "budget"
- },
- "367430": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q124097957",
+  "title": "Clinton Nsiala",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "367634": {
-  "status": "budget"
+  "status": "notfound"
  },
  "367664": {
-  "status": "budget"
- },
- "367718": {
-  "status": "budget"
- },
- "368318": {
-  "status": "budget"
+  "status": "notfound"
  },
  "368324": {
-  "status": "budget"
- },
- "368542": {
-  "status": "budget"
- },
- "368593": {
-  "status": "budget"
- },
- "369486": {
-  "status": "budget"
+  "status": "notfound"
  },
  "371556": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q123456808",
+  "title": "Yaya Diémé",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
- "371984": {
-  "status": "budget"
+ "371566": {
+  "status": "notfound"
  },
- "372037": {
-  "status": "budget"
+ "372260": {
+  "status": "found",
+  "qid": "Q123594157",
+  "title": "Aboubakar Nagida",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "3731": {
-  "status": "budget"
- },
- "373375": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q116147120",
+  "title": "Carlos Álvarez (footballer, born 2003)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q459090",
+  "p54Start": "2026-00-00",
+  "p54Club": "Club América"
  },
  "376166": {
-  "status": "budget"
- },
- "376208": {
-  "status": "budget"
- },
- "376231": {
-  "status": "budget"
- },
- "376625": {
-  "status": "budget"
- },
- "377495": {
-  "status": "budget"
+  "status": "notfound"
  },
  "377594": {
-  "status": "budget"
+  "status": "notfound"
  },
  "377844": {
-  "status": "budget"
- },
- "377887": {
-  "status": "budget"
- },
- "377891": {
-  "status": "budget"
+  "status": "notfound"
  },
  "378250": {
-  "status": "budget"
- },
- "378369": {
-  "status": "budget"
- },
- "379052": {
-  "status": "budget"
+  "status": "notfound"
  },
  "379304": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q126180961",
+  "title": "Motez Nourani",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "379459": {
-  "status": "budget"
+  "status": "notfound"
  },
  "379808": {
-  "status": "budget"
- },
- "380320": {
-  "status": "budget"
- },
- "380942": {
-  "status": "budget"
- },
- "380970": {
-  "status": "budget"
- },
- "381534": {
-  "status": "budget"
- },
- "383912": {
-  "status": "budget"
- },
- "384155": {
-  "status": "budget"
+  "status": "notfound"
  },
  "384284": {
-  "status": "budget"
- },
- "384986": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q136432735",
+  "title": "Dakarai Mafico",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "385207": {
-  "status": "budget"
- },
- "385839": {
-  "status": "budget"
+  "status": "notfound"
  },
  "386300": {
-  "status": "budget"
+  "status": "notfound"
  },
- "386853": {
-  "status": "budget"
- },
- "387460": {
-  "status": "budget"
- },
- "387972": {
-  "status": "budget"
- },
- "388329": {
-  "status": "budget"
+ "388585": {
+  "status": "notfound"
  },
  "388593": {
-  "status": "budget"
+  "status": "notfound"
  },
  "388660": {
-  "status": "budget"
+  "status": "notfound"
  },
  "388667": {
-  "status": "budget"
+  "status": "notfound"
  },
  "388668": {
-  "status": "budget"
+  "status": "notfound"
  },
  "388678": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q129870511",
+  "title": "Jan Faberski",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "388684": {
-  "status": "budget"
+  "status": "notfound"
  },
  "388809": {
-  "status": "budget"
- },
- "388879": {
-  "status": "budget"
- },
- "389254": {
-  "status": "budget"
+  "status": "notfound"
  },
  "389772": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q131746697",
+  "title": "Jónatas Noro",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "390071": {
-  "status": "budget"
- },
- "390611": {
-  "status": "budget"
- },
- "390669": {
-  "status": "budget"
- },
- "392584": {
-  "status": "budget"
- },
- "392690": {
-  "status": "budget"
- },
- "393321": {
-  "status": "budget"
- },
- "393429": {
-  "status": "budget"
- },
- "393721": {
-  "status": "budget"
- },
- "394309": {
-  "status": "budget"
- },
- "394413": {
-  "status": "budget"
- },
- "394419": {
-  "status": "budget"
- },
- "394501": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q133454867",
+  "title": "Jinairo Johnson",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "395146": {
-  "status": "budget"
- },
- "395342": {
-  "status": "budget"
+  "status": "notfound"
  },
  "395979": {
-  "status": "budget"
+  "status": "notfound"
  },
- "396561": {
-  "status": "budget"
- },
- "396599": {
-  "status": "budget"
- },
- "396620": {
-  "status": "budget"
- },
- "396743": {
-  "status": "budget"
+ "397194": {
+  "status": "found",
+  "qid": "Q138007148",
+  "title": "Jelani Seedorf",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1071713",
+  "p54Start": "2026-02-03",
+  "p54Club": "SC Telstar"
  },
  "397219": {
-  "status": "budget"
- },
- "397289": {
-  "status": "budget"
- },
- "397317": {
-  "status": "budget"
- },
- "397327": {
-  "status": "budget"
- },
- "397384": {
-  "status": "budget"
- },
- "397394": {
-  "status": "budget"
- },
- "397400": {
-  "status": "budget"
- },
- "397408": {
-  "status": "budget"
- },
- "397493": {
-  "status": "budget"
- },
- "397656": {
-  "status": "budget"
- },
- "398044": {
-  "status": "budget"
- },
- "398048": {
-  "status": "budget"
- },
- "398054": {
-  "status": "budget"
+  "status": "notfound"
  },
  "398182": {
-  "status": "budget"
- },
- "398386": {
-  "status": "budget"
- },
- "398777": {
-  "status": "budget"
- },
- "399213": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q136440065",
+  "title": "Ollie Bostock",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "399246": {
-  "status": "budget"
- },
- "399248": {
-  "status": "budget"
- },
- "399284": {
-  "status": "budget"
- },
- "399428": {
-  "status": "budget"
- },
- "399545": {
-  "status": "budget"
- },
- "399746": {
-  "status": "budget"
+  "status": "notfound"
  },
  "400957": {
-  "status": "budget"
- },
- "401048": {
-  "status": "budget"
+  "status": "notfound"
  },
  "401308": {
-  "status": "budget"
- },
- "401410": {
-  "status": "budget"
- },
- "401714": {
-  "status": "budget"
- },
- "402295": {
-  "status": "budget"
+  "status": "notfound"
  },
  "402948": {
-  "status": "budget"
- },
- "402998": {
-  "status": "budget"
- },
- "403528": {
-  "status": "budget"
- },
- "403741": {
-  "status": "budget"
- },
- "403802": {
-  "status": "budget"
- },
- "403878": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q136309441",
+  "title": "Mathys De Carvalho",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "403880": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q134725459",
+  "title": "Zeega",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "403895": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q135253353",
+  "title": "Armando Güner",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q319699",
+  "p54Start": "0000",
+  "p54Club": "Germany national under-17 association football team"
  },
  "403896": {
-  "status": "budget"
- },
- "403998": {
-  "status": "budget"
- },
- "404381": {
-  "status": "budget"
- },
- "404548": {
-  "status": "budget"
- },
- "405541": {
-  "status": "budget"
+  "status": "notfound"
  },
  "405542": {
-  "status": "budget"
- },
- "406200": {
-  "status": "budget"
+  "status": "notfound"
  },
  "406247": {
-  "status": "budget"
- },
- "406470": {
-  "status": "budget"
- },
- "406474": {
-  "status": "budget"
+  "status": "notfound"
  },
  "406780": {
-  "status": "budget"
+  "status": "notfound"
  },
  "406913": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q137187852",
+  "title": "Pharell Nash",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q81888",
+  "p54Start": "2025-00-00",
+  "p54Club": "AFC Ajax"
  },
  "406925": {
-  "status": "budget"
- },
- "406998": {
-  "status": "budget"
+  "status": "notfound"
  },
  "407207": {
-  "status": "budget"
+  "status": "notfound"
  },
  "407583": {
-  "status": "budget"
+  "status": "notfound"
  },
  "407584": {
-  "status": "budget"
- },
- "407614": {
-  "status": "budget"
+  "status": "notfound"
  },
  "407737": {
-  "status": "budget"
- },
- "408053": {
-  "status": "budget"
- },
- "408314": {
-  "status": "budget"
+  "status": "notfound"
  },
  "408339": {
-  "status": "budget"
+  "status": "notfound"
  },
  "408489": {
-  "status": "budget"
+  "status": "notfound"
  },
  "408556": {
-  "status": "budget"
- },
- "408568": {
-  "status": "budget"
- },
- "408619": {
-  "status": "budget"
+  "status": "notfound"
  },
  "408701": {
-  "status": "budget"
+  "status": "notfound"
  },
  "408764": {
-  "status": "budget"
- },
- "408785": {
-  "status": "budget"
- },
- "408786": {
-  "status": "budget"
+  "status": "notfound"
  },
  "408790": {
-  "status": "budget"
- },
- "409656": {
-  "status": "budget"
- },
- "409658": {
-  "status": "budget"
- },
- "409687": {
-  "status": "budget"
+  "status": "notfound"
  },
  "409924": {
-  "status": "budget"
- },
- "410126": {
-  "status": "budget"
- },
- "410533": {
-  "status": "budget"
- },
- "410536": {
-  "status": "budget"
- },
- "410646": {
-  "status": "budget"
- },
- "410687": {
-  "status": "budget"
+  "status": "notfound"
  },
  "410797": {
-  "status": "budget"
- },
- "410817": {
-  "status": "budget"
- },
- "411027": {
-  "status": "budget"
+  "status": "notfound"
  },
  "411167": {
-  "status": "budget"
+  "status": "notfound"
  },
  "411353": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q141551463",
+  "title": "Gonçalo Moreira",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
- "411888": {
-  "status": "budget"
- },
- "413837": {
-  "status": "budget"
- },
- "413839": {
-  "status": "budget"
- },
- "413856": {
-  "status": "budget"
+ "412135": {
+  "status": "notfound"
  },
  "414184": {
-  "status": "budget"
+  "status": "notfound"
  },
- "414398": {
-  "status": "budget"
+ "414316": {
+  "status": "found",
+  "qid": "Q137117970",
+  "title": "Miguel Figueiredo",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "414501": {
-  "status": "budget"
+  "status": "notfound"
  },
  "414523": {
-  "status": "budget"
- },
- "414526": {
-  "status": "budget"
- },
- "415129": {
-  "status": "budget"
- },
- "415149": {
-  "status": "budget"
+  "status": "notfound"
  },
  "415191": {
-  "status": "budget"
- },
- "415335": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q141315971",
+  "title": "Jerayno Schaken",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "415441": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q137701378",
+  "title": "Unax Ayo",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1067750",
+  "p54Start": "2026-00-00",
+  "p54Club": "Real Sociedad B"
+ },
+ "415735": {
+  "status": "found",
+  "qid": "Q137425109",
+  "title": "Noé Carrillo",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1705764",
+  "p54Start": "2024-00-00",
+  "p54Club": "Deportivo Fabril"
  },
  "415928": {
-  "status": "budget"
- },
- "415930": {
-  "status": "budget"
+  "status": "notfound"
  },
  "416391": {
-  "status": "budget"
- },
- "416420": {
-  "status": "budget"
+  "status": "notfound"
  },
  "416460": {
-  "status": "budget"
+  "status": "notfound"
  },
  "416475": {
-  "status": "budget"
- },
- "417258": {
-  "status": "budget"
- },
- "417372": {
-  "status": "budget"
+  "status": "notfound"
  },
  "417377": {
-  "status": "budget"
- },
- "417499": {
-  "status": "budget"
- },
- "417618": {
-  "status": "budget"
- },
- "417825": {
-  "status": "budget"
+  "status": "notfound"
  },
  "418321": {
-  "status": "budget"
- },
- "418567": {
-  "status": "budget"
- },
- "41966": {
-  "status": "budget"
- },
- "419914": {
-  "status": "budget"
- },
- "420467": {
-  "status": "budget"
+  "status": "notfound"
  },
  "421271": {
-  "status": "budget"
+  "status": "notfound"
  },
  "421976": {
-  "status": "budget"
+  "status": "notfound"
  },
- "421996": {
-  "status": "budget"
- },
- "422110": {
-  "status": "budget"
- },
- "85679": {
-  "status": "budget"
+ "77072": {
+  "status": "found",
+  "qid": "Q27995843",
+  "title": "Mark McKenzie (soccer, born 1999)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19518",
+  "p54Start": "2024-00-00",
+  "p54Club": "Toulouse FC"
  },
  "87482": {
-  "status": "budget"
+  "status": "notfound"
  },
  "89216": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q5479551",
+  "title": "Francesco Rossi (footballer, born 1991)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q289656",
+  "p54Start": "2015-01-01",
+  "p54Club": "A.C. Prato"
  },
  "99607": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q141104468",
+  "title": "Thierry Tazemeta (footballer, born 2007)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-143076": {
-  "status": "budget"
- },
- "ea-173004": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q965846",
+  "title": "Papu Gómez",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q107041297",
+  "p54Start": "2026-09-28",
+  "p54Club": "Forte Virtus FC"
  },
  "ea-185172": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q930346",
+  "title": "Vincenzo Fiorillo",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1422",
+  "p54Start": "2014-01-01",
+  "p54Club": "Juventus FC"
  },
  "ea-189558": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q2637408",
+  "title": "Bartosz Salamon",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q13385",
+  "p54Start": "0000",
+  "p54Club": "Ars et Labor Ferrara Calcio"
  },
  "ea-195065": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q2056302",
+  "title": "Geoffry Hairemans",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q113000",
+  "p54Start": "2019-09-02",
+  "p54Club": "KV Mechelen"
  },
  "ea-196318": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q472488",
+  "title": "Serdar Gürler",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q641373",
+  "p54Start": "2016-01-01",
+  "p54Club": "Gençlerbirliği S.K."
  },
- "ea-199027": {
-  "status": "budget"
+ "ea-200746": {
+  "status": "found",
+  "qid": "Q6245542",
+  "title": "John Lundstram",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q48946",
+  "p54Start": "2015-01-01",
+  "p54Club": "Oxford United F.C."
  },
  "ea-200778": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q5201080",
+  "title": "Cyrus Christie",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q560392",
+  "p54Start": "2026-09-01",
+  "p54Club": "Hanoi FC"
  },
  "ea-202048": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q723606",
+  "title": "Conor Coady",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-202651": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q247708",
+  "title": "Suso (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q460448",
+  "p54Start": "2025-00-00",
+  "p54Club": "Cádiz Club de Fútbol"
  },
  "ea-203733": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q18637524",
+  "title": "José Ángel (footballer, born 1992)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q8760",
+  "p54Start": "2023-00-00",
+  "p54Club": "Deportivo de A Coruña"
  },
  "ea-203780": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q3090268",
+  "title": "Frédéric Veseli",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q652516",
+  "p54Start": "2022-08-00",
+  "p54Club": "Benevento Calcio"
  },
  "ea-204219": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q21621550",
+  "title": "Adam Jackson",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19592",
+  "p54Start": "2015-01-01",
+  "p54Club": "Hartlepool United F.C."
  },
  "ea-204308": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q2015476",
+  "title": "Hendrik Van Crombrugge",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q216032",
+  "p54Start": "2023-07-18",
+  "p54Club": "K.R.C. Genk"
  },
  "ea-210108": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q5365513",
+  "title": "Elliot Lee",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19578",
+  "p54Start": "2016-01-01",
+  "p54Club": "Colchester United F.C."
+ },
+ "ea-210413": {
+  "status": "found",
+  "qid": "Q795017",
+  "title": "Alessio Romagnoli",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q283545",
+  "p54Start": "2026-09-03",
+  "p54Club": "Al Sadd Sports Club"
  },
  "ea-212459": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q16230161",
+  "title": "Michele Cavion",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1422",
+  "p54Start": "2013-01-01",
+  "p54Club": "Juventus FC"
  },
  "ea-212523": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q9613708",
+  "title": "Talisca",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q429630",
+  "p54Start": "2026-09-04",
+  "p54Club": "Al Jazira Club"
  },
  "ea-212814": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q6298271",
+  "title": "João Mário (footballer, born January 1993)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q201584",
+  "p54Start": "2026-09-02",
+  "p54Club": "AEK Athens F.C."
  },
  "ea-218066": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q3303586",
+  "title": "Mbwana Samatta",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q328658",
+  "p54Start": "2025-08-05",
+  "p54Club": "Le Havre AC"
  },
  "ea-219581": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q18043942",
+  "title": "Samuel Gigot",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q29112",
+  "p54Start": "2018-06-00",
+  "p54Club": "Spartak Moscow"
  },
  "ea-219632": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q21055327",
+  "title": "Jacopo Manconi",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q289521",
+  "p54Start": "2016-01-01",
+  "p54Club": "AC Pavia 1911"
  },
  "ea-219985": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q2053358",
+  "title": "Matías Vecino",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q8749",
+  "p54Start": "2026-00-00",
+  "p54Club": "RC Celta de Vigo"
  },
  "ea-220084": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q2672517",
+  "title": "César Falletti",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q8623",
+  "p54Start": "2013-01-01",
+  "p54Club": "Ternana Calcio"
  },
- "ea-224842": {
-  "status": "budget"
+ "ea-222982": {
+  "status": "found",
+  "qid": "Q18921447",
+  "title": "Alexis Blin",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q13391",
+  "p54Start": "2021-00-00",
+  "p54Club": "US Lecce"
  },
  "ea-225956": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q27671136",
+  "title": "David Akintola",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q867882",
+  "p54Start": "0000",
+  "p54Club": "Thisted FC"
  },
  "ea-226098": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q38265876",
+  "title": "Ferdinando Del Sole",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q2710",
+  "p54Start": "0000",
+  "p54Club": "Delfino Pescara 1936"
  },
  "ea-227508": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q19561514",
+  "title": "Gonzalo Melero",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q12168",
+  "p54Start": "2015-01-01",
+  "p54Club": "Sociedad Deportiva Ponferradina"
+ },
+ "ea-227558": {
+  "status": "found",
+  "qid": "Q21055234",
+  "title": "Jordan Pefok",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q208228",
+  "p54Start": "2015-01-01",
+  "p54Club": "Stade de Reims"
  },
  "ea-228378": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q19968713",
+  "title": "Antonino La Gumina",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q3873548",
+  "p54Start": "2016-01-01",
+  "p54Club": "Italy national under-20 football team"
  },
  "ea-229255": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-229925": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q66547861",
+  "title": "Erik Wekesser",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q8466",
+  "p54Start": "0000",
+  "p54Club": "1. FC Kaiserslautern"
  },
  "ea-230767": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q18394009",
+  "title": "Renato Sanches",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-230857": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q23007684",
+  "title": "Nuno da Costa",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q212269",
+  "p54Start": "2015-01-01",
+  "p54Club": "Valenciennes F.C."
  },
  "ea-231835": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q23007778",
+  "title": "Thomas Henry (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q916199",
+  "p54Start": "2019-01-17",
+  "p54Club": "Oud-Heverlee Leuven"
  },
  "ea-233053": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q22833412",
+  "title": "Amir Hadžiahmetović",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19477",
+  "p54Start": "2025-00-00",
+  "p54Club": "Hull City A.F.C."
  },
  "ea-233897": {
-  "status": "budget"
- },
- "ea-234457": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q27514535",
+  "title": "Mamadou Fall (footballer, born 1991)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19585",
+  "p54Start": "2016-06-30",
+  "p54Club": "Royal Charleroi S.C."
  },
  "ea-234772": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q23668318",
+  "title": "Salvi (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-235728": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q98795417",
+  "title": "Warren O'Hora",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q192597",
+  "p54Start": "0000",
+  "p54Club": "Hibernian F.C."
  },
  "ea-235740": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q20895984",
+  "title": "Alberto Paleari",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q16735576",
+  "p54Start": "2015-01-01",
+  "p54Club": "A.S. Giana Erminio"
  },
  "ea-236466": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q26033078",
+  "title": "Clément Michelin",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19518",
+  "p54Start": "0000",
+  "p54Club": "Toulouse FC"
  },
  "ea-236615": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q26270277",
+  "title": "Dante Rigo",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q209895",
+  "p54Start": "2019-07-01",
+  "p54Club": "Sparta Rotterdam"
  },
  "ea-236791": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q21293144",
+  "title": "Antonín Barák",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q131378",
+  "p54Start": "2026-09-04",
+  "p54Club": "APOEL F.C."
  },
  "ea-237382": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q28595310",
+  "title": "Filippo Melegoni",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q2074",
+  "p54Start": "2022-07-01",
+  "p54Club": "Genoa CFC"
  },
  "ea-237943": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q39526672",
+  "title": "Dan Scarr",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1882874",
+  "p54Start": "0000",
+  "p54Club": "Worcester City F.C."
  },
  "ea-238749": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q30014707",
+  "title": "Mickaël Nadé",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19521",
+  "p54Start": "0000",
+  "p54Club": "AS Saint-Étienne"
  },
  "ea-238944": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q16745394",
+  "title": "Žan Majer",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q384850",
+  "p54Start": "2012-01-01",
+  "p54Club": "NK Domžale"
  },
  "ea-239371": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q61653521",
+  "title": "Issam El Maach",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1770361",
+  "p54Start": "0000",
+  "p54Club": "Jong Ajax"
  },
  "ea-239588": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q64010009",
+  "title": "Cristian Andreoni",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q6630",
+  "p54Start": "0000",
+  "p54Club": "Ascoli Calcio 1898 FC"
  },
  "ea-240653": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q47486516",
+  "title": "Alasana Manneh",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q7156",
+  "p54Start": "0000",
+  "p54Club": "FC Barcelona"
  },
  "ea-241494": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q99311305",
+  "title": "Moritz Jenz",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q190526",
+  "p54Start": "2026-00-00",
+  "p54Club": "BSC Young Boys"
  },
  "ea-242045": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q37810302",
+  "title": "Majeed Ashimeru",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q187528",
+  "p54Start": "2021-01-13",
+  "p54Club": "R.S.C. Anderlecht"
  },
  "ea-243048": {
-  "status": "budget"
- },
- "ea-243173": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q97059231",
+  "title": "Will Dennis",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-243481": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q59268631",
+  "title": "Marcus Holmgren Pedersen",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q19628",
+  "p54Start": "2026-08-29",
+  "p54Club": "Olympiacos F.C."
  },
  "ea-243527": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q39962715",
+  "title": "Fabrizio Caligara",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1900",
+  "p54Start": "0000",
+  "p54Club": "Cagliari Calcio"
  },
  "ea-243591": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q335005",
+  "title": "Fernando Andrade",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q844271",
+  "p54Start": "2012-01-01",
+  "p54Club": "Vissel Kobe"
  },
  "ea-243834": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q34718751",
+  "title": "Luka Ilić",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q332642",
+  "p54Start": "0000",
+  "p54Club": "NAC Breda"
  },
  "ea-244022": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q56253589",
+  "title": "Ibrahim Sissoko (footballer, born 1995)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q2619514",
+  "p54Start": "0000",
+  "p54Club": "AS Béziers"
  },
  "ea-244034": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q56738856",
+  "title": "David Kopacz",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q535785",
+  "p54Start": "2020-07-00",
+  "p54Club": "Würzburger Kickers"
  },
  "ea-244262": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q60792076",
+  "title": "Dinko Horkaš",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-244296": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q50822053",
+  "title": "Emil Riis",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q24689",
+  "p54Start": "0000",
+  "p54Club": "VVV-Venlo"
  },
  "ea-245632": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q59914958",
+  "title": "Miguel Morro",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q50602",
+  "p54Start": "0000",
+  "p54Club": "Manchester City F.C."
+ },
+ "ea-245770": {
+  "status": "found",
+  "qid": "Q40126643",
+  "title": "Denis Drăguș",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q179658",
+  "p54Start": "2026-09-00",
+  "p54Club": "FCSB"
  },
  "ea-246974": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q61645369",
+  "title": "Diogo Calila",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q216510",
+  "p54Start": "0000",
+  "p54Club": "C.F. Os Belenenses"
  },
  "ea-248157": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q60050644",
+  "title": "Murat Akpınar",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q192641",
+  "p54Start": "0000",
+  "p54Club": "Trabzonspor"
  },
  "ea-248711": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q105244533",
+  "title": "Allan Tchaptchet",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-251597": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q64031826",
+  "title": "Dominik Steczyk",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q3873552",
+  "p54Start": "0000",
+  "p54Club": "Poland national under-20 football team"
  },
  "ea-251823": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q66100215",
+  "title": "Ted Tattermusch",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q819400",
+  "p54Start": "0000",
+  "p54Club": "SV Meppen"
  },
  "ea-251927": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q28977147",
+  "title": "Giulio Favale",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q289613",
+  "p54Start": "0000",
+  "p54Club": "Pisa SC"
  },
  "ea-252308": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q16727312",
+  "title": "Al-Musrati",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q180305",
+  "p54Start": "2025-02-03",
+  "p54Club": "AS Monaco FC"
  },
  "ea-253152": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q73927451",
+  "title": "Vegard Erlien",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q10319",
+  "p54Start": "2026-00-00",
+  "p54Club": "Real Valladolid"
  },
  "ea-253464": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q99194103",
+  "title": "Malthe Højholt",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-254998": {
-  "status": "budget"
- },
- "ea-255377": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q107922258",
+  "title": "Noam Emeran",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1061627",
+  "p54Start": "2026-02-03",
+  "p54Club": "FC Emmen"
  },
  "ea-255400": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q86125373",
+  "title": "Anton Tanghe",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q370206",
+  "p54Start": "0000",
+  "p54Club": "KV Oostende"
  },
  "ea-255453": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q107987176",
+  "title": "Juan Manuel Cruz",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q8639",
+  "p54Start": "0000",
+  "p54Club": "Hellas Verona FC"
  },
  "ea-255934": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q86300746",
+  "title": "Jean Onana",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q172567",
+  "p54Start": "2023-07-00",
+  "p54Club": "Beşiktaş J.K."
  },
  "ea-256427": {
-  "status": "budget"
- },
- "ea-256610": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q105620373",
+  "title": "Mayckel Lahdo",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q460724",
+  "p54Start": "0000",
+  "p54Club": "Hammarby Fotboll"
  },
  "ea-257080": {
-  "status": "budget"
- },
- "ea-257105": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q97344563",
+  "title": "Marlon Mustapha",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-257307": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q100166444",
+  "title": "Nick Bätzner",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q155218",
+  "p54Start": "2026-08-30",
+  "p54Club": "Rot-Weiss Essen"
  },
  "ea-257411": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q98169658",
+  "title": "Samy Benchamma",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-257580": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q59914352",
+  "title": "Federico Brancolini",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-258390": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q21932130",
+  "title": "Ivo Grbić (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q181216",
+  "p54Start": "2014-01-01",
+  "p54Club": "HNK Hajduk Split"
  },
  "ea-258769": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q99302847",
+  "title": "Víctor Meseguer",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-259478": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q83788730",
+  "title": "Mathias Kjølø",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q3873545",
+  "p54Start": "0000",
+  "p54Club": "Norway national under-20 association football team"
  },
  "ea-260159": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q104214604",
+  "title": "Loris Mouyokolo",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q48911",
+  "p54Start": "2023-07-01",
+  "p54Club": "F.C. Lorient"
  },
  "ea-260398": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-260558": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q104814097",
+  "title": "Reda Khadra",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q723476",
+  "p54Start": "2026-00-00",
+  "p54Club": "Qarabağ FK"
  },
  "ea-260670": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q130331696",
+  "title": "Raúl Blanco (footballer, born 2001)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q10383",
+  "p54Start": "2025-00-00",
+  "p54Club": "AD Alcorcón"
  },
  "ea-260942": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q105575806",
+  "title": "David Datro Fofana",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q219235",
+  "p54Start": "2026-08-31",
+  "p54Club": "Servette FC"
  },
  "ea-261025": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q102362241",
+  "title": "Dane Scarlett",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q9653",
+  "p54Start": "2023-08-31",
+  "p54Club": "Ipswich Town F.C."
  },
  "ea-261456": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q107002583",
+  "title": "Sander Kartum",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q5971873",
+  "p54Start": "2012-00-00",
+  "p54Club": "IL Stjørdals-Blink"
  },
  "ea-261478": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q55357101",
+  "title": "Anastasios Douvikas",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1120838",
+  "p54Start": "2025-00-00",
+  "p54Club": "Como 1907"
  },
  "ea-262137": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q106766545",
+  "title": "Habib Keïta",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q704",
+  "p54Start": "0000",
+  "p54Club": "Olympique Lyonnais"
  },
  "ea-263677": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q112687080",
+  "title": "Moussa Diarra (footballer, born 2002)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-264168": {
-  "status": "budget"
- },
- "ea-264223": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-264402": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q109287396",
+  "title": "Flavio Bianchi",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-265658": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q109123066",
+  "title": "Eli King (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-265782": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q59914280",
+  "title": "Gianluca Saro",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-266031": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q110220403",
+  "title": "Rubén Iranzo",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q918044",
+  "p54Start": "0000",
+  "p54Club": "Valencia CF Mestalla"
  },
  "ea-266448": {
-  "status": "budget"
- },
- "ea-267849": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q106764896",
+  "title": "Amourricho van Axel Dongen",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-267958": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q110256215",
+  "title": "Tomás Mendes",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-268466": {
-  "status": "budget"
- },
- "ea-268550": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q64520297",
+  "title": "Sergio Kalaj",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q2609",
+  "p54Start": "0000",
+  "p54Club": "SS Lazio"
  },
  "ea-268704": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q109755373",
+  "title": "Davis Mensah",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-268800": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q53903538",
+  "title": "Emanuele Torrasi",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1543",
+  "p54Start": "0000",
+  "p54Club": "AC Milan"
  },
  "ea-269047": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q109133477",
+  "title": "Zalán Vancsa",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q385222",
+  "p54Start": "2022-11-00",
+  "p54Club": "Hungary national under-21 football team"
  },
  "ea-269120": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q106844239",
+  "title": "Nikolai Hopland",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q214992",
+  "p54Start": "0000",
+  "p54Club": "Aalesunds FK"
  },
  "ea-269836": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q113171080",
+  "title": "Emrecan Uzunhan",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-269951": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q114033812",
+  "title": "Thomas Kastanaras",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-269973": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q114353122",
+  "title": "Karol Borys",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-270557": {
-  "status": "budget"
- },
- "ea-270764": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-270840": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q113463035",
+  "title": "Mo Salah (footballer, born 2004)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-271191": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q117161105",
+  "title": "Joe Whitworth",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-271197": {
-  "status": "budget"
- },
- "ea-271359": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q65675678",
+  "title": "Lameck Banda",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q2817362",
+  "p54Start": "0000",
+  "p54Club": "FC Arsenal Tula"
  },
  "ea-271562": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q115206850",
+  "title": "MT (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-271675": {
-  "status": "budget"
- },
- "ea-271691": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-272486": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q116196823",
+  "title": "Diego Méndez",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-272862": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q121463467",
+  "title": "Mark O'Mahony",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-274448": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q104054517",
+  "title": "Mathijs Tielemans",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-274630": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-274915": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-275333": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q117838928",
+  "title": "Alberto Marí",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-275517": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q118368634",
+  "title": "Ben Hamed Touré",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-276543": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-276827": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q129668063",
+  "title": "Abdoulaye Kanté (footballer, born 2005)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-276952": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-277063": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-277512": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q121222291",
+  "title": "Caylan Vickers",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-277639": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q122935030",
+  "title": "Xavi Grande",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-277665": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-277769": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-277825": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-277922": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q118557695",
+  "title": "Kamari Doyle",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-277975": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-278014": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q89795267",
+  "title": "Alessandro Pio Riccio",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-278056": {
-  "status": "budget"
- },
- "ea-278168": {
-  "status": "budget"
- },
- "ea-278205": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-278231": {
-  "status": "budget"
- },
- "ea-278499": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q112042175",
+  "title": "Mario Domínguez (footballer, born 2004)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q918044",
+  "p54Start": "0000",
+  "p54Club": "Valencia CF Mestalla"
  },
  "ea-278976": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q131783219",
+  "title": "Peter Amoran",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-278997": {
-  "status": "budget"
- },
- "ea-279061": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q123249696",
+  "title": "Arda Kılıç",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-279144": {
-  "status": "budget"
- },
- "ea-279220": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q128773274",
+  "title": "Jaden Umeh",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-70092": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-70491": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q107481656",
+  "title": "Rafael Núñez (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q10512",
+  "p54Start": "2024-03-00",
+  "p54Club": "Elche CF"
  },
  "ea-70650": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-70806": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-70975": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-71956": {
-  "status": "budget"
- },
- "ea-72049": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q130300502",
+  "title": "Igor Tyjon",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-72107": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q125930118",
+  "title": "Koke Iglesias",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-72284": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q132126639",
+  "title": "Tyrese Hall",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-72410": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-72731": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-73004": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q130449502",
+  "title": "Filimon Gerezgiher",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-73059": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-73375": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q131820551",
+  "title": "Ismael Bekhoucha",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-73420": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-73470": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q115182910",
+  "title": "Vicko Ševelj",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-73558": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q127271981",
+  "title": "Aleksa Purić",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
- "ea-74043": {
-  "status": "budget"
+ "ea-73934": {
+  "status": "found",
+  "qid": "Q124041037",
+  "title": "Rubén López (footballer, born 2004)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-74045": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-74142": {
-  "status": "budget"
- },
- "ea-74304": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q130564681",
+  "title": "Diego León (footballer, born 2007)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-74323": {
-  "status": "budget"
- },
- "ea-74362": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-74475": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q129777758",
+  "title": "Herba Guirassy",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q192071",
+  "p54Start": "2024-08-18",
+  "p54Club": "FC Nantes"
  },
  "ea-74489": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-74507": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-74594": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-74604": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q130244366",
+  "title": "Oscar Naasei",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-75378": {
-  "status": "budget"
- },
- "ea-75449": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-75460": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-75660": {
-  "status": "budget"
- },
- "ea-75745": {
-  "status": "budget"
- },
- "ea-75767": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q137218247",
+  "title": "Samu Fernández",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-75819": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q111916223",
+  "title": "Jacopo Bacci",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-75822": {
-  "status": "budget"
- },
- "ea-75843": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q131372661",
+  "title": "Diego Pugno",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-76040": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q131727478",
+  "title": "Aymeric Faurand-Tournaire",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-76071": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-76225": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-76254": {
-  "status": "budget"
- },
- "ea-76255": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q131740039",
+  "title": "Remy Rees-Dottin",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-76553": {
-  "status": "budget"
- },
- "ea-76941": {
-  "status": "budget"
- },
- "ea-76968": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-76976": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q124639921",
+  "title": "Marc Giger",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q196160",
+  "p54Start": "2025-00-00",
+  "p54Club": "Royale Union Saint-Gilloise"
  },
  "ea-77438": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-78343": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q107119635",
+  "title": "Samuel Gueulette",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q680770",
+  "p54Start": "2026-09-00",
+  "p54Club": "FC UTA Arad"
  },
  "ea-78347": {
-  "status": "budget"
- },
- "ea-78670": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-78916": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q133518698",
+  "title": "Alfredo Agyeman",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-79042": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q134506447",
+  "title": "Soufiane Hetli",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-79222": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q124032626",
+  "title": "Jairo Noriega",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-79640": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-79661": {
-  "status": "budget"
+  "status": "notfound"
+ },
+ "ea-79828": {
+  "status": "found",
+  "qid": "Q135476935",
+  "title": "Ibrahima Diaby",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q364698",
+  "p54Start": "0000",
+  "p54Club": "Cercle Brugge K.S.V."
  },
  "ea-79949": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q28227732",
+  "title": "Tom Lang",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1090661",
+  "p54Start": "0000",
+  "p54Club": "Stranraer F.C."
  },
  "ea-80030": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80082": {
-  "status": "budget"
- },
- "ea-80096": {
-  "status": "budget"
- },
- "ea-80145": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q127377744",
+  "title": "Jalmaro Calvin",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-80155": {
-  "status": "budget"
- },
- "ea-80178": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80277": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80300": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q106092166",
+  "title": "Moussa Kyabou",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-80312": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80318": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80658": {
-  "status": "budget"
- },
- "ea-80691": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80694": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80772": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80774": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80775": {
-  "status": "budget"
- },
- "ea-80816": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80846": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-80888": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-81348": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-81515": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-81633": {
-  "status": "budget"
- },
- "ea-81823": {
-  "status": "budget"
- },
- "ea-82109": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-82334": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q136953295",
+  "title": "Alberto Morientes",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-82440": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q137662030",
+  "title": "Jorge Montes (footballer)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-82670": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q140633147",
+  "title": "Mamoudou Cissokho",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-82674": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q137370204",
+  "title": "Marcos Leiva",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
+ },
+ "ea-82746": {
+  "status": "found",
+  "qid": "Q136677136",
+  "title": "Salvador Blopa",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-82815": {
-  "status": "budget"
- },
- "ea-82934": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q137363014",
+  "title": "Joél Drakes-Thomas",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-83028": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q141182441",
+  "title": "Oliver Irow",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-83067": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q136802971",
+  "title": "Gift Siame",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-83091": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q139913206",
+  "title": "Pello Arana",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1067750",
+  "p54Start": "2026-00-00",
+  "p54Club": "Real Sociedad B"
  },
  "ea-83137": {
-  "status": "budget"
- },
- "ea-83205": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q132413182",
+  "title": "Suleman Sani",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-83277": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q138130631",
+  "title": "Álex Sánchez (footballer, born 2006)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-83813": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-84244": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-84466": {
-  "status": "budget"
- },
- "ea-85136": {
-  "status": "budget"
- },
- "ea-85230": {
-  "status": "budget"
- },
- "ea-85243": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-85567": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q132491933",
+  "title": "Ryan van de Pavert",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-85608": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-85652": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q139790713",
+  "title": "Dimitri Lucea",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-85894": {
-  "status": "budget"
- },
- "ea-86237": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q134612249",
+  "title": "Bernardo Lima",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-86270": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-86618": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-86619": {
-  "status": "budget"
+  "status": "notfound"
+ },
+ "ea-86724": {
+  "status": "found",
+  "qid": "Q135851491",
+  "title": "Bernard Somuah",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-86849": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-86852": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-86899": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q121789616",
+  "title": "Leon Lalić",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  },
  "ea-86975": {
-  "status": "budget"
- },
- "ea-86981": {
-  "status": "budget"
- },
- "ea-87005": {
-  "status": "budget"
- },
- "ea-87046": {
-  "status": "budget"
- },
- "ea-87073": {
-  "status": "budget"
- },
- "ea-87133": {
-  "status": "budget"
- },
- "ea-87134": {
-  "status": "budget"
- },
- "ea-87189": {
-  "status": "budget"
- },
- "ea-87310": {
-  "status": "budget"
- },
- "ea-87316": {
-  "status": "budget"
- },
- "ea-87422": {
-  "status": "budget"
- },
- "ea-87433": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-87449": {
-  "status": "budget"
- },
- "ea-87516": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-87666": {
-  "status": "budget"
- },
- "ea-87970": {
-  "status": "budget"
- },
- "ea-87977": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-88203": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-88331": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-88477": {
-  "status": "budget"
- },
- "ea-88499": {
-  "status": "budget"
- },
- "ea-88758": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-89021": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-89421": {
-  "status": "budget"
+  "status": "notfound"
  },
  "ea-89424": {
-  "status": "budget"
+  "status": "notfound"
  },
  "wd-Q1405670": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q1405670",
+  "title": "Ferdinand Oswald",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q686659",
+  "p54Start": "2014-01-01",
+  "p54Club": "WSG Tirol"
  },
  "wd-Q17609910": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q17609910",
+  "title": "Borja Fernández (footballer, born 1995)",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q8749",
+  "p54Start": "2014-01-01",
+  "p54Club": "RC Celta de Vigo"
  },
  "wd-Q18639945": {
-  "status": "budget"
- },
- "wp-Q100708799": {
-  "status": "budget"
- },
- "wp-Q110770095": {
-  "status": "budget"
- },
- "wp-Q111024966": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q18639945",
+  "title": "Bilal Boutobba",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": "Q1450557",
+  "p54Start": "2015-01-01",
+  "p54Club": "France national under-18 association football team"
  },
  "wp-Q115206850": {
-  "status": "budget"
- },
- "wp-Q119625184": {
-  "status": "budget"
- },
- "wp-Q121358867": {
-  "status": "budget"
+  "status": "notfound"
  },
  "wp-Q123575101": {
-  "status": "budget"
- },
- "wp-Q123594157": {
-  "status": "budget"
- },
- "wp-Q125247410": {
-  "status": "budget"
- },
- "wp-Q126369862": {
-  "status": "budget"
- },
- "wp-Q130279495": {
-  "status": "budget"
- },
- "wp-Q130360009": {
-  "status": "budget"
- },
- "wp-Q130553755": {
-  "status": "budget"
- },
- "wp-Q131783246": {
-  "status": "budget"
- },
- "wp-Q134544926": {
-  "status": "budget"
- },
- "wp-Q135253353": {
-  "status": "budget"
- },
- "wp-Q136318830": {
-  "status": "budget"
- },
- "wp-Q136668030": {
-  "status": "budget"
- },
- "wp-Q138241560": {
-  "status": "budget"
- },
- "wp-Q139856170": {
-  "status": "budget"
- },
- "wp-Q139889492": {
-  "status": "budget"
- },
- "wp-Q140069463": {
-  "status": "budget"
- },
- "wp-Q140288619": {
-  "status": "budget"
- },
- "wp-Q140633136": {
-  "status": "budget"
- },
- "wp-Q140705183": {
-  "status": "budget"
- },
- "wp-Q141249449": {
-  "status": "budget"
- },
- "wp-Q141254934": {
-  "status": "budget"
- },
- "wp-Q141441283": {
-  "status": "budget"
- },
- "wp-Q141677758": {
-  "status": "budget"
- },
- "wp-Q141922559": {
-  "status": "budget"
- },
- "wp-Q142102223": {
-  "status": "budget"
- },
- "wp-Q21033469": {
-  "status": "budget"
- },
- "wp-Q2627900": {
-  "status": "budget"
- },
- "wp-Q26857965": {
-  "status": "budget"
- },
- "wp-Q27909473": {
-  "status": "budget"
- },
- "wp-abdoulaye-agne-ba-177": {
-  "status": "budget"
- },
- "wp-abdoulaye-nassoko-177": {
-  "status": "budget"
- },
- "wp-adam-marchal-177": {
-  "status": "budget"
- },
- "wp-ahmad-abu-rasen-936": {
-  "status": "budget"
- },
- "wp-alassane-sy-177": {
-  "status": "budget"
- },
- "wp-ali-habesoglu-997": {
-  "status": "budget"
- },
- "wp-antoine-mazure-559": {
-  "status": "budget"
- },
- "wp-arda-yılmaz-432": {
-  "status": "budget"
- },
- "wp-arthur-leliaert-3610": {
-  "status": "budget"
- },
- "wp-aurelien-pelon-6994": {
-  "status": "budget"
- },
- "wp-aymen-amaaouch-179": {
-  "status": "budget"
- },
- "wp-aymen-assab-174": {
-  "status": "budget"
- },
- "wp-bakary-diawara-272": {
-  "status": "budget"
- },
- "wp-bryan-song-177": {
-  "status": "budget"
- },
- "wp-chamsedin-kouranfal-3243": {
-  "status": "budget"
- },
- "wp-charlie-smith-374": {
-  "status": "budget"
- },
- "wp-cobi-maddox-392": {
-  "status": "budget"
- },
- "wp-cory-adjetey-brew-334": {
-  "status": "budget"
- },
- "wp-cristian-mazzara-2572": {
-  "status": "budget"
- },
- "wp-cristiano-de-paoli-2572": {
-  "status": "budget"
- },
- "wp-daniel-ezendu-333": {
-  "status": "budget"
- },
- "wp-darryl-nkulikiyimana-559": {
-  "status": "budget"
- },
- "wp-david-furst-122": {
-  "status": "budget"
- },
- "wp-diego-da-silva-sousa-559": {
-  "status": "budget"
- },
- "wp-ed-nolan-394": {
-  "status": "budget"
- },
- "wp-elhadji-kone-3610": {
-  "status": "budget"
- },
- "wp-enes-buyuk-432": {
-  "status": "budget"
- },
- "wp-enisio-carneiro-170": {
-  "status": "budget"
- },
- "wp-erol-can-colak-997": {
-  "status": "budget"
- },
- "wp-federico-grilli-2572": {
-  "status": "budget"
- },
- "wp-federico-serra-112": {
-  "status": "budget"
- },
- "wp-george-gryba-394": {
-  "status": "budget"
- },
- "wp-gunther-schafer-134": {
-  "status": "budget"
- },
- "wp-henrik-arnold-7884": {
-  "status": "budget"
- },
- "wp-idrissa-soukouna-170": {
-  "status": "budget"
- },
- "wp-ilija-despotovic-11884": {
-  "status": "budget"
- },
- "wp-isaac-gordon-374": {
-  "status": "budget"
- },
- "wp-joren-op-de-beeck-3610": {
-  "status": "budget"
- },
- "wp-jules-mouton-6994": {
-  "status": "budget"
- },
- "wp-karlheinz-forster-134": {
-  "status": "budget"
- },
- "wp-kevin-fustini-2572": {
-  "status": "budget"
- },
- "wp-kobe-agbude-334": {
-  "status": "budget"
- },
- "wp-krasimir-balakov-134": {
-  "status": "budget"
- },
- "wp-kyliann-fofana-6994": {
-  "status": "budget"
- },
- "wp-lenny-sylla-3243": {
-  "status": "budget"
- },
- "wp-lorenzo-luigi-ginelli-2572": {
-  "status": "budget"
- },
- "wp-mael-debondt-3243": {
-  "status": "budget"
- },
- "wp-mame-wade-131235": {
-  "status": "budget"
- },
- "wp-marcelo-bordon-134": {
-  "status": "budget"
- },
- "wp-mathis-laine-6997": {
-  "status": "budget"
- },
- "wp-matteo-salamon-334": {
-  "status": "budget"
- },
- "wp-matyas-kovacs-131235": {
-  "status": "budget"
- },
- "wp-maxime-adam-10678": {
-  "status": "budget"
- },
- "wp-milan-vandeweghe-3610": {
-  "status": "budget"
- },
- "wp-mino-jager-2506": {
-  "status": "budget"
- },
- "wp-nassim-laarej-2502": {
-  "status": "budget"
- },
- "wp-noa-kotto-kotto-272": {
-  "status": "budget"
- },
- "wp-noe-poillion-6997": {
-  "status": "budget"
- },
- "wp-oisin-mcdonagh-334": {
-  "status": "budget"
- },
- "wp-oumar-konate-174": {
-  "status": "budget"
- },
- "wp-owen-martinez-jullien-6994": {
-  "status": "budget"
- },
- "wp-philippe-bibout-606": {
-  "status": "budget"
- },
- "wp-quadri-sule-lekan-559": {
-  "status": "budget"
- },
- "wp-quentin-durka-559": {
-  "status": "budget"
- },
- "wp-rayan-el-bahri-3610": {
-  "status": "budget"
- },
- "wp-ricardo-bordon-112": {
-  "status": "budget"
- },
- "wp-rocco-friel-334": {
-  "status": "budget"
- },
- "wp-rune-verheyden-936": {
-  "status": "budget"
- },
- "wp-safouane-benzahra-174": {
-  "status": "budget"
- },
- "wp-samba-coulibaly-570": {
-  "status": "budget"
- },
- "wp-seydou-dembele-3243": {
-  "status": "budget"
- },
- "wp-stan-de-baillie-3610": {
-  "status": "budget"
- },
- "wp-thomas-pompei-105": {
-  "status": "budget"
- },
- "wp-timeo-kerckhofs-131235": {
-  "status": "budget"
- },
- "wp-timo-hildebrand-134": {
-  "status": "budget"
- },
- "wp-timothy-akindileni-334": {
-  "status": "budget"
- },
- "wp-tom-poitoux-559": {
-  "status": "budget"
- },
- "wp-tyler-dogan-7884": {
-  "status": "budget"
- },
- "wp-valerio-farcomeni-112": {
-  "status": "budget"
- },
- "wp-vincent-gomis-177": {
-  "status": "budget"
- },
- "wp-xander-martle-3610": {
-  "status": "budget"
- },
- "wp-yacouba-kone-170": {
-  "status": "budget"
- },
- "wp-yago-lincoln-3610": {
-  "status": "budget"
- },
- "wp-yanel-zeze-165": {
-  "status": "budget"
- },
- "wp-yanis-malamba-559": {
-  "status": "budget"
- },
- "wp-yann-gboua-559": {
-  "status": "budget"
- },
- "wp-ze-leite-6994": {
-  "status": "budget"
+  "status": "found",
+  "qid": "Q123575101",
+  "title": "Ukko Happonen",
+  "currentClubRaw": "",
+  "currentClub": "",
+  "loan": false,
+  "retired": false,
+  "p54Qid": null,
+  "p54Start": null
  }
 }
