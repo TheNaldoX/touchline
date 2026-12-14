@@ -21,7 +21,9 @@ namespace Touchline.Core
     [Serializable] public class ScoutReport { public string player,club,scout,mission;public int started,due,confidence,judging,lastObserved,depth;public float estimate,potential,uncertainty,potentialUncertainty;public string advice;public AttributeValue[] observedAttributes;public bool attributesObserved; }
     [Serializable] public class TransferOffer { public string player,seller,status="pending",role,saleReason;public int due,years,attempts;public long fee,wage,bonus,clause;public bool loan,renewal,precontract;public int joinDay;public string destination;public MarketTerms terms;public long saleInitialFee,saleAsking;public int saleResponseDay;public ContractExtras extras; }
     [Serializable] public class YouthPath { public string player,mentor,focus="balanced",group="academy";public int minutes,lastReview,loanAppearances,loanReviewedThrough=-1;public float progress; public string trainingLoad="standard"; public int trainingSessions,seniorMinutes,trackedLoanMinutes,lastAcademyDay=-1; }
-    [Serializable] public class CommercialDeal { public string name,slot,status="offer";public int years=2,until,counterDay;public long annual,asking; }
+    [Serializable] public class CommercialDeal { public string name,slot,status="offer";public int years=2,until,counterDay;public long annual,asking;
+        // Partenariats négociables (Commercial/SponsorMarket) ; absents des anciennes sauvegardes : 0/vide = ancienne règle.
+        public string brand,sector,country;public int startDay,offerUntil,rounds,preferredYears;public long ceiling,bonusTitle,bonusEurope,bonusSurvival,terminationFee;public bool exclusive,incumbent,relegationRelease; }
     [Serializable] public class PressAppearance { public string fixture,phase,answer;public string[] replies;public int day; }
     public partial class Career
     {
@@ -45,7 +47,7 @@ namespace Touchline.Core
             var found=LookupEmployment(id);if(found!=null)return found;
             var p=db.Find(id);var c=new Employment{player=id,club=p.team,wage=p.wage,until=DayOf(new DateTime(world.year+1+(int)(StableIdentity(id)%4),6,30)),appearanceBonus=0};world.contracts.Add(c);ContractCreatedForPersistence?.Invoke();return c;
         }
-        void InitializeEmployment(Database db){ImportFreeAgents(db);EnsureStaffMarket(db);foreach(var p in db.Squad(club))Contract(db,p.id);GenerateSponsors();}
+        void InitializeEmployment(Database db){ImportFreeAgents(db);EnsureStaffMarket(db);foreach(var p in db.Squad(club))Contract(db,p.id);GenerateSponsors(db);}
         public long WageBudget=>GrossWageCeiling(FinanceLeague,life.revenue,(life.staff?.members.Sum(s=>s.wage)??0)*52);
         public long TransferBudget=>ChallengeNoBudget?0:Math.Max(0,Math.Min(life.cash-life.revenue/40-CommittedPurchases,life.revenue*12/100+FrontOfficeBoard.SurplusTransferRoom(life.cash,life.revenue)-world.transferSpent-(world.contracts.Where(c=>c.club==club&&c.IsLoan).Sum(c=>c.terms?.obligationFee??0))));
         public ClubBudgetSummary BudgetSummary(Database db)
@@ -233,23 +235,7 @@ namespace Touchline.Core
             y.focus=focus;y.mentor=mentor;
         }
         void SeasonPlayers(Database db) => AnnualPlayerDevelopment(db);
-        void GenerateSponsors()
-        {
-            foreach(var slot in new[]{"maillot","équipementier","naming"})for(int i=0;i<3;i++)world.sponsors.Add(new CommercialDeal{name=new[]{"Horizon","Alto","Novalys"}[i]+" · "+slot,slot=slot,annual=Math.Max(10000,(long)(life.revenue*(slot=="maillot"?.05:slot=="naming"?.012:.025)*(1+i*.12))),years=2+i});
-        }
-        public void NegotiateSponsor(int index,long annual,int years)
-        {
-            OffPitch();var d=world.sponsors[index];if(d.status=="signed"||d.status=="expired"||life.day<d.counterDay||annual<=0||years<1||years>5)throw new InvalidOperationException("Cette négociation est indisponible.");
-            if(world.sponsors.Any(x=>x.slot==d.slot&&x.status=="signed"&&x.until>life.day))throw new InvalidOperationException("Cet emplacement est sous contrat.");
-            long limit=(long)(d.annual*(1+(world.supporterTrust-50)*.0015f)+(years-2)*d.annual*.02f);
-            d.asking=annual;d.years=years;d.counterDay=life.day+3;if(annual<=limit){d.status="accepted";d.asking=annual;}else{d.status="counter";d.asking=limit;}
-            Mail("Direction commerciale",d.status=="accepted"?"Proposition acceptée":"Contre-proposition",d.name+" propose "+d.asking.ToString("N0")+" € par an sur "+years+" ans. Signature disponible dans Finances.",null,"finance",CommercialMessageReference(d));
-        }
-        public void SignSponsor(int index)
-        {
-            OffPitch();var d=world.sponsors[index];if((d.status!="accepted"&&d.status!="counter")||world.sponsors.Any(x=>x.slot==d.slot&&x.status=="signed"&&x.until>life.day))throw new InvalidOperationException("Signature indisponible.");
-            d.status="signed";d.annual=d.asking;d.until=life.day+365*d.years;Mail("Direction commerciale","Partenariat signé",d.name+" : les recettes seront versées chaque semaine. Engagement ferme jusqu’au terme convenu.",null,"finance");
-        }
+        public void NegotiateSponsor(int index,long annual,int years){var d=world.sponsors[index];NegotiateSponsor(index,annual,years,d.bonusTitle,d.bonusEurope,d.bonusSurvival,d.exclusive);}
         float TicketOccupancy(int price,float trust)=>Mathx.Clamp(.93f+(trust-70)*.003f-(price-Mathx.Clamp((float)Math.Sqrt(life.revenue)/400,8,90))*.009f+FrontOfficeAttendanceBonus(),.15f,1);
         public float Occupancy=>TicketOccupancy(world.ticket,world.supporterTrust);
         public long GateIncome(float multiplier=1)=>(long)(world.capacity*(1+Level("stadium")*.04f)*Occupancy*world.ticket*.85f*multiplier);
@@ -326,7 +312,7 @@ namespace Touchline.Core
             RegistrationDay(db);DeadlineDay(db);MediaDay(db);
             AiManagersDay(db);
             MarketDay(db);
-            if(life.day%30==0)foreach(var slot in new[]{"maillot","équipementier","naming"})if(!world.sponsors.Any(s=>s.slot==slot&&s.status!="expired")){world.sponsors.Add(new CommercialDeal{name="Horizon · "+slot+" · "+world.year,slot=slot,annual=Math.Max(10000,life.revenue*(slot=="maillot"?50:slot=="naming"?12:25)/1000),years=2});}
+            if(life.day%30==0)SponsorMonth(db);
             ScoutingDay(db);
             ResolvePendingOffers(db);
             foreach(var o in world.offers.Where(o=>o.status=="accepted"&&o.due+7<life.day))o.status="expired";
@@ -340,8 +326,8 @@ namespace Touchline.Core
             AcademyDevelopmentDay(db);
             ClubDepthDay(db);
             WarnThinSquad(db);
-            if(life.day%7==0){foreach(var d in world.sponsors.Where(s=>s.status=="signed"&&s.until>life.day))Account(d.annual/52,"Partenariat • "+d.name);if(world.debt>0)Account(-world.debt/1000,"Intérêts de dette estimés");}
-            foreach(var d in world.sponsors.Where(d=>d.status=="signed"&&d.until<=life.day)){d.status="expired";Mail("Direction commerciale","Partenariat terminé",d.name+" arrive à échéance. Un emplacement est à nouveau disponible.");}
+            if(life.day%7==0){foreach(var d in world.sponsors.Where(s=>s.status=="signed"&&s.until>life.day&&s.startDay<=life.day))Account(d.annual/52,"Partenariat • "+d.name);if(world.debt>0)Account(-world.debt/1000,"Intérêts de dette estimés");}
+            foreach(var d in world.sponsors.Where(d=>d.status=="signed"&&d.until<=life.day).ToArray()){d.status="expired";Mail("Direction commerciale","Partenariat terminé",d.name+" arrive à échéance."+(world.sponsors.Any(n=>n!=d&&n.slot==d.slot&&n.status=="signed"&&n.until>life.day)?" Le contrat suivant prend le relais.":" Un emplacement est à nouveau disponible."));}
             if(life.day>=world.reviewDay){world.reviewDay=life.day+30;
                 ReviewBoardObjective(db);
                 if(life.cash<0){world.debt+=-life.cash;Account(-life.cash,"Avance de trésorerie du propriétaire • dette");life.boardTrust=Math.Max(0,life.boardTrust-8);}

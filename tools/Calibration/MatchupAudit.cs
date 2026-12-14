@@ -7,16 +7,26 @@ static partial class P{
  const float MatchupMaxGap=1.5f;   // points de rating : écart maximal entre les deux équipes d'une affiche « équilibrée »
  static readonly float MatchupLow=MatchupRange(0),MatchupHigh=MatchupRange(1); // valeurs comparées de la consigne (0,2 → 0,8 ; variable MATCHUP_RANGE="0.5,0.8" pour comparer au réglage par défaut)
  static float MatchupRange(int i){var v=Environment.GetEnvironmentVariable("MATCHUP_RANGE");return v==null?(i==0?.2f:.8f):float.Parse(v.Split(',')[i],CultureInfo.InvariantCulture);}
- static readonly string[] MatchupMeasures={"Buts pour","Buts contre","Différence de buts","xG pour","xG contre","Tirs pour","Tirs contre","Possession %","Passes réussies %","Centres","Passes profondeur subies","Hors-jeu adverses","Récupérations","Récupérations hautes","Fautes","Condition finale %","Distance courue km","Contre-attaques subies","Tirs sur contre subis"};
+ static readonly string[] MatchupMeasures={"Buts pour","Buts contre","Différence de buts","xG pour","xG contre","Tirs pour","Tirs contre","Possession %","Passes réussies %","Centres","Passes profondeur subies","Hors-jeu adverses","Récupérations","Récupérations hautes","Fautes","Condition finale %","Distance courue km","Tirs >20 m","xG >20 m","Buts >20 m","xG <=20 m","Buts <=20 m","Contre-attaques subies","Tirs sur contre subis","Profondeur adv. contrôlées","Profondeur adv. hors-jeu","Profondeur adv. coupées","Profondeur adv. puis tir 5 s","Profondeur adv. contrôlées loin"};
  static double[] MatchupRead(MatchState m){
   var a=m.metrics[0];var b=m.metrics[1];int p=m.passes[0];
   float poss=a.possessionSeconds+b.possessionSeconds>0?100*a.possessionSeconds/(a.possessionSeconds+b.possessionSeconds):50;
-  return new double[]{m.score[0],m.score[1],m.score[0]-m.score[1],a.xg,b.xg,m.shots[0],m.shots[1],poss,p>0?100.0*m.completedPasses[0]/p:0,a.crosses,b.throughBalls,b.offsides,a.recoveries,a.highRecoveries,a.fouls,m.actors.Where(x=>x.side==0&&x.slot>0).Average(x=>x.fitness),a.distanceRun/1000.0};
+  return new double[]{m.score[0],m.score[1],m.score[0]-m.score[1],a.xg,b.xg,m.shots[0],m.shots[1],poss,p>0?100.0*m.completedPasses[0]/p:0,a.crosses,b.throughBalls,b.offsides,a.recoveries,a.highRecoveries,a.fouls,m.actors.Where(x=>x.side==0&&x.slot>0).Average(x=>x.fitness),a.distanceRun/1000.0}.Concat(ShotsByRange(m,0)).ToArray();
+ }
+ const float MatchupLongShotDistance=20f; // m : frappe « lointaine » (distance au but visé)
+ // Tirs du camp side : nombre, xG et buts au-delà de MatchupLongShotDistance, puis xG et buts en deçà (but compté s'il suit le tir du même joueur, sans rebond).
+ static double[] ShotsByRange(MatchState m,int side){
+  var r=new double[5];string last=null;bool lastLong=false;
+  foreach(var e in m.events){
+   if(e.kind=="shot"){if(e.side!=side){last=null;continue;}float d=Math.Min(Point.Distance(e.position,new Point(52.5f,0)),Point.Distance(e.position,new Point(-52.5f,0)));lastLong=d>MatchupLongShotDistance;last=e.player;if(lastLong){r[0]++;r[1]+=e.xg;}else r[3]+=e.xg;}
+   else if(e.kind=="goal"&&last!=null&&e.player==last){if(lastLong)r[2]++;else r[4]++;last=null;}
+  }
+  return r;
  }
  // Joue une affiche et ajoute aux mesures les contre-attaques de l'adversaire (camp 1) : nombre et tirs dans les 10 s.
  static MatchStats PlayWithCounters(Database db,(string home,string away,uint seed) f,Action<Tactic> configure,Action<double[]> store){
-  CounterObserver co=null;MatchSimulation sim=null;
-  return Play(db,f.home,f.away,f.seed,configure,m=>store(MatchupRead(m).Concat(new double[]{co.Counters,co.CounterShots}).ToArray()),x=>sim=x,m=>{co??=new CounterObserver(sim.Direction,sd=>sim.State.turnoverCounter||sim.Tactic(sd).counterAttack||sim.Tactic(1-sd).mentality>=MatchupCounterMentality,1);co.Sample(m);});
+  CounterObserver co=null;MatchSimulation sim=null;var tp=new ThroughPassObserver();
+  return Play(db,f.home,f.away,f.seed,configure,m=>store(MatchupRead(m).Concat(new double[]{co.Counters,co.CounterShots,tp.Counts[1,0],tp.Counts[1,1],tp.Counts[1,2]+tp.Counts[1,3],tp.FollowCounts[1,0],tp.FarReceipts[1]}).ToArray()),x=>sim=x,m=>{co??=new CounterObserver(sim.Direction,sd=>sim.State.turnoverCounter||sim.Tactic(sd).counterAttack||sim.Tactic(1-sd).mentality>=MatchupCounterMentality,1);co.Sample(m);tp.Sample(m);});
  }
  const float MatchupCounterMentality=.65f; // mentalité adverse (0–1) à partir de laquelle le moteur déclenche la contre-attaque (MentalityOpenSpaceMin = .3 sur −1…+1)
  static void AuditMatchup(string[] args){

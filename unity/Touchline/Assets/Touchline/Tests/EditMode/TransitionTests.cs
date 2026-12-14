@@ -23,14 +23,15 @@ namespace Touchline.Tests
             return sim;
         }
 
+        const float CounterShotDistance=30.5f; // abscisse (m) du porteur dans le scénario : 22 m du but, sous la portée de frappe en contre (26 m max ; 25 m testés avant, portée 30)
         [Test]
-        public void CounterAttackShootsFromTwentyFiveMetresButSlowPlayDoesNot()
+        public void CounterAttackShootsFromTwentyTwoMetresButSlowPlayDoesNot()
         {
             foreach(int side in new[]{0,1}){
-                var slow=Scenario(side,27.5f,out var striker);
+                var slow=Scenario(side,CounterShotDistance,out var striker);
                 slow.Tactic(1-side).mentality=.9f;slow.State.turnoverAt=-100;
-                Assert.AreEqual("carry",slow.Decide(striker),"Sans contre-attaque, à 25 m seul : il fonce vers le but.");
-                var counter=Scenario(side,27.5f,out striker);
+                Assert.AreEqual("carry",slow.Decide(striker),"Sans contre-attaque, à 22 m seul : il fonce vers le but.");
+                var counter=Scenario(side,CounterShotDistance,out striker);
                 counter.Tactic(1-side).mentality=.9f;counter.State.turnoverAt=counter.State.clock-1;counter.State.possessionSide=side;counter.State.turnoverPassed=4; // quatre adversaires dépassés : l'espace est réellement ouvert
                 string chosen=counter.Decide(striker);
                 Assert.IsTrue(chosen=="shot"||chosen=="prepare","Contre-attaque face à un bloc engagé : il frappe sans attendre ("+chosen+").");

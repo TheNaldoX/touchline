@@ -78,7 +78,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  bool aerial=candidate=="cross"?!LowCross(p,mate):candidate=="switch"||d>30;var projected=PassTarget(p,mate,candidate);if(prepared&&FootDeliveryTurn(p,projected)>Math.PI/3)continue;float safety=candidate=="cross"?CrossOutlook(p,mate,!aerial):Math.Min(Safety(p,mate.position,aerial),Safety(p,projected,aerial));if(safety<(candidate=="cross"?.12f:candidate=="through"?ThroughMinSafety:.24f+(1-t.directness)*.16f)-RoleSafetyShift(p)-MentalityRiskShift(t,candidate))continue;  
  float score=10*safety+forward*(ForwardWeightBase+t.directness*ForwardWeightPerDirectness+(counter?TransitionForwardWeight:0))+Math.Min(space,9)*.4f-Math.Abs(d-preferred)*.30f+(pressure<4?4:0)+Math.Min(m.carryTime,5)*.85f;  
  score+=Math.Max(0,ShotQuality(mate)-quality)*28*safety; if(counter&&forward>=TransitionLongForward)score+=TransitionLongForwardBonus*safety*TransitionVisionFactor(p); if(counter&&mate.slot>0&&(mate.intent=="counter"||mate.intent=="run-behind")&&space>=TransitionRunnerSpace&&forward>0)score+=TransitionRunnerBonus*safety*TransitionVisionFactor(p);  
- if(ProtectingLead(p.side)){score+=safety*2;if(forward>12&&safety<.7f)score-=4;}  
+ if(ProtectingLead(p.side)){score+=safety*2;if(forward>12&&safety<.7f)score-=ProtectLeadForwardCost;}  
  if(candidate=="switch")score+=SwitchBonus(t.width,SwitchCrowd(p));if(candidate=="pass"||candidate=="through")score+=CentralCombinationBonus(t.width,mate.position.x*dir,mate.position.z);if(candidate=="through")score+=ThroughBonus*(.5f+t.directness)+(counter?TransitionThroughBonus:0);if(candidate=="cross")score+=1.5f+Math.Max(0,ShotQuality(mate,true)-.08f)*14;if(candidate=="cutback")score+=Math.Max(0,ShotQuality(mate)-quality)*20;  
  if(forward> -5&&mate.slot>0){  
  float flank=mate.position.z*dir;  
@@ -107,7 +107,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  }  
  float passChance=best==null?0:ShotQuality(best,kind=="cross"&&!LowCross(p,best))*Safety(p,PassTarget(p,best,kind),kind=="cross"?!LowCross(p,best):kind=="switch");  
  // Chance (xG) a distant shot must beat to be preferred to keeping the ball.
- float patientValue=LongShotPatience-(t.mentality-.5f)*LongShotMentalityShift+(counter?-.008f:0);  
+ float patientValue=LongShotPatienceFor(t)+(counter?-.008f:0);  
  // A chasing defender behind the striker does not close the goal  
  // window. Take a clear central finish unless a genuinely better  
  // passing chance is available. Patient play still allows this shot.  
@@ -172,7 +172,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  float laneWeight=wideRole?(tactic.attackFocus=="centre"?.035f:.12f):.035f;  
  if(wideRole&&tactic.workIntoBox&&p.position.x*dir>35)laneWeight*=.5f;  
  for(int i=-5;i<=5;i++){float angle=i*.62f;var end=p.position+new Point(dir*(float)Math.Cos(angle)*6,(float)Math.Sin(angle)*6);end.x=Mathx.Clamp(end.x,-50.5f,50.5f);end.z=Mathx.Clamp(end.z,-32,32);  
- float progress=(end.x-p.position.x)*dir;float space=Space(end,1-p.side);float lane=CarryLaneSafety(p,end);float score=lane*7+Math.Min(space,9)*.6f+progress*(ProtectingLead(p.side)?.12f:.7f)-Math.Abs(end.z-(wideRole?assignedFlank:0))*laneWeight;  
+ float progress=(end.x-p.position.x)*dir;float space=Space(end,1-p.side);float lane=CarryLaneSafety(p,end);float score=lane*7+Math.Min(space,9)*.6f+progress*(ProtectingLead(p.side)?ProtectLeadCarryProgress:.7f)-Math.Abs(end.z-(wideRole?assignedFlank:0))*laneWeight;  
  if(Point.Dot(p.velocity.Normalized,(end-p.position).Normalized)<0)score-=2;score-=CarryCrowdCost(p,end);if(score>bestScore){bestScore=score;best=end;}}  
  return best;  
  }  
@@ -281,7 +281,11 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // opponent needed when the lane is not clear / at all, and time (s) on
  // the ball to set the body. A shot under a closing defender is often
  // blocked, which is part of the game.
- public const float LongShotPatience=.019f,LongShotMentalityShift=.003f;
+ public const float LongShotPatience=.019f,LongShotMentalityShift=.02f; // xG : une mentalité offensive (1) frappe de loin dès ~0,009 xG (occasions plus nombreuses mais moins bonnes), une prudente (0) attend ~0,029
+ public static float LongShotPatienceFor(Tactic t)=>LongShotPatience-(t.mentality-.5f)*LongShotMentalityShift; // xG minimal d'une frappe lointaine préférée à la conservation
+ // Gestion d'un avantage (mentalité prudente, après 70 min) : on garde le ballon sans renoncer à attaquer. Valeurs précédentes 4 et 0,12 : l'équipe prudente cessait presque d'attaquer sans mieux défendre.
+ const float ProtectLeadForwardCost=1f;     // points de score retirés à une passe risquée (sécurité < 0,7) vers l'avant (> 12 m)
+ const float ProtectLeadCarryProgress=.5f; // poids de la progression d'une conduite (0,7 en jeu normal)
  public const float LongShotClearSpace=2.6f,LongShotMinSpace=1.7f,LongShotSetTime=.45f;
  // Length error of a long aerial ball, as a fraction of its distance for a
  // 0-rated passer; the bias (0–1) below 0.5 makes overhitting more common.

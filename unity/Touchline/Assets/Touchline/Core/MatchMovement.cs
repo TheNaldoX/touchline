@@ -31,6 +31,7 @@ namespace Touchline.Core
                 if(has&&p.slot>0&&slot.duty!="defend"&&owner!=null&&p!=owner)q.z=HalfSpaceLane(q.z,b.position.z*dir,t.width);
                 if(has&&p.slot>0){q.x+=slot.duty=="attack"?5:slot.duty=="defend"?-5:0;InstructionWithBall(p,t,ref q);
                     if(transition&&CounterOn(p.side)&&slot.duty!="defend"){q.x+=8+Math.Max(0,MentalityCommit(Tactic(1-p.side)))*MentalityCounterRunBonus;p.intent="counter";}
+                    if(slot.y<MentalityBlockFromY)q.x+=RestDefenceAdvance(t); // mentalité offensive : l'arrière-garde monte avec le ballon, l'espace derrière elle grandit
                     if(slot.duty=="defend")q.x=Math.Min(q.x,bx-7);
                     if(bx>22&&slot.duty=="attack"){q.x=Math.Min(48,Math.Max(q.x,bx+7));p.intent="run-behind";}
                     if(owner!=null&&p!=owner&&slot.duty=="support"&&Point.Distance(p.position,owner.position)<18&&Safety(owner,p.position)<.45f){float lateral=p.position.z>=owner.position.z?1:-1;q.z+=lateral*3.5f*dir;q.x=Math.Min(q.x,bx+5);p.intent="show-for-pass";}
@@ -122,6 +123,8 @@ namespace Touchline.Core
         bool CounterOn(int side)=>Tactic(side).counterAttack||State.possessionSide==side&&(State.turnoverCounter||MentalityCommit(Tactic(1-side))>=MentalityOpenSpaceMin&&State.turnoverPassed>=MentalityPassedMin);
         const int MentalityPassedMin=3;             // adversaires de champ derrière le ballon récupéré pour qu'un bloc engagé (mentalité) ouvre vraiment l'espace : sans cela l'adversaire jouait en contre à chaque récupération (possession +8 points)
         const float MentalityCounterRunBonus=10f;   // m : course supplémentaire des contre-attaquants face à un adversaire engagé à +1
+        public static float RestDefenceAdvance(Tactic t)=>Math.Max(0,MentalityCommit(t))*MentalityRestDefenceAdvance;
+        public const float MentalityRestDefenceAdvance=8f; // m : avancée des défenseurs avec le ballon à mentalité +1 (0 à mentalité neutre ou prudente)
         const float MentalityBlockFromY=36f;       // profondeur (0-100) à partir de laquelle un poste est « devant » l'arrière-garde
         const float MentalityTransitionDelay=2f;   // s : durée pendant laquelle les engagés restent devant après une perte, à mentalité +1
         const float PressRadiusBase=8f,PressRadiusPerPressing=12f; // m : rayon d'engagement du presseur = base + pressing (0-1) × pente
