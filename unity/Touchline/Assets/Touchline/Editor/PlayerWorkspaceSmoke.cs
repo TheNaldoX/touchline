@@ -103,7 +103,7 @@ namespace Touchline.Editor
                         var globalRows=Root.Q<ListView>("recruit-list").itemsSource.Cast<PlayerData>().ToArray();var globalClubs=app.Database.clubs.Where(c=>c.league==globalLeague.id).Select(c=>c.id).ToArray();
                         int expected=app.Database.players.Count(p=>globalClubs.Contains(p.team)&&p.team!=app.Career.club&&p.age>=16&&p.age<=45);
                         if(expected<100||globalRows.Length!=expected||globalRows.Any(p=>!globalClubs.Contains(p.team)))throw new Exception("Global league filter truncates or mixes the real scouting pool");
-                        CriteriaLayout(false);Capture("global-market-filters-wide");Click("Bureau");Click("Recrutement");Click("Marché");break;
+                        CriteriaLayout(false);Capture("global-market-filters-wide");Click("manager-nav-Club");Click("Recrutement");Click("Marché");break;
                     case 30:
                         var reopenedLeague=Root.Q<DropdownField>("recruit-league");var validNames=app.Database.leagues.Where(l=>l.country==globalLeague.country).Select(l=>l.name).Concat(new[]{"Tous"}).Distinct().ToArray();
                         if(reopenedLeague.value!=globalLeague.name||reopenedLeague.choices.Any(n=>!validNames.Contains(n)))throw new Exception("Reopening recruitment loses its country or offers incompatible leagues");

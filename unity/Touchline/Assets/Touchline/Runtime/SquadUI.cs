@@ -31,10 +31,18 @@ namespace Touchline
         string squadSelected;bool squadTwoPane;Action<string> squadSelect;
         // Vrai sur l'écran déplié : liste et fiche résumée côte à côte (pas de modale pour parcourir l'effectif).
         bool SquadSplit=>!root.ClassListContains("narrow")&&!root.ClassListContains("short-wide");
+        // Bandeau de l'effectif (refonte) : disponibilité, blessés, condition moyenne, âge moyen, masse salariale.
+        void SquadOverviewStrip(System.Collections.Generic.IEnumerable<PlayerData> players)
+        {
+            var list=players.ToList();if(list.Count==0)return;
+            int available=list.Count(p=>Career.Available(p.id)),injured=list.Count(p=>Career.Injury(p.id)!=null);float fitness=list.Average(p=>PlayerFitness(p));
+            StatStrip(content,"squad-overview",("disponibles",available+"/"+list.Count,null),("blessés",injured.ToString(),injured>0?ToneRed:null),("condition",fitness.ToString("0")+" %",fitness<TiredFitness?ToneOrange:ToneLime),
+                ("âge moyen",list.Average(p=>p.age).ToString("0.0",French),null),("salaires / mois",Money(Core.Career.MonthlySalary(list.Sum(p=>p.wage))),null));
+        }
         void Squad()
         {
             var title=Row(content,"squad-title");Heading(title,"Votre effectif");var actions=Row(title,"squad-title-actions");Button(actions,"Comparer",()=>ComparePlayer(squadSelected??Lineup[0])).name="squad-compare";Button(actions,"Préparer le onze",()=>Navigate("Tactique")).AddToClassList("primary");
-            var squad=Database.Squad(Career.club);var summary=Text(content,"","muted");summary.name="squad-summary";
+            var squad=Database.Squad(Career.club);var summary=Text(content,"","muted");summary.name="squad-summary";SquadOverviewStrip(squad);
             var searchField=new TextField("Rechercher"){value=search,name="squad-search"};searchField.AddToClassList("squad-search");content.Add(searchField);
             var filters=Row(content,"squad-filters");
             var position=new DropdownField(new List<string>{"Tous postes","GB","DEF","MIL","ATT"},squadPosition){name="squad-position",tooltip="Filtrer les postes",formatListItemCallback=FrenchFootballPositions.Label,formatSelectedValueCallback=FrenchFootballPositions.Label};filters.Add(position);
