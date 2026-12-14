@@ -89,7 +89,7 @@ namespace Touchline.Tests
                         Assert.That(gap,Is.InRange(.07f,.135f),"Hand surface meets the 11cm-radius ball");
                     }
                 }finally{Object.DestroyImmediate(mesh);}
-                Assert.That(v.FootPosition(true).y,Is.InRange(.04f,.14f));Assert.That(v.FootPosition(false).y,Is.InRange(.04f,.14f));
+                string footInfo=" feet L="+v.FootPosition(true)+" R="+v.FootPosition(false)+" rig="+go.transform.Find("Rig").localPosition+" root="+go.transform.position+" mecanim="+PlayerView.UseMecanim;Assert.That(v.FootPosition(true).y,Is.InRange(.04f,.14f),footInfo);Assert.That(v.FootPosition(false).y,Is.InRange(.04f,.14f),footInfo);
             }finally{Object.DestroyImmediate(go);}
         }
         [TestCase(30)] [TestCase(60)] [TestCase(120)] public void EveryEngineGestureHasFiniteBoundedSkeletonAndReturnsToLocomotion(int fps)
