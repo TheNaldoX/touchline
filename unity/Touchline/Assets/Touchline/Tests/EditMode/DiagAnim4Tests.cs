@@ -8,13 +8,13 @@ namespace Touchline.Tests
     // Diagnostic temporaire (branche diag seulement).
     public class DiagAnim4Tests
     {
-        [TestCase(160,1,0f,"lowerleg01.L")][TestCase(182,-1,90f,"upperleg01.L")]
+        [TestCase(160,1,0f,"lowerleg01.L")][TestCase(182,-1,90f,"upperleg01.L")][TestCase(205,1,180f,"lowerleg01.L")]
         public void Restart(int height,int side,float heading,string bone)
         {
             int fps=120;var go=new GameObject("diag");var sb=new StringBuilder();
             try{
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="slide-run",heightCm=height},0,2,Color.white);
-                var actor=new Actor{slot=2,action="idle"};for(int i=0;i<20;i++)view.Render(actor,1,1f/fps);
+                var actor=new Actor{slot=2,action="idle"};view.DebugState=view.FootLockState;for(int i=0;i<20;i++)view.Render(actor,1,1f/fps);
                 var j=go.GetComponentsInChildren<Transform>().Single(b=>b.name==bone);var prev=go.transform.InverseTransformPoint(j.position);
                 var ball=new Vector3(side*.12f,.11f,.14f);var direction=new Vector3(Mathf.Sin(heading*Mathf.Deg2Rad),0,Mathf.Cos(heading*Mathf.Deg2Rad));
                 string lastTrace="";float best=0;string bestText="";PlayerView.DebugBone=bone;
@@ -35,7 +35,7 @@ namespace Touchline.Tests
             Assert.Fail("diag");
         }
         [TestCase(182,60,1)]
-        public void SlidePause(int height,int fps,int side)
+        public void SlidePauseUnused(int height,int fps,int side)
         {
             var go=new GameObject("diag slide");var sb=new StringBuilder();
             try{

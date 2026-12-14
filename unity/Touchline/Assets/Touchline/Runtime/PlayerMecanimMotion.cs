@@ -604,6 +604,7 @@ namespace Touchline
         const float FootLockBlend=12f;      // 1/s : sortie du verrouillage quand la pose lève le pied
         readonly Vector3[] footLockPoint=new Vector3[2];readonly bool[] footLocked=new bool[2];readonly float[] footLockWeight=new float[2];
         readonly float[] footStep=new float[2];readonly Vector3[] footStepFrom=new Vector3[2];
+        public string FootLockState(){var fl=Limb("L").foot.position;var fr=Limb("R").foot.position;var a=transform.InverseTransformPoint(fl);var b=transform.InverseTransformPoint(fr);return "[L"+(footLocked[0]?"k":"-")+footStep[0].ToString("F2")+"w"+footLockWeight[0].ToString("F2")+" fz"+a.z.ToString("F3")+" fy"+a.y.ToString("F3")+" R"+(footLocked[1]?"k":"-")+footStep[1].ToString("F2")+"w"+footLockWeight[1].ToString("F2")+" fz"+b.z.ToString("F3")+" fy"+b.y.ToString("F3")+" st"+(stoppingSteps.Active?1:0)+"]";}
         void MecanimFootLock(float dt,bool reset)
         {
             for(int i=0;i<2;i++){

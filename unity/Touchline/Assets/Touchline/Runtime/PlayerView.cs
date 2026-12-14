@@ -48,7 +48,8 @@ namespace Touchline
             actor.action=="header"&&remaining>=MatchSimulation.AerialContestDuration-ZeroProgressEpsilon;
         const float ZeroProgressEpsilon=.00001f; // s
         public static System.Text.StringBuilder DebugTrace;public static string DebugBone="lowerleg01.L";
-        void T(string tag){if(DebugTrace==null)return;Transform b=null;foreach(var x in skeleton)if(x.name==DebugBone)b=x;if(b==null)return;var l=transform.InverseTransformPoint(b.position);DebugTrace.Append(tag+"("+l.x.ToString("F3")+","+l.y.ToString("F3")+","+l.z.ToString("F3")+") ");}
+        void T(string tag){if(DebugTrace==null)return;Transform b=null;foreach(var x in skeleton)if(x.name==DebugBone)b=x;if(b==null)return;var l=transform.InverseTransformPoint(b.position);DebugTrace.Append(tag+"("+l.x.ToString("F3")+","+l.y.ToString("F3")+","+l.z.ToString("F3")+")");if(DebugState!=null)DebugTrace.Append(DebugState());DebugTrace.Append(" ");}
+        public System.Func<string> DebugState;
         bool InContactWindow(Actor actor,Vector3 ball)
         {
             // Réception du corps à progression physique nulle : la pose sortante (appuis) est conservée, le décalage commence avec le geste.
