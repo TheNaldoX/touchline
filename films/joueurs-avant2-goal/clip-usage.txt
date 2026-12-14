@@ -1,0 +1,40 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  (attente) Soccer Idle : 551
+  (attente) Soccer Idle Weight Shift : 540
+  Dejected Idle : 234
+  Soccer Pass : 45
+  (attente) Soccer Idle Look Around : 37
+  Sprint Turn : 24
+  Turn 90 (miroir) : 15
+  Soccer Pass (miroir) : 9
+  Receive Soccerball : 6
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+56	tackle	Soccer Pass	5.04	70
+57	tackle	Soccer Pass	5.04	71
+58	tackle	Soccer Pass	5.04	71
+59	tackle	Soccer Pass	4.19	71
+60	tackle	Soccer Pass	4.19	73
+61	tackle	Soccer Pass	4.19	75
+62	tackle	Soccer Pass	3.34	79
+63	tackle	Soccer Pass	3.34	83
+64	tackle	Soccer Pass	3.34	87
+65	tackle	Soccer Pass	0.84	91
+66	tackle	Soccer Pass	0.84	94
+67	tackle	Soccer Pass	0.84	97
+68	tackle	Soccer Pass	0.00	99
+69	tackle	Soccer Pass	0.00	99
+70	tackle	Soccer Pass	0.00	99
+71	tackle	Soccer Pass	0.00	99
+72	tackle	Soccer Pass	0.00	99
+73	tackle	Soccer Pass	0.00	99
+74	tackle	Soccer Pass	0.00	99
+75	tackle	Soccer Pass	0.00	99
+76	tackle	Soccer Pass	0.00	99
+77	tackle	Soccer Pass	0.00	99
+78	tackle	Soccer Pass	0.00	99
+79	tackle	Soccer Pass	0.00	99
+80	idle	(attente) Soccer Idle	0.13	99
+81	idle	(attente) Soccer Idle	0.13	99
+82	idle	(attente) Soccer Idle	0.13	99
