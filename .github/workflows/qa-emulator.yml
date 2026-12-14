@@ -220,7 +220,8 @@ jobs:
           cp metrics.txt device.txt result.txt install.txt ../pub/ 2>/dev/null || true
           for pass in unfolded folded; do
             [ -f logcat-$pass.txt ] || continue
-            grep -E "TL_QA_|FATAL|Fatal signal|AndroidRuntime|ANR in|Killing|lowmemory|Unity .*(Exception|Error)|libunity|signal 11|SIGSEGV" logcat-$pass.txt | head -600 > ../pub/logcat-$pass-excerpt.txt
+            grep -E "TL_QA_|FATAL|Fatal signal|AndroidRuntime|ANR in|Reason:|am_anr|Input dispatching|ANR|DEBUG|tombstone|libc  *:|backtrace|Killing|Unity .*(Exception|Error)|libunity|signal 11|SIGSEGV|Process .* has died|am_proc_died|am_kill" logcat-$pass.txt | grep -v "TL_QA_HITCH" | head -900 > ../pub/logcat-$pass-excerpt.txt
+            grep -h -B2 -A40 "ANR in" logcat-$pass.txt | head -150 > ../pub/anr-$pass.txt; [ -s ../pub/anr-$pass.txt ] || rm -f ../pub/anr-$pass.txt
           done
           ls -la ../pub
 

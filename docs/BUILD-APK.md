@@ -65,3 +65,5 @@ Option `profiler` : fichier `.raw` du profileur Unity (30 s de match) dans l'art
 Réglages et Régie du match : bouton **Signaler un problème**. Enregistre dans `<données persistantes>/reports/<date>/` une capture,
 `log.txt` (200 derniers messages Unity, `LogRing`), `info.txt` (version, appareil, page, minute de match, fluidité), puis ouvre la feuille de
 partage Android (texte avec les 60 dernières lignes + capture insérée dans Pictures/Touchline pour obtenir un `content://`, Android 10+).
+
+Mode léger QA : `-qa-quality=N` (défaut 0 = Économie, `render-quality` du jeu) évite l'ANR (fil principal bloqué plus de 5 s par le rendu logiciel au lancement du match). Écrans parcourus en plus : Phases, Sans ballon et fiche Système de la Tactique, Équipes, Fins de contrat, Vie du match, Sélection. En cas d'ANR, `films/qa-<nom>/anr-<passe>.txt` contient le contexte du journal.

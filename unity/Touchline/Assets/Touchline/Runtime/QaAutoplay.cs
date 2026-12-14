@@ -69,12 +69,18 @@ namespace Touchline
             string pass=QaProbe.TextValue("-qa-pass","qa");int matchSeconds=QaProbe.IntValue("-qa-match-seconds",100);
             var metrics=gameObject.AddComponent<QaMetrics>();
             QaProbe.Mark("START","pass="+pass+" screen="+Screen.width+"x"+Screen.height+" dpi="+Screen.dpi+" gpu="+SystemInfo.graphicsDeviceName+" api="+SystemInfo.graphicsDeviceType+" dev="+Debug.isDebugBuild);
+            // Mode léger : le rendu logiciel de l'émulateur bloquait le fil principal plus de 5 s (ANR) au lancement du match.
+            int quality=QaProbe.IntValue("-qa-quality",0);PlayerPrefs.SetInt("render-quality",quality);GetComponent<RenderBudget>()?.SetQuality(quality);QaProbe.Mark("QUALITY","render-quality="+quality);
             QaProbe.Context="launch-menu";yield return new WaitForSecondsRealtime(3);QaShot("menu");
             QaProbe.Context="create-career";launchDraftManager="QA";launchBusy=true;yield return CreateLaunchCareerSteps();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
             if(!careerSelected){QaProbe.Mark("ERROR","career not created");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("bureau");
             foreach(var screen in new[]{"Effectif","Direction","Statistiques","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}
             yield return QaScreen("Tactique-roles",()=>{tacticalTab="Rôles";Navigate("Tactique");});tacticalTab="Composition";
+            yield return QaScreen("Tactique-phases",()=>{tacticalTab="Phases";Navigate("Tactique");});
+            yield return QaScreen("Tactique-sans-ballon",()=>{tacticalTab="Sans ballon";Navigate("Tactique");});
+            yield return QaScreen("Tactique-systeme",()=>{tacticalTab="Composition";Navigate("Tactique");OpenFormationSheet();});CloseModal();
+            foreach(var screen in new[]{"Équipes","Fins de contrat","Vie du match","Sélection"}){var target=screen;yield return QaScreen(target.Replace(' ','-').Replace("é","e").Replace("É","E"),()=>Navigate(target));}
             yield return QaScreen("Reglages",()=>Navigate("Réglages"));
             // Match : on avance au jour du match, comme le bouton « Jusqu'au match ».
             if(Career.life.nextFixture!=int.MaxValue)Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);
