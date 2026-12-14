@@ -21,7 +21,7 @@ namespace Touchline.Core
     [Serializable] public class NationalState
     {
         public List<NationalHostPlan> hostPlans=new List<NationalHostPlan>();
-        public Tactic tactic=new Tactic();public bool tacticSwapped;   // consignes de la sélection (ou du club pendant que l'écran Tactique édite la sélection : voir SetTacticContext)
+        public Tactic tactic=new Tactic();public bool tacticSwapped;public string[] clubLineup;   // consignes de la sélection (ou du club pendant que l'écran Tactique édite la sélection : voir SetTacticContext)
         public bool initialized;public int seasonBuilt=-1,lastFriendlyDay=-1,lastReviewMonth=-1,serial,lastJobMonth=-1;
         public List<NationRating> ratings=new List<NationRating>();public List<NationalFixture> fixtures=new List<NationalFixture>();
         public List<NationalCompetition> comps=new List<NationalCompetition>();public List<NationalJob> jobs=new List<NationalJob>();

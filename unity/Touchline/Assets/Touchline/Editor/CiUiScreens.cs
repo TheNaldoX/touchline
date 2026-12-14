@@ -97,6 +97,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-ergo-pages",StringComparison.Ordinal))return BuildErgoPagesSteps();
             if(Path.GetFileName(Output).StartsWith("ui-management-depth",StringComparison.Ordinal))return BuildManagementDepthSteps();
             if(Path.GetFileName(Output).StartsWith("ui-match-life",StringComparison.Ordinal))return BuildMatchLifeSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-national",StringComparison.Ordinal))return BuildNationalSteps();
             if(Path.GetFileName(Output).StartsWith("ui-press-interview-",StringComparison.Ordinal))return BuildPressInterviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-tactics-redesign",StringComparison.Ordinal))return BuildTacticsRedesignSteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
@@ -320,6 +321,27 @@ namespace Touchline.Editor
             audit.AppendLine("Vestiaire : quatre onglets, staff spécialisé, progression du profil, deux formats.");return list;
         }
         // Vie du match (adversaire, inscriptions, clôture, médias), plié et déplié. Capture lancée par une branche film/ui-match-life.
+        static List<Action> BuildNationalSteps()
+        {
+            var list=new List<Action>();
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.NationalDayForTests(App.Database);c.AppointNationalManager(App.Database,"France");var f=c.NextNationalFixture();c.life.day=f.day;c.life.nextFixture=int.MaxValue;c.NationalDayForTests(App.Database);SetField("nationalTab","Calendrier");});
+            foreach(var s in Screens){var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Sélection");});
+                list.Add(()=>Capture(screen.tag+"-national-avant-match"));
+                list.Add(()=>{SetField("tacticNational",true);Call("Navigate","Tactique");});
+                list.Add(()=>{var c=App.Career;if(!c.InNationalContext)throw new Exception("Contexte national inactif");var squad=c.NationalSquadIds(App.Database);if(!c.lineup.All(squad.Contains))throw new Exception("Le onze de la Tactique n'est pas celui de la sélection");Capture(screen.tag+"-national-tactique");});
+                list.Add(()=>{SetField("tacticNational",false);Call("Navigate","Sélection");});
+            }
+            list.Add(()=>{Resize(Screens[0].width,Screens[0].height);Call("PlayNationalArena");});
+            for(int i=0;i<6;i++)list.Add(()=>{});
+            list.Add(()=>{if(Arena==null)throw new Exception("Arène absente pour le match de sélection");if(App.Career.match==null||App.Career.match.homeSquad.Count==0)throw new Exception("Match de sélection absent");Arena.Paused=false;});
+            for(int i=0;i<20;i++)list.Add(()=>{});
+            list.Add(()=>Capture("national-match-3d"));
+            list.Add(()=>{Call("MatchOptions");});
+            list.Add(()=>Capture("national-regie"));
+            list.Add(()=>{Call("CloseModal");});
+            audit.AppendLine("Match de sélection : pré-match, Tactique en contexte national, arène 3D et Régie.");return list;
+        }
         static List<Action> BuildMatchLifeSteps()
         {
             var list=new List<Action>();

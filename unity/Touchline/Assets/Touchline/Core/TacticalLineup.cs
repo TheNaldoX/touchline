@@ -9,8 +9,8 @@ namespace Touchline.Core
         public string LineupRestriction(Database db,int slot,string incoming)
         {
             if(world!=null&&world.managerStatus!="employed")return "Vous n’êtes plus en poste dans ce club.";
-            if(slot<0||slot>10)return "Poste invalide.";
-            var p=db.Find(incoming);if(p==null||p.team!=club)return "Ce joueur n’appartient pas à votre effectif.";
+            if(slot<0||slot>10)return "Poste invalide.";var nat=world?.national??new NationalState();
+            var p=db.Find(incoming);if(p==null||(nat.tacticSwapped?!NationalSquadIds(db).Contains(incoming):p.team!=club))return "Ce joueur n’appartient pas à votre effectif.";
             if(!Available(incoming))return "Joueur indisponible.";
             if(match==null)return null;
             if(match.finished)return "Le match est terminé.";

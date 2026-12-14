@@ -121,7 +121,7 @@ namespace Touchline
         void PlayNationalArena()
         {
             try{
-                CloseFinishedMatch();Career.SetTacticContext(false);var sim=Career.StartNationalArenaMatch(Database,unchecked((uint)DateTime.UtcNow.Ticks));
+                CloseFinishedMatch();Career.SetTacticContext(false,Database);var sim=Career.StartNationalArenaMatch(Database,unchecked((uint)DateTime.UtcNow.Ticks));
                 deferNextSave=true;var loading=Modal("Préparation du match");Text(loading,"Mise en place du stade et des joueurs…","muted");
                 StartCoroutine(CreateArenaSteps(sim,()=>{CloseModal();page="Match";arena.Paused=true;presentationPending=false;Build();QueuePreferenceSave();}));
             }catch(Exception e){Career.match=null;Message(e.Message);}

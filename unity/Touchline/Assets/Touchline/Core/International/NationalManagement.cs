@@ -154,11 +154,16 @@ namespace Touchline.Core
         }
         // Consignes de la sélection. L'écran Tactique édite `tactic` : en contexte « sélection », les deux jeux de consignes sont échangés (n.tacticSwapped) puis rétablis en quittant l'écran.
         public Tactic NationalTactic()=>Nat.tacticSwapped?tactic:Nat.tactic;
-        public void SetTacticContext(bool national)
+        public void SetTacticContext(bool national,Database db=null)
         {
             var n=Nat;if(national&&(n.managed==""||n.tactic==null))national=false;if(n.tacticSwapped==national)return;
             var other=n.tactic;n.tactic=tactic;tactic=other;n.tacticSwapped=national;
+            if(db==null)return;
+            // Le onze suit le contexte : le tableau Tactique affiche et modifie le onze de la sélection.
+            if(national){n.clubLineup=lineup;try{lineup=NationalLineup(db);}catch(InvalidOperationException){lineup=n.clubLineup;n.clubLineup=null;n.tactic=tactic;tactic=other;n.tacticSwapped=false;}}
+            else{if(lineup!=null&&lineup.Length==11&&n.managed!=""&&lineup.Distinct().Count()==11)n.lineup=lineup.ToList();if(n.clubLineup!=null)lineup=n.clubLineup;n.clubLineup=null;}
         }
+        public bool InNationalContext=>Nat.tacticSwapped;
         public void SetNationalLineup(Database db,IEnumerable<string> ids)
         {
             var list=ids.ToList();var squad=NationalSquadIds(db);

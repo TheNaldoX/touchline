@@ -206,6 +206,15 @@ namespace Touchline.Tests
             c.SetTacticContext(true);c.tactic.pressing=.9f;Assert.AreEqual(.9f,c.NationalTactic().pressing,.001f);c.SetTacticContext(false);
             Assert.AreEqual(.31f,c.tactic.pressing,.001f);Assert.AreEqual(.9f,c.NationalTactic().pressing,.001f);c.SetTacticContext(false);Assert.AreEqual(.31f,c.tactic.pressing,.001f);
         }
+        [Test] public void NationalTacticContextShowsAndEditsTheNationalEleven()
+        {
+            c.NationalDayForTests(db);c.AppointNationalManager(db,"France");var club=c.lineup.ToArray();
+            c.SetTacticContext(true,db);var xi=c.lineup.ToArray();var squad=c.NationalSquadIds(db);
+            Assert.IsTrue(xi.All(squad.Contains),"onze de la sélection");Assert.IsTrue(c.InNationalContext);
+            var bench=squad.First(id=>!xi.Contains(id)&&c.LineupRestriction(db,3,id)==null);c.AssignTacticalPlayer(db,3,bench);Assert.AreEqual(bench,c.lineup[3]);
+            var edited=c.lineup.ToArray();c.SetTacticContext(false,db);
+            CollectionAssert.AreEqual(club,c.lineup);CollectionAssert.AreEqual(edited,c.NationalLineup(db));
+        }
         [Test] public void ArenaMatchIsRecordedThroughRecordMatchWithoutTouchingTheClubLineup()
         {
             c.NationalDayForTests(db);c.AppointNationalManager(db,"France");var f=c.NextNationalFixture();c.life.day=f.day;c.life.nextFixture=int.MaxValue;c.NationalDayForTests(db);
