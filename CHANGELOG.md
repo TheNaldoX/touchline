@@ -111,6 +111,7 @@
 Une ligne par pull request, la plus récente en haut.
 
 ## À venir
+- Animations (`fix/tests-animation`) : image sans progression physique (entrée de geste à l'arrêt, pause) tenue telle quelle ; appuis continus au début et à la fin d'un pas de replacement ; pôle de genou stabilisé quand la jambe capturée est presque tendue ; fixtures corrigées (cible de glissade avalée par un commentaire, vitesse affichée, côtés anatomiques de l'appui, comptes de la base après effectifs 3e passe).
 - Données : provenance ajoutée pour les 14 prêtés créés hors des clubs relus ; SquadSync crée désormais une entrée pour tout joueur embarqué sans provenance.
 - Animations gardien et gestes (`fix/anim-keepers`) : réclamation à froid (mains au point d'impact), grandissement borné du gardien sur balle haute à débit de main borné, plongeon jusqu'à 1,5 m, touche de dribble et frappe générale Mecanim, sortie de pivot fondue à 30 Hz, lancer (mains à 13,5 cm du centre, pied d'appui à plat, bassin atteignable par les deux jambes), tests de données alignés sur la base. EditMode 54 -> ~30 échecs ; restent : familles à progression nulle (lissage de racine) et glissades.
 - Direction : couche Front Office (conseil et budget, stade et naming, supporteurs et billetterie, boutique, sponsors, fondation, légendes, satellites, élections), données dans la sauvegarde, tests Core.
