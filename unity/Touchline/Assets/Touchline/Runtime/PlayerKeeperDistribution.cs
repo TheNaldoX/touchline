@@ -16,7 +16,7 @@ namespace Touchline
             float elapsed=MatchSimulation.KeeperDistributionDuration-remaining;
             float contact=actor.actionContactTime>0?actor.actionContactTime:MatchSimulation.KeeperDistributionContact;
             const float releaseBlendSeconds=.20f,loweringSpeed=3; // seconds, metres/second
-            float maximumLowering=MotionStature*.22f; // limit knee flexion to 22% of stature, including short keepers
+            float maximumLowering=MotionStature*.22f-ThighSwell; // limit knee flexion to 22% of stature, including short keepers ; cuisse plus épaisse : moins bas
             float weight=distributing?1-Mathf.SmoothStep(0,1,(elapsed-contact)/releaseBlendSeconds):0;
             var fingers=roll?transform.forward:body.up;var palm=roll?body.up:transform.forward;
             distributionContactOffset=fingers*.075f+palm*.025f;
