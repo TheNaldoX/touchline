@@ -1,74 +1,74 @@
 === unfolded ===
-images 479 · fps p50 3.3 · fps p5 0.3 · p99 4533.3 ms · max 5033 ms
-à-coups >50 ms : 460 · >100 ms : 418
-images avec GC : 5.2% des images, 5% des à-coups >50 ms (si proches : le GC n'explique pas)
-allocation moyenne : 2217 Ko par image à-coup contre 52 Ko par image normale
+images 551 · fps p50 2.5 · fps p5 0.3 · p99 4900.0 ms · max 5400 ms
+à-coups >50 ms : 515 · >100 ms : 467
+images avec GC : 4.9% des images, 5% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 2025 Ko par image à-coup contre 83 Ko par image normale
 Contextes (écran ou minute de match), triés par à-coups :
-  match:min40               53 im  p50   0.6  p5   0.3  max  4733 ms  >50:  53  >100:  48  GC: 0/0  24 Ko/im
-  seek-goal                 34 im  p50   0.5  p5   0.3  max  4667 ms  >50:  33  >100:  31  GC: 3/3  3425 Ko/im
-  create-career             34 im  p50   3.8  p5   2.0  max   667 ms  >50:  31  >100:  30  GC: 11/11  13263 Ko/im
-  boot                      31 im  p50   3.8  p5   2.3  max   433 ms  >50:  30  >100:  28  GC: 3/3  2173 Ko/im
-  match-start               30 im  p50   0.7  p5   0.4  max  3467 ms  >50:  30  >100:  24  GC: 4/4  6161 Ko/im
-  stadium-tier1             17 im  p50   0.4  p5   0.2  max  4267 ms  >50:  17  >100:  17  GC: 1/1  3232 Ko/im
-  stadium-tier3             16 im  p50   0.4  p5   0.2  max  4767 ms  >50:  15  >100:  15  GC: 1/1  3456 Ko/im
-  screen:Reglages           15 im  p50   4.3  p5   3.3  max   300 ms  >50:  15  >100:  15  GC: 0/0  33 Ko/im
-  screen:Vie-du-match       15 im  p50   4.3  p5   2.3  max   433 ms  >50:  15  >100:  14  GC: 0/0  180 Ko/im
-  screen:Effectif           14 im  p50   3.3  p5   2.1  max   467 ms  >50:  14  >100:  14  GC: 0/0  164 Ko/im
-  screen:Equipes            16 im  p50   3.8  p5   2.0  max   500 ms  >50:  14  >100:  13  GC: 1/1  2466 Ko/im
-  screen:Fins-de-contrat    15 im  p50   4.3  p5   2.5  max   400 ms  >50:  14  >100:  13  GC: 0/0  26 Ko/im
-  screen:Calendrier         14 im  p50   3.8  p5   2.1  max   467 ms  >50:  14  >100:  13  GC: 0/0  233 Ko/im
-  screen:Selection          15 im  p50   3.8  p5   2.3  max   433 ms  >50:  15  >100:  12  GC: 0/0  39 Ko/im
+  create-career             54 im  p50   3.3  p5   1.8  max   667 ms  >50:  52  >100:  47  GC: 12/12  8842 Ko/im
+  match:min30               49 im  p50   0.5  p5   0.3  max  4900 ms  >50:  49  >100:  44  GC: 0/0  25 Ko/im
+  seek-goal                 32 im  p50   0.5  p5   0.2  max  5400 ms  >50:  31  >100:  28  GC: 3/3  3244 Ko/im
+  match-start               32 im  p50   0.7  p5   0.3  max  4400 ms  >50:  30  >100:  25  GC: 4/4  5789 Ko/im
+  boot                      25 im  p50   3.0  p5   1.9  max   667 ms  >50:  20  >100:  20  GC: 3/3  1635 Ko/im
+  stadium-tier1             18 im  p50   0.4  p5   0.2  max  5167 ms  >50:  18  >100:  18  GC: 0/0  3060 Ko/im
+  stadium-tier3             17 im  p50   0.4  p5   0.2  max  5200 ms  >50:  16  >100:  16  GC: 1/1  3254 Ko/im
+  screen:Selection          14 im  p50   3.8  p5   2.3  max   433 ms  >50:  13  >100:  13  GC: 0/0  42 Ko/im
+  screen:Vie-du-match       14 im  p50   3.8  p5   2.0  max   500 ms  >50:  14  >100:  12  GC: 0/0  193 Ko/im
+  screen:lobby              13 im  p50   3.8  p5   2.1  max   467 ms  >50:  13  >100:  12  GC: 0/0  20 Ko/im
+  screen:Tactique           13 im  p50   3.0  p5   1.7  max   600 ms  >50:  12  >100:  12  GC: 0/0  180 Ko/im
+  screen:Recrutement-marche    13 im  p50   3.0  p5   1.9  max   533 ms  >50:  12  >100:  12  GC: 0/0  345 Ko/im
+  screen:Direction          14 im  p50   3.3  p5   1.9  max   533 ms  >50:  14  >100:  11  GC: 0/0  133 Ko/im
+  screen:Fins-de-contrat    14 im  p50   3.8  p5   2.1  max   467 ms  >50:  14  >100:  11  GC: 0/0  22 Ko/im
 Pires à-coups :
-  t=128.7s 5033ms ctx=prematch gc=0 alloc=2 Ko main=5012.9ms
-  t=215.2s 4767ms ctx=stadium-tier3 gc=0 alloc=8 Ko main=4783.0ms
-  t=354.7s 4733ms ctx=match:min40 gc=0 alloc=10 Ko main=4709.1ms
-  t=291.7s 4667ms ctx=seek-goal gc=0 alloc=923 Ko main=4664.7ms
-  t=340.8s 4533ms ctx=match:min40 gc=0 alloc=17 Ko main=4528.4ms
-  t=133.4s 4500ms ctx=screen:tv-chiffres gc=0 alloc=220 Ko main=4526.1ms
-  t=156.5s 4500ms ctx=screen:tv-compo gc=0 alloc=2 Ko main=4490.3ms
-  t=223.8s 4500ms ctx=stadium-tier3 gc=0 alloc=2 Ko main=4522.0ms
-  t=180.9s 4367ms ctx=screen:tv-ucl gc=0 alloc=2 Ko main=4366.3ms
-  t=244.4s 4267ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=4255.4ms
+  t=396.0s 5400ms ctx=seek-goal gc=0 alloc=839 Ko main=5398.5ms
+  t=287.1s 5367ms ctx=screen:tv-pl-chiffres gc=0 alloc=2 Ko main=5370.3ms
+  t=342.6s 5200ms ctx=stadium-tier3 gc=0 alloc=2 Ko main=5208.2ms
+  t=367.5s 5167ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=5159.2ms
+  t=297.4s 4967ms ctx=screen:tv-pl-chiffres gc=0 alloc=1 Ko main=4976.8ms
+  t=472.3s 4900ms ctx=match:min30 gc=0 alloc=183 Ko main=4908.6ms
+  t=196.8s 4833ms ctx=screen:tv-affiche gc=0 alloc=2 Ko main=4841.5ms
+  t=332.7s 4800ms ctx=stadium-tier3 gc=0 alloc=8 Ko main=4801.8ms
+  t=412.6s 4667ms ctx=seek-goal gc=0 alloc=961 Ko main=4657.5ms
+  t=405.4s 4600ms ctx=seek-goal gc=0 alloc=736 Ko main=4614.1ms
   START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
-  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-112455 files=info.txt:678,log.txt:19174,screenshot.png:336462
-  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-112458 files=info.txt:678,log.txt:19187,screenshot.png:336363
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-123044 files=info.txt:678,log.txt:19987,screenshot.png:344830
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-123046 files=info.txt:678,log.txt:19992,screenshot.png:344973
 
 === folded ===
-images 593 · fps p50 6.0 · fps p5 0.5 · p99 2566.7 ms · max 3067 ms
-à-coups >50 ms : 565 · >100 ms : 467
-images avec GC : 3.0% des images, 3% des à-coups >50 ms (si proches : le GC n'explique pas)
-allocation moyenne : 1855 Ko par image à-coup contre 834 Ko par image normale
+images 669 · fps p50 6.0 · fps p5 0.5 · p99 2833.3 ms · max 3400 ms
+à-coups >50 ms : 640 · >100 ms : 580
+images avec GC : 3.1% des images, 3% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 1731 Ko par image à-coup contre 375 Ko par image normale
 Contextes (écran ou minute de match), triés par à-coups :
-  boot                      52 im  p50   7.5  p5   4.3  max   633 ms  >50:  49  >100:  39  GC: 7/8  11171 Ko/im
-  match:min20               29 im  p50   0.8  p5   0.4  max  2500 ms  >50:  29  >100:  27  GC: 0/0  33 Ko/im
-  create-career             28 im  p50   7.5  p5   4.3  max   333 ms  >50:  27  >100:  22  GC: 1/1  1746 Ko/im
-  match-start               32 im  p50   1.5  p5   0.5  max  2833 ms  >50:  25  >100:  20  GC: 3/4  5077 Ko/im
-  screen:Tactique-roles     22 im  p50   7.5  p5   5.0  max   233 ms  >50:  22  >100:  20  GC: 0/0  182 Ko/im
-  screen:Equipes            24 im  p50   7.5  p5   5.0  max   333 ms  >50:  23  >100:  19  GC: 1/1  1644 Ko/im
-  screen:Effectif           21 im  p50   6.0  p5   5.0  max   267 ms  >50:  20  >100:  19  GC: 0/0  108 Ko/im
-  stadium-tier1             19 im  p50   0.9  p5   0.3  max  2933 ms  >50:  19  >100:  19  GC: 1/1  2892 Ko/im
-  screen:Vie-du-match       24 im  p50   7.5  p5   6.0  max   167 ms  >50:  24  >100:  18  GC: 0/0  109 Ko/im
-  screen:Tactique           22 im  p50   7.5  p5   5.0  max   233 ms  >50:  21  >100:  18  GC: 0/0  106 Ko/im
-  screen:Calendrier         21 im  p50   6.0  p5   4.3  max   233 ms  >50:  20  >100:  18  GC: 0/0  156 Ko/im
-  stadium-tier3             20 im  p50   0.8  p5   0.4  max  2867 ms  >50:  19  >100:  18  GC: 1/1  2763 Ko/im
-  screen:Statistiques       24 im  p50   7.5  p5   6.0  max   167 ms  >50:  24  >100:  17  GC: 0/0  67 Ko/im
-  screen:Selection          24 im  p50   7.5  p5   6.0  max   200 ms  >50:  23  >100:  17  GC: 0/0  21 Ko/im
+  create-career             43 im  p50   6.0  p5   3.0  max   367 ms  >50:  41  >100:  39  GC: 6/6  8753 Ko/im
+  boot                      43 im  p50   6.0  p5   3.8  max   833 ms  >50:  43  >100:  36  GC: 5/5  5892 Ko/im
+  match:min00               29 im  p50   0.8  p5   0.3  max  3167 ms  >50:  28  >100:  28  GC: 0/0  21 Ko/im
+  match-start               32 im  p50   1.1  p5   0.5  max  2300 ms  >50:  29  >100:  22  GC: 4/4  5781 Ko/im
+  screen:lobby              22 im  p50   7.5  p5   5.0  max   233 ms  >50:  22  >100:  20  GC: 0/0  10 Ko/im
+  screen:Vie-du-match       21 im  p50   6.0  p5   6.0  max   200 ms  >50:  21  >100:  20  GC: 0/0  126 Ko/im
+  screen:Equipes            21 im  p50   6.0  p5   3.8  max   333 ms  >50:  20  >100:  20  GC: 1/1  1887 Ko/im
+  screen:Fins-de-contrat    23 im  p50   7.5  p5   6.0  max   233 ms  >50:  23  >100:  19  GC: 0/0  18 Ko/im
+  screen:Selection          22 im  p50   7.5  p5   6.0  max   267 ms  >50:  21  >100:  19  GC: 0/0  23 Ko/im
+  stadium-tier3             21 im  p50   0.6  p5   0.3  max  3167 ms  >50:  21  >100:  19  GC: 1/1  2632 Ko/im
+  screen:Recrutement-suivis    22 im  p50   6.0  p5   3.8  max   567 ms  >50:  20  >100:  18  GC: 0/0  1255 Ko/im
+  screen:Statistiques       21 im  p50   6.0  p5   5.0  max   233 ms  >50:  20  >100:  18  GC: 0/0  76 Ko/im
+  screen:Tactique-sans-ballon    21 im  p50   7.5  p5   3.8  max   300 ms  >50:  19  >100:  18  GC: 0/0  22 Ko/im
+  screen:Effectif           19 im  p50   6.0  p5   3.8  max   267 ms  >50:  19  >100:  18  GC: 0/0  120 Ko/im
 Pires à-coups :
-  t=226.2s 3067ms ctx=match-replay:min20 gc=0 alloc=10 Ko main=3058.4ms
-  t=165.6s 2933ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=2953.9ms
-  t=147.6s 2867ms ctx=stadium-tier3 gc=0 alloc=2 Ko main=2886.6ms
-  t=84.2s 2833ms ctx=match-start gc=0 alloc=14 Ko main=2862.0ms
-  t=150.5s 2733ms ctx=stadium-tier3 gc=0 alloc=1 Ko main=2739.9ms
-  t=144.0s 2567ms ctx=stadium-tier3 gc=0 alloc=1 Ko main=2585.2ms
-  t=175.2s 2567ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=2570.9ms
-  t=127.5s 2533ms ctx=stadium-tier3 gc=0 alloc=2 Ko main=2566.5ms
-  t=218.9s 2500ms ctx=match:min20 gc=0 alloc=9 Ko main=2480.1ms
-  t=154.9s 2433ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=2455.1ms
+  t=275.1s 3400ms ctx=match-replay:min00 gc=0 alloc=4 Ko main=3396.1ms
+  t=246.4s 3367ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=3384.2ms
+  t=202.3s 3167ms ctx=stadium-tier3 gc=0 alloc=2 Ko main=3161.6ms
+  t=263.1s 3167ms ctx=match:min00 gc=0 alloc=64 Ko main=3164.6ms
+  t=270.2s 3067ms ctx=match:min00 gc=0 alloc=77 Ko main=3091.6ms
+  t=211.3s 2933ms ctx=stadium-tier3 gc=0 alloc=1 Ko main=2908.2ms
+  t=205.9s 2833ms ctx=stadium-tier3 gc=0 alloc=2 Ko main=2850.2ms
+  t=224.4s 2700ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=2685.9ms
+  t=235.8s 2600ms ctx=stadium-tier1 gc=0 alloc=2 Ko main=2589.2ms
+  t=253.0s 2567ms ctx=seek-goal gc=0 alloc=893 Ko main=2570.2ms
   START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
-  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-112930 files=info.txt:678,log.txt:19567,screenshot.png:153588
-  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-112931 files=info.txt:678,log.txt:19577,screenshot.png:153610
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-123622 files=info.txt:677,log.txt:19316,screenshot.png:148051
+  REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261214-123624 files=info.txt:677,log.txt:19321,screenshot.png:148051
 
 Résultat des passes :
-unfolded : ok après 451 s
-folded : ok après 258 s
+unfolded : ok après 583 s
+folded : ok après 322 s
 
