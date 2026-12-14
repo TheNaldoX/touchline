@@ -15,24 +15,3 @@ UnityEngine.Debug:LogException(Exception)
 Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:980)
 UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
 
-Exception: Exception: Cartes absentes
-Touchline.Editor.CiUiScreens+<>c__DisplayClass78_1.<BuildMatchStorySteps>b__5 () (at Assets/Touchline/Editor/CiUiScreens.cs:630)
-Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:979)
-UnityEngine.Debug:LogException(Exception)
-Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:980)
-UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
-
-Exception: Exception: Commentaire absent
-Touchline.Editor.CiUiScreens+<>c__DisplayClass78_1.<BuildMatchStorySteps>b__3 () (at Assets/Touchline/Editor/CiUiScreens.cs:628)
-Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:979)
-UnityEngine.Debug:LogException(Exception)
-Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:980)
-UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
-
-Exception: Exception: Cartes absentes
-Touchline.Editor.CiUiScreens+<>c__DisplayClass78_1.<BuildMatchStorySteps>b__5 () (at Assets/Touchline/Editor/CiUiScreens.cs:630)
-Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:979)
-UnityEngine.Debug:LogException(Exception)
-Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:980)
-UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
-
