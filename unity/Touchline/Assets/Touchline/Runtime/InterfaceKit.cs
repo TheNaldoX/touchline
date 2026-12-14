@@ -67,6 +67,13 @@ namespace Touchline
             foreach(var label in labels){var target=label;var b=Button(scroll.contentContainer,label,()=>pick(target));b.EnableInClassList("active",label==active);if(namePrefix!=null)b.name=namePrefix+label;}
             return scroll;
         }
+        // Bandeau de chiffres clés en tête d'écran (valeur, libellé, ton facultatif) : Effectif, Tactique, Mercato, Finances, Calendrier.
+        static VisualElement StatStrip(VisualElement parent,string name,params (string label,string value,string tone)[] stats)
+        {
+            var strip=Row(parent,"tl-stat-strip");strip.name=name;
+            foreach(var (label,value,tone) in stats){var cell=new VisualElement();cell.AddToClassList("tl-stat");strip.Add(cell);var v=Text(cell,value,"tl-stat-value");if(tone!=null)v.AddToClassList("tl-text-"+tone);Text(cell,label,"tl-stat-label");}
+            return strip;
+        }
         // Puce de forme (V/N/D) en couleur.
         static void FormChips(VisualElement parent,string[] letters)
         {

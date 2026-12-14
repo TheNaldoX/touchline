@@ -35,14 +35,9 @@ namespace Touchline
         void SquadOverviewStrip(System.Collections.Generic.IEnumerable<PlayerData> players)
         {
             var list=players.ToList();if(list.Count==0)return;
-            var strip=Row(content,"tl-stat-strip");strip.name="squad-overview";
-            void Stat(string label,string value,string tone=null){var cell=new VisualElement();cell.AddToClassList("tl-stat");strip.Add(cell);var v=Text(cell,value,"tl-stat-value");if(tone!=null)v.AddToClassList("tl-text-"+tone);Text(cell,label,"tl-stat-label");}
             int available=list.Count(p=>Career.Available(p.id)),injured=list.Count(p=>Career.Injury(p.id)!=null);float fitness=list.Average(p=>PlayerFitness(p));
-            Stat("disponibles",available+"/"+list.Count);
-            Stat("blessés",injured.ToString(),injured>0?ToneRed:null);
-            Stat("condition",fitness.ToString("0")+" %",fitness<TiredFitness?ToneOrange:ToneLime);
-            Stat("âge moyen",list.Average(p=>p.age).ToString("0.0",French));
-            Stat("salaires / mois",Money(Core.Career.MonthlySalary(list.Sum(p=>p.wage))));
+            StatStrip(content,"squad-overview",("disponibles",available+"/"+list.Count,null),("blessés",injured.ToString(),injured>0?ToneRed:null),("condition",fitness.ToString("0")+" %",fitness<TiredFitness?ToneOrange:ToneLime),
+                ("âge moyen",list.Average(p=>p.age).ToString("0.0",French),null),("salaires / mois",Money(Core.Career.MonthlySalary(list.Sum(p=>p.wage))),null));
         }
         void Squad()
         {

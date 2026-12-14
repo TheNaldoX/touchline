@@ -176,12 +176,14 @@ namespace Touchline
         string financeTab="Budget";
         void FinancePage()
         {
-            Heading(content,"Finances");var tabs=Row(content,"finance-tabs");
+            Heading(content,"Finances");var w0=Career.world;
+            StatStrip(content,"finance-overview",("trésorerie",Money(Career.life.cash),Career.life.cash<0?ToneRed:ToneLime),("dette",Money(w0.debt),w0.debt>0?ToneOrange:null),
+                ("salaires / mois",Money(Core.Career.MonthlySalary(Career.Payroll(Database))),null),("transferts",Money(Career.TransferBudget),null));
+            var tabs=Row(content,"finance-tabs");
             foreach(var tab in new[]{"Budget","Billetterie","Partenaires","Comptabilité"}){var button=Button(tabs,tab,()=>{financeTab=tab;Build();});button.name="finance-tab-"+tab;button.EnableInClassList("active",financeTab==tab);}
             var s=Scroll(content);s.name="finance-workspace";var w=Career.world;
             if(financeTab=="Billetterie"){FinanceTicketControls(s);return;}
             if(financeTab=="Budget"){
-            var metrics=Row(s,"metric-grid");Metric(metrics,"TRÉSORERIE",Money(Career.life.cash),"Disponible");Metric(metrics,"DETTE",Money(w.debt),"Avances du propriétaire");Metric(metrics,"SALAIRES",Money(Core.Career.MonthlySalary(Career.Payroll(Database))),"Chaque mois");Metric(metrics,"TRANSFERTS",Money(Career.TransferBudget),"Plafond de dépenses");
             var budget=Career.BudgetSummary(Database);var limits=Card(s);limits.name="finance-budget-explanation";
             Text(limits,"Ce que vous pouvez engager","section-title");
             Text(limits,"Trésorerie : "+Money(budget.cash)+" · réserve de fonctionnement : "+Money(budget.reserve)+" · achats déjà engagés : "+Money(budget.committedPurchases),"muted");
