@@ -32,7 +32,7 @@ namespace Touchline.Tests
                     view.Render(keeper,1,.01f,ball);
                     Assert.IsFalse(float.IsNaN(view.HeldBallPosition.y));Assert.Greater(view.FootPosition(true).y,.04f);
                 }
-                Assert.Less(Vector3.Distance(view.HeldBallPosition,new Vector3(-48.64f,1.1f,0)),.04f,"The gather ends at the same physical held point");
+                Assert.Less(Vector3.Distance(view.HeldBallPosition,new Vector3(-48.64f,1.1f,0)),.04f,"The gather ends at the same physical held point; held="+view.HeldBallPosition+" rig="+go.transform.Find("Rig").localPosition+" root="+go.transform.position);
             }finally{Object.DestroyImmediate(go);}
         }
 

@@ -220,16 +220,18 @@ namespace Touchline
                 if(actor.velocity.Length<.3f)PlantBothFeet();
             }
         }
+        // Pied d'appui arrière du clip : sur la pointe, la cheville reste à 0,22 m. Au lâcher, la semelle se pose à plat (cap en lacet conservé).
+        Quaternion FlatThrowFoot(Quaternion rotation,float weight){var flat=Vector3.ProjectOnPlane(rotation*Vector3.forward,Vector3.up);return Quaternion.Slerp(rotation,flat.sqrMagnitude>.01f?Quaternion.LookRotation(flat,Vector3.up):transform.rotation,weight);}
         void MecanimThrowContact(Actor actor,float remaining,Vector3 ball)
         {
             if(actor.action!="throw"||actor.slot==0||actor.actionHeight<=0)return;
-            const float approachSeconds=.25f,recoverySeconds=.25f,gripHalfWidth=.095f; // seconds and metres
+            const float approachSeconds=.25f,recoverySeconds=.25f,gripHalfWidth=.135f; // seconds and metres; wrist centres sit one ball radius plus palm thickness from the ball centre (.095 buried the fingers 5 cm into the ball)
             float elapsed=1.1f-remaining,contact=actor.actionContactTime>0?actor.actionContactTime:.5f;
             float weight=1-Mathf.SmoothStep(0,1,Mathf.Abs(elapsed-contact)/(elapsed<=contact?approachSeconds:recoverySeconds));
             if(weight<=0)return;
             var leftFoot=Limb("L").foot.position;var rightFoot=Limb("R").foot.position;float lowering=0;
             for(int i=0;i<2;i++){
-                var leg=Limb(i==0?"L":"R");var rotation=leg.foot.rotation;
+                var leg=Limb(i==0?"L":"R");var rotation=FlatThrowFoot(leg.foot.rotation,weight);
                 var center=rotation*new Vector3(0,.02f,.075f);
                 float extent=Mathf.Abs((rotation*Vector3.right).y)*.057f+Mathf.Abs((rotation*Vector3.up).y)*.085f+Mathf.Abs((rotation*Vector3.forward).y)*.145f;
                 var target=i==0?leftFoot:rightFoot;target.y=.01f-(center.y-extent)*transform.localScale.y;
@@ -237,13 +239,18 @@ namespace Touchline
                 var delta=leg.upperLeg.position-target;
                 lowering=Mathf.Max(lowering,delta.y-Mathf.Sqrt(Mathf.Max(0,reach*reach-delta.x*delta.x-delta.z*delta.z)));
             }
-            body.position-=Vector3.up*(Mathf.Clamp(lowering,0,MotionStature*.18f)*weight); // cap knee flexion by stature
+            body.position-=Vector3.up*(Mathf.Clamp(lowering,0,MotionStature*.28f)*weight); // cap knee flexion by stature (.18 laissait le pied arrière traîné à 0,22 m du sol)
             for(int i=0;i<2;i++){
-                string side=i==0?"L":"R";var leg=Limb(side);var foot=leg.foot;var rotation=foot.rotation;
+                string side=i==0?"L":"R";var leg=Limb(side);var foot=leg.foot;var rotation=FlatThrowFoot(foot.rotation,weight);
                 // Use the whole rotated boot, as in the pitch penetration guard (metres).
                 var center=rotation*new Vector3(0,.02f,.075f);
                 float extent=Mathf.Abs((rotation*Vector3.right).y)*.057f+Mathf.Abs((rotation*Vector3.up).y)*.085f+Mathf.Abs((rotation*Vector3.forward).y)*.145f;
                 var target=i==0?leftFoot:rightFoot;
+                // Le pied arrière traîné du clip dépasse la portée de la jambe quand le bassin est haut : il se soulevait (0,22 m). On le ramène à portée.
+                var hipPosition=leg.upperLeg.position;float legReach=(Vector3.Distance(leg.upperLeg.position,leg.lowerLeg.position)+Vector3.Distance(leg.lowerLeg.position,leg.foot.position)-.02f);
+                float drop=Mathf.Max(0,hipPosition.y-(.01f-(center.y-extent)*transform.localScale.y));
+                var flat=Vector3.ProjectOnPlane(target-hipPosition,Vector3.up);float maximumFlat=Mathf.Sqrt(Mathf.Max(0,legReach*legReach-drop*drop));
+                if(flat.magnitude>maximumFlat){var pulled=hipPosition+flat.normalized*maximumFlat;target.x=Mathf.Lerp(target.x,pulled.x,weight);target.z=Mathf.Lerp(target.z,pulled.z,weight);}
                 float sole=target.y+(center.y-extent)*transform.localScale.y;
                 target.y+=(.01f-sole)*weight;
                 SolveLeg(side,target,leg.lowerLeg.position-leg.upperLeg.position);foot.rotation=rotation;
@@ -255,7 +262,9 @@ namespace Touchline
                 var l=Limb("L");var r=Limb("R");var left=l.foot.position;var right=r.foot.position;
                 float ReachLength(LimbRig leg)=>Vector3.Distance(leg.upperLeg.position,leg.lowerLeg.position)+Vector3.Distance(leg.lowerLeg.position,leg.foot.position);
                 var hip=(l.upperLeg.position+r.upperLeg.position)*.5f;
-                var target=(left+right)*.5f+Vector3.up*(Mathf.Min(ReachLength(l),ReachLength(r))*.97f);
+                var mid=(left+right)*.5f;float rise=float.MaxValue; // hauteur du bassin atteignable par les DEUX jambes (pieds écartés : la verticale seule soulevait le pied arrière)
+                for(int i=0;i<2;i++){var foot=i==0?left:right;var leg=i==0?l:r;float reachLimit=ReachLength(leg)*.97f;var flat=Vector3.ProjectOnPlane(foot-mid,Vector3.up);rise=Mathf.Min(rise,Mathf.Sqrt(Mathf.Max(0,reachLimit*reachLimit-flat.sqrMagnitude)));}
+                var target=mid+Vector3.up*rise;
                 body.position+=Vector3.ClampMagnitude(target-hip,.45f)*weight; // metres; retain a slightly bent support knee.
                 for(int i=0;i<2;i++){var side=Sides[i];var leg=Limb(side);var rotation=leg.foot.rotation;SolveCapturedSupport(side,i==0?left:right,leg.lowerLeg.position-leg.upperLeg.position);leg.foot.rotation=rotation;}
                 Aim("spine05","neck01",new Vector3(0,1,.2f),weight);
@@ -284,7 +293,7 @@ namespace Touchline
             var aim=elapsed<=contact?ball:Vector3.Lerp(release,transform.TransformPoint(new Vector3(0,1.05f,.48f)),follow);
             float pickup=elapsed<=contact?1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.3f,1.1f,ball.y/transform.localScale.y)):0;
             body.localPosition+=Vector3.down*(.43f*pickup);Rotate("spine02",Mathf.Lerp(elapsed<contact?-8+wind*7:16*follow,52,pickup),0,0);
-            SolveArm("L",aim+transform.right*.095f);SolveArm("R",aim-transform.right*.095f);PlantBothFeet(.19f);
+            SolveArm("L",aim+transform.right*.135f);SolveArm("R",aim-transform.right*.135f);PlantBothFeet(.19f); // .135 m : rayon du ballon + épaisseur de paume
         }
         void FinalBallContacts(Actor actor,float remaining,float alpha,Vector3 ball,PlayerMotionContext context)
         {
@@ -295,6 +304,11 @@ namespace Touchline
                 var target=point-rotation*new Vector3(-sign*(.08f*transform.localScale.y+.11f),0,.12f*transform.localScale.y);target.y=Mathf.Max(.08f,target.y);
                 SolveLeg(side,Vector3.Lerp(foot.position,target,w));foot.rotation=rotation;
             }
+            DribbleBallContact(actor,remaining,alpha,ball,context);
+        }
+        // Touche de balle du porteur : le pied alterné rejoint le ballon proche (procédural comme Mecanim).
+        void DribbleBallContact(Actor actor,float remaining,float alpha,Vector3 ball,PlayerMotionContext context)
+        {
             if(!context.carrying||(actor.action!="run"&&actor.action!="idle")||actor.velocity.Length<.4f||ball.y>.4f)return;
             var local=transform.InverseTransformPoint(ball);if(new Vector2(local.x,local.z).magnitude>.9f)return;
             // The same distance phase drives the core's close/far ball touch.

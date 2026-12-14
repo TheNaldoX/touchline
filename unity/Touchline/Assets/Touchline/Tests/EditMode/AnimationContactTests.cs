@@ -17,7 +17,7 @@ namespace Touchline.Tests
                 var boot=go.GetComponentsInChildren<MeshFilter>().First(f=>f.transform.parent.name=="foot.R");var collider=boot.gameObject.AddComponent<MeshCollider>();collider.sharedMesh=boot.sharedMesh;collider.convex=true;
                 bool intersects=Physics.ComputePenetration(collider,boot.transform.position,boot.transform.rotation,sphere,ball,Quaternion.identity,out var direction,out float depth);
                 Assert.IsTrue(!intersects||depth<.015f,"The shoe cuts into the ball by "+depth+" metres");
-                Assert.Less(Vector3.Distance(collider.ClosestPoint(ball),ball),.14f,"The boot must still make contact");
+                Assert.Less(Vector3.Distance(collider.ClosestPoint(ball),ball),.14f,"The boot must still make contact; boot="+boot.transform.position+" closest="+collider.ClosestPoint(ball)+" root="+go.transform.position+" ball="+ball+" bootLocal="+go.transform.InverseTransformPoint(boot.transform.position));
             }finally{Object.DestroyImmediate(ballObject);Object.DestroyImmediate(go);}
         }
         [TestCase(2.5f,0)] [TestCase(-2.5f,0)] [TestCase(0,-2.5f)]
