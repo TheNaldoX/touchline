@@ -245,3 +245,9 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .tl-attr-value { width: 44px; color: var(--tl-text); font-size: 13px; -unity-text-align: middle-right; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
 .tl-quote { color: var(--tl-text-soft); font-size: 14px; white-space: normal; -unity-font-style: italic; }
 .player-profile .profile-actions { border-top-width: 1px; border-top-color: var(--tl-border); padding-top: 8px; }
+
+/* ---------- Effectif : bandeau de synthèse ---------- */
+.tl-stat-strip { flex-direction: row; flex-wrap: nowrap; justify-content: space-between; margin: 0 0 8px 0; padding: 8px 4px; border-radius: 14px; background-color: var(--tl-card); border-width: 1px; border-color: var(--tl-border); }
+.tl-stat { flex-grow: 1; flex-basis: 0; align-items: center; min-width: 0; }
+.tl-stat-value { font-size: 15px; color: var(--tl-text); -unity-text-align: middle-center; -unity-font-definition: url("Fonts/SpaceGrotesk-Bold.ttf"); -unity-font-style: normal; }
+.tl-stat-label { font-size: 10px; color: var(--tl-muted); -unity-text-align: middle-center; white-space: normal; }

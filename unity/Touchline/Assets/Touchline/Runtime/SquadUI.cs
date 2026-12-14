@@ -31,10 +31,23 @@ namespace Touchline
         string squadSelected;bool squadTwoPane;Action<string> squadSelect;
         // Vrai sur l'écran déplié : liste et fiche résumée côte à côte (pas de modale pour parcourir l'effectif).
         bool SquadSplit=>!root.ClassListContains("narrow")&&!root.ClassListContains("short-wide");
+        // Bandeau de l'effectif (refonte) : disponibilité, blessés, condition moyenne, âge moyen, masse salariale.
+        void SquadOverviewStrip(System.Collections.Generic.IEnumerable<PlayerData> players)
+        {
+            var list=players.ToList();if(list.Count==0)return;
+            var strip=Row(content,"tl-stat-strip");strip.name="squad-overview";
+            void Stat(string label,string value,string tone=null){var cell=new VisualElement();cell.AddToClassList("tl-stat");strip.Add(cell);var v=Text(cell,value,"tl-stat-value");if(tone!=null)v.AddToClassList("tl-text-"+tone);Text(cell,label,"tl-stat-label");}
+            int available=list.Count(p=>Career.Available(p.id)),injured=list.Count(p=>Career.Injury(p.id)!=null);float fitness=list.Average(p=>PlayerFitness(p));
+            Stat("disponibles",available+"/"+list.Count);
+            Stat("blessés",injured.ToString(),injured>0?ToneRed:null);
+            Stat("condition",fitness.ToString("0")+" %",fitness<TiredFitness?ToneOrange:ToneLime);
+            Stat("âge moyen",list.Average(p=>p.age).ToString("0.0",French));
+            Stat("salaires / mois",Money(Core.Career.MonthlySalary(list.Sum(p=>p.wage))));
+        }
         void Squad()
         {
             var title=Row(content,"squad-title");Heading(title,"Votre effectif");var actions=Row(title,"squad-title-actions");Button(actions,"Comparer",()=>ComparePlayer(squadSelected??Lineup[0])).name="squad-compare";Button(actions,"Préparer le onze",()=>Navigate("Tactique")).AddToClassList("primary");
-            var squad=Database.Squad(Career.club);var summary=Text(content,"","muted");summary.name="squad-summary";
+            var squad=Database.Squad(Career.club);var summary=Text(content,"","muted");summary.name="squad-summary";SquadOverviewStrip(squad);
             var searchField=new TextField("Rechercher"){value=search,name="squad-search"};searchField.AddToClassList("squad-search");content.Add(searchField);
             var filters=Row(content,"squad-filters");
             var position=new DropdownField(new List<string>{"Tous postes","GB","DEF","MIL","ATT"},squadPosition){name="squad-position",tooltip="Filtrer les postes",formatListItemCallback=FrenchFootballPositions.Label,formatSelectedValueCallback=FrenchFootballPositions.Label};filters.Add(position);

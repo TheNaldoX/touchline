@@ -6,16 +6,16 @@ using Touchline.Core;
 namespace Touchline
 {
     // Parcours QA « refonte » (-qa-scenario=ui, branche qa/refonte…) : accueil, menu complet, écrans refaits.
-    // Une semaine de jeu est simulée avant les captures pour que l'accueil montre des résultats et un classement.
+    // Trois matchs sont simulés avant les captures pour que l'accueil montre des résultats et un classement.
     public sealed partial class TouchlineApp
     {
-        const int QaInterfaceDays=10; // jours avancés avant les captures (au moins un match joué)
+        const int QaInterfaceMatches=3; // matchs joués (sans 3D) avant les captures, comme le saut au jour du match du parcours club
         IEnumerator QaInterfaceRoutine(QaMetrics metrics,string pass)
         {
             string failure=null;
             try{var targets=Database.players.Where(p=>p.team!=Career.club&&Database.clubs.Any(c=>c.id==p.team&&c.playable)).OrderByDescending(p=>p.value).Take(4).ToList();
                 foreach(var t in targets)if(!Career.shortlist.Contains(t.id))Career.ToggleShortlist(t.id);
-                for(int i=0;i<QaInterfaceDays;i++){if(Career.life.day>=Career.life.nextFixture)DelegateQaFixture();Career.AdvanceDay(Database);}}
+                for(int i=0;i<QaInterfaceMatches&&Career.life.nextFixture!=int.MaxValue;i++){Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);DelegateQaFixture();Career.AdvanceDay(Database);}}
             catch(Exception e){failure=e.Message;QaProbe.Mark("ERROR","préparation "+e.Message);}
             yield return QaScreen("ui-accueil",()=>Navigate("Club"));
             yield return QaScreen("ui-plus",MoreMenu);CloseModal();
