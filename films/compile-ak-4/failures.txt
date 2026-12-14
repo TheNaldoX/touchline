@@ -1,0 +1,40 @@
+# 13 tests en échec
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(160)
+  msg: Expected: in range (0.04,0.14) But was: 0.219100609f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x002b4] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(180)
+  msg: Expected: in range (0.04,0.14) But was: 0.245238259f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x002b4] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(205)
+  msg: Expected: in range (0.04,0.14) But was: 0.277910143f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x002b4] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.FootPreparationPresentationTests.BrakingTurnPreservesActorAndContinuousGroundedSupports(30,200,-1)
+  msg: A stopped pivot must step through its supports Expected: less than 0.135000005f But was: 0.1425969f
+  at: at Touchline.Tests.FootPreparationPresentationTests.BrakingTurnPreservesActorAndContinuousGroundedSupports (System.Int32 @EditMode/FootPreparationPresentationTests.cs:37
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(1.1f,0.0f)
+  msg: The gather ends at the same physical held point Expected: less than 0.0399999991f But was: 0.07160642f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:35
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(1.8f,0.5f)
+  msg: The gather ends at the same physical held point Expected: less than 0.0399999991f But was: 0.07160642f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:35
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(2.2f,1.0f)
+  msg: The gather ends at the same physical held point Expected: less than 0.0399999991f But was: 0.07160642f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:35
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(2.2f,0.2f)
+  msg: The gather ends at the same physical held point Expected: less than 0.0399999991f But was: 0.07160642f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:35
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.181682765f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
+## Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates(160,1,0)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 15.2574968f But was: 20.3549118f
+  at: at Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates (System.Int3 @EditMode/LocomotionRestartSupportTests.cs:20
+## Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates(182,-1,90)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 4.33230686f But was: 6.88564014f
+  at: at Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates (System.Int3 @EditMode/LocomotionRestartSupportTests.cs:20
+## Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates(205,1,180)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 10.5503578f But was: 10.7730598f
+  at: at Touchline.Tests.LocomotionRestartSupportTests.AnOrdinaryIdleRestartKeepsSupportsStableAcrossRefreshRates (System.Int3 @EditMode/LocomotionRestartSupportTests.cs:20
+## Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty
+  msg: Santiago Bueno Expected: True But was: False
+  at: at Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty () [0x00360] @EditMode/MotionTests.cs:18
