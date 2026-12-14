@@ -1,0 +1,4 @@
+ÉCHEC LooseBallRollTests.GroundBallRollsAboutVSquaredOverTwoA : Un ballon libre à 8 m/s ne doit pas mourir en moins de 28 m. — 21.734987 n'est pas > 28
+
+1494/1495 tests réussis en 55s
+exit=1
