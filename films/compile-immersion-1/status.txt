@@ -1,0 +1,6 @@
+compile=success
+tests=non lancés
+cache_exact_hit=true
+duree_s=505
+commit=6e07f25
+erreurs_cs=0
