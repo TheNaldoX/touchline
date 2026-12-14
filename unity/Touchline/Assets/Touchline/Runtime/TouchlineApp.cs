@@ -100,7 +100,7 @@ namespace Touchline
             // Share needs within a screen, never across rebuilds after a manager decision.
             overviewCache=null;overviewKey=null;
             if(launchMenuVisible){BuildLaunchMenu();return;}
-            ObserveContractPersistence();var initializationBefore=InitializationStamp();Career.EnsureLife(Database);RememberPage();
+            ObserveContractPersistence();var initializationBefore=InitializationStamp();Career.EnsureLife(Database);Career.SetTacticContext(page=="Tactique"&&tacticNational);RememberPage();
             if(Career.world!=null&&Career.world.managerStatus!="employed"&&!new[]{"Club","Carrière","Sélection","Messages","Réglages","Changer de club"}.Contains(page))page="Carrière";
             if(page!="Match"&&presentationPending){CancelPresentation();if(anthem!=null)anthem.Stop();}
             BuildShell();

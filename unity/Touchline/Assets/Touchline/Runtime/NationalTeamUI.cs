@@ -12,6 +12,7 @@ namespace Touchline
     // Une colonne, téléphone plié ou déplié. Les matchs de sélection joués « au moteur » tournent sans arène 3D (résultat et buteurs seulement).
     public sealed partial class TouchlineApp
     {
+        bool tacticNational;string xiPick;
         string nationalTab="Poste",nationalSquadGroup="Tous",nationalComp,nationalGroup;
         List<string> nationalSquadDraft;int nationalSquadShown=40;
         static readonly string[] NationalTabs={"Poste","Liste","Calendrier","Classements","Tournoi","Actualités"};
@@ -26,6 +27,15 @@ namespace Touchline
             var s=Scroll(content);s.name="national-workspace";s.AddToClassList("direction-body");
             if(Career.world==null){Text(s,"Les sélections nationales demandent une carrière avec calendrier.","muted");return;}
             switch(nationalTab){case "Liste":NationalSquadTab(s);break;case "Calendrier":NationalCalendarTab(s);break;case "Classements":NationalTablesTab(s);break;case "Tournoi":NationalTournamentTab(s);break;case "Actualités":NationalNewsTab(s);break;default:NationalPostTab(s);break;}
+        }
+
+        // Écran Tactique : choisir si l'on règle les consignes du club ou celles de la sélection (échange réversible, voir Career.SetTacticContext).
+        void TacticContextRow()
+        {
+            if(!Career.ManagesNation)return;var row=Row(content,"manager-card-actions");
+            var club=Button(row,"Club",()=>{tacticNational=false;Build();});club.name="tactic-context-club";club.EnableInClassList("active",!tacticNational);
+            var nation=Button(row,"Sélection · "+Core.Career.NationLabel(Career.ManagedNation),()=>{tacticNational=true;Build();});nation.name="tactic-context-national";nation.EnableInClassList("active",tacticNational);
+            if(tacticNational)Text(content,"Consignes de la sélection : formation, mentalité, rôles. Le onze se choisit dans Sélection > Calendrier ; le club n’est pas modifié.","footnote");
         }
 
         void NationalPostTab(VisualElement s)
@@ -85,14 +95,36 @@ namespace Touchline
             if(today!=null){
                 var card=Card(s);Text(card,"Match du jour","section-title");Text(card,Line(today));
                 try{var xi=Career.NationalLineup(Database).Select(id=>Database.Find(id).name.Split(' ').Last());Text(card,"Onze : "+string.Join(", ",xi),"muted");}catch(Exception e){Text(card,e.Message,"status-warning");}
-                Text(card,"Tactique du club utilisée. Le match au moteur se joue sans arène 3D.","footnote");
-                Button(card,"Jouer au moteur",PlayNationalEngine).AddToClassList("primary");
+                Text(card,"Consignes de la sélection (écran Tactique > Sélection). La 3D utilise les couleurs des pays ; le mode rapide ne montre que le résultat.","footnote");
+                Button(card,"Jouer en 3D",PlayNationalArena).AddToClassList("primary");
+                Button(card,"Jouer sans arène (rapide)",PlayNationalEngine);
                 Button(card,"Simuler le match",()=>RunDecision(()=>Career.SimulateManagedNational(Database)));
+                NationalLineupPicker(card);
             }
             Text(s,"À venir","section-title");
             foreach(var f in n.fixtures.Where(f=>!f.played&&(f.home==nation||f.away==nation)).OrderBy(f=>f.day).Take(8))Text(s,Line(f));
             Text(s,"Résultats","section-title");
             foreach(var f in n.fixtures.Where(f=>f.played&&(f.home==nation||f.away==nation)).OrderByDescending(f=>f.day).Take(8))Text(s,Line(f)+(f.viaEngine?" · moteur":""));
+        }
+        void NationalLineupPicker(VisualElement card)
+        {
+            try{
+                var xi=Career.NationalLineup(Database).ToList();var bench=Career.NationalSquadIds(Database).Where(id=>!xi.Contains(id)).ToList();Text(card,"Onze (touchez un titulaire puis un remplaçant)","section-title");
+                void Entry(string id,bool starter){var p=Database.Find(id);var b=Button(card,(xi.Contains(id)?"":"· ")+p.name+" · "+PlayerStats.Group(p.position)+" · "+Mathf.RoundToInt(p.rating+p.development),()=>{
+                    if(starter){xiPick=xiPick==id?null:id;Build();return;}
+                    if(xiPick==null){Message("Choisissez d’abord le titulaire à remplacer.");return;}
+                    var next=xi.ToList();next[next.IndexOf(xiPick)]=id;xiPick=null;RunDecision(()=>Career.SetNationalLineup(Database,next));});
+                    if(xiPick==id)b.AddToClassList("primary");}
+                foreach(var id in xi)Entry(id,true);foreach(var id in bench)Entry(id,false);
+            }catch(Exception e){Text(card,e.Message,"status-warning");}
+        }
+        void PlayNationalArena()
+        {
+            try{
+                CloseFinishedMatch();Career.SetTacticContext(false);var sim=Career.StartNationalArenaMatch(Database,unchecked((uint)DateTime.UtcNow.Ticks));
+                deferNextSave=true;var loading=Modal("Préparation du match");Text(loading,"Mise en place du stade et des joueurs…","muted");
+                StartCoroutine(CreateArenaSteps(sim,()=>{CloseModal();page="Match";arena.Paused=true;presentationPending=false;Build();QueuePreferenceSave();}));
+            }catch(Exception e){Career.match=null;Message(e.Message);}
         }
         void PlayNationalEngine()
         {
