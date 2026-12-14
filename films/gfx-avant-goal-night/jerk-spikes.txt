@@ -1,0 +1,13 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	7	256773	run	box-arrival	624	6.22
+4	8	289114	run	far-post	706	6.97
+4	10	384005	run	carry	1241	5.91
+4	12	290591	run	press	666	5.16
+4	13	287005	run	track-runner	514	4.64
+4	15	240233	run	track-runner	770	6.99
+4	16	288897	run	cover	657	6.56
+4	17	355061	run	mark	573	3.55
+4	18	214596	run	mark	636	4.30
+5	10	384005	run	carry	617	5.32
+26	10	384005	kick	carry	627	5.82
+28	10	384005	kick	carry	554	5.85
