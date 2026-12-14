@@ -52,6 +52,7 @@ namespace Touchline
                 var residual=Vector3.zero;
                 for(int side=0;side<2;side++){
                     var arm=Limb(Sides[side]);var goal=side==0?l:r;
+                    if(goal.y<arm.upperArm.position.y-.1f)continue; // sous l'épaule les bras suffisent : jamais de décalage du corps au repli de la prise
                     float armLength=Vector3.Distance(arm.upperArm.position,arm.lowerArm.position)+Vector3.Distance(arm.lowerArm.position,arm.wrist.position)-.01f;
                     var toGoal=goal-arm.upperArm.position;residual+=toGoal.normalized*Mathf.Max(0,toGoal.magnitude-armLength)*.5f; // dépassement de portée de chaque bras, moyenné
                 }

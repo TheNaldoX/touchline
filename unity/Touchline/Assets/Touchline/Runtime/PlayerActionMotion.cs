@@ -237,7 +237,7 @@ namespace Touchline
                 var delta=leg.upperLeg.position-target;
                 lowering=Mathf.Max(lowering,delta.y-Mathf.Sqrt(Mathf.Max(0,reach*reach-delta.x*delta.x-delta.z*delta.z)));
             }
-            body.position-=Vector3.up*(Mathf.Clamp(lowering,0,MotionStature*.18f)*weight); // cap knee flexion by stature
+            body.position-=Vector3.up*(Mathf.Clamp(lowering,0,MotionStature*.28f)*weight); // cap knee flexion by stature (.18 laissait le pied arrière traîné à 0,22 m du sol)
             for(int i=0;i<2;i++){
                 string side=i==0?"L":"R";var leg=Limb(side);var foot=leg.foot;var rotation=foot.rotation;
                 // Use the whole rotated boot, as in the pitch penetration guard (metres).
