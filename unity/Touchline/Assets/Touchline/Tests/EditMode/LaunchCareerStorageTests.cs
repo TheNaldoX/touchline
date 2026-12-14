@@ -16,7 +16,8 @@ namespace Touchline.Tests
         {
             var fresh=TouchlineCatalogue.Load();
             // 24 226 joueurs de database.json (23 463 avant la mise à jour des effectifs, PR #252) (import EA FC 27 + Transfermarkt, 50 championnats) + 22 jeunes réels des académies OM/Nantes.
-            Assert.AreEqual(24248,fresh.players.Length);
+            // Le catalogue est database.json plus les jeunes réels des académies (22) : le total suit les imports de données.
+            Assert.AreEqual(JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text).players.Length+22,fresh.players.Length);
             Assert.IsFalse(fresh.players.Any(p=>GeneratedWorld.IsGenerated(p.id)));
             Assert.IsFalse(fresh.clubs.Any(c=>GeneratedWorld.IsGenerated(c.id)));
             var academy=fresh.players.Where(p=>p.id.StartsWith("real-academy-",StringComparison.Ordinal)).ToArray();

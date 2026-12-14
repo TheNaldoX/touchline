@@ -10,7 +10,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string calendarCompetition,recruitSearch="",recruitRole="Tous";int recruitPage;bool presentationPending;AudioSource anthem;string marketFilter="Tous";
-        string ClubName(string id)=>id=="free"?"Libre de contrat":Database.clubs.FirstOrDefault(c=>c.id==id)?.name??id;
+        string ClubName(string id)=>id=="free"?"Libre de contrat":Database.clubs.FirstOrDefault(c=>c.id==id)?.name??Core.Career.NationLabel(id);
         string FixtureDay(Fixture f)=>Touchline.Core.Career.Epoch.AddDays(f.day).ToString("dd MMM yyyy",French);
         void CalendarPage()=>CalendarWorkspace();
         void ClubProfile(string id)

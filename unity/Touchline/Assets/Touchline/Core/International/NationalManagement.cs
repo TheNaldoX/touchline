@@ -100,7 +100,7 @@ namespace Touchline.Core
         public void AppointNationalManager(Database db,string nation)
         {
             var n=Nat;if(RatingOf(nation)==null)throw new InvalidOperationException("Nation inconnue.");
-            n.managed=nation;n.alone=world.managerStatus!="employed";n.appointedDay=life.day;n.federationTrust=60;n.squad.Clear();n.lineup.Clear();
+            SetTacticContext(false);n.managed=nation;n.tactic=tactic.Copy();n.alone=world.managerStatus!="employed";n.appointedDay=life.day;n.federationTrust=60;n.squad.Clear();n.lineup.Clear();
             UpdateNationalObjective(db);FillManagedFriendlies(db);AddNationalNews("Vous êtes nommé sélectionneur de "+NationLabel(nation)+".");
             Mail("Fédération","Bienvenue, sélectionneur de "+NationLabel(nation),"Classement mondial : "+NationalRank(nation)+"e. "+NationalObjectiveText()+" Composez votre liste de 23 depuis l’écran Sélection avant chaque fenêtre internationale.",null,"national");
         }
@@ -152,12 +152,30 @@ namespace Touchline.Core
             if(!list.Any(id=>db.Find(id).Goalkeeper))throw new InvalidOperationException("Retenez au moins un gardien.");
             n.squad=list;n.lineup.Clear();
         }
+        // Consignes de la sélection. L'écran Tactique édite `tactic` : en contexte « sélection », les deux jeux de consignes sont échangés (n.tacticSwapped) puis rétablis en quittant l'écran.
+        public Tactic NationalTactic()=>Nat.tacticSwapped?tactic:Nat.tactic;
+        public void SetTacticContext(bool national,Database db=null)
+        {
+            if(world==null)return;var n=Nat;if(national&&(n.managed==""||n.tactic==null))national=false;if(n.tacticSwapped==national)return;
+            var other=n.tactic;n.tactic=tactic;tactic=other;n.tacticSwapped=national;
+            if(db==null)return;
+            // Le onze suit le contexte : le tableau Tactique affiche et modifie le onze de la sélection.
+            if(national){n.clubLineup=lineup;try{lineup=NationalLineup(db);}catch(InvalidOperationException){lineup=n.clubLineup;n.clubLineup=null;n.tactic=tactic;tactic=other;n.tacticSwapped=false;}}
+            else{if(lineup!=null&&lineup.Length==11&&n.managed!=""&&lineup.Distinct().Count()==11)n.lineup=lineup.ToList();if(n.clubLineup!=null)lineup=n.clubLineup;n.clubLineup=null;}
+        }
+        public bool InNationalContext=>Nat.tacticSwapped;
+        public void SetNationalLineup(Database db,IEnumerable<string> ids)
+        {
+            var list=ids.ToList();var squad=NationalSquadIds(db);
+            if(list.Count!=11||list.Distinct().Count()!=11||list.Any(id=>!squad.Contains(id)))throw new InvalidOperationException("Le onze doit compter onze joueurs distincts de votre liste.");
+            Nat.lineup=list;
+        }
         public string[] NationalLineup(Database db)
         {
             var n=Nat;var injured=InjuredIds();var available=NationalSquadIds(db).Where(id=>!injured.Contains(id)).Select(db.Find).ToList();
             if(n.lineup.Count==11&&n.lineup.All(id=>available.Any(p=>p.id==id)))return n.lineup.ToArray();
             if(available.Count<11)throw new InvalidOperationException("Moins de onze joueurs disponibles dans votre liste.");
-            return SelectFrom(available,tactic);
+            return SelectFrom(available,NationalTactic());
         }
         List<PlayerData> OpponentNationalSquad(Database db,string nation)
         {
@@ -170,14 +188,20 @@ namespace Touchline.Core
             var n=Nat;var f=PendingNationalFixture()??throw new InvalidOperationException("Aucun match de sélection aujourd’hui.");
             string opponent=f.home==n.managed?f.away:f.home;var own=NationalLineup(db);n.lineup=own.ToList();var pool=OpponentNationalSquad(db,opponent);
             if(pool.Count<11)throw new InvalidOperationException("Effectif adverse insuffisant.");
-            var sim=MatchSimulation.CreateNational(db,tactic,n.managed,own,opponent,pool,NationalSquadIds(db),seed);
+            var sim=MatchSimulation.CreateNational(db,NationalTactic(),n.managed,own,opponent,pool,NationalSquadIds(db),seed);
             sim.State.professionalRules=true;sim.State.venueSide=f.neutral?-1:f.home==n.managed?0:1;return sim;
+        }
+        // Match de sélection joué dans l'arène 3D : l'état du match est porté par Career.match (comme un match de club) puis enregistré par RecordMatch.
+        public MatchSimulation StartNationalArenaMatch(Database db,uint seed)
+        {
+            var sim=PrepareNationalMatch(db,seed);match=sim.State;life.recordedMatch=false;return sim;
         }
         public void RecordNationalMatch(Database db,MatchState state)
         {
             var f=PendingNationalFixture()??throw new InvalidOperationException("Aucun match de sélection à enregistrer.");
             if(state==null||!state.finished)throw new InvalidOperationException("Le match n’est pas terminé.");
             bool home=f.home==Nat.managed;CommitNational(f,state.score[home?0:1],state.score[home?1:0],true);
+            Nat.lineup=state.actors.Where(a=>a.side==0).OrderBy(a=>a.slot).Select(a=>a.id).ToList();
             foreach(var e in state.events.Where(e=>e.kind=="goal"&&e.side==0&&!string.IsNullOrEmpty(e.player))){var scorer=db.Find(e.player);if(scorer!=null){scorer.capGoals++;if(scorer.team==club)SavePlayer(scorer);}}   // buts en sélection (le côté 0 est toujours votre sélection)
             AfterManagedNational(db,f);
         }

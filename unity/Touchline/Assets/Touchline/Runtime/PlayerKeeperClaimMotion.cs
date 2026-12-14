@@ -5,15 +5,20 @@ namespace Touchline
 {
     public sealed partial class PlayerView
     {
-        float mecanimClaimWeight;Vector3 mecanimClaimAim,mecanimClaimLeft,mecanimClaimRight,mecanimClaimRoot;bool mecanimClaimTracked;
+        Vector3 claimStretchApplied;float mecanimClaimWeight;Vector3 mecanimClaimAim,mecanimClaimLeft,mecanimClaimRight,mecanimClaimRoot;bool mecanimClaimTracked;
         void MecanimClaimReadiness(Actor actor,KeeperClaimAnticipationSample sample,float remaining,float dt,bool reset,Vector3 ballPosition)
         {
             const float readinessRate=5; // blend weight per second
             const float handSpeed=3.6f,readyReach=.35f; // m/s; metres in front of the body while preparing
             if(reset||actor.slot!=0){mecanimClaimWeight=0;mecanimClaimTracked=false;}
             if(actor.slot!=0)return;
-            bool claim=MatchSimulation.HasRecordedKeeperClaim(actor)&&mecanimClaimWeight>0;
             bool holding=actor.action=="keeper-hold";
+            // Réclamation enregistrée sans anticipation (balle d'un autre type, vue créée tard) : les mains n'ont eu aucun temps pour monter. Elles
+            // démarrent alors à l'état que l'anticipation aurait atteint à cet instant (complet au contact), au lieu de rester au repos de l'animation
+            // et de ne jamais rejoindre le point de contact accepté (jusqu'à 1,25 m en dessous pour un ballon à 2,2 m).
+            bool coldClaim=MatchSimulation.HasRecordedKeeperClaim(actor)&&!holding&&!sample.active&&mecanimClaimWeight<=0&&!mecanimClaimTracked;
+            if(coldClaim)mecanimClaimWeight=Mathf.SmoothStep(0,1,1-(-MatchSimulation.KeeperClaimSecondsAfterContact(actor,remaining))/.35f);
+            bool claim=MatchSimulation.HasRecordedKeeperClaim(actor)&&mecanimClaimWeight>0;
             float target=holding?1:sample.active?sample.weight:claim?1:0;
             mecanimClaimWeight=Mathf.MoveTowards(mecanimClaimWeight,target,Mathf.Max(0,dt)*readinessRate);
             if(holding)mecanimClaimAim=ballPosition;
@@ -37,8 +42,36 @@ namespace Touchline
             var center=mecanimClaimAim-(holding?transform.forward*.06f:body.up*.075f);
             var l=Vector3.Lerp(left.position,center+body.right*.11f,mecanimClaimWeight);
             var r=Vector3.Lerp(right.position,center-body.right*.11f,mecanimClaimWeight);
-            SolveArm("L",Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt)),-body.up);
-            SolveArm("R",Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt)),-body.up);
+            if(coldClaim){mecanimClaimLeft=l;mecanimClaimRight=r;}
+            var handL=Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt));var handR=Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt));
+            SolveArm("L",handL,-body.up);SolveArm("R",handR,-body.up);
+            bool stretching=claim&&!holding;
+            if(!stretching)claimStretchApplied=Vector3.zero;
+            if(stretching){
+                // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné.
+                // La préparation vise déjà le point d'interception pour ce décalage (les mains restent près du corps) : la prise enregistrée
+                // reprend la même pose au lieu de la faire sauter. Les appuis restent plantés.
+                const float MaximumClaimStretch=1f; // m
+                Vector3 goalL=l,goalR=r;
+                if(sample.active&&!claim){
+                    var full=new Vector3(sample.target.x,sample.height,sample.target.z)-body.up*.075f;
+                    goalL=full+body.right*.11f;goalR=full-body.right*.11f;
+                }
+                var residual=Vector3.zero;
+                for(int side=0;side<2;side++){
+                    var arm=Limb(Sides[side]);var goal=side==0?goalL:goalR;
+                    float armLength=Vector3.Distance(arm.upperArm.position,arm.lowerArm.position)+Vector3.Distance(arm.lowerArm.position,arm.wrist.position)-.01f;
+                    var toGoal=goal-arm.upperArm.position;residual+=toGoal.normalized*Mathf.Max(0,toGoal.magnitude-armLength)*.5f; // dépassement de portée de chaque bras, moyenné
+                }
+                residual.y=Mathf.Max(0,residual.y); // on se grandit, jamais on ne s'affaisse
+                float stretchGather=claim?Mathf.SmoothStep(0,1,MatchSimulation.KeeperClaimSecondsAfterContact(actor,remaining)/MatchSimulation.KeeperClaimGatherDuration):0; // le décalage se résorbe avec le repli de la prise
+                var desiredStretch=Vector3.ClampMagnitude(residual,MaximumClaimStretch)*mecanimClaimWeight*(1-stretchGather);
+                claimStretchApplied=coldClaim||reset||sample.active?desiredStretch:Vector3.MoveTowards(claimStretchApplied,desiredStretch,3f*Mathf.Max(0,dt)); // débit borné (m/s) hors préparation
+                var plantL=Limb("L").foot;var plantR=Limb("R").foot;var footL=plantL.position;var footR=plantR.position;var rotL=plantL.rotation;var rotR=plantR.rotation;
+                body.position+=claimStretchApplied;
+                SolveLeg("L",footL);plantL.rotation=rotL;SolveLeg("R",footR);plantR.rotation=rotR;
+                SolveArm("L",handL,-body.up);SolveArm("R",handR,-body.up); // débit de main borné : jamais d'accroc à la reprise de la préparation
+            }
             OrientKeeperHand(0,mecanimClaimAim);OrientKeeperHand(1,mecanimClaimAim);
             mecanimClaimLeft=left.position;mecanimClaimRight=right.position;mecanimClaimRoot=transform.position;mecanimClaimTracked=true;
             const float settledDistance=.005f; // metres: hand tracking can stop only once it meets the captured pose

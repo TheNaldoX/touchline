@@ -194,7 +194,7 @@ namespace Touchline.Core
         public string[] lineup;
         public MatchState match;
         public bool revealAttributes;
-        public void BindMatchTactic(){if(match!=null&&(match.actors==null||match.actors.Length!=22))match=null;if(match!=null)match.homeTactic=tactic;}
+        public void BindMatchTactic(){if(match!=null&&match.homeSquad.Count>0)return;if(match!=null&&(match.actors==null||match.actors.Length!=22))match=null;if(match!=null)match.homeTactic=tactic;}
         public static string[] Select(Database db, string club, Tactic tactic)=>SelectFrom(db.Squad(club),tactic);
         // Meme choix a partir d'une liste de joueurs quelconque (selection nationale) ; la liste donnee n'est pas modifiee.
         public static string[] SelectFrom(IEnumerable<PlayerData> pool, Tactic tactic)
@@ -229,6 +229,7 @@ namespace Touchline.Core
         public Point position, previous, start, end, setupStart, velocity, controlOrigin;
         public float verticalVelocity, controlElapsed, controlDuration;
         public float height=.11f, previousHeight=.11f, startHeight=.11f, endHeight=.11f, elapsed, duration, loft, setupHeight=.11f, releaseDelay=.18f;
+        public bool unreceivedPass; // la passe a fini son vol sans être reprise : roule moins loin (PassRollDragFactor), remis à faux au contact suivant
         public string owner, from, to, lastTouchId, kind="none";
         public int offsidePlayersMask;
         public int side, lastTouch; public bool offside, penalty, restartExemption, directThrow, passEligible,fixedStart,held,keeperDistribution;

@@ -46,9 +46,14 @@ namespace Touchline.Editor
                 if(cameraCrossing){start=0;seconds=8;}
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
                 var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
-                string home=Arg("-touchlineFilmHome","176"),away=Arg("-touchlineFilmAway","160");
-                if(db.Find(db.Squad(home).FirstOrDefault()?.id??"")==null||!db.Squad(away).Any())throw new Exception("Clubs introuvables : "+home+" / "+away);
-                MatchSimulation NewMatch(uint matchSeed){var career=new Career{club=home};career.lineup=Career.Select(db,home,career.tactic);
+                bool national=name.Contains("national"); // match de sélection (France - Brésil par défaut) dans l'arène, terrain neutre, couleurs des pays
+                string home=Arg("-touchlineFilmHome",national?"France":"176"),away=Arg("-touchlineFilmAway",national?"Brazil":"160");
+                List<PlayerData> NationPool(string nation)=>db.players.Where(p=>Career.NationOf(p.nationality)==nation&&p.age>=18&&p.team!=null&&p.team!="retired"&&!p.team.StartsWith("academy-")).OrderByDescending(p=>p.rating+p.development).Take(Career.NationalSquadSize).ToList();
+                if(national){if(NationPool(home).Count<11||NationPool(away).Count<11)throw new Exception("Nations introuvables : "+home+" / "+away);}
+                else if(db.Find(db.Squad(home).FirstOrDefault()?.id??"")==null||!db.Squad(away).Any())throw new Exception("Clubs introuvables : "+home+" / "+away);
+                MatchSimulation NewMatch(uint matchSeed){
+                    if(national){var tactic=new Tactic();var squad=NationPool(home);var nationalMatch=MatchSimulation.CreateNational(db,tactic,home,Career.SelectFrom(squad,tactic),away,NationPool(away),squad.Select(p=>p.id).ToList(),matchSeed,2700);nationalMatch.State.professionalRules=true;nationalMatch.State.venueSide=-1;return nationalMatch;}
+                    var career=new Career{club=home};career.lineup=Career.Select(db,home,career.tactic);
                     var match=MatchSimulation.Create(db,career,away,matchSeed,2700);match.State.professionalRules=true;match.State.venueSide=0;return match;}
                 string goalNote="";string focusId=null;bool idleFocus=false;int keyFrame=-1;
                 if(name.Contains("goal")){
