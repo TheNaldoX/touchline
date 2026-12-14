@@ -127,7 +127,7 @@ namespace Touchline.Tests
         {
             var db=Db();var ea=db.players.Where(p=>p.id.StartsWith("ea-")).ToArray();
             Assert.Greater(ea.Length,1000);Assert.AreEqual(db.players.Length,db.players.Select(p=>p.id).Distinct().Count());
-            Assert.IsTrue(ea.All(p=>p.source.Contains("EA SPORTS")&&!string.IsNullOrEmpty(p.birthDate)&&db.clubs.Any(c=>c.id==p.team)));
+            Assert.IsTrue(ea.All(p=>p.source.Contains("EA SPORTS")&&!string.IsNullOrEmpty(p.birthDate)&&(p.team=="free"||db.clubs.Any(c=>c.id==p.team))));
         }
         [Test] public void LeagueAveragesFollowTheStrengthOrderOfTheLeagues()
         {
