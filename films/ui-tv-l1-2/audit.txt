@@ -1,0 +1,19 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+
+tv-ligue1 : fra.1 176 - 180 (w2026-1)
+## plie-tv-ligue1-3.7 · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 0 · textes 47 · < 12 sp : 5 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « BUREAU / LUNDI 15 JUIN »
+
+## plie-tv-ligue1-6.1 · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 0 · textes 64 · < 12 sp : 16 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×16 [unity-text-element.unity-label 11.0 sp] ex. « BUREAU / LUNDI 15 JUIN »
+
+## deplie-tv-ligue1-3.7 · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 29 · < 48 dp : 0 · textes 60 · < 12 sp : 5 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
+## deplie-tv-ligue1-6.1 · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 29 · < 48 dp : 0 · textes 77 · < 12 sp : 5 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « 7 »
+
