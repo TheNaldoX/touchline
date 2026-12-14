@@ -145,7 +145,8 @@ namespace Touchline
             var controls=Row(content,"match-controls");playback=Button(controls,"Reprendre",()=>{if(Career.match.finished){LeaveFinishedMatch();return;}if(Career.match.halfTime){arena.Simulation.ResumeHalf();arena.Paused=false;}else arena.Paused=!arena.Paused;});playback.name="match-playback";playback.AddToClassList("primary");Button(controls,"Consignes",MatchInstructionPanel).name="match-instructions-open";Button(controls,"Banc",MatchBench).name="match-bench-open";Button(controls,"Analyse",MatchAnalysis);Button(controls,"Options du match",MatchOptions);Button(controls,"Bureau",()=>Navigate("Club"));
             if(Career.match.clock==0){var intro=Button(controls,"Avant-match",()=>{presentationPending=true;ShowPresentation();});intro.name="prematch-replay";Button(controls,"Générique",()=>{tvIntroPlayedFor=null;StartTvIntroForMatch();}).name="tv-intro-replay";}
             // Générique TV animé d'abord (une fois par match), puis le programme d'avant-match s'il est rouvert.
-            if(presentationPending){if(!StartTvIntroForMatch())ShowPresentation();}
+            if(tvScene!=null){if(tvScene.panel==null)root.Add(tvScene);} // interview ou vestiaire en cours : reconstruit après pli/dépli
+            else if(presentationPending){if(!StartTvIntroForMatch())ShowPresentation();}
             else if(Career.match.homeSquad.Count>0)StartTvIntroForMatch(); // match de sélection : générique sans programme
         }
         // Mentalité en une touche, sans quitter le direct ni mettre la rencontre en pause.

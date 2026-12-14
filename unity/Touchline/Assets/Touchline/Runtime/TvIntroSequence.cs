@@ -34,7 +34,9 @@ namespace Touchline
         const float TvWipeStagger=.12f;    // entre deux volets (s)
         const float TvWipeDuration=1f;     // traversée d'un volet (s)
         const float TvMaxFrameStep=.1f;    // pas de temps maximal par image (s) : pas de saut après une image lente
-        const float TvBackdropOpacity=.97f;// fond du générique : laisse deviner le stade 3D derrière
+        const float TvBackdropOpacity=.97f;
+        const float PitchsideBackdropOpacity=.45f; // fond quand le stade 3D est filmé bord terrain derrière le générique
+        float tvIntroBackdrop=TvBackdropOpacity;// fond du générique : laisse deviner le stade 3D derrière
         const float TvWipeAngle=14f;       // inclinaison des volets (degrés)
 
         sealed class TvTween{public float start,dur,a0,a1,s0,s1;public Vector2 from,to;public Func<float,float> ease;}
@@ -75,7 +77,10 @@ namespace Touchline
             if(f!=null&&f.home!=m.home&&f.away!=m.home)f=null; // calendrier d'une autre rencontre (match de sélection)
             var data=TvIntroFor(f,m);if(tvIntroPlayedFor==data.key)return false;
             arena.Paused=true;
-            PlayTvIntro(data,()=>{if(presentationPending){CancelPresentation();StartPresentedMatch();}});
+            // Immersion : plans bord terrain dans le stade 3D, derrière un fond plus transparent.
+            bool pitchside=ImmersionEnabled;tvIntroBackdrop=pitchside?PitchsideBackdropOpacity:TvBackdropOpacity;
+            PlayTvIntro(data,()=>{if(presentationPending)RunPrematchImmersion(()=>{CancelPresentation();StartPresentedMatch();});});
+            if(pitchside){float sign=HomeHalfSign(m);arena.CinematicShot=()=>PitchsideShots.Shot(tvIntroTime,sign);}
             return true;
         }
         void PlayTvIntro(TvIntroData data,Action done)
@@ -96,11 +101,11 @@ namespace Touchline
         }
         // Films CI et QA : position exacte dans le générique.
         void TvIntroSeek(float t){tvIntroTime=Mathf.Clamp(t,0,TvIntroLength);if(tvIntro==null)return;if(tvIntro.panel==null)root.Add(tvIntro);TvApply(tvIntroTime);} // rattaché après une reconstruction de l'écran
-        void FilmTvIntro(Fixture f){tvIntroManual=true;PlayTvIntro(TvIntroFor(f,null),null);TvIntroSeek(0);}
+        void FilmTvIntro(Fixture f){tvIntroManual=true;tvIntroBackdrop=TvBackdropOpacity;PlayTvIntro(TvIntroFor(f,null),null);TvIntroSeek(0);}
         void FinishTvIntro(bool proceed)
         {
             if(tvIntro==null)return;
-            tvIntroTimer?.Pause();tvIntroTimer=null;tvIntro.RemoveFromHierarchy();tvIntro=null;tvTweens.Clear();
+            tvIntroTimer?.Pause();tvIntroTimer=null;tvIntro.RemoveFromHierarchy();tvIntro=null;tvTweens.Clear();if(arena!=null)arena.CinematicShot=null;tvIntroBackdrop=TvBackdropOpacity;
             tvIntroPlayedFor=tvIntroData?.key;tvIntroTime=0;var done=tvIntroDone;tvIntroDone=null;
             if(proceed)done?.Invoke();
         }
@@ -146,7 +151,7 @@ namespace Touchline
         void BuildTvIntro(TvIntroData d)
         {
             var id=d.id;tvIntro=new VisualElement{name="tv-intro"};tvIntro.AddToClassList("tv-intro");
-            var bg=TvLayer("tv-intro-bg");TvPaint(bg,id.primary);Tw(bg,0,.5f,Vector2.zero,Vector2.zero,0,TvBackdropOpacity,1,1,EaseOutCubic);Tw(bg,TvOutro+.4f,.3f,Vector2.zero,Vector2.zero,TvBackdropOpacity,0,1,1,EaseInCubic);
+            var bg=TvLayer("tv-intro-bg");TvPaint(bg,id.primary);Tw(bg,0,.5f,Vector2.zero,Vector2.zero,0,tvIntroBackdrop,1,1,EaseOutCubic);Tw(bg,TvOutro+.4f,.3f,Vector2.zero,Vector2.zero,tvIntroBackdrop,0,1,1,EaseInCubic);
             // Volets : trois bandes inclinées qui balaient l'écran à l'ouverture et à la fermeture.
             var wipeColors=new[]{id.secondary,id.accent,id.primary};
             for(int i=0;i<wipeColors.Length;i++){
@@ -217,8 +222,24 @@ namespace Touchline
                 Text(token,BroadcastFacts.Surname(p),"tv-intro-surname");
                 TvPop(token,start+.35f+TvPlayerStagger*i);
             }
+            pitch.RegisterCallback<GeometryChangedEvent>(_=>TvLayoutNames(pitch,team));
             TvIn(head,start,.45f,new Vector2(-60,0));TvIn(pitch,start+.1f,.45f,new Vector2(0,8),.94f);
             TvOut(head,start+TvTeamHold-.3f,.3f,new Vector2(-40,0));TvOut(pitch,start+TvTeamHold-.3f,.3f,new Vector2(40,0));
+        }
+        // Noms sans chevauchement (Core/Original/LineupLabels) une fois la taille réelle du terrain connue.
+        static void TvLayoutNames(VisualElement pitch,TvIntroTeam team)
+        {
+            float w=pitch.contentRect.width,h=pitch.contentRect.height;if(w<=1||h<=1)return;
+            var tokens=pitch.Query<VisualElement>(className:"tv-intro-token").ToList();if(tokens.Count!=team.eleven.Count)return;
+            var number=tokens[0].Q<Label>(className:"tv-intro-number");float diameter=number!=null&&number.resolvedStyle.width>1?number.resolvedStyle.width:40;
+            if(!(pitch.userData is float font)){var sample=tokens[0].Q<Label>(className:"tv-intro-surname");font=sample!=null&&sample.resolvedStyle.fontSize>1?sample.resolvedStyle.fontSize:LineupLabels.BaseFont;pitch.userData=font;} // police de base (USS), avant réduction
+            var centers=team.eleven.Select(e=>(x:Mathf.Lerp(10,90,e.slot.x/100)/100*w,y:(100-Mathf.Lerp(10,90,e.slot.y/100))/100*h)).ToList();
+            var labels=LineupLabels.Layout(centers,team.eleven.Select(e=>BroadcastFacts.Surname(e.player)).ToList(),w,diameter,font);
+            for(int i=0;i<tokens.Count;i++){
+                var label=tokens[i].Q<Label>(className:"tv-intro-surname");if(label==null)continue;
+                label.text=labels[i].text;label.style.fontSize=labels[i].font;label.style.maxWidth=labels[i].width;label.style.overflow=Overflow.Hidden;label.style.whiteSpace=WhiteSpace.NoWrap;
+                tokens[i].style.flexDirection=labels[i].above?FlexDirection.ColumnReverse:FlexDirection.Column;
+            }
         }
     }
 }
