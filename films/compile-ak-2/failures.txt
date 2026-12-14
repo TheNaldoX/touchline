@@ -1,0 +1,46 @@
+# 15 tests en échec
+## Touchline.Tests.ActionCoverageTests.CloseDribbleTouchMeetsBallAndDoesNotMoveActor(False)
+  msg: Expected: less than 0.0599999987f But was: 0.298644841f
+  at: at Touchline.Tests.ActionCoverageTests.CloseDribbleTouchMeetsBallAndDoesNotMoveActor (System.Boolean left) [0x00081] @EditMode/ActionCoverageTests.cs:110
+## Touchline.Tests.ActionCoverageTests.CloseDribbleTouchMeetsBallAndDoesNotMoveActor(True)
+  msg: Expected: less than 0.0599999987f But was: 0.298644841f
+  at: at Touchline.Tests.ActionCoverageTests.CloseDribbleTouchMeetsBallAndDoesNotMoveActor (System.Boolean left) [0x00081] @EditMode/ActionCoverageTests.cs:110
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(160)
+  msg: Expected: in range (0.04,0.14) But was: 0.219100609f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x002b4] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(180)
+  msg: Expected: in range (0.04,0.14) But was: 0.245238259f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x002b4] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(205)
+  msg: Expected: in range (0.04,0.14) But was: 0.277910143f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x002b4] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(2.2f,1.0f)
+  msg: The accepted impact cannot be pulled down to a lower pose Expected: less than 0.170000002f But was: 0.396349728f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:28
+## Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously(2.2f,0.2f)
+  msg: The accepted impact cannot be pulled down to a lower pose Expected: less than 0.170000002f But was: 0.396349728f
+  at: at Touchline.Tests.KeeperClaimContactTests.ClaimMeetsImpactAtItsFractionAndGathersContinuously (System.Single height, Sy @EditMode/KeeperClaimContactTests.cs:28
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.22f,30)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.633005321f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall(0.6f,60)
+  msg: Central gathers may bend forward but must not launch sideways Expected: less than 0.57357645f But was: 0.632790089f
+  at: at Touchline.Tests.KeeperCompactCatchTests.CentralCatchKeepsSupportAndMeetsTheBall (System.Single height, System.Int32 f @EditMode/KeeperCompactCatchTests.cs:71
+## Touchline.Tests.KeeperCompactGazeTests.CapturedCatchGazeMovesAndReleasesContinuously(120,0.22f)
+  msg: Pause holds the head Expected: less than 0.00999999978f But was: 0.16785875f
+  at: at Touchline.Tests.KeeperCompactGazeTests.CapturedCatchGazeMovesAndReleasesContinuously (System.Int32 fps, System.Single @EditMode/KeeperCompactGazeTests.cs:42
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.407714844f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
+## Touchline.Tests.KeeperLaunchIntegrationTests.AnyDistantSaveMustHaveActualRootTravelAndReachBallWithTheRenderedGlove(2.0f,2.2f)
+  msg: Do not count a save beyond the rendered glove's physical reach; kind=save-parry contact=0.2788531 local ball=(1.26, 2.22, 1.24) root travel=0.8100001 held=(0.95, 1.61, 1.00) Expected: less than 0.170000002f But was: 0.536699474f
+  at: at Touchline.Tests.KeeperLaunchIntegrationTests.AnyDistantSaveMustHaveActualRootTravelAndReachBallWithTheRenderedGlove ( @EditMode/KeeperLaunchIntegrationTests.cs:39
+## Touchline.Tests.KeeperLaunchIntegrationTests.AnyDistantSaveMustHaveActualRootTravelAndReachBallWithTheRenderedGlove(2.3f,2.2f)
+  msg: Do not count a save beyond the rendered glove's physical reach; kind=save-parry contact=0.2915024 local ball=(1.53, 2.22, 0.90) root travel=0.8100001 held=(1.13, 1.63, 0.80) Expected: less than 0.170000002f But was: 0.476364821f
+  at: at Touchline.Tests.KeeperLaunchIntegrationTests.AnyDistantSaveMustHaveActualRootTravelAndReachBallWithTheRenderedGlove ( @EditMode/KeeperLaunchIntegrationTests.cs:39
+## Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty
+  msg: Santiago Bueno Expected: True But was: False
+  at: at Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty () [0x00358] @EditMode/MotionTests.cs:18
+## Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport(30)
+  msg: Gentle pivot exit must not return the ankle to an obsolete captured support anchor sauts L/R=0.185/0.022 m, delta L=(0.017, -0.004, 0.184) R=(0.004, 0.009, 0.019), yaw=25.0 Expected: less than 0.150000006f But was: 0.184911594f
+  at: at Touchline.Tests.PivotRestartAuditTests.GentleRestartFromPivotDoesNotReturnToTheOldRunningSupport (System.Int32 fps) [ @EditMode/PivotRestartAuditTests.cs:27
