@@ -34,9 +34,9 @@ namespace Touchline
             modal=new VisualElement{name="prematch-presentation"};modal.AddToClassList("modal-backdrop");modal.AddToClassList("prematch-backdrop");root.Add(modal);
             introPanel=new VisualElement{name="prematch-panel"};introPanel.AddToClassList("prematch-panel");modal.Add(introPanel);
             var top=Row(introPanel,"prematch-top");
-            var branding=Row(top,"prematch-competition");var logo=Resources.Load<Texture2D>("Logos/"+f.league);
-            if(logo!=null){var image=new Image{image=logo,scaleMode=ScaleMode.ScaleToFit};image.AddToClassList("prematch-competition-logo");branding.Add(image);}
-            Text(branding,Career.CompetitionName(Database,f.league).ToUpper(French),"eyebrow");
+            if(fresh)ResetTvIdentity();var tv=MatchIdentity(Career.match);introPanel.AddToClassList("tv-panel");TvAccent(introPanel,tv.accent);
+            var branding=Row(top,"prematch-competition");TvBadge(branding,LogoPack.Leagues,tv.competitionId,tv.competitionName,tv.secondary,null,"tv-badge-small",tv.shortCode);
+            Text(branding,tv.Credit.ToUpper(French),"eyebrow");
             introCounter=Text(top,"","prematch-counter");
             var rail=new VisualElement();rail.AddToClassList("prematch-rail");introPanel.Add(rail);introProgress=new VisualElement();introProgress.AddToClassList("prematch-progress");rail.Add(introProgress);
             var scroll=Scroll(introPanel);scroll.name="prematch-scroll";introBody=new VisualElement();introBody.AddToClassList("prematch-body");scroll.Add(introBody);
@@ -90,8 +90,8 @@ namespace Touchline
             if(introChapter==0||introChapter==4){
                 Text(introBody,introChapter==0?"JOUR DE MATCH":"LES ÉQUIPES SONT PRÊTES","eyebrow");
                 Text(introBody,introChapter==0?"Le rendez-vous.":"À vous de jouer.","prematch-title");
-                var bill=Row(introBody,"prematch-bill");IntroClub(bill,f.home,f.neutral?"Terrain neutre":"Domicile");Text(bill,"VS","prematch-versus");IntroClub(bill,f.away,f.neutral?"Terrain neutre":"Extérieur");
-                Text(introBody,introBriefing.venue,"prematch-venue");Text(introBody,FixtureDay(f),"muted");
+                var opening=TvOpening(introBody,MatchIdentity(Career.match),TvRoundLabel(f),f.home,f.away,TvFixtureFacts(f),introChapter==0);
+                if(introChapter==0)opening.RegisterCallback<ClickEvent>(_=>{if(introChapter==0)IntroGo(1);}); // un tap sur le générique passe au chapitre suivant
                 Text(introBody,introChapter==0?"L’affiche, l’enjeu et les compositions avant d’entrer dans le match.":"Le chronomètre est arrêté. Lancez le coup d’envoi quand vous êtes prêt.","prematch-description");
                 if(introChapter==4)TeamTalkCard(introBody,()=>{introAutomatic=false;RenderIntroChapter();});
             }else if(introChapter==1)RenderIntroStakes();
@@ -101,13 +101,12 @@ namespace Touchline
         void IntroClub(VisualElement parent,string id,string caption)
         {
             var club=new VisualElement();club.AddToClassList("prematch-club");parent.Add(club);
-            var texture=Resources.Load<Texture2D>("Logos/club-"+id);
-            if(texture!=null){var crest=new Image{image=texture,scaleMode=ScaleMode.ScaleToFit};crest.AddToClassList("prematch-crest");club.Add(crest);}
+            TvClubBadge(club,id,"prematch-crest");
             Text(club,ClubName(id),"prematch-club-name");Text(club,caption,"muted");
         }
         void RenderIntroStakes()
         {
-            var f=introBriefing.fixture;Text(introBody,"CE QUI SE JOUE AUJOURD’HUI","eyebrow");Text(introBody,"L’enjeu.","prematch-title");Text(introBody,introBriefing.context,"prematch-description");
+            var f=introBriefing.fixture;Text(introBody,"CE QUI SE JOUE AUJOURD’HUI","eyebrow");Text(introBody,"L’enjeu.","prematch-title");TvKeyFigures(introBody,f);Text(introBody,introBriefing.context,"prematch-description");
             if(introBriefing.HasResults){
                 var table=new VisualElement{name="prematch-standings"};table.AddToClassList("prematch-table");introBody.Add(table);
                 var header=Row(table,"prematch-table-row");Text(header,"Rang","prematch-rank");Text(header,"Club","prematch-table-club");Text(header,"J","prematch-stat");Text(header,"Diff.","prematch-stat");Text(header,"Pts","prematch-stat");
@@ -147,13 +146,14 @@ namespace Touchline
                 string playerId=p.id;
                 var anchor=new VisualElement{name="prematch-position-"+actor.slot};anchor.AddToClassList("prematch-position");Position(anchor,new Slot(slot.role,Mathf.Lerp(10,90,slot.x/100),Mathf.Lerp(13,88,slot.y/100)));pitch.Add(anchor);
                 var token=new Button(()=>SelectIntroPlayer(club,playerId)){name="prematch-player-"+actor.slot,tooltip=p.name,userData=p.id};token.AddToClassList("prematch-player");anchor.Add(token);
-                Text(token,(p.number>0?p.number.ToString():"—")+" · "+FrenchFootballPositions.Short(slot.role),"prematch-shirt");Text(token,arena.PlayerSurname(p.id),"prematch-surname");
+                TvShirt(Text(token,(p.number>0?p.number.ToString():"—")+" · "+FrenchFootballPositions.Short(slot.role),"prematch-shirt"),club);Text(token,arena.PlayerSurname(p.id),"prematch-surname");
                 var row=new Button(()=>SelectIntroPlayer(club,playerId)){name="prematch-starter-"+actor.slot,userData=p.id,tooltip=p.name};row.AddToClassList("prematch-starter");list.Add(row);Text(row,p.number>0?p.number.ToString():"—","prematch-number");Text(row,p.name,"prematch-fullname");Text(row,FrenchFootballPositions.Short(slot.role),"prematch-role");
                 foreach(var label in token.Query<Label>().ToList())label.pickingMode=PickingMode.Ignore;
                 foreach(var label in row.Query<Label>().ToList())label.pickingMode=PickingMode.Ignore;
                 if(MotionEnabled){token.style.opacity=0;int delay=actor.slot*65;token.schedule.Execute(()=>{token.style.opacity=1;AnimateEntry(token);}).StartingIn(delay);}
             }
             Text(introBody,(introWithBall?"Organisation avec ballon":"Organisation sans ballon")+" · sens de l’attaque ↑ · touchez un joueur pour découvrir sa mission.","muted");
+            TvBenchAndCoach(introBody,club);
             Text(introBody,PrematchProgramme.Instructions(match,club,introWithBall),"prematch-instructions");
             introPlayerDetails=new VisualElement{name="prematch-player-details"};introPlayerDetails.AddToClassList("prematch-player-details");introBody.Add(introPlayerDetails);
             RenderIntroPlayer(club);
