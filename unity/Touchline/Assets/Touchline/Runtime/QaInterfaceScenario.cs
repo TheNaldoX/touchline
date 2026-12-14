@@ -18,10 +18,10 @@ namespace Touchline
                 for(int i=0;i<QaInterfaceMatches&&Career.life.nextFixture!=int.MaxValue;i++){Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);DelegateQaFixture();Career.AdvanceDay(Database);}}
             catch(Exception e){failure=e.Message;QaProbe.Mark("ERROR","préparation "+e.Message);}
             yield return QaScreen("ui-accueil",()=>Navigate("Club"));
-            yield return QaScreen("ui-plus",MoreMenu);CloseModal();
+            yield return QaScreen("ui-plus",MoreMenu);yield return new UnityEngine.WaitForSecondsRealtime(QaSettle);CloseModal();
             yield return QaScreen("ui-effectif",()=>Navigate("Effectif"));
             var star=Database.Squad(Career.club).Where(p=>!p.Goalkeeper).OrderByDescending(p=>p.rating).FirstOrDefault();
-            if(star!=null){yield return QaScreen("ui-fiche",()=>PlayerProfile(star.id));CloseModal();}
+            if(star!=null){yield return QaScreen("ui-fiche",()=>PlayerProfile(star.id));yield return new UnityEngine.WaitForSecondsRealtime(QaSettle);CloseModal(); // la capture adb arrive après la marque SHOT : la fiche doit rester ouverte}
             yield return QaScreen("ui-tactique",()=>{tacticalTab="Composition";Navigate("Tactique");});
             yield return QaScreen("ui-recrutement",()=>{recruitmentTab="Suivis";Navigate("Recrutement");});
             yield return QaScreen("ui-finances",()=>Navigate("Finances"));

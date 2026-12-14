@@ -38,7 +38,7 @@ namespace Touchline
                 var brand=Row(nav,"tl-brand");var crest=Resources.Load<Texture2D>("Logos/club-"+Career.club);
                 if(crest!=null){var logo=new Image{image=crest,scaleMode=ScaleMode.ScaleToFit};logo.AddToClassList("tl-brand-crest");logo.AddToClassList("nav-crest");brand.Add(logo);}else Text(brand,"T","tl-brand-mark");
                 var brandCopy=new VisualElement();brandCopy.AddToClassList("tl-team-copy");brandCopy.style.marginLeft=0;brand.Add(brandCopy);Text(brandCopy,"Touchline","tl-brand-name");Text(brandCopy,Own.name,"tl-brand-club");
-                var search=new TextField{name="nav-search",value=navigationQuery};search.AddToClassList("tl-nav-search");search.tooltip="Rechercher un menu : joueur, contrat, stade…";nav.Add(search);
+                var search=new TextField{name="nav-search",value=navigationQuery};search.AddToClassList("tl-nav-search");search.textEdition.placeholder="Joueur, contrat, menu…";search.tooltip="Rechercher un menu : joueur, contrat, stade…";nav.Add(search);
                 var list=Scroll(nav);list.AddToClassList("tl-nav-scroll");list.name="nav-list";
                 void Populate(){list.Clear();string query=navigationQuery.Trim();int shown=0;
                     foreach(var group in Core.MenuCatalog.Groups){var matches=group.items.Where(id=>query.Length==0||DirectoryMatches(Core.MenuCatalog.Label(id),query)||DirectoryMatches(PageLabel(id),query)||DirectoryMatches(DirectoryHint(id),query)).ToArray();if(matches.Length==0)continue;
