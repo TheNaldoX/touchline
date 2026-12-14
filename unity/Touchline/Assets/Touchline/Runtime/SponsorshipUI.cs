@@ -50,14 +50,14 @@ namespace Touchline
         // Motif dessiné par bandes de couleur secondaire (rendu indicatif, pas une reproduction du maillot officiel).
         static void KitPattern(VisualElement shirt,KitSpec k)
         {
-            var layer=new VisualElement();layer.style.position=Position.Absolute;layer.style.left=layer.style.top=layer.style.right=layer.style.bottom=0;layer.pickingMode=PickingMode.Ignore;
+            var layer=new VisualElement();layer.style.position=UnityEngine.UIElements.Position.Absolute;layer.style.left=layer.style.top=layer.style.right=layer.style.bottom=0;layer.pickingMode=PickingMode.Ignore;
             var sec=Hex(k.secondary);
             switch(k.pattern){
                 case "rayures":layer.style.flexDirection=FlexDirection.Row;for(int i=0;i<6;i++){var b=new VisualElement();b.style.flexGrow=1;if(i%2==1)b.style.backgroundColor=sec;layer.Add(b);}break;
                 case "cerceaux":for(int i=0;i<6;i++){var b=new VisualElement();b.style.flexGrow=1;if(i%2==1)b.style.backgroundColor=sec;layer.Add(b);}break;
                 case "moitie":layer.style.flexDirection=FlexDirection.Row;layer.Add(new VisualElement{style={flexGrow=1}});var h=new VisualElement();h.style.flexGrow=1;h.style.backgroundColor=sec;layer.Add(h);break;
                 case "manches":layer.style.flexDirection=FlexDirection.Row;var a=new VisualElement();a.style.width=18;a.style.backgroundColor=sec;layer.Add(a);layer.Add(new VisualElement{style={flexGrow=1}});var z=new VisualElement();z.style.width=18;z.style.backgroundColor=sec;layer.Add(z);break;
-                case "diagonale":var d=new VisualElement();d.style.position=Position.Absolute;d.style.width=150;d.style.height=22;d.style.left=-26;d.style.top=30;d.style.rotate=new Rotate(new Angle(-35f,AngleUnit.Degree));d.style.backgroundColor=sec;layer.Add(d);break;
+                case "diagonale":var d=new VisualElement();d.style.position=UnityEngine.UIElements.Position.Absolute;d.style.width=150;d.style.height=22;d.style.left=-26;d.style.top=30;d.style.rotate=new Rotate(new Angle(-35f,AngleUnit.Degree));d.style.backgroundColor=sec;layer.Add(d);break;
                 case "bandes-epaules":var top=new VisualElement();top.style.height=14;top.style.backgroundColor=sec;layer.Add(top);break;
                 default:return;
             }
