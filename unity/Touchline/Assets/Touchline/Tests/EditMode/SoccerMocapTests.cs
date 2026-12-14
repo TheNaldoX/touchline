@@ -15,7 +15,9 @@ namespace Touchline.Tests
             try{
                 var view=root.AddComponent<PlayerView>();view.Build(new PlayerData{id="capture-scale",heightCm=height},0,9,Color.blue);view.Render(new Actor{slot=9,action="idle"},1,.02f);
                 var skin=root.GetComponentInChildren<SkinnedMeshRenderer>();skin.BakeMesh(baked,true);
-                var source=skin.sharedMesh.vertices;var captured=baked.vertices;var weights=skin.sharedMesh.boneWeights;var bind=skin.sharedMesh.bindposes;var bones=skin.bones;
+                var source=skin.sharedMesh.vertices;var captured=baked.vertices;
+                // Formes de mélange (carrure, visage, coiffure) appliquées avant le squelette.
+                var frame=new Vector3[source.Length];for(int s=0;s<skin.sharedMesh.blendShapeCount;s++){float k=skin.GetBlendShapeWeight(s)/100f;if(k==0)continue;skin.sharedMesh.GetBlendShapeFrameVertices(s,0,frame,null,null);for(int v=0;v<source.Length;v++)source[v]+=frame[v]*k;}var weights=skin.sharedMesh.boneWeights;var bind=skin.sharedMesh.bindposes;var bones=skin.bones;
                 for(int i=0;i<source.Length;i+=Mathf.Max(1,source.Length/100)){
                     var w=weights[i];Vector3 Joint(int index)=>bones[index].TransformPoint(bind[index].MultiplyPoint3x4(source[i]));
                     var expected=Joint(w.boneIndex0)*w.weight0+Joint(w.boneIndex1)*w.weight1+Joint(w.boneIndex2)*w.weight2+Joint(w.boneIndex3)*w.weight3;
