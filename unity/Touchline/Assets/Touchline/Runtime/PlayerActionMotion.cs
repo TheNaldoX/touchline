@@ -220,7 +220,9 @@ namespace Touchline
                 if(actor.velocity.Length<.3f)PlantBothFeet();
             }
         }
+        // Pied d'appui arrière du clip : sur la pointe, la cheville reste à 0,22 m. Au lâcher, la semelle se pose à plat (cap en lacet conservé).
         public string ThrowDebug="never";
+        Quaternion FlatThrowFoot(Quaternion rotation,float weight){var flat=Vector3.ProjectOnPlane(rotation*Vector3.forward,Vector3.up);return Quaternion.Slerp(rotation,flat.sqrMagnitude>.01f?Quaternion.LookRotation(flat,Vector3.up):transform.rotation,weight);}
         void MecanimThrowContact(Actor actor,float remaining,Vector3 ball)
         {
             if(actor.action!="throw"||actor.slot==0||actor.actionHeight<=0)return;
@@ -231,7 +233,7 @@ namespace Touchline
             if(weight<=0)return;
             var leftFoot=Limb("L").foot.position;var rightFoot=Limb("R").foot.position;float lowering=0;
             for(int i=0;i<2;i++){
-                var leg=Limb(i==0?"L":"R");var rotation=leg.foot.rotation;
+                var leg=Limb(i==0?"L":"R");var rotation=FlatThrowFoot(leg.foot.rotation,weight);
                 var center=rotation*new Vector3(0,.02f,.075f);
                 float extent=Mathf.Abs((rotation*Vector3.right).y)*.057f+Mathf.Abs((rotation*Vector3.up).y)*.085f+Mathf.Abs((rotation*Vector3.forward).y)*.145f;
                 var target=i==0?leftFoot:rightFoot;target.y=.01f-(center.y-extent)*transform.localScale.y;
@@ -241,7 +243,7 @@ namespace Touchline
             }
             body.position-=Vector3.up*(Mathf.Clamp(lowering,0,MotionStature*.28f)*weight); // cap knee flexion by stature (.18 laissait le pied arrière traîné à 0,22 m du sol)
             for(int i=0;i<2;i++){
-                string side=i==0?"L":"R";var leg=Limb(side);var foot=leg.foot;var rotation=foot.rotation;
+                string side=i==0?"L":"R";var leg=Limb(side);var foot=leg.foot;var rotation=FlatThrowFoot(foot.rotation,weight);
                 // Use the whole rotated boot, as in the pitch penetration guard (metres).
                 var center=rotation*new Vector3(0,.02f,.075f);
                 float extent=Mathf.Abs((rotation*Vector3.right).y)*.057f+Mathf.Abs((rotation*Vector3.up).y)*.085f+Mathf.Abs((rotation*Vector3.forward).y)*.145f;

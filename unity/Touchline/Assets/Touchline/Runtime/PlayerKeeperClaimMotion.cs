@@ -5,7 +5,7 @@ namespace Touchline
 {
     public sealed partial class PlayerView
     {
-        float mecanimClaimWeight;Vector3 mecanimClaimAim,mecanimClaimLeft,mecanimClaimRight,mecanimClaimRoot;bool mecanimClaimTracked;
+        Vector3 claimStretchApplied;float mecanimClaimWeight;Vector3 mecanimClaimAim,mecanimClaimLeft,mecanimClaimRight,mecanimClaimRoot;bool mecanimClaimTracked;
         void MecanimClaimReadiness(Actor actor,KeeperClaimAnticipationSample sample,float remaining,float dt,bool reset,Vector3 ballPosition)
         {
             const float readinessRate=5; // blend weight per second
@@ -45,6 +45,7 @@ namespace Touchline
             if(coldClaim){mecanimClaimLeft=l;mecanimClaimRight=r;}
             SolveArm("L",Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt)),-body.up);
             SolveArm("R",Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt)),-body.up);
+            if(!(claim&&!holding))claimStretchApplied=Vector3.zero;
             if(claim&&!holding){
                 // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné,
                 // avec le poids de préparation (jamais en dehors d'une réclamation enregistrée).
@@ -57,7 +58,10 @@ namespace Touchline
                 }
                 residual.y=Mathf.Max(0,residual.y); // on se grandit, jamais on ne s'affaisse
                 float stretchGather=Mathf.SmoothStep(0,1,MatchSimulation.KeeperClaimSecondsAfterContact(actor,remaining)/MatchSimulation.KeeperClaimGatherDuration); // le décalage se résorbe avec le repli de la prise
-                body.position+=Vector3.ClampMagnitude(residual,MaximumClaimStretch)*mecanimClaimWeight*(1-stretchGather);
+                var desiredStretch=Vector3.ClampMagnitude(residual,MaximumClaimStretch)*mecanimClaimWeight*(1-stretchGather);
+                // Débit borné (m/s) : la prise enregistrée qui suit une préparation ne fait pas sauter les mains ; départ à froid : tout de suite.
+                claimStretchApplied=coldClaim||reset?desiredStretch:Vector3.MoveTowards(claimStretchApplied,desiredStretch,3f*Mathf.Max(0,dt));
+                body.position+=claimStretchApplied;
                 SolveArm("L",l,-body.up);SolveArm("R",r,-body.up);
             }
             OrientKeeperHand(0,mecanimClaimAim);OrientKeeperHand(1,mecanimClaimAim);
