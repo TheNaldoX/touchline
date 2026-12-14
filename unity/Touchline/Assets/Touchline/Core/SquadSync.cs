@@ -239,7 +239,7 @@ namespace Touchline.Core
             // Prets : joueur prete (club d'accueil dans le jeu) absent de la base : cree au club d'accueil, avec le pret vers le club d'origine.
             foreach(var e in entries.Where(e=>e.kind==Kind.LoanOut&&e.match==null&&e.dest!=null&&e.dest.id!=e.game.id))
             {
-                var pcr=clubReports[e.game.id];if(pcr.skipped||squadSize(e.dest.id)>=MaxSquad)continue;
+                var pcr=clubReports[e.game.id];if(pcr.skipped||string.IsNullOrEmpty(e.w.birthDate)||squadSize(e.dest.id)>=MaxSquad)continue;
                 var np=NewPlayer(new Entry{club=e.club,game=e.dest,w=e.w,kind=Kind.Active},asOf);
                 if(rep.addedIds.Contains(np.id)||byId.ContainsKey(np.id))continue;
                 created.Add((np,e.dest,e.club));createdNumber[np.id]="";rep.addedIds.Add(np.id);rep.loanCreatedIds.Add(np.id);
@@ -373,7 +373,7 @@ namespace Touchline.Core
                 id=NewId(e),name=name,team=e.game.id,position=EaFcMapping.Group(main),positions=positions,positionLevels=levels,nationality=!string.IsNullOrWhiteSpace(w.natName)?w.natName:Nationalities.Name(w.nat),preferredFoot=w.footName=="Left"?"Gauche":w.footName=="Right"?"Droit":"Droit",heightCm=w.heightCm>=140&&w.heightCm<=220?w.heightCm:0,
                 photo="",source="https://en.wikipedia.org/wiki/"+Uri.EscapeDataString((w.wikiTitle??w.name).Replace(' ','_')),
                 assessment="Évaluation Touchline (modèle ouvert) : joueur absent d’EA SPORTS FC 27 et de Transfermarkt ; effectif actuel lu sur Wikipédia. Référence de jeu, pas attributs mesurés.",
-                valueSource="Modèle ouvert Touchline (non issu de Transfermarkt)",rosterSource=RosterSourceLabel,rosterAsOf=asOf,
+                valueSource="Estimation Touchline : modèle ouvert (non issu de Transfermarkt)",rosterSource=RosterSourceLabel,rosterAsOf=asOf,
                 birthDate=w.birthDate??"",evidence=string.IsNullOrEmpty(w.birthDate)?null:new PlayerIdentityEvidence{birthDate=w.birthDate},age=age,number=0,fitness=100,morale=75,injuryProneness=1f,
             };
             var parts=name.Split(' ');p.surname=parts.Length>1?parts[parts.Length-1]:name;p.givenNames=parts.Length>1?string.Join(" ",parts.Take(parts.Length-1)):"";
@@ -420,10 +420,19 @@ namespace Touchline.Core
                     if(r.retired){p.team="retired";rep.retired.Add(cr.clubName+" : "+p.name);continue;}
                     string raw=null;bool trusted=false;
                     if(!string.IsNullOrWhiteSpace(r.currentClub)&&!NotAClub.IsMatch(r.currentClub)){raw=r.currentClub;trusted=true;}
-                    else foreach(var ic in r.infoClubs??Array.Empty<string>())
+                    else
                     {
-                        int k=ic.IndexOf(':');var v=k>=0?ic.Substring(k+1).Trim():ic;
-                        if(v.Length>2&&!NotAClub.IsMatch(v)){raw=v;trusted=true;break;}
+                        // Infobox des Wikipedia natives : un club n'est retenu que si deux langues concordent, ou si une seule langue le donne et que c'est le club actuel du jeu (confirmation).
+                        var votes=new Dictionary<string,(string raw,int n,ClubData club)>();int total=0;
+                        foreach(var ic in r.infoClubs??Array.Empty<string>())
+                        {
+                            int k=ic.IndexOf(':');var v=k>=0?ic.Substring(k+1).Trim():ic;
+                            if(v.Length<=2||NotAClub.IsMatch(v))continue;total++;
+                            var cg=SquadSync.FindClub(db,v);string key=cg!=null?"c"+cg.id:OpenDataImporter.Norm(v);
+                            votes[key]=votes.TryGetValue(key,out var o)?(o.raw,o.n+1,o.club):(v,1,cg);
+                        }
+                        var top=votes.Values.OrderByDescending(x=>x.n).ThenBy(x=>x.raw,StringComparer.Ordinal).FirstOrDefault();
+                        if(top.n>=2||(top.n==1&&top.club?.id==p.team)){raw=top.raw;trusted=true;}
                     }
                     if(raw==null&&!string.IsNullOrWhiteSpace(r.p54Club)&&!NotAClub.IsMatch(r.p54Club))raw=r.p54Club;
                     string why=null;ClubData club=raw==null?null:SquadSync.FindClub(db,raw);

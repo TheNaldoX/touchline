@@ -1,8 +1,8 @@
 # Mise à jour des effectifs (Wikipédia)
 
 Source : Wikipedia (anglais), sections « Current squad », licence CC BY-SA 4.0 ; relevé du 2026-12-13 ; licence CC BY-SA 4.0. Clubs lus : 282 ; clubs ignorés : 0.
-Prêts initiaux : 896. Joueurs résolus via Wikidata/Wikipédia : 0 déplacés, 31 confirmés, 0 à l'étranger (retirés), 0 retraités, 419 non résolus.
-Prêtés absents de la base, créés au club d'accueil : 58. Absents résolus : 31 sur 450.
+Prêts initiaux : 860. Joueurs résolus via Wikidata/Wikipédia : 46 déplacés, 99 confirmés, 6 à l'étranger (retirés), 0 retraités, 299 non résolus.
+Prêtés absents de la base, créés au club d'accueil : 15. Absents résolus : 151 sur 450.
 Joueurs : 2 ajoutés, 450 absents de la liste (conservés), 3 déplacés entre clubs du jeu.
 
 ## Olympique de Marseille
@@ -12,7 +12,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Ajoutés (absents de la base) : aucun
 - Départs vers un club du jeu : Hamed Traoré -> Genoa
 - Absents de la liste Wikipédia (conservés, à vérifier) : Bilal Boutobba
-- Effectif complet : Amine Gouiri (9), Neal Maupay (11), Igor Paixão (14), Timothy Weah (22), Faris Moumbagna (29), Keyliane Abdallah (48), Facundo Medina (2), CJ Egan-Riley (4), Derek Cornelius (13), Bamo Meïté (18), Nayef Aguerd (21), Ulisses Garcia (25), Emerson (33), Kelyann Bezahaf (74), Jeffrey de Lange (1), Jelle Van Neck (40), Théo Vermot (92), Bilal Boutobba (3), Tochukwu Nnadi (6), Angel Gomes (7), Himad Abdelli (8), Hamed Junior Traoré (12), Geoffrey Kondogbia (19), Pierre-Emile Højbjerg (23), Tadjidine Mmadi (43), Nouhoum Kamissoko (71), Amine Harit (77)
+- Effectif complet : Amine Gouiri (9), Neal Maupay (11), Igor Paixão (14), Timothy Weah (22), Faris Moumbagna (29), Keyliane Abdallah (48), Facundo Medina (2), CJ Egan-Riley (4), Derek Cornelius (13), Bamo Meïté (18), Nayef Aguerd (21), Ulisses Garcia (25), Emerson (33), Kelyann Bezahaf (74), Jeffrey de Lange (1), Jelle Van Neck (40), Théo Vermot (92), Tochukwu Nnadi (6), Angel Gomes (7), Himad Abdelli (8), Hamed Junior Traoré (12), Geoffrey Kondogbia (19), Pierre-Emile Højbjerg (23), Tadjidine Mmadi (43), Nouhoum Kamissoko (71), Amine Harit (77)
 
 ## Par club
 
@@ -77,7 +77,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 | Cagliari | 31 | 31 | 0 | 1 | 0 | 0 | 4 |
 | Cardiff City | 31 | 31 | 0 | 2 | 0 | 0 | 2 |
 | Carrarese | 35 | 35 | 0 | 3 | 0 | 0 | 0 |
-| Casa Pia | 33 | 35 | 0 | 2 | 0 | 0 | 1 |
+| Casa Pia | 33 | 34 | 0 | 2 | 0 | 0 | 1 |
 | Castellón | 31 | 31 | 0 | 1 | 0 | 0 | 4 |
 | Catanzaro | 33 | 33 | 0 | 1 | 0 | 0 | 4 |
 | Caykur Rizespor | 32 | 32 | 0 | 2 | 0 | 0 | 5 |
@@ -95,8 +95,8 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 | Cremonese | 30 | 30 | 0 | 2 | 0 | 0 | 11 |
 | Crystal Palace | 30 | 30 | 0 | 2 | 0 | 0 | 0 |
 | Cádiz | 29 | 29 | 0 | 1 | 0 | 0 | 2 |
-| Córdoba | 28 | 29 | 0 | 0 | 0 | 0 | 3 |
-| Deportivo | 34 | 35 | 0 | 7 | 0 | 0 | 0 |
+| Córdoba | 28 | 28 | 0 | 0 | 0 | 0 | 3 |
+| Deportivo | 34 | 34 | 0 | 7 | 0 | 0 | 0 |
 | Derby County | 34 | 34 | 0 | 0 | 0 | 0 | 0 |
 | Dijon FCO | 28 | 28 | 0 | 0 | 0 | 0 | 2 |
 | Dundee | 36 | 36 | 0 | 0 | 0 | 0 | 3 |
@@ -155,7 +155,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 | Internazionale | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Ipswich Town | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
 | Istanbul Basaksehir | 31 | 31 | 0 | 1 | 0 | 0 | 7 |
-| Juve Stabia | 35 | 36 | 0 | 2 | 0 | 0 | 1 |
+| Juve Stabia | 35 | 35 | 0 | 2 | 0 | 0 | 1 |
 | Juventus | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
 | KAA Gent | 36 | 36 | 0 | 0 | 0 | 0 | 1 |
 | KV Kortrijk | 30 | 30 | 0 | 3 | 0 | 0 | 1 |
@@ -189,7 +189,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 | Mantova | 34 | 34 | 0 | 5 | 0 | 0 | 0 |
 | Maritimo | 32 | 32 | 0 | 0 | 0 | 0 | 0 |
 | Marseille | 27 | 27 | 0 | 1 | 1 | 1 | 0 |
-| Metz | 32 | 33 | 0 | 0 | 0 | 0 | 1 |
+| Metz | 32 | 32 | 0 | 0 | 0 | 0 | 1 |
 | Middlesbrough | 32 | 32 | 0 | 3 | 0 | 0 | 1 |
 | Millwall | 32 | 32 | 0 | 0 | 0 | 0 | 2 |
 | Modena | 31 | 31 | 0 | 0 | 0 | 0 | 9 |
@@ -211,7 +211,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 | PSV Eindhoven | 31 | 31 | 0 | 0 | 0 | 0 | 0 |
 | Padova | 32 | 32 | 0 | 2 | 0 | 0 | 5 |
 | Palermo | 27 | 27 | 0 | 1 | 0 | 0 | 2 |
-| Paris FC | 26 | 29 | 0 | 0 | 0 | 0 | 1 |
+| Paris FC | 26 | 26 | 0 | 0 | 0 | 0 | 1 |
 | Paris Saint-Germain | 29 | 29 | 0 | 4 | 0 | 0 | 0 |
 | Parma | 29 | 29 | 0 | 1 | 0 | 0 | 6 |
 | Pau | 27 | 27 | 0 | 1 | 0 | 0 | 1 |
@@ -224,10 +224,10 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 | RC Celta Fortuna | 29 | 29 | 0 | 4 | 0 | 0 | 2 |
 | Racing Genk | 36 | 36 | 0 | 1 | 0 | 0 | 0 |
 | Racing Santander | 28 | 28 | 0 | 1 | 0 | 0 | 0 |
-| Rangers | 29 | 31 | 0 | 1 | 0 | 0 | 12 |
+| Rangers | 29 | 29 | 0 | 1 | 0 | 0 | 12 |
 | Rayo Vallecano | 32 | 32 | 0 | 3 | 0 | 0 | 0 |
 | Real Betis | 26 | 26 | 0 | 0 | 0 | 0 | 0 |
-| Real Madrid | 33 | 34 | 0 | 0 | 0 | 0 | 0 |
+| Real Madrid | 33 | 33 | 0 | 0 | 0 | 0 | 0 |
 | Real Oviedo | 28 | 28 | 0 | 1 | 0 | 0 | 3 |
 | Real Sociedad | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
 | Real Sociedad II | 30 | 30 | 0 | 3 | 0 | 0 | 2 |
@@ -251,10 +251,10 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 | Sheffield United | 31 | 31 | 0 | 1 | 0 | 0 | 7 |
 | Sint-Truidense | 29 | 29 | 0 | 2 | 0 | 0 | 2 |
 | Sochaux | 28 | 28 | 0 | 0 | 0 | 0 | 2 |
-| Southampton | 27 | 28 | 0 | 2 | 0 | 0 | 3 |
+| Southampton | 27 | 27 | 0 | 2 | 0 | 0 | 3 |
 | SpVgg Greuther Fürth | 29 | 29 | 0 | 2 | 0 | 0 | 1 |
 | Sparta Rotterdam | 36 | 36 | 0 | 3 | 0 | 0 | 0 |
-| Sporting CP | 30 | 32 | 0 | 1 | 0 | 0 | 1 |
+| Sporting CP | 30 | 30 | 0 | 1 | 0 | 0 | 1 |
 | Sporting Gijón | 26 | 26 | 0 | 1 | 0 | 0 | 2 |
 | St Johnstone | 27 | 27 | 0 | 1 | 0 | 0 | 2 |
 | St Mirren | 32 | 32 | 0 | 2 | 0 | 0 | 15 |
@@ -434,7 +434,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - non ajoutés (prêtés hors du club) : Tanatswa Nyakuhwa (prêté, non ajouté), Luey Giles (prêté, non ajouté)
 ### Carrarese (Carrarese Calcio 1908) 35 -> 35
 - absents de la liste (conservés) : Vincenzo Fiorillo, Bartosz Salamon, Filippo Melegoni
-### Casa Pia (Casa Pia A.C.) 33 -> 35
+### Casa Pia (Casa Pia A.C.) 33 -> 34
 - absents de la liste (conservés) : João Pedro, Raúl Blanco
 - non ajoutés (prêtés hors du club) : Ricardo Batista (prêté, non ajouté)
 ### Castellón (CD Castellón) 31 -> 31
@@ -479,9 +479,9 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 ### Cádiz (Cádiz CF) 29 -> 29
 - absents de la liste (conservés) : Suso
 - non ajoutés (prêtés hors du club) : José Andújar (prêté, non ajouté), Ismael Álvarez (prêté, non ajouté)
-### Córdoba (Córdoba CF) 28 -> 29
+### Córdoba (Córdoba CF) 28 -> 28
 - non ajoutés (prêtés hors du club) : Dalisson de Almeida (prêté, non ajouté), Dani Lidueña (prêté, non ajouté), Unai Sabroso (prêté, non ajouté)
-### Deportivo (Deportivo de A Coruña) 34 -> 35
+### Deportivo (Deportivo de A Coruña) 34 -> 34
 - absents de la liste (conservés) : Kevin Sánchez, Dani Barcia, Noé Carrillo, José Ángel, Rubén López, Samu Fernández, Jairo Noriega
 ### Derby County (Derby County F.C.) 34 -> 34
 ### Dijon FCO (Dijon FCO) 28 -> 28
@@ -622,7 +622,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 ### Istanbul Basaksehir (İstanbul Başakşehir F.K.) 31 -> 31
 - absents de la liste (conservés) : Nuno da Costa
 - non ajoutés (prêtés hors du club) : Yağız Dilek (prêté, non ajouté), Onur İnan (prêté, non ajouté), Eren Karaağaç (prêté, non ajouté), Burak Sefa Kavraz (prêté, non ajouté), Berkay Aslan (prêté, non ajouté), Berkay Aydoğmuş (prêté, non ajouté), Tuğra Turhan (prêté, non ajouté)
-### Juve Stabia (SS Juve Stabia) 35 -> 36
+### Juve Stabia (SS Juve Stabia) 35 -> 35
 - absents de la liste (conservés) : Cristian Andreoni, Emanuele Torrasi
 - non ajoutés (prêtés hors du club) : Tomi Petrović (prêté, non ajouté)
 ### Juventus (Juventus FC) 30 -> 30
@@ -699,7 +699,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - absents de la liste (conservés) : Bilal Boutobba
 - arrivées : Hamed Junior Traoré (Genoa)
 - départs : Hamed Traoré -> Genoa
-### Metz (FC Metz) 32 -> 33
+### Metz (FC Metz) 32 -> 32
 - non ajoutés (prêtés hors du club) : Cléo Mélières (prêté, non ajouté)
 ### Middlesbrough (Middlesbrough F.C.) 32 -> 32
 - absents de la liste (conservés) : Morgan Whittaker, Abdoulaye Kanté, George McCormick
@@ -748,7 +748,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 ### Palermo (Palermo FC) 27 -> 27
 - absents de la liste (conservés) : Alexis Blin
 - non ajoutés (prêtés hors du club) : Francesco Cutrona (prêté, non ajouté), Dimitrios Nikolaou (prêté, non ajouté)
-### Paris FC (Paris FC) 26 -> 29
+### Paris FC (Paris FC) 26 -> 26
 - non ajoutés (prêtés hors du club) : Anis Fatahine (prêté, non ajouté)
 ### Paris Saint-Germain (Paris Saint-Germain FC) 29 -> 29
 - absents de la liste (conservés) : Vitinha, Nuno Mendes, Renato Sanches, Dimitri Lucea
@@ -780,13 +780,13 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - absents de la liste (conservés) : Hendrik Van Crombrugge
 ### Racing Santander (Racing de Santander) 28 -> 28
 - absents de la liste (conservés) : Aitor Crespo
-### Rangers (Rangers F.C.) 29 -> 31
+### Rangers (Rangers F.C.) 29 -> 29
 - absents de la liste (conservés) : Clinton Nsiala-Makengo
 - non ajoutés (prêtés hors du club) : Zander Hutton (prêté, non ajouté), Greig Thackray (prêté, non ajouté), Mason Munn (prêté, non ajouté), Jack Wyllie (prêté, non ajouté), Callum Burnside (prêté, non ajouté), Lyle Wark (prêté, non ajouté), Alexander Smith (prêté, non ajouté), Aiden Crilly (prêté, non ajouté), Oliver Hynd (prêté, non ajouté), Max Cameron (prêté, non ajouté), Kyle Glasgow (prêté, non ajouté), Cormac Christie (prêté, non ajouté)
 ### Rayo Vallecano (Rayo Vallecano) 32 -> 32
 - absents de la liste (conservés) : Alexandre Alemão, Miguel Morro, Diego Méndez
 ### Real Betis (Real Betis) 26 -> 26
-### Real Madrid (Real Madrid CF) 33 -> 34
+### Real Madrid (Real Madrid CF) 33 -> 33
 ### Real Oviedo (Real Oviedo) 28 -> 28
 - absents de la liste (conservés) : Luka Ilić
 - non ajoutés (prêtés hors du club) : Chukwuma Eze (prêté, non ajouté), Álex Cardero (prêté, non ajouté), Pablo Agudín (prêté, non ajouté)
@@ -843,7 +843,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - non ajoutés (prêtés hors du club) : Hugo Lambotte (prêté, non ajouté), Adam Nhaili (prêté, non ajouté)
 ### Sochaux (FC Sochaux-Montbéliard) 28 -> 28
 - non ajoutés (prêtés hors du club) : Enzo-Noël Dodé (prêté, non ajouté), Aboubacar Sidibé (prêté, non ajouté)
-### Southampton (Southampton F.C.) 27 -> 28
+### Southampton (Southampton F.C.) 27 -> 27
 - absents de la liste (conservés) : Cameron Bragg, Barnaby Williams
 - non ajoutés (prêtés hors du club) : Tommy Dobson-Ventura (prêté, non ajouté), Jayden Moore (prêté, non ajouté), Issa Tounkara (prêté, non ajouté)
 ### SpVgg Greuther Fürth (SpVgg Greuther Fürth) 29 -> 29
@@ -851,7 +851,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - non ajoutés (prêtés hors du club) : David Abrangao (prêté, non ajouté)
 ### Sparta Rotterdam (Sparta Rotterdam) 36 -> 36
 - absents de la liste (conservés) : Pascal Kuiper, Nick Verschuren, Giannino Vianello
-### Sporting CP (Sporting CP) 30 -> 32
+### Sporting CP (Sporting CP) 30 -> 30
 - absents de la liste (conservés) : Salvador Blopa
 - non ajoutés (prêtés hors du club) : Sotiris Alexandropoulos (prêté, non ajouté)
 ### Sporting Gijón (Sporting de Gijón) 26 -> 26
@@ -972,16 +972,16 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - AC Milan : prêtés Zachary Athekame -> Lyon, David Odogu -> Toulouse, Youssouf Fofana -> Sevilla, Samuele Ricci -> Como, Kevin Zeroli -> Sudtirol, Santiago Gimenez -> FC Porto, Andrej Kostić -> Sparta Rotterdam, Christopher Nkunku -> RB Leipzig ; reçus Omari Hutchinson (de Nottingham Forest)
 - AFC Bournemouth : prêtés Alex Paulsen -> Motherwell, Álex Jiménez -> Fiorentina, Romain Faivre -> AJ Auxerre ; reçus Michele Di Gregorio (de Juventus)
 - AJ Auxerre : prêtés Francisco Sierralta -> Piast Gliwice
-- AS Nancy Lorraine : prêtés Mattheo Guendez -> Paris FC (créé) ; reçus El Hadary Raheriniaina (de Paris FC)
+- AS Nancy Lorraine : prêtés  ; reçus El Hadary Raheriniaina (de Paris FC)
 - AS Roma : prêtés Angeliño -> Deportivo, Marash Kumbulla -> Rayo Vallecano, Mattia Mannini -> Benevento, Filippo Reale -> Carrarese, Anass Salah-Eddine -> Panathinaikos, Jan Ziółkowski -> Monza, Neil El Aynaoui -> RB Leipzig, Alessandro Romano -> Cagliari, Tommaso Baldanzi -> Genoa, Luigi Cherubini -> Benevento, Artem Dovbyk -> Bologna, Robinio Vaz -> Hull City ; reçus Leonardo Balerdi (de Marseille), Lorenzo Paratici (de Sampdoria)
 - AZ Alkmaar : prêtés Billy Van Duijl -> SC Cambuur, Sem van Duijn -> FC Utrecht, Sam de Grand -> Lommel SK, Isak Jensen -> Lorient, Alexandre Penetra -> Çorum FK, Abdelnour Soualhia -> Telstar, Matej Sin -> ADO Den Haag, Lequincio Zeefuik -> Fortuna Sittard
 - Aberdeen : prêtés Dylan Lobban -> Dunfermline Athletic, Kusini Yengi -> Sanfrecce Hiroshima
 - Académico de Viseu : prêtés  ; reçus Paulinho (de KS Wieczysta Kraków)
 - Ajax Amsterdam : prêtés Gastón Ávila -> Rosario Central, Josip Sutalo -> Lazio, Youri Regeer -> Werder Bremen, Don-Angelo Konadu -> Lommel SK ; reçus Marc-André ter Stegen (de Barcelona SC), Thilo Kehrer (de AS Monaco), Simon Adingra (de Sunderland), Tolu Arokodare (de Wolverhampton Wanderers)
 - Alanyaspor : prêtés Bruno Viana -> Qingdao West Coast
-- Alavés : prêtés Egoitz Muñoz -> Córdoba, Unai Ropero -> Racing Club (créé)
+- Alavés : prêtés Egoitz Muñoz -> Córdoba
 - Albacete : prêtés  ; reçus Agustín Albarracín (de Cagliari)
-- Almería : prêtés Edgar González -> CD Sabadell, Nélson Monte -> Córdoba, Lucas Robertone -> Vélez Sarsfield, Patrick Soko -> Leganés, Selvi Clua -> Casa Pia (créé) ; reçus Leonardo Lelo (de Braga), Áron Yaakobishvili (de Barcelona SC)
+- Almería : prêtés Edgar González -> CD Sabadell, Nélson Monte -> Córdoba, Lucas Robertone -> Vélez Sarsfield, Patrick Soko -> Leganés ; reçus Leonardo Lelo (de Braga), Áron Yaakobishvili (de Barcelona SC)
 - Alverca : prêtés  ; reçus Vivaldo Semedo (de Watford), Matheus França (de Crystal Palace), Chissumba (de Braga)
 - Anderlecht : prêtés Moussa N'Diaye -> Werder Bremen, Anas Tajaouart -> RAAL La Louvière, Ibrahim Kanate -> Kaiserslautern ; reçus Andrew Omobamidele (de Strasbourg), Thelo Aasgaard (de Rangers)
 - Antwerp : prêtés Andreas Verstraeten -> VVV-Venlo ; reçus Arthur Vermeeren (de RB Leipzig)
@@ -1002,24 +1002,24 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Borussia Dortmund : prêtés Yan Couto -> Como, Elias Rojas -> SpVgg Greuther Fürth ; reçus Ethan Nwaneri (de Arsenal)
 - Borussia Mönchengladbach : prêtés Tiago Pereira -> RAAL La Louvière, Niklas Swider -> Viktoria Köln, Jan Urbich -> TSV Eintracht Braunschweig ; reçus Daiki Hashioka (de Slavia Prague), Nicolas Kühn (de Como)
 - Braga : prêtés Chissumba -> Alverca, Leonardo Lelo -> Almería, João Marques -> Torreense, Amine El Ouazzani -> Angers, Ismaël Gharbi -> Leganés
-- Brentford : prêtés Jayden Meghoma -> Portsmouth, Yunus Konak -> Lincoln City, Julian Eyestone -> Rotherham United, Benjamin Arthur -> Portsmouth, Romelle Donovan -> Sheffield United, Matthew Cox -> Barnet, Ben Krauhaus -> Falkirk, Michael Olakigbe -> WSG Swarovski Tirol, Josh Stephenson -> Crewe Alexandra (créé)
+- Brentford : prêtés Jayden Meghoma -> Portsmouth, Yunus Konak -> Lincoln City, Julian Eyestone -> Rotherham United, Benjamin Arthur -> Portsmouth, Romelle Donovan -> Sheffield United, Matthew Cox -> Barnet, Ben Krauhaus -> Falkirk, Michael Olakigbe -> WSG Swarovski Tirol
 - Brest : prêtés  ; reçus Egil Selvik (de Watford), Noah Edjouma (de Lille), Djylian N'Guessan (de Saint-Étienne)
 - Brighton & Hove Albion : prêtés Eiran Cashin -> Derby County, Amario Cozier-Duberry -> Middlesbrough, Facundo Buonanotte -> Elche, Brajan Gruda -> RB Leipzig, Rodrigo Rêgo -> Castellón, Tom Watson -> Leicester City
-- Bristol City : prêtés Jamie Knight-Lebel -> Motherwell, Joshua Stokes -> Reading, Adam Murphy -> Fleetwood Town, Jack Hooper -> Metz (créé) ; reçus Brian De Keersmaecker (de Oxford United), Rio Cardines (de Crystal Palace)
+- Bristol City : prêtés Jamie Knight-Lebel -> Motherwell, Joshua Stokes -> Reading, Adam Murphy -> Fleetwood Town ; reçus Brian De Keersmaecker (de Oxford United), Rio Cardines (de Crystal Palace)
 - Burgos : prêtés  ; reçus José Gragera (de Espanyol), Santiago Lencina (de River Plate)
 - Burnley : prêtés Quilindschy Hartman -> Espanyol, Lesley Ugochukwu -> Galatasaray, Oluwaseun Adewumi -> Hertha Berlin, Lyle Foster -> Houston Dynamo FC ; reçus Max Alleyne (de Manchester City), Dastan Satpaev (de Chelsea), Largie Ramazani (de Leeds United)
 - C.D. Nacional : prêtés  ; reçus Renato Marin (de Paris Saint-Germain), Allen Obando (de Inter Miami CF), Williams Kokolo (de Hannover 96)
 - CD Sabadell : prêtés  ; reçus Edgar González (de Almería), Patrick Amoako Nuamah (de Sassuolo)
-- Cagliari : prêtés Othniël Raterink -> ADO Den Haag, Davide Veroli -> Sudtirol, Gabriele Zappa -> Hellas Verona, Matteo Prati -> Racing Santander, Agustín Albarracín -> Albacete, Gennaro Borrelli -> Caykur Rizespor, Sebastiano Di Paolo -> US Avellino, Sebastiano Esposito -> Sassuolo, Zito Luvumbo -> Mallorca, Kingstone Mutandwa -> Servette, Francesco Gallea -> Juve Stabia (créé), Nicola Pintus -> Casa Pia (créé) ; reçus Alessandro Romano (de AS Roma), Kevin Carlos (de Nice), Jacopo Fazzini (de Fiorentina), Riccardo Ciervo (de Sassuolo), Raphael Kofler (de Sudtirol), Yukinari Sugawara (de Southampton), Alieu Fadera (de Como), Daniel Maldini (de Atalanta), Yanis Massolin (de AC Milan)
+- Cagliari : prêtés Othniël Raterink -> ADO Den Haag, Davide Veroli -> Sudtirol, Gabriele Zappa -> Hellas Verona, Matteo Prati -> Racing Santander, Agustín Albarracín -> Albacete, Gennaro Borrelli -> Caykur Rizespor, Sebastiano Di Paolo -> US Avellino, Sebastiano Esposito -> Sassuolo, Zito Luvumbo -> Mallorca, Kingstone Mutandwa -> Servette, Nicola Pintus -> Casa Pia (créé) ; reçus Alessandro Romano (de AS Roma), Kevin Carlos (de Nice), Jacopo Fazzini (de Fiorentina), Riccardo Ciervo (de Sassuolo), Raphael Kofler (de Sudtirol), Yukinari Sugawara (de Southampton), Alieu Fadera (de Como), Daniel Maldini (de Atalanta), Yanis Massolin (de AC Milan)
 - Cardiff City : prêtés Jesper Daland -> Viking FK, Roko Simic -> 1. FC Magdeburg, Kion Etete -> Newport County, Tanatswa Nyakuhwa -> Newport County (créé) ; reçus Calum Scanlon (de Liverpool)
 - Carrarese : prêtés  ; reçus Nicolò Cudrig (de Juventus), Tommaso Guercio (de Śląsk Wrocław)
-- Castellón : prêtés Nick Markanich -> Houston Dynamo FC (créé), Serpeta -> Águilas Doradas (créé) ; reçus Matías Orozco (de Brighton & Hove Albion), Rodrigo Rêgo (de Brighton & Hove Albion)
-- Caykur Rizespor : prêtés Anil Yasar -> Eyupspor, Eray Korkmaz -> Sporting CP (créé)
+- Castellón : prêtés  ; reçus Matías Orozco (de Brighton & Hove Albion), Rodrigo Rêgo (de Brighton & Hove Albion)
+- Caykur Rizespor : prêtés Anil Yasar -> Eyupspor
 - Celta Vigo : prêtés Carlos Domínguez -> Real Oviedo, Unai Núñez -> Espanyol, Manu Sánchez -> Levante, Carlos Dotor -> Málaga, Damián Rodríguez -> Cádiz, Hugo Sotelo -> Levante ; reçus Altay Bayindir (de Manchester United), Abdoulaye Faye (de Bayer Leverkusen)
 - Celtic : prêtés Michel-Ange Balikwisha -> KAA Gent, Paulo Bernardo -> Górnik Zabrze, Adam Montgomery -> Livingston, Shin Yamada -> OH Leuven ; reçus Landon Emenalo (de Chelsea), Oliver Sørensen (de Parma), Sam Johnstone (de Wolverhampton Wanderers), Shim Mheuka (de Chelsea)
 - Cercle Brugge KSV : prêtés Lawrence Agyekum -> Erzurum BB, Heriberto Jurado -> Puebla, Dalangunypole Gomis -> Sochaux ; reçus Valy Konaté (de AS Monaco), Dante Vanzeir (de KAA Gent), Abdoulie Manneh (de Mjällby AIF), Yann Lienard (de AS Monaco), Lucas Michel (de AS Monaco)
 - Ceuta : prêtés  ; reçus Joaquin Gonzalez (de Cádiz), Edgar Sevikyan (de Ferencvaros), Umaru Konare (de Elche), Omar Sadik (de Espanyol)
-- Charlton Athletic : prêtés Thomas Kaminski -> Omonia Nicosia, Tanto Olaofe -> Lincoln City, Ibrahim Fullah -> Milton Keynes Dons, Daniel Kanu -> Notts County, Nathan Asiimwe -> Salford City, Keenan Gough -> Bristol Rovers, Ty Ewens-Findlay -> Crawley Town, Gassan Ahadme -> Cambridge United, Jacob Safa -> Athletic (créé) ; reçus Arthur Okonkwo (de Wrexham), Timothy Ouma (de Slavia Prague), Oliver Skipp (de Leicester City), Tyler Bindon (de Nottingham Forest)
+- Charlton Athletic : prêtés Thomas Kaminski -> Omonia Nicosia, Tanto Olaofe -> Lincoln City, Ibrahim Fullah -> Milton Keynes Dons, Daniel Kanu -> Notts County, Nathan Asiimwe -> Salford City, Keenan Gough -> Bristol Rovers, Ty Ewens-Findlay -> Crawley Town, Gassan Ahadme -> Cambridge United ; reçus Arthur Okonkwo (de Wrexham), Timothy Ouma (de Slavia Prague), Oliver Skipp (de Leicester City), Tyler Bindon (de Nottingham Forest)
 - Chelsea : prêtés Robert Sánchez -> Como, Genesis Antwi -> Strasbourg, Benoît Badiashile -> Napoli, Axel Disasi -> Crystal Palace, Mamadou Sarr -> Real Sociedad, Harrison Murray-Campbell -> KV Kortrijk, Ishé Samuels-Smith -> Notts County, Caleb Wiley -> Preston North End, Kaiden Wilson -> Rochdale, Landon Emenalo -> Celtic, Dário Essugo -> Strasbourg, Ollie Harrison -> AFC Wimbledon, Reggie Walsh -> Wigan Athletic, Jesse Derry -> Sporting CP, Alejandro Garnacho -> Aston Villa, Ryan Kavuma-Mcqueen -> Portsmouth, Shim Mheuka -> Celtic, Mykhailo Mudryk -> Tottenham Hotspur, Dastan Satpaev -> Burnley, Kiano Dyer -> Chesterfield (créé), Dujuan Richards -> AFC Wimbledon (créé)
 - Clermont Foot : prêtés  ; reçus Christ Okou (de Paris FC)
 - Club Brugge : prêtés Gustaf Nilsson -> Hertha Berlin
@@ -1027,7 +1027,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Coventry City : prêtés Liam Kitching -> Sheffield United, Raphael -> Burton Albion, Miguel Ángel Brau -> Académico de Viseu, Isaac Moore -> Walsall, Norman Bassette -> KVC Westerlo, Callum Perry -> Cambridge United, Kai Andrews -> Oxford United ; reçus Stephen Mfuni (de Manchester City)
 - Crystal Palace : prêtés Owen Goodman -> Dundee, Borna Sosa -> FC Cologne, Rio Cardines -> Bristol City, Matheus França -> Alverca, Romain Esse -> Millwall ; reçus Axel Disasi (de Chelsea), Honest Ahanor (de Atalanta), Darío Osorio (de FC Midtjylland), Evann Guessand (de Aston Villa)
 - Cádiz : prêtés Joaquin Gonzalez -> Ceuta, Moussa Diakité -> Caykur Rizespor, Youssouf Diarra -> Córdoba, Jerónimo Domina -> Tigre ; reçus Giorgi Gocholeishvili (de Shakhtar Donetsk), Jokin Ezkieta (de Racing Santander), Antonio Cordero (de Newcastle United), Aimen Moueffek (de Saint-Étienne), Cristian Gutiérrez (de Las Palmas), Damián Rodríguez (de RC Celta Fortuna), Gonzalo Petit (de Real Betis), Dilan Zárate (de AC Milan)
-- Córdoba : prêtés Ramon Vila -> Eldense, Mariano Carmona -> Eldense, Dalisson de Almeida -> Hajduk Split (créé) ; reçus Ibai Sanz (de Athletic), Nélson Monte (de Almería), Youssouf Diarra (de Cádiz), Egoitz Muñoz (de Alavés), Eder García (de Athletic), Daniel Budesca (de Villarreal)
+- Córdoba : prêtés Ramon Vila -> Eldense, Mariano Carmona -> Eldense ; reçus Ibai Sanz (de Athletic), Nélson Monte (de Almería), Youssouf Diarra (de Cádiz), Egoitz Muñoz (de Alavés), Eder García (de Athletic), Daniel Budesca (de Villarreal)
 - Derby County : prêtés Kenzo Goudmijn -> Grasshoppers, Owen Eames -> Falkirk, Dajaune Brown -> Rochdale ; reçus Sammie Szmodics (de Ipswich Town), Henrik Meister (de Pisa), Eiran Cashin (de Brighton & Hove Albion)
 - Dundee : prêtés Aaron Donnelly -> Dunfermline Athletic ; reçus Owen Goodman (de Crystal Palace), Matai Akinmboni (de AFC Bournemouth), Bobby Wales (de Swansea City), Bradley Fink (de Wycombe Wanderers)
 - Dundee United : prêtés Miller Thomson -> Stenhousemuir, Owen Stirton -> Ayr United, Charlie Dewar -> Arbroath, Samuel Harding -> Dunfermline Athletic, Scott Constable -> Arbroath, Julius Eskesen -> KuPS Kuopio ; reçus Lyall Cameron (de Rangers), Abdoulaye Yoro (de Istanbul Basaksehir), Daniel Bennie (de Queens Park Rangers), Idjessi Metoko (de Viktoria Plzen)
@@ -1035,7 +1035,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Dynamo Dresden : prêtés Tony Menzel -> Rot-Weiss Essen ; reçus Till Neininger (de VfL Wolfsburg)
 - Eibar : prêtés Hugo García -> Leones ; reçus Elijah Gift (de Athletic), Lucas Nuñez (de Valencia)
 - Eintracht Frankfurt : prêtés Fousseny Doumbia -> Energie Cottbus, Ouassim Karada -> FC Hansa Rostock, Niels Nkounkou -> Nice, Arthur Theate -> Bologna, Hugo Larsson -> Fulham, Krisztián Lisztes -> Ferencvaros, Jean-Mattéo Bahoya -> Leeds United, Noel Futkeu -> SV Elversberg, Alexander Staff -> 1. FC Saarbrücken, Elye Wahi -> Nice ; reçus Noah Atubolu (de SC Freiburg)
-- Elche : prêtés Axel Werner -> Rosario Central, John Chetauya -> Mallorca, Umaru Konare -> Ceuta, Tiziano Perrotta -> Defensa y Justicia (créé) ; reçus Facundo Buonanotte (de Brighton & Hove Albion), Thomas Lemar (de Atlético Madrid)
+- Elche : prêtés Axel Werner -> Rosario Central, John Chetauya -> Mallorca, Umaru Konare -> Ceuta ; reçus Facundo Buonanotte (de Brighton & Hove Albion), Thomas Lemar (de Atlético Madrid)
 - Eldense : prêtés  ; reçus Ramon Vila (de Córdoba), Mariano Carmona (de Córdoba), Carlos Guirao (de Leganés), Julien Yanda (de Bayern Munich), Dinis Rodrigues (de Napoli), Aingeru Olabarrieta (de Athletic), Javier Olaizola (de Mallorca)
 - Energie Cottbus : prêtés Yusuf Wardak -> TSV Havelse ; reçus Lukas Michelbrink (de Hertha Berlin), Fousseny Doumbia (de Eintracht Frankfurt)
 - Erzurum BB : prêtés  ; reçus Festy Ebosele (de Istanbul Basaksehir), Ibrahim Diabate (de GAIS), Lawrence Agyekum (de Cercle Brugge KSV), Nariman Akhundzade (de Columbus Crew)
@@ -1053,7 +1053,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - FC Porto : prêtés Iván Jaime -> Las Palmas ; reçus Santiago Gimenez (de AC Milan), Souza (de Tottenham Hotspur)
 - FC Twente : prêtés Taylor Booth -> Real Salt Lake, Sam Karssies -> FC Emmen
 - FC Utrecht : prêtés David Min -> Arminia Bielefeld ; reçus Artem Stepanov (de Bayer Leverkusen)
-- Falkirk : prêtés Casey Lindsay -> Rangers (créé) ; reçus Finley Potter (de Ipswich Town), Conor McLeod (de Wolverhampton Wanderers), Ben Krauhaus (de Brentford), Owen Eames (de Derby County), Aodhan Doherty (de Blackburn Rovers), CJ Fodrey (de Austin FC)
+- Falkirk : prêtés  ; reçus Finley Potter (de Ipswich Town), Conor McLeod (de Wolverhampton Wanderers), Ben Krauhaus (de Brentford), Owen Eames (de Derby County), Aodhan Doherty (de Blackburn Rovers), CJ Fodrey (de Austin FC)
 - Fenerbahce : prêtés Diego Carlos -> Parma, Anthony Musaba -> Norwich City
 - Feyenoord Rotterdam : prêtés Jan Plug -> Excelsior, Shiloh ’t Zand -> Fortuna Sittard ; reçus Javi López (de Real Sociedad)
 - Fiorentina : prêtés Tomasso Martinelli -> US Avellino, Pietro Comuzzo -> Torino, Niccolò Fortini -> Torino, Robin Gosens -> Schalke 04, Eddy Kouadio -> Monza, Eman Kospo -> Mantova, Matías Moreno -> Venezia, Lorenzo Romani -> Carrarese, Giulio Scuderi -> Juve Stabia, Lapo Deli -> Empoli, Giovanni Fabbian -> Parma, Jacopo Fazzini -> Cagliari, Gino Infantino -> Argentinos Juniors, Amir Richardson -> Le Havre AC, Simon Sohm -> Venezia, Lucas Beltrán -> River Plate, Maat Caprini -> Cesena, Albert Guðmundsson -> Lazio, Moise Kean -> Como, Roberto Piccoli -> Bologna, Tommaso Rubino -> Carrarese ; reçus Radu Dragusin (de Tottenham Hotspur), João Mário (de Juventus), Álex Jiménez (de AFC Bournemouth), Alieu Njie (de Torino), Pedro Gonçalves (de Sporting CP), Wilfried Gnonto (de Leeds United), Franco Mastantuono (de Real Madrid)
@@ -1063,21 +1063,20 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Galatasaray : prêtés  ; reçus El Chadaille Bitshiabu (de RB Leipzig), Lesley Ugochukwu (de Burnley)
 - Gaziantep FK : prêtés  ; reçus Sontje Hansen (de Middlesbrough), Halil Dervisoglu (de Galatasaray)
 - Genoa : prêtés Gabriele Calvani -> Frosinone, Patrizio Masini -> Frosinone, Alessandro Debenedetti -> Cesena, Seydou Fini -> Frosinone ; reçus Mario Mitaj (de Al Ittihad), Tommaso Baldanzi (de AS Roma), Hamed Traoré (de Marseille), Robinho Júnior (de Santos)
-- Getafe : prêtés Álex Sancris -> Leganés, Gorka Rivera -> Unión La Calera (créé) ; reçus Ivan Azón (de Como), Andrés García (de Aston Villa), Orel Mangala (de Lyon), Jean Ives Valou (de Villarreal)
-- Girona : prêtés Gabriel Misehouy -> NAC Breda, Carles Garrido Biosca -> Santos (créé) ; reçus Unai Hernandez (de Al Ittihad)
+- Getafe : prêtés Álex Sancris -> Leganés ; reçus Ivan Azón (de Como), Andrés García (de Aston Villa), Orel Mangala (de Lyon), Jean Ives Valou (de Villarreal)
+- Girona : prêtés Gabriel Misehouy -> NAC Breda ; reçus Unai Hernandez (de Al Ittihad)
 - Goztepe : prêtés Amin Cherni -> Nantes ; reçus Alex Matos (de Sheffield United), Tino Anjorin (de Torino), Luka Gugeshashvili (de PAOK FC)
-- Granada : prêtés Rayan Zinebi -> Real Madrid (créé)
 - Hamburg SV : prêtés Noah Katterbach -> TSV Eintracht Braunschweig, Daniel Elfadli -> LASK Linz ; reçus David Møller Wolfe (de Wolverhampton Wanderers), Sebastiaan Bornauw (de Leeds United)
 - Hannover 96 : prêtés  ; reçus Karl Steinmann (de SC Freiburg)
 - Heart of Midlothian : prêtés MJ Kamson-Kamara -> Kilmarnock, Callum Sandilands -> Greenock Morton, Harry Stone -> Ayr United, Cormac Daly -> Arbroath, Calem Nieuwenhof -> Perth Glory, Liam McFarlane -> Partick Thistle (créé)
 - Hellas Verona : prêtés Christian Corradi -> Juventus, Ioan Vermeșan -> Widzew Łódź
 - Hertha Berlin : prêtés Janne Berner -> SC Verl
-- Hibernian : prêtés Rudi Molotnikov -> Arbroath, J. MacIntyre -> Arbroath, Josh Campbell -> St Johnstone, Joseph McGrath -> Athletic (créé), Ryan Mallon -> Rosenborg BK (créé), Adam Buckley -> LA Galaxy (créé), Jaden Riddle -> LA Galaxy (créé) ; reçus Nathan Lowe (de Stoke City), Alex Williams (de West Bromwich Albion), Jacob Devaney (de Manchester United)
+- Hibernian : prêtés Rudi Molotnikov -> Arbroath, J. MacIntyre -> Arbroath, Josh Campbell -> St Johnstone ; reçus Nathan Lowe (de Stoke City), Alex Williams (de West Bromwich Albion), Jacob Devaney (de Manchester United)
 - Holstein Kiel : prêtés Jonas Krumrey -> VfL Osnabruck, Mladen Cvjetinović -> 1. FC Saarbrücken, Luca Prasse -> SV Meppen ; reçus Niko Takahashi (de Cerezo Osaka), Taisei Abe (de V-Varen Nagasaki)
 - Hull City : prêtés Harvey Cartwright -> Grimsby Town, Thimothee Lo-Tutala -> Colchester United, Matty Jacob -> Newport County, Liam Millar -> Birmingham City, Mason Burstow -> Sheffield Wednesday ; reçus Robinio Vaz (de AS Roma)
 - Internazionale : prêtés Yvan Maye -> Monza, Ebenezer Akinsanmiro -> Monza, Valentin Carboni -> Racing Club, Davide Frattesi -> Lazio, Yanis Massolin -> Cagliari
 - Ipswich Town : prêtés Ali Al Hamadi -> Sheffield Wednesday, Ben Johnson -> Stoke City, Chiedozie Ogbene -> Lincoln City, Cameron Humphreys -> Huddersfield Town, Kayne Van Oevelen -> Valencia, Cieran Slicker -> Barnsley, Sammie Szmodics -> Derby County
-- Istanbul Basaksehir : prêtés Festy Ebosele -> Erzurum BB, Abdoulaye Yoro -> Dundee United, Tuğra Turhan -> Stevenage (créé) ; reçus Andreas Skov Olsen (de VfL Wolfsburg)
+- Istanbul Basaksehir : prêtés Festy Ebosele -> Erzurum BB, Abdoulaye Yoro -> Dundee United ; reçus Andreas Skov Olsen (de VfL Wolfsburg)
 - Juventus : prêtés Michele Di Gregorio -> AFC Bournemouth, João Mário -> Fiorentina, Jonas Rouhi -> Carrarese, Vasilije Adzic -> Sassuolo, Giacomo Faticanti -> US Avellino, Adin Ličina -> Cremonese, Fabio Miretti -> Besiktas, Jonathan David -> Atlético Madrid ; reçus Kamil Grabara (de VfL Wolfsburg), Guglielmo Vicario (de Tottenham Hotspur), Nick Woltemade (de Newcastle United), Pape Matar Sarr (de Tottenham Hotspur)
 - KAA Gent : prêtés  ; reçus Michel-Ange Balikwisha (de Celtic)
 - KV Kortrijk : prêtés  ; reçus Ken Masui (de Nagoya Grampus)
@@ -1086,9 +1085,8 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Kaiserslautern : prêtés Mahir Emreli -> Raków Częstochowa
 - Karlsruher SC : prêtés Andreas Müller -> Fortuna Düsseldorf ; reçus Louey Ben Farhat (de SC Freiburg)
 - Kasimpasa : prêtés Yusuf Barasi -> Eyupspor ; reçus Jesurun Rak-Sakyi (de Crystal Palace)
-- Kilmarnock : prêtés Scott Tiffoney -> Raith Rovers, Dylan Brown -> Rangers (créé), Noah Simpson -> LA Galaxy (créé), Connor Sweeney -> Albion FC (créé) ; reçus MJ Kamson-Kamara (de Heart of Midlothian), Cathal McCarthy (de Hull City), Bailey Rice (de Rangers)
+- Kilmarnock : prêtés Scott Tiffoney -> Raith Rovers ; reçus MJ Kamson-Kamara (de Heart of Midlothian), Cathal McCarthy (de Hull City), Bailey Rice (de Rangers)
 - Kocaelispor : prêtés  ; reçus Tanguy Zoukrou (de Young Boys)
-- Konyaspor : prêtés Adem Eren Kabak -> Sporting CP (créé)
 - Las Palmas : prêtés  ; reçus Giovanni Bonfanti (de Atalanta), Iván Jaime (de FC Porto)
 - Lazio : prêtés Pietro Pinelli -> Carrarese, Saná Fernandes -> Juve Stabia, Petar Ratkov -> Levante ; reçus Davide Frattesi (de AC Milan), Josip Sutalo (de Ajax Amsterdam), Albert Guðmundsson (de Fiorentina)
 - Le Havre AC : prêtés  ; reçus Sota Nakamura (de Sanfrecce Hiroshima)
@@ -1108,7 +1106,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Manchester United : prêtés André Onana -> Trabzonspor, Altay Bayindir -> Celta Vigo
 - Metz : prêtés Édouard Soumah-Abbad -> Paris FC
 - Middlesbrough : prêtés Finley Munroe -> Blackpool, Sontje Hansen -> Gaziantep FK, Delano Burgzorg -> Preston North End, Fin Cartwright -> Grimsby Town (créé) ; reçus Amario Cozier-Duberry (de Brighton & Hove Albion), Connor Barron (de Rangers)
-- Millwall : prêtés Ajay Matthews -> Exeter City, Ra'ees Bangura-Williams -> Cambridge United, Sheldon Kendall -> Gillingham, Kamarl Grant -> Bromley (créé), Rafiq Lamptey -> Chesterfield (créé) ; reçus Romain Esse (de Crystal Palace)
+- Millwall : prêtés Ajay Matthews -> Exeter City, Ra'ees Bangura-Williams -> Cambridge United, Sheldon Kendall -> Gillingham, Kamarl Grant -> Bromley (créé) ; reçus Romain Esse (de Crystal Palace)
 - Montpellier : prêtés  ; reçus Naoufel El Hannach (de Paris Saint-Germain), Daryll Benlahlou (de Lyon), Jérémy Hatchi (de Lorient)
 - Monza : prêtés Semuel Pizzignacco -> Carrarese, Filippo Delli Carri -> Sampdoria, Nicolas Galazzi -> Padova, Solomon Loubao -> Catanzaro ; reçus Noel Törnqvist (de Como), Saba Goglichidze (de Udinese), Jan Ziółkowski (de AS Roma), Yvan Maye (de AC Milan), Ricardo Mangas (de Sporting CP), Ebenezer Akinsanmiro (de AC Milan), Cyril Ngonge (de Napoli), Jay Robinson (de Southampton), Eddy Kouadio (de Fiorentina), Michael Folorunsho (de Napoli)
 - Moreirense : prêtés Fabiano -> Vitória
@@ -1119,7 +1117,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Newcastle United : prêtés Nick Woltemade -> Juventus, Harrison Ashby -> Luton Town, Sean Neave -> Wolverhampton Wanderers, Odisseas Vlachodimos -> Sevilla, Alex Murphy -> Kaiserslautern, Antonio Cordero -> Cádiz
 - Nice : prêtés  ; reçus Mohamed Amoura (de VfL Wolfsburg), Elye Wahi (de Eintracht Frankfurt), Niels Nkounkou (de Eintracht Frankfurt)
 - Norwich City : prêtés Jakov Medic -> FC Utrecht, Liam Gibbs -> Preston North End, Matej Jurásek -> Sparta Prague, Amankwah Forson -> Hapoel Be'er, Louie Moulden -> Accrington Stanley ; reçus Bruno Alves (de Cruzeiro), Anthony Musaba (de Fenerbahce)
-- Nottingham Forest : prêtés Morato -> West Ham United, Eric Da Silva Moreira -> Excelsior, Omari Hutchinson -> AC Milan, Dilane Bakwa -> Lille, Tyler Bindon -> Charlton Athletic, Zach Abbott -> Southampton, Cuiabano -> Vasco da Gama, Jota Silva -> Olympiacos, Josh Powell -> Northampton Town (créé), Donnell McNeilly -> AFC Wimbledon (créé), Lamin Sillah -> Gillingham (créé)
+- Nottingham Forest : prêtés Morato -> West Ham United, Eric Da Silva Moreira -> Excelsior, Omari Hutchinson -> AC Milan, Dilane Bakwa -> Lille, Tyler Bindon -> Charlton Athletic, Zach Abbott -> Southampton, Cuiabano -> Vasco da Gama, Jota Silva -> Olympiacos, Josh Powell -> Northampton Town (créé), Donnell McNeilly -> AFC Wimbledon (créé)
 - OH Leuven : prêtés  ; reçus Takuya Ogiwara (de Urawa Red Diamonds)
 - PSV Eindhoven : prêtés Niek Schiks -> RKC Waalwijk, Isaac Babadi -> Sparta Rotterdam, Tygo Land -> FC Groningen ; reçus Lutsharel Geertruida (de RB Leipzig)
 - Padova : prêtés  ; reçus Matteo Cocchi (de AC Milan)
@@ -1128,23 +1126,23 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Parma : prêtés Marlon Mena -> Arezzo, Rachid Kouda -> Mantova, Oliver Sørensen -> Celtic, Daniel Mikołajewski -> FC Luzern, Jacob Ondrejka -> FC Groningen, Dario Sits -> FC Dordrecht, Aymen Zouin -> Casa Pia ; reçus El Bilal Toure (de Atalanta), Thomas Goos (de Lanús), Giovanni Fabbian (de Fiorentina)
 - Portsmouth : prêtés  ; reçus Benjamin Arthur (de Brentford), Jayden Meghoma (de Brentford), Ryan Kavuma-Mcqueen (de Chelsea)
 - Preston North End : prêtés  ; reçus Jusef Erabi (de Racing Genk), Caleb Wiley (de Chelsea), Liam Gibbs (de Norwich City), Delano Burgzorg (de Middlesbrough)
-- Queens Park Rangers : prêtés Kieran Morgan -> Bradford City, Tylon Smith -> New England Revolution, Ziyad Larkeche -> Barnsley, Joe Walsh -> Wigan Athletic, Jaylan Pearman -> Swindon Town, Daniel Bennie -> Dundee United, Philip Sanyaolu -> Bristol Rovers (créé) ; reçus Pierce Charles (de Manchester City), Glen Kamara (de Stade Rennais)
+- Queens Park Rangers : prêtés Kieran Morgan -> Bradford City, Tylon Smith -> New England Revolution, Ziyad Larkeche -> Barnsley, Joe Walsh -> Wigan Athletic, Jaylan Pearman -> Swindon Town, Daniel Bennie -> Dundee United ; reçus Pierce Charles (de Manchester City), Glen Kamara (de Stade Rennais)
 - RAAL La Louvière : prêtés  ; reçus Tiago Pereira (de Borussia Mönchengladbach)
 - RB Leipzig : prêtés El Chadaille Bitshiabu -> Galatasaray, Lutsharel Geertruida -> PSV Eindhoven, Eljif Elmas -> Atalanta, Arthur Vermeeren -> Antwerp, Conrad Harder -> Strasbourg ; reçus Brajan Gruda (de Brighton & Hove Albion), Neil El Aynaoui (de AS Roma), Christopher Nkunku (de AC Milan)
 - RC Celta Fortuna : prêtés  ; reçus Hugo Cuenca (de Genoa)
 - Racing Genk : prêtés Mujaid Sadick -> Rayo Vallecano, Jarne Steuckers -> VfL Bochum, Robin Mirisola -> OH Leuven
 - Racing Santander : prêtés Jokin Ezkieta -> Cádiz, Aritz Aldasoro -> Real Oviedo, Diego Díaz -> FC Andorra ; reçus André Almeida (de Valencia), Matteo Prati (de Cagliari), Jeanuël Belocian (de Bayer Leverkusen)
-- Rangers : prêtés Connor Barron -> Middlesbrough, Thelo Aasgaard -> Anderlecht, Lyall Cameron -> Dundee United, Calum Adamson -> Raith Rovers, Paul Nsio -> St Mirren, Bailey Rice -> Kilmarnock, Zebedee Lawson -> Queen's Park, Nedim Bajrami -> Al Taawoun, Oscar Cortés -> Huracán, Zander Hutton -> Southampton (créé), Jack Wyllie -> Athletic (créé) ; reçus Ben Godfrey (de Atalanta), Kosta Nedeljkovic (de Aston Villa), Badredine Bouanani (de VfB Stuttgart), James Penrice (de AEK Athens)
+- Rangers : prêtés Connor Barron -> Middlesbrough, Thelo Aasgaard -> Anderlecht, Lyall Cameron -> Dundee United, Calum Adamson -> Raith Rovers, Paul Nsio -> St Mirren, Bailey Rice -> Kilmarnock, Zebedee Lawson -> Queen's Park, Nedim Bajrami -> Al Taawoun, Oscar Cortés -> Huracán ; reçus Ben Godfrey (de Atalanta), Kosta Nedeljkovic (de Aston Villa), Badredine Bouanani (de VfB Stuttgart), James Penrice (de AEK Athens)
 - Rayo Vallecano : prêtés Etienne Eto'o -> Racing Club ; reçus Marash Kumbulla (de AS Roma), Mujaid Sadick (de Racing Genk), Adrià Pedrosa (de Sevilla), Emil Audero (de Como)
 - Real Betis : prêtés Gonzalo Petit -> Cádiz ; reçus Diego Conde (de Villarreal)
 - Real Madrid : prêtés Franco Mastantuono -> Fiorentina
-- Real Oviedo : prêtés Pablo Agudín -> Santos (créé) ; reçus Mikel Goti (de Real Sociedad), Chris Ramos (de Botafogo), Aritz Aldasoro (de Racing Santander), Carlos Domínguez (de RC Celta Fortuna)
-- Real Valladolid : prêtés Lucas Sanseviero -> Instituto (Córdoba), Álvaro de Pablo Casado -> Deportivo (créé) ; reçus Dani Martín (de Levante), Tay Abed (de Levante), Víctor Fernández (de Valencia)
+- Real Oviedo : prêtés  ; reçus Mikel Goti (de Real Sociedad), Chris Ramos (de Botafogo), Aritz Aldasoro (de Racing Santander), Carlos Domínguez (de RC Celta Fortuna)
+- Real Valladolid : prêtés Lucas Sanseviero -> Instituto (Córdoba) ; reçus Dani Martín (de Levante), Tay Abed (de Levante), Víctor Fernández (de Valencia)
 - Red Star FC 93 : prêtés  ; reçus Mahamadou Diawara (de Lyon), Idrissa Sabaly (de Strasbourg), Côme Bianay Balcot (de Torino)
 - Royal Charleroi SC : prêtés Mehdi Boukamir -> RAAL La Louvière, Anthony Descotte -> Fortuna Sittard ; reçus Adama Bojang (de Stade de Reims), Gaku Nawata (de Gamba Osaka)
 - SC Freiburg : prêtés Noah Atubolu -> Eintracht Frankfurt, Karl Steinmann -> Hannover 96, Louey Ben Farhat -> Karlsruher SC
-- SC Paderborn 07 : prêtés Martin Ens -> MSV Duisburg, Kennedy Okpala -> Dynamo Dresden, Georg Ermolaev -> Alemannia Aachen (créé) ; reçus Rayan Philippe (de Hamburg SV), Laurin Ulrich (de VfB Stuttgart)
-- SV Darmstadt 98 : prêtés Fabio Torsiello -> Alemannia Aachen, Tim Arnold -> Sport (créé)
+- SC Paderborn 07 : prêtés Martin Ens -> MSV Duisburg, Kennedy Okpala -> Dynamo Dresden ; reçus Rayan Philippe (de Hamburg SV), Laurin Ulrich (de VfB Stuttgart)
+- SV Darmstadt 98 : prêtés Fabio Torsiello -> Alemannia Aachen
 - SV Elversberg : prêtés  ; reçus Noel Futkeu (de Eintracht Frankfurt), Noah Darvich (de VfB Stuttgart)
 - Saint-Étienne : prêtés Axel Dodote -> Pau, Pierre Ekwah -> AJ Auxerre, Luan Gadegbeku -> Pau, Aimen Moueffek -> Cádiz, Djylian N'Guessan -> Brest, Lucas Stassin -> Sevilla
 - Sampdoria : prêtés  ; reçus Antoine Makoumbou (de Samsunspor)
@@ -1152,14 +1150,14 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Schalke 04 : prêtés Luca Podlech -> Aalesunds FK, Dylan Leonard -> Alemannia Aachen, Felipe Sanchez -> Santos, Martin Wasinski -> Almere City, Mika Wallentowitz -> SpVgg Greuther Fürth, Christian Gomis -> Tenerife, Peter Remmert -> MSV Duisburg, Jakob Sachse -> Viktoria Köln
 - Sevilla : prêtés Adrià Pedrosa -> Rayo Vallecano ; reçus Odisseas Vlachodimos (de Newcastle United), Lucas Stassin (de Saint-Étienne), Felix Correia (de Lille), Youssouf Fofana (de AC Milan)
 - Sheffield United : prêtés Nils Zätterström -> Raków Częstochowa, Alex Matos -> Goztepe, Zain Tahir -> Oldham Athletic, Louie Marsh -> Chesterfield (créé), Jili Buyabu -> Rotherham United (créé), Sam Curtis -> Cambridge United (créé) ; reçus Romelle Donovan (de Brentford), Liam Kitching (de Coventry City), Ben Brereton Díaz (de Southampton), Kalvin Phillips (de Manchester City)
-- Sochaux : prêtés Enzo-Noël Dodé -> Paris FC (créé), Aboubacar Sidibé -> Paris FC (créé) ; reçus Dalangunypole Gomis (de Cercle Brugge KSV)
-- Southampton : prêtés Yukinari Sugawara -> Cagliari, Cameron Archer -> AJ Auxerre, Ben Brereton Díaz -> Sheffield United, Damion Downs -> St. Louis CITY SC, Moses Sesay -> Colchester United, Jay Robinson -> Monza, Daouda Traoré -> Le Mans, Issa Tounkara -> Port Vale (créé) ; reçus Zach Abbott (de Nottingham Forest), Divin Mubama (de Manchester City)
+- Sochaux : prêtés  ; reçus Dalangunypole Gomis (de Cercle Brugge KSV)
+- Southampton : prêtés Yukinari Sugawara -> Cagliari, Cameron Archer -> AJ Auxerre, Ben Brereton Díaz -> Sheffield United, Damion Downs -> St. Louis CITY SC, Moses Sesay -> Colchester United, Jay Robinson -> Monza, Daouda Traoré -> Le Mans ; reçus Zach Abbott (de Nottingham Forest), Divin Mubama (de Manchester City)
 - SpVgg Greuther Fürth : prêtés Noah König -> SC Verl ; reçus Florian Hellstern (de VfB Stuttgart), Elias Rojas (de Borussia Dortmund)
 - Sparta Rotterdam : prêtés  ; reçus Andrej Kostić (de AC Milan)
 - Sporting CP : prêtés Pedro Gonçalves -> Fiorentina, Souleymane Faye -> Lorient, Ricardo Mangas -> Monza, Daniel Bragança -> Torino ; reçus Jesse Derry (de Chelsea)
 - Sporting Gijón : prêtés  ; reçus Emanuel Gularte (de Puebla), Andrés Ferrari (de Sint-Truidense), Antonio Casas (de Venezia), Andrés Cuenca (de Como)
-- St Johnstone : prêtés Louis Lloyd -> Stenhousemuir, Cole Voy -> Athletic (créé) ; reçus Toby Steward (de Portsmouth), Josh Campbell (de Hibernian)
-- St Mirren : prêtés Peter Urminsky -> Albion FC, Callum Penman -> Stenhousemuir, Lewis Hodgkiss -> Stenhousemuir, Taylor Hogarth -> Rosenborg BK (créé), Billy Hutchinson -> Albion FC (créé) ; reçus Ismeal Kabia (de Arsenal), Calvin Ramsay (de Liverpool), Paul Nsio (de Rangers)
+- St Johnstone : prêtés Louis Lloyd -> Stenhousemuir ; reçus Toby Steward (de Portsmouth), Josh Campbell (de Hibernian)
+- St Mirren : prêtés Peter Urminsky -> Albion FC, Callum Penman -> Stenhousemuir, Lewis Hodgkiss -> Stenhousemuir ; reçus Ismeal Kabia (de Arsenal), Calvin Ramsay (de Liverpool), Paul Nsio (de Rangers)
 - St. Pauli : prêtés Jannik Robatsch -> Waasland-Beveren, Romeo Aigbekaen -> SC Fortuna Köln ; reçus Gísli Thórdarson (de Lech Poznan), Youssoupha Niang (de FC Cologne)
 - Stade Rennais : prêtés Mikayil Faye -> 1. FC Nürnberg
 - Stade de Reims : prêtés Malcolm Jeng -> FC Groningen, Hiroki Sekine -> Holstein Kiel, Adama Bojang -> Royal Charleroi SC, Oumar Diakité -> SK Sturm Graz, Pape Sissoko -> SV Josko Ried
@@ -1168,7 +1166,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Strasbourg : prêtés Soumaila Coulibaly -> Watford, Andrew Omobamidele -> Anderlecht, Saïdou Sow -> Nantes, Mathis Amougou -> Toulouse, Milos Lukovic -> Kaiserslautern, Rayane Messi -> Al Ettifaq ; reçus Filip Jørgensen (de Chelsea), Dário Essugo (de Chelsea), Genesis Antwi (de Chelsea), Conrad Harder (de RB Leipzig)
 - Sudtirol : prêtés  ; reçus Kevin Zeroli (de AC Milan)
 - Sunderland : prêtés Jenson Seelt -> Swansea City, Simon Adingra -> Ajax Amsterdam ; reçus Kevin Danso (de Tottenham Hotspur)
-- Swansea City : prêtés Morgan Bates -> Inverness Caledonian Thistle, Sam Parker -> Wycombe Wanderers, Oliver Cooper -> Notts County, Florian Bianchini -> Clermont Foot, Zeidane Inoussa -> Górnik Zabrze, Blair McKenzie -> Waterford, Bobby Wales -> Dundee, Daniel Watts -> Exeter City (créé) ; reçus Jenson Seelt (de Sunderland), Jeremy Monga (de Manchester City)
+- Swansea City : prêtés Morgan Bates -> Inverness Caledonian Thistle, Sam Parker -> Wycombe Wanderers, Oliver Cooper -> Notts County, Florian Bianchini -> Clermont Foot, Zeidane Inoussa -> Górnik Zabrze, Blair McKenzie -> Waterford, Bobby Wales -> Dundee ; reçus Jenson Seelt (de Sunderland), Jeremy Monga (de Manchester City)
 - TSG Hoffenheim : prêtés Kelven Frees -> Kaiserslautern, Yannick Eduardo -> ADO Den Haag, Alessandro Vogt -> 1. FC Heidenheim 1846, Erencan Yardimci -> Kaiserslautern
 - TSV Eintracht Braunschweig : prêtés Jona Borsum -> SV Meppen ; reçus Noah Katterbach (de Hamburg SV), Jan Urbich (de Borussia Mönchengladbach)
 - Telstar : prêtés  ; reçus Nökkvi Þórisson (de Sparta Rotterdam)
@@ -1184,10 +1182,10 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - Venezia : prêtés Alessandro Plizzari -> Sudtirol, Seid Korac -> Hellas Verona, Ahmed Sidibé -> Vitória de Guimaraes, Michael Venturi -> US Avellino, Emil Bohinen -> Cesena, Mattia Compagnon -> Hellas Verona, Antonio Casas -> Sporting Gijón, Daniel Fila -> US Avellino, Alvin Obinna Okoro -> Sudtirol, Gaetano Oristanio -> Torino ; reçus Matías Moreno (de Fiorentina), Rufai Mohammed (de IF Elfsborg), Simon Sohm (de Fiorentina), Pasquale Mazzocchi (de Napoli), Toni Fernández (de Barcelona SC)
 - VfB Stuttgart : prêtés Noah Darvich -> SV Elversberg, Yannik Keitel -> FC Augsburg
 - VfL Bochum : prêtés Kacper Kościerski -> Alemannia Aachen ; reçus Jarne Steuckers (de Racing Genk)
-- VfL Osnabruck : prêtés Lukas Bornschein -> Fortuna Düsseldorf, Rohin Shivani -> Sport (créé) ; reçus Adrian Beck (de 1. FC Heidenheim 1846), Jonas Krumrey (de Holstein Kiel), Elias Bakatukanda (de FC Cologne)
+- VfL Osnabruck : prêtés Lukas Bornschein -> Fortuna Düsseldorf ; reçus Adrian Beck (de 1. FC Heidenheim 1846), Jonas Krumrey (de Holstein Kiel), Elias Bakatukanda (de FC Cologne)
 - VfL Wolfsburg : prêtés Till Neininger -> Dynamo Dresden
 - Vicenza : prêtés Mattia Basso -> San Lorenzo ; reçus Alessandro Pietrelli (de Juventus)
-- Villarreal : prêtés Arnau Tenas -> Mallorca, Diego Conde -> Real Betis, Jean Ives Valou -> Getafe, Willy Kambwala -> Como, Dani Requena -> Levante, Thiago Fernández -> Levante, Hugo López -> FC Andorra, Dani Budesca -> Córdoba (créé)
+- Villarreal : prêtés Arnau Tenas -> Mallorca, Diego Conde -> Real Betis, Jean Ives Valou -> Getafe, Willy Kambwala -> Como, Dani Requena -> Levante, Thiago Fernández -> Levante, Hugo López -> FC Andorra
 - Vitória de Guimaraes : prêtés  ; reçus Toni Borevkovic (de Samsunspor)
 - Waasland-Beveren : prêtés  ; reçus Johannes Schenk (de Preußen Münster), Elohim Kaboré (de Hammarby IF), Victor Olatunji (de Real Salt Lake), Yoni Gomis (de Strasbourg), Jannik Robatsch (de St. Pauli), Stephane Keller (de Al Ittihad)
 - Watford : prêtés Egil Selvik -> Brest, Vivaldo Semedo -> Alverca, Michael Adu-Poku -> Newport County, Jorge Cabezas -> Deportes Tolima ; reçus Soumaila Coulibaly (de Strasbourg), Branimir Mlacic (de Udinese), Jordan Zemura (de Udinese), Stephy Mavididi (de Leicester City)
@@ -1202,6 +1200,12 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 
 ## Joueurs à l'étranger (retirés du jeu)
 
+- Arouca : Uladzislau Marozau -> Kolding FC
+- Sampdoria : Antonino La Gumina -> Unione Sportiva Salernitana 1919
+- SpVgg Greuther Fürth : Leander Popp -> SSV Ulm 1846 Fußball
+- Rio Ave : Vitor Hugo -> Clube Atlético Mineiro
+- Union St.-Gilloise : Marc Giger -> Győri ETO FC
+- Las Palmas : Dinko Horkaš -> Al-Wasl Football Club
 
 ## Retraités
 
@@ -1209,203 +1213,172 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 ## Non résolus (conservés dans leur club)
 
 - 1. FC Union Berlin : Fritz Gagzow (page introuvable)
-- ADO Den Haag : Nigel Thomas (page introuvable), Pascal Mulder (page introuvable), Lasse Wilhelm (page introuvable), Illaijh De Ruijter (page introuvable), Sanyika Bergtop (page introuvable)
-- AFC Bournemouth : Will Dennis (aucun club courant), Remy Rees-Dottin (aucun club courant)
-- AJ Auxerre : Eros Maddy (aucun club courant), Alvin Petit Dol (page introuvable), Yvan Zaddy (page introuvable), Mamoudou Cissokho (aucun club courant)
-- AZ Alkmaar : Ibrahim Sadiq (Wikidata : Colorado Rapids depuis 2026-00-00), Julian Oerip (aucun club courant), Mayckel Lahdo (Wikidata : Hammarby Fotboll depuis 0000)
-- Académico de Viseu : Dominik Steczyk (aucun club courant)
-- Ajax Amsterdam : Paul Reverson (aucun club courant), Jan Faberski (aucun club courant), Jinairo Johnson (aucun club courant), Amourricho van Axel Dongen (aucun club courant), Diego Pugno (aucun club courant)
-- Alanyaspor : Batuhan Yavuz (page introuvable)
+- ADO Den Haag : Nigel Thomas (page introuvable), Pascal Mulder (Wikidata : FC Emmen depuis 2024-00-00), Lasse Wilhelm (aucun club courant), Sanyika Bergtop (page introuvable)
+- AFC Bournemouth : Remy Rees-Dottin (aucun club courant)
+- AJ Auxerre : Eros Maddy (aucun club courant), Alvin Petit Dol (aucun club courant), Yvan Zaddy (aucun club courant), Mamoudou Cissokho (aucun club courant)
+- AZ Alkmaar : Ibrahim Sadiq (Wikidata : Colorado Rapids depuis 2026-00-00), Julian Oerip (aucun club courant)
+- Académico de Viseu : Dominik Steczyk (Wikidata : VfL Bochum depuis 0000)
 - Alavés : Tomás Mendes (aucun club courant)
-- Albacete : Roberto González (page introuvable), Mario Ramos (page introuvable), Alberto Morientes (aucun club courant)
-- Anderlecht : César Huerta (Wikidata : C.D. Guadalajara depuis 0000), Majeed Ashimeru (Wikidata : R.S.C. Anderlecht depuis 2021-01-13), Nathan-Dylan Saliba (page introuvable)
+- Albacete : Roberto González (page introuvable), Mario Ramos (aucun club courant), Alberto Morientes (aucun club courant)
+- Anderlecht : Majeed Ashimeru (Wikidata : R.S.C. Anderlecht depuis 2021-01-13)
 - Annecy : Ben Hamed Touré (aucun club courant)
-- Antwerp : Anthony Valencia (Wikidata : Royal Antwerp F.C. depuis 2022-07-01), Geoffry Hairemans (Wikidata : KV Mechelen depuis 2019-09-02), Aaron Ibrahim (page introuvable)
+- Antwerp : Aaron Ibrahim (page introuvable)
 - Arezzo : Fabio Tito (aucun club courant), Matias Casarosa (page introuvable)
-- Arouca : Uladzislau Marozau (page introuvable)
-- Ascoli : Ferdinando Del Sole (Wikidata : Delfino Pescara 1936 depuis 0000)
-- Atalanta : Francesco Rossi (Wikidata : A.C. Prato depuis 2015-01-01), Federico Zuccon (page introuvable)
+- Ascoli : Ferdinando Del Sole (Wikidata : Juventus FC depuis 0000)
+- Atalanta : Francesco Rossi (Wikidata : A.C. Prato depuis 2015-01-01), Federico Zuccon (aucun club courant)
 - Atlético Madrid : Aleksa Purić (aucun club courant)
 - Bayern Munich : Ferdinand Oswald (Wikidata : WSG Tirol depuis 2014-01-01)
 - Benevento : Jacopo Manconi (Wikidata : AC Pavia 1911 depuis 2016-01-01)
-- Benfica : Bruma (Wikidata : Aris Thessaloniki F.C. depuis 2026-00-00), Rui Silva (page introuvable), Gonçalo Moreira (aucun club courant), Miguel Figueiredo (aucun club courant), Jaden Umeh (aucun club courant)
+- Benfica : Bruma (Wikidata : Aris Thessaloniki F.C. depuis 2026-00-00), Gonçalo Moreira (aucun club courant), Jaden Umeh (aucun club courant)
 - Besiktas : Ahmet Bircan (page introuvable), Amir Hadžiahmetović (Wikidata : Hull City A.F.C. depuis 2025-00-00), Ali Al Musrati (Wikidata : AS Monaco FC depuis 2025-02-03), Emrecan Uzunhan (aucun club courant), Yakup Arda Kılıç (aucun club courant)
-- Blackburn Rovers : Igor Tyjon (aucun club courant)
 - Bologna : Ukko Happonen (aucun club courant)
-- Bolton Wanderers : Sam Dalby (page introuvable), Luke Hutchinson (page introuvable)
+- Bolton Wanderers : Sam Dalby (page introuvable), Luke Hutchinson (aucun club courant)
 - Braga : Jónatas Noro (aucun club courant), António Gil (page introuvable)
 - Brest : Mama Baldé (page introuvable), Ibrahim Kanté (page introuvable)
-- Brighton & Hove Albion : Mark O'Mahony (aucun club courant), Caylan Vickers (aucun club courant), Kamari Doyle (aucun club courant)
-- Bristol City : Emil Riis (Wikidata : VVV-Venlo depuis 0000)
+- Brighton & Hove Albion : Kamari Doyle (aucun club courant)
 - Burgos : Ethan (page introuvable)
-- Burnley : Jordan Beyer (Wikidata : Fortuna Düsseldorf depuis 0000), Lluc Castell (page introuvable)
-- C.D. Nacional : Josué Pesqueira (Wikidata : S.C. Braga depuis 2016-01-01), Motez Nourani (aucun club courant)
+- Burnley : Lluc Castell (page introuvable)
+- C.D. Nacional : Motez Nourani (aucun club courant)
 - CD Sabadell : Juan Carlos Lázaro Cervera (page introuvable)
 - Cagliari : Juan Rodríguez (page introuvable)
-- Cardiff City : Dakarai Mafico (aucun club courant), Eli King (aucun club courant)
-- Carrarese : Vincenzo Fiorillo (Wikidata : Juventus FC depuis 2014-01-01), Bartosz Salamon (Wikidata : Ars et Labor Ferrara Calcio depuis 0000), Filippo Melegoni (Wikidata : Genoa CFC depuis 2022-07-01)
+- Cardiff City : Dakarai Mafico (aucun club courant)
 - Casa Pia : João Pedro (Wikidata : Hull City A.F.C. depuis 2024-00-00), Raúl Blanco (Wikidata : AD Alcorcón depuis 2025-00-00)
-- Castellón : Martín Conde (aucun club courant)
 - Catanzaro : Giovanni Volpe (page introuvable)
-- Caykur Rizespor : Khusniddin Alikulov (aucun club courant), Habil Özbakır (page introuvable)
+- Caykur Rizespor : Khusniddin Alikulov (aucun club courant), Habil Özbakır (aucun club courant)
 - Cercle Brugge KSV : Alama Bayo (page introuvable), Ibrahima Diaby (Wikidata : Cercle Brugge K.S.V. depuis 0000)
-- Ceuta : José Antonio Abad (page introuvable), Capa (page introuvable), Salvi Sánchez (aucun club courant), Joaquín González (page introuvable)
+- Ceuta : José Antonio Abad (page introuvable), Capa (page introuvable), Salvi Sánchez (dernier club RCD Espanyol de Barcelona jusqu'au 2025-00-00), Joaquín González (page introuvable)
 - Charlton Athletic : Tiernan Brooks (page introuvable)
-- Chelsea : Gaga Slonina (aucun club courant)
-- Clermont Foot : Stan Berkani (page introuvable), Marouane Admar (page introuvable), Ilyes Hamdia (page introuvable)
-- Club Brugge : Axl De Corte (page introuvable), Bi Abdoul Kader Yameogo (page introuvable)
-- Como : Marlon Suliman Mustapha (aucun club courant), Tommaso Fumagalli (page introuvable)
-- Cremonese : Gianluca Saro (aucun club courant), Alessio Brambilla (page introuvable)
-- Crystal Palace : Joe Whitworth (aucun club courant), Joél Drakes-Thomas (aucun club courant)
-- Deportivo : Kevin Sánchez (aucun club courant), Rubén López (aucun club courant), Samu Fernández (aucun club courant), Jairo Noriega (aucun club courant)
+- Clermont Foot : Stan Berkani (aucun club courant), Marouane Admar (page introuvable), Ilyes Hamdia (page introuvable)
+- Como : Tommaso Fumagalli (aucun club courant)
+- Cremonese : Gianluca Saro (aucun club courant), Alessio Brambilla (aucun club courant)
+- Crystal Palace : Joél Drakes-Thomas (aucun club courant)
+- Deportivo : Kevin Sánchez (aucun club courant), Samu Fernández (aucun club courant), Jairo Noriega (aucun club courant)
 - Dundee United : Vicko Ševelj (aucun club courant)
 - Dunkerque : Egor Prutsev (Wikidata : PFC Sochi depuis 0000)
-- Dynamo Dresden : Jonas Oehmichen (page introuvable)
+- Dynamo Dresden : Jonas Oehmichen (aucun club courant)
 - Eibar : Álvaro Rodríguez Pérez (aucun club courant), Sarasketa (page introuvable)
 - Eintracht Frankfurt : Julian Etse (page introuvable)
-- Elche : John Donald (aucun club courant), Yago Alonso (aucun club courant), Álex Sánchez (aucun club courant)
+- Elche : Yago Alonso (aucun club courant), Álex Sánchez (aucun club courant)
 - Eldense : Iker Ortega (page introuvable), David Ruiz Montero (page introuvable)
 - Empoli : Niccolò Corrado (page introuvable), Federico Brancolini (aucun club courant), Flavio Bianchi (aucun club courant)
 - Energie Cottbus : Ted Tattermusch (Wikidata : SV Meppen depuis 0000)
 - Erzurum BB : Fernando Andrade (Wikidata : Vissel Kobe depuis 2012-01-01), Murat Cem Akpınar (Wikidata : Trabzonspor depuis 0000)
 - Espanyol : Enrique García (page introuvable), Cala (page introuvable)
-- Estoril : Diogo Brasido (page introuvable)
+- Estoril : Diogo Brasido (aucun club courant)
 - Estrela : Beni Yvan Roy Loussakou Souza (page introuvable), Georgiy Tunguliadi (page introuvable)
-- Excelsior : Yacqub Hassan Muse Finey (page introuvable), Daniel Van Vianen (page introuvable), David Garden (page introuvable), Nesto Groen (page introuvable), Tijmen Holla (page introuvable), Nolan Martens (page introuvable), Osman Turay (page introuvable), Mathijs Tielemans (aucun club courant), Domi (Wikidata : Valencia CF Mestalla depuis 0000), Stan Henderikx (page introuvable)
-- Eyupspor : Calegari (Wikidata : LA Galaxy depuis 2026-00-00)
+- Excelsior : Yacqub Hassan Muse Finey (page introuvable), Daniel Van Vianen (page introuvable), Nolan Martens (aucun club courant), Domi (Wikidata : Valencia CF Mestalla depuis 0000)
 - FC Augsburg : Thomas Kastanaras (aucun club courant)
 - FC Cologne : Alessio Castro-Montes (page introuvable)
 - FC Famalicao : Renan Santana (page introuvable), Lamine Bèye (page introuvable)
-- FC Groningen : Rijk Janse (page introuvable), Lovro Štubljar (page introuvable), Nils Eggens (page introuvable), Noam Emeran (Wikidata : FC Emmen depuis 2026-02-03)
+- FC Groningen : Noam Emeran (Wikidata : FC Emmen depuis 2026-02-03)
 - FC Porto : André Miranda (page introuvable), Bernardo Lima (aucun club courant)
-- FC Twente : Guilherme Peixoto (page introuvable), Issam El Maach (aucun club courant), Mathias Kjølø (aucun club courant)
-- FC Utrecht : Kevin Gadellaa (page introuvable), Mees Eppink (page introuvable), Jamie Schuldes (page introuvable), Ferdinand Pohl (page introuvable)
+- FC Twente : Issam El Maach (aucun club courant)
+- FC Utrecht : Mees Eppink (aucun club courant)
 - Falkirk : Joe Gardner (page introuvable), Alfredo Agyeman (aucun club courant), Tom Lang (Wikidata : Stranraer F.C. depuis 0000)
-- Feyenoord Rotterdam : Luka Ivanusec (Wikidata : NK Lokomotiva depuis 0000), Neraysho Kasanwirjo (Wikidata : AFC Ajax depuis 0000), Mannou Berger (page introuvable)
-- Fortuna Sittard : Sven Simons (page introuvable), Moussa Gbemou (page introuvable)
+- Fortuna Sittard : Sven Simons (page introuvable)
 - Frosinone : Sergio Kalaj (Wikidata : SS Lazio depuis 0000)
-- Galatasaray : Victor Nelsson (Wikidata : F.C. Copenhagen depuis 2019-07-05), Can Güner (aucun club courant)
+- Galatasaray : Can Güner (aucun club courant)
 - Gaziantep FK : Mehmet Ataberk Dadadeniz (page introuvable)
-- Genclerbirligi : Zan Zuzek (Wikidata : NK Domžale depuis 2014-01-01), Moussa Kyabou (aucun club courant), Berat Can Sebat (page introuvable), Emirhan Ünal (page introuvable)
+- Genclerbirligi : Zan Zuzek (Wikidata : NK Domžale depuis 2014-01-01), Moussa Kyabou (aucun club courant), Berat Can Sebat (aucun club courant), Emirhan Ünal (aucun club courant)
 - Getafe : Jorge Benito (page introuvable), Ismael Bekhoucha (aucun club courant), Jorge Montes (aucun club courant)
 - Gil Vicente : Facundo Cáseres (aucun club courant)
-- Go Ahead Eagles : Nando Verdoni (page introuvable), Dani Tijman (page introuvable), Terence Lantveld (page introuvable), Thomas Hulleman (page introuvable)
+- Go Ahead Eagles : Nando Verdoni (aucun club courant), Dani Tijman (page introuvable), Terence Lantveld (page introuvable), Thomas Hulleman (page introuvable)
 - Goztepe : Santos (page introuvable)
 - Granada : Oscar Naasei (aucun club courant)
-- Grenoble : Yadaly Diaby (Wikidata : Vancouver Whitecaps FC depuis 2026-00-00), Allan Tchaptchet (aucun club courant), Loris Mouyokolo (Wikidata : F.C. Lorient depuis 2023-07-01)
+- Grenoble : Allan Tchaptchet (aucun club courant), Loris Mouyokolo (Wikidata : F.C. Lorient depuis 2023-07-01)
 - Hannover 96 : Boris Tomiak (page introuvable), Denis Husser (page introuvable)
 - Heart of Midlothian : Sander Erik Kartum (Wikidata : IL Stjørdals-Blink depuis 2012-00-00)
-- Heerenveen : Luuk Brouwers (Wikidata : FC Den Bosch depuis 2015-01-01), Mats Egbring (page introuvable), Nolhan Courtens (page introuvable), Kirayno Schaken (aucun club courant), Nikolai Hopland (Wikidata : Aalesunds FK depuis 0000)
-- Hibernian : Alasana Manneh (Wikidata : FC Barcelona depuis 0000), Adam Mayor (page introuvable)
-- Hull City : David Akintola (Wikidata : Thisted FC depuis 0000)
+- Heerenveen : Luuk Brouwers (Wikidata : FC Den Bosch depuis 2015-01-01), Kirayno Schaken (aucun club courant), Nikolai Hopland (Wikidata : Aalesunds FK depuis 0000)
+- Hibernian : Adam Mayor (page introuvable)
 - Istanbul Basaksehir : Nuno da Costa (Wikidata : Valenciennes F.C. depuis 2015-01-01)
 - Juve Stabia : Cristian Andreoni (Wikidata : Ascoli Calcio 1898 FC depuis 0000), Emanuele Torrasi (Wikidata : AC Milan depuis 0000)
-- KV Kortrijk : Tristen Alliet (page introuvable), Lennard Hens (page introuvable), Guust Lamerand (page introuvable)
+- KV Kortrijk : Tristen Alliet (page introuvable), Guust Lamerand (page introuvable)
 - KV Mechelen : Noah Makanza (page introuvable)
 - KVC Westerlo : Afonso Patrão (page introuvable), Karol Borys (aucun club courant)
 - Kaiserslautern : Thierry Fidjeu-Tazemeta (aucun club courant)
 - Kasimpasa : Mamadou Fall (Wikidata : Royal Charleroi S.C. depuis 2016-06-30)
-- Kilmarnock : Bailey Rice (page introuvable), Jack Thomson (page introuvable), Cole Burke (page introuvable)
-- Kocaelispor : Habib Keïta (Wikidata : Olympique Lyonnais depuis 0000), Samet Yalçın (page introuvable), Mikdat Çil (page introuvable)
-- Konyaspor : Blaz Kramer (Wikidata : FC Zürich depuis 0000)
-- Las Palmas : Dinko Horkaš (aucun club courant)
+- Kilmarnock : Bailey Rice (page introuvable), Cole Burke (page introuvable)
+- Kocaelispor : Samet Yalçın (aucun club courant)
 - Lazio : Samuel Gigot (Wikidata : Spartak Moscow depuis 2018-06-00)
-- Le Havre AC : Abdoulaye Touré (Wikidata : FC Nantes depuis 2013-01-01), Mory Diaw (Wikidata : C.D. Mafra depuis 2015-01-01), Mokrane Bentoumi (page introuvable)
-- Lecce : Lameck Banda (Wikidata : FC Arsenal Tula depuis 0000)
-- Leeds United : Rory Mahady (page introuvable), Rhys Chadwick (page introuvable), Alfie Cresswell (page introuvable), Callum Mills (page introuvable)
-- Leganés : Gonzalo Aguilar (aucun club courant), Melero (Wikidata : Sociedad Deportiva Ponferradina depuis 2015-01-01), Marcos Leiva (aucun club courant), Gift Siame (aucun club courant)
+- Le Havre AC : Abdoulaye Touré (Wikidata : FC Nantes depuis 2013-01-01)
+- Leeds United : Rory Mahady (aucun club courant), Rhys Chadwick (page introuvable), Alfie Cresswell (page introuvable), Callum Mills (page introuvable)
+- Leganés : Gonzalo Aguilar (aucun club courant), Melero (Wikidata : Sociedad Deportiva Ponferradina depuis 2015-01-01), Marcos Leiva (aucun club courant)
 - Levante : Carlos Álvarez (Wikidata : Club América depuis 2026-00-00), Xavi Grande (aucun club courant)
-- Lincoln City : Isaac Olaofe (aucun club courant), Adam Jackson (Wikidata : Hartlepool United F.C. depuis 2015-01-01)
-- Lommel SK : Zalán Vancsa (aucun club courant), Mohamed Salah El Boukammiri (aucun club courant), Leon Lalić (aucun club courant)
+- Lincoln City : Isaac Olaofe (aucun club courant)
+- Lommel SK : Leon Lalić (aucun club courant)
 - Lyon : Mathys De Carvalho (aucun club courant)
-- Mainz : Andreas Hanche-Olsen (Wikidata : Chicago Fire FC depuis 2026-00-00), Rael Nakuzola (page introuvable)
-- Manchester City : Allan (Wikidata : Botafogo F.R. depuis 2024-07-10)
-- Manchester United : Diego León (aucun club courant)
-- Mantova : Fahem Benaissa-Yahia (page introuvable), Giacomo Fedel (page introuvable), César Falletti (Wikidata : Ternana Calcio depuis 2013-01-01), Žan Majer (Wikidata : NK Domžale depuis 2012-01-01), Davis Mensah (aucun club courant)
-- Marseille : Bilal Boutobba (aucun club courant)
-- Middlesbrough : Morgan Whittaker (Wikidata : Colorado Rapids depuis 2026-00-00), Abdoulaye Kanté (aucun club courant), George McCormick (page introuvable)
+- Mainz : Rael Nakuzola (aucun club courant)
+- Mantova : Fahem Benaissa-Yahia (page introuvable), Giacomo Fedel (page introuvable), César Falletti (Wikidata : Ternana Calcio depuis 2013-01-01), Davis Mensah (aucun club courant)
+- Middlesbrough : George McCormick (page introuvable)
 - Montpellier : Khalil Fayad (aucun club courant), Noah Vidal (page introuvable)
-- Moreirense : Rodrigo Bernardino Soares (page introuvable)
-- Motherwell : Apostolos Stamatelopoulos (Wikidata : Adelaide United Football Club depuis 0000), Tom Sparrow (page introuvable), Seb Palmer-Houlden (page introuvable)
-- Málaga : Rafa Rodríguez (aucun club courant), Rafa Garrido (page introuvable), Moussa Diarra (aucun club courant)
-- NEC Nijmegen : Thomas Ouwejan (aucun club courant), Koki Ogawa (Wikidata : FC Machida Zelvia depuis 2026-00-00), Kevin Kers (page introuvable), Gabi Brás (page introuvable), Adam Tahaui (page introuvable), Sam De Laat (page introuvable), Merijn Van De Wiel (page introuvable)
+- Moreirense : Rodrigo Bernardino Soares (aucun club courant)
+- Motherwell : Tom Sparrow (page introuvable), Seb Palmer-Houlden (page introuvable)
+- Málaga : Rafa Rodríguez (aucun club courant), Rafa Garrido (page introuvable)
+- NEC Nijmegen : Kevin Kers (aucun club courant), Gabi Brás (page introuvable), Adam Tahaui (Wikidata : SBV Vitesse depuis 2025-00-00), Sam De Laat (page introuvable), Merijn Van De Wiel (Wikidata : N.E.C. depuis 2025-00-00)
 - Nantes : Moustapha Dabo (page introuvable)
 - Nice : Everton Pereira (page introuvable)
 - Nottingham Forest : Ibrahim Sangaré (page introuvable)
 - OH Leuven : Abdoul Traoré (Wikidata : Football Bourg-en-Bresse Péronnas 01 depuis 0000)
-- Osasuna : Enrique Barja (aucun club courant)
 - PEC Zwolle : Elias Sörensen (Wikidata : Carlisle United F.C. depuis 2019-08-16)
 - Padova : Giulio Favale (Wikidata : Pisa SC depuis 0000), Jacopo Bacci (aucun club courant)
 - Palermo : Alexis Blin (Wikidata : US Lecce depuis 2021-00-00)
-- Paris Saint-Germain : Renato Sanches (aucun club courant), Dimitri Lucea (aucun club courant)
 - Parma : Peter Amoran (aucun club courant)
-- Pau : Antonin Bobichon (Wikidata : Stade Lavallois depuis 2023-01-06)
-- Pisa : Adrian Semper (aucun club courant), Malthe Højholt (aucun club courant)
-- Preston North End : Max Wilson (page introuvable)
-- RAAL La Louvière : Sami Lahssaini (aucun club courant), Mohamed Guindo (page introuvable)
+- Pisa : Malthe Højholt (aucun club courant)
+- Preston North End : Max Wilson (aucun club courant)
+- RAAL La Louvière : Sami Lahssaini (aucun club courant), Mohamed Guindo (Wikidata : Clermont Foot 63 depuis 2026-00-00)
 - RB Leipzig : Suleman Sani (aucun club courant)
 - RC Celta Fortuna : Izan Server Gervais (page introuvable), Frank Germain Jonathan Miller (aucun club courant), Bernard Sarpong Somuah (aucun club courant), Borja Fernández (Wikidata : RC Celta de Vigo depuis 2014-01-01)
-- Racing Genk : Hendrik Van Crombrugge (Wikidata : K.R.C. Genk depuis 2023-07-18)
 - Racing Santander : Aitor Crespo (page introuvable)
 - Rangers : Clinton Nsiala-Makengo (aucun club courant)
-- Rayo Vallecano : Alexandre Alemão (Wikidata : Real Oviedo depuis 2023-00-00), Miguel Morro (Wikidata : Manchester City F.C. depuis 0000), Diego Méndez (aucun club courant)
+- Rayo Vallecano : Miguel Morro (Wikidata : Manchester City F.C. depuis 0000), Diego Méndez (aucun club courant)
 - Real Oviedo : Luka Ilić (Wikidata : NAC Breda depuis 0000)
-- Real Sociedad II : Unax Larrañaga (aucun club courant), Astigarraga (page introuvable), Pello Arana (aucun club courant)
-- Real Valladolid : Luis Rodriguez (page introuvable), Daniel Martín (page introuvable), Clément Michelin (Wikidata : Toulouse FC depuis 0000), Meseguer (aucun club courant), Koke Iglesias (aucun club courant)
-- Rio Ave : Vitor Hugo (Wikidata : Clube Atlético Mineiro depuis 2026-01-09), Ennio van der Gouw (page introuvable)
-- Rodez Aveyron : Mehdi Baaloudj (aucun club courant), Samy Benchamma (aucun club courant), Clément Jolibois (page introuvable)
+- Real Sociedad II : Unax Larrañaga (aucun club courant), Astigarraga (page introuvable), Pello Arana (dernier club Real Sociedad jusqu'au 2025-00-00)
+- Real Valladolid : Luis Rodriguez (page introuvable), Daniel Martín (page introuvable), Clément Michelin (Wikidata : Toulouse FC depuis 0000), Meseguer (aucun club courant)
+- Rio Ave : Ennio van der Gouw (page introuvable)
+- Rodez Aveyron : Mehdi Baaloudj (aucun club courant), Samy Benchamma (aucun club courant), Clément Jolibois (Wikidata : Football Bourg-en-Bresse Péronnas 01 depuis 0000)
 - Royal Charleroi SC : Kevin Guiton (page introuvable), Parfait Guiagon (page introuvable)
-- SC Cambuur : Devid Eugene Bouah (Wikidata : AS Roma depuis 0000), Jasper Meijster (page introuvable), Matthijs Kalisvaart (page introuvable), Danyello Look (page introuvable), Ryan van de Pavert (aucun club courant), Wiebe van der Heide (page introuvable)
+- SC Cambuur : Devid Eugene Bouah (Wikidata : AS Roma depuis 0000), Jasper Meijster (aucun club courant), Matthijs Kalisvaart (aucun club courant), Danyello Look (aucun club courant), Ryan van de Pavert (aucun club courant), Wiebe van der Heide (aucun club courant)
 - SV Elversberg : Filimon Gerezgiher (aucun club courant)
 - Saint-Étienne : Joshua Duffus (page introuvable)
-- Sampdoria : Jordan Ferri (Wikidata : Olympique Lyonnais depuis 2012-01-01), Antonino La Gumina (aucun club courant), Alessandro Pio Riccio (aucun club courant)
+- Sampdoria : Jordan Ferri (Wikidata : Olympique Lyonnais depuis 2012-01-01)
 - Samsunspor : Marius Mouandilmadji (Wikidata : FC Porto depuis 0000), Ali Diabaté (page introuvable)
-- Santa Clara : Frederico Silva (page introuvable), Tomé Sousa (page introuvable), Diogo Calila (Wikidata : C.F. Os Belenenses depuis 0000), Matheus Nunes (aucun club courant), Hiago Santos (page introuvable), MT (page introuvable)
-- Sassuolo : Fabrizio Caligara (Wikidata : Cagliari Calcio depuis 0000)
+- Santa Clara : Frederico Silva (page introuvable), Tomé Sousa (aucun club courant), Matheus Nunes (aucun club courant), Hiago Santos (page introuvable), MT (page introuvable)
+- Sassuolo : Fabrizio Caligara (Wikidata : Juventus FC depuis 0000)
 - Sevilla : Enrique Salas (aucun club courant)
-- Sheffield United : Ivo Grbić (Wikidata : HNK Hajduk Split depuis 2014-01-01)
 - Sint-Truidense : Loïc Mbe Soh (Wikidata : Paris Saint-Germain FC depuis 0000), Ahmed Abo Rasain (page introuvable)
-- Southampton : Cameron Bragg (page introuvable), Barnaby Williams (page introuvable)
-- SpVgg Greuther Fürth : Leander Popp (page introuvable), Raul Mariţa (page introuvable)
-- Sparta Rotterdam : Pascal Kuiper (page introuvable), Nick Verschuren (page introuvable), Giannino Vianello (page introuvable)
-- Sporting CP : Salvador Blopa (aucun club courant)
+- Southampton : Barnaby Williams (page introuvable)
+- SpVgg Greuther Fürth : Raul Mariţa (page introuvable)
+- Sparta Rotterdam : Pascal Kuiper (Wikidata : Excelsior Rotterdam depuis 0000), Giannino Vianello (aucun club courant)
 - Sporting Gijón : Ignacio Martín (aucun club courant)
 - St Johnstone : Jack Baird (Wikidata : St. Mirren F.C. depuis 2014-01-01)
 - St Mirren : Alexander Gogic (Wikidata : Olympiacos F.C. depuis 0000), Jalmaro Calvin (aucun club courant)
-- Stade Laval : Moïse Adilehou (Wikidata : Levadiakos F.C. depuis 2017-08-16), Joseph Layousse (page introuvable), Noa Mupemba (page introuvable), Aymeric Faurand-Tournaire (aucun club courant)
-- Stade Rennais : Mahamadou Nagida (aucun club courant)
+- Stade Laval : Aymeric Faurand-Tournaire (aucun club courant)
 - Stade de Reims : John Finn (aucun club courant), Reda Khadra (Wikidata : Qarabağ FK depuis 2026-00-00)
 - Standard Liege : Thomas Henry (Wikidata : Oud-Heverlee Leuven depuis 2019-01-17)
 - Stoke City : Freddie Anderson (page introuvable)
 - Strasbourg : Yaya Diémé (aucun club courant), Jean-Baptiste Bosey (page introuvable)
-- Sudtirol : Frédéric Veseli (Wikidata : Benevento Calcio depuis 2022-08-00), Silvio Merkaj (page introuvable), Alessandro Vimercati (page introuvable)
+- Sudtirol : Silvio Merkaj (page introuvable), Alessandro Vimercati (page introuvable)
 - TSG Hoffenheim : Tristan Spranger (page introuvable)
 - TSV Eintracht Braunschweig : Johan Gómez (Wikidata : Chicago Fire FC depuis 2026-00-00), Hugo Luis Afonso (page introuvable)
-- Telstar : Nils Rossen (page introuvable), Soufiane Hetli (aucun club courant)
-- Tenerife : Jesús De Miguel (aucun club courant), David Rodríguez Ramos (page introuvable)
+- Telstar : Nils Rossen (page introuvable)
+- Tenerife : Jesús De Miguel (dernier club C.D. Tenerife jusqu'au 2026-00-00), David Rodríguez Ramos (page introuvable)
 - Torino : Alberto Paleari (Wikidata : A.S. Giana Erminio depuis 2015-01-01)
-- Tottenham Hotspur : Savio (Wikidata : Campinense Clube depuis 0000), Dane Scarlett (Wikidata : Ipswich Town F.C. depuis 2023-08-31), Tyrese Hall (aucun club courant), Oliver Irow (aucun club courant)
-- Toulouse : Thibaud Garondo (page introuvable), Darris Zema (page introuvable), Gaëtan Bakhouche (page introuvable), Frédéric Efuele Ngoyala (page introuvable), Adam El Ouali (page introuvable), Wassim Dardake (page introuvable)
-- Trabzonspor : John Lundstram (Wikidata : Oxford United F.C. depuis 2015-01-01)
-- Troyes : Tom Akpakoun (page introuvable), Amadou Diakité (page introuvable)
+- Tottenham Hotspur : Savio (Wikidata : Campinense Clube depuis 0000), Tyrese Hall (aucun club courant)
+- Toulouse : Thibaud Garondo (aucun club courant), Darris Zema (page introuvable), Gaëtan Bakhouche (aucun club courant), Frédéric Efuele Ngoyala (aucun club courant), Adam El Ouali (aucun club courant), Wassim Dardake (page introuvable)
+- Troyes : Tom Akpakoun (aucun club courant), Amadou Diakité (aucun club courant)
 - Udinese : Rui Modesto (Wikidata : Vancouver Whitecaps FC depuis 2026-00-00)
-- Union St.-Gilloise : Sekou Keita (page introuvable), Marc Giger (Wikidata : Royale Union Saint-Gilloise depuis 2025-00-00)
+- Union St.-Gilloise : Sekou Keita (Wikidata : Royale Union Saint-Gilloise depuis 2026-00-00)
 - Valencia : Alberto Marí (aucun club courant)
 - Venezia : Enrique Perez (aucun club courant)
 - VfL Bochum : Ibrahim Sissoko (Wikidata : AS Béziers depuis 0000)
 - VfL Osnabruck : David Kopacz (Wikidata : Würzburger Kickers depuis 2020-07-00), Luca Kröger (page introuvable)
-- VfL Wolfsburg : Christian Eriksen (aucun club courant), Denis Vavro (Wikidata : FC Viktoria Plzeň depuis 2026-00-00), Moritz Jenz (Wikidata : BSC Young Boys depuis 2026-00-00)
+- VfL Wolfsburg : Christian Eriksen (dernier club VfL Wolfsburg jusqu'au 2026-09-00)
 - Vicenza : Michele Cavion (Wikidata : Juventus FC depuis 2013-01-01)
 - Vitória de Guimaraes : Lucas Furtado (page introuvable), Vando Félix (aucun club courant), Zeega (aucun club courant), Alan (page introuvable), Charles (page introuvable), João Oliveira (page introuvable)
 - Waasland-Beveren : Noah Kinsiona (aucun club courant), Dante Rigo (Wikidata : Sparta Rotterdam depuis 2019-07-01), Tibe S'Jongers (page introuvable)
-- Werder Bremen : Dawid Kownacki (aucun club courant)
-- West Bromwich Albion : Joseph Wallis (page introuvable), Oliver Bostock (aucun club courant)
-- West Ham United : El Hadji Malick Diouf (page introuvable)
-- Willem II : Mats Lemmens (page introuvable), Amine Lachkar (page introuvable), Anass Zarrouk (page introuvable), Jens Mathijsen (page introuvable), Per Van Loon (page introuvable), Uriel Van Aalst (page introuvable), Julian Van Esdonk (page introuvable), Lasse Abildgaard (page introuvable)
-- Wolverhampton Wanderers : Sasa Kalajdzic (Wikidata : First Vienna FC depuis 0000)
-- Wrexham : Conor Coady (aucun club courant), Elliot Lee (Wikidata : Colchester United F.C. depuis 2016-01-01), Dan Scarr (Wikidata : Worcester City F.C. depuis 0000)
-- Zulte-Waregem : Anton Tanghe (Wikidata : KV Oostende depuis 0000)
-- Çorum FK : Serdar Gürler (Wikidata : Gençlerbirliği S.K. depuis 2016-01-01)
+- West Bromwich Albion : Oliver Bostock (aucun club courant)
+- Willem II : Mats Lemmens (page introuvable), Amine Lachkar (aucun club courant), Anass Zarrouk (aucun club courant), Jens Mathijsen (aucun club courant), Per Van Loon (aucun club courant), Uriel Van Aalst (aucun club courant), Julian Van Esdonk (page introuvable), Lasse Abildgaard (aucun club courant)
+- Wrexham : Conor Coady (Wikidata : Everton F.C. depuis 2022-00-00)
 
 ## Clubs Wikipédia sans club du jeu
 
@@ -1430,5 +1403,7 @@ Effectif : 27 -> 27. Source : Olympique de Marseille.
 - ita.1 : pas d'effectif lu pour Regions of Italy
 - ita.2 : pas d'effectif lu pour Regions of Italy
 
-## Contrôles de cohérence (0)
+## Contrôles de cohérence (2)
 
+- doublon 20729|bilal boutobba|1998
+- doublon 337|el hadji malick diouf|2004
