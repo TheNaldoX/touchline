@@ -174,7 +174,6 @@ Cache Library (clé : version Unity + paquets + ProjectSettings + .meta hors scr
 ## Vie du match (feat/match-life, Claude, 2026-12-13)
 Inscriptions/homegrown, jour de clôture horaire, rapport d'adversaire, médias et rumeurs : docs/MATCH_LIFE.md, Core/MatchLife/, Runtime/MatchLifeUI.cs, tests MatchLifeTests (31). Moteur inchangé (seul `OpponentTactic` devient public). Limites : parcours de formation dérivé de l'identifiant tant qu'un joueur n'a pas bougé, UI compilée par la CI seulement, listes IA non sauvegardées et sans effet sur leur force. Suite possible : effets sportifs des listes IA, captures film/ui-match-life.
 
-## Refonte UI (feat/refonte-ui, Claude, 2026-12-14) — en cours
-Fait : charte (Touchline.uss recoloré, TouchlineTheme.uss + polices Inter/Space Grotesk OFL), composants tl-* (Runtime/InterfaceKit.cs), menu latéral groupé + barre du bas 5 onglets (Core/MenuCatalog.cs), nouvel accueil, fiche joueur enrichie, bandeau Effectif, parcours QA `qa/refonte…` (-qa-scenario=ui). CoreTests 1532/1532.
-Non vérifié : compilation Unity (run 49285577195, refonte-1, en cours au moment de l'arrêt), QA émulateur jamais lancée, polices TTF via -unity-font-definition à confirmer.
-Prochaines étapes : lire films/compile-refonte-1/status.txt, corriger ; lancer qa/refonte-1@<pack>, vérifier plié/déplié ; refaire Tactique, Recrutement, Finances, Calendrier ; ligne CHANGELOG ; PR vers main (ne pas fusionner).
+## Refonte UI (feat/refonte-ui, Claude, 2026-12-14) — PR #273
+Charte (Touchline.uss recoloré, TouchlineTheme.uss, polices Inter/Space Grotesk OFL), composants tl-* (InterfaceKit.cs), menu latéral/barre du bas (Core/MenuCatalog.cs), accueil, fiche joueur, bandeau Effectif, onglets soulignés. QA `qa/refonte…` (-qa-scenario=ui) plié/déplié OK (films/qa-refonte-3), polices rendues. Compile OK, 11 échecs EditMode antérieurs (animation, comptes de base).
+Reste : 6 smokes Editor adaptés non relancés ; écrans secondaires seulement re-colorés ; taille du texte indicatif de la recherche du menu ; non vu sur Fold réel.
