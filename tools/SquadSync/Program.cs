@@ -75,6 +75,12 @@ static class P
                 n["rosterUrl"]=Url(w);n["rosterAsOf"]=Day(w);
             }
         }
+        // Joueurs crees hors des clubs relus (pretes vers un club non lu) : entree minimale pour que chaque joueur embarque ait sa provenance.
+        foreach(var p in db.players.Where(p=>!haveP.ContainsKey(p.id)))
+        {
+            var n=new JsonObject{["id"]=p.id,["baselineClub"]=p.team,["identityUrl"]=p.source??"",["rosterUrl"]="",["rosterAsOf"]=asOf,["ratingProvider"]="Touchline",["ratingEdition"]="Modèle ouvert v"+OpenDataRatings.ModelVersion,["ratingUrl"]="",["ratingDate"]=asOf,["valueUrl"]="",["valueDate"]="",["referenceValue"]=0,["salaryStatus"]="simulation",["contractStatus"]="simulation"};
+            pa.Add(n);haveP[p.id]=n;
+        }
         File.WriteAllText(provPath,prov.ToJsonString(enc));
         // Rapport
         var sb=new StringBuilder();

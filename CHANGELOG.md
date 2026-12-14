@@ -111,6 +111,7 @@
 Une ligne par pull request, la plus récente en haut.
 
 ## À venir
+- Données : provenance ajoutée pour les 14 prêtés créés hors des clubs relus ; SquadSync crée désormais une entrée pour tout joueur embarqué sans provenance.
 - Animations gardien et gestes (`fix/anim-keepers`) : réclamation à froid (mains au point d'impact), grandissement borné du gardien sur balle haute à débit de main borné, plongeon jusqu'à 1,5 m, touche de dribble et frappe générale Mecanim, sortie de pivot fondue à 30 Hz, lancer (mains à 13,5 cm du centre, pied d'appui à plat, bassin atteignable par les deux jambes), tests de données alignés sur la base. EditMode 54 -> ~30 échecs ; restent : familles à progression nulle (lissage de racine) et glissades.
 - Direction : couche Front Office (conseil et budget, stade et naming, supporteurs et billetterie, boutique, sponsors, fondation, légendes, satellites, élections), données dans la sauvegarde, tests Core.
 - Gardien : raccord progressif des mains du plongeon capturé au contact simulé, distinguant prise et parade, sans déplacer le ballon.
