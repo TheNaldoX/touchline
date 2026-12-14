@@ -1,0 +1,22 @@
+# 7 tests en échec
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(160)
+  msg: feet L=(0.11, 0.22, -0.58) R=(-0.04, 0.07, 0.32) rig=(0.00, -0.02, 0.00) root=(0.00, 0.00, 0.00) mecanim=True dbg=w=1 el=0.5 key=Throw In | L hip=(0.09, 0.69, -0.11) tgt=(0.11, 0.22, -0.58) got=(0.11, 0.22, -0.58) reach=0.7734286 flat=0.4705368 max=0.6131665 | R hip=(-0.11, 0.73, -0.08) tgt=(-0.04, 0.07, 0.32) got=(-0.04, 0.07, 0.32) reach=0.7734287 flat=0.4324683 max=0.4044762 cap=False Expected:
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x00381] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(180)
+  msg: feet L=(0.13, 0.25, -0.65) R=(-0.05, 0.08, 0.32) rig=(0.00, 0.00, 0.00) root=(0.00, 0.00, 0.00) mecanim=True dbg=w=1 el=0.5 key=Throw In | L hip=(0.10, 0.80, -0.12) tgt=(0.13, 0.25, -0.65) got=(0.13, 0.25, -0.65) reach=0.872607 flat=0.529354 max=0.672814 | R hip=(-0.12, 0.84, -0.09) tgt=(-0.05, 0.08, 0.32) got=(-0.05, 0.08, 0.32) reach=0.8726071 flat=0.4457014 max=0.4161557 cap=False Expected: in 
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x00381] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(205)
+  msg: feet L=(0.14, 0.28, -0.74) R=(-0.05, 0.09, 0.37) rig=(0.00, 0.00, 0.00) root=(0.00, 0.00, 0.00) mecanim=True dbg=w=1 el=0.5 key=Throw In | L hip=(0.11, 0.91, -0.14) tgt=(0.14, 0.28, -0.74) got=(0.14, 0.28, -0.74) reach=0.9965802 flat=0.6028754 max=0.769604 | R hip=(-0.14, 0.96, -0.10) tgt=(-0.05, 0.09, 0.37) got=(-0.05, 0.09, 0.37) reach=0.9965804 flat=0.5096489 max=0.4791864 cap=False Expected: i
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x00381] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(30)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.779726088f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(60)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.780062139f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(120)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.7797665f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.19382076f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
