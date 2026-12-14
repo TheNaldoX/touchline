@@ -12,7 +12,7 @@ namespace Touchline.Core
     public static class LineupLabels
     {
         public const float BaseFont=13f,MinFont=9f;        // taille de police (px)
-        public const float CharWidth=.66f;                  // largeur moyenne d'une capitale grasse, en fraction de la police
+        public const float CharWidth=.78f;                  // largeur moyenne d'une capitale grasse, en fraction de la police
         public const float LineHeight=1.45f;                // hauteur d'étiquette, en fraction de la police (marges comprises)
         public const float Padding=10f;                     // marges intérieures gauche + droite (px)
         public const float Gap=4f;                          // espace minimal entre deux étiquettes (px)
