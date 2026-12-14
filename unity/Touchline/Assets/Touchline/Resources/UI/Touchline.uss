@@ -1569,3 +1569,5 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .map-motm-row { flex-direction: row; align-items: center; }
 .map-rating { font-size: 34px; -unity-font-style: bold; color: rgb(131,230,200); margin: 0 14px 0 0; }
 .narrow .map-minute { width: 36px; }
+.match-analysis .profile-tabs { flex-wrap: wrap; }
+.match-analysis .profile-tabs > Button { margin: 0 6px 6px 0; }

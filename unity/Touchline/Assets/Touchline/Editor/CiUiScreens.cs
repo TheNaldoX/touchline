@@ -621,7 +621,7 @@ namespace Touchline.Editor
             var list=new List<Action>();
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var opponent=App.Database.clubs.First(x=>x.playable&&x.id!=c.club).id;var sim=MatchSimulation.Create(App.Database,c,opponent,731,2700);c.match=sim.State;c.ApplyMatchContext(sim);
                 for(uint seed=1;seed<400&&(sim.State.weather==null||sim.State.weather.kind!="rain");seed++)sim.State.weather=MatchWeather.For("Angleterre",new DateTime(2026,11,14),seed);
-                sim.Advance(sim.State.HalfDuration);if(!sim.State.halfTime)throw new Exception("Mi-temps non atteinte");sim.ResumeHalf();sim.Advance(sim.State.HalfDuration);
+                sim.Advance(sim.State.HalfDuration);if(!sim.State.halfTime)throw new Exception("Mi-temps non atteinte");sim.ResumeHalf();sim.Advance(sim.State.HalfDuration*.8);
                 Call("CreateArena",sim);});
             foreach(var s in Screens){var screen=s;
                 list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Match");Arena.Paused=true;SetField("matchAnalysisTab","Commentaire");Call("MatchAnalysis");});
