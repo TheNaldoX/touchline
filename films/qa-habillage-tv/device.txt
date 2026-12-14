@@ -3,7 +3,7 @@ release: 14
 Physical size: 720x616
 Physical density: 140
 sdk_gphone64_x86_64
-MemTotal:        6074344 kB
-MemFree:         1067324 kB
+MemTotal:        6074336 kB
+MemFree:          930128 kB
 4
 activité : fr.personal.touchline.unity/com.unity3d.player.UnityPlayerGameActivity
