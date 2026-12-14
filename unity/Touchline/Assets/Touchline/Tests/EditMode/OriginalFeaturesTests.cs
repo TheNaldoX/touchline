@@ -15,9 +15,9 @@ namespace Touchline.Tests
             Add("shot",1,"b9",12,-38,4,.3f);Add("save",0,"a1",12.05f,-50,0);
             Add("shot",0,"a9",20,40,-2,.45f);Add("goal",0,"a9",20.05f,52,0);
             Add("shot",0,"a8",33,22,10,.04f);
-            Add("shot",1,"b9",50,38,0,.2f);Add("woodwork",1,"b9",50.05f,-52,2);
+            Add("shot",1,"b9",50,38,0,.2f);Add("woodwork",1,"b9",50.05f,52,2);
             Add("foul",1,"b4",61,10,-12);
-            Add("shot",1,"b7",88,-40,0,.5f);Add("goal",1,"b7",88.05f,-52,0);
+            Add("shot",1,"b7",88,40,0,.5f);Add("goal",1,"b7",88.05f,52,0);
             Add("fulltime",0,null,90,0,0);
             return m;
         }
