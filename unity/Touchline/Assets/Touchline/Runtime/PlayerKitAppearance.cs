@@ -29,8 +29,12 @@ namespace Touchline
             var worn=WornKit;bool textured=worn.Textured;
             // Matte fabric distinguishes cloth from skin and boot leather.
             shirt.SetFloat("_Smoothness",.08f);ownedMaterials[2].SetFloat("_Smoothness",.08f);ownedMaterials[3].SetFloat("_Smoothness",.04f);
+            shirt.SetTexture("_BumpMap",KitTexture.FoldNormals(ShirtPart));
+            // La maille suit les UV transformés du maillot (bande v recadrée) : même pas apparent en hauteur.
+            shirt.SetTextureScale("_DetailAlbedoMap",new Vector2(KnitTiling,KnitTiling/KitTexture.Scale.y));
             shirt.mainTexture=textured?KitTexture.For(worn,ShirtPart):null;shirt.color=textured?Color.white:worn.shirt;
-            shirt.mainTextureScale=textured?KitTexture.Scale:Vector2.one;shirt.mainTextureOffset=textured?KitTexture.Offset:Vector2.zero;
+            // Recadrage UV toujours appliqué : la carte de plis (normales) partage les UV de la texture de maillot.
+            shirt.mainTextureScale=KitTexture.Scale;shirt.mainTextureOffset=KitTexture.Offset;
             ownedMaterials[2].color=worn.shorts;ownedMaterials[3].color=worn.socks;
             UpdatePrint();
         }

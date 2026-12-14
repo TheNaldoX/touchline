@@ -9,6 +9,8 @@ Outils Blender (module Python `bpy` 5.x, aucun GPU requis). Un seul processus a 
 | `fbx_roundtrip.py <in.fbx> <out.fbx>` | Test d'aller-retour FBX (import puis export Blender). Resultat : non sur pour les clips Mixamo, voir le rapport. |
 | `make_stadium_modules.py <dossier>` | Genere les modules de stade (FBX + `manifest.json`) dans `unity/Touchline/Assets/Touchline/Resources/Models/Stadium/`. |
 | `render_previews.py <dossier>` | Apercus Workbench (`Previews/`). |
+| `make_player_variants.py <mpfb2/src/mpfb/data> <Resources/Models>` | Formes de mélange du joueur (carrure, visage, coiffures, barbe) depuis les cibles MakeHuman/MPFB2 (CC0, dépôt makehumancommunity/mpfb2) : `footballer-shapes.json`. |
+| `make_player_lods.py <Resources/Models>` | Niveaux de détail du joueur (réduction Blender, mêmes os) : `footballer-lod1.json`, `footballer-lod2.json`. |
 
 ## Modules de stade
 

@@ -20,7 +20,7 @@ concurrency:
 jobs:
   film:
     runs-on: ${{ vars.UNITY_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 90
+    timeout-minutes: 150 # rendu logiciel des nouveaux corps : ~10 s par image (voir timing.txt)
     steps:
       - name: Nom du film
         id: name
@@ -121,7 +121,7 @@ jobs:
             ffmpeg -v error -y -framerate 30 -i "$src/follow/frame-%04d.jpg" -vf "select='between(n\,$s0\,$((s0+89)))*not(mod(n-$s0\,3))',scale=320:-1,tile=5x6" -frames:v 1 "$out/follow-key-a.jpg" || true
             ffmpeg -v error -y -framerate 30 -i "$src/follow/frame-%04d.jpg" -vf "select='between(n\,$s1\,$((s1+149)))*not(mod(n-$s1\,5))',scale=320:-1,tile=5x6" -frames:v 1 "$out/follow-key-b.jpg" || true
           fi
-          cp "$src/info.txt" "$src/metrics.txt" "$src/clip-usage.txt" "$src/key-frame.txt" "$src/unity-messages.txt" "$src/clip-timing.csv" "$out/" 2>/dev/null || true
+          cp "$src/info.txt" "$src/metrics.txt" "$src/clip-usage.txt" "$src/key-frame.txt" "$src/unity-messages.txt" "$src/clip-timing.csv" "$src/timing.txt" "$src/timing-partiel.txt" "$src/budget-joueurs.txt" "$out/" 2>/dev/null || true
           ls -la "$out"
 
       - name: Publication dans la branche films

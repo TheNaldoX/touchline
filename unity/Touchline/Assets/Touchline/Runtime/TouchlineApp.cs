@@ -158,18 +158,21 @@ namespace Touchline
             Mark();
         }
         void UpdatePendingBanner(){if(matchPending==null)return;int count=Career.match?.pendingSubstitutions?.Count(p=>p.side==0)??0;matchPending.style.display=count>0?DisplayStyle.Flex:DisplayStyle.None;matchPending.text=count+" changement(s) préparé(s) · prochain arrêt de jeu · Modifier";}
+        // Tenues du match : catalogue 2026-27 (Commercial/KitCatalog) ; club géré avec le texte des sponsors négociés en carrière.
+        void BindMatchKits(){var career=Career;var db=Database;Touchline.Core.ClubKitCatalogue.Source=id=>career!=null&&id!=null&&id==career.club?career.CurrentKits(db,id):null;}
         // Version en étapes de CreateArena (une étape par image) : le lancement du match n'est plus une seule image de plus d'une seconde.
         bool matchLoading;
         System.Collections.IEnumerator CreateArenaSteps(MatchSimulation sim,Action done)
         {
             matchLoading=true;matchAnalysisTab="Statistiques";allMatchEvents=false;if(arena!=null)Destroy(arena.gameObject);arena=null; // arena reste null tant que la construction n'est pas finie : l'interface ne doit pas toucher une arène à moitié prête
+            BindMatchKits();
             var created=new GameObject("Native Unity match").AddComponent<MatchArena>();
             var steps=created.InitializeSteps(Database,sim);while(steps.MoveNext())yield return null;
             arena=created;
             arena.Broadcast.SetMode(MatchBroadcast.ResolveMode(PlayerPrefs.GetInt("match-view-mode",-1),PlayerPrefs.GetInt("match-highlights",1)));arena.Broadcast.QuietSpeed=PlayerPrefs.GetInt(sim.State.HalfDuration==2700?"match-quiet-speed-full":"match-quiet-speed",sim.State.HalfDuration==2700?60:12);arena.PlayerSelected=PlayerProfile;arena.SaveRequested=Save;arena.gameObject.SetActive(page=="Match");
             matchLoading=false;done?.Invoke();
         }
-        void CreateArena(MatchSimulation sim){matchAnalysisTab="Statistiques";allMatchEvents=false;if(arena!=null)Destroy(arena.gameObject);arena=new GameObject("Native Unity match").AddComponent<MatchArena>();arena.Initialize(Database,sim);arena.Broadcast.SetMode(MatchBroadcast.ResolveMode(PlayerPrefs.GetInt("match-view-mode",-1),PlayerPrefs.GetInt("match-highlights",1)));arena.Broadcast.QuietSpeed=PlayerPrefs.GetInt(sim.State.HalfDuration==2700?"match-quiet-speed-full":"match-quiet-speed",sim.State.HalfDuration==2700?60:12);arena.PlayerSelected=PlayerProfile;arena.SaveRequested=Save;arena.gameObject.SetActive(page=="Match");}
+        void CreateArena(MatchSimulation sim){matchAnalysisTab="Statistiques";allMatchEvents=false;if(arena!=null)Destroy(arena.gameObject);BindMatchKits();arena=new GameObject("Native Unity match").AddComponent<MatchArena>();arena.Initialize(Database,sim);arena.Broadcast.SetMode(MatchBroadcast.ResolveMode(PlayerPrefs.GetInt("match-view-mode",-1),PlayerPrefs.GetInt("match-highlights",1)));arena.Broadcast.QuietSpeed=PlayerPrefs.GetInt(sim.State.HalfDuration==2700?"match-quiet-speed-full":"match-quiet-speed",sim.State.HalfDuration==2700?60:12);arena.PlayerSelected=PlayerProfile;arena.SaveRequested=Save;arena.gameObject.SetActive(page=="Match");}
         public bool PointerOverInterface(Vector2 screenPoint){var element=root.panel.Pick(RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(screenPoint.x,Screen.height-screenPoint.y)));return element!=null&&element!=root&&element!=content;}
         VisualElement Modal(string title){CloseModal();modal=new VisualElement();modal.AddToClassList("modal-backdrop");root.Add(modal);if(!launchMenuVisible&&Career?.life!=null)ShowManagerNotifications();var panel=Row(modal,"modal-panel");var top=Row(panel);Heading(top,title);Button(top,"Fermer",CloseModal);AnimateEntry(panel,true);return panel;}
         void CloseModal(){if(delegatingMatch)return;if(modal?.name=="prematch-presentation")CancelPresentation();modal?.RemoveFromHierarchy();modal=null;if(anthem!=null)anthem.Stop();if(!launchMenuVisible&&root!=null&&Career?.life!=null)ShowManagerNotifications();}

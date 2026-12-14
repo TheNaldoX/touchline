@@ -46,10 +46,11 @@ namespace Touchline.Tests
             var go=new GameObject("Merged anatomy");var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="merged"},0,9,Color.white);
             try{var renderers=go.GetComponentsInChildren<SkinnedMeshRenderer>();Assert.AreEqual(1,renderers.Length);var mesh=renderers[0].sharedMesh;var source=JsonUtility.FromJson<HumanSource>(Resources.Load<TextAsset>("Models/footballer").text);int expected=0;
                 Assert.AreEqual(source.parts.Length+1,mesh.subMeshCount,"The shirt print is a separate skinned section.");Assert.AreEqual(mesh.subMeshCount,renderers[0].sharedMaterials.Length);Assert.AreEqual(source.bones.Length,mesh.bindposes.Length);
-                for(int i=0;i<source.parts.Length;i++){var indices=mesh.GetTriangles(i);Assert.AreEqual(source.parts[i].index.Length,indices.Length);for(int j=0;j<indices.Length;j++)Assert.AreEqual(source.parts[i].index[j]+expected,indices[j]);expected+=source.parts[i].position.Length/3;}
+                // Les cheveux (matériau 7) portent en plus les triangles de barbe (sommets ajoutés après le flocage).
+                for(int i=0;i<source.parts.Length;i++){var indices=mesh.GetTriangles(i);if(source.parts[i].material==7)Assert.GreaterOrEqual(indices.Length,source.parts[i].index.Length);else Assert.AreEqual(source.parts[i].index.Length,indices.Length);for(int j=0;j<source.parts[i].index.Length;j++)Assert.AreEqual(source.parts[i].index[j]+expected,indices[j]);expected+=source.parts[i].position.Length/3;}
                 Assert.Greater(mesh.vertexCount,expected,"The back print must have its own vertices.");
                 var print=mesh.GetTriangles(source.parts.Length);Assert.Greater(print.Length,0);foreach(int index in print)Assert.That(index,Is.InRange(expected,mesh.vertexCount-1));
-                for(int i=expected;i<mesh.vertexCount;i++){Assert.Less(mesh.normals[i].z,0,"Print faces the back of the shirt.");Assert.That(mesh.uv[i].x,Is.InRange(0,1));Assert.That(mesh.uv[i].y,Is.InRange(0,1));}
+                foreach(int i in print){Assert.Less(mesh.normals[i].z,0,"Print faces the back of the shirt.");Assert.That(mesh.uv[i].x,Is.InRange(0,1));Assert.That(mesh.uv[i].y,Is.InRange(0,1));}
                 foreach(var weight in mesh.boneWeights){Assert.That(weight.weight0+weight.weight1+weight.weight2+weight.weight3,Is.EqualTo(1).Within(.001));Assert.That(weight.boneIndex0,Is.InRange(0,source.bones.Length-1));}
             }finally{Object.DestroyImmediate(go);}
         }

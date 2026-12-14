@@ -3,3 +3,4 @@ https://github.com/makehumancommunity/makehuman
 https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
 https://static.makehumancommunity.org/makehuman/faq/are_makehuman_files_free.html
 Converted and clothed for Touchline by scripts/build-footballer.mjs and football-garments.mjs. Textures and garment source extraction: scripts/import-human-textures.ps1; SHA-256: artifacts/human-source/texture-provenance.json. Generic bodies, not scans or verified likenesses of football players.
+Body, face, hair-style and beard blend shapes (footballer-shapes.json) and LOD meshes (footballer-lod1/2.json): generated from MakeHuman / MPFB2 targets and base mesh hm08 (CC0, https://github.com/makehumancommunity/mpfb2) by tools/Blender/make_player_variants.py and make_player_lods.py. Fabric normal maps and skin shader: generated in code (Touchline), no third-party texture.
