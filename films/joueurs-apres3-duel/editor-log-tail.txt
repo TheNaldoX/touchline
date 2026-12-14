@@ -1,120 +1,120 @@
-  at Touchline.Editor.CiMatchFilm.Capture (UnityEngine.Camera camera, UnityEngine.RenderTexture target, UnityEngine.GameObject root, System.String path) [0x0016a] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiMatchFilm.cs:269 
-  at Touchline.Editor.CiMatchFilm.Run () [0x010b1] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiMatchFilm.cs:158 
-UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
-UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
-UnityEngine.DebugLogHandler:LogException(Exception, Object)
-UnityEngine.Logger:LogException(Exception, Object)
-UnityEngine.Debug:LogException(Exception)
-Touchline.Editor.CiMatchFilm:Run() (at Assets/Touchline/Editor/CiMatchFilm.cs:232)
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Goalkeeper Body Block.fbx using Guid(7cee642037e998d1ea43f65f55852c97) (FBXImporter)Keyframe reduction: Ratio: 57.759617%;
+ -> (artifact id: '67ec4105203a6a293008f21a51b4d121') in 0.132444064 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Strike Forward Jog.fbx using Guid(ccb3d87d6dd5840d4b846b0280301f0a) (FBXImporter)Keyframe reduction: Ratio: 64.384613%;
+ -> (artifact id: 'dcb2731c269f2a2a7be9aecfb633796a') in 0.122965411 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Baseball Pitching.fbx using Guid(dcf7783482aa099528f621ce1098b680) (FBXImporter)Keyframe reduction: Ratio: 30.259678%;
+ -> (artifact id: 'fad9e5efa49a52e68250cf943b51ca44') in 0.215077693 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Soccer Idle Weight Shift.fbx using Guid(5d6b18eaa79e27b57b79f0896d06140d) (FBXImporter)Keyframe reduction: Ratio: 44.981487%;
+ -> (artifact id: '2aa27080dcde2f7efd6d5d20cb6589d0') in 0.178970616 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Celebration Arms Out Run.fbx using Guid(6d6ea607913c77caaa3c263d60b75178) (FBXImporter)Keyframe reduction: Ratio: 68.841835%;
+ -> (artifact id: 'b1226b0ead486e742b9aee9a6508a24b') in 0.235170331 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Sprint Turn.fbx using Guid(9dcf41d825536dd488ea93faae6d6008) (FBXImporter)Keyframe reduction: Ratio: 62.084358%;
+ -> (artifact id: '418b59549a779a4d3b9bdc76f715eb1c') in 0.121912853 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Jog Forward Slow.fbx using Guid(2ec52f3da43570a679ceb4f9f7620616) (FBXImporter)Keyframe reduction: Ratio: 56.000000%;
+ -> (artifact id: 'e3ee95cfd9e562c85eae68597029caa0') in 0.119816019 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Goalkeeper Catch (2).fbx using Guid(3efaafb814a3940f1bf8e6307d93204c) (FBXImporter)Keyframe reduction: Ratio: 54.399624%;
+ -> (artifact id: 'c216c6dd11938164c6be449c65d00af7') in 0.128671864 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Transition.fbx using Guid(5e10298c1141fc601b9cf3274be27632) (FBXImporter)Keyframe reduction: Ratio: 41.185898%;
+ -> (artifact id: 'ff736a6126018a2c68752e255cc67c7b') in 0.116215104 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Goalkeeper Idle.fbx using Guid(aeddbef725d8141cdb7f6f013444b803) (FBXImporter)Keyframe reduction: Ratio: 29.162226%;
+ -> (artifact id: '3dd2e0736120f1b445643e11b3277411') in 0.127200822 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Standard Run Slow.fbx using Guid(fe87ff7622d82f48a803d5276351bbee) (FBXImporter)Keyframe reduction: Ratio: 70.284904%;
+ -> (artifact id: '29fb708ced959983853f24b6c22d1fb0') in 0.249549405 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Chip.fbx using Guid(3f09928e92575ca3298b76889cb374d5) (FBXImporter)Keyframe reduction: Ratio: 65.218704%;
+ -> (artifact id: '8dd1915fc77992497f7d0f1cc7dca260') in 0.230396067 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Soccer Penalty Kick.fbx using Guid(6f630f5538f39d1c28ea90592851a8b3) (FBXImporter)Keyframe reduction: Ratio: 48.160538%;
+ -> (artifact id: '5fbebb51b0bd3276c98a44f40bbd25bb') in 0.219533683 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Two Cycle Sprint.fbx using Guid(7f06a25034d36877d97fbd8fcc9bfa72) (FBXImporter)Keyframe reduction: Ratio: 84.428909%;
+ -> (artifact id: 'e28e12d6d5804aa60ae71c27a74737f6') in 0.348561657 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Soccer Tackle (1).fbx using Guid(8f17a757f71c9643d8f37d3917735063) (FBXImporter)Keyframe reduction: Ratio: 66.385536%;
+ -> (artifact id: '37d224b5b4e423b0349177ff0937e2d2') in 0.24025761 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Soccer Tackle (2).fbx using Guid(8f5765094bc3e4ae7ab5940c02248efd) (FBXImporter)Keyframe reduction: Ratio: 63.417587%;
+ -> (artifact id: '7aadf5e9a7d536188dab6c913d4a204d') in 0.232132935 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Stall Soccerball (3).fbx using Guid(9fa55cab3a7292a898356b5348f8e17b) (FBXImporter)Keyframe reduction: Ratio: 27.358198%;
+ -> (artifact id: '7de286c633ebf677588d86954de1804e') in 0.230181317 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Turn 90.fbx using Guid(af2a87cf293124268b6d16180fa7c7c3) (FBXImporter)Keyframe reduction: Ratio: 30.480770%;
+ -> (artifact id: '7fe3f55148e6f540a7c4bbaa09335b93') in 0.229068399 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo/Jog Forward.fbx using Guid(df3743022b9e9f07eaa9010bd010320d) (FBXImporter)Keyframe reduction: Ratio: 61.775146%;
+ -> (artifact id: '4f99fa854776649feb85663bf89956a3') in 0.229836013 seconds
+Start importing Assets/Touchline/Resources/Data/kits-2026-27.json using Guid(99bbd0aa2adb2adad807dd4f74e65977) (TextScriptImporter) -> (artifact id: 'c69dbe557b2545512b79358f07e6b136') in 0.002064406 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/manifest.json using Guid(1c87e82c5919783a0a2a32b1dbcd6240) (TextScriptImporter) -> (artifact id: '1200237bfef2469d29d136780aed6b6b') in 0.103615027 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(5ccad200770d28a8caf73afa5c5b41fd) (NativeFormatImporter) -> (artifact id: '4cbab71b66e6b025e1c0ec45823c32fa') in 0.00134207 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(5ccad200770d28a8caf73afa5c5b41fd) (NativeFormatImporter) -> (artifact id: '4cbab71b66e6b025e1c0ec45823c32fa') in 0.001199637 seconds
+URP Global Settings Asset has been created for you. If you want to modify it, go to Project Settings > Graphics > URP Global Settings Asset
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.Rendering.RenderPipelineGlobalSettingsUtils:TryEnsure<UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings, UnityEngine.Rendering.Universal.UniversalRenderPipeline> (UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings&,string,bool,System.Exception&) (at ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs:126)
+UnityEngine.Rendering.RenderPipelineGlobalSettingsUtils:TryEnsure<UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings, UnityEngine.Rendering.Universal.UniversalRenderPipeline> (UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings&,string,bool) (at ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs:90)
+UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings:Ensure (bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@37583deabdbe/Runtime/UniversalRenderPipelineGlobalSettings.cs:284)
+UnityEditor.Rendering.Universal.UniversalRenderPipelineGlobalSettingsPostprocessor:OnPostprocessAllAssets (string[],string[],string[],string[],bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@37583deabdbe/Editor/AssetPostProcessors/UniversalRenderPipelineGlobalSettingsPostprocessor.cs:14)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+UnityEditor.AssetPostprocessingInternal:InvokeMethod (System.Reflection.MethodInfo,object[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/AssetPostprocessor.cs:1168)
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool) (at /home/bokken/build/output/unity/unity/Editor/Mono/AssetPostprocessor.cs:395)
 
-(Filename: Assets/Touchline/Editor/CiMatchFilm.cs Line: 232)
+(Filename: ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs Line: 126)
 
-[Licensing::Client] Successfully resolved entitlement details
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "disableUserLogin": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": "",
-    "enableProxyAutoconfig": "false"
-
-Killing ADB server in 0.097013 seconds.
-The command could not be loaded, possibly because:
-  * You intended to execute a .NET application:
-      The application 'build-server' does not exist.
-  * You intended to execute a .NET SDK command:
-      No .NET SDKs were found.
-
-Download a .NET SDK:
-https://aka.ms/dotnet-download
-
-Learn about SDK resolution:
-https://aka.ms/dotnet/sdk-not-found
-Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: '24b4b693ce382094a440504002921ecc') in 0.001520603 seconds
 Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
 Preloading 0 native plugins for Editor in 0.00 ms.
-Asset Pipeline Refresh (id=e188ae8236ed3b284bc7ddb9a38d2c5a): Total: 0.091 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
-[Physics::Module] Cleanup current backend.
-[Physics::Module] Id: 0xf2b8ea05
-Input System module state changed to: ShutdownInProgress.
-Input System polling thread exited.
-Input System module state changed to: Shutdown.
-[Licensing::IpcConnector] LicenseClient-root-notifications channel disconnected successfully.
-[Licensing::IpcConnector] LicenseClient-root channel disconnected successfully.
-AcceleratorClientConnectionCallback - disconnected - :0
-[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
-      Application is shutting down...
-[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
-      ALC ILPP context 1 is unloading
-Cleanup mono
-debugger-agent: Unable to listen on 44
-[Package Manager] Server process was shutdown
-Checking for leaked weakptr:
-  Found no leaked weakptrs.
-##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797282212855,"processId":1721,"allocatedMemory":12914837,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1084656},{"Manager":804394},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":96524},{"Material":24},{"GfxDevice":36040},{"Animation":456},{"Audio":3032},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1622632},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":832},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":511760},{"DynamicArray":96565},{"HashMap":86888},{"Utility":2658752},{"Curl":2648},{"PoolAlloc":2048},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":195528},{"WebRequest":589},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":79085},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4844944},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
-[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
-[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
-[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "disableUserLogin": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": "",
-    "enableProxyAutoconfig": "false"
+Asset Pipeline Refresh (id=f5752ee13e43dcc5da8cde7a76cb1087): Total: 57.985 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=455 (actual=443, local cache=12, cache server=0)
+		Asset DB Process Time: managed=157 ms, native=36014 ms
+		Asset DB Callback time: managed=332 ms, native=12606 ms
+		Scripting: domain reloads=1, domain reload time=687 ms, compile time=8162 ms, other=25 ms
+		Project Asset Count: scripts=730, non-scripts=2815
+		Asset File Changes: new=2, changed=547, moved=0, deleted=2
+		Scan Filter Count: 1
+	InvokeCustomDependenciesCallbacks: 0.006ms
+	InvokePackagesCallback: 11764.847ms
+	ApplyChangesToAssetFolders: 0.508ms
+	Scan: 873.025ms
+	OnSourceAssetsModified: 1.938ms
+	CategorizeAssetsWithTransientArtifact: 13.637ms
+	ProcessAssetsWithTransientArtifactChanges: 51.879ms
+	UnregisterDeletedAssets: 0.002ms
+	CategorizeAssets: 82.199ms
+	ImportOutOfDateAssets: 35057.122ms (-5832.035ms without children)
+		ImportManagerImport: 32719.758ms (23.492ms without children)
+			ImportInProcess: 32693.744ms
+			UpdateCategorizedAssets: 2.522ms
+		CompileScripts: 8161.509ms
+		ReloadNativeAssets: 4.001ms
+		UnloadImportedAssets: 0.960ms
+		ReloadImportedAssets: 0.102ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.593ms
+		InitializingProgressBar: 0.016ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 1.215ms
+	PostProcessAllAssets: 1341.116ms
+	Hotreload: 2.796ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.655ms
+	UnloadStreamsBegin: 4.936ms
+	PersistCurrentRevisions: 0.739ms
+	UnloadStreamsEnd: 0.226ms
+	GenerateScriptTypeHashes: 2.669ms
+	Untracked: 8789.251ms
 
-[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
-[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
-[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
-[UnityConnectServicesConfig] Service configuration:
-    "servicesConfigBaseUrl": "",
-    "disableServicesWindow": false,
-    "disableUserLogin": false,
-    "entitlementCacheTimeoutInSeconds": 60,
-    "clientConnectTimeoutSec": 5,
-    "clientHandshakeTimeoutSec": 10,
-    "clientResolveEntitlementsTimeoutSec": 30,
-    "clientUpdateLicenseTimeoutSec": 30,
-    "licensingServiceBaseUrl": "",
-    "enableProxyAutoconfig": "false"
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler after 0.04 seconds
+Scanning for USB devices : 0.119ms
+Initializing Unity extensions:
+UpdateMenuTitleForLanguage: 10
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Touchline Unity
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 19 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3977 unused Assets / (4.5 MB). Loaded Objects now: 4724.
+Memory consumption went from 153.3 MB to 148.8 MB.
+Total: 13.261048 ms (FindLiveObjects: 0.520406 ms CreateObjectMapping: 0.365755 ms MarkObjects: 9.309781 ms  DeleteObjects: 3.064425 ms)
 
-Unity Editor version:    6000.3.24f1 (4e7b9b5b6244)
-Branch:                  6000.3/staging
-Build type:              Release
-Batch mode:              YES
-System name:             Linux
-Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
-Kernel version:          7.0.0-1020-azure
-Architecture:            x86_64
-Available memory:        15983 MB
-Date:                    2026-12-14T21:03:33Z
-User audibert.victor13500@gmail.com logged in successfully
-[UnityConnect::TryLogin] Request Succeeded.
-[Licensing::Module] Trying to connect to existing licensing client channel...
-[Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
-[Licensing::Module] Successfully launched the LicensingClient (PId: 2199)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-14T21:03:34.315666Z"
-[SignatureVerifier] Application signature verification not supported on this platform.
-[Licensing::Client] Handshaking with LicensingClient:
-  Version:                 1.18.3+d7ffd15
-  Session Id:              57946dc42f724251ba265acf2c9512d0
-  Correlation Id:          2e5a38108e7410131470eabeff9bf23b
-  External correlation Id: 8298938620815200669
-  Machine Id:              zSMZYxSemcKLAQoNXpUZTb/f8Ig=
-[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.25s, validation: 0.08s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-14T21:03:34.394069Z"
-[Licensing::Module] Connected to LicensingClient (PId: 2199, launch time: 0.00, total connection time: 0.33s)
-[Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token VfT8EK-hP6...
-[Licensing::Client] Successfully processed license management request
-[Licensing::Module] Successfully returned the entitlement license
-[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
-[Licensing::Client] Successfully returned ULF license with serial number : "F4-U776-56HB-EXF8-B6C4-XXXX"
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4724.
+Memory consumption went from 145.8 MB to 145.8 MB.
+Total: 8.659802 ms (FindLiveObjects: 0.222251 ms CreateObjectMapping: 0.070545 ms MarkObjects: 8.359495 ms  DeleteObjects: 0.006960 ms)
+
