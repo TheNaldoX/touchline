@@ -265,7 +265,7 @@ namespace Touchline.Editor
                     var proxy=new GameObject("Baked skin");proxy.layer=skin.gameObject.layer;proxy.transform.SetParent(skin.transform,false);
                     proxy.AddComponent<MeshFilter>().sharedMesh=mesh;proxy.AddComponent<MeshRenderer>().sharedMaterials=skin.sharedMaterials;proxies.Add(proxy);skins.Add(skin);skin.enabled=false;
                 }
-                var draw=System.Diagnostics.Stopwatch.StartNew();camera.Render();double drawn=draw.Elapsed.TotalMilliseconds;renderMs+=drawn;renderTimes.Add(drawn);if(timingOutput!=null&&renderTimes.Count%60==0)File.WriteAllText(Path.Combine(timingOutput,"timing-partiel.txt"),RenderSpread()); // lisible même si le film dépasse le délaiRenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+                var draw=System.Diagnostics.Stopwatch.StartNew();camera.Render();double drawn=draw.Elapsed.TotalMilliseconds;renderMs+=drawn;renderTimes.Add(drawn);if(timingOutput!=null&&renderTimes.Count%60==0)File.WriteAllText(Path.Combine(timingOutput,"timing-partiel.txt"),RenderSpread()); /* lisible même si le film dépasse le délai */RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
                 image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();File.WriteAllBytes(path,image.EncodeToJPG(88));
             }finally{
                 foreach(var skin in skins)skin.enabled=true;foreach(var proxy in proxies)UnityEngine.Object.DestroyImmediate(proxy);
