@@ -1,80 +1,80 @@
-"Assets/Touchline/Core/ProfessionalManagement.cs"
-"Assets/Touchline/Core/QuickAccess.cs"
-"Assets/Touchline/Core/RealAcademyCatalogue.cs"
-"Assets/Touchline/Core/RealCareerHistory.cs"
-"Assets/Touchline/Core/RecruitmentPlanning.cs"
-"Assets/Touchline/Core/RecruitmentRivals.cs"
-"Assets/Touchline/Core/RoleMatchOpportunities.cs"
-"Assets/Touchline/Core/ScoutReportCards.cs"
-"Assets/Touchline/Core/ScoutingDepartment.cs"
-"Assets/Touchline/Core/ScoutingGeography.cs"
-"Assets/Touchline/Core/ScoutingNetwork.cs"
-"Assets/Touchline/Core/SetPieceRoutines.cs"
-"Assets/Touchline/Core/SigningAdaptation.cs"
-"Assets/Touchline/Core/SquadSafetyNet.cs"
-"Assets/Touchline/Core/SquadSync.cs"
-"Assets/Touchline/Core/SquadTrim.cs"
-"Assets/Touchline/Core/StadiumMatch.cs"
-"Assets/Touchline/Core/StadiumPlan.cs"
-"Assets/Touchline/Core/StaffManagement.cs"
-"Assets/Touchline/Core/StaffMarket.cs"
-"Assets/Touchline/Core/StaffTrainingLifecycle.cs"
-"Assets/Touchline/Core/TacticPlans.cs"
-"Assets/Touchline/Core/TacticalFormationAssignment.cs"
-"Assets/Touchline/Core/TacticalLineup.cs"
-"Assets/Touchline/Core/TacticalPreparation.cs"
-"Assets/Touchline/Core/TacticalRoles.cs"
-"Assets/Touchline/Core/TacticsDepth/FormationStats.cs"
-"Assets/Touchline/Core/TacticsDepth/Formations.cs"
-"Assets/Touchline/Core/TacticsDepth/TacticPresets.cs"
-"Assets/Touchline/Core/TacticsDepth/TacticalAnalysis.cs"
-"Assets/Touchline/Core/TeamTalks.cs"
-"Assets/Touchline/Core/TransferMarket.cs"
-"Assets/Touchline/Core/TransferWillingness.cs"
-"Assets/Touchline/Core/ValueRatingModel.cs"
-"Assets/Touchline/Core/VerifiedStaffCatalog.cs"
-"Assets/Touchline/Core/YellowAccumulation.cs"
--langversion:9.0
-/deterministic
-/optimize+
-/debug:portable
-/nologo
-/RuntimeMetadataVersion:v4.0.30319
-/nowarn:0169
-/nowarn:0649
-/nowarn:0282
-/nowarn:1701
-/nowarn:1702
-/utf8output
-/preferreduilang:en-US
-/additionalfile:"Library/Bee/artifacts/1300b0aE.dag/Touchline.Core.UnityAdditionalFile.txt"
-##### Custom Environment Variables
-DOTNET_MULTILEVEL_LOOKUP=0
-##### ExitCode
-1
-##### Output
-Assets/Touchline/Core/International/NationalManagement.cs(103,63): error CS0103: The name 'UnityEngine' does not exist in the current context
-Assets/Touchline/Core/International/NationalManagement.cs(103,104): error CS0103: The name 'UnityEngine' does not exist in the current context
-*** Tundra build failed (3.22 seconds), 70 items updated, 550 evaluated
-## Script Compilation Error for: Csc Library/Bee/artifacts/1300b0aE.dag/Touchline.Core.dll (+2 others)
-## CmdLine: "/opt/unity/Editor/Data/NetCoreRuntime/dotnet" exec "/opt/unity/Editor/Data/DotNetSdkRoslyn/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1300b0aE.dag/Touchline.Core.rsp" "@Library/Bee/artifacts/1300b0aE.dag/Touchline.Core.rsp2"
-## Output:
-Assets/Touchline/Core/International/NationalManagement.cs(103,63): error CS0103: The name 'UnityEngine' does not exist in the current context
-Assets/Touchline/Core/International/NationalManagement.cs(103,104): error CS0103: The name 'UnityEngine' does not exist in the current context
-
-Assets/Touchline/Core/International/NationalManagement.cs(103,63): error CS0103: The name 'UnityEngine' does not exist in the current context
-Assets/Touchline/Core/International/NationalManagement.cs(103,104): error CS0103: The name 'UnityEngine' does not exist in the current context
-Total cache size 540572
-Total cache size after purge 540572, took 00:00:00.0144021
-AssetDatabase: script compilation time: 7.074327s
-Scripts have compiler errors.
-
-Aborting batchmode due to failure:
-Scripts have compiler errors.
-
-
-SDL leaked 2 allocations
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-root-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-root channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
 [40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
       Application is shutting down...
 [40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
       ALC ILPP context 1 is unloading
+Cleanup mono
+debugger-agent: Unable to listen on 44
+[Package Manager] Server process was shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797212568817,"processId":1735,"allocatedMemory":12094310,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1084656},{"Manager":17706},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":79820},{"Material":24},{"GfxDevice":36040},{"Animation":456},{"Audio":3032},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1622952},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":832},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":502384},{"DynamicArray":96478},{"HashMap":86624},{"Utility":2658752},{"Curl":1664},{"PoolAlloc":1952},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":193656},{"WebRequest":589},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":74469},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4844784},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Unity Editor version:    6000.3.24f1 (4e7b9b5b6244)
+Branch:                  6000.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
+Kernel version:          7.0.0-1020-azure
+Architecture:            x86_64
+Available memory:        15983 MB
+Date:                    2026-12-14T01:42:49Z
+User audibert.victor13500@gmail.com logged in successfully
+[UnityConnect::TryLogin] Request Succeeded.
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2183)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-14T01:42:50.789757Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              b6775af64b5347e6935aab11024e1821
+  Correlation Id:          51b4695b11e6bdf35e86ca7cd3e24d19
+  External correlation Id: 6896325440777512348
+  Machine Id:              i0gcmtk78bu/HM7h/bqkteeNb8c=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.06s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-14T01:42:50.854853Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2183, launch time: 0.00, total connection time: 0.44s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token ekcrISNQOS...
+[Licensing::Client] Successfully processed license management request
+[Licensing::Module] Successfully returned the entitlement license
+[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
+[Licensing::Client] Successfully returned ULF license with serial number : "F4-U776-56HB-EXF8-B6C4-XXXX"
