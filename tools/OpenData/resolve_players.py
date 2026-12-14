@@ -15,11 +15,16 @@ def infobox(text):
 
 def main():
     items = json.load(open(sys.argv[1], encoding="utf-8")); res = {}
+    seed = {}
+    if len(sys.argv) > 3 and os.path.exists(sys.argv[3]):
+        seed = {k: v for k, v in json.load(open(sys.argv[3], encoding="utf-8")).items() if v.get("status") in ("found", "notfound")}
     budget = float(os.environ.get("BUDGET_MIN", "34")) * 60
     for n, it in enumerate(items):
+        if it["id"] in seed: res[it["id"]] = seed[it["id"]]; continue
         if time.time() - F.START > budget: res[it["id"]] = {"status": "budget"}; continue
         try:
             d = F.call(F.API, action="query", list="search", srsearch="%s footballer" % it["name"], srlimit="4", srnamespace="0")
+            if d.get("_failed"): raise RuntimeError("recherche indisponible")
             hits = [h["title"] for h in d.get("query", {}).get("search", [])]
             r = {"status": "notfound"}
             if hits:

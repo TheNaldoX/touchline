@@ -18,7 +18,9 @@ jobs:
           path: cache
           key: resolve-cache-${{ github.run_id }}
           restore-keys: resolve-cache-
-      - run: BUDGET_MIN=38 python3 tools/OpenData/resolve_players.py tools/SquadSync/Reports/absent-players.json resolved.json 2>&1 | tail -n 100
+      - name: Reprise (resultats deja obtenus)
+        run: git fetch -q --depth=1 origin data/open-data && git show FETCH_HEAD:squads/resolved.json > seed.json || echo '{}' > seed.json
+      - run: BUDGET_MIN=38 python3 tools/OpenData/resolve_players.py tools/SquadSync/Reports/absent-players.json resolved.json seed.json 2>&1 | tail -n 100
       - uses: actions/upload-artifact@v4
         if: always()
         with:

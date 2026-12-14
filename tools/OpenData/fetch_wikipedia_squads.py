@@ -51,8 +51,10 @@ def call(url, **params):
                 time.sleep(5); continue
             return d
         except Exception as e:
-            sys.stderr.write("retry %s: %s\n" % (attempt, e)); time.sleep(3 * (attempt + 1))
-    return {}
+            ra = getattr(getattr(e, "headers", None), "get", lambda *_: None)("Retry-After")
+            sys.stderr.write("retry %s: %s\n" % (attempt, e))
+            time.sleep(min(90, int(ra)) if ra and str(ra).isdigit() else 3 * (attempt + 1) * (4 if "429" in str(e) else 1))
+    return {"_failed": True}
 
 def wikitext(title):
     d = call(API, action="query", prop="revisions", rvprop="content|ids|timestamp", rvslots="main", titles=title, redirects="1")
