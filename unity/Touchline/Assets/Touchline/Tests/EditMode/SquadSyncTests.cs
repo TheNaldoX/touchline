@@ -143,6 +143,25 @@ namespace Touchline.Tests
    fr.players=fr.players.Take(5).ToArray();
    om=SquadSync.MergeSources(db,file.clubs).First(c=>c.title=="Olympique de Marseille");Assert.IsFalse(om.players.Any(x=>x.name=="Gardien Neuf"));
   }
+  [Test] public void FourthPassConfirmsFromNativeListMergesDuplicateIgnoresTwinAndAppliesVerifiedCases()
+  {
+   var (db,file)=World();
+   var ps=db.players.ToList();
+   ps.Add(P("ea-1","Matheus Nunes","176","MIL",72,25,"2001-03-01",8));ps.Add(new PlayerData{id="wp-Q9",name="MT",team="176",position="MIL",birthDate="2001-03-01",number=30,rating=60,rosterSource=SquadSync.RosterSourceLabel});
+   ps.Add(P("ea-2","Kirayno Schaken","176","ATT",57,17,"2009-06-18"));ps.Add(P("ea-3","Joueur Libre","176","DEF",70,30,"1995-01-01"));ps.Add(P("ea-4","Parti Lyon","176","DEF",70,30,"1995-01-02"));
+   db.players=ps.ToArray();db.initialLoans=new[]{new InitialLoan{player="wp-Q9",parent="174",until="2027-06-30"}};
+   file.clubs=file.clubs.Concat(new[]{
+    new WikiClub{lang="pt",sourceOf="Olympique de Marseille",title="OM pt",players=new[]{new WikiPlayer{name="MT",wikiTitle="MT",qid="Q9",birthDate="2001-03-01",section="Plantel 2026-27"},new WikiPlayer{name="Ancien Joueur",section="Plantel 2024-25"}}},
+    new WikiClub{lang="fr",sourceOf="Olympique Lyonnais",title="OL fr",players=new[]{new WikiPlayer{name="Jerayno Schaken",wikiTitle="Jerayno Schaken",birthDate="2009-06-18",section="Effectif actuel"}}}}).ToArray();
+   var abs=new[]{"ea-1","ea-2","ea-3","ea-4"}.Select(i=>new AbsentPlayer{id=i,name=db.players.First(p=>p.id==i).name,club="176",clubName="Marseille"}).ToList();
+   var manual=new Dictionary<string,SquadSync.ManualResolution>{["ea-3"]=new SquadSync.ManualResolution{club="",note="libre",source="https://exemple.org/a"},["ea-4"]=new SquadSync.ManualResolution{club="174",note="transfert",source="https://exemple.org/b"}};
+   var rep=SquadSync.CrossCheckAbsents(db,file,abs,new Dictionary<string,ResolvedPlayer>{["ea-1"]=new ResolvedPlayer{status="found",qid="Q9"}},"2026-12-13",manual);
+   Assert.IsNull(db.players.FirstOrDefault(p=>p.id=="wp-Q9"));var mt=db.players.Single(p=>p.id=="ea-1");Assert.AreEqual(72,mt.rating);Assert.AreEqual(30,mt.number);Assert.AreEqual("ea-1",db.initialLoans.Single().player);
+   Assert.AreEqual("176",db.players.Single(p=>p.id=="ea-2").team);Assert.AreEqual(0,rep.conflicts.Count);   // jumeau : meme naissance et nom de famille, pas apparie
+   Assert.IsNull(db.players.FirstOrDefault(p=>p.id=="ea-3"));Assert.AreEqual("174",db.players.Single(p=>p.id=="ea-4").team);
+   CollectionAssert.AreEquivalent(new[]{"wp-Q9","ea-3"},rep.removedIds);Assert.AreEqual(1,rep.remaining.Count);Assert.AreEqual(1,rep.confirmed.Count);Assert.AreEqual(1,rep.moved.Count);
+   Assert.IsFalse(SquadSync.CurrentSquadSection("Spelerskern 2025-2026",2026));Assert.IsFalse(SquadSync.CurrentSquadSection("Top 10 uitgaande transfers",2026));Assert.IsTrue(SquadSync.CurrentSquadSection("Selectie 2026/27",2026));
+  }
   [Test] public void AbsentPlayersAreResolvedMovedKeptRemovedOrRetired()
   {
    var (db,file)=World();

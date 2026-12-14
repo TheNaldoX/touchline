@@ -1,4 +1,5 @@
 // Usage : dotnet run -c Release -- <Assets/Touchline> <wikipedia-squads.json> <rapport.md> [date du releve AAAA-MM-JJ] [resolved.json] [resolved2.json]
+// 4e passe : dotnet run -c Release -- <Assets/Touchline> <wikipedia-squads.json> <rapport-passe4.md> --cross-check <date> <unresolved-players.json> [resolved.json] [resolved2.json]
 // A lancer APRES tools/DbImport (run.sh) : met a jour les effectifs depuis Wikipedia (CC BY-SA 4.0), voir docs/open-data.md.
 // Deterministe : memes entrees, memes sorties. Ne touche ni aux clubs ni aux championnats.
 using System;
@@ -16,6 +17,7 @@ static class P
     static void Main(string[] a)
     {
         var opt=new JsonSerializerOptions{IncludeFields=true,DefaultIgnoreCondition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull};
+        if(a.Length>5&&a[3]=="--cross-check"){CrossCheck(a,opt);return;}
         string data=Path.Combine(a[0],"Resources","Data"),dbPath=Path.Combine(data,"database.json"),provPath=Path.Combine(data,"data-provenance.json");
         var text=File.ReadAllText(dbPath);var db=JsonSerializer.Deserialize<Database>(text,opt);
         var file=JsonSerializer.Deserialize<WikiSquadFile>(File.ReadAllText(a[1]),opt);
@@ -125,5 +127,42 @@ static class P
         sb.AppendLine().AppendLine("## Contrôles de cohérence ("+issues.Count+")").AppendLine();foreach(var x in issues.Take(60))sb.AppendLine("- "+x);
         File.WriteAllText(a[2],sb.ToString());
         Console.WriteLine(sb.ToString().Split('\n').Take(14).Aggregate("",(s,l)=>s+l+"\n"));
+    }
+
+    // 4e passe : absents non resolus cherches dans toutes les listes lues (toutes langues) ; base et provenance mises a jour, rapport et restants ecrits.
+    static void CrossCheck(string[] a,JsonSerializerOptions opt)
+    {
+        string data=Path.Combine(a[0],"Resources","Data"),dbPath=Path.Combine(data,"database.json"),provPath=Path.Combine(data,"data-provenance.json"),asOf=a[4];
+        var text=File.ReadAllText(dbPath);var db=JsonSerializer.Deserialize<Database>(text,opt);
+        var file=JsonSerializer.Deserialize<WikiSquadFile>(File.ReadAllText(a[1]),opt);
+        var abs=JsonSerializer.Deserialize<List<AbsentPlayer>>(File.ReadAllText(a[5]),opt);
+        var res=new Dictionary<string,ResolvedPlayer>();
+        for(int i=6;i<a.Length;i++)if(File.Exists(a[i]))foreach(var kv in JsonSerializer.Deserialize<Dictionary<string,ResolvedPlayer>>(File.ReadAllText(a[i]),opt))if(kv.Value.status=="found"||!res.ContainsKey(kv.Key))res[kv.Key]=kv.Value;
+        var before=db.players.ToDictionary(p=>p.id,p=>p.team);
+        string manPath=Path.Combine(Path.GetDirectoryName(Path.GetFullPath(a[2])),"manual-resolved.json");
+        var manual=File.Exists(manPath)?JsonSerializer.Deserialize<Dictionary<string,SquadSync.ManualResolution>>(File.ReadAllText(manPath),opt):null;
+        var rep=SquadSync.CrossCheckAbsents(db,file,abs,res,asOf,manual);
+        var enc=new JsonSerializerOptions{Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
+        var jopt=new JsonSerializerOptions{WriteIndented=false,IncludeFields=true,Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
+        var root=JsonNode.Parse(text);
+        root["players"]=JsonNode.Parse(JsonSerializer.Serialize(db.players,opt));
+        root["initialLoans"]=JsonNode.Parse(JsonSerializer.Serialize(db.initialLoans??new InitialLoan[0],opt));
+        File.WriteAllText(dbPath,root.ToJsonString(enc));
+        // Provenance : doublons fusionnes retires ; joueurs deplaces : club de reference et date du releve.
+        var prov=JsonNode.Parse(File.ReadAllText(provPath));var pa=prov["players"].AsArray();var removed=new HashSet<string>(rep.removedIds);
+        for(int i=pa.Count-1;i>=0;i--)if(removed.Contains(pa[i]["id"].ToString()))pa.RemoveAt(i);
+        var teams=db.players.ToDictionary(p=>p.id,p=>p.team);
+        foreach(var n in pa){var id=n["id"].ToString();if(teams.TryGetValue(id,out var t)&&before.TryGetValue(id,out var b)&&t!=b){n["baselineClub"]=t;n["rosterAsOf"]=asOf;}}
+        File.WriteAllText(provPath,prov.ToJsonString(enc));
+        File.WriteAllText(a[5],JsonSerializer.Serialize(rep.remaining,jopt));
+        var sb=new StringBuilder();
+        sb.AppendLine("# Effectifs, 4e passe : absents recherchés dans toutes les listes lues").AppendLine();
+        sb.AppendLine($"Relevé du {asOf}. Entrée : {abs.Count} absents non résolus. Confirmés : {rep.confirmed.Count} (dont {rep.merged.Count} doublons fusionnés) ; déplacés : {rep.moved.Count} ; retirés : {rep.removed.Count} ; restants : {rep.remaining.Count} ; conflits signalés : {rep.conflicts.Count}.").AppendLine();
+        void Sec(string t,IEnumerable<string> l){sb.AppendLine("## "+t).AppendLine();foreach(var x in l)sb.AppendLine("- "+x);sb.AppendLine();}
+        Sec("Confirmés (présents dans une autre liste du même club)",rep.confirmed);Sec("Doublons fusionnés (joueur existant conservé)",rep.merged);Sec("Déplacés",rep.moved);Sec("Retirés (hors des clubs du jeu, vérifiés)",rep.removed);Sec("Conflits",rep.conflicts);
+        Sec("Restants (conservés dans leur club)",rep.remaining.Select(x=>x.clubName+" : "+x.name+" ("+x.birthDate+", "+x.reason+")"));
+        var issues=OpenDataImporter.Validate(db);Sec("Contrôles de cohérence ("+issues.Count+")",issues.Take(40));
+        File.WriteAllText(a[2],sb.ToString());
+        Console.WriteLine(sb.ToString().Split('\n').Take(4).Aggregate("",(s,l)=>s+l+"\n"));
     }
 }
