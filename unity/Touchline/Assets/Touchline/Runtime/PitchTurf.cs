@@ -89,7 +89,8 @@ namespace Touchline
                 else{Rect(stripe,x0,x1,shadeEdge,HalfWidth);Rect(stripe,Mathf.Max(x0,shadeEndX),x1,-HalfWidth,shadeEdge);}
             }
             var uv=new Vector2[vertices.Count];for(int i=0;i<uv.Length;i++)uv[i]=FieldUv(vertices[i]);
-            var mesh=new Mesh{name=shaded?"Mowing surface in roof shadow":"Continuous mowing surface"};mesh.SetVertices(vertices);mesh.uv=uv;mesh.subMeshCount=2;mesh.SetTriangles(stripes[0],0);mesh.SetTriangles(stripes[1],1);mesh.RecalculateNormals();mesh.RecalculateBounds();
+            var mesh=new Mesh{name=shaded?"Mowing surface in roof shadow":"Continuous mowing surface"};mesh.SetVertices(vertices);mesh.uv=uv;mesh.subMeshCount=2;mesh.SetTriangles(stripes[0],0);mesh.SetTriangles(stripes[1],1);mesh.RecalculateNormals();mesh.RecalculateTangents(); // tangentes : relief des brins (carte de normales de détail)
+            mesh.RecalculateBounds();
             return mesh;
         }
 

@@ -115,7 +115,7 @@ namespace Touchline
             players=new PlayerView[22];var m=simulation.State;var homeStrip=MatchKitPalette.Home(homeColor);var awayStrip=MatchKitPalette.Away(homeStrip,awayColor);
             var kits=MatchKit.ForMatch(simulation.State.home,homeStrip,simulation.State.away,awayStrip,awayColor);
             yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%2==1)yield return null;}
-            var football=FootballBallMesh.Create(white,PlayerView.Material(new Color(.025f,.032f,.04f)));football.transform.SetParent(world,false);ball=football.transform;
+            var ballPanel=PlayerView.Material(BallWhite);ballPanel.SetFloat("_Smoothness",BallSmoothness);var ballPrint=PlayerView.Material(new Color(.025f,.032f,.04f));ballPrint.SetFloat("_Smoothness",BallSmoothness);var football=FootballBallMesh.Create(ballPanel,ballPrint);football.transform.SetParent(world,false);ball=football.transform;
             tacticalMaterial=PlayerView.Material(new Color(.75f,.9f,.25f));tacticalLines=new LineRenderer[11];for(int i=0;i<11;i++){var marker=new GameObject("Tactical intention "+i);marker.transform.SetParent(world);var line=marker.AddComponent<LineRenderer>();line.sharedMaterial=tacticalMaterial;line.positionCount=2;line.widthMultiplier=.075f;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.enabled=false;tacticalLines[i]=line;}
             yield return null;BuildContactShadows();BuildGoalReplay();MatchCamera.enabled=true;Ready=true;
         }
@@ -209,7 +209,10 @@ namespace Touchline
         }
         static readonly Color MarkingWhite=new Color(.88f,.89f,.81f),SurroundGreen=new Color(.085f,.175f,.07f);
         static readonly Color GoalFrameWhite=new Color(.93f,.93f,.91f),NetGrey=new Color(.72f,.74f,.73f);
-        const float GoalFrameSmoothness=.6f; // peinture laquée des montants (reflet net)
+        const float GoalFrameSmoothness=.6f;
+        static readonly Color BallWhite=new Color(.94f,.94f,.92f); // ballon : blanc propre, plus vif que la peinture des lignes
+        const float BallSmoothness=.62f; // cuir synthétique verni : reflet net du soleil et des projecteurs
+ // peinture laquée des montants (reflet net)
         static readonly Color LightStripe=new Color(.15f,.315f,.115f),DarkStripe=new Color(.112f,.262f,.088f); // tonte (avant grain) : vert naturel, moins bleuté et moins saturé
         const float DefaultZoom=.85f; // cadrage télé par défaut, plus serré (joueurs plus lisibles) ; réglable au pincement
         // Qualité moyenne et haute : brins en relief (PitchTurf.DetailMaterial) ; « économie » : matière Lit simple.
