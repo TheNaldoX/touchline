@@ -260,7 +260,9 @@ namespace Touchline
                 var l=Limb("L");var r=Limb("R");var left=l.foot.position;var right=r.foot.position;
                 float ReachLength(LimbRig leg)=>Vector3.Distance(leg.upperLeg.position,leg.lowerLeg.position)+Vector3.Distance(leg.lowerLeg.position,leg.foot.position);
                 var hip=(l.upperLeg.position+r.upperLeg.position)*.5f;
-                var target=(left+right)*.5f+Vector3.up*(Mathf.Min(ReachLength(l),ReachLength(r))*.97f);
+                var mid=(left+right)*.5f;float rise=float.MaxValue; // hauteur du bassin atteignable par les DEUX jambes (pieds écartés : la verticale seule soulevait le pied arrière)
+                for(int i=0;i<2;i++){var foot=i==0?left:right;var leg=i==0?l:r;float reachLimit=ReachLength(leg)*.97f;var flat=Vector3.ProjectOnPlane(foot-mid,Vector3.up);rise=Mathf.Min(rise,Mathf.Sqrt(Mathf.Max(0,reachLimit*reachLimit-flat.sqrMagnitude)));}
+                var target=mid+Vector3.up*rise;
                 body.position+=Vector3.ClampMagnitude(target-hip,.45f)*weight; // metres; retain a slightly bent support knee.
                 for(int i=0;i<2;i++){var side=Sides[i];var leg=Limb(side);var rotation=leg.foot.rotation;SolveCapturedSupport(side,i==0?left:right,leg.lowerLeg.position-leg.upperLeg.position);leg.foot.rotation=rotation;}
                 Aim("spine05","neck01",new Vector3(0,1,.2f),weight);
