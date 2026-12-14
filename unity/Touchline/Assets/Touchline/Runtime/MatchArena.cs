@@ -205,7 +205,7 @@ namespace Touchline
         {
             var go=new GameObject(shaded?"Pitch in roof shadow":"105 × 68 m pitch");go.transform.SetParent(world,false);
             var mesh=PitchTurf.Surface(shaded,shadeEdge,shadeEndX);if(shaded)stadiumMeshes.Add(mesh);else pitchMesh=mesh;
-            go.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterials=shaded?new[]{StadiumLighting.ShadedMaterial(MatchWeatherView.Turf(LightStripe,weatherLook)/PitchTurf.MeanBrightness,turfGrain),StadiumLighting.ShadedMaterial(MatchWeatherView.Turf(DarkStripe,weatherLook)/PitchTurf.MeanBrightness,turfGrain)}:new[]{TurfMaterial(LightStripe),turf};renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=!shaded;
+            go.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterials=shaded?new[]{StadiumLighting.ShadedMaterial(ShadeTurf(MatchWeatherView.Turf(LightStripe,weatherLook))/PitchTurf.MeanBrightness,turfGrain),StadiumLighting.ShadedMaterial(ShadeTurf(MatchWeatherView.Turf(DarkStripe,weatherLook))/PitchTurf.MeanBrightness,turfGrain)}:new[]{TurfMaterial(LightStripe),turf};renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=!shaded;
         }
         static readonly Color MarkingWhite=new Color(.88f,.89f,.81f),SurroundGreen=new Color(.085f,.175f,.07f);
         static readonly Color GoalFrameWhite=new Color(.93f,.93f,.91f),NetGrey=new Color(.72f,.74f,.73f);
@@ -214,6 +214,9 @@ namespace Touchline
         const float BallSmoothness=.62f; // cuir synthétique verni : reflet net du soleil et des projecteurs
  // peinture laquée des montants (reflet net)
         static readonly Color LightStripe=new Color(.16f,.36f,.1f),DarkStripe=new Color(.11f,.28f,.07f); // tonte (avant grain) : vert franc peu bleuté, bandes contrastées (écart ≈ 22 %) lisibles en vue de diffusion
+        // Gazon à l'ombre du toit (Unlit, sans lumière bleue du ciel) : moins saturé, sinon vert fluo une fois étalonné.
+        const float ShadeTurfDesaturation=.35f; // part de gris de même luminance
+        static Color ShadeTurf(Color c){float l=.3f*c.r+.59f*c.g+.11f*c.b;var r=Color.Lerp(c,new Color(l,l,l,c.a),ShadeTurfDesaturation);r.a=c.a;return r;}
         const float DefaultZoom=.85f; // cadrage télé par défaut, plus serré (joueurs plus lisibles) ; réglable au pincement
         // Qualité moyenne et haute : brins en relief (PitchTurf.DetailMaterial) ; « économie » : matière Lit simple.
         Texture2D turfDetailAlbedo,turfDetailNormal;
