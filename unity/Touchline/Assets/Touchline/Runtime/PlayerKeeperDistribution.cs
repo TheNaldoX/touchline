@@ -16,7 +16,7 @@ namespace Touchline
             float elapsed=MatchSimulation.KeeperDistributionDuration-remaining;
             float contact=actor.actionContactTime>0?actor.actionContactTime:MatchSimulation.KeeperDistributionContact;
             const float releaseBlendSeconds=.20f,loweringSpeed=3; // seconds, metres/second
-            float maximumLowering=MotionStature*.22f-ThighSwell; // limit knee flexion to 22% of stature, including short keepers ; cuisse plus épaisse : moins bas
+            float maximumLowering=MotionStature*.22f; // limit knee flexion to 22% of stature, including short keepers
             float weight=distributing?1-Mathf.SmoothStep(0,1,(elapsed-contact)/releaseBlendSeconds):0;
             var fingers=roll?transform.forward:body.up;var palm=roll?body.up:transform.forward;
             distributionContactOffset=fingers*.075f+palm*.025f;
@@ -72,8 +72,7 @@ namespace Touchline
             float forwardSwing=Mathf.SmoothStep(0,1,(elapsed/contact-.42f)/.58f);
             float kneeLoad=Mathf.Lerp(.44f,.32f,forwardSwing);
             float backLoad=bend*(1-forwardSwing);
-            // Cuisses plus épaisses (formes Muscle/Lourd) : le bassin reste plus haut d'autant au genou fléchi.
-            body.localPosition+=new Vector3(-.08f*backLoad,(-kneeLoad+ThighSwell)*bend,-.06f*backLoad);
+            body.localPosition+=new Vector3(-.08f*backLoad,-kneeLoad*bend,-.06f*backLoad);
             Rotate("spine05",roll?Mathf.Lerp(10,50,forwardSwing)*bend:0,0,0);
             Rotate("spine02",roll?Mathf.Lerp(5,20,forwardSwing)*bend:Mathf.Lerp(-12,20,follow),Mathf.Lerp(-18,16,wind),10*backLoad);
             var release=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);

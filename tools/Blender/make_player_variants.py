@@ -123,8 +123,11 @@ def add(name, delta_all):
     print('%-18s %5d sommets, max %.1f mm' % (name, len(idx), np.abs(delta_all).max() * 1000))
 
 average = target(macro('average', 'average'))
+# Genoux inchangés (au sol quand le gardien s'agenouille) : carrure atténuée près de l'articulation.
+KNEE_Y, KNEE_KEEP, KNEE_FADE = 0.528, .05, .14   # m : hauteur du genou (os lowerleg01), zone fixe, zone de transition
+knee_mask = smooth(KNEE_KEEP, KNEE_FADE, np.abs(game[:, 1] - KNEE_Y))[:, None]
 for name, t in (('Mince', macro('average', 'min')), ('Lourd', macro('average', 'max')), ('Muscle', macro('max', 'average'))):
-    add(name, spread((target(t) - average)[base_index]))
+    add(name, spread((target(t) - average)[base_index] * knee_mask))
 ethnic = [target('macrodetails/%s-male-young' % e) for e in ('african', 'asian', 'caucasian')]
 mean = sum(ethnic) / 3
 HEAD_FROM, HEAD_FULL = 1.50, 1.56   # m : seule la tête reçoit les traits (pas les proportions du corps)
