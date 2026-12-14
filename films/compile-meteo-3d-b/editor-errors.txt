@@ -1,0 +1,2 @@
+1218:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+1228:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used

@@ -1,0 +1,80 @@
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[540/550    0s] CopyFiles Library/ScriptAssemblies/Touchline.Runtime.pdb
+[541/550    0s] CopyFiles Library/ScriptAssemblies/Touchline.Runtime.dll
+[542/550    0s] Csc Library/Bee/artifacts/1300b0aE.dag/Touchline.Editor.dll (+2 others)
+[543/550    0s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Touchline.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Touchline.Editor.dll, with 147 defines and 279 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[544/550    0s] CopyFiles Library/ScriptAssemblies/Touchline.Editor.pdb
+[545/550    0s] CopyFiles Library/ScriptAssemblies/Touchline.Editor.dll
+[546/550    1s] Csc Library/Bee/artifacts/1300b0aE.dag/Touchline.Tests.dll (+2 others)
+Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+[547/550    0s] ILPostProcess Library/Bee/artifacts/1300b0aE.dag/post-processed/Touchline.Tests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1300b0aE.dag/Touchline.Tests.dll, with 147 defines and 274 references
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+running zzzUnity.Burst.CodeGen.BurstILPostProcessor
+[548/550    0s] CopyFiles Library/ScriptAssemblies/Touchline.Tests.pdb
+[549/550    0s] CopyFiles Library/ScriptAssemblies/Touchline.Tests.dll
+*** Tundra build success (7.03 seconds), 14 items updated, 550 evaluated
+Total cache size 540572
+Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+Total cache size after purge 540572, took 00:00:00.0120714
+AssetDatabase: script compilation time: 7.509309s
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.887 seconds
+Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: '6bf3f242ca1cb91e19e64745c9e01d72') in 0.024215706 seconds
+Start importing Assets/Touchline using Guid(6494f0e9f0b72e163ac04119d4b60caf) (DefaultImporter) -> (artifact id: '832c095325671cb6d2c49c62c4e00e7a') in 0.00142073 seconds
+Start importing Assets/Touchline/StreamingAssets using Guid(af5b885b53d4f231589c743b1cecc8b5) (DefaultImporter) -> (artifact id: 'e4b58464c2cd1d5f9ca2113ddec9f164') in 0.001185439 seconds
+Start importing Assets/Touchline/Core/AiDepth using Guid(a28416e1ae2792c68981b6d5b7a8804a) (DefaultImporter) -> (artifact id: 'a9d22ea8c5a5395fbb734bdc6346cea7') in 0.001351697 seconds
+Start importing Assets/Touchline/StreamingAssets/Portraits using Guid(f278b5ba4913472ceb5c4ff4780f3327) (DefaultImporter) -> (artifact id: '7ea25793fd9f6bab413ecf57e455d564') in 0.000946793 seconds
+Start importing Assets/Touchline/Core/Management using Guid(848e9a1dc29a282748648588d8d768f1) (DefaultImporter) -> (artifact id: 'e0c224a101fd6a948fdbba6d0474957c') in 0.001164688 seconds
+Start importing Assets/Touchline/Core/International using Guid(06e2a0be3345db1e19c22512710f25fa) (DefaultImporter) -> (artifact id: '6e01f708f39cf88d62d666bb519ef905') in 0.001083036 seconds
+Start importing Assets/Touchline/Core/MatchLife using Guid(f8ba7eed37dfa551dbd8749abbdab937) (DefaultImporter) -> (artifact id: '5edbe46359bdac67ffe8961bb2651e98') in 0.001027854 seconds
+Start importing Assets/Touchline/Core/ClubDepth using Guid(ef57d7e1e42d3f8c4bdeb5bced5cda59) (DefaultImporter) -> (artifact id: 'd880d1e737db9e0e41516b43906c5fe0') in 0.001035656 seconds
+Start importing Assets/Touchline/Resources/Animations/Mixamo using Guid(8cf6666c548ffc561a1f8b277ee5a66b) (DefaultImporter) -> (artifact id: 'cfa10b2786e9a56527ae5f7748693ad7') in 0.000951389 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium using Guid(bcca0c996e4638e5a83875da43b3fe9d) (DefaultImporter) -> (artifact id: '70ad073cae2222633658a486d91fac86') in 0.000867665 seconds
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Native extension for LinuxStandalone target not found
+Native extension for Android target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  2.056 seconds
+Domain Reload Profiling: 2940ms
+	BeginReloadAssembly (249ms)
+		ExecutionOrderSort (0ms)
+		DisableScriptedObjects (24ms)
+		BackupInstance (0ms)
+		ReleaseScriptingObjects (0ms)
+		CreateAndSetChildDomain (56ms)
+	RebuildCommonClasses (48ms)
+	RebuildNativeTypeToScriptingClass (11ms)
+	initialDomainReloadingComplete (36ms)
+	LoadAllAssembliesAndSetupDomain (539ms)
+		LoadAssemblies (456ms)
+		RebuildTransferFunctionScriptingTraits (0ms)
+		AnalyzeDomain (205ms)
+			TypeCache.Refresh (161ms)
+				TypeCache.ScanAssembly (149ms)
+			BuildScriptInfoCaches (31ms)
+			ResolveRequiredComponents (9ms)
+	FinalizeReload (2056ms)
+		ReleaseScriptCaches (0ms)
+		RebuildScriptCaches (0ms)
+		SetupLoadedEditorAssemblies (1856ms)
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (30ms)
+			SetLoadedEditorAssemblies (5ms)
+			BeforeProcessingInitializeOnLoad (144ms)
+			ProcessInitializeOnLoadAttributes (1581ms)
+			ProcessInitializeOnLoadMethodAttributes (89ms)
+			AfterProcessingInitializeOnLoad (7ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (18ms)
+Start importing Assets/Touchline/StreamingAssets/Portraits/Q116753805.jpg using Guid(10927af6387c91594b543b46f9bbee4a) (TextureImporter) -> (artifact id: 'f25586812c8c0bdf5e34865f1342ccaf') in 0.128914454 seconds
+Start importing Assets/Touchline/StreamingAssets/Portraits/Q17627796.jpg using Guid(10942392aa75d23a8880268e8fa5cf6a) (TextureImporter) -> (artifact id: '10af1eba55720e4aab902e61ad6ce7ce') in 0.065297821 seconds
+Start importing Assets/Touchline/StreamingAssets/Portraits/Q105955374.jpg using Guid(10d63dee074296378a1f166ee3dde367) (TextureImporter) -> (artifact id: '838e80c70c008fb2da20018c1931b08d') in 0.063809681 seconds
+Start importing Assets/Touchline/StreamingAssets/Portraits/Q18156147.jpg using Guid(1019063cda404216c8bc96fdcb4944b7) (TextureImporter)
