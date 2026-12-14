@@ -15,7 +15,8 @@ namespace Touchline.Tests
             var providers=new[]{"https://site.api.espn.com/","Taille ESPN","Transfermarkt","https://www.wikidata.org/","https://en.wikipedia.org/","ESPN"};
             foreach(var p in db.players.Where(p=>p.heightCm>0)){Assert.That(p.heightCm,Is.InRange(145,215));// Borja Fernández : taille Wikidata sans physiqueSource ; la source du joueur (Wikidata) en tient lieu.
                 var heightSource=string.IsNullOrEmpty(p.physiqueSource)?p.source:p.physiqueSource;Assert.IsTrue(providers.Any(x=>heightSource!=null&&heightSource.StartsWith(x)),p.name+" : source de taille inconnue : "+heightSource);
-                if(scoutingClubs.Contains(p.team)){Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/")||p.rosterSource.StartsWith("EA SPORTS FC 27"),p.name);Assert.That(p.rosterAsOf,Is.EqualTo("2026-09-12").Or.EqualTo("2026-10-05"));}}
+                if(scoutingClubs.Contains(p.team)){Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/")||p.rosterSource.StartsWith("EA SPORTS FC 27")||p.rosterSource.StartsWith("Wikip"),p.name); // les effectifs Wikipédia (PR #252) datent de leur import
+                    Assert.That(p.rosterAsOf,Does.Match(@"^2026-(09|10|11|12)-\d\d$"),p.name);}}
             Assert.IsTrue(db.players.Any(p=>p.heightCm==0));}
         // 421406 a disparu de database.json avec l'import EA/Transfermarkt ; 382832 (Ruddy Mina) reste le cas de taille écartée.
         [TestCase("382832")] public void ImpossibleProviderHeightUnitsRemainUnknownInsteadOfInvented(string id){var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);var p=db.Find(id);Assert.IsNotNull(p);Assert.AreEqual(0,p.heightCm);StringAssert.Contains("taille incohérente écartée",p.physiqueSource);Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/"));}
