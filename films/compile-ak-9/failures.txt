@@ -1,0 +1,22 @@
+# 7 tests en échec
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(160)
+  msg: feet L=(0.11, 0.22, -0.58) R=(-0.04, 0.07, 0.32) rig=(0.00, -0.02, 0.00) root=(0.00, 0.00, 0.00) mecanim=True dbg=w=1 el=0.5 key=Throw In Expected: in range (0.04,0.14) But was: 0.219100595f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x00381] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(180)
+  msg: feet L=(0.13, 0.25, -0.65) R=(-0.05, 0.08, 0.32) rig=(0.00, 0.00, 0.00) root=(0.00, 0.00, 0.00) mecanim=True dbg=w=1 el=0.5 key=Throw In Expected: in range (0.04,0.14) But was: 0.245238423f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x00381] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(205)
+  msg: feet L=(0.14, 0.28, -0.74) R=(-0.05, 0.09, 0.37) rig=(0.00, 0.00, 0.00) root=(0.00, 0.00, 0.00) mecanim=True dbg=w=1 el=0.5 key=Throw In Expected: in range (0.04,0.14) But was: 0.277827293f
+  at: at Touchline.Tests.ActionCoverageTests.ThrowReleaseHasTwoHandsOnBallAndGroundedFeet (System.Int32 height) [0x00381] @EditMode/ActionCoverageTests.cs:92
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(30)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.779726088f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(60)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.780062139f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim(120)
+  msg: Obtaining possession must preserve the prepared pose Expected: less than 0.129999995f But was: 0.7797665f
+  at: at Touchline.Tests.KeeperClaimAnticipationTests.PreparationRaisesRealWristsProgressivelyBeforeClaim (System.Int32 fps) [ @EditMode/KeeperClaimAnticipationTests.cs:75
+## Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim(2.2f)
+  msg: The accepted catch should not teleport from its physical impact to lower hands Expected: less than 0.170000002f But was: 0.177905723f
+  at: at Touchline.Tests.KeeperHighClaimDiagnostic.HandsShouldReachAnAuthoritativeKeeperClaim (System.Single height) [0x00333] @EditMode/KeeperHighClaimDiagnostic.cs:32
