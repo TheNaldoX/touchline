@@ -42,6 +42,8 @@ namespace Touchline
         const float ContactReleaseRise=.05f,ContactReleaseFall=.1f,PressIntentRadius=2.5f; // s de lissage critique ; m : distance au ballon d'un pressing qui s'annonce
         bool InContactWindow(Actor actor,Vector3 ball)
         {
+            // Réception du corps à progression physique nulle : la pose sortante (appuis) est conservée, le décalage commence avec le geste.
+            if(actor.action=="control"&&MatchSimulation.IsBodyControl(actor)&&actor.actionTime>=MatchSimulation.BodyControlDuration(actor.actionKind)-.0001f)return false;
             switch(actor.action){case "tackle":case "slide":case "kick":case "control":case "header":case "block":return true;}
             if(MatchSimulation.PreparingFootDelivery(actor))return true;
             var toBall=new Vector2(ball.x-transform.position.x,ball.z-transform.position.z);

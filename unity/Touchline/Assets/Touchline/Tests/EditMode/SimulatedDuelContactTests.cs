@@ -42,9 +42,12 @@ namespace Touchline.Tests
                             float distance=Mathf.Min(Vector3.Distance(view.BootContactPosition(true),impact),Vector3.Distance(view.BootContactPosition(false),impact));
                             worst=Mathf.Max(worst,distance);checkedContacts++;
                             if(actor.actionKind==MatchSimulation.CarrierPressurePoke)pressureContacts++;
-                            Assert.Less(Vector3.Distance(view.transform.position,new Vector3(actor.position.x,0,actor.position.z)),.001f,"The contact audit must render the current actor, including pressure pokes");
+                            // Le rendu lisse la racine (#229) : elle suit la position simulée avec un retard borné (vitesse x 0,15 s, jamais plus de 0,9 m) ; c'est le
+            // bassin et l'IK de contact qui rattrapent ce retard, vérifié par la distance du pied au point d'impact ci-dessous.
+            Assert.Less(Vector3.Distance(view.transform.position,new Vector3(actor.position.x,0,actor.position.z)),.9f,"The contact audit must render the current actor, including pressure pokes");
                             if(distance>=.18f)TestContext.WriteLine("CONTACT_DIAGNOSTIC actor="+JsonUtility.ToJson(actor)+" root="+view.transform.position+" left="+view.BootContactPosition(true)+" right="+view.BootContactPosition(false)+" impact="+impact);
                             Assert.Less(distance,.18f,"Natural contact at "+state.clock+" seed "+seed+" player "+actor.id);
+                            Assert.Less(distance,.01f,"Contact boot distance "+distance+" m ("+actor.action+"/"+actor.actionKind+") seed "+seed);
                         }
                     }
                 }finally{foreach(var view in views)if(view!=null)Object.DestroyImmediate(view.gameObject);}
