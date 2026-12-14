@@ -29,7 +29,7 @@ static partial class P{
   var st=new MatchStats();
   try{
    var c=new Career{club=home};configure?.Invoke(c.tactic);c.lineup=Career.Select(db,home,c.tactic);
-   var sim=MatchSimulation.Create(db,c,away,seed,2700);sim.State.professionalRules=true;prepare?.Invoke(sim);
+   var sim=MatchSimulation.Create(db,c,away,seed,2700);sim.State.professionalRules=true;if(Environment.GetEnvironmentVariable("CALIB_NOWEATHER")!="1")sim.State.weather=MatchWeather.For(db.clubs.FirstOrDefault(x=>x.id==home)?.country,new DateTime(2026,8,15).AddDays(seed%300),seed);prepare?.Invoke(sim);
    string prev=sim.State.phase;var m=sim.State;
    void Run(){while(!m.halfTime&&!m.finished){sim.Advance(.1);sample?.Invoke(m);if(m.phase!=prev){st.ph[m.phase]=st.ph.GetValueOrDefault(m.phase)+1;if(m.phase=="penalty")st.pens++;if(m.phase=="goal-kick")st.goalKicks++;if(m.phase=="free-kick")st.freeKicks++;prev=m.phase;}}}
    Run();sim.ResumeHalf();Run();
