@@ -16,6 +16,36 @@ namespace Touchline
                 new Color(.12f,.15f,.19f),new Color(.31f,.34f,.36f),Color.Lerp(away,new Color(.12f,.14f,.17f),.35f),
                 new Color(.58f,.40f,.29f),new Color(.28f,.19f,.15f)};
         }
+        // Variation par supporter, sans appel de rendu ni matière en plus : chaque supporter lit
+        // un texel d'une petite texture (JitterTexels × 1, filtrage au plus proche, sans mipmap)
+        // qui multiplie la couleur de sa matière. Habits neutres (matières 2 et 3) : teintes de
+        // vêtements courants ; couleurs du club, peau : luminosité seulement (le club reste lisible).
+        public const int JitterTexels=64;
+        const float JitterMinBrightness=.62f;          // multiplicateur le plus sombre (luminosité seule)
+        public static bool HueJitter(int material)=>material==2||material==3;
+        public static Vector2 JitterUv(int texel)=>new Vector2((texel+.5f)/JitterTexels,.5f);
+        // Multiplicateurs de vêtements courants (gris clair, beige, bleu jean, bordeaux, kaki, noir), avant luminosité.
+        static readonly Color[] ClothingTints={new Color(1,1,1),new Color(1,.82f,.62f),new Color(.6f,.7f,1),new Color(.9f,.5f,.48f),new Color(.7f,.76f,.55f),new Color(.45f,.46f,.5f)};
+        public static Color Jitter(int texel,bool hue)
+        {
+            if(texel==0){float m=JitterMean(hue);return new Color(m,m,m,1);}
+            uint h=(uint)texel*2246822519u;h^=h>>13;h*=3266489917u;h^=h>>16;
+            float brightness=Mathf.Lerp(JitterMinBrightness,1,(h&255)/255f);
+            if(!hue)return new Color(brightness,brightness,brightness,1);
+            var tint=ClothingTints[(h>>8)%ClothingTints.Length];var c=tint*Mathf.Lerp(.72f,1,((h>>16)&255)/255f);c.a=1;return c;
+        }
+        // Luminosité moyenne des texels de supporters : la matière est divisée par elle (même éclat moyen qu'avant).
+        public static float JitterMean(bool hue)
+        {
+            float sum=0;for(int i=1;i<JitterTexels;i++){var c=Jitter(i,hue);sum+=.3f*c.r+.59f*c.g+.11f*c.b;}
+            return sum/(JitterTexels-1);
+        }
+        public static Texture2D JitterTexture(bool hue)
+        {
+            var texture=new Texture2D(JitterTexels,1,TextureFormat.RGB24,false){name=hue?"Crowd clothing tints":"Crowd brightness",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Point};
+            for(int i=0;i<JitterTexels;i++)texture.SetPixel(i,0,Jitter(i,hue));
+            texture.Apply(false,true);return texture;
+        }
         public const float DefaultOccupancy=.84f; // part des sièges occupés
         public static Mesh Crowd(string home,string away,float occupancy=DefaultOccupancy)=>Crowd(home,away,occupancy,out _);
         // rig : découpage du maillage par supporter (pour CrowdReaction), sans objet par spectateur.
@@ -154,10 +184,18 @@ namespace Touchline
             readonly List<float> raise=new List<float>(); // m de levée de chaque sommet quand les bras montent
             readonly List<int> personStart=new List<int>();readonly List<Vector3> personSeat=new List<Vector3>();readonly List<bool> personVisiting=new List<bool>();
             readonly List<int>[] triangles=new List<int>[MaterialCount];
+            readonly List<Vector2> uv=new List<Vector2>(); // texel de variation du supporter (JitterTexture)
             public CrowdBuilder(){for(int i=0;i<MaterialCount;i++)triangles[i]=new List<int>();}
             public int VertexCount=>vertices.Count;
-            int Vertex(Vector3 point,Vector3 cardNormal=default){int index=vertices.Count;vertices.Add(point);cardNormals.Add(cardNormal);raise.Add(0);return index;}
-            public void EndPerson(int first,Vector3 seat,bool visiting){if(vertices.Count==first)return;personStart.Add(first);personSeat.Add(seat);personVisiting.Add(visiting);}
+            int Vertex(Vector3 point,Vector3 cardNormal=default){int index=vertices.Count;vertices.Add(point);cardNormals.Add(cardNormal);raise.Add(0);uv.Add(JitterUv(0));return index;}
+            public void EndPerson(int first,Vector3 seat,bool visiting)
+            {
+                if(vertices.Count==first)return;
+                // Teinte propre au supporter : texel 1…JitterTexels-1 (le texel 0, neutre, reste aux drapeaux sans UV).
+                uint h=(uint)personStart.Count*2654435761u;h^=h>>15;int texel=1+(int)(h%(JitterTexels-1));
+                for(int i=first;i<vertices.Count;i++)uv[i]=JitterUv(texel);
+                personStart.Add(first);personSeat.Add(seat);personVisiting.Add(visiting);
+            }
             public CrowdRig Rig()=>new CrowdRig(personStart.ToArray(),personSeat.ToArray(),personVisiting.ToArray(),raise.ToArray());
             // Écharpe au cou, une seule face tournée vers le terrain ; levée au-dessus de la tête en célébration.
             public void Scarf(Vector3 seat,Vector3 facing,float height,int material)
@@ -223,7 +261,7 @@ namespace Touchline
                     float x=side*.09f;Card(2,normal,At(x-.043f,.005f,.08f),At(x+.043f,.005f,.08f),At(x+.043f,-.065f,.31f),At(x-.043f,-.065f,.31f));
                 }
             }
-            public Mesh Build(){var mesh=new Mesh{name="Batched seated supporters",subMeshCount=MaterialCount};mesh.SetVertices(vertices);for(int i=0;i<MaterialCount;i++)mesh.SetTriangles(triangles[i],i);mesh.RecalculateNormals();var normals=mesh.normals;for(int i=0;i<normals.Length;i++)if(cardNormals[i].sqrMagnitude>.1f)normals[i]=cardNormals[i];mesh.normals=normals;mesh.RecalculateBounds();return mesh;}
+            public Mesh Build(){var mesh=new Mesh{name="Batched seated supporters",subMeshCount=MaterialCount};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);for(int i=0;i<MaterialCount;i++)mesh.SetTriangles(triangles[i],i);mesh.RecalculateNormals();var normals=mesh.normals;for(int i=0;i<normals.Length;i++)if(cardNormals[i].sqrMagnitude>.1f)normals[i]=cardNormals[i];mesh.normals=normals;mesh.RecalculateBounds();return mesh;}
         }
     }
 }
