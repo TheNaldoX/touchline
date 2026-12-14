@@ -387,11 +387,9 @@ namespace Touchline
             BodyReceptionPreparation(actor,context);
             T("m381");
             MecanimStrikeSupport(actor,remaining);
-<<<<<<< HEAD
             T("m382");
-=======
             MecanimKickSupportAnchor(actor,remaining,reset);
->>>>>>> fix/tests-animation
+            T("anchor");
             MecanimPassContact(actor,remaining);
             T("m383");
             if(actor.action=="tackle"||actor.action=="block"){
