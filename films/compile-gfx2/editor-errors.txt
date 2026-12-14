@@ -1,0 +1,5 @@
+1956:Assets/Touchline/Tests/EditMode/RealisticLookTests.cs(4,29): error CS0234: The type or namespace name 'Universal' does not exist in the namespace 'UnityEngine.Rendering' (are you missing an assembly reference?)
+1961:Assets/Touchline/Tests/EditMode/RealisticLookTests.cs(4,29): error CS0234: The type or namespace name 'Universal' does not exist in the namespace 'UnityEngine.Rendering' (are you missing an assembly reference?)
+1964:Assets/Touchline/Tests/EditMode/RealisticLookTests.cs(4,29): error CS0234: The type or namespace name 'Universal' does not exist in the namespace 'UnityEngine.Rendering' (are you missing an assembly reference?)
+1967:Scripts have compiler errors.
+1970:Scripts have compiler errors.
