@@ -1,13 +1,13 @@
 eng.1 : 2026–27 Premier League -> 20 clubs
   Arsenal F.C. : 36 joueurs
     arrivees Wikidata : 3
-    fr : Arsenal Football Club (27)
+    fr : Arsenal Football Club (26)
   Aston Villa F.C. : 58 joueurs
     arrivees Wikidata : 7
     fr : Aston Villa Football Club (34)
   AFC Bournemouth : 31 joueurs
     arrivees Wikidata : 2
-    fr : Association Football Club Bournemouth (30)
+    fr : Association Football Club Bournemouth (29)
   Brentford F.C. : 53 joueurs
     arrivees Wikidata : 2
     fr : Brentford Football Club (31)
@@ -15,7 +15,7 @@ eng.1 : 2026–27 Premier League -> 20 clubs
     arrivees Wikidata : 2
   Chelsea F.C. : 56 joueurs
     arrivees Wikidata : 7
-    fr : Chelsea Football Club (42)
+    fr : Chelsea Football Club (39)
   Coventry City F.C. : 51 joueurs
     arrivees Wikidata : 2
     fr : Coventry City Football Club (33)
@@ -33,19 +33,19 @@ eng.1 : 2026–27 Premier League -> 20 clubs
     fr : Hull City Association Football Club (35)
   Ipswich Town F.C. : 35 joueurs
     arrivees Wikidata : 5
-    fr : Ipswich Town Football Club (32)
+    fr : Ipswich Town Football Club (31)
   Leeds United F.C. : 31 joueurs
     arrivees Wikidata : 2
     fr : Leeds United Football Club (29)
   Liverpool F.C. : 43 joueurs
     arrivees Wikidata : 3
-    fr : Liverpool Football Club (30)
+    fr : Liverpool Football Club (29)
   Manchester City F.C. : 47 joueurs
     arrivees Wikidata : 5
     fr : Manchester City Football Club (33)
   Manchester United F.C. : 37 joueurs
     arrivees Wikidata : 2
-    fr : Manchester United Football Club (30)
+    fr : Manchester United Football Club (29)
   Newcastle United F.C. : 42 joueurs
     arrivees Wikidata : 4
     fr : Newcastle United Football Club (28)
@@ -56,6 +56,7 @@ eng.1 : 2026–27 Premier League -> 20 clubs
     arrivees Wikidata : 3
     fr : Sunderland Association Football Club (31)
   Tottenham Hotspur F.C. : 44 joueurs
+sparql Q18741 (essai 0): HTTP Error 429: Too Many Requests
     arrivees Wikidata : 8
 eng.2 : 2026–27 EFL Championship -> 24 clubs
   Birmingham City F.C. : 30 joueurs
@@ -70,10 +71,9 @@ eng.2 : 2026–27 EFL Championship -> 24 clubs
     fr : Bristol City Football Club (16)
   Burnley F.C. : 37 joueurs
     arrivees Wikidata : 1
-    fr : Burnley Football Club (35)
+    fr : Burnley Football Club (34)
   Cardiff City F.C. : 35 joueurs
     arrivees Wikidata : 1
-retry 0: HTTP Error 429: Too Many Requests
     fr : Cardiff City Football Club (23)
   Charlton Athletic F.C. : 79 joueurs
     fr : Charlton Athletic Football Club (28)
@@ -84,6 +84,7 @@ retry 0: HTTP Error 429: Too Many Requests
     arrivees Wikidata : 2
     fr : Lincoln City Football Club (21)
   Middlesbrough F.C. : 33 joueurs
+sparql Q18661 (essai 0): HTTP Error 502: Bad Gateway
     fr : Middlesbrough Football Club (29)
   Millwall F.C. : 67 joueurs
     fr : Millwall Football Club (32)
@@ -96,70 +97,76 @@ retry 0: HTTP Error 429: Too Many Requests
     fr : Preston North End Football Club (22)
   Queens Park Rangers F.C. : 78 joueurs
     arrivees Wikidata : 1
-    fr : Queens Park Rangers Football Club (25)
+    fr : Queens Park Rangers Football Club (24)
   Sheffield United F.C. : 41 joueurs
     arrivees Wikidata : 3
-retry 0: HTTP Error 429: Too Many Requests
     fr : Sheffield United Football Club (30)
   Southampton F.C. : 38 joueurs
     arrivees Wikidata : 1
-    fr : Southampton Football Club (36)
+    fr : Southampton Football Club (30)
   Stoke City F.C. : 33 joueurs
     fr : Stoke City Football Club (29)
   Swansea City A.F.C. : 38 joueurs
-    fr : Swansea City Association Football Club (33)
+    fr : Swansea City Association Football Club (32)
   Watford F.C. : 36 joueurs
     arrivees Wikidata : 1
     fr : Watford Football Club (25)
   West Bromwich Albion F.C. : 24 joueurs
-    fr : West Bromwich Albion Football Club (20)
+    fr : West Bromwich Albion Football Club (19)
   West Ham United F.C. : 32 joueurs
-    fr : West Ham United Football Club (26)
+    fr : West Ham United Football Club (25)
   Wolverhampton Wanderers F.C. : 34 joueurs
     arrivees Wikidata : 1
-    fr : Wolverhampton Wanderers Football Club (32)
+    fr : Wolverhampton Wanderers Football Club (31)
   Wrexham A.F.C. : 63 joueurs
     fr : Wrexham Association Football Club (28)
 ned.1 : 2026–27 Eredivisie -> 20 clubs
   ADO Den Haag : 26 joueurs
     fr : ADO Den Haag (14)
-    nl : ADO Den Haag (24)
+    nl : ADO Den Haag (22)
+  AFC Ajax : 34 joueurs
 retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
-  AFC Ajax : 34 joueurs
+retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
     arrivees Wikidata : 10
-    fr : Ajax Amsterdam (35)
-    nl : AFC Ajax (86)
+    fr : Ajax Amsterdam (34)
+    nl : AFC Ajax (83)
   AZ Alkmaar : 37 joueurs
     fr : AZ Alkmaar (35)
-    nl : AZ (voetbalclub) (28)
+    nl : AZ (voetbalclub) (27)
   SC Cambuur : 23 joueurs
     nl : SC Cambuur (28)
   Excelsior Rotterdam : 22 joueurs
-    fr : Excelsior Rotterdam (18)
-    nl : Excelsior Rotterdam (26)
+    fr : Excelsior Rotterdam (16)
+    nl : Excelsior Rotterdam (25)
   Feyenoord : 59 joueurs
-    arrivees Wikidata : 1
-    fr : Feyenoord Rotterdam (29)
-  Fortuna Sittard : 23 joueurs
-    fr : Fortuna Sittard (20)
-    nl : Fortuna Sittard (19)
-  Go Ahead Eagles : 25 joueurs
     arrivees Wikidata : 1
 retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+    fr : Feyenoord Rotterdam (29)
+  Fortuna Sittard : 23 joueurs
+    fr : Fortuna Sittard (19)
+    nl : Fortuna Sittard (19)
+  Go Ahead Eagles : 25 joueurs
+    arrivees Wikidata : 1
     fr : Go Ahead Eagles (23)
-    nl : Go Ahead Eagles (30)
+    nl : Go Ahead Eagles (26)
   FC Groningen : 24 joueurs
     fr : Football Club Groningue (21)
-    nl : FC Groningen (22)
+    nl : FC Groningen (21)
   SC Heerenveen : 25 joueurs
-    fr : Sportclub Heerenveen (19)
-    nl : Sc Heerenveen (24)
+    fr : Sportclub Heerenveen (18)
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
+    nl : Sc Heerenveen (23)
   NEC Nijmegen : 42 joueurs
     arrivees Wikidata : 3
-    fr : NEC Nimègue (26)
-    nl : N.E.C. (29)
+    fr : NEC Nimègue (25)
+    nl : N.E.C. (27)
   PEC Zwolle : 22 joueurs
     fr : PEC Zwolle (22)
     nl : PEC Zwolle (34)
@@ -171,22 +178,19 @@ retry 1: HTTP Error 429: Too Many Requests
     fr : Sparta Rotterdam (24)
     nl : Sparta Rotterdam (9)
   SC Telstar : 24 joueurs
-retry 0: HTTP Error 429: Too Many Requests
-retry 1: HTTP Error 429: Too Many Requests
-retry 2: HTTP Error 429: Too Many Requests
     fr : SC Telstar (19)
     nl : Telstar (voetbalclub) (30)
   FC Twente : 28 joueurs
     arrivees Wikidata : 1
     fr : Football Club Twente (26)
-    nl : FC Twente (36)
+    nl : FC Twente (26)
   FC Utrecht : 31 joueurs
     arrivees Wikidata : 1
     fr : Football Club Utrecht (30)
-    nl : FC Utrecht (30)
+    nl : FC Utrecht (28)
   Willem II Tilburg : 23 joueurs
-    fr : Willem II Tilburg (23)
-    nl : Willem II (voetbalclub) (23)
+    fr : Willem II Tilburg (22)
+    nl : Willem II (voetbalclub) (22)
 retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
 retry 2: HTTP Error 429: Too Many Requests
@@ -195,200 +199,198 @@ PROBLEME ned.1 : pas d'effectif lu pour Provinces of the Netherlands
 esp.1 : 2026–27 La Liga -> 21 clubs
   Racing de Santander : 38 joueurs
     arrivees Wikidata : 2
-    es : Real Racing Club de Santander (32)
-    fr : Racing de Santander (18)
+    es : Real Racing Club de Santander (23)
+    fr : Racing de Santander (15)
   Deportivo Alavés : 35 joueurs
-    es : Deportivo Alavés (30)
-    fr : Deportivo Alavés (27)
+    es : Deportivo Alavés (29)
+    fr : Deportivo Alavés (22)
   Athletic Bilbao : 40 joueurs
-    es : Athletic Club (45)
-    fr : Athletic Club (29)
+    es : Athletic Club (44)
+    fr : Athletic Club (27)
   Atlético Madrid : 34 joueurs
     arrivees Wikidata : 4
-    es : Club Atlético de Madrid (29)
-    fr : Club Atlético de Madrid (30)
+    es : Club Atlético de Madrid (27)
+    fr : Club Atlético de Madrid (27)
   FC Barcelona : 42 joueurs
     arrivees Wikidata : 5
-    es : Fútbol Club Barcelona (30)
+    es : Fútbol Club Barcelona (29)
     fr : FC Barcelone (football) (29)
   RC Celta de Vigo : 39 joueurs
     arrivees Wikidata : 1
-    es : Real Club Celta de Vigo (31)
-    fr : Real Club Celta de Vigo (28)
+    es : Real Club Celta de Vigo (30)
+    fr : Real Club Celta de Vigo (25)
   Deportivo de A Coruña : 35 joueurs
     arrivees Wikidata : 6
-    es : Real Club Deportivo de La Coruña (30)
-    fr : Real Club Deportivo de A Coruña (26)
+    es : Real Club Deportivo de La Coruña (28)
+    fr : Real Club Deportivo de A Coruña (20)
   Elche CF : 37 joueurs
     arrivees Wikidata : 2
-    es : Elche Club de Fútbol (31)
-    fr : Elche Club de Fútbol (27)
+    es : Elche Club de Fútbol (29)
+    fr : Elche Club de Fútbol (23)
   RCD Espanyol : 37 joueurs
     arrivees Wikidata : 2
-    es : Real Club Deportivo Espanyol (32)
-    fr : RCD Espanyol de Barcelone (26)
+    es : Real Club Deportivo Espanyol (28)
+    fr : RCD Espanyol de Barcelone (21)
   Getafe CF : 43 joueurs
     arrivees Wikidata : 4
-    fr : Getafe Club de Fútbol (25)
+    fr : Getafe Club de Fútbol (24)
   Levante UD : 35 joueurs
     arrivees Wikidata : 2
-    es : Levante Unión Deportiva (26)
-    fr : Levante Unión Deportiva (25)
+    es : Levante Unión Deportiva (23)
+    fr : Levante Unión Deportiva (20)
   Málaga CF : 33 joueurs
-    es : Málaga Club de Fútbol (28)
-    fr : Málaga Club de Fútbol (26)
+    es : Málaga Club de Fútbol (21)
+    fr : Málaga Club de Fútbol (16)
   CA Osasuna : 31 joueurs
     arrivees Wikidata : 1
-    es : Club Atlético Osasuna (31)
-    fr : Club Atlético Osasuna (22)
+    es : Club Atlético Osasuna (23)
+    fr : Club Atlético Osasuna (21)
   Rayo Vallecano : 34 joueurs
-    es : Rayo Vallecano de Madrid (29)
-    fr : Rayo Vallecano de Madrid (25)
+    es : Rayo Vallecano de Madrid (26)
+    fr : Rayo Vallecano de Madrid (22)
   Real Betis : 35 joueurs
-sparql Q8723 (essai 0): HTTP Error 502: Bad Gateway
     arrivees Wikidata : 3
-    es : Real Betis Balompié (27)
+    es : Real Betis Balompié (24)
     fr : Real Betis Balompié (25)
   Real Madrid CF : 39 joueurs
     arrivees Wikidata : 4
     es : Real Madrid Club de Fútbol (28)
-    fr : Real Madrid Club de Fútbol (27)
+    fr : Real Madrid Club de Fútbol (25)
   Real Sociedad : 35 joueurs
     arrivees Wikidata : 2
     es : Real Sociedad de Fútbol (41)
-    fr : Real Sociedad de Fútbol (26)
+    fr : Real Sociedad de Fútbol (25)
   Sevilla FC : 38 joueurs
-sparql Q10329 (essai 0): HTTP Error 502: Bad Gateway
     arrivees Wikidata : 2
-    es : Sevilla Fútbol Club (25)
-    fr : Sevilla Fútbol Club (27)
+    es : Sevilla Fútbol Club (22)
+    fr : Sevilla Fútbol Club (24)
   Valencia CF : 40 joueurs
     arrivees Wikidata : 1
-    es : Valencia Club de Fútbol (34)
-    fr : Valencia Club de Fútbol (28)
+    es : Valencia Club de Fútbol (31)
+    fr : Valencia Club de Fútbol (25)
   Villarreal CF : 39 joueurs
     arrivees Wikidata : 2
-    es : Villarreal Club de Fútbol (40)
-    fr : Villarreal Club de Fútbol (27)
+    es : Villarreal Club de Fútbol (38)
+    fr : Villarreal Club de Fútbol (26)
 esp.2 : 2026–27 Segunda División -> 23 clubs
   CD Tenerife : 38 joueurs
-    es : Club Deportivo Tenerife (32)
+    es : Club Deportivo Tenerife (25)
   Albacete Balompié : 37 joueurs
     arrivees Wikidata : 1
-    es : Albacete Balompié (28)
-    fr : Albacete Balompié (23)
+    es : Albacete Balompié (23)
+    fr : Albacete Balompié (4)
   UD Almería : 37 joueurs
-    fr : Unión Deportiva Almería (25)
+    fr : Unión Deportiva Almería (22)
   FC Andorra : 36 joueurs
-    es : Futbol Club Andorra (34)
-    fr : Futbol Club Andorra (28)
+    es : Futbol Club Andorra (27)
+    fr : Futbol Club Andorra (10)
   Burgos CF : 32 joueurs
-    es : Burgos Club de Fútbol (1985) (28)
-    fr : Burgos Club de Fútbol (19)
+    es : Burgos Club de Fútbol (1985) (24)
+    fr : Burgos Club de Fútbol (4)
   Cádiz CF : 40 joueurs
-    es : Cádiz Club de Fútbol (31)
-    fr : Cádiz Club de Fútbol (23)
+    es : Cádiz Club de Fútbol (28)
+    fr : Cádiz Club de Fútbol (12)
   CD Castellón : 42 joueurs
-    es : Club Deportivo Castellón (34)
+    es : Club Deportivo Castellón (28)
   RC Celta Fortuna : 34 joueurs
     arrivees Wikidata : 2
-    es : Real Club Celta de Vigo Fortuna (26)
-    fr : Real Club Celta de Vigo Fortuna (24)
+    es : Real Club Celta de Vigo Fortuna (13)
+    fr : Real Club Celta de Vigo Fortuna (6)
   AD Ceuta FC : 33 joueurs
-    es : Agrupación Deportiva Ceuta Fútbol Club (31)
+    es : Agrupación Deportiva Ceuta Fútbol Club (26)
   Córdoba CF : 35 joueurs
-    es : Córdoba Club de Fútbol (31)
+    es : Córdoba Club de Fútbol (29)
   SD Eibar : 32 joueurs
-    es : Sociedad Deportiva Eibar (28)
+    es : Sociedad Deportiva Eibar (26)
   CD Eldense : 34 joueurs
-    es : Club Deportivo Eldense (28)
+    es : Club Deportivo Eldense (22)
   Girona FC : 39 joueurs
     arrivees Wikidata : 1
-    es : Girona Fútbol Club (28)
-    fr : Girona Futbol Club (30)
+    es : Girona Fútbol Club (25)
+    fr : Girona Futbol Club (27)
   Granada CF : 30 joueurs
     es : Granada Club de Fútbol (28)
-    fr : Granada Club de Fútbol (21)
+    fr : Granada Club de Fútbol (17)
   UD Las Palmas : 43 joueurs
     arrivees Wikidata : 1
     es : Unión Deportiva Las Palmas (2)
-    fr : Unión Deportiva Las Palmas (24)
+    fr : Unión Deportiva Las Palmas (15)
   CD Leganés : 43 joueurs
     arrivees Wikidata : 3
-    es : Club Deportivo Leganés (31)
-    fr : Club Deportivo Leganés (27)
+    es : Club Deportivo Leganés (29)
+    fr : Club Deportivo Leganés (15)
   RCD Mallorca : 38 joueurs
     arrivees Wikidata : 2
-    es : Real Club Deportivo Mallorca (30)
-    fr : Real Club Deportivo Mallorca (25)
+    es : Real Club Deportivo Mallorca (25)
+    fr : Real Club Deportivo Mallorca (17)
   Real Oviedo : 36 joueurs
     arrivees Wikidata : 1
-    es : Real Oviedo (30)
-    fr : Real Oviedo (26)
+    es : Real Oviedo (23)
+    fr : Real Oviedo (25)
   Real Sociedad B : 36 joueurs
   CE Sabadell FC : 33 joueurs
-    es : Centre d'Esports Sabadell Futbol Club (31)
+    es : Centre d'Esports Sabadell Futbol Club (18)
   Sporting de Gijón : 33 joueurs
-    es : Real Sporting de Gijón (26)
+    es : Real Sporting de Gijón (19)
   Real Valladolid : 40 joueurs
     arrivees Wikidata : 1
-    es : Real Valladolid Club de Fútbol (31)
-    fr : Real Valladolid Club de Fútbol (23)
+    es : Real Valladolid Club de Fútbol (26)
+    fr : Real Valladolid Club de Fútbol (20)
 bel.1 : 2026–27 Belgian Pro League -> 19 clubs
   RSC Anderlecht : 36 joueurs
     arrivees Wikidata : 1
-    fr : Royal Sporting Club Anderlecht (28)
+    fr : Royal Sporting Club Anderlecht (27)
     nl : RSC Anderlecht (32)
   Royal Antwerp FC : 60 joueurs
     arrivees Wikidata : 1
-    fr : Royal Antwerp Football Club (20)
-    nl : Royal Antwerp FC (29)
+    fr : Royal Antwerp Football Club (19)
+    nl : Royal Antwerp FC (24)
   SK Beveren : 29 joueurs
-    fr : SK Beveren (4068) (26)
+    fr : SK Beveren (4068) (25)
     nl : Sportkring Beveren (4068) (23)
   Cercle Brugge KSV : 59 joueurs
     nl : Cercle Brugge (32)
   Royal Charleroi SC : 50 joueurs
-    fr : Royal Charleroi Sporting Club (18)
+    fr : Royal Charleroi Sporting Club (16)
     nl : Royal Charleroi Sporting Club (27)
   Club Brugge KV : 29 joueurs
     arrivees Wikidata : 1
     fr : Club Bruges KV (26)
     nl : Club Brugge (4)
   KRC Genk : 66 joueurs
-    fr : KRC Genk (26)
+    fr : KRC Genk (25)
     nl : KRC Genk (29)
   KAA Gent : 69 joueurs
-    fr : KAA La Gantoise (20)
+    fr : KAA La Gantoise (19)
     nl : KAA Gent (voetbalclub) (42)
   KV Kortrijk : 29 joueurs
-    fr : KV Courtrai (23)
+    fr : KV Courtrai (19)
     nl : KV Kortrijk (28)
   RAAL La Louvière : 28 joueurs
-    fr : RAAL La Louvière (94) (25)
-    nl : RAAL La Louvière (29)
+    fr : RAAL La Louvière (94) (20)
+    nl : RAAL La Louvière (28)
   Lommel SK : 33 joueurs
-    fr : Lommel SK (26)
+    fr : Lommel SK (22)
     nl : Lommel SK (2554) (33)
   KV Mechelen : 37 joueurs
-    fr : Yellow Red KV Malines (28)
+    fr : Yellow Red KV Malines (25)
     nl : KV Mechelen (7)
   Oud-Heverlee Leuven : 62 joueurs
-    fr : Oud-Heverlee Louvain (25)
+    fr : Oud-Heverlee Louvain (24)
     nl : Oud-Heverlee Leuven (28)
   Sint-Truidense VV : 30 joueurs
     arrivees Wikidata : 1
-    fr : K Saint-Trond VV (21)
+    fr : K Saint-Trond VV (18)
     nl : Sint-Truidense VV (36)
   Standard Liège : 53 joueurs
-    fr : Standard de Liège (28)
+    fr : Standard de Liège (27)
     nl : Standard Luik (28)
   Royale Union Saint-Gilloise : 30 joueurs
     arrivees Wikidata : 2
-    fr : Royale Union saint-gilloise (27)
+    fr : Royale Union saint-gilloise (26)
     nl : Union Sint-Gillis (25)
   KVC Westerlo : 31 joueurs
-    fr : KVC Westerlo (27)
+    fr : KVC Westerlo (23)
     nl : KVC Westerlo (29)
   SV Zulte Waregem : 30 joueurs
     fr : SV Zulte Waregem (20)
@@ -402,143 +404,147 @@ fra.1 : 2026–27 Ligue 1 -> 20 clubs
     fr : Espérance sportive Troyes Aube Champagne (23)
   Le Mans FC : 31 joueurs
     arrivees Wikidata : 1
-    fr : Le Mans Football Club (21)
+    fr : Le Mans Football Club (16)
   Angers SCO : 31 joueurs
     arrivees Wikidata : 1
   AJ Auxerre : 35 joueurs
     arrivees Wikidata : 1
-    fr : Association de la jeunesse auxerroise (29)
+    fr : Association de la jeunesse auxerroise (27)
   Stade Brestois 29 : 25 joueurs
-    fr : Stade brestois 29 (22)
+    fr : Stade brestois 29 (20)
   Le Havre AC : 28 joueurs
-    fr : Le Havre Athletic Club (football) (26)
+sparql Q328658 (essai 0): HTTP Error 502: Bad Gateway
+    fr : Le Havre Athletic Club (football) (25)
   RC Lens : 39 joueurs
     arrivees Wikidata : 3
-    fr : Racing Club de Lens (36)
+    fr : Racing Club de Lens (34)
   Lille OSC : 39 joueurs
     arrivees Wikidata : 2
-    fr : LOSC Lille (31)
+    fr : LOSC Lille (29)
   FC Lorient : 30 joueurs
-    fr : Football Club de Lorient (26)
+    fr : Football Club de Lorient (24)
   Olympique Lyonnais : 41 joueurs
     arrivees Wikidata : 3
-    fr : Olympique lyonnais (30)
+    fr : Olympique lyonnais (29)
   Olympique de Marseille : 30 joueurs
+sparql Q132885 (essai 0): HTTP Error 429: Too Many Requests
     arrivees Wikidata : 3
-    fr : Olympique de Marseille (24)
+    fr : Olympique de Marseille (23)
   AS Monaco FC : 35 joueurs
     arrivees Wikidata : 1
-    fr : Association sportive de Monaco Football Club (30)
+    fr : Association sportive de Monaco Football Club (28)
   OGC Nice : 36 joueurs
     arrivees Wikidata : 2
     fr : Olympique Gymnaste Club de Nice (28)
   Paris FC : 30 joueurs
-    fr : Paris Football Club (28)
+    fr : Paris Football Club (27)
   Paris Saint-Germain FC : 29 joueurs
     arrivees Wikidata : 6
-retry 0: HTTP Error 429: Too Many Requests
-    fr : Paris Saint-Germain Football Club (31)
+    fr : Paris Saint-Germain Football Club (28)
   Stade Rennais FC : 37 joueurs
     arrivees Wikidata : 1
-    fr : Stade rennais Football Club (37)
+    fr : Stade rennais Football Club (30)
   RC Strasbourg Alsace : 38 joueurs
     arrivees Wikidata : 4
     fr : Racing Club de Strasbourg Alsace (35)
   Toulouse FC : 30 joueurs
     arrivees Wikidata : 2
-    fr : Toulouse Football Club (27)
+    fr : Toulouse Football Club (25)
 fra.2 : 2026–27 Ligue 2 -> 20 clubs
   FC Annecy : 30 joueurs
-    fr : Football Club d'Annecy (17)
+    fr : Football Club d'Annecy (14)
   US Boulogne : 28 joueurs
-    fr : Union sportive Boulogne Côte d'Opale (16)
-  Clermont Foot : 29 joueurs
-    fr : Clermont Foot 63 (18)
-  Dijon FCO : 30 joueurs
-    fr : Dijon Football Côte-d'Or (18)
-  USL Dunkerque : 27 joueurs
-    arrivees Wikidata : 2
-    fr : Union sportive du littoral de Dunkerque (17)
-  Grenoble Foot 38 : 29 joueurs
-retry 0: HTTP Error 429: Too Many Requests
-    fr : Grenoble Foot 38 (24)
-  En Avant Guingamp : 27 joueurs
-    fr : En avant de Guingamp (19)
-  Stade Lavallois : 27 joueurs
-    fr : Stade lavallois Mayenne Football Club (21)
-  FC Metz : 35 joueurs
-    fr : Football Club de Metz (26)
-  Montpellier HSC : 28 joueurs
-    fr : Montpellier Hérault Sport Club (17)
-  AS Nancy Lorraine : 32 joueurs
-    fr : Association sportive Nancy-Lorraine (22)
-  FC Nantes : 29 joueurs
-    fr : Football Club de Nantes (30)
-  Pau FC : 27 joueurs
-    fr : Pau Football Club (27)
-  Red Star FC : 26 joueurs
-    fr : Red Star Football Club (21)
-  Stade de Reims : 50 joueurs
-retry 0: HTTP Error 429: Too Many Requests
-    fr : Stade de Reims (26)
-  Rodez AF : 26 joueurs
-    fr : Rodez Aveyron Football (15)
-  AS Saint-Étienne : 35 joueurs
-    fr : Association sportive de Saint-Étienne (30)
-  FC Sochaux-Montbéliard : 31 joueurs
-    fr : Football Club Sochaux-Montbéliard (21)
-por.1 : 2026–27 Primeira Liga -> 21 clubs
-  C.S. Marítimo : 33 joueurs
-    fr : Club Sport Marítimo (25)
-  Académico de Viseu F.C. : 34 joueurs
-  F.C. Alverca : 38 joueurs
-    fr : Futebol Clube de Alverca (28)
-  F.C. Arouca : 28 joueurs
-    fr : Futebol Clube de Arouca (24)
 retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+    fr : Union sportive Boulogne Côte d'Opale (12)
+  Clermont Foot : 29 joueurs
+    fr : Clermont Foot 63 (16)
+  Dijon FCO : 30 joueurs
+    fr : Dijon Football Côte-d'Or (16)
+  USL Dunkerque : 27 joueurs
+    arrivees Wikidata : 2
+    fr : Union sportive du littoral de Dunkerque (10)
+  Grenoble Foot 38 : 29 joueurs
+    fr : Grenoble Foot 38 (22)
+  En Avant Guingamp : 27 joueurs
+    fr : En avant de Guingamp (16)
+  Stade Lavallois : 27 joueurs
+    fr : Stade lavallois Mayenne Football Club (16)
+  FC Metz : 35 joueurs
+    fr : Football Club de Metz (21)
+  Montpellier HSC : 28 joueurs
+    fr : Montpellier Hérault Sport Club (13)
+  AS Nancy Lorraine : 32 joueurs
+    fr : Association sportive Nancy-Lorraine (20)
+  FC Nantes : 29 joueurs
+    fr : Football Club de Nantes (26)
+  Pau FC : 27 joueurs
+    fr : Pau Football Club (21)
+  Red Star FC : 26 joueurs
+    fr : Red Star Football Club (19)
+  Stade de Reims : 50 joueurs
+    fr : Stade de Reims (25)
+  Rodez AF : 26 joueurs
+    fr : Rodez Aveyron Football (13)
+  AS Saint-Étienne : 35 joueurs
+    fr : Association sportive de Saint-Étienne (27)
+  FC Sochaux-Montbéliard : 31 joueurs
+    fr : Football Club Sochaux-Montbéliard (19)
+por.1 : 2026–27 Primeira Liga -> 21 clubs
+  C.S. Marítimo : 33 joueurs
+    fr : Club Sport Marítimo (24)
+  Académico de Viseu F.C. : 34 joueurs
+  F.C. Alverca : 38 joueurs
+    fr : Futebol Clube de Alverca (24)
+  F.C. Arouca : 28 joueurs
+    fr : Futebol Clube de Arouca (19)
     pt : Futebol Clube de Arouca (1)
   S.L. Benfica : 35 joueurs
     arrivees Wikidata : 5
     fr : Benfica Lisbonne (33)
   S.C. Braga : 37 joueurs
     arrivees Wikidata : 1
-    fr : Sporting Braga (34)
+    fr : Sporting Braga (31)
   Casa Pia A.C. : 32 joueurs
-    fr : Casa Pia Atlético Clube (18)
-    pt : Casa Pia Atlético Clube (32)
+    fr : Casa Pia Atlético Clube (16)
+    pt : Casa Pia Atlético Clube (2)
   G.D. Estoril Praia : 32 joueurs
-    fr : Grupo Desportivo Estoril Praia (22)
-    pt : Grupo Desportivo Estoril Praia (28)
+    fr : Grupo Desportivo Estoril Praia (21)
+    pt : Grupo Desportivo Estoril Praia (5)
   C.F. Estrela da Amadora : 35 joueurs
-    fr : Club Football Estrela da Amadora (34)
+    fr : Club Football Estrela da Amadora (9)
   F.C. Famalicão : 30 joueurs
-    fr : Futebol Clube Famalicão (24)
 retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+    fr : Futebol Clube Famalicão (24)
   Gil Vicente F.C. : 33 joueurs
-    fr : Gil Vicente Futebol Clube (23)
+    fr : Gil Vicente Futebol Clube (22)
   Moreirense F.C. : 30 joueurs
     fr : Moreirense Futebol Clube (19)
   C.D. Nacional : 32 joueurs
     arrivees Wikidata : 1
-    fr : Clube Desportivo Nacional (21)
-    pt : Clube Desportivo Nacional (32)
+    fr : Clube Desportivo Nacional (19)
+    pt : Clube Desportivo Nacional (1)
   FC Porto : 32 joueurs
     arrivees Wikidata : 3
-    fr : FC Porto (30)
+    fr : FC Porto (28)
   Rio Ave F.C. : 59 joueurs
     fr : Rio Ave Futebol Clube (26)
   C.D. Santa Clara : 38 joueurs
-    fr : Clube Desportivo Santa Clara (28)
-  Sporting CP : 34 joueurs
 retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
-    fr : Sporting Portugal (32)
+retry 2: HTTP Error 429: Too Many Requests
+    fr : Clube Desportivo Santa Clara (27)
+  Sporting CP : 34 joueurs
+    fr : Sporting Portugal (28)
   Vitória S.C. : 31 joueurs
-    fr : Vitória Sport Clube (21)
+    fr : Vitória Sport Clube (15)
+retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
 retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
 PROBLEME fra.1 : pas d'effectif lu pour Le Mans/Stade Marie-Marvingt
 PROBLEME fra.1 : pas d'effectif lu pour Troyes/Stade de l'Aube
 PROBLEME fra.2 : pas d'effectif lu pour 2025–26 Ligue 1
@@ -549,18 +555,18 @@ PROBLEME por.1 : pas d'effectif lu pour 2025–26 Liga Portugal 2
 ger.1 : 2026–27 Bundesliga -> 20 clubs
   FC Schalke 04 : 52 joueurs
     arrivees Wikidata : 2
-    de : FC Schalke 04 (27)
-    fr : FC Schalke 04 (29)
+    de : FC Schalke 04 (26)
+    fr : FC Schalke 04 (27)
   FC Augsburg : 35 joueurs
     fr : FC Augsbourg (31)
   1. FC Union Berlin : 34 joueurs
     arrivees Wikidata : 1
     de : 1. FC Union Berlin (30)
-    fr : 1. FC Union Berlin (29)
+    fr : 1. FC Union Berlin (28)
   SV Werder Bremen : 38 joueurs
     arrivees Wikidata : 3
-    de : Werder Bremen (31)
-    fr : Werder Brême (34)
+    de : Werder Bremen (30)
+    fr : Werder Brême (31)
   Borussia Dortmund : 34 joueurs
     arrivees Wikidata : 3
     fr : Borussia Dortmund (29)
@@ -582,7 +588,7 @@ ger.1 : 2026–27 Bundesliga -> 20 clubs
   1. FC Köln : 38 joueurs
     arrivees Wikidata : 1
     de : 1. FC Köln (63)
-    fr : 1. FC Cologne (30)
+    fr : 1. FC Cologne (28)
   RB Leipzig : 36 joueurs
     arrivees Wikidata : 4
     de : RB Leipzig (29)
@@ -590,274 +596,293 @@ ger.1 : 2026–27 Bundesliga -> 20 clubs
   Bayer 04 Leverkusen : 39 joueurs
     arrivees Wikidata : 3
     de : Bayer 04 Leverkusen (29)
-    fr : Bayer 04 Leverkusen (35)
+    fr : Bayer 04 Leverkusen (34)
   1. FSV Mainz 05 : 33 joueurs
-    de : 1. FSV Mainz 05 (28)
+    de : 1. FSV Mainz 05 (24)
     fr : 1. FSV Mayence 05 (29)
   Borussia Mönchengladbach : 37 joueurs
     de : Borussia Mönchengladbach (30)
-    fr : Borussia Mönchengladbach (28)
+    fr : Borussia Mönchengladbach (27)
   FC Bayern Munich : 43 joueurs
-    de : FC Bayern München (26)
+    de : FC Bayern München (25)
     fr : Bayern Munich (24)
   SC Paderborn 07 : 64 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
     de : SC Paderborn 07 (32)
-    fr : SC Paderborn 07 (32)
+    fr : SC Paderborn 07 (12)
   VfB Stuttgart : 48 joueurs
     arrivees Wikidata : 1
-    fr : VfB Stuttgart (32)
+    fr : VfB Stuttgart (31)
 ger.2 : 2026–27 2. Bundesliga -> 20 clubs
   VfL Osnabrück : 31 joueurs
     arrivees Wikidata : 1
   Hertha BSC : 30 joueurs
-    de : Hertha BSC (27)
+    de : Hertha BSC (24)
   Arminia Bielefeld : 28 joueurs
     de : Arminia Bielefeld (26)
-    fr : DSC Arminia Bielefeld (28)
+    fr : DSC Arminia Bielefeld (8)
   VfL Bochum : 32 joueurs
-    de : VfL Bochum (32)
-    fr : VfL Bochum (9)
+    de : VfL Bochum (31)
+    fr : VfL Bochum (8)
   Eintracht Braunschweig : 29 joueurs
     de : Eintracht Braunschweig (27)
-    fr : Eintracht Brunswick (26)
+    fr : Eintracht Brunswick (14)
   FC Energie Cottbus : 30 joueurs
     de : Energie Cottbus (28)
-    fr : FC Energie Cottbus (27)
+    fr : FC Energie Cottbus (5)
   SV Darmstadt 98 : 34 joueurs
     de : SV Darmstadt 98 (61)
-    fr : SV Darmstadt 98 (14)
+    fr : SV Darmstadt 98 (13)
   Dynamo Dresden : 30 joueurs
-    fr : SG Dynamo Dresden (29)
+    fr : SG Dynamo Dresden (14)
   SpVgg Greuther Fürth : 31 joueurs
     de : SpVgg Greuther Fürth (28)
   Hannover 96 : 33 joueurs
-    de : Hannover 96 (31)
-    fr : Hanovre 96 (19)
+sparql Q33748 (essai 0): The read operation timed out
+    de : Hannover 96 (30)
+    fr : Hanovre 96 (18)
   1. FC Heidenheim : 29 joueurs
-    de : 1. FC Heidenheim (26)
+    de : 1. FC Heidenheim (25)
     fr : 1. FC Heidenheim 1846 (23)
   1. FC Kaiserslautern : 30 joueurs
     arrivees Wikidata : 1
-    de : 1. FC Kaiserslautern (30)
+    de : 1. FC Kaiserslautern (29)
     fr : 1. FC Kaiserslautern (24)
   Karlsruher SC : 29 joueurs
-    de : Karlsruher SC (55)
-    fr : Karlsruher SC (28)
+    de : Karlsruher SC (53)
+    fr : Karlsruher SC (16)
   Holstein Kiel : 66 joueurs
     de : Holstein Kiel (31)
     fr : Kieler SV Holstein (18)
   1. FC Magdeburg : 54 joueurs
-    de : 1. FC Magdeburg (29)
-    fr : 1. FC Magdebourg (32)
+    de : 1. FC Magdeburg (28)
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+    fr : 1. FC Magdebourg (14)
   1. FC Nürnberg : 38 joueurs
     arrivees Wikidata : 1
     de : 1. FC Nürnberg (24)
-    fr : 1. FC Nuremberg (35)
+    fr : 1. FC Nuremberg (14)
   FC St. Pauli : 56 joueurs
     de : FC St. Pauli (28)
   VfL Wolfsburg : 34 joueurs
     de : VfL Wolfsburg (29)
-    fr : VfL Wolfsburg (29)
+    fr : VfL Wolfsburg (28)
 tur.1 : 2026–27 Süper Lig -> 18 clubs
   Alanyaspor : 34 joueurs
-    fr : Alanyaspor (29)
-    tr : Alanyaspor (26)
+    fr : Alanyaspor (14)
+    tr : Alanyaspor (22)
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
   Amed S.F.K. : 30 joueurs
     arrivees Wikidata : 1
-    fr : Amed SFK (20)
-    tr : Amed SFK (22)
+    fr : Amed SFK (19)
+    tr : Amed SFK (13)
   İstanbul Başakşehir F.K. : 39 joueurs
-    fr : İstanbul Başakşehir FK (25)
-    tr : İstanbul Başakşehir FK (28)
+    fr : İstanbul Başakşehir FK (24)
+    tr : İstanbul Başakşehir FK (26)
   Beşiktaş J.K. : 35 joueurs
     arrivees Wikidata : 6
-    fr : Beşiktaş JK (football) (30)
-    tr : Beşiktaş (futbol takımı) (33)
+    fr : Beşiktaş JK (football) (29)
+    tr : Beşiktaş (futbol takımı) (29)
   Çorum F.K. : 36 joueurs
     arrivees Wikidata : 3
-    fr : Çorum FK (26)
-    tr : Çorum FK (27)
+    fr : Çorum FK (25)
+    tr : Çorum FK (19)
   Erzurumspor F.K. : 31 joueurs
-    tr : Erzurumspor FK (27)
+    tr : Erzurumspor FK (20)
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
   Eyüpspor : 31 joueurs
     arrivees Wikidata : 2
-    fr : Eyüpspor (22)
-    tr : Eyüpspor (26)
+    fr : Eyüpspor (2)
+    tr : Eyüpspor (24)
   Fenerbahçe S.K. (football) : 49 joueurs
     arrivees Wikidata : 5
     fr : Fenerbahçe SK (football) (30)
-    tr : Fenerbahçe (futbol takımı) (20)
+    tr : Fenerbahçe (futbol takımı) (4)
   Galatasaray S.K. (football) : 55 joueurs
     arrivees Wikidata : 3
     fr : Galatasaray SK (football) (33)
-    tr : Galatasaray (futbol takımı) (17)
+    tr : Galatasaray (futbol takımı) (75)
   Gaziantep F.K. : 31 joueurs
     arrivees Wikidata : 1
-    fr : Gaziantep FK (19)
-    tr : Gaziantep FK (27)
+    fr : Gaziantep FK (18)
+    tr : Gaziantep FK (22)
   Gençlerbirliği S.K. : 30 joueurs
-    fr : Gençlerbirliği SK (28)
+    fr : Gençlerbirliği SK (11)
   Göztepe S.K. : 32 joueurs
     arrivees Wikidata : 1
-    fr : Göztepe SK (25)
-    tr : Göztepe (futbol takımı) (19)
+    fr : Göztepe SK (9)
+    tr : Göztepe (futbol takımı) (17)
   Kasımpaşa S.K. : 44 joueurs
     arrivees Wikidata : 2
-    fr : Kasımpaşa SK (21)
-    tr : Kasımpaşa SK (29)
+    fr : Kasımpaşa SK (18)
+    tr : Kasımpaşa SK (25)
   Kocaelispor : 31 joueurs
-    tr : Kocaelispor (26)
+    tr : Kocaelispor (22)
   Konyaspor : 41 joueurs
-    fr : Konyaspor (27)
-    tr : Konyaspor (24)
+    fr : Konyaspor (6)
+    tr : Konyaspor (23)
   Çaykur Rizespor : 36 joueurs
     arrivees Wikidata : 1
     fr : Çaykur Rizespor (24)
-    tr : Çaykur Rizespor (21)
+    tr : Çaykur Rizespor (20)
   Samsunspor : 40 joueurs
-    fr : Samsunspor (29)
+    fr : Samsunspor (17)
   Trabzonspor : 38 joueurs
     arrivees Wikidata : 5
-    fr : Trabzonspor (29)
-    tr : Trabzonspor (futbol takımı) (27)
+    fr : Trabzonspor (26)
+    tr : Trabzonspor (futbol takımı) (26)
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
 PROBLEME ger.1 : pas d'effectif lu pour 2025–26 2. Bundesliga/2025–26 Bundesliga
 PROBLEME ger.2 : pas d'effectif lu pour 2025–26 3. Liga/2025–26 Bundesliga/2026–27 Bundesliga
 147 clubs, 2 problemes
 ita.1 : 2026–27 Serie A -> 24 clubs
   Venezia FC : 53 joueurs
     arrivees Wikidata : 1
-    fr : Venezia Football Club (38)
-    it : Venezia Football Club (35)
+    fr : Venezia Football Club (36)
+    it : Venezia Football Club (29)
   Frosinone Calcio : 40 joueurs
     arrivees Wikidata : 2
     fr : Frosinone Calcio (28)
     it : Frosinone Calcio (29)
   AC Monza : 39 joueurs
-    fr : Associazione Calcio Monza (23)
-    it : Associazione Calcio Monza (31)
+    fr : Associazione Calcio Monza (18)
+    it : Associazione Calcio Monza (28)
   Atalanta BC : 42 joueurs
     arrivees Wikidata : 2
     fr : Atalanta Bergame (28)
-    it : Atalanta Bergamasca Calcio (26)
+    it : Atalanta Bergamasca Calcio (22)
   Bologna FC 1909 : 51 joueurs
     arrivees Wikidata : 4
     fr : Bologna Football Club 1909 (38)
-    it : Bologna Football Club 1909 (28)
+    it : Bologna Football Club 1909 (26)
   Cagliari Calcio : 46 joueurs
     arrivees Wikidata : 1
-    it : Cagliari Calcio (30)
+    it : Cagliari Calcio (26)
   Como 1907 : 51 joueurs
     arrivees Wikidata : 3
-    fr : Como 1907 (35)
-    it : Como 1907 (36)
+    fr : Como 1907 (34)
+    it : Como 1907 (26)
   ACF Fiorentina : 56 joueurs
     arrivees Wikidata : 4
-    fr : ACF Fiorentina (35)
-    it : ACF Fiorentina (24)
+    fr : ACF Fiorentina (34)
+    it : ACF Fiorentina (21)
   Genoa CFC : 49 joueurs
     arrivees Wikidata : 12
-    fr : Genoa Cricket and Football Club (26)
-    it : Genoa Cricket and Football Club (31)
+    fr : Genoa Cricket and Football Club (25)
+    it : Genoa Cricket and Football Club (24)
   Inter Milan : 39 joueurs
     arrivees Wikidata : 4
     fr : FC Internazionale Milano (25)
-    it : Football Club Internazionale Milano (25)
+    it : Football Club Internazionale Milano (23)
   Juventus FC : 44 joueurs
     arrivees Wikidata : 9
-    it : Juventus Football Club (29)
+    it : Juventus Football Club (27)
   SS Lazio : 38 joueurs
     arrivees Wikidata : 4
-    fr : Società Sportiva Lazio (30)
-    it : Società Sportiva Lazio (32)
+    fr : Società Sportiva Lazio (29)
+    it : Società Sportiva Lazio (23)
   US Lecce : 43 joueurs
-    fr : Unione Sportiva Lecce (23)
-    it : Unione Sportiva Lecce (34)
+    fr : Unione Sportiva Lecce (21)
+    it : Unione Sportiva Lecce (24)
   AC Milan : 46 joueurs
-    arrivees Wikidata : 3
-    it : Associazione Calcio Milan (26)
-  SSC Napoli : 51 joueurs
-    arrivees Wikidata : 3
-    fr : Società Sportiva Calcio Napoli (35)
-    it : Società Sportiva Calcio Napoli (26)
-  Parma Calcio 1913 : 42 joueurs
-    arrivees Wikidata : 1
-    fr : Parma Calcio 1913 (29)
-    it : Parma Calcio 1913 (29)
-  AS Roma : 47 joueurs
-    arrivees Wikidata : 5
-    fr : Associazione Sportiva Roma (34)
-    it : Associazione Sportiva Roma (25)
-  US Sassuolo Calcio : 53 joueurs
-    arrivees Wikidata : 1
-    fr : Unione Sportiva Sassuolo Calcio (39)
-    it : Unione Sportiva Sassuolo Calcio (29)
-  Torino FC : 48 joueurs
-    arrivees Wikidata : 2
-    fr : Torino Football Club (34)
-    it : Torino Football Club (29)
-  Udinese Calcio : 38 joueurs
-    arrivees Wikidata : 2
-    fr : Udinese Calcio (36)
-    it : Udinese Calcio (32)
-ita.2 : 2026–27 Serie B -> 31 clubs
-  SS Arezzo : 39 joueurs
-    it : Società Sportiva Arezzo (31)
-  US Avellino 1912 : 40 joueurs
-retry 0: HTTP Error 429: Too Many Requests
-    it : Unione Sportiva Avellino 1912 (28)
-  Calcio Padova : 35 joueurs
-    it : Calcio Padova (29)
-  Cesena FC : 40 joueurs
-    arrivees Wikidata : 1
-    it : Cesena Football Club (30)
-  UC Sampdoria : 34 joueurs
-    arrivees Wikidata : 2
-    it : Unione Calcio Sampdoria (27)
-  US Cremonese : 40 joueurs
-    arrivees Wikidata : 1
-    fr : Unione Sportiva Cremonese (24)
-    it : Unione Sportiva Cremonese (28)
-  US Catanzaro 1929 : 38 joueurs
-    it : Unione Sportiva Catanzaro 1929 (29)
-  Ascoli Calcio 1898 FC : 36 joueurs
-    it : Ascoli Calcio 1898 FC (26)
-  Palermo FC : 35 joueurs
-retry 0: HTTP Error 429: Too Many Requests
-retry 1: HTTP Error 429: Too Many Requests
-    fr : Palermo Football Club (27)
-    it : Palermo Football Club (26)
-  FC Südtirol : 31 joueurs
-    arrivees Wikidata : 1
-    it : Fussball Club Südtirol (29)
-  Benevento Calcio : 37 joueurs
-    it : Benevento Calcio (30)
-  Carrarese Calcio 1908 : 34 joueurs
-    it : Carrarese Calcio 1908 (28)
-  Empoli FC : 31 joueurs
-retry 0: HTTP Error 429: Too Many Requests
-retry 1: HTTP Error 429: Too Many Requests
-    fr : Empoli Football Club (17)
-    it : Empoli Football Club (28)
-  Hellas Verona FC : 48 joueurs
-    arrivees Wikidata : 3
-    fr : Hellas Verona Football Club (28)
-    it : Hellas Verona Football Club (33)
-  SS Juve Stabia : 35 joueurs
-    it : Società Sportiva Juve Stabia (31)
-  Mantova 1911 : 31 joueurs
-    arrivees Wikidata : 1
-    it : Mantova 1911 (31)
-  Modena FC 2018 : 41 joueurs
-    it : Modena Football Club 2018 (31)
-  Pisa SC : 42 joueurs
-    fr : Pisa Sporting Club (24)
 retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
 retry 2: HTTP Error 429: Too Many Requests
-    it : Pisa Sporting Club (30)
+    arrivees Wikidata : 3
+    it : Associazione Calcio Milan (23)
+  SSC Napoli : 51 joueurs
+    arrivees Wikidata : 3
+    fr : Società Sportiva Calcio Napoli (34)
+    it : Società Sportiva Calcio Napoli (26)
+  Parma Calcio 1913 : 42 joueurs
+    arrivees Wikidata : 1
+    fr : Parma Calcio 1913 (27)
+    it : Parma Calcio 1913 (26)
+  AS Roma : 47 joueurs
+    arrivees Wikidata : 5
+    fr : Associazione Sportiva Roma (34)
+    it : Associazione Sportiva Roma (21)
+  US Sassuolo Calcio : 53 joueurs
+    arrivees Wikidata : 1
+    fr : Unione Sportiva Sassuolo Calcio (38)
+    it : Unione Sportiva Sassuolo Calcio (28)
+  Torino FC : 48 joueurs
+    arrivees Wikidata : 2
+    fr : Torino Football Club (34)
+    it : Torino Football Club (26)
+  Udinese Calcio : 38 joueurs
+    arrivees Wikidata : 2
+    fr : Udinese Calcio (35)
+    it : Udinese Calcio (27)
+ita.2 : 2026–27 Serie B -> 31 clubs
+  SS Arezzo : 39 joueurs
+    it : Società Sportiva Arezzo (13)
+  US Avellino 1912 : 40 joueurs
+    it : Unione Sportiva Avellino 1912 (17)
+  Calcio Padova : 35 joueurs
+    it : Calcio Padova (17)
+  Cesena FC : 40 joueurs
+    arrivees Wikidata : 1
+    it : Cesena Football Club (14)
+  UC Sampdoria : 34 joueurs
+    arrivees Wikidata : 2
+    it : Unione Calcio Sampdoria (20)
+  US Cremonese : 40 joueurs
+    arrivees Wikidata : 1
+    fr : Unione Sportiva Cremonese (23)
+    it : Unione Sportiva Cremonese (22)
+  US Catanzaro 1929 : 38 joueurs
+    it : Unione Sportiva Catanzaro 1929 (17)
+  Ascoli Calcio 1898 FC : 36 joueurs
+    it : Ascoli Calcio 1898 FC (12)
+  Palermo FC : 35 joueurs
+    fr : Palermo Football Club (27)
+    it : Palermo Football Club (22)
+  FC Südtirol : 31 joueurs
+    arrivees Wikidata : 1
+    it : Fussball Club Südtirol (16)
+  Benevento Calcio : 37 joueurs
+    it : Benevento Calcio (13)
+  Carrarese Calcio 1908 : 34 joueurs
+    it : Carrarese Calcio 1908 (14)
+  Empoli FC : 31 joueurs
+    fr : Empoli Football Club (16)
+    it : Empoli Football Club (14)
+  Hellas Verona FC : 48 joueurs
+    arrivees Wikidata : 3
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
+    fr : Hellas Verona Football Club (27)
+    it : Hellas Verona Football Club (24)
+  SS Juve Stabia : 35 joueurs
+    it : Società Sportiva Juve Stabia (13)
+  Mantova 1911 : 31 joueurs
+    arrivees Wikidata : 1
+    it : Mantova 1911 (14)
+  Modena FC 2018 : 41 joueurs
+    it : Modena Football Club 2018 (17)
+  Pisa SC : 42 joueurs
+    fr : Pisa Sporting Club (23)
+    it : Pisa Sporting Club (19)
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
   LR Vicenza : 28 joueurs
-    fr : L. R. Vicence (17)
-    it : L.R. Vicenza (27)
+    fr : L. R. Vicence (15)
+    it : L.R. Vicenza (15)
   Virtus Entella : 32 joueurs
 sco.1 : 2026–27 Scottish Premiership -> 12 clubs
   Aberdeen F.C. : 50 joueurs
@@ -873,10 +898,11 @@ sco.1 : 2026–27 Scottish Premiership -> 12 clubs
 retry 0: HTTP Error 429: Too Many Requests
 retry 1: HTTP Error 429: Too Many Requests
 retry 2: HTTP Error 429: Too Many Requests
+retry 3: HTTP Error 429: Too Many Requests
     fr : Dundee United Football Club (18)
   Falkirk F.C. : 39 joueurs
   Heart of Midlothian F.C. : 50 joueurs
-    fr : Heart of Midlothian Football Club (30)
+    fr : Heart of Midlothian Football Club (29)
   Hibernian F.C. : 37 joueurs
     fr : Hibernian Football Club (20)
   Kilmarnock F.C. : 38 joueurs
@@ -884,12 +910,15 @@ retry 2: HTTP Error 429: Too Many Requests
   Motherwell F.C. : 48 joueurs
     fr : Motherwell Football Club (21)
   Rangers F.C. : 52 joueurs
-    fr : Rangers Football Club (33)
+    fr : Rangers Football Club (32)
   St Johnstone F.C. : 29 joueurs
-    fr : St Johnstone Football Club (13)
+    fr : St Johnstone Football Club (12)
   St Mirren F.C. : 48 joueurs
     arrivees Wikidata : 1
     fr : St Mirren Football Club (17)
+retry 0: HTTP Error 429: Too Many Requests
+retry 1: HTTP Error 429: Too Many Requests
+retry 2: HTTP Error 429: Too Many Requests
 PROBLEME ita.1 : pas d'effectif lu pour Regions of Italy
 PROBLEME ita.2 : pas d'effectif lu pour Regions of Italy
 125 clubs, 2 problemes
