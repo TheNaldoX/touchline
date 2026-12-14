@@ -630,14 +630,18 @@ namespace Touchline
             }
         }
         const float KneeForwardBias=.10f,KneePoleClearRatio=.25f; // part de la cuisse ajoutée vers l'avant ; écart relatif du genou à l'axe hanche-cible au-delà duquel la capture décide seule
+        // Jambe capturée presque tendue : la projection du genou sur le plan de la jambe change de signe d'une image à l'autre et
+        // le genou basculait (avant/arrière ou de côté). Un léger biais vers l'avant du joueur (sens anatomique de flexion) lève
+        // l'ambiguïté, seulement quand le genou capturé est proche de l'axe hanche-cible (aucun effet sur un genou nettement fléchi).
+        Vector3 StableKneePole(Vector3 pole,Vector3 hip,Vector3 target)
+        {
+            float clarity=Vector3.ProjectOnPlane(pole,target-hip).magnitude/Mathf.Max(1e-4f,pole.magnitude);
+            return pole+transform.forward*(KneeForwardBias*pole.magnitude*(1-Mathf.SmoothStep(0,1,clarity/KneePoleClearRatio)));
+        }
         void SolveCapturedSupport(string side,Vector3 target,Vector3 pole,float surfaceRadius=.075f)
         {
             var leg=Limb(side);var hip=leg.upperLeg.position;
-            // Jambe capturée presque tendue : la projection du genou sur le plan de la jambe change de signe d'une image à l'autre et
-            // le genou basculait d'avant en arrière. Un léger biais vers l'avant du joueur (sens anatomique de flexion) lève l'ambiguïté,
-            // seulement quand le genou capturé est proche de cet axe (aucun effet sur un genou nettement fléchi).
-            float clarity=Vector3.ProjectOnPlane(pole,target-hip).magnitude/Mathf.Max(1e-4f,pole.magnitude);
-            pole+=transform.forward*(KneeForwardBias*pole.magnitude*(1-Mathf.SmoothStep(0,1,clarity/KneePoleClearRatio)));
+            pole=StableKneePole(pole,hip,target);
             float upper=Vector3.Distance(hip,leg.lowerLeg.position),lower=Vector3.Distance(leg.lowerLeg.position,leg.foot.position);
             var direction=(target-hip).normalized;float distance=Mathf.Clamp(Vector3.Distance(target,hip),.10f,upper+lower-.005f);
             float along=(upper*upper+distance*distance-lower*lower)/(2*distance),lift=Mathf.Sqrt(Mathf.Max(0,upper*upper-along*along));
