@@ -19,11 +19,11 @@ namespace Touchline.Core
             }
             long gate=(long)(life.financeBaselineGate*(life.revenue/(double)life.financeBaselineRevenue));
             long commercial=0;
-            foreach(var slot in new[]{"maillot","équipementier","naming"}){
+            foreach(var slot in SponsorSlots.All){
                 // An initially implicit partner is replaced by the negotiated deal. Its expired
                 // slot stays vacant until renewed; the old implicit income must not return.
                 if(world?.sponsors.Any(s=>s.slot==slot&&(s.status=="signed"||s.status=="expired"))==true)
-                    commercial+=(long)(life.revenue*(slot=="maillot"?.05:slot=="naming"?.012:.025));
+                    commercial+=SponsorMarket.ReferenceValue(slot,life.revenue);
             }
             return Math.Max(0,life.revenue-gate-commercial);
         }

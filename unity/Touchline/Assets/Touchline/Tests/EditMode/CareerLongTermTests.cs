@@ -42,8 +42,8 @@ namespace Touchline.Tests
         [Test] public void NegotiatedSponsorReplacesImplicitCommercialIncome()
         {
             long original=c.RecurringAnnualIncome(db);c.NegotiateSponsor(0,100000,2);c.SignSponsor(0);
-            Assert.AreEqual(original-c.life.revenue*5/100,c.RecurringAnnualIncome(db));
-            c.world.sponsors[0].status="expired";Assert.AreEqual(original-c.life.revenue*5/100,c.RecurringAnnualIncome(db),"Expired income must not return implicitly.");
+            Assert.AreEqual(original-SponsorMarket.ReferenceValue(SponsorSlots.Shirt,c.life.revenue),c.RecurringAnnualIncome(db));
+            c.world.sponsors[0].status="expired";Assert.AreEqual(original-SponsorMarket.ReferenceValue(SponsorSlots.Shirt,c.life.revenue),c.RecurringAnnualIncome(db),"Expired income must not return implicitly.");
         }
         [Test] public void LongTermReferencesSurviveSaveAndContinue()
         {
