@@ -120,6 +120,7 @@
 Une ligne par pull request, la plus récente en haut.
 
 ## À venir
+- Moteur (`fix/mentalite-consolidation`) : centres trop longs au-dessus de la barre (plus de buts sans tir), écart de finition aplati, gardien masqué, frappes lointaines lues plus tard ; écart de mentalité +0,25.
 - Animations (`fix/tests-animation`) : image sans progression physique (entrée de geste à l'arrêt, pause) tenue telle quelle ; appuis continus au début et à la fin d'un pas de replacement ; pôle de genou stabilisé quand la jambe capturée est presque tendue ; fixtures corrigées (cible de glissade avalée par un commentaire, vitesse affichée, côtés anatomiques de l'appui, comptes de la base après effectifs 3e passe).
 - Données : Christian Eriksen et Samuel Gigot (contrats résiliés) réintégrés comme agents libres.
 - Données : provenance ajoutée pour les 14 prêtés créés hors des clubs relus ; SquadSync crée désormais une entrée pour tout joueur embarqué sans provenance.
