@@ -36,14 +36,13 @@ namespace Touchline
             var left=Limb("L").wrist;var right=Limb("R").wrist;
             var capturedLeft=left.position;var capturedRight=right.position;
             if(!mecanimClaimTracked){mecanimClaimLeft=left.position;mecanimClaimRight=right.position;}
-            var coldStart=coldClaim;
             else {var travel=transform.position-mecanimClaimRoot;mecanimClaimLeft+=travel;mecanimClaimRight+=travel;}
             // HeldBallPosition adds the palm-to-ball forward offset. Holding must
             // meet the authoritative ball instead of leaving the arms in idle.
             var center=mecanimClaimAim-(holding?transform.forward*.06f:body.up*.075f);
             var l=Vector3.Lerp(left.position,center+body.right*.11f,mecanimClaimWeight);
             var r=Vector3.Lerp(right.position,center-body.right*.11f,mecanimClaimWeight);
-            if(coldStart){mecanimClaimLeft=l;mecanimClaimRight=r;}
+            if(coldClaim){mecanimClaimLeft=l;mecanimClaimRight=r;}
             SolveArm("L",Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt)),-body.up);
             SolveArm("R",Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt)),-body.up);
             OrientKeeperHand(0,mecanimClaimAim);OrientKeeperHand(1,mecanimClaimAim);

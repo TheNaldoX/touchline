@@ -36,7 +36,7 @@ namespace Touchline.Tests
                     skin.BakeMesh(baked,true);foreach(var vertex in baked.vertices)nearest=Mathf.Min(nearest,Vector3.Distance(skin.transform.TransformPoint(vertex),point));
                 }
                 TestContext.WriteLine("Actual glove-to-ball centre distance "+nearest+"m at "+keeper.actionContactTime+"s");
-                Assert.Less(nearest,.17f,"Do not count a save beyond the rendered glove's physical reach");
+                Assert.Less(nearest,.17f,"Do not count a save beyond the rendered glove's physical reach; kind="+keeper.actionKind+" contact="+keeper.actionContactTime+" local ball="+go.transform.InverseTransformPoint(point)+" root travel="+Point.Distance(original,keeper.position)+" held="+go.transform.InverseTransformPoint(view.HeldBallPosition));
                 if(keeper.actionKind=="save-catch")Assert.Less(Vector3.Distance(view.HeldBallPosition,point),.17f);
             }finally{Object.DestroyImmediate(baked);Object.DestroyImmediate(go);}
         }
