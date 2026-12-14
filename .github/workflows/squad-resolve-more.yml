@@ -1,0 +1,50 @@
+name: squad-resolve-more
+# Deuxieme passe sur les joueurs absents non resolus (tools/SquadSync/Reports/unresolved-players.json + extra-players.json) :
+# Wikidata (P54, pret), infobox des Wikipedia en langues natives, section de departs de l'article de saison.
+# Resultat : data/open-data:squads/resolved2.json. Declenchement : branche squads-resolve-more/<nom>. 4 lots en parallele.
+on:
+  push:
+    branches: ['squads-resolve-more/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: resolve-more-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: resolve-more-${{ matrix.shard }}-
+      - name: Reprise (resultats deja obtenus)
+        run: git fetch -q --depth=1 origin data/open-data && git show FETCH_HEAD:squads/resolved2.json > seed.json || echo '{}' > seed.json
+      - run: SEED=seed.json SHARD=${{ matrix.shard }} NSHARDS=4 BUDGET_MIN=38 python3 tools/OpenData/resolve_more.py part.json tools/SquadSync/Reports/unresolved-players.json tools/SquadSync/Reports/extra-players.json 2>&1 | tail -n 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.shard }}
+          path: part.json
+  merge:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: parts
+      - run: python3 -c "import json,glob;d={};[d.update(json.load(open(f))) for f in sorted(glob.glob('parts/*/part.json'))];json.dump(d,open('resolved2.json','w'),ensure_ascii=False,indent=1);print(len(d))"
+      - name: Publier sur data/open-data (commits normaux)
+        run: |
+          git clone -q --branch data/open-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd
+          mkdir -p dd/squads; cp resolved2.json dd/squads/resolved2.json
+          git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
+          git -C dd add -A; git -C dd commit -qm "squad-resolve-more ${{ github.run_id }}" || exit 0; git -C dd push -q origin data/open-data
