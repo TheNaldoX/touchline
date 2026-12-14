@@ -85,9 +85,9 @@ namespace Touchline
                 string player=side==0?mapPlayer:null;var grid=MatchMaps.Heat(m,side,12,8,player==null?null:Database.players.FirstOrDefault(p=>MatchPlayerLabels.Surname(p.name,p.nationality)==player&&m.used.Contains(p.id))?.id);int peak=Math.Max(1,MatchMaps.Peak(grid));
                 for(int x=0;x<12;x++)for(int y=0;y<8;y++)
                 {
-                    if(grid[x,y]==0)continue;var cell=new VisualElement{pickingMode=PickingMode.Ignore};cell.AddToClassList("map-heat");
+                    if(grid[x,y]*8<peak)continue;var cell=new VisualElement{pickingMode=PickingMode.Ignore};cell.AddToClassList("map-heat");
                     cell.style.left=Length.Percent(x*100f/12);cell.style.top=Length.Percent(y*100f/8);cell.style.width=Length.Percent(100f/12);cell.style.height=Length.Percent(100f/8);
-                    float a=.18f+.62f*grid[x,y]/peak;cell.style.backgroundColor=new Color(.95f,.55f,.25f,a);pitch.Add(cell);
+                    float a=.12f+.6f*Mathf.Pow((float)grid[x,y]/peak,1.6f);cell.style.backgroundColor=new Color(.95f,.55f,.25f,a);pitch.Add(cell);
                 }
                 Text(map,"Actions marquantes enregistrées (tirs, duels, interceptions, fautes), attaque vers la droite. Les passes ne sont pas suivies une à une.","footnote");
             }
