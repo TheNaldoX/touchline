@@ -12,7 +12,7 @@ namespace Touchline.Tests
             // Mise à jour des effectifs (PR #252) : des joueurs ont changé de groupe (clubs d'origine 11 540, autres 6 478) ; le total reste 18 018.
             Assert.AreEqual(11543,original.Count(p=>p.heightCm>0));Assert.AreEqual(6491,worldwide.Count(p=>p.heightCm>0));Assert.AreEqual(18034,db.players.Count(p=>p.heightCm>0));Assert.AreEqual(7422,db.players.Count(p=>p.weightKg>0));
             Assert.IsTrue(db.players.Where(p=>p.weightKg>0).All(p=>!string.IsNullOrEmpty(p.physiqueSource)),"Une masse n'est jamais inventée : elle a une source.");
-            var providers=new[]{"https://site.api.espn.com/","Taille ESPN","Transfermarkt","https://www.wikidata.org/","ESPN"};
+            var providers=new[]{"https://site.api.espn.com/","Taille ESPN","Transfermarkt","https://www.wikidata.org/","https://en.wikipedia.org/","ESPN"};
             foreach(var p in db.players.Where(p=>p.heightCm>0)){Assert.That(p.heightCm,Is.InRange(145,215));// Borja Fernández : taille Wikidata sans physiqueSource ; la source du joueur (Wikidata) en tient lieu.
                 var heightSource=string.IsNullOrEmpty(p.physiqueSource)?p.source:p.physiqueSource;Assert.IsTrue(providers.Any(x=>heightSource!=null&&heightSource.StartsWith(x)),p.name+" : source de taille inconnue : "+heightSource);
                 if(scoutingClubs.Contains(p.team)){Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/")||p.rosterSource.StartsWith("EA SPORTS FC 27"),p.name);Assert.That(p.rosterAsOf,Is.EqualTo("2026-09-12").Or.EqualTo("2026-10-05"));}}

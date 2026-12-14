@@ -43,7 +43,7 @@ namespace Touchline
             if(actor.action!="dive"||actor.actionSequence<=0)return;
             float contact=Mathf.Clamp(actor.actionContactTime>0?actor.actionContactTime:.2f,.02f,.4f);
             float elapsed=Mathf.Clamp(1.2f-remaining,0,1.2f);
-            const float ReleaseSeconds=.30f,MaximumWarpMetres=1.1f;
+            const float ReleaseSeconds=.30f,MaximumWarpMetres=1.5f; // 1,1 m ne suffisait pas pour une balle haute et latérale (2,2 m à 2 m du but) acceptée par le moteur
             float weight=Mathf.SmoothStep(0,1,elapsed/contact)*(1-Mathf.SmoothStep(0,1,(elapsed-contact)/ReleaseSeconds));
             if(weight<=0){MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();return;}
             var ball=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);

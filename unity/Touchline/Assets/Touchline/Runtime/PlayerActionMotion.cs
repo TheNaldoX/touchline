@@ -295,6 +295,11 @@ namespace Touchline
                 var target=point-rotation*new Vector3(-sign*(.08f*transform.localScale.y+.11f),0,.12f*transform.localScale.y);target.y=Mathf.Max(.08f,target.y);
                 SolveLeg(side,Vector3.Lerp(foot.position,target,w));foot.rotation=rotation;
             }
+            DribbleBallContact(actor,remaining,alpha,ball,context);
+        }
+        // Touche de balle du porteur : le pied alterné rejoint le ballon proche (procédural comme Mecanim).
+        void DribbleBallContact(Actor actor,float remaining,float alpha,Vector3 ball,PlayerMotionContext context)
+        {
             if(!context.carrying||(actor.action!="run"&&actor.action!="idle")||actor.velocity.Length<.4f||ball.y>.4f)return;
             var local=transform.InverseTransformPoint(ball);if(new Vector2(local.x,local.z).magnitude>.9f)return;
             // The same distance phase drives the core's close/far ball touch.

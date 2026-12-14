@@ -45,6 +45,14 @@ namespace Touchline
             if(coldClaim){mecanimClaimLeft=l;mecanimClaimRight=r;}
             SolveArm("L",Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt)),-body.up);
             SolveArm("R",Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt)),-body.up);
+            if(claim&&!holding){
+                // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné,
+                // avec le poids de préparation (jamais en dehors d'une réclamation enregistrée).
+                const float MaximumClaimStretch=.5f; // m
+                var residual=mecanimClaimAim-((Limb("L").wrist.position+Limb("R").wrist.position)*.5f+body.up*.075f);
+                body.position+=Vector3.ClampMagnitude(residual,MaximumClaimStretch)*mecanimClaimWeight;
+                SolveArm("L",l,-body.up);SolveArm("R",r,-body.up);
+            }
             OrientKeeperHand(0,mecanimClaimAim);OrientKeeperHand(1,mecanimClaimAim);
             mecanimClaimLeft=left.position;mecanimClaimRight=right.position;mecanimClaimRoot=transform.position;mecanimClaimTracked=true;
             const float settledDistance=.005f; // metres: hand tracking can stop only once it meets the captured pose
