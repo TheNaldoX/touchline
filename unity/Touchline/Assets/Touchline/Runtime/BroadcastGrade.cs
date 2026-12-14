@@ -44,6 +44,13 @@ namespace Touchline
             return profile;
         }
 
+        // Temps couvert (0–1) : couleurs ternes et contraste réduit, dans la même passe (aucun coût en plus).
+        const float OvercastSaturation=-14,OvercastContrast=3; // échelles URP (−100…100) à ciel entièrement couvert
+        public void Overcast(float amount)
+        {
+            if(amount<=0||profile==null||!profile.TryGet<ColorAdjustments>(out var colour))return;
+            colour.saturation.Override(Mathf.Lerp(colour.saturation.value,OvercastSaturation,amount));colour.contrast.Override(Mathf.Lerp(colour.contrast.value,OvercastContrast,amount));
+        }
         void Apply()
         {
             bool on=Enabled(PlayerPrefs.GetInt(QualityKey,1));

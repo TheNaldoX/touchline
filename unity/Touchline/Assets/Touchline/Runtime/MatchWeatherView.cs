@@ -17,7 +17,7 @@ namespace Touchline
         public static bool Enabled=>PlayerPrefs.GetInt(PreferenceKey,1)==1;
 
         // Lumière sous ciel entièrement couvert (interpolée selon look.overcast).
-        const float OvercastSunScale=.5f;          // intensité du soleil restante
+        const float OvercastSunScale=.42f;          // intensité du soleil restante
         const float OvercastShadowStrength=.3f;    // ombres portées très douces
         const float RoofShadeMaxOvercast=.6f;      // au-delà : plus d'ombre du toit simulée (pas de soleil franc)
         static readonly Color OvercastSunColor=new Color(.88f,.9f,.94f);
@@ -38,12 +38,12 @@ namespace Touchline
         // Pluie (mètres, secondes).
         public const string RainMaterialPath="Rendering/RainStreak";
         public const int MaxStreaks=1400;          // à densité 1 (orage) ; moitié en qualité « économie »
-        const float BoxNear=3f,BoxDepth=38f,BoxHeight=26f; // volume de pluie devant la caméra
+        const float BoxNear=6f,BoxDepth=36f,BoxHeight=26f; // volume de pluie devant la caméra
         const float HalfWidthPerDepth=1.05f,WidthMargin=3f; // largeur du volume (champ de vision large du Fold déplié)
         const float StreakLength=1.1f;              // longueur d'une traînée (flou de mouvement)
         const float StreakWidthPerMetre=.0045f,MinStreakWidth=.02f; // largeur ∝ distance : ≈ 2,5 px partout (écran du Fold)
         const float FallSpeed=11f;                 // vitesse de défilement (m/s)
-        static readonly Color DayRain=new Color(.86f,.9f,.95f,.42f),NightRain=new Color(.92f,.95f,1f,.55f);
+        static readonly Color DayRain=new Color(.86f,.9f,.95f,.34f),NightRain=new Color(.92f,.95f,1f,.5f);
         const float StormAlphaBoost=1.25f;
 
         public static bool HidesRoofShadow(MatchWeatherLook look)=>look.overcast>=RoofShadeMaxOvercast;
