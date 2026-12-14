@@ -7,7 +7,7 @@ namespace Touchline
     // Météo du match dans la scène 3D (choix des effets : Core/Original/MatchWeatherLook).
     // Ciel couvert : soleil voilé, ombres adoucies, ciel et brouillard gris. Pelouse mouillée
     // plus sombre et brillante, pelouse gelée givrée. Pluie : un seul maillage de traînées
-    // (1 appel de rendu, ≤ 1 400 quads, transparence, aucune ombre), placé devant la caméra
+    // (1 appel de rendu, ≤ 1 200 traînées, transparence, aucune ombre), placé devant la caméra
     // qui rend et défilé vers le bas, sans calcul par particule. Tout est réglé une fois à
     // la construction du stade ; réglage « Effets météo » (PreferenceKey) pour tout couper.
     [ExecuteAlways] // films CI (mode édition) : suivre aussi la caméra hors mode Play
@@ -37,14 +37,14 @@ namespace Touchline
 
         // Pluie (mètres, secondes).
         public const string RainMaterialPath="Rendering/RainStreak";
-        public const int MaxStreaks=1400;          // à densité 1 (orage) ; moitié en qualité « économie »
+        public const int MaxStreaks=1200;          // à densité 1 (orage) ; moitié en qualité « économie »
         const float BoxNear=6f,BoxDepth=36f,BoxHeight=26f; // volume de pluie devant la caméra
         const float HalfWidthPerDepth=1.05f,WidthMargin=3f; // largeur du volume (champ de vision large du Fold déplié)
         const float StreakLength=1.1f;              // longueur d'une traînée (flou de mouvement)
-        const float StreakWidthPerMetre=.0045f,MinStreakWidth=.02f; // largeur ∝ distance : ≈ 2,5 px partout (écran du Fold)
+        const float StreakWidthPerMetre=.0036f,MinStreakWidth=.02f; // largeur ∝ distance : ≈ 2 px partout (écran du Fold)
         const float FallSpeed=11f;                 // vitesse de défilement (m/s)
-        static readonly Color DayRain=new Color(.86f,.9f,.95f,.34f),NightRain=new Color(.92f,.95f,1f,.5f);
-        const float StormAlphaBoost=1.25f;
+        static readonly Color DayRain=new Color(.86f,.9f,.95f,.34f),NightRain=new Color(.92f,.95f,1f,.4f);
+        const float StormAlphaBoost=1.1f;
 
         public static bool HidesRoofShadow(MatchWeatherLook look)=>look.overcast>=RoofShadeMaxOvercast;
         public static float FogStartScale(MatchWeatherLook look)=>Mathf.Lerp(1,HazeFogStart,look.haze);
