@@ -49,7 +49,8 @@ namespace Touchline
                 // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné,
                 // avec le poids de préparation (jamais en dehors d'une réclamation enregistrée).
                 const float MaximumClaimStretch=.5f; // m
-                var residual=mecanimClaimAim-((Limb("L").wrist.position+Limb("R").wrist.position)*.5f+body.up*.075f);
+                var residual=(l+r)*.5f-(Limb("L").wrist.position+Limb("R").wrist.position)*.5f; // cible des poignets moins poignets obtenus : nul si les bras suffisent
+                residual.y=Mathf.Max(0,residual.y); // on se grandit, jamais on ne s'affaisse
                 body.position+=Vector3.ClampMagnitude(residual,MaximumClaimStretch)*mecanimClaimWeight;
                 SolveArm("L",l,-body.up);SolveArm("R",r,-body.up);
             }
