@@ -17,10 +17,11 @@ namespace Touchline
         public const float CoachZ=35.55f;            // m : entraîneur dos au panneau, face au terrain
         public const float BackdropZ=36.25f;         // m : panneau de fond, devant les panneaux publicitaires (36,5 m)
         const float BackdropWidth=4.4f,BackdropHeight=2.5f; // m
-        const float JournalistGap=.9f,JournalistSide=.6f;   // m : journaliste devant l'entraîneur, à sa gauche vue de la caméra
+        const float JournalistGap=.72f,JournalistSide=.42f;   // m : journaliste devant l'entraîneur, à sa gauche vue de la caméra
         const float CoachFacingToCamera=.35f;        // part de l'orientation de l'entraîneur tournée vers la caméra (0 = vers le journaliste)
         const int CoachHeightCm=182,JournalistHeightCm=175;
         const float MouthBelowHead=.02f,MouthForward=.11f,HeadCentre=.1f; // m depuis l'articulation de la tête
+        const float OwnMicDrop=.1f,OwnMicForward=.14f,OwnMicShare=.6f; // micro ramené sous le menton du journaliste quand il pose sa question (m, part)
         const float MicDistance=.2f,MicLength=.24f,MicHeadRadius=.032f,MicFlagSize=.065f; // m
         // Texture du panneau (px) : damier de mentions répétées, comme un mur de presse.
         const int BackdropPixelsX=512,BackdropPixelsY=288,BackdropColumns=3,BackdropRows=5;
@@ -175,7 +176,7 @@ namespace Touchline
             var coachMouth=coach.Mouth;
             if(journalist!=null){
                 Nod(journalist,talk*NodAngle*.5f*Mathf.Max(0,Mathf.Sin(t*NodSpeed*Mathf.PI)));
-                var own=journalist.Mouth;var target=Vector3.Lerp(coachMouth,own,ask*.75f);
+                var own=journalist.Mouth+Vector3.down*OwnMicDrop+journalist.view.transform.forward*OwnMicForward;var target=Vector3.Lerp(coachMouth,own,ask*OwnMicShare);
                 var from=journalist.upperArmR.position;var axis=(target-from).normalized;
                 var handPos=target-axis*(MicDistance+MicLength);var body=journalist.view.transform;
                 var elbowPos=from+Vector3.down*.24f+body.right*.12f+body.forward*.05f;

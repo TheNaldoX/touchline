@@ -151,7 +151,7 @@ namespace Touchline
             var replies=new string[3];int question=0;interviewQuestion=interviewReply=null;
             string journalist=id.HasBroadcaster?"JOURNALISTE · "+id.broadcaster.ToUpper(French):"JOURNALISTE · TOUCHLINE TV";
             void Ask(){
-                card.Clear();sceneChoices.Clear();set.questionAt=tvSceneTime;interviewQuestion=Core.Career.PressQuestion(context,question);interviewReply=null;
+                card.Clear();sceneChoices.Clear();set.questionAt=tvSceneTime;interviewQuestion=Core.Career.PressQuestion(context,question);
                 interviewSpeaker.userData=journalist;
                 TvInk(Text(card,"QUESTION "+(question+1)+" / 3 · VOTRE RÉPONSE","imm-question-eyebrow"),id.accent);
                 foreach(var tone in InterviewTones){string choice=tone;sceneChoices.Add(()=>Answer(choice));var b=Button(card,PressDepth.Label(tone)+" · « "+Core.Career.PressReply(context,question,tone)+" »",()=>Answer(choice));b.name="imm-answer-"+tone;b.AddToClassList("imm-answer");}
@@ -173,7 +173,7 @@ namespace Touchline
         {
             if(arena!=null&&interviewScreen!=null&&arena.Viewport!=null&&!arena.Viewport.BoundTo(interviewScreen))arena.BindViewport(interviewScreen); // page du match reconstruite (rotation, pli)
             interviewSet.Pose(t);if(interviewSubtitle==null)return;
-            bool reply=interviewReply!=null&&interviewSet.answerAt>=0&&t>=interviewSet.answerAt&&t<interviewSet.talkUntil+.4f;
+            bool reply=interviewReply!=null&&interviewSet.answerAt>=0&&t>=interviewSet.answerAt&&t<interviewSet.talkUntil+.4f&&!(interviewSet.questionAt>interviewSet.answerAt&&t>=interviewSet.questionAt);
             bool asked=!reply&&interviewQuestion!=null&&interviewSet.questionAt>=0&&t>=interviewSet.questionAt;
             interviewSpeaker.text=reply?Career.manager.ToUpper(French):asked?interviewSpeaker.userData as string??"":"";
             interviewSubtitle.text=reply?"« "+interviewReply+" »":asked?interviewQuestion:"";
