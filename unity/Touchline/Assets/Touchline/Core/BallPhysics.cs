@@ -33,7 +33,8 @@ namespace Touchline.Core
             float f=2;if(Math.Abs(to.x)>GoalExit&&to.x!=from.x)f=Math.Min(f,(Math.Sign(to.x)*GoalExit-from.x)/(to.x-from.x));if(Math.Abs(to.z)>TouchExit&&to.z!=from.z)f=Math.Min(f,(Math.Sign(to.z)*TouchExit-from.z)/(to.z-from.z));return Math.Max(0,f);
         }
         // Deceleration (m/s²) of a ball rolling on cut grass (rolling resistance ~0,1 g).
-        public const float GroundRollDeceleration=.95f;
+        // m/s² : décélération d'une balle qui roule sur l'herbe. 0,95 laissait une passe non reprise rouler ~100 m et sortir en touche (51 touches par match) ; 1,5 ramène ~46-48.
+        public const float GroundRollDeceleration=1.5f;
         void RollBall()
         {
             var b=State.ball;b.position+=b.velocity*Step;
