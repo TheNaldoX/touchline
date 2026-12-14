@@ -161,6 +161,7 @@ namespace Touchline.Editor
                 follow.clearFlags=CameraClearFlags.SolidColor;follow.backgroundColor=RenderSettings.fogColor;follow.targetTexture=target;follow.aspect=(float)width/height;
                 // Même post-traitement que la caméra de diffusion (étalonnage BroadcastGrade).
                 follow.GetUniversalAdditionalCameraData().renderPostProcessing=arena.MatchCamera.GetUniversalAdditionalCameraData().renderPostProcessing;
+                bakeMs=renderMs=0;double simulationMs=0;
                 PlayerView.LodCameras.Clear();PlayerView.LodCameras.Add(arena.MatchCamera);PlayerView.LodCameras.Add(follow); // niveau de détail : la caméra la plus proche décide
                 var lodFrames=new int[PlayerView.LodLevels];long broadcastTriangles=0,broadcastCalls=0,legacyTriangles=0;int budgetFrames=0,peakTriangles=0;
                 Vector3 focus=Vector3.zero,focusVelocity=Vector3.zero;float followHeight=3.4f,followHeightVelocity=0,followBack=0,followBackVelocity=0;int count=Mathf.RoundToInt(seconds*Fps);
@@ -179,7 +180,7 @@ namespace Touchline.Editor
                         sim.State.ball.owner=null;sim.State.ball.held=false;sim.State.ball.position=sim.State.ball.previous=new Point(x,0);
                         sim.State.ball.height=sim.State.ball.previousHeight=.11f;
                     }
-                    arena.RenderFrame(1f/Fps);
+                    var frameWatch=System.Diagnostics.Stopwatch.StartNew();arena.RenderFrame(1f/Fps);simulationMs+=frameWatch.Elapsed.TotalMilliseconds;
                     if(cameraCrossing){
                         var position=arena.MatchCamera.transform.position;if(i>0)largestCameraStep=Mathf.Max(largestCameraStep,Vector3.Distance(previousCamera,position));previousCamera=position;
                         var projected=arena.MatchCamera.WorldToViewportPoint(arena.BallDisplayPosition);
@@ -222,6 +223,7 @@ namespace Touchline.Editor
                 File.WriteAllText(Path.Combine(output,"jerk-spikes.txt"),jerkSpikes.ToString());
                 if(budgetFrames>0)File.WriteAllText(Path.Combine(output,"budget-joueurs.txt"),FormattableString.Invariant($"Budget des 22 joueurs vus par la caméra de diffusion ({budgetFrames} images, hors ombres)\ntriangles par joueur : LOD0 {PlayerView.TrianglesAt(0)} · LOD1 {PlayerView.TrianglesAt(1)} · LOD2 {PlayerView.TrianglesAt(2)}\nimages-joueur par niveau : LOD0 {lodFrames[0]} · LOD1 {lodFrames[1]} · LOD2 {lodFrames[2]}\ntriangles par image : moyenne {broadcastTriangles/(double)budgetFrames:0} · max {peakTriangles} (tout en LOD0 : {legacyTriangles/(double)budgetFrames:0})\nappels de rendu par image (joueurs) : {broadcastCalls/(double)budgetFrames:0.0} (+ autant pour la passe d'ombre, sans le flocage)\n"));
                 PlayerView.LodCameras.Clear();
+                File.WriteAllText(Path.Combine(output,"timing.txt"),FormattableString.Invariant($"ms par image (éditeur, rendu logiciel) : simulation+poses {simulationMs/count:0.0} · figeage des maillages (BakeMesh) {bakeMs/count:0.0} · rendu caméras {renderMs/count:0.0}\n"));
                 File.WriteAllText(Path.Combine(output,"metrics.txt"),"pied posé, glissement (m/s) : "+Stats(slides)+"\nà-coup de trajectoire (m/s³) : "+Stats(jerks)+"\nrotation (°/s) : "+Stats(yawRates)+"\n\nglissement par action :\n"+string.Join("\n",slidesByAction.OrderByDescending(x=>x.Value.Count).Select(x=>"  "+x.Key+" : "+Stats(x.Value)))+"\n\nglissement du pied d'appui par action :\n"+string.Join("\n",supportByAction.OrderByDescending(x=>x.Value.Count).Select(x=>"  "+x.Key+" : "+Stats(x.Value)))+"\n\nrotation par action :\n"+string.Join("\n",yawByAction.OrderByDescending(x=>x.Value.Count).Select(x=>"  "+x.Key+" : "+Stats(x.Value)))+"\n");
                 if(cameraCrossing)File.WriteAllText(Path.Combine(output,"metrics.txt"),$"Diagnostic caméra uniquement, joueurs et simulation figés ; trajectoire ballon imposée.\nDéplacement maximal par image : {largestCameraStep:0.000} m à {Fps} i/s.\nBallon dans la zone utile à chaque image. Aucune mesure d'animation ni performance Android.\n");
                 File.WriteAllText(Path.Combine(output,"info.txt"),$"home={home} away={away} seed={seed} start={start} seconds={seconds} fps={Fps} clock_end={sim.State.clock:0.0} score={sim.State.score[0]}-{sim.State.score[1]}{goalNote}\nmecanim={PlayerView.UseMecanim} ready={PlayerView.MecanimReady}\ngraphics={SystemInfo.graphicsDeviceType} {SystemInfo.graphicsDeviceName} {SystemInfo.graphicsDeviceVersion}\n"+diagnostics);
@@ -247,16 +249,17 @@ namespace Touchline.Editor
         }
         // Même principe que NaturalMatchFilm : les maillages animés sont figés
         // (BakeMesh) avant chaque image, car le mode batch ne les met pas à jour seul.
+        static double bakeMs,renderMs; // mesure du temps passé par image (timing.txt)
         static void Capture(Camera camera,RenderTexture target,GameObject root,string path)
         {
             var skins=new List<SkinnedMeshRenderer>();var proxies=new List<GameObject>();var meshes=new List<Mesh>();var previous=RenderTexture.active;Texture2D image=null;
             try{
                 foreach(var skin in root.GetComponentsInChildren<SkinnedMeshRenderer>()){
-                    if(!skin.enabled||!skin.gameObject.activeInHierarchy)continue;var mesh=new Mesh();skin.BakeMesh(mesh,true);meshes.Add(mesh);
+                    if(!skin.enabled||!skin.gameObject.activeInHierarchy)continue;var mesh=new Mesh();var bake=System.Diagnostics.Stopwatch.StartNew();skin.BakeMesh(mesh,true);bakeMs+=bake.Elapsed.TotalMilliseconds;meshes.Add(mesh);
                     var proxy=new GameObject("Baked skin");proxy.layer=skin.gameObject.layer;proxy.transform.SetParent(skin.transform,false);
                     proxy.AddComponent<MeshFilter>().sharedMesh=mesh;proxy.AddComponent<MeshRenderer>().sharedMaterials=skin.sharedMaterials;proxies.Add(proxy);skins.Add(skin);skin.enabled=false;
                 }
-                camera.Render();RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+                var draw=System.Diagnostics.Stopwatch.StartNew();camera.Render();renderMs+=draw.Elapsed.TotalMilliseconds;RenderTexture.active=target;image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
                 image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();File.WriteAllBytes(path,image.EncodeToJPG(88));
             }finally{
                 foreach(var skin in skins)skin.enabled=true;foreach(var proxy in proxies)UnityEngine.Object.DestroyImmediate(proxy);
