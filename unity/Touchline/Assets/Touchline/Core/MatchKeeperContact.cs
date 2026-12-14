@@ -11,7 +11,7 @@ namespace Touchline.Core
         const float KeeperDiveExtensionBase=.40f,KeeperDiveExtensionPerPoint=.010f;
         float KeeperShotContactFraction(Actor keeper,BallState shot)
         {
-            float reaction=.14f+(100-Skill(keeper,"gkReflexes"))*.002f;
+            float reaction=KeeperReactionTime(Skill(keeper,"gkReflexes"))+shot.keeperScreenDelay;
             float reactionFraction=(reaction-(shot.elapsed-Step))/Step;
             float first=0;
             if(reactionFraction>0){
