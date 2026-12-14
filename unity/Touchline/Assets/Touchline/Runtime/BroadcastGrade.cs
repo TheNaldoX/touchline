@@ -4,20 +4,27 @@ using UnityEngine.Rendering.Universal;
 
 namespace Touchline
 {
-    // Étalonnage « télé » léger : un seul passage de post-traitement URP (table de
-    // couleurs 32³ + passe finale). Le soir, tonemapping neutre (les projecteurs ne
-    // saturent plus en blanc) et un bloom discret sur les lampes et panneaux LED.
-    // Désactivé en qualité basse (RenderBudget mode 0) : rendu identique à avant.
+    // Étalonnage « télé » réaliste : tonemapping ACES (filmique, hautes lumières douces) et
+    // exposition compensée, couleurs naturelles peu saturées, vignettage léger. Tout tient dans la
+    // table de couleurs 32³ et la passe finale d'URP (aucune passe en plus). Le soir : bloom discret
+    // sur les lampes et panneaux LED (pyramide au quart). Qualité haute seulement : profondeur de
+    // champ gaussienne sur le fond (tribunes lointaines ; copie de profondeur + 3 passes à
+    // demi-résolution). Désactivé en qualité basse (RenderBudget mode 0) : rendu sans post-traitement.
     public sealed class BroadcastGrade : MonoBehaviour
     {
         public const int LowQuality=0;           // mode « économie » de RenderBudget
         const string QualityKey="render-quality"; // même préférence que RenderBudget
         const int CheckEveryFrames=30;           // relecture de la préférence (≈ 0,5 s)
-        // Jour : un peu plus de contraste et de saturation, blancs légèrement chauds.
-        const float DayContrast=12,DaySaturation=10,DayTemperature=4; // échelles URP (−100…100)
-        // Soir : tonemapping neutre compensé en exposition (IL), bloom au-dessus de 1,05 (HDR : lampes, LED).
-        const float NightExposure=.25f,NightContrast=8,NightSaturation=6;
+        public const int HighQuality=2;          // seul niveau avec profondeur de champ
+        // Exposition (IL) qui compense l'assombrissement des tons moyens par ACES ; contraste et saturation en échelles URP (−100…100).
+        // Réglé hors ligne sur une image de film (ACES appliqué à l'image d'avant) : même éclat des blancs et
+        // des tribunes, ombre du toit non écrasée (contraste négatif = pied de courbe relevé).
+        const float DayExposure=1.55f,DayContrast=-12,DaySaturation=14,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
+        const float NightExposure=1.55f,NightContrast=-8,NightSaturation=12;
         const float BloomThreshold=1.05f,BloomIntensity=.35f,BloomScatter=.55f;
+        const float VignetteIntensity=.2f,VignetteSmoothness=.45f; // bords de l'image légèrement assombris (objectif de caméra)
+        // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
+        const float DofStart=85f,DofEnd=190f,DofMaxRadius=.8f;
 
         Camera target;VolumeProfile profile;Volume volume;int frames;
         public bool Night{get;private set;}
@@ -30,17 +37,28 @@ namespace Touchline
             grade.Apply();return grade;
         }
         public static bool Enabled(int quality)=>quality>LowQuality;
+        // Résumé du profil (tests sans référence à URP) : tonemapping ACES, profondeur de champ active, bloom présent.
+        public static (bool aces,bool depthOfField,bool bloom) Describe(bool night)
+        {
+            var p=Profile(night);
+            try{return (p.TryGet<Tonemapping>(out var t)&&t.mode.value==TonemappingMode.ACES,p.TryGet<DepthOfField>(out var d)&&d.active,p.TryGet<Bloom>(out _));}
+            finally{if(Application.isPlaying)Destroy(p);else DestroyImmediate(p);}
+        }
 
         public static VolumeProfile Profile(bool night)
         {
             var profile=ScriptableObject.CreateInstance<VolumeProfile>();profile.name=night?"Broadcast grade · night":"Broadcast grade · day";
             var colour=profile.Add<ColorAdjustments>(true);
             colour.contrast.Override(night?NightContrast:DayContrast);colour.saturation.Override(night?NightSaturation:DaySaturation);
+            colour.postExposure.Override(night?NightExposure:DayExposure);
+            profile.Add<Tonemapping>(true).mode.Override(TonemappingMode.ACES);
+            var vignette=profile.Add<Vignette>(true);vignette.intensity.Override(VignetteIntensity);vignette.smoothness.Override(VignetteSmoothness);
             if(night){
-                profile.Add<Tonemapping>(true).mode.Override(TonemappingMode.Neutral);colour.postExposure.Override(NightExposure);
                 var bloom=profile.Add<Bloom>(true);bloom.threshold.Override(BloomThreshold);bloom.intensity.Override(BloomIntensity);bloom.scatter.Override(BloomScatter);
                 bloom.highQualityFiltering.Override(false);bloom.downscale.Override(BloomDownscaleMode.Quarter); // pyramide réduite : coût mobile limité
             }else profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature);
+            var dof=profile.Add<DepthOfField>(true);dof.mode.Override(DepthOfFieldMode.Gaussian);dof.gaussianStart.Override(DofStart);dof.gaussianEnd.Override(DofEnd);
+            dof.gaussianMaxRadius.Override(DofMaxRadius);dof.highQualitySampling.Override(false);dof.active=false; // activée par Apply en qualité haute
             return profile;
         }
 
@@ -53,7 +71,8 @@ namespace Touchline
         }
         void Apply()
         {
-            bool on=Enabled(PlayerPrefs.GetInt(QualityKey,1));
+            int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality);
+            if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)&&dof.active!=(quality>=HighQuality))dof.active=quality>=HighQuality;
             if(volume!=null&&volume.enabled!=on)volume.enabled=on;
             if(target!=null){var data=target.GetUniversalAdditionalCameraData();if(data.renderPostProcessing!=on)data.renderPostProcessing=on;}
         }

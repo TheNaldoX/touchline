@@ -5,7 +5,7 @@ namespace Touchline.Core {
  public partial class Career {
   string CommercialMessageReference(CommercialDeal d)=>"commercial/"+club+"/"+Uri.EscapeDataString(d.slot??"")+"/"+Uri.EscapeDataString(d.name??"")+"/"+d.counterDay+"/"+d.asking+"/"+d.years;
   static string ApproachMessageReference(JobApproach o)=>"manager-approach/"+o.club+"/"+o.offered+"/"+o.until;
-  public bool CanSignCommercialQuote(CommercialDeal d)=>world!=null&&world.managerStatus=="employed"&&d!=null&&world.sponsors.Contains(d)&&(d.status=="accepted"||d.status=="counter")&&d.asking>0&&!world.sponsors.Any(s=>s.slot==d.slot&&s.status=="signed"&&s.until>life.day);
+  public bool CanSignCommercialQuote(CommercialDeal d)=>world!=null&&world.managerStatus=="employed"&&d!=null&&world.sponsors.Contains(d)&&(d.status=="accepted"||d.status=="counter")&&d.asking>0&&!SponsorSlotLocked(d.slot);
   public CommercialDeal PendingCommercialAgreement(ClubMessage m){
    if(m?.action!="finance"||world==null||world.managerStatus!="employed"||!(m.subject=="Proposition acceptée"||m.subject=="Contre-proposition"))return null;
    var candidates=world.sponsors.Where(d=>CanSignCommercialQuote(d)&&(!string.IsNullOrEmpty(m.reference)?m.reference==CommercialMessageReference(d):m.day==d.counterDay-3&&(m.text?.StartsWith(d.name+" propose ",StringComparison.Ordinal)??false))).Take(2).ToArray();return candidates.Length==1?candidates[0]:null;

@@ -75,7 +75,7 @@ namespace Touchline
         // lumière renvoyée par la pelouse au soleil et les tribunes. Calcul en linéaire.
         // Réglé sur les films : avec l'ambiance seule (× 0,6) l'ombre était presque noire
         // (vert 33 contre 115 au soleil) ; × 1,3 donne ≈ 50, lisible comme à la télévision.
-        const float ShadeFill=1.3f; // lumière à l'ombre / ambiance de la scène (linéaire)
+        const float ShadeFill=1.45f; // lumière à l'ombre / ambiance de la scène (linéaire) ; 1,45 : ombre du toit moins bouchée sous ACES
         public static Color ShadeTint()
         {
             float Channel(float ambient)=>Mathf.LinearToGammaSpace(Mathf.GammaToLinearSpace(ambient)*ShadeFill);

@@ -26,6 +26,16 @@ namespace Touchline
             upperReaction=null;if(!BroadcastGrade.Enabled(PlayerPrefs.GetInt("render-quality",1)))return;
             upperReaction=new CrowdReaction(upper,rig);upperReaction.Observe(Simulation,false);
         }
+        // Public : variation de teinte par supporter (StadiumAtmosphere.JitterTexture), mêmes matières et appels de rendu.
+        Texture2D[] crowdJitter;
+        Material[] CrowdMaterials(Color[] palette,Color light)
+        {
+            crowdJitter??=new[]{StadiumAtmosphere.JitterTexture(false),StadiumAtmosphere.JitterTexture(true)};
+            var materials=new Material[palette.Length];
+            for(int i=0;i<palette.Length;i++){bool hue=StadiumAtmosphere.HueJitter(i);var c=palette[i]*light/StadiumAtmosphere.JitterMean(hue);c.a=1;var m=PlayerView.Material(c);m.mainTexture=crowdJitter[hue?1:0];materials[i]=m;}
+            return materials;
+        }
+        void DisposeCrowdJitter(){if(crowdJitter==null)return;foreach(var t in crowdJitter)DisposeArenaObject(t);crowdJitter=null;}
         // Taches sombres sous les joueurs et le ballon (ContactShadows), un appel de rendu.
         void BuildContactShadows()
         {

@@ -33,7 +33,7 @@ namespace Touchline.Core
         public List<Employment> contracts=new List<Employment>();public List<ScoutReport> reports=new List<ScoutReport>();
         public List<ScoutMission> scoutMissions=new List<ScoutMission>();
         public List<TransferOffer> offers=new List<TransferOffer>();public List<YouthPath> youth=new List<YouthPath>();
-        public List<CommercialDeal> sponsors=new List<CommercialDeal>();public List<PressAppearance> press=new List<PressAppearance>();
+        public List<CommercialDeal> sponsors=new List<CommercialDeal>();public uint sponsorSeed;public List<PressAppearance> press=new List<PressAppearance>();
         public int ticket=30,capacity=25000,lastTicketDay=-7;public long debt,transferSpent;public float supporterTrust=70;
         // Compact save (CompactSave.cs). Filled only while a save is written
         // and emptied again when it is loaded: rosterChanges, contracts and
@@ -260,7 +260,7 @@ namespace Touchline.Core
             RecordClubSeason(db);ManagerSeasonReputation(db);
             foreach(var d in world.divisions){var table=Table(d.id);if(table.Count>0){world.honours.Add(new Honour{year=world.year,club=table[0].club,competition=d.id});d.clubs=table.Select(t=>t.club).ToList();}}
             AiStatsSeasonEnd(db);
-            FoSeasonEnd(db);
+            SponsorSeasonEnd(db);FoSeasonEnd(db);
             ApplyMeritRevenue(db);
             // Direct exchanges between loaded adjacent tiers. Association-specific play-offs are documented separately.
             var exchanges=new List<Tuple<Division,Division,List<string>,List<string>>>();

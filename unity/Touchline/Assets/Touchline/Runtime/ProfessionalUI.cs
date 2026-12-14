@@ -197,10 +197,7 @@ namespace Touchline
             Text(payroll,"Plafond des salaires bruts joueurs : "+Money(Core.Career.MonthlySalary(Career.WageBudget))+" / mois. Il tient compte des coûts employeur.","muted");
             Text(payroll,Career.OperatingCostSource(Database),"footnote");
             return;}
-            if(financeTab=="Partenaires"){
-            Heading(s,"Vos partenaires");Text(s,"Entreprises fictives et montants simulés, dimensionnés aux recettes du club. Un engagement actif par emplacement.","muted");
-            for(int i=0;i<w.sponsors.Count;i++){int index=i;var d=w.sponsors[i];var card=Card(s);Text(card,d.name+" · "+(d.status=="offer"?"À négocier":OfferStatus(d.status)),"section-title");Text(card,Money(d.annual)+" / an · "+d.years+" ans");if(d.status=="signed")Text(card,"Échéance : "+Touchline.Core.Career.Epoch.AddDays(d.until).ToString("dd MMM yyyy",French));else if(d.status!="expired"){var amount=new LongField("Demande annuelle (€)"){value=d.asking>0?d.asking:d.annual};card.Add(amount);var years=new IntegerField("Durée (1 à 5 ans)"){value=d.years};card.Add(years);Button(card,"Négocier",()=>RunDecision(()=>Career.NegotiateSponsor(index,amount.value,years.value)));if(d.status=="accepted"||d.status=="counter")Button(card,"Signer à "+Money(d.asking)+" / an",()=>RunDecision(()=>Career.SignSponsor(index))).AddToClassList("primary");}}
-            return;}
+            if(financeTab=="Partenaires"){SponsorshipWorkspace(s);return;}
             if(w.debt>0){var debt=new LongField("Rembourser (€)"){value=Math.Min(w.debt,Math.Max(0,Career.life.cash/10))};s.Add(debt);Button(s,"Rembourser la dette",()=>RunDecision(()=>Career.RepayDebt(debt.value)));}
             Heading(s,"Mouvements comptables");
             var recent=Career.life.ledger.Where(i=>i.day>Career.life.day-30&&i.day<=Career.life.day).ToArray();var flow=Row(s,"metric-grid");
