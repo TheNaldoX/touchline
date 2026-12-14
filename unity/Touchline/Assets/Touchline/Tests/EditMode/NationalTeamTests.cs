@@ -12,9 +12,9 @@ namespace Touchline.Tests
         static readonly string[] Uefa={"France","Spain","Italy","Germany","Portugal","Netherlands","Belgium","England","Sweden","Norway","Denmark","Poland","Croatia","Switzerland"};
         static readonly string[] Others={"Morocco","Senegal","Nigeria","Ghana","Algeria","Egypt","Brazil","Argentina","Uruguay","Colombia","Chile","USA","Mexico","Canada","Panama","Japan","Korea Republic","Australia","Qatar","New Zealand"};
         Database db;Career c;
-        static Database NewNationalDatabase()
+        static Database NewNationalDatabase(params string[] extra)
         {
-            var d=ManagementTestKit.NewDatabase();var nations=Uefa.Concat(Others).ToArray();var list=new List<PlayerData>();
+            var d=ManagementTestKit.NewDatabase();var nations=Uefa.Concat(Others).Concat(extra).ToArray();var list=new List<PlayerData>();
             for(int i=0;i<nations.Length;i++)for(int k=0;k<24;k++){
                 int n=list.Count;list.Add(new PlayerData{id="n"+n,name="Joueur "+nations[i]+" "+k,team="c"+(n%4),nationality=nations[i],age=26,rating=82-i,potential=82-i,fitness=100,morale=75,wage=5000,value=1000000,
                     position=k<3?"GB":k<10?"DEF":k<17?"MIL":"ATT",positions=new[]{k<3?"GK":k<10?"CB":k<17?"CM":"ST"},attributes=ManagementTestKit.AttributeKeys.Select(key=>new AttributeValue{key=key,value=60}).ToArray()});
@@ -56,10 +56,11 @@ namespace Touchline.Tests
         }
         [Test] public void SmallConfederationsQualifyDirectlyAndLargeOnesPlayGroups()
         {
-            c.NationalDayForTests(db);var afcon=c.NationalStateView.comps.First(x=>x.id=="QAFCON2027-CAF");Assert.IsTrue(afcon.finished);Assert.AreEqual(6,afcon.qualified.Count);
+            c.NationalDayForTests(db);var afcon=c.NationalStateView.comps.First(x=>x.id=="QAFCON2027-CAF");Assert.IsTrue(afcon.finished);Assert.AreEqual(6,afcon.qualified.Count+c.TournamentHosts("AFCON",2027).Count(x=>afcon.field.Contains(x)||afcon.qualified.Contains(x)||true),"hôte qualifié d'office + qualifiés");
             c.world.year=2029;c.NationalStateView.seasonBuilt=-1;c.NationalDayForTests(db);var uefa=c.NationalStateView.comps.First(x=>x.id=="QWC2030-UEFA");
-            Assert.AreEqual(3,uefa.groups.Count);Assert.AreEqual(14,uefa.groups.Sum(g=>g.nations.Count));Assert.AreEqual(12,uefa.slots);
-            Assert.AreEqual(2*10+12,c.NationalStateView.fixtures.Count(f=>f.comp==uefa.id));   // deux groupes de 5 (simple) + un groupe de 4 (aller-retour)
+            Assert.AreEqual(3,uefa.groups.Count);Assert.AreEqual(12,uefa.groups.Sum(g=>g.nations.Count),"l'Espagne et le Portugal, hôtes, ne jouent pas les qualifications");Assert.AreEqual(10,uefa.slots);
+            Assert.IsFalse(uefa.field.Contains("Spain")||uefa.field.Contains("Portugal"));
+            Assert.AreEqual(3*12,c.NationalStateView.fixtures.Count(f=>f.comp==uefa.id));   // trois groupes de 4 (aller-retour)
             Assert.IsTrue(c.NationalStateView.fixtures.Where(f=>f.comp==uefa.id).All(f=>c.NationalMatchdays(2029).Take(6).Contains(f.day)));
         }
         void RunToWorldCup()
@@ -69,7 +70,7 @@ namespace Touchline.Tests
         [Test] public void WorldCupFieldHasEightGroupsAndAKnockoutWithDraws()
         {
             RunToWorldCup();var wc=c.NationalStateView.comps.First(x=>x.id=="WC2030");
-            Assert.AreEqual(32,wc.field.Count);Assert.AreEqual(8,wc.groups.Count);Assert.IsTrue(wc.groups.All(g=>g.nations.Count==4));
+            Assert.AreEqual(32,wc.field.Count);CollectionAssert.IsSubsetOf(new[]{"Spain","Portugal","Morocco"},wc.field);Assert.AreEqual(8,wc.groups.Count);Assert.IsTrue(wc.groups.All(g=>g.nations.Count==4));
             Assert.AreEqual(8*6,c.NationalStateView.fixtures.Count(f=>f.comp=="WC2030"));
             Jump(2030,7,10);
             Assert.IsTrue(wc.finished);Assert.IsFalse(string.IsNullOrEmpty(wc.champion));var final=c.NationalStateView.fixtures.Where(f=>f.comp=="WC2030"&&f.knockout).OrderBy(f=>f.round).Last();
@@ -160,6 +161,66 @@ namespace Touchline.Tests
             var copy=UnityEngine.JsonUtility.FromJson<NationalState>(UnityEngine.JsonUtility.ToJson(c.NationalStateView));
             Assert.AreEqual(c.NationalStateView.ratings.Count,copy.ratings.Count);Assert.AreEqual(c.NationalStateView.fixtures.Count,copy.fixtures.Count);Assert.AreEqual("France",copy.managed);CollectionAssert.AreEqual(c.NationalStateView.squad,copy.squad);
             var old=UnityEngine.JsonUtility.FromJson<CareerWorld>("{\"year\":2026}");Assert.IsNotNull(old.national);Assert.AreEqual(0,old.national.fixtures.Count);
+        }
+        [Test] public void HostsQualifyAndReceiveAtHome()
+        {
+            RunToWorldCup();var wc=c.NationalStateView.comps.First(x=>x.id=="WC2030");CollectionAssert.AreEquivalent(new[]{"Spain","Portugal","Morocco"},wc.hosts);
+            foreach(var f in c.NationalStateView.fixtures.Where(f=>f.comp=="WC2030")){
+                bool hostHome=wc.hosts.Contains(f.home),hostAway=wc.hosts.Contains(f.away);
+                if(hostHome||hostAway){Assert.IsFalse(f.neutral);Assert.IsTrue(hostHome);}else Assert.IsTrue(f.neutral);
+            }
+            Assert.AreEqual(3,wc.groups.Select(g=>g.nations.Count(x=>wc.hosts.Contains(x))).Count(k=>k>0)>=3?3:0,"les hôtes sont répartis (têtes de série)");
+        }
+        [Test] public void UnknownEditionsGetADeterministicHostFromTheConfederation()
+        {
+            c.NationalDayForTests(db);var h=c.TournamentHosts("EURO",2036);CollectionAssert.AreEqual(h,c.TournamentHosts("EURO",2036));Assert.AreEqual(2,h.Count);Assert.IsTrue(h.All(x=>Career.NationConfederation(x)=="UEFA"));
+        }
+        [Test] public void EloCalibrationKeepsTheTopBelowTheCeilingAfterManySeasons()
+        {
+            c.NationalDayForTests(db);for(int y=2026;y<2034;y++){c.world.year=y;c.NationalStateView.seasonBuilt=-1;Jump(y,10,1);Jump(y+1,1,15);Jump(y+1,3,30);Jump(y+1,7,10);}
+            var r=c.NationalRanking();Assert.Less(r[0].elo,2150f,"le sommet reste autour de 2000-2100");Assert.Greater(r.Last().elo,Career.EloFloor-150f);
+            Assert.AreEqual(Career.EloKWorldCup,60f);Assert.AreEqual(100f,Career.NationalHomeElo);
+        }
+        [Test] public void PlayoffsDecideTheLastSpotsWithSemiFinalAndFinal()
+        {
+            db=NewNationalDatabase("Scotland","Wales","Republic of Ireland","Ukraine","Serbia","Greece","Romania","Hungary","Czechia","Slovakia","Slovenia","Finland","Iceland","Austria","Albania","Kosovo");c=ManagementTestKit.NewCareer(db);
+            c.NationalDayForTests(db);c.world.year=2027;c.NationalStateView.seasonBuilt=-1;c.NationalDayForTests(db);var q=c.NationalStateView.comps.First(x=>x.id=="QEURO2028-UEFA");
+            var hosts=c.TournamentHosts("EURO",2028);Assert.AreEqual(4,hosts.Count);Assert.AreEqual(20,q.slots);Assert.IsTrue(hosts.All(h=>!q.field.Contains(h)));
+            Jump(2027,12,1);Assert.AreEqual(1,q.stage);Assert.AreEqual(1,q.playoffs);Assert.AreEqual(19,q.qualified.Count);Assert.IsFalse(q.finished);
+            var semis=c.NationalStateView.fixtures.Where(f=>f.comp==q.id&&f.knockout&&f.round==1).ToList();Assert.AreEqual(2,semis.Count);Assert.IsTrue(semis.All(f=>f.leg==0));
+            Jump(2028,3,22);Assert.AreEqual(2,q.stage);var final=c.NationalStateView.fixtures.Where(f=>f.comp==q.id&&f.knockout&&f.round==2).ToList();Assert.AreEqual(1,final.Count);
+            Jump(2028,3,30);Assert.IsTrue(q.finished);Assert.AreEqual(20,q.qualified.Count);Assert.AreEqual(20,q.qualified.Distinct().Count());Assert.AreEqual(final[0].winner,q.qualified.Last());
+        }
+        [Test] public void TwoLegTiesUseAggregateAndAwayLegDecides()
+        {
+            c.NationalDayForTests(db);var n=c.NationalStateView;var commit=typeof(Career).GetMethod("CommitNational",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            var l1=new NationalFixture{id="t1",comp="T",home="France",away="Spain",tie="x",knockout=true,leg=1};var l2=new NationalFixture{id="t2",comp="T",home="Spain",away="France",tie="x",knockout=true,leg=2};n.fixtures.Add(l1);n.fixtures.Add(l2);
+            commit.Invoke(c,new object[]{l1,2,0,false});Assert.IsNull(l1.winner,"aller : pas de vainqueur");commit.Invoke(c,new object[]{l2,2,0,false});
+            Assert.IsTrue(l2.penHome+l2.penAway>0,"2-2 cumulé : tirs au but");Assert.IsNotNull(l2.winner);Assert.AreEqual(0,l2.penHome+l2.penAway>0?0:1);
+            var l3=new NationalFixture{id="t3",comp="T",home="France",away="Spain",tie="y",knockout=true,leg=1};var l4=new NationalFixture{id="t4",comp="T",home="Spain",away="France",tie="y",knockout=true,leg=2};n.fixtures.Add(l3);n.fixtures.Add(l4);
+            commit.Invoke(c,new object[]{l3,3,0,false});commit.Invoke(c,new object[]{l4,1,0,false});Assert.AreEqual("France",l4.winner);Assert.AreEqual(0,l4.penHome+l4.penAway);
+        }
+        [Test] public void NationalTacticContextSwapsAndRestoresTheClubTactic()
+        {
+            c.NationalDayForTests(db);var club=c.tactic;club.pressing=.31f;c.AppointNationalManager(db,"France");Assert.AreEqual(.31f,c.NationalTactic().pressing,.001f,"copie du club à la nomination");
+            c.SetTacticContext(true);c.tactic.pressing=.9f;Assert.AreEqual(.9f,c.NationalTactic().pressing,.001f);c.SetTacticContext(false);
+            Assert.AreEqual(.31f,c.tactic.pressing,.001f);Assert.AreEqual(.9f,c.NationalTactic().pressing,.001f);c.SetTacticContext(false);Assert.AreEqual(.31f,c.tactic.pressing,.001f);
+        }
+        [Test] public void NationalTacticContextShowsAndEditsTheNationalEleven()
+        {
+            c.NationalDayForTests(db);c.AppointNationalManager(db,"France");var club=c.lineup.ToArray();
+            c.SetTacticContext(true,db);var xi=c.lineup.ToArray();var squad=c.NationalSquadIds(db);
+            Assert.IsTrue(xi.All(squad.Contains),"onze de la sélection");Assert.IsTrue(c.InNationalContext);
+            var bench=squad.First(id=>!xi.Contains(id)&&c.LineupRestriction(db,3,id)==null);c.AssignTacticalPlayer(db,3,bench);Assert.AreEqual(bench,c.lineup[3]);
+            var edited=c.lineup.ToArray();c.SetTacticContext(false,db);
+            CollectionAssert.AreEqual(club,c.lineup);CollectionAssert.AreEqual(edited,c.NationalLineup(db));
+        }
+        [Test] public void ArenaMatchIsRecordedThroughRecordMatchWithoutTouchingTheClubLineup()
+        {
+            c.NationalDayForTests(db);c.AppointNationalManager(db,"France");var f=c.NextNationalFixture();c.life.day=f.day;c.life.nextFixture=int.MaxValue;c.NationalDayForTests(db);
+            var club=c.lineup;var sim=c.StartNationalArenaMatch(db,9);Assert.AreSame(sim.State,c.match);Assert.Throws<InvalidOperationException>(()=>c.AdvanceDay(db));
+            sim.PlayToEnd();c.RecordMatch(db);Assert.IsTrue(f.played);Assert.IsTrue(f.viaEngine);CollectionAssert.AreEqual(club,c.lineup);Assert.AreEqual(11,c.NationalStateView.lineup.Count);
+            Assert.AreEqual("#1d3f8f",Career.NationColor("France"));Assert.IsNull(Career.NationColor("c1"));
         }
     }
 }

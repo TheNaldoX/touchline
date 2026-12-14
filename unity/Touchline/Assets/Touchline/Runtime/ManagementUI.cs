@@ -36,7 +36,7 @@ namespace Touchline
         void RunDecision(Action action)=>RunDecision(action,Message);
         bool deferNextSave;
         void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);if(deferNextSave){deferNextSave=false;QueuePreferenceSave();}else SaveSoon();if(!delegatingMatch)Build();}catch(Exception e){onError(e.Message);}}
-        void CloseFinishedMatch(){if(Career.match?.finished!=true)return;Career.RecordMatch(Database);Career.lineup=Career.match.actors.Where(p=>p.side==0).OrderBy(p=>p.slot).Select(p=>p.id).ToArray();Career.match=null;if(arena!=null)Destroy(arena.gameObject);arena=null;}
+        void CloseFinishedMatch(){if(Career.match?.finished!=true)return;bool national=Career.match.homeSquad.Count>0;Career.RecordMatch(Database);if(!national)Career.lineup=Career.match.actors.Where(p=>p.side==0).OrderBy(p=>p.slot).Select(p=>p.id).ToArray();Career.match=null;if(arena!=null)Destroy(arena.gameObject);arena=null;}
         void ContinueDay()
         {
             if(Time.unscaledTime<continueAllowedAt)return;continueAllowedAt=Time.unscaledTime+.4f;

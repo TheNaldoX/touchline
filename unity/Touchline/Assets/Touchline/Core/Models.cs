@@ -194,7 +194,7 @@ namespace Touchline.Core
         public string[] lineup;
         public MatchState match;
         public bool revealAttributes;
-        public void BindMatchTactic(){if(match!=null&&(match.actors==null||match.actors.Length!=22))match=null;if(match!=null)match.homeTactic=tactic;}
+        public void BindMatchTactic(){if(match!=null&&match.homeSquad.Count>0)return;if(match!=null&&(match.actors==null||match.actors.Length!=22))match=null;if(match!=null)match.homeTactic=tactic;}
         public static string[] Select(Database db, string club, Tactic tactic)=>SelectFrom(db.Squad(club),tactic);
         // Meme choix a partir d'une liste de joueurs quelconque (selection nationale) ; la liste donnee n'est pas modifiee.
         public static string[] SelectFrom(IEnumerable<PlayerData> pool, Tactic tactic)
