@@ -37,6 +37,8 @@ static class P{
   bool saveCheck=a.Contains("--savecheck")||a.Contains("--savebench");string dbText=File.ReadAllText(FindDatabase());
   // --savecheck : base lue comme dans Unity (JsonUtility simulé), pour comparer les formats de sauvegarde à l'identique.
   var db=saveCheck?UnityEngine.JsonUtility.FromJson<Database>(dbText):JsonSerializer.Deserialize<Database>(dbText,new JsonSerializerOptions{IncludeFields=true});
+  // Tenues et partenaires réels 2026-27 (comme TouchlineCatalogue dans Unity) ; --no-kits pour l'ancien comportement.
+  {var kits=Path.Combine(Path.GetDirectoryName(FindDatabase()),"kits-2026-27.json");if(!a.Contains("--no-kits")&&File.Exists(kits))KitCatalog.Shared=new KitCatalog(UnityEngine.JsonUtility.FromJson<KitCatalogFile>(File.ReadAllText(kits)),db.clubs);}
   // Catalogue importé, sauf diagnostic explicite de la version 0.61.
   var genWatch=System.Diagnostics.Stopwatch.StartNew();withGenerated=a.Contains("--legacy-generated");int generatedPlayers=withGenerated?AppendGenerated(db):0;
   Console.WriteLine($"Base : {db.leagues.Length} ligues, {db.clubs.Length} clubs, {db.players.Length} joueurs ({generatedPlayers} générés en {genWatch.ElapsedMilliseconds} ms)");

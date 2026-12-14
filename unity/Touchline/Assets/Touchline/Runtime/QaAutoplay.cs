@@ -77,6 +77,7 @@ namespace Touchline
             if(!careerSelected){QaProbe.Mark("ERROR","career not created");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("bureau");
             if(QaProbe.TextValue("-qa-scenario","")=="national"){yield return QaNationalRoutine(metrics,pass);yield break;} // parcours « sélection » (QaNationalScenario.cs)
+            if(QaProbe.TextValue("-qa-scenario","")=="sponsors"){yield return QaSponsorRoutine(metrics,pass);yield break;} // parcours « partenariats » (QaSponsorScenario.cs)
             foreach(var screen in new[]{"Effectif","Direction","Statistiques","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}
             yield return QaScreen("Tactique-roles",()=>{tacticalTab="Rôles";Navigate("Tactique");});tacticalTab="Composition";
             yield return QaScreen("Tactique-phases",()=>{tacticalTab="Phases";Navigate("Tactique");});

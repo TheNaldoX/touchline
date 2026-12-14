@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installe l'APK QA dans l'émulateur et lance le parcours automatique deux fois (déplié puis plié).
 # Usage : run-emulator.sh <apk> <dossier-sortie>. Variables : QA_MATCH_SECONDS, QA_MATCH_SECONDS_FOLDED, QA_PROFILER,
-# QA_SCENARIO (national : match de sélection complet, voir Runtime/QaNationalScenario.cs).
+# QA_SCENARIO (national : match de sélection complet, voir Runtime/QaNationalScenario.cs ; sponsors : écrans de partenariats, QaSponsorScenario.cs).
 set -u
 APK=$1; OUT=$2; PKG=fr.personal.touchline.unity
 SECS=${QA_MATCH_SECONDS:-100}; SECS_FOLDED=${QA_MATCH_SECONDS_FOLDED:-45}; PROFILER=${QA_PROFILER:-0}; SCENARIO=${QA_SCENARIO:-}
