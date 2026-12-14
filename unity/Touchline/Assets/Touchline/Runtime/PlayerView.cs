@@ -40,7 +40,7 @@ namespace Touchline
         // autoritaire, n'ait pas à rattraper ce retard (jusqu'à ~0,2 m à 5 m/s).
         float contactRelease,contactReleaseVelocity;Vector3 rootLag,lastBallPosition;
         const float ContactReleaseRise=.05f,ContactReleaseFall=.1f,PressIntentRadius=2.5f; // s de lissage critique ; m : distance au ballon d'un pressing qui s'annonce
-        Point lastAuthoritative;const float HoldPositionTolerance=1e-5f; // m : position simulée affichée considérée inchangée
+        Point lastAuthoritative;readonly PausedPoseCache pauseInputs=new PausedPoseCache();const float HoldPositionTolerance=1e-5f; // m : position simulée affichée considérée inchangée
         // Geste à son instant d'entrée : réception du corps, glissade ou duel aérien dont l'horloge physique n'a pas encore avancé.
         public static bool ZeroProgressEntry(Actor actor,float remaining)=>
             MatchSimulation.IsBodyControl(actor)&&remaining>=MatchSimulation.BodyControlDuration(actor.actionKind)-ZeroProgressEpsilon||
@@ -149,7 +149,10 @@ namespace Touchline
             var p=rootCurve.Position(actor.previous,actor.position,MatchSimulation.Step,alpha);
             // Image sans aucune progression physique (geste à progression nulle, position simulée inchangée) : rien n'est dû au temps
             // d'affichage seul. La pose entière, la racine lissée et les états (appuis, fondus) restent ceux de l'image précédente.
-            bool physicalHold=initialized&&ZeroProgressEntry(actor,actionTime)&&Mathf.Abs(p.x-lastAuthoritative.x)<=HoldPositionTolerance&&Mathf.Abs(p.z-lastAuthoritative.z)<=HoldPositionTolerance;
+            // Image en pause (dt nul, mêmes entrées que l'image précédente) : même règle, la pose ne bouge pas.
+            bool inputsChanged=pauseInputs.NeedsUpdate(0,actor,ballPosition,context);
+            bool sameRoot=Mathf.Abs(p.x-lastAuthoritative.x)<=HoldPositionTolerance&&Mathf.Abs(p.z-lastAuthoritative.z)<=HoldPositionTolerance;
+            bool physicalHold=initialized&&sameRoot&&(ZeroProgressEntry(actor,actionTime)||dt<=0&&!inputsChanged);
             lastAuthoritative=p;if(physicalHold)return;
             transform.position=new Vector3(p.x,0,p.z);
             poseVelocity=rootCurve.Velocity(actor.previous,actor.position,MatchSimulation.Step,alpha);float poseSpeed=poseVelocity.Length;
