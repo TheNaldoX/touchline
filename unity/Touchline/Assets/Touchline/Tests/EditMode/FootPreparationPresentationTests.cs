@@ -36,7 +36,10 @@ namespace Touchline.Tests
                 TestContext.WriteLine($"{fps}Hz {stature}cm yaw={maxYawRate:F3}deg/s settledFootStep={maxSettledFootStep:F5}m");
                 for(int i=Mathf.Max(0,worst-3);i<=Mathf.Min(trace.Count-1,worst+2);i++)TestContext.WriteLine(trace[i]);
                 Assert.LessOrEqual(maxYawRate,361,"Preparation uses the bounded locomotion turn instead of exponential contact snapping");
-                Assert.Less(maxSettledFootStep,.035f+3f/fps,"A stopped pivot must step through its supports");
+                // Seuil en mètres à la taille standard : un pas de replacement dure le même temps pour tous (FootStepDuration) et sa longueur suit
+                // la longueur de jambe, donc la vitesse du pied d'un joueur plus grand croît avec son échelle (200 cm : 0,143 m par image à 30 Hz
+                // pour 0,135 m). Le seuil suit l'échelle au-dessus de la taille standard, jamais en dessous.
+                Assert.Less(maxSettledFootStep,(.035f+3f/fps)*Mathf.Max(1f,root.transform.localScale.y),"A stopped pivot must step through its supports");
                 Assert.Less(Mathf.Abs(Mathf.DeltaAngle(root.transform.eulerAngles.y,direction*180)),4);
             }finally{Object.DestroyImmediate(root);}
         }

@@ -42,7 +42,7 @@ namespace Touchline.Tests
                         if(time>=.48f&&frame>0&&speed>maximum[j]){maximum[j]=speed;if(j==4)worst=frame;}
                         previous[j]=joints[j].position;
                     }
-                    trace.Add($"t={time:F4} footL={previous[4]} footR={previous[5]} kneeL={previous[2]} {view.MotionDiagnostics}");
+                    trace.Add($"t={time:F4} a={actor.action} footL={previous[4].ToString("F3")} v={maximum[4]:F2} hips={joints[0].position.ToString("F3")} {view.MotionDiagnostics}");
                     Assert.AreEqual(Vector3.zero,go.transform.position);
                     Assert.That(Vector3.Distance(joints[0].position,joints[2].position)+Vector3.Distance(joints[2].position,joints[4].position),Is.EqualTo(limbL).Within(.0001f));
                     Assert.That(Vector3.Distance(joints[1].position,joints[3].position)+Vector3.Distance(joints[3].position,joints[5].position),Is.EqualTo(limbR).Within(.0001f));

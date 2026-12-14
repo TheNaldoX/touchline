@@ -36,6 +36,8 @@ namespace Touchline.Tests
             TestContext.WriteLine($"Natural goal at {goal.time:0.0}s, scorer {goal.player}, full-duration restart {match.State.restart:0.0}s");
         }
 
+        const float MaximumPlantStep=.9f;    // m à la taille standard : un pas d'appui depuis la foulée d'approche
+        const float MaximumPlantedSlide=.05f; // m : glissement toléré du pied d'appui posé, jusqu'au contact
         [TestCase(false)][TestCase(true)]
         public void PlantFromApproachRemainsStableThroughoutKickWindup(bool left)
         {
@@ -48,14 +50,23 @@ namespace Touchline.Tests
                 bool kickName=PlayerView.HumanSidesSwapped?!left:left;
                 var support=view.FootPosition(!kickName);actor.previous=actor.position;actor.velocity=new Point();actor.action="kick";actor.actionKind="pass";actor.actionSequence=1;
                 var ball=new Vector3(actor.position.x,.11f,actor.position.z+.42f);actor.actionTarget=new Point(ball.x,ball.z);actor.actionHeight=ball.y;
-                float maximumSlide=0;TestContext.WriteLine($"entry support={support-go.transform.position} kick={view.FootPosition(kickName)-go.transform.position} ball={ball-go.transform.position} {view.MotionDiagnostics}");
+                // À l'entrée, les deux pieds sont en l'air (phase de vol de la course à 3,5 m/s) : l'appui ne peut pas « garder sa place »,
+                // il doit faire un pas, se poser avant l'impact, puis ne plus glisser jusqu'au contact (0,18 s).
+                float groundedHeight=.125f*go.transform.localScale.y,plantedSlide=0,step=0;bool planted=false;Vector3 plant=default;int plantFrame=-1;
+                TestContext.WriteLine($"entry support={support.ToString("F3")} kick={view.FootPosition(kickName).ToString("F3")} root={go.transform.position.ToString("F3")} ball={ball.ToString("F3")}");
                 for(int frame=0;frame<=18;frame++){
                     actor.actionTime=.64f-frame*.01f;view.Render(actor,1,.01f,ball);
-                    maximumSlide=Mathf.Max(maximumSlide,Vector3.ProjectOnPlane(view.FootPosition(!kickName)-support,Vector3.up).magnitude);
-                    Assert.Greater(view.FootPosition(!kickName).y,.025f);
-                    if(frame%3==0)TestContext.WriteLine($"f={frame} support={view.FootPosition(!kickName)-go.transform.position} kick={view.FootPosition(kickName)-go.transform.position} swapped={PlayerView.HumanSidesSwapped} {(frame%9==0?view.MotionDiagnostics:"")}");
+                    var foot=view.FootPosition(!kickName);
+                    Assert.Greater(foot.y,.025f);
+                    if(!planted&&foot.y<groundedHeight){planted=true;plant=foot;plantFrame=frame;}
+                    if(planted)plantedSlide=Mathf.Max(plantedSlide,Vector3.ProjectOnPlane(foot-plant,Vector3.up).magnitude);
+                    else step=Vector3.ProjectOnPlane(foot-support,Vector3.up).magnitude;
+                    if(frame%3==0)TestContext.WriteLine($"f={frame} support={foot.ToString("F3")} root={go.transform.position.ToString("F3")} {(frame%9==0?view.MotionDiagnostics:"")}");
                 }
-                Assert.Less(maximumSlide,.20f,"The support sole must retain its approach placement instead of switching to the recording's plant point");
+                TestContext.WriteLine($"plantFrame={plantFrame} step={step:F3} plantedSlide={plantedSlide:F3}");
+                Assert.IsTrue(planted&&plantFrame<=14,"The support foot must be planted before the impact");
+                Assert.Less(step,MaximumPlantStep*go.transform.localScale.y,"The plant step from the approach stride stays within one stride");
+                Assert.Less(plantedSlide,MaximumPlantedSlide,"Once planted, the support sole must not slide before the contact");
                 Assert.Less(Vector3.Distance(view.InsideFootContactPosition(kickName),ball),.07f,"Support continuity must preserve the actual passing contact");
             }finally{Object.DestroyImmediate(go);}
         }

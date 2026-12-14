@@ -20,7 +20,7 @@ namespace Touchline
             if(reset&&MatchSimulation.IsBodyControl(actor))desired=1;
             const float SupportBlendRate=8; // weight per second, shared by both geometric solver passes.
             standingSupportWeight=reset?desired:Mathf.MoveTowards(standingSupportWeight,desired,Mathf.Max(0,dt)*SupportBlendRate);
-            if(standingSupportWeight<=0)return;
+            if(standingSupportWeight<=0){standingPelvisDrop=0;return;}
             if(receptionBootVertices==null)receptionBootVertices=FootballBootMesh.Shared.vertices;
             const float StandingSoleClearance=.01f,MaximumSupportDrop=.20f; // metres; preserve the captured ankle orientation.
             // Refine once from the visible mesh after solving both supports:
@@ -49,7 +49,18 @@ namespace Touchline
                 SolveCapturedSupport(Sides[i],standingSupportTargets[i],leg.lowerLeg.position-leg.upperLeg.position);leg.foot.rotation=rotation;
             }
             }
+            // Le bassin descend aussitôt qu'un appui l'exige, mais remonte à vitesse bornée : quand un pas de replacement retire
+            // sa demande, la remontée d'un coup (1,7 cm en une image à 120 Hz) faisait claquer le genou de la jambe d'appui
+            // presque tendue (~4 cm). Les pieds gardent leurs cibles ; seules les jambes restent un peu plus fléchies.
+            float pelvisTotal=MaximumPelvisDrop-remainingPelvisDrop,pelvisHeld=reset?0:standingPelvisDrop-PelvisRiseSpeed*Mathf.Max(0,dt);
+            if(pelvisTotal<pelvisHeld){
+                body.position-=Vector3.up*(pelvisHeld-pelvisTotal);pelvisTotal=pelvisHeld;
+                for(int i=0;i<2;i++){var leg=Limb(Sides[i]);var rotation=leg.foot.rotation;SolveCapturedSupport(Sides[i],standingSupportTargets[i],leg.lowerLeg.position-leg.upperLeg.position);leg.foot.rotation=rotation;}
+            }
+            standingPelvisDrop=pelvisTotal;
         }
+        const float PelvisRiseSpeed=.5f; // m/s : remontée maximale du bassin abaissé pour les appuis
+        float standingPelvisDrop;       // m : abaissement appliqué à l'image précédente
         const float StopReleaseDuration=.12f; // seconds: hand grounded supports back to the captured stride.
         float stopReleaseRemaining;
         readonly Vector3[] stopReleaseFrom=new Vector3[2];

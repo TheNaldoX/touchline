@@ -64,8 +64,14 @@ namespace Touchline
                     var target=leg.foot.position;target.y=.01f-((rotation*new Vector3(0,.02f,.075f)).y-extent)*transform.localScale.y;keeperGroundFeet[i]=target;
                 }
                 float low=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(LowGatherFullHeight,LowGatherNoFoldHeight,actor.actionHeight));
-                var hips=(Limb("L").upperLeg.position+Limb("R").upperLeg.position)*.5f;
-                body.RotateAround(hips,transform.right,LowGatherFoldDegrees*low*weight);
+                // Flexion et accroupi portés par le bassin du squelette (pas par le conteneur du corps) : la pose reste continue
+                // avec le plongeon voisin, dont le conteneur ne bouge que du résidu de portée.
+                var hips=bones["root"];
+                hips.RotateAround(hips.position,transform.right,LowGatherFoldDegrees*low*weight);
+                Reach();
+                var crouch=(ball-HeldBallPosition)*weight;
+                crouch.y=Mathf.Max(crouch.y,Mathf.Min(0,LowGatherMinHipHeight*transform.localScale.y-hips.position.y));
+                hips.position+=Vector3.ClampMagnitude(crouch,LowGatherMaxCrouch);
             }
             Reach();
             // Retarget only residual reach, with a continuous envelope; never alter the simulated ball.
@@ -104,6 +110,7 @@ namespace Touchline
         const float CompactChestHeight=.75f;       // m : en dessous, la prise dans l'axe est une prise basse
         const float LowGatherFoldDegrees=70;       // ° de flexion du buste aux hanches pour un ballon au ras du sol
         const float LowGatherFullHeight=.2f,LowGatherNoFoldHeight=1.1f; // m : hauteur de ballon à flexion complète / sans flexion (même plage que KeeperCompactCatch.Body)
+        const float LowGatherMinHipHeight=.40f,LowGatherMaxCrouch=.6f; // m : hauteur minimale du bassin (taille standard) et course maximale de l'accroupi
         const float LowGatherSupportRate=4;        // les appuis sont plantés avant que les mains aient fini de descendre
         readonly Quaternion[] keeperGroundRotations=new Quaternion[2];
         void MecanimKeeperGroundSupport(Actor actor,float elapsed)
