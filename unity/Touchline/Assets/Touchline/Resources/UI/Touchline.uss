@@ -1571,3 +1571,4 @@ Button.prematch-selected { background-color: rgb(26,66,61); border-width: 1px; b
 .narrow .map-minute { width: 36px; }
 .match-analysis .profile-tabs { flex-wrap: wrap; }
 .match-analysis .profile-tabs > Button { margin: 0 6px 6px 0; }
+.match-analysis .profile-tabs { height: auto; min-height: 56px; flex-shrink: 0; }

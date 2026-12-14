@@ -102,7 +102,7 @@ namespace Touchline.Core
                 while(minute>=nextMood&&nextMood<=75){feed.Add(new CommentaryLine{minute=nextMood,kind="mood",side=-1,weight=0,text=Mood(m,nextMood,score,shots,club,other)});nextMood+=15;}
                 if(e.kind=="goal"){score[e.side]++;}
                 if(e.kind=="shot"&&e.side>=0&&e.side<2)shots[e.side]++;
-                if(Silent.Contains(e.kind))continue;
+                if(Silent.Contains(e.kind)||e.kind=="kickoff"&&minute>0)continue;   // les engagements après un but ne se commentent pas
                 int w=Weight(e.kind);if(w==0&&!includeMinor)continue;
                 // Score vu du côté de l'équipe dont on parle.
                 int side=Math.Max(0,Math.Min(1,e.side));

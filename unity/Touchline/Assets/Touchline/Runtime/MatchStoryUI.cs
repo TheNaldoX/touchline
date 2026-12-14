@@ -37,7 +37,7 @@ namespace Touchline
         {
             WeatherCard(parent,m.weather);
             bool details=false;var list=new VisualElement{name="match-commentary"};
-            var filter=new Toggle("Afficher les détails (fautes, duels, interceptions)"){value=false};parent.Add(filter);parent.Add(list);
+            var chips=Row(parent,"map-chips");var filter=Button(chips,"Détails : fautes, duels, interceptions",null);filter.AddToClassList("map-chip");parent.Add(list);
             void Populate()
             {
                 list.Clear();var feed=MatchCommentary.Feed(m,CommentName,ClubName(m.home),ClubName(m.away),details);
@@ -48,7 +48,7 @@ namespace Touchline
                 }
                 if(feed.Count==0)Text(list,"Le match n'a pas encore livré de moment à commenter.","empty-state");
             }
-            filter.RegisterValueChangedCallback(e=>{details=e.newValue;Populate();});Populate();
+            filter.clicked+=()=>{details=!details;filter.EnableInClassList("active",details);Populate();};Populate();
         }
 
         // Terrain à l'échelle (105 x 68) ; les enfants se placent en pourcentage.

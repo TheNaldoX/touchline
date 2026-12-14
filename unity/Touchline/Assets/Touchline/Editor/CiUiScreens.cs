@@ -624,7 +624,7 @@ namespace Touchline.Editor
                 sim.Advance(sim.State.HalfDuration);if(!sim.State.halfTime)throw new Exception("Mi-temps non atteinte");sim.ResumeHalf();sim.Advance(sim.State.HalfDuration*.8);
                 Call("CreateArena",sim);});
             foreach(var s in Screens){var screen=s;
-                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Match");Arena.Paused=true;SetField("matchAnalysisTab","Commentaire");Call("MatchAnalysis");});
+                list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{Call("Navigate","Match");Arena.Paused=true;});list.Add(()=>{SetField("matchAnalysisTab","Commentaire");Call("MatchAnalysis");});
                 list.Add(()=>{if(Root.Q("match-commentary")==null)throw new Exception("Commentaire absent");Capture(screen.tag+"-commentaire");Call("CloseModal");});
                 list.Add(()=>{SetField("matchAnalysisTab","Cartes");Call("MatchAnalysis");});
                 list.Add(()=>{if(Root.Q("match-shot-map")==null||Root.Q("match-heat-map")==null)throw new Exception("Cartes absentes");Capture(screen.tag+"-cartes");Call("CloseModal");});
