@@ -25,7 +25,7 @@ namespace Touchline.Core
             if(b.kind=="shot"){if(ResolveShotContact())return;}
             else if(b.elapsed>.10f){if(ResolveReception())return;if(ResolveAerial(u))return;}
             if(GoalFrame()||BallLeavesPitch())return;
-            if(u>=1){b.kind="loose";b.to=null;if(b.height<=BallRadius+.01f){b.height=BallRadius;b.verticalVelocity=0;}}
+            if(u>=1){b.unreceivedPass=b.kind!="shot";b.kind="loose";b.to=null;if(b.height<=BallRadius+.01f){b.height=BallRadius;b.verticalVelocity=0;}}
         }
         void UpdateOwnedBall(Actor owner)
         {
