@@ -17,19 +17,69 @@ namespace Touchline
         void BuildShell()
         {
             root.Clear();modal=null;root.EnableInClassList("reduce-motion",!MotionEnabled);root.EnableInClassList("live-match",page=="Match"&&Career.match!=null);root.EnableInClassList("manager-shell",page!="Match"||Career.match==null);root.EnableInClassList("compact",compact);root.EnableInClassList("short-wide",root.resolvedStyle.width>=InterfaceViewport.WideLayoutMinWidth&&root.resolvedStyle.height<InterfaceViewport.WideLayoutMinHeight);
-            var header=Row(root,"header");var brand=Row(header,"brand-group");NavigationButtons(brand);var crest=Resources.Load<Texture2D>("Logos/club-"+Career.club);if(crest!=null){var logo=new Image{image=crest,scaleMode=ScaleMode.ScaleToFit};logo.AddToClassList("nav-crest");brand.Add(logo);}var clubTitle=new VisualElement();brand.Add(clubTitle);Text(clubTitle,"TOUCHLINE / "+PageLabel(page).ToUpper(French),"eyebrow");Text(clubTitle,Own.name,"club-title");
-            var today=Row(header,"header-actions");Text(today,Career.Date.ToString("ddd dd MMM yyyy",French),"date-label");var go=Button(today,"Continuer  →",ContinueDay);go.AddToClassList("primary");go.name="manager-continue";go.tooltip="Avancer d’un jour. Une rencontre à disputer doit être terminée avant de poursuivre.";
-            var shell=new VisualElement();shell.AddToClassList("workspace");root.Add(shell);var nav=new VisualElement();nav.AddToClassList("navigation");shell.Add(nav);
-            if(!compact)Text(nav,"ESPACE MANAGER","nav-caption");
-            string[] items=compact?new[]{"Club","Effectif","Tactique","Messages","Plus"}:new[]{"Club","Effectif","Tactique","Match","Messages","Santé","Infrastructures","Coulisses"};
-            if(!compact&&Career.world!=null)items=new[]{"Club","Effectif","Tactique","Match","Calendrier","Recrutement","Formation","Finances","Direction","Messages","Plus"};
-            foreach(var item in items){if(!compact&&Career.world!=null&&(item=="Effectif"||item=="Recrutement"))Text(nav,item=="Effectif"?"SPORTIF":"DÉVELOPPEMENT","nav-group");string label=PageLabel(item);var b=Button(nav,label,()=>{if(item=="Plus")MoreMenu();else Navigate(item);});b.name="manager-nav-"+item;b.tooltip=item=="Plus"?"Tous les menus et recherche":DirectoryHint(item);if(item==page||item=="Plus"&&!items.Contains(page))b.AddToClassList("active");if(item=="Messages"&&Career.life.messages.Any(m=>!m.read)){b.AddToClassList("unread-nav");int unread=Career.life.messages.Count(m=>!m.read);b.tooltip=unread+" message(s) non lu(s)";if(!compact){var badge=Text(b,unread>99?"99+":unread.ToString(),"manager-nav-badge");badge.pickingMode=PickingMode.Ignore;}}}
-            if(!compact){var spacer=new VisualElement();spacer.style.flexGrow=1;nav.Add(spacer);Text(nav,"CARRIÈRE "+(Career.world?.year??2026),"nav-caption");Button(nav,"Changer de club",()=>Navigate("Changer de club"));Text(nav,"Hors connexion","nav-caption");}
-            if(compact&&page!="Match"){var strip=new VisualElement{name="quick-bar"};strip.AddToClassList("quick-bar");
-                foreach(var id in QuickAccess.Pick(recentPages,items,page,QuickBarChips)){var target=id;var chip=Button(strip,PageLabel(id),()=>Navigate(target));chip.AddToClassList("quick-chip");chip.name="quick-chip-"+id;chip.tooltip=DirectoryHint(id);}
-                shell.Add(strip);}
-            content=new VisualElement();content.AddToClassList("content");shell.Add(content);
+            root.AddToClassList("tl-shell");
+            var shell=new VisualElement();shell.AddToClassList("workspace");root.Add(shell);
+            if(compact){
+                // Plié : en-tête compact, contenu, puces d'accès rapide, barre du bas à 5 onglets (Plus = menu complet avec recherche).
+                var nav=new VisualElement();nav.AddToClassList("navigation");nav.AddToClassList("tl-tabbar");shell.Add(nav);
+                string activeTab=Core.MenuCatalog.ActiveTab(page);
+                foreach(var item in Core.MenuCatalog.BottomTabs){var id=item;var b=Button(nav,Core.MenuCatalog.TabLabel(id),()=>{if(id==Core.MenuCatalog.More)MoreMenu();else Navigate(id);});b.name="manager-nav-"+id;b.AddToClassList("tl-tab");b.EnableInClassList("active",id==activeTab);b.tooltip=id==Core.MenuCatalog.More?"Tous les menus et recherche":DirectoryHint(id);
+                    var indicator=new VisualElement{pickingMode=PickingMode.Ignore};indicator.AddToClassList("tl-tab-indicator");b.Insert(0,indicator);
+                    int count=NavigationBadge(id);if(count>0)Text(b,count>99?"99+":count.ToString(),"tl-tab-badge").pickingMode=PickingMode.Ignore;}
+                if(page!="Match"){var strip=new VisualElement{name="quick-bar"};strip.AddToClassList("quick-bar");
+                    foreach(var id in QuickAccess.Pick(recentPages,Core.MenuCatalog.BottomTabs,page,QuickBarChips)){var target=id;var chip=Button(strip,Core.MenuCatalog.Label(id),()=>Navigate(target));chip.AddToClassList("quick-chip");chip.name="quick-chip-"+id;chip.tooltip=DirectoryHint(id);}
+                    shell.Add(strip);}
+                content=new VisualElement();content.AddToClassList("content");shell.Add(content);
+                var header=new VisualElement();header.AddToClassList("row");header.AddToClassList("header");shell.Add(header);
+                ShellHeader(header);
+            }else{
+                // Déplié : menu latéral groupé (recherche, pastilles), en-tête et contenu à droite.
+                var nav=new VisualElement();nav.AddToClassList("navigation");nav.AddToClassList("tl-sidebar");shell.Add(nav);
+                var brand=Row(nav,"tl-brand");var crest=Resources.Load<Texture2D>("Logos/club-"+Career.club);
+                if(crest!=null){var logo=new Image{image=crest,scaleMode=ScaleMode.ScaleToFit};logo.AddToClassList("tl-brand-crest");logo.AddToClassList("nav-crest");brand.Add(logo);}else Text(brand,"T","tl-brand-mark");
+                var brandCopy=new VisualElement();brandCopy.AddToClassList("tl-team-copy");brandCopy.style.marginLeft=0;brand.Add(brandCopy);Text(brandCopy,"Touchline","tl-brand-name");Text(brandCopy,Own.name,"tl-brand-club");
+                var search=new TextField{name="nav-search",value=navigationQuery};search.AddToClassList("tl-nav-search");search.tooltip="Rechercher un menu : joueur, contrat, stade…";nav.Add(search);
+                var list=Scroll(nav);list.AddToClassList("tl-nav-scroll");list.name="nav-list";
+                void Populate(){list.Clear();string query=navigationQuery.Trim();int shown=0;
+                    foreach(var group in Core.MenuCatalog.Groups){var matches=group.items.Where(id=>query.Length==0||DirectoryMatches(Core.MenuCatalog.Label(id),query)||DirectoryMatches(PageLabel(id),query)||DirectoryMatches(DirectoryHint(id),query)).ToArray();if(matches.Length==0)continue;
+                        Text(list,group.title.ToUpper(French),"tl-nav-caption");
+                        foreach(var item in matches){var id=item;var b=Button(list,Core.MenuCatalog.Label(id),()=>Navigate(id));b.name="manager-nav-"+id;b.AddToClassList("tl-nav-item");b.tooltip=DirectoryHint(id);if(id==page)b.AddToClassList("active");shown++;
+                            int count=NavigationBadge(id);if(count>0){var badge=Text(b,count>99?"99+":count.ToString(),"tl-nav-badge");badge.AddToClassList("manager-nav-badge");badge.pickingMode=PickingMode.Ignore;if(id!="Messages")badge.AddToClassList("tl-tone-orange");if(id=="Messages")b.AddToClassList("unread-nav");}}}
+                    if(shown==0)Text(list,"Aucun menu trouvé. Essayez « contrat », « stade » ou « entraînement ».","tl-nav-empty");}
+                search.RegisterValueChangedCallback(e=>{navigationQuery=e.newValue??"";Populate();});Populate();
+                var footer=new VisualElement();footer.AddToClassList("tl-nav-footer");nav.Add(footer);Text(footer,"Carrière "+(Career.world?.year??2026)+" · hors connexion","tl-nav-caption");
+                var main=new VisualElement();main.AddToClassList("tl-main");shell.Add(main);
+                var header=Row(main,"header");ShellHeader(header);
+                content=new VisualElement();content.AddToClassList("content");main.Add(content);
+            }
         }
+        string navigationQuery="";
+        // En-tête commun : historique, titre de la page, boîte de réception, Continuer.
+        void ShellHeader(VisualElement header)
+        {
+            var brand=Row(header,"brand-group");NavigationButtons(brand);
+            var copy=new VisualElement();copy.AddToClassList("tl-page-copy");brand.Add(copy);
+            Text(copy,Career.Date.ToString(compact?"ddd dd MMM":"dddd dd MMMM yyyy",French)+(page=="Club"?"":" · "+Own.name),"tl-page-meta").AddToClassList("date-label");
+            Text(copy,Core.MenuCatalog.Label(page),"tl-page-title").name="page-title";
+            var actions=Row(header,"tl-header-actions");actions.AddToClassList("header-actions");
+            int unread=Career.life.messages.Count(m=>!m.read);
+            if(compact){var inbox=Button(actions,"✉",()=>Navigate("Messages"));inbox.name="manager-nav-Messages";inbox.AddToClassList("tl-icon-button");inbox.tooltip=unread+" message(s) non lu(s)";inbox.EnableInClassList("active",page=="Messages");
+                if(unread>0){inbox.AddToClassList("unread-nav");var badge=Text(inbox,unread>99?"99+":unread.ToString(),"tl-icon-badge");badge.AddToClassList("manager-nav-badge");badge.pickingMode=PickingMode.Ignore;}}
+            else{var inbox=Button(actions,"Boîte de réception · "+unread,()=>Navigate("Messages"));inbox.name="header-inbox";inbox.AddToClassList("tl-inbox-button");inbox.EnableInClassList("tl-unread",unread>0);}
+            var go=Button(actions,"Continuer  →",ContinueDay);go.AddToClassList("primary");go.name="manager-continue";go.tooltip="Avancer d’un jour. Une rencontre à disputer doit être terminée avant de poursuivre.";
+        }
+        // Pastilles du menu : messages non lus, blessés, contrats à moins de six mois.
+        int NavigationBadge(string id)
+        {
+            var life=Career.life;if(life==null)return 0;
+            switch(id){
+                case "Messages":return life.messages.Count(m=>!m.read);
+                case "Santé":return life.players.Count(p=>Career.Injury(p.id)!=null);
+                case "Fins de contrat":return ExpiringContracts().Count();
+                default:return 0;}
+        }
+        const int ExpiringContractDays=183; // « six derniers mois » de contrat
+        System.Collections.Generic.IEnumerable<Employment> ExpiringContracts()=>Career.world?.contracts.Where(c=>c.club==Career.club&&c.until>=Career.life.day&&c.until-Career.life.day<=ExpiringContractDays&&Database.Find(c.player)?.team==Career.club)??Enumerable.Empty<Employment>();
         // Puces de la rangée d'accès rapide (plié) : quatre tiennent côte à côte sans qu'aucune soit coupée ; le reste est dans « Plus ».
         const int QuickBarChips=4;
         void MoreMenu()=>ClubDirectory();
