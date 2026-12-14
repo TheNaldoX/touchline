@@ -1,14 +1,10 @@
 Parcours ciblé : commentaire, cartes et météo du match, deux résolutions natives.
-ERREUR étape 2 : Commentaire absent
+## plie-commentaire · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 1 · textes 51 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Détails : fautes, duels, interceptions » 281×40 dp
+
 ## plie-cartes · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
-   boutons visibles 27 · < 48 dp : 7 · textes 48 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
-   petit bouton ×1 « Nous » 67×40 dp
-   petit bouton ×1 « Eux » 56×40 dp
-   petit bouton ×1 « Gomes » 80×40 dp
-   petit bouton ×1 « Weah » 70×40 dp
-   petit bouton ×1 « Højbjerg » 90×40 dp
-   petit bouton ×1 « Kondogbia » 106×40 dp
-   petit bouton ×1 « Emerson » 92×40 dp
+   boutons visibles 20 · < 48 dp : 0 · textes 41 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
 
 ## plie-zones · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
    boutons visibles 30 · < 48 dp : 10 · textes 47 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
@@ -24,7 +20,8 @@ ERREUR étape 2 : Commentaire absent
    petit bouton ×1 « Abdallah » 92×40 dp
 
 ## deplie-commentaire · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
-   boutons visibles 20 · < 48 dp : 0 · textes 49 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   boutons visibles 21 · < 48 dp : 1 · textes 49 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Détails : fautes, duels, interceptions » 281×40 dp
 
 ## deplie-cartes · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
    boutons visibles 20 · < 48 dp : 0 · textes 39 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
