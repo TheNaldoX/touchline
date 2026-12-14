@@ -1,0 +1,3 @@
+
+1516/1516 tests réussis en 42s
+exit=0
