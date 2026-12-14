@@ -65,20 +65,19 @@ namespace Touchline
             }
             club.stadiumCapacity=capacity;club.annualRevenue=revenue;CreateArena(sim);arena.Paused=paused;page="Match";Build();
         }
-        // Habillage TV : chiffres clés, composition, puis générique d'autres compétitions (Premier League, Ligue des champions)
-        // en changeant le temps d'une capture la compétition du match actif (rétablie ensuite).
+        // Générique TV : figé (horloge manuelle) puis positionné aux instants clés pour les captures. Match réel de la
+        // carrière, puis une vraie rencontre de Premier League du calendrier (deux clubs anglais) ; aucune identité imposée.
+        static readonly (string name,float time)[] QaTvMoments={("generique",1.1f),("affiche",3.7f),("compo",6.1f),("chiffres",10.4f)};
         IEnumerator QaTvPresentation()
         {
-            QaProbe.Context="tv";introAutomatic=false;
-            yield return QaScreen("tv-chiffres",()=>IntroGo(1));
-            yield return QaScreen("tv-compo",()=>IntroGo(2));
-            var fixture=Career.world?.fixtures.Find(x=>x.id==Career.world.activeFixture);if(fixture==null)yield break;
-            string league=fixture.league;
-            foreach(var other in new[]{"eng.1","ucl"}){
-                fixture.league=other;ResetTvIdentity();
-                yield return QaScreen("tv-"+other,()=>{CloseModal();presentationPending=true;ShowPresentation();introAutomatic=false;});
-            }
-            fixture.league=league;ResetTvIdentity();CloseModal();presentationPending=true;ShowPresentation();introAutomatic=false;
+            QaProbe.Context="tv";tvIntroManual=true;
+            if(tvIntro==null)StartTvIntroForMatch();
+            string matchKey=tvIntroData?.key;
+            foreach(var (label,time) in QaTvMoments){var t=time;yield return QaScreen("tv-"+label,()=>TvIntroSeek(t));}
+            FinishTvIntro(false);
+            var pl=Career.world?.fixtures.Find(x=>x.league=="eng.1"&&!x.played);
+            if(pl!=null){PlayTvIntro(TvIntroFor(pl,null),null);foreach(var (label,time) in QaTvMoments){var t=time;yield return QaScreen("tv-pl-"+label,()=>TvIntroSeek(t));}FinishTvIntro(false);}
+            tvIntroPlayedFor=matchKey;tvIntroManual=false;
         }
         IEnumerator QaAutoplayRoutine()
         {
@@ -113,6 +112,7 @@ namespace Touchline
             // Match : on avance au jour du match, comme le bouton « Jusqu'au match ».
             if(Career.life.nextFixture!=int.MaxValue)Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);
             yield return QaScreen("lobby",()=>Navigate("Match"));
+            tvIntroManual=true; // générique figé : capturé plus bas (QaTvPresentation), sans coup d'envoi automatique
             QaProbe.Context="match-start";using(QaProbe.Stage("match.all")){RunDecision(()=>StartCareerMatch(false));float loadStart=Time.realtimeSinceStartup;while((matchLoading||arena==null)&&Time.realtimeSinceStartup-loadStart<180)yield return null;}yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;
             if(arena==null||Career.match==null){QaProbe.Mark("ERROR","match not started");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("prematch");QaProbe.Context="prematch";yield return new WaitForSecondsRealtime(3);for(int i=0;i<3;i++)yield return null;

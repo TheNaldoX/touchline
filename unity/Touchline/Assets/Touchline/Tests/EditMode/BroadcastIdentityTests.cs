@@ -21,6 +21,26 @@ namespace Touchline.Tests
                 Assert.IsTrue(LogoPack.IsHexColor(i.primary)&&LogoPack.IsHexColor(i.accent)&&LogoPack.IsHexColor(i.ink),id);
             }
         }
+        [Test] public void IdentityAlwaysComesFromTheRealCompetitionOfTheMatch()
+        {
+            // Marseille-Strasbourg : deux clubs de fra.1, avec ou sans calendrier -> Ligue 1 / Ligue 1+.
+            System.Func<string,string> name=id=>id=="fra.1"?"Ligue 1":id;
+            foreach(var fixtureLeague in new[]{"fra.1",null,""}){
+                var i=BroadcastIdentities.ForMatch(fixtureLeague,"fra.1","fra.1",name);
+                Assert.AreEqual("fra.1",i.competitionId);Assert.AreEqual("Ligue 1",i.competitionName);Assert.AreEqual("Ligue 1+",i.broadcaster);
+            }
+            Assert.AreEqual("Canal+",BroadcastIdentities.ForMatch(null,"eng.1","eng.1",null).broadcaster);
+            Assert.AreEqual("ucl",BroadcastIdentities.ForMatch("ucl","fra.1","eng.1",null).competitionId);
+            Assert.AreEqual("cup-fra",BroadcastIdentities.ForMatch("cup-fra","fra.1","fra.2",null).competitionId);
+            Assert.AreEqual(BroadcastIdentities.Friendly,BroadcastIdentities.CompetitionOf(null,"fra.1","eng.1"));
+        }
+        [Test] public void BroadcasterBrandColoursAreShared()
+        {
+            Assert.AreEqual("#085FFF",BroadcastIdentities.For("fra.1","Ligue 1").secondary);
+            Assert.AreEqual(BroadcastIdentities.For("eng.1","PL").primary,BroadcastIdentities.For("ucl","LDC").primary);
+            Assert.AreEqual(BroadcastIdentities.For("ita.1","SA").accent,BroadcastIdentities.For("esp.1","LL").accent);
+            Assert.AreEqual("#E3001B",BroadcastIdentities.ForNational("France","Brésil").accent);
+        }
         [Test] public void EuropeanAndNationalMatchesHaveDistinctIdentities()
         {
             var ucl=BroadcastIdentities.For("ucl","Ligue des champions");var l1=BroadcastIdentities.For("fra.1","Ligue 1");

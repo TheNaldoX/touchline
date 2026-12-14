@@ -54,6 +54,7 @@ namespace Touchline.Editor
         static bool FocusedDepth=>Path.GetFileName(Output).StartsWith("ui-recruitment-depth",StringComparison.Ordinal);
         static bool FocusedCareer=>Path.GetFileName(Output).StartsWith("ui-career-review-",StringComparison.Ordinal);
         static bool FocusedCell=>Path.GetFileName(Output).StartsWith("ui-recruitment-cell-",StringComparison.Ordinal);
+        static bool FocusedTv=>Path.GetFileName(Output).StartsWith("ui-tv",StringComparison.Ordinal);
         static bool FocusedImmersion=>Path.GetFileName(Output).StartsWith("ui-immersion-focus-",StringComparison.Ordinal);
         const int FocusedStepFrames=3;
         static TouchlineApp App=>TouchlineApp.Instance;
@@ -79,6 +80,7 @@ namespace Touchline.Editor
 
         static List<Action> BuildSteps()
         {
+            if(FocusedTv)return BuildTvIntroSteps();
             if(Path.GetFileName(Output).StartsWith("ui-existing-youth-",StringComparison.Ordinal))return BuildExistingYouthSteps();
             if(Path.GetFileName(Output).StartsWith("ui-transfer-form-",StringComparison.Ordinal))return BuildTransferFormSteps();
             if(Path.GetFileName(Output).StartsWith("ui-free-kick-wait-",StringComparison.Ordinal))return BuildFreeKickWaitSteps();
@@ -992,7 +994,7 @@ namespace Touchline.Editor
             float now=Time.realtimeSinceStartup;if(startedAt<0){startedAt=now;Application.logMessageReceived+=(m,st,t)=>{if(log.Length<200000)log.AppendLine(t+": "+m+(t==LogType.Exception?"\n"+st:""));};}
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
             if(now-startedAt>RunTimeoutSeconds){Finish("délai dépassé à l'étape "+stage);return;}
-            if(++frames<(FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedDepth||FocusedCareer||FocusedImmersion?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
+            if(++frames<(FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
             steps??=BuildSteps();
             if(stage<0)stage=0;
             if(stage>=steps.Count){Finish(failures==0?null:failures+" étape(s) en échec");return;}
@@ -1015,6 +1017,34 @@ namespace Touchline.Editor
             EditorApplication.Exit(failure==null?0:1);
         }
 
+        // Générique TV (film/ui-tv…) : vidéo image par image à 30 i/s (horloge du générique positionnée à chaque image),
+        // pour un vrai match de Ligue 1 (le prochain du club) et un vrai match de Premier League du calendrier,
+        // puis quelques captures pliées/dépliées. Le workflow encode tv-*/frame-%04d.jpg en MP4.
+        const int TvFilmFps=30;const float TvFilmSeconds=12f;const int TvFilmWidth=1092,TvFilmHeight=984; // moitié de l'écran déplié
+        static List<Action> BuildTvIntroSteps()
+        {
+            var list=new List<Action>();
+            Fixture Ligue1()=>App.Career.NextFixture();
+            Fixture PremierLeague()=>App.Career.world.fixtures.Where(f=>f.league=="eng.1"&&!f.played).OrderBy(f=>f.day).First();
+            list.Add(()=>{App.Career.EnsureWorld(App.Database);});
+            foreach(var (clip,pick) in new (string,Func<Fixture>)[]{("tv-ligue1",Ligue1),("tv-premier-league",PremierLeague)}){
+                string folder=null;int frames=Mathf.RoundToInt(TvFilmSeconds*TvFilmFps);
+                list.Add(()=>{Resize(TvFilmWidth,TvFilmHeight);var f=pick();audit.AppendLine(clip+" : "+f.league+" "+f.home+" - "+f.away+" ("+f.id+")");folder=Path.Combine(Output,clip);Directory.CreateDirectory(folder);Call("FilmTvIntro",f);});list.Add(()=>{});
+                for(int i=0;i<=frames;i++){int index=i;list.Add(()=>{if(index>0)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));if(index<frames)Call("TvIntroSeek",(float)index/TvFilmFps);});}
+                foreach(var s in Screens){var screen=s;foreach(var t in new[]{3.7f,6.1f,10.4f}){var time=t;
+                    list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{});
+                    list.Add(()=>Call("TvIntroSeek",time));
+                    list.Add(()=>Capture(screen.tag+"-"+clip+"-"+time.ToString("0.0",CultureInfo.InvariantCulture)));}}
+                list.Add(()=>Call("FinishTvIntro",false));
+            }
+            return list;
+        }
+        static void CaptureJpg(string path)
+        {
+            var previous=RenderTexture.active;RenderTexture.active=target;var image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
+            image.ReadPixels(new Rect(0,0,target.width,target.height),0,0);image.Apply();File.WriteAllBytes(path,image.EncodeToJPG(90));
+            UnityEngine.Object.Destroy(image);RenderTexture.active=previous;
+        }
         static void Capture(string name)
         {
             var previous=RenderTexture.active;RenderTexture.active=target;var image=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);

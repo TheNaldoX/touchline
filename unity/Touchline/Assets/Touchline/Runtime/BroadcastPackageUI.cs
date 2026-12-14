@@ -14,10 +14,9 @@ namespace Touchline
     {
         const int TvStaggerMs=140;     // décalage entre deux bandeaux qui entrent à l'écran (ms)
         const int TvEnterDelayMs=30;   // attente avant de lancer la transition d'entrée (ms, une image)
-        const int TvStingHoldMs=4200;  // générique d'un match de sélection : effacé seul après ce délai (ms)
         const int TvFormGames=5;       // résultats affichés dans la forme
         static readonly Color TvYellowCard=new Color(.95f,.79f,.2f),TvRedCard=new Color(.9f,.24f,.25f),TvSubstitution=new Color(.35f,.85f,.55f);
-        BroadcastIdentity tvIdentity;MatchState tvIdentityMatch;MatchState tvStingShownFor;VisualElement tvSting;
+        BroadcastIdentity tvIdentity;MatchState tvIdentityMatch;
 
         BroadcastIdentity MatchIdentity(MatchState m)
         {
@@ -26,10 +25,14 @@ namespace Touchline
             if(m!=null&&(m.homeSquad.Count>0||m.awaySquad.Count>0))id=BroadcastIdentities.ForNational(ClubName(m.home),ClubName(m.away));
             else{
                 var f=Career.world?.fixtures.FirstOrDefault(x=>x.id==Career.world.activeFixture);
-                string league=f?.league??"friendly";id=BroadcastIdentities.For(league,Career.CompetitionName(Database,league));
+                id=TvIdentityOf(f?.league,m?.home,m?.away);
             }
             tvIdentityMatch=m;tvIdentity=id;return id;
         }
+        // Identité de la compétition réelle : calendrier, sinon ligue commune des deux clubs (jamais imposée).
+        BroadcastIdentity TvIdentityOf(string fixtureLeague,string home,string away)
+            =>BroadcastIdentities.ForMatch(fixtureLeague,ClubLeague(home),ClubLeague(away),l=>Career.CompetitionName(Database,l));
+        string ClubLeague(string id)=>id==null?null:Database.clubs.FirstOrDefault(c=>c.id==id)?.league;
         void ResetTvIdentity(){tvIdentity=null;tvIdentityMatch=null;}
         static string TvBandClass(BroadcastIdentity id)=>"tv-band-"+id.band.ToString().ToLowerInvariant();
         static Color TvColor(string hex,Color fallback)=>ColorUtility.TryParseHtmlString(hex,out var c)?c:fallback;
@@ -172,18 +175,6 @@ namespace Touchline
             matchSignalTitle.style.color=kind=="goal"?TvColor(id.accent,Color.white):TvColor(id.ink,Color.white);
             if(MotionEnabled){matchSignal.AddToClassList("tv-anim");matchSignal.AddToClassList("tv-signal-enter");matchSignal.schedule.Execute(()=>matchSignal.RemoveFromClassList("tv-signal-enter")).StartingIn(TvEnterDelayMs);}
         }
-
-        // Match de sélection : pas de présentation par chapitres, mais un générique TV passable d'un tap.
-        void ShowNationalSting()
-        {
-            var m=Career.match;if(m==null||m.clock>0||ReferenceEquals(tvStingShownFor,m)||(m.homeSquad.Count==0&&m.awaySquad.Count==0))return;
-            tvStingShownFor=m;var id=MatchIdentity(m);
-            tvSting?.RemoveFromHierarchy();tvSting=new VisualElement{name="tv-national-sting"};tvSting.AddToClassList("tv-sting");root.Add(tvSting);
-            TvOpening(tvSting,id,"MATCH INTERNATIONAL",m.home,m.away,new[]{m.weather?.Summary,"Touchez pour passer"},true);
-            tvSting.RegisterCallback<PointerDownEvent>(_=>CloseNationalSting());
-            tvSting.schedule.Execute(CloseNationalSting).StartingIn(TvStingHoldMs);
-        }
-        void CloseNationalSting(){tvSting?.RemoveFromHierarchy();tvSting=null;}
 
         // Paramètres > Pack de logos : dossier, format attendu et nombre d'images détectées.
         void LogoPackScreen()
