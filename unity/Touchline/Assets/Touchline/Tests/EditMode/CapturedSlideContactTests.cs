@@ -20,7 +20,7 @@ namespace Touchline.Tests
                 var joints=go.GetComponentsInChildren<Transform>().Where(t=>t.name.StartsWith("upperleg01")||t.name.StartsWith("lowerleg01")||t.name.StartsWith("foot.")||t.name.StartsWith("wrist.")).ToArray();
                 var before=joints.Select(j=>j.position).ToArray();
                 actor.previous=actor.position;actor.velocity=new Point();actor.action="slide";actor.actionKind=MatchSimulation.SlidingDuel;actor.actionSequence=1;actor.diveSide=side;actor.actionTime=MatchSimulation.SlidingDuelDuration;actor.actionContactTime=MatchSimulation.SlidingDuelContact;
-                var ball=new Vector3(actor.position.x,0,actor.position.z)+new Vector3(side*.12f,.11f,.65f); // depuis la position simulée, pas la racine lisséeactor.actionTarget=new Point(ball.x,ball.z);actor.actionHeight=ball.y;
+                var ball=new Vector3(actor.position.x,0,actor.position.z)+new Vector3(side*.12f,.11f,.65f);actor.actionTarget=new Point(ball.x,ball.z);actor.actionHeight=ball.y; // depuis la position simulée, pas la racine lissée
                 string state=JsonUtility.ToJson(actor);
                 for(int f=0;f<20;f++){view.Render(actor,1,dt,ball);for(int j=0;j<joints.Length;j++)Assert.Less(Vector3.Distance(before[j],joints[j].position),.003f);}
                 Assert.AreEqual(state,JsonUtility.ToJson(actor));

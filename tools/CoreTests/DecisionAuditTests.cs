@@ -60,7 +60,8 @@ namespace Touchline.Tests
         [Test] public void MentalityAttackLeversStayProportionate()
         {
             Assert.LessOrEqual(Tactic.MentalityDepthShift,2f);
-            Assert.LessOrEqual(MatchSimulation.LongShotMentalityShift,.004f);
+            // Frappes lointaines : borne haute levée (fix/mentalite-equilibre) ; un seuil plus bas fait tirer l'offensive sur des occasions moins bonnes (xG net matchup 0,33 -> 0,21), voir OffensiveMentalityShootsEarlierFromDistance.
+            Assert.LessOrEqual(MatchSimulation.LongShotMentalityShift,.025f);
         }
         [Test] public void RunnerIsAnAttackerMovingTowardTheDefendersGoal()
         {
@@ -111,6 +112,29 @@ namespace Touchline.Tests
             Assert.AreEqual(0,MatchSimulation.ZoneGuardCount("auto"));
             Assert.AreEqual(0,MatchSimulation.ZoneGuardCount("man"));
             Assert.Less(MatchSimulation.ZoneGuardCount("mixed"),MatchSimulation.ZoneGuardCount("zonal"));
+        }
+        [Test] public void OffensiveMentalityShootsEarlierFromDistance()
+        {
+            // Mentalité à la FM : l'offensive tente plus de frappes lointaines (occasions plus nombreuses mais moins bonnes), la prudente attend une meilleure occasion ; neutre inchangée.
+            float bold=MatchSimulation.LongShotPatienceFor(new Tactic{mentality=1f}),careful=MatchSimulation.LongShotPatienceFor(new Tactic{mentality=0f}),neutral=MatchSimulation.LongShotPatienceFor(new Tactic{mentality=.5f});
+            Assert.AreEqual(MatchSimulation.LongShotPatience,neutral,1e-6f,"réglage neutre identique (calibration principale intacte)");
+            Assert.Less(bold,neutral);Assert.Greater(careful,neutral);
+            Assert.GreaterOrEqual(careful-bold,.015f,"écart assez grand pour baisser la qualité des tirs offensifs (.003 avant : effet nul)");
+            Assert.Greater(bold,0f,"une frappe sans aucune chance n'est jamais préférée");
+        }
+        [Test] public void OffensiveMentalityPushesTheRestDefenceUp()
+        {
+            // Exposition à la FM : seule une mentalité offensive avance l'arrière-garde avec le ballon (espace derrière elle) ; neutre et prudente inchangées.
+            Assert.AreEqual(0f,MatchSimulation.RestDefenceAdvance(new Tactic{mentality=.5f}),1e-6f);
+            Assert.AreEqual(0f,MatchSimulation.RestDefenceAdvance(new Tactic{mentality=0f}),1e-6f);
+            Assert.AreEqual(MatchSimulation.MentalityRestDefenceAdvance,MatchSimulation.RestDefenceAdvance(new Tactic{mentality=1f}),1e-5f);
+            Assert.Greater(MatchSimulation.RestDefenceAdvance(new Tactic{mentality=.8f}),3f,"avancée visible à 0,8 (m)");
+        }
+        [Test] public void CountersCarryCloserBeforeShooting()
+        {
+            // Contre-attaque : frapper au-delà de ~26 m ne marque presque jamais (~1 %), le porteur lancé doit approcher.
+            Assert.LessOrEqual(MatchSimulation.TransitionShootMax,26f);
+            Assert.Greater(MatchSimulation.TransitionShootMin,15f);
         }
         [Test] public void MentalityShiftsPassRiskAndSparesCrosses()
         {
