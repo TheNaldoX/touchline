@@ -1,0 +1,36 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+
+immersion interview : 176 - 180
+interview 3D : 53526 triangles, 22 appels de rendu
+## plie-imm-interview-question · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 18 · < 48 dp : 4 · textes 32 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Passer → » 97×44 dp
+   petit bouton ×1 « Rester mesuré · « Nous garderons nos principes … » 367×44 dp
+   petit bouton ×1 « Afficher de l'ambition · « Nous chercherons à i… » 367×44 dp
+   petit bouton ×1 « Protéger le groupe · « Je choisirai une organis… » 367×44 dp
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « L1 »
+
+## plie-imm-interview-reponse · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 18 · < 48 dp : 4 · textes 30 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Passer → » 97×44 dp
+   petit bouton ×1 « Rester mesuré · « Nous garderons nos principes … » 367×44 dp
+   petit bouton ×1 « Afficher de l'ambition · « Nous chercherons à i… » 367×44 dp
+   petit bouton ×1 « Protéger le groupe · « Je choisirai une organis… » 367×44 dp
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « L1 »
+
+## deplie-imm-interview-reponse · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 18 · < 48 dp : 4 · textes 30 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Passer → » 97×44 dp
+   petit bouton ×1 « Rester mesuré · « Nous garderons nos principes … » 772×44 dp
+   petit bouton ×1 « Afficher de l'ambition · « Nous chercherons à i… » 772×44 dp
+   petit bouton ×1 « Protéger le groupe · « Je choisirai une organis… » 772×44 dp
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « L1 »
+
+## deplie-imm-interview-question · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 18 · < 48 dp : 4 · textes 32 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Passer → » 97×44 dp
+   petit bouton ×1 « Rester mesuré · « Nous garderons nos principes … » 772×44 dp
+   petit bouton ×1 « Afficher de l'ambition · « Nous chercherons à i… » 772×44 dp
+   petit bouton ×1 « Protéger le groupe · « Je choisirai une organis… » 772×44 dp
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « L1 »
+
