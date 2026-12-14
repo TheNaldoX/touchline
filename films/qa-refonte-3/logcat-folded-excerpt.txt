@@ -1,0 +1,91 @@
+12-14 14:57:35.288   546   620 I am_proc_died: [0,1040,WebViewLoader-x86_64,-700,0]
+12-14 14:57:47.473   546   598 I am_kill : [0,4124,com.android.intentresolver,0,change com.android.intentresolver]
+12-14 14:57:47.639   546   598 I am_kill : [0,4154,com.android.nfc,0,change com.android.nfc]
+12-14 14:57:48.629   546   598 I am_kill : [0,2887,com.google.android.gm,0,change com.google.android.gm]
+12-14 14:57:50.997   546   598 I am_kill : [0,4493,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-14 14:58:10.840   546  2414 I am_proc_died: [0,2640,com.android.externalstorage,999,19]
+12-14 14:58:23.959   546   575 I am_wtf  : [0,546,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10132; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-14 14:58:28.270   546   598 I am_kill : [0,4616,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-14 14:58:33.085   546   619 I am_proc_died: [0,4797,com.android.emergency,955,19]
+12-14 14:58:33.124   546  1921 I am_proc_died: [0,3704,com.android.traceur,999,19]
+12-14 14:58:33.132   546   620 I am_proc_died: [0,4813,com.google.android.gms.ui,945,19]
+12-14 14:58:33.146   546  1525 I am_proc_died: [0,4859,com.google.android.healthconnect.controller,945,19]
+12-14 14:58:33.175   546   619 I am_proc_died: [0,1379,com.google.android.cellbroadcastreceiver,995,19]
+12-14 14:58:52.961   546  1525 I am_proc_died: [0,5919,com.android.emergency,995,19]
+12-14 14:58:52.988   546  2416 I am_proc_died: [0,5948,com.android.traceur,985,19]
+12-14 14:58:53.071   546  1525 I am_proc_died: [0,5995,com.google.android.cellbroadcastreceiver,965,19]
+12-14 14:58:53.073   546  2232 I am_proc_died: [0,5979,com.google.android.gms.ui,935,19]
+12-14 14:58:53.094   546  2415 I am_proc_died: [0,5951,com.google.android.healthconnect.controller,965,19]
+12-14 14:58:53.157   546  2206 I am_proc_died: [0,4842,com.google.android.marvin.talkback,945,19]
+12-14 14:59:11.329   546   989 I am_proc_died: [0,6632,com.android.emergency,925,19]
+12-14 14:59:11.400   546  1922 I am_proc_died: [0,6646,com.android.traceur,955,19]
+12-14 14:59:11.418   546  2200 I am_proc_died: [0,6681,com.google.android.cellbroadcastreceiver,945,19]
+12-14 14:59:11.621   546  1922 I am_proc_died: [0,6669,com.google.android.healthconnect.controller,935,19]
+12-14 14:59:20.514   546  2381 I am_kill : [0,3762,fr.personal.touchline.unity,0,stop fr.personal.touchline.unity due to from pid 7497]
+12-14 14:59:22.677   546  2200 I am_proc_died: [0,1591,com.google.android.gms,0,3]
+12-14 14:59:22.694   546  2415 I am_proc_died: [0,1529,com.google.android.gms.persistent,0,3]
+12-14 14:59:23.389   546  2439 I am_proc_died: [0,6655,com.google.android.gms.ui,0,10]
+12-14 14:59:24.614  3075  5211 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 14:59:24.622  3075  5211 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 14:59:27.966  7920  8064 I Unity   : TL_QA_STAGE catalogue.text ms=186 alloc_kb=0
+12-14 14:59:29.453  7920  8064 I Unity   : TL_QA_STAGE catalogue.parse ms=1486 alloc_kb=0
+12-14 14:59:29.604  7920  8064 I Unity   : TL_QA_START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+12-14 14:59:29.605  7920  8064 I Unity   : TL_QA_QUALITY render-quality=0
+12-14 14:59:30.241  3075  5637 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 14:59:30.241  3075  5637 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 14:59:30.761  7786  7868 W libc    : Access denied finding property "ro.hardware.chipname"
+12-14 14:59:32.719  7920  8064 I Unity   : TL_QA_SHOT folded-menu
+12-14 14:59:33.934  3075  5635 W libc    : Access denied finding property "service.adb.tls.port"
+12-14 14:59:34.054  7920  8064 I Unity   : TL_QA_STAGE career.load ms=0 alloc_kb=0
+12-14 14:59:36.200  7920  8814 I Unity   : TL_QA_STAGE career.baseline ms=2068 alloc_kb=0
+12-14 14:59:36.620  7920  8815 I Unity   : TL_QA_STAGE career.select ms=2 alloc_kb=0
+12-14 14:59:36.648  7920  8815 I Unity   : TL_QA_STAGE career.ensureLife ms=24 alloc_kb=0
+12-14 14:59:44.497  7920  8815 I Unity   : TL_QA_STAGE career.ensureWorld ms=7848 alloc_kb=0
+12-14 14:59:45.012  7920  8064 I Unity   : TL_QA_STAGE save.snapshot ms=126 alloc_kb=0
+12-14 14:59:45.425  7920  8064 I Unity   : TL_QA_STAGE save.write ms=411 alloc_kb=0
+12-14 14:59:45.425  7920  8064 I Unity   : TL_QA_STAGE career.save ms=539 alloc_kb=0
+12-14 14:59:45.489  7920  8064 I Unity   : TL_QA_STAGE career.build ms=62 alloc_kb=0
+12-14 14:59:48.934  7920  8064 I Unity   : TL_QA_SHOT folded-bureau
+12-14 14:59:51.033  7920  8064 I Unity   : TL_QA_STAGE screen.ui-accueil ms=98 alloc_kb=0
+12-14 14:59:54.263  7920  8064 I Unity   : TL_QA_SHOT folded-ui-accueil
+12-14 14:59:54.318  7920  8064 I Unity   : TL_QA_STAGE screen.ui-plus ms=54 alloc_kb=0
+12-14 14:59:58.049  7920  8064 I Unity   : TL_QA_SHOT folded-ui-plus
+12-14 15:00:00.758  7920  8064 I Unity   : TL_QA_STAGE screen.ui-effectif ms=52 alloc_kb=0
+12-14 15:00:03.898  7920  8064 I Unity   : TL_QA_SHOT folded-ui-effectif
+12-14 15:00:03.984  7920  8064 I Unity   : TL_QA_STAGE screen.ui-fiche ms=81 alloc_kb=0
+12-14 15:00:07.660  7920  8064 I Unity   : TL_QA_SHOT folded-ui-fiche
+12-14 15:00:10.314  7920  8064 I Unity   : TL_QA_STAGE screen.ui-tactique ms=26 alloc_kb=0
+12-14 15:00:13.567  7920  8064 I Unity   : TL_QA_SHOT folded-ui-tactique
+12-14 15:00:13.642  7920  8064 I Unity   : TL_QA_STAGE screen.ui-recrutement ms=74 alloc_kb=0
+12-14 15:00:16.835  7920  8064 I Unity   : TL_QA_SHOT folded-ui-recrutement
+12-14 15:00:17.028  7920  8064 I Unity   : TL_QA_STAGE screen.ui-finances ms=179 alloc_kb=0
+12-14 15:00:20.420  7920  8064 I Unity   : TL_QA_SHOT folded-ui-finances
+12-14 15:00:20.554  7920  8064 I Unity   : TL_QA_STAGE screen.ui-calendrier ms=133 alloc_kb=0
+12-14 15:00:23.834  7920  8064 I Unity   : TL_QA_SHOT folded-ui-calendrier
+12-14 15:00:23.984  7920  8064 I Unity   : TL_QA_STAGE screen.ui-messages ms=147 alloc_kb=0
+12-14 15:00:27.153  7920  8064 I Unity   : TL_QA_SHOT folded-ui-messages
+12-14 15:00:27.156  7920  8064 I Unity   : TL_QA_SUMMARY pass=folded frames=291 fps_p50=6.0 fps_p5=3.3 p99_ms=533.3 max_ms=2233 hitch50=278 hitch100=251 gc_frames=13 hitch50_with_gc=13 gc_frame_share=4.5% hitch_with_gc_share=5% alloc_kb_per_hitch=3158 alloc_kb_per_normal=4
+12-14 15:00:27.156  7920  8064 I Unity   : TL_QA_CTX name=create-career frames=61 s=11.5 fps_p50=6.0 fps_p5=3.3 max_ms=533 hitch50=60 hitch100=56 gc_frames=8 hitch_with_gc=8 alloc_kb_per_frame=7736
+12-14 15:00:27.163  7920  8064 I Unity   : TL_QA_CTX name=boot frames=39 s=7.3 fps_p50=6.0 fps_p5=3.3 max_ms=967 hitch50=38 hitch100=34 gc_frames=3 hitch_with_gc=3 alloc_kb_per_frame=4207
+12-14 15:00:27.163  7920  8064 I Unity   : TL_QA_CTX name=screen:ui-plus frames=27 s=6.4 fps_p50=4.3 fps_p5=3.3 max_ms=400 hitch50=27 hitch100=26 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=72
+12-14 15:00:27.164  7920  8064 I Unity   : TL_QA_CTX name=screen:ui-fiche frames=25 s=6.4 fps_p50=4.3 fps_p5=2.0 max_ms=500 hitch50=24 hitch100=21 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=359
+12-14 15:00:27.164  7920  8064 I Unity   : TL_QA_CTX name=screen:ui-calendrier frames=19 s=3.4 fps_p50=5.0 fps_p5=3.3 max_ms=300 hitch50=18 hitch100=18 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=223
+12-14 15:00:27.164  7920  8064 I Unity   : TL_QA_CTX name=screen:ui-messages frames=21 s=3.3 fps_p50=6.0 fps_p5=4.3 max_ms=233 hitch50=21 hitch100=17 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=164
+12-14 15:00:27.164  7920  8064 I Unity   : TL_QA_CTX name=screen:ui-finances frames=22 s=3.6 fps_p50=6.0 fps_p5=3.3 max_ms=333 hitch50=19 hitch100=17 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=191
+12-14 15:00:27.164  7920  8064 I Unity   : TL_QA_CTX name=screen:ui-recrutement frames=20 s=3.3 fps_p50=6.0 fps_p5=3.8 max_ms=300 hitch50=18 hitch100=16 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=168
+12-14 15:00:27.164  7920  8064 I Unity   : TL_QA_CTX name=screen:ui-tactique frames=18 s=3.3 fps_p50=6.0 fps_p5=3.3 max_ms=300 hitch50=18 hitch100=16 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=204
+12-14 15:00:27.164  7920  8064 I Unity   : TL_QA_CTX name=screen:ui-effectif frames=18 s=3.2 fps_p50=6.0 fps_p5=3.0 max_ms=333 hitch50=17 hitch100=16 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=382
+12-14 15:00:27.164  7920  8064 I Unity   : TL_QA_CTX name=screen:ui-accueil frames=21 s=5.3 fps_p50=6.0 fps_p5=3.3 max_ms=2233 hitch50=18 hitch100=14 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=9781
+12-14 15:00:27.165  7920  8064 I Unity   : TL_QA_TOP t=21.6 dt=2233ms ctx=screen:ui-accueil gcd=4 alloc_kb=205356 main=2229.0ms
+12-14 15:00:27.165  7920  8064 I Unity   : TL_QA_TOP t=4.5 dt=967ms ctx=boot gcd=2 alloc_kb=112255 main=978.2ms
+12-14 15:00:27.165  7920  8064 I Unity   : TL_QA_TOP t=15.8 dt=533ms ctx=create-career gcd=0 alloc_kb=22193 main=545.6ms
+12-14 15:00:27.165  7920  8064 I Unity   : TL_QA_TOP t=40.4 dt=500ms ctx=screen:ui-fiche gcd=0 alloc_kb=3 main=491.6ms
+12-14 15:00:27.165  7920  8064 I Unity   : TL_QA_TOP t=36.4 dt=500ms ctx=screen:ui-fiche gcd=0 alloc_kb=0 main=548.7ms
+12-14 15:00:27.165  7920  8064 I Unity   : TL_QA_TOP t=16.2 dt=433ms ctx=create-career gcd=0 alloc_kb=10671 main=416.1ms
+12-14 15:00:27.166  7920  8064 I Unity   : TL_QA_TOP t=35.5 dt=433ms ctx=screen:ui-fiche gcd=0 alloc_kb=3 main=426.2ms
+12-14 15:00:27.169  7920  8064 I Unity   : TL_QA_TOP t=27.5 dt=400ms ctx=screen:ui-plus gcd=0 alloc_kb=3 main=396.1ms
+12-14 15:00:27.170  7920  8064 I Unity   : TL_QA_TOP t=35.1 dt=367ms ctx=screen:ui-fiche gcd=0 alloc_kb=3 main=373.9ms
+12-14 15:00:27.170  7920  8064 I Unity   : TL_QA_TOP t=33.1 dt=333ms ctx=screen:ui-effectif gcd=0 alloc_kb=0 main=363.7ms
+12-14 15:00:27.170  7920  8064 I Unity   : TL_QA_DONE ok
+12-14 15:00:32.384  3075 10741 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-14 15:00:32.384  3075 10741 W libc    : Access denied finding property "service.adb.tls.port"
