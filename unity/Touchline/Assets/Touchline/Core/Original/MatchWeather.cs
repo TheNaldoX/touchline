@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Touchline.Core
 {
@@ -75,6 +76,13 @@ namespace Touchline.Core
     public partial class Career
     {
         // Météo prévue pour un match du calendrier : pays du club qui reçoit, date du jour de match. Null sans calendrier (match amical neutre).
+        // Même prévision avant le coup d'envoi, depuis la base (présentation d'avant-match).
+        public MatchWeather ForecastFor(Fixture fixture,Database db)
+        {
+            if(fixture==null||life==null||db?.clubs==null)return null;
+            var club=db.clubs.FirstOrDefault(c=>c.id==fixture.home);
+            return MatchWeather.For(club?.country,Epoch.AddDays(life.day),MatchWeather.SeedOf(fixture.id,life.day));
+        }
         public MatchWeather ForecastFor(Fixture fixture,MatchState state)
         {
             if(fixture==null||life==null||state==null)return null;

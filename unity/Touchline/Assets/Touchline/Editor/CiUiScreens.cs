@@ -99,6 +99,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-match-life",StringComparison.Ordinal))return BuildMatchLifeSteps();
             if(Path.GetFileName(Output).StartsWith("ui-press-interview-",StringComparison.Ordinal))return BuildPressInterviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-tactics-redesign",StringComparison.Ordinal))return BuildTacticsRedesignSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-match-story",StringComparison.Ordinal))return BuildMatchStorySteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
             if(FocusedCell)return BuildFocusedCellSteps();
@@ -614,6 +615,24 @@ namespace Touchline.Editor
         }
 
         // Écran Tactique seul, deux formats : Composition, Rôles, Coups arrêtés, Avec/Sans ballon, Transitions.
+        static List<Action> BuildMatchStorySteps()
+        {
+            audit.AppendLine("Parcours ciblé : commentaire, cartes et météo du match, deux résolutions natives.");
+            var list=new List<Action>();
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var opponent=App.Database.clubs.First(x=>x.playable&&x.id!=c.club).id;var sim=MatchSimulation.Create(App.Database,c,opponent,731,2700);c.match=sim.State;c.ApplyMatchContext(sim);
+                for(uint seed=1;seed<400&&(sim.State.weather==null||sim.State.weather.kind!="rain");seed++)sim.State.weather=MatchWeather.For("Angleterre",new DateTime(2026,11,14),seed);
+                Call("CreateArena",sim);});
+            list.Add(()=>{var sim=Arena.Simulation;sim.Advance(sim.State.HalfDuration);if(!sim.State.halfTime)throw new Exception("Mi-temps non atteinte");sim.ResumeHalf();sim.Advance(sim.State.HalfDuration);});
+            foreach(var s in Screens){var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Match");Arena.Paused=true;SetField("matchAnalysisTab","Commentaire");Call("MatchAnalysis");});
+                list.Add(()=>{if(Root.Q("match-commentary")==null)throw new Exception("Commentaire absent");Capture(screen.tag+"-commentaire");Call("CloseModal");});
+                list.Add(()=>{SetField("matchAnalysisTab","Cartes");Call("MatchAnalysis");});
+                list.Add(()=>{if(Root.Q("match-shot-map")==null||Root.Q("match-heat-map")==null)throw new Exception("Cartes absentes");Capture(screen.tag+"-cartes");Call("CloseModal");});
+                list.Add(()=>{SetField("matchAnalysisTab","Cartes");Call("MatchAnalysis");var tab=Root.Q("match-motm");tab?.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(Root.Q("match-heat-map"));});
+                list.Add(()=>{Capture(screen.tag+"-zones");Call("CloseModal");});
+            }
+            return list;
+        }
         static List<Action> BuildTacticsRedesignSteps()
         {
             audit.AppendLine("Parcours ciblé : écran Tactique, deux résolutions natives.");

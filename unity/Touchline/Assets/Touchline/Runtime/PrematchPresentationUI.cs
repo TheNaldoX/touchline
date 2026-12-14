@@ -121,6 +121,7 @@ namespace Touchline
             var meeting=PrematchProgramme.LastMeeting(Career,f);
             if(meeting!=null){var history=Card(introBody,"prematch-meeting");history.name="prematch-last-meeting";Text(history,"Dernière confrontation dans cette carrière","section-title");IntroResult(history,meeting);}
             Text(introBody,"Détail des trois derniers matchs enregistrés dans cette carrière, du plus récent au plus ancien.","muted");
+            WeatherCard(introBody,Career.ForecastFor(f,Database));
             OpponentBriefingCard(introBody);PreparationCard(introBody);
         }
         void IntroResult(VisualElement parent,Fixture result)

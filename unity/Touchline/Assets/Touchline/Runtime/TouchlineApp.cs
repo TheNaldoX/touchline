@@ -36,7 +36,7 @@ namespace Touchline
 
             if(Input.GetKeyDown(KeyCode.Escape))LaunchBack();
             if(!launchMenuVisible&&page=="Match"&&arena!=null)RefreshBroadcastVisibility();
-            if(!launchMenuVisible&&!delegatingMatch&&page=="Match"&&arena!=null&&Time.unscaledTime-refreshAt>.2f){refreshAt=Time.unscaledTime;var m=Career.match;int medical=Career.life.medical.Count;Career.ProcessMedicalEvents(Database);if(Career.life.medical.Count>medical){arena.Paused=true;SaveSoon();if(!m.finished)MatchMedicalAlert(Career.life.medical.Skip(medical).ToArray());}UpdateMatchClock(m);if(playback!=null)playback.text=m.finished?"Retour au club":m.halfTime?"Deuxième mi-temps":arena.Paused?"Reprendre":"Pause";UpdatePendingBanner();if(arena.QuietPresentation)RefreshBroadcastData();comment.text=m.events.LastOrDefault()?.text??"Les équipes se mettent en place.";if(m.finished&&!Career.life.recordedMatch){Career.RecordMatch(Database);Save();}}
+            if(!launchMenuVisible&&!delegatingMatch&&page=="Match"&&arena!=null&&Time.unscaledTime-refreshAt>.2f){refreshAt=Time.unscaledTime;var m=Career.match;int medical=Career.life.medical.Count;Career.ProcessMedicalEvents(Database);if(Career.life.medical.Count>medical){arena.Paused=true;SaveSoon();if(!m.finished)MatchMedicalAlert(Career.life.medical.Skip(medical).ToArray());}UpdateMatchClock(m);if(playback!=null)playback.text=m.finished?"Retour au club":m.halfTime?"Deuxième mi-temps":arena.Paused?"Reprendre":"Pause";UpdatePendingBanner();if(arena.QuietPresentation)RefreshBroadcastData();comment.text=LiveCommentary(m);if(m.finished&&!Career.life.recordedMatch){Career.RecordMatch(Database);Save();}}
         }
         bool ApplyViewport()
         {
