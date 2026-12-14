@@ -1,0 +1,5 @@
+ÉCHEC DecisionAuditTests.MentalityShiftsPassRiskAndSparesCrosses : 0.25 n'est pas <= 0.15
+ÉCHEC LooseBallRollTests.GroundBallRollsAboutVSquaredOverTwoA : Un ballon libre à 8 m/s ne doit pas mourir en moins de 28 m. — 21.734987 n'est pas > 28
+
+1493/1495 tests réussis en 59s
+exit=1
