@@ -13,8 +13,8 @@ namespace Touchline.Core
     [Serializable] public class SeasonLink { public string lang,page,section,timestamp; public string[] links=Array.Empty<string>(); }
     [Serializable] public class WikiSquadFile { public string source,license,fetchedAt; public WikiClub[] clubs=Array.Empty<WikiClub>(); public string[] problems=Array.Empty<string>(); }
 
-    [Serializable] public class ResolvedPlayer { public string status,qid,title,currentClub,currentClubRaw,p54Qid,p54Start,p54Club; public bool loan,retired; }
-    public class AbsentPlayer { public string id,name,birthDate,club; }
+    [Serializable] public class ResolvedPlayer { public string status,qid,title,currentClub,currentClubRaw,p54Qid,p54Start,p54Club,lastClub,lastEnd; public string[] infoClubs=Array.Empty<string>(),seasonClubs=Array.Empty<string>(); public bool loan,retired,seasonLoan; }
+    public class AbsentPlayer { public string id,name,birthDate,club,clubName,reason; }
 
     public class ClubSyncReport
     {
@@ -26,6 +26,8 @@ namespace Touchline.Core
     public class SquadSyncReport
     {
         public List<ClubSyncReport> clubs=new List<ClubSyncReport>();
+        public List<string> loanCreatedIds=new List<string>();
+        public List<AbsentPlayer> unresolvedPlayers=new List<AbsentPlayer>();
         public List<string> unmatchedWikiClubs=new List<string>(),unmatchedGameClubs=new List<string>(),removedIds=new List<string>(),abroad=new List<string>(),retired=new List<string>(),unresolved=new List<string>(),resolvedMoved=new List<string>(),resolvedKept=new List<string>(),addedIds=new List<string>(),problems=new List<string>();
         public string asOf;
     }
@@ -234,6 +236,16 @@ namespace Touchline.Core
                     if(rep.addedIds.Contains(np.id)||byId.ContainsKey(np.id))continue;created.Add((np,e.game,e.club));createdNumber[np.id]=e.w.number;cr.added.Add(np.name);rep.addedIds.Add(np.id);
                 }
             }
+            // Prets : joueur prete (club d'accueil dans le jeu) absent de la base : cree au club d'accueil, avec le pret vers le club d'origine.
+            foreach(var e in entries.Where(e=>e.kind==Kind.LoanOut&&e.match==null&&e.dest!=null&&e.dest.id!=e.game.id))
+            {
+                var pcr=clubReports[e.game.id];if(pcr.skipped||string.IsNullOrEmpty(e.w.birthDate)||squadSize(e.dest.id)>=MaxSquad)continue;
+                var np=NewPlayer(new Entry{club=e.club,game=e.dest,w=e.w,kind=Kind.Active},asOf);
+                if(rep.addedIds.Contains(np.id)||byId.ContainsKey(np.id))continue;
+                created.Add((np,e.dest,e.club));createdNumber[np.id]="";rep.addedIds.Add(np.id);rep.loanCreatedIds.Add(np.id);
+                pcr.loansOut.Add(np.name+" -> "+e.dest.name+" (créé)");
+                initialLoans.RemoveAll(l=>l.player==np.id);initialLoans.Add(new InitialLoan{player=np.id,parent=e.game.id,until=e.until??DefaultLoanEnd});
+            }
             // Joueurs du jeu apparies uniquement a une entree « pret » ou « jeune » : restent ou ils sont.
             // 3. Notes des joueurs crees (modele ouvert), numeros, application.
             foreach(var g in created.GroupBy(x=>x.club.id))
@@ -262,6 +274,11 @@ namespace Touchline.Core
                 // Provenance de lecture (rosterSource / rosterAsOf) pour les joueurs relus dans la liste.
                 var cr=clubReports[g.Key];cr.after=g.Count();
                 foreach(var p in g)if(listed.Contains(p.id)||created.Any(x=>x.p==p)){p.rosterSource=RosterSourceLabel;p.rosterAsOf=asOf;}
+            }
+            foreach(var g in players.GroupBy(p=>p.team).Where(g=>!clubReports.ContainsKey(g.Key)&&g.Any(p=>p.number<=0)))
+            {
+                var used=new HashSet<int>(g.Where(p=>p.number>0).Select(p=>p.number));
+                foreach(var p in g.Where(p=>p.number<=0)){int n=2;while(used.Contains(n)&&n<99)n++;used.Add(n);p.number=n;}
             }
             foreach(var cr in rep.clubs.Where(c=>!c.skipped))cr.after=players.Count(p=>p.team==cr.clubId);
             // Statistiques de non-appariement (lecture humaine) : entrees actives creees = non appariees.
@@ -356,7 +373,7 @@ namespace Touchline.Core
                 id=NewId(e),name=name,team=e.game.id,position=EaFcMapping.Group(main),positions=positions,positionLevels=levels,nationality=!string.IsNullOrWhiteSpace(w.natName)?w.natName:Nationalities.Name(w.nat),preferredFoot=w.footName=="Left"?"Gauche":w.footName=="Right"?"Droit":"Droit",heightCm=w.heightCm>=140&&w.heightCm<=220?w.heightCm:0,
                 photo="",source="https://en.wikipedia.org/wiki/"+Uri.EscapeDataString((w.wikiTitle??w.name).Replace(' ','_')),
                 assessment="Évaluation Touchline (modèle ouvert) : joueur absent d’EA SPORTS FC 27 et de Transfermarkt ; effectif actuel lu sur Wikipédia. Référence de jeu, pas attributs mesurés.",
-                valueSource="Modèle ouvert Touchline (non issu de Transfermarkt)",rosterSource=RosterSourceLabel,rosterAsOf=asOf,
+                valueSource="Estimation Touchline : modèle ouvert (non issu de Transfermarkt)",rosterSource=RosterSourceLabel,rosterAsOf=asOf,
                 birthDate=w.birthDate??"",evidence=string.IsNullOrEmpty(w.birthDate)?null:new PlayerIdentityEvidence{birthDate=w.birthDate},age=age,number=0,fitness=100,morale=75,injuryProneness=1f,
             };
             var parts=name.Split(' ');p.surname=parts.Length>1?parts[parts.Length-1]:name;p.givenNames=parts.Length>1?string.Join(" ",parts.Take(parts.Length-1)):"";
@@ -398,16 +415,37 @@ namespace Touchline.Core
                 foreach(var id in cr.absentIds.ToList())
                 {
                     if(!byId.TryGetValue(id,out var p))continue;
-                    if(resolved==null||!resolved.TryGetValue(id,out var r)||r.status!="found"){rep.unresolved.Add(cr.clubName+" : "+p.name+" (page introuvable)");continue;}
+                    void Unres(string why){rep.unresolved.Add(cr.clubName+" : "+p.name+" ("+why+")");rep.unresolvedPlayers.Add(new AbsentPlayer{id=p.id,name=p.name,birthDate=!string.IsNullOrEmpty(p.evidence?.birthDate)?p.evidence.birthDate:p.birthDate,club=cr.clubId,clubName=cr.clubName,reason=why});}
+                    if(resolved==null||!resolved.TryGetValue(id,out var r)||r.status!="found"){Unres("page introuvable");continue;}
                     if(r.retired){p.team="retired";rep.retired.Add(cr.clubName+" : "+p.name);continue;}
-                    bool fromInfobox=!string.IsNullOrWhiteSpace(r.currentClub);
-                    string raw=fromInfobox?r.currentClub:r.p54Club;
-                    if(string.IsNullOrWhiteSpace(raw)){rep.unresolved.Add(cr.clubName+" : "+p.name+" (aucun club courant)");continue;}
-                    if(NotAClub.IsMatch(raw)){rep.unresolved.Add(cr.clubName+" : "+p.name+" ("+raw+")");continue;}
-                    var club=SquadSync.FindClub(db,raw);
+                    string raw=null;bool trusted=false;
+                    if(!string.IsNullOrWhiteSpace(r.currentClub)&&!NotAClub.IsMatch(r.currentClub)){raw=r.currentClub;trusted=true;}
+                    else
+                    {
+                        // Infobox des Wikipedia natives : un club n'est retenu que si deux langues concordent, ou si une seule langue le donne et que c'est le club actuel du jeu (confirmation).
+                        var votes=new Dictionary<string,(string raw,int n,ClubData club)>();int total=0;
+                        foreach(var ic in r.infoClubs??Array.Empty<string>())
+                        {
+                            int k=ic.IndexOf(':');var v=k>=0?ic.Substring(k+1).Trim():ic;
+                            if(v.Length<=2||NotAClub.IsMatch(v))continue;total++;
+                            var cg=SquadSync.FindClub(db,v);string key=cg!=null?"c"+cg.id:OpenDataImporter.Norm(v);
+                            votes[key]=votes.TryGetValue(key,out var o)?(o.raw,o.n+1,o.club):(v,1,cg);
+                        }
+                        var top=votes.Values.OrderByDescending(x=>x.n).ThenBy(x=>x.raw,StringComparer.Ordinal).FirstOrDefault();
+                        if(top.n>=2||(top.n==1&&top.club?.id==p.team)){raw=top.raw;trusted=true;}
+                    }
+                    if(raw==null&&!string.IsNullOrWhiteSpace(r.p54Club)&&!NotAClub.IsMatch(r.p54Club))raw=r.p54Club;
+                    string why=null;ClubData club=raw==null?null:SquadSync.FindClub(db,raw);
                     // Wikidata (P54 sans fin) : seule une arrivee posterieure a la base EA (septembre 2026) fait foi ; une vieille ligne ne contredit pas la base.
-                    if(!fromInfobox&&string.CompareOrdinal(r.p54Start??"",RecentSince)<0&&club?.id!=p.team){rep.unresolved.Add(cr.clubName+" : "+p.name+" (Wikidata : "+raw+" depuis "+(r.p54Start??"?")+")");continue;}
-                    if(club==null)
+                    if(raw!=null&&!trusted&&string.CompareOrdinal(r.p54Start??"",RecentSince)<0&&club?.id!=p.team){why="Wikidata : "+raw+" depuis "+(r.p54Start??"?");raw=null;club=null;}
+                    if(raw==null)
+                    {
+                        // Article de saison du club (section de transferts) : un seul club du jeu cite en dehors de son club actuel.
+                        var cands=(r.seasonClubs??Array.Empty<string>()).Select(t=>SquadSync.FindClub(db,t,p.team)).Where(c=>c!=null).GroupBy(c=>c.id).Select(g=>g.First()).ToList();
+                        if(cands.Count==1){club=cands[0];raw=club.name;if(r.seasonLoan)r.loan=true;}
+                        else{Unres(why??(r.lastClub!=null?"dernier club "+r.lastClub+" jusqu'au "+r.lastEnd:"aucun club courant"));continue;}
+                    }
+                    else if(club==null)
                     {
                         remove.Add(p.id);rep.abroad.Add(cr.clubName+" : "+p.name+" -> "+raw);continue;
                     }

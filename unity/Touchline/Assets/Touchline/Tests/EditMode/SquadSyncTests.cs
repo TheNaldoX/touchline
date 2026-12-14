@@ -176,5 +176,28 @@ namespace Touchline.Tests
    });
    Assert.AreEqual(2,rep.unresolved.Count);Assert.AreEqual(1,rep.abroad.Count);Assert.AreEqual(24,db.players.Count(p=>p.team=="176"));
   }
+  [Test] public void LoanedPlayerAbsentFromBaseIsCreatedAtLoanClubWithLoanBack()
+  {
+   var (db,file)=World();
+   file.clubs[0].players=file.clubs[0].players.Concat(new[]{new WikiPlayer{name="Jeune Prete",wikiTitle="Jeune Prete",pos="MF",section="Out on loan",other="at Lyon until 30 June 2027",otherRaw="at [[Olympique Lyonnais|Lyon]] until 30 June 2027",birthDate="2006-02-01",qid="Q777",natName="Belgium",heightCm=181,footName="Left"}}).ToArray();
+   var rep=SquadSync.Apply(db,file,"2026-12-13");
+   var p=db.players.First(x=>x.id=="wp-Q777");Assert.AreEqual("174",p.team);Assert.AreEqual("Belgium",p.nationality);Assert.AreEqual(181,p.heightCm);Assert.Greater(p.number,0);
+   var l=db.initialLoans.Single(x=>x.player=="wp-Q777");Assert.AreEqual("176",l.parent);Assert.AreEqual("2027-06-30",l.until);
+   Assert.AreEqual(1,rep.loanCreatedIds.Count);Assert.AreEqual(26,Club(rep,"174").after);Assert.AreEqual(25,Club(rep,"176").after);
+  }
+  [Test] public void NativeInfoboxNeedsTwoLanguagesToMoveAPlayerAndSeasonClueNeedsOneClub()
+  {
+   var (db,file)=World();
+   file.clubs[0].players=file.clubs[0].players.Where(w=>w.name!="Defenseur omAA"&&w.name!="Defenseur omBB"&&w.name!="Defenseur omCC").ToArray();
+   var rep=SquadSync.Apply(db,file,"2026-12-13");var ids=Club(rep,"176").absentIds;
+   AbsentResolver.Apply(db,rep,new Dictionary<string,ResolvedPlayer>
+   {
+    [ids[0]]=new ResolvedPlayer{status="found",infoClubs=new[]{"fr:Olympique Lyonnais","de:Olympique Lyon"}},
+    [ids[1]]=new ResolvedPlayer{status="found",infoClubs=new[]{"fr:Olympique Lyonnais"}},
+    [ids[2]]=new ResolvedPlayer{status="found",seasonClubs=new[]{"Olympique Lyonnais"},seasonLoan=true},
+   });
+   Assert.AreEqual("174",db.players.First(p=>p.id==ids[0]).team);Assert.AreEqual("176",db.players.First(p=>p.id==ids[1]).team);
+   Assert.AreEqual("174",db.players.First(p=>p.id==ids[2]).team);Assert.AreEqual(ids[2],db.initialLoans.Single().player);Assert.AreEqual(1,rep.unresolved.Count);
+  }
  }
 }

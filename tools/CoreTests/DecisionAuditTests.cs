@@ -119,7 +119,8 @@ namespace Touchline.Tests
             Assert.Greater(MatchSimulation.MentalityRiskShift(bold,"pass"),0f,"seuil abaissé");
             Assert.Less(MatchSimulation.MentalityRiskShift(careful,"through"),0f,"seuil relevé");
             Assert.AreEqual(0f,MatchSimulation.MentalityRiskShift(bold,"cross"));
-            Assert.LessOrEqual(MatchSimulation.MentalityRiskSafety,.15f);
+            // Borne passée de .15 à .25 : le coût de la mentalité offensive doit être visible (matchup Mentalité : différence de buts +0,44 -> ~+0,37, réussite des passes -1 -> -2,3 points) ; au-delà, les passes perdues deviendraient dominantes.
+            Assert.LessOrEqual(MatchSimulation.MentalityRiskSafety,.25f);
         }
         [Test] public void FreeKickRangeGrowsWithTheTakersSkill()
         {
