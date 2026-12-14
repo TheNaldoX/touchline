@@ -22,7 +22,7 @@ namespace Touchline
             void Show(string tab){matchAnalysisTab=tab;foreach(var b in tabs.Query<Button>().ToList())b.EnableInClassList("active",b.text==tab);body.Clear();body.scrollOffset=Vector2.zero;if(tab=="Temps forts")MatchTimeline(body,m);else if(tab=="Commentaire")CommentaryTab(body,m);else if(tab=="Cartes")MapsTab(body,m);else if(tab=="Adjoint")MatchCoach(body,m);else if(tab=="Vestiaire")TeamTalkCard(body,()=>Show("Vestiaire"));else MatchStatistics(body,m);AnimateEntry(body);}
             foreach(var tab in talkOpen?new[]{"Statistiques","Commentaire","Cartes","Temps forts","Adjoint","Vestiaire"}:new[]{"Statistiques","Commentaire","Cartes","Temps forts","Adjoint"})Button(tabs,tab,()=>Show(tab));Show(matchAnalysisTab);
             var actions=Row(panel,"analysis-actions");Button(actions,"Modifier les consignes",()=>Navigate("Tactique")).SetEnabled(Career.life.managerBanUntil<=Career.life.day);
-            Button(actions,m.finished?"Retour au club":m.halfTime?"Deuxième mi-temps":"Reprendre le match",()=>{CloseModal();if(m.finished){Navigate("Club");return;}if(m.halfTime)arena.Simulation.ResumeHalf();arena.Paused=false;}).AddToClassList("primary");
+            Button(actions,m.finished?FinishedMatchExit(m):m.halfTime?"Deuxième mi-temps":"Reprendre le match",()=>{CloseModal();if(m.finished){LeaveFinishedMatch();return;}if(m.halfTime)arena.Simulation.ResumeHalf();arena.Paused=false;}).AddToClassList("primary");
         }
         void MatchStatistics(VisualElement parent,MatchState m)
         {

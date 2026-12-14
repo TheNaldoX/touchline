@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Installe l'APK QA dans l'émulateur et lance le parcours automatique deux fois (déplié puis plié).
-# Usage : run-emulator.sh <apk> <dossier-sortie>. Variables : QA_MATCH_SECONDS, QA_MATCH_SECONDS_FOLDED, QA_PROFILER.
+# Usage : run-emulator.sh <apk> <dossier-sortie>. Variables : QA_MATCH_SECONDS, QA_MATCH_SECONDS_FOLDED, QA_PROFILER,
+# QA_SCENARIO (national : match de sélection complet, voir Runtime/QaNationalScenario.cs).
 set -u
 APK=$1; OUT=$2; PKG=fr.personal.touchline.unity
-SECS=${QA_MATCH_SECONDS:-100}; SECS_FOLDED=${QA_MATCH_SECONDS_FOLDED:-45}; PROFILER=${QA_PROFILER:-0}
+SECS=${QA_MATCH_SECONDS:-100}; SECS_FOLDED=${QA_MATCH_SECONDS_FOLDED:-45}; PROFILER=${QA_PROFILER:-0}; SCENARIO=${QA_SCENARIO:-}
 mkdir -p "$OUT/shots" "$OUT/rec"
 adb wait-for-device
 adb shell settings put secure immersive_mode_confirmations confirmed
@@ -19,7 +20,7 @@ run_pass() { # nom taille densité taille-enregistrement secondes-de-match déla
   adb shell am force-stop "$PKG"; adb logcat -c; adb logcat -b all -v threadtime > "$OUT/logcat-$pass.txt" 2>&1 < /dev/null & local logpid=$!
   ( tail -n +1 -F "$OUT/logcat-$pass.txt" 2>/dev/null | while read -r line; do case "$line" in *TL_QA_SHOT\ *) name=${line##*TL_QA_SHOT }; adb exec-out screencap -p < /dev/null > "$OUT/shots/${name%% *}.png";; esac; done ) > /dev/null 2>&1 & local watch=$!
   ( n=0; while true; do adb shell screenrecord --size "$rec" --bit-rate 1500000 --time-limit 170 "/sdcard/rec-$pass-$n.mp4" < /dev/null; n=$((n+1)); done ) > /dev/null 2>&1 & local recpid=$!
-  local args="-qa-autoplay -qa-pass=$pass -qa-match-seconds=$secs -qa-profiler=$PROFILER"
+  local args="-qa-autoplay -qa-pass=$pass -qa-match-seconds=$secs -qa-profiler=$PROFILER"; [ -n "$SCENARIO" ] && args="$args -qa-scenario=$SCENARIO"
   adb shell "am start -n $ACT -e unity '$args' -e qa '$args'" > "$OUT/start-$pass.txt" 2>&1
   local start=$SECONDS result=timeout relaunched=0
   while [ $((SECONDS-start)) -lt "$limit" ]; do
