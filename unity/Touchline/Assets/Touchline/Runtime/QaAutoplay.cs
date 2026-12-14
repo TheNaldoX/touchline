@@ -79,6 +79,17 @@ namespace Touchline
             if(pl!=null){PlayTvIntro(TvIntroFor(pl,null),null);foreach(var (label,time) in QaTvMoments){var t=time;yield return QaScreen("tv-pl-"+label,()=>TvIntroSeek(t));}FinishTvIntro(false);}
             tvIntroPlayedFor=matchKey;tvIntroManual=false;
         }
+        // Immersion : interview bord terrain et causerie au vestiaire, horloge manuelle, une réponse simulée chacune.
+        IEnumerator QaImmersion()
+        {
+            QaProbe.Context="immersion";tvSceneManual=true;
+            yield return QaScreen("interview",()=>{ShowInterview(null);TvSceneSeek(2.6f);});
+            if(tvScene!=null)yield return QaScreen("interview-reponse",()=>{FilmAnswer(1);TvSceneSeek(tvSceneTime+.8f);});
+            CloseScene(false);
+            yield return QaScreen("vestiaire",()=>{ShowLockerRoom(null);TvSceneSeek(2.6f);});
+            yield return QaScreen("vestiaire-reactions",()=>{FilmAnswer(1);TvSceneSeek(tvSceneTime+2.4f);});
+            CloseScene(false);tvSceneManual=false;
+        }
         IEnumerator QaAutoplayRoutine()
         {
             string pass=QaProbe.TextValue("-qa-pass","qa");int matchSeconds=QaProbe.IntValue("-qa-match-seconds",100);
@@ -118,6 +129,7 @@ namespace Touchline
             if(arena==null||Career.match==null){QaProbe.Mark("ERROR","match not started");QaProbe.Mark("DONE","failed");yield break;}
             QaShot("prematch");QaProbe.Context="prematch";yield return new WaitForSecondsRealtime(3);for(int i=0;i<3;i++)yield return null;
             if(presentationPending)yield return QaTvPresentation();
+            if(presentationPending)yield return QaImmersion();
             if(QaProbe.IntValue("-qa-stadium",1)==1)yield return QaStadiumTour(); // au coup d'envoi : le ballon est au centre, la caméra cadre le terrain entier
             arena.SetNameDisplay(MatchNameDisplay.All);arena.SetLiveSpeed(QaProbe.IntValue("-qa-speed",5)); // x5 : le rendu logiciel de l'émulateur est trop lent pour avancer le match à x1
             if(QaProbe.IntValue("-qa-goal",1)==1)yield return QaSeekGoal();

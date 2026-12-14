@@ -54,6 +54,7 @@ namespace Touchline.Editor
         static bool FocusedDepth=>Path.GetFileName(Output).StartsWith("ui-recruitment-depth",StringComparison.Ordinal);
         static bool FocusedCareer=>Path.GetFileName(Output).StartsWith("ui-career-review-",StringComparison.Ordinal);
         static bool FocusedCell=>Path.GetFileName(Output).StartsWith("ui-recruitment-cell-",StringComparison.Ordinal);
+        static bool FocusedImmersionFilm=>Path.GetFileName(Output).StartsWith("ui-imm",StringComparison.Ordinal);
         static bool FocusedTv=>Path.GetFileName(Output).StartsWith("ui-tv",StringComparison.Ordinal);
         static bool FocusedImmersion=>Path.GetFileName(Output).StartsWith("ui-immersion-focus-",StringComparison.Ordinal);
         const int FocusedStepFrames=3;
@@ -80,6 +81,7 @@ namespace Touchline.Editor
 
         static List<Action> BuildSteps()
         {
+            if(FocusedImmersionFilm)return BuildImmersionFilmSteps();
             if(FocusedTv)return BuildTvIntroSteps();
             if(Path.GetFileName(Output).StartsWith("ui-existing-youth-",StringComparison.Ordinal))return BuildExistingYouthSteps();
             if(Path.GetFileName(Output).StartsWith("ui-transfer-form-",StringComparison.Ordinal))return BuildTransferFormSteps();
@@ -994,7 +996,7 @@ namespace Touchline.Editor
             float now=Time.realtimeSinceStartup;if(startedAt<0){startedAt=now;Application.logMessageReceived+=(m,st,t)=>{if(log.Length<200000)log.AppendLine(t+": "+m+(t==LogType.Exception?"\n"+st:""));};}
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
             if(now-startedAt>RunTimeoutSeconds){Finish("délai dépassé à l'étape "+stage);return;}
-            if(++frames<(FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
+            if(++frames<(FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
             steps??=BuildSteps();
             if(stage<0)stage=0;
             if(stage>=steps.Count){Finish(failures==0?null:failures+" étape(s) en échec");return;}
@@ -1040,6 +1042,34 @@ namespace Touchline.Editor
                     list.Add(()=>Capture(screen.tag+"-"+clip+"-"+time.ToString("0.0",CultureInfo.InvariantCulture)));}}
                 list.Add(()=>Call("FinishTvIntro",false));
             }
+            return list;
+        }
+        // Immersion (film/ui-imm-pres|interview|vestiaire…) : vrai match de la carrière (stade 3D derrière l'interface),
+        // présentation bord terrain, interview ou causerie, image par image à 15 i/s (fps.txt lu par le workflow).
+        const int ImmersionFps=15;const int ImmersionWaitSteps=240;
+        static List<Action> BuildImmersionFilmSteps()
+        {
+            var list=new List<Action>();string film=Path.GetFileName(Output);int waited=0;
+            string kind=film.Contains("interview")?"interview":film.Contains("vestiaire")?"vestiaire":"presentation";
+            // …-dolly : seulement les travellings bord terrain (4,4 à 9,3 s), à 6 i/s et en plus petit : le rendu 3D logiciel de la CI prend ~1 min par image.
+            bool dolly=film.Contains("dolly");int fps=dolly?6:ImmersionFps;float from=dolly?4.4f:0;
+            list.Add(()=>{App.Career.EnsureWorld(App.Database);if(dolly)Resize(TvFilmWidth*2/3,TvFilmHeight*2/3);else Resize(TvFilmWidth,TvFilmHeight);Call("FilmStartMatch");});
+            list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;}); // attend la construction de l'arène
+            list.Add(()=>{});list.Add(()=>{});
+            string folder=Path.Combine(Output,"tv-imm-"+kind);
+            list.Add(()=>{Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,"fps.txt"),fps.ToString());audit.AppendLine("immersion "+kind+" : "+App.Career.match.home+" - "+App.Career.match.away);
+                if(kind=="interview")Call("FilmInterview");else if(kind=="vestiaire")Call("FilmLocker");});
+            // (durée, instant de la réponse simulée ; -1 = aucune)
+            float length=dolly?4.9f:kind=="presentation"?12f:kind=="interview"?5.2f:6f,answerAt=kind=="presentation"?-1:3f;
+            int frames=Mathf.RoundToInt(length*fps);
+            for(int i=0;i<=frames;i++){int index=i;list.Add(()=>{
+                if(index>0)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));if(index>=frames)return;
+                float t=from+(float)index/fps;if(answerAt>=0&&index==Mathf.RoundToInt(answerAt*fps))Call("FilmAnswer",1);
+                Call(kind=="presentation"?"TvIntroSeek":"TvSceneSeek",t);});}
+            if(!dolly)foreach(var s in Screens){var screen=s;
+                list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{});
+                list.Add(()=>Call(kind=="presentation"?"TvIntroSeek":"TvSceneSeek",kind=="presentation"?6.2f:length-.2f));
+                list.Add(()=>Capture(screen.tag+"-imm-"+kind));}
             return list;
         }
         static void CaptureJpg(string path)

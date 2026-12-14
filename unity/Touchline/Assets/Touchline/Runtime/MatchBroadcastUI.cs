@@ -109,6 +109,7 @@ namespace Touchline
             }
             bool shown=now<feedbackUntil&&!arena.QuietPresentation;matchSignal.style.display=shown?DisplayStyle.Flex:DisplayStyle.None;
             if(quietSituation!=null&&arena.QuietPresentation)quietSituation.text=QuietSituationText();
+            MaybeHalftimeLocker();
         }
         string QuietSituationText()
         {
