@@ -45,7 +45,7 @@ namespace Touchline
             if(coldClaim){mecanimClaimLeft=l;mecanimClaimRight=r;}
             var handL=Vector3.MoveTowards(mecanimClaimLeft,l,handSpeed*Mathf.Max(0,dt));var handR=Vector3.MoveTowards(mecanimClaimRight,r,handSpeed*Mathf.Max(0,dt));
             SolveArm("L",handL,-body.up);SolveArm("R",handR,-body.up);
-            bool stretching=(claim||sample.active)&&!holding;
+            bool stretching=claim&&!holding;
             if(!stretching)claimStretchApplied=Vector3.zero;
             if(stretching){
                 // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné.
@@ -70,8 +70,7 @@ namespace Touchline
                 var plantL=Limb("L").foot;var plantR=Limb("R").foot;var footL=plantL.position;var footR=plantR.position;var rotL=plantL.rotation;var rotR=plantR.rotation;
                 body.position+=claimStretchApplied;
                 SolveLeg("L",footL);plantL.rotation=rotL;SolveLeg("R",footR);plantR.rotation=rotR;
-                bool preparing=sample.active&&!claim;
-                SolveArm("L",preparing?handL:l,-body.up);SolveArm("R",preparing?handR:r,-body.up);
+                SolveArm("L",handL,-body.up);SolveArm("R",handR,-body.up); // débit de main borné : jamais d'accroc à la reprise de la préparation
             }
             OrientKeeperHand(0,mecanimClaimAim);OrientKeeperHand(1,mecanimClaimAim);
             mecanimClaimLeft=left.position;mecanimClaimRight=right.position;mecanimClaimRoot=transform.position;mecanimClaimTracked=true;
