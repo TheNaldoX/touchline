@@ -244,6 +244,11 @@ namespace Touchline
                 var center=rotation*new Vector3(0,.02f,.075f);
                 float extent=Mathf.Abs((rotation*Vector3.right).y)*.057f+Mathf.Abs((rotation*Vector3.up).y)*.085f+Mathf.Abs((rotation*Vector3.forward).y)*.145f;
                 var target=i==0?leftFoot:rightFoot;
+                // Le pied arrière traîné du clip dépasse la portée de la jambe quand le bassin est haut : il se soulevait (0,22 m). On le ramène à portée.
+                var hipPosition=leg.upperLeg.position;float legReach=(Vector3.Distance(leg.upperLeg.position,leg.lowerLeg.position)+Vector3.Distance(leg.lowerLeg.position,leg.foot.position)-.02f);
+                float drop=Mathf.Max(0,hipPosition.y-(.01f-(center.y-extent)*transform.localScale.y));
+                var flat=Vector3.ProjectOnPlane(target-hipPosition,Vector3.up);float maximumFlat=Mathf.Sqrt(Mathf.Max(0,legReach*legReach-drop*drop));
+                if(flat.magnitude>maximumFlat){var pulled=hipPosition+flat.normalized*maximumFlat;target.x=Mathf.Lerp(target.x,pulled.x,weight);target.z=Mathf.Lerp(target.z,pulled.z,weight);}
                 float sole=target.y+(center.y-extent)*transform.localScale.y;
                 target.y+=(.01f-sole)*weight;
                 SolveLeg(side,target,leg.lowerLeg.position-leg.upperLeg.position);foot.rotation=rotation;

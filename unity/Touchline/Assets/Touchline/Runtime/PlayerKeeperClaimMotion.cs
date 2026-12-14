@@ -48,7 +48,7 @@ namespace Touchline
             if(claim&&!holding){
                 // Bras tendus, la balle haute (2,2 m, ~0,5 m devant) reste hors d'atteinte : le gardien se grandit et se penche du résidu, borné,
                 // avec le poids de préparation (jamais en dehors d'une réclamation enregistrée).
-                const float MaximumClaimStretch=.5f; // m
+                const float MaximumClaimStretch=.7f; // m
                 var residual=Vector3.zero;
                 for(int side=0;side<2;side++){
                     var arm=Limb(Sides[side]);var goal=side==0?l:r;
