@@ -1,0 +1,80 @@
+
+Total cache size 540572
+Total cache size after purge 540572, took 00:00:00.0100093
+Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(46,69): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(47,70): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+AssetDatabase: script compilation time: 8.798932s
+Scripts have compiler errors.
+
+Aborting batchmode due to failure:
+Scripts have compiler errors.
+
+
+SDL leaked 2 allocations
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Unity Editor version:    6000.3.24f1 (4e7b9b5b6244)
+Branch:                  6000.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #19-Ubuntu SMP PREEMPT Tue Nov 10 20:30:58 UTC 2026
+Kernel version:          7.0.0-1018-aws
+Architecture:            x86_64
+Available memory:        15700 MB
+Date:                    2026-12-15T08:07:40Z
+User audibert.victor13500@gmail.com logged in successfully
+[UnityConnect::TryLogin] Request Succeeded.
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2111)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-15T08:07:41.421759Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              0e0db65e26f4470c88c8d2106d9f033d
+  Correlation Id:          6c7084e5b1c4b261d66916b8ad4d658b
+  External correlation Id: 5759113082477714095
+  Machine Id:              CjjDlz3aja4fbIoOJHKzEfUTsq8=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.25s, validation: 0.05s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-15T08:07:41.470727Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2111, launch time: 0.00, total connection time: 0.30s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token eecwt1Zv7X...
+[Licensing::Client] Successfully processed license management request
+[Licensing::Module] Successfully returned the entitlement license
+[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
+[Licensing::Client] Successfully returned ULF license with serial number : "F4-U776-56HB-EXF8-B6C4-XXXX"

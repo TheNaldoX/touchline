@@ -1,0 +1,11 @@
+2064:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+2065:Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(46,69): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+2066:Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(47,70): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+2071:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+2072:Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(46,69): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+2073:Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(47,70): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+2077:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+2078:Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(46,69): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+2079:Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(47,70): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+2081:Scripts have compiler errors.
+2084:Scripts have compiler errors.
