@@ -13,8 +13,8 @@ namespace Touchline.Tests
         [TestCase(145,1)] [TestCase(175,-1)] [TestCase(215,1)]
         public void RecoveryJointMotionHasNoFrameRateDependentJump(int height,int side)
         {
-            var slow=Measure(height,side,30);var medium=Measure(height,side,60);var fast=Measure(height,side,120);
-            foreach(var line in lastTrace)TestContext.WriteLine(line);
+            var slow=Measure(height,side,30);var slowTrace=lastTrace;var medium=Measure(height,side,60);var mediumTrace=lastTrace;var fast=Measure(height,side,120);
+            foreach(var line in slowTrace.Concat(mediumTrace).Concat(lastTrace))TestContext.WriteLine(line);
             for(int joint=0;joint<slow.Length;joint++){
                 TestContext.WriteLine($"joint={joint}; recovery30={slow[joint]:F5}m/s; recovery60={medium[joint]:F5}m/s; recovery120={fast[joint]:F5}m/s");
                 Assert.LessOrEqual(fast[joint],Mathf.Max(slow[joint],medium[joint])*1.5f+.5f,"A fixed discontinuity must not amplify with render frequency");
@@ -42,7 +42,7 @@ namespace Touchline.Tests
                         if(time>=.48f&&frame>0&&speed>maximum[j]){maximum[j]=speed;if(j==4)worst=frame;}
                         previous[j]=joints[j].position;
                     }
-                    trace.Add($"t={time:F4} a={actor.action} footL={previous[4].ToString("F3")} v={maximum[4]:F2} hips={joints[0].position.ToString("F3")} {view.MotionDiagnostics}");
+                    trace.Add($"fps={fps} t={time:F4} a={actor.action} footL={previous[4].ToString("F3")} v={maximum[4]:F2} hips={joints[0].position.ToString("F3")} {view.MotionDiagnostics}");
                     Assert.AreEqual(Vector3.zero,go.transform.position);
                     Assert.That(Vector3.Distance(joints[0].position,joints[2].position)+Vector3.Distance(joints[2].position,joints[4].position),Is.EqualTo(limbL).Within(.0001f));
                     Assert.That(Vector3.Distance(joints[1].position,joints[3].position)+Vector3.Distance(joints[3].position,joints[5].position),Is.EqualTo(limbR).Within(.0001f));
