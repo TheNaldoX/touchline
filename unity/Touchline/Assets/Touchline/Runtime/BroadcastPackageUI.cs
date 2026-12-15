@@ -52,6 +52,14 @@ namespace Touchline
             var label=new Label(initials??LogoPack.Initials(name)){pickingMode=PickingMode.Ignore};label.AddToClassList("tv-badge-initials");label.style.color=TvContrast(fill);badge.Add(label);
             return badge;
         }
+        // Blason d'un club : pack de logos du joueur, sinon blason original généré livré (Resources/Logos, make_crests.py) ;
+        // null -> l'appelant affiche l'insigne généré (initiales). Le dépôt ne contient aucun logo réel.
+        Texture2D ClubLogo(string club)
+        {
+            var data=Database?.clubs?.FirstOrDefault(c=>c.id==club);
+            var pack=LogoPackStore.Load(LogoPack.Clubs,club,LogoPack.ClubAlias(data?.logo));
+            return pack!=null?pack:Resources.Load<Texture2D>("Logos/club-"+club);
+        }
         VisualElement TvClubBadge(VisualElement parent,string club,string cls="tv-badge")
         {
             var data=Database.clubs.FirstOrDefault(c=>c.id==club);

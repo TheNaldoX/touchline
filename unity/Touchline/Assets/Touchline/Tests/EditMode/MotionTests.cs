@@ -11,12 +11,16 @@ namespace Touchline.Tests
             // ESPN, de Transfermarkt ou de Wikidata selon le joueur, toujours avec leur source ; l'inconnu reste à 0.
             // Mise à jour des effectifs (PR #252) : des joueurs ont changé de groupe (clubs d'origine 11 540, autres 6 478) ; le total reste 18 018.
             // Effectifs 3e passe (prêtés créés, résolutions) : clubs d'origine 11 527, autres 6 506, total 18 033.
-            Assert.AreEqual(11527,original.Count(p=>p.heightCm>0));Assert.AreEqual(6506,worldwide.Count(p=>p.heightCm>0));Assert.AreEqual(18033,db.players.Count(p=>p.heightCm>0));Assert.AreEqual(7422,db.players.Count(p=>p.weightKg>0));
+            // Effectifs 4e passe (#263) puis agents libres (#264) : 20 joueurs retirés (15 doublons Wikipédia fusionnés dans le joueur EA,
+            // 5 départs hors du jeu ; Eriksen et Gigot revenus en équipe « free », hors des clubs de recrutement), dont 4 avec taille et 1 avec masse ;
+            // 3 transferts vérifiés vers des clubs de recrutement (Carlos Álvarez, Sadiq, Rui Modesto) : 11 527 − 4 − 3 = 11 520, 6 506 + 3 = 6 509, 18 033 − 4 = 18 029.
+            Assert.AreEqual(11520,original.Count(p=>p.heightCm>0));Assert.AreEqual(6509,worldwide.Count(p=>p.heightCm>0));Assert.AreEqual(18029,db.players.Count(p=>p.heightCm>0));Assert.AreEqual(7421,db.players.Count(p=>p.weightKg>0));
             Assert.IsTrue(db.players.Where(p=>p.weightKg>0).All(p=>!string.IsNullOrEmpty(p.physiqueSource)),"Une masse n'est jamais inventée : elle a une source.");
             var providers=new[]{"https://site.api.espn.com/","Taille ESPN","Transfermarkt","https://www.wikidata.org/","https://en.wikipedia.org/","ESPN"};
             foreach(var p in db.players.Where(p=>p.heightCm>0)){Assert.That(p.heightCm,Is.InRange(145,215));// Borja Fernández : taille Wikidata sans physiqueSource ; la source du joueur (Wikidata) en tient lieu.
                 var heightSource=string.IsNullOrEmpty(p.physiqueSource)?p.source:p.physiqueSource;Assert.IsTrue(providers.Any(x=>heightSource!=null&&heightSource.StartsWith(x)),p.name+" : source de taille inconnue : "+heightSource);
-                if(scoutingClubs.Contains(p.team)){Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/")||p.rosterSource.StartsWith("EA SPORTS FC 27")||p.rosterSource.StartsWith("Wikip"),p.name); // les effectifs Wikipédia (PR #252) datent de leur import
+                if(scoutingClubs.Contains(p.team)){Assert.IsTrue(p.rosterSource.StartsWith("https://site.api.espn.com/")||p.rosterSource.StartsWith("EA SPORTS FC 27")||p.rosterSource.StartsWith("Wikip")||p.rosterSource.StartsWith("https://"),p.name); // les effectifs Wikipédia (PR #252) datent de leur import ;
+                    // transferts vérifiés à la main (#263, tools/SquadSync/Reports/manual-resolved.json : Sadiq, Rui Modesto, Carlos Álvarez) : source = article cité
                     Assert.That(p.rosterAsOf,Does.Match(@"^2026-(09|10|11|12)-\d\d$"),p.name);}}
             Assert.IsTrue(db.players.Any(p=>p.heightCm==0));}
         // 421406 a disparu de database.json avec l'import EA/Transfermarkt ; 382832 (Ruddy Mina) reste le cas de taille écartée.
