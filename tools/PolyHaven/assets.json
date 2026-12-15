@@ -2,7 +2,7 @@
   "comment": "Ressources Poly Haven (CC0) du match 3D. Pour chaque emplacement : identifiants candidats par ordre de préférence, puis mots-clés de repli. Rejouer : pousser une branche polyhaven/<nom> (workflow polyhaven.yml).",
   "resolution": "1k",
   "textures": [
-    {"slot": "turf",     "candidates": ["grass_bermuda_01"], "keywords": ["grass","lawn"], "exclude": ["rock","mud","dirt","path","leaves","snow","sand","forest","dry","moss"]},
+    {"slot": "turf",     "candidates": ["leafy_grass"], "keywords": ["grass","lawn"], "exclude": ["rock","mud","dirt","path","snow","sand","forest","dry","moss"]},
     {"slot": "concrete", "candidates": ["concrete_floor_02","concrete_floor_worn_001","concrete_wall_008","concrete_slab_wall"], "keywords": ["concrete"], "exclude": ["brick","tiles","moss"]},
     {"slot": "metal",    "candidates": ["corrugated_iron","metal_plate","metal_plate_02","green_metal_rust"], "keywords": ["metal"], "exclude": ["rust","grate"]}
   ],
