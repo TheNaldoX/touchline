@@ -121,7 +121,8 @@ def meta(template, club_id):
 
 def main(assets, force=False):
     logos = os.path.join(assets, "Resources", "Logos"); db = json.load(open(os.path.join(assets, "Resources", "Data", "database.json"), encoding="utf-8"))
-    template = open(os.path.join(logos, "club-10.png.meta"), encoding="utf-8").read()
+    # Gabarit d'import : un .meta de blason genere deja present (les logos reels ont ete retires du depot).
+    template = open(os.path.join(logos, sorted(f for f in os.listdir(logos) if f.startswith("club-") and f.endswith(".png.meta"))[0]), encoding="utf-8").read()
     made = []
     for c in db["clubs"]:
         f = os.path.join(logos, f"club-{c['id']}.png")
