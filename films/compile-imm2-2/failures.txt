@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.InterviewSetTests.CivilianOutfitCoversArmsAndLegsWithoutTouchingPlayerMesh
+  msg: pantalon Expected: greater than 2710 But was: 2436
+  at: at Touchline.Tests.InterviewSetTests.CivilianOutfitCoversArmsAndLegsWithoutTouchingPlayerMesh () [0x00132] @EditMode/InterviewSetTests.cs:55
