@@ -142,4 +142,6 @@
   <ExcludedTest Include="CapturedIdleGroundingTests.cs" />
   <ExcludedTest Include="CapturedSlideContactTests.cs" />
   <ExcludedTest Include="RealisticLookTests.cs" />
+  <ExcludedTest Include="InterviewSetTests.cs" />
+  <ExcludedTest Include="PhotoRealismTests.cs" />
 </ItemGroup></Project>

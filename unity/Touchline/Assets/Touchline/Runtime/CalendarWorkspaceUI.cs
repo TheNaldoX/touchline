@@ -37,21 +37,46 @@ namespace Touchline
             var friendlyAction=Button(actions,"Proposer un amical",CalendarFriendlyDialog);friendlyAction.name="calendar-friendly";friendlyAction.SetEnabled(CalendarCanPlan);
             CalendarOverviewStrip(scroll);
             if(!CalendarCanPlan)Text(scroll,Career.Preseason?"Les réservations reprennent lorsque vos décisions de manager sont disponibles.":"Les stages et invitations seront disponibles à la prochaine préparation estivale. Les rendez-vous déjà confirmés restent visibles.","footnote");
-            var tabs=Row(scroll,"calendar-tabs");foreach(var tab in new[]{"Calendrier","Préparation"}){var button=Button(tabs,tab,()=>{calendarTab=tab;Build();});button.EnableInClassList("active",calendarTab==tab);button.name=tab=="Calendrier"?"calendar-tab-month":"calendar-tab-preparation";}
+            TabStrip(scroll,new[]{("Calendrier","Calendrier","calendar-tab-month"),("Préparation","Préparation","calendar-tab-preparation")},calendarTab,tab=>{calendarTab=tab;Build();}).name="calendar-tabs";
             if(calendarTab=="Préparation"){CalendarPreparation(scroll);return;}
             var filters=Row(scroll,"calendar-filters");var choices=new List<string>{"Mon club"};choices.AddRange(Career.world.divisions.Select(d=>d.id));choices.AddRange(Career.world.cups.Select(c=>c.id));choices=choices.Distinct().ToList();if(!choices.Contains(calendarCompetition))calendarCompetition="Mon club";
             var competition=new DropdownField("Afficher",choices,choices.IndexOf(calendarCompetition)){name="calendar-competition"};competition.formatSelectedValueCallback=id=>id=="Mon club"?ClubName(Career.club):Career.CompetitionName(Database,id);competition.formatListItemCallback=id=>id=="Mon club"?"Mon club":Career.CompetitionName(Database,id);filters.Add(competition);
             var status=new DropdownField("Rencontres",new List<string>{"Tous","À venir","Joués"},new List<string>{"Tous","À venir","Joués"}.IndexOf(calendarStatus)){name="calendar-status"};filters.Add(status);
             competition.RegisterValueChangedCallback(e=>{calendarCompetition=e.newValue;Build();});status.RegisterValueChangedCallback(e=>{calendarStatus=e.newValue;Build();});
-            var workspace=Row(scroll,"calendar-columns");var month=Card(workspace,"calendar-month");var agenda=Card(workspace,"calendar-agenda");
-            void Refresh(){month.Clear();agenda.Clear();CalendarMonthGrid(month,Refresh,()=>{if(Screen.height>Screen.width)scroll.schedule.Execute(()=>scroll.ScrollTo(agenda));});CalendarDayAgenda(agenda);}
+            // Déplié : mois et classement à gauche, détail du jour et prochains matchs à droite. Plié : une colonne, prochains matchs d'abord.
+            var (main,aside)=SplitColumns(scroll,"calendar-columns");
+            var month=Card(main,"calendar-month");month.AddToClassList("tl-card");var agenda=Card(aside,"calendar-agenda");agenda.AddToClassList("tl-card");
+            var outlook=SectionCard(aside,"Forme et prochains matchs",name:"calendar-upcoming-card");CalendarOutlook(outlook);if(compact)main.Insert(0,outlook);
+            void Refresh(){month.Clear();agenda.Clear();CalendarMonthGrid(month,Refresh,()=>{if(compact)scroll.schedule.Execute(()=>scroll.ScrollTo(agenda));});CalendarDayAgenda(agenda);}
             Refresh();
-            var next=Career.world.fixtures.Where(f=>CalendarOwn(f)&&!f.played&&f.day>=Career.life.day).OrderBy(f=>f.day).Take(3).ToArray();
-            Text(scroll,"Les prochains rendez-vous de votre club","section-title");var upcoming=Row(scroll,"calendar-upcoming");
-            if(next.Length==0)Text(upcoming,"Aucune rencontre confirmée à venir pour le moment.","muted");
-            foreach(var f in next){var card=Card(upcoming,"calendar-upcoming-card");Text(card,CalendarDate(f.day,"ddd dd MMM")+" · "+(f.home==Career.club?"Domicile":"Extérieur"),"eyebrow");Text(card,ClubName(f.home==Career.club?f.away:f.home),"section-title");Text(card,Career.CompetitionName(Database,f.league),"muted");Button(card,"Voir le rendez-vous",()=>CalendarFixtureDialog(f));}
-            if(calendarCompetition!="Mon club")CalendarStandings(scroll);
+            if(calendarCompetition!="Mon club")CalendarStandings(main);
             Text(scroll,"Naviguer dans les dates ne fait pas avancer la carrière. Seul Continuer fait passer une journée. Les dates simulées et les tours conditionnels sont signalés sur chaque rencontre.","footnote");
+        }
+        // Niveau d'un club (moyenne de ses meilleurs joueurs), mis en cache le temps d'un affichage.
+        Dictionary<string,float> calendarLevels;int calendarLevelsDay=-1;
+        float CalendarClubLevel(string club)
+        {
+            if(calendarLevels==null||calendarLevelsDay!=Career.life.day){calendarLevels=new Dictionary<string,float>();calendarLevelsDay=Career.life.day;}
+            if(!calendarLevels.TryGetValue(club,out var level)){level=FixtureOutlook.TeamLevel(Database.players.Where(p=>p.team==club).Select(p=>(float)p.rating));calendarLevels[club]=level;}
+            return level;
+        }
+        // Cinq derniers résultats d'un club, du plus ancien au plus récent.
+        string[] CalendarForm(string club)=>Career.world.history.Concat(Career.world.fixtures).Where(f=>f.played&&(f.home==club||f.away==club)).GroupBy(f=>f.id).Select(g=>g.First()).OrderByDescending(f=>f.day).Take(5).Reverse().Select(f=>FormGuide.Letter(f.home==club,f.hg,f.ag)).ToArray();
+        // Forme du club et cinq prochains matchs : adversaire, lieu, compétition, forme adverse et difficulté.
+        void CalendarOutlook(VisualElement card)
+        {
+            var own=CalendarForm(Career.club);var formRow=Row(card,"calendar-form");formRow.name="calendar-own-form";
+            Text(formRow,"Notre forme","tl-kv-label");if(own.Length==0)Text(formRow,"aucun match joué","muted");else{FormChips(formRow,own);Text(formRow,FormGuide.Summary(own),"muted");}
+            var next=Career.world.fixtures.Where(f=>CalendarOwn(f)&&!f.played&&f.day>=Career.life.day).OrderBy(f=>f.day).Take(5).ToArray();
+            var upcoming=new VisualElement{name="calendar-upcoming"};card.Add(upcoming);
+            if(next.Length==0)Text(upcoming,"Aucune rencontre confirmée à venir pour le moment.","muted");
+            float ownLevel=CalendarClubLevel(Career.club);
+            foreach(var f in next){
+                bool home=f.home==Career.club;string opponent=home?f.away:f.home;int difficulty=FixtureOutlook.Difficulty(ownLevel,CalendarClubLevel(opponent),home);
+                var fixture=f;var row=ListItem(upcoming,ClubName(opponent),CalendarDate(f.day,"ddd dd MMM")+" · "+(home?"Domicile":"Extérieur")+" · "+Career.CompetitionName(Database,f.league),()=>CalendarFixtureDialog(fixture),tag:FixtureOutlook.Label(difficulty),tagTone:difficulty==FixtureOutlook.Hard?ToneRed:difficulty==FixtureOutlook.Easy?ToneLime:ToneBlue,name:"calendar-next-"+f.id);
+                row.tooltip="Voir le rendez-vous";var form=CalendarForm(opponent);var copy=row.Q(className:"tl-item-copy");if(form.Length>0&&copy!=null){FormChips(copy,form);foreach(var chip in copy.Query<Label>(className:"tl-form-chip").ToList())chip.pickingMode=PickingMode.Ignore;copy.Query(className:"tl-form").ForEach(e=>e.pickingMode=PickingMode.Ignore);}
+            }
+            Text(card,"Difficulté : niveau des quatorze meilleurs joueurs de chaque club, avantage du terrain compris. Forme adverse : cinq derniers matchs.","tl-hint");
         }
         void CalendarMonthGrid(VisualElement parent,Action refresh,Action daySelected=null)
         {
@@ -75,15 +100,15 @@ namespace Touchline
         }
         void CalendarDayAgenda(VisualElement parent)
         {
-            parent.name="calendar-day-agenda";Text(parent,CalendarDate(calendarSelectedDay,"dddd dd MMMM yyyy"),"section-title");
+            parent.name="calendar-day-agenda";Text(parent,CalendarDate(calendarSelectedDay,"dddd dd MMMM yyyy"),"tl-section-title");
             if(calendarSelectedDay==Career.life.day)Text(parent,"Aujourd’hui dans votre carrière","eyebrow");
             var fixtures=CalendarFixtures().Where(f=>f.day==calendarSelectedDay).ToArray();
-            foreach(var f in fixtures){var row=Card(parent,"calendar-event");Text(row,Career.CompetitionName(Database,f.league),"eyebrow");Text(row,ClubName(f.home)+"  "+(f.played?f.hg+" – "+f.ag:"—")+"  "+ClubName(f.away),"calendar-event-title");Text(row,f.played?"Rencontre jouée":f.published?"Date publiée":"Date simulée / tour conditionnel","muted");var summary=Career.SummaryFor(f);if(summary!=null)Text(row,MatchSummaryLine(summary),"muted");Button(row,"Détails",()=>CalendarFixtureDialog(f));}
+            foreach(var f in fixtures){var fixture=f;var summary=Career.SummaryFor(f);var row=ListItem(parent,ClubName(f.home)+"  "+(f.played?f.hg+" – "+f.ag:"—")+"  "+ClubName(f.away),Career.CompetitionName(Database,f.league)+(summary!=null?" · "+MatchSummaryLine(summary):""),()=>CalendarFixtureDialog(fixture),dotTone:CalendarOwn(f)?ToneLime:ToneBlue,tag:f.played?"Jouée":f.published?"Date publiée":"Date simulée / tour conditionnel",tagTone:f.played?ToneNeutral:f.published?ToneBlue:ToneOrange);row.AddToClassList("calendar-event");row.tooltip="Détails";}
             bool own=calendarCompetition=="Mon club";
             var camps=Career.camps.Where(c=>own&&(c.club==null||c.club==Career.club)&&c.status!="cancelled"&&calendarSelectedDay>=c.start&&calendarSelectedDay<c.end).ToArray();
-            foreach(var camp in camps){Text(parent,"Stage · "+CampName(camp.kind),"calendar-event-title");Text(parent,CalendarDate(camp.start)+" → "+CalendarDate(camp.end)+" · "+Money(camp.cost)+" déjà réservé","muted");}
+            foreach(var camp in camps)ListItem(parent,"Stage · "+CampName(camp.kind),CalendarDate(camp.start)+" → "+CalendarDate(camp.end)+" · "+Money(camp.cost)+" déjà réservé",null,dotTone:ToneOrange);
             var invites=Career.friendlies.Where(i=>own&&(i.club==null||i.club==Career.club)&&i.day==calendarSelectedDay&&i.status=="pending").ToArray();
-            foreach(var i in invites){Text(parent,"Invitation · "+ClubName(i.opponent),"calendar-event-title");Text(parent,"Réponse attendue le "+CalendarDate(i.answerDay)+" · garantie conditionnelle "+Money(i.guarantee),"muted");}
+            foreach(var i in invites)ListItem(parent,"Invitation · "+ClubName(i.opponent),"Réponse attendue le "+CalendarDate(i.answerDay)+" · garantie conditionnelle "+Money(i.guarantee),null,dotTone:ToneBlue,tag:"Réponse attendue",tagTone:ToneOrange);
             if(fixtures.Length+camps.Length+invites.Length==0)Text(parent,"Aucun rendez-vous enregistré avec ces filtres.","muted");
             if(own){var previous=Career.world.fixtures.Where(CalendarOwn).Where(f=>f.day<calendarSelectedDay).OrderByDescending(f=>f.day).FirstOrDefault();var next=Career.world.fixtures.Where(CalendarOwn).Where(f=>f.day>calendarSelectedDay).OrderBy(f=>f.day).FirstOrDefault();if(previous!=null)Text(parent,(calendarSelectedDay-previous.day)+" jour(s) après la rencontre précédente","footnote");if(next!=null)Text(parent,(next.day-calendarSelectedDay)+" jour(s) avant la rencontre suivante","footnote");}
         }
@@ -103,7 +128,9 @@ namespace Touchline
             if(!Career.world.divisions.Any(d=>d.id==calendarCompetition)&&!Career.world.cups.Any(c=>c.id==calendarCompetition&&c.european))return;
             var table=Career.Table(calendarCompetition);if(table.Count==0)return;
             var foldout=new Foldout{text="Classement · "+Career.CompetitionName(Database,calendarCompetition),value=false};foldout.AddToClassList("calendar-standings");parent.Add(foldout);
-            Text(foldout,"MJ / DIFF / POINTS","eyebrow");for(int i=0;i<table.Count;i++){var t=table[i];var row=Row(foldout,"calendar-table-row");Text(row,(i+1)+". "+ClubName(t.club),"calendar-team");Text(row,t.played+" / "+(t.gf-t.ga)+" / "+t.points);Button(row,"Club",()=>ClubProfile(t.club));}
+            var head=Row(foldout,"tl-table-row");Text(head,"Club","tl-cell-grow");Text(head,"MJ","tl-cell");Text(head,"DIFF","tl-cell");Text(head,"POINTS","tl-cell");
+            for(int i=0;i<table.Count;i++){var t=table[i];var row=Button(foldout,"",()=>ClubProfile(t.club));row.AddToClassList("tl-table-row");row.AddToClassList("calendar-table-row");row.EnableInClassList("tl-own",t.club==Career.club);row.tooltip="Club";
+                foreach(var (text,cls) in new[]{((i+1)+". "+ClubName(t.club),"tl-cell-grow"),(t.played.ToString(),"tl-cell"),((t.gf-t.ga).ToString("+0;-0;0"),"tl-cell"),(t.points.ToString(),"tl-cell")})Text(row,text,cls).pickingMode=PickingMode.Ignore;}
         }
     }
 }
