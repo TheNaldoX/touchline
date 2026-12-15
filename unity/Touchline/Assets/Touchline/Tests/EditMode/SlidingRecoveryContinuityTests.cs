@@ -15,12 +15,13 @@ namespace Touchline.Tests
         {
             var slow=Measure(height,side,30);var slowTrace=lastTrace;var medium=Measure(height,side,60);var mediumTrace=lastTrace;var fast=Measure(height,side,120);
             foreach(var line in slowTrace.Concat(mediumTrace).Concat(lastTrace))TestContext.WriteLine(line);
+            foreach(var line in grid)TestContext.WriteLine(line);grid.Clear();
             for(int joint=0;joint<slow.Length;joint++){
                 TestContext.WriteLine($"joint={joint}; recovery30={slow[joint]:F5}m/s; recovery60={medium[joint]:F5}m/s; recovery120={fast[joint]:F5}m/s");
                 Assert.LessOrEqual(fast[joint],Mathf.Max(slow[joint],medium[joint])*1.5f+.5f,"A fixed discontinuity must not amplify with render frequency");
             }
         }
-        static string[] lastTrace=new string[0];
+        static string[] lastTrace=new string[0];static readonly System.Collections.Generic.List<string> grid=new System.Collections.Generic.List<string>();
         static float[] Measure(int height,int side,int fps)
         {
             var go=new GameObject("Slide recovery continuity");
@@ -43,6 +44,7 @@ namespace Touchline.Tests
                         previous[j]=joints[j].position;
                     }
                     trace.Add($"fps={fps} t={time:F4} a={actor.action} footL={previous[4].ToString("F3")} v={maximum[4]:F2} hips={joints[0].position.ToString("F3")} {view.MotionDiagnostics}");
+                    if(frame%(fps/30)==0&&time>=1.2f&&time<=1.95f)grid.Add($"grid fps={fps} t={time:F3} footL={joints[4].position.ToString("F3")} kneeR={joints[3].position.ToString("F3")} hips={joints[0].position.ToString("F3")} {view.MotionDiagnostics}");
                     Assert.AreEqual(Vector3.zero,go.transform.position);
                     Assert.That(Vector3.Distance(joints[0].position,joints[2].position)+Vector3.Distance(joints[2].position,joints[4].position),Is.EqualTo(limbL).Within(.0001f));
                     Assert.That(Vector3.Distance(joints[1].position,joints[3].position)+Vector3.Distance(joints[3].position,joints[5].position),Is.EqualTo(limbR).Within(.0001f));
