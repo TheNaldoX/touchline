@@ -5,14 +5,14 @@ using System.Linq;
 namespace Touchline.Core
 {
     // « Pack de logos » à la Football Manager : le dépôt ne contient aucun logo ; le joueur dépose ses propres
-    // images dans <dossier de l'application>/logos/{ligues,diffuseurs,clubs}/<id>.png (format : docs/LOGO_PACK.md).
+    // images dans <dossier de l'application>/logos/{ligues,diffuseurs,clubs,sponsors}/<id>.png (format : docs/LOGO_PACK.md).
     // Sans image, l'habillage affiche un insigne généré (initiales + couleurs). Logique pure : le système de
     // fichiers est passé en fonction pour être testable sans Unity.
     public static class LogoPack
     {
         public const string Folder="logos";
-        public const string Leagues="ligues",Broadcasters="diffuseurs",Clubs="clubs";
-        public static readonly string[] Kinds={Leagues,Broadcasters,Clubs};
+        public const string Leagues="ligues",Broadcasters="diffuseurs",Clubs="clubs",Sponsors="sponsors"; // sponsors/<FileStem(nom de la marque)>
+        public static readonly string[] Kinds={Leagues,Broadcasters,Clubs,Sponsors};
         public static readonly string[] Extensions={".png",".jpg",".jpeg"};
         public const int MaxInitials=3;            // lettres d'un insigne généré
         public const string NeutralColor="#33475B"; // fond d'insigne sans couleur de club connue

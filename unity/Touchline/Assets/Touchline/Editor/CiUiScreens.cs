@@ -1054,7 +1054,7 @@ namespace Touchline.Editor
             var list=new List<Action>();string film=Path.GetFileName(Output);int waited=0;
             string kind=film.Contains("interview")?"interview":film.Contains("vestiaire")?"vestiaire":"presentation";
             // …-dolly : seulement les travellings bord terrain (4,4 à 9,3 s), à 6 i/s et en plus petit : le rendu 3D logiciel de la CI prend ~1 min par image.
-            bool dolly=film.Contains("dolly");int fps=dolly?6:kind=="interview"?InterviewFps:ImmersionFps;if(kind=="interview")PlayerPrefs.SetInt("render-quality",InterviewQuality);float from=dolly?4.4f:0;
+            bool dolly=film.Contains("dolly");bool brief=film.Contains("court");int fps=dolly?6:kind=="interview"?(brief?2:InterviewFps):ImmersionFps; // …-court : interview à 2 i/s (relecture rapide)if(kind=="interview")PlayerPrefs.SetInt("render-quality",InterviewQuality);float from=dolly?4.4f:0;
             list.Add(()=>{App.Career.EnsureWorld(App.Database);if(dolly)Resize(TvFilmWidth*2/3,TvFilmHeight*2/3);else Resize(TvFilmWidth,TvFilmHeight);Call("FilmStartMatch");});
             list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;}); // attend la construction de l'arène
             list.Add(()=>{});list.Add(()=>{});
@@ -1068,7 +1068,7 @@ namespace Touchline.Editor
                 if(index>0)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));if(index>=frames)return;
                 float t=from+(float)index/fps;if(answerAt>=0&&index==Mathf.RoundToInt(answerAt*fps))Call("FilmAnswer",1);
                 Call(kind=="presentation"?"TvIntroSeek":"TvSceneSeek",t);});}
-            if(kind=="interview")foreach(var shot in new[]{("plie",InterviewQuestionShot,"question"),("plie",InterviewReplyShot,"reponse"),("deplie",InterviewReplyShot,"reponse"),("deplie",InterviewQuestionShot,"question")}){
+            if(kind=="interview")foreach(var shot in new[]{("plie",.6f,"large"),("plie",InterviewQuestionShot,"question"),("plie",InterviewReplyShot,"reponse"),("deplie",InterviewReplyShot,"reponse"),("deplie",InterviewQuestionShot,"question"),("deplie",.6f,"large")}){
                 var screen=Screens.First(x=>x.tag==shot.Item1);var at=shot.Item2;var name=screen.tag+"-imm-interview-"+shot.Item3;
                 list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{});list.Add(()=>Call("TvSceneSeek",at));list.Add(()=>{});list.Add(()=>Capture(name));}
             else if(!dolly)foreach(var s in Screens){var screen=s;

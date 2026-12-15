@@ -134,9 +134,13 @@ namespace Touchline
         {
             int quality=PlayerPrefs.GetInt("render-quality",1);var fixture=context.fixture;
             var marks=new List<string>{ClubName(Career.club),id.HasBroadcaster?id.broadcaster:"Touchline TV",id.competitionName};
-            try{marks.AddRange(Career.MatchBannerTexts(Database,fixture).Where(t=>!string.IsNullOrWhiteSpace(t)&&!marks.Contains(t)).Take(3));}catch(Exception){} // partenaires : texte seulement
+            try{marks.AddRange(Career.MatchBannerTexts(Database,fixture).Where(t=>!string.IsNullOrWhiteSpace(t)&&!marks.Contains(t)).Take(3));}catch(Exception){} // partenaires : logo du pack (sponsors/) sinon texte
+            // Logos du pack de l'utilisateur en regard des mentions (club, diffuseur, compétition, partenaires) ; null = texte.
+            var clubData=Database.clubs.FirstOrDefault(c=>c.id==Career.club);var broadcasterLogo=id.HasBroadcaster?LogoPackStore.Load(LogoPack.Broadcasters,id.broadcaster):null;
+            var logos=new List<Texture2D>{LogoPackStore.Load(LogoPack.Clubs,Career.club,LogoPack.ClubAlias(clubData?.logo)),broadcasterLogo,LogoPackStore.Load(LogoPack.Leagues,id.competitionId)};
+            for(int i=logos.Count;i<marks.Count;i++)logos.Add(LogoPackStore.Load(LogoPack.Sponsors,marks[i]));
             CloseScene(false);InterviewSet set;
-            try{set=InterviewSet.Build(arena.World,arena.Grade,Career.manager,ClubShirt(Career.club),TvContrast(ClubShirt(Career.club)),TvColor(id.primary,new Color(.1f,.12f,.2f)),TvColor(id.ink,Color.white),TvColor(id.accent,Color.white),id.shortCode,marks,quality);}
+            try{set=InterviewSet.Build(arena.World,arena.Grade,Career.manager,ClubShirt(Career.club),TvContrast(ClubShirt(Career.club)),TvColor(id.primary,new Color(.1f,.12f,.2f)),TvColor(id.ink,Color.white),TvColor(id.accent,Color.white),id.shortCode,marks,quality,logos,broadcasterLogo);}
             catch(Exception e){Debug.LogException(e);return false;} // repli : interview d'interface
             var scene=OpenScene("imm-interview",done);scene.AddToClassList("imm-scene-3d");interviewSet=set;
             var screen=new Image{name="imm-interview-screen",scaleMode=ScaleMode.StretchToFill,pickingMode=PickingMode.Ignore};screen.AddToClassList("imm-screen");scene.Insert(0,screen);
