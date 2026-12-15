@@ -46,7 +46,7 @@ namespace Touchline
                 int side=order.SideAt(column);
                 var team=Card(teams,"interlude-team");team.name="interlude-team-"+side;
                 var heading=Row(team,"interlude-team-heading");var club=side==0?Career.match.home:Career.match.away;
-                var logo=Resources.Load<Texture2D>("Logos/club-"+club);if(logo!=null){var crest=new Image{image=logo,scaleMode=ScaleMode.ScaleToFit};crest.AddToClassList("interlude-crest");heading.Add(crest);}
+                var logo=ClubLogo(club);if(logo!=null){var crest=new Image{image=logo,scaleMode=ScaleMode.ScaleToFit};crest.AddToClassList("interlude-crest");heading.Add(crest);}else TvClubBadge(heading,club,"tv-badge-small");
                 Text(heading,ClubName(club),"section-title");quietShapes[side]=Text(team,"","muted");
                 for(int slot=0;slot<11;slot++){int index=side*11+slot;var b=Button(team,"",()=>{arena.Paused=true;PlayerProfile(Career.match.actors[index].id);});b.name="interlude-player-"+index;b.AddToClassList("interlude-player");quietPlayers[index]=b;}
             }

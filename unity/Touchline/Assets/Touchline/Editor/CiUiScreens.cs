@@ -1063,7 +1063,10 @@ namespace Touchline.Editor
                 if(kind=="interview"){Call("FilmInterview");audit.AppendLine((string)Call("FilmInterviewBudget"));}else if(kind=="vestiaire")Call("FilmLocker");});
             // (durée, instant de la réponse simulée ; -1 = aucune)
             float length=dolly?4.9f:kind=="presentation"?12f:kind=="interview"?InterviewLength:6f,answerAt=kind=="presentation"?-1:3f;
-            int frames=Mathf.RoundToInt(length*fps);
+            // …-main : seulement les plans fixes et le gros plan de la main sur le micro (contrôle rapide de la prise).
+            bool handOnly=kind=="interview"&&film.Contains("-main");
+            int frames=handOnly?0:Mathf.RoundToInt(length*fps);
+            if(handOnly)list.Add(()=>{Call("TvSceneSeek",3f);Call("FilmAnswer",1);}); // une réponse donnée : le plan « réponse » existe
             for(int i=0;i<=frames;i++){int index=i;list.Add(()=>{
                 if(index>0)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));if(index>=frames)return;
                 float t=from+(float)index/fps;if(answerAt>=0&&index==Mathf.RoundToInt(answerAt*fps))Call("FilmAnswer",1);
@@ -1071,6 +1074,8 @@ namespace Touchline.Editor
             if(kind=="interview")foreach(var shot in new[]{("plie",.6f,"large"),("plie",InterviewQuestionShot,"question"),("plie",InterviewReplyShot,"reponse"),("deplie",InterviewReplyShot,"reponse"),("deplie",InterviewQuestionShot,"question"),("deplie",.6f,"large")}){
                 var screen=Screens.First(x=>x.tag==shot.Item1);var at=shot.Item2;var name=screen.tag+"-imm-interview-"+shot.Item3;
                 list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{});list.Add(()=>Call("TvSceneSeek",at));list.Add(()=>{});list.Add(()=>Capture(name));}
+            if(kind=="interview")foreach(var shot in new[]{(InterviewReplyShot,"reponse"),(InterviewQuestionShot,"question")}){var at=shot.Item1;var name="deplie-imm-interview-main-"+shot.Item2;var screen=Screens.First(x=>x.tag=="deplie");
+                list.Add(()=>{Resize(screen.width,screen.height);Call("FilmInterviewHand",true);});list.Add(()=>{});list.Add(()=>Call("TvSceneSeek",at));list.Add(()=>{});list.Add(()=>{Capture(name);Call("FilmInterviewHand",false);});}
             else if(!dolly)foreach(var s in Screens){var screen=s;
                 list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{});
                 list.Add(()=>Call(kind=="presentation"?"TvIntroSeek":"TvSceneSeek",kind=="presentation"?6.2f:length-.2f));

@@ -41,7 +41,7 @@ namespace Touchline
             if(Career.Staff("scout").wage<=0)Text(parent,"Aucun recruteur en poste : embauchez un membre du staff pour lancer vos missions.","recruit-hub-detail");
 
             var columns=Row(parent,"recruit-hub-columns");
-            var needs=Card(columns,"recruit-hub-section");needs.name="recruit-hub-needs";
+            var needs=Card(columns,"recruit-hub-section");needs.AddToClassList("tl-card");needs.name="recruit-hub-needs";
             Text(needs,"Priorités de l’effectif","section-title");
             Text(needs,"Couverture de votre système actuel. Un joueur polyvalent compte à un seul poste.","recruit-hub-note");
             var displayed=recruitmentAllNeeds?overview.needs:overview.needs.Take(3);
@@ -49,8 +49,8 @@ namespace Touchline
             {
                 var card=new VisualElement();card.AddToClassList("recruit-hub-need");card.name="recruit-hub-need-"+need.role;needs.Add(card);
                 var title=Row(card,"recruit-hub-need-title");Text(title,FrenchFootballPositions.Label(need.role),"recruit-hub-player-name");
-                var badge=Text(title,need.priority>=3?"Urgent":need.priority==2?"Renforcer":need.priority==1?"Anticiper":"Couvert","recruit-hub-badge");badge.EnableInClassList("recruit-hub-alert",need.priority>=2);
-                Text(card,need.available+(need.available==1?" disponible / ":" disponibles / ")+need.target+" visés · "+need.reason,"recruit-hub-detail");
+                var badge=Badge(title,need.priority>=3?"Urgent":need.priority==2?"Renforcer":need.priority==1?"Anticiper":"Couvert",need.priority>=3?ToneRed:need.priority==2?ToneOrange:need.priority==1?ToneBlue:ToneLime);badge.AddToClassList("recruit-hub-badge");badge.EnableInClassList("recruit-hub-alert",need.priority>=2);
+                Text(card,need.available+(need.available==1?" disponible / ":" disponibles / ")+need.target+" visés · "+need.reason,"recruit-hub-detail");MeterTrack(card,need.target>0?(float)need.available/need.target:1f,need.priority>=3?ToneRed:need.priority==2?ToneOrange:need.priority==1?ToneBlue:ToneLime);
                 var actions=Row(card,"recruit-hub-actions");
                 HubAction(actions,"Chercher","recruit-hub-search-"+need.role,()=>OpenRecruitmentMarket(need.searchRole));
                 var mission=HubAction(actions,"Mission ciblée","recruit-hub-mission-"+need.role,()=>{ResetRecruitmentCriteria();recruitRole=need.searchRole;NewScoutingMission();});mission.SetEnabled(Career.Staff("scout").wage>0);
@@ -58,7 +58,7 @@ namespace Touchline
             if(overview.needs.Count>3)HubAction(needs,recruitmentAllNeeds?"Réduire la liste":"Tous les postes ("+overview.needs.Count+")","recruit-hub-all-needs",()=>{recruitmentAllNeeds=!recruitmentAllNeeds;Build();});
             HubAction(needs,"Vérifier ma composition","recruit-hub-tactics",()=>Navigate("Tactique"));
 
-            var decisions=Card(columns,"recruit-hub-section");decisions.name="recruit-hub-decisions";
+            var decisions=Card(columns,"recruit-hub-section");decisions.AddToClassList("tl-card");decisions.name="recruit-hub-decisions";
             Text(decisions,"Candidats de votre cellule","section-title");
             Text(decisions,"Pistes issues de la connaissance du club. Une estimation de niveau n’est pas une garantie de réussite.","recruit-hub-note");
             var roles=ScoutingRoles();var filter=new DropdownField("Poste",roles,recruitmentRecommendationRole){name="recruit-hub-candidate-role",formatListItemCallback=FrenchFootballPositions.Label,formatSelectedValueCallback=FrenchFootballPositions.Label};decisions.Add(filter);

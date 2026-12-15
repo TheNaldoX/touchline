@@ -28,7 +28,11 @@ namespace Touchline
             var mesh=meshes[economy?meshes.Length-1:0];foreach(var m in meshes)if(m!=mesh)DisposeArenaObject(m);stadiumMeshes.Add(mesh);
             var go=new GameObject(mesh.name);go.transform.SetParent(world,false);go.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterials=BowlMaterials(lightmap,StadiumBowl.Exposure(ambiance),home,boards,floodlit,mesh.subMeshCount);
-            renderer.shadowCastingMode=ShadowCastingMode.On;renderer.receiveShadows=false; // ombres cuites ; le toit ombre encore les joueurs
+            renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false; // ombres cuites dans la lightmap
+            // Ombre portée temps réel : seulement le toit d'en face, comme l'ancien stade (l'ombre simulée de la pelouse
+            // suit ce toit). Le stade entier projetait aussi les toits des virages : rectangles noirs sur la pelouse.
+            var shellMesh=StadiumGeometry.StadiumShell();stadiumMeshes.Add(shellMesh);var shell=new GameObject("Stadium bowl roof shadow");shell.transform.SetParent(world,false);
+            shell.AddComponent<MeshFilter>().sharedMesh=shellMesh;var shadow=shell.AddComponent<MeshRenderer>();shadow.sharedMaterial=new Material(StadiumBowl.Template);shadow.shadowCastingMode=ShadowCastingMode.ShadowsOnly;
             renderer.lightProbeUsage=LightProbeUsage.Off;renderer.reflectionProbeUsage=ReflectionProbeUsage.Off;
             if(!economy){
                 bowlProbes=StadiumBowl.Probes(variant);bowlBlock=new MaterialPropertyBlock();

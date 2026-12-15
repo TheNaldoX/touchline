@@ -28,10 +28,13 @@ namespace Touchline
             var activeOffers=Career.world.offers.Count(o=>(o.destination==null||o.destination==Career.club)&&(o.status=="pending"||o.status=="counter"||o.status=="accepted"||o.status=="sale"||o.status=="sale-pending"));
             StatStrip(content,"recruit-overview",("transferts",Money(Career.TransferBudget),Career.TransferBudget<=0?ToneOrange:ToneLime),("plafond salarial / mois",Money(Core.Career.MonthlySalary(Career.WageBudget)),null),
                 ("suivis",Career.shortlist.Count.ToString(),null),("dossiers ouverts",activeOffers.ToString(),activeOffers>0?ToneBlue:null));
-            var tabs=Row(content,"recruit-tabs");foreach(var tab in new[]{"Synthèse","Marché","Suivis","Missions","Rapports","Détection","Négociations et prêts"}){var b=Button(tabs,tab=="Négociations et prêts"?"Dossiers":tab,()=>{recruitmentTab=tab;Build();});b.name="recruit-tab-"+tab;b.AddToClassList(tab==recruitmentTab?"active":"recruit-tab");}
+            TabStrip(content,new[]{"Synthèse","Marché","Suivis","Missions","Rapports","Détection","Négociations et prêts"}.Select(tab=>(tab,tab=="Négociations et prêts"?"Dossiers":tab,"recruit-tab-"+tab)).ToArray(),recruitmentTab,tab=>{recruitmentTab=tab;Build();}).name="recruit-tabs";
             if(recruitmentTab=="Synthèse"){RecruitmentHub(Scroll(content));return;}
             if(recruitmentTab=="Suivis"){ShortlistTrackingPanel(Scroll(content));return;}if(recruitmentTab=="Détection"){DetectionPanel(Scroll(content));return;}if(recruitmentTab=="Missions"){ScoutingMissions(Scroll(content));return;}if(recruitmentTab=="Rapports"){ScoutingReports(Scroll(content));return;}if(recruitmentTab!="Marché"){RecruitmentDossiers(Scroll(content));return;}
-            var toolbar=Row(content,"recruit-toolbar");var searchTools=Row(toolbar,"recruit-search-tools");var field=new TextField("Nom"){value=recruitSearch,name="recruit-search",tooltip="Rechercher un joueur par son nom"};searchTools.Add(field);
+            // Déplié : recherche et liste à gauche, fiche compacte du joueur touché à droite. Plié : une colonne, la fiche s'ouvre en fenêtre.
+            VisualElement host=content,detail=null;
+            if(!compact){var (main,aside)=SplitColumns(content,"recruit-market");main.parent.AddToClassList("recruit-market-split");host=main;detail=aside;detail.AddToClassList("recruit-detail");}
+            var toolbar=Row(host,"recruit-toolbar");var searchTools=Row(toolbar,"recruit-search-tools");var field=new TextField("Nom"){value=recruitSearch,name="recruit-search",tooltip="Rechercher un joueur par son nom"};searchTools.Add(field);
             var clear=Button(searchTools,"Effacer",()=>{field.value="";});clear.name="recruit-clear";
             Button(searchTools,"Réinitialiser",ResetRecruitmentFilters).name="recruit-reset";
             var filters=Row(toolbar,"recruit-filters");
@@ -39,8 +42,8 @@ namespace Touchline
             var markets=new List<string>{"Tous","Libres","Bientôt libres","Fin de contrat ≤ 6 mois","Ma sélection","Favoris","Observés","Pépites"};var market=new DropdownField(markets,marketFilter){name="recruit-market",tooltip="Marché et sélection",formatSelectedValueCallback=selection=>root.ClassListContains("narrow")?(selection switch{"Tous"=>"Marché","Bientôt libres"=>"À libérer","Fin de contrat ≤ 6 mois"=>"≤ 6 mois","Ma sélection"=>"Suivis",_=>selection}):selection};filters.Add(market);
             var order=new DropdownField(new List<string>{"Valeur","Salaire","Âge","Nom","Note","Potentiel"},recruitOrder){name="recruit-order",tooltip="Ordre de recherche"};filters.Add(order);
             var advancedButton=Button(toolbar,recruitAdvanced?"Fermer les filtres":"Filtres +",()=>{});advancedButton.name="recruit-advanced-button";advancedButton.AddToClassList("recruit-advanced-button");advancedButton.tooltip="Pays, championnat, nationalité, âge et budgets";
-            var summary=Text(content,"","recruit-results");summary.name="recruit-summary";
-            var advanced=new Foldout{text="Filtres avancés",tooltip="Pays, championnat, nationalité, âge et budgets",value=recruitAdvanced,name="recruit-advanced"};advanced.AddToClassList("recruit-advanced");advanced.RegisterValueChangedCallback(e=>{recruitAdvanced=e.newValue;advancedButton.text=e.newValue?"Fermer les filtres":"Filtres +";advancedButton.EnableInClassList("active",e.newValue);});advancedButton.clicked+=()=>advanced.value=!advanced.value;advancedButton.EnableInClassList("active",recruitAdvanced);content.Add(advanced);var criteria=Scroll(advanced);criteria.name="recruit-criteria-scroll";criteria.AddToClassList("recruit-criteria-scroll");var advancedRow=Row(criteria,"recruit-advanced-row");
+            var summary=Text(host,"","recruit-results");summary.name="recruit-summary";
+            var advanced=new Foldout{text="Filtres avancés",tooltip="Pays, championnat, nationalité, âge et budgets",value=recruitAdvanced,name="recruit-advanced"};advanced.AddToClassList("recruit-advanced");advanced.RegisterValueChangedCallback(e=>{recruitAdvanced=e.newValue;advancedButton.text=e.newValue?"Fermer les filtres":"Filtres +";advancedButton.EnableInClassList("active",e.newValue);});advancedButton.clicked+=()=>advanced.value=!advanced.value;advancedButton.EnableInClassList("active",recruitAdvanced);host.Add(advanced);var criteria=Scroll(advanced);criteria.name="recruit-criteria-scroll";criteria.AddToClassList("recruit-criteria-scroll");var advancedRow=Row(criteria,"recruit-advanced-row");
             var country=new DropdownField("Pays du club",ScoutingTerritories(),recruitCountry){name="recruit-country"};advancedRow.Add(country);
             var leagueChoices=new[]{"Tous"}.Concat(Database.leagues.Where(l=>recruitCountry=="Tous"||l.country==recruitCountry).Select(l=>l.name).Distinct().OrderBy(l=>l)).ToList();
             if(!leagueChoices.Contains(recruitLeague))recruitLeague="Tous";
@@ -48,11 +51,13 @@ namespace Touchline
             var nationality=new DropdownField("Nationalité",ScoutingNationalities(),recruitNationality){name="recruit-nationality"};advancedRow.Add(nationality);
             var minAge=new IntegerField("Âge mini"){value=recruitMinAge,name="recruit-min-age",isDelayed=true};advancedRow.Add(minAge);var maxAge=new IntegerField("Âge maxi"){value=recruitMaxAge,name="recruit-max-age",isDelayed=true};advancedRow.Add(maxAge);
             var fee=new LongField("Valeur maxi (€)"){value=recruitMaxFee,name="recruit-max-fee",isDelayed=true};advancedRow.Add(fee);var salary=new LongField("Salaire maxi / mois (€)"){value=recruitMaxMonthly,name="recruit-max-salary",isDelayed=true};advancedRow.Add(salary);var criteriaHint=Text(criteria,"0 € signifie sans plafond. Pays et championnat filtrent le club actuel ; utilisez Tous pour les joueurs libres. Les valeurs et salaires sont des estimations de carrière, à confirmer avec l’agent.","footnote");criteriaHint.name="recruit-criteria-hint";criteriaHint.AddToClassList("recruit-criteria-hint");
-            var empty=Text(content,"Aucun joueur trouvé. Modifiez la recherche ou les filtres.","empty-state");empty.name="recruit-empty";
+            var empty=Text(host,"Aucun joueur trouvé. Modifiez la recherche ou les filtres.","empty-state");empty.name="recruit-empty";
             // Wide rows allow wrapped club/salary and observation details without overlap.
-            var list=new ListView{name="recruit-list",fixedItemHeight=root.ClassListContains("narrow")?144:104,selectionType=SelectionType.None,virtualizationMethod=CollectionVirtualizationMethod.FixedHeight};list.AddToClassList("recruit-list");content.Add(list);
+            var list=new ListView{name="recruit-list",fixedItemHeight=root.ClassListContains("narrow")?144:104,selectionType=SelectionType.None,virtualizationMethod=CollectionVirtualizationMethod.FixedHeight};list.AddToClassList("recruit-list");host.Add(list);
             portraits??=gameObject.AddComponent<PortraitStore>();var visible=new List<PlayerData>();
-            list.makeItem=()=>new RecruitmentRow(this,()=>{if(marketFilter=="Ma sélection")Populate();else list.RefreshItems();});
+            list.makeItem=()=>new RecruitmentRow(this,()=>{if(marketFilter=="Ma sélection")Populate();else{list.RefreshItems();ShowDetail();}});
+            void ShowDetail(){if(detail==null)return;detail.Clear();var chosen=Database.Find(recruitSelected??"");if(chosen==null||!visible.Contains(chosen))chosen=visible.FirstOrDefault();recruitSelected=chosen?.id;RecruitmentDetailCard(detail,chosen,()=>{list.RefreshItems();ShowDetail();});}
+            recruitSelect=detail==null?null:(Action<string>)(id=>{recruitSelected=id;list.RefreshItems();ShowDetail();});
             list.bindItem=(element,index)=>BindRecruitmentRow((RecruitmentRow)element,visible[index],index);
             list.unbindItem=(element,index)=>((RecruitmentRow)element).Release();
             void Populate()
@@ -66,7 +71,7 @@ namespace Touchline
                 int activeFilters=new[]{!string.IsNullOrWhiteSpace(recruitSearch),recruitRole!="Tous",marketFilter!="Tous",recruitNationality!="Tous",recruitCountry!="Tous",recruitLeague!="Tous",recruitMinAge!=16,recruitMaxAge!=45,recruitMaxFee>0,recruitMaxMonthly>0}.Count(active=>active);
                 summary.text=visible.Count+" profils · "+activeFilters+" filtre(s) actif(s) · "+Career.shortlist.Count+" suivis · "+Career.ActiveObservations+" observations en cours";
                 empty.text=marketFilter=="Libres"&&(recruitCountry!="Tous"||recruitLeague!="Tous")?"Les filtres de pays ou de championnat portent sur le club actuel : ils masquent les joueurs libres. Choisissez Tous dans ces critères, ou utilisez Réinitialiser puis Libres.":"Aucun joueur trouvé. Modifiez la recherche ou utilisez Réinitialiser.";
-                empty.style.display=visible.Count==0?DisplayStyle.Flex:DisplayStyle.None;list.style.display=visible.Count==0?DisplayStyle.None:DisplayStyle.Flex;list.itemsSource=visible;list.Rebuild();
+                empty.style.display=visible.Count==0?DisplayStyle.Flex:DisplayStyle.None;list.style.display=visible.Count==0?DisplayStyle.None:DisplayStyle.Flex;list.itemsSource=visible;list.Rebuild();ShowDetail();
             }
             IVisualElementScheduledItem pending=null;
             country.RegisterValueChangedCallback(e=>{recruitCountry=e.newValue;league.choices=new[]{"Tous"}.Concat(Database.leagues.Where(l=>recruitCountry=="Tous"||l.country==recruitCountry).Select(l=>l.name).Distinct().OrderBy(l=>l)).ToList();if(!league.choices.Contains(recruitLeague)){recruitLeague="Tous";league.SetValueWithoutNotify("Tous");}Populate();});league.RegisterValueChangedCallback(e=>{recruitLeague=e.newValue;Populate();});
@@ -83,7 +88,7 @@ namespace Touchline
             public RecruitmentRow(TouchlineApp app,Action refresh)
             {
                 AddToClassList("recruit-player-row");var portrait=new VisualElement();portrait.AddToClassList("recruit-portrait");Add(portrait);initials=Text(portrait,"","squad-row-initials");photo=new Image{scaleMode=ScaleMode.ScaleToFit};photo.AddToClassList("recruit-photo");portrait.Add(photo);
-                var copy=new VisualElement();copy.AddToClassList("recruit-copy");Add(copy);identity=Text(copy,"","recruit-player-name");detail=Text(copy,"","recruit-player-detail");var actions=Row(this,"recruit-player-actions");
+                var copy=new VisualElement();copy.AddToClassList("recruit-copy");Add(copy);copy.RegisterCallback<ClickEvent>(_=>{if(player!=null)app.recruitSelect?.Invoke(player);});identity=Text(copy,"","recruit-player-name");detail=Text(copy,"","recruit-player-detail");var actions=Row(this,"recruit-player-actions");
                 open=Button(actions,"Fiche",()=>{if(player!=null)app.PlayerProfile(player);});
                 observe=Button(actions,"Observer",()=>{if(player==null)return;try{app.Career.Scout(app.Database,player);app.SaveSoon();refresh();}catch(Exception e){app.Message(e.Message);}});
                 agent=Button(actions,"Agent / offre",()=>{if(player!=null)app.TransferDialog(player);});
@@ -94,7 +99,7 @@ namespace Touchline
         }
         void BindRecruitmentRow(RecruitmentRow row,PlayerData p,int index)
         {
-            row.Release();row.player=p.id;row.name="recruit-row-"+p.id;row.EnableInClassList("recruit-even",index%2==0);row.identity.text=p.name+" · "+p.age+" ans · "+FrenchFootballPositions.PlayerLabel(p);
+            row.Release();row.player=p.id;row.name="recruit-row-"+p.id;row.EnableInClassList("recruit-even",index%2==0);row.EnableInClassList("recruit-selected",recruitSelect!=null&&p.id==recruitSelected);row.identity.text=p.name+" · "+p.age+" ans · "+FrenchFootballPositions.PlayerLabel(p);
             int knowledge=Career.Knowledge(p.id);var departure=Career.AnnouncedFreeAgentRelease(Database,p.id);string marketStatus=departure!=null?(string.IsNullOrEmpty(departure.contractEndsOn)?" · libération annoncée, échéance non vérifiée":" · fin annoncée "+DateTime.Parse(departure.contractEndsOn).ToString("dd MMM",French)):"";var assessment=knowledge>=40?Career.ScoutReportCard(Database,p.id,CachedRecruitmentOverview()):null;row.detail.text=ClubName(p.team)+(GeneratedWorld.IsGenerated(p.team)?" (fictif)":"")+" · "+Money(p.value)+" · "+Money(Core.Career.MonthlySalary(p.wage))+" / mois\n"+(assessment!=null&&assessment.ability.known?"Note "+assessment.grade+" · niveau "+ClubRatingScale.Range(assessment.ability,ClubRatingBaseline())+(assessment.potential.known?" · potentiel "+ClubRatingScale.Range(assessment.potential,ClubRatingBaseline()):""): "Niveau à observer")+" · connaissance "+knowledge+" %"+marketStatus;
             row.identity.tooltip=p.name+" · "+FrenchFootballPositions.PlayerList(p);row.detail.tooltip=row.detail.text;
             row.initials.text=string.Concat(p.name.Split(' ').Where(s=>s.Length>0).Take(2).Select(s=>s.Substring(0,1)));
@@ -103,12 +108,32 @@ namespace Touchline
             row.shortlist.text=Career.shortlist.Contains(p.id)?"★":"☆";row.shortlist.tooltip=Career.shortlist.Contains(p.id)?"Retirer de ma sélection":"Ajouter à ma sélection";
             int version=row.version;portraits.Load(p.id,texture=>{if(row.player!=p.id||row.version!=version||texture==null)return;row.photo.image=texture;row.photo.style.display=DisplayStyle.Flex;row.initials.style.display=DisplayStyle.None;});
         }
+        string recruitSelected;Action<string> recruitSelect; // joueur montré dans la fiche compacte (déplié) et sélection depuis une ligne
+        // Fiche compacte du marché : identité, valeur, salaire, rapport, puis les actions principales.
+        void RecruitmentDetailCard(VisualElement parent,PlayerData p,Action refresh)
+        {
+            var card=SectionCard(parent,p==null?"Fiche du joueur":p.name,name:"recruit-detail");if(p==null){Text(card,"Touchez un joueur de la liste pour afficher sa fiche.","muted");return;}
+            int knowledge=Career.Knowledge(p.id);var report=knowledge>=40?Career.ScoutReportCard(Database,p.id,CachedRecruitmentOverview()):null;bool followed=Career.shortlist.Contains(p.id);bool known=report!=null&&report.ability.known;
+            var head=Row(card,"tl-detail-head");Text(head,string.Concat(p.name.Split(' ').Where(x=>x.Length>0).Take(2).Select(x=>x.Substring(0,1))),"tl-avatar");
+            var who=new VisualElement();who.AddToClassList("tl-item-copy");head.Add(who);Text(who,p.age+" ans · "+FrenchFootballPositions.PlayerLabel(p),"tl-row-title");Text(who,ClubName(p.team)+(GeneratedWorld.IsGenerated(p.team)?" (fictif)":"")+" · "+p.nationality,"tl-row-sub");
+            Badge(head,known?"Note "+report.grade:knowledge>=40?"Partiel":"À observer",known?ToneLime:knowledge>=40?ToneBlue:ToneNeutral);
+            Meter(card,"Connaissance",knowledge/100f,knowledge+" %",knowledge>=90?ToneLime:knowledge>=40?ToneBlue:ToneOrange);
+            KeyValue(card,"Valeur estimée",Money(p.value));KeyValue(card,"Salaire / mois",Money(Core.Career.MonthlySalary(p.wage)));
+            if(known)KeyValue(card,"Niveau",ClubRatingScale.Range(report.ability,ClubRatingBaseline()));
+            if(report!=null&&report.potential.known)KeyValue(card,"Potentiel",ClubRatingScale.Range(report.potential,ClubRatingBaseline()));
+            if(report!=null&&!string.IsNullOrEmpty(report.fit))KeyValue(card,"Adaptation",report.fit);
+            var departure=Career.AnnouncedFreeAgentRelease(Database,p.id);if(departure!=null)KeyValue(card,"Marché",string.IsNullOrEmpty(departure.contractEndsOn)?"libération annoncée":"fin annoncée "+DateTime.Parse(departure.contractEndsOn).ToString("dd MMM",French),ToneOrange);
+            var actions=Row(card,"tl-actions");Button(actions,"Fiche complète",()=>PlayerProfile(p.id)).name="recruit-detail-open";
+            var offer=Button(actions,"Agent / offre",()=>TransferDialog(p.id));offer.name="recruit-detail-offer";offer.AddToClassList("primary");
+            bool pending=Career.ReportFor(p.id)?.confidence<90;var observe=Button(actions,pending?"En cours":knowledge>=90?"Observé":Career.ReportFor(p.id)!=null?"Actualiser":"Observer",()=>{try{Career.Scout(Database,p.id);SaveSoon();refresh();}catch(Exception e){Message(e.Message);}});observe.name="recruit-detail-observe";observe.SetEnabled(!pending&&knowledge<90);
+            Button(actions,followed?"★ Suivi":"☆ Suivre",()=>{Career.ToggleShortlist(p.id);SaveSoon();refresh();}).name="recruit-detail-shortlist";
+        }
         void RecruitmentDossiers(VisualElement parent)
         {
             ActiveLoansPanel(parent);Heading(parent,"Négociations");
             var offers=Career.world.offers.Where(o=>o.destination==null||o.destination==Career.club).TakeLast(30).Reverse().ToArray();
             if(offers.Length==0)Text(parent,"Aucune négociation. Ouvrez une fiche ou contactez un agent depuis Marché.","empty-state");
-            foreach(var o in offers){var p=Database.Find(o.player);if(p==null)continue;var card=Card(parent,"recruit-dossier");Text(card,p.name+" · "+OfferStatus(o.status),"section-title");bool sale=o.status.StartsWith("sale",StringComparison.Ordinal)||o.status=="sold"||o.saleInitialFee>0;Text(card,sale?Money(o.fee)+" proposés par "+ClubName(o.seller):Money(o.fee)+" d’indemnité · "+Money(Core.Career.MonthlySalary(o.wage))+" / mois","muted");var actions=Row(card,"recruit-dossier-actions");Button(actions,"Fiche",()=>PlayerProfile(p.id));
+            foreach(var o in offers){var p=Database.Find(o.player);if(p==null)continue;var card=Card(parent,"recruit-dossier");card.AddToClassList("tl-card");var dossierHead=Row(card,"tl-section-head");Text(dossierHead,p.name,"tl-section-title");Badge(dossierHead,OfferStatus(o.status),OfferTone(o.status));bool sale=o.status.StartsWith("sale",StringComparison.Ordinal)||o.status=="sold"||o.saleInitialFee>0;Text(card,sale?Money(o.fee)+" proposés par "+ClubName(o.seller):Money(o.fee)+" d’indemnité · "+Money(Core.Career.MonthlySalary(o.wage))+" / mois","muted");var actions=Row(card,"recruit-dossier-actions");Button(actions,"Fiche",()=>PlayerProfile(p.id));
                 if(p.team=="retired"||Career.PlayerRetirementEffective(p.id)){Text(card,"Retraite effective · dossier historique", "muted");continue;}
                 bool decision=Career.RecruitmentOfferNeedsDecision(Database,o);
                 if(Career.HasActiveLoan(o.player)&&(o.status=="accepted"||o.status=="counter"))Button(actions,"Consulter le prêt",()=>ActiveLoanContractDialog(o.player));
@@ -132,6 +157,7 @@ namespace Touchline
             if(!Career.WindowOpen)Text(body,"Signature disponible à l’ouverture du mercato.","muted");
             PlayerManagementButton(body,"Refuser l’offre",()=>RunDecision(()=>{Career.RejectSale(Database,offer);CloseModal();})).name="sale-reject";
         }
+        static string OfferTone(string status)=>status switch{"accepted"=>ToneLime,"signed"=>ToneLime,"sold"=>ToneLime,"scheduled"=>ToneLime,"counter"=>ToneOrange,"sale"=>ToneOrange,"pending"=>ToneBlue,"sale-pending"=>ToneBlue,"declined"=>ToneRed,"sale-rejected"=>ToneRed,_=>ToneNeutral};
         static string OfferStatus(string status)=>status switch{"pending"=>"Réponse attendue","accepted"=>"Accord de principe","counter"=>"Contre-proposition","sale"=>"Offre de vente","sale-pending"=>"Réponse du club attendue","sale-rejected"=>"Vente refusée","sold"=>"Vendu","signed"=>"Signé","scheduled"=>"Arrivée programmée","withdrawn"=>"Retiré","expired"=>"Expiré","declined"=>"Refusé",_=>status};
     }
 }
