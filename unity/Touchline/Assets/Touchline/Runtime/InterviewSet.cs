@@ -81,7 +81,8 @@ namespace Touchline
             var set=this;
             set.BuildBackdrop(broadcaster,broadcasterInk,broadcasterAccent,marks,logos);
             var coachKit=MatchKit.Plain(tracksuit);coachKit.trim=tracksuit; // haut de survêtement uni : pas de liseré de manche courte par-dessus les manches longues
-            coachKit.shorts=tracksuit*.7f;coachKit.socks=tracksuit*.7f;coachKit.printFill=coachKit.printOutline=tracksuit;coachKit.key="interview-coach-"+ColorUtility.ToHtmlStringRGB(tracksuit);
+            coachKit.shorts=coachKit.socks=Color.Lerp(tracksuit,Color.black,TrouserShade); // bas de survêtement plus sombre que le haut
+            coachKit.printFill=coachKit.printOutline=tracksuit;coachKit.key="interview-coach-"+ColorUtility.ToHtmlStringRGB(tracksuit);
             var toJournalist=AxisToJournalist;
             set.coach=set.Cast(new PlayerData{id="coach-"+manager,name="",surname="",heightCm=CoachHeightCm,preferredFoot="Right"},coachKit,quality>EconomyQuality?CoachSpot:new Vector3(SetX,0,CoachZ),quality>EconomyQuality?toJournalist:Vector3.Slerp(toJournalist,Vector3.back,.35f),.11f);
             owned.AddRange(set.coach.view.DressCivilian(tracksuit,coachKit.shorts)); // survêtement du club : manches longues, pantalon
@@ -228,6 +229,7 @@ mic.rotation=Quaternion.LookRotation(micDir,-Palm(journalist,0,micDir,true));mic
             }
         }
         // Prise du micro : manche tenu à MicHoldZ de sa base (m, axe local +z), inclinaison au-dessus de l'horizontale (degrés).
+        const float TrouserShade=.65f; // part de noir du pantalon de survêtement (haut aux couleurs du club)
         const float MicHoldZ=.045f,MicTilt=50f,MicTiltAsking=70f;
         const float WristToGrip=.07f,WristSide=.02f;   // m : poignet visé derrière et à droite de la prise (l'IK aligne l'avant-bras)
         const float HandleRadius=.015f,PalmPad=.012f,GripBack=.012f; // m : rayon du manche, épaisseur de paume, recul vers la paume depuis les jointures
