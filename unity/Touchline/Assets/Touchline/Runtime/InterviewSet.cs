@@ -51,6 +51,8 @@ namespace Touchline
             public Transform[] bones;public Quaternion[] rest;
             public Transform head,chest;public readonly Transform[] upper=new Transform[2],lower=new Transform[2],hand=new Transform[2]; // 0 = droite, 1 = gauche
             public Transform upperArmR=>upper[0];public Transform wristR=>hand[0];
+            public bool wrapLogged;
+            public readonly Transform[,,] fingers=new Transform[2,5,3]; // [côté, doigt (pouce → auriculaire), phalange]
             public Vector3 Head=>head.position+Vector3.up*HeadCentre;
             public Vector3 Mouth=>head.position+Vector3.up*MouthBelowHead+view.transform.forward*MouthForward;
         }
@@ -78,12 +80,16 @@ namespace Touchline
         {
             var set=this;
             set.BuildBackdrop(broadcaster,broadcasterInk,broadcasterAccent,marks,logos);
-            var coachKit=MatchKit.Plain(tracksuit);coachKit.trim=trim;coachKit.shorts=tracksuit*.7f;coachKit.socks=tracksuit*.7f;coachKit.printFill=coachKit.printOutline=tracksuit;coachKit.key="interview-coach-"+ColorUtility.ToHtmlStringRGB(tracksuit);
+            var coachKit=MatchKit.Plain(tracksuit);coachKit.trim=tracksuit; // haut de survêtement uni : pas de liseré de manche courte par-dessus les manches longues
+            coachKit.shorts=coachKit.socks=Color.Lerp(tracksuit,Color.black,TrouserShade); // bas de survêtement plus sombre que le haut
+            coachKit.printFill=coachKit.printOutline=tracksuit;coachKit.key="interview-coach-"+ColorUtility.ToHtmlStringRGB(tracksuit);
             var toJournalist=AxisToJournalist;
             set.coach=set.Cast(new PlayerData{id="coach-"+manager,name="",surname="",heightCm=CoachHeightCm,preferredFoot="Right"},coachKit,quality>EconomyQuality?CoachSpot:new Vector3(SetX,0,CoachZ),quality>EconomyQuality?toJournalist:Vector3.Slerp(toJournalist,Vector3.back,.35f),.11f);
+            owned.AddRange(set.coach.view.DressCivilian(tracksuit,coachKit.shorts)); // survêtement du club : manches longues, pantalon
             if(quality>EconomyQuality){
-                var suit=new Color(.16f,.17f,.2f);var jacket=MatchKit.Plain(suit);jacket.shorts=jacket.socks=new Color(.1f,.1f,.12f);jacket.printFill=jacket.printOutline=suit;
+                var jacket=MatchKit.Plain(JacketColour);jacket.trim=ShirtColour;jacket.shorts=jacket.socks=TrouserColour;jacket.printFill=jacket.printOutline=JacketColour;jacket.key="interview-journaliste";
                 set.journalist=set.Cast(new PlayerData{id="interview-journaliste",name="",surname="",heightCm=JournalistHeightCm,preferredFoot="Right"},jacket,JournalistSpot,-toJournalist,.57f);
+                owned.AddRange(set.journalist.view.DressCivilian(JacketColour,TrouserColour)); // veste (col et poignets de chemise : liseré), pantalon de ville
                 set.key=new GameObject("Interview key light").AddComponent<Light>();set.key.transform.SetParent(set.transform,false);set.key.type=LightType.Spot;
                 set.key.intensity=KeyIntensity;set.key.range=KeyRange;set.key.spotAngle=KeyAngle;set.key.color=new Color(1,.95f,.88f);set.key.shadows=LightShadows.None;
                 set.key.transform.position=new Vector3(SetX+1.3f,2.6f,CoachZ-2.4f);set.key.transform.LookAt(new Vector3(SetX-.2f,1.4f,CoachZ-.3f));
@@ -105,6 +111,7 @@ namespace Touchline
             p.head=animator.GetBoneTransform(HumanBodyBones.Head);p.chest=animator.GetBoneTransform(HumanBodyBones.Chest)??animator.GetBoneTransform(HumanBodyBones.Spine);
             p.upper[0]=animator.GetBoneTransform(HumanBodyBones.RightUpperArm);p.lower[0]=animator.GetBoneTransform(HumanBodyBones.RightLowerArm);p.hand[0]=animator.GetBoneTransform(HumanBodyBones.RightHand);
             p.upper[1]=animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);p.lower[1]=animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);p.hand[1]=animator.GetBoneTransform(HumanBodyBones.LeftHand);
+            for(int side=0;side<2;side++)for(int f=0;f<5;f++)for(int j=0;j<3;j++)p.fingers[side,f,j]=animator.GetBoneTransform((side==0?HumanBodyBones.RightThumbProximal:HumanBodyBones.LeftThumbProximal)+f*3+j);
             animator.enabled=false; // seulement pour la table des os Humanoid : la pose est écrite ici
             return p;
         }
@@ -199,22 +206,108 @@ namespace Touchline
                 var hand=shoulder+Vector3.down*(.34f-.03f*u)+body.forward*(.26f+.03f*s)-body.right*.06f;
                 Reach(coach,0,hand,Vector3.down+body.right*.6f-body.forward*.3f,talk);
             }
+            Speak(coach,talk,t); // pas d'os de mâchoire ni de forme « bouche ouverte » : mâchoire suggérée par la tête
+            // Mains au repos : doigts légèrement fléchis (jamais tendus, ni écartés).
+            for(int side=0;side<2;side++)Curl(coach,side,RelaxedCurl,RelaxedThumb);
             // Micro (dans la main droite du journaliste) : vers la bouche de l'entraîneur, ramené vers le journaliste quand il pose sa question.
             var coachMouth=coach.Mouth;
             if(journalist!=null){
-                Nod(journalist,talk*NodAngle*.4f*Mathf.Max(0,Mathf.Sin(t*NodSpeed*Mathf.PI)));
+                Nod(journalist,talk*NodAngle*.4f*Mathf.Max(0,Mathf.Sin(t*NodSpeed*Mathf.PI)));Speak(journalist,ask,t);
                 var own=journalist.Mouth+Vector3.down*OwnMicDrop+journalist.view.transform.forward*OwnMicForward;var target=Vector3.Lerp(coachMouth+Vector3.down*MicAimDrop,own,ask*OwnMicShare);
-                var body=journalist.view.transform;var from=journalist.upperArmR.position;
-                var axis=(target-(from+body.forward*.25f)).normalized; // micro tendu depuis le buste vers la bouche visée
-                var handPos=target-axis*(MicDistance+MicLength);
-                Reach(journalist,0,handPos,Vector3.down+body.right*.8f-body.forward*.2f,1);
-                var hand=journalist.wristR;if(mic.parent!=hand)mic.SetParent(hand,true); // attaché à l'os de la main (RightHand)
-                mic.position=hand.position+axis*MicGrip;mic.rotation=Quaternion.LookRotation(target-mic.position,Vector3.up);
+                var body=journalist.view.transform;
+                // Prise en poing : manche dans la paume, axe du micro le long des jointures (auriculaire → index), bonnette au-dessus du pouce,
+                // micro incliné vers l'avant (MicTilt) ; poignet visé sous la prise, avant-bras presque horizontal.
+                float tilt=Mathf.Lerp(MicTilt,MicTiltAsking,ask)*Mathf.Deg2Rad;var micDir=(body.forward*Mathf.Cos(tilt)+Vector3.up*Mathf.Sin(tilt)).normalized;
+                var grip=target-micDir*(MicDistance+MicLength-MicHoldZ);
+                Reach(journalist,0,grip-body.forward*WristToGrip+body.right*WristSide,Vector3.down+body.right*.8f-body.forward*.2f,1);
+                OrientHand(journalist,0,micDir);GripPoint=Palm(journalist,0,micDir);
+                Wrap(journalist,0,GripPoint,micDir);Curl(journalist,1,RelaxedCurl,RelaxedThumb);
+                var hand=journalist.wristR;if(mic.parent!=hand)mic.SetParent(hand,true); // solidaire de l'os de la main (RightHand)
+mic.rotation=Quaternion.LookRotation(micDir,-Palm(journalist,0,micDir,true));mic.position=GripPoint-micDir*MicHoldZ;
             }else{ // Économie : micro seul, tenu hors champ
                 var target=coachMouth+new Vector3(-.05f,-.03f,-MicDistance);mic.position=target+new Vector3(-.35f,-.25f,-.1f);mic.rotation=Quaternion.LookRotation(target-mic.position,Vector3.up);
             }
         }
-        const float MicGrip=.04f; // m : centre de la paume devant l'os de la main
+        // Prise du micro : manche tenu à MicHoldZ de sa base (m, axe local +z), inclinaison au-dessus de l'horizontale (degrés).
+        const float TrouserShade=.65f; // part de noir du pantalon de survêtement (haut aux couleurs du club)
+        const float MicHoldZ=.045f,MicTilt=50f,MicTiltAsking=70f;
+        const float WristToGrip=.07f,WristSide=.02f;   // m : poignet visé derrière et à droite de la prise (l'IK aligne l'avant-bras)
+        const float HandleRadius=.015f,PalmPad=.012f,GripBack=.012f; // m : rayon du manche, épaisseur de paume, recul vers la paume depuis les jointures
+        // Mains au repos : flexion par phalange (degrés : proximale, intermédiaire, distale).
+        static readonly float[] RelaxedCurl={14,22,12},RelaxedThumb={6,10,6};
+        const float SpeakAngle=2.2f,SyllableRate=4.6f; // mâchoire suggérée : menton abaissé (degrés) au rythme des syllabes (Hz)
+        static readonly Color JacketColour=new Color(.16f,.17f,.2f),ShirtColour=new Color(.82f,.86f,.92f),TrouserColour=new Color(.1f,.1f,.12f); // tenue civile du journaliste
+        public Vector3 GripPoint{get;private set;}   // centre de la prise (films : gros plan de la main)
+        public bool handCloseUp;                     // films : gros plan de la main sur le micro au lieu du plan TV
+
+        // Axe des jointures (auriculaire → index) et direction des doigts de la main d'un côté (0 = droite).
+        static (Vector3 across,Vector3 along) HandAxes(Performer p,int side)
+        {
+            var w=p.hand[side];var index=p.fingers[side,1,0];var little=p.fingers[side,4,0];var middle=p.fingers[side,2,0];
+            return ((index.position-little.position).normalized,(middle.position-w.position).normalized);
+        }
+        // Normale de la paume (côté intérieur de la main) : main droite = doigts × jointures, main gauche en miroir.
+        static Vector3 PalmNormal(int side,Vector3 along,Vector3 across)=>Vector3.Cross(along,across).normalized*(side==0?1:-1);
+        // Oriente la main pour que l'axe des jointures suive `across`, les doigts prolongeant l'avant-bras (poignet le moins cassé possible).
+        static void OrientHand(Performer p,int side,Vector3 across)
+        {
+            var w=p.hand[side];if(w==null||p.fingers[side,1,0]==null||p.fingers[side,4,0]==null)return;
+            var (a,f)=HandAxes(p,side);var forearm=(w.position-p.lower[side].position).normalized;
+            var wantedAlong=Vector3.ProjectOnPlane(forearm,across);if(wantedAlong.sqrMagnitude<1e-4f)return;
+            var current=Quaternion.LookRotation(Vector3.ProjectOnPlane(f,a),a);var wanted=Quaternion.LookRotation(wantedAlong.normalized,across);
+            w.rotation=wanted*Quaternion.Inverse(current)*w.rotation;
+        }
+        // Fléchit les quatre doigts autour de l'axe des jointures, vers la paume, et le pouce vers la paume.
+        static void Curl(Performer p,int side,float[] curl,float[] thumb)
+        {
+            if(p==null||p.hand[side]==null||p.fingers[side,1,0]==null||p.fingers[side,4,0]==null)return;
+            var (a,f)=HandAxes(p,side);var n=PalmNormal(side,f,a);
+            float sign=Vector3.Dot(Quaternion.AngleAxis(10,a)*f,n)>0?1:-1;
+            for(int finger=1;finger<5;finger++)for(int j=0;j<3;j++){var bone=p.fingers[side,finger,j];if(bone!=null)bone.rotation=Quaternion.AngleAxis(sign*curl[j],a)*bone.rotation;}
+            for(int j=0;j<3;j++){
+                var bone=p.fingers[side,0,j];if(bone==null)continue;var next=j<2?p.fingers[side,0,j+1]:null;
+                var dir=next!=null?next.position-bone.position:bone.position-p.fingers[side,0,j-1].position;var axis=Vector3.Cross(dir,n);if(axis.sqrMagnitude<1e-8f)continue;
+                bone.rotation=Quaternion.AngleAxis(thumb[j],axis.normalized)*bone.rotation; // rotation positive autour de dir × n : dir tourne vers n
+            }
+        }
+        // Doigts enroulés autour du manche (axe `axis` passant par `centre`) : chaque phalange visée vers le point du cercle
+        // d'enroulement situé à sa longueur d'arc ; doigts côté paume, pouce en sens inverse par-dessus (cercle plus large).
+        static void Wrap(Performer p,int side,Vector3 centre,Vector3 axis)
+        {
+            var (a,f)=HandAxes(p,side);var n=PalmNormal(side,f,a);
+            for(int finger=0;finger<5;finger++){
+                var chain=new Transform[3];for(int j=0;j<3;j++)chain[j]=p.fingers[side,finger,j];if(chain[0]==null||chain[1]==null||chain[2]==null)continue;
+                bool thumb=finger==0;float radius=HandleRadius+(thumb?ThumbLayer:FingerHalfThickness);
+                for(int j=0;j<3;j++){
+                    var bone=chain[j];var child=j<2?chain[j+1].position:bone.position+(bone.position-chain[1].position).normalized*DistalLength;
+                    float length=Vector3.Distance(bone.position,child);
+                    var c=centre+axis*Vector3.Dot(bone.position-centre,axis);var r=bone.position-c;if(r.sqrMagnitude<1e-8f)r=-n;
+                    // Sens d'enroulement : doigts partant vers l'avant de la main (f), pouce partant vers la paume (n) puis par-dessus.
+                    var tangent=thumb?n:f;float sense=Vector3.Dot(Vector3.Cross(axis,r),tangent)>=0?1:-1;
+                    float step=Mathf.Min(length/Mathf.Max(radius,r.magnitude),MaxWrapStep)*Mathf.Rad2Deg;
+                    var next=c+Quaternion.AngleAxis(sense*step,axis)*r.normalized*radius;
+                    Aim(bone,child,next,1);
+                }
+            }
+            if(p.wrapLogged)return;p.wrapLogged=true; // contrôle des films : distance du bout des doigts à l'axe du manche
+            var tip=p.fingers[side,2,2];var thumbTip=p.fingers[side,0,2];
+            float D(Transform t)=>t==null?-1:Vector3.Cross(t.position-centre,axis).magnitude;
+            Debug.Log("TL_GRIP majeur="+D(tip).ToString("0.000")+" pouce="+D(thumbTip).ToString("0.000")+" jointures="+D(p.fingers[side,2,0]).ToString("0.000")+" m de l'axe");
+        }
+        const float FingerHalfThickness=.009f,ThumbLayer=.022f,DistalLength=.022f,MaxWrapStep=1.4f; // m ; pas d'arc maximal (rad)
+        // Centre de la prise : devant les jointures, côté paume, à un rayon de manche (ou la normale de la paume si `normal`).
+        static Vector3 Palm(Performer p,int side,Vector3 across,bool normal=false)
+        {
+            var w=p.hand[side];var knuckle=p.fingers[side,2,0];if(w==null||knuckle==null)return normal?Vector3.up:w!=null?w.position:Vector3.zero;
+            var f=(knuckle.position-w.position).normalized;var n=PalmNormal(side,f,across);
+            return normal?n:knuckle.position+n*(HandleRadius+PalmPad)-f*GripBack;
+        }
+        // Parole : menton qui s'abaisse au rythme des syllabes tant que le sous-titre de la personne est affiché (weight > 0).
+        static void Speak(Performer p,float weight,float t)
+        {
+            if(p?.head==null||weight<=0)return;float syllable=Mathf.Abs(Mathf.Sin(t*SyllableRate*Mathf.PI))*(.6f+.4f*Mathf.PerlinNoise(t*2,p.phase*10));
+            Nod(p,SpeakAngle*weight*syllable);
+        }
         static float Ramp(float t,float from,float to)=>from<0||t<from?0:Mathf.Clamp01(Mathf.Min((t-from)/Blend,(to-t)/Blend));
         // Pose de repos à l'instant t : racine replacée (aucun glissement ni lacet), balancement autour des pieds, respiration, bras le long du corps.
         static void Animate(Performer p,float t)
@@ -265,6 +358,10 @@ namespace Touchline
             float tanV=Mathf.Tan(camera.fieldOfView*.5f*Mathf.Deg2Rad),aspect=Mathf.Max(.3f,camera.aspect);
             bool asking=journalist!=null&&questionAt>=0&&t>=questionAt&&t<questionAt+AskLength&&!(answerAt>questionAt&&t>=answerAt);
             Vector3 position,look;
+            if(handCloseUp&&journalist!=null){ // gros plan de la main : depuis l'extérieur, côté pouce, légèrement au-dessus
+                var body=journalist.view.transform;look=GripPoint+Vector3.up*CloseUpLift;position=look+(body.right*CloseUpSide-body.forward*CloseUpBack+Vector3.up*CloseUpHeight).normalized*CloseUpDistance;
+                grade?.Focus(CloseUpDistance,CloseUpDistance+FocusFalloff);return (position,look);
+            }
             if(t<EstablishEnd){
                 float k=Mathf.SmoothStep(0,1,t/EstablishEnd);var a=coach.position;var b=journalist!=null?journalist.position:a;var mid=(a+b)*.5f;
                 float halfWidth=Mathf.Abs(a.x-b.x)*.5f+WideMargin;
@@ -280,6 +377,7 @@ namespace Touchline
             grade?.Focus(dist+FocusMargin,dist+FocusMargin+FocusFalloff);
             return (position,look);
         }
+        const float CloseUpDistance=.42f,CloseUpLift=.05f,CloseUpSide=1f,CloseUpBack=.25f,CloseUpHeight=.35f; // m, puis direction (parts)
         static float Distance(float tanV,float aspect)=>Mathf.Max(ShotHalfHeight/tanV,ShotHalfWidth/(tanV*aspect));
         static float Noise(float t,int seed)=>(Mathf.PerlinNoise(t,seed*7.31f)-.5f)*2;
 

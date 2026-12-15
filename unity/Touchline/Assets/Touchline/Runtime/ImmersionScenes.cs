@@ -253,6 +253,7 @@ namespace Touchline
         bool FilmMatchReady()=>!matchLoading&&arena!=null&&Career.match!=null;
         void FilmInterview(){tvSceneManual=true;FinishTvIntro(false);ShowInterview(null);TvSceneSeek(0);}
         void FilmLocker(){tvSceneManual=true;FinishTvIntro(false);CloseScene(false);ShowLockerRoom(null);TvSceneSeek(0);}
+        void FilmInterviewHand(bool on){if(interviewSet!=null)interviewSet.handCloseUp=on;} // films : gros plan de la main sur le micro
         void FilmAnswer(int index){if(sceneChoices.Count>0)sceneChoices[Mathf.Clamp(index,0,sceneChoices.Count-1)]();}
     }
 }

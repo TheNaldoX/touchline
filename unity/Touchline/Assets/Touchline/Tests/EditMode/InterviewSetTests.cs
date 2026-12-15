@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using Touchline.Core;
 using UnityEngine;
 
 namespace Touchline.Tests
@@ -35,6 +36,26 @@ namespace Touchline.Tests
                 Assert.AreEqual(0,Red(without),"aucun logo : texte seulement");
                 Assert.Greater(Ink(without),Ink(with),"les cases du sponsor redeviennent du texte");
             }finally{Object.DestroyImmediate(logo);if(with!=null)Object.DestroyImmediate(with);if(without!=null)Object.DestroyImmediate(without);}
+        }
+        // Tenue civile : manches longues et pantalon pris sur la peau des bras et des jambes d'une copie du maillage ;
+        // le maillage partagé des joueurs garde sa peau intacte, mains et visage restent en peau.
+        [Test]
+        public void CivilianOutfitCoversArmsAndLegsWithoutTouchingPlayerMesh()
+        {
+            var player=new GameObject("joueur");var dressed=new GameObject("entraineur");System.Collections.Generic.List<Object> made=null;
+            try{
+                var p=player.AddComponent<PlayerView>();p.Build(new PlayerData{id="tenue-joueur",heightCm=180,preferredFoot="Right"},0,9,Color.white);
+                var c=dressed.AddComponent<PlayerView>();c.Build(new PlayerData{id="tenue-coach",heightCm=180,preferredFoot="Right"},0,9,Color.white);
+                var shared=p.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh;int skinBefore=shared.GetTriangles(0).Length;
+                made=c.DressCivilian(Color.blue,Color.black);
+                var mesh=c.GetComponentInChildren<SkinnedMeshRenderer>().sharedMesh;int n=mesh.subMeshCount;
+                Assert.AreNotSame(shared,mesh,"copie propre à l'avatar");
+                Assert.AreEqual(skinBefore,shared.GetTriangles(0).Length,"peau des joueurs intacte");
+                Assert.Greater(mesh.GetTriangles(n-2).Length,skinBefore/20,"manches longues");
+                Assert.Greater(mesh.GetTriangles(n-1).Length,skinBefore/40,"pantalon");
+                Assert.Greater(mesh.GetTriangles(0).Length,skinBefore/5,"visage et mains restent en peau");
+                Assert.AreEqual(n,c.GetComponentInChildren<SkinnedMeshRenderer>().sharedMaterials.Length,"un matériau par sous-maillage");
+            }finally{Object.DestroyImmediate(player);Object.DestroyImmediate(dressed);if(made!=null)foreach(var o in made)Object.DestroyImmediate(o);}
         }
         // Placement : face à face à distance de conversation, au sol, devant le panneau.
         [Test]
