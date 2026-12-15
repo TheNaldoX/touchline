@@ -52,7 +52,7 @@ namespace Touchline.Tests
                 Assert.AreNotSame(shared,mesh,"copie propre à l'avatar");
                 Assert.AreEqual(skinBefore,shared.GetTriangles(0).Length,"peau des joueurs intacte");
                 Assert.Greater(mesh.GetTriangles(n-2).Length,skinBefore/20,"manches longues");
-                Assert.Greater(mesh.GetTriangles(n-1).Length,skinBefore/20,"pantalon");
+                Assert.Greater(mesh.GetTriangles(n-1).Length,skinBefore/40,"pantalon");
                 Assert.Greater(mesh.GetTriangles(0).Length,skinBefore/5,"visage et mains restent en peau");
                 Assert.AreEqual(n,c.GetComponentInChildren<SkinnedMeshRenderer>().sharedMaterials.Length,"un matériau par sous-maillage");
             }finally{Object.DestroyImmediate(player);Object.DestroyImmediate(dressed);if(made!=null)foreach(var o in made)Object.DestroyImmediate(o);}

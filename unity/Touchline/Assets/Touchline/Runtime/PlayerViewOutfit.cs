@@ -13,6 +13,8 @@ namespace Touchline
         static readonly string[] SleeveBones={"upperarm","lowerarm","shoulder01"},TrouserBones={"upperleg","lowerleg"};
         const float CivilianFabricSmoothness=.12f;
 
+        const float RegionShare=.5f; // part minimale du poids d'un sommet sur les os de la région
+        static float Share(BoneWeight w,int[] region,int r)=>(region[w.boneIndex0]==r?w.weight0:0)+(region[w.boneIndex1]==r?w.weight1:0)+(region[w.boneIndex2]==r?w.weight2:0)+(region[w.boneIndex3]==r?w.weight3:0);
         // Retourne les objets créés (maillage et matériaux) : à détruire par l'appelant.
         public List<Object> DressCivilian(Color sleeves,Color trousers)
         {
@@ -22,8 +24,9 @@ namespace Touchline
             for(int b=0;b<skeleton.Length;b++){var n=skeleton[b].name;foreach(var s in SleeveBones)if(n.StartsWith(s))region[b]=1;foreach(var s in TrouserBones)if(n.StartsWith(s))region[b]=2;}
             var skin=new List<int>();var lists=new[]{skin,new List<int>(),new List<int>()};var tris=mesh.GetTriangles(SkinPart);
             for(int i=0;i<tris.Length;i+=3){
-                int sleeve=0,leg=0;for(int k=0;k<3;k++){int r=weights.Length>0?region[weights[tris[i+k]].boneIndex0]:0;if(r==1)sleeve++;else if(r==2)leg++;}
-                var list=sleeve>=2?lists[1]:leg>=2?lists[2]:skin;list.Add(tris[i]);list.Add(tris[i+1]);list.Add(tris[i+2]);
+                // Triangle dans une région si ses trois sommets y ont au moins la moitié de leur poids : bord de manche net, sans dents.
+                int sleeve=0,leg=0;for(int k=0;k<3;k++){if(weights.Length==0)break;var w=weights[tris[i+k]];if(Share(w,region,1)>=RegionShare)sleeve++;else if(Share(w,region,2)>=RegionShare)leg++;}
+                var list=sleeve==3?lists[1]:leg==3?lists[2]:skin;list.Add(tris[i]);list.Add(tris[i+1]);list.Add(tris[i+2]);
             }
             int count=mesh.subMeshCount;mesh.subMeshCount=count+2;
             mesh.SetTriangles(skin,SkinPart);mesh.SetTriangles(lists[1],count);mesh.SetTriangles(lists[2],count+1);
