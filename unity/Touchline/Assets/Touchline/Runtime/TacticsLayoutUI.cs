@@ -63,7 +63,25 @@ namespace Touchline
             var filter=new TextField("Rechercher"){value=benchSearch,name="tactics-bench-search",tooltip="Rechercher un joueur, avec ou sans accents"};side.Add(filter);filter.RegisterValueChangedCallback(e=>{benchSearch=e.newValue;PopulateTacticalBench();});
             var all=new Toggle("Inclure les titulaires pour permuter"){value=includeStarters,name="tactics-include-starters"};side.Add(all);all.RegisterValueChangedCallback(e=>{includeStarters=e.newValue;PopulateTacticalBench();});
             benchList=new VisualElement();benchList.AddToClassList("tac-bench-list");side.Add(benchList);PopulateTacticalBench();
+            TacticsSystemCard(side);
         }
+
+        // Carte « Le système » : familiarité, cohésion, bilan du système et principaux constats de l'adjoint.
+        void TacticsSystemCard(VisualElement parent)
+        {
+            var card=SectionCard(parent,"Le système · "+Career.tactic.formation,"Analyse complète",()=>{tacticalTab="Adjoint";placement=false;Build();},"tactics-system");card.AddToClassList("tac-system");
+            float familiarity=Career.TacticalFamiliarity(),cohesion=Career.Cohesion(Career.lineup.Take(11).Where(id=>id!=null));
+            Meter(card,"Familiarité tactique",familiarity/100f,familiarity.ToString("0")+" %",familiarity>=TacWellDrilled?ToneLime:familiarity>=TacHalfDrilled?ToneBlue:ToneOrange).name="tactics-familiarity";
+            Meter(card,"Cohésion du onze",cohesion/100f,cohesion.ToString("0")+" %",cohesion>=TacWellDrilled?ToneLime:cohesion>=TacHalfDrilled?ToneBlue:ToneOrange).name="tactics-cohesion";
+            var record=Career.formationRecords?.FirstOrDefault(r=>r.formation==Career.tactic.formation&&r.matches>0);
+            if(record!=null)KeyValue(card,"Bilan avec ce système",record.matches+" J · "+record.wins+"V "+record.draws+"N "+record.losses+"D · buts "+record.goalsFor+"-"+record.goalsAgainst);
+            var findings=Career.AssistantTacticalAnalysis(Database);
+            foreach(var f in findings.Where(f=>f.strength).Take(2).Concat(findings.Where(f=>!f.strength).Take(2)))
+                ListItem(card,f.title,f.text,()=>{tacticalTab="Adjoint";placement=false;Build();},dotTone:f.strength?ToneLime:ToneOrange,tag:f.strength?"Force":"Faiblesse",tagTone:f.strength?ToneLime:ToneOrange);
+            if(findings.Count==0)Text(card,"Votre adjoint n’a pas encore d’analyse : composez un onze complet.","muted");
+            Text(card,"La familiarité progresse avec les séances tactiques et la préparation des matchs ; la cohésion avec le temps passé ensemble.","tl-hint");
+        }
+        const float TacWellDrilled=75f,TacHalfDrilled=50f; // seuils (0-100) de familiarité et de cohésion : bien rodé / en cours
 
         // Bandeau de la refonte : système, mentalité, niveau, condition et absents du onze (masqué sur la composition pliée pour garder le terrain).
         void TacticsOverviewStrip()
@@ -81,10 +99,8 @@ namespace Touchline
             var advice=Button(head,"Adjoint",()=>{tacticalTab="Adjoint";placement=false;Build();});advice.name="tactics-adjoint";advice.AddToClassList("tac-pill");advice.tooltip="Lecture tactique de votre adjoint";advice.EnableInClassList("active",tacticalTab=="Adjoint");
             TacticsMentality(head);
             if(Career.match!=null){var back=Button(head,"Retour au match",()=>Navigate("Match"));back.name="tactics-return-match";back.AddToClassList("primary");}
-            VisualElement tabs;ScrollView strip=null;
-            if(root.ClassListContains("narrow")){strip=new ScrollView(ScrollViewMode.Horizontal);strip.horizontalScrollerVisibility=ScrollerVisibility.Hidden;strip.verticalScrollerVisibility=ScrollerVisibility.Hidden;strip.AddToClassList("tac-tab-strip");content.Add(strip);tabs=strip.contentContainer;tabs.AddToClassList("tac-tabs");}
-            else{tabs=Row(content,"tactics-tabs");tabs.AddToClassList("tac-tabs");}
-            foreach(var name in new[]{"Composition","Rôles","Avec ballon","Sans ballon","Phases","Coups arrêtés","Plans"}){string tab=name;var b=Button(tabs,tab,()=>{tacticalTab=tab;placement=false;Build();});b.EnableInClassList("active",tab==tacticalTab);if(strip!=null&&tab==tacticalTab)strip.schedule.Execute(()=>strip.ScrollTo(b)).StartingIn(30);}
+            // Onglets soulignés de la charte, sur une ligne défilante (plié comme déplié) : libellés jamais coupés.
+            TabStrip(content,new[]{"Composition","Rôles","Avec ballon","Sans ballon","Phases","Coups arrêtés","Plans"}.Select(t=>(t,t,"tactics-tab-"+t)).ToArray(),tacticalTab,tab=>{tacticalTab=tab;placement=false;Build();}).name="tactics-tabs";
         }
 
         // Terrain à gauche (déplié) ou en haut (plié), puis un unique panneau défilant.

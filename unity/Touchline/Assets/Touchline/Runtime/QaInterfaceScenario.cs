@@ -17,6 +17,8 @@ namespace Touchline
                 foreach(var t in targets)if(!Career.shortlist.Contains(t.id))Career.ToggleShortlist(t.id);
                 for(int i=0;i<QaInterfaceMatches&&Career.life.nextFixture!=int.MaxValue;i++){Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);DelegateQaFixture();Career.AdvanceDay(Database);}}
             catch(Exception e){failure=e.Message;QaProbe.Mark("ERROR","préparation "+e.Message);}
+            // Bandeaux de décision masqués : ils couvriraient la moitié des captures d'écrans (la messagerie garde les dossiers).
+            foreach(var m in Career.life.messages)dismissedNotifications.Add(m.id);
             yield return QaScreen("ui-accueil",()=>Navigate("Club"));
             yield return QaScreen("ui-plus",MoreMenu);yield return new UnityEngine.WaitForSecondsRealtime(QaSettle);CloseModal();
             yield return QaScreen("ui-effectif",()=>Navigate("Effectif"));
@@ -25,7 +27,10 @@ namespace Touchline
             if(star!=null){yield return QaScreen("ui-fiche",()=>PlayerProfile(star.id));yield return new UnityEngine.WaitForSecondsRealtime(QaSettle);CloseModal();}
             yield return QaScreen("ui-tactique",()=>{tacticalTab="Composition";Navigate("Tactique");});
             yield return QaScreen("ui-recrutement",()=>{recruitmentTab="Suivis";Navigate("Recrutement");});
-            yield return QaScreen("ui-finances",()=>Navigate("Finances"));
+            yield return QaScreen("ui-recrutement-marche",()=>{recruitmentTab="Marché";Navigate("Recrutement");});
+            yield return QaScreen("ui-finances",()=>{financeTab="Budget";Navigate("Finances");});
+            yield return QaScreen("ui-finances-compta",()=>{financeTab="Comptabilité";Navigate("Finances");});
+            yield return QaScreen("ui-tactique-adjoint",()=>{tacticalTab="Adjoint";Navigate("Tactique");});
             yield return QaScreen("ui-calendrier",()=>Navigate("Calendrier"));
             yield return QaScreen("ui-messages",()=>Navigate("Messages"));
             metrics.Report(pass);

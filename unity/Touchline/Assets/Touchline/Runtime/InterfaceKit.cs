@@ -74,6 +74,41 @@ namespace Touchline
             foreach(var (label,value,tone) in stats){var cell=new VisualElement();cell.AddToClassList("tl-stat");strip.Add(cell);var v=Text(cell,value,"tl-stat-value");if(tone!=null)v.AddToClassList("tl-text-"+tone);Text(cell,label,"tl-stat-label");}
             return strip;
         }
+        // Onglets soulignés avec clé, libellé et nom distincts (noms stables pour les tests de fumée).
+        static VisualElement TabStrip(VisualElement parent,(string key,string label,string name)[] tabs,string active,Action<string> pick)
+        {
+            var scroll=new ScrollView(ScrollViewMode.Horizontal);scroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;scroll.verticalScrollerVisibility=ScrollerVisibility.Hidden;scroll.AddToClassList("tl-tabs");parent.Add(scroll);
+            foreach(var (key,label,name) in tabs){var target=key;var b=Button(scroll.contentContainer,label,()=>pick(target));b.EnableInClassList("active",key==active);if(name!=null)b.name=name;if(key==active)scroll.schedule.Execute(()=>scroll.ScrollTo(b)).StartingIn(30);}
+            return scroll;
+        }
+        // Deux colonnes (liste / détail) en déplié, empilées en plié (classe compact sur la racine).
+        static (VisualElement main,VisualElement aside) SplitColumns(VisualElement parent,string name=null)
+        {
+            var split=Row(parent,"tl-split");if(name!=null)split.name=name;
+            var main=new VisualElement();main.AddToClassList("tl-col-main");split.Add(main);
+            var aside=new VisualElement();aside.AddToClassList("tl-col-aside");split.Add(aside);
+            return (main,aside);
+        }
+        // Ligne de tableau : libellé à gauche, valeur à droite (ton facultatif sur la valeur).
+        static VisualElement KeyValue(VisualElement parent,string label,string value,string tone=null,string name=null)
+        {
+            var row=Row(parent,"tl-kv");if(name!=null)row.name=name;Text(row,label,"tl-kv-label");var v=Text(row,value,"tl-kv-value");if(tone!=null)v.AddToClassList("tl-text-"+tone);return row;
+        }
+        // Graphique en barres verticales : hauteur mesurée depuis `baseline` (0 par défaut), barres rouges pour une valeur négative.
+        static VisualElement BarChart(VisualElement parent,string name,System.Collections.Generic.IList<float> values,System.Collections.Generic.IList<string> labels,float baseline=0)
+        {
+            var chart=Row(parent,"tl-chart");chart.name=name;if(values==null||values.Count==0)return chart;
+            float max=Mathf.Max(1e-3f,values.Max(v=>Mathf.Abs(v-baseline)));
+            for(int i=0;i<values.Count;i++){
+                var col=new VisualElement{pickingMode=PickingMode.Ignore};col.AddToClassList("tl-chart-col");chart.Add(col);
+                var area=new VisualElement{pickingMode=PickingMode.Ignore};area.AddToClassList("tl-chart-area");col.Add(area);
+                var bar=new VisualElement{pickingMode=PickingMode.Ignore};bar.AddToClassList("tl-chart-bar");bar.AddToClassList(ToneClass(values[i]<0?ToneRed:ToneLime));
+                bar.style.height=Length.Percent(Mathf.Max(ChartMinBar,Mathf.Abs(values[i]-baseline)/max*100));area.Add(bar);
+                if(labels!=null&&i<labels.Count)Text(col,labels[i],"tl-chart-label").pickingMode=PickingMode.Ignore;
+            }
+            return chart;
+        }
+        const float ChartMinBar=2f; // hauteur minimale d'une barre (% de la zone) pour qu'une valeur faible reste visible
         // Puce de forme (V/N/D) en couleur.
         static void FormChips(VisualElement parent,string[] letters)
         {

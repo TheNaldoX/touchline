@@ -125,10 +125,13 @@ namespace Touchline
         void TacticsInsight(VisualElement parent)
         {
             var staff=Career.Staff("assistant");
+            // Déplié : constats de l'adjoint à gauche, adversaire et bilans à droite.
+            var (findingsColumn,aside)=SplitColumns(parent,"tactic-insight-columns");parent=findingsColumn;
             Text(parent,"Analyse de la tactique","tac-group");Text(parent,"Adjoint · tactique "+staff.tactics+" / 20. Plus il est compétent, plus l’analyse est complète et précise.","muted");
             var grid=Grid(parent);
             foreach(var finding in Career.AssistantTacticalAnalysis(Database)){var card=Card(grid,"instruction-card");card.AddToClassList("tac-finding");card.AddToClassList(finding.strength?"tac-finding-good":"tac-finding-bad");
                 Text(card,(finding.strength?"Point fort · ":"À surveiller · ")+finding.title,"section-title");Text(card,finding.text,"muted");if(!string.IsNullOrEmpty(finding.suggestion))Text(card,"Suggestion : "+finding.suggestion,"tac-suggestion");}
+            parent=aside;
             var report=Career.world!=null?Career.BuildOppositionReport(Database):null;
             if(report!=null){
                 Text(parent,"Face à "+report.clubName,"tac-group");var compare=Card(parent,"instruction-card");compare.name="tactic-opponent";var sides=Row(compare,"tac-versus");

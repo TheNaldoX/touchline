@@ -179,38 +179,68 @@ namespace Touchline
             Heading(content,"Finances");var w0=Career.world;
             StatStrip(content,"finance-overview",("trésorerie",Money(Career.life.cash),Career.life.cash<0?ToneRed:ToneLime),("dette",Money(w0.debt),w0.debt>0?ToneOrange:null),
                 ("salaires / mois",Money(Core.Career.MonthlySalary(Career.Payroll(Database))),null),("transferts",Money(Career.TransferBudget),null));
-            var tabs=Row(content,"finance-tabs");
-            foreach(var tab in new[]{"Budget","Billetterie","Partenaires","Comptabilité"}){var button=Button(tabs,tab,()=>{financeTab=tab;Build();});button.name="finance-tab-"+tab;button.EnableInClassList("active",financeTab==tab);}
+            TabStrip(content,new[]{"Budget","Billetterie","Partenaires","Comptabilité"}.Select(t=>(t,t,"finance-tab-"+t)).ToArray(),financeTab,tab=>{financeTab=tab;Build();}).name="finance-tabs";
             var s=Scroll(content);s.name="finance-workspace";var w=Career.world;
             if(financeTab=="Billetterie"){FinanceTicketControls(s);return;}
             if(financeTab=="Budget"){
-            var budget=Career.BudgetSummary(Database);var limits=Card(s);limits.name="finance-budget-explanation";
-            Text(limits,"Ce que vous pouvez engager","section-title");
-            Text(limits,"Trésorerie : "+Money(budget.cash)+" · réserve de fonctionnement : "+Money(budget.reserve)+" · achats déjà engagés : "+Money(budget.committedPurchases),"muted");
-            Text(limits,"Après ces engagements : "+Money(budget.cashRemaining)+". Enveloppe restante de la direction : "+Money(budget.policyRemaining)+".","muted");
-            Text(limits,"Disponible pour les transferts : "+Money(budget.transferAvailable)+" · limite actuelle : "+budget.limitingFactor+".","muted");
-            Text(limits,"Obligations d’achat de prêts : "+Money(budget.loanObligations)+", déjà incluses dans les limites ci-dessus ; ne pas les déduire à nouveau.","footnote");
-            Text(limits,"Marge salariale : "+Money(budget.monthlyWageRoom)+" / mois, après "+Money(budget.monthlyPayroll)+" de salaires actuels et "+Money(budget.monthlyReservedWages)+" réservés aux arrivées signées.","muted");
+            // Déplié : enveloppes à gauche, évolution de la trésorerie et coût du personnel à droite.
+            var (main,aside)=SplitColumns(s,"finance-budget-columns");
+            var budget=Career.BudgetSummary(Database);var limits=SectionCard(main,"Ce que vous pouvez engager",name:"finance-budget-explanation");
+            var tiles=Row(limits,"tl-tile-grid");
+            Tile(tiles,"Disponible pour les transferts",Money(budget.transferAvailable),"limite : "+budget.limitingFactor,warning:budget.transferAvailable<=0);
+            Tile(tiles,"Marge salariale / mois",Money(budget.monthlyWageRoom),"après les arrivées signées",warning:budget.monthlyWageRoom<0);
+            Tile(tiles,"Après engagements",Money(budget.cashRemaining),"trésorerie disponible",warning:budget.cashRemaining<0);
+            Tile(tiles,"Enveloppe de la direction",Money(budget.policyRemaining),"restante");
+            long cap=Core.Career.MonthlySalary(Career.WageBudget),used=budget.monthlyPayroll+budget.monthlyReservedWages;
+            Meter(limits,"Salaires engagés / plafond",cap>0?(float)used/cap:1f,Money(used)+" / "+Money(cap),cap>0&&used>cap?ToneRed:used>cap*FinanceWageAlert?ToneOrange:ToneLime).name="finance-wage-meter";
+            KeyValue(limits,"Trésorerie",Money(budget.cash));KeyValue(limits,"Réserve de fonctionnement",Money(budget.reserve));KeyValue(limits,"Achats déjà engagés",Money(budget.committedPurchases));
+            KeyValue(limits,"Obligations d’achat de prêts",Money(budget.loanObligations));KeyValue(limits,"Salaires actuels / mois",Money(budget.monthlyPayroll));KeyValue(limits,"Réservés aux arrivées signées / mois",Money(budget.monthlyReservedWages));
+            Text(limits,"Obligations d’achat de prêts déjà incluses dans les limites ci-dessus ; ne pas les déduire à nouveau.","footnote");
             Text(limits,"La trésorerie n’est pas une autorisation de tout dépenser. Les deux plafonds s’appliquent ensemble ; ce bilan n’est pas une prévision complète de trésorerie.","footnote");
-            var employment=Career.AnnualEmploymentCosts(Database);var payroll=Card(s);Text(payroll,"Le coût du personnel","section-title");
-            Text(payroll,"Joueurs · brut : "+Money(employment.playersGross/12)+" / mois · cotisations projetées : "+Money(employment.playerContributions/12));
-            Text(payroll,"Staff sous contrat · brut : "+Money(employment.staffGross/12)+" / mois · cotisations projetées : "+Money(employment.staffContributions/12));
-            Text(payroll,"Autres personnels : "+Money(employment.otherPersonnel/12)+" / mois · total personnel : "+Money(employment.Total/12)+" / mois");
+            FinanceTrendCard(aside);
+            var employment=Career.AnnualEmploymentCosts(Database);var payroll=SectionCard(aside,"Le coût du personnel",name:"finance-payroll");
+            KeyValue(payroll,"Joueurs · brut / mois",Money(employment.playersGross/12));KeyValue(payroll,"Joueurs · cotisations projetées / mois",Money(employment.playerContributions/12));
+            KeyValue(payroll,"Staff sous contrat · brut / mois",Money(employment.staffGross/12));KeyValue(payroll,"Staff · cotisations projetées / mois",Money(employment.staffContributions/12));
+            KeyValue(payroll,"Autres personnels / mois",Money(employment.otherPersonnel/12));KeyValue(payroll,"Total personnel / mois",Money(employment.Total/12),ToneViolet);
             Text(payroll,"Plafond des salaires bruts joueurs : "+Money(Core.Career.MonthlySalary(Career.WageBudget))+" / mois. Il tient compte des coûts employeur.","muted");
             Text(payroll,Career.OperatingCostSource(Database),"footnote");
             return;}
             if(financeTab=="Partenaires"){SponsorshipWorkspace(s);return;}
-            if(w.debt>0){var debt=new LongField("Rembourser (€)"){value=Math.Min(w.debt,Math.Max(0,Career.life.cash/10))};s.Add(debt);Button(s,"Rembourser la dette",()=>RunDecision(()=>Career.RepayDebt(debt.value)));}
-            Heading(s,"Mouvements comptables");
-            var recent=Career.life.ledger.Where(i=>i.day>Career.life.day-30&&i.day<=Career.life.day).ToArray();var flow=Row(s,"metric-grid");
-            Metric(flow,"ENCAISSÉ",Money(recent.Where(i=>i.amount>0).Sum(i=>i.amount)),"30 derniers jours");Metric(flow,"DÉCAISSÉ",Money(-recent.Where(i=>i.amount<0).Sum(i=>i.amount)),"30 derniers jours");Metric(flow,"SOLDE DES FLUX",Money(recent.Sum(i=>i.amount)),"Hors solde de départ");
-            if(Career.life.ledger.Count==0)Text(s,"Aucun mouvement enregistré pour le moment. Les paiements et recettes apparaîtront ici au fil de la carrière.","empty-state");
-            foreach(var item in Career.life.ledger.TakeLast(35).Reverse())Text(s,Touchline.Core.Career.Epoch.AddDays(item.day).ToString("dd MMM",French)+" · "+item.label+" · "+Money(item.amount));Text(s,Career.life.financeSource,"footnote");
+            // Comptabilité : flux et dette à droite (en haut en plié), journal des mouvements à gauche.
+            var (journal,side)=SplitColumns(s,"finance-ledger-columns");if(compact)side.SendToBack();
+            var recent=Career.life.ledger.Where(i=>i.day>Career.life.day-30&&i.day<=Career.life.day).ToArray();
+            var flows=SectionCard(side,"Flux des 30 derniers jours",name:"finance-flows");var flow=Row(flows,"tl-tile-grid");flow.AddToClassList("metric-grid");
+            Tile(flow,"Encaissé",Money(recent.Where(i=>i.amount>0).Sum(i=>i.amount)),"30 derniers jours");Tile(flow,"Décaissé",Money(-recent.Where(i=>i.amount<0).Sum(i=>i.amount)),"30 derniers jours");
+            long net=recent.Sum(i=>i.amount);Tile(flow,"Solde des flux",Money(net),"Hors solde de départ",warning:net<0);
+            if(w.debt>0){var repay=SectionCard(side,"Dette",name:"finance-debt");KeyValue(repay,"Dette restante",Money(w.debt),ToneOrange);var debt=new LongField("Rembourser (€)"){value=Math.Min(w.debt,Math.Max(0,Career.life.cash/10))};repay.Add(debt);Button(repay,"Rembourser la dette",()=>RunDecision(()=>Career.RepayDebt(debt.value))).AddToClassList("primary");}
+            FinanceTrendCard(side);
+            var ledger=SectionCard(journal,"Mouvements comptables",name:"finance-ledger");
+            if(Career.life.ledger.Count==0)Text(ledger,"Aucun mouvement enregistré pour le moment. Les paiements et recettes apparaîtront ici au fil de la carrière.","empty-state");
+            foreach(var item in Career.life.ledger.TakeLast(35).Reverse()){var row=Row(ledger,"tl-table-row");Text(row,Touchline.Core.Career.Epoch.AddDays(item.day).ToString("dd MMM",French),"tl-cell-date");Text(row,item.label,"tl-cell-grow");var amount=Text(row,Money(item.amount),"tl-kv-value");amount.AddToClassList(item.amount<0?"tl-text-red":"tl-text-lime");}
+            Text(ledger,Career.life.financeSource,"footnote");
+        }
+        const float FinanceFullHouse=.9f;   // part de remplissage considérée comme un stade plein (jauge citron)
+        const float FinanceWageAlert=.9f;   // part du plafond salarial au-delà de laquelle la jauge passe à l'orange
+        const int FinanceTrendWeeks=12;
+        const float FinanceTrendHeadroom=.5f; // marge sous le minimum (part de l'amplitude) pour la base du graphique     // semaines affichées sur le graphique de trésorerie
+        // Graphique : solde en fin de semaine sur les douze dernières semaines (reconstitué depuis le journal).
+        void FinanceTrendCard(VisualElement parent)
+        {
+            var card=SectionCard(parent,"Évolution de la trésorerie",name:"finance-trend");
+            var series=FixtureOutlook.WeeklyBalance(Career.life.cash,Career.life.ledger,Career.life.day,FinanceTrendWeeks);
+            var labels=Enumerable.Range(0,series.Count).Select(i=>Core.Career.Epoch.AddDays(Career.life.day-7*(series.Count-1-i)).ToString("dd/MM",French)).Select((l,i)=>(series.Count-1-i)%4==0?l:"").ToList();
+            // Base sous le minimum de la période : la variation reste lisible même quand le solde est très supérieur aux mouvements.
+            float low=series.Min(),high=series.Max(),baseline=low>0?Mathf.Max(0,low-(high-low)*FinanceTrendHeadroom-1):0;
+            BarChart(card,"finance-trend-chart",series.Select(v=>(float)v).ToList(),labels,baseline);
+            long first=series[0],last=series[series.Count-1];
+            KeyValue(card,"Variation sur "+FinanceTrendWeeks+" semaines",(last-first>=0?"+":"")+Money(last-first),last>=first?ToneLime:ToneRed);
+            Text(card,"Solde en fin de semaine, reconstitué depuis les mouvements comptables.","tl-hint");
         }
         void FinanceTicketControls(VisualElement s)
         {
             var card=Card(s);Text(card,"Le stade et ses supporters","section-title");
             Text(card,"Tarif actuel : "+Career.world.ticket+" € · affluence estimée : "+(Career.Occupancy*100).ToString("0")+" % · recette nette : "+Money(Career.GateIncome()),"muted");
+            Meter(card,"Affluence estimée",Career.Occupancy,(Career.Occupancy*100).ToString("0")+" %",Career.Occupancy>=FinanceFullHouse?ToneLime:ToneBlue).name="finance-occupancy";
             var price=new IntegerField("Nouveau prix moyen (€)"){value=Career.world.ticket,name="finance-ticket-price"};card.Add(price);
             var preview=Text(card,"","section-title");preview.name="finance-ticket-preview";var effect=Text(card,"","muted");effect.name="finance-ticket-effect";
             var timing=Text(card,"","muted");var apply=PlayerManagementButton(card,"Appliquer ce tarif",()=>RunDecision(()=>Career.SetTicketPrice(price.value)));apply.name="finance-ticket-apply";apply.AddToClassList("primary");
