@@ -72,7 +72,7 @@ namespace Touchline.Tests
         {
             var go=new GameObject("Inside-foot contact");try{var v=View(go,left);var a=new Actor{action="kick",actionKind=kind,actionSequence=1,actionTarget=new Point(0,.42f),actionHeight=.11f};var ball=new Vector3(0,.11f,.42f);
                 for(int i=0;i<=18;i++){a.actionTime=.64f-i*.01f;v.Render(a,1,.01f,ball);}
-                Assert.That(Vector3.Distance(v.InsideFootContactPosition(left),ball),Is.LessThan(.055f));Assert.That(v.FootPosition(!left).y,Is.GreaterThan(.03f));
+                Assert.That(Vector3.Distance(v.InsideFootContactPosition(v.KickingFootIsRigLeft),ball),Is.LessThan(.055f));Assert.That(v.FootPosition(!v.KickingFootIsRigLeft).y,Is.GreaterThan(.03f));
             }finally{Object.DestroyImmediate(go);}
         }
         [TestCase(160)] [TestCase(180)] [TestCase(205)] public void ThrowReleaseHasTwoHandsOnBallAndGroundedFeet(int height)

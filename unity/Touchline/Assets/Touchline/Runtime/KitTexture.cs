@@ -37,6 +37,8 @@ namespace Touchline
             if(cache.TryGetValue(kit.key,out var cached)&&cached!=null){order.Remove(kit.key);order.Add(kit.key);return cached;}
             Prepare(shirt);
             var pixels=new Color32[Width*Height];var fallback=(Color32)kit.shirt;
+            var front=TextMask.Of(kit.sponsor,-SponsorHalfWidth,SponsorBottom,2*SponsorHalfWidth,SponsorTop-SponsorBottom);
+            var side=TextMask.Of(kit.sleeveSponsor,SleeveSponsorZ-SleeveSponsorHalfWidth,SleeveSponsorX-SleeveSponsorHalfHeight,2*SleeveSponsorHalfWidth,2*SleeveSponsorHalfHeight);
             for(int i=0;i<pixels.Length;i++){
                 if(regions[i]==0){pixels[i]=fallback;continue;}
                 bool sleeve=regions[i]==2;var p=positions[i];
@@ -47,6 +49,8 @@ namespace Touchline
                 colour=Color.Lerp(colour,kit.pattern==KitPattern.Sleeves?kit.shirt:kit.trim,cuff);
                 if(!sleeve&&p.z>.02f){float r=new Vector2(p.x-CrestCentre.x,p.y-CrestCentre.y).magnitude;
                     colour=Color.Lerp(colour,kit.trim,Mathf.Clamp01(.5f+(CrestRadius-r)/EdgeSoftness)*(1-Mathf.Clamp01(.5f+(CrestInner-r)/EdgeSoftness)));}
+                if(front!=null&&!sleeve&&p.z>.02f)colour=Color.Lerp(colour,kit.sponsorColour,front.Ink(-p.x,p.y));
+                if(side!=null&&sleeve&&p.x<0&&p.y>SleeveCentreY)colour=Color.Lerp(colour,kit.sponsorColour,side.Ink(-p.z,p.x));
                 colour*=FabricShade(p);colour.a=1;pixels[i]=colour;
             }
             var texture=new Texture2D(Width,Height,TextureFormat.RGB24,true,false){name="Kit "+kit.key,wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear,anisoLevel=2};
@@ -74,9 +78,73 @@ namespace Touchline
                 case KitPattern.Hoops:return Wave((p.y-1f)/HoopHeight,HoopHeight);
                 case KitPattern.Sleeves:return sleeve?1:0;
                 case KitPattern.Sash:if(sleeve)return 0;return Mathf.Clamp01(.5f+(SashHalfWidth-Mathf.Abs(p.x-(p.y-SashCentre)*SashSlope)/Mathf.Sqrt(1+SashSlope*SashSlope))/EdgeSoftness);
+                case KitPattern.Halves:return Mathf.Clamp01(.5f+p.x/EdgeSoftness); // moitié droite du joueur (+x) en couleur secondaire
+                case KitPattern.ShoulderStripes:return ShoulderStripes(p);
                 case KitPattern.CentreBand:return sleeve?0:Mathf.Clamp01(.5f+(BandHalfWidth-Mathf.Abs(p.x))/EdgeSoftness);
                 default:return 0;
             }
+        }
+        // Sponsor en texte simple (police à traits ShirtLettering, aucun logo) : devant sur la poitrine
+        // (u = -x, lu depuis l'avant), et sur le dessus de la manche gauche (u = -z, v = x vers l'épaule :
+        // lisible de côté quand le bras tombe).
+        const float SponsorHalfWidth=.115f,SponsorBottom=1.19f,SponsorTop=1.275f; // m
+        const float SleeveSponsorX=-.265f,SleeveSponsorHalfHeight=.02f,SleeveSponsorZ=.015f,SleeveSponsorHalfWidth=.045f,SleeveCentreY=1.375f; // m
+        const float TextPixelsPerMetre=900;   // résolution du tracé du texte (≈ 1,1 mm)
+        const float TextStroke=.17f;          // épaisseur du trait, en hauteurs de glyphe
+        const float MinimumTextSqueeze=.5f;   // compression horizontale maximale d'un long sponsor
+        sealed class TextMask
+        {
+            float[] distance;int width,height;float left,bottom,half;
+            public static TextMask Of(string text,float left,float bottom,float widthMetres,float heightMetres)
+            {
+                if(string.IsNullOrEmpty(text))return null;
+                var m=new TextMask{left=left,bottom=bottom,width=Mathf.CeilToInt(widthMetres*TextPixelsPerMetre),height=Mathf.CeilToInt(heightMetres*TextPixelsPerMetre)};
+                float glyph=m.height*(1-TextStroke);m.half=TextStroke*m.height*.5f;float spacing=ShirtLettering.Spacing+TextStroke;
+                float used=ShirtLettering.Measure(text,spacing)*glyph;float squeeze=used>m.width?Mathf.Max(MinimumTextSqueeze,m.width/used):1;
+                if(used*squeeze>m.width){float shrink=m.width/(used*squeeze);glyph*=shrink;m.half*=shrink;}
+                used=ShirtLettering.Measure(text,spacing)*glyph*squeeze;
+                m.distance=new float[m.width*m.height];for(int i=0;i<m.distance.Length;i++)m.distance[i]=float.MaxValue;
+                ShirtLettering.Trace(m.distance,m.width,m.height,text,(m.width-used)*.5f,(m.height-glyph)*.5f,glyph,squeeze,spacing,m.half+2);
+                return m;
+            }
+            // Couverture du texte (0–1) au point (u, v) en mètres.
+            public float Ink(float u,float v)
+            {
+                int x=Mathf.FloorToInt((u-left)*TextPixelsPerMetre),y=Mathf.FloorToInt((v-bottom)*TextPixelsPerMetre);
+                if(x<0||y<0||x>=width||y>=height)return 0;float d=distance[y*width+x];
+                return d==float.MaxValue?0:Mathf.Clamp01(half-d+.5f);
+            }
+        }
+        // Plis légers du maillot (carte de normales dans l'espace UV du maillot, partagée par toutes les tenues) :
+        // vagues horizontales à la taille, plis obliques sous les aisselles, anneaux aux manches.
+        const float FoldStrength=2.2f;        // force des normales de plis
+        const float WaistFoldPeriod=.045f,WaistFoldTop=1.16f,WaistFoldBottom=1.0f; // m
+        const float ArmpitFoldPeriod=.05f,SleeveFoldPeriod=.03f;                     // m
+        static Texture2D folds;static HumanPart foldsFor;
+        public static Texture2D FoldNormals(HumanPart shirt)
+        {
+            if(folds!=null&&foldsFor==shirt)return folds;
+            Prepare(shirt);foldsFor=shirt;var height=new float[Width*Height];
+            for(int i=0;i<height.Length;i++){if(regions[i]==0)continue;var p=positions[i];bool sleeve=regions[i]==2;float h=0;
+                if(sleeve)h=.5f*Mathf.Sin(Mathf.Abs(p.x)/SleeveFoldPeriod*Mathf.PI*2)*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.22f,.30f,Mathf.Abs(p.x)));
+                else{
+                    float waist=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(WaistFoldBottom,WaistFoldTop,p.y));
+                    h+=waist*Mathf.Sin((p.y+.01f*Mathf.Sin(p.x*40))/WaistFoldPeriod*Mathf.PI*2);
+                    float armpit=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.10f,.18f,Mathf.Abs(p.x)))*Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.22f,1.36f,p.y));
+                    h+=.7f*armpit*Mathf.Sin((p.y+Mathf.Abs(p.x)*.9f)/ArmpitFoldPeriod*Mathf.PI*2);
+                }
+                height[i]=h*.5f;}
+            folds=PlayerView.NormalTexture(height,Width,Height,FoldStrength,"Shirt folds",TextureWrapMode.Clamp,regions);return folds;
+        }
+        // Trois bandes fines sur le dessus de l'épaule, du col au bout de la manche.
+        const float ShoulderStripeGap=.016f,ShoulderStripeHalfWidth=.0045f; // m
+        const float ShoulderRidgeY=1.50f,ShoulderRidgeX=.08f,ShoulderRidgeSlope=.5f,ShoulderBandDepth=.035f; // m, m, m/m, m
+        static float ShoulderStripes(Vector3 p)
+        {
+            float ax=Mathf.Abs(p.x);if(ax<ShoulderRidgeX)return 0;
+            float ridge=ShoulderRidgeY-(ax-ShoulderRidgeX)*ShoulderRidgeSlope;if(p.y<ridge-ShoulderBandDepth)return 0;
+            float best=float.MaxValue;for(int k=-1;k<=1;k++)best=Mathf.Min(best,Mathf.Abs(p.z-k*ShoulderStripeGap));
+            return Mathf.Clamp01(.5f+(ShoulderStripeHalfWidth-best)/EdgeSoftness);
         }
         // Bandes alternées : 1 sur les bandes impaires, transition douce sur EdgeSoftness.
         static float Wave(float s,float period)=>Mathf.Clamp01(.5f-Mathf.Sin(Mathf.PI*s)*period/(Mathf.PI*EdgeSoftness));

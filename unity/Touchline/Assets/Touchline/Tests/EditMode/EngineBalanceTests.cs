@@ -20,6 +20,55 @@ namespace Touchline.Tests
         }
 
         [Test]
+        public void OverhitCrossClearsTheCrossbar()
+        {
+            const float crossbar=2.44f; // m
+            Assert.Greater(MatchSimulation.CrossEndHeight(true,false,true),crossbar,"un centre trop long passe au-dessus du but au lieu d'y entrer sans tir");
+            Assert.Less(MatchSimulation.CrossEndHeight(true,false,false),crossbar,"un centre aérien normal reste jouable de la tête");
+            Assert.AreEqual(MatchSimulation.GroundPassEndHeight,MatchSimulation.CrossEndHeight(true,true,true),1e-5,"centre à ras de terre");
+            Assert.AreEqual(MatchSimulation.GroundPassEndHeight,MatchSimulation.CrossEndHeight(false,false,false),1e-5);
+        }
+
+        [Test]
+        public void FinishingGapOnlyPartlyChangesShotExecution()
+        {
+            Assert.AreEqual(MatchSimulation.ShotExecutionPivot,MatchSimulation.ShotExecutionSkill(MatchSimulation.ShotExecutionPivot),1e-4);
+            float gap=MatchSimulation.ShotExecutionSkill(90)-MatchSimulation.ShotExecutionSkill(50);
+            Assert.Greater(gap,0,"le meilleur finisseur garde un avantage");
+            Assert.AreEqual(40*MatchSimulation.ShotExecutionSensitivity,gap,1e-3);Assert.Less(gap,20,"l'écart de 40 points est au moins divisé par deux");
+        }
+
+        [Test]
+        public void PlayersInTheShotCorridorDelayTheKeeper()
+        {
+            var from=new Point(30,0);var end=new Point(53.4f,1);var keeper=new Point(51,0);
+            Assert.AreEqual(0,MatchSimulation.KeeperScreenDelay(from,end,keeper,new Point[0]),1e-5);
+            Assert.AreEqual(0,MatchSimulation.KeeperScreenDelay(from,end,keeper,new[]{new Point(40,8),new Point(30.5f,0),new Point(52.5f,.9f)}),1e-5,"hors couloir, collé au tireur ou derrière le gardien");
+            Assert.AreEqual(2*MatchSimulation.ScreenDelayPerPlayer,MatchSimulation.KeeperScreenDelay(from,end,keeper,new[]{new Point(38,.5f),new Point(45,.2f),new Point(40,8)}),1e-5);
+            var crowd=new[]{new Point(35,0),new Point(38,.3f),new Point(41,.4f),new Point(44,.5f),new Point(47,.6f)};
+            Assert.AreEqual(MatchSimulation.ScreenMaxPlayers*MatchSimulation.ScreenDelayPerPlayer,MatchSimulation.KeeperScreenDelay(from,end,keeper,crowd),1e-5,"plafond");
+        }
+
+        [Test]
+        public void DistantShotsAreStruckHarder()
+        {
+            Assert.AreEqual(1f,MatchSimulation.DistantShotSpeedFactor(8),1e-5);Assert.AreEqual(1f,MatchSimulation.DistantShotSpeedFactor(MatchSimulation.DistantShotNear),1e-5);
+            Assert.Greater(MatchSimulation.DistantShotSpeedFactor(22),MatchSimulation.DistantShotSpeedFactor(18));
+            Assert.AreEqual(1+MatchSimulation.DistantShotSpeedGain,MatchSimulation.DistantShotSpeedFactor(32),1e-5);
+            Assert.AreEqual(0,MatchSimulation.DistantShotReadDelayFor(10),1e-5,"de près, le gardien lit la frappe normalement");
+            Assert.Greater(MatchSimulation.DistantShotReadDelayFor(24),MatchSimulation.DistantShotReadDelayFor(18));Assert.AreEqual(MatchSimulation.DistantShotReadDelay,MatchSimulation.DistantShotReadDelayFor(30),1e-5);
+        }
+
+        [Test]
+        public void KeeperReactionFollowsReflexesAboveItsFloor()
+        {
+            Assert.AreEqual(MatchSimulation.KeeperReactionReference,MatchSimulation.KeeperReactionTime(MatchSimulation.KeeperReactionReferenceReflexes),1e-5);
+            Assert.Greater(MatchSimulation.KeeperReactionTime(55),MatchSimulation.KeeperReactionTime(85));
+            Assert.AreEqual(.14f+(100-60)*.002f,MatchSimulation.KeeperReactionTime(60),1e-5,"même valeur que la formule précédente");
+            Assert.GreaterOrEqual(MatchSimulation.KeeperReactionTime(99),MatchSimulation.KeeperReactionFloor);
+        }
+
+        [Test]
         public void BetterFinishersPlaceShotsTowardsTheCorners()
         {
             Assert.Greater(MatchSimulation.ShotSpreadExponentFor(40),MatchSimulation.ShotSpreadExponentFor(85));

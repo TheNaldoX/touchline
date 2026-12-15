@@ -57,8 +57,8 @@ namespace Touchline.Tests
                 float last=0;
                 for(int frame=0;frame/(float)fps<.18f;frame++){float elapsed=frame/(float)fps;actor.actionTime=.64f-elapsed;view.Render(actor,1,1f/fps,ball);last=elapsed;}
                 actor.actionTime=.46f;view.Render(actor,1,.18f-last,ball);
-                Assert.Less(Vector3.Distance(view.InsideFootContactPosition(left),ball),.055f,"Medial boot surface must meet the recorded ball at impact");
-                Assert.Greater(view.FootPosition(!left).y,.03f,"Support foot must remain above the pitch");
+                Assert.Less(Vector3.Distance(view.InsideFootContactPosition(view.KickingFootIsRigLeft),ball),.055f,"Medial boot surface must meet the recorded ball at impact");
+                Assert.Greater(view.FootPosition(!view.KickingFootIsRigLeft).y,.03f,"Support foot must remain above the pitch");
                 Assert.AreEqual(Vector3.zero,root.transform.position);
             }finally{Object.DestroyImmediate(root);PlayerView.UseMecanim=before;}
         }

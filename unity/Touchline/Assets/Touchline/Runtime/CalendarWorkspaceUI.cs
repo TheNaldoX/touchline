@@ -15,6 +15,15 @@ namespace Touchline
         string CampName(string kind)=>kind=="local"?"Centre du club":kind=="altitude"?"Altitude":"Tournée";
         bool CalendarCanPlan=>Career.world?.managerStatus=="employed"&&Career.Preseason&&Career.life.managerBanUntil<=Career.life.day&&!(Career.match!=null&&!Career.match.finished);
         List<Fixture> CalendarFixtures()=>Career.world.fixtures.Concat(Career.world.history).GroupBy(f=>f.id).Select(g=>g.First()).Where(f=>calendarCompetition=="Mon club"?CalendarOwn(f):f.league==calendarCompetition).Where(f=>calendarStatus=="Tous"||calendarStatus=="À venir"&&!f.played||calendarStatus=="Joués"&&f.played).OrderBy(f=>f.day).ThenBy(f=>f.id).ToList();
+        // Bandeau de la refonte : prochain match, bilan joué, rencontres restantes et stage.
+        void CalendarOverviewStrip(VisualElement parent)
+        {
+            var own=Career.world.fixtures.Concat(Career.world.history).GroupBy(f=>f.id).Select(g=>g.First()).Where(CalendarOwn).ToList();
+            var played=own.Where(f=>f.played).ToList();var next=own.Where(f=>!f.played&&f.day>=Career.life.day).OrderBy(f=>f.day).FirstOrDefault();
+            int won=played.Count(f=>f.home==Career.club?f.hg>f.ag:f.ag>f.hg),lost=played.Count(f=>f.home==Career.club?f.hg<f.ag:f.ag<f.hg);
+            string nextText=next==null?"—":(next.day==Career.life.day?"aujourd’hui":"J-"+(next.day-Career.life.day));
+            StatStrip(parent,"calendar-overview",("prochain match",nextText,next!=null&&next.day-Career.life.day<=1?ToneOrange:ToneLime),("victoires",won.ToString(),null),("nuls",(played.Count-won-lost).ToString(),null),("défaites",lost.ToString(),lost>won?ToneRed:null),("à jouer",own.Count(f=>!f.played).ToString(),null));
+        }
         void CalendarWorkspace()
         {
             if(Career.world==null)return;
@@ -26,6 +35,7 @@ namespace Touchline
             var actions=Row(heading,"calendar-actions");bool hasCamp=Career.camps.Any(c=>(c.club==null||c.club==Career.club)&&Core.Career.CampYear(c)==Career.PreparationYear&&c.status!="cancelled");
             var campAction=Button(actions,hasCamp?"Suivre mon stage":"Organiser un stage",()=>{if(hasCamp){calendarTab="Préparation";Build();}else CalendarCampDialog();});campAction.name="calendar-camp";campAction.SetEnabled(hasCamp||CalendarCanPlan);
             var friendlyAction=Button(actions,"Proposer un amical",CalendarFriendlyDialog);friendlyAction.name="calendar-friendly";friendlyAction.SetEnabled(CalendarCanPlan);
+            CalendarOverviewStrip(scroll);
             if(!CalendarCanPlan)Text(scroll,Career.Preseason?"Les réservations reprennent lorsque vos décisions de manager sont disponibles.":"Les stages et invitations seront disponibles à la prochaine préparation estivale. Les rendez-vous déjà confirmés restent visibles.","footnote");
             var tabs=Row(scroll,"calendar-tabs");foreach(var tab in new[]{"Calendrier","Préparation"}){var button=Button(tabs,tab,()=>{calendarTab=tab;Build();});button.EnableInClassList("active",calendarTab==tab);button.name=tab=="Calendrier"?"calendar-tab-month":"calendar-tab-preparation";}
             if(calendarTab=="Préparation"){CalendarPreparation(scroll);return;}

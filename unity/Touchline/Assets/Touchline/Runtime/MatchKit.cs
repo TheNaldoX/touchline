@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Touchline
 {
-    public enum KitPattern { Plain, Stripes, Hoops, Sleeves, Sash, CentreBand }
+    public enum KitPattern { Plain, Stripes, Hoops, Sleeves, Sash, CentreBand, Halves, ShoulderStripes }
 
     // Tenue de match générique aux couleurs du club : motif choisi de façon
     // déterministe à partir de l'identifiant du club (pas un maillot officiel).
@@ -11,8 +11,10 @@ namespace Touchline
         public KitPattern pattern;
         public Color shirt,trim,shorts,socks,printFill,printOutline;
         public MatchKit keeper; // tenue du gardien de la même équipe (null pour une tenue de gardien)
+        public string sponsor="",sleeveSponsor=""; // texte simple (aucun logo), police générique ShirtLettering
+        public Color sponsorColour=Color.white;
         public string key;      // identifie la texture de maillot partagée
-        public bool Textured=>pattern!=KitPattern.Plain||trim!=shirt;
+        public bool Textured=>pattern!=KitPattern.Plain||trim!=shirt||sponsor.Length>0||sleeveSponsor.Length>0;
 
         // Couleurs secondaires possibles (sRVB) ; blanc, marine et noir comptent double.
         static readonly Color[] Accents={
@@ -103,7 +105,7 @@ namespace Touchline
             var light=new Color(.97f,.97f,.97f);var dark=new Color(.05f,.06f,.08f);
             // Le numéro est posé sur la bande centrale (CentreBand) ou sur la couleur principale ;
             // rayures et cerceaux mélangent les deux couleurs derrière lui.
-            bool band=kit.pattern==KitPattern.CentreBand,mixed=kit.pattern==KitPattern.Stripes||kit.pattern==KitPattern.Hoops;
+            bool band=kit.pattern==KitPattern.CentreBand,mixed=kit.pattern==KitPattern.Stripes||kit.pattern==KitPattern.Hoops||kit.pattern==KitPattern.Halves;
             var behind=band?kit.trim:kit.shirt;var other=band?kit.shirt:kit.trim;
             if(!mixed&&MatchKitPalette.Contrast(behind,other)>=3f)kit.printFill=other;
             else{
@@ -114,6 +116,44 @@ namespace Touchline
             bool lightFill=Luminance(kit.printFill)>.4f;
             kit.printOutline=mixed?(lightFill?dark:light):Color.Lerp(behind,lightFill?dark:light,.5f);
             kit.printFill.a=kit.printOutline.a=1;
+        }
+
+
+        // Tenue décrite par le contrat partagé KitSpec (catalogue des vraies tenues ou repli Core).
+        static readonly string[] SpecPatterns={"uni","rayures","cerceaux","manches","diagonale","moitie","bandes-epaules"};
+        static readonly KitPattern[] SpecKinds={KitPattern.Plain,KitPattern.Stripes,KitPattern.Hoops,KitPattern.Sleeves,KitPattern.Sash,KitPattern.Halves,KitPattern.ShoulderStripes};
+        public static KitPattern PatternOf(string name){int i=System.Array.IndexOf(SpecPatterns,name);return i<0?KitPattern.Plain:SpecKinds[i];}
+        public static Color Hex(string hex,Color fallback){var n=Touchline.Core.ClubKitCatalogue.Normal(hex);return n!=null&&ColorUtility.TryParseHtmlString(n,out var c)?c:fallback;}
+        public static MatchKit FromSpec(Touchline.Core.KitSpec spec,string clubId)
+        {
+            spec=spec??new Touchline.Core.KitSpec();
+            var kit=new MatchKit{pattern=PatternOf(spec.pattern),shirt=Hex(spec.primary,Color.white)};
+            kit.trim=Hex(spec.secondary,kit.shirt);kit.shorts=Hex(spec.shorts,kit.shirt);kit.socks=Hex(spec.socks,kit.shirt);
+            kit.sponsor=ShirtLettering.Printable(spec.sponsorText);kit.sleeveSponsor=ShirtLettering.Printable(spec.sleeveSponsorText);
+            Prints(kit);
+            var number=Touchline.Core.ClubKitCatalogue.Normal(spec.numberColor);
+            if(number!=null){kit.printFill=Hex(number,kit.printFill);bool light=Luminance(kit.printFill)>.4f;kit.printOutline=Color.Lerp(kit.shirt,light?new Color(.05f,.06f,.08f):new Color(.97f,.97f,.97f),.5f);kit.printOutline.a=1;}
+            kit.sponsorColour=Hex(spec.sponsorTextColor,kit.printFill);
+            kit.key=clubId+"|"+spec.pattern+"|"+spec.primary+"|"+spec.secondary+"|"+spec.shorts+"|"+spec.socks+"|"+kit.sponsor+"|"+kit.sleeveSponsor+"|"+spec.sponsorTextColor;
+            return kit;
+        }
+        // Tenues d'un match depuis les tenues de club (Core/ClubKitCatalogue : catalogue réel ou repli sur la
+        // couleur du club) : domicile/extérieur selon le conflit de couleurs, gardiens éloignés des deux équipes.
+        public static MatchKit[] ForClubs(Touchline.Core.ClubKits homeKits,Touchline.Core.ClubKits awayKits)
+        {
+            var (homeSpec,awaySpec)=Touchline.Core.ClubKitCatalogue.Choose(homeKits,awayKits);
+            var home=FromSpec(homeSpec,homeKits.clubId);var away=FromSpec(awaySpec,awayKits.clubId);
+            home.keeper=KeeperFrom(homeKits.goalkeeper,Hash(homeKits.clubId),home,away,null);
+            away.keeper=KeeperFrom(awayKits.goalkeeper,Hash(awayKits.clubId)>>3,home,away,home.keeper.shirt);
+            return new[]{home,away};
+        }
+        static MatchKit KeeperFrom(Touchline.Core.KitSpec spec,uint hash,MatchKit home,MatchKit away,Color? otherKeeper)
+        {
+            if(spec!=null){var kit=FromSpec(spec,"keeper");
+                float score=Mathf.Min(Mathf.Min(Distance(kit.shirt,home.shirt),Distance(kit.shirt,away.shirt)),Mathf.Min(Distance(kit.shirt,home.trim),Distance(kit.shirt,away.trim)));
+                if(otherKeeper.HasValue)score=Mathf.Min(score,Distance(kit.shirt,otherKeeper.Value));
+                if(score>=MinimumKeeperDistance){kit.key="keeper|"+kit.key;return kit;}}
+            return Keeper(PickKeeper(hash,home,away,otherKeeper),hash);
         }
 
         public static float Distance(Color a,Color b)=>new Vector3(a.r-b.r,a.g-b.g,a.b-b.b).magnitude;
