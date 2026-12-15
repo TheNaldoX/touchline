@@ -305,7 +305,10 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .recruit-market-split { flex-grow: 1; min-height: 0; align-items: stretch; }
 .recruit-market-split > .tl-col-main { min-height: 0; }
 .recruit-market-split > .tl-col-main > .recruit-list { flex-grow: 1; }
-.recruit-market-split > .tl-col-aside { min-width: 300px; }
+.recruit-market-split > .tl-col-main { flex-grow: 2; }
+.recruit-market-split > .tl-col-aside { flex-grow: 1; min-width: 250px; }
+/* Déplié : les actions de la ligne sont dans la fiche compacte à droite ; la ligne garde toute sa largeur pour l'identité. */
+.recruit-market-split .recruit-player-actions { display: none; }
 .tl-col-aside > .calendar-agenda, .tl-col-main > .calendar-month { flex-basis: auto; flex-grow: 0; flex-shrink: 0; margin-right: 0; }
 .tl-item-copy > .tl-form { justify-content: flex-start; flex-wrap: nowrap; }
 .tl-tabs { min-height: 48px; }
