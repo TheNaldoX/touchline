@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using Touchline.Core;
 using UnityEngine;
 
 namespace Touchline.Tests
