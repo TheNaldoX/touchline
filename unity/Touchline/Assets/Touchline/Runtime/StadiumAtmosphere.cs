@@ -167,6 +167,33 @@ namespace Touchline
                     return Mathf.Abs(cy-7*Mathf.Sin(2*Mathf.PI*x/128f))<3.5f?ink:club;
             }
         }
+        // Panneaux à LED avec les partenaires du match (Career.MatchBannerTexts : texte seulement, aucun logo) :
+        // un nom par motif, encre contrastée sur la couleur du club, même atlas et mêmes UV que les motifs.
+        const float BoardTextHeight=15f,BoardTextStroke=1.5f,BoardTextWidth=.86f; // px, demi-épaisseur (px), part de la largeur
+        public static Texture2D BoardAtlas(Color home,Color away,IList<string> texts,bool readable=false)
+        {
+            var names=new List<string[]>();
+            if(texts!=null)foreach(var t in texts){var words=new List<string>();foreach(var w in (t??"").Split(' ')){var p=ShirtLettering.Printable(w);if(p.Length>0)words.Add(p);}if(words.Count>0)names.Add(words.ToArray());}
+            if(names.Count==0)return BoardAtlas(home,away);
+            var distance=new float[BoardAtlasWidth*BoardAtlasHeight];for(int i=0;i<distance.Length;i++)distance[i]=float.MaxValue;
+            for(int design=0;design<BoardDesigns;design++){
+                var words=names[design%names.Count];float gap=BoardTextHeight*.45f,total=gap*(words.Length-1);
+                foreach(var w in words)total+=ShirtLettering.Measure(w,ShirtLettering.Spacing)*BoardTextHeight;
+                float scaleX=Mathf.Min(1,BoardAtlasWidth*BoardTextWidth/Mathf.Max(1,total));
+                float x=(BoardAtlasWidth-total*scaleX)*.5f,bottom=design*BoardRowPixels+(BoardRowPixels-BoardTextHeight)*.5f;
+                foreach(var w in words){ShirtLettering.Trace(distance,BoardAtlasWidth,BoardAtlasHeight,w,x,bottom,BoardTextHeight,scaleX,ShirtLettering.Spacing,BoardTextStroke+1);x+=(ShirtLettering.Measure(w,ShirtLettering.Spacing)*BoardTextHeight+gap)*scaleX;}
+            }
+            var pixels=new Color32[BoardAtlasWidth*BoardAtlasHeight];
+            for(int design=0;design<BoardDesigns;design++)for(int y=0;y<BoardRowPixels;y++)for(int x=0;x<BoardAtlasWidth;x++){
+                int i=(design*BoardRowPixels+y)*BoardAtlasWidth+x;
+                if(y<BoardBorder||y>=BoardRowPixels-BoardBorder){pixels[i]=BoardFrame;continue;}
+                var club=design<BoardDesignsPerClub?home:away;club.a=1;
+                var ground=club*Mathf.Lerp(.82f,1f,y/(float)BoardRowPixels); // dégradé vertical léger de l'écran
+                float coverage=1-Mathf.Clamp01(distance[i]-BoardTextStroke+.5f);var c=Color.Lerp(ground,Contrast(club),coverage);c.a=1;pixels[i]=c;
+            }
+            var texture=new Texture2D(BoardAtlasWidth,BoardAtlasHeight,TextureFormat.RGB24,true){name="Advertising board atlas (partners)",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear,anisoLevel=4};
+            texture.SetPixels32(pixels);texture.Apply(true,!readable);return texture;
+        }
         public static Texture2D BoardAtlas(Color home,Color away)
         {
             var texture=new Texture2D(BoardAtlasWidth,BoardAtlasHeight,TextureFormat.RGB24,true){name="Advertising board atlas",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear,anisoLevel=4};

@@ -148,6 +148,12 @@ namespace Touchline.Editor
                 if(cameraCrossing){PlayerPrefs.SetInt("match-camera-mode",0);PlayerPrefs.SetFloat("match-camera-zoom",.85f);}
                 var root=new GameObject("CI match film");var arena=root.AddComponent<MatchArena>();arena.Initialize(db,sim);PlayerView.UseMecanim=Arg("-touchlineMecanim","1")=="1";arena.Speed=1;arena.Paused=false;arena.Broadcast.SetMode(MatchViewingMode.Full);
                 if(name.Contains("goal"))arena.SetAutomaticGoalReplays(false); // le ralenti rejoue le but dans le monde et masquerait la célébration filmée
+                {// Budget du décor (stade, public, ciel ; sans les joueurs) : triangles et appels de rendu (sous-maillages), hors ombres.
+                 long decorTriangles=0;int decorCalls=0;var heaviest=new List<(long tris,string name)>();
+                 foreach(var r in root.GetComponentsInChildren<MeshRenderer>(true)){if(r.GetComponentInParent<PlayerView>()!=null||!r.enabled)continue;var f=r.GetComponent<MeshFilter>();if(f==null||f.sharedMesh==null)continue;
+                     long t=0;for(int k=0;k<f.sharedMesh.subMeshCount;k++)t+=f.sharedMesh.GetIndexCount(k)/3;decorTriangles+=t;decorCalls+=f.sharedMesh.subMeshCount;heaviest.Add((t,r.name));}
+                 heaviest.Sort((x,y)=>y.tris.CompareTo(x.tris));
+                 File.WriteAllText(Path.Combine(output,"budget-decor.txt"),FormattableString.Invariant($"Décor (qualité {PlayerPrefs.GetInt("render-quality",1)}) : {decorTriangles} triangles, {decorCalls} appels de rendu (sans ombres ni joueurs)\n")+string.Join("\n",heaviest.Take(12).Select(h=>h.tris+" "+h.name))+"\n");}
                 if(cameraCrossing){arena.Paused=true;arena.SetAutomaticGoalReplays(false);if(arena.TacticalCamera)arena.CameraMode();}
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
                 bool portraitFilm=name.Contains("portrait");
