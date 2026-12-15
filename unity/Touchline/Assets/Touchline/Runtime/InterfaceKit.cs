@@ -94,16 +94,16 @@ namespace Touchline
         {
             var row=Row(parent,"tl-kv");if(name!=null)row.name=name;Text(row,label,"tl-kv-label");var v=Text(row,value,"tl-kv-value");if(tone!=null)v.AddToClassList("tl-text-"+tone);return row;
         }
-        // Graphique en barres verticales (valeurs signées) : barres citron au-dessus de zéro, rouges en dessous.
-        static VisualElement BarChart(VisualElement parent,string name,System.Collections.Generic.IList<float> values,System.Collections.Generic.IList<string> labels)
+        // Graphique en barres verticales : hauteur mesurée depuis `baseline` (0 par défaut), barres rouges pour une valeur négative.
+        static VisualElement BarChart(VisualElement parent,string name,System.Collections.Generic.IList<float> values,System.Collections.Generic.IList<string> labels,float baseline=0)
         {
             var chart=Row(parent,"tl-chart");chart.name=name;if(values==null||values.Count==0)return chart;
-            float max=Mathf.Max(1e-3f,values.Max(v=>Mathf.Abs(v)));
+            float max=Mathf.Max(1e-3f,values.Max(v=>Mathf.Abs(v-baseline)));
             for(int i=0;i<values.Count;i++){
                 var col=new VisualElement{pickingMode=PickingMode.Ignore};col.AddToClassList("tl-chart-col");chart.Add(col);
                 var area=new VisualElement{pickingMode=PickingMode.Ignore};area.AddToClassList("tl-chart-area");col.Add(area);
                 var bar=new VisualElement{pickingMode=PickingMode.Ignore};bar.AddToClassList("tl-chart-bar");bar.AddToClassList(ToneClass(values[i]<0?ToneRed:ToneLime));
-                bar.style.height=Length.Percent(Mathf.Max(ChartMinBar,Mathf.Abs(values[i])/max*100));area.Add(bar);
+                bar.style.height=Length.Percent(Mathf.Max(ChartMinBar,Mathf.Abs(values[i]-baseline)/max*100));area.Add(bar);
                 if(labels!=null&&i<labels.Count)Text(col,labels[i],"tl-chart-label").pickingMode=PickingMode.Ignore;
             }
             return chart;

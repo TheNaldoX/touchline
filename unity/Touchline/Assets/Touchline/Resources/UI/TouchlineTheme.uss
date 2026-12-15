@@ -286,7 +286,7 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .tl-chart-col { flex-grow: 1; flex-basis: 0; min-width: 0; align-items: center; margin: 0 2px; }
 .tl-chart-area { flex-grow: 1; width: 100%; justify-content: flex-end; align-items: center; }
 .tl-chart-bar { width: 70%; max-width: 26px; border-radius: 4px 4px 0 0; }
-.tl-chart-label { font-size: 10px; color: var(--tl-muted); margin-top: 4px; -unity-text-align: middle-center; white-space: nowrap; overflow: hidden; }
+.tl-chart-label { font-size: 10px; color: var(--tl-muted); margin-top: 4px; -unity-text-align: middle-center; white-space: nowrap; overflow: visible; width: 44px; }
 .tl-card .tl-item { background-color: var(--tl-control); }
 .tl-tile-grid { flex-direction: row; flex-wrap: wrap; justify-content: space-between; margin-bottom: 8px; }
 .tl-tile-grid > .tl-tile { width: 49%; min-width: 0; margin-bottom: 8px; }
@@ -305,7 +305,9 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .recruit-market-split { flex-grow: 1; min-height: 0; align-items: stretch; }
 .recruit-market-split > .tl-col-main { min-height: 0; }
 .recruit-market-split > .tl-col-main > .recruit-list { flex-grow: 1; }
-.recruit-detail { flex-grow: 0; }
+.recruit-market-split > .tl-col-aside { min-width: 300px; }
+.tl-col-aside > .calendar-agenda, .tl-col-main > .calendar-month { flex-basis: auto; flex-grow: 0; flex-shrink: 0; margin-right: 0; }
+.tl-item-copy > .tl-form { justify-content: flex-start; flex-wrap: nowrap; }
 .tl-tabs { min-height: 48px; }
 .recruit-hub .tl-badge.recruit-hub-badge { color: var(--tl-on-accent); font-size: 12px; margin: 3px 0 3px 6px; }
 .recruit-hub .tl-badge.recruit-hub-badge.tl-tone-red { color: #FFFFFF; }

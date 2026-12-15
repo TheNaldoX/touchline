@@ -221,14 +221,17 @@ namespace Touchline
         }
         const float FinanceFullHouse=.9f;   // part de remplissage considérée comme un stade plein (jauge citron)
         const float FinanceWageAlert=.9f;   // part du plafond salarial au-delà de laquelle la jauge passe à l'orange
-        const int FinanceTrendWeeks=12;     // semaines affichées sur le graphique de trésorerie
+        const int FinanceTrendWeeks=12;
+        const float FinanceTrendHeadroom=.5f; // marge sous le minimum (part de l'amplitude) pour la base du graphique     // semaines affichées sur le graphique de trésorerie
         // Graphique : solde en fin de semaine sur les douze dernières semaines (reconstitué depuis le journal).
         void FinanceTrendCard(VisualElement parent)
         {
             var card=SectionCard(parent,"Évolution de la trésorerie",name:"finance-trend");
             var series=FixtureOutlook.WeeklyBalance(Career.life.cash,Career.life.ledger,Career.life.day,FinanceTrendWeeks);
-            var labels=Enumerable.Range(0,series.Count).Select(i=>Core.Career.Epoch.AddDays(Career.life.day-7*(series.Count-1-i)).ToString("dd/MM",French)).Select((l,i)=>(series.Count-1-i)%3==0?l:"").ToList();
-            BarChart(card,"finance-trend-chart",series.Select(v=>(float)v).ToList(),labels);
+            var labels=Enumerable.Range(0,series.Count).Select(i=>Core.Career.Epoch.AddDays(Career.life.day-7*(series.Count-1-i)).ToString("dd/MM",French)).Select((l,i)=>(series.Count-1-i)%4==0?l:"").ToList();
+            // Base sous le minimum de la période : la variation reste lisible même quand le solde est très supérieur aux mouvements.
+            float low=series.Min(),high=series.Max(),baseline=low>0?Mathf.Max(0,low-(high-low)*FinanceTrendHeadroom-1):0;
+            BarChart(card,"finance-trend-chart",series.Select(v=>(float)v).ToList(),labels,baseline);
             long first=series[0],last=series[series.Count-1];
             KeyValue(card,"Variation sur "+FinanceTrendWeeks+" semaines",(last-first>=0?"+":"")+Money(last-first),last>=first?ToneLime:ToneRed);
             Text(card,"Solde en fin de semaine, reconstitué depuis les mouvements comptables.","tl-hint");
