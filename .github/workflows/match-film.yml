@@ -34,6 +34,8 @@ jobs:
           extra=""; case "$n" in *-night|look-night*) extra="-touchlineLighting=night";; esac
           # film/…meteo-<temps>… : météo imposée (clear, cloudy, rain, storm, wind, heat, cold).
           case "$n" in *meteo-*) w="${n##*meteo-}"; extra="$extra -touchlineWeather=${w%%-*}";; esac
+          # film/…-court… : film de 4 s (comparaisons d'images : peu d'images, rendu lent).
+          case "$n" in *-court*) extra="$extra -touchlineFilmSeconds=4";; esac
           echo "extra=$extra" >> "$GITHUB_OUTPUT"
 
       - name: Libérer de l'espace disque

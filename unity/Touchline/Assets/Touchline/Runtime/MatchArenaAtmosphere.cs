@@ -26,6 +26,31 @@ namespace Touchline
             upperReaction=null;if(!BroadcastGrade.Enabled(PlayerPrefs.GetInt("render-quality",1)))return;
             upperReaction=new CrowdReaction(upper,rig);upperReaction.Observe(Simulation,false);
         }
+        // Public dense en imposteurs (CrowdCards) : qualités moyenne et haute ; densité selon l'affluence du club géré
+        // à domicile (taux de remplissage de la saison), sinon StadiumAtmosphere.DefaultOccupancy.
+        CrowdCards crowdCards;Texture2D crowdCardAtlas;
+        const float CardDaylight=.92f;        // multiplicateur (Unlit) : supporters à l'ombre des toits, moins vifs que la pelouse au soleil
+        const float MinimumOccupancy=.15f;    // tribunes jamais vides à l'écran
+        void BuildCrowdCards(Color home,Color away,bool night,Color far)
+        {
+            crowdCards=null;if(!BroadcastGrade.Enabled(PlayerPrefs.GetInt("render-quality",1)))return;
+            var career=TouchlineApp.Instance!=null?TouchlineApp.Instance.Career:null;var fo=career?.frontOffice;
+            float occupancy=career!=null&&career.club==Simulation.State.home&&fo!=null&&fo.statCapacity>0?Mathf.Clamp((float)fo.statAttendance/fo.statCapacity,MinimumOccupancy,1):StadiumAtmosphere.DefaultOccupancy;
+            uint seed=2166136261;foreach(char c in Simulation.State.home+"|"+Simulation.State.away){seed^=c;seed*=16777619;}
+            var seat=Color.Lerp(new Color(.2f,.3f,.45f),home,.6f); // sièges aux couleurs du club recevant (comme StadiumModules)
+            crowdCardAtlas=CrowdCards.Atlas(home,away,seat,occupancy,seed);var material=CrowdCards.Material(crowdCardAtlas,far*CardDaylight);
+            if(material==null){DisposeArenaObject(crowdCardAtlas);crowdCardAtlas=null;return;}
+            crowdCards=new CrowdCards(seed);stadiumMeshes.Add(crowdCards.Mesh);
+            var go=new GameObject(crowdCards.Mesh.name);go.transform.SetParent(world,false);go.AddComponent<MeshFilter>().sharedMesh=crowdCards.Mesh;
+            var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=material;renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=false;
+            renderer.lightProbeUsage=UnityEngine.Rendering.LightProbeUsage.Off;renderer.reflectionProbeUsage=UnityEngine.Rendering.ReflectionProbeUsage.Off;
+        }
+        // Textes des panneaux : partenaires du match (carrière), sinon noms des deux clubs (texte, aucun logo).
+        string[] BannerTexts(Touchline.Core.Career career,Touchline.Core.Fixture fixture,Touchline.Core.ClubData home,Touchline.Core.ClubData away)
+        {
+            try{if(career!=null&&fixture!=null){var texts=career.MatchBannerTexts(database,fixture);if(texts!=null&&texts.Length>0)return texts;}}catch(System.Exception){} // panneaux sans partenaires plutôt qu'un match qui ne démarre pas
+            var names=new System.Collections.Generic.List<string>();if(!string.IsNullOrEmpty(home?.name))names.Add(home.name);if(!string.IsNullOrEmpty(away?.name))names.Add(away.name);return names.ToArray();
+        }
         // Public : variation de teinte par supporter (StadiumAtmosphere.JitterTexture), mêmes matières et appels de rendu.
         Texture2D[] crowdJitter;
         Material[] CrowdMaterials(Color[] palette,Color light)
@@ -58,6 +83,7 @@ namespace Touchline
             crowdReaction.Observe(Simulation,!QuietPresentation);upperReaction?.Observe(Simulation,!QuietPresentation);
             if(QuietPresentation)return;
             crowdReaction.Advance(frameDelta);upperReaction?.Advance(frameDelta);flags.Advance(frameDelta,crowdReaction.Excitement(0));
+            crowdCards?.Advance(frameDelta,crowdReaction.Excitement(0),crowdReaction.Excitement(1));
         }
     }
 }

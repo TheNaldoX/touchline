@@ -1,0 +1,35 @@
+# Télécharge les ressources Poly Haven (CC0) décrites par tools/PolyHaven/assets.json et les
+# committe sur la branche poussée (le poste des agents n'a pas accès à polyhaven.com).
+# Déclenchement : pousser une branche "polyhaven/<nom>". Résultat : Resources/Rendering/PolyHaven/
+# et tools/PolyHaven/Reports/ (choix, vignettes, sources) sur cette même branche.
+name: Poly Haven assets
+
+on:
+  push:
+    branches: ['polyhaven/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: polyhaven-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Dépendances
+        run: pip install -q numpy opencv-python-headless
+      - name: Téléchargement et préparation
+        run: python tools/PolyHaven/fetch.py tools/PolyHaven/assets.json unity/Touchline/Assets/Touchline/Resources/Rendering/PolyHaven tools/PolyHaven/Reports
+      - name: Commit sur la branche
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f unity/Touchline/Assets/Touchline/Resources/Rendering/PolyHaven tools/PolyHaven/Reports
+          git commit -q -m "Poly Haven : ressources CC0 (${GITHUB_SHA::7})" || exit 0
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"

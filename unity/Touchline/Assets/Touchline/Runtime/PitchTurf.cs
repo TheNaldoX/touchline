@@ -179,6 +179,14 @@ namespace Touchline
             }
             texture.SetPixels32(pixels);texture.Apply(true,true);return texture;
         }
+        // Gazon photo (Poly Haven, PhotoEnvironment) : herbe réelle plus fine, répétée tous les PhotoDetailTile mètres.
+        public const float PhotoDetailTile=1.2f; // m
+        public static Vector2 TilingFor(float tile)=>new Vector2(2*HalfLength/tile,2*HalfWidth/tile);
+        public static Material DetailMaterial(Color color,Texture field,Texture albedo,Texture normal,float tile)
+        {
+            var m=DetailMaterial(color,field,albedo,normal);if(m==null)return null;
+            m.SetTextureScale("_DetailAlbedoMap",TilingFor(tile));m.SetTextureScale("_DetailNormalMap",TilingFor(tile));return m;
+        }
         public static Material DetailMaterial(Color color,Texture field,Texture albedo,Texture normal)
         {
             var template=Resources.Load<Material>(DetailMaterialPath);if(template==null)return null;
