@@ -1,0 +1,13 @@
+Décor (qualité 1) : 77942 triangles, 70 appels de rendu (sans ombres ni joueurs)
+44112 Batched seated supporters
+7704 Upper tier supporters
+7216 Woven goal net
+7216 Woven goal net
+2400 Sky backdrop
+900 Combined terraces
+900 Combined terraces
+720 Ball · diameter 22 cm
+648 Combined seats
+648 Combined seats
+584 Waving flags
+472 Crowd cards

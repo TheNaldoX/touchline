@@ -1,0 +1,61 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  (attente) Soccer Idle : 222
+  (attente) Soccer Idle Weight Shift : 107
+  Soccer Tackle : 51
+  Turn 90 : 45
+  Sprint Turn (miroir) : 24
+  Chip (miroir) : 21
+  Header : 21
+  (attente) Soccer Idle Look Around : 15
+  Turn 90 (miroir) : 15
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+26	idle	(attente) Soccer Idle Look Around	0.25	121
+27	idle	(attente) Soccer Idle Look Around	0.25	121
+28	idle	(attente) Soccer Idle Look Around	0.25	121
+29	idle	(attente) Soccer Idle Look Around	0.19	120
+30	idle	(attente) Soccer Idle Look Around	0.19	121
+31	idle	(attente) Soccer Idle Look Around	0.19	121
+32	idle	(attente) Soccer Idle Look Around	0.16	121
+33	idle	(attente) Soccer Idle Look Around	0.16	121
+34	idle	(attente) Soccer Idle Look Around	0.16	122
+35	run	Turn 90 (miroir)	0.76	121
+36	run	Turn 90 (miroir)	0.76	118
+37	run	Turn 90 (miroir)	0.76	113
+38	run	Turn 90 (miroir)	1.48	106
+39	run	Turn 90 (miroir)	1.48	97
+40	run	Turn 90 (miroir)	1.48	86
+41	run	Turn 90 (miroir)	2.21	75
+42	run	Turn 90 (miroir)	2.21	64
+43	run	Turn 90 (miroir)	2.21	53
+44	run	Turn 90 (miroir)	2.93	42
+45	run	Turn 90 (miroir)	2.93	31
+46	run	Turn 90 (miroir)	2.93	20
+47	run	Turn 90 (miroir)	3.66	10
+48	run	Turn 90 (miroir)	3.66	2
+49	run	Turn 90 (miroir)	3.66	355
+68	header	Header	0.00	347
+69	header	Header	0.00	346
+70	header	Header	0.00	346
+71	header	Header	0.00	346
+72	header	Header	0.00	346
+73	header	Header	0.00	346
+74	header	Header	0.00	346
+75	header	Header	0.00	346
+76	header	Header	0.00	346
+77	header	Header	0.00	346
+78	header	Header	0.00	346
+79	header	Header	0.00	346
+80	header	Header	0.00	346
+81	header	Header	0.00	346
+82	header	Header	0.00	346
+83	header	Header	0.00	346
+84	header	Header	0.00	346
+85	header	Header	0.00	346
+86	header	Header	0.00	346
+87	header	Header	0.00	346
+88	header	Header	0.00	346
+89	idle	(attente) Soccer Idle Look Around	0.00	346
+90	idle	(attente) Soccer Idle Look Around	0.00	346
+91	idle	(attente) Soccer Idle Look Around	0.00	346
