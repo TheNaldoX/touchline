@@ -1,0 +1,70 @@
+=== unfolded ===
+images 179 · fps p50 2.1 · fps p5 1.0 · p99 1500.0 ms · max 4900 ms
+à-coups >50 ms : 161 · >100 ms : 149
+images avec GC : 8.9% des images, 9% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 4906 Ko par image à-coup contre 7 Ko par image normale
+Contextes (écran ou minute de match), triés par à-coups :
+  create-career             36 im  p50   2.7  p5   1.1  max  1067 ms  >50:  34  >100:  31  GC: 11/11  13736 Ko/im
+  boot                      21 im  p50   3.0  p5   1.5  max   667 ms  >50:  18  >100:  17  GC: 1/2  1495 Ko/im
+  screen:ui-plus            12 im  p50   1.4  p5   0.8  max  1333 ms  >50:  12  >100:  12  GC: 0/0  158 Ko/im
+  screen:ui-finances-compta    11 im  p50   2.3  p5   1.2  max   833 ms  >50:  10  >100:  10  GC: 1/1  174 Ko/im
+  screen:ui-recrutement     10 im  p50   2.5  p5   1.4  max   733 ms  >50:  10  >100:   9  GC: 0/0  358 Ko/im
+  screen:ui-tactique-adjoint    10 im  p50   2.5  p5   1.2  max   833 ms  >50:  10  >100:   9  GC: 0/0  644 Ko/im
+  screen:ui-calendrier      10 im  p50   2.1  p5   1.2  max   833 ms  >50:   9  >100:   9  GC: 0/0  643 Ko/im
+  screen:ui-tactique         9 im  p50   1.9  p5   1.1  max   933 ms  >50:   9  >100:   9  GC: 0/0  617 Ko/im
+  screen:ui-fiche           12 im  p50   1.4  p5   0.7  max  1500 ms  >50:  11  >100:   8  GC: 0/0  615 Ko/im
+  screen:ui-accueil         10 im  p50   1.9  p5   0.2  max  4900 ms  >50:   9  >100:   8  GC: 2/2  20564 Ko/im
+  screen:ui-messages        10 im  p50   2.3  p5   1.0  max   967 ms  >50:   9  >100:   8  GC: 0/0  354 Ko/im
+  screen:ui-finances         9 im  p50   2.0  p5   1.0  max  1033 ms  >50:   7  >100:   7  GC: 0/0  495 Ko/im
+  screen:ui-effectif         9 im  p50   1.8  p5   1.0  max  1033 ms  >50:   7  >100:   6  GC: 0/0  1042 Ko/im
+  screen:ui-recrutement-marche    10 im  p50   2.0  p5   0.7  max  1367 ms  >50:   6  >100:   6  GC: 0/0  785 Ko/im
+Pires à-coups :
+  t=28.2s 4900ms ctx=screen:ui-accueil gc=4 alloc=205618 Ko main=4894.7ms
+  t=55.5s 1500ms ctx=screen:ui-fiche gc=0 alloc=3 Ko main=1497.0ms
+  t=52.3s 1467ms ctx=screen:ui-fiche gc=0 alloc=0 Ko main=1458.0ms
+  t=48.5s 1433ms ctx=screen:ui-fiche gc=0 alloc=3 Ko main=1424.5ms
+  t=50.8s 1433ms ctx=screen:ui-fiche gc=0 alloc=3 Ko main=1415.8ms
+  t=66.2s 1367ms ctx=screen:ui-recrutement-marche gc=0 alloc=7838 Ko main=1357.1ms
+  t=37.0s 1333ms ctx=screen:ui-plus gc=0 alloc=3 Ko main=1317.7ms
+  t=19.9s 1067ms ctx=create-career gc=0 alloc=0 Ko main=1063.8ms
+  t=44.4s 1033ms ctx=screen:ui-effectif gc=0 alloc=0 Ko main=1023.2ms
+  t=69.8s 1033ms ctx=screen:ui-recrutement-marche gc=0 alloc=0 Ko main=1043.5ms
+  START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+
+=== folded ===
+images 271 · fps p50 4.3 · fps p5 2.5 · p99 666.7 ms · max 2500 ms
+à-coups >50 ms : 259 · >100 ms : 243
+images avec GC : 5.2% des images, 5% des à-coups >50 ms (si proches : le GC n'explique pas)
+allocation moyenne : 3450 Ko par image à-coup contre 84 Ko par image normale
+Contextes (écran ou minute de match), triés par à-coups :
+  create-career             37 im  p50   4.3  p5   2.5  max   467 ms  >50:  35  >100:  34  GC: 7/7  12784 Ko/im
+  boot                      32 im  p50   5.0  p5   2.1  max   933 ms  >50:  31  >100:  28  GC: 4/4  5090 Ko/im
+  screen:ui-plus            20 im  p50   3.0  p5   2.7  max   633 ms  >50:  20  >100:  19  GC: 0/0  94 Ko/im
+  screen:ui-recrutement     18 im  p50   5.0  p5   2.7  max   367 ms  >50:  18  >100:  17  GC: 0/0  193 Ko/im
+  screen:ui-fiche           19 im  p50   2.7  p5   1.5  max   667 ms  >50:  18  >100:  16  GC: 0/0  465 Ko/im
+  screen:ui-calendrier      17 im  p50   4.3  p5   2.7  max   367 ms  >50:  17  >100:  15  GC: 0/0  370 Ko/im
+  screen:ui-tactique-adjoint    17 im  p50   5.0  p5   2.3  max   433 ms  >50:  16  >100:  15  GC: 1/1  381 Ko/im
+  screen:ui-recrutement-marche    16 im  p50   4.3  p5   2.1  max   467 ms  >50:  15  >100:  15  GC: 0/0  302 Ko/im
+  screen:ui-finances        16 im  p50   5.0  p5   2.3  max   433 ms  >50:  15  >100:  15  GC: 0/0  270 Ko/im
+  screen:ui-finances-compta    16 im  p50   4.3  p5   2.7  max   367 ms  >50:  15  >100:  15  GC: 0/0  108 Ko/im
+  screen:ui-messages        16 im  p50   4.3  p5   2.5  max   400 ms  >50:  15  >100:  15  GC: 0/0  215 Ko/im
+  screen:ui-effectif        15 im  p50   4.3  p5   2.1  max   467 ms  >50:  15  >100:  14  GC: 0/0  454 Ko/im
+  screen:ui-accueil         17 im  p50   5.0  p5   0.4  max  2500 ms  >50:  14  >100:  13  GC: 2/2  12080 Ko/im
+  screen:ui-tactique        15 im  p50   4.3  p5   2.5  max   400 ms  >50:  15  >100:  12  GC: 0/0  357 Ko/im
+Pires à-coups :
+  t=18.8s 2500ms ctx=screen:ui-accueil gc=4 alloc=205316 Ko main=2498.5ms
+  t=4.5s 933ms ctx=boot gc=2 alloc=112255 Ko main=874.7ms
+  t=33.2s 667ms ctx=screen:ui-fiche gc=0 alloc=0 Ko main=666.8ms
+  t=26.6s 633ms ctx=screen:ui-plus gc=0 alloc=6 Ko main=614.9ms
+  t=36.7s 633ms ctx=screen:ui-fiche gc=0 alloc=6 Ko main=631.5ms
+  t=38.5s 600ms ctx=screen:ui-fiche gc=0 alloc=3 Ko main=604.1ms
+  t=5.4s 467ms ctx=boot gc=0 alloc=8253 Ko main=456.4ms
+  t=12.7s 467ms ctx=create-career gc=0 alloc=22193 Ko main=469.0ms
+  t=29.7s 467ms ctx=screen:ui-effectif gc=0 alloc=3 Ko main=443.8ms
+  t=46.3s 467ms ctx=screen:ui-recrutement-marche gc=0 alloc=4787 Ko main=476.4ms
+  START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+
+Résultat des passes :
+unfolded : ok après 107 s
+folded : ok après 77 s
+

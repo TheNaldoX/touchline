@@ -1,0 +1,2 @@
+unfolded : ok après 107 s
+folded : ok après 77 s
