@@ -1,0 +1,122 @@
+12-15 08:43:16.893   545   996 I am_proc_died: [0,1044,WebViewLoader-x86_64,-700,0]
+12-15 08:43:29.445   545   599 I am_kill : [0,3767,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-15 08:43:29.969   545   599 I am_kill : [0,3933,com.android.intentresolver,0,change com.android.intentresolver]
+12-15 08:43:30.182   545   599 I am_kill : [0,3974,com.android.nfc,0,change com.android.nfc]
+12-15 08:43:31.057   545   599 I am_kill : [0,2462,com.google.android.gm,0,change com.google.android.gm]
+12-15 08:43:35.281  1942  2854 W libc    : Access denied finding property "ro.hardware.chipname"
+12-15 08:43:36.007  3061  3090 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-15 08:43:36.007  3061  3090 W libc    : Access denied finding property "service.adb.tls.port"
+12-15 08:43:36.607  4601  4719 I BugleDataModel: ForwardSyncBatchExecutor: Starting batch for messages. lowerBoundTimeMillis: -1, upperBoundTimeMillis: 1797324215274, maxMessagesToUpdate: 80, maxMessagesToScan: 4000, batchId: f6286e9c-e9b7-4589-a97c-c5ee327e636e, syncId: 222828d9-ac48-44f9-b06a-719ed1e0b171, bugle_conversation_matching: false, firstFullSyncStartTimestamp: 1797324215274, syncReason: 7
+12-15 08:43:36.611   545  2570 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10131; uidState: CEM ; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-15 08:43:39.439  3061  3090 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-15 08:43:39.439  3061  3090 W libc    : Access denied finding property "service.adb.tls.port"
+12-15 08:43:40.004  4508  4594 I Unity   : TL_QA_STAGE catalogue.text ms=334 alloc_kb=0
+12-15 08:43:40.543  3061  3090 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-15 08:43:40.543  3061  3090 W libc    : Access denied finding property "service.adb.tls.port"
+12-15 08:43:42.495  4508  4594 I Unity   : TL_QA_STAGE catalogue.parse ms=2489 alloc_kb=0
+12-15 08:43:42.686  4508  4594 I Unity   : TL_QA_START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+12-15 08:43:42.688  4508  4594 I Unity   : TL_QA_QUALITY render-quality=0
+12-15 08:43:46.064  4508  4594 I Unity   : TL_QA_SHOT unfolded-menu
+12-15 08:43:46.561  4508  4594 I Unity   : TL_QA_STAGE career.load ms=0 alloc_kb=0
+12-15 08:43:49.252  4508  5188 I Unity   : TL_QA_STAGE career.baseline ms=2232 alloc_kb=0
+12-15 08:43:49.855  4508  5189 I Unity   : TL_QA_STAGE career.select ms=32 alloc_kb=0
+12-15 08:43:49.995  4508  5189 I Unity   : TL_QA_STAGE career.ensureLife ms=139 alloc_kb=0
+12-15 08:43:50.735  3061  5241 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-15 08:43:50.735  3061  5241 W libc    : Access denied finding property "service.adb.tls.port"
+12-15 08:43:51.064  1942  5206 W libc    : Access denied finding property "ro.hardware.chipname"
+12-15 08:43:51.127  1141  1189 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:43:51.147  1141  1189 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:43:51.420  1141  1189 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:43:52.685  3061  3690 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-15 08:43:52.687  3061  3690 W libc    : Access denied finding property "service.adb.tls.port"
+12-15 08:43:53.905   545   575 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-15 08:43:54.460  3061  3690 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-15 08:43:54.460  3061  3690 W libc    : Access denied finding property "service.adb.tls.port"
+12-15 08:43:56.465  4508  5189 I Unity   : TL_QA_STAGE career.ensureWorld ms=6470 alloc_kb=0
+12-15 08:43:57.256  4508  4594 I Unity   : TL_QA_STAGE save.snapshot ms=41 alloc_kb=0
+12-15 08:43:57.815  4508  4594 I Unity   : TL_QA_STAGE save.write ms=558 alloc_kb=0
+12-15 08:43:57.815  4508  4594 I Unity   : TL_QA_STAGE career.save ms=603 alloc_kb=0
+12-15 08:43:57.902  4508  4594 I Unity   : TL_QA_STAGE career.build ms=85 alloc_kb=0
+12-15 08:44:02.057  4508  4594 I Unity   : TL_QA_SHOT unfolded-bureau
+12-15 08:44:04.631  4508  4594 I Unity   : TL_QA_STAGE screen.ui-accueil ms=92 alloc_kb=0
+12-15 08:44:07.873   545   996 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10132; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-15 08:44:08.520  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-accueil
+12-15 08:44:08.527  4508  4594 I Unity   : TL_QA_STAGE screen.ui-plus ms=5 alloc_kb=0
+12-15 08:44:12.219   545   599 I ActivityManager: Killing 4208:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-15 08:44:12.219   545   599 I am_kill : [0,4208,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-15 08:44:12.279  1141  5746 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:12.325  1141  5746 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:12.326  1141  5746 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:12.330  1141  5746 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:12.358  1141  5746 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:12.394  1141  5746 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:12.405  1141  1169 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:13.295  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-plus
+12-15 08:44:13.485  1141  1169 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:13.491  1141  1169 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:13.547  1141  1169 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:13.575  1141  1169 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:13.675  1141  1169 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:14.083  1141  1169 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-15 08:44:15.846  4508  4594 I Unity   : TL_QA_STAGE screen.ui-effectif ms=30 alloc_kb=0
+12-15 08:44:18.322   545   575 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-15 08:44:19.490   545   575 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-15 08:44:19.554  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-effectif
+12-15 08:44:19.625  4508  4594 I Unity   : TL_QA_STAGE screen.ui-fiche ms=66 alloc_kb=0
+12-15 08:44:23.470  1181  1181 I ContentCaptureHelper: Setting logging level to DEBUG
+12-15 08:44:25.144  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-fiche
+12-15 08:44:25.301   545  2569 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10147; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-15 08:44:27.928  3061  6123 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-15 08:44:27.928  3061  6123 W libc    : Access denied finding property "service.adb.tls.port"
+12-15 08:44:27.934  4508  4594 I Unity   : TL_QA_STAGE screen.ui-tactique ms=251 alloc_kb=0
+12-15 08:44:32.232  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-tactique
+12-15 08:44:32.382  4508  4594 I Unity   : TL_QA_STAGE screen.ui-recrutement ms=149 alloc_kb=0
+12-15 08:44:32.805  3061  6123 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-15 08:44:32.806  3061  6123 W libc    : Access denied finding property "service.adb.tls.port"
+12-15 08:44:36.029  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-recrutement
+12-15 08:44:36.444  4508  4594 I Unity   : TL_QA_STAGE screen.ui-recrutement-marche ms=410 alloc_kb=0
+12-15 08:44:40.496  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-recrutement-marche
+12-15 08:44:40.727  4508  4594 I Unity   : TL_QA_STAGE screen.ui-finances ms=226 alloc_kb=0
+12-15 08:44:45.048  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-finances
+12-15 08:44:45.093  4508  4594 I Unity   : TL_QA_STAGE screen.ui-finances-compta ms=44 alloc_kb=0
+12-15 08:44:49.408  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-finances-compta
+12-15 08:44:49.744  4508  4594 I Unity   : TL_QA_STAGE screen.ui-tactique-adjoint ms=335 alloc_kb=0
+12-15 08:44:53.552  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-tactique-adjoint
+12-15 08:44:53.611  4508  4594 I Unity   : TL_QA_STAGE screen.ui-calendrier ms=58 alloc_kb=0
+12-15 08:44:57.344   545  2572 I ActivityManager: Process com.google.android.gms.persistent (pid 1546) has died: fg  BFGS
+12-15 08:44:57.344   545  2572 I am_proc_died: [0,1546,com.google.android.gms.persistent,0,5]
+12-15 08:44:57.381   545  1922 I ActivityManager: Process com.google.android.gms (pid 1942) has died: fg  SVC 
+12-15 08:44:57.381   545  1922 I am_proc_died: [0,1942,com.google.android.gms,0,10]
+12-15 08:44:57.678  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-calendrier
+12-15 08:44:57.772  4508  4594 I Unity   : TL_QA_STAGE screen.ui-messages ms=93 alloc_kb=0
+12-15 08:45:00.026   545  2196 I ActivityManager: Process com.google.android.gms.ui (pid 4618) has died: fg  SVC 
+12-15 08:45:00.026   545  2196 I am_proc_died: [0,4618,com.google.android.gms.ui,0,10]
+12-15 08:45:00.998  3061  6847 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-15 08:45:01.017  3061  6847 W libc    : Access denied finding property "service.adb.tls.port"
+12-15 08:45:01.834  4508  4594 I Unity   : TL_QA_SHOT unfolded-ui-messages
+12-15 08:45:01.838  4508  4594 I Unity   : TL_QA_SUMMARY pass=unfolded frames=218 fps_p50=3.0 fps_p5=1.4 p99_ms=966.7 max_ms=2700 hitch50=199 hitch100=180 gc_frames=13 hitch50_with_gc=13 gc_frame_share=6.0% hitch_with_gc_share=7% alloc_kb_per_hitch=3878 alloc_kb_per_normal=967
+12-15 08:45:01.838  4508  4594 I Unity   : TL_QA_CTX name=create-career frames=38 s=11.7 fps_p50=3.3 fps_p5=1.9 max_ms=633 hitch50=34 hitch100=31 gc_frames=7 hitch_with_gc=7 alloc_kb_per_frame=12463
+12-15 08:45:01.839  4508  4594 I Unity   : TL_QA_CTX name=boot frames=26 s=7.0 fps_p50=3.7 fps_p5=2.3 max_ms=433 hitch50=25 hitch100=24 gc_frames=3 hitch_with_gc=3 alloc_kb_per_frame=2014
+12-15 08:45:01.839  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-fiche frames=16 s=8.1 fps_p50=1.9 fps_p5=1.0 max_ms=1000 hitch50=16 hitch100=14 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=458
+12-15 08:45:01.839  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-plus frames=15 s=7.3 fps_p50=2.0 fps_p5=1.0 max_ms=967 hitch50=14 hitch100=13 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=126
+12-15 08:45:01.840  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-tactique-adjoint frames=13 s=4.2 fps_p50=3.0 fps_p5=1.7 max_ms=600 hitch50=13 hitch100=12 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=496
+12-15 08:45:01.840  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-messages frames=12 s=4.2 fps_p50=3.0 fps_p5=1.7 max_ms=600 hitch50=12 hitch100=11 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=304
+12-15 08:45:01.840  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-calendrier frames=13 s=4.1 fps_p50=3.0 fps_p5=1.8 max_ms=567 hitch50=11 hitch100=11 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=493
+12-15 08:45:01.841  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-accueil frames=13 s=6.5 fps_p50=3.3 fps_p5=0.4 max_ms=2700 hitch50=11 hitch100=10 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=15817
+12-15 08:45:01.841  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-recrutement-marche frames=12 s=4.4 fps_p50=3.0 fps_p5=1.2 max_ms=833 hitch50=11 hitch100=10 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=656
+12-15 08:45:01.841  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-finances frames=13 s=4.6 fps_p50=2.5 fps_p5=1.4 max_ms=700 hitch50=11 hitch100=9 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=346
+12-15 08:45:01.841  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-finances-compta frames=13 s=4.4 fps_p50=3.0 fps_p5=1.4 max_ms=700 hitch50=10 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=141
+12-15 08:45:01.842  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-recrutement frames=12 s=3.8 fps_p50=3.0 fps_p5=1.7 max_ms=600 hitch50=10 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=306
+12-15 08:45:01.842  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-effectif frames=11 s=3.8 fps_p50=2.7 fps_p5=1.5 max_ms=667 hitch50=10 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=846
+12-15 08:45:01.842  4508  4594 I Unity   : TL_QA_CTX name=screen:ui-tactique frames=11 s=4.6 fps_p50=2.7 fps_p5=1.0 max_ms=967 hitch50=11 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=510
+12-15 08:45:01.843  4508  4594 I Unity   : TL_QA_TOP t=22.1 dt=2700ms ctx=screen:ui-accueil gcd=4 alloc_kb=205591 main=2713.0ms
+12-15 08:45:01.843  4508  4594 I Unity   : TL_QA_TOP t=39.2 dt=1000ms ctx=screen:ui-fiche gcd=0 alloc_kb=3 main=1009.5ms
+12-15 08:45:01.843  4508  4594 I Unity   : TL_QA_TOP t=32.6 dt=967ms ctx=screen:ui-plus gcd=0 alloc_kb=3 main=981.5ms
+12-15 08:45:01.844  4508  4594 I Unity   : TL_QA_TOP t=46.0 dt=967ms ctx=screen:ui-tactique gcd=0 alloc_kb=5580 main=967.6ms
+12-15 08:45:01.844  4508  4594 I Unity   : TL_QA_TOP t=40.3 dt=933ms ctx=screen:ui-fiche gcd=0 alloc_kb=3 main=942.3ms
+12-15 08:45:01.844  4508  4594 I Unity   : TL_QA_TOP t=27.3 dt=900ms ctx=screen:ui-plus gcd=0 alloc_kb=0 main=994.8ms
+12-15 08:45:01.844  4508  4594 I Unity   : TL_QA_TOP t=54.2 dt=833ms ctx=screen:ui-recrutement-marche gcd=0 alloc_kb=7845 main=820.6ms
+12-15 08:45:01.845  4508  4594 I Unity   : TL_QA_TOP t=28.1 dt=767ms ctx=screen:ui-plus gcd=0 alloc_kb=3 main=769.2ms
+12-15 08:45:01.845  4508  4594 I Unity   : TL_QA_TOP t=37.6 dt=700ms ctx=screen:ui-fiche gcd=0 alloc_kb=7286 main=704.1ms
+12-15 08:45:01.845  4508  4594 I Unity   : TL_QA_TOP t=43.8 dt=700ms ctx=screen:ui-fiche gcd=0 alloc_kb=3 main=448.7ms
+12-15 08:45:01.845  4508  4594 I Unity   : TL_QA_DONE ok
