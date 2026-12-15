@@ -1,0 +1,120 @@
+"Assets/Touchline/Tests/EditMode/TacticsDepthTests.cs"
+"Assets/Touchline/Tests/EditMode/TacticsOffMatchTests.cs"
+"Assets/Touchline/Tests/EditMode/TempoPassExecutionTests.cs"
+"Assets/Touchline/Tests/EditMode/TicketPreviewTests.cs"
+"Assets/Touchline/Tests/EditMode/TouchlineContactRegressionTests034.cs"
+"Assets/Touchline/Tests/EditMode/TouchlineRecoveryTests.cs"
+"Assets/Touchline/Tests/EditMode/TrainingDepthTests.cs"
+"Assets/Touchline/Tests/EditMode/TransitionTests.cs"
+"Assets/Touchline/Tests/EditMode/VerifiedStaffCatalogTests.cs"
+"Assets/Touchline/Tests/EditMode/WithdrawnDuelTests.cs"
+"Assets/Touchline/Tests/EditMode/YellowAccumulationTests.cs"
+-langversion:9.0
+/deterministic
+/optimize+
+/debug:portable
+/nologo
+/RuntimeMetadataVersion:v4.0.30319
+/nowarn:0169
+/nowarn:0649
+/nowarn:0282
+/nowarn:1701
+/nowarn:1702
+/utf8output
+/preferreduilang:en-US
+/additionalfile:"Library/Bee/artifacts/1300b0aE.dag/Touchline.Tests.UnityAdditionalFile.txt"
+##### Custom Environment Variables
+DOTNET_MULTILEVEL_LOOKUP=0
+##### ExitCode
+1
+##### Output
+Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(46,69): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(47,70): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+*** Tundra build failed (9.44 seconds), 82 items updated, 550 evaluated
+## Script Compilation Error for: Csc Library/Bee/artifacts/1300b0aE.dag/Touchline.Tests.dll (+2 others)
+## CmdLine: "/opt/unity/Editor/Data/NetCoreRuntime/dotnet" exec "/opt/unity/Editor/Data/DotNetSdkRoslyn/csc.dll" /nostdlib /noconfig /shared "@Library/Bee/artifacts/1300b0aE.dag/Touchline.Tests.rsp" "@Library/Bee/artifacts/1300b0aE.dag/Touchline.Tests.rsp2"
+## Output:
+Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(46,69): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(47,70): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+
+Total cache size 540572
+Total cache size after purge 540572, took 00:00:00.0147963
+Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(46,69): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+Assets/Touchline/Tests/EditMode/InterviewSetTests.cs(47,70): error CS0246: The type or namespace name 'PlayerData' could not be found (are you missing a using directive or an assembly reference?)
+AssetDatabase: script compilation time: 13.997089s
+Scripts have compiler errors.
+
+Aborting batchmode due to failure:
+Scripts have compiler errors.
+
+
+SDL leaked 2 allocations
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Unity Editor version:    6000.3.24f1 (4e7b9b5b6244)
+Branch:                  6000.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
+Kernel version:          7.0.0-1020-azure
+Architecture:            x86_64
+Available memory:        15983 MB
+Date:                    2026-12-15T08:07:05Z
+User audibert.victor13500@gmail.com logged in successfully
+[UnityConnect::TryLogin] Request Succeeded.
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2102)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-15T08:07:06.626527Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              a6349aa261114ccfb38d1e8aa4dea53b
+  Correlation Id:          26bad6216e7bff942100fd854d7ddeea
+  External correlation Id: 8043038587479713221
+  Machine Id:              CtsIn9UHFZD1qZO7ztRIaqnZt6s=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.38s, validation: 0.07s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-15T08:07:06.700918Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2102, launch time: 0.00, total connection time: 0.45s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token 10AHSqz3M7...
+[Licensing::Client] Successfully processed license management request
+[Licensing::Module] Successfully returned the entitlement license
+[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
+[Licensing::Client] Successfully returned ULF license with serial number : "F4-U776-56HB-EXF8-B6C4-XXXX"
