@@ -75,16 +75,22 @@ class Geo:
             self.quad([a + q, a + p, b + p, b + q], slot, lod1)
 
 
-def seat_strip(g, a0, a1, front, z, toward, axis="x", lod1=True):
-    """Rangee de sieges de a0 a a1 le long de `axis`, bord avant a `front`, dessus de marche z ; toward = sens de la pelouse."""
+SEAT_HALF_DEPTH, SEAT_BACK, SEAT_LEAN = .30, .42, .08   # m : demi-profondeur de l'assise, hauteur du dossier, inclinaison
+SIDE_SEAT, LOW_SEAT = .31, .06   # m : assise au-dessus de la marche (hanches du public 3D : laterales +0,31, virages et second anneau +0,06)
+
+
+def seat_strip(g, a0, a1, center, z, toward, seat, axis="x", lod1=True):
+    """Rangee de sieges de a0 a a1 le long de `axis`, centree sur le public (centre du rang), dessus de marche z ;
+    toward = sens de la pelouse ; seat = hauteur de l'assise au-dessus de la marche."""
     P = (lambda a, c, h: (a, c, h)) if axis == "x" else (lambda a, c, h: (c, a, h))
     n_back = (0, toward, .2) if axis == "x" else (toward, 0, .2)
-    back, pz, top = front - toward * .42, z + .42, z + .88
+    front, back, pz = center + toward * SEAT_HALF_DEPTH, center - toward * SEAT_HALF_DEPTH, z + seat
+    top = pz + SEAT_BACK
     u = (a1 - a0) / SEAT_PITCH
     pan = [P(a0, front, pz), P(a1, front, pz), P(a1, back, pz), P(a0, back, pz)]
     q = _up(pan); uv = {pan[0]: (0, 0), pan[1]: (u, 0), pan[2]: (u, .45), pan[3]: (0, .45)}
     g.quad(q, SEATS, lod1, uv=[uv[p] for p in q])
-    rest = [P(a0, back, pz), P(a1, back, pz), P(a1, back - toward * .08, top), P(a0, back - toward * .08, top)]
+    rest = [P(a0, back, pz), P(a1, back, pz), P(a1, back - toward * SEAT_LEAN, top), P(a0, back - toward * SEAT_LEAN, top)]
     q = _face(rest, n_back); uv = {rest[0]: (0, .45), rest[1]: (u, .45), rest[2]: (u, 1), rest[3]: (0, 1)}
     g.quad(q, SEATS, lod1, uv=[uv[p] for p in q])
 
@@ -115,7 +121,7 @@ def side_stand(g, sign, tunnel):
             g.quad(_face([(a, y0, below), (b, y0, below), (b, y0, top), (a, y0, top)], (0, -sign, 0)), CONCRETE)
         for k in range(SIDE_BLOCKS):
             cx = SIDE_BLOCK0 + k * SIDE_BLOCK_STEP
-            seat_strip(g, cx - SIDE_BLOCK_LEN / 2, cx + SIDE_BLOCK_LEN / 2, sign * (c - SIDE_DEPTH / 2 + .1), top, -sign)
+            seat_strip(g, cx - SIDE_BLOCK_LEN / 2, cx + SIDE_BLOCK_LEN / 2, sign * c, top, -sign, SIDE_SEAT)
         for k in range(1, SIDE_BLOCKS):   # demi-marches d'escalier dans les allees
             if any(abs(aisle(k) - x) < .1 for x, _ in holes): continue
             g.box(aisle(k) - .55, aisle(k) + .55, sign * (c - SIDE_DEPTH / 2), sign * c, top, top + SIDE_RISE / 2, CONCRETE, False, skip=("bottom",))
@@ -202,7 +208,7 @@ def end_stand(g, e, roof):
             g.quad(_face([(x0, a, below), (x0, b, below), (x0, b, top), (x0, a, top)], (-e, 0, 0)), CONCRETE)
         for k in range(END_BLOCKS):
             cz = END_BLOCK0 + k * END_BLOCK_STEP
-            seat_strip(g, cz - END_BLOCK_LEN / 2, cz + END_BLOCK_LEN / 2, e * (c - END_DEPTH / 2 + .1), top, -e, axis="y")
+            seat_strip(g, cz - END_BLOCK_LEN / 2, cz + END_BLOCK_LEN / 2, e * c, top, -e, LOW_SEAT, axis="y")
     back = e * (END_FRONT + (END_ROWS - .5) * END_DEPTH); top = (END_ROWS - 1) * END_RISE + END_TREAD
     front = e * (END_FRONT - END_DEPTH / 2)
     g.quad(_face([(front, -END_HALF, 0), (front, END_HALF, 0), (front, END_HALF, END_TREAD), (front, -END_HALF, END_TREAD)], (-e, 0, 0)), CONCRETE)
@@ -271,7 +277,7 @@ def far_structure(g, opt):
         top = UPPER_BASE + r * UPPER_RISE; below = UPPER_BASE + (r - 1) * UPPER_RISE if r else UPPER_BASE - .6
         g.quad(_up([(-UPPER_HALF, y0, top), (UPPER_HALF, y0, top), (UPPER_HALF, y1, top), (-UPPER_HALF, y1, top)]), CONCRETE)
         g.quad(_face([(-UPPER_HALF, y0, below), (UPPER_HALF, y0, below), (UPPER_HALF, y0, top), (-UPPER_HALF, y0, top)], (0, 1, 0)), CONCRETE)
-        seat_strip(g, -UPPER_HALF + .3, UPPER_HALF - .3, y0 - .1, top, 1)
+        seat_strip(g, -UPPER_HALF + .3, UPPER_HALF - .3, -c, top, 1, LOW_SEAT)
     up_back = -(UPPER_FRONT + (UPPER_ROWS - .5) * UPPER_DEPTH); up_top = UPPER_BASE + (UPPER_ROWS - 1) * UPPER_RISE
     g.quad(_up([(-UPPER_HALF, up_back, up_top), (UPPER_HALF, up_back, up_top), (UPPER_HALF, -STADIUM_BACK, up_top), (-UPPER_HALF, -STADIUM_BACK, up_top)]), CONCRETE)
     for x in (-UPPER_HALF, UPPER_HALF):

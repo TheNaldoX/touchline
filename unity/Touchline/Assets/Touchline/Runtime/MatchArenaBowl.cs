@@ -22,12 +22,12 @@ namespace Touchline
         {
             BowlVariant=null;bowlProbes=null;bowlPlayerRenderers=null;bowlReflections=null;
             if(!StadiumBowl.Enabled)return false;
-            string variant=StadiumPlan.BowlVariant(tier);var lightmap=StadiumBowl.Lightmap(variant,PhotoEnvironment.Slot(PhotoEnvironment.Choose(floodlit,overcast)));
+            string variant=StadiumPlan.BowlVariant(tier),ambiance=PhotoEnvironment.Slot(PhotoEnvironment.Choose(floodlit,overcast));var lightmap=StadiumBowl.Lightmap(variant,ambiance);
             var meshes=lightmap!=null?StadiumBowl.Load(variant):null;if(meshes==null||meshes.Length==0)return false;
             bool economy=!BroadcastGrade.Enabled(PlayerPrefs.GetInt("render-quality",1));
             var mesh=meshes[economy?meshes.Length-1:0];foreach(var m in meshes)if(m!=mesh)DisposeArenaObject(m);stadiumMeshes.Add(mesh);
             var go=new GameObject(mesh.name);go.transform.SetParent(world,false);go.AddComponent<MeshFilter>().sharedMesh=mesh;
-            var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterials=BowlMaterials(lightmap,home,boards,floodlit,mesh.subMeshCount);
+            var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterials=BowlMaterials(lightmap,StadiumBowl.Exposure(ambiance),home,boards,floodlit,mesh.subMeshCount);
             renderer.shadowCastingMode=ShadowCastingMode.On;renderer.receiveShadows=false; // ombres cuites ; le toit ombre encore les joueurs
             renderer.lightProbeUsage=LightProbeUsage.Off;renderer.reflectionProbeUsage=ReflectionProbeUsage.Off;
             if(!economy){
@@ -38,10 +38,10 @@ namespace Touchline
                 bowlReflections.clearFlags=ReflectionProbeClearFlags.SolidColor;bowlReflections.backgroundColor=floodlit?StadiumLighting.NightSky:StadiumLighting.DaySky;}
             BowlVariant=variant;bowlProbeClock=BowlProbeRefresh;return true; // sondes appliquées dès la première image
         }
-        Material[] BowlMaterials(Texture lightmap,Color home,Material boards,bool floodlit,int count)
+        Material[] BowlMaterials(Texture lightmap,float exposure,Color home,Material boards,bool floodlit,int count)
         {
             var template=StadiumBowl.Template;var concrete=PhotoEnvironment.Load<Texture2D>("concrete_albedo");var metal=PhotoEnvironment.Load<Texture2D>("metal_albedo");
-            Material Baked(Texture texture,Color color){var m=new Material(template);m.SetTexture("_BaseMap",texture!=null?texture:Texture2D.whiteTexture);m.SetColor("_BaseColor",color);m.SetTexture("_LightMap",lightmap);m.SetFloat("_LightRange",StadiumBowl.LightmapRange);return m;}
+            Material Baked(Texture texture,Color color){var m=new Material(template);m.SetTexture("_BaseMap",texture!=null?texture:Texture2D.whiteTexture);m.SetColor("_BaseColor",color);m.SetTexture("_LightMap",lightmap);m.SetFloat("_LightRange",StadiumBowl.LightmapRange);m.SetFloat("_Exposure",exposure);return m;}
             Color Photo(Texture texture,Color baseColor,Color mean)=>texture!=null?PhotoEnvironment.Compensate(baseColor,mean,PhotoEnvironment.ProceduralConcreteMean):baseColor;
             var all=new[]{Baked(concrete,Photo(concrete,ConcreteGrey,PhotoEnvironment.ConcreteMean)),Baked(StadiumBowl.SeatTexture,Color.Lerp(SeatNeutral,home,SeatClubShare)),
                 Baked(metal,Photo(metal,MastSteel,PhotoEnvironment.MetalMean)),Baked(metal,Photo(metal,RoofSheet,PhotoEnvironment.MetalMean)),Baked(null,DarkInterior),

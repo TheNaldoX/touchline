@@ -22,6 +22,10 @@ namespace Touchline
         const int FormatVersion=1,LedDesignScale=16; // UV2.x des panneaux LED = motif / 16
         static readonly byte[] Magic={(byte)'T',(byte)'L',(byte)'B',(byte)'W'};
 
+        // Exposition des lightmaps par ambiance (réglée sur les films avant/après) : sous le toit, la tribune d'en
+        // face ne reçoit que le ciel et le rebond de la pelouse ; l'ancien stade, éclairé partout, paraissait plus clair.
+        public const float DayExposure=1.45f,OvercastExposure=1.35f,NightExposure=.55f;
+        public static float Exposure(string ambiance)=>ambiance=="night"?NightExposure:ambiance=="overcast"?OvercastExposure:DayExposure;
         public static bool Enabled=>PlayerPrefs.GetInt(PreferenceKey,1)==1&&Resources.Load<Material>(MaterialPath)!=null;
         public static Material Template=>Resources.Load<Material>(MaterialPath);
         public static Texture2D Lightmap(string variant,string ambiance)=>Resources.Load<Texture2D>(Folder+variant+"_"+ambiance);
