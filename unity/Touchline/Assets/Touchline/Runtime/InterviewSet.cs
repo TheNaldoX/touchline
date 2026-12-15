@@ -2,17 +2,15 @@ using System;
 using System.Collections.Generic;
 using Touchline.Core;
 using UnityEngine;
-using UnityEngine.Animations;
-using UnityEngine.Playables;
 
 namespace Touchline
 {
     // Plateau 3D de l'interview d'avant-match, en zone mixte bord terrain : entraîneur (avatar humanoïde de PlayerView,
     // survêtement aux couleurs du club) et journaliste debout face à face à ~1 m, micro tenu dans la main droite du
     // journaliste (os Humanoid RightHand) et pointé vers la bouche de l'entraîneur ; panneau de fond en mosaïque (logos du
-    // pack de l'utilisateur, sinon textes : aucun logo dans le dépôt), projecteur de plateau. Animation : clip Mixamo
-    // d'attente joué par un graphe propre (temps = horloge de la scène, racine fixe : ni glissement ni rotation), bras par
-    // IK à deux os, regard vers l'autre, hochements. Caméra TV : plan à deux, champ / contrechamp, épaule très légère.
+    // pack de l'utilisateur, sinon textes : aucun logo dans le dépôt), projecteur de plateau. Animation : pose de repos
+    // debout (jambes droites, aucun clip sportif « prêt à jouer ») + respiration et léger balancement autour des pieds (racine
+    // fixe : ni glissement ni rotation), bras par IK à deux os (le long du corps, micro, gestes), regard vers l'autre, hochements. Caméra TV : plan à deux, champ / contrechamp, épaule très légère.
     // Repère du terrain : x le long du terrain, z en largeur ; plateau entre la ligne de touche (34 m) et les panneaux (36,5 m).
     public sealed class InterviewSet : MonoBehaviour
     {
@@ -22,7 +20,9 @@ namespace Touchline
         const float BackdropWidth=4.4f,BackdropHeight=2.5f; // m
         public const float PairDistance=1f;          // m : entraîneur – journaliste (distance de conversation)
         const float PairOpening=35f;                 // degrés : axe du couple ouvert vers le terrain (caméra) depuis la ligne du panneau
-        const string IdleClip="Soccer Idle Weight Shift",IdleFallback="Soccer Idle";const float IdleRate=.7f; // attente calme, ralentie
+        const float BreathAngle=.7f,BreathSpeed=.22f,SwayRoll=.5f,SwayPitch=.35f,SwaySpeed=.11f; // degrés, Hz : respiration (buste), balancement (autour des pieds)
+        const float HangReach=.96f,HangSide=.07f,HangForward=.03f; // bras au repos : part de la longueur du bras, écart du corps (m)
+        const float MicAimDrop=.06f; // m : bonnette visée sous la bouche estimée (menton)
         const float LookWeight=.6f;                  // part du regard tournée vers la tête de l'autre
         const int CoachHeightCm=182,JournalistHeightCm=175;
         const float MouthBelowHead=.02f,MouthForward=.11f,HeadCentre=.1f; // m depuis l'articulation de la tête
@@ -47,9 +47,10 @@ namespace Touchline
 
         sealed class Performer
         {
-            public PlayerView view;public PlayableGraph graph;public AnimationClipPlayable idle;public float phase;
-            public Vector3 position;public Quaternion facing;
-            public Transform head,upperArmR,lowerArmR,wristR;
+            public PlayerView view;public float phase;public Vector3 position;public Quaternion facing;
+            public Transform[] bones;public Quaternion[] rest;
+            public Transform head,chest;public readonly Transform[] upper=new Transform[2],lower=new Transform[2],hand=new Transform[2]; // 0 = droite, 1 = gauche
+            public Transform upperArmR=>upper[0];public Transform wristR=>hand[0];
             public Vector3 Head=>head.position+Vector3.up*HeadCentre;
             public Vector3 Mouth=>head.position+Vector3.up*MouthBelowHead+view.transform.forward*MouthForward;
         }
@@ -91,7 +92,7 @@ namespace Touchline
             set.Measure();set.Pose(0);
         }
 
-        // Avatar existant (PlayerView.Build) animé par un graphe Mecanim propre (clip d'attente, temps manuel), racine fixe.
+        // Avatar existant (PlayerView.Build) en pose de repos, os Humanoid trouvés par l'avatar (RightHand, etc.), racine fixe.
         Performer Cast(PlayerData data,MatchKit kit,Vector3 position,Vector3 facing,float phase)
         {
             var go=new GameObject("Interview "+data.id);go.transform.SetParent(transform,false);
@@ -100,14 +101,11 @@ namespace Touchline
             var p=new Performer{view=view,position=position,facing=rotation,phase=phase};
             var body=view.RigRoot;var animator=body.GetComponent<Animator>();if(animator==null)animator=body.gameObject.AddComponent<Animator>();
             animator.avatar=view.HumanoidAvatar();animator.applyRootMotion=false;animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
-            var clip=PlayerView.MecanimClip(IdleClip)??PlayerView.MecanimClip(IdleFallback);
-            if(clip!=null){
-                p.graph=PlayableGraph.Create("Interview "+data.id);p.graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
-                p.idle=AnimationClipPlayable.Create(p.graph,clip);p.idle.SetApplyFootIK(true);
-                AnimationPlayableOutput.Create(p.graph,"Body",animator).SetSourcePlayable(p.idle);
-            }
-            p.head=animator.GetBoneTransform(HumanBodyBones.Head);p.upperArmR=animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
-            p.lowerArmR=animator.GetBoneTransform(HumanBodyBones.RightLowerArm);p.wristR=animator.GetBoneTransform(HumanBodyBones.RightHand);
+            p.bones=body.GetComponentsInChildren<Transform>(true);p.rest=new Quaternion[p.bones.Length];for(int i=0;i<p.bones.Length;i++)p.rest[i]=p.bones[i].localRotation;
+            p.head=animator.GetBoneTransform(HumanBodyBones.Head);p.chest=animator.GetBoneTransform(HumanBodyBones.Chest)??animator.GetBoneTransform(HumanBodyBones.Spine);
+            p.upper[0]=animator.GetBoneTransform(HumanBodyBones.RightUpperArm);p.lower[0]=animator.GetBoneTransform(HumanBodyBones.RightLowerArm);p.hand[0]=animator.GetBoneTransform(HumanBodyBones.RightHand);
+            p.upper[1]=animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);p.lower[1]=animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);p.hand[1]=animator.GetBoneTransform(HumanBodyBones.LeftHand);
+            animator.enabled=false; // seulement pour la table des os Humanoid : la pose est écrite ici
             return p;
         }
 
@@ -199,17 +197,17 @@ namespace Touchline
             if(talk>0){
                 var body=coach.view.transform;float s=Mathf.Sin(t*GestureSpeed*2*Mathf.PI),u=Mathf.Sin(t*GestureSpeed*1.3f*2*Mathf.PI+1);var shoulder=coach.upperArmR.position;
                 var hand=shoulder+Vector3.down*(.34f-.03f*u)+body.forward*(.26f+.03f*s)-body.right*.06f;
-                Reach(coach,hand,Vector3.down+body.right*.6f-body.forward*.3f,talk);
+                Reach(coach,0,hand,Vector3.down+body.right*.6f-body.forward*.3f,talk);
             }
             // Micro (dans la main droite du journaliste) : vers la bouche de l'entraîneur, ramené vers le journaliste quand il pose sa question.
             var coachMouth=coach.Mouth;
             if(journalist!=null){
                 Nod(journalist,talk*NodAngle*.4f*Mathf.Max(0,Mathf.Sin(t*NodSpeed*Mathf.PI)));
-                var own=journalist.Mouth+Vector3.down*OwnMicDrop+journalist.view.transform.forward*OwnMicForward;var target=Vector3.Lerp(coachMouth,own,ask*OwnMicShare);
+                var own=journalist.Mouth+Vector3.down*OwnMicDrop+journalist.view.transform.forward*OwnMicForward;var target=Vector3.Lerp(coachMouth+Vector3.down*MicAimDrop,own,ask*OwnMicShare);
                 var body=journalist.view.transform;var from=journalist.upperArmR.position;
                 var axis=(target-(from+body.forward*.25f)).normalized; // micro tendu depuis le buste vers la bouche visée
                 var handPos=target-axis*(MicDistance+MicLength);
-                Reach(journalist,handPos,Vector3.down+body.right*.8f-body.forward*.2f,1);
+                Reach(journalist,0,handPos,Vector3.down+body.right*.8f-body.forward*.2f,1);
                 var hand=journalist.wristR;if(mic.parent!=hand)mic.SetParent(hand,true); // attaché à l'os de la main (RightHand)
                 mic.position=hand.position+axis*MicGrip;mic.rotation=Quaternion.LookRotation(target-mic.position,Vector3.up);
             }else{ // Économie : micro seul, tenu hors champ
@@ -218,14 +216,20 @@ namespace Touchline
         }
         const float MicGrip=.04f; // m : centre de la paume devant l'os de la main
         static float Ramp(float t,float from,float to)=>from<0||t<from?0:Mathf.Clamp01(Mathf.Min((t-from)/Blend,(to-t)/Blend));
-        // Clip d'attente à l'instant t (phase propre à chacun), racine replacée : aucun glissement ni lacet parasite.
+        // Pose de repos à l'instant t : racine replacée (aucun glissement ni lacet), balancement autour des pieds, respiration, bras le long du corps.
         static void Animate(Performer p,float t)
         {
             if(p==null)return;var root=p.view.transform;root.SetPositionAndRotation(p.position,p.facing);
-            var body=p.view.RigRoot;body.localPosition=Vector3.zero;body.localRotation=Quaternion.identity;
-            if(!p.graph.IsValid())return;var clip=p.idle.GetAnimationClip();
-            p.idle.SetTime(Mathf.Repeat(p.phase*clip.length+t*IdleRate,clip.length));p.graph.Evaluate(0);
-            body.localPosition=Vector3.zero;body.localRotation=Quaternion.identity;
+            for(int i=0;i<p.bones.Length;i++)p.bones[i].localRotation=p.rest[i];
+            var body=p.view.RigRoot;body.localPosition=Vector3.zero;float w=2*Mathf.PI,ph=p.phase*w;
+            body.localRotation=Quaternion.Euler(SwayPitch*Mathf.Sin(t*SwaySpeed*w*.8f+ph),0,SwayRoll*Mathf.Sin(t*SwaySpeed*w+ph*1.7f));
+            if(p.chest!=null)p.chest.rotation=Quaternion.AngleAxis(BreathAngle*Mathf.Sin(t*BreathSpeed*w+ph),root.right)*p.chest.rotation;
+            for(int side=0;side<2;side++){
+                if(p.upper[side]==null||p.lower[side]==null||p.hand[side]==null)continue;float sign=side==0?1:-1;
+                float length=Vector3.Distance(p.upper[side].position,p.lower[side].position)+Vector3.Distance(p.lower[side].position,p.hand[side].position);
+                var hand=p.upper[side].position+Vector3.down*length*HangReach+root.right*sign*HangSide+root.forward*HangForward;
+                Reach(p,side,hand,-root.forward+root.right*sign*.3f,1);
+            }
         }
         // Tête tournée vers celle de l'autre (part LookWeight), depuis l'orientation du corps.
         static void Look(Performer p,Vector3 other)
@@ -237,15 +241,16 @@ namespace Touchline
         {
             if(p?.head==null||Mathf.Abs(degrees)<.01f)return;p.head.rotation=Quaternion.AngleAxis(degrees,p.view.transform.right)*p.head.rotation;
         }
-        // IK à deux os du bras droit : main vers `hand` (ramenée à portée), coude du côté de `pole`.
-        static void Reach(Performer p,Vector3 hand,Vector3 pole,float weight)
+        // IK à deux os d'un bras (0 = droit, 1 = gauche) : main vers `hand` (ramenée à portée), coude du côté de `pole`.
+        static void Reach(Performer p,int side,Vector3 hand,Vector3 pole,float weight)
         {
-            if(p.upperArmR==null||p.lowerArmR==null||p.wristR==null||weight<=0)return;
-            var s=p.upperArmR.position;float a=Vector3.Distance(s,p.lowerArmR.position),b=Vector3.Distance(p.lowerArmR.position,p.wristR.position);
+            var up=p.upper[side];var low=p.lower[side];var wrist=p.hand[side];
+            if(up==null||low==null||wrist==null||weight<=0)return;
+            var s=up.position;float a=Vector3.Distance(s,low.position),b=Vector3.Distance(low.position,wrist.position);
             var dir=hand-s;float d=Mathf.Clamp(dir.magnitude,Mathf.Abs(a-b)+.01f,(a+b)*.995f);dir=dir.sqrMagnitude>1e-6f?dir.normalized:Vector3.down;hand=s+dir*d;
             var bend=Vector3.ProjectOnPlane(pole,dir);if(bend.sqrMagnitude<1e-6f)bend=Vector3.ProjectOnPlane(Vector3.down,dir);bend.Normalize();
             float cos=Mathf.Clamp((a*a+d*d-b*b)/(2*a*d),-1,1);var elbow=s+dir*a*cos+bend*a*Mathf.Sqrt(1-cos*cos);
-            Aim(p.upperArmR,p.lowerArmR.position,elbow,weight);Aim(p.lowerArmR,p.wristR.position,hand,weight);
+            Aim(up,low.position,elbow,weight);Aim(low,wrist.position,hand,weight);
         }
         static void Aim(Transform bone,Vector3 child,Vector3 target,float weight)
         {
@@ -281,7 +286,6 @@ namespace Touchline
         void OnDestroy()
         {
             grade?.ResetFocus();
-            foreach(var p in new[]{coach,journalist})if(p!=null&&p.graph.IsValid())p.graph.Destroy();
             foreach(var o in owned)if(o!=null)Destroy(o);
         }
     }

@@ -47,8 +47,6 @@ namespace Touchline
         const string JogSlowClip="Jog Forward Slow",JogFastClip="Jog Forward Fast",RunSlowClip="Standard Run Slow",RunFastClip="Standard Run Fast";
         // Rapport vitesse du clip / clip d'origine (intervalles entiers à 30 images/s : 25/29, 25/22, 22/26, 22/19).
         const float JogSlowFactor=25f/29f,JogFastFactor=25f/22f,RunSlowFactor=22f/26f,RunFastFactor=22f/19f;
-        // Clip Mixamo chargé (ou null) : scènes hors match (interview) qui animent un avatar elles-mêmes.
-        public static AnimationClip MecanimClip(string name)=>MecanimClips.TryGetValue(name,out var c)?c:null;
         public static bool MecanimReady=>MecanimClips.ContainsKey(IdleClip)&&MecanimClips.ContainsKey(JogClip);
 
         // Vitesse (m/s) à laquelle le clip de course/conduite est joué à vitesse 1.
