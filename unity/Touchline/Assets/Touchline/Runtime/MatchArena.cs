@@ -110,7 +110,7 @@ namespace Touchline
             yield return null;var sky=MatchWeatherView.ApplyLighting(world,floodlit,weatherLook,StadiumLighting.Apply(world,floodlit));var floodlightNode=world.Find(StadiumLighting.FloodlightName);floodlight=floodlit&&floodlightNode!=null?floodlightNode.GetComponent<Light>():null;RenderSettings.fogStartDistance=110*MatchWeatherView.FogStartScale(weatherLook);RenderSettings.fogEndDistance=240*MatchWeatherView.FogEndScale(weatherLook);
             MatchCamera=new GameObject("Broadcast camera").AddComponent<Camera>();MatchCamera.transform.SetParent(world);MatchCamera.fieldOfView=46;MatchCamera.nearClipPlane=.15f;MatchCamera.farClipPlane=270;MatchCamera.clearFlags=CameraClearFlags.SolidColor;MatchCamera.backgroundColor=sky;MatchCamera.tag="MainCamera";MatchCamera.gameObject.AddComponent<AudioListener>();MatchCamera.transform.position=new Vector3(0,19,29);
             MatchCamera.enabled=false; // pas d'image du stade à demi construit : réactivée en fin de construction
-            BroadcastGrade.Attach(world,MatchCamera,floodlit).Overcast(MatchWeatherView.SkyOvercast(weatherLook,floodlit));
+            Grade=BroadcastGrade.Attach(world,MatchCamera,floodlit);Grade.Overcast(MatchWeatherView.SkyOvercast(weatherLook,floodlit));
             StadiumSky.Create(world,floodlit,out var skyDome,out skyTexture,out _,MatchWeatherView.SkyOvercast(weatherLook,floodlit));weatherView=MatchWeatherView.Create(world,weatherLook,floodlit,PlayerPrefs.GetInt("render-quality",1)); // pluie : un maillage devant la camérastadiumMeshes.Add(skyDome); // ciel dégradé et horizon (pas en qualité basse)
             players=new PlayerView[22];var m=simulation.State;
             var kits=MatchKit.ForClubs(Touchline.Core.ClubKitCatalogue.For(simulation.State.home,"#"+ColorUtility.ToHtmlStringRGB(homeColor)),Touchline.Core.ClubKitCatalogue.For(simulation.State.away,"#"+ColorUtility.ToHtmlStringRGB(awayColor))); // tenues réelles (catalogue) ou repli sur la couleur du club
@@ -185,6 +185,8 @@ namespace Touchline
         public bool TacticalCamera=>tactical;
         // Plan imposé (présentation d'avant-match bord terrain) : position et point visé, en mètres.
         public Func<(Vector3 position,Vector3 look)> CinematicShot;
+        public BroadcastGrade Grade{get;private set;} // étalonnage de la caméra (profondeur de champ réglée par l'interview)
+        public Transform World=>world;
         public void ApplyCinematicShot(){var shot=CinematicShot();MatchCamera.transform.SetPositionAndRotation(shot.position,Quaternion.LookRotation(shot.look-shot.position,Vector3.up));}
         public void ReframeCamera(float delta=0)
         {

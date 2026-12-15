@@ -23,6 +23,9 @@ namespace Touchline
         static readonly string[] InterviewTones={"calm","ambition","protect"};
         static readonly string[] LockerTones={TeamTalks.Calm,TeamTalks.Encourage,TeamTalks.Demand,TeamTalks.Fire,TeamTalks.Free,TeamTalks.Praise};
         VisualElement tvScene,sceneHead;float tvSceneTime,tvSceneLast,talkingUntil=-1;bool tvSceneManual;Action tvSceneDone;IVisualElementScheduledItem tvSceneTimer;string halftimeSceneFor;readonly List<Action> sceneChoices=new List<Action>(); // choix affichés (films : réponse simulée)
+        Action sceneCleanup,scenePending;float scenePendingAt;InterviewSet interviewSet; // interview 3D : remise en état, étape différée (horloge de la scène)
+        const float InterviewReplyLength=2.6f;   // s : l'entraîneur répond (sous-titre) avant la question suivante
+        const float InterviewFirstQuestion=1.2f; // s : première question après le plan large (= InterviewSet.EstablishEnd)
 
         // Avant-match : interview (si la conférence d'avant-match est disponible) puis causerie, puis coup d'envoi.
         void RunPrematchImmersion(Action kickoff)
@@ -40,7 +43,7 @@ namespace Touchline
         // Mécanique commune des scènes.
         VisualElement OpenScene(string name,Action done)
         {
-            CloseScene(false);tvTweens.Clear();tvSceneTime=0;tvSceneDone=done;talkingUntil=-1;sceneHead=null;
+            CloseScene(false);tvTweens.Clear();tvSceneTime=0;tvSceneDone=done;talkingUntil=-1;sceneHead=null;scenePending=null;
             tvScene=new VisualElement{name=name};tvScene.AddToClassList("imm-scene");root.Add(tvScene);
             tvSceneLast=Time.realtimeSinceStartup;tvSceneTimer=tvScene.schedule.Execute(TickScene).Every(0);
             var skip=Button(tvScene,"Passer →",()=>CloseScene(true));skip.name=name+"-skip";skip.AddToClassList("imm-skip");
@@ -56,12 +59,14 @@ namespace Touchline
         void ApplyScene()
         {
             TvApply(tvSceneTime);
+            if(scenePending!=null&&tvSceneTime>=scenePendingAt){var next=scenePending;scenePending=null;next();}
+            if(interviewSet!=null)InterviewApply(tvSceneTime);
             if(sceneHead!=null)sceneHead.style.translate=new Translate(0,Length.Percent(tvSceneTime<talkingUntil?-100*TalkBob*Mathf.Abs(Mathf.Sin(tvSceneTime*TalkBobSpeed)):0));
         }
         void TvSceneSeek(float t){tvSceneTime=Mathf.Max(0,t);if(tvScene==null)return;if(tvScene.panel==null)root.Add(tvScene);ApplyScene();} // films CI et QA
         void CloseScene(bool proceed)
         {
-            if(tvScene==null)return;tvSceneTimer?.Pause();tvScene.RemoveFromHierarchy();tvScene=null;tvTweens.Clear();var done=tvSceneDone;tvSceneDone=null;
+            if(tvScene==null)return;tvSceneTimer?.Pause();tvScene.RemoveFromHierarchy();tvScene=null;var cleanup=sceneCleanup;sceneCleanup=null;scenePending=null;cleanup?.Invoke();tvTweens.Clear();var done=tvSceneDone;tvSceneDone=null;
             if(proceed)done?.Invoke();
         }
 
@@ -87,7 +92,9 @@ namespace Touchline
         void ShowInterview(Action done)
         {
             var context=Career.Conference("before");if(!context.Available){done?.Invoke();return;}
-            var id=MatchIdentity(Career.match);var scene=OpenScene("imm-interview",done);TvPaint(scene,id.primary);
+            var id=MatchIdentity(Career.match);
+            if(arena!=null&&arena.Ready&&arena.World!=null&&ShowInterview3D(done,context,id))return;
+            var scene=OpenScene("imm-interview",done);TvPaint(scene,id.primary);
             var wall=new VisualElement{pickingMode=PickingMode.Ignore};wall.AddToClassList("imm-press-wall");scene.Insert(0,wall);
             string[] marks={ClubName(Career.club).ToUpper(French),"ZONE MIXTE",id.HasBroadcaster?id.broadcaster.ToUpper(French):"TOUCHLINE TV",id.competitionName.ToUpper(French)};
             for(int i=0;i<16;i++){var m=Text(wall,marks[i%marks.Length],"imm-wall-mark");TvInk(m,i%2==0?id.ink:id.accent);}
@@ -118,6 +125,61 @@ namespace Touchline
             }
             Show();ApplyScene();
         }
+
+        // Interview 3D façon TV : plateau InterviewSet bord terrain filmé par la caméra du match (rendu plein écran le temps
+        // de la scène), plan large puis champ / contrechamp, sous-titres de la question et de la réponse, bandeau du diffuseur.
+        // Mêmes questions, mêmes réponses et même effet (Career.PressInterview) que l'interview d'interface.
+        Label interviewSubtitle,interviewSpeaker;string interviewQuestion,interviewReply;Image interviewScreen;
+        bool ShowInterview3D(Action done,PressContext context,BroadcastIdentity id)
+        {
+            int quality=PlayerPrefs.GetInt("render-quality",1);var fixture=context.fixture;
+            var marks=new List<string>{ClubName(Career.club),id.HasBroadcaster?id.broadcaster:"Touchline TV",id.competitionName};
+            try{marks.AddRange(Career.MatchBannerTexts(Database,fixture).Where(t=>!string.IsNullOrWhiteSpace(t)&&!marks.Contains(t)).Take(3));}catch(Exception){} // partenaires : texte seulement
+            CloseScene(false);InterviewSet set;
+            try{set=InterviewSet.Build(arena.World,arena.Grade,Career.manager,ClubShirt(Career.club),TvContrast(ClubShirt(Career.club)),TvColor(id.primary,new Color(.1f,.12f,.2f)),TvColor(id.ink,Color.white),TvColor(id.accent,Color.white),id.shortCode,marks,quality);}
+            catch(Exception e){Debug.LogException(e);return false;} // repli : interview d'interface
+            var scene=OpenScene("imm-interview",done);scene.AddToClassList("imm-scene-3d");interviewSet=set;
+            var screen=new Image{name="imm-interview-screen",scaleMode=ScaleMode.StretchToFill,pickingMode=PickingMode.Ignore};screen.AddToClassList("imm-screen");scene.Insert(0,screen);
+            interviewScreen=screen;arena.BindViewport(screen);arena.CinematicShot=()=>set.Shot(tvSceneTime,arena.MatchCamera);
+            sceneCleanup=()=>{if(arena!=null){arena.CinematicShot=null;var surface=root.Q<Image>("match-viewport");if(surface!=null)arena.BindViewport(surface);}if(set!=null)Destroy(set.gameObject);if(interviewSet==set)interviewSet=null;};
+            var dock=new VisualElement{pickingMode=PickingMode.Ignore};dock.AddToClassList("imm-dock");scene.Add(dock);
+            var third=LowerThird(dock,id,Career.manager.ToUpper(French)+" · ENTRAÎNEUR DE "+ClubName(Career.club).ToUpper(French),"Interview d’avant-match · "+ClubName(fixture.home)+" – "+ClubName(fixture.away));
+            TvIn(third,.6f,.5f,new Vector2(-110,0));
+            var subtitle=new VisualElement{pickingMode=PickingMode.Ignore};subtitle.AddToClassList("imm-subtitle");dock.Add(subtitle);
+            interviewSpeaker=Text(subtitle,"","imm-subtitle-speaker");TvInk(interviewSpeaker,id.accent);interviewSubtitle=Text(subtitle,"","imm-subtitle-text");
+            var card=new VisualElement();card.AddToClassList("imm-question");dock.Add(card);
+            var replies=new string[3];int question=0;interviewQuestion=interviewReply=null;
+            string journalist=id.HasBroadcaster?"JOURNALISTE · "+id.broadcaster.ToUpper(French):"JOURNALISTE · TOUCHLINE TV";
+            void Ask(){
+                card.Clear();sceneChoices.Clear();set.questionAt=tvSceneTime;interviewQuestion=Core.Career.PressQuestion(context,question);
+                interviewSpeaker.userData=journalist;
+                TvInk(Text(card,"QUESTION "+(question+1)+" / 3 · VOTRE RÉPONSE","imm-question-eyebrow"),id.accent);
+                foreach(var tone in InterviewTones){string choice=tone;sceneChoices.Add(()=>Answer(choice));var b=Button(card,PressDepth.Label(tone)+" · « "+Core.Career.PressReply(context,question,tone)+" »",()=>Answer(choice));b.name="imm-answer-"+tone;b.AddToClassList("imm-answer");}
+                Tw(card,tvSceneTime,.35f,new Vector2(0,30),Vector2.zero,0,1,1,1,EaseOutCubic);
+            }
+            void Answer(string tone){
+                replies[question]=tone;interviewReply=Core.Career.PressReply(context,question,tone);
+                set.answerAt=tvSceneTime;set.talkUntil=tvSceneTime+InterviewReplyLength;talkingUntil=set.talkUntil;card.Clear();sceneChoices.Clear();
+                if(question<2){question++;scenePendingAt=set.talkUntil;scenePending=Ask;return;}
+                try{Career.PressInterview("before",replies);Career.ApplyLife(Database);SaveSoon();Text(card,"Déclaration enregistrée : la presse, le vestiaire et la pression en tiennent compte.","imm-question-text");}
+                catch(Exception e){Text(card,e.Message,"status-warning");}
+                Button(card,"Continuer →",()=>CloseScene(true)).name="imm-interview-continue";
+            }
+            scenePendingAt=InterviewFirstQuestion;scenePending=Ask;
+            ApplyScene();return true;
+        }
+        // Sous-titres et pose à l'instant t (rejouable : films).
+        void InterviewApply(float t)
+        {
+            if(arena!=null&&interviewScreen!=null&&arena.Viewport!=null&&!arena.Viewport.BoundTo(interviewScreen))arena.BindViewport(interviewScreen); // page du match reconstruite (rotation, pli)
+            interviewSet.Pose(t);if(interviewSubtitle==null)return;
+            bool reply=interviewReply!=null&&interviewSet.answerAt>=0&&t>=interviewSet.answerAt&&t<interviewSet.talkUntil+.4f&&!(interviewSet.questionAt>interviewSet.answerAt&&t>=interviewSet.questionAt);
+            bool asked=!reply&&interviewQuestion!=null&&interviewSet.questionAt>=0&&t>=interviewSet.questionAt;
+            interviewSpeaker.text=reply?Career.manager.ToUpper(French):asked?interviewSpeaker.userData as string??"":"";
+            interviewSubtitle.text=reply?"« "+interviewReply+" »":asked?interviewQuestion:"";
+            interviewSubtitle.parent.style.opacity=reply||asked?1:0;
+        }
+        public string FilmInterviewBudget()=>interviewSet==null?"interview 3D absente":"interview 3D : "+interviewSet.Triangles+" triangles, "+interviewSet.DrawCalls+" appels de rendu"+(interviewSet.Lightweight?" (Économie)":"");
 
         // Causerie au vestiaire (avant-match ou mi-temps) : casiers, banc, onze assis, réactions animées.
         void ShowLockerRoom(Action done)

@@ -15,6 +15,7 @@ namespace Touchline
         public MatchBallLocator BallLocator=>locator;
         public RenderTexture Texture=>texture;
         public bool Bound=>surface!=null&&surface.panel!=null;
+        public bool BoundTo(Image image)=>surface==image; // l'interview 3D reprend la vue si la page du match se reconstruit
         public void Bind(MatchArena match,Image image)
         {
             if(surface!=null){surface.UnregisterCallback<PointerDownEvent>(Press);surface.UnregisterCallback<PointerMoveEvent>(Move);surface.UnregisterCallback<PointerUpEvent>(Lift);surface.UnregisterCallback<PointerCancelEvent>(Cancel);surface.UnregisterCallback<PointerCaptureOutEvent>(Lost);}
