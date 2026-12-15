@@ -35,7 +35,7 @@ namespace Touchline
             }else{
                 // Déplié : menu latéral groupé (recherche, pastilles), en-tête et contenu à droite.
                 var nav=new VisualElement();nav.AddToClassList("navigation");nav.AddToClassList("tl-sidebar");shell.Add(nav);
-                var brand=Row(nav,"tl-brand");var crest=Resources.Load<Texture2D>("Logos/club-"+Career.club);
+                var brand=Row(nav,"tl-brand");var crest=ClubLogo(Career.club);
                 if(crest!=null){var logo=new Image{image=crest,scaleMode=ScaleMode.ScaleToFit};logo.AddToClassList("tl-brand-crest");logo.AddToClassList("nav-crest");brand.Add(logo);}else Text(brand,"T","tl-brand-mark");
                 var brandCopy=new VisualElement();brandCopy.AddToClassList("tl-team-copy");brandCopy.style.marginLeft=0;brand.Add(brandCopy);Text(brandCopy,"Touchline","tl-brand-name");Text(brandCopy,Own.name,"tl-brand-club");
                 var search=new TextField{name="nav-search",value=navigationQuery};search.AddToClassList("tl-nav-search");search.textEdition.placeholder="Joueur, contrat, menu…";search.tooltip="Rechercher un menu : joueur, contrat, stade…";nav.Add(search);

@@ -89,7 +89,7 @@ namespace Touchline
                 string resumeClub=resume?.club??resumeEntry?.Club;
                 if(resumeClub!=null){
                     var card=Card(actions,"launch-resume-card");var club=Database.clubs.FirstOrDefault(c=>c.id==resumeClub);var row=Row(card,"launch-resume-heading");
-                    var crest=Resources.Load<Texture2D>("Logos/club-"+resumeClub);if(crest!=null){var image=new Image{image=crest,scaleMode=ScaleMode.ScaleToFit};image.AddToClassList("launch-crest");row.Add(image);}
+                    var crest=ClubLogo(resumeClub);if(crest!=null){var image=new Image{image=crest,scaleMode=ScaleMode.ScaleToFit};image.AddToClassList("launch-crest");row.Add(image);}else TvClubBadge(row,resumeClub,"tv-badge-small");
                     var copy=new VisualElement();copy.style.flexGrow=1;row.Add(copy);Text(copy,club?.name??resumeClub,"section-title");
                     Text(copy,(resume?.manager??resumeEntry?.Manager??"Manager")+" · "+(resume?.Date??Core.Career.Epoch.AddDays(resumeEntry.Day)).ToString("dd MMMM yyyy",French),"muted");Text(card,resume!=null?LaunchMatchSummary(resume):LaunchEntryMatchSummary(resumeEntry),"launch-resume-status");
                     if(!careerSelected&&resumeEntry?.Label=="Sauvegarde de secours")Text(card,"La principale est indisponible. Votre secours peut être récupéré.","status-warning");

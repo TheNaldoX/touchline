@@ -81,9 +81,9 @@ namespace Touchline
             foreach(var l in letters){var chip=Text(strip,l,"tl-form-chip");chip.AddToClassList(l==Core.FormGuide.Win?"form-win":l==Core.FormGuide.Loss?"form-loss":"form-draw");}
         }
         // Blason du club, ou ses initiales dans un disque si le logo manque.
-        static VisualElement Crest(VisualElement parent,string clubId,string clubName)
+        VisualElement Crest(VisualElement parent,string clubId,string clubName)
         {
-            var logo=Resources.Load<Texture2D>("Logos/club-"+clubId);
+            var logo=ClubLogo(clubId);
             if(logo!=null){var image=new Image{image=logo,scaleMode=ScaleMode.ScaleToFit,pickingMode=PickingMode.Ignore};image.AddToClassList("tl-crest");parent.Add(image);return image;}
             var initials=string.Concat((clubName??"?").Split(' ').Where(s=>s.Length>2||s.All(char.IsUpper)).Take(3).Select(s=>char.ToUpperInvariant(s[0])));
             var label=Text(parent,initials.Length==0?"?":initials,"tl-crest-fallback");label.pickingMode=PickingMode.Ignore;return label;
