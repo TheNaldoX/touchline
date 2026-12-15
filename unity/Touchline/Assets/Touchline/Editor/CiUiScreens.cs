@@ -1054,7 +1054,7 @@ namespace Touchline.Editor
             var list=new List<Action>();string film=Path.GetFileName(Output);int waited=0;
             string kind=film.Contains("interview")?"interview":film.Contains("vestiaire")?"vestiaire":"presentation";
             // …-dolly : seulement les travellings bord terrain (4,4 à 9,3 s), à 6 i/s et en plus petit : le rendu 3D logiciel de la CI prend ~1 min par image.
-            bool dolly=film.Contains("dolly");bool brief=film.Contains("court");int fps=dolly?6:kind=="interview"?(brief?2:InterviewFps):ImmersionFps; // …-court : interview à 2 i/s (relecture rapide)if(kind=="interview")PlayerPrefs.SetInt("render-quality",InterviewQuality);float from=dolly?4.4f:0;
+            bool dolly=film.Contains("dolly");bool brief=film.Contains("court");int fps=dolly?6:kind=="interview"?(brief?2:InterviewFps):ImmersionFps;/* …-court : interview à 2 i/s */if(kind=="interview")PlayerPrefs.SetInt("render-quality",InterviewQuality);float from=dolly?4.4f:0;
             list.Add(()=>{App.Career.EnsureWorld(App.Database);if(dolly)Resize(TvFilmWidth*2/3,TvFilmHeight*2/3);else Resize(TvFilmWidth,TvFilmHeight);Call("FilmStartMatch");});
             list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;}); // attend la construction de l'arène
             list.Add(()=>{});list.Add(()=>{});
