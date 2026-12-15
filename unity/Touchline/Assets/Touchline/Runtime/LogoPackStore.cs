@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Touchline
 {
     // Lecture du « pack de logos » fourni par le joueur (Core/LogoPack, docs/LOGO_PACK.md) depuis
-    // Application.persistentDataPath/logos/{ligues,diffuseurs,clubs}. Aucune image n'est livrée avec le jeu.
+    // Application.persistentDataPath/logos/{ligues,diffuseurs,clubs,sponsors}. Aucune image n'est livrée avec le jeu.
     public static class LogoPackStore
     {
         const int MaxImageBytes=4*1024*1024; // fichier ignoré au-delà (4 Mo) : évite de bloquer l'interface
@@ -35,7 +35,7 @@ namespace Touchline
             try{var dir=LogoPack.KindFolder(Root,kind);return Directory.Exists(dir)?LogoPack.CountImages(Directory.GetFiles(dir)):0;}
             catch(Exception){return 0;}
         }
-        // Crée les trois dossiers vides pour que le joueur les trouve depuis son explorateur de fichiers.
+        // Crée les dossiers vides pour que le joueur les trouve depuis son explorateur de fichiers.
         public static bool EnsureFolders()
         {
             try{foreach(var kind in LogoPack.Kinds)Directory.CreateDirectory(LogoPack.KindFolder(Root,kind));return true;}

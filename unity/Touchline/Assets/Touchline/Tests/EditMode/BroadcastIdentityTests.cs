@@ -68,6 +68,8 @@ namespace Touchline.Tests
             Assert.AreEqual("/data/logos/ligues/fra.1.jpg",LogoPack.Resolve("/data/","ligues","fra.1",files.Contains));
             Assert.AreEqual("/data/logos/diffuseurs/canal-plus.png",LogoPack.Resolve("/data","diffuseurs","Canal+",files.Contains));
             Assert.AreEqual("/data/logos/clubs/team-172.png",LogoPack.Resolve("/data","clubs","172",files.Contains,LogoPack.ClubAlias("media/team-172.png")));
+            Assert.AreEqual("/data/logos/sponsors/cma-cgm.png",LogoPack.Resolve("/data",LogoPack.Sponsors,"CMA CGM",new HashSet<string>{"/data/logos/sponsors/cma-cgm.png"}.Contains));
+            Assert.IsNull(LogoPack.Resolve("/data",LogoPack.Sponsors,"Puma",files.Contains));CollectionAssert.Contains(LogoPack.Kinds,LogoPack.Sponsors);
             Assert.IsNull(LogoPack.Resolve("/data","clubs","174",files.Contains));Assert.IsNull(LogoPack.Resolve(null,"clubs","172",files.Contains));
             Assert.AreEqual(2,LogoPack.CountImages(new[]{"a.png","b.JPG","notes.txt"}));Assert.AreEqual(0,LogoPack.CountImages(null));
         }
