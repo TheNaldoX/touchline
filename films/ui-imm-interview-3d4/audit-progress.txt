@@ -1,0 +1,2 @@
+immersion interview : 176 - 180
+interview 3D : 53526 triangles, 22 appels de rendu
