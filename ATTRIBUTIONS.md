@@ -8,6 +8,8 @@ Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, C
 
 Effectifs actuels des clubs : Wikipédia (anglais, français et langue du championnat), sections « Current squad » des articles de club, licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), récupérés par l'API MediaWiki (`tools/OpenData/fetch_wikipedia_squads.py`, workflow `wikipedia-squads`) ; seuls les noms, numéros, postes et mentions de prêt sont repris, avec la révision de l'article et la date du relevé affichées dans « Sources et fiabilité ». Dates de naissance : Wikidata (CC0). Les joueurs ajoutés à partir de ces listes sont notés par le modèle ouvert Touchline.
 
+Textures et ciels du match 3D : Poly Haven (https://polyhaven.com), licence CC0 1.0, détail des ressources et auteurs dans `docs/ressources-poly-haven.md`.
+
 Polices de l'interface : Inter (Copyright 2020 The Inter Project Authors, https://github.com/rsms/inter) et Space Grotesk (Copyright 2020 The Space Grotesk Project Authors, https://github.com/floriankarsten/space-grotesk), SIL Open Font License 1.1 ; fichiers TTF des paquets npm `@expo-google-fonts/inter` et `@expo-google-fonts/space-grotesk` (copies de Google Fonts), non modifiés, licences jointes dans `Resources/UI/Fonts/OFL-*.txt`.
 
 Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon modèle ouvert Touchline (docs/open-data.md).

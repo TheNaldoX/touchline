@@ -28,11 +28,14 @@ namespace Touchline
 
         MeshRenderer view;int frames;
 
-        public static StadiumSky Create(Transform parent,bool night,out Mesh mesh,out Texture2D texture,out Material material,float overcast=0)
+        // photo : ciel photo Poly Haven (PhotoEnvironment), soleil tourné vers sunAzimuth (rad) ; texture reste null
+        // (la photo appartient à Resources, l'appelant ne doit pas la détruire). Sans photo : ciel généré d'avant.
+        public static StadiumSky Create(Transform parent,bool night,out Mesh mesh,out Texture2D texture,out Material material,float overcast=0,Texture2D photo=null,float sunAzimuth=0)
         {
             var go=new GameObject("Sky backdrop");go.transform.SetParent(parent,false);
-            mesh=Dome();texture=Texture(night,overcast);
-            material=StadiumLighting.UnlitMaterial(Color.white,texture);material.name="Sky backdrop";
+            if(photo!=null){mesh=PhotoDome(sunAzimuth);texture=null;material=StadiumLighting.UnlitMaterial(MatchWeatherView.SkyPixel(Color.white,overcast),photo);}
+            else{mesh=Dome();texture=Texture(night,overcast);material=StadiumLighting.UnlitMaterial(Color.white,texture);}
+            material.name="Sky backdrop";
             material.renderQueue=BackgroundQueue;material.SetFloat("_ZWrite",0);material.SetFloat("_Cull",(float)CullMode.Off);
             go.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=material;
@@ -65,6 +68,28 @@ namespace Touchline
             }
             var mesh=new Mesh{name="Sky dome"};mesh.vertices=vertices;mesh.uv=uv;mesh.triangles=triangles;
             // Le dôme suit la caméra : bornes larges pour ne jamais être écarté par le frustum.
+            mesh.bounds=new Bounds(Vector3.zero,Vector3.one*(4*Radius));return mesh;
+        }
+
+        // Dôme du ciel photo : u = tour d'horizon (soleil de la photo à PhotoEnvironment.SunU, tourné vers sunAzimuth),
+        // v linéaire en élévation de SkyLow à SkyLow + SkySpan ; au-dessus, la dernière ligne (ciel haut, jamais cadré).
+        const int PhotoRings=24;
+        public static Mesh PhotoDome(float sunAzimuth)
+        {
+            var vertices=new Vector3[(PhotoRings+2)*(Segments+1)];var uv=new Vector2[vertices.Length];var triangles=new int[(PhotoRings+1)*Segments*6];
+            for(int r=0;r<=PhotoRings+1;r++){
+                float v=Mathf.Min(1,r/(float)PhotoRings),elevation=r>PhotoRings?MaxElevation:PhotoEnvironment.SkyLow+PhotoEnvironment.SkySpan*v,e=elevation*Mathf.Deg2Rad;
+                for(int s=0;s<=Segments;s++){
+                    float u=s/(float)Segments,a=(u-PhotoEnvironment.SunU)*2*Mathf.PI+sunAzimuth;int i=r*(Segments+1)+s;
+                    vertices[i]=new Vector3(Mathf.Cos(e)*Mathf.Sin(a),Mathf.Sin(e),Mathf.Cos(e)*Mathf.Cos(a))*Radius;uv[i]=new Vector2(u,Mathf.Min(v,.999f));
+                }
+            }
+            int t=0;
+            for(int r=0;r<=PhotoRings;r++)for(int s=0;s<Segments;s++){
+                int a=r*(Segments+1)+s,b=a+1,c=a+Segments+1,d=c+1;
+                triangles[t++]=a;triangles[t++]=d;triangles[t++]=b;triangles[t++]=a;triangles[t++]=c;triangles[t++]=d;
+            }
+            var mesh=new Mesh{name="Photo sky dome"};mesh.vertices=vertices;mesh.uv=uv;mesh.triangles=triangles;
             mesh.bounds=new Bounds(Vector3.zero,Vector3.one*(4*Radius));return mesh;
         }
 
