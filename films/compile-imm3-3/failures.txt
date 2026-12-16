@@ -1,0 +1,8 @@
+# 1 tests en échec
+## Touchline.Tests.InterviewSetTests.JournalistHoldsTheMicWithSeparateFingers
+  msg: Unhandled log message: '[Error] Destroy may not be called from edit mode! Use DestroyImmediate instead. Destroying an object in edit mode destroys it permanently.'. Use UnityEngine.TestTools.LogAssert.Expect
+  at: Touchline.InterviewSet:BuildMic (UnityEngine.Color,UnityEngine.Color,string,UnityEngine.Texture2D) (at Assets/Touchline/
+  at: Touchline.InterviewSet:Assemble (string,UnityEngine.Color,UnityEngine.Color,UnityEngine.Color,UnityEngine.Color,UnityEng
+  at: Touchline.InterviewSet:Build (UnityEngine.Transform,Touchline.BroadcastGrade,string,UnityEngine.Color,UnityEngine.Color,
+  at: Touchline.Tests.InterviewSetTests:JournalistHoldsTheMicWithSeparateFingers () (at Assets/Touchline/Tests/EditMode/Interv @EditMode/InterviewSetTests.cs:74)
+  out: Destroy may not be called from edit mode! Use DestroyImmediate instead. | Destroying an object in edit mode destroys it permanently. | Destroy may not be called from edit mode! Use DestroyImmediate instead. | Destroying an object in edit mode destroys it permanently. | Destroy may not be called from edit mode! Use DestroyImmediate instead. | Destroying an object in edit mode destroys it permanently. | TL_INTERVIEW triangles=57542 drawcalls=29 | TL_GRIP majeur=0.025 pouce=0.038 jointures=0.029 m de l'axe |
