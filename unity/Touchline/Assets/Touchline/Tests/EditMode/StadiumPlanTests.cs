@@ -14,6 +14,12 @@ namespace Touchline.Tests
             Assert.AreEqual(1,StadiumPlan.Tier(10000,900000000L));  // petite enceinte, tres gros club : +1 seulement
             Assert.AreEqual(3,StadiumPlan.Tier(80000,1000000L));    // grande enceinte, petit club : la capacite garde son palier
         }
+        [Test] public void BowlVariantGrowsWithTier()
+        {
+            Assert.AreEqual("petit",StadiumPlan.BowlVariant(0));Assert.AreEqual("petit",StadiumPlan.BowlVariant(1));
+            Assert.AreEqual("moyen",StadiumPlan.BowlVariant(2));Assert.AreEqual("grand",StadiumPlan.BowlVariant(3));
+            Assert.AreEqual("grand",StadiumPlan.BowlVariant(9));Assert.AreEqual("petit",StadiumPlan.BowlVariant(-1)); // hors bornes : variante extrême
+        }
         [Test] public void BiggerTiersNeverRemoveModules()
         {
             for(int t=1;t<StadiumPlan.TierCount;t++){var lower=StadiumPlan.Placements(t-1).Select(p=>p.module).Distinct();var upper=StadiumPlan.Placements(t).Select(p=>p.module).Distinct();
