@@ -91,15 +91,19 @@ namespace Touchline
             yield return null;concreteTexture=StadiumSurfaceTexture.Concrete();var stands=StadiumLighting.StandLight(floodlit);var concrete=ConcreteMaterial(stands);var seats=PlayerView.Material(new Color(.23f,.31f,.36f)*stands);
             // Tribune d'en face : à l'ombre du toit l'après-midi (couleurs assombries).
             var far=stands*StadiumLighting.FarStandShade(floodlit);var farConcrete=ConcreteMaterial(far);var farSeats=PlayerView.Material(new Color(.23f,.31f,.36f)*far);
-            yield return null;for(int side=-1;side<=1;side+=2){Surface(StadiumGeometry.Stand(side,false),side<0?farConcrete:concrete,true);Surface(StadiumGeometry.Stand(side,true),side<0?farSeats:seats,true);Surface(StadiumGeometry.EndStand(side),seats,true);}
-            // Le toit, le second anneau et le mur du fond projettent aussi une ombre réelle (joueurs proches de la caméra).
-            yield return null;Surface(StadiumGeometry.UpperStand(),farSeats,true);Surface(StadiumGeometry.StadiumShell(),ConcreteMaterial(far),true);
-            yield return null;int stadiumTier=simulation.State.homeSquad.Count>0?NationalStadiumTier:StadiumModules.TierOf(Array.Find(database.clubs,c=>c.id==simulation.State.home));if(!StadiumModules.ReplacesMasts(stadiumTier))Surface(StadiumGeometry.FloodlightMasts(),MastMaterial(concrete),false);Surface(StadiumGeometry.FloodlightLamps(),StadiumLighting.LampMaterial(floodlit),false);
+            int stadiumTier=simulation.State.homeSquad.Count>0?NationalStadiumTier:StadiumModules.TierOf(Array.Find(database.clubs,c=>c.id==simulation.State.home));
             var homeClub=Array.Find(database.clubs,c=>c.id==simulation.State.home);var awayClub=Array.Find(database.clubs,c=>c.id==simulation.State.away);
             if(!ColorUtility.TryParseHtmlString(homeClub?.color??Touchline.Core.Career.NationColor(simulation.State.home),out var homeColor))homeColor=new Color(.2f,.42f,.57f);
             if(!ColorUtility.TryParseHtmlString(awayClub?.color??Touchline.Core.Career.NationColor(simulation.State.away),out var awayColor))awayColor=new Color(.65f,.3f,.2f);
-            boardAtlas=StadiumAtmosphere.BoardAtlas(homeColor,awayColor,BannerTexts(career,fixture,homeClub,awayClub));var boards=StadiumLighting.BoardMaterial(floodlit,boardAtlas);Surface(StadiumGeometry.PerimeterBoards(),boards,false);
-            Surface(StadiumGeometry.TechnicalArea(),concrete,false); StadiumModules.Build(world,stadiumTier,stands,homeColor,null); // modules Blender selon capacite/recettes (repli : stade procedural seul) // drapeaux de coin : StadiumFlags (BuildAtmosphere)
+            boardAtlas=StadiumAtmosphere.BoardAtlas(homeColor,awayColor,BannerTexts(career,fixture,homeClub,awayClub));var boards=StadiumLighting.BoardMaterial(floodlit,boardAtlas);
+            // Stade Blender précalculé (StadiumBowl) ; sinon stade procédural et modules.
+            yield return null;bool bowl=BuildBowl(stadiumTier,floodlit,MatchWeatherView.SkyOvercast(weatherLook,floodlit),homeColor,boards);
+            if(!bowl)for(int side=-1;side<=1;side+=2){Surface(StadiumGeometry.Stand(side,false),side<0?farConcrete:concrete,true);Surface(StadiumGeometry.Stand(side,true),side<0?farSeats:seats,true);Surface(StadiumGeometry.EndStand(side),seats,true);}
+            // Le toit, le second anneau et le mur du fond projettent aussi une ombre réelle (joueurs proches de la caméra).
+            yield return null;if(!bowl){Surface(StadiumGeometry.UpperStand(),farSeats,true);Surface(StadiumGeometry.StadiumShell(),ConcreteMaterial(far),true);}
+            yield return null;if(!bowl){if(!StadiumModules.ReplacesMasts(stadiumTier))Surface(StadiumGeometry.FloodlightMasts(),MastMaterial(concrete),false);Surface(StadiumGeometry.FloodlightLamps(),StadiumLighting.LampMaterial(floodlit),false);}
+            Surface(StadiumGeometry.PerimeterBoards(),boards,false);
+            Surface(StadiumGeometry.TechnicalArea(),concrete,false); if(!bowl)StadiumModules.Build(world,stadiumTier,stands,homeColor,null); // modules Blender selon capacite/recettes (repli : stade procedural seul) // drapeaux de coin : StadiumFlags (BuildAtmosphere)
             yield return null;var crowdMesh=StadiumAtmosphere.CrowdWithBenches(simulation.State.home,simulation.State.away,StadiumAtmosphere.DefaultOccupancy,out var crowdRig);stadiumMeshes.Add(crowdMesh);
             var crowd=new GameObject(crowdMesh.name);crowd.transform.SetParent(world,false);crowd.AddComponent<MeshFilter>().sharedMesh=crowdMesh;
             var crowdRenderer=crowd.AddComponent<MeshRenderer>();crowdRenderer.sharedMaterials=CrowdMaterials(StadiumAtmosphere.Palette(homeColor,awayColor),stands);
@@ -121,7 +125,7 @@ namespace Touchline
             yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%2==1)yield return null;}
             var ballPanel=PlayerView.Material(BallWhite);ballPanel.SetFloat("_Smoothness",BallSmoothness);var ballPrint=PlayerView.Material(new Color(.025f,.032f,.04f));ballPrint.SetFloat("_Smoothness",BallSmoothness);var football=FootballBallMesh.Create(ballPanel,ballPrint);football.transform.SetParent(world,false);ball=football.transform;
             tacticalMaterial=PlayerView.Material(new Color(.75f,.9f,.25f));tacticalLines=new LineRenderer[11];for(int i=0;i<11;i++){var marker=new GameObject("Tactical intention "+i);marker.transform.SetParent(world);var line=marker.AddComponent<LineRenderer>();line.sharedMaterial=tacticalMaterial;line.positionCount=2;line.widthMultiplier=.075f;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.enabled=false;tacticalLines[i]=line;}
-            yield return null;BuildContactShadows();BuildGoalReplay();MatchCamera.enabled=true;Ready=true;
+            yield return null;BuildContactShadows();BuildGoalReplay();RenderBowlReflections();MatchCamera.enabled=true;Ready=true;
         }
         void Update()=>RenderFrame(Time.unscaledDeltaTime);
         // Explicit elapsed time also permits deterministic footage and replay
@@ -130,7 +134,7 @@ namespace Touchline
         {
             if(Simulation==null||!Ready)return;
             if(float.IsNaN(frameDelta)||float.IsInfinity(frameDelta)||frameDelta<=0)return;
-            AdvanceAtmosphere(Mathf.Min(.1f,frameDelta));
+            AdvanceAtmosphere(Mathf.Min(.1f,frameDelta));UpdateBowlProbes(frameDelta);
             weatherView?.Advance(Mathf.Min(.1f,frameDelta));
             if(GoalReplayActive){if(!Paused)AdvanceGoalReplay(frameDelta);else ReframeGoalReplayCamera();return;}
             if(!Paused&&!QuietPresentation)renderBudget?.RecordMatchFrame(frameDelta,MatchCamera.targetTexture,Speed);

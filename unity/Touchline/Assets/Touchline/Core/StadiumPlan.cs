@@ -27,6 +27,9 @@ namespace Touchline.Core
             int byCapacity=Level(capacity,CapacityStep);
             return Math.Max(byCapacity,Math.Min(byCapacity+1,byRevenue));
         }
+        // Stade Blender (Runtime/StadiumBowl) : petit aux paliers 0-1, moyen au palier 2, grand au palier 3.
+        public static readonly string[] BowlVariants={"petit","moyen","grand"};
+        public static string BowlVariant(int tier)=>BowlVariants[Math.Max(0,Math.Min(BowlVariants.Length-1,tier-1))];
         static int Level(long value,long[] steps){int level=0;foreach(var s in steps)if(value>=s)level++;return level;}
         const float MastX=76f,MastZ=44f;            // = StadiumGeometry.MastX/MastZ (tetes d'eclairage existantes)
         const float CornerX=60f,CornerZ=44.5f;      // coin interieur des virages d'angle, hors tribunes existantes
