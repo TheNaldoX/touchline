@@ -1072,7 +1072,7 @@ namespace Touchline.Editor
                 if(index>0)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));if(index>=frames)return;
                 float t=from+(float)index/fps;if(answerAt>=0&&index==Mathf.RoundToInt(answerAt*fps))Call("FilmAnswer",1);
                 Call(kind=="presentation"?"TvIntroSeek":"TvSceneSeek",t);});}
-            if(kind=="interview")foreach(var shot in new[]{("plie",.6f,"large"),("plie",InterviewQuestionShot,"question"),("plie",InterviewReplyShot,"reponse"),("deplie",InterviewReplyShot,"reponse"),("deplie",InterviewQuestionShot,"question"),("deplie",.6f,"large")}){
+            if(kind=="interview"&&!handOnly)foreach(var shot in new[]{("plie",.6f,"large"),("plie",InterviewQuestionShot,"question"),("plie",InterviewReplyShot,"reponse"),("deplie",InterviewReplyShot,"reponse"),("deplie",InterviewQuestionShot,"question"),("deplie",.6f,"large")}){
                 var screen=Screens.First(x=>x.tag==shot.Item1);var at=shot.Item2;var name=screen.tag+"-imm-interview-"+shot.Item3;
                 list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{});list.Add(()=>Call("TvSceneSeek",at));list.Add(()=>{});list.Add(()=>Capture(name));}
             if(kind=="interview")foreach(var shot in new[]{(InterviewReplyShot,"reponse"),(InterviewQuestionShot,"question")}){var at=shot.Item1;var name="deplie-imm-interview-main-"+shot.Item2;var screen=Screens.First(x=>x.tag=="deplie");
@@ -1090,7 +1090,7 @@ namespace Touchline.Editor
         {
             var list=new List<Action>();string film=Path.GetFileName(Output);int waited=0;
             // (nom, scène, captures dépliées (s) ; la dernière aussi pliée)
-            var kinds=new[]{("tunnel","walkout",new[]{3.5f,9.6f}),("but","but",new[]{2.5f,6.5f}),("fin","fin",new[]{1.5f,5f,9.5f})}.Where(k=>film.Contains(k.Item1)).ToList();
+            var kinds=new[]{("tunnel","walkout",new[]{3.5f,9.6f}),("but","but",new[]{2.5f,6.5f}),("fin","fin",new[]{5f,9.5f})}.Where(k=>film.Contains(k.Item1)).ToList();
             if(kinds.Count==0)throw new Exception("Scène absente du nom : tunnel, but ou fin");
             list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(TvFilmWidth,TvFilmHeight);Call("FilmStartMatch");});
             list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;});
@@ -1098,12 +1098,13 @@ namespace Touchline.Editor
             list.Add(()=>{Call("FinishTvIntro",false);audit.AppendLine("cérémonies : "+App.Career.match.home+" - "+App.Career.match.away+" stade "+(Arena.BowlVariant??"procédural"));});
             foreach(var (name,scene,stills) in kinds){
                 string folder=Path.Combine(Output,"tv-imm-"+name);float length=0;var frames=new List<float>();
-                list.Add(()=>{Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,"fps.txt"),CeremonyFps.ToString());
+                list.Add(()=>{Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,"fps.txt"),(film.Contains("-1ips")?1:CeremonyFps).ToString());
                     if(!(bool)Call("FilmCeremony",scene))throw new Exception("Cérémonie non lancée : "+scene);length=(float)Call("FilmCeremonyLength");audit.AppendLine(name+" : "+length.ToString("0.0",CultureInfo.InvariantCulture)+" s");});
-                int count=Mathf.CeilToInt(14f*CeremonyFps); // au plus 14 s (scène plus courte : dernières images figées sur sa fin)
+                int fps=film.Contains("-1ips")?1:CeremonyFps; // …-1ips : une image par seconde (délai de 3 300 s du film)
+                int count=Mathf.CeilToInt(14f*fps); // au plus 14 s (scène plus courte : dernières images figées sur sa fin)
                 for(int i=0;i<=count;i++){int index=i;list.Add(()=>{
-                    if(index>0&&(index-1f)/CeremonyFps<=length)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));
-                    if(index<count&&(float)index/CeremonyFps<=length)Call("FilmCeremonySeek",Mathf.Min((float)index/CeremonyFps,length-.05f));});}
+                    if(index>0&&(index-1f)/fps<=length)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));
+                    if(index<count&&(float)index/fps<=length)Call("FilmCeremonySeek",Mathf.Min((float)index/fps,length-.05f));});}
                 for(int k=0;k<stills.Length;k++){float at=stills[k];foreach(var s in Screens){var screen=s;if(screen.tag=="plie"&&k<stills.Length-1)continue;
                     list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>Call("FilmCeremonySeek",at));list.Add(()=>{});list.Add(()=>Capture(screen.tag+"-imm-"+name+"-"+at.ToString("0.0",CultureInfo.InvariantCulture)));}}
                 list.Add(()=>{Resize(TvFilmWidth,TvFilmHeight);if(scene=="walkout")Call("CloseScene",false);else Arena.SkipCeremony();});
