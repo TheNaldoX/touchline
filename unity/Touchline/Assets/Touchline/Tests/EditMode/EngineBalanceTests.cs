@@ -30,6 +30,23 @@ namespace Touchline.Tests
         }
 
         [Test]
+        public void OverhitCrossEndsBehindTheGoalLine()
+        {
+            const float goalExit=52.5f+.11f; // m : ligne de but + rayon du ballon (BallPhysics.GoalExit)
+            Assert.Greater(MatchSimulation.CrossEndLine,goalExit,"arrêté devant la ligne, il retombait dans le but en poursuivant sa course latérale");
+            Assert.LessOrEqual(MatchSimulation.CrossEndLine+MatchSimulation.CrossOverhitDepth,54f,"dans la limite de fin de passe");
+        }
+
+        [Test]
+        public void KeeperQualityGapOnlyPartlyChangesSaves()
+        {
+            Assert.AreEqual(MatchSimulation.KeeperSavePivot,MatchSimulation.KeeperSaveSkill(MatchSimulation.KeeperSavePivot),1e-4);
+            float gap=MatchSimulation.KeeperSaveSkill(88)-MatchSimulation.KeeperSaveSkill(58);
+            Assert.Greater(gap,0,"le meilleur gardien garde un avantage");Assert.AreEqual(30*MatchSimulation.KeeperSaveSensitivity,gap,1e-3);
+            Assert.Greater(MatchSimulation.KeeperReactionTime(MatchSimulation.KeeperSaveSkill(58))-MatchSimulation.KeeperReactionTime(MatchSimulation.KeeperSaveSkill(88)),0);
+        }
+
+        [Test]
         public void FinishingGapOnlyPartlyChangesShotExecution()
         {
             Assert.AreEqual(MatchSimulation.ShotExecutionPivot,MatchSimulation.ShotExecutionSkill(MatchSimulation.ShotExecutionPivot),1e-4);

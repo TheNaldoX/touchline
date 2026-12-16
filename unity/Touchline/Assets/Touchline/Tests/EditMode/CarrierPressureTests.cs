@@ -67,6 +67,20 @@ namespace Touchline.Tests
             Assert.AreEqual("tackle",sim.State.events.Last().kind);
         }
 
+        // Un presseur à 1,2 m pèse sur le porteur mais son pied n'atteint pas le ballon : il ne le chipe jamais
+        // (contact rendu à 1,2 m du ballon, SimulatedDuelContactTests graine 23757).
+        [Test]
+        public void PresserBeyondBootReachPressuresButNeverPokes()
+        {
+            var sim=Setup(0,90,40,out var carrier,out var first,out _);int dir=sim.Direction(0);
+            first.position=first.previous=new Point(dir*(.4f+1.2f),0);
+            Assert.Greater(sim.CarrierPressureHazard(carrier,out var pressing,out var poker),0);Assert.AreSame(first,pressing);Assert.IsNull(poker);
+            var resolve=typeof(MatchSimulation).GetMethod("ResolveCarrierPressure",Private);sim.State.professionalRules=false; // sans faute : seul le ballon chipé reste possible
+            for(int i=0;i<600;i++){first.duelCooldown=0;sim.State.decision=1.5f;Assert.IsFalse((bool)resolve.Invoke(sim,new object[]{carrier}));}
+            Assert.AreEqual(0,sim.State.metrics[0].pressuredLosses);
+            Assert.Less(sim.State.decision,.7f,"La pression accélère toujours la décision");
+        }
+
         [Test]
         public void PressedCarrierDecidesSooner()
         {

@@ -12,6 +12,7 @@ namespace Touchline.Core
         // vitesse (le ballon s'éloigne du pied) et du nombre de presseurs.
         public const string CarrierPressurePoke="pressure-poke";
         public const float CarrierPressureReach=1.3f;     // m, distance pied du défenseur – ballon
+        public const float CarrierPressurePokeReach=1.05f; // m : seul un presseur à cette distance du ballon le chipe (portée du tacle debout, MatchStandingDuels)
         public const float CarrierPressureRate=.45f;      // pertes par seconde : un presseur au contact, niveaux égaux, porteur à l'arrêt
         public const float CarrierPressureSkillScale=.035f; // facteur exp par point d'écart défense – conduite (±20 pts : ×2,0 / ×0,5)
         public const float CarrierPressureSpeedFactor=.12f; // +12 % de risque par m/s de vitesse du porteur
@@ -25,9 +26,12 @@ namespace Touchline.Core
 
         // Risque par seconde que le porteur perde le ballon sous la pression
         // actuelle ; renvoie aussi le presseur le mieux placé.
-        public float CarrierPressureHazard(Actor carrier,out Actor presser)
+        public float CarrierPressureHazard(Actor carrier,out Actor presser)=>CarrierPressureHazard(carrier,out presser,out _);
+        // poker : le presseur le mieux placé dont le pied atteint vraiment le ballon (null sinon). Un presseur plus loin
+        // pèse sur le porteur, mais un ballon « chipé » à 1,25 m laissait la jambe tendue dans le vide (contact rendu à 1,2 m).
+        public float CarrierPressureHazard(Actor carrier,out Actor presser,out Actor poker)
         {
-            presser=null;var b=State.ball;
+            presser=null;poker=null;var b=State.ball;float bestPoke=0;
             if(carrier==null||carrier.slot==0||b.held||b.height>.45f)return 0;
             float pressure=0,best=0;int count=0;
             foreach(var d in State.actors){
@@ -39,6 +43,7 @@ namespace Touchline.Core
                 float skill=Skill(d,"standingTackle")*.6f+Skill(d,"defensiveAwareness")*.4f;
                 weight*=(float)Math.Exp((skill-CarrierControl(carrier))*CarrierPressureSkillScale);
                 pressure+=weight;count++;if(weight>best){best=weight;presser=d;}
+                if(reach<=CarrierPressurePokeReach&&weight>bestPoke){bestPoke=weight;poker=d;}
             }
             if(count==0)return 0;
             int dir=Direction(carrier.side);bool box=carrier.position.x*dir>36&&Math.Abs(carrier.position.z)<20.16f;
@@ -94,7 +99,7 @@ namespace Touchline.Core
         {
             var m=State;var b=m.ball;
             if(m.restart>0||carrier.controlTime>0)return false;
-            float hazard=CarrierPressureHazard(carrier,out var presser);
+            float hazard=CarrierPressureHazard(carrier,out var presser,out var poker);
             if(presser==null)return false;
             // Un porteur pressé relève la tête plus tôt : il ne garde pas le
             // ballon jusqu'à sa prochaine décision ordinaire.
@@ -115,14 +120,16 @@ namespace Touchline.Core
                 else Restart("free-kick",carrier.side,carrier.position,3);
                 return true;
             }
-            var away=b.position-carrier.position;var toward=presser.position-carrier.position;
+            // Bousculer reste possible au contact des corps ; chiper le ballon exige un pied qui l'atteint.
+            if(poker==null)return false;
+            var away=b.position-carrier.position;var toward=poker.position-carrier.position;
             var direction=Deflect((toward.Normalized+away.Normalized*.5f).Normalized,PokeSpread);
             m.metrics[carrier.side].pressuredLosses++;
-            LooseBall(b.position,direction*(CarrierPressurePokeSpeed+Random()*CarrierPressurePokeExtra),BallRadius,.2f,presser.side,presser.id);
+            LooseBall(b.position,direction*(CarrierPressurePokeSpeed+Random()*CarrierPressurePokeExtra),BallRadius,.2f,poker.side,poker.id);
             carrier.controlTime=Math.Max(carrier.controlTime,.35f);
-            presser.action="tackle";presser.actionKind=CarrierPressurePoke;presser.actionTime=TackleRecovery;presser.actionContactTime=0;
-            presser.actionTarget=b.position;presser.actionHeight=BallRadius;presser.actionSequence++;presser.duelCooldown=.9f;
-            Emit("tackle",presser.side,presser.id,Data(presser).name+" chipe le ballon sous la pression.");
+            poker.action="tackle";poker.actionKind=CarrierPressurePoke;poker.actionTime=TackleRecovery;poker.actionContactTime=0;
+            poker.actionTarget=b.position;poker.actionHeight=BallRadius;poker.actionSequence++;poker.duelCooldown=.9f;
+            Emit("tackle",poker.side,poker.id,Data(poker).name+" chipe le ballon sous la pression.");
             return true;
         }
     }

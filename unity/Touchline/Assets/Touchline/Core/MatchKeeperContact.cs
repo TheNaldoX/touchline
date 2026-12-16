@@ -11,7 +11,7 @@ namespace Touchline.Core
         const float KeeperDiveExtensionBase=.40f,KeeperDiveExtensionPerPoint=.010f;
         float KeeperShotContactFraction(Actor keeper,BallState shot)
         {
-            float reaction=KeeperReactionTime(Skill(keeper,"gkReflexes"))+shot.keeperScreenDelay;
+            float reaction=KeeperReactionTime(KeeperSaveSkill(Skill(keeper,"gkReflexes")))+shot.keeperScreenDelay;
             float reactionFraction=(reaction-(shot.elapsed-Step))/Step;
             float first=0;
             if(reactionFraction>0){
@@ -22,12 +22,12 @@ namespace Touchline.Core
                 first=end;
             }
             if(keeper.action!="dive"){
-                float reach=.55f+Skill(keeper,"gkDiving")*.0035f;
+                float reach=.55f+KeeperSaveSkill(Skill(keeper,"gkDiving"))*.0035f;
                 return KeeperReachInterval(keeper,shot,first,1,reach,reach);
             }
             float poseStart=1.2f-keeper.actionTime-Step;
             float startFraction=-poseStart/Step,fullFraction=(.28f-poseStart)/Step;
-            float extension=KeeperDiveExtensionBase+Skill(keeper,"gkDiving")*KeeperDiveExtensionPerPoint;
+            float extension=KeeperDiveExtensionBase+KeeperSaveSkill(Skill(keeper,"gkDiving"))*KeeperDiveExtensionPerPoint;
             while(first<1){
                 float last=1;
                 if(startFraction>first)last=Math.Min(last,startFraction);

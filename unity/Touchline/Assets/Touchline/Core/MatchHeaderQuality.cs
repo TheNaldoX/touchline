@@ -23,7 +23,7 @@ namespace Touchline.Core
     
         // Un bon finisseur place sa frappe vers les angles (exposant bas), un mauvais la laisse près du gardien (exposant haut).
         public const float ShotSpreadExponentPoor=1.15f,ShotSpreadExponentElite=.65f; // exposant de la dispersion latérale à 35 et à 90 de finition
-        public const float ShotFinishingDivisor=225f; // cadrage : finition / 225 (240 avant) ; un finisseur à 70 gagne 2,1 points
+        public const float ShotFinishingDivisor=205f; // cadrage : finition / 205 (225 avant, qui compensait les ~0,15 but par match entrés sans tir, retirés)
         public const float ShotComposureReference=40f,ShotComposureAccuracy=.12f,ShotComposurePressureRange=4f; // m : sous 4 m d'un adversaire, un joueur lucide (composure > 40) cadre mieux, un nerveux moins bien
         public static float ShotComposureAccuracyBonus(float composure,float nearestOpponent)=>(composure-ShotComposureReference)/100f*ShotComposureAccuracy*Mathx.Clamp((ShotComposurePressureRange-nearestOpponent)/ShotComposurePressureRange,0,1);
         // Coup franc direct : le mur dévie ou bloque une partie des frappes d'un tireur imprécis (précision de coup franc 0-100) ;
@@ -35,6 +35,10 @@ namespace Touchline.Core
         // sous 68 marquaient 0,4 but par xG et ceux au-dessus de 84 1,14 : les grands écarts de niveau étaient amplifiés deux fois (occasions puis conversion).
         public const float ShotExecutionPivot=61f,ShotExecutionSensitivity=.2f; // finition moyenne des tireurs (0–99) ; part de l'écart au pivot conservée (0–1)
         public static float ShotExecutionSkill(float finishing)=>ShotExecutionPivot+(finishing-ShotExecutionPivot)*ShotExecutionSensitivity;
+        // Même principe côté gardien (réflexes, plongeon, prise de balle face à une frappe) : à 1, les tirs au pied convertissaient 1,09 but par xG
+        // contre un gardien sous 66 et 0,58 au-dessus de 84 ; les outsiders (0,66) butaient sur les gardiens des favoris (1,03), classes 6–10 et 10+ hors cible.
+        public const float KeeperSavePivot=72f,KeeperSaveSensitivity=.5f; // note moyenne des gardiens titulaires de 1re division (0–99) ; part de l'écart conservée (0–1)
+        public static float KeeperSaveSkill(float skill)=>KeeperSavePivot+(skill-KeeperSavePivot)*KeeperSaveSensitivity;
         // Temps de réaction du gardien (s) : 0,19 s à 75 de réflexes, 0,002 s par point (formule inchangée, regroupée ici), plancher 0,14 s (hypothèse du balayage de contact).
         public const float KeeperReactionReference=.19f,KeeperReactionReferenceReflexes=75f,KeeperReactionPerPoint=.002f,KeeperReactionFloor=.14f;
         public static float KeeperReactionTime(float reflexes)=>Math.Max(KeeperReactionFloor,KeeperReactionReference+(KeeperReactionReferenceReflexes-reflexes)*KeeperReactionPerPoint);
