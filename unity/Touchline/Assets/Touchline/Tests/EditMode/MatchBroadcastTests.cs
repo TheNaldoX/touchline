@@ -163,6 +163,7 @@ namespace Touchline.Tests
             var sim=Create();var view=new MatchBroadcast(sim){Enabled=true};for(int i=0;i<700;i++)view.Advance(1f/30,1);
             var restored=new MatchSimulation(db,JsonUtility.FromJson<MatchState>(JsonUtility.ToJson(sim.State)));var next=new MatchBroadcast(restored){Enabled=true};
             TestContext.WriteLine("Saved clock "+sim.State.clock+"; phase "+sim.State.phase+"; ball "+sim.State.ball.kind+"; fixed start "+sim.State.ball.fixedStart+"; restart taker null "+(sim.State.restartTaker==null));
+            System.IO.Directory.CreateDirectory(System.IO.Path.GetFullPath("../../artifacts/unity"));
             System.IO.File.WriteAllText(System.IO.Path.GetFullPath("../../artifacts/unity/broadcast-save-original.json"),JsonUtility.ToJson(sim.State));
             System.IO.File.WriteAllText(System.IO.Path.GetFullPath("../../artifacts/unity/broadcast-save-restored.json"),JsonUtility.ToJson(restored.State));
             sim.Advance(720);sim.ResumeHalf();sim.Advance(720);int frames=0;while(!restored.State.finished&&frames++<50000){next.Advance(1f/30,1);if(restored.State.halfTime)restored.ResumeHalf();}
