@@ -176,14 +176,15 @@ namespace Touchline
             var dark=PlayerView.Material(new Color(.06f,.06f,.07f));owned.Add(dark);var foam=PlayerView.Material(new Color(.12f,.12f,.13f));owned.Add(foam);
             var flagTexture=MarksTexture(128,64,1,1,broadcaster,ink,ink,new[]{string.IsNullOrEmpty(code)?"TV":code},false,logo!=null?new[]{logo}:null);owned.Add(flagTexture);
             var flag=PlayerView.Material(Color.white);flag.mainTexture=flagTexture;flag.SetTexture("_BaseMap",flagTexture);owned.Add(flag);
-            void Part(PrimitiveType type,Vector3 at,Vector3 size,Material m){var go=GameObject.CreatePrimitive(type);var col=go.GetComponent<Collider>();if(col!=null)Destroy(col);go.transform.SetParent(mic,false);go.transform.localPosition=at;go.transform.localScale=size;var r=go.GetComponent<Renderer>();r.sharedMaterial=m;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
+            void Part(PrimitiveType type,Vector3 at,Vector3 size,Material m){var go=GameObject.CreatePrimitive(type);var col=go.GetComponent<Collider>();if(col!=null)Discard(col);go.transform.SetParent(mic,false);go.transform.localPosition=at;go.transform.localScale=size;var r=go.GetComponent<Renderer>();r.sharedMaterial=m;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
             // Axe du micro : +z local, de la main vers la bonnette.
-            var handle=GameObject.CreatePrimitive(PrimitiveType.Cylinder);Destroy(handle.GetComponent<Collider>());handle.transform.SetParent(mic,false);handle.transform.localRotation=Quaternion.Euler(90,0,0);
+            var handle=GameObject.CreatePrimitive(PrimitiveType.Cylinder);Discard(handle.GetComponent<Collider>());handle.transform.SetParent(mic,false);handle.transform.localRotation=Quaternion.Euler(90,0,0);
             handle.transform.localPosition=new Vector3(0,0,MicLength*.4f);handle.transform.localScale=new Vector3(.03f,MicLength*.5f,.03f);handle.GetComponent<Renderer>().sharedMaterial=dark;
             Part(PrimitiveType.Sphere,new Vector3(0,0,MicLength),Vector3.one*MicHeadRadius*2,foam);
             Part(PrimitiveType.Cube,new Vector3(0,0,MicLength*.62f),new Vector3(MicFlagSize,MicFlagSize*.8f,MicFlagSize),flag);
         }
 
+        static void Discard(UnityEngine.Object o){if(Application.isPlaying)Destroy(o);else DestroyImmediate(o);} // tests EditMode : pas de Destroy hors jeu
         void Measure()
         {
             int triangles=0,calls=0;
