@@ -57,10 +57,12 @@ namespace Touchline
             public Vector3 Mouth=>head.position+Vector3.up*MouthBelowHead+view.transform.forward*MouthForward;
         }
 
-        Performer coach,journalist;Transform mic;Light key;BroadcastGrade grade;
+        Performer coach,journalist;Transform mic;InterviewHand micHand; // main dédiée du journaliste sur le micro
+        Light key;BroadcastGrade grade;
         readonly List<UnityEngine.Object> owned=new List<UnityEngine.Object>();
         public float questionAt=-1,answerAt=-1,talkUntil=-1; // horloge de la scène (s) : question posée, réponse donnée, fin de la réponse
         public int Triangles{get;private set;}
+        public InterviewHand Hand=>micHand;
         public int DrawCalls{get;private set;}
         public bool Lightweight=>journalist==null;
 
@@ -95,6 +97,7 @@ namespace Touchline
                 set.key.transform.position=new Vector3(SetX+1.3f,2.6f,CoachZ-2.4f);set.key.transform.LookAt(new Vector3(SetX-.2f,1.4f,CoachZ-.3f));
             }
             set.BuildMic(broadcaster,broadcasterInk,code,micLogo);
+            if(set.journalist!=null&&set.journalist.wristR!=null){set.micHand=new InterviewHand(set.transform,set.mic,MicHoldZ,set.journalist.wristR,set.journalist.view.GetComponentInChildren<SkinnedMeshRenderer>());owned.AddRange(set.micHand.Owned);}
             set.Measure();set.Pose(0);
         }
 
@@ -173,14 +176,15 @@ namespace Touchline
             var dark=PlayerView.Material(new Color(.06f,.06f,.07f));owned.Add(dark);var foam=PlayerView.Material(new Color(.12f,.12f,.13f));owned.Add(foam);
             var flagTexture=MarksTexture(128,64,1,1,broadcaster,ink,ink,new[]{string.IsNullOrEmpty(code)?"TV":code},false,logo!=null?new[]{logo}:null);owned.Add(flagTexture);
             var flag=PlayerView.Material(Color.white);flag.mainTexture=flagTexture;flag.SetTexture("_BaseMap",flagTexture);owned.Add(flag);
-            void Part(PrimitiveType type,Vector3 at,Vector3 size,Material m){var go=GameObject.CreatePrimitive(type);var col=go.GetComponent<Collider>();if(col!=null)Destroy(col);go.transform.SetParent(mic,false);go.transform.localPosition=at;go.transform.localScale=size;var r=go.GetComponent<Renderer>();r.sharedMaterial=m;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
+            void Part(PrimitiveType type,Vector3 at,Vector3 size,Material m){var go=GameObject.CreatePrimitive(type);var col=go.GetComponent<Collider>();if(col!=null)Discard(col);go.transform.SetParent(mic,false);go.transform.localPosition=at;go.transform.localScale=size;var r=go.GetComponent<Renderer>();r.sharedMaterial=m;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;}
             // Axe du micro : +z local, de la main vers la bonnette.
-            var handle=GameObject.CreatePrimitive(PrimitiveType.Cylinder);Destroy(handle.GetComponent<Collider>());handle.transform.SetParent(mic,false);handle.transform.localRotation=Quaternion.Euler(90,0,0);
+            var handle=GameObject.CreatePrimitive(PrimitiveType.Cylinder);Discard(handle.GetComponent<Collider>());handle.transform.SetParent(mic,false);handle.transform.localRotation=Quaternion.Euler(90,0,0);
             handle.transform.localPosition=new Vector3(0,0,MicLength*.4f);handle.transform.localScale=new Vector3(.03f,MicLength*.5f,.03f);handle.GetComponent<Renderer>().sharedMaterial=dark;
             Part(PrimitiveType.Sphere,new Vector3(0,0,MicLength),Vector3.one*MicHeadRadius*2,foam);
             Part(PrimitiveType.Cube,new Vector3(0,0,MicLength*.62f),new Vector3(MicFlagSize,MicFlagSize*.8f,MicFlagSize),flag);
         }
 
+        static void Discard(UnityEngine.Object o){if(Application.isPlaying)Destroy(o);else DestroyImmediate(o);} // tests EditMode : pas de Destroy hors jeu
         void Measure()
         {
             int triangles=0,calls=0;
@@ -194,6 +198,7 @@ namespace Touchline
         // Pose à l'instant t de la scène (s) : rejouable dans n'importe quel ordre (films). Clip évalué à t, puis couches procédurales.
         public void Pose(float t)
         {
+            micHand?.Restore(); // main d'origine dépliée le temps des calculs de la prise
             bool asking=questionAt>=0&&t>=questionAt&&t<questionAt+AskLength&&!(answerAt>questionAt&&t>=answerAt);
             float talk=Ramp(t,answerAt,talkUntil),ask=asking?Ramp(t,questionAt,questionAt+AskLength):0;
             Animate(coach,t);Animate(journalist,t);
@@ -222,8 +227,8 @@ namespace Touchline
                 Reach(journalist,0,grip-body.forward*WristToGrip+body.right*WristSide,Vector3.down+body.right*.8f-body.forward*.2f,1);
                 OrientHand(journalist,0,micDir);GripPoint=Palm(journalist,0,micDir);
                 Wrap(journalist,0,GripPoint,micDir);Curl(journalist,1,RelaxedCurl,RelaxedThumb);
-                var hand=journalist.wristR;if(mic.parent!=hand)mic.SetParent(hand,true); // solidaire de l'os de la main (RightHand)
-mic.rotation=Quaternion.LookRotation(micDir,-Palm(journalist,0,micDir,true));mic.position=GripPoint-micDir*MicHoldZ;
+                mic.rotation=Quaternion.LookRotation(micDir,-Palm(journalist,0,micDir,true));mic.position=GripPoint-micDir*MicHoldZ; // placé à chaque image (pas d'enfant de l'os : il est replié)
+                micHand?.Attach(mic,journalist.wristR.position-journalist.lower[0].position);
             }else{ // Économie : micro seul, tenu hors champ
                 var target=coachMouth+new Vector3(-.05f,-.03f,-MicDistance);mic.position=target+new Vector3(-.35f,-.25f,-.1f);mic.rotation=Quaternion.LookRotation(target-mic.position,Vector3.up);
             }

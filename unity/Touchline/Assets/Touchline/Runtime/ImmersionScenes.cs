@@ -61,6 +61,7 @@ namespace Touchline
             TvApply(tvSceneTime);
             if(scenePending!=null&&tvSceneTime>=scenePendingAt){var next=scenePending;scenePending=null;next();}
             if(interviewSet!=null)InterviewApply(tvSceneTime);
+            if(walkoutScreen!=null)WalkoutApply(tvSceneTime);
             if(sceneHead!=null)sceneHead.style.translate=new Translate(0,Length.Percent(tvSceneTime<talkingUntil?-100*TalkBob*Mathf.Abs(Mathf.Sin(tvSceneTime*TalkBobSpeed)):0));
         }
         void TvSceneSeek(float t){tvSceneTime=Mathf.Max(0,t);if(tvScene==null)return;if(tvScene.panel==null)root.Add(tvScene);ApplyScene();} // films CI et QA

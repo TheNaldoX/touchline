@@ -110,6 +110,7 @@ namespace Touchline
         public void ResetPresentation(){initialized=false;}
         public Vector3 BootContactPosition(bool left){var foot=Limb(left?"L":"R").foot;return foot.TransformPoint(new Vector3(0,0,.22f))+foot.forward*.11f;}
         Vector3 BootTarget(Vector3 ball){var target=ball-transform.forward*(.22f*transform.localScale.y+.11f);target.y=Mathf.Max(.08f,ball.y);return target;}
+        public Transform Bone(string name)=>bones.TryGetValue(name,out var bone)?bone:null; // os MakeHuman (cérémonies : bras par IK)
         public Vector3 HeldBallPosition=>(bones["wrist.L"].position+bones["wrist.R"].position)*.5f+gripOffset+transform.forward*.06f;
         static bool DefensiveReadinessIntent(string intent)=>intent=="press"||intent=="mark"||intent=="mark-carrier"||intent=="cover";
         public void Render(Actor actor,float alpha,float dt,Vector3 ballPosition=default,PlayerMotionContext context=default)
