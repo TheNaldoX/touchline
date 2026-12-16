@@ -1051,6 +1051,7 @@ namespace Touchline.Editor
         const int InterviewFps=8,InterviewQuality=2;const float InterviewLength=5.8f,InterviewQuestionShot=5.7f,InterviewReplyShot=4.6f;
         static List<Action> BuildImmersionFilmSteps()
         {
+            if(Path.GetFileName(Output).Contains("ceremon"))return BuildCeremonyFilmSteps();
             var list=new List<Action>();string film=Path.GetFileName(Output);int waited=0;
             string kind=film.Contains("interview")?"interview":film.Contains("vestiaire")?"vestiaire":"presentation";
             // …-dolly : seulement les travellings bord terrain (4,4 à 9,3 s), à 6 i/s et en plus petit : le rendu 3D logiciel de la CI prend ~1 min par image.
@@ -1080,6 +1081,33 @@ namespace Touchline.Editor
                 list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>{});
                 list.Add(()=>Call(kind=="presentation"?"TvIntroSeek":"TvSceneSeek",kind=="presentation"?6.2f:length-.2f));
                 list.Add(()=>Capture(screen.tag+"-imm-"+kind));}
+            return list;
+        }
+        // Cérémonies (film/ui-imm-ceremonies-<tunnel|but|fin…>-<n>) : sortie du tunnel, célébration de but, fin de match,
+        // horloge de la scène imposée image par image (2 i/s, demi-écran déplié), puis une capture pliée et dépliée par scène.
+        const int CeremonyFps=2;
+        static List<Action> BuildCeremonyFilmSteps()
+        {
+            var list=new List<Action>();string film=Path.GetFileName(Output);int waited=0;
+            // (nom, scène, captures dépliées (s) ; la dernière aussi pliée)
+            var kinds=new[]{("tunnel","walkout",new[]{3.5f,9.6f}),("but","but",new[]{2.5f,6.5f}),("fin","fin",new[]{1.5f,5f,9.5f})}.Where(k=>film.Contains(k.Item1)).ToList();
+            if(kinds.Count==0)throw new Exception("Scène absente du nom : tunnel, but ou fin");
+            list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(TvFilmWidth,TvFilmHeight);Call("FilmStartMatch");});
+            list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;});
+            list.Add(()=>{});list.Add(()=>{});
+            list.Add(()=>{Call("FinishTvIntro",false);audit.AppendLine("cérémonies : "+App.Career.match.home+" - "+App.Career.match.away+" stade "+(Arena.BowlVariant??"procédural"));});
+            foreach(var (name,scene,stills) in kinds){
+                string folder=Path.Combine(Output,"tv-imm-"+name);float length=0;var frames=new List<float>();
+                list.Add(()=>{Directory.CreateDirectory(folder);File.WriteAllText(Path.Combine(folder,"fps.txt"),CeremonyFps.ToString());
+                    if(!(bool)Call("FilmCeremony",scene))throw new Exception("Cérémonie non lancée : "+scene);length=(float)Call("FilmCeremonyLength");audit.AppendLine(name+" : "+length.ToString("0.0",CultureInfo.InvariantCulture)+" s");});
+                int count=Mathf.CeilToInt(14f*CeremonyFps); // au plus 14 s (scène plus courte : dernières images figées sur sa fin)
+                for(int i=0;i<=count;i++){int index=i;list.Add(()=>{
+                    if(index>0&&(index-1f)/CeremonyFps<=length)CaptureJpg(Path.Combine(folder,"frame-"+(index-1).ToString("0000")+".jpg"));
+                    if(index<count&&(float)index/CeremonyFps<=length)Call("FilmCeremonySeek",Mathf.Min((float)index/CeremonyFps,length-.05f));});}
+                for(int k=0;k<stills.Length;k++){float at=stills[k];foreach(var s in Screens){var screen=s;if(screen.tag=="plie"&&k<stills.Length-1)continue;
+                    list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>Call("FilmCeremonySeek",at));list.Add(()=>{});list.Add(()=>Capture(screen.tag+"-imm-"+name+"-"+at.ToString("0.0",CultureInfo.InvariantCulture)));}}
+                list.Add(()=>{Resize(TvFilmWidth,TvFilmHeight);if(scene=="walkout")Call("CloseScene",false);else Arena.SkipCeremony();});
+            }
             return list;
         }
         static void CaptureJpg(string path)

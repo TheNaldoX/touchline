@@ -57,10 +57,12 @@ namespace Touchline
             public Vector3 Mouth=>head.position+Vector3.up*MouthBelowHead+view.transform.forward*MouthForward;
         }
 
-        Performer coach,journalist;Transform mic;Light key;BroadcastGrade grade;
+        Performer coach,journalist;Transform mic;InterviewHand micHand; // main dédiée du journaliste sur le micro
+        Light key;BroadcastGrade grade;
         readonly List<UnityEngine.Object> owned=new List<UnityEngine.Object>();
         public float questionAt=-1,answerAt=-1,talkUntil=-1; // horloge de la scène (s) : question posée, réponse donnée, fin de la réponse
         public int Triangles{get;private set;}
+        public InterviewHand Hand=>micHand;
         public int DrawCalls{get;private set;}
         public bool Lightweight=>journalist==null;
 
@@ -95,6 +97,7 @@ namespace Touchline
                 set.key.transform.position=new Vector3(SetX+1.3f,2.6f,CoachZ-2.4f);set.key.transform.LookAt(new Vector3(SetX-.2f,1.4f,CoachZ-.3f));
             }
             set.BuildMic(broadcaster,broadcasterInk,code,micLogo);
+            if(set.journalist!=null&&set.journalist.wristR!=null){set.micHand=new InterviewHand(set.transform,set.mic,MicHoldZ,set.journalist.wristR,set.journalist.view.GetComponentInChildren<SkinnedMeshRenderer>());owned.AddRange(set.micHand.Owned);}
             set.Measure();set.Pose(0);
         }
 
@@ -194,6 +197,7 @@ namespace Touchline
         // Pose à l'instant t de la scène (s) : rejouable dans n'importe quel ordre (films). Clip évalué à t, puis couches procédurales.
         public void Pose(float t)
         {
+            micHand?.Restore(); // main d'origine dépliée le temps des calculs de la prise
             bool asking=questionAt>=0&&t>=questionAt&&t<questionAt+AskLength&&!(answerAt>questionAt&&t>=answerAt);
             float talk=Ramp(t,answerAt,talkUntil),ask=asking?Ramp(t,questionAt,questionAt+AskLength):0;
             Animate(coach,t);Animate(journalist,t);
@@ -222,8 +226,8 @@ namespace Touchline
                 Reach(journalist,0,grip-body.forward*WristToGrip+body.right*WristSide,Vector3.down+body.right*.8f-body.forward*.2f,1);
                 OrientHand(journalist,0,micDir);GripPoint=Palm(journalist,0,micDir);
                 Wrap(journalist,0,GripPoint,micDir);Curl(journalist,1,RelaxedCurl,RelaxedThumb);
-                var hand=journalist.wristR;if(mic.parent!=hand)mic.SetParent(hand,true); // solidaire de l'os de la main (RightHand)
-mic.rotation=Quaternion.LookRotation(micDir,-Palm(journalist,0,micDir,true));mic.position=GripPoint-micDir*MicHoldZ;
+                mic.rotation=Quaternion.LookRotation(micDir,-Palm(journalist,0,micDir,true));mic.position=GripPoint-micDir*MicHoldZ; // placé à chaque image (pas d'enfant de l'os : il est replié)
+                micHand?.Attach(mic,journalist.wristR.position-journalist.lower[0].position);
             }else{ // Économie : micro seul, tenu hors champ
                 var target=coachMouth+new Vector3(-.05f,-.03f,-MicDistance);mic.position=target+new Vector3(-.35f,-.25f,-.1f);mic.rotation=Quaternion.LookRotation(target-mic.position,Vector3.up);
             }

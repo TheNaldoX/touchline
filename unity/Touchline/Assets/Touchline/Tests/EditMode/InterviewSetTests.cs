@@ -65,5 +65,19 @@ namespace Touchline.Tests
             Assert.That(Vector3.Distance(c,j),Is.InRange(.9f,1.1f));Assert.AreEqual(0,c.y);Assert.AreEqual(0,j.y);
             Assert.Less(c.z,InterviewSet.BackdropZ-.3f);Assert.Less(j.z,c.z,"journaliste côté terrain (caméra)");
         }
+        // Main du journaliste : main dédiée à doigts séparés autour du manche, main MPFB (moufle) repliée, paume raccordée au poignet.
+        [Test]
+        public void JournalistHoldsTheMicWithSeparateFingers()
+        {
+            var root=new GameObject("Interview test");
+            try{
+                var set=InterviewSet.Build(root.transform,null,"Test",Color.blue,Color.white,Color.black,Color.white,Color.red,"TV",new[]{"TOUCHLINE"},2);
+                set.Pose(3);
+                Assert.IsNotNull(set.Hand,"main dédiée");Assert.Greater(set.Hand.Triangles,1000,"quatre doigts, pouce, paume");
+                Assert.Less(set.Hand.HiddenScale,.01f,"main d'origine repliée dans le poignet");
+                Assert.That(set.Hand.PalmLength,Is.InRange(.04f,.15f),"paume tendue du poignet aux jointures");
+                set.Pose(3.5f);Assert.Less(set.Hand.HiddenScale,.01f,"toujours repliée à l'image suivante");
+            }finally{Object.DestroyImmediate(root);}
+        }
     }
 }

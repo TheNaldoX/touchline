@@ -79,9 +79,13 @@ namespace Touchline
             arena.Paused=true;
             // Immersion : plans bord terrain dans le stade 3D, derrière un fond plus transparent.
             bool pitchside=ImmersionEnabled;tvIntroBackdrop=pitchside?PitchsideBackdropOpacity:TvBackdropOpacity;
-            PlayTvIntro(data,()=>{if(presentationPending)RunPrematchImmersion(()=>{CancelPresentation();StartPresentedMatch();});});
-            if(pitchside){float sign=HomeHalfSign(m);arena.CinematicShot=()=>PitchsideShots.Shot(tvIntroTime,sign);}
-            return true;
+            void Intro(){
+                PlayTvIntro(data,()=>{if(presentationPending)RunPrematchImmersion(()=>{CancelPresentation();StartPresentedMatch();});});
+                if(pitchside&&arena!=null){float sign=HomeHalfSign(m);arena.CinematicShot=()=>PitchsideShots.Shot(tvIntroTime,sign);}
+            }
+            // Immersion : sortie du tunnel (une fois par match, pas en film ni QA à horloge manuelle), puis générique bord terrain.
+            if(pitchside&&!tvIntroManual&&walkoutPlayedFor!=data.key&&ShowWalkout(m,Intro)){walkoutPlayedFor=data.key;return true;}
+            Intro();return true;
         }
         void PlayTvIntro(TvIntroData data,Action done)
         {

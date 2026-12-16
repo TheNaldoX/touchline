@@ -137,6 +137,7 @@ namespace Touchline
             AdvanceAtmosphere(Mathf.Min(.1f,frameDelta));UpdateBowlProbes(frameDelta);
             weatherView?.Advance(Mathf.Min(.1f,frameDelta));
             if(GoalReplayActive){if(!Paused)AdvanceGoalReplay(frameDelta);else ReframeGoalReplayCamera();return;}
+            if(CeremonyFrame(frameDelta))return; // sortie du tunnel, célébration, fin de match (MatchArenaCeremony)
             if(!Paused&&!QuietPresentation)renderBudget?.RecordMatchFrame(frameDelta,MatchCamera.targetTexture,Speed);
             frameDelta=Mathf.Min(.1f,frameDelta);
             if(!Paused){Broadcast.Advance(frameDelta,Speed);if(Broadcast.PauseRequested)Paused=true;}else Broadcast.Refresh();

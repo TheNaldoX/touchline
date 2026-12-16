@@ -104,19 +104,26 @@ namespace Touchline
         {
             var mesh=new Builder();int run=0;
             for(int side=-1;side<=1;side+=2){
-                mesh.Box(new Vector3(0,BoardBase+BoardHeight*.5f,side*SideBoardLine),new Vector3(SideBoardLength,BoardHeight,BoardThickness));
+                // Côté caméra : passage devant le tunnel des joueurs (x=0), entre deux panneaux.
+                float gap=side>0?TunnelGap:0,half=SideBoardLength*.5f;
+                if(gap>0)for(int part=-1;part<=1;part+=2)mesh.Box(new Vector3(part*(half+gap)*.5f,BoardBase+BoardHeight*.5f,side*SideBoardLine),new Vector3(half-gap,BoardHeight,BoardThickness));
+                else mesh.Box(new Vector3(0,BoardBase+BoardHeight*.5f,side*SideBoardLine),new Vector3(SideBoardLength,BoardHeight,BoardThickness));
                 mesh.Box(new Vector3(side*EndBoardLine,BoardBase+BoardHeight*.5f,0),new Vector3(BoardThickness,BoardHeight,EndBoardLength));
-                BoardPanels(mesh,new Vector3(0,0,side*(SideBoardLine-BoardThickness*.5f-PanelInset)),new Vector3(0,0,-side),SideBoardLength,SidePanels,run++);
+                BoardPanels(mesh,new Vector3(0,0,side*(SideBoardLine-BoardThickness*.5f-PanelInset)),new Vector3(0,0,-side),SideBoardLength,SidePanels,run++,gap);
                 BoardPanels(mesh,new Vector3(side*(EndBoardLine-BoardThickness*.5f-PanelInset),0,0),new Vector3(-side,0,0),EndBoardLength,EndPanels,run++);
             }
             return mesh.Build("Perimeter boards");
         }
-        static void BoardPanels(Builder mesh,Vector3 line,Vector3 towardPitch,float length,int count,int run)
+        public const float TunnelGap=1.6f; // m : demi-largeur du passage devant le tunnel (côté caméra)
+        // gap : demi-largeur d'un passage centré (panneaux raccourcis, ou retirés s'ils y tombent entièrement).
+        static void BoardPanels(Builder mesh,Vector3 line,Vector3 towardPitch,float length,int count,int run,float gap=0)
         {
             var right=Vector3.Cross(Vector3.up,-towardPitch);float width=length/count,height=BoardHeight-2*PanelMargin;
             for(int i=0;i<count;i++){
-                var center=line+right*(-length*.5f+(i+.5f)*width)+Vector3.up*(BoardBase+BoardHeight*.5f);
-                mesh.Panel(center,towardPitch,width,height,StadiumAtmosphere.BoardUv(BoardDesign(run,i)));
+                float a=-length*.5f+i*width,b=a+width;
+                if(gap>0){if(a>=-gap&&b<=gap)continue;if(a<gap&&b>gap)a=gap;if(a<-gap&&b>-gap)b=-gap;}
+                var center=line+right*((a+b)*.5f)+Vector3.up*(BoardBase+BoardHeight*.5f);
+                mesh.Panel(center,towardPitch,b-a,height,StadiumAtmosphere.BoardUv(BoardDesign(run,i)));
             }
         }
         public static Mesh TechnicalArea()
