@@ -1,0 +1,5 @@
+# 1 tests en échec
+## Touchline.Tests.MatchBroadcastTests.SaveRestoreCanReconstructPresentationWithoutChangingTheMatch
+  msg: System.IO.DirectoryNotFoundException : Could not find a part of the path "/github/workspace/artifacts/unity/broadcast-save-original.json".
+  at: at Touchline.Tests.MatchBroadcastTests.SaveRestoreCanReconstructPresentationWithoutChangingTheMatch () [0x0010f] @EditMode/MatchBroadcastTests.cs:166
+  out: Saved clock 42.4; phase corner; ball none; fixed start False; restart taker null False |
