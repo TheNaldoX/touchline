@@ -1,0 +1,12 @@
+total 8260
+drwxr-xr-x 4 root root    4096 Dec 16 22:32 .
+drwxr-xr-x 3 root root    4096 Dec 16 21:35 ..
+-rw-r--r-- 1 root root    4231 Dec 16 22:28 audit-progress.txt
+-rw-r--r-- 1 root root    4375 Dec 16 22:32 audit.txt
+-rw-r--r-- 1 root root 3423557 Dec 16 22:15 deplie-imm-but-2.5.png
+-rw-r--r-- 1 root root 3145027 Dec 16 22:20 deplie-imm-but-6.5.png
+-rw-r--r-- 1 root root 1832023 Dec 16 22:19 plie-imm-but-6.5.png
+-rw-r--r-- 1 root root    4826 Dec 16 22:28 progress.txt
+drwxr-xr-x 2 root root    4096 Dec 16 22:04 tv-imm-but
+drwxr-xr-x 2 root root    4096 Dec 16 22:28 tv-imm-fin
+-rw-r--r-- 1 root root    8936 Dec 16 22:32 unity-messages.txt
