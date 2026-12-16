@@ -1,6 +1,6 @@
 compile=skipped
 tests=non lancés
 cache_exact_hit=true
-duree_s=45
+duree_s=44
 commit=eae59d7
 erreurs_cs=0
