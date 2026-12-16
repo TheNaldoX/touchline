@@ -292,7 +292,9 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // Length error of a long aerial ball, as a fraction of its distance for a
  // 0-rated passer; the bias (0–1) below 0.5 makes overhitting more common.
  public const float LongBallLengthError=.8f,LongBallOverhitBias=.35f;
- public const float CrossOverhitScale=.5f,CrossOverhitDepth=2.5f,CrossEndLine=52f; // part des centres aériens trop longs (× 1 − niveau/105), m derrière la ligne de but, m
+ // Un centre trop long finit derrière la ligne (x de 53 à 54 m, la sortie est à 52,61 m) : arrêté à 52 m, il retombait le long de la ligne,
+ // dans le but, en poursuivant sa course latérale (0,07 but par match sans tir).
+ public const float CrossOverhitScale=.5f,CrossOverhitDepth=1f,CrossEndLine=53f; // part des centres aériens trop longs (× 1 − niveau/105), m de profondeur, x (m) de la fin la plus courte
  public const float AerialCrossEndHeight=1.6f,CrossOverhitEndHeight=3.2f,GroundPassEndHeight=.11f; // m : hauteur d'arrivée d'un centre aérien, d'un centre trop long (barre à 2,44 m), d'une passe au sol
  public static float CrossEndHeight(bool cross,bool low,bool overhit)=>!cross||low?GroundPassEndHeight:overhit?CrossOverhitEndHeight:AerialCrossEndHeight;
  public static double[] Dbg=new double[8];float crossDeliveryError;float headerDuelMargin;bool DBG_hdr;void Shoot(Actor p,bool header=false,bool penalty=false,bool freeKick=false)  

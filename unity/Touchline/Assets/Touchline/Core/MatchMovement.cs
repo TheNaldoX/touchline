@@ -178,7 +178,29 @@ namespace Touchline.Core
                 float attackerTime=Space(intercept,1-p.side)/7.5f;
                 if(InOwnArea(p,intercept)&&keeperTime+.15f<attackerTime+RoleSweep(p)){q=intercept;p.intent="sweep";}
             }
+            if(owner==null&&BallPathIntoGoal(p,out var path)){q=path;p.intent="sweep";}
             return AnticipateKeeperShot(p,q);
+        }
+        // Passe non reprise qui file vers le but (elle roule, ou un centre retombe) : le gardien se met sur sa trajectoire.
+        // Resté sur l'axe ballon–centre du but, il le regardait passer à 1,5 m et entrer (0,08 but par match sans tir).
+        public const float KeeperPathMinSpeed=3f;      // m/s vers le but : en dessous, le ballon mourra avant la ligne
+        public const float KeeperPathPostMargin=.5f;   // m au-delà du poteau : trajectoire encore couverte (ballon qui frôle le montant)
+        public const float KeeperPathMaxHeight=2.3f;   // m : au-dessus, ballon hors de portée de prise (même limite que la réception gardien)
+        public const float KeeperPathLineGap=.3f;      // m : le gardien se place devant sa ligne, jamais dessus
+        bool BallPathIntoGoal(Actor keeper,out Point target)
+        {
+            target=default;var b=State.ball;int dir=Direction(keeper.side);
+            // Seulement une passe que personne n'a reprise : une passe encore destinée à un attaquant reste son duel, et un tir dévié ou
+            // repoussé garde son issue (étendue à tout ballon libre, la règle retirait 0,26 but par match au lieu de 0,08).
+            if(b.held||b.kind!="loose"||!b.unreceivedPass||b.goalAttempt||b.height>KeeperPathMaxHeight)return false;
+            float towardGoal=-b.velocity.x*dir;if(towardGoal<KeeperPathMinSpeed)return false;
+            float line=-dir*52.5f,time=(line-b.position.x)/b.velocity.x;if(time<=0)return false;
+            if(Math.Abs(b.position.z+b.velocity.z*time)>3.66f+KeeperPathPostMargin)return false;
+            var along=b.velocity.Normalized;float s=Math.Max(0,Point.Dot(keeper.position-b.position,along));
+            var point=b.position+along*s;
+            if(point.x*dir< -52.5f+KeeperPathLineGap)point=b.position+along*Math.Max(0,(dir*(-52.5f+KeeperPathLineGap)-b.position.x)/along.x);
+            if(!InOwnArea(keeper,point))return false;
+            target=point;return true;
         }
         static bool MovingFootControl(Actor p)
         {

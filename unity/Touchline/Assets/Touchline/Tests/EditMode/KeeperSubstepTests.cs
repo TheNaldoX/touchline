@@ -15,7 +15,8 @@ public static class KeeperSubstepScenarios
         foreach(var p in sim.State.actors)p.sentOff=true;
         keeper=sim.State.actors[side*11];keeper.sentOff=false;return sim;
     }
-    static float Skill(MatchSimulation sim,Actor keeper,string key)=>(float)typeof(MatchSimulation).GetMethod("Skill",Flags).Invoke(sim,new object[]{keeper,key});
+    // Note effective face à une frappe : écart à la moyenne atténué (MatchSimulation.KeeperSaveSkill).
+    static float Skill(MatchSimulation sim,Actor keeper,string key)=>MatchSimulation.KeeperSaveSkill((float)typeof(MatchSimulation).GetMethod("Skill",Flags).Invoke(sim,new object[]{keeper,key}));
     public static object Run(bool enforce=true)
     {
         int count=0,failures=0;var examples=new List<object>();

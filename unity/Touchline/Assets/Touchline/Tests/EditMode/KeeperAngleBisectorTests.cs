@@ -49,6 +49,21 @@ namespace Touchline.Tests
    Assert.AreEqual(sim.Direction(side)*(-52.5f+offset),target.x,.0001f);Assert.AreEqual(8*offset/16,target.z,.0001f);Assert.AreNotEqual("close-angle",keeper.intent);
   }
 
+  // Une passe manquée qui roule vers le but sans être un tir : le gardien se met sur sa trajectoire (avant : il la regardait passer à 1,5 m).
+  [TestCase(0,1)] [TestCase(1,2)]
+  public void KeeperStepsIntoTheLineOfABallRollingIntoHisGoal(int side,int period)
+  {
+   var sim=Prepare(side,period,20,0,out var keeper,out var attacker);int dir=sim.Direction(side);attacker.position=new Point(0,30);
+   sim.State.ball=new BallState{kind="loose",unreceivedPass=true,side=attacker.side,lastTouch=attacker.side,position=new Point(-dir*30,12),velocity=new Point(-dir*12,-12*(12-3f)/(52.5f-30))};
+   var target=Target(sim,keeper);var b=sim.State.ball;var along=b.velocity.Normalized;
+   var offPath=Math.Abs((target.x-b.position.x)*along.z-(target.z-b.position.z)*along.x);
+   Assert.Less(offPath,.01f,"sur la trajectoire");Assert.Greater(target.x*-dir,52.5f-3,"devant son but");Assert.Less(target.x*-dir,52.5f-MatchSimulation.KeeperPathLineGap+.001f,"jamais sur sa ligne");
+   b.velocity=new Point(-dir*12,-12*(12-8f)/(52.5f-30));
+   target=Target(sim,keeper);Assert.Greater(Math.Abs(target.z-(12-(target.x*-dir-30)*(12-8f)/(52.5f-30))),.5f,"un ballon qui sort à côté ne déplace pas le gardien sur sa trajectoire");
+   b.velocity=new Point(-dir*12,-12*(12-3f)/(52.5f-30));b.unreceivedPass=false;
+   target=Target(sim,keeper);Assert.Greater(Math.Abs(target.z-(12-(target.x*-dir-30)*(12-3f)/(52.5f-30))),.5f,"un tir contré ou repoussé garde son issue");
+  }
+
   [TestCase(0,1)] [TestCase(1,2)]
   public void WideOutsideDuelCorridorUsesExistingNearPostCover(int side,int period)
   {
