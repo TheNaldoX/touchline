@@ -1,0 +1,5 @@
+# 1 tests en échec
+## Touchline.Tests.MatchBroadcastTests.SaveRestoreCanReconstructPresentationWithoutChangingTheMatch
+  msg: Expected string length 103447 but was 105681. Strings differ at index 64. Expected: "...uad":[],"awaySquad":[],"seed":45007409,"homeForm":-0.05173..." But was: "...uad":[],"awaySquad":[],"seed":3365389076,"homeForm":-0.051..." --------------------------------------------^
+  at: at Touchline.Tests.MatchBroadcastTests.SaveRestoreCanReconstructPresentationWithoutChangingTheMatch () [0x001cd] @EditMode/MatchBroadcastTests.cs:169
+  out: Saved clock 42.4; phase corner; ball none; fixed start False; restart taker null False |
