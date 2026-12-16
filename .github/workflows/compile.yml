@@ -83,6 +83,8 @@ jobs:
           RUN p="$(command -v unity-editor)" && mv "$p" /usr/bin/unity-editor-real && mv /usr/bin/unity-editor-tee "$p" && chmod +x "$p"
           DOCKER
           sed -i 's/^          //' "$RUNNER_TEMP/Dockerfile"
+          # Docker Hub : tirage anonyme (identifiants du runner refusés en 401 le 2026-12-16).
+          export DOCKER_CONFIG="$RUNNER_TEMP/docker-anon"; mkdir -p "$DOCKER_CONFIG"; echo '{}' > "$DOCKER_CONFIG/config.json"
           docker build -q -t touchline-unity-log:local "$RUNNER_TEMP"
 
       - name: Compilation dans Unity
