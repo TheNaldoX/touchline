@@ -14,7 +14,7 @@ namespace Touchline
         {
             if(arena==null||!arena.Ready||m==null)return false;
             var scene=OpenScene("imm-walkout",done);
-            if(!arena.StartWalkout(HomeHalfSign(m),null)){CloseScene(false);return false;}
+            if(!arena.StartWalkout(HomeHalfSign(m)>=0?1:-1,null)){CloseScene(false);return false;}
             arena.CeremonySeek(0);scene.AddToClassList("imm-scene-3d");
             var screen=new Image{name="imm-walkout-screen",scaleMode=ScaleMode.StretchToFill,pickingMode=PickingMode.Ignore};screen.AddToClassList("imm-screen");scene.Insert(0,screen);
             walkoutScreen=screen;arena.BindViewport(screen);
