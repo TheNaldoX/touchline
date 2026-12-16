@@ -278,6 +278,10 @@ namespace Touchline.Core
         public string restartTaker;
         public bool indirectRestart;
         public List<string> restartWall=new List<string>();
+        // Corner en cours : plan tiré au sort ("" = pas encore tiré) et zones des défenseurs. Sauvegardés pour qu'un match restauré
+        // pendant un corner ne retire pas le plan (ce tirage consommait la graine : match différent après restauration).
+        public string cornerPlan;public int cornerPlanSide=-1;public float cornerZoneUntil;
+        public List<int> cornerZoneGuards=new List<int>();public List<Point> cornerZoneSpots=new List<Point>();
         public int engineVersion=2, possessionSide=-1;
         public float turnoverAt=-100, shotXg;
         public string assistFrom,assistTo;public float assistAt=-100;public int assistSide; // dernière passe vers un partenaire (passeur, receveur, instant, camp) pour créditer la passe décisive

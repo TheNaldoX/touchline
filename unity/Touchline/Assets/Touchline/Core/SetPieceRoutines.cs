@@ -39,7 +39,6 @@ namespace Touchline.Core
         // les bons centreurs visent plus souvent le second poteau, les mauvais jouent plus court. Les autres consignes sont inchangées.
         public const float CornerPlanCentral=.90f,CornerPlanNear=.04f,CornerPlanFar=.04f; // parts du tirage (le reste = court)
         public const float CornerPlanCrossingSkew=.002f; // part déplacée du centre vers le second poteau par point de centre au-dessus de 50
-        string cornerPlan;int cornerPlanSide=-1;
         public static string ChooseCornerPlan(float roll,float crossing)
         {
             float skew=Mathx.Clamp((crossing-50)*CornerPlanCrossingSkew,-.1f,.1f);
@@ -49,8 +48,8 @@ namespace Touchline.Core
         string CornerPlan(int side)
         {
             var routine=Routine(side);if(routine.corner!="mixed")return routine.corner;
-            if(cornerPlan==null||cornerPlanSide!=side){var taker=Find(State.restartTaker);cornerPlanSide=side;cornerPlan=ChooseCornerPlan(Random(),taker!=null?Skill(taker,"crossing"):50);}
-            return cornerPlan;
+            var m=State;if(string.IsNullOrEmpty(m.cornerPlan)||m.cornerPlanSide!=side){var taker=Find(m.restartTaker);m.cornerPlanSide=side;m.cornerPlan=ChooseCornerPlan(Random(),taker!=null?Skill(taker,"crossing"):50);}
+            return m.cornerPlan;
         }
         // Frappe directe « au choix du tireur » : portée (m) selon sa précision sur coup franc (0-100), 27 m à 50 ; un spécialiste tente de plus loin, un tireur moyen préfère centrer ou jouer court.
         public const float FreeKickRangePerSkill=.06f,FreeKickRangeReferenceSkill=50f;
@@ -106,11 +105,10 @@ namespace Touchline.Core
         public const float ZoneSeconds=5f;
         // Zones (m depuis la ligne de but, m depuis l'axe côté corner) : poteau proche, poteau éloigné, 6 m axe / côté proche / côté éloigné, point de penalty, limite.
         static readonly float[][] ZoneSpots={new[]{1.4f,3f},new[]{1.4f,-3f},new[]{5.5f,0f},new[]{5.5f,6f},new[]{5.5f,-6f},new[]{10.5f,0f},new[]{16f,0f}};
-        System.Collections.Generic.Dictionary<int,Point> cornerZone;float cornerZoneUntil;
         public static int ZoneGuardCount(string defence)=>defence=="zonal"?ZonalGuards:defence=="mixed"?MixedZoneGuards:0;
         void SetCornerZones(int side,Point ball)
         {
-            cornerZone=null;int count=ZoneGuardCount(Routine(side).cornerDefence);if(count<=0)return;
+            ClearCornerZones();int count=ZoneGuardCount(Routine(side).cornerDefence);if(count<=0)return;
             var t=Tactic(side);int goalDir=-Direction(1-side);float near=Math.Sign(ball.z+.01f);
             var guards=new System.Collections.Generic.List<int>();
             for(int i=1;i<11;i++){var a=State.actors[side*11+i];if(!a.sentOff&&a.slot>0)guards.Add(side*11+i);}
@@ -118,15 +116,19 @@ namespace Touchline.Core
             if(guards.Count>count)guards.RemoveRange(count,guards.Count-count);
             var spots=new Point[Math.Min(count,ZoneSpots.Length)];for(int k=0;k<spots.Length;k++)spots[k]=new Point(goalDir*(52.5f-ZoneSpots[k][0]),near*ZoneSpots[k][1]);
             var pair=PairMarkers(guards.ConvertAll(i=>State.actors[i].position).ToArray(),spots,200f);
-            cornerZone=new System.Collections.Generic.Dictionary<int,Point>();
             // PairMarkers donne un point par défenseur : les zones restantes restent libres.
-            for(int k=0;k<guards.Count;k++)if(pair[k]>=0)cornerZone[guards[k]]=spots[pair[k]];
-            cornerZoneUntil=State.clock+ZoneSeconds;
+            for(int k=0;k<guards.Count;k++)if(pair[k]>=0){State.cornerZoneGuards.Add(guards[k]);State.cornerZoneSpots.Add(spots[pair[k]]);}
+            State.cornerZoneUntil=State.clock+ZoneSeconds;
         }
         bool ZoneTarget(int index,Actor owner,out Point target)
         {
-            target=default;if(cornerZone==null||State.clock>=cornerZoneUntil||(owner!=null&&owner.side==State.actors[index].side))return false;
-            return cornerZone.TryGetValue(index,out target);
+            target=default;var m=State;if(m.cornerZoneGuards==null||m.cornerZoneSpots==null||m.clock>=m.cornerZoneUntil||(owner!=null&&owner.side==m.actors[index].side))return false;
+            int k=m.cornerZoneGuards.IndexOf(index);if(k<0||k>=m.cornerZoneSpots.Count)return false;target=m.cornerZoneSpots[k];return true;
+        }
+        void ClearCornerZones()
+        {
+            var m=State;if(m.cornerZoneGuards==null)m.cornerZoneGuards=new System.Collections.Generic.List<int>();else m.cornerZoneGuards.Clear();
+            if(m.cornerZoneSpots==null)m.cornerZoneSpots=new System.Collections.Generic.List<Point>();else m.cornerZoneSpots.Clear();
         }
         // Coup de pied arrêté joué court : passe au partenaire le plus proche.
         bool PlayShort(Actor taker,string phase)
