@@ -1,0 +1,6 @@
+compile=failure
+tests=non lancés
+cache_exact_hit=true
+duree_s=372
+commit=59bb7a8
+erreurs_cs=3

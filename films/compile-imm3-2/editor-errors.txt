@@ -1,0 +1,5 @@
+1846:Assets/Touchline/Runtime/WalkoutScene.cs(17,36): error CS1503: Argument 1: cannot convert from 'float' to 'int'
+1851:Assets/Touchline/Runtime/WalkoutScene.cs(17,36): error CS1503: Argument 1: cannot convert from 'float' to 'int'
+1927:Assets/Touchline/Runtime/WalkoutScene.cs(17,36): error CS1503: Argument 1: cannot convert from 'float' to 'int'
+1930:Scripts have compiler errors.
+1933:Scripts have compiler errors.
