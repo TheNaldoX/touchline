@@ -19,9 +19,11 @@ namespace Touchline
         // Exposition (IL) qui compense l'assombrissement des tons moyens par ACES ; contraste et saturation en échelles URP (−100…100).
         // Réglé hors ligne sur une image de film (ACES appliqué à l'image d'avant) : même éclat des blancs et
         // des tribunes, ombre du toit non écrasée (contraste négatif = pied de courbe relevé).
-        const float DayExposure=1.55f,DayContrast=-12,DaySaturation=14,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
+        const float DayExposure=1.55f,DayContrast=-8,DaySaturation=14,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
         const float NightExposure=1.45f,NightContrast=6,NightSaturation=8; // soir : contraste « projecteurs » (tribunes sombres, pelouse éclairée), verts moins vifs
         const float BloomThreshold=1.05f,BloomIntensity=.35f,BloomScatter=.55f;
+        // Jour, qualité haute seulement : halo très léger des blancs au soleil (maillots, ballon, lignes), comme un objectif de diffusion.
+        const float DayBloomThreshold=1.3f,DayBloomIntensity=.12f,DayBloomScatter=.5f;
         const float VignetteIntensity=.2f,VignetteSmoothness=.45f; // bords de l'image légèrement assombris (objectif de caméra)
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
         const float DofStart=85f,DofEnd=190f,DofMaxRadius=.8f;
@@ -37,7 +39,7 @@ namespace Touchline
             grade.Apply();return grade;
         }
         public static bool Enabled(int quality)=>quality>LowQuality;
-        // Résumé du profil (tests sans référence à URP) : tonemapping ACES, profondeur de champ active, bloom présent.
+        // Résumé du profil (tests sans référence à URP) : tonemapping ACES, profondeur de champ active, bloom actif hors qualité haute (soir seulement).
         public static (bool aces,bool depthOfField,bool bloom) Describe(bool night)
         {
             var p=Profile(night);
@@ -53,10 +55,9 @@ namespace Touchline
             colour.postExposure.Override(night?NightExposure:DayExposure);
             profile.Add<Tonemapping>(true).mode.Override(TonemappingMode.ACES);
             var vignette=profile.Add<Vignette>(true);vignette.intensity.Override(VignetteIntensity);vignette.smoothness.Override(VignetteSmoothness);
-            if(night){
-                var bloom=profile.Add<Bloom>(true);bloom.threshold.Override(BloomThreshold);bloom.intensity.Override(BloomIntensity);bloom.scatter.Override(BloomScatter);
-                bloom.highQualityFiltering.Override(false);bloom.downscale.Override(BloomDownscaleMode.Quarter); // pyramide réduite : coût mobile limité
-            }else profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature);
+            var bloom=profile.Add<Bloom>(true);bloom.threshold.Override(night?BloomThreshold:DayBloomThreshold);bloom.intensity.Override(night?BloomIntensity:DayBloomIntensity);bloom.scatter.Override(night?BloomScatter:DayBloomScatter);
+            bloom.highQualityFiltering.Override(false);bloom.downscale.Override(BloomDownscaleMode.Quarter); // pyramide réduite : coût mobile limité
+            if(!night){bloom.active=false;profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature);} // jour : bloom activé par Apply en qualité haute
             var dof=profile.Add<DepthOfField>(true);dof.mode.Override(DepthOfFieldMode.Gaussian);dof.gaussianStart.Override(DofStart);dof.gaussianEnd.Override(DofEnd);
             dof.gaussianMaxRadius.Override(DofMaxRadius);dof.highQualitySampling.Override(false);dof.active=false; // activée par Apply en qualité haute
             return profile;
@@ -76,6 +77,7 @@ namespace Touchline
         {
             int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality);
             if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)&&dof.active!=(quality>=HighQuality))dof.active=quality>=HighQuality;
+            if(!Night&&profile!=null&&profile.TryGet<Bloom>(out var bloom)&&bloom.active!=(quality>=HighQuality))bloom.active=quality>=HighQuality;
             if(volume!=null&&volume.enabled!=on)volume.enabled=on;
             if(target!=null){var data=target.GetUniversalAdditionalCameraData();if(data.renderPostProcessing!=on)data.renderPostProcessing=on;}
         }

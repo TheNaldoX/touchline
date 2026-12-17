@@ -228,7 +228,7 @@ namespace Touchline
         static readonly Color BallWhite=new Color(.94f,.94f,.92f); // ballon : blanc propre, plus vif que la peinture des lignes
         const float BallSmoothness=.62f; // cuir synthétique verni : reflet net du soleil et des projecteurs
  // peinture laquée des montants (reflet net)
-        static readonly Color LightStripe=new Color(.16f,.36f,.1f),DarkStripe=new Color(.11f,.28f,.07f); // tonte (avant grain) : vert franc peu bleuté, bandes contrastées (écart ≈ 22 %) lisibles en vue de diffusion
+        static readonly Color LightStripe=new Color(.235f,.44f,.11f),DarkStripe=new Color(.21f,.395f,.095f); // tonte (avant grain, sRGB) : vert jaune clair de diffusion ; écart ≈ 27 % en linéaire (l'ancien 29 % sRGB faisait ×1,7 : bandes sombres bouchées)
         // Gazon à l'ombre du toit (Unlit, sans lumière bleue du ciel) : moins saturé, sinon vert fluo une fois étalonné.
         const float ShadeTurfDesaturation=.35f; // part de gris de même luminance
         static Color ShadeTurf(Color c){float l=.3f*c.r+.59f*c.g+.11f*c.b;var r=Color.Lerp(c,new Color(l,l,l,c.a),ShadeTurfDesaturation);r.a=c.a;return r;}
