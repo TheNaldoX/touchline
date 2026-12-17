@@ -1,0 +1,3 @@
+
+1582/1582 tests réussis en 53s
+exit=0
