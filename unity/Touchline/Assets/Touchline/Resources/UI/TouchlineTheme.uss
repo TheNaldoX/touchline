@@ -323,3 +323,19 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .tl-item-copy > .tl-form { margin-top: 4px; }
 .calendar-standings .tl-table-row { min-height: 44px; margin: 0; border-radius: 0; background-color: rgba(0,0,0,0); border-width: 0; border-bottom-width: 1px; }
 .tac-system .tl-item { margin-bottom: 6px; }
+
+/* Notes de match (feat/notes-match) : pastille colorée selon la note sur 10, ligne du journal, filtre de compétition. */
+.tl-note { min-width: 40px; height: 24px; padding: 0 6px; border-radius: 8px; font-size: 13px; -unity-text-align: middle-center; color: var(--tl-on-accent); -unity-font-definition: url("Fonts/Inter-Bold.ttf"); flex-shrink: 0; }
+.tl-note-great { background-color: var(--tl-lime); }
+.tl-note-good { background-color: var(--tl-blue); }
+.tl-note-mid { background-color: var(--tl-text-soft); }
+.tl-note-low { background-color: var(--tl-orange); }
+.tl-note-bad { background-color: var(--tl-red); }
+.tl-note-row { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: space-between; min-height: 40px; padding: 4px 0; border-bottom-width: 1px; border-bottom-color: var(--tl-border); }
+.tl-note-copy { flex-grow: 1; flex-shrink: 1; min-width: 0; margin-right: 8px; }
+.tl-note-title { font-size: 14px; color: var(--tl-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-note-sub { font-size: 11px; color: var(--tl-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tl-note-filters { flex-direction: row; flex-wrap: wrap; margin: 4px 0 8px 0; }
+.tl-note-filters Button { min-height: 36px; margin: 0 6px 6px 0; padding: 0 12px; }
+.tl-note-summary { flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+.tl-note-summary .tl-note { margin-right: 8px; }

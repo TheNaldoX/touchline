@@ -7,7 +7,9 @@ namespace Touchline
     {
         public bool active;
         public float weight;
-        public bool Same(KeeperReadinessSample other)=>active==other.active&&weight==other.weight;
+        public float load;   // 0-1 : appui de pré-plongeon (accroupi, écart des pieds, transfert de poids) quand la frappe arrive
+        public Point aim;    // point d'arrivée de la frappe (mètres, repère du terrain), valide si load>0
+        public bool Same(KeeperReadinessSample other)=>active==other.active&&weight==other.weight&&load==other.load&&(load<=0||aim.x==other.aim.x&&aim.z==other.aim.z);
     }
 
     // Presentation only. No trajectory result, contact reach or goalkeeper AI
@@ -18,6 +20,9 @@ namespace Touchline
         static bool Finite(Point value)=>Finite(value.x)&&Finite(value.z);
         static float Clamp01(float value)=>Math.Max(0,Math.Min(1,value));
         static float Smooth(float value){value=Clamp01(value);return value*value*(3-2*value);}
+        public const float LoadWindowSeconds=.6f; // s : durée avant l'arrivée de la frappe sur laquelle le gardien s'appuie
+        // Rampe continue 0 -> 1 sur les LoadWindowSeconds précédant l'arrivée de la frappe.
+        public static float LoadFor(float secondsToArrival)=>Smooth(1-secondsToArrival/LoadWindowSeconds);
         public static KeeperReadinessSample Evaluate(MatchState state,Actor actor,float alpha,bool claimActive=false)
         {
             if(state==null||actor==null||state.ball==null||actor.slot!=0||actor.sentOff||actor.injured||actor.controlTime>0||claimActive||
@@ -38,7 +43,10 @@ namespace Touchline
                 // A shot aimed away from this keeper adds no strike readiness.
                 if(Point.Dot(travel,toward)>0&&Point.Distance(b.end,keeper)<12)weight+=.25f*proximity;
             }
-            return new KeeperReadinessSample{active=true,weight=Clamp01(weight)};
+            float load=0;var aim=default(Point);
+            if(opponent&&b.kind=="shot"&&Finite(b.start)&&Finite(b.end)&&Finite(b.elapsed)&&Finite(b.duration)&&b.duration>0&&
+                Point.Dot(b.end-b.start,keeper-ball)>0&&Point.Distance(b.end,keeper)<12){load=LoadFor(b.duration-b.elapsed);aim=b.end;}
+            return new KeeperReadinessSample{active=true,weight=Clamp01(weight),load=load,aim=aim};
         }
     }
 

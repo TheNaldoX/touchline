@@ -70,8 +70,9 @@ namespace Touchline.Tests
             var go=new GameObject("TV context test");try{var c=go.AddComponent<Camera>();c.aspect=aspect;c.fieldOfView=46;
                 BroadcastFraming.Apply(c,new Vector3(8,.6f,5),new Vector3(8,.11f,5),false,false,1,1);
                 // Portrait : la largeur gardée passe de ±12 à ±PortraitLaneHalfWidth m pour des joueurs lisibles ; la longueur (±18 m) reste exigée.
-                float width=aspect<.8f?BroadcastFraming.PortraitLaneHalfWidth:12;
-                for(int x=-1;x<=1;x+=2)for(int z=-1;z<=1;z+=2)Check(c,new Vector3(8+x*18,.6f,5+z*width));
+                // Paysage (rendu TV) : couloirs resserrés à ±LaneHalfLength × ±LaneHalfWidth m (joueurs plus grands à l'écran).
+                float width=aspect<.8f?BroadcastFraming.PortraitLaneHalfWidth:BroadcastFraming.LaneHalfWidth,length=aspect<.8f?BroadcastFraming.PortraitLaneHalfLength:BroadcastFraming.LaneHalfLength;
+                for(int x=-1;x<=1;x+=2)for(int z=-1;z<=1;z+=2)Check(c,new Vector3(8+x*length,.6f,5+z*width));
                 if(aspect<.8f)Assert.Greater(Mathf.Abs((c.WorldToViewportPoint(new Vector3(26,0,5))-c.WorldToViewportPoint(new Vector3(-10,0,5))).y),.3f);
             }finally{Object.DestroyImmediate(go);}
         }

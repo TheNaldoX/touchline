@@ -18,17 +18,23 @@ namespace Touchline.Core
     // Ce qu'un joueur a fait dans un match (entrée de la note).
     public sealed class PlayerMatchLine
     {
-        public string id;public int minutes,goals,ownGoals,assists,keyPasses,yellows,reds,saves,tackles,conceded;public float xgShot;public bool cleanSheet;public int result; // result : 1 victoire, 0 nul, -1 défaite
+        public string id;public int minutes,goals,ownGoals,assists,keyPasses,yellows,reds,saves,tackles,conceded;
+        public int clearances,claims,fouls,miscontrols,errors;   // dégagements/blocs, sorties du gardien, fautes commises, mauvais contrôles, erreurs menant à un but
+        public float xgShot;public bool cleanSheet;public int result; // result : 1 victoire, 0 nul, -1 défaite
         public float rating;
     }
 
     public static class PlayerStats
     {
-        // Note de match 0-10 simple, sans rien d'aléatoire : base 6, bonus/malus pour les actions, réduits pour un temps de jeu court.
-        public const float BaseRating=6f,GoalBonus=1.1f,DefenderGoalBonus=1.4f,AssistBonus=.7f,ShotChanceBonus=.5f,TackleBonus=.1f,TackleCap=.6f,KeyPassBonus=.12f,KeyPassCap=.5f,
+        // Note de match 0-10 façon Football Manager, sans aléatoire : base 6, contributions pondérées par poste (GK, DF, MF, FW), réduites pour un temps de jeu court.
+        // Calibrée pour une moyenne ~6,6-6,9, l'homme du match souvent ≥ 8 et peu de notes < 5 (voir PlayerStatsTests et SeasonSim --notes).
+        public const float BaseRating=6f,GoalBonus=1.1f,DefenderGoalBonus=1.4f,AssistBonus=.7f,ShotChanceBonus=.5f,
+            TackleBonus=.1f,TackleCap=.6f,KeyPassBonus=.12f,KeyPassCap=.5f,
             SaveBonus=.2f,SaveCap=1.4f,ConcededMalus=.25f,DefenderConcededMalus=.15f,CleanSheetBonus=.6f,ResultBonus=.3f,YellowMalus=.3f,RedMalus=1.5f,OwnGoalMalus=.8f,
-            MinRating=3f,MaxRating=10f,FullWeightMinutes=60f;
+            ClearanceBonus=.08f,ClearanceCap=.4f,ClaimBonus=.05f,ClaimCap=.3f,FoulMalus=.08f,FoulCap=.4f,MiscontrolMalus=.05f,MiscontrolCap=.3f,ErrorMalus=.9f,
+            PresenceBonus=.35f,MinRating=3f,MaxRating=10f,FullWeightMinutes=60f;
         public const int MinMinutesForRating=1,MinAppsForRanking=3;
+        public const float ErrorWindowSeconds=10f;   // un mauvais contrôle suivi d'un but adverse dans ce délai est une erreur menant au but
 
         public static string Group(string position)=>FrontOfficeLegends.Group(position);
 
@@ -38,17 +44,20 @@ namespace Touchline.Core
             d+=l.goals*(df||gk?DefenderGoalBonus:GoalBonus)+l.assists*AssistBonus+l.xgShot*ShotChanceBonus;
             d+=Math.Min(TackleCap,l.tackles*TackleBonus);
             d+=Math.Min(KeyPassCap,Math.Max(0,l.keyPasses-l.assists)*KeyPassBonus);   // la passe décisive est déjà payée par AssistBonus
-            if(gk)d+=Math.Min(SaveCap,l.saves*SaveBonus);
+            if(df)d+=Math.Min(ClearanceCap,l.clearances*ClearanceBonus);
+            if(gk){d+=Math.Min(SaveCap,l.saves*SaveBonus)+Math.Min(ClaimCap,l.claims*ClaimBonus);}
             if(gk||df){d-=l.conceded*(gk?ConcededMalus:DefenderConcededMalus);if(l.cleanSheet)d+=CleanSheetBonus;}
+            d-=Math.Min(FoulCap,l.fouls*FoulMalus)+Math.Min(MiscontrolCap,l.miscontrols*MiscontrolMalus)+l.errors*ErrorMalus;
             d+=l.result*ResultBonus-l.yellows*YellowMalus-l.reds*RedMalus-l.ownGoals*OwnGoalMalus;
             d*=Math.Min(1f,l.minutes/FullWeightMinutes);
+            d+=PresenceBonus*Math.Min(1f,l.minutes/FullWeightMinutes);
             return Mathx.Clamp(BaseRating+d,MinRating,MaxRating);
         }
 
         // Lignes de match du côté `side` : titulaires = les 11 premiers de `used` pour le côté 0 (les suivants pour le côté 1), remplaçants et exclusions lus dans les évènements.
         public static List<PlayerMatchLine> FromMatch(IList<string> used,IList<MatchEvent> events,int side,float duration,int goalsFor,int goalsAgainst,Func<string,string> groupOf)
         {
-            var lines=new Dictionary<string,PlayerMatchLine>();var start=new Dictionary<string,float>();var end=new Dictionary<string,float>();
+            var lines=new Dictionary<string,PlayerMatchLine>();var slips=new List<(string id,float time)>();var start=new Dictionary<string,float>();var end=new Dictionary<string,float>();
             for(int i=0;i<11&&side*11+i<used.Count;i++){var id=used[side*11+i];lines[id]=new PlayerMatchLine{id=id};start[id]=0;}
             foreach(var e in events){
                 if(e.side!=side&&e.kind!="goal")continue;
@@ -61,11 +70,18 @@ namespace Touchline.Core
                     case "yellow":if(e.player!=null&&lines.TryGetValue(e.player,out var y))y.yellows++;break;
                     case "save":if(e.player!=null&&lines.TryGetValue(e.player,out var s))s.saves++;break;
                     case "tackle":case "interception":if(e.player!=null&&lines.TryGetValue(e.player,out var t))t.tackles++;break;
+                    case "clearance":case "block":if(e.player!=null&&lines.TryGetValue(e.player,out var cl))cl.clearances++;break;
+                    case "claim":if(e.player!=null&&lines.TryGetValue(e.player,out var cm))cm.claims++;break;
+                    case "foul":if(e.player!=null&&lines.TryGetValue(e.player,out var fo))fo.fouls++;break;
+                    case "miscontrol":if(e.player!=null&&lines.TryGetValue(e.player,out var mc)){mc.miscontrols++;slips.Add((e.player,e.time));}break;
                     case "shot":if(e.player!=null&&lines.TryGetValue(e.player,out var h))h.xgShot+=e.xg;if(!string.IsNullOrEmpty(e.keyPass)&&lines.TryGetValue(e.keyPass,out var kp))kp.keyPasses++;break;
                     case "goal":
                         if(string.IsNullOrEmpty(e.player))break;
                         bool own=e.text!=null&&e.text.Contains("propre but");   // e.side = camp qui marque ; en cas de contre son camp, le joueur est dans l'autre camp
                         if(own){if(e.side!=side&&lines.TryGetValue(e.player,out var o))o.ownGoals++;}
+                        else if(e.side!=side){   // but encaissé : le dernier mauvais contrôle récent est une erreur
+                            for(int k=slips.Count-1;k>=0;k--)if(e.time-slips[k].time>=0&&e.time-slips[k].time<=ErrorWindowSeconds){if(lines.TryGetValue(slips[k].id,out var er))er.errors++;slips.RemoveAt(k);break;}
+                        }
                         else if(e.side==side){
                             if(lines.TryGetValue(e.player,out var g))g.goals++;
                             if(!string.IsNullOrEmpty(e.assist)&&lines.TryGetValue(e.assist,out var a))a.assists++;
@@ -120,7 +136,9 @@ namespace Touchline.Core
             bool home=f.home==club;int gf=match.score[home?0:1],ga=match.score[home?1:0];
             string GroupOf(string id)=>PlayerStats.Group(db.Find(id)?.position);
             var lines=PlayerStats.FromMatch(match.used,match.events,0,match.HalfDuration*2f,gf,ga,GroupOf);
-            foreach(var l in lines){var p=db.Find(l.id);if(p==null||p.team!=club)continue;PlayerStats.Add(playerStats,l,p.name,club,GroupOf(l.id),world.year);}
+            var mine=new List<PlayerMatchLine>();
+            foreach(var l in lines){var p=db.Find(l.id);if(p==null||p.team!=club)continue;PlayerStats.Add(playerStats,l,p.name,club,GroupOf(l.id),world.year);mine.Add(l);}
+            NoteManagedMatch(f,home?f.away:f.home,mine);
             RecordOpponentStats(db,f,PlayerStats.FromMatch(match.used,match.events,1,match.HalfDuration*2f,ga,gf,GroupOf));
             return lines;
         }

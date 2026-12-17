@@ -48,7 +48,8 @@ namespace Touchline
     }
     public sealed partial class PlayerView
     {
-        bool contactLeft;float breathPhase,accelerationLean;
+        bool contactLeft;float breathPhase,accelerationLean,turnLean;
+        readonly LocomotionTurnLean turnLeanPresentation=new LocomotionTurnLean();
         readonly LocomotionAcceleration accelerationPresentation=new LocomotionAcceleration();
         readonly KeeperReadinessPresentation keeperReadinessPresentation=new KeeperReadinessPresentation();
         readonly Vector3[] handAxes=new Vector3[2];
@@ -67,6 +68,8 @@ namespace Touchline
         readonly bool[] signalClap=new bool[2];
         Vector3 uprightContactPush;
         bool mecanimHasReadinessContext;
+        const float KeeperLoadDrop=.06f,KeeperLoadShift=.07f,KeeperLoadStance=.05f,KeeperLoadHands=.08f; // m : abaissement, transfert de poids, écart de chaque pied, ouverture de chaque main
+        const float KeeperLoadLean=6,KeeperLoadSideMetres=1.5f,KeeperLoadRoll=7,KeeperLoadReach=.10f; // ° de roulis vers la frappe ; m de la main côté frappe vers l'extérieur
         void MecanimLocomotionContext(Actor actor,float dt,bool reset,PlayerMotionContext context)
         {
             float speed=actor.velocity.Length;
@@ -74,20 +77,65 @@ namespace Touchline
             float readiness=keeperReadinessPresentation.Sample(context.keeperReadiness,dt,context.hasSimulationClock,context.simulationClock,reset);
             if(reset)mecanimHasReadinessContext=false;
             mecanimHasReadinessContext|=context.keeperReadiness.active;
+            if(actor.action=="kick"&&actor.slot!=0&&context.reaction==0){
+                // Le buste accompagne la livraison selon sa distance (passe courte : vers l'avant ; longue balle : cabré).
+                float kickElapsed=Mathf.Clamp(.64f-actor.actionTime,0,.64f);
+                bones["spine02"].localRotation*=Quaternion.Euler(KickDistanceLean.Degrees(Point.Distance(actor.position,actor.actionTarget),kickElapsed),0,0);
+            }
+            if(actor.slot==0&&(actor.action=="keeper-throw"||actor.action=="keeper-roll")&&context.reaction==0){
+                // Relance : armé en arrière avant le lâcher, suivi vers l'avant ensuite, amplitude selon la distance visée.
+                float progress=1-actor.actionTime/MatchSimulation.KeeperDistributionDuration;
+                bones["spine02"].localRotation*=Quaternion.Euler(KeeperDistributionLean.Degrees(Point.Distance(actor.position,actor.actionTarget),progress,MatchSimulation.KeeperDistributionContact/MatchSimulation.KeeperDistributionDuration),0,0);
+            }
+            if(actor.slot!=0&&context.reaction==0){
+                // Contrôle du pied : le buste se penche sur le ballon ; duel debout : l'épaule part vers l'adversaire.
+                if(actor.action=="control"&&actor.actionKind=="control-foot")
+                    bones["spine02"].localRotation*=Quaternion.Euler(ContactLean.FootControl(1-actor.actionTime/.30f),0,0);
+                else if(actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel)
+                    bones["spine02"].localRotation*=Quaternion.Euler(ContactLean.StandingDuel(1-actor.actionTime/(MatchSimulation.TacklePreparation+.3f)),0,0);
+            }
+            if(actor.slot==0&&actor.action=="dive"&&context.reaction==0){
+                // Plongeon : le tronc s'incurve vers le ballon (portée), puis se plie légèrement à la réception (amorti).
+                float diveSide=Mathf.Sign(transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,0,actor.actionTarget.z)).x);
+                var dive=KeeperDiveStretch.Degrees(1-actor.actionTime/1.2f);
+                bones["spine02"].localRotation*=Quaternion.Euler(dive.y,0,-diveSide*dive.x);
+            }
             if(actor.action!="idle"&&actor.action!="run"||context.reaction!=0||context.keeperClaim.active)return;
             // Preserve the captured lower body: acceleration tips the torso,
             // not the physical root or the planted feet.
-            bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f,0,0);
+            turnLean=turnLeanPresentation.Sample(actor.angle,speed,dt,context.hasSimulationClock,context.simulationClock,reset);
+            // Gîte vers l'intérieur du virage (roulis du buste, bassin et appuis inchangés).
+            bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f,0,-turnLean);
+            if(!reset&&dt>.0001f&&speed>=LocomotionSwingClearance.MinSpeed&&actor.action=="run")
+            {
+                // Dégagement du pied qui balance : vitesse du pied dans le monde mesurée depuis l'image précédente (pose finale).
+                for(int i=0;i<2;i++){
+                    var limb=Limb(Sides[i]);var foot=limb.foot.position;var step=foot-previousFeet[i];step.y=0;
+                    float lift=LocomotionSwingClearance.Lift(step.magnitude/dt,foot.y/Mathf.Max(.01f,transform.localScale.y));
+                    if(lift<=.001f)continue;var rotation=limb.foot.rotation;
+                    SolveCapturedSupport(Sides[i],foot+Vector3.up*(lift*transform.localScale.y),limb.lowerLeg.position-limb.upperLeg.position);limb.foot.rotation=rotation;
+                }
+            }
             if(actor.slot!=0||!mecanimHasReadinessContext||speed>=2.5f)return;
             readiness*=1-Mathf.InverseLerp(1,2.5f,speed);
             var left=Limb("L");var right=Limb("R");
             var lf=left.foot.position;var rf=right.foot.position;var lr=left.foot.rotation;var rr=right.foot.rotation;
-            body.localPosition+=Vector3.down*(.085f*readiness); // metres: same contextual crouch as the procedural presentation.
-            bones["spine02"].localRotation*=Quaternion.Euler(10*readiness,0,0);
+            // Appui de pré-plongeon (split step) : plus bas, pieds écartés, poids transféré vers le côté de la frappe, bras plus ouverts.
+            float load=Mathf.Clamp01(context.keeperReadiness.load)*(1-Mathf.InverseLerp(1,2.5f,speed));
+            float side=0;
+            if(load>0)side=Mathf.Clamp(transform.InverseTransformPoint(new Vector3(context.keeperReadiness.aim.x,0,context.keeperReadiness.aim.z)).x/KeeperLoadSideMetres,-1,1);
+            // Pas chassés : le buste penche et les pieds s'écartent dans le sens du déplacement latéral.
+            float lateralSpeed=transform.InverseTransformDirection(new Vector3(actor.velocity.x,0,actor.velocity.z)).x;
+            bones["spine02"].localRotation*=Quaternion.Euler(0,0,-KeeperShuffle.RollDegrees(lateralSpeed)*readiness);
+            lf+=transform.right*(KeeperShuffle.Widen(lateralSpeed)*readiness);rf-=transform.right*(KeeperShuffle.Widen(lateralSpeed)*readiness);
+            body.localPosition+=Vector3.down*(.085f*readiness+KeeperLoadDrop*load)+Vector3.right*(side*KeeperLoadShift*load); // metres: same contextual crouch as the procedural presentation.
+            bones["spine02"].localRotation*=Quaternion.Euler(10*readiness+KeeperLoadLean*load,0,-side*KeeperLoadRoll*load); // le buste penche du côté de la frappe
+            lf+=transform.right*(KeeperLoadStance*load);rf-=transform.right*(KeeperLoadStance*load);
             SolveCapturedSupport("L",lf,left.lowerLeg.position-left.upperLeg.position);left.foot.rotation=lr;
             SolveCapturedSupport("R",rf,right.lowerLeg.position-right.upperLeg.position);right.foot.rotation=rr;
-            SolveArm("L",Vector3.Lerp(left.wrist.position,transform.TransformPoint(new Vector3(.37f,.95f,.27f)),readiness));
-            SolveArm("R",Vector3.Lerp(right.wrist.position,transform.TransformPoint(new Vector3(-.37f,.95f,.27f)),readiness));
+            float handsOut=KeeperLoadHands*load;
+            SolveArm("L",Vector3.Lerp(left.wrist.position,transform.TransformPoint(new Vector3(.37f+handsOut+Mathf.Max(0,side)*KeeperLoadReach*load,.95f+Mathf.Max(0,side)*.08f*load,.27f)),Mathf.Max(readiness,load)));
+            SolveArm("R",Vector3.Lerp(right.wrist.position,transform.TransformPoint(new Vector3(-.37f-handsOut-Mathf.Max(0,-side)*KeeperLoadReach*load,.95f+Mathf.Max(0,-side)*.08f*load,.27f)),Mathf.Max(readiness,load)));
         }
         void MecanimUprightContact(Actor actor,float dt,bool reset,PlayerMotionContext context)
         {

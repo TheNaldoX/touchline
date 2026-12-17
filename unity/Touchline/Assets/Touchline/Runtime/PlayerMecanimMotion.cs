@@ -62,7 +62,8 @@ namespace Touchline
         const int IdleInput=0,JogInput=1,DribbleInput=2,RunInput=3,SprintInput=4,JogBackInput=5,RunBackInput=6,StrafeLeftInput=7,StrafeRightInput=8,ActionInput=9,JogSlowInput=11,JogFastInput=12,RunSlowInput=13,RunFastInput=14,MixerInputs=15;
         const float LoopRateMin=.7f,LoopRateMax=2.6f; // cadence relative ; au-delà, le verrouillage des pieds absorbe l'écart
         const float MoveBlendFrom=.25f,MoveBlendTo=1.3f;     // m/s : de l'arrêt à la course
-        const float ActionFadeIn=.10f,ActionFadeOut=.22f;     // s
+        const float StrikeFadeOut=.40f;                        // s : le suivi du geste de frappe (jambe qui passe devant) finit avant le retour a la course
+        const float ActionFadeIn=.10f,ActionFadeOut=.28f;     // s ; sortie plus longue (.22 : retour sec à la course après passe ou frappe)
         const float FallFadeIn=.55f; // s: a full-body drop needs longer than a foot delivery, including tall players at 30Hz.
         const float FallGroundFade=.30f,FallRecoveryFade=.35f; // s: matched outgoing/incoming fades; finish trip before the recovery slot is reused.
         const float LocomotionBlendRate=8f;                  // 1/s : lissage arrêt/course/conduite
@@ -214,6 +215,8 @@ namespace Touchline
 
         // Retourne false si l'animation capturée n'est pas disponible (repli procédural).
         // Exact exponential response keeps reversals continuous at 30, 60 and 120 Hz.
+        // Poids de la locomotion (0 arrêt, 1 jog) : linéaire en vitesse pour que le pied du clip avance comme le corps (l'ancien SmoothStep sous-pesait le milieu de la rampe).
+        public static float MoveBlendTarget(float speed)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(MoveBlendFrom,MoveBlendTo,speed));
         public static float StrafeBlend(float current,float target,float dt)=>Mathf.Lerp(current,Mathf.Clamp01(target),1-Mathf.Exp(-Mathf.Max(0,dt)*LocomotionBlendRate));
         bool MecanimRender(Actor actor,float remaining,float dt,bool reset,float poseSpeed,PlayerMotionContext context)
         {
@@ -223,9 +226,9 @@ namespace Touchline
             if(!UseMecanim||!EnsureMecanimGraph(actor.slot==0))return false;leftFootedNow=leftFooted;mecanimPoseSpeed=poseSpeed;
             PrepareCapturedReception(actor,dt,reset,context);
             PrepareCapturedSlide(actor,reset);
-            if(reset){moveBlend=Mathf.SmoothStep(0,1,Mathf.InverseLerp(MoveBlendFrom,MoveBlendTo,poseSpeed));dribbleBlend=carrying?1:0;}
+            if(reset){moveBlend=MoveBlendTarget(poseSpeed);dribbleBlend=carrying?1:0;}
             float k=1-Mathf.Exp(-dt*LocomotionBlendRate);
-            moveBlend=Mathf.Lerp(moveBlend,Mathf.SmoothStep(0,1,Mathf.InverseLerp(MoveBlendFrom,MoveBlendTo,poseSpeed)),k);
+            moveBlend=Mathf.Lerp(moveBlend,MoveBlendTarget(poseSpeed),k);
             dribbleBlend=Mathf.Lerp(dribbleBlend,carrying?1:0,k);
             float Rate(float natural)=>Mathf.Clamp(poseSpeed/natural,LoopRateMin,LoopRateMax);
             jogPlayable.SetSpeed(Rate(JogNaturalSpeed));dribblePlayable.SetSpeed(Rate(DribbleNaturalSpeed));runPlayable.SetSpeed(Rate(RunNaturalSpeed));sprintPlayable.SetSpeed(Rate(SprintNaturalSpeed));
@@ -307,14 +310,14 @@ namespace Touchline
                 // Grounded and standing-up phases crossfade at the same rate,
                 // avoiding an abrupt pelvis lift when the new phase takes over.
                 float fadeIn=actionClip=="Soccer Trip"?FallFadeIn:actionClip==FallenClip?FallGroundFade:actionClip==StandUpClip?FallRecoveryFade:ActionFadeIn;
-                float fadeOut=actionClip=="Soccer Trip"?FallGroundFade:actionClip==FallenClip||actionClip==StandUpClip?FallRecoveryFade:ActionFadeOut;
+                float fadeOut=actionClip=="Soccer Trip"?FallGroundFade:actionClip==FallenClip||actionClip==StandUpClip?FallRecoveryFade:PersonalStrike(actionClip)?StrikeFadeOut:ActionFadeOut;
                 float target=actionLive[i]?1:0;float rate=actionLive[i]?1/fadeIn:1/fadeOut;
                 actionWeights[i]=Mathf.MoveTowards(actionWeights[i],target,rate*dt);
                 if(celebrating&&i==activeAction){
                     // The turning clip needs a longer entry when joined after
                     // a shot, so its rotated pelvis does not snap into place.
                     float entrySeconds=actionClip==CapturedTurnCelebration?.55f:actionClip==KneeSlideClip?.4f:.25f;
-                    actionWeights[i]=Mathf.SmoothStep(0,1,(context.reactionTime-celebrationEntryTime)/entrySeconds)*(1-Mathf.SmoothStep(0,1,(context.reactionTime-2.6f)/.4f));
+                    actionWeights[i]=Mathf.SmoothStep(0,1,(context.reactionTime-celebrationEntryTime)/entrySeconds)*(1-Mathf.SmoothStep(0,1,(context.reactionTime-CelebrationFadeStart)/CelebrationFadeLength));
                 }
                 // Do not start headers or body receptions before their physical action clock advances.
                 if(i==activeAction&&(actor.action=="header"||MatchSimulation.IsBodyControl(actor)||actor.action=="fall"&&mecanimActionKey=="Soccer Trip"))actionWeights[i]=Mathf.Min(actionWeights[i],Mathf.Clamp01(mecanimActionElapsed/fadeIn));
@@ -480,6 +483,7 @@ namespace Touchline
         // Buteur qui court : bras écartés. Équipe qui encaisse, à l'arrêt : abattement (tête basse, mains sur les hanches).
         const float ArmsOutMinSpeed=1.5f; // m/s : en dessous, le buteur marche ou s'arrête
         float armsOutPhase;
+        const float CelebrationFadeStart=2.35f,CelebrationFadeLength=.65f; // s : sortie de geste plus longue (avant 2.6 / .4), retour au jeu sans a-coup
         const float ReactionDecisionDelay=.25f; // s après le but : vitesse du buteur fiable pour choisir le geste
         string reactionLock;int reactionLockSide;float reactionLockTime=-1;
         string ReactionClip(int sequence,float poseSpeed,int reaction)
@@ -489,10 +493,11 @@ namespace Touchline
             if(poseSpeed>=ReceiveMaxSpeed)return poseSpeed>=ArmsOutMinSpeed&&MecanimClips.ContainsKey(ArmsOutRunClip)?ArmsOutRunClip:null;
             return CelebrationClip(sequence);
         }
+        public const int CelebrationVariants=5; // captures Rohr 02 et 03, poing, glissade, geste « Victory »
         string CelebrationClip(int sequence)
         {
-            int pick=((sequence%4)+4)%4;
-            string wanted=pick==2?FistPumpClip:pick==3?KneeSlideClip:null;
+            int pick=((sequence%CelebrationVariants)+CelebrationVariants)%CelebrationVariants;
+            string wanted=pick==2?FistPumpClip:pick==3?KneeSlideClip:pick==4?VictoryClip:null;
             if(wanted!=null&&MecanimClips.ContainsKey(wanted))return wanted;
             string celebration=(sequence&1)==1&&MecanimClips.ContainsKey(CapturedTurnCelebration)?CapturedTurnCelebration:CapturedCelebration;
             if(!MecanimClips.ContainsKey(celebration)&&MecanimClips.ContainsKey(VictoryClip))celebration=VictoryClip; // sans le pack prive : geste Mixamo « Victory »

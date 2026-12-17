@@ -113,16 +113,17 @@ namespace Touchline
             var upperRenderer=upper.AddComponent<MeshRenderer>();upperRenderer.sharedMaterials=floodlit?crowdRenderer.sharedMaterials:CrowdMaterials(StadiumAtmosphere.Palette(homeColor,awayColor),far);upperRenderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;upperRenderer.receiveShadows=false;
             BuildCrowdCards(homeColor,awayColor,floodlit,far);
             yield return null;var sky=MatchWeatherView.ApplyLighting(world,floodlit,weatherLook,StadiumLighting.Apply(world,floodlit));var floodlightNode=world.Find(StadiumLighting.FloodlightName);floodlight=floodlit&&floodlightNode!=null?floodlightNode.GetComponent<Light>():null;RenderSettings.fogStartDistance=110*MatchWeatherView.FogStartScale(weatherLook);RenderSettings.fogEndDistance=240*MatchWeatherView.FogEndScale(weatherLook);
-            MatchCamera=new GameObject("Broadcast camera").AddComponent<Camera>();MatchCamera.transform.SetParent(world);MatchCamera.fieldOfView=46;MatchCamera.nearClipPlane=.15f;MatchCamera.farClipPlane=270;MatchCamera.clearFlags=CameraClearFlags.SolidColor;MatchCamera.backgroundColor=sky;MatchCamera.tag="MainCamera";MatchCamera.gameObject.AddComponent<AudioListener>();MatchCamera.transform.position=new Vector3(0,19,29);
+            MatchCamera=new GameObject("Broadcast camera").AddComponent<Camera>();MatchCamera.transform.SetParent(world);MatchCamera.fieldOfView=BroadcastFieldOfView;MatchCamera.nearClipPlane=.15f;MatchCamera.farClipPlane=270;MatchCamera.clearFlags=CameraClearFlags.SolidColor;MatchCamera.backgroundColor=sky;MatchCamera.tag="MainCamera";MatchCamera.gameObject.AddComponent<AudioListener>();MatchCamera.transform.position=new Vector3(0,19,29);
             MatchCamera.enabled=false; // pas d'image du stade à demi construit : réactivée en fin de construction
             Grade=BroadcastGrade.Attach(world,MatchCamera,floodlit);Grade.Overcast(MatchWeatherView.SkyOvercast(weatherLook,floodlit));
             float overcast=MatchWeatherView.SkyOvercast(weatherLook,floodlit);var photoSky=PhotoEnvironment.Choose(floodlit,overcast);bool photoLook=PhotoEnvironment.Enabled(PlayerPrefs.GetInt("render-quality",1));
             float sunAzimuth=PhotoEnvironment.LightAzimuth(StadiumLighting.SunRotation);
             if(photoLook){PhotoEnvironment.ApplyAmbient(photoSky,sunAzimuth);PhotoEnvironment.ApplyReflections(photoSky);} // ambiance et reflets du ciel photo, calculés une fois
-            StadiumSky.Create(world,floodlit,out var skyDome,out skyTexture,out _,overcast,photoLook?PhotoEnvironment.SkyTexture(photoSky):null,sunAzimuth);weatherView=MatchWeatherView.Create(world,weatherLook,floodlit,PlayerPrefs.GetInt("render-quality",1)); // pluie : un maillage devant la camérastadiumMeshes.Add(skyDome); // ciel dégradé et horizon (pas en qualité basse)
+            StadiumSky.Create(world,floodlit,out var skyDome,out skyTexture,out _,overcast,photoLook?PhotoEnvironment.SkyTexture(photoSky):null,sunAzimuth);weatherView=MatchWeatherView.Create(world,weatherLook,floodlit,PlayerPrefs.GetInt("render-quality",1)); if(NightLightShafts.Wanted(floodlit,PlayerPrefs.GetInt("render-quality",1)))NightLightShafts.Create(world);if(NightFlashes.Wanted(floodlit,PlayerPrefs.GetInt("render-quality",1)))NightFlashes.Create(world,out nightFlashes); // pluie : un maillage devant la camérastadiumMeshes.Add(skyDome); // ciel dégradé et horizon (pas en qualité basse)
             players=new PlayerView[22];var m=simulation.State;
             var kits=MatchKit.ForClubs(Touchline.Core.ClubKitCatalogue.For(simulation.State.home,"#"+ColorUtility.ToHtmlStringRGB(homeColor)),Touchline.Core.ClubKitCatalogue.For(simulation.State.away,"#"+ColorUtility.ToHtmlStringRGB(awayColor))); // tenues réelles (catalogue) ou repli sur la couleur du club
             yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%2==1)yield return null;}
+            BuildReferee(world);BuildWarmup(world);
             var ballPanel=PlayerView.Material(BallWhite);ballPanel.SetFloat("_Smoothness",BallSmoothness);var ballPrint=PlayerView.Material(new Color(.025f,.032f,.04f));ballPrint.SetFloat("_Smoothness",BallSmoothness);var football=FootballBallMesh.Create(ballPanel,ballPrint);football.transform.SetParent(world,false);ball=football.transform;
             tacticalMaterial=PlayerView.Material(new Color(.75f,.9f,.25f));tacticalLines=new LineRenderer[11];for(int i=0;i<11;i++){var marker=new GameObject("Tactical intention "+i);marker.transform.SetParent(world);var line=marker.AddComponent<LineRenderer>();line.sharedMaterial=tacticalMaterial;line.positionCount=2;line.widthMultiplier=.075f;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.enabled=false;tacticalLines[i]=line;}
             yield return null;BuildContactShadows();BuildGoalReplay();RenderBowlReflections();MatchCamera.enabled=true;Ready=true;
@@ -163,6 +164,7 @@ namespace Touchline
             var goalPosition=showingGoal?new Vector3(goalPose.position.x,goalPose.height,goalPose.position.z):Vector3.zero;
             var lookAtBall=showingGoal?goalPosition:showingExit?exitPosition:KeeperBallPresentation.Position(Simulation.KeeperContact,m,alpha,release:Simulation.ReleaseContact,block:Simulation.ImpactContact);
             for(int i=0;i<22;i++){bool visible=!m.actors[i].sentOff;if(players[i].gameObject.activeSelf!=visible)players[i].gameObject.SetActive(visible);if(!visible)continue;if(players[i].PlayerId!=m.actors[i].id)players[i].ChangeIdentity(database.Find(m.actors[i].id));var motion=PlayerMotionContext.From(m,m.actors[i],alpha,players[i].MotionStature);bool changed=poseCache.NeedsUpdate(i,m.actors[i],lookAtBall,motion);if(!Paused||changed){players[i].Render(m.actors[i],alpha,Paused||returning?1:frameDelta*Speed,lookAtBall,motion);PoseEvaluations++;}}
+            UpdateReferee(m,frameDelta*Speed,Paused||returning,lookAtBall);UpdateWarmup(frameDelta*Speed,Paused||returning,lookAtBall);
             if(showTactics)for(int i=0;i<11;i++){var aim=Simulation.MovementTarget(i);tacticalLines[i].SetPosition(0,players[i].transform.position+Vector3.up*.05f);tacticalLines[i].SetPosition(1,new Vector3(aim.x,.05f,aim.z));}
             Vector3? heldPosition=null;
             for(int i=0;i<22;i++)if(m.actors[i].id==m.ball.owner&&m.ball.held&&m.actors[i].action!="place-ball")heldPosition=players[i].HeldBallPosition;
@@ -179,7 +181,7 @@ namespace Touchline
             if(!tactical&&!showingGoal&&!showingExit&&!m.ball.held)target+=BroadcastFraming.LookAhead(m.ball.velocity.x,m.ball.velocity.z);
             // A loaded match already has an action location. Establish it on
             // the first visible frame instead of panning in from midfield.
-            if(!cameraHasFocus||returning||cutCamera){focus=target;velocity=Vector3.zero;cameraReset=true;cameraHasFocus=true;}
+            if(!cameraHasFocus||returning||cutCamera){focus=target;velocity=Vector3.zero;cameraReset=true;cameraHasFocus=true;Grade?.Cut();}
             else focus=Vector3.SmoothDamp(focus,target,ref velocity,.5f/Mathf.Sqrt(Mathf.Max(1,Speed)),160,frameDelta);
             // Fast passes move the action window instead of pulling the camera
             // hundreds of metres away to retain its previous focus.
@@ -228,11 +230,12 @@ namespace Touchline
         static readonly Color BallWhite=new Color(.94f,.94f,.92f); // ballon : blanc propre, plus vif que la peinture des lignes
         const float BallSmoothness=.62f; // cuir synthétique verni : reflet net du soleil et des projecteurs
  // peinture laquée des montants (reflet net)
-        static readonly Color LightStripe=new Color(.16f,.36f,.1f),DarkStripe=new Color(.11f,.28f,.07f); // tonte (avant grain) : vert franc peu bleuté, bandes contrastées (écart ≈ 22 %) lisibles en vue de diffusion
+        static readonly Color LightStripe=new Color(.255f,.47f,.12f),DarkStripe=new Color(.185f,.355f,.085f); // tonte (avant grain, sRGB) : vert jaune clair de diffusion ; écart ≈ 27 % en linéaire (l'ancien 29 % sRGB faisait ×1,7 : bandes sombres bouchées)
         // Gazon à l'ombre du toit (Unlit, sans lumière bleue du ciel) : moins saturé, sinon vert fluo une fois étalonné.
         const float ShadeTurfDesaturation=.35f; // part de gris de même luminance
         static Color ShadeTurf(Color c){float l=.3f*c.r+.59f*c.g+.11f*c.b;var r=Color.Lerp(c,new Color(l,l,l,c.a),ShadeTurfDesaturation);r.a=c.a;return r;}
-        const float DefaultZoom=.85f; // cadrage télé par défaut, plus serré (joueurs plus lisibles) ; réglable au pincement
+        public const float BroadcastFieldOfView=40f; // ° vertical : focale plus longue qu'avant (46°), perspective « téléobjectif » de diffusion
+        const float DefaultZoom=.8f; // cadrage télé par défaut (minimum du pincement), serré (joueurs plus lisibles) ; réglable au pincement
         // Qualité moyenne et haute : brins en relief (PitchTurf.DetailMaterial) ; « économie » : matière Lit simple.
         Texture2D turfDetailAlbedo,turfDetailNormal;
         Material TurfMaterial(Color stripe){var colour=MatchWeatherView.Turf(stripe,weatherLook)/PitchTurf.MeanBrightness;Material m=null;
