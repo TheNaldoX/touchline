@@ -59,8 +59,8 @@ Shader "Touchline/BroadcastCloth"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/LitForwardPass.hlsl"
 
             #define RIM_POWER 3.0       // finesse du liseré (bords seulement)
-            #define RIM_SKY 0.45        // part de l'ambiance du ciel sur le bord
-            #define RIM_SUN 0.35        // part de la lumière principale (maximale en contre-jour)
+            #define RIM_SKY 0.6        // part de l'ambiance du ciel sur le bord
+            #define RIM_SUN 0.55        // part de la lumière principale (maximale en contre-jour)
             #define RIM_WHITE 0.35      // le liseré tire vers le blanc (tissu satiné)
             #define GROUND_AO 0.62      // luminosité au ras du sol (ombre de contact sur chaussettes et jambes)
             #define GROUND_AO_HEIGHT 0.55 // m au-dessus de la pelouse où l'occlusion s'efface

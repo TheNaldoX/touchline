@@ -38,7 +38,7 @@ namespace Touchline
         // One RGB texture with mipmaps (~8 MiB): macro variation and fine blades
         // share the existing texture sample, with no extra material/render pass.
         public const int FieldWidth=2048,FieldHeight=1024;
-        const float DryRed=1.1f,DryGreen=.96f,DampDarken=.9f; // multiplicateurs au centre d'une plaque sèche
+        const float DryRed=1.1f,DryGreen=.96f,DampDarken=.94f; // multiplicateurs au centre d'une plaque sèche
         public static Color FieldPixel(float x,float z)
         {
             int gx=Mathf.RoundToInt(x/GrainTile*Size),gy=Mathf.RoundToInt(z/GrainTile*Size);
