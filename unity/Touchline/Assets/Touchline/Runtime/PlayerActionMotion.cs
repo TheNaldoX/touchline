@@ -82,6 +82,12 @@ namespace Touchline
                 float kickElapsed=Mathf.Clamp(.64f-actor.actionTime,0,.64f);
                 bones["spine02"].localRotation*=Quaternion.Euler(KickDistanceLean.Degrees(Point.Distance(actor.position,actor.actionTarget),kickElapsed),0,0);
             }
+            if(actor.slot==0&&actor.action=="dive"&&context.reaction==0){
+                // Plongeon : le tronc s'incurve vers le ballon (portée), puis se plie légèrement à la réception (amorti).
+                float diveSide=Mathf.Sign(transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,0,actor.actionTarget.z)).x);
+                var dive=KeeperDiveStretch.Degrees(1-actor.actionTime/1.2f);
+                bones["spine02"].localRotation*=Quaternion.Euler(dive.y,0,-diveSide*dive.x);
+            }
             if(actor.action!="idle"&&actor.action!="run"||context.reaction!=0||context.keeperClaim.active)return;
             // Preserve the captured lower body: acceleration tips the torso,
             // not the physical root or the planted feet.
