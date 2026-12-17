@@ -113,6 +113,10 @@ namespace Touchline
             float load=Mathf.Clamp01(context.keeperReadiness.load)*(1-Mathf.InverseLerp(1,2.5f,speed));
             float side=0;
             if(load>0)side=Mathf.Clamp(transform.InverseTransformPoint(new Vector3(context.keeperReadiness.aim.x,0,context.keeperReadiness.aim.z)).x/KeeperLoadSideMetres,-1,1);
+            // Pas chassés : le buste penche et les pieds s'écartent dans le sens du déplacement latéral.
+            float lateralSpeed=transform.InverseTransformDirection(new Vector3(actor.velocity.x,0,actor.velocity.z)).x;
+            bones["spine02"].localRotation*=Quaternion.Euler(0,0,-KeeperShuffle.RollDegrees(lateralSpeed)*readiness);
+            lf+=transform.right*(KeeperShuffle.Widen(lateralSpeed)*readiness);rf-=transform.right*(KeeperShuffle.Widen(lateralSpeed)*readiness);
             body.localPosition+=Vector3.down*(.085f*readiness+KeeperLoadDrop*load)+Vector3.right*(side*KeeperLoadShift*load); // metres: same contextual crouch as the procedural presentation.
             bones["spine02"].localRotation*=Quaternion.Euler(10*readiness+KeeperLoadLean*load,0,-side*KeeperLoadRoll*load); // le buste penche du côté de la frappe
             lf+=transform.right*(KeeperLoadStance*load);rf-=transform.right*(KeeperLoadStance*load);
