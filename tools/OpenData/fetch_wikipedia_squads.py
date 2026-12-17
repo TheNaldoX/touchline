@@ -15,7 +15,7 @@ LEAGUES = {  # id du jeu -> titre de l'article de saison (Wikipedia anglais)
     "fra.1": "Ligue 1", "eng.1": "Premier League", "esp.1": "La Liga", "ger.1": "Bundesliga", "ita.1": "Serie A",
     "fra.2": "Ligue 2", "eng.2": "EFL Championship", "esp.2": "Segunda División", "ger.2": "2. Bundesliga", "ita.2": "Serie B",
     # feat/bdd-extension : titres sans millesime = saison SEASON ; titre commencant par un millesime = article utilise tel quel (saisons calendaires d'Amerique du Sud)
-    "fra.3": "Championnat National", "sui.2": "Swiss Challenge League", "uae.1": "UAE Pro League", "tha.1": "Thai League 1", "qat.1": "Qatar Stars League",
+    "fra.3": "Championnat National 1", "sui.2": "Swiss Challenge League", "uae.1": "UAE Pro League", "tha.1": "Thai League 1", "qat.1": "Qatar Stars League",
     "gre.1": "Super League Greece", "cze.1": "Czech First League", "cro.1": "Croatian Football League", "srb.1": "Serbian SuperLiga", "ukr.1": "Ukrainian Premier League",
     "isr.1": "Israeli Premier League", "cyp.1": "Cypriot First Division", "hun.1": "Nemzeti Bajnoks\u00e1g I", "mar.1": "Botola Pro", "alg.1": "Algerian Ligue Professionnelle 1",
     "tun.1": "Tunisian Ligue Professionnelle 1", "egy.1": "Egyptian Premier League", "par.1": "2026 Paraguayan Primera Divisi\u00f3n", "bol.1": "2026 Bolivian Primera Divisi\u00f3n",
@@ -187,28 +187,33 @@ def season_clubs(league_title):
     page = league_title if league_title[:2].isdigit() else SEASON + " " + league_title
     text, revid, ts = wikitext(page)
     if text is None: return page, [], {}
+    # Source principale : tableau de classement ({{#invoke:Sports table}}), parametres name_XXX = [[Article|Nom]] : les clubs de la saison, dans l'ordre, par groupe.
+    heads = [(x.start(), x.group(1)) for x in re.finditer(r"^=+\s*(?:Group|Girone|Grupo|Groupe)\s+([A-C]|I{1,3}|[1-3])\b", text, re.M | re.I)]
+    out, groups, seen = [], {}, set()
+    for x in re.finditer(r"^\s*\|?\s*name_\w+\s*=\s*[^\n\[]*\[\[([^\]|#\n]+)", text, re.M):
+        t = x.group(1).strip()
+        if not t or t.startswith(("File:", "Category:", "Image:")) or t in seen: continue
+        seen.add(t); out.append([t])
+        grp = ""
+        for hp, hg in heads:
+            if hp < x.start(): grp = hg.upper()
+        groups[t] = grp
+    if out: return page, out, groups
+    # Repli : lignes du tableau des equipes (formats anciens)
     m = re.search(r"^={2,3}\s*(Teams|Clubs|Participating (?:teams|clubs)|Stadiums and locations|Stadia and locations|Locations|(?:Clubs|Teams) and (?:locations|stadiums|stadia))\s*={2,3}\s*$", text, re.M | re.I)
     body = text[m.end():] if m else text
     if m:
         e = re.search(r"^==[^=]", body, re.M)
         if e: body = body[:e.start()]
-    out, seen = [], set()
     pe = re.search(r"^=+\s*(Personnel|Managerial|Coaching|Kits?|Sponsor)", body, re.M | re.I)
     if pe: body = body[:pe.start()]
-    cuts = [x.start() for x in re.finditer(r"^\|-", body, re.M)]
-    heads = [(x.start(), x.group(1)) for x in re.finditer(r"^=+\s*(?:Group|Girone|Grupo)\s+([A-C]|I{1,3}|[1-3])\b", body, re.M | re.I)]
-    groups = {}
-    for ri in range(min(len(cuts), 120)):
-        row = body[cuts[ri]:cuts[ri + 1] if ri + 1 < len(cuts) else len(body)]
-        grp = ""
-        for hp, hg in heads:
-            if hp < cuts[ri]: grp = hg.upper()
+    for row in re.split(r"^\|-", body, flags=re.M)[1:120]:
         cands = []
         for cell in re.split(r"\n[|!]", row)[:4]:
             t, _ = link_title(cell)
             if t and not t.startswith(("File:", "Category:", "Image:")) and "stadium" not in t.lower() and t not in seen: cands.append(t)
         if cands:
-            seen.update(cands); out.append(cands[:3]); groups[cands[0]] = grp   # une ligne = un club : premier lien, puis les suivants (ville) si pas d'effectif
+            seen.update(cands); out.append(cands[:3]); groups[cands[0]] = ""
     return page, out, groups
 
 from html.parser import HTMLParser
