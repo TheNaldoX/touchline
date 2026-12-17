@@ -40,7 +40,16 @@ namespace Touchline.Tests
         }
         [Test] public void BootsHaveClosedOutwardFacesAndAnkleOverlap()
         {
-            var mesh=FootballBootMesh.Shared;Assert.AreSame(mesh,FootballBootMesh.Shared);Assert.That(mesh.bounds.size.z,Is.InRange(.25f,.32f));Assert.Greater(mesh.bounds.max.y,.09f);Assert.Greater(mesh.normals[0].x,0);Assert.Less(mesh.normals[32].z,0);Assert.Greater(mesh.normals[33].z,0);
+            var mesh=FootballBootMesh.Shared;Assert.AreSame(mesh,FootballBootMesh.Shared);Assert.That(mesh.bounds.size.z,Is.InRange(.27f,.30f));Assert.Greater(mesh.bounds.max.y,.09f);Assert.Greater(mesh.normals[0].x,0);Assert.Less(mesh.normals[32].z,0);Assert.Greater(mesh.normals[33].z,0);
+        }
+        // Le chausson est un enfant de l'os du pied : il suit l'échelle de stature (taille/1,82) quelle que soit la carrure
+        // (les formes de mélange ne touchent pas le chausson) et le LOD. Longueur ~15,6 % de la taille (28 cm à 1,80 m).
+        [TestCase(1.60f)] [TestCase(1.80f)] [TestCase(1.95f)] [TestCase(2.10f)]
+        public void BootLengthStaysRealisticForStature(float stature)
+        {
+            var mesh=FootballBootMesh.Shared;float scale=stature/1.82f;float length=mesh.bounds.size.z*scale,width=mesh.bounds.size.x*scale,height=mesh.bounds.size.y*scale;
+            Assert.That(length/stature,Is.InRange(.145f,.165f),"longueur du pied / taille");Assert.That(width,Is.InRange(.08f,.12f),"largeur");Assert.That(height,Is.InRange(.12f,.19f),"hauteur");
+            Assert.That(mesh.bounds.min.y*scale,Is.InRange(-.075f,-.05f),"semelle au sol");
         }
         [TestCase(.12f,1.8f)] [TestCase(.12f,2.05f)] [TestCase(.18f,1.8f)] [TestCase(.18f,2.05f)]
         public void HeaderMeetsBallAtTheEngineContactTime(float contact,float height)
