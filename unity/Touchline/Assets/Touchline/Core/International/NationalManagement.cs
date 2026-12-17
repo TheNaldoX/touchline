@@ -202,6 +202,7 @@ namespace Touchline.Core
             if(state==null||!state.finished)throw new InvalidOperationException("Le match n’est pas terminé.");
             bool home=f.home==Nat.managed;CommitNational(f,state.score[home?0:1],state.score[home?1:0],true);
             Nat.lineup=state.actors.Where(a=>a.side==0).OrderBy(a=>a.slot).Select(a=>a.id).ToList();
+            NoteNationalMatch(db,f,NationalLines(db,state,state.score[home?0:1],state.score[home?1:0]));
             foreach(var e in state.events.Where(e=>e.kind=="goal"&&e.side==0&&!string.IsNullOrEmpty(e.player))){var scorer=db.Find(e.player);if(scorer!=null){scorer.capGoals++;if(scorer.team==club)SavePlayer(scorer);}}   // buts en sélection (le côté 0 est toujours votre sélection)
             AfterManagedNational(db,f);
         }
@@ -211,7 +212,8 @@ namespace Touchline.Core
             string opponent=f.home==n.managed?f.away:f.home;var own=NationalLineup(db).Select(db.Find).ToList();var other=OpponentNationalSquad(db,opponent).Take(11).ToList();
             float diff=(float)(own.Average(p=>p.rating+p.development)-other.Average(p=>p.rating+p.development))/22f+(f.neutral?0:(f.home==n.managed?.1f:-.1f));
             int ours=NatPoisson(Mathx.Clamp(1.3f+diff,.25f,3.4f),"m/"+f.id+"/o"),theirs=NatPoisson(Mathx.Clamp(1.1f-diff,.25f,3.1f),"m/"+f.id+"/t");
-            bool home=f.home==n.managed;CommitNational(f,home?ours:theirs,home?theirs:ours,false);AfterManagedNational(db,f);
+            bool home=f.home==n.managed;CommitNational(f,home?ours:theirs,home?theirs:ours,false);
+            var squad=NationalSquadIds(db).Select(db.Find).Where(p=>p!=null).ToList();NoteNationalMatch(db,f,AiMatchStats.Estimate(squad,ours,theirs,0,"nat/"+f.id,MixedIdentity));AfterManagedNational(db,f);
         }
         public void PlayNationalMatch(Database db,bool engine,uint seed=731)
         {

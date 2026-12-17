@@ -80,8 +80,8 @@ namespace Touchline
             var facts=Row(pane,"squad-detail-facts");
             void Fact(string label,string value){var c=new VisualElement();c.AddToClassList("squad-detail-fact");Text(c,label,"eyebrow");Text(c,value,"squad-detail-value");facts.Add(c);}
             Fact("VALEUR",Money(p.value));Fact("SALAIRE / MOIS",Money(Core.Career.MonthlySalary(p.wage)));if(!string.IsNullOrEmpty(p.contractUntil))Fact("CONTRAT",p.contractUntil);
-            var line=Career.PlayerStatHistory(id).LastOrDefault();
-            Text(pane,line==null?"Aucun match officiel enregistré.":"Saison "+line.season+" : "+line.apps+" match(s) · "+line.goals+" but(s) · "+line.assists+" passe(s) décisive(s) · note "+line.Rating.ToString("0.0",French),"muted");
+            var line=Career.PlayerStatHistory(id).LastOrDefault();var noted=SquadNote(id);
+            Text(pane,line==null?"Aucun match officiel enregistré.":"Saison "+line.season+" : "+line.apps+" match(s) · "+line.goals+" but(s) · "+line.assists+" passe(s) décisive(s) · note "+line.Rating.ToString("0.0",French)+(noted==null?"":" · dernière note "+noted.Value.last.ToString("0.0",French)),"muted");
             var buttons=Row(pane,"squad-detail-actions");
             Button(buttons,"Fiche complète",()=>PlayerProfile(id)).AddToClassList("primary");
             Button(buttons,"Comparer",()=>ComparePlayer(id));
@@ -109,7 +109,7 @@ namespace Touchline
         void BindSquadRow(SquadPlayerRow row,PlayerData p,int index)
         {
             row.Release();row.player=p.id;row.name="squad-row-"+p.id;row.open.name="squad-open-"+p.id;row.EnableInClassList("squad-even",index%2==0);row.EnableInClassList("squad-selected",squadTwoPane&&p.id==squadSelected);row.open.style.display=squadTwoPane?DisplayStyle.None:DisplayStyle.Flex;bool fav=Career.IsFavourite(p.id);row.star.text=fav?"★":"☆";row.star.EnableInClassList("squad-fav-on",fav);row.star.name="squad-fav-"+p.id;row.star.tooltip=fav?"Retirer des favoris":"Épingler ce joueur";row.initials.text=string.Concat(p.name.Split(' ').Where(s=>s.Length>0).Take(2).Select(s=>s.Substring(0,1)));
-            row.identity.text=p.name;row.identity.tooltip=p.name;row.detail.text=p.number+" · "+Core.FootballPositions.RowList(p)+" · "+p.age+" ans";row.detail.tooltip=FrenchFootballPositions.PlayerList(p);row.status.text=SquadStatus(p);float condition=PlayerFitness(p);row.condition.text=condition.ToString("0")+" %";row.fitness.value=condition;row.EnableInClassList("squad-warning",condition<85||!SquadAvailable(p));
+            row.identity.text=p.name;row.identity.tooltip=p.name;row.detail.text=p.number+" · "+Core.FootballPositions.RowList(p)+" · "+p.age+" ans"+SquadNoteText(p.id);row.detail.tooltip=FrenchFootballPositions.PlayerList(p);row.status.text=SquadStatus(p);float condition=PlayerFitness(p);row.condition.text=condition.ToString("0")+" %";row.fitness.value=condition;row.EnableInClassList("squad-warning",condition<85||!SquadAvailable(p));
             int version=row.version;portraits.Load(p.id,texture=>{if(row.player!=p.id||row.version!=version||texture==null)return;row.photo.image=texture;row.photo.style.display=DisplayStyle.Flex;row.initials.style.display=DisplayStyle.None;});
         }
     }

@@ -15,7 +15,7 @@ namespace Touchline.Tests
         [Test] public void RatingRewardsGoalsAssistsAndPenalisesCardsAndGoalsConceded()
         {
             float neutral=PlayerStats.Rating(new PlayerMatchLine{minutes=90},"MF");
-            Assert.AreEqual(PlayerStats.BaseRating,neutral,.001f);
+            Assert.AreEqual(PlayerStats.BaseRating+PlayerStats.PresenceBonus,neutral,.001f);   // base 6 + présence d'un match complet
             Assert.Greater(PlayerStats.Rating(new PlayerMatchLine{minutes=90,goals=1,result=1},"FW"),neutral+1f);
             Assert.Greater(PlayerStats.Rating(new PlayerMatchLine{minutes=90,assists=1},"MF"),neutral);
             Assert.Less(PlayerStats.Rating(new PlayerMatchLine{minutes=90,reds=1,result=-1},"MF"),neutral-1.5f);
@@ -80,7 +80,7 @@ namespace Touchline.Tests
             var plain=new PlayerMatchLine{minutes=90,assists=1};var creator=new PlayerMatchLine{minutes=90,assists=1,keyPasses=3};
             Assert.AreEqual(PlayerStats.KeyPassBonus*2,PlayerStats.Rating(creator,"MF")-PlayerStats.Rating(plain,"MF"),.001f);          // la passe décisive ne compte pas deux fois
             Assert.AreEqual(PlayerStats.Rating(plain,"MF"),PlayerStats.Rating(new PlayerMatchLine{minutes=90,assists=1,keyPasses=1},"MF"),.001f);
-            Assert.LessOrEqual(PlayerStats.Rating(new PlayerMatchLine{minutes=90,keyPasses=50},"MF")-PlayerStats.BaseRating,PlayerStats.KeyPassCap+.001f);
+            Assert.LessOrEqual(PlayerStats.Rating(new PlayerMatchLine{minutes=90,keyPasses=50},"MF")-PlayerStats.BaseRating-PlayerStats.PresenceBonus,PlayerStats.KeyPassCap+.001f);
             var all=new List<PlayerStatLine>();PlayerStats.Add(all,lines["h5"],"H5","c0","MF",2026);PlayerStats.Add(all,lines["h5"],"H5","c0","MF",2027);
             Assert.AreEqual(3,all[0].keyPasses);Assert.AreEqual(6,PlayerStats.Total(all).keyPasses);
         }
