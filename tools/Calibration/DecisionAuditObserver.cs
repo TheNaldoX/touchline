@@ -38,7 +38,7 @@ namespace Touchline.Analysis
         public const float CoolDown=3f;            // délai minimal entre deux comptages du même acteur (s)
         readonly Func<int,int> direction;
         readonly Dictionary<string,float> last=new Dictionary<string,float>();
-        string key;int seen;readonly Dictionary<string,string> lastAction=new Dictionary<string,string>();
+        string key;int seen;readonly Dictionary<string,string> lastAction=new Dictionary<string,string>();readonly Dictionary<string,Point> lastVel=new Dictionary<string,Point>();
 
         public DecisionAuditObserver(Func<int,int> direction){this.direction=direction;}
 
@@ -120,6 +120,9 @@ namespace Touchline.Analysis
                         if(b.kind=="pass"&&NearestOpp(m,from.side,b.end)<1.5f&&FreeForward(m,from,b.start,Math.Max(-2,fwd+4),28,false,dir))Counts[11]++;
                     }
                 }
+            }
+            if(Dbg!=null&&m.restart<=0)foreach(var a in m.actors){
+                if(a.slot>0&&!a.sentOff){Point pv;if(lastVel.TryGetValue(a.id,out pv)){float dv=(a.velocity-pv).Length;int bin=dv<.2f?0:dv<.4f?1:dv<.6f?2:dv<.8f?3:4;var kk="dv-bin"+bin;lock(Dbg){Dbg.TryGetValue(kk,out var c);Dbg[kk]=c+1;}}lastVel[a.id]=a.velocity;}
             }
             if(Dbg!=null)foreach(var a in m.actors){
                 string prev;lastAction.TryGetValue(a.id,out prev);
