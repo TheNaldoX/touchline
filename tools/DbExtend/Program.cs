@@ -42,6 +42,14 @@ static class P
         S("esp.3a","Primera Federación · Groupe 1","Espagne","Spain",3,"double",2.5,"esp.3","1"),S("esp.3b","Primera Federación · Groupe 2","Espagne","Spain",3,"double",2.5,"esp.3","2"),
     };
     static Spec S(string id,string name,string country,string en,int tier,string format,double med,string wl,string group="")=>new Spec{id=id,name=name,country=country,en=en,tier=tier,format=format,medianM=med,wikiLeague=wl,group=group};
+    // Ligues dont la liste de clubs vient d'une saison anterieure (page 2026/27 absente de Wikipedia a la date du releve) : signalees dans le rapport et dans sourceSeason.
+    static readonly Dictionary<string,string> StaleList=new Dictionary<string,string>
+    {
+        {"fra.3","liste de clubs 2025/26 (page 2026/27 absente) : montées et descentes de 2026 non appliquées"},
+        {"par.1","liste de clubs de la saison 2025 (page 2026 absente)"},{"bol.1","liste de clubs de la saison 2025 (page 2026 absente)"},{"ven.1","liste de clubs de la saison 2025 (page 2026 absente)"},
+    };
+    // Relegues ou promus en 2026 (infobox 2025/26) : exclus de la liste 2025/26 du National.
+    static readonly HashSet<string> Excluded=new HashSet<string>{"LB Châteauroux","Stade Briochin","Dijon FCO","FC Sochaux-Montbéliard"};
     static string GroupKey(string g){g=(g??"").ToUpperInvariant();return g=="I"||g=="1"?"1":g=="II"||g=="2"?"2":g=="III"||g=="3"?"3":g;}
     // Equipes reservees (Serie C, Primera Federacion) : exclues des coupes et des promotions (Club.reserve).
     static bool IsReserveName(string t)=>System.Text.RegularExpressions.Regex.IsMatch(t??"",@"(\bU-?2[0-3]\b|\bNext Gen\b|\bFuturo\b|\bII\b|\bCastilla\b|\bAtl[eè]tic\b|\bFilial\b|\bReserves?\b|\bPromesas\b|\bB$|\bB \()");
@@ -79,9 +87,10 @@ static class P
         {
             var ws=wiki.Where(w=>w.league==spec.wikiLeague&&(spec.group==""||GroupKey(w.group)==GroupKey(spec.group))).ToList();
             if(ws.Count==0){flags.Add($"{spec.id} : aucun club lu sur Wikipédia (voir problèmes de récupération)");continue;}
-            leagueClubs[spec.id]=new List<string>();stats[spec.id]=new int[5];
+            leagueClubs[spec.id]=new List<string>();stats[spec.id]=new int[5];if(StaleList.TryGetValue(spec.id,out var sl))flags.Add($"{spec.id} : {sl}");
             foreach(var w in ws.OrderBy(w=>w.title,StringComparer.Ordinal))
             {
+                if(Excluded.Contains(w.title)&&spec.id=="fra.3"){flags.Add($"{spec.id} : {w.title} exclu (relégué ou promu en 2026)");continue;}
                 // Club existant du meme pays (ou du vivier europe) ?
                 bool reserveName=IsReserveName(w.title);
                 var cand=db.clubs.Where(c=>!c.reserve&&!reserveName&&(c.country==spec.country)).Select(c=>(c,s:ClubNameMatch.Similarity(w.title,c.name))).Where(x=>x.s>=SquadSync.ClubMatchMinimum).OrderByDescending(x=>x.s).FirstOrDefault();
@@ -119,7 +128,7 @@ static class P
                 if(squad.Count<16){flags.Add($"{spec.id} : {w.title} — club NON ajouté : {squad.Count} joueurs vérifiables seulement");foreach(var p in squad)if(created.Contains(p))created.Remove(p);continue;}
                 squad=squad.Take(34).ToList();
                 var club=new ClubData{id=clubId,name=ClubDisplay(w.title),league=spec.id,country=spec.country,color=Color(clubId),logo="",playable=true,reserve=reserveName,
-                    rosterSource=stale?"Wikipédia (CC BY-SA 4.0) + Transfermarkt (instantané 2025, non vérifié 26/27)":RosterLabel,rosterAsOf=asOf,sourceSeason="2026-27 "+spec.name+(stale?" · effectif partiellement non vérifié":""),
+                    rosterSource=stale?"Wikipédia (CC BY-SA 4.0) + Transfermarkt (instantané 2025, non vérifié 26/27)":RosterLabel,rosterAsOf=asOf,sourceSeason="2026-27 "+spec.name+(stale?" · effectif partiellement non vérifié":"")+(StaleList.ContainsKey(spec.id)?" · "+StaleList[spec.id]:""),
                     stadium="Stade non documenté",stadiumSource="Non documenté dans les sources de cette extension",stadiumCapacity=0,capacitySource="Capacité non documentée"};
                 newClubs.Add((club,spec,w));squadOf[clubId]=squad;leagueClubs[spec.id].Add(clubId);stats[spec.id][0]++;stats[spec.id][1]+=squad.Count;stats[spec.id][3]+=tmUsed;stats[spec.id][4]+=noBirth;
                 if(!stale&&players.Count<20)flags.Add($"{spec.id} : {w.title} — effectif Wikipédia court ({players.Count})");

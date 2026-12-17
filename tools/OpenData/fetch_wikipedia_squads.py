@@ -15,11 +15,11 @@ LEAGUES = {  # id du jeu -> titre de l'article de saison (Wikipedia anglais)
     "fra.1": "Ligue 1", "eng.1": "Premier League", "esp.1": "La Liga", "ger.1": "Bundesliga", "ita.1": "Serie A",
     "fra.2": "Ligue 2", "eng.2": "EFL Championship", "esp.2": "Segunda División", "ger.2": "2. Bundesliga", "ita.2": "Serie B",
     # feat/bdd-extension : titres sans millesime = saison SEASON ; titre commencant par un millesime = article utilise tel quel (saisons calendaires d'Amerique du Sud)
-    "fra.3": "Championnat National 1", "sui.2": "Swiss Challenge League", "uae.1": "UAE Pro League", "tha.1": "Thai League 1", "qat.1": "Qatar Stars League",
+    "fra.3": "2025\u201326 Championnat National", "sui.2": "Swiss Challenge League", "uae.1": "UAE Pro League", "tha.1": "Thai League 1", "qat.1": "Qatar Stars League",
     "gre.1": "Super League Greece", "cze.1": "Czech First League", "cro.1": "Croatian Football League", "srb.1": "Serbian SuperLiga", "ukr.1": "Ukrainian Premier League",
     "isr.1": "Israeli Premier League", "cyp.1": "Cypriot First Division", "hun.1": "Nemzeti Bajnoks\u00e1g I", "mar.1": "Botola Pro", "alg.1": "Algerian Ligue Professionnelle 1",
-    "tun.1": "Tunisian Ligue Professionnelle 1", "egy.1": "Egyptian Premier League", "par.1": "2026 Paraguayan Primera Divisi\u00f3n", "bol.1": "2026 Bolivian Primera Divisi\u00f3n",
-    "ven.1": "2026 Venezuelan Primera Divisi\u00f3n", "ita.3": "Serie C", "esp.3": "Primera Federaci\u00f3n",
+    "tun.1": "Tunisian Ligue Professionnelle 1", "egy.1": "Egyptian Premier League", "par.1": "2025 Paraguayan Primera Divisi\u00f3n season", "bol.1": "2025 Bolivian Primera Divisi\u00f3n season",
+    "ven.1": "2025 Venezuelan Primera Divisi\u00f3n season", "ita.3": "Serie C", "esp.3": "Primera Federaci\u00f3n",
     "por.1": "Primeira Liga", "ned.1": "Eredivisie", "bel.1": "Belgian Pro League", "tur.1": "Süper Lig", "sco.1": "Scottish Premiership",
 }
 CLUB_HINTS = {  # ville (premier lien du tableau de saison) -> article du club
