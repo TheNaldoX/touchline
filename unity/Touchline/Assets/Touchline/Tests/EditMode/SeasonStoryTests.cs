@@ -50,7 +50,7 @@ namespace Touchline.Tests
         {
             c.youthGenerationFromYear=0;c.world.year++;c.CreateIntakeForTests(db);
             var r=c.Story.intakes.Single(i=>i.year==c.world.year);Assert.Greater(r.players.Count,0);Assert.LessOrEqual(c.IntakeHighlights(db,r,3).Count,3);
-            Assert.IsTrue(c.life.messages.Any(m=>m.subject=="Nouvelle promotion"));
+            Assert.IsTrue(c.life.messages.Any(m=>m.subject.StartsWith("Promotion "+c.world.year)));
         }
         [Test] public void StorySurvivesSaveAndReload()
         {
