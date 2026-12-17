@@ -1,0 +1,15 @@
+# 4 tests en échec
+## Touchline.Tests.BroadcastFramingTests.EnteringTheLastThirdDoesNotCutToAWiderCamera(0.43f,-1,0.1f)
+  msg: Pas de coupe au seuil du dernier tiers : x=23.1 Expected: less than 0.800000012f But was: 0.802065313f
+  at: at Touchline.Tests.BroadcastFramingTests.EnteringTheLastThirdDoesNotCutToAWiderCamera (System.Single aspect, System.Int3 @EditMode/BroadcastFramingTests.cs:41
+## Touchline.Tests.BroadcastFramingTests.TelevisionViewRetainsNearbyPassingLanes(0.43f)
+  msg: Expected: in range (0.1,0.9) But was: 0.901480079f
+  at: at Touchline.Tests.BroadcastFramingTests.Check (UnityEngine.Camera c, UnityEngine.Vector3 world) [0x0003c] @EditMode/BroadcastFramingTests.cs:124
+  at: at Touchline.Tests.BroadcastFramingTests.TelevisionViewRetainsNearbyPassingLanes (System.Single aspect) [0x0007d] @EditMode/BroadcastFramingTests.cs:74
+## Touchline.Tests.BroadcastFramingTests.TelevisionViewRetainsNearbyPassingLanes(1.3f)
+  msg: Expected: in range (0.1,0.9) But was: 0.978419423f
+  at: at Touchline.Tests.BroadcastFramingTests.Check (UnityEngine.Camera c, UnityEngine.Vector3 world) [0x0003c] @EditMode/BroadcastFramingTests.cs:124
+  at: at Touchline.Tests.BroadcastFramingTests.TelevisionViewRetainsNearbyPassingLanes (System.Single aspect) [0x0007d] @EditMode/BroadcastFramingTests.cs:74
+## Touchline.Tests.CareerStoriesTests.StoriesSurviveSerializationAndOldSavesGetEmptyState
+  msg: Expected: null But was: <Touchline.Core.StoriesState>
+  at: at Touchline.Tests.CareerStoriesTests.StoriesSurviveSerializationAndOldSavesGetEmptyState () [0x0014c] @EditMode/CareerStoriesTests.cs:120
