@@ -8,7 +8,7 @@ namespace Touchline.Tests
         {
             var keeper=new Actor{id="keeper",slot=0,side=0,position=new Point(-48,0),previous=new Point(-48,0),fitness=100};
             var owner=new Actor{id="owner",slot=9,side=1,position=new Point(-36,0)};var start=owner.position;
-            var state=new MatchState{clock=100,phase="play",actors=new[]{keeper,owner},ball=new BallState{side=1,position=start,previous=start,start=start,end=end,kind="shot",elapsed=elapsed,duration=duration}};
+            var state=new MatchState{clock=100,restart=0,phase="play",actors=new[]{keeper,owner},ball=new BallState{side=1,position=start,previous=start,start=start,end=end,kind="shot",elapsed=elapsed,duration=duration}};
             return KeeperReadiness.Evaluate(state,keeper,1);
         }
         [Test] public void LoadRampsContinuouslyFromZeroToOneBeforeArrival()
