@@ -150,13 +150,13 @@ namespace Touchline.Analysis
                     var owner=Array.Find(m.actors,x=>x.id==b.owner);if(owner==null||owner.side!=a.side)continue;
                     int ad=dir;float x=a.position.x*ad;
                     if(a.velocity.x*ad<2.5f||a.velocity.Length<6f||x<30||x>46)continue;
-                    bool goalside=false,statik=false;
+                    bool goalside=false,statik=false;string sk=null;
                     foreach(var d in m.actors){
                         if(d.sentOff||d.side==a.side||d.slot<=0)continue;float dist=Point.Distance(d.position,a.position);
                         if(dist<10f&&d.position.x*ad>x-.5f)goalside=true;
-                        else if(dist<5f&&d.velocity.Length<2f)statik=true;
+                        else if(dist<5f&&d.velocity.Length<2f){statik=true;sk=(d.intent??"-")+"/"+(d.action??"-")+"/"+(d.slot);}
                     }
-                    if(!goalside&&statik&&Gate("r"+a.id,m.clock,6f))Counts[6]++;
+                    if(!goalside&&statik&&Gate("r"+a.id,m.clock,6f)){Counts[6]++;if(Dbg!=null)lock(Dbg){var kk="static "+sk+" ball="+(m.ball.kind??"-");Dbg.TryGetValue(kk,out var c);Dbg[kk]=c+1;}}
                 }
             }
         }
