@@ -22,7 +22,7 @@ namespace Touchline.Tests
         [TearDown] public void Cleanup(){if(go!=null)Object.DestroyImmediate(go);RenderSettings.ambientLight=ambient;RenderSettings.fog=fog;}
         [Test] public void ManualPauseFreezesExactlyTheDisplayedBodyAndBall()
         {
-            var transforms=go.GetComponentsInChildren<PlayerView>().SelectMany(v=>v.GetComponentsInChildren<Transform>()).ToArray();
+            var transforms=go.GetComponentsInChildren<PlayerView>().Where(v=>v.PlayerId!="referee"&&!v.PlayerId.StartsWith("remplacant")).SelectMany(v=>v.GetComponentsInChildren<Transform>()).ToArray();
             var positions=transforms.Select(t=>t.position).ToArray();var rotations=transforms.Select(t=>t.rotation).ToArray();var ball=Ball.position;var clock=sim.State.clock;var remainder=sim.State.remainder;int evaluations=arena.PoseEvaluations;
             arena.Paused=true;for(int frame=0;frame<12;frame++)arena.RenderFrame(1f/60);
             Assert.AreEqual(clock,sim.State.clock);Assert.AreEqual(remainder,sim.State.remainder);
@@ -34,7 +34,7 @@ namespace Touchline.Tests
         [Test] public void HalfTimeStillDisplaysTheFinalAuthoritativePlayerPositions()
         {
             sim.State.clock=359.9f;arena.RenderFrame(.1f);Assert.IsTrue(sim.State.halfTime);Assert.IsTrue(arena.Paused);
-            foreach(var view in go.GetComponentsInChildren<PlayerView>()){
+            foreach(var view in go.GetComponentsInChildren<PlayerView>().Where(v=>v.PlayerId!="referee"&&!v.PlayerId.StartsWith("remplacant"))){
                 var actor=sim.State.actors.First(a=>a.id==view.PlayerId);
                 Assert.Less(Vector3.Distance(view.transform.position,new Vector3(actor.position.x,0,actor.position.z)),.00001f);
             }
@@ -43,7 +43,7 @@ namespace Touchline.Tests
         {
             arena.Paused=true;arena.RenderFrame(1f/60);int evaluations=arena.PoseEvaluations;sim.Advance(.2);arena.RenderFrame(1f/60);
             Assert.Greater(arena.PoseEvaluations,evaluations);
-            foreach(var view in go.GetComponentsInChildren<PlayerView>()){
+            foreach(var view in go.GetComponentsInChildren<PlayerView>().Where(v=>v.PlayerId!="referee"&&!v.PlayerId.StartsWith("remplacant"))){
                 var actor=sim.State.actors.First(a=>a.id==view.PlayerId);
                 Assert.Less(Vector3.Distance(view.transform.position,new Vector3(actor.position.x,0,actor.position.z)),.00001f);
             }
@@ -56,8 +56,8 @@ namespace Touchline.Tests
             arena.Paused=true;before=m.clock;arena.RenderFrame(.1f);Assert.AreEqual(before,m.clock);Assert.AreEqual(evaluations,arena.PoseEvaluations);
             var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);var incoming=db.Squad(m.home).First(p=>!m.used.Contains(p.id)&&p.unavailableDays==0);sim.Substitute(0,9,incoming.id);
             arena.RenderFrame(.1f);Assert.IsFalse(arena.QuietPresentation);Assert.IsTrue(arena.MatchCamera.enabled);Assert.Greater(arena.PoseEvaluations,evaluations);
-            Assert.IsTrue(go.GetComponentsInChildren<PlayerView>().Any(p=>p.PlayerId==incoming.id));
-            foreach(var view in go.GetComponentsInChildren<PlayerView>()){var actor=m.actors.First(p=>p.id==view.PlayerId);Assert.Less(Vector3.Distance(view.transform.position,new Vector3(actor.position.x,0,actor.position.z)),.00001f);}
+            Assert.IsTrue(go.GetComponentsInChildren<PlayerView>().Where(v=>v.PlayerId!="referee"&&!v.PlayerId.StartsWith("remplacant")).Any(p=>p.PlayerId==incoming.id));
+            foreach(var view in go.GetComponentsInChildren<PlayerView>().Where(v=>v.PlayerId!="referee"&&!v.PlayerId.StartsWith("remplacant"))){var actor=m.actors.First(p=>p.id==view.PlayerId);Assert.Less(Vector3.Distance(view.transform.position,new Vector3(actor.position.x,0,actor.position.z)),.00001f);}
         }
     }
 }

@@ -123,6 +123,7 @@ namespace Touchline
             players=new PlayerView[22];var m=simulation.State;
             var kits=MatchKit.ForClubs(Touchline.Core.ClubKitCatalogue.For(simulation.State.home,"#"+ColorUtility.ToHtmlStringRGB(homeColor)),Touchline.Core.ClubKitCatalogue.For(simulation.State.away,"#"+ColorUtility.ToHtmlStringRGB(awayColor))); // tenues réelles (catalogue) ou repli sur la couleur du club
             yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%2==1)yield return null;}
+            BuildReferee(world);
             var ballPanel=PlayerView.Material(BallWhite);ballPanel.SetFloat("_Smoothness",BallSmoothness);var ballPrint=PlayerView.Material(new Color(.025f,.032f,.04f));ballPrint.SetFloat("_Smoothness",BallSmoothness);var football=FootballBallMesh.Create(ballPanel,ballPrint);football.transform.SetParent(world,false);ball=football.transform;
             tacticalMaterial=PlayerView.Material(new Color(.75f,.9f,.25f));tacticalLines=new LineRenderer[11];for(int i=0;i<11;i++){var marker=new GameObject("Tactical intention "+i);marker.transform.SetParent(world);var line=marker.AddComponent<LineRenderer>();line.sharedMaterial=tacticalMaterial;line.positionCount=2;line.widthMultiplier=.075f;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.enabled=false;tacticalLines[i]=line;}
             yield return null;BuildContactShadows();BuildGoalReplay();RenderBowlReflections();MatchCamera.enabled=true;Ready=true;
@@ -163,6 +164,7 @@ namespace Touchline
             var goalPosition=showingGoal?new Vector3(goalPose.position.x,goalPose.height,goalPose.position.z):Vector3.zero;
             var lookAtBall=showingGoal?goalPosition:showingExit?exitPosition:KeeperBallPresentation.Position(Simulation.KeeperContact,m,alpha,release:Simulation.ReleaseContact,block:Simulation.ImpactContact);
             for(int i=0;i<22;i++){bool visible=!m.actors[i].sentOff;if(players[i].gameObject.activeSelf!=visible)players[i].gameObject.SetActive(visible);if(!visible)continue;if(players[i].PlayerId!=m.actors[i].id)players[i].ChangeIdentity(database.Find(m.actors[i].id));var motion=PlayerMotionContext.From(m,m.actors[i],alpha,players[i].MotionStature);bool changed=poseCache.NeedsUpdate(i,m.actors[i],lookAtBall,motion);if(!Paused||changed){players[i].Render(m.actors[i],alpha,Paused||returning?1:frameDelta*Speed,lookAtBall,motion);PoseEvaluations++;}}
+            UpdateReferee(m,frameDelta*Speed,Paused||returning,lookAtBall);
             if(showTactics)for(int i=0;i<11;i++){var aim=Simulation.MovementTarget(i);tacticalLines[i].SetPosition(0,players[i].transform.position+Vector3.up*.05f);tacticalLines[i].SetPosition(1,new Vector3(aim.x,.05f,aim.z));}
             Vector3? heldPosition=null;
             for(int i=0;i<22;i++)if(m.actors[i].id==m.ball.owner&&m.ball.held&&m.actors[i].action!="place-ball")heldPosition=players[i].HeldBallPosition;
