@@ -250,6 +250,9 @@ static class P{
   var squads=clubs.Select(k=>last.aiSquad.GetValueOrDefault(k)).OrderBy(x=>x).ToArray();
   Console.WriteLine($"\nClubs jouables : {clubs.Length}. Taille d'effectif en fin de simulation : min {squads.First()}, médiane {squads[squads.Length/2]}, max {squads.Last()} (début : médiane {clubs.Select(k=>first.aiSquad[k]).OrderBy(x=>x).ElementAt(clubs.Length/2)}).");
   Console.WriteLine($"Clubs sous 18 joueurs : {squads.Count(x=>x<18)} ; au-dessus de 40 : {squads.Count(x=>x>40)}.");
+  {var byClub=db.players.Where(p=>clubs.Contains(p.team)).GroupBy(p=>p.team).ToDictionary(g=>g.Key,g=>g.ToList());
+   var minimum=new Dictionary<string,int>{{"GK",2},{"DF",7},{"MF",5},{"FW",4}}; // mêmes seuils que Career.AiMin* (copiés pour comparer avec main)
+   Console.WriteLine("Clubs jouables avec une ligne sous son minimum : "+string.Join(", ",minimum.Select(g=>g.Key+" "+clubs.Count(k=>byClub.TryGetValue(k,out var q)&&q.Count(p=>FrontOfficeLegends.Group(p.positions?.FirstOrDefault()??p.position)==g.Key)<g.Value)))+".");}
   var drift=clubs.Select(k=>last.aiStrength.GetValueOrDefault(k)-first.aiStrength[k]).OrderBy(x=>x).ToArray();
   Console.WriteLine($"Évolution de la force (top 14) des clubs : médiane {drift[drift.Length/2].ToString("+0.0;-0.0",FR)}, 10 % les plus bas {drift[drift.Length/10].ToString("+0.0;-0.0",FR)}, 10 % les plus hauts {drift[drift.Length*9/10].ToString("+0.0;-0.0",FR)}.");
   if(first.aiCash.Count>0){var cash=last.aiCash.Values.OrderBy(x=>x).ToArray();Console.WriteLine($"Trésorerie des clubs IA : médiane {M(cash[cash.Length/2])}, négative pour {cash.Count(x=>x<0)} / {cash.Length} (début : négative pour {first.aiCash.Values.Count(x=>x<0)}).");}

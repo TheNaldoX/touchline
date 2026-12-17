@@ -128,6 +128,8 @@ namespace Touchline.Core
             int span=(format=="split22"||format=="splitGreek")?215:format=="split33"?242:280;
             for(int l=0;l<legs;l++)for(int r=0;r<rounds.Count;r++)foreach(var pair in rounds[r]){int round=l*(n-1)+r;int day=DayOf(new DateTime(world.year,8,1))+(int)Math.Round(round*(double)span/Math.Max(1,total-1));AddFixture(d.id,pair[l%2],pair[1-l%2],day,round);}
         }
+        // « fra.1 », « ita.1 » : premiere division ; « ita.3a » (groupe de troisieme division) ou « eng.4 » non.
+        public static bool IsTopDivision(string id){int i=id.IndexOf('.');return i>=0&&id.Substring(i+1)=="1";}
         void ScheduleEurope(Database db)
         {
             if(world.year==2026){foreach(var name in new[]{"ucl","uel","uecl"}){
@@ -138,7 +140,7 @@ namespace Touchline.Core
                 foreach(var x in imported){var f=AddFixture(name,x.home,x.away,DayOf(DateTime.Parse(x.date,System.Globalization.CultureInfo.InvariantCulture).Date));f.date=x.date;f.published=true;f.source=x.source;f.venue=x.venue;}
             }return;}
             // Qualification is derived from the simulated domestic hierarchy, not an official access list.
-            var rankings=world.divisions.Where(d=>!d.id.EndsWith(".2")&&!d.id.EndsWith(".3")&&!d.id.EndsWith(".4")&&db.leagues?.FirstOrDefault(l=>l.id==d.id)?.outsideEurope!=true).SelectMany(d=>d.clubs.Select((id,i)=>new{id,rank=i})).OrderBy(x=>x.rank).ThenByDescending(x=>Strength(db,x.id)).Select(x=>x.id).Distinct().ToList();
+            var rankings=world.divisions.Where(d=>IsTopDivision(d.id)&&db.leagues?.FirstOrDefault(l=>l.id==d.id)?.outsideEurope!=true).SelectMany(d=>d.clubs.Select((id,i)=>new{id,rank=i})).OrderBy(x=>x.rank).ThenByDescending(x=>Strength(db,x.id)).Select(x=>x.id).Distinct().ToList();
             foreach(var id in world.divisions.Where(d=>db.leagues?.FirstOrDefault(l=>l.id==d.id)?.outsideEurope!=true).SelectMany(d=>d.clubs))if(!rankings.Contains(id))rankings.Add(id);
             for(int c=0;c<3;c++){
                 string name=new[]{"ucl","uel","uecl"}[c];var ids=rankings.Skip(c*36).Take(36).ToList();if(ids.Count<36)continue;

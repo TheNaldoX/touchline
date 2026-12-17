@@ -88,7 +88,7 @@ namespace Touchline
             "Équipes"=>"Première équipe, réserve et U19 : effectifs, championnats simulés, statistiques estimées et mouvements de joueurs",
             "Fins de contrat"=>"Précontrats étrangers (Bosman), joueurs à approcher, marché des joueurs libres et reconversions d’anciens joueurs",
             "Vie du match"=>"Rapport d’adversaire, inscriptions des joueurs, jour de clôture du mercato, journalistes et rumeurs",
-            "Vestiaire"=>"Planning d’entraînement, progression, humeur, promesses, conférences de presse et contrats",
+            "Vestiaire"=>"Bureau du coach (téléphone, journal, agenda, consultants), planning d’entraînement, progression, humeur, promesses, conférences de presse et contrats",
             "Recrutement"=>"Transferts, prêts, contrats, agents et recruteurs", "Finances"=>"Budget, sponsors, billetterie et naming", "Statistiques"=>"Buteurs, passeurs et meilleures notes du club", "Direction"=>"Conseil, stade, supporteurs, boutique, fondation et légendes", "Staff et délégation"=>"Entraînement, adjoint, déléguer les responsabilités", "Santé"=>"Blessures et soins médicaux", "Infrastructures"=>"Stade, installations et projets", "Formation"=>"Centre de formation et jeunes", "Tactique"=>"Composition, onze et consignes", "Calendrier"=>"Compétitions, préparation et amicaux", "Réglages"=>"Graphismes, animations, son et taille", _=>PageLabel(id)};
         void MatchOptions()
         {

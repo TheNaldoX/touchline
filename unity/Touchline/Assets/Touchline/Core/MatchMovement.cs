@@ -18,6 +18,7 @@ namespace Touchline.Core
                 for(int i=0;i<22;i++){var p=m.actors[i];if(p.sentOff||p.side!=side||p.slot==0)continue;var d=Point.Distance(p.position,focus);if(Tactic(side).withoutBall[p.slot].y<36)d+=3;d+=(100-p.fitness)*.025f;
                     if(Tactic(side).withoutBall[p.slot].y<36&&b.position.x*Direction(side)<-30&&Math.Abs(b.position.z)<18)d-=2.65f;
                     if(d<first){second=first;coverPress[side]=firstPress[side];first=d;firstPress[side]=i;}else if(d<second){second=d;coverPress[side]=i;}}}
+            for(int side=0;side<2;side++)carrierDoubled[side]=CarrierDoubled(side,owner);
             AssignBoxMarks(m.actors);AssignForwardOption(owner);
             for(int i=0;i<22;i++){
                 var p=m.actors[i];
@@ -67,7 +68,7 @@ namespace Touchline.Core
                     else if(coverPress[p.side]==i&&press&&t.pressing>.35f&&Point.Distance(p.position,focus)<(radius+3)*(1+Understanding(p.side)*UnderstandingCoverReach)){q=focus+(new Point(-dir*52.5f,0)-focus).Normalized*(4.8f-t.pressing*2);p.intent="cover";}
                     else{
                         // Track a runner only inside this player's zone; retain cover.
-                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0){float d=Point.Distance(o.position,q)-(IsRunner(o,dir)?RunnerReachBonus:0);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
+                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0&&!(o==owner&&carrierDoubled[p.side])){float d=Point.Distance(o.position,q)-(IsRunner(o,dir)?RunnerReachBonus:0);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
                         if(slot.y<60)threat=CloseGoalSideMark(p,threat,m.actors,dir);
                         bool boxMarked=boxMark[p.side][i]!=null;if(boxMarked){threat=boxMark[p.side][i];}
                         if(threat!=null&&slot.y<60){q=boxMarked?Point.Lerp(q,threat.position-new Point(dir*BoxMarkGoalSide,0),BoxMarkPull):Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p)+RunnerPull(p,threat,dir));p.intent=threat==owner?"mark-carrier":"mark";q=RunnerInterception(p,threat,q,dir,boxMarked);}

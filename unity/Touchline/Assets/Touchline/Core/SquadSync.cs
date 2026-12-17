@@ -9,7 +9,7 @@ namespace Touchline.Core
     // Mise a jour des effectifs depuis les sections « Current squad » de Wikipedia (CC BY-SA 4.0), recuperees par
     // tools/OpenData/fetch_wikipedia_squads.py. Logique pure et testee ; l'outil tools/SquadSync lit/ecrit les fichiers.
     [Serializable] public class WikiPlayer { public string name,wikiTitle,number,pos,nat,section,other,otherRaw,qid,birthDate,natName,posName,footName; public int heightCm; public bool captain; }
-    [Serializable] public class WikiClub { public string league,title,timestamp,lang,sourceOf,clubQid; public long revid; public SeasonLink[] seasonLinks=Array.Empty<SeasonLink>(); public WikiPlayer[] players=Array.Empty<WikiPlayer>(); }
+    [Serializable] public class WikiClub { public string group,league,title,timestamp,lang,sourceOf,clubQid; public long revid; public SeasonLink[] seasonLinks=Array.Empty<SeasonLink>(); public WikiPlayer[] players=Array.Empty<WikiPlayer>(); }
     [Serializable] public class SeasonLink { public string lang,page,section,timestamp; public string[] links=Array.Empty<string>(); }
     [Serializable] public class WikiSquadFile { public string source,license,fetchedAt; public WikiClub[] clubs=Array.Empty<WikiClub>(); public string[] problems=Array.Empty<string>(); }
 

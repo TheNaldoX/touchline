@@ -85,10 +85,10 @@ namespace Touchline.Core
                 if(p.unavailableDays>0||Injury(p.id)!=null){SavePlayer(p);continue;}
                 if(!session||load=="rest"||p.fitness<65){p.fitness=Math.Min(100,p.fitness+6);if(p.morale<75)p.morale=Math.Min(75,p.morale+.2f);SavePlayer(p);continue;}
                 y.trainingSessions++;
-                float staff=coach.wage>0?.6f+Mathx.Clamp(coach.coaching,1,20)/25f:.45f;
+                float staff=(coach.wage>0?.6f+Mathx.Clamp(coach.coaching,1,20)/25f:.45f)*YouthCoachFactor();
                 float intensity=load=="light"?.75f:load=="intensive"?1.18f:1;
                 bool mentor=y.mentor!=null&&db.Find(y.mentor).unavailableDays==0&&db.Find(y.mentor).morale>=45;
-                float gain=(.008f+Level("academy")*.001f)*staff*intensity*(.5f+p.morale/200)*Mathx.Clamp(p.fitness/90,.6f,1)*(mentor?1.08f:1);
+                float gain=(.008f+Level("academy")*.001f)*staff*intensity*(.5f+p.morale/200)*Mathx.Clamp(p.fitness/90,.6f,1)*(mentor?1+TutorBonus(db,p.id):1);
                 y.progress=p.rating>=p.potential?0:Math.Min(1,y.progress+gain);
                 p.fitness=Mathx.Clamp(p.fitness-(load=="intensive"?8:load=="light"?.25f:1),20,100);
                 if(load=="intensive"&&p.fitness<75)p.morale=Math.Max(20,p.morale-.4f);
@@ -101,6 +101,7 @@ namespace Touchline.Core
                         // Never lower a pre-existing strong attribute when applying a gain.
                         a.value=Math.Min(99,a.value+step*growth);
                     }
+                    ApplyPlanAttribute(p,y,step);
                 }
                 SavePlayer(p);
             }
