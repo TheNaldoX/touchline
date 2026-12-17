@@ -1,0 +1,16 @@
+name: wiki-dump
+# Temporaire (feat/bdd-extension) : diagnostic du format des articles de saison Wikipedia.
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Titres separes par ;"
+        required: true
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/OpenData/dump_wikitext.py out.txt '${{ inputs.pages }}'
+      - uses: actions/upload-artifact@v4
+        with: { name: dump, path: out.txt }
