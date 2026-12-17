@@ -133,7 +133,7 @@ namespace Touchline
         }
         public int Triangles=>cards.Count*2;
         // Hauteur (m) d'une carte : balancement léger, levée et sauts quand son camp marque (CrowdReaction).
-        public const float SwayHeight=.025f,SwayRate=.35f;      // m, oscillations par seconde
+        public const float SwayHeight=.06f,SwayRate=.5f;      // m, oscillations par seconde
         public const float TickRate=20f;                        // mises à jour par seconde au plus
         public static float Lift(Card card,float time,float homeExcitement,float awayExcitement)
         {

@@ -1627,9 +1627,9 @@ Button.prematch-selected { background-color: #1D2848; border-width: 1px; border-
 .tv-bench-chip { font-size: 12px; -unity-font-style: bold; padding: 3px 8px; margin: 0 6px 6px 0; background-color: rgba(0,0,0,.25); border-radius: 2px; }
 .tv-coach { font-size: 12px; -unity-font-style: bold; letter-spacing: 1px; margin: 4px 0 0; }
 /* Bandeau de score du direct */
-.live-match .scoreboard.tv-scorebug { border-radius: 2px; border-bottom-width: 3px; }
-.live-match .scoreboard.tv-scorebug > .score { padding: 2px 12px; border-radius: 2px; }
-.tv-channel-bug { position: absolute; right: 10px; bottom: 10px; flex-direction: row; align-items: center; padding: 3px 8px 3px 3px; border-left-width: 3px; opacity: .88; border-radius: 2px; }
+.live-match .scoreboard.tv-scorebug { border-radius: 8px; border-bottom-width: 4px; border-top-width: 1px; border-top-color: rgba(255,255,255,.18); padding: 2px 4px; }
+.live-match .scoreboard.tv-scorebug > .score { padding: 3px 14px; border-radius: 6px; letter-spacing: 2px; background-color: rgba(0,0,0,.28); }
+.tv-channel-bug { position: absolute; right: 10px; bottom: 10px; flex-direction: row; align-items: center; padding: 4px 10px 4px 4px; border-left-width: 3px; opacity: .92; border-radius: 6px; }
 .tv-bug-code { font-size: 11px; -unity-font-style: bold; padding: 2px 5px; margin: 0 6px 0 0; border-radius: 2px; }
 .tv-bug-name { font-size: 11px; -unity-font-style: bold; margin: 0; }
 .narrow .tv-channel-bug { right: 6px; bottom: 6px; }

@@ -84,9 +84,9 @@ namespace Touchline
             // Cadres ronds et vernis (un maillage pour les deux buts) ; filet gris clair : ses mailles
             // fines laissent voir le fond, il ne doit pas paraître plus blanc et plein que les montants.
             yield return null;var frame=PlayerView.Material(GoalFrameWhite);frame.SetFloat("_Smoothness",GoalFrameSmoothness);Surface(StadiumGeometry.GoalFrames(),frame,false);
-            var netMaterial=PlayerView.Material(NetGrey);
+            var netMaterial=PlayerView.Material(NetGrey);netMaterial.SetFloat("_Smoothness",.12f);
             for(int sign=-1;sign<=1;sign+=2){
-                var net=StadiumGeometry.GoalNet(sign);Surface(net,netMaterial,false);netRipples[(sign+1)/2]=new GoalNetRipple(net,sign);
+                var net=StadiumGeometry.GoalNet(sign);Surface(net,netMaterial,true);netRipples[(sign+1)/2]=new GoalNetRipple(net,sign);
             }
             yield return null;concreteTexture=StadiumSurfaceTexture.Concrete();var stands=StadiumLighting.StandLight(floodlit);var concrete=ConcreteMaterial(stands);var seats=PlayerView.Material(new Color(.23f,.31f,.36f)*stands);
             // Tribune d'en face : à l'ombre du toit l'après-midi (couleurs assombries).
@@ -95,7 +95,7 @@ namespace Touchline
             var homeClub=Array.Find(database.clubs,c=>c.id==simulation.State.home);var awayClub=Array.Find(database.clubs,c=>c.id==simulation.State.away);
             if(!ColorUtility.TryParseHtmlString(homeClub?.color??Touchline.Core.Career.NationColor(simulation.State.home),out var homeColor))homeColor=new Color(.2f,.42f,.57f);
             if(!ColorUtility.TryParseHtmlString(awayClub?.color??Touchline.Core.Career.NationColor(simulation.State.away),out var awayColor))awayColor=new Color(.65f,.3f,.2f);
-            boardAtlas=StadiumAtmosphere.BoardAtlas(homeColor,awayColor,BannerTexts(career,fixture,homeClub,awayClub));var boards=StadiumLighting.BoardMaterial(floodlit,boardAtlas);
+            boardAtlas=StadiumAtmosphere.BoardAtlas(homeColor,awayColor,BannerTexts(career,fixture,homeClub,awayClub));var boards=StadiumLighting.BoardMaterial(floodlit,boardAtlas);boardMaterial=boards;boardAtlas.wrapModeV=TextureWrapMode.Repeat;
             // Stade Blender précalculé (StadiumBowl) ; sinon stade procédural et modules.
             yield return null;bool bowl=BuildBowl(stadiumTier,floodlit,MatchWeatherView.SkyOvercast(weatherLook,floodlit),homeColor,boards);
             if(!bowl)for(int side=-1;side<=1;side+=2){Surface(StadiumGeometry.Stand(side,false),side<0?farConcrete:concrete,true);Surface(StadiumGeometry.Stand(side,true),side<0?farSeats:seats,true);Surface(StadiumGeometry.EndStand(side),seats,true);}
@@ -119,7 +119,7 @@ namespace Touchline
             float overcast=MatchWeatherView.SkyOvercast(weatherLook,floodlit);var photoSky=PhotoEnvironment.Choose(floodlit,overcast);bool photoLook=PhotoEnvironment.Enabled(PlayerPrefs.GetInt("render-quality",1));
             float sunAzimuth=PhotoEnvironment.LightAzimuth(StadiumLighting.SunRotation);
             if(photoLook){PhotoEnvironment.ApplyAmbient(photoSky,sunAzimuth);PhotoEnvironment.ApplyReflections(photoSky);} // ambiance et reflets du ciel photo, calculés une fois
-            StadiumSky.Create(world,floodlit,out var skyDome,out skyTexture,out _,overcast,photoLook?PhotoEnvironment.SkyTexture(photoSky):null,sunAzimuth);weatherView=MatchWeatherView.Create(world,weatherLook,floodlit,PlayerPrefs.GetInt("render-quality",1)); if(NightLightShafts.Wanted(floodlit,PlayerPrefs.GetInt("render-quality",1)))NightLightShafts.Create(world);if(NightFlashes.Wanted(floodlit,PlayerPrefs.GetInt("render-quality",1)))NightFlashes.Create(world,out nightFlashes); // pluie : un maillage devant la camérastadiumMeshes.Add(skyDome); // ciel dégradé et horizon (pas en qualité basse)
+            StadiumSky.Create(world,floodlit,out var skyDome,out skyTexture,out _,overcast,photoLook?PhotoEnvironment.SkyTexture(photoSky):null,sunAzimuth);weatherView=MatchWeatherView.Create(world,weatherLook,floodlit,PlayerPrefs.GetInt("render-quality",1)); if(NightLightShafts.Wanted(floodlit,PlayerPrefs.GetInt("render-quality",1)))NightLightShafts.Create(world);if(NightFlashes.Wanted(floodlit,PlayerPrefs.GetInt("render-quality",1)))NightFlashes.Create(world,out nightFlashes);if(CloudLayer.Wanted(floodlit,PlayerPrefs.GetInt("render-quality",1),MatchWeatherView.SkyOvercast(weatherLook,floodlit)))CloudLayer.Create(world,Color.white); // pluie : un maillage devant la camérastadiumMeshes.Add(skyDome); // ciel dégradé et horizon (pas en qualité basse)
             players=new PlayerView[22];var m=simulation.State;
             var kits=MatchKit.ForClubs(Touchline.Core.ClubKitCatalogue.For(simulation.State.home,"#"+ColorUtility.ToHtmlStringRGB(homeColor)),Touchline.Core.ClubKitCatalogue.For(simulation.State.away,"#"+ColorUtility.ToHtmlStringRGB(awayColor))); // tenues réelles (catalogue) ou repli sur la couleur du club
             yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%2==1)yield return null;}
@@ -223,7 +223,7 @@ namespace Touchline
             go.AddComponent<MeshFilter>().sharedMesh=mesh;var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterials=shaded?new[]{StadiumLighting.ShadedMaterial(ShadeTurf(MatchWeatherView.Turf(LightStripe,weatherLook))/PitchTurf.MeanBrightness,turfGrain),StadiumLighting.ShadedMaterial(ShadeTurf(MatchWeatherView.Turf(DarkStripe,weatherLook))/PitchTurf.MeanBrightness,turfGrain)}:new[]{TurfMaterial(LightStripe),turf};renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;renderer.receiveShadows=!shaded;
         }
         static readonly Color MarkingWhite=new Color(.88f,.89f,.81f),SurroundGreen=new Color(.085f,.175f,.07f);
-        static readonly Color GoalFrameWhite=new Color(.93f,.93f,.91f),NetGrey=new Color(.72f,.74f,.73f);
+        static readonly Color GoalFrameWhite=new Color(.93f,.93f,.91f),NetGrey=new Color(.86f,.88f,.87f);
         const float GoalFrameSmoothness=.6f;
         static readonly Color BallWhite=new Color(.94f,.94f,.92f); // ballon : blanc propre, plus vif que la peinture des lignes
         const float BallSmoothness=.62f; // cuir synthétique verni : reflet net du soleil et des projecteurs

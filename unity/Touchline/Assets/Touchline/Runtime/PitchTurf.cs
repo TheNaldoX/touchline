@@ -104,7 +104,7 @@ namespace Touchline
         public const int WearSize=128;                    // pixels de côté
         public const float WearHeight=.012f;              // m au-dessus du gazon, sous les lignes (0,025 m)
         public const float GoalmouthDepth=7f,GoalmouthWidth=11f,CentreWear=7f; // m
-        public const float PenaltySpot=11f,SpotWear=4.5f,CornerWear=4f; // m : distance du point de penalty à la ligne de but, taches du point et des coins
+        public const float PenaltySpot=11f,SpotWear=4.5f,CornerWear=4f,TouchlineWear=3f; // m : distance du point de penalty à la ligne de but, taches du point et des coins
         const float WearStrength=.66f;                    // part maximale de la teinte usée (centre de zone) ; .75 : tache sombre au rond central
         static readonly Color Worn=new Color(.80f,.72f,.50f); // multiplicateur : herbe jaunie et terre (plus clair : jauni plutôt que gris-brun)
         static Texture2D wear;
@@ -143,6 +143,8 @@ namespace Touchline
             // Points de penalty (11 m du but) : tache de piétinement ; coins : arrivée des corners et des courses sur l'aile.
             float spot=HalfLength-PenaltySpot;
             Patch(-spot-SpotWear*.5f,-spot+SpotWear*.5f,-SpotWear*.5f,SpotWear*.5f,true);Patch(spot-SpotWear*.5f,spot+SpotWear*.5f,-SpotWear*.5f,SpotWear*.5f,false);
+            // Lignes de touche : couloir piétiné par les ailiers (bande de 3 m le long de chaque ligne).
+            for(int sz=-1;sz<=1;sz+=2)Patch(-HalfLength*.6f,HalfLength*.6f,sz>0?HalfWidth-TouchlineWear:-HalfWidth,sz>0?HalfWidth:-HalfWidth+TouchlineWear,sz>0);
             for(int sx=-1;sx<=1;sx+=2)for(int sz=-1;sz<=1;sz+=2){float cx=sx*(HalfLength-CornerWear*.5f),cz=sz*(HalfWidth-CornerWear*.5f);Patch(cx-CornerWear*.5f,cx+CornerWear*.5f,cz-CornerWear*.5f,cz+CornerWear*.5f,sx*sz>0);}
             var mesh=new Mesh{name="Pitch wear patches"};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);mesh.RecalculateNormals();mesh.RecalculateBounds();return mesh;
         }
@@ -158,9 +160,9 @@ namespace Touchline
         // de brins (normales) : le soleil rasant et la pluie (brillance) font vivre la pelouse.
         // Deux lectures de texture de plus par pixel de gazon, aucun appel de rendu en plus.
         public const string DetailMaterialPath="Rendering/TurfDetail";
-        public const float DetailTile=1.75f;                  // m couverts par une répétition
-        public const float DetailMin=.84f,DetailMax=1.12f;    // multiplicateur d'albédo (linéaire)
-        public const float DetailNormalScale=.55f;            // force du relief des brins
+        public const float DetailTile=1.4f;                  // m couverts par une répétition
+        public const float DetailMin=.78f,DetailMax=1.2f;    // multiplicateur d'albédo (linéaire)
+        public const float DetailNormalScale=.95f;            // force du relief des brins
         const float BladeSlope=2.2f;                         // pente maximale du relief (hauteur 0–1 par pixel)
         const float ColorSpaceDouble=4.59479f;               // unity_ColorSpaceDouble en espace linéaire
         public static float DetailHeight(int x,int y)=>Octave(x,y,64,11)*.45f+Octave(x*3,y,64,12)*.35f+Octave(x,y,128,13)*.2f;
