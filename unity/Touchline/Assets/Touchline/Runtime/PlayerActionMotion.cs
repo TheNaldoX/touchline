@@ -77,6 +77,11 @@ namespace Touchline
             float readiness=keeperReadinessPresentation.Sample(context.keeperReadiness,dt,context.hasSimulationClock,context.simulationClock,reset);
             if(reset)mecanimHasReadinessContext=false;
             mecanimHasReadinessContext|=context.keeperReadiness.active;
+            if(actor.action=="kick"&&actor.slot!=0&&context.reaction==0){
+                // Le buste accompagne la livraison selon sa distance (passe courte : vers l'avant ; longue balle : cabré).
+                float kickElapsed=Mathf.Clamp(.64f-actor.actionTime,0,.64f);
+                bones["spine02"].localRotation*=Quaternion.Euler(KickDistanceLean.Degrees(Point.Distance(actor.position,actor.actionTarget),kickElapsed),0,0);
+            }
             if(actor.action!="idle"&&actor.action!="run"||context.reaction!=0||context.keeperClaim.active)return;
             // Preserve the captured lower body: acceleration tips the torso,
             // not the physical root or the planted feet.
