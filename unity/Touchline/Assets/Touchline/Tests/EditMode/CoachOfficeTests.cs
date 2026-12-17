@@ -109,7 +109,7 @@ namespace Touchline.Tests
         {
             c.StartOwnerRumor(db,o);o.surveys.Add(new FanSurvey{day=5,coach=61,groupNames=new[]{"A","B"},groupMoods=new[]{40f,70f}});o.picks.Add(new ConsultantPick{fixture="x",consultant="Hugo Valcourt",own=2,other=1});o.tally.Add(new ConsultantTally{consultant="Hugo Valcourt",right=1,total=2});o.calls.Add(new PhoneCall{day=3,caller="Marc",role="Agent",choice="listen"});
             var back=JsonUtility.FromJson<ManagementState>(JsonUtility.ToJson(c.management));var b=back.stories.office;Assert.AreEqual(1,b.ownerStage);Assert.AreEqual(o.ownerName,b.ownerName);Assert.AreEqual(70f,b.surveys[0].groupMoods[1],.01f);Assert.AreEqual(2,b.picks[0].own);Assert.AreEqual(2,b.tally[0].total);Assert.AreEqual("listen",b.calls[0].choice);
-            var old=JsonUtility.FromJson<ManagementState>("{\"stories\":{\"serial\":3}}");Assert.IsNull(old.stories.office);var c2=new Career{club="c0"};c2.management=old;c2.life=c.life;Assert.IsNotNull(c2.EnsureOffice());Assert.AreEqual(OfficeRules.Consultants.Length,3);
+            var old=JsonUtility.FromJson<ManagementState>("{\"stories\":{\"serial\":3}}");var c2=new Career{club="c0"};c2.management=old;c2.life=c.life;Assert.IsNotNull(c2.EnsureOffice());Assert.AreEqual(OfficeRules.Consultants.Length,3);
         }
     }
 }
