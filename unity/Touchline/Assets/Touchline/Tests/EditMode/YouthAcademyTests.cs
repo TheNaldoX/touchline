@@ -38,9 +38,9 @@ namespace Touchline.Tests
         [Test] public void DevelopmentPlanKeepsAPositionAndAnAttributeAndRejectsUnknownOnes()
         {
             var y=c.AcademyPaths(db).First();c.SetYouthDevelopmentPlan(db,y.player,"ST","finishing");
-            Assert.AreEqual("ST",Career.PlanPosition(y));Assert.AreEqual("finishing",Career.PlanAttribute(y));
+            Assert.AreEqual("ST",c.PlanPosition(y));Assert.AreEqual("finishing",c.PlanAttribute(y));
             Assert.Throws<ArgumentException>(()=>c.SetYouthDevelopmentPlan(db,y.player,"ST","inconnu"));
-            c.SetYouthDevelopmentPlan(db,y.player,"","");Assert.AreEqual("",Career.PlanAttribute(y));
+            c.SetYouthDevelopmentPlan(db,y.player,"","");Assert.AreEqual("",c.PlanAttribute(y));
         }
         [Test] public void TutorBonusRewardsExperienceAndVanishesWhenTheTutorIsUnavailable()
         {
@@ -54,7 +54,7 @@ namespace Touchline.Tests
             var p=db.players.First(x=>x.team=="c0"&&!x.Goalkeeper);p.id="gen-c0-2024-3";p.age=19;p.rating=80;p.potential=88;
             var y=new YouthPath{player=p.id,group="senior",seniorMinutes=90};c.world.youth.Add(y);
             ManagementTestKit.Days(c,db,1);ManagementTestKit.Days(c,db,1);
-            var kinds=c.Academy().moments.Where(m=>m.player==p.id).Select(m=>m.kind).ToList();
+            var kinds=c.Academy().log.Where(m=>m.player==p.id).Select(m=>m.kind).ToList();
             CollectionAssert.Contains(kinds,YouthMoments.Debut);CollectionAssert.Contains(kinds,YouthMoments.Jewel);Assert.AreEqual(kinds.Count,kinds.Distinct().Count());
             Assert.IsTrue(c.AchievementOf(Achievements.AcademyJewel).Unlocked);
         }
@@ -80,12 +80,12 @@ namespace Touchline.Tests
         }
         [Test] public void AcademyStateSurvivesSaveAndOldSavesGetAnEmptyOne()
         {
-            var a=c.Academy();a.classes.Clear();a.repYear=2026;a.reputation=61;a.affiliates.Add("c1");a.classes.Add(new YouthClassPreview{year=2026,count=5,golden=true});
-            a.moments.Add(new YouthMoment{player="y1",kind=YouthMoments.Debut,day=3,text="t"});a.loans.Add(new DevLoanReport{player="y1",club="c2",day=28,minutes=300,rating=6.5f,verdict="v"});a.history.Add(new YouthProgressPoint{player="y1",day=28,level=50,potential=70});
+            var a=c.Academy();a.cls.Clear();a.repYear=2026;a.rep=61;a.affil.Add("c1");a.cls.Add(new YouthClassPreview{year=2026,golden=true});
+            a.log.Add(new YouthMoment{player="y1",kind=YouthMoments.Debut,day=3,text="t"});a.loans.Add(new DevLoanReport{player="y1",club="c2",day=28,minutes=300,rating=6.5f,verdict="v"});a.hist.Add(new YouthProgressPoint{player="y1",day=28,level=50,potential=70});
             var json=JsonUtility.ToJson(c.world);var back=JsonUtility.FromJson<CareerWorld>(json);var b=back.clubDepth.academy;
-            Assert.AreEqual(61,b.reputation,.01f);Assert.AreEqual("c1",b.affiliates[0]);Assert.IsTrue(b.classes[0].golden);
-            Assert.AreEqual(1,b.moments.Count);Assert.AreEqual(300,b.loans[0].minutes);Assert.AreEqual(70,b.history[0].potential,.01f);
-            var old=JsonUtility.FromJson<CareerWorld>("{\"year\":2026}");Assert.IsNotNull(old.clubDepth.academy);Assert.AreEqual(0,old.clubDepth.academy.classes.Count);
+            Assert.AreEqual(61,b.rep,.01f);Assert.AreEqual("c1",b.affil[0]);Assert.IsTrue(b.cls[0].golden);
+            Assert.AreEqual(1,b.log.Count);Assert.AreEqual(300,b.loans[0].minutes);Assert.AreEqual(70,b.hist[0].potential,.01f);
+            var old=JsonUtility.FromJson<CareerWorld>("{\"year\":2026}");Assert.IsNotNull(old.clubDepth.academy);Assert.AreEqual(0,old.clubDepth.academy.cls.Count);
         }
     }
 }

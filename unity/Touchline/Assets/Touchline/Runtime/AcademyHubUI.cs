@@ -49,19 +49,18 @@ namespace Touchline
             var f=Career.IntakeForecastNow(Database);var next=SectionCard(main,"Prochaine promotion",null,null,"academy-forecast");
             KeyValue(next,"Arrivée prévue",Core.Career.Epoch.AddDays(f.day).ToString("d MMM yyyy",French));KeyValue(next,"Jeunes attendus","≈ "+f.count);KeyValue(next,"Potentiel probable","≈ "+f.potentialLow.ToString("0")+" – "+f.potentialHigh.ToString("0"));
             Text(next,"Estimation du directeur du centre, selon la réputation, les installations et les clubs affiliés ; non garantie.","footnote");
-            var last=a.classes.LastOrDefault();var cls=SectionCard(main,"Dernière promotion",null,null,"academy-last-class");
+            var last=a.cls.LastOrDefault();var cls=SectionCard(main,"Dernière promotion",null,null,"academy-last-class");
             if(last==null)Text(cls,"Aucune promotion enregistrée.","empty-state");
             else{
-                var row=Row(cls,"tl-row");Text(row,last.year+" · "+last.count+" jeunes","tl-row-title");if(last.golden)Badge(row,"Génération dorée",ToneLime);
-                Text(cls,Career.ClassNote(last),"body-text");var best=Database.Find(last.best);if(best!=null)Button(cls,"Le plus prometteur : "+best.name,()=>AcademyPlayerPlan(best.id));
-                KeyValue(cls,"Potentiel estimé moyen",last.averagePotential.ToString());
+                var row=Row(cls,"tl-row");Text(row,last.year+" · "+Career.ClassProspects(Database,last).Count+" jeunes","tl-row-title");if(last.golden)Badge(row,"Génération dorée",ToneLime);
+                Text(cls,Career.ClassNote(last),"body-text");var best=Career.ClassProspects(Database,last).FirstOrDefault();if(best!=null){Button(cls,"Le plus prometteur : "+best.name,()=>AcademyPlayerPlan(best.id));KeyValue(cls,"Potentiel estimé du meilleur",Career.AcademyEstimate(Database,best.id,true).ToString("0"));}
             }
             var moments=SectionCard(aside,"Moments");
-            if(a.moments.Count==0)Text(moments,"Premier match pro, premier but, contrat pro, sélection : ils apparaîtront ici.","muted");
-            foreach(var m in a.moments.OrderByDescending(x=>x.day).Take(6)){var row=Row(moments,"tl-row");Badge(row,YouthMoments.Label(m.kind),m.kind==YouthMoments.Jewel?ToneLime:ToneBlue);Text(row,m.text,"tl-row-sub");}
+            if(a.log.Count==0)Text(moments,"Premier match pro, premier but, contrat pro, sélection : ils apparaîtront ici.","muted");
+            foreach(var m in a.log.OrderByDescending(x=>x.day).Take(6)){var row=Row(moments,"tl-row");Badge(row,YouthMoments.Label(m.kind),m.kind==YouthMoments.Jewel?ToneLime:ToneBlue);Text(row,m.text,"tl-row-sub");}
             var quota=SectionCard(aside,"Formés au club");Meter(quota,"Quota",Mathf.Clamp01(homegrown/(float)Core.Career.HomegrownTarget),homegrown+" / "+Core.Career.HomegrownTarget,homegrown>=Core.Career.HomegrownTarget?ToneLime:ToneOrange);
             foreach(var p in Career.ClubTrainedPros(Database).OrderByDescending(p=>p.rating).Take(5))Text(quota,p.name+" · "+p.age+" ans · "+FrenchFootballPositions.Label(p.position),"muted");
-            var jewel=a.moments.FirstOrDefault(m=>m.kind==YouthMoments.Jewel);Badge(quota,jewel!=null?"Joyau de l’académie : "+YouthName(jewel.player):"Joyau de l’académie : à découvrir",jewel!=null?ToneLime:ToneNeutral);
+            var jewel=a.log.FirstOrDefault(m=>m.kind==YouthMoments.Jewel);Badge(quota,jewel!=null?"Joyau de l’académie : "+YouthName(jewel.player):"Joyau de l’académie : à découvrir",jewel!=null?ToneLime:ToneNeutral);
         }
 
         void AcademyTeamsTab(VisualElement body)
@@ -112,7 +111,7 @@ namespace Touchline
         {
             var (main,aside)=SplitColumns(body,"academy-plans");var plans=SectionCard(main,"Plans de développement",null,null,"academy-plan-list");
             foreach(var y in Career.AcademyPaths(Database).Where(y=>y.group=="academy").Take(30)){
-                var p=Database.Find(y.player);string plan=(Core.Career.PlanPosition(y)==""?"poste libre":FrenchFootballPositions.Label(Core.Career.PlanPosition(y)))+" · "+Core.Career.PlanAttributeLabel(Core.Career.PlanAttribute(y))+" · "+(y.focus=="balanced"?"équilibré":y.focus);
+                var p=Database.Find(y.player);string plan=(Career.PlanPosition(y)==""?"poste libre":FrenchFootballPositions.Label(Career.PlanPosition(y)))+" · "+Core.Career.PlanAttributeLabel(Career.PlanAttribute(y))+" · "+(y.focus=="balanced"?"équilibré":y.focus);
                 YouthRow(plans,p,plan,y.mentor!=null?"Tuteur":null,ToneBlue);
             }
             var tutors=SectionCard(aside,"Tuteurs");var any=false;
@@ -128,10 +127,10 @@ namespace Touchline
             Text(staff,"Le directeur du centre estime les jeunes ; l’entraîneur des jeunes accélère leur progression. Recrutez-les depuis Staff et délégation.","muted");
             Button(staff,"Staff et délégation",()=>Navigate("Staff et délégation"));
             var aff=SectionCard(aside,"Clubs affiliés",null,null,"academy-affiliates");
-            Text(aff,"Chaque club affilié envoie "+Core.Career.AffiliateIntakeBonus+" jeunes de plus à la promotion. Cotisation : "+Money(Core.Career.AffiliateAnnualFee)+" par an et par club ("+a.affiliates.Count+" / "+Core.Career.AffiliateMax+").","muted");
-            foreach(var id in a.affiliates.ToArray()){var cid=id;var row=Row(aff,"tl-row");Text(row,ClubName(cid),"tl-row-title").style.flexGrow=1;Button(row,"Rompre",()=>RunDecision(()=>Career.RemoveAffiliate(cid)));}
+            Text(aff,"Chaque club affilié envoie "+Core.Career.AffiliateIntakeBonus+" jeunes de plus à la promotion. Cotisation : "+Money(Core.Career.AffiliateAnnualFee)+" par an et par club ("+a.affil.Count+" / "+Core.Career.AffiliateMax+").","muted");
+            foreach(var id in a.affil.ToArray()){var cid=id;var row=Row(aff,"tl-row");Text(row,ClubName(cid),"tl-row-title").style.flexGrow=1;Button(row,"Rompre",()=>RunDecision(()=>Career.RemoveAffiliate(cid)));}
             var candidates=Database.clubs.Where(c=>c.id!=Career.club&&!c.reserve&&Career.AffiliateIssue(Database,c.id)==null&&c.league==Own.league).OrderBy(c=>c.name).Take(40).ToList();
-            if(candidates.Count>0&&a.affiliates.Count<Core.Career.AffiliateMax){
+            if(candidates.Count>0&&a.affil.Count<Core.Career.AffiliateMax){
                 var pick=new DropdownField("Nouveau club",candidates.Select(c=>c.name).ToList(),0){name="academy-affiliate-pick"};aff.Add(pick);
                 Button(aff,"Proposer l’affiliation",()=>RunDecision(()=>Career.AddAffiliate(Database,candidates[Math.Max(0,pick.index)].id))).name="academy-affiliate-add";
             }
@@ -143,14 +142,14 @@ namespace Touchline
         {
             Heading(s,"Plan de développement");
             var positions=new[]{""}.Concat(new[]{"GK","CB","LB","RB","DM","CM","AM","LW","RW","ST"}).ToList();
-            var pos=new DropdownField("Poste visé",positions.Select(x=>x==""?"Libre":FrenchFootballPositions.Label(x)).ToList(),Math.Max(0,positions.IndexOf(Core.Career.PlanPosition(y)))){name="academy-target-position"};s.Add(pos);
-            var attrs=Core.Career.PlanAttributes.ToList();var attr=new DropdownField("Attribut prioritaire",attrs.Select(Core.Career.PlanAttributeLabel).ToList(),Math.Max(0,attrs.IndexOf(Core.Career.PlanAttribute(y)))){name="academy-target-attribute"};s.Add(attr);
+            var pos=new DropdownField("Poste visé",positions.Select(x=>x==""?"Libre":FrenchFootballPositions.Label(x)).ToList(),Math.Max(0,positions.IndexOf(Career.PlanPosition(y)))){name="academy-target-position"};s.Add(pos);
+            var attrs=Core.Career.PlanAttributes.ToList();var attr=new DropdownField("Attribut prioritaire",attrs.Select(Core.Career.PlanAttributeLabel).ToList(),Math.Max(0,attrs.IndexOf(Career.PlanAttribute(y)))){name="academy-target-attribute"};s.Add(attr);
             pos.SetEnabled(!delegated);attr.SetEnabled(!delegated);
             Button(s,"Enregistrer le plan de poste",()=>RunDecision(()=>Career.SetYouthDevelopmentPlan(Database,p.id,positions[pos.index],attrs[attr.index]))).name="academy-save-target";
             float tutor=Career.TutorBonus(Database,p.id);Text(s,y.mentor==null?"Pas de tuteur : un cadre expérimenté peut accélérer sa progression de "+(Core.Career.TutorBonusBase*100).ToString("0")+" à "+(Core.Career.TutorBonusMax*100).ToString("0")+" %.":"Tuteur : "+YouthName(y.mentor)+" · bonus de progression +"+(tutor*100).ToString("0.0",French)+" %.","muted");
             var hist=Career.YouthProgressOf(p.id);
             if(hist.Count>1){Text(s,"Niveau estimé (un point par mois)","eyebrow");BarChart(s,"academy-progress-chart",hist.TakeLast(HubProgressBars).Select(h=>h.level).ToList(),hist.TakeLast(HubProgressBars).Select(h=>Core.Career.Epoch.AddDays(h.day).ToString("MM")).ToList(),Mathf.Max(0,hist.Min(h=>h.level)-3));}
-            foreach(var m in Career.Academy().moments.Where(m=>m.player==p.id))Badge(s,YouthMoments.Label(m.kind),ToneLime);
+            foreach(var m in Career.Academy().log.Where(m=>m.player==p.id))Badge(s,YouthMoments.Label(m.kind),ToneLime);
         }
     }
 }
