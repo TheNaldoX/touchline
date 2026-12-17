@@ -1,0 +1,33 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  (attente) Soccer Idle : 42
+  (attente) Soccer Idle Weight Shift : 23
+  Turn 180 : 23
+  Sprint Turn : 22
+  Soccer Pass (miroir) : 21
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+23	kick	Soccer Pass (miroir)	1.84	117
+24	kick	Soccer Pass (miroir)	1.84	118
+25	kick	Soccer Pass (miroir)	1.84	121
+26	kick	Soccer Pass (miroir)	1.05	124
+27	kick	Soccer Pass (miroir)	1.05	129
+28	kick	Soccer Pass (miroir)	1.05	134
+29	kick	Soccer Pass (miroir)	0.25	140
+30	kick	Soccer Pass (miroir)	0.25	144
+31	kick	Soccer Pass (miroir)	0.25	148
+32	kick	Soccer Pass (miroir)	0.00	150
+33	kick	Soccer Pass (miroir)	0.00	151
+34	kick	Soccer Pass (miroir)	0.00	151
+35	kick	Soccer Pass (miroir)	0.00	151
+36	kick	Soccer Pass (miroir)	0.00	151
+37	kick	Soccer Pass (miroir)	0.00	151
+38	kick	Soccer Pass (miroir)	0.00	151
+39	kick	Soccer Pass (miroir)	0.00	151
+40	kick	Soccer Pass (miroir)	0.00	151
+41	kick	Soccer Pass (miroir)	0.00	151
+42	kick	Soccer Pass (miroir)	0.00	151
+43	kick	Soccer Pass (miroir)	0.00	151
+44	idle	(attente) Soccer Idle Weight Shift	0.00	151
+45	idle	(attente) Soccer Idle Weight Shift	0.00	151
+46	idle	(attente) Soccer Idle Weight Shift	0.00	151
