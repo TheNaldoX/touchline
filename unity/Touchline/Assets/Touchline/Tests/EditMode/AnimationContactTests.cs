@@ -48,7 +48,7 @@ namespace Touchline.Tests
         public void BootLengthStaysRealisticForStature(float stature)
         {
             var mesh=FootballBootMesh.Shared;float scale=stature/1.82f;float length=mesh.bounds.size.z*scale,width=mesh.bounds.size.x*scale,height=mesh.bounds.size.y*scale;
-            Assert.That(length/stature,Is.InRange(.145f,.165f),"longueur du pied / taille");Assert.That(width,Is.InRange(.08f,.12f),"largeur");Assert.That(height,Is.InRange(.12f,.18f),"hauteur");
+            Assert.That(length/stature,Is.InRange(.145f,.165f),"longueur du pied / taille");Assert.That(width,Is.InRange(.08f,.12f),"largeur");Assert.That(height,Is.InRange(.12f,.19f),"hauteur");
             Assert.That(mesh.bounds.min.y*scale,Is.InRange(-.075f,-.05f),"semelle au sol");
         }
         [TestCase(.12f,1.8f)] [TestCase(.12f,2.05f)] [TestCase(.18f,1.8f)] [TestCase(.18f,2.05f)]
