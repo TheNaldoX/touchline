@@ -134,7 +134,7 @@ namespace Touchline.Core
             var d=Depth();
             if(d.year!=world.year)DepthSeasonStart(db,d);
             if(d.leagueClubs.Count>=4)foreach(var team in new[]{DepthTeams.Reserve,DepthTeams.U19})DepthPlayDue(db,d,team);
-            ContractWatchDay(db,d);
+            ContractWatchDay(db,d);YouthAcademyDay(db);
             SyncSecondCareerStaff(db);
             ChallengeDay(db);SocialDay(db);AchievementsDay(db);
         }
