@@ -1,33 +1,32 @@
 cyp.1 : 2026–27 Cypriot First Division -> 14 clubs
-  AEK Larnaca FC : 36 joueurs
-  AEL Limassol : 36 joueurs
+  AEK Larnaca : 36 joueurs
+  AEL Limassol FC : 36 joueurs
     arrivees Wikidata : 2
-  Anorthosis Famagusta FC : 26 joueurs
-  APOEL FC : 34 joueurs
+  Anorthosis Famagusta : 26 joueurs
+  APOEL FC : 37 joueurs
     arrivees Wikidata : 3
   Apollon Limassol FC : 31 joueurs
-  Aris Limassol FC : 31 joueurs
+  Aris Limassol FC : 33 joueurs
     arrivees Wikidata : 2
-  Karmiotissa FC : 31 joueurs
+  Karmiotissa FC : 32 joueurs
     arrivees Wikidata : 1
   Krasava ENY Ypsonas FC : 29 joueurs
-  Nea Salamis Famagusta FC : 28 joueurs
+  Nea Salamis Famagusta FC : 29 joueurs
     arrivees Wikidata : 1
-  Olympiakos Nicosia : 23 joueurs
+  Olympiakos Nicosia : 24 joueurs
     arrivees Wikidata : 1
+  Omonia Aradippou : 34 joueurs
+    arrivees Wikidata : 2
+  AC Omonia : 34 joueurs
+    arrivees Wikidata : 2
   PAC Omonia 29M : 28 joueurs
-  Omonia Aradippou : 32 joueurs
-    arrivees Wikidata : 2
-  AC Omonia : 32 joueurs
-    arrivees Wikidata : 2
-  Pafos FC : 30 joueurs
+  Pafos FC : 31 joueurs
     arrivees Wikidata : 1
-hun.1 : 2026–27 Nemzeti Bajnokság I -> 14 clubs
-  Vasas SC : 42 joueurs
-  Debreceni VSC : 73 joueurs
+hun.1 : 2026–27 Nemzeti Bajnokság I -> 16 clubs
+  Debreceni VSC : 74 joueurs
     arrivees Wikidata : 1
   Ferencvárosi TC : 41 joueurs
-  Győri ETO FC : 33 joueurs
+  Győri ETO FC : 34 joueurs
     arrivees Wikidata : 1
   Kispest-Honvéd FC : 26 joueurs
   Kisvárda FC : 28 joueurs
@@ -36,35 +35,41 @@ hun.1 : 2026–27 Nemzeti Bajnokság I -> 14 clubs
   Paksi FC : 31 joueurs
   Puskás Akadémia FC : 29 joueurs
   Újpest FC : 36 joueurs
+  Vasas SC : 42 joueurs
   Zalaegerszegi TE : 30 joueurs
-mar.1 : 2026–27 Botola Pro -> 26 clubs
-  MA Tétouan : 29 joueurs
-    arrivees Wikidata : 1
-  AS FAR (football club) : 26 joueurs
-    fr : Association sportive des forces armées royales (football) (23)
-  Difaâ El Jadidi : 28 joueurs
-  Fath Union Sport : 34 joueurs
-sparql Q1389863 (essai 0): HTTP Error 429: Too Many Requests
-    fr : Fath Union Sports (15)
-  Hassania Agadir : 28 joueurs
-    fr : Hassania Union Sport d'Agadir (16)
-  IR Tanger : 29 joueurs
-  Maghreb Fez : 29 joueurs
+  2026–27 Debreceni VSC season : 45 joueurs
+  2026–27 Ferencvárosi TC season : 39 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+  2026–27 Győri ETO FC season : 34 joueurs
+  2026–27 Paksi FC season : 31 joueurs
+mar.1 : 2026–27 Botola Pro -> 16 clubs
+  MAS Fez : 29 joueurs
     fr : Maghreb Association sportive (13)
-  KAC Marrakech : 31 joueurs
-    fr : Kawkab Athlétique Club de Marrakech (18)
-  Raja CA : 29 joueurs
-    arrivees Wikidata : 2
-    fr : Raja Club Athletic (30)
-  RS Berkane : 27 joueurs
+  RS Berkane : 28 joueurs
     arrivees Wikidata : 1
     fr : Renaissance sportive de Berkane (22)
-  UTS Rabat : 26 joueurs
+  Raja CA : 31 joueurs
+    arrivees Wikidata : 2
+    fr : Raja Club Athletic (30)
+  AS FAR (football club) : 26 joueurs
+    fr : Association sportive des forces armées royales (football) (23)
   Wydad AC : 40 joueurs
     fr : Wydad Athletic Club (football) (20)
-alg.1 : 2026–27 Algerian Ligue Professionnelle 1 -> 18 clubs
-  JS El Biar : 32 joueurs
-    fr : Jeunesse sportive d'El Biar (28)
+  Difaâ Hassani El Jadidi : 28 joueurs
+  IR Tanger : 29 joueurs
+  FUS Rabat : 34 joueurs
+    fr : Fath Union Sports (15)
+  KAC Marrakech : 31 joueurs
+    fr : Kawkab Athlétique Club de Marrakech (18)
+  Hassania Agadir : 28 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+    fr : Hassania Union Sport d'Agadir (16)
+  UTS Rabat : 26 joueurs
+  MA Tétouan : 30 joueurs
+    arrivees Wikidata : 1
+alg.1 : 2026–27 Algerian Ligue Professionnelle 1 -> 16 clubs
+  ASO Chlef : 27 joueurs
+    fr : Association sportive olympique de Chlef (17)
   CR Belouizdad : 27 joueurs
     fr : Chabab Riadhi Belouizdad (20)
   CR Témouchent : 30 joueurs
@@ -75,10 +80,13 @@ alg.1 : 2026–27 Algerian Ligue Professionnelle 1 -> 18 clubs
     fr : Étoile sportive de Ben Aknoun (23)
   ES Sétif : 27 joueurs
     fr : Entente sportive sétifienne (20)
-  JS Kabylie : 26 joueurs
+  JS El Biar : 32 joueurs
+    fr : Jeunesse sportive d'El Biar (28)
+  JS Kabylie : 27 joueurs
     arrivees Wikidata : 1
     fr : Jeunesse sportive de Kabylie (22)
   JS Saoura : 29 joueurs
+retry 0: HTTP Error 429: Too Many Requests
     fr : Jeunesse sportive de Saoura (17)
   MB Rouissat : 29 joueurs
     fr : Moustakbal Baladiat Rouissat (22)
@@ -101,6 +109,7 @@ tun.1 : 2026–27 Tunisian Ligue Professionnelle 1 -> 16 clubs
     fr : Club africain (football) (40)
   CA Bizertin : 29 joueurs
   CS Hammam-Lif : 28 joueurs
+retry 0: HTTP Error 429: Too Many Requests
   CS Sfaxien : 38 joueurs
     fr : Club sportif sfaxien (football) (37)
   ES Métlaoui : 25 joueurs
@@ -115,159 +124,194 @@ tun.1 : 2026–27 Tunisian Ligue Professionnelle 1 -> 16 clubs
   US Ben Guerdane : 25 joueurs
     fr : Union sportive de Ben Guerdane (8)
   US Monastir (football) : 33 joueurs
-egy.1 : 2026–27 Egyptian Premier League -> 21 clubs
+egy.1 : 2026–27 Egyptian Premier League -> 20 clubs
   Abou Qir Fertilizers SC : 13 joueurs
-  Al Ahly SC : 46 joueurs
+  Al Ahly SC : 47 joueurs
     arrivees Wikidata : 1
-  Al Mokawloon Al Arab SC : 28 joueurs
   Asyut Petroleum SC : 30 joueurs
   Ceramica Cleopatra FC : 33 joueurs
-  El Qanah FC : 31 joueurs
   Ghazl El Mahalla SC : 32 joueurs
   El Gouna FC : 30 joueurs
   Al Ittihad Alexandria Club : 28 joueurs
   Al Masry SC : 32 joueurs
   Modern Sport FC : 32 joueurs
+  Al Mokawloon Al Arab SC : 28 joueurs
   National Bank of Egypt SC : 28 joueurs
   Pyramids FC : 35 joueurs
+  El Qanah FC : 31 joueurs
   Tala'ea El Gaish SC : 30 joueurs
   Wadi Degla SC : 32 joueurs
   Zamalek SC : 40 joueurs
   ZED FC : 36 joueurs
-PROBLEME hun.1 : pas d'effectif lu pour Angyalföld/Illovszky Rudolf Stadion
-PROBLEME mar.1 : pas d'effectif lu pour 2025–26 Botola Pro 2/2025–26 Botola Pro
-PROBLEME mar.1 : pas d'effectif lu pour COD Meknes/Meknes
-PROBLEME mar.1 : pas d'effectif lu pour Tétouan
-PROBLEME mar.1 : pas d'effectif lu pour RCA Zemamra/Zemamra
-PROBLEME mar.1 : pas d'effectif lu pour US Amal Tiznit/Tiznit
-PROBLEME mar.1 : pas d'effectif lu pour WS Temara/Temara
-PROBLEME mar.1 : pas d'effectif lu pour Regions of Morocco
-PROBLEME mar.1 : pas d'effectif lu pour Casablanca-Settat
-PROBLEME mar.1 : pas d'effectif lu pour Rabat-Salé-Kénitra
-PROBLEME mar.1 : pas d'effectif lu pour Fez-Meknes
-PROBLEME mar.1 : pas d'effectif lu pour Souss-Massa
-PROBLEME mar.1 : pas d'effectif lu pour Tangier-Tétouan-Al Hoceima
-PROBLEME mar.1 : pas d'effectif lu pour Marrakesh-Safi
-PROBLEME mar.1 : pas d'effectif lu pour Oriental (Morocco)
-PROBLEME alg.1 : pas d'effectif lu pour 2025–26 Algerian League 2
-PROBLEME alg.1 : pas d'effectif lu pour Chlef
-PROBLEME alg.1 : pas d'effectif lu pour El Biar
-PROBLEME tun.1 : pas d'effectif lu pour ES Hammam Sousse/Mohamed Ali Nafkha/Sousse
+PROBLEME mar.1 : pas d'effectif lu pour COD Meknes
+PROBLEME mar.1 : pas d'effectif lu pour RCA Zemamra
+PROBLEME mar.1 : pas d'effectif lu pour WS Temara
+PROBLEME mar.1 : pas d'effectif lu pour US Amal Tiznit
+PROBLEME tun.1 : pas d'effectif lu pour ES Hammam Sousse
 PROBLEME tun.1 : pas d'effectif lu pour PS Sakiet Eddaïer
-PROBLEME egy.1 : pas d'effectif lu pour FilGoal
-PROBLEME egy.1 : pas d'effectif lu pour El Sharkia Enppi SC/Sharqia Governorate
-PROBLEME egy.1 : pas d'effectif lu pour Montakhab El Suez Petrojet SC/Suez
+PROBLEME egy.1 : pas d'effectif lu pour El Sharkia Enppi SC
+PROBLEME egy.1 : pas d'effectif lu pour Montakhab El Suez Petrojet SC
 PROBLEME egy.1 : pas d'effectif lu pour Smouha SC
-113 clubs, 24 problemes
-fra.3 : 2026–27 Championnat National -> 0 clubs
-sui.2 : 2026–27 Swiss Challenge League -> 12 clubs
-  SC Kriens : 27 joueurs
+119 clubs, 9 problemes
+fra.3 : 2025–26 Championnat National -> 20 clubs
+  SC Aubagne Air Bel : 25 joueurs
+    fr : Sporting Club Aubagne Air Bel (6)
+  Football Bourg-en-Bresse Péronnas 01 : 27 joueurs
+    fr : Football Bourg-en-Bresse Péronnas 01 (1)
+  Stade Malherbe Caen : 25 joueurs
+    arrivees Wikidata : 1
+    fr : Stade Malherbe Caen (10)
+  LB Châteauroux : 28 joueurs
+    fr : La Berrichonne de Châteauroux (7)
+  US Concarneau : 27 joueurs
+    fr : Union sportive concarnoise (15)
+  Dijon FCO : 30 joueurs
+    fr : Dijon Football Côte-d'Or (16)
+  FC Fleury 91 (men) : 27 joueurs
+    fr : Football Club Fleury 91 (7)
+  Le Puy Foot 43 Auvergne : 24 joueurs
+    fr : Le Puy-en-Velay Football Club (5)
+  US Orléans : 22 joueurs
+    fr : Union sportive Orléans Loiret football (8)
+  Paris 13 Atletico : 23 joueurs
+    arrivees Wikidata : 1
+    fr : Paris 13 Atletico (5)
+  US Quevilly-Rouen Métropole : 23 joueurs
+    fr : Union sportive Quevilly Rouen Métropole (11)
+  FC Rouen : 22 joueurs
+    fr : Football Club de Rouen 1899 (10)
+  FC Sochaux-Montbéliard : 31 joueurs
+    fr : Football Club Sochaux-Montbéliard (19)
+  Stade Briochin : 25 joueurs
+    fr : Stade briochin (16)
+  Valenciennes FC : 27 joueurs
+    fr : Valenciennes Football Club (11)
+  FC Versailles 78 : 25 joueurs
+    fr : Football Club Versailles 78 (7)
+  FC Villefranche Beaujolais : 23 joueurs
+    fr : Football Club Villefranche Beaujolais (8)
+  US Boulogne : 28 joueurs
+    fr : Union sportive Boulogne Côte d'Opale (12)
+sui.2 : 2026–27 Swiss Challenge League -> 10 clubs
   FC Aarau : 29 joueurs
     fr : FC Aarau (11)
   Étoile Carouge FC : 30 joueurs
     fr : Étoile Carouge Football Club (7)
+  SC Kriens : 27 joueurs
   FC Stade Lausanne-Ouchy : 30 joueurs
+retry 0: HTTP Error 429: Too Many Requests
     fr : Football Club Stade Lausanne Ouchy (12)
-  FC Rapperswil-Jona : 31 joueurs
-    arrivees Wikidata : 1
   FC Stade Nyonnais : 29 joueurs
-  FC Wil 1900 : 28 joueurs
+  FC Rapperswil-Jona : 32 joueurs
+    arrivees Wikidata : 1
+  FC Wil : 28 joueurs
+  FC Winterthur : 27 joueurs
+    fr : Football Club Winterthour (12)
   Neuchâtel Xamax FCS : 32 joueurs
     fr : Neuchâtel Xamax FCS (9)
   Yverdon-Sport FC : 24 joueurs
     fr : Yverdon-Sport Football Club (10)
-uae.1 : 2026–27 UAE Pro League -> 16 clubs
-  Hatta Club : 40 joueurs
-  Ajman Club : 32 joueurs
-  Al Ain FC : 44 joueurs
+uae.1 : 2026–27 UAE Pro League -> 14 clubs
+  Al Jazira Club : 41 joueurs
     arrivees Wikidata : 2
-  Al Dhafra FC : 36 joueurs
-  Al Jazira Club : 39 joueurs
-    arrivees Wikidata : 2
-  Al-Nasr SC (Dubai) : 38 joueurs
-  Al Wahda FC : 30 joueurs
-  Al Wasl F.C. : 42 joueurs
-  Baniyas Club : 31 joueurs
-  Kalba FC : 34 joueurs
-  Khor Fakkan Club : 30 joueurs
   Shabab Al Ahli Club : 39 joueurs
+  Al Wasl F.C. : 42 joueurs
+  Al Ain FC : 46 joueurs
+    arrivees Wikidata : 2
+  Al Wahda FC : 30 joueurs
   Sharjah FC : 36 joueurs
-  United FC (Dubai) : 33 joueurs
+  Ajman Club : 32 joueurs
+  Al-Nasr SC (Dubai) : 38 joueurs
+  United FC (Dubai) : 34 joueurs
     arrivees Wikidata : 1
-tha.1 : 2026–27 Thai League 1 -> 32 clubs
+  Al Dhafra FC : 36 joueurs
+  Ittihad Kalba FC : 34 joueurs
+  Khor Fakkan Club : 30 joueurs
+  Hatta Club : 40 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+  Baniyas Club : 31 joueurs
+tha.1 : 2026–27 Thai League 1 -> 16 clubs
+  Ayutthaya United F.C. : 29 joueurs
   Bangkok United F.C. : 67 joueurs
-  Rasisalai United F.C. : 34 joueurs
-  Port F.C. : 36 joueurs
-  Buriram United F.C. : 64 joueurs
+  BG Pathum United F.C. : 54 joueurs
+  Buriram United F.C. : 65 joueurs
     arrivees Wikidata : 1
   Chiangrai United F.C. : 33 joueurs
   Chonburi F.C. : 41 joueurs
   Lamphun Warriors F.C. : 30 joueurs
   Pattani F.C. : 29 joueurs
-  Ayutthaya United F.C. : 29 joueurs
-  PT Prachuap F.C. : 29 joueurs
+  Port F.C. : 36 joueurs
+  PT Prachuap F.C. : 30 joueurs
     arrivees Wikidata : 1
+  Rasisalai United F.C. : 34 joueurs
   Ratchaburi F.C. : 34 joueurs
   Rayong F.C. : 30 joueurs
+  Sisaket United F.C. : 30 joueurs
   Sukhothai F.C. : 27 joueurs
   Uthai Thani F.C. : 36 joueurs
-  BG Pathum United F.C. : 54 joueurs
-  Sisaket United F.C. : 30 joueurs
 qat.1 : 2026–27 Qatar Stars League -> 12 clubs
-  Lusail SC : 29 joueurs
-  Al Ahli SC (Doha) : 30 joueurs
-  Al-Arabi SC (Qatar) : 32 joueurs
   Al Duhail SC : 36 joueurs
-  Al-Rayyan SC : 49 joueurs
+  Al-Rayyan SC : 50 joueurs
     arrivees Wikidata : 1
-  Al Sadd SC : 40 joueurs
+  Al Sadd SC : 43 joueurs
     arrivees Wikidata : 3
-  Al-Sailiya SC : 31 joueurs
-    arrivees Wikidata : 1
-  Al Shahaniya SC : 28 joueurs
-  Al-Shamal SC : 54 joueurs
+  Al-Shamal SC : 58 joueurs
     arrivees Wikidata : 4
+  Lusail SC : 29 joueurs
+  Al-Gharafa SC : 30 joueurs
+    arrivees Wikidata : 1
+  Al-Arabi SC (Qatar) : 32 joueurs
+  Al Ahli SC (Doha) : 30 joueurs
+retry 0: HTTP Error 429: Too Many Requests
   Al-Wakrah SC : 29 joueurs
+  Al Shahaniya SC : 28 joueurs
   Qatar SC : 29 joueurs
-PROBLEME fra.3 : aucun club lu dans 2026–27 Championnat National
-PROBLEME sui.2 : pas d'effectif lu pour Kriens
-PROBLEME sui.2 : pas d'effectif lu pour Cantons of Switzerland
-PROBLEME uae.1 : pas d'effectif lu pour 2025–26 UAE First Division League/2025–26 UAE Pro League
-PROBLEME uae.1 : pas d'effectif lu pour Hatta, United Arab Emirates
-PROBLEME tha.1 : pas d'effectif lu pour Provinces of Thailand
-PROBLEME tha.1 : pas d'effectif lu pour Phra Nakhon Si Ayutthaya (city)
-PROBLEME tha.1 : pas d'effectif lu pour Thanyaburi Town
-PROBLEME tha.1 : pas d'effectif lu pour Mueang Buriram/Chang Arena
-PROBLEME tha.1 : pas d'effectif lu pour Ban Du, Chiang Rai
-PROBLEME tha.1 : pas d'effectif lu pour Chonburi
-PROBLEME tha.1 : pas d'effectif lu pour Lamphun
-PROBLEME tha.1 : pas d'effectif lu pour Pattani, Thailand
-PROBLEME tha.1 : pas d'effectif lu pour Khlong Toei
-PROBLEME tha.1 : pas d'effectif lu pour Mueang Prachuap Khiri Khan District
-PROBLEME tha.1 : pas d'effectif lu pour Rasi Salai district
-PROBLEME tha.1 : pas d'effectif lu pour Mueang Ratchaburi District/Dragon Solar Park
-PROBLEME tha.1 : pas d'effectif lu pour Rayong
-PROBLEME tha.1 : pas d'effectif lu pour Mueang Sukhothai district
-PROBLEME tha.1 : pas d'effectif lu pour Uthai Thani
-PROBLEME tha.1 : pas d'effectif lu pour 2025–26 Thai League 2
-PROBLEME qat.1 : pas d'effectif lu pour Qatari Second Division
-55 clubs, 22 problemes
-gre.1 : 2026–27 Super League Greece -> 1 clubs
-  Iraklis F.C. (Thessaloniki) : 32 joueurs
+  Al-Sailiya SC : 32 joueurs
+    arrivees Wikidata : 1
+PROBLEME fra.3 : pas d'effectif lu pour AC Ajaccio
+94 clubs, 1 problemes
+gre.1 : 2026–27 Super League Greece -> 14 clubs
+  AEK Athens F.C. : 36 joueurs
+    arrivees Wikidata : 5
+  A.E. Kifisia F.C. : 37 joueurs
+    arrivees Wikidata : 5
+  Aris Thessaloniki F.C. : 37 joueurs
+    arrivees Wikidata : 5
+  Asteras Tripolis F.C. : 31 joueurs
+    arrivees Wikidata : 2
+  Atromitos F.C. : 31 joueurs
+    arrivees Wikidata : 3
+  Iraklis F.C. (Thessaloniki) : 40 joueurs
     arrivees Wikidata : 8
+  Kalamata F.C. : 33 joueurs
+    arrivees Wikidata : 1
+  Levadiakos F.C. : 33 joueurs
+    arrivees Wikidata : 8
+  OFI Crete F.C. : 37 joueurs
+    arrivees Wikidata : 2
+  Olympiacos F.C. : 35 joueurs
+    arrivees Wikidata : 11
+  Panathinaikos F.C. : 44 joueurs
+    arrivees Wikidata : 13
+  Panetolikos F.C. : 32 joueurs
+    arrivees Wikidata : 1
+  PAOK FC : 37 joueurs
+    arrivees Wikidata : 8
+  Volos F.C. : 28 joueurs
+    arrivees Wikidata : 7
 cze.1 : 2026–27 Czech First League -> 16 clubs
   SK Artis Brno : 39 joueurs
   Bohemians 1905 : 29 joueurs
-  FC Hradec Králové : 35 joueurs
+  FC Hradec Králové : 36 joueurs
     arrivees Wikidata : 1
   FK Jablonec : 34 joueurs
   FC Slovan Liberec : 40 joueurs
   FK Mladá Boleslav : 39 joueurs
-  SK Sigma Olomouc : 40 joueurs
+  SK Sigma Olomouc : 41 joueurs
     arrivees Wikidata : 1
   FC Baník Ostrava : 37 joueurs
   FK Pardubice : 37 joueurs
-  FC Viktoria Plzeň : 37 joueurs
+  FC Viktoria Plzeň : 38 joueurs
     arrivees Wikidata : 1
   SK Slavia Prague : 42 joueurs
   1. FC Slovácko : 31 joueurs
@@ -275,95 +319,128 @@ cze.1 : 2026–27 Czech First League -> 16 clubs
   FK Teplice : 35 joueurs
   FC Zbrojovka Brno : 38 joueurs
   FC Zlín : 30 joueurs
-cro.1 : 2026–27 Croatian Football League -> 9 clubs
-  GNK Dinamo Zagreb : 49 joueurs
+cro.1 : 2026–27 Croatian Football League -> 11 clubs
+  GNK Dinamo Zagreb : 51 joueurs
     arrivees Wikidata : 2
-  NK Lokomotiva : 41 joueurs
-  HNK Rijeka : 45 joueurs
-    arrivees Wikidata : 1
+  HNK Gorica : 35 joueurs
+  HNK Hajduk Split : 40 joueurs
+    arrivees Wikidata : 2
   NK Istra 1961 : 36 joueurs
-  NK Varaždin (2012) : 30 joueurs
-srb.1 : 2026–27 Serbian SuperLiga -> 23 clubs
-  FK Zemun : 31 joueurs
-  Red Star Belgrade : 68 joueurs
+  NK Lokomotiva Zagreb : 41 joueurs
+  NK Osijek : 48 joueurs
+  HNK Rijeka : 46 joueurs
     arrivees Wikidata : 1
-  FK Čukarički : 39 joueurs
+  NK Rudeš : 35 joueurs
+    arrivees Wikidata : 1
+  NK Slaven Belupo : 40 joueurs
+  NK Varaždin (2012) : 30 joueurs
+  NK Lokomotiva : 41 joueurs
+srb.1 : 2026–27 Serbian SuperLiga -> 14 clubs
+  FK Čukarički : 40 joueurs
     arrivees Wikidata : 1
   FK IMT : 39 joueurs
   FK Mačva Šabac : 31 joueurs
-  FK Mladost Lučani : 45 joueurs
+  FK Mladost Lučani : 46 joueurs
     arrivees Wikidata : 1
   FK Novi Pazar : 35 joueurs
-  OFK Beograd : 38 joueurs
+  OFK Beograd : 40 joueurs
     arrivees Wikidata : 2
-  FK Partizan : 47 joueurs
+  FK Partizan : 48 joueurs
     arrivees Wikidata : 1
+  FK Radnik Surdulica : 34 joueurs
   FK Radnički 1923 : 36 joueurs
   FK Radnički Niš : 27 joueurs
-  FK Radnik Surdulica : 34 joueurs
-  FK Vojvodina : 50 joueurs
-  FK Železničar Pančevo : 37 joueurs
+  Red Star Belgrade : 69 joueurs
     arrivees Wikidata : 1
-ukr.1 : 2026–27 Ukrainian Premier League -> 18 clubs
+  FK Vojvodina : 50 joueurs
+  FK Železničar Pančevo : 38 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+    arrivees Wikidata : 1
+  FK Zemun : 31 joueurs
+ukr.1 : 2026–27 Ukrainian Premier League -> 16 clubs
   FSC Bukovyna Chernivtsi : 27 joueurs
-  FC Zorya Luhansk : 28 joueurs
-  FC Kudrivka : 33 joueurs
-  FC Obolon Kyiv : 29 joueurs
+  FC Chornomorets Odesa : 25 joueurs
+  FC Dynamo Kyiv : 44 joueurs
+  FC Epitsentr Kamianets-Podilskyi : 27 joueurs
+  FC Karpaty Lviv : 33 joueurs
   FC Kharkiv : 28 joueurs
-isr.1 : 2026–27 Israeli Premier League -> 15 clubs
+  FC Kolos Kovalivka : 29 joueurs
+  FC Kryvbas Kryvyi Rih : 23 joueurs
+  FC Kudrivka : 33 joueurs
+  FC Livyi Bereh Kyiv : 29 joueurs
+  FC LNZ Cherkasy : 29 joueurs
+  FC Obolon Kyiv : 29 joueurs
+  FC Polissya Zhytomyr : 33 joueurs
+  FC Shakhtar Donetsk : 48 joueurs
+    arrivees Wikidata : 1
+  NK Veres Rivne : 23 joueurs
+  FC Zorya Luhansk : 28 joueurs
+isr.1 : 2026–27 Israeli Premier League -> 14 clubs
   Beitar Jerusalem F.C. : 33 joueurs
   Bnei Sakhnin F.C. : 27 joueurs
   Hapoel Be'er Sheva F.C. : 42 joueurs
   Hapoel Haifa F.C. : 28 joueurs
   Hapoel Jerusalem F.C. : 25 joueurs
   Hapoel Petah Tikva F.C. : 26 joueurs
-  Hapoel Ramat Gan Givatayim F.C. : 28 joueurs
+  Hapoel Ramat Gan Givatayim F.C. : 29 joueurs
+retry 0: HTTP Error 429: Too Many Requests
     arrivees Wikidata : 1
   Hapoel Tel Aviv F.C. : 64 joueurs
-  Hapoel Ironi Kiryat Shmona F.C. : 27 joueurs
+  Hapoel Ironi Kiryat Shmona F.C. : 28 joueurs
     arrivees Wikidata : 1
   Ironi Tiberias F.C. : 25 joueurs
   Maccabi Haifa F.C. : 86 joueurs
-  Maccabi Netanya F.C. : 35 joueurs
+  Maccabi Netanya F.C. : 36 joueurs
     arrivees Wikidata : 1
   Maccabi Petah Tikva F.C. : 27 joueurs
   Maccabi Tel Aviv F.C. : 53 joueurs
-PROBLEME cro.1 : pas d'effectif lu pour Stadion Maksimir/Gradski stadion Velika Gorica/Stadion Poljud
-PROBLEME cro.1 : pas d'effectif lu pour Opus Arena
-PROBLEME cro.1 : pas d'effectif lu pour Stadion Rujevica/Gradski stadion (Koprivnica)
-PROBLEME cro.1 : pas d'effectif lu pour Counties of Croatia
-PROBLEME srb.1 : pas d'effectif lu pour Belgrade
-PROBLEME srb.1 : pas d'effectif lu pour Šabac
-PROBLEME srb.1 : pas d'effectif lu pour Lučani
-PROBLEME srb.1 : pas d'effectif lu pour Novi Pazar
-PROBLEME srb.1 : pas d'effectif lu pour Kragujevac
-PROBLEME srb.1 : pas d'effectif lu pour Niš
-PROBLEME srb.1 : pas d'effectif lu pour Surdulica
-PROBLEME srb.1 : pas d'effectif lu pour Novi Sad
-PROBLEME srb.1 : pas d'effectif lu pour Pančevo
-PROBLEME ukr.1 : pas d'effectif lu pour Arena Lviv/Lviv
-PROBLEME ukr.1 : pas d'effectif lu pour Odesa
-PROBLEME ukr.1 : pas d'effectif lu pour Kyiv
-PROBLEME ukr.1 : pas d'effectif lu pour Chernivtsi
-PROBLEME ukr.1 : pas d'effectif lu pour Cherkasy Arena/Cherkasy
-PROBLEME ukr.1 : pas d'effectif lu pour Rivne
-PROBLEME ukr.1 : pas d'effectif lu pour Zhytomyr
-PROBLEME ukr.1 : pas d'effectif lu pour Obolon Arena
-PROBLEME ukr.1 : pas d'effectif lu pour Kovalivka, Bila Tserkva Raion, Kyiv Oblast
-PROBLEME ukr.1 : pas d'effectif lu pour Arena Livyi Bereh/Zolochivska rural hromada
-PROBLEME ukr.1 : pas d'effectif lu pour Kryvyi Rih
-PROBLEME ukr.1 : pas d'effectif lu pour Kamianets-Podilskyi
-PROBLEME ukr.1 : pas d'effectif lu pour Russo-Ukrainian war (2022–present)
-PROBLEME isr.1 : pas d'effectif lu pour Rehovot
-55 clubs, 27 problemes
-par.1 : 2026 Paraguayan Primera División -> 0 clubs
-bol.1 : 2026 Bolivian Primera División -> 0 clubs
-ven.1 : 2026 Venezuelan Primera División -> 0 clubs
-ita.3 : 2026–27 Serie C -> 20 clubs
+retry 4: HTTP Error 429: Too Many Requests
+85 clubs, 0 problemes
+par.1 : 2025 Paraguayan Primera División season -> 12 clubs
+  Club 2 de Mayo : 30 joueurs
+  Cerro Porteño : 41 joueurs
+  Club Guaraní : 28 joueurs
+  Club Nacional : 29 joueurs
+  Club Olimpia : 44 joueurs
+  Sportivo Ameliano : 27 joueurs
+  Sportivo Luqueño : 30 joueurs
+  Sportivo Trinidense : 33 joueurs
+bol.1 : 2025 Bolivian Primera División season -> 16 clubs
+  Academia del Balompié Boliviano : 33 joueurs
+  Club Always Ready : 23 joueurs
+  Club Aurora : 31 joueurs
+  Club Blooming : 29 joueurs
+  Club Bolívar : 31 joueurs
+  Club Deportivo Guabirá : 29 joueurs
+  GV San José : 32 joueurs
+  Club Independiente Petrolero : 34 joueurs
+  C.D. Jorge Wilstermann : 55 joueurs
+  C.A. Nacional Potosí : 29 joueurs
+  Oriente Petrolero : 32 joueurs
+  C.D. Real Tomayapo : 34 joueurs
+  C.D. San Antonio Bulo Bulo : 28 joueurs
+  The Strongest : 29 joueurs
+  F.C. Universitario de Vinto : 30 joueurs
+ven.1 : 2025 Venezuelan Primera División season -> 14 clubs
+  Academia Puerto Cabello : 28 joueurs
+  Carabobo F.C. : 30 joueurs
+  Caracas F.C. : 25 joueurs
+  Deportivo La Guaira F.C. : 29 joueurs
+  Deportivo Táchira F.C. : 30 joueurs
+  Estudiantes de Mérida F.C. : 26 joueurs
+  Metropolitanos F.C. : 32 joueurs
+  Monagas S.C. : 32 joueurs
+  Portuguesa F.C. : 28 joueurs
+  Deportivo Rayo Zuliano : 33 joueurs
+  Universidad Central de Venezuela F.C. : 27 joueurs
+  Yaracuyanos F.C. : 28 joueurs
+  Zamora F.C. : 31 joueurs
+ita.3 : 2026–27 Serie C -> 60 clubs
   UC AlbinoLeffe : 33 joueurs
   Alcione Milano : 29 joueurs
     it : Alcione Milano Società Sportiva (2)
   FC Arzignano Valchiampo : 31 joueurs
+retry 0: HTTP Error 429: Too Many Requests
     it : Football Club Arzignano Valchiampo (2)
   AC Carpi : 25 joueurs
     it : A.C. Carpi (1)
@@ -382,8 +459,9 @@ ita.3 : 2026–27 Serie C -> 20 clubs
   FC Lumezzane : 35 joueurs
     it : Football Club Lumezzane (5)
   Novara FC : 32 joueurs
+retry 0: HTTP Error 429: Too Many Requests
     it : Novara Football Club (1)
-  AC Ospitaletto Franciacorta : 25 joueurs
+  ACD Ospitaletto SSD : 25 joueurs
   US Pergolettese 1932 : 26 joueurs
     it : Unione Sportiva Pergolettese 1932 (2)
   FC Pro Vercelli 1892 : 29 joueurs
@@ -396,7 +474,81 @@ ita.3 : 2026–27 Serie C -> 20 clubs
     it : Treviso Foot Ball Club (5)
   Union Brescia : 36 joueurs
     it : Union Brescia (8)
-esp.3 : 2026–27 Primera Federación -> 20 clubs
+  Atalanta BC Under-23 : 42 joueurs
+    it : Atalanta Bergamasca Calcio U23 (1)
+  Campobasso FC : 32 joueurs
+retry 0: HTTP Error 429: Too Many Requests
+    it : Campobasso Football Club (4)
+  Forlì FC : 33 joueurs
+  US Grosseto 1912 : 40 joueurs
+  AS Gubbio 1910 : 29 joueurs
+    it : Associazione Sportiva Gubbio 1910 (3)
+  Guidonia Montecelio 1937 FC : 33 joueurs
+    arrivees Wikidata : 1
+    it : Guidonia Montecelio 1937 Football Club (3)
+  Latina Calcio 1932 : 30 joueurs
+    it : Latina Calcio 1932 (2)
+  US Livorno 1915 : 28 joueurs
+    it : Unione Sportiva Livorno 1915 (5)
+  AS Ostia Mare Lido Calcio : 27 joueurs
+  AC Perugia Calcio : 36 joueurs
+  Delfino Pescara 1936 : 33 joueurs
+    it : Delfino Pescara 1936 (6)
+  US Pianese : 24 joueurs
+    it : Unione Sportiva Pianese (1)
+  AS Pineto Calcio : 29 joueurs
+  Ravenna FC : 31 joueurs
+    it : Ravenna Football Club 1913 (10)
+  AC Reggiana 1919 : 60 joueurs
+    fr : Associazione Calcio Reggiana 1919 (20)
+    it : Associazione Calcio Reggiana 1919 (13)
+  AS Sambenedettese : 35 joueurs
+    it : U.S. Sambenedettese (1)
+  Spezia Calcio : 36 joueurs
+    it : Spezia Calcio (9)
+  SEF Torres 1903 : 28 joueurs
+  FC Vado : 34 joueurs
+  Vis Pesaro dal 1898 : 38 joueurs
+    arrivees Wikidata : 1
+    it : Vis Pesaro dal 1898 (5)
+  SS Audace Cerignola : 39 joueurs
+    it : Società Sportiva Audace Cerignola (3)
+  SSC Bari : 26 joueurs
+    arrivees Wikidata : 1
+    fr : Società Sportiva Calcio Bari (17)
+    it : Società Sportiva Calcio Bari (13)
+  SS Barletta 1922 : 26 joueurs
+  SSD Casarano Calcio : 30 joueurs
+    it : Casarano Calcio (7)
+  Casertana FC : 25 joueurs
+    it : Casertana Football Club (6)
+  Catania FC : 38 joueurs
+    it : Catania Football Club (12)
+  Cavese 1919 : 40 joueurs
+    it : Cavese 1919 (1)
+  Cosenza Calcio : 29 joueurs
+    arrivees Wikidata : 1
+  FC Crotone : 28 joueurs
+    it : Football Club Crotone (4)
+  Calcio Foggia 1920 : 29 joueurs
+  Giugliano Calcio 1928 : 40 joueurs
+    it : Giugliano Calcio 1928 (2)
+  Inter Milan Under-23 : 54 joueurs
+    it : Football Club Internazionale Milano U23 (4)
+  SS Monopoli 1966 : 30 joueurs
+    it : Società Sportiva Monopoli 1966 (4)
+  AZ Picerno : 30 joueurs
+  Potenza Calcio : 27 joueurs
+    it : Potenza Calcio (3)
+  US Salernitana 1919 : 32 joueurs
+    it : Unione Sportiva Salernitana 1919 (7)
+  SSD Savoia 1908 FC : 26 joueurs
+  Scafatese Calcio 1922 : 37 joueurs
+  Sorrento Calcio 1945 : 25 joueurs
+    it : Sorrento Calcio 1945 (2)
+  Team Altamura : 27 joueurs
+    it : Altamura Società Sportiva (5)
+esp.3 : 2026–27 Primera Federación -> 40 clubs
   Arenas Club de Getxo : 27 joueurs
   Real Avilés Industrial CF : 28 joueurs
     es : Real Avilés Industrial Club de Fútbol (64)
@@ -407,7 +559,7 @@ esp.3 : 2026–27 Primera Federación -> 20 clubs
     fr : Athletic Club B (2)
   CP Cacereño : 25 joueurs
   CD Coria : 26 joueurs
-  Cultural y Deportiva Leonesa : 34 joueurs
+  Cultural y Deportiva Leonesa : 35 joueurs
     arrivees Wikidata : 1
     es : Cultural y Deportiva Leonesa (58)
   Deportivo Fabril : 33 joueurs
@@ -435,7 +587,52 @@ esp.3 : 2026–27 Primera Federación -> 20 clubs
   Unionistas de Salamanca CF : 31 joueurs
   Zamora CF : 26 joueurs
     es : Zamora Club de Fútbol (17)
-PROBLEME par.1 : aucun club lu dans 2026 Paraguayan Primera División
-PROBLEME bol.1 : aucun club lu dans 2026 Bolivian Primera División
-PROBLEME ven.1 : aucun club lu dans 2026 Venezuelan Primera División
-73 clubs, 3 problemes
+  Águilas FC : 25 joueurs
+    es : Águilas Fútbol Club (13)
+  AD Alcorcón : 26 joueurs
+    es : Agrupación Deportiva Alcorcón (15)
+  Algeciras CF : 23 joueurs
+    es : Algeciras Club de Fútbol (20)
+  Antequera CF : 28 joueurs
+    es : Antequera Club de Fútbol (12)
+  Atlético Madrileño : 30 joueurs
+    es : Atlético Madrileño (17)
+  FC Cartagena : 26 joueurs
+    es : Fútbol Club Cartagena (1)
+  CE Europa : 26 joueurs
+    es : Club Esportiu Europa (9)
+  Gimnàstic de Tarragona : 28 joueurs
+    es : Club Gimnàstic de Tarragona (21)
+  Hércules CF : 29 joueurs
+    es : Hércules de Alicante Club de Fútbol (19)
+  SD Huesca : 32 joueurs
+    es : Sociedad Deportiva Huesca (24)
+    fr : Sociedad Deportiva Huesca (19)
+  UD Ibiza : 26 joueurs
+    es : Unión Deportiva Ibiza (20)
+  Real Jaén : 32 joueurs
+    es : Real Jaén Club de Fútbol (14)
+  Juventud de Torremolinos CF : 30 joueurs
+    es : Juventud de Torremolinos Club de Fútbol (17)
+  Real Murcia : 32 joueurs
+    es : Real Murcia Club de Fútbol (13)
+  CF Rayo Majadahonda : 28 joueurs
+  Real Madrid Castilla : 33 joueurs
+    es : Real Madrid Castilla Club de Fútbol (36)
+    fr : Real Madrid Castilla (6)
+  UE Sant Andreu : 28 joueurs
+    es : Unió Esportiva Sant Andreu (19)
+  CD Teruel : 22 joueurs
+    es : Club Deportivo Teruel (12)
+  Villarreal CF B : 27 joueurs
+  Real Zaragoza : 34 joueurs
+    arrivees Wikidata : 2
+    es : Real Zaragoza (22)
+    fr : Real Saragosse (10)
+PROBLEME par.1 : pas d'effectif lu pour Recoleta FC
+PROBLEME par.1 : pas d'effectif lu pour Club General Caballero (Juan León Mallorquín)
+PROBLEME par.1 : pas d'effectif lu pour Club Libertad
+PROBLEME par.1 : pas d'effectif lu pour Club Atlético Tembetary
+PROBLEME bol.1 : pas d'effectif lu pour CDT Real Oruro
+PROBLEME ven.1 : pas d'effectif lu pour Anzoátegui F.C.
+219 clubs, 6 problemes
