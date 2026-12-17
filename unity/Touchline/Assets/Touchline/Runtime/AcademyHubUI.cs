@@ -53,8 +53,8 @@ namespace Touchline
             if(last==null)Text(cls,"Aucune promotion enregistrée.","empty-state");
             else{
                 var row=Row(cls,"tl-row");Text(row,last.year+" · "+last.count+" jeunes","tl-row-title");if(last.golden)Badge(row,"Génération dorée",ToneLime);
-                Text(cls,last.note,"body-text");var best=Database.Find(last.best);if(best!=null)Button(cls,"Le plus prometteur : "+best.name,()=>AcademyPlayerPlan(best.id));
-                KeyValue(cls,"Potentiel estimé moyen",last.averagePotential.ToString("0"));
+                Text(cls,Career.ClassNote(last),"body-text");var best=Database.Find(last.best);if(best!=null)Button(cls,"Le plus prometteur : "+best.name,()=>AcademyPlayerPlan(best.id));
+                KeyValue(cls,"Potentiel estimé moyen",last.averagePotential.ToString());
             }
             var moments=SectionCard(aside,"Moments");
             if(a.moments.Count==0)Text(moments,"Premier match pro, premier but, contrat pro, sélection : ils apparaîtront ici.","muted");
@@ -112,7 +112,7 @@ namespace Touchline
         {
             var (main,aside)=SplitColumns(body,"academy-plans");var plans=SectionCard(main,"Plans de développement",null,null,"academy-plan-list");
             foreach(var y in Career.AcademyPaths(Database).Where(y=>y.group=="academy").Take(30)){
-                var p=Database.Find(y.player);string plan=(string.IsNullOrEmpty(y.targetPosition)?"poste libre":FrenchFootballPositions.Label(y.targetPosition))+" · "+Core.Career.PlanAttributeLabel(y.targetAttribute)+" · "+(y.focus=="balanced"?"équilibré":y.focus);
+                var p=Database.Find(y.player);string plan=(Core.Career.PlanPosition(y)==""?"poste libre":FrenchFootballPositions.Label(Core.Career.PlanPosition(y)))+" · "+Core.Career.PlanAttributeLabel(Core.Career.PlanAttribute(y))+" · "+(y.focus=="balanced"?"équilibré":y.focus);
                 YouthRow(plans,p,plan,y.mentor!=null?"Tuteur":null,ToneBlue);
             }
             var tutors=SectionCard(aside,"Tuteurs");var any=false;
@@ -143,8 +143,8 @@ namespace Touchline
         {
             Heading(s,"Plan de développement");
             var positions=new[]{""}.Concat(new[]{"GK","CB","LB","RB","DM","CM","AM","LW","RW","ST"}).ToList();
-            var pos=new DropdownField("Poste visé",positions.Select(x=>x==""?"Libre":FrenchFootballPositions.Label(x)).ToList(),Math.Max(0,positions.IndexOf(y.targetPosition??""))){name="academy-target-position"};s.Add(pos);
-            var attrs=Core.Career.PlanAttributes.ToList();var attr=new DropdownField("Attribut prioritaire",attrs.Select(Core.Career.PlanAttributeLabel).ToList(),Math.Max(0,attrs.IndexOf(y.targetAttribute??""))){name="academy-target-attribute"};s.Add(attr);
+            var pos=new DropdownField("Poste visé",positions.Select(x=>x==""?"Libre":FrenchFootballPositions.Label(x)).ToList(),Math.Max(0,positions.IndexOf(Core.Career.PlanPosition(y)))){name="academy-target-position"};s.Add(pos);
+            var attrs=Core.Career.PlanAttributes.ToList();var attr=new DropdownField("Attribut prioritaire",attrs.Select(Core.Career.PlanAttributeLabel).ToList(),Math.Max(0,attrs.IndexOf(Core.Career.PlanAttribute(y)))){name="academy-target-attribute"};s.Add(attr);
             pos.SetEnabled(!delegated);attr.SetEnabled(!delegated);
             Button(s,"Enregistrer le plan de poste",()=>RunDecision(()=>Career.SetYouthDevelopmentPlan(Database,p.id,positions[pos.index],attrs[attr.index]))).name="academy-save-target";
             float tutor=Career.TutorBonus(Database,p.id);Text(s,y.mentor==null?"Pas de tuteur : un cadre expérimenté peut accélérer sa progression de "+(Core.Career.TutorBonusBase*100).ToString("0")+" à "+(Core.Career.TutorBonusMax*100).ToString("0")+" %.":"Tuteur : "+YouthName(y.mentor)+" · bonus de progression +"+(tutor*100).ToString("0.0",French)+" %.","muted");

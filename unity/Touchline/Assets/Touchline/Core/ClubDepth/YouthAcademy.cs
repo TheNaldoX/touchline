@@ -9,22 +9,23 @@ namespace Touchline.Core
     // S'ajoute à ReserveTeams (U19/réserve), AcademyDevelopment (séances, mentors) et YouthTrials (détection) sans les dupliquer.
     // Absent des anciennes sauvegardes : ClubDepthState.academy est alors une instance vide. Aucun tirage du générateur de carrière
     // (DepthUnit : tirage déterministe par clé) hormis dans CreateIntake, dont le nombre de tirages ne change pas.
-    [Serializable] public class YouthClassPreview { public int year,count;public bool golden;public string best,note;public float bestPotential,averagePotential;public List<string> players=new List<string>(); }
+    [Serializable] public class YouthClassPreview { public int year,count;public bool golden;public string best;public int bestPotential,averagePotential; }
     [Serializable] public class DevLoanReport { public string player,club,verdict;public int day,apps,minutes;public float rating; }
     [Serializable] public class YouthMoment { public string player,kind,text;public int day; }
     [Serializable] public class YouthProgressPoint { public string player;public int day;public float level,potential; }
     [Serializable] public class YouthAcademyState
     {
-        public bool started;public float reputation;public int reputationYear=-1;public bool jewelAwarded;
+        public float reputation;public int repYear=-1;   // repYear<0 : réputation pas encore initialisée
+        public bool Started=>repYear>=0;public bool JewelAwarded=>moments.Any(m=>m.kind==YouthMoments.Jewel);
         public List<YouthClassPreview> classes=new List<YouthClassPreview>();
         public List<string> affiliates=new List<string>();
-        public List<DevLoanReport> loanReports=new List<DevLoanReport>();
+        public List<DevLoanReport> loans=new List<DevLoanReport>();
         public List<YouthMoment> moments=new List<YouthMoment>();
         public List<YouthProgressPoint> history=new List<YouthProgressPoint>();
-        public int lastSnapshotDay=-1,lastAffiliateYear=-1;
+        public int snapDay=-1;
         public void Normalize()
         {
-            classes??=new List<YouthClassPreview>();affiliates??=new List<string>();loanReports??=new List<DevLoanReport>();moments??=new List<YouthMoment>();history??=new List<YouthProgressPoint>();
+            classes??=new List<YouthClassPreview>();affiliates??=new List<string>();loans??=new List<DevLoanReport>();moments??=new List<YouthMoment>();history??=new List<YouthProgressPoint>();
         }
     }
     public static class YouthMoments
@@ -56,15 +57,15 @@ namespace Touchline.Core
         public float AcademyReputationTarget(Database db)
         {
             int graduates=ClubTrainedPros(db).Count(p=>p.rating+p.development>=GraduateMinRating);
-            return Mathx.Clamp(AcademyRepBase+Level("academy")*AcademyRepPerLevel+graduates*AcademyRepPerGraduate+(Academy().jewelAwarded?AcademyRepJewel:0),0,AcademyRepMax);
+            return Mathx.Clamp(AcademyRepBase+Level("academy")*AcademyRepPerLevel+graduates*AcademyRepPerGraduate+(Academy().JewelAwarded?AcademyRepJewel:0),0,AcademyRepMax);
         }
         public float AcademyReputation(Database db)
         {
-            var a=Academy();if(!a.started){a.started=true;a.reputation=AcademyReputationTarget(db);a.reputationYear=world.year;}return a.reputation;
+            var a=Academy();if(!a.Started){a.reputation=AcademyReputationTarget(db);a.repYear=world.year;}return a.reputation;
         }
         public static string ReputationLabel(float r)=>r>=85?"Référence mondiale":r>=70?"Très réputé":r>=55?"Reconnu":r>=40?"En progression":"Discret";
-        public int AcademyIntakeCountBonus(){var a=Academy();return AffiliateCount()*AffiliateIntakeBonus+(a.started&&a.reputation>=RepIntakeCountThreshold?RepIntakeCountBonus:0);}
-        public float AcademyIntakePotentialBonus(){var a=Academy();return a.started?(a.reputation-50)*RepPotentialPerPoint:0;}
+        public int AcademyIntakeCountBonus(){var a=Academy();return AffiliateCount()*AffiliateIntakeBonus+(a.Started&&a.reputation>=RepIntakeCountThreshold?RepIntakeCountBonus:0);}
+        public float AcademyIntakePotentialBonus(){var a=Academy();return a.Started?(a.reputation-50)*RepPotentialPerPoint:0;}
         public int AffiliateCount()=>Academy().affiliates.Count;
         public int HomegrownInSquad(Database db)=>ClubTrainedPros(db).Count;
 
@@ -107,12 +108,17 @@ namespace Touchline.Core
             var top=news.OrderByDescending(p=>p.potential).Take(3).ToList();
             bool golden=news.Count(p=>p.potential>=GoldenPotential)>=2||top.Count==3&&top.Average(p=>p.potential)>=GoldenAverageTop3;
             var seen=news.OrderByDescending(p=>AcademyEstimate(db,p.id,true)).First();
-            var preview=new YouthClassPreview{year=world.year,count=news.Count,golden=golden,best=seen.id,bestPotential=AcademyEstimate(db,seen.id,true),averagePotential=(float)news.Average(p=>AcademyEstimate(db,p.id,true)),players=news.Select(p=>p.id).ToList()};
-            bool reliable=coach.wage>0&&coach.judging>=10;
-            preview.note=golden?(reliable?"Le directeur du centre parle d’une génération dorée : plusieurs profils au potentiel rare.":"Plusieurs profils semblent prometteurs, mais l’évaluation du staff reste incertaine."):
-                reliable?"Promotion solide, sans phénomène annoncé. Le travail quotidien fera la différence.":"Promotion à évaluer : le staff manque de recul pour se prononcer.";
+            var preview=new YouthClassPreview{year=world.year,count=news.Count,golden=golden,best=seen.id,bestPotential=(int)Math.Round(AcademyEstimate(db,seen.id,true)),averagePotential=(int)Math.Round(news.Average(p=>AcademyEstimate(db,p.id,true)))};
             a.classes.Add(preview);while(a.classes.Count>ClassesKept)a.classes.RemoveAt(0);
-            Mail("Directeur du centre","Promotion "+world.year+" : "+news.Count+" jeunes"+(golden&&reliable?" · génération dorée":""),preview.note+" Le plus prometteur selon nous : "+seen.name+" ("+seen.age+" ans, potentiel estimé "+preview.bestPotential.ToString("0")+"). Consultez Formation > Aperçu.",seen.id,"academy");
+            Mail("Directeur du centre","Promotion "+world.year+" : "+news.Count+" jeunes"+(golden&&coach.wage>0&&coach.judging>=10?" · génération dorée":""),ClassNote(preview)+"",seen.id,"academy");
+        }
+
+        // Avis du directeur : prudent si son jugement est limité (ne révèle pas une génération dorée qu'il ne peut pas voir).
+        public string ClassNote(YouthClassPreview c)
+        {
+            var coach=Staff("youth");bool reliable=coach.wage>0&&coach.judging>=10;
+            return c.golden?(reliable?"Le directeur du centre parle d’une génération dorée : plusieurs profils au potentiel rare.":"Plusieurs profils semblent prometteurs, mais l’évaluation du staff reste incertaine."):
+                reliable?"Promotion solide, sans phénomène annoncé.":"Promotion à évaluer : le staff manque de recul.";
         }
 
         // ---- plan de développement et tuteur ----
@@ -122,7 +128,7 @@ namespace Touchline.Core
         {
             OffPitch();var y=RequireAcademyPath(db,id);if(db.Find(id).team!="academy-"+club)throw new InvalidOperationException("Le plan dépend désormais du groupe professionnel ou du club emprunteur.");
             if(!string.IsNullOrEmpty(attribute)&&!PlanAttributes.Contains(attribute))throw new ArgumentException("Attribut inconnu.");
-            y.targetPosition=string.IsNullOrEmpty(targetPosition)?null:targetPosition;y.targetAttribute=string.IsNullOrEmpty(attribute)?null:attribute;
+            y.plan=string.IsNullOrEmpty(targetPosition)&&string.IsNullOrEmpty(attribute)?null:(targetPosition??"")+"|"+(attribute??"");
         }
         // Bonus de progression d'un tuteur : meilleur s'il est expérimenté, bien noté et de bon moral ; nul s'il est indisponible.
         public float TutorBonus(Database db,string youth)
@@ -135,26 +141,31 @@ namespace Touchline.Core
             var c=Staff(StaffRoles.YouthCoach);return c.wage>0?1+Math.Max(0,c.coaching-8)*YouthCoachStaffBonus:1;
         }
         // Gain d'un attribut visé lors d'un palier de progression (gain de base × part supplémentaire).
+        public static string PlanPosition(YouthPath y)=>string.IsNullOrEmpty(y?.plan)?"":y.plan.Split('|')[0];
+        public static string PlanAttribute(YouthPath y)=>string.IsNullOrEmpty(y?.plan)||!y.plan.Contains("|")?"":y.plan.Split('|')[1];
         void ApplyPlanAttribute(PlayerData p,YouthPath y,float step)
         {
-            if(string.IsNullOrEmpty(y.targetAttribute)||p.attributes==null)return;
-            var a=p.attributes.FirstOrDefault(x=>x.key==y.targetAttribute);if(a!=null)a.value=Math.Min(99,a.value+step*(PlanAttributeShare-1));
+            string key=PlanAttribute(y);if(key==""||p.attributes==null)return;
+            var a=p.attributes.FirstOrDefault(x=>x.key==key);if(a!=null)a.value=Math.Min(99,a.value+step*(PlanAttributeShare-1));
         }
 
         // ---- quotidien ----
         void YouthAcademyDay(Database db)
         {
             if(world==null||life==null||world.managerStatus!="employed")return;var a=Academy();AcademyReputation(db);
-            if(a.reputationYear!=world.year){
-                a.reputationYear=world.year;float before=a.reputation;a.reputation=Mathx.Clamp(before+(AcademyReputationTarget(db)-before)*AcademyRepDrift,0,AcademyRepMax);
+            if(a.repYear!=world.year){
+                a.repYear=world.year;float before=a.reputation;a.reputation=Mathx.Clamp(before+(AcademyReputationTarget(db)-before)*AcademyRepDrift,0,AcademyRepMax);
+                ChargeAffiliates(a);
                 if(Math.Abs(a.reputation-before)>=1)Mail("Directeur du centre","Réputation du centre : "+ReputationLabel(a.reputation),"Réputation "+before.ToString("0")+" → "+a.reputation.ToString("0")+" / 100 selon les installations et les jeunes formés qui s’imposent chez les professionnels.",null,"academy");
             }
-            if(a.lastAffiliateYear!=world.year){
-                a.lastAffiliateYear=world.year;long fee=AffiliateAnnualFee*a.affiliates.Count;
-                if(fee>0&&a.reputationYear>=0&&life.day>0){if(life.cash>=fee)Charge(fee,"Clubs affiliés · cotisations");else{a.affiliates.Clear();Mail("Directeur du centre","Affiliations rompues","La trésorerie ne couvre plus les cotisations : les accords avec les clubs partenaires sont suspendus.",null,"academy");}}
-            }
             YouthMomentsDay(db,a);
-            if(life.day-a.lastSnapshotDay>=ProgressSnapshotDays){a.lastSnapshotDay=life.day;SnapshotProgress(db,a);CallUpDay(db,a);}
+            if(a.snapDay<0)a.snapDay=life.day;   // premier point un mois après le début du suivi
+            else if(life.day-a.snapDay>=ProgressSnapshotDays){a.snapDay=life.day;SnapshotProgress(db,a);CallUpDay(db,a);}
+        }
+        void ChargeAffiliates(YouthAcademyState a)
+        {
+            long fee=AffiliateAnnualFee*a.affiliates.Count;if(fee<=0)return;
+            if(life.cash>=fee)Charge(fee,"Clubs affiliés · cotisations");else{a.affiliates.Clear();Mail("Directeur du centre","Affiliations rompues","La trésorerie ne couvre plus les cotisations : les accords avec les clubs partenaires sont suspendus.",null,"academy");}
         }
         void SnapshotProgress(Database db,YouthAcademyState a)
         {
@@ -179,7 +190,7 @@ namespace Touchline.Core
                 if(y.group=="senior"&&p.team==club){
                     if(y.seniorMinutes>0)AddMoment(db,a,p.id,YouthMoments.Debut,p.name+" (" +p.age+" ans), formé au centre, a disputé son premier match professionnel.");
                     if(playerStats!=null&&playerStats.Any(l=>l.id==p.id&&l.goals>0))AddMoment(db,a,p.id,YouthMoments.FirstGoal,p.name+" a marqué son premier but en professionnel.");
-                    if(IsClubTrained(p)&&p.age<=JewelMaxAge&&p.rating+p.development>=JewelMinRating&&!a.jewelAwarded){a.jewelAwarded=true;AddMoment(db,a,p.id,YouthMoments.Jewel,p.name+" ("+p.age+" ans) est le joyau de l’académie : formé au club, déjà "+(p.rating+p.development).ToString("0")+" de niveau.");AchievementSet(Achievements.AcademyJewel,1);}
+                    if(IsClubTrained(p)&&p.age<=JewelMaxAge&&p.rating+p.development>=JewelMinRating&&!a.JewelAwarded){AddMoment(db,a,p.id,YouthMoments.Jewel,p.name+" ("+p.age+" ans) est le joyau de l’académie : formé au club, déjà "+(p.rating+p.development).ToString("0")+" de niveau.");AchievementSet(Achievements.AcademyJewel,1);}
                 }
             }
         }
@@ -200,13 +211,13 @@ namespace Touchline.Core
         void RecordLoanReport(Database db,YouthPath path,Employment contract,PlayerData p)
         {
             var a=Academy();int apps=Math.Max(0,path.loanAppearances-contract.appearancesAtSigning);int minutes=path.trackedLoanMinutes;
-            var last=a.loanReports.LastOrDefault(r=>r.player==p.id);int dApps=apps-(last?.apps??0),dMin=minutes-(last?.minutes??0);
+            var last=a.loans.LastOrDefault(r=>r.player==p.id);int dApps=apps-(last?.apps??0),dMin=minutes-(last?.minutes??0);
             float rating=dMin<=0?0:Mathx.Clamp(6f+(p.rating+p.development-Strength(db,contract.club))*.02f+Math.Min(dMin,900)/900f*.5f+(DepthUnit("loanrep:"+p.id+":"+life.day)-.5f)*.8f,4.5f,8.5f);
             string verdict=dMin<=0?"Aucun temps de jeu ce mois-ci : envisager un rappel.":dMin<270?"Temps de jeu limité ("+dMin+" min). À surveiller.":rating>=6.8f?"Prêt réussi : titulaire et performant.":"Régulier mais discret. Poursuivre.";
-            a.loanReports.Add(new DevLoanReport{player=p.id,club=contract.club,day=life.day,apps=apps,minutes=minutes,rating=rating,verdict=verdict});
-            while(a.loanReports.Count>LoanReportsKept)a.loanReports.RemoveAt(0);
+            a.loans.Add(new DevLoanReport{player=p.id,club=contract.club,day=life.day,apps=apps,minutes=minutes,rating=rating,verdict=verdict});
+            while(a.loans.Count>LoanReportsKept)a.loans.RemoveAt(0);
         }
-        public List<DevLoanReport> LoanReportsOf(string id)=>Academy().loanReports.Where(r=>r.player==id).OrderBy(r=>r.day).ToList();
+        public List<DevLoanReport> LoanReportsOf(string id)=>Academy().loans.Where(r=>r.player==id).OrderBy(r=>r.day).ToList();
 
         // ---- suggestions de montée / descente (U19 ↔ réserve ↔ première) ----
         public class DepthSuggestion { public string player,from,to,reason; }
