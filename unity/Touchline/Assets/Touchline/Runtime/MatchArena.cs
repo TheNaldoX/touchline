@@ -179,7 +179,7 @@ namespace Touchline
             if(!tactical&&!showingGoal&&!showingExit&&!m.ball.held)target+=BroadcastFraming.LookAhead(m.ball.velocity.x,m.ball.velocity.z);
             // A loaded match already has an action location. Establish it on
             // the first visible frame instead of panning in from midfield.
-            if(!cameraHasFocus||returning||cutCamera){focus=target;velocity=Vector3.zero;cameraReset=true;cameraHasFocus=true;}
+            if(!cameraHasFocus||returning||cutCamera){focus=target;velocity=Vector3.zero;cameraReset=true;cameraHasFocus=true;Grade?.Cut();}
             else focus=Vector3.SmoothDamp(focus,target,ref velocity,.5f/Mathf.Sqrt(Mathf.Max(1,Speed)),160,frameDelta);
             // Fast passes move the action window instead of pulling the camera
             // hundreds of metres away to retain its previous focus.

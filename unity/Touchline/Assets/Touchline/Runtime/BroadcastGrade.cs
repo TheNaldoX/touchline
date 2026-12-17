@@ -35,6 +35,13 @@ namespace Touchline
         const float DayToneBalance=-8,NightToneBalance=-14; // −100…100 : négatif = plus d'ombres teintées
         // Ralenti de but (qualité haute) : fond flou dès 30 m, plan net sur l'action ; ResetFocus au retour au direct.
         public const float ReplayFocusStart=30f,ReplayFocusEnd=95f;
+        // Flou de mouvement de la caméra (qualité haute seulement) : léger, rotation bornée ; coupé quelques images à chaque coupure
+        // de caméra (changement de plan, début et fin de ralenti) pour ne jamais traîner entre deux plans.
+        public const float MotionBlurIntensity=.22f,MotionBlurClamp=.03f;
+        public const int CutHoldFrames=4;
+        int cutFrames;
+        public void Cut(){cutFrames=CutHoldFrames;if(profile!=null&&profile.TryGet<MotionBlur>(out var blur)&&blur.intensity.value!=0)blur.intensity.Override(0);}
+        public static bool MotionBlurWanted(int quality)=>quality>=HighQuality;
 
         Camera target;VolumeProfile profile;Volume volume;int frames;
         public bool Night{get;private set;}
@@ -68,6 +75,7 @@ namespace Touchline
             if(!night)profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature); // jour : intensité nulle (passe sautée par URP), DayBloomIntensity mise par Apply en qualité haute
             var tone=profile.Add<SplitToning>(true);
             tone.shadows.Override(night?NightShadowTone:DayShadowTone);tone.highlights.Override(night?NightHighlightTone:DayHighlightTone);tone.balance.Override(night?NightToneBalance:DayToneBalance);
+            var blur=profile.Add<MotionBlur>(true);blur.mode.Override(MotionBlurMode.CameraOnly);blur.quality.Override(MotionBlurQuality.Low);blur.intensity.Override(0);blur.clamp.Override(MotionBlurClamp);
             var dof=profile.Add<DepthOfField>(true);dof.mode.Override(DepthOfFieldMode.Gaussian);dof.gaussianStart.Override(DofStart);dof.gaussianEnd.Override(DofEnd);
             dof.gaussianMaxRadius.Override(DofMaxRadius);dof.highQualitySampling.Override(false);dof.active=false; // activée par Apply en qualité haute
             return profile;
@@ -88,12 +96,14 @@ namespace Touchline
         void Apply()
         {
             int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality);
+            RendererFeatureSwitch.SetSsao(RendererFeatureSwitch.SsaoWanted(quality)&&Enabled(quality));
+            if(profile!=null&&profile.TryGet<MotionBlur>(out var motion)){float want=MotionBlurWanted(quality)&&cutFrames<=0?MotionBlurIntensity:0;if(motion.intensity.value!=want)motion.intensity.Override(want);}
             if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)&&dof.active!=(quality>=HighQuality))dof.active=quality>=HighQuality;
             if(!Night&&profile!=null&&profile.TryGet<Bloom>(out var bloom)){float day=quality>=HighQuality?DayBloomIntensity:0;if(bloom.intensity.value!=day)bloom.intensity.Override(day);}
             if(volume!=null&&volume.enabled!=on)volume.enabled=on;
             if(target!=null){var data=target.GetUniversalAdditionalCameraData();if(data.renderPostProcessing!=on)data.renderPostProcessing=on;}
         }
-        void LateUpdate(){if(++frames%CheckEveryFrames==0)Apply();}
-        void OnDestroy(){if(profile==null)return;if(Application.isPlaying)Destroy(profile);else DestroyImmediate(profile);}
+        void LateUpdate(){if(cutFrames>0&&--cutFrames==0)Apply();if(++frames%CheckEveryFrames==0)Apply();}
+        void OnDestroy(){RendererFeatureSwitch.SetSsao(false);if(profile==null)return;if(Application.isPlaying)Destroy(profile);else DestroyImmediate(profile);}
     }
 }

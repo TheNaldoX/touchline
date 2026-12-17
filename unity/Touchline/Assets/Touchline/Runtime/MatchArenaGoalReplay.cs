@@ -34,7 +34,7 @@ namespace Touchline
             // Freeze only presentation; the authoritative live match is untouched.
             // Force a final sample so Skip restores the exact latest displayed pose.
             pendingGoalClock=-1;goalReplay.Capture(time,true);
-            if(goalReplay.Begin()){liveFieldOfView=MatchCamera.fieldOfView;replayCamera.Begin(ball.position.x,ball.position);LightReplay(true);Grade?.ReplayFocus();foreach(var line in tacticalLines)line.enabled=false;}
+            if(goalReplay.Begin()){liveFieldOfView=MatchCamera.fieldOfView;replayCamera.Begin(ball.position.x,ball.position);LightReplay(true);Grade?.ReplayFocus();Grade?.Cut();foreach(var line in tacticalLines)line.enabled=false;}
         }
         void AdvanceGoalReplay(float elapsed)
         {
@@ -49,7 +49,7 @@ namespace Touchline
         void ReframeGoalReplayCamera(){replayCamera.Apply(MatchCamera);MatchCamera.farClipPlane=goalReplay.RecordedCameraFarClip;}
         // Changement au moment des coupes (début et fin du ralenti) : aucun saut visible en continu.
         void LightReplay(bool replay){if(floodlight!=null)floodlight.transform.rotation=StadiumLighting.FloodRotation(replay?StadiumLighting.FloodYawFacing(-replayCamera.Side):StadiumLighting.FloodYaw);}
-        void RestoreAfterGoalReplay(){LightReplay(false);Grade?.ResetFocus();MatchCamera.fieldOfView=liveFieldOfView;MatchCamera.farClipPlane=goalReplay.RecordedCameraFarClip;cameraReset=true;poseCache.Reset();foreach(var line in tacticalLines)line.enabled=showTactics;}
+        void RestoreAfterGoalReplay(){LightReplay(false);Grade?.ResetFocus();Grade?.Cut();MatchCamera.fieldOfView=liveFieldOfView;MatchCamera.farClipPlane=goalReplay.RecordedCameraFarClip;cameraReset=true;poseCache.Reset();foreach(var line in tacticalLines)line.enabled=showTactics;}
         public void SkipGoalReplay(){if(!GoalReplayActive)return;goalReplay.Skip();RestoreAfterGoalReplay();}
     }
 }

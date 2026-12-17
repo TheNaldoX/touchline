@@ -57,8 +57,8 @@ Shader "Touchline/PlayerSkin"
             // Diffusion sous la peau (valeurs sans unité, 0–1).
             #define SKIN_WRAP 0.45                              // part d'éclairage enveloppé au-delà du terminateur
             #define SKIN_SCATTER half3(0.55, 0.16, 0.08)       // teinte de la lumière diffusée (rouge sang)
-            #define SKIN_SCATTER_STRENGTH 0.5
-            #define SKIN_BACKLIGHT 0.18                         // contre-jour sur les bords fins
+            #define SKIN_SCATTER_STRENGTH 0.65
+            #define SKIN_BACKLIGHT 0.28                         // contre-jour sur les bords fins
             #define SKIN_BACKLIGHT_POWER 3.0
             #define SKIN_SHADOW_SOFTEN 0.35                     // la diffusion éclaire un peu l'ombre propre
             #define GROUND_AO 0.7                               // luminosité au ras du sol (ombre de contact)
