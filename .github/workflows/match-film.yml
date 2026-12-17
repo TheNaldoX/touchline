@@ -40,6 +40,8 @@ jobs:
           case "$n" in *-start[0-9]*) s="${n##*-start}"; extra="$extra -touchlineFilmStart=${s%%-*}";; esac
           # film/…arret… : commence 1 s avant le premier arrêt du gardien (graine 731 par défaut).
           case "$n" in *arret*) extra="$extra -touchlineFilmSave=true";; esac
+          # film/…banc… : caméra sur les remplaçants qui s'échauffent ; film/…arbitre… : caméra sur l'arbitre.
+          case "$n" in *banc*) extra="$extra -touchlineFilmFocus=bench";; *arbitre*) extra="$extra -touchlineFilmFocus=referee";; esac
           echo "extra=$extra" >> "$GITHUB_OUTPUT"
 
       - name: Libérer de l'espace disque
