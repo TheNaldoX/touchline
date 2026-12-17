@@ -62,7 +62,7 @@ namespace Touchline
         const int IdleInput=0,JogInput=1,DribbleInput=2,RunInput=3,SprintInput=4,JogBackInput=5,RunBackInput=6,StrafeLeftInput=7,StrafeRightInput=8,ActionInput=9,JogSlowInput=11,JogFastInput=12,RunSlowInput=13,RunFastInput=14,MixerInputs=15;
         const float LoopRateMin=.7f,LoopRateMax=2.6f; // cadence relative ; au-delà, le verrouillage des pieds absorbe l'écart
         const float MoveBlendFrom=.25f,MoveBlendTo=1.3f;     // m/s : de l'arrêt à la course
-        const float ActionFadeIn=.10f,ActionFadeOut=.22f;     // s
+        const float ActionFadeIn=.10f,ActionFadeOut=.28f;     // s ; sortie plus longue (.22 : retour sec à la course après passe ou frappe)
         const float FallFadeIn=.55f; // s: a full-body drop needs longer than a foot delivery, including tall players at 30Hz.
         const float FallGroundFade=.30f,FallRecoveryFade=.35f; // s: matched outgoing/incoming fades; finish trip before the recovery slot is reused.
         const float LocomotionBlendRate=8f;                  // 1/s : lissage arrêt/course/conduite

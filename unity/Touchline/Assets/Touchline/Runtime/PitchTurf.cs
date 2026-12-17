@@ -101,8 +101,8 @@ namespace Touchline
         public const int WearSize=128;                    // pixels de côté
         public const float WearHeight=.012f;              // m au-dessus du gazon, sous les lignes (0,025 m)
         public const float GoalmouthDepth=7f,GoalmouthWidth=11f,CentreWear=7f; // m
-        const float WearStrength=.75f;                    // part maximale de la teinte usée (centre de zone)
-        static readonly Color Worn=new Color(.74f,.68f,.48f); // multiplicateur : herbe jaunie et terre
+        const float WearStrength=.55f;                    // part maximale de la teinte usée (centre de zone) ; .75 : tache sombre au rond central
+        static readonly Color Worn=new Color(.84f,.78f,.54f); // multiplicateur : herbe jaunie et terre (plus clair : jauni plutôt que gris-brun)
         static Texture2D wear;
         public static Texture2D WearTexture()
         {

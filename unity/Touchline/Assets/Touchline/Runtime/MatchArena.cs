@@ -113,7 +113,7 @@ namespace Touchline
             var upperRenderer=upper.AddComponent<MeshRenderer>();upperRenderer.sharedMaterials=floodlit?crowdRenderer.sharedMaterials:CrowdMaterials(StadiumAtmosphere.Palette(homeColor,awayColor),far);upperRenderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;upperRenderer.receiveShadows=false;
             BuildCrowdCards(homeColor,awayColor,floodlit,far);
             yield return null;var sky=MatchWeatherView.ApplyLighting(world,floodlit,weatherLook,StadiumLighting.Apply(world,floodlit));var floodlightNode=world.Find(StadiumLighting.FloodlightName);floodlight=floodlit&&floodlightNode!=null?floodlightNode.GetComponent<Light>():null;RenderSettings.fogStartDistance=110*MatchWeatherView.FogStartScale(weatherLook);RenderSettings.fogEndDistance=240*MatchWeatherView.FogEndScale(weatherLook);
-            MatchCamera=new GameObject("Broadcast camera").AddComponent<Camera>();MatchCamera.transform.SetParent(world);MatchCamera.fieldOfView=46;MatchCamera.nearClipPlane=.15f;MatchCamera.farClipPlane=270;MatchCamera.clearFlags=CameraClearFlags.SolidColor;MatchCamera.backgroundColor=sky;MatchCamera.tag="MainCamera";MatchCamera.gameObject.AddComponent<AudioListener>();MatchCamera.transform.position=new Vector3(0,19,29);
+            MatchCamera=new GameObject("Broadcast camera").AddComponent<Camera>();MatchCamera.transform.SetParent(world);MatchCamera.fieldOfView=BroadcastFieldOfView;MatchCamera.nearClipPlane=.15f;MatchCamera.farClipPlane=270;MatchCamera.clearFlags=CameraClearFlags.SolidColor;MatchCamera.backgroundColor=sky;MatchCamera.tag="MainCamera";MatchCamera.gameObject.AddComponent<AudioListener>();MatchCamera.transform.position=new Vector3(0,19,29);
             MatchCamera.enabled=false; // pas d'image du stade à demi construit : réactivée en fin de construction
             Grade=BroadcastGrade.Attach(world,MatchCamera,floodlit);Grade.Overcast(MatchWeatherView.SkyOvercast(weatherLook,floodlit));
             float overcast=MatchWeatherView.SkyOvercast(weatherLook,floodlit);var photoSky=PhotoEnvironment.Choose(floodlit,overcast);bool photoLook=PhotoEnvironment.Enabled(PlayerPrefs.GetInt("render-quality",1));
@@ -228,11 +228,12 @@ namespace Touchline
         static readonly Color BallWhite=new Color(.94f,.94f,.92f); // ballon : blanc propre, plus vif que la peinture des lignes
         const float BallSmoothness=.62f; // cuir synthétique verni : reflet net du soleil et des projecteurs
  // peinture laquée des montants (reflet net)
-        static readonly Color LightStripe=new Color(.16f,.36f,.1f),DarkStripe=new Color(.11f,.28f,.07f); // tonte (avant grain) : vert franc peu bleuté, bandes contrastées (écart ≈ 22 %) lisibles en vue de diffusion
+        static readonly Color LightStripe=new Color(.235f,.44f,.11f),DarkStripe=new Color(.21f,.395f,.095f); // tonte (avant grain, sRGB) : vert jaune clair de diffusion ; écart ≈ 27 % en linéaire (l'ancien 29 % sRGB faisait ×1,7 : bandes sombres bouchées)
         // Gazon à l'ombre du toit (Unlit, sans lumière bleue du ciel) : moins saturé, sinon vert fluo une fois étalonné.
         const float ShadeTurfDesaturation=.35f; // part de gris de même luminance
         static Color ShadeTurf(Color c){float l=.3f*c.r+.59f*c.g+.11f*c.b;var r=Color.Lerp(c,new Color(l,l,l,c.a),ShadeTurfDesaturation);r.a=c.a;return r;}
-        const float DefaultZoom=.85f; // cadrage télé par défaut, plus serré (joueurs plus lisibles) ; réglable au pincement
+        public const float BroadcastFieldOfView=40f; // ° vertical : focale plus longue qu'avant (46°), perspective « téléobjectif » de diffusion
+        const float DefaultZoom=.8f; // cadrage télé par défaut (minimum du pincement), serré (joueurs plus lisibles) ; réglable au pincement
         // Qualité moyenne et haute : brins en relief (PitchTurf.DetailMaterial) ; « économie » : matière Lit simple.
         Texture2D turfDetailAlbedo,turfDetailNormal;
         Material TurfMaterial(Color stripe){var colour=MatchWeatherView.Turf(stripe,weatherLook)/PitchTurf.MeanBrightness;Material m=null;
