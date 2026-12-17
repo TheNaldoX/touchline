@@ -98,7 +98,7 @@ Shader "Touchline/BroadcastTurf"
                 // Tondeuse menée d'une touche à l'autre (axe z) : brins couchés vers +z ou −z. Bande paire (plus claire à la base)
                 // couchée à l'opposé de la tribune principale (+z) : plus claire encore vue de là, inversée vue du côté opposé.
                 half2 toCamera = normalize(inputData.viewDirectionWS.xz + 1e-4);
-                surfaceData.albedo *= 1.0h + TURF_MOW * lay * toCamera.y;
+                surfaceData.albedo *= 1.0h + TURF_MOW * lay * abs(toCamera.y); // vue du côté opposé : bandes gardées (sinon annulées par la tonte)
 
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
 
