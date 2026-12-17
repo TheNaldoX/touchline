@@ -89,7 +89,7 @@ namespace Touchline
             materials[6].mainTexture=eyeTexture;materials[6].SetFloat("_Smoothness",.52f);
             var hair=materials[7];hair.mainTexture=hairTexture;hair.color=HairShades[look.hairShade];hair.SetFloat("_Smoothness",HairSmoothness);
             hair.SetFloat("_AlphaClip",1);hair.SetFloat("_Cutoff",.42f);hair.SetFloat("_Cull",0);hair.EnableKeyword("_ALPHATEST_ON");hair.SetOverrideTag("RenderType","TransparentCutout");hair.renderQueue=2450;
-            materials[5].color=BootShades[look.bootShade];materials[5].SetFloat("_Smoothness",.45f); // chaussures vernies
+            materials[5].color=BootShades[look.bootShade];materials[5].SetFloat("_Smoothness",.6f); // chaussures vernies
             shapeWeights=new float[shapeNames?.Length??0];
             for(int i=0;i<BodyShapes.Length;i++)SetShape(BodyShapes[i],i==0?look.slim:i==1?look.heavy:look.muscle);
             for(int i=0;i<FeatureShapes.Length;i++)SetShape(FeatureShapes[i],look.features[i]);
@@ -109,7 +109,7 @@ namespace Touchline
             }
         }
         const float SkinShadeVariant=.9f;  // seconde nuance de chaque texture de peau (multiplicateur)
-        const float SkinSmoothness=.30f,HairSmoothness=.32f;
+        const float SkinSmoothness=.30f,HairSmoothness=.42f;
         // Couleurs de cheveux (indices de PlayerLook.hairShade) : noir -> blond clair.
         static readonly Color[] HairShades={
             new Color(.035f,.03f,.028f),new Color(.11f,.075f,.05f),new Color(.24f,.15f,.085f),new Color(.40f,.28f,.16f),

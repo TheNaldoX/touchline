@@ -20,18 +20,18 @@ namespace Touchline
         // Réglé hors ligne sur une image de film (ACES appliqué à l'image d'avant) : même éclat des blancs et
         // des tribunes, ombre du toit non écrasée (contraste négatif = pied de courbe relevé).
         const float DayExposure=1.7f,DayContrast=8,DaySaturation=20,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
-        const float NightExposure=1.55f,NightContrast=14,NightSaturation=14; // soir : contraste « projecteurs » (tribunes sombres, pelouse éclairée), verts moins vifs
+        const float NightExposure=1.75f,NightContrast=8,NightSaturation=6; // soir : contraste « projecteurs » (tribunes sombres, pelouse éclairée), verts moins vifs
         const float BloomThreshold=.95f,BloomIntensity=.55f,BloomScatter=.65f;
         // Jour, qualité haute seulement : halo très léger des blancs au soleil (maillots, ballon, lignes), comme un objectif de diffusion.
         const float DayBloomThreshold=1.0f,DayBloomIntensity=.3f,DayBloomScatter=.6f;
-        const float NightVignetteIntensity=.42f; // soir : lumière des projecteurs concentrée au centre, bords sombres
+        const float NightVignetteIntensity=.32f; // soir : lumière des projecteurs concentrée au centre, bords sombres
         const float VignetteIntensity=.3f,VignetteSmoothness=.5f; // bords de l'image légèrement assombris (objectif de caméra)
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
         const float DofStart=85f,DofEnd=190f,DofMaxRadius=.8f;
         // Ton partagé « cinéma » (virage colorimétrique, même LUT que le reste) : ombres fraîches, hautes lumières chaudes ;
         // le soir, ombres bleu-vert (nuit sous les projecteurs) et hautes lumières neutres un peu chaudes.
         static readonly Color DayShadowTone=new Color(.42f,.54f,.74f),DayHighlightTone=new Color(.92f,.76f,.55f);
-        static readonly Color NightShadowTone=new Color(.34f,.48f,.72f),NightHighlightTone=new Color(.80f,.76f,.66f);
+        static readonly Color NightShadowTone=new Color(.44f,.50f,.62f),NightHighlightTone=new Color(.80f,.76f,.66f);
         const float DayToneBalance=-8,NightToneBalance=-14; // −100…100 : négatif = plus d'ombres teintées
         // Ralenti de but (qualité haute) : fond flou dès 30 m, plan net sur l'action ; ResetFocus au retour au direct.
         public const float ReplayFocusStart=30f,ReplayFocusEnd=95f;

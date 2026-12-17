@@ -11,7 +11,7 @@ namespace Touchline
     {
         const int KnitSize=64;              // px, motif de maille répété
         const float KnitTiling=140;         // répétitions de la maille par unité d'UV (~6 mm par motif sur le maillot)
-        const float KnitStrength=.55f;      // force des normales de maille (0–1)
+        const float KnitStrength=.8f;      // force des normales de maille (0–1)
         const float ClothSmoothness=.10f;
         static Shader skinShader;static bool skinShaderChecked;static Material clothTemplate;static Texture2D knitNormal,neutralDetail;
 
