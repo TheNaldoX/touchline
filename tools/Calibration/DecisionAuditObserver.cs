@@ -15,8 +15,20 @@ namespace Touchline.Analysis
             "dégagement sans pression",
             "passe vers une zone bondée (>=3 adversaires)",
             "gardien sorti trop loin sans danger",
-            "défenseur statique qui perd son coureur"};
-        public readonly int[] Counts=new int[7];
+            "défenseur statique qui perd son coureur",
+            "joueurs agglutinés autour du ballon (>=4 partenaires à moins de 8 m)",
+            "pressing désordonné (>=3 presseurs sur le porteur)",
+            "tir de plus de 25 m alors qu'un partenaire est libre devant",
+            "gardien décalé de l'axe ballon-but au tir (>1,5 m)",
+            "passe vers un partenaire marqué alors qu'un partenaire libre est mieux placé"};
+        public readonly int[] Counts=new int[12];
+        public static Dictionary<string,int> Dbg=Environment.GetEnvironmentVariable("AUDIT_DBG")=="1"?new Dictionary<string,int>():null;
+        public const float ClusterRadius=8f;       // rayon autour du ballon (m) pour compter les partenaires agglutinés
+        public const int ClusterCount=4;           // partenaires de champ (hors porteur) dans ce rayon = agglutinement
+        public const float PressRadius=4f;         // presseur : adversaire du porteur à moins de cette distance (m)...
+        public const float PressClosing=1.5f;      // ...qui se rapproche de lui à plus de cette vitesse (m/s)
+        public const float DistantShot=25f;        // tir « lointain » (m du but)
+        public const float KeeperLineOffset=1.5f;  // écart latéral (m) du gardien à la droite ballon-centre du but
         public const float NoPressure=5f;          // adversaire le plus proche du joueur au-delà de cette distance (m) = pas de pression
         public const float FreeMate=4f;            // un partenaire est « libre » si l'adversaire le plus proche est au-delà (m)
         public const float ForwardGain=8f;         // un partenaire est « nettement devant » s'il est au moins à cette avance (m)
@@ -77,6 +89,12 @@ namespace Touchline.Analysis
                     float depth=Math.Max(.5f,52.5f-e.position.x*dir),z=e.position.z;
                     float open=(float)Math.Abs(Math.Atan2(3.66f-z,depth)-Math.Atan2(-3.66f-z,depth));
                     if(open<WideAngle&&depth<24&&FreeForward(m,from,e.position,-2,25,true,dir))Counts[1]++;
+                    var goal=new Point(52.5f*dir,0);
+                    if(Point.Distance(e.position,goal)>DistantShot&&FreeForward(m,from,e.position,6,30,false,dir))Counts[9]++;
+                    foreach(var k in m.actors)if(!k.sentOff&&k.side!=from.side&&k.slot==0){
+                        var ab=goal-e.position;float len=ab.Length;if(len<1)break;
+                        var ak=k.position-e.position;float cross=Math.Abs(ab.x*ak.z-ab.z*ak.x)/len;
+                        if(cross>KeeperLineOffset&&Point.Distance(k.position,goal)<12f)Counts[10]++;break;}
                 }
                 else if(e.kind=="clearance")
                 {
@@ -97,8 +115,21 @@ namespace Touchline.Analysis
                            &&FreeForward(m,from,b.start,ForwardGain,30,false,dir)&&NearestOpp(m,from.side,b.end)<FreeMate*1.5f)Counts[0]++;
                         int crowd=0;foreach(var o in m.actors)if(!o.sentOff&&o.side!=from.side&&o.slot>0&&Point.Distance(o.position,b.end)<CrowdRadius)crowd++;
                         if(crowd>=3&&b.end.x*dir>-30&&FreeForward(m,from,b.start,-5,28,false,dir))Counts[4]++;
+                        if(b.kind=="pass"&&NearestOpp(m,from.side,b.end)<1.5f&&FreeForward(m,from,b.start,Math.Max(-2,fwd+4),28,false,dir))Counts[11]++;
                     }
                 }
+            }
+            var carrier=string.IsNullOrEmpty(b.owner)?null:Array.Find(m.actors,x=>x.id==b.owner);
+            if(carrier!=null&&carrier.slot>0&&m.restart<=0){
+                int near=0,press=0;var pk=new List<string>();
+                foreach(var o in m.actors){
+                    if(o.sentOff||o.slot<=0||o.id==carrier.id)continue;
+                    var rel=carrier.position-o.position;float d=rel.Length;
+                    if(o.side==carrier.side&&d<ClusterRadius)near++;
+                    if(o.side!=carrier.side&&d<PressRadius&&d>.1f&&Point.Dot(o.velocity,rel)/d>PressClosing){press++;pk.Add(o.intent??"-");}
+                }
+                if(near>=ClusterCount&&Gate("g"+carrier.side,m.clock))Counts[7]++;
+                if(press>=3&&Gate("p"+carrier.side,m.clock)){Counts[8]++;if(Dbg!=null)lock(Dbg){pk.Sort();var kk=string.Join("+",pk);Dbg.TryGetValue(kk,out var c);Dbg[kk]=c+1;}}
             }
             foreach(var a in m.actors){
                 if(a.sentOff)continue;int dir=direction(a.side);
