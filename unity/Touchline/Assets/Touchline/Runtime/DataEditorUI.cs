@@ -17,11 +17,11 @@ namespace Touchline
         void ShowDataEditor()
         {
             CloseModal();editorOverlay?.RemoveFromHierarchy();editorData=OverridesStore.Read();editorTab="Joueurs";
-            editorOverlay=new VisualElement{name="data-editor"};var o=editorOverlay;o.style.position=Position.Absolute;o.style.left=o.style.right=o.style.top=o.style.bottom=0;o.style.backgroundColor=new Color32(10,15,28,252);o.style.alignItems=Align.Center;root.Add(o);
+            editorOverlay=new VisualElement{name="data-editor"};var o=editorOverlay;o.style.position=UnityEngine.UIElements.Position.Absolute;o.style.left=o.style.right=o.style.top=o.style.bottom=0;o.style.backgroundColor=C32(10,15,28,252);o.style.alignItems=Align.Center;root.Add(o);
             var column=new VisualElement();column.style.width=Length.Percent(100);column.style.maxWidth=760;column.style.flexGrow=1;column.style.paddingLeft=column.style.paddingRight=16;column.style.paddingTop=20;column.style.paddingBottom=12;o.Add(column);
-            var eyebrow=new Label("ÉDITEUR");eyebrow.style.color=new Color32(198,244,50,255);eyebrow.style.fontSize=14;eyebrow.style.unityFontStyleAndWeight=FontStyle.Bold;column.Add(eyebrow);
+            var eyebrow=new Label("ÉDITEUR");eyebrow.style.color=C32(198,244,50,255);eyebrow.style.fontSize=14;eyebrow.style.unityFontStyleAndWeight=FontStyle.Bold;column.Add(eyebrow);
             var title=new Label("Données du jeu");title.style.color=Color.white;title.style.fontSize=28;title.style.unityFontStyleAndWeight=FontStyle.Bold;column.Add(title);
-            var note=new Label(careerSelected&&!launchMenuVisible?"Les modifications s’appliqueront à votre prochaine carrière ; la carrière en cours ne change pas.":"Les modifications s’appliqueront à toute nouvelle carrière.");note.style.color=new Color32(152,162,184,255);note.style.fontSize=13;note.style.whiteSpace=WhiteSpace.Normal;column.Add(note);
+            var note=new Label(careerSelected&&!launchMenuVisible?"Les modifications s’appliqueront à votre prochaine carrière ; la carrière en cours ne change pas.":"Les modifications s’appliqueront à toute nouvelle carrière.");note.style.color=C32(152,162,184,255);note.style.fontSize=13;note.style.whiteSpace=WhiteSpace.Normal;column.Add(note);
             var tabs=new VisualElement();tabs.style.flexDirection=FlexDirection.Row;tabs.style.marginTop=8;tabs.style.marginBottom=6;column.Add(tabs);
             foreach(var tab in new[]{"Joueurs","Clubs","Créer un club"}){var t=tab;var b=new Button(()=>{editorTab=t;EditorTabs(tabs);EditorBody();});b.text=t;b.name="editor-tab-"+t;b.style.flexGrow=1;b.style.minHeight=48;tabs.Add(b);}
             EditorTabs(tabs);
@@ -33,7 +33,7 @@ namespace Touchline
             EditorBody();
         }
         void EditorTabs(VisualElement tabs){foreach(var b in tabs.Children().OfType<Button>()){b.EnableInClassList("primary",b.text==editorTab);}}
-        void EditorSay(string text,bool error){if(editorStatus==null)return;editorStatus.text=text;editorStatus.style.color=error?(Color)new Color32(255,120,90,255):new Color32(198,244,50,255);}
+        void EditorSay(string text,bool error){if(editorStatus==null)return;editorStatus.text=text;editorStatus.style.color=error?(Color)C32(255,120,90,255):C32(198,244,50,255);}
         void EditorReset(){OverridesStore.Reset();editorData=new DatabaseOverrides();bootCatalogue=null;bootOverrides="";EditorSay("Modifications supprimées. Redémarrez le jeu pour retrouver la base d’origine dans le choix du club.",false);EditorBody();}
 
         // Valide la surcharge modifiée par `change` sur une copie, l'écrit puis l'applique à la base affichée si aucune carrière n'est ouverte.
@@ -51,7 +51,7 @@ namespace Touchline
         void EditorBody()
         {
             editorBody.Clear();
-            var summary=new Label(editorData.players.Count+" joueur(s) · "+editorData.clubs.Count+" club(s) modifié(s) · "+editorData.created.Count+" club(s) créé(s)");summary.style.color=new Color32(152,162,184,255);summary.style.fontSize=13;editorBody.Add(summary);
+            var summary=new Label(editorData.players.Count+" joueur(s) · "+editorData.clubs.Count+" club(s) modifié(s) · "+editorData.created.Count+" club(s) créé(s)");summary.style.color=C32(152,162,184,255);summary.style.fontSize=13;editorBody.Add(summary);
             if(editorTab=="Joueurs")EditorPlayers(editorBody);else if(editorTab=="Clubs")EditorClubs(editorBody);else EditorCreate(editorBody);
         }
 
@@ -120,7 +120,7 @@ namespace Touchline
 
         void EditorCreate(VisualElement body)
         {
-            EditorHeading(body,"Nouveau club");var note=new Label("Le club reçoit 18 joueurs fictifs, à modifier ensuite dans l’onglet Joueurs. Il rejoint le championnat choisi à la prochaine carrière.");note.style.color=new Color32(152,162,184,255);note.style.fontSize=13;note.style.whiteSpace=WhiteSpace.Normal;body.Add(note);
+            EditorHeading(body,"Nouveau club");var note=new Label("Le club reçoit 18 joueurs fictifs, à modifier ensuite dans l’onglet Joueurs. Il rejoint le championnat choisi à la prochaine carrière.");note.style.color=C32(152,162,184,255);note.style.fontSize=13;note.style.whiteSpace=WhiteSpace.Normal;body.Add(note);
             var name=EditorField(body,"Nom du club","");name.name="editor-new-name";
             var leagues=(Database.leagues??Array.Empty<LeagueData>()).Where(l=>!l.scoutingOnly).ToList();var league=new DropdownField("Championnat",leagues.Select(l=>l.name+" ("+l.id+")").ToList(),0);body.Add(league);
             var color=EditorField(body,"Couleur du club (#RRGGBB)","#1E6FD9");var stadium=EditorField(body,"Stade","");var capacity=new IntegerField("Capacité du stade"){value=15000};body.Add(capacity);

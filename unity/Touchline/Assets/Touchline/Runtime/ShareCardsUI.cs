@@ -70,11 +70,11 @@ namespace Touchline
             var slots=Career.tactic.withoutBall;string clubName=ClubName(Career.club);string formation=Career.tactic.formation;var ids=Career.lineup;
             ShareCard("composition-"+Career.life.day,clubName+" · composition en "+formation,root=>{
                 var frame=ShareFrame(root,"Composition · "+formation,clubName);
-                var pitch=new VisualElement();pitch.style.height=SharePitchHeight;pitch.style.backgroundColor=new Color32(33,110,58,255);pitch.style.borderTopLeftRadius=pitch.style.borderTopRightRadius=pitch.style.borderBottomLeftRadius=pitch.style.borderBottomRightRadius=28;
+                var pitch=new VisualElement();pitch.style.height=SharePitchHeight;pitch.style.backgroundColor=C32(33,110,58,255);pitch.style.borderTopLeftRadius=pitch.style.borderTopRightRadius=pitch.style.borderBottomLeftRadius=pitch.style.borderBottomRightRadius=28;
                 pitch.style.borderTopWidth=pitch.style.borderBottomWidth=pitch.style.borderLeftWidth=pitch.style.borderRightWidth=4;pitch.style.borderTopColor=pitch.style.borderBottomColor=pitch.style.borderLeftColor=pitch.style.borderRightColor=new Color(1,1,1,.55f);frame.Add(pitch);
-                var half=new VisualElement();half.style.position=Position.Absolute;half.style.left=0;half.style.right=0;half.style.top=SharePitchHeight/2-2;half.style.height=4;half.style.backgroundColor=new Color(1,1,1,.4f);pitch.Add(half);
+                var half=new VisualElement();half.style.position=UnityEngine.UIElements.Position.Absolute;half.style.left=0;half.style.right=0;half.style.top=SharePitchHeight/2-2;half.style.height=4;half.style.backgroundColor=new Color(1,1,1,.4f);pitch.Add(half);
                 for(int i=0;i<Math.Min(ids.Length,slots.Length);i++){
-                    var p=Database.Find(ids[i]);if(p==null)continue;var cell=new VisualElement();cell.style.position=Position.Absolute;cell.style.width=190;cell.style.alignItems=Align.Center;
+                    var p=Database.Find(ids[i]);if(p==null)continue;var cell=new VisualElement();cell.style.position=UnityEngine.UIElements.Position.Absolute;cell.style.width=190;cell.style.alignItems=Align.Center;
                     cell.style.left=new Length(slots[i].x,LengthUnit.Percent);cell.style.top=new Length(100-slots[i].y-4,LengthUnit.Percent);cell.style.translate=new Translate(new Length(-50,LengthUnit.Percent),new Length(-50,LengthUnit.Percent));pitch.Add(cell);
                     var dot=new VisualElement();dot.style.width=dot.style.height=74;dot.style.borderTopLeftRadius=dot.style.borderTopRightRadius=dot.style.borderBottomLeftRadius=dot.style.borderBottomRightRadius=37;dot.style.backgroundColor=ShareImage.Accent;dot.style.alignItems=Align.Center;dot.style.justifyContent=Justify.Center;cell.Add(dot);
                     ShareText(dot,p.number>0?p.number.ToString():FootballPositions.Short(slots[i].role),32,ShareImage.Background,true);
