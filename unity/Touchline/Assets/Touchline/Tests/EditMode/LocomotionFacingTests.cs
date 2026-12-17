@@ -6,6 +6,15 @@ namespace Touchline.Tests
 {
     public class LocomotionFacingTests
     {
+        [Test]
+        public void MoveBlendMatchesBodySpeedToJogFootSpeed()
+        {
+            const float minimumJogFootSpeed=.7f*2.3f; // LoopRateMin x JogNaturalSpeed
+            Assert.AreEqual(0,PlayerView.MoveBlendTarget(.1f),1e-6f,"Standing stays idle");
+            Assert.AreEqual(1,PlayerView.MoveBlendTarget(minimumJogFootSpeed),1e-6f,"Jog fully weighted once its slowest foot speed is reached");
+            float previous=0;
+            for(float v=0;v<=3;v+=.05f){float w=PlayerView.MoveBlendTarget(v);Assert.GreaterOrEqual(w,previous,"Weight never decreases with speed");Assert.LessOrEqual(w*minimumJogFootSpeed,v+.45f,"Blended foot speed stays close to body speed at "+v);previous=w;}
+        }
         [TestCase("header", "", .64f, 9)]
         [TestCase("slide", "", 1.7f, 9)]
         [TestCase("tackle", MatchSimulation.StandingDuel, .75f, 9)]

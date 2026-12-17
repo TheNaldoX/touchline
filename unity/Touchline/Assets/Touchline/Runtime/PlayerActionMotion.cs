@@ -48,7 +48,8 @@ namespace Touchline
     }
     public sealed partial class PlayerView
     {
-        bool contactLeft;float breathPhase,accelerationLean;
+        bool contactLeft;float breathPhase,accelerationLean,turnLean;
+        readonly LocomotionTurnLean turnLeanPresentation=new LocomotionTurnLean();
         readonly LocomotionAcceleration accelerationPresentation=new LocomotionAcceleration();
         readonly KeeperReadinessPresentation keeperReadinessPresentation=new KeeperReadinessPresentation();
         readonly Vector3[] handAxes=new Vector3[2];
@@ -68,7 +69,7 @@ namespace Touchline
         Vector3 uprightContactPush;
         bool mecanimHasReadinessContext;
         const float KeeperLoadDrop=.06f,KeeperLoadShift=.07f,KeeperLoadStance=.05f,KeeperLoadHands=.08f; // m : abaissement, transfert de poids, écart de chaque pied, ouverture de chaque main
-        const float KeeperLoadLean=6,KeeperLoadSideMetres=1.5f; // ° d'inclinaison du buste ; m latéraux pour un transfert complet
+        const float KeeperLoadLean=6,KeeperLoadSideMetres=1.5f,KeeperLoadRoll=7,KeeperLoadReach=.10f; // ° de roulis vers la frappe ; m de la main côté frappe vers l'extérieur
         void MecanimLocomotionContext(Actor actor,float dt,bool reset,PlayerMotionContext context)
         {
             float speed=actor.velocity.Length;
@@ -79,7 +80,9 @@ namespace Touchline
             if(actor.action!="idle"&&actor.action!="run"||context.reaction!=0||context.keeperClaim.active)return;
             // Preserve the captured lower body: acceleration tips the torso,
             // not the physical root or the planted feet.
-            bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f,0,0);
+            turnLean=turnLeanPresentation.Sample(actor.angle,speed,dt,context.hasSimulationClock,context.simulationClock,reset);
+            // Gîte vers l'intérieur du virage (roulis du buste, bassin et appuis inchangés).
+            bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f,0,-turnLean);
             if(actor.slot!=0||!mecanimHasReadinessContext||speed>=2.5f)return;
             readiness*=1-Mathf.InverseLerp(1,2.5f,speed);
             var left=Limb("L");var right=Limb("R");
@@ -89,13 +92,13 @@ namespace Touchline
             float side=0;
             if(load>0)side=Mathf.Clamp(transform.InverseTransformPoint(new Vector3(context.keeperReadiness.aim.x,0,context.keeperReadiness.aim.z)).x/KeeperLoadSideMetres,-1,1);
             body.localPosition+=Vector3.down*(.085f*readiness+KeeperLoadDrop*load)+Vector3.right*(side*KeeperLoadShift*load); // metres: same contextual crouch as the procedural presentation.
-            bones["spine02"].localRotation*=Quaternion.Euler(10*readiness+KeeperLoadLean*load,0,0);
+            bones["spine02"].localRotation*=Quaternion.Euler(10*readiness+KeeperLoadLean*load,0,-side*KeeperLoadRoll*load); // le buste penche du côté de la frappe
             lf+=transform.right*(KeeperLoadStance*load);rf-=transform.right*(KeeperLoadStance*load);
             SolveCapturedSupport("L",lf,left.lowerLeg.position-left.upperLeg.position);left.foot.rotation=lr;
             SolveCapturedSupport("R",rf,right.lowerLeg.position-right.upperLeg.position);right.foot.rotation=rr;
             float handsOut=KeeperLoadHands*load;
-            SolveArm("L",Vector3.Lerp(left.wrist.position,transform.TransformPoint(new Vector3(.37f+handsOut,.95f,.27f)),Mathf.Max(readiness,load)));
-            SolveArm("R",Vector3.Lerp(right.wrist.position,transform.TransformPoint(new Vector3(-.37f-handsOut,.95f,.27f)),Mathf.Max(readiness,load)));
+            SolveArm("L",Vector3.Lerp(left.wrist.position,transform.TransformPoint(new Vector3(.37f+handsOut+Mathf.Max(0,side)*KeeperLoadReach*load,.95f+Mathf.Max(0,side)*.08f*load,.27f)),Mathf.Max(readiness,load)));
+            SolveArm("R",Vector3.Lerp(right.wrist.position,transform.TransformPoint(new Vector3(-.37f-handsOut-Mathf.Max(0,-side)*KeeperLoadReach*load,.95f+Mathf.Max(0,-side)*.08f*load,.27f)),Mathf.Max(readiness,load)));
         }
         void MecanimUprightContact(Actor actor,float dt,bool reset,PlayerMotionContext context)
         {

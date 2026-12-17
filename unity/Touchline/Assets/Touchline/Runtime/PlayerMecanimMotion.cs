@@ -215,6 +215,8 @@ namespace Touchline
 
         // Retourne false si l'animation capturée n'est pas disponible (repli procédural).
         // Exact exponential response keeps reversals continuous at 30, 60 and 120 Hz.
+        // Poids de la locomotion (0 arrêt, 1 jog) : linéaire en vitesse pour que le pied du clip avance comme le corps (l'ancien SmoothStep sous-pesait le milieu de la rampe).
+        public static float MoveBlendTarget(float speed)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(MoveBlendFrom,MoveBlendTo,speed));
         public static float StrafeBlend(float current,float target,float dt)=>Mathf.Lerp(current,Mathf.Clamp01(target),1-Mathf.Exp(-Mathf.Max(0,dt)*LocomotionBlendRate));
         bool MecanimRender(Actor actor,float remaining,float dt,bool reset,float poseSpeed,PlayerMotionContext context)
         {
@@ -224,9 +226,9 @@ namespace Touchline
             if(!UseMecanim||!EnsureMecanimGraph(actor.slot==0))return false;leftFootedNow=leftFooted;mecanimPoseSpeed=poseSpeed;
             PrepareCapturedReception(actor,dt,reset,context);
             PrepareCapturedSlide(actor,reset);
-            if(reset){moveBlend=Mathf.SmoothStep(0,1,Mathf.InverseLerp(MoveBlendFrom,MoveBlendTo,poseSpeed));dribbleBlend=carrying?1:0;}
+            if(reset){moveBlend=MoveBlendTarget(poseSpeed);dribbleBlend=carrying?1:0;}
             float k=1-Mathf.Exp(-dt*LocomotionBlendRate);
-            moveBlend=Mathf.Lerp(moveBlend,Mathf.SmoothStep(0,1,Mathf.InverseLerp(MoveBlendFrom,MoveBlendTo,poseSpeed)),k);
+            moveBlend=Mathf.Lerp(moveBlend,MoveBlendTarget(poseSpeed),k);
             dribbleBlend=Mathf.Lerp(dribbleBlend,carrying?1:0,k);
             float Rate(float natural)=>Mathf.Clamp(poseSpeed/natural,LoopRateMin,LoopRateMax);
             jogPlayable.SetSpeed(Rate(JogNaturalSpeed));dribblePlayable.SetSpeed(Rate(DribbleNaturalSpeed));runPlayable.SetSpeed(Rate(RunNaturalSpeed));sprintPlayable.SetSpeed(Rate(SprintNaturalSpeed));
@@ -491,10 +493,11 @@ namespace Touchline
             if(poseSpeed>=ReceiveMaxSpeed)return poseSpeed>=ArmsOutMinSpeed&&MecanimClips.ContainsKey(ArmsOutRunClip)?ArmsOutRunClip:null;
             return CelebrationClip(sequence);
         }
+        public const int CelebrationVariants=5; // captures Rohr 02 et 03, poing, glissade, geste « Victory »
         string CelebrationClip(int sequence)
         {
-            int pick=((sequence%4)+4)%4;
-            string wanted=pick==2?FistPumpClip:pick==3?KneeSlideClip:null;
+            int pick=((sequence%CelebrationVariants)+CelebrationVariants)%CelebrationVariants;
+            string wanted=pick==2?FistPumpClip:pick==3?KneeSlideClip:pick==4?VictoryClip:null;
             if(wanted!=null&&MecanimClips.ContainsKey(wanted))return wanted;
             string celebration=(sequence&1)==1&&MecanimClips.ContainsKey(CapturedTurnCelebration)?CapturedTurnCelebration:CapturedCelebration;
             if(!MecanimClips.ContainsKey(celebration)&&MecanimClips.ContainsKey(VictoryClip))celebration=VictoryClip; // sans le pack prive : geste Mixamo « Victory »
