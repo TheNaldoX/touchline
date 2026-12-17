@@ -11,8 +11,9 @@ namespace Touchline
     public static class RendererFeatureSwitch
     {
         public const string RendererPath="Rendering/MatchRenderer";
-        // Qualité 2 (haute) seulement.
-        public static bool SsaoWanted(int quality)=>quality>=BroadcastGrade.HighQuality;
+        // Désactivée (essai 3/3) : films jour/nuit/pluie graine 731, effet actif (journal TL_SSAO active=True) mais aucun gain visible en vue de diffusion
+        // (joueurs minuscules, pelouse plane) pour le coût d'une pré-passe profondeur+normales. Remettre `quality>=HighQuality` pour l'activer.
+        public static bool SsaoWanted(int quality)=>false;
         static ScreenSpaceAmbientOcclusion ssao;static bool searched;
         public static bool Available{get{Find();return ssao!=null;}}
         public static bool SsaoActive{get{Find();return ssao!=null&&ssao.isActive;}}

@@ -13,7 +13,7 @@ namespace Touchline.Tests
                 Assert.IsFalse(RendererFeatureSwitch.SsaoWanted(quality),"SSAO qualité "+quality);Assert.IsFalse(BroadcastGrade.MotionBlurWanted(quality),"Flou de mouvement qualité "+quality);
                 Assert.IsFalse(NightLightShafts.Wanted(true,quality),"Rayons qualité "+quality);
             }
-            Assert.IsTrue(RendererFeatureSwitch.SsaoWanted(2));Assert.IsTrue(BroadcastGrade.MotionBlurWanted(2));Assert.IsTrue(NightLightShafts.Wanted(true,2));
+            Assert.IsFalse(RendererFeatureSwitch.SsaoWanted(2),"SSAO désactivée : aucun gain visible en diffusion");Assert.IsTrue(BroadcastGrade.MotionBlurWanted(2));Assert.IsTrue(NightLightShafts.Wanted(true,2));
             Assert.IsFalse(NightLightShafts.Wanted(false,2),"Rayons : le soir seulement");
         }
         [Test] public void SsaoFeatureExistsInTheRendererButStartsInactive()
