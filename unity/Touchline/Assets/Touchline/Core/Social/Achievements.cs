@@ -16,7 +16,7 @@ namespace Touchline.Core
     public static class Achievements
     {
         public const string FirstWin="first-win",Streak5="streak-5",Streak10="streak-10",CleanSheets="clean-10",Thrashing="thrashing",Matches100="matches-100",
-            Signings="signings-10",Press="press-10",Title="league-title",Promotion="promotion",Europe="europe-champion",ChallengeWon="challenge-won",Goals200="goals-200";
+            Signings="signings-10",Press="press-10",Title="league-title",Promotion="promotion",Europe="europe-champion",ChallengeWon="challenge-won",Goals200="goals-200",AcademyJewel="academy-jewel";
         public const int ThrashingMargin=5;   // ecart de buts d'une victoire « carton plein »
         public static readonly AchievementDef[] All={
             new AchievementDef{id=FirstWin,name="Premier succès",description="Gagner un match officiel.",target=1},
@@ -31,6 +31,7 @@ namespace Touchline.Core
             new AchievementDef{id=Promotion,name="Montée",description="Monter dans la division supérieure.",target=1},
             new AchievementDef{id=Title,name="Champion",description="Remporter le championnat.",target=1},
             new AchievementDef{id=Europe,name="Sur le toit de l’Europe",description="Remporter la Ligue des champions.",target=1},
+            new AchievementDef{id=AcademyJewel,name="Joyau de l’académie",description="Voir un joueur formé au club s’imposer à moins de 22 ans avec "+Career.JewelMinRating+" de niveau.",target=1},
             new AchievementDef{id=ChallengeWon,name="Défi relevé",description="Réussir un défi.",target=1}};
         public static AchievementDef Find(string id)=>All.FirstOrDefault(a=>a.id==id);
     }
