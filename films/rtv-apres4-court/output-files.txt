@@ -1,0 +1,8 @@
+total 36
+drwxr-xr-x 4 root root 4096 Dec 17 03:41 .
+drwxr-xr-x 3 root root 4096 Dec 17 03:07 ..
+drwxr-xr-x 2 root root 4096 Dec 17 03:56 broadcast
+-rw-r--r-- 1 root root  377 Dec 17 03:07 budget-decor.txt
+drwxr-xr-x 2 root root 4096 Dec 17 03:56 follow
+-rw-r--r-- 1 root root 8790 Dec 17 03:07 probe-red.jpg
+-rw-r--r-- 1 root root  112 Dec 17 03:47 timing-partiel.txt
