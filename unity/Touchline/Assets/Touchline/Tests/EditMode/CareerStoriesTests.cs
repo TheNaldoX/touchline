@@ -117,7 +117,7 @@ namespace Touchline.Tests
         {
             var s=c.EnsureStories();s.rivalries.Add(new RivalryRecord{rival="c1",origin="derby",heat=55});s.cohesion=42;s.events.Add(new StoryEvent{id=++s.serial,kind=StoryRules.Echo,title="t",options=new[]{"own","soften"}});
             var back=JsonUtility.FromJson<ManagementState>(JsonUtility.ToJson(c.management));Assert.AreEqual(55,back.stories.rivalries[0].heat,.01f);Assert.AreEqual(42,back.stories.cohesion,.01f);Assert.AreEqual(2,back.stories.events[0].options.Length);
-            var old=JsonUtility.FromJson<ManagementState>("{\"scheduleOn\":false}");Assert.AreEqual(0,old.stories?.events.Count??0); // JsonUtility d’Unity instancie la classe absente (vide) ; la forme null n’existe que hors Unityvar c2=new Career{club="c0"};c2.management=old;c2.life=c.life;Assert.IsNotNull(c2.EnsureStories());Assert.AreEqual(StoryRules.StartCohesion,c2.EnsureStories().cohesion,.01f);
+            var old=JsonUtility.FromJson<ManagementState>("{\"scheduleOn\":false}");var c2=new Career{club="c0"};c2.management=old;c2.life=c.life;Assert.IsNotNull(c2.EnsureStories());Assert.AreEqual(StoryRules.StartCohesion,c2.EnsureStories().cohesion,.01f);
         }
     }
 }

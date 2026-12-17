@@ -13,10 +13,9 @@ namespace Touchline
         static readonly string[] AcademyFocusKeys={"balanced","physical","technical","tactical"};
         static readonly string[] AcademyLoadKeys={"rest","light","standard","intensive"};
         static readonly string[] AcademyLoadNames={"Repos","Allégée","Normale","Soutenue"};
-        void AcademyWorkspace()
+        void AcademyWorkspace(VisualElement scroll)
         {
             var paths=Career.AcademyPaths(Database).ToArray();var coach=Career.Staff("youth");
-            var scroll=Scroll(content);scroll.name="academy-workspace";
             var hero=Card(scroll,"academy-hero");var top=Row(hero,"academy-heading");var identity=new VisualElement();identity.AddToClassList("academy-identity");top.Add(identity);Heading(identity,"Le centre de formation");
             Text(identity,paths.Length+" parcours suivis · installations niveau "+Career.Level("academy")+" · saison "+Career.world.year+"–"+(Career.world.year+1),"muted");
             var access=Row(top,"academy-actions");Button(access,"Staff",()=>Navigate("Staff et délégation"));Button(access,"Installations",()=>Navigate("Infrastructures"));
@@ -42,7 +41,7 @@ namespace Touchline
                 }
             }
             group.RegisterValueChangedCallback(e=>{academyGroup=e.newValue;Populate();});search.RegisterValueChangedCallback(e=>{academySearch=e.newValue;Populate();});Populate();
-            Text(scroll,"Les promotions générées sont fictives. U19 et réserve disposent ici d’un suivi d’entraînement ; elles n’ont pas encore de calendrier de compétition dédié. Les compteurs séparés démarrent avec cette mise à jour.","footnote");
+            Text(scroll,"Les promotions générées sont fictives. U19 et réserve (U21) jouent un championnat simulé en bloc : voir l’onglet Équipes. Les compteurs séparés démarrent avec cette mise à jour.","footnote");
         }
         void AcademyPlayerPlan(string id)
         {
@@ -62,6 +61,7 @@ namespace Touchline
                 Text(s,"Un cadre de 26 ans ou plus pour trois jeunes au maximum. Les gardiens sont accompagnés par un gardien. Le bonus est suspendu si le mentor est indisponible ou démoralisé.","muted");
                 bool requested=Career.life.staff.youth,delegated=requested&&Career.Staff("youth").wage>0;focus.SetEnabled(!delegated);mentor.SetEnabled(!delegated);if(requested)Text(s,delegated?"L’axe et le mentor sont délégués ; vous gardez la main sur la charge.":"Délégation en attente : le poste de responsable de formation est vacant. Vous pouvez choisir l’axe et le mentor ; votre préférence de délégation est conservée pour son remplacement.","notice").name="academy-plan-delegation-status";
                 Button(s,"Enregistrer le plan",()=>RunDecision(()=>{if(!delegated)Career.SetYouthPlan(Database,id,AcademyFocusKeys[focus.index],mentor.index==0?null:mentors[mentor.index-1].id);Career.SetAcademyLoad(Database,id,AcademyLoadKeys[load.index]);})).name="academy-save-plan";
+                AcademyPlanExtras(s,y,p,delegated);
                 Heading(s,"La prochaine étape");
                 Text(s,"Intégration au groupe professionnel : salaire de base simulé "+Money(Core.Career.MonthlySalary(Math.Max(250,p.wage)))+" / mois. Le plafond salarial sera vérifié. Vous devrez ensuite gérer son contrat et ses apparitions.","muted");
                 string issue=Career.YouthPromotionIssue(Database,id);if(issue!=null)Text(s,issue,"notice").name="academy-promotion-issue";
