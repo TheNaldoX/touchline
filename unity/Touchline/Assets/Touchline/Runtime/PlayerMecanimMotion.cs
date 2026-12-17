@@ -494,10 +494,11 @@ namespace Touchline
             if(poseSpeed>=ReceiveMaxSpeed)return poseSpeed>=ArmsOutMinSpeed&&MecanimClips.ContainsKey(ArmsOutRunClip)?ArmsOutRunClip:null;
             return CelebrationClip(sequence);
         }
+        public const int CelebrationVariants=5; // captures Rohr 02 et 03, poing, glissade, geste « Victory »
         string CelebrationClip(int sequence)
         {
-            int pick=((sequence%4)+4)%4;
-            string wanted=pick==2?FistPumpClip:pick==3?KneeSlideClip:null;
+            int pick=((sequence%CelebrationVariants)+CelebrationVariants)%CelebrationVariants;
+            string wanted=pick==2?FistPumpClip:pick==3?KneeSlideClip:pick==4?VictoryClip:null;
             if(wanted!=null&&MecanimClips.ContainsKey(wanted))return wanted;
             string celebration=(sequence&1)==1&&MecanimClips.ContainsKey(CapturedTurnCelebration)?CapturedTurnCelebration:CapturedCelebration;
             if(!MecanimClips.ContainsKey(celebration)&&MecanimClips.ContainsKey(VictoryClip))celebration=VictoryClip; // sans le pack prive : geste Mixamo « Victory »
