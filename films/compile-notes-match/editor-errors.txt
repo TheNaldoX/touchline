@@ -1,0 +1,8 @@
+1870:Assets/Touchline/Runtime/MatchStoryUI.cs(112,69): error CS0136: A local or parameter named 'row' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter
+1871:Assets/Touchline/Runtime/MatchStoryUI.cs(113,64): error CS0136: A local or parameter named 'bits' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter
+1876:Assets/Touchline/Runtime/MatchStoryUI.cs(112,69): error CS0136: A local or parameter named 'row' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter
+1877:Assets/Touchline/Runtime/MatchStoryUI.cs(113,64): error CS0136: A local or parameter named 'bits' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter
+1964:Assets/Touchline/Runtime/MatchStoryUI.cs(112,69): error CS0136: A local or parameter named 'row' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter
+1965:Assets/Touchline/Runtime/MatchStoryUI.cs(113,64): error CS0136: A local or parameter named 'bits' cannot be declared in this scope because that name is used in an enclosing local scope to define a local or parameter
+1968:Scripts have compiler errors.
+1971:Scripts have compiler errors.
