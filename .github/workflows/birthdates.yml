@@ -1,0 +1,23 @@
+name: birthdates
+# Enrichissement Wikidata des effectifs ajoutes (feat/bdd-extension) : dates de naissance reelles. Declenchement : push d'une branche birthdates/**.
+on:
+  push:
+    branches: ['birthdates/**']
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch -q origin data/open-data
+          git show origin/data/open-data:squads/wikipedia-squads-partial-feat-bdd-extension.json > in.json
+          cd tools/OpenData && python3 enrich_birthdates.py ../../in.json ../../out.json 2>&1 | tee ../../enrich.log | tail -40
+      - name: Publier sur data/open-data
+        run: |
+          git clone -q --branch data/open-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd
+          cp out.json dd/squads/wikipedia-squads-bdd-enriched.json; cp enrich.log dd/squads/wikipedia-squads-bdd-enriched.log
+          git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
+          git -C dd add -A; git -C dd commit -qm "bdd-enriched ${{ github.run_id }}" || exit 0; git -C dd push -q origin data/open-data

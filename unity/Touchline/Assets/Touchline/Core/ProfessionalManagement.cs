@@ -206,23 +206,23 @@ namespace Touchline.Core
         void CreateIntake(Database db)
         {
             if(world.year<youthGenerationFromYear){world.lastIntake=world.year;return;}
-            if(world.lastIntake==world.year)return;world.lastIntake=world.year;int count=world.youth.Any(y=>db.Find(y.player)?.team=="academy-"+club)?5+Level("academy"):14+Level("academy");
+            if(world.lastIntake==world.year)return;world.lastIntake=world.year;AcademyReputation(db);int count=(world.youth.Any(y=>db.Find(y.player)?.team=="academy-"+club)?5+Level("academy"):14+Level("academy"))+AcademyIntakeCountBonus();
             string[] first={"Alex","Noah","Elias","Adam","Gabriel","Sacha","Amine","Léo","Mathis","Ilyes","Nolan","Hugo"};string[] last={"Martin","Morel","Bernard","Petit","Roux","Diallo","Laurent","Perrin","Henry","Simon","Benoît","Garcia"};
             float baseline=Strength(db,club);var nationality=db.Squad(club).GroupBy(p=>p.nationality).OrderByDescending(g=>g.Count()).FirstOrDefault()?.Key??"France";
             for(int i=0;i<count;i++){
-                string role=new[]{"GK","CB","CB","LB","RB","DM","CM","CM","LW","ST","RW","GK","CB","CM","ST","LW","RB","CM","ST"}[i%19];float rating=Mathx.Clamp(baseline-35+Roll()*15,25,65),potential=Mathx.Clamp(rating+12+Roll()*22+Level("academy"),rating,92);
+                string role=new[]{"GK","CB","CB","LB","RB","DM","CM","CM","LW","ST","RW","GK","CB","CM","ST","LW","RB","CM","ST"}[i%19];float rating=Mathx.Clamp(baseline-35+Roll()*15,25,65),potential=Mathx.Clamp(rating+12+Roll()*22+Level("academy")+AcademyIntakePotentialBonus(),rating,92);
                 var p=new PlayerData{id="gen-"+club+"-"+world.year+"-"+i,name=first[(int)(Roll()*first.Length)]+" "+last[(int)(Roll()*last.Length)],team="academy-"+club,age=16+(int)(Roll()*2),number=60+i,position=role=="GK"?"GB":new[]{"CB","LB","RB"}.Contains(role)?"DEF":new[]{"CM","DM"}.Contains(role)?"MIL":"ATT",positions=new[]{role},nationality=nationality,rating=rating,potential=potential,fitness=100,morale=75,wage=150,value=50000,preferredFoot=Roll()<.2f?"Left":"Right"};
                 if(db.Find(p.id)!=null)continue;
                 var sample=db.Squad(club).FirstOrDefault(x=>x.attributes?.Length>0);p.attributes=(sample?.attributes??new[]{new AttributeValue{key="shortPassing"},new AttributeValue{key="sprintSpeed"},new AttributeValue{key="finishing"}}).Select(a=>new AttributeValue{key=a.key,value=Mathx.Clamp(rating+(Roll()-.5f)*18,10,85)}).ToArray();
                 db.players=db.players.Concat(new[]{p}).ToArray();SavePlayer(p);world.youth.Add(new YouthPath{player=p.id,lastAcademyDay=life.day});
             }
-            Mail("Directeur de la formation","Nouvelle promotion",count+" jeunes fictifs ont rejoint le centre. Évaluez-les, choisissez leurs axes de travail et préparez progressivement leur passage en équipe première.",null,"academy");
+            RecordYouthClass(db,count);
         }
         public void PromoteYouth(Database db,string id)
         {
             OffPitch();string issue=YouthPromotionIssue(db,id);if(issue!=null)throw new InvalidOperationException(issue);
             var y=RequireAcademyPath(db,id);var p=db.Find(id);long wage=Math.Max(250,p.wage);
-            BeforeFinancialTermsChange(db,club);p.team=club;y.group="senior";y.mentor=null;ChallengeNoteAcademy(id);p.wage=wage;SavePlayer(p);
+            BeforeFinancialTermsChange(db,club);p.team=club;y.group="senior";y.mentor=null;ChallengeNoteAcademy(id);YouthContractMoment(db,id);p.wage=wage;SavePlayer(p);
             var contract=Contract(db,id);contract.club=club;contract.wage=wage;contract.joined=life.day;
             if(!life.players.Any(x=>x.id==id))life.players.Add(new PlayerLife{id=id,fitness=p.fitness,morale=p.morale});AfterFinancialTermsChange(db,club);
             Mail("Formation","Passage chez les professionnels",p.name+" rejoint l’entraînement de l’équipe première. Un temps de jeu adapté reste essentiel.",id,"academy");

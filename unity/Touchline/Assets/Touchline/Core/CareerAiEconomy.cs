@@ -184,6 +184,17 @@ namespace Touchline.Core
             if(a.cash>=0)return;long shortfall=-a.cash;a.operatingDebt+=shortfall;a.externalFunding+=shortfall;
             AiEntry(a,shortfall,"Dette d'exploitation IA · couverture du déficit");if(a.club==club)world.debt=a.operatingDebt;
         }
+        // Effectif minimal cohérent par ligne pour un club IA (gardiens, défenseurs, milieux, attaquants).
+        public const int AiMinKeepers=2,AiMinDefenders=7,AiMinMidfielders=5,AiMinForwards=4;
+        // Recrue de profondeur : note minimale = note du joueur le plus faible du poste + cette marge (points, négative = un peu moins bon accepté).
+        public const float AiDepthSigningMargin=-2f;
+        // Nombre de joueurs manquants dans la ligne (0 si la ligne est assez fournie).
+        public static int AiLineShortage(List<PlayerData> squad,string group)
+        {
+            int need=group=="GK"?AiMinKeepers:group=="DF"?AiMinDefenders:group=="MF"?AiMinMidfielders:AiMinForwards;
+            int have=squad.Count(p=>PlayerStats.Group(p.positions?.FirstOrDefault()??p.position)==group);
+            return Math.Max(0,need-have);
+        }
         void AiSummerEconomy(Database db)
         {
             EnsureAiClubAccounts(db);var accounts=world.aiAccounts.ToDictionary(a=>a.club);
@@ -238,8 +249,12 @@ namespace Touchline.Core
                 int target=Math.Min(AiSquadTargetMax,targets.TryGetValue(team.id,out var reference)?reference:AiDefaultSquadTarget);
                 for(int signing=0;signing<(ambition>AiAmbitiousThreshold?3:2)&&budget>0&&Active(squad)<target+2;signing++){
                     PlayerData candidate=null;long wageCeiling=AiGrossWageCeiling(team);long squadWages=squad.Sum(x=>x.wage);
-                    foreach(var weak in squad.Where(p=>p.age>22).OrderBy(p=>p.rating).GroupBy(p=>p.positions?.FirstOrDefault()??p.position).Select(g=>g.First())){
-                    bool weakKeeper=weak.Goalkeeper;string role=weak.positions?.FirstOrDefault()??(weakKeeper?"GK":"CM");float minimum=weak.rating+3;
+                    var active=squad.Where(p=>!leaving.Contains(p.id)).ToList();
+                    // Lignes sous leur effectif minimal d'abord (gardiens, défense, milieu, attaque), puis le poste le plus faible comme avant.
+                    foreach(var weak in squad.Where(p=>p.age>22).OrderBy(p=>p.rating).GroupBy(p=>p.positions?.FirstOrDefault()??p.position).Select(g=>g.First()).OrderByDescending(w=>AiLineShortage(active,PlayerStats.Group(w.positions?.FirstOrDefault()??w.position))).ToArray()){
+                    bool weakKeeper=weak.Goalkeeper;string role=weak.positions?.FirstOrDefault()??(weakKeeper?"GK":"CM");
+                    // Ligne trop courte : un joueur de niveau comparable suffit (profondeur), sinon il faut un vrai gain (+3).
+                    float minimum=weak.rating+(AiLineShortage(active,PlayerStats.Group(role))>0?AiDepthSigningMargin:3);
                     // Cheapest rating gain first, ties by id: same order as the former
                     // OrderBy/ThenBy, found in one pass instead of sorting every match.
                     candidate=null;float bestCost=0;

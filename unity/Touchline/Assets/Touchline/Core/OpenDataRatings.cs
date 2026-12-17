@@ -20,7 +20,10 @@ namespace Touchline.Core
         {
             {"eng.1",74},{"esp.1",72},{"ger.1",71},{"ita.1",71},{"fra.1",69},{"por.1",66},{"tur.1",65},{"ned.1",64},{"bel.1",63},
             {"aut.1",62},{"sui.1",62},{"sco.1",62},{"bra.1",68},{"mex.1",66},{"arg.1",65},{"col.1",65},{"ksa.1",64},{"usa.1",64},
-            {"eng.2",65},{"ita.2",63},{"ger.2",62},{"esp.2",61},{"fra.2",60},{"sui.2",60},{"sco.2",59},{"ned.2",58}
+            {"eng.2",65},{"ita.2",63},{"ger.2",62},{"esp.2",61},{"fra.2",60},{"sui.2",60},{"sco.2",59},{"ned.2",58},
+            // Extension 2026/27 (feat/bdd-extension) : parametres du modele, ordre de grandeur des coefficients UEFA/CAF/CONMEBOL, pas des donnees copiees.
+            {"gre.1",61},{"cze.1",61},{"cro.1",59},{"srb.1",57},{"ukr.1",58},{"isr.1",57},{"cyp.1",55},{"hun.1",56},{"mar.1",55},{"alg.1",50},{"tun.1",51},{"egy.1",56},
+            {"qat.1",58},{"uae.1",58},{"tha.1",53},{"par.1",57},{"bol.1",50},{"ven.1",50},{"fra.3",56},{"ita.3a",56},{"ita.3b",56},{"ita.3c",56},{"esp.3a",55},{"esp.3b",55}
         };
         public static float LeagueMean(string league,int tier)
         {
