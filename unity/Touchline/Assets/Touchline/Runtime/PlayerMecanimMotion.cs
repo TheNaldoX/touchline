@@ -61,7 +61,8 @@ namespace Touchline
         // Entrées du mixeur : déplacements, puis deux emplacements de gestes.
         const int IdleInput=0,JogInput=1,DribbleInput=2,RunInput=3,SprintInput=4,JogBackInput=5,RunBackInput=6,StrafeLeftInput=7,StrafeRightInput=8,ActionInput=9,JogSlowInput=11,JogFastInput=12,RunSlowInput=13,RunFastInput=14,MixerInputs=15;
         const float LoopRateMin=.7f,LoopRateMax=2.6f; // cadence relative ; au-delà, le verrouillage des pieds absorbe l'écart
-        const float MoveBlendFrom=.25f,MoveBlendTo=1.3f;     // m/s : de l'arrêt à la course
+        const float MoveBlendFrom=.25f;                       // m/s : en dessous, arrêt
+        const float MoveBlendTo=LoopRateMin*JogNaturalSpeed; // m/s : vitesse du pied du jog à cadence minimale ; poids du jog = vitesse/cette valeur, sans glisser au démarrage et à l'arrêt
         const float ActionFadeIn=.10f,ActionFadeOut=.28f;     // s ; sortie plus longue (.22 : retour sec à la course après passe ou frappe)
         const float FallFadeIn=.55f; // s: a full-body drop needs longer than a foot delivery, including tall players at 30Hz.
         const float FallGroundFade=.30f,FallRecoveryFade=.35f; // s: matched outgoing/incoming fades; finish trip before the recovery slot is reused.
@@ -214,6 +215,8 @@ namespace Touchline
 
         // Retourne false si l'animation capturée n'est pas disponible (repli procédural).
         // Exact exponential response keeps reversals continuous at 30, 60 and 120 Hz.
+        // Poids de la locomotion (0 arrêt, 1 jog) : linéaire en vitesse pour que le pied du clip avance comme le corps (l'ancien SmoothStep sous-pesait le milieu de la rampe).
+        public static float MoveBlendTarget(float speed)=>Mathf.Clamp01(Mathf.InverseLerp(MoveBlendFrom,MoveBlendTo,speed));
         public static float StrafeBlend(float current,float target,float dt)=>Mathf.Lerp(current,Mathf.Clamp01(target),1-Mathf.Exp(-Mathf.Max(0,dt)*LocomotionBlendRate));
         bool MecanimRender(Actor actor,float remaining,float dt,bool reset,float poseSpeed,PlayerMotionContext context)
         {
@@ -223,9 +226,9 @@ namespace Touchline
             if(!UseMecanim||!EnsureMecanimGraph(actor.slot==0))return false;leftFootedNow=leftFooted;mecanimPoseSpeed=poseSpeed;
             PrepareCapturedReception(actor,dt,reset,context);
             PrepareCapturedSlide(actor,reset);
-            if(reset){moveBlend=Mathf.SmoothStep(0,1,Mathf.InverseLerp(MoveBlendFrom,MoveBlendTo,poseSpeed));dribbleBlend=carrying?1:0;}
+            if(reset){moveBlend=MoveBlendTarget(poseSpeed);dribbleBlend=carrying?1:0;}
             float k=1-Mathf.Exp(-dt*LocomotionBlendRate);
-            moveBlend=Mathf.Lerp(moveBlend,Mathf.SmoothStep(0,1,Mathf.InverseLerp(MoveBlendFrom,MoveBlendTo,poseSpeed)),k);
+            moveBlend=Mathf.Lerp(moveBlend,MoveBlendTarget(poseSpeed),k);
             dribbleBlend=Mathf.Lerp(dribbleBlend,carrying?1:0,k);
             float Rate(float natural)=>Mathf.Clamp(poseSpeed/natural,LoopRateMin,LoopRateMax);
             jogPlayable.SetSpeed(Rate(JogNaturalSpeed));dribblePlayable.SetSpeed(Rate(DribbleNaturalSpeed));runPlayable.SetSpeed(Rate(RunNaturalSpeed));sprintPlayable.SetSpeed(Rate(SprintNaturalSpeed));
