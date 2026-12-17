@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.PhotoRealismTests.CrowdCardsFillEveryStandWithOneCheapMesh
+  msg: Visiteurs assis sur un but du club recevant Expected: less than 0.100000001f But was: 0.111627579f
+  at: at Touchline.Tests.PhotoRealismTests.CrowdCardsFillEveryStandWithOneCheapMesh () [0x00104] @EditMode/PhotoRealismTests.cs:20
