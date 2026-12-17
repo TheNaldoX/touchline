@@ -1,6 +1,6 @@
 compile=success
-tests=cancelled
+tests=failure (total="3247" passed="3212" failed="3" )
 cache_exact_hit=true
-duree_s=1175
-commit=ab280b0
+duree_s=1626
+commit=39d34a2
 erreurs_cs=0
