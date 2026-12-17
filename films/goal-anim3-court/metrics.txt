@@ -1,0 +1,24 @@
+pied posé, glissement (m/s) : moyenne 0.18 · médiane 0.00 · p95 1.03 · max 12.94 (n=782)
+à-coup de trajectoire (m/s³) : moyenne 47.75 · médiane 35.04 · p95 140.66 · max 1377.32 (n=2552)
+rotation (°/s) : moyenne 61.40 · médiane 29.27 · p95 280.84 · max 356.37 (n=2552)
+
+glissement par action :
+  run : moyenne 0.10 · médiane 0.00 · p95 0.71 · max 4.16 (n=606)
+  idle : moyenne 0.07 · médiane 0.00 · p95 0.30 · max 3.54 (n=148)
+  kick : moyenne 0.21 · médiane 0.00 · p95 2.78 · max 2.78 (n=16)
+  control : moyenne 3.14 · médiane 2.06 · p95 9.24 · max 9.24 (n=7)
+  tackle : moyenne 8.28 · médiane 11.09 · p95 12.94 · max 12.94 (n=5)
+
+glissement du pied d'appui par action :
+  run : moyenne 0.03 · médiane 0.00 · p95 0.04 · max 2.17 (n=386)
+  idle : moyenne 0.03 · médiane 0.00 · p95 0.01 · max 1.54 (n=80)
+  kick : moyenne 0.00 · médiane 0.00 · p95 0.02 · max 0.02 (n=13)
+  control : moyenne 1.82 · médiane 2.06 · p95 2.07 · max 2.07 (n=4)
+  tackle : moyenne 11.56 · médiane 12.04 · p95 12.04 · max 12.04 (n=2)
+
+rotation par action :
+  run : moyenne 62.69 · médiane 29.56 · p95 282.48 · max 352.76 (n=2434)
+  idle : moyenne 23.80 · médiane 0.00 · p95 150.00 · max 356.37 (n=84)
+  kick : moyenne 50.11 · médiane 15.00 · p95 164.09 · max 164.94 (n=21)
+  control : moyenne 80.54 · médiane 105.00 · p95 150.88 · max 150.88 (n=12)
+  tackle : moyenne 72.41 · médiane 72.41 · p95 72.41 · max 72.41 (n=1)

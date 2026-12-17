@@ -1,0 +1,5 @@
+Budget des 22 joueurs vus par la caméra de diffusion (120 images, hors ombres)
+triangles par joueur : LOD0 27124 · LOD1 9867 · LOD2 3481
+images-joueur par niveau : LOD0 0 · LOD1 380 · LOD2 2260
+triangles par image : moyenne 96804 · max 108512 (tout en LOD0 : 596728)
+appels de rendu par image (joueurs) : 202.0 (+ autant pour la passe d'ombre, sans le flocage)
