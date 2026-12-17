@@ -62,6 +62,7 @@ namespace Touchline.Core
             db.players=db.players.Select(p=>changed.TryGetValue(p.id,out var saved)?saved:p)
                 .Concat(changed.Values.Where(p=>!originalIds.Contains(p.id))).ToArray();
             foreach(var d in world.divisions)foreach(var id in d.clubs){var c=db.clubs.FirstOrDefault(x=>x.id==id);if(c!=null)c.league=d.id;}
+            AmateurClubs.Materialize(db,world.cups.SelectMany(c=>c.entrants).Concat(world.fixtures.SelectMany(f=>new[]{f.home,f.away})).Concat((world.history??new List<Fixture>()).SelectMany(f=>new[]{f.home,f.away})).Concat(world.honours.Select(h=>h.club)));
             foreach(var r in changedRevenues??new List<RevenueChange>()){var c=db.clubs.FirstOrDefault(x=>x.id==r.club);if(c!=null){c.annualRevenue=r.revenue;c.financeSource=r.baseRevenue>0?"Projection de carrière par division, ancrée aux recettes initiales":"Projection de carrière après changement de division";}}
         }
         public void EnsureWorld(Database db)
@@ -110,6 +111,7 @@ namespace Touchline.Core
             }
             foreach(var group in world.divisions.GroupBy(d=>d.id.Split('.')[0])){
                 var ids=group.SelectMany(d=>d.clubs).Where(id=>!db.clubs.First(c=>c.id==id).reserve).ToList();if(ids.Count<2)continue;
+                ids=AddAmateurs(db,group.Key,ids);
                 var cup=new Tournament{id="cup-"+group.Key,entrants=ids.ToList()};world.cups.Add(cup);ScheduleCup(cup,ids,DayOf(new DateTime(world.year,10,6)),false);
             }
             if(world.enableEurope&&world.divisions.Sum(d=>d.clubs.Count)>=108)ScheduleEurope(db);
@@ -152,6 +154,7 @@ namespace Touchline.Core
         {
             cup.seeds.Clear();if(!cup.european&&ids.Count>1){ids=ids.ToList();for(int j=ids.Count-1;j>0;j--){int k=(int)(Roll()*(j+1));var tmp=ids[j];ids[j]=ids[k];ids[k]=tmp;}ids=CupDrawOrder(ids);int rounds=(int)Math.Ceiling(Math.Log(cup.entrants.Count,2));int first=DayOf(new DateTime(world.year,10,6)),last=DayOf(new DateTime(world.year+1,5,20));day=Math.Max(day,first+(last-first)*cup.stage/Math.Max(1,rounds-1));}if(ids.Count==1){FinishCup(cup,ids[0]);return;}
             if(cup.european&&world.year==2026){int stage=Math.Min(4,Math.Max(0,cup.stage));int[] months={2,3,4,4,6};int[] days=cup.id=="ucl"?new[]{17,10,7,28,5}:new[]{18,11,8,29,cup.id=="uecl"?2:26};if(cup.id=="uel"&&stage==4)months[4]=5;day=DayOf(new DateTime(2027,months[stage],days[stage]));}
+            if(cup.european&&cup.stage>=0&&ids.Count==EuropeanPotField)ids=PotPairing(ids,cup.id+"/"+world.year+"/"+cup.stage);
             // Byes reduce non-power-of-two fields before the next complete round.
             int power=1;while(power*2<ids.Count)power*=2;int games=ids.Count==power*2?ids.Count/2:ids.Count-power;
             for(int i=0;i<games;i++){

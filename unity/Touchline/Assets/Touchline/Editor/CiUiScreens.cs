@@ -55,6 +55,7 @@ namespace Touchline.Editor
         static bool FocusedCareer=>Path.GetFileName(Output).StartsWith("ui-career-review-",StringComparison.Ordinal);
         static bool FocusedCell=>Path.GetFileName(Output).StartsWith("ui-recruitment-cell-",StringComparison.Ordinal);
         static bool FocusedImmersionFilm=>Path.GetFileName(Output).StartsWith("ui-imm",StringComparison.Ordinal);
+        static bool FocusedCups=>Path.GetFileName(Output).StartsWith("ui-coupes",StringComparison.Ordinal);
         static bool FocusedTv=>Path.GetFileName(Output).StartsWith("ui-tv",StringComparison.Ordinal);
         static bool FocusedImmersion=>Path.GetFileName(Output).StartsWith("ui-immersion-focus-",StringComparison.Ordinal);
         const int FocusedStepFrames=3;
@@ -108,6 +109,7 @@ namespace Touchline.Editor
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
             if(FocusedCell)return BuildFocusedCellSteps();
+            if(FocusedCups)return BuildCupsSteps();
             if(FocusedBoard)return BuildFocusedBoardSteps();
             if(FocusedTactics)return BuildFocusedTacticSteps();
             if(FocusedRecruitment)return BuildFocusedRecruitmentSteps();
@@ -462,6 +464,38 @@ namespace Touchline.Editor
             Both("adjoint-lecture",null);
             list.Add(()=>{Call("CloseModal");SetField("tacticalTab","Composition");SetField("selectedSlot",1);Call("Navigate","Tactique");});
             Both("consigne-individuelle",()=>{var field=Root.Q("tactics-player-instruction");if(field==null)throw new Exception("Consigne individuelle absente");});
+            return list;
+        }
+
+        // Coupes, éditeur, partage : tirage de coupe nationale (matchs réels de la carrière de validation), tirage européen à deux chapeaux (affiches
+        // synthétiques, pour voir la mise en page), éditeur de données et cartes PNG de partage. Mouvement réduit : tirage affiché terminé.
+        static List<Action> BuildCupsSteps()
+        {
+            var list=new List<Action>();DrawShow national=null,europe=null;
+            list.Add(()=>{
+                App.Career.EnsureWorld(App.Database);var c=App.Career;
+                var cup=c.world.cups.FirstOrDefault(x=>!x.european&&x.stage>=0&&c.HasDrawShow(x.id,x.stage));
+                if(cup!=null)national=c.BuildDrawShow(App.Database,cup.id,cup.stage);
+                var clubs=App.Database.clubs.Where(x=>x.playable&&!x.reserve).Take(16).Select(x=>x.id).ToList();
+                europe=new DrawShow{cup="ucl",title="Ligue des champions",round="Barrages",stage=0,pots=true,potA="Têtes de série (9e à 16e)",potB="Non têtes de série (17e à 24e)"};
+                for(int i=0;i<8;i++)europe.ties.Add(new DrawTie{home=clubs[i],away=clubs[15-i],homeCountry=i%2==0?"fra":"eng",awayCountry=i%2==0?"eng":"fra",mine=i==0});
+                audit.AppendLine("Tirage européen : affiches synthétiques (clubs de la base, pays alternés), mise en page seulement. Tirage national : "+(national==null?"aucun tour en cours":national.title+" · "+national.round+" · "+national.ties.Count+" affiches, "+national.exempt.Count+" exemptés")+".");
+            });
+            foreach(var s in Screens){var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Calendrier");});
+                list.Add(()=>{Capture(screen.tag+"-calendrier-tirages");if(national!=null)Call("ShowCupDraw",national);});
+                list.Add(()=>{Capture(screen.tag+"-tirage-coupe");Click("cup-draw-close");Call("ShowCupDraw",europe);});
+                list.Add(()=>{Capture(screen.tag+"-tirage-europe");Click("cup-draw-close");Call("ShowDataEditor");});
+                list.Add(()=>{Capture(screen.tag+"-editeur-joueurs");Click("editor-tab-Clubs");});
+                list.Add(()=>{Capture(screen.tag+"-editeur-clubs");Click("editor-tab-Créer un club");});
+                list.Add(()=>{Capture(screen.tag+"-editeur-creer");Click("editor-close");});
+            }
+            list.Add(()=>Call("ShareSeasonSummary"));
+            for(int i=0;i<8;i++)list.Add(()=>{});
+            list.Add(()=>{var dir=Path.Combine(Application.persistentDataPath,"partages");if(!Directory.Exists(dir))throw new Exception("Aucune image de partage créée");foreach(var f in Directory.GetFiles(dir,"*.png"))File.Copy(f,Path.Combine(Output,"partage-"+Path.GetFileName(f)),true);Call("CloseModal");});
+            list.Add(()=>Call("ShareLineup"));
+            for(int i=0;i<8;i++)list.Add(()=>{});
+            list.Add(()=>{var dir=Path.Combine(Application.persistentDataPath,"partages");foreach(var f in Directory.GetFiles(dir,"*.png"))File.Copy(f,Path.Combine(Output,"partage-"+Path.GetFileName(f)),true);});
             return list;
         }
 
@@ -996,7 +1030,7 @@ namespace Touchline.Editor
             float now=Time.realtimeSinceStartup;if(startedAt<0){startedAt=now;Application.logMessageReceived+=(m,st,t)=>{if(log.Length<200000)log.AppendLine(t+": "+m+(t==LogType.Exception?"\n"+st:""));};}
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
             if(now-startedAt>RunTimeoutSeconds){Finish("délai dépassé à l'étape "+stage);return;}
-            if(++frames<(FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
+            if(++frames<(FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
             steps??=BuildSteps();
             if(stage<0)stage=0;
             if(stage>=steps.Count){Finish(failures==0?null:failures+" étape(s) en échec");return;}

@@ -270,11 +270,13 @@ namespace Touchline
             var weatherEffects=new Toggle("Météo visible dans le match (pluie, ciel couvert)"){value=MatchWeatherView.Enabled};weatherEffects.name="settings-weather-effects";s.Add(weatherEffects);weatherEffects.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,e.newValue?1:0);PlayerPrefs.Save();}); // pris en compte au prochain match
             var immersion=new Toggle("Immersion d’avant-match (caméra bord terrain, interview, vestiaire)"){value=ImmersionEnabled};immersion.name="settings-immersion";s.Add(immersion);immersion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(ImmersionPreferenceKey,e.newValue?1:0);PlayerPrefs.Save();});
             Button(s,"Pack de logos (habillage TV)",LogoPackScreen).name="settings-logo-pack";
+            Button(s,"Éditeur de données (joueurs, clubs, maillots)",ShowDataEditor).name="settings-data-editor";
             var interfaceScale=new DropdownField("Taille de l’interface",new List<string>{"Compacte","Standard","Grande"},PlayerPrefs.GetInt("interface-size",1));s.Add(interfaceScale);
             interfaceScale.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("interface-size",interfaceScale.index);PlayerPrefs.Save();});
             Text(s,"L’interface s’adapte à l’écran ouvert ou fermé. Ce réglage change les textes et les commandes, indépendamment de la qualité 3D.","muted");
             var motion=new Toggle("Réduire les animations de l’interface"){value=!MotionEnabled};s.Add(motion);motion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("reduce-motion",e.newValue?1:0);PlayerPrefs.Save();root.EnableInClassList("reduce-motion",e.newValue);});
             var volume=new Slider("Volume des hymnes",0,1){value=PlayerPrefs.GetFloat("music-volume",.55f)};s.Add(volume);volume.RegisterValueChangedCallback(e=>{PlayerPrefs.SetFloat("music-volume",e.newValue);if(anthem!=null)anthem.volume=e.newValue;});
+            AudioSettingsControls(s);
             NotificationSettings(s);
             Heading(s,"Dernières images en match");Text(s,MatchPerformanceText()).name="match-performance-summary";Text(s,"Les pauses et les menus ne remplacent pas cette mesure. Changer de qualité ou lancer un nouveau match réinitialise l’échantillon.","muted");Button(s,"Copier le diagnostic",()=>{GUIUtility.systemCopyBuffer=MatchDiagnostic;Message("Diagnostic copié.");});Button(s,"Exporter le diagnostic",()=>{var path=System.IO.Path.Combine(Application.persistentDataPath,"performance.txt");System.IO.File.WriteAllText(path,MatchDiagnostic);Message("Diagnostic enregistré : "+path);});Button(s,"Signaler un problème",ReportProblem).name="report-problem";
             if(!fromLaunch){

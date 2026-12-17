@@ -16,7 +16,7 @@ static class P
 {
     sealed class Spec { public string id,name,country,en,format,wikiLeague,group;public int tier;public double medianM; }
     // Niveau : revenu median (M euros) ; reperes du jeu : pol.1 10, rou.1 8, ger.3 6, irl.1 2,5, eng.3 5.
-    static readonly Spec[] Specs=
+    static Spec[] Specs=
     {
         S("fra.3","Championnat National","France","France",3,"double",3,"fra.3"),
         S("sui.2","Challenge League","Suisse","Switzerland",2,"quadruple",3,"sui.2"),
@@ -62,6 +62,7 @@ static class P
         var opt=new JsonSerializerOptions{IncludeFields=true,DefaultIgnoreCondition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull};
         var enc=new JsonSerializerOptions{Encoder=System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping};
         string data=Path.Combine(a[0],"Resources","Data"),dbPath=Path.Combine(data,"database.json"),provPath=Path.Combine(data,"data-provenance.json");
+        if(a.Length>5&&a[5]!="")Specs=Specs.Where(x=>!a[5].Split(',').Contains(x.id)).ToArray();   // championnats trop incomplets (< 8 clubs avec dates de naissance reelles) : non ajoutes
         string asOf=a[4];var text=File.ReadAllText(dbPath);var db=JsonSerializer.Deserialize<Database>(text,opt);var root=JsonNode.Parse(text);var prov=JsonNode.Parse(File.ReadAllText(provPath));
         var rep=new StringBuilder();int before=db.players.Length;
         // --- Wikipedia : clubs et effectifs
@@ -108,6 +109,7 @@ static class P
                 string clubId=NewClubId(spec,w.title,usedClubIds);
                 var poolIds=tmClubName.Where(kv=>tmClubCountry.TryGetValue(kv.Key,out var cn)&&cn==spec.en&&ClubNameMatch.Similarity(w.title,kv.Value)>=.8f).Select(kv=>kv.Key).ToList();
                 var clubPool=poolIds.SelectMany(i=>tmByClub[i]).ToList();
+                var movedHere=new List<(PlayerData p,string team,string src,string asOf,int idx)>();
                 var squad=new List<PlayerData>();var tmUsed=0;var stale=false;int noBirth=0;
                 foreach(var wp in players)
                 {
@@ -115,8 +117,8 @@ static class P
                     // Joueur deja dans la base (meme naissance, nom compatible) : deplace, note EA conservee.
                     var ex=FindExisting(wp,t,existingByDob);
                     if(ex!=null&&(squad.Contains(ex)||placed.Contains(ex.id)))continue;   // deja place (liste en double ou pret)
-                    if(ex!=null&&db.clubs.Any(c=>c.id==ex.team)&&!existingMoved.ContainsKey(ex.team)&&!leagueClubs.Values.Any(l=>l.Contains(ex.team))){var oldTeam=ex.team;ex.team=clubId;ex.rosterSource=RosterLabel;ex.rosterAsOf=asOf;squad.Add(ex);placed.Add(ex.id);moved.Add(ex.name+" : "+oldTeam+" → "+w.title);stats[spec.id][2]++;continue;}
-                    var np=NewPlayer(wp,t,clubId,asOf);if(!createdIds.Add(np.id)||byIdP.ContainsKey(np.id))continue;if(string.IsNullOrEmpty(np.birthDate))noBirth++;squad.Add(np);created.Add(np);
+                    if(ex!=null&&db.clubs.Any(c=>c.id==ex.team)&&!existingMoved.ContainsKey(ex.team)&&!leagueClubs.Values.Any(l=>l.Contains(ex.team))){var oldTeam=ex.team;movedHere.Add((ex,oldTeam,ex.rosterSource,ex.rosterAsOf,moved.Count));ex.team=clubId;ex.rosterSource=RosterLabel;ex.rosterAsOf=asOf;squad.Add(ex);placed.Add(ex.id);moved.Add(ex.name+" : "+oldTeam+" → "+w.title);stats[spec.id][2]++;continue;}
+                    var np=NewPlayer(wp,t,clubId,asOf);if(np==null){stats[spec.id][4]++;continue;}if(!createdIds.Add(np.id)||byIdP.ContainsKey(np.id))continue;squad.Add(np);created.Add(np);
                 }
                 if(squad.Count<16)
                 {
@@ -124,11 +126,13 @@ static class P
                     var best=tmClubName.Where(kv=>tmClubCountry.TryGetValue(kv.Key,out var cn)&&cn==spec.en).Select(kv=>(kv.Key,s:ClubNameMatch.Similarity(w.title,kv.Value))).Where(x=>x.s>=.8f).OrderByDescending(x=>x.s).FirstOrDefault();
                     if(best.Key!=null&&tmByClub[best.Key].Count>=16)
                     {
-                        foreach(var t in tmByClub[best.Key].Take(34)){if(squad.Any(p=>p.tmId==t.id))continue;var np=NewPlayer(null,t,clubId,asOf);if(!createdIds.Add(np.id)||byIdP.ContainsKey(np.id))continue;squad.Add(np);created.Add(np);tmUsed++;}
+                        foreach(var t in tmByClub[best.Key].Take(34)){if(squad.Any(p=>p.tmId==t.id))continue;var np=NewPlayer(null,t,clubId,asOf);if(np==null||!createdIds.Add(np.id)||byIdP.ContainsKey(np.id))continue;squad.Add(np);created.Add(np);tmUsed++;}
                         stale=true;flags.Add($"{spec.id} : {w.title} — effectif Wikipédia incomplet ({players.Count}), complété par Transfermarkt (instantané 2025, non vérifié 26/27)");
                     }
                 }
-                if(squad.Count<16){flags.Add($"{spec.id} : {w.title} — club NON ajouté : {squad.Count} joueurs vérifiables seulement");foreach(var p in squad)if(created.Contains(p))created.Remove(p);continue;}
+                if(squad.Count<16){flags.Add($"{spec.id} : {w.title} — club NON ajouté : {squad.Count} joueurs vérifiables seulement");foreach(var p in squad)if(created.Contains(p))created.Remove(p);
+                    foreach(var m in movedHere){m.p.team=m.team;m.p.rosterSource=m.src;m.p.rosterAsOf=m.asOf;placed.Remove(m.p.id);moved.Remove(m.p.name+" : "+m.team+" → "+w.title);}   // club non ajoute : les joueurs deplaces retournent a leur club
+                    continue;}
                 foreach(var extra in squad.Skip(34))created.Remove(extra);   // plus de 34 joueurs : seuls les 34 premiers sont gardes (pas d'orphelin dans la base)
                 squad=squad.Take(34).ToList();
                 var club=new ClubData{id=clubId,name=ClubDisplay(w.title),league=spec.id,country=spec.country,color=Color(clubId),logo="",playable=true,reserve=reserveName,
@@ -204,7 +208,7 @@ static class P
         // rapport
         rep.AppendLine("# Extension de la base 2026/27 (feat/bdd-extension)").AppendLine();
         rep.AppendLine($"Relevé Wikipédia du {asOf}. Joueurs : {before} → {before+created.Count} (+{created.Count} créés, {moved.Count} déplacés depuis la base avec leur note EA). Clubs créés : {newClubs.Count} ; clubs existants rattachés à un nouveau championnat : {existingMoved.Count}.").AppendLine();
-        rep.AppendLine("| Championnat | Clubs | Créés (joueurs) | Déjà dans la base (clubs rattachés / joueurs déplacés) | Joueurs appariés Transfermarkt | Sans date de naissance |").AppendLine("|---|---|---|---|---|---|");
+        rep.AppendLine("| Championnat | Clubs | Créés (joueurs) | Déjà dans la base (clubs rattachés / joueurs déplacés) | Joueurs appariés Transfermarkt | Retirés (sans date de naissance sourcée) |").AppendLine("|---|---|---|---|---|---|");
         foreach(var s in Specs)if(stats.TryGetValue(s.id,out var st))rep.AppendLine($"| {s.id} {s.name} | {leagueClubs[s.id].Count} | {st[1]} | {st[2]} | {st[3]} | {st[4]} |");
         rep.AppendLine().AppendLine("## À signaler").AppendLine();foreach(var f in flags)rep.AppendLine("- "+f);
         rep.AppendLine().AppendLine("## Joueurs déplacés (déjà dans la base)").AppendLine();foreach(var m in moved.Take(200))rep.AppendLine("- "+m);
@@ -263,6 +267,7 @@ static class P
     static PlayerData NewPlayer(WikiPlayer w,Tm t,string clubId,string asOf)
     {
         string name=w!=null?Title(w):t.name;string birth=!string.IsNullOrEmpty(w?.birthDate)?w.birthDate:t?.birth??"";
+        if(!DateTime.TryParseExact(birth,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out _)){var tb=t?.birth??"";if(DateTime.TryParseExact(tb,"yyyy-MM-dd",CultureInfo.InvariantCulture,DateTimeStyles.None,out _))birth=tb;else return null;}   // dates Wikidata a precision annee (« 2003-00-00 ») refusees   // consigne du proprietaire : pas de joueur sans date de naissance reelle sourcee (Wikidata P569 ou Transfermarkt)
         string main=w!=null&&(w.pos=="GK"||(w.posName??"").ToLowerInvariant().Contains("goalkeeper"))?"GK":null;
         string wp=w==null?null:OpenDataImporter.MapPosition(new[]{w.posName});
         string foot=t!=null&&t.foot=="left"?"Gauche":t!=null&&(t.foot=="right"||t.foot=="both")?"Droit":"Droit";

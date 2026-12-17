@@ -20,7 +20,7 @@ namespace Touchline
         void Awake()
         {
             Instance=this;LogRing.Install();Application.targetFrameRate=60;Screen.sleepTimeout=SleepTimeout.NeverSleep;gameObject.AddComponent<RenderBudget>();
-            Database=TouchlineCatalogue.Load();
+            Database=TouchlineCatalogue.Load();bootOverrides=OverridesStore.Json();OverridesStore.Apply(Database,bootOverrides);   // clubs créés visibles dans le choix du club
             Career=new Career();
             document=GetComponent<UIDocument>()??gameObject.AddComponent<UIDocument>();document.panelSettings=Instantiate(Resources.Load<PanelSettings>("TouchlinePanel"));ApplyViewport();root=document.rootVisualElement;
             root.styleSheets.Add(Resources.Load<StyleSheet>("UI/Touchline"));root.styleSheets.Add(Resources.Load<StyleSheet>(ThemeStyleSheet));root.AddToClassList("app");root.RegisterCallback<GeometryChangedEvent>(e=>{bool small=!InterfaceViewport.WideLayout(e.newRect.width,e.newRect.height);bool narrow=e.newRect.width<600;bool shortWide=e.newRect.width>=InterfaceViewport.WideLayoutMinWidth&&e.newRect.height<InterfaceViewport.WideLayoutMinHeight;bool changed=small!=compact||narrow!=root.ClassListContains("narrow")||shortWide!=root.ClassListContains("short-wide");compact=small;root.EnableInClassList("narrow",narrow);root.EnableInClassList("short-wide",shortWide);if(changed)root.schedule.Execute(ReflowInterface);});InitializeLaunchExperience();if(QaProbe.Requested)StartCoroutine(QaAutoplayRoutine());
@@ -35,6 +35,7 @@ namespace Touchline
                 root.style.paddingTop=(viewportHeight-safe.yMax)*scale+6;root.style.paddingBottom=safe.yMin*scale+6;}
 
             if(Input.GetKeyDown(KeyCode.Escape))LaunchBack();
+            GameAudioUpdate();
             if(!launchMenuVisible&&page=="Match"&&arena!=null)RefreshBroadcastVisibility();
             if(!launchMenuVisible&&!delegatingMatch&&page=="Match"&&arena!=null&&Time.unscaledTime-refreshAt>.2f){refreshAt=Time.unscaledTime;var m=Career.match;int medical=Career.life.medical.Count;Career.ProcessMedicalEvents(Database);if(Career.life.medical.Count>medical){arena.Paused=true;SaveSoon();if(!m.finished)MatchMedicalAlert(Career.life.medical.Skip(medical).ToArray());}UpdateMatchClock(m);if(playback!=null)playback.text=m.finished?(m.homeSquad.Count>0?"Vers sélection":"Retour au club"):m.halfTime?"2e mi-temps":arena.Paused?"Reprendre":"Pause";UpdatePendingBanner();if(arena.QuietPresentation)RefreshBroadcastData();comment.text=LiveCommentary(m);if(m.finished&&!Career.life.recordedMatch){Career.RecordMatch(Database);Save();}}
         }

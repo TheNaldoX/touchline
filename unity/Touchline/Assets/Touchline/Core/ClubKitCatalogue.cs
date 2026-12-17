@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Touchline.Core
 {
@@ -8,6 +9,7 @@ namespace Touchline.Core
     public static class ClubKitCatalogue
     {
         public static Func<string,ClubKits> Source; // identifiant de club -> tenues réelles, ou null
+        public static Dictionary<string,ClubKits> Overrides; // tenues de l'éditeur (DatabaseOverrides), prioritaires sur le catalogue
 
         public static readonly string[] Patterns={"uni","rayures","cerceaux","moitie","bandes-epaules","diagonale","manches"};
         public const float ClashDistance=.45f;   // distance RVB (0–1,73) sous laquelle deux maillots se confondent
@@ -21,6 +23,7 @@ namespace Touchline.Core
         public static ClubKits For(string clubId,string colorHex)
         {
             var kits=Source?.Invoke(clubId);
+            if(kits==null&&clubId!=null&&Overrides!=null)Overrides.TryGetValue(clubId,out kits);
             // Catalogue des tenues réelles 2026-27 (Commercial/KitCatalog), s'il est chargé et connaît le club.
             if(kits==null&&KitCatalog.Shared!=null&&KitCatalog.Shared.IsSourced(clubId))kits=KitCatalog.Shared.Get(clubId);
             return kits??Fallback(clubId,colorHex);

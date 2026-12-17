@@ -8,7 +8,7 @@ namespace Touchline.Tests
     // feat/bdd-extension : championnats ajoutés (Wikipédia 2026/27 + Transfermarkt), voir docs/open-data.md.
     public sealed class BddExtensionTests
     {
-        static readonly string[] Added={"fra.3","sui.2","uae.1","tha.1","qat.1","gre.1","cze.1","cro.1","srb.1","ukr.1","isr.1","cyp.1","hun.1","mar.1","alg.1","tun.1","egy.1","par.1","bol.1","ven.1","ita.3a","ita.3b","ita.3c","esp.3a","esp.3b"};
+        static readonly string[] Added={"fra.3","sui.2","uae.1","tha.1","qat.1","gre.1","cze.1","cro.1","ukr.1","cyp.1","hun.1","ita.3a","ita.3b","ita.3c","esp.3a","esp.3b"};
         [Test] public void OnlyFirstDivisionsQualifyForEurope()
         {
             Assert.IsTrue(Career.IsTopDivision("fra.1"));Assert.IsFalse(Career.IsTopDivision("ita.3a"));Assert.IsFalse(Career.IsTopDivision("eng.4"));Assert.IsFalse(Career.IsTopDivision("sui.2"));
@@ -30,6 +30,9 @@ namespace Touchline.Tests
             }
             // Clubs créés : source Wikipédia ou Transfermarkt déclarée (aucun effectif inventé).
             foreach(var c in db.clubs.Where(c=>c.id.StartsWith("wp-")))StringAssert.Contains("Wikipédia",c.rosterSource,c.name);
+            // Consigne du propriétaire : aucun joueur ajouté sans date de naissance réelle sourcée (Wikidata ou Transfermarkt), aucun âge par défaut.
+            var added=db.clubs.Where(c=>c.id.StartsWith("wp-")).Select(c=>c.id).ToHashSet();
+            foreach(var p in db.players.Where(p=>added.Contains(p.team)&&(p.id.StartsWith("wp-")||p.id.StartsWith("tm-"))&&(p.assessment??"").Contains("absent d’EA SPORTS FC 27 ; ")))Assert.IsTrue(System.DateTime.TryParse(p.birthDate,out _),p.name+" sans date de naissance");
         }
     }
 }
