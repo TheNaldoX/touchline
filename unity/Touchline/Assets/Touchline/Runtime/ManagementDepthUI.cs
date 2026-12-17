@@ -11,7 +11,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string lockerTab="Entraînement";
-        static readonly string[] LockerTabs={"Entraînement","Humeur","Presse","Contrats"};
+        static readonly string[] LockerTabs={"Entraînement","Humeur","Groupe","Presse","Contrats"};
         static readonly string[] WeekdayNames={"Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"};
         static readonly string[] ProgressCategories={"physical","technical","mental","defending"};
         static string CategoryLabel(string c)=>c switch{"physical"=>"Physique","technical"=>"Technique","mental"=>"Mental","defending"=>"Défense","goalkeeping"=>"Gardien","rating"=>"Note",_=>c};
@@ -26,6 +26,7 @@ namespace Touchline
             Career.EnsureManagement();
             switch(lockerTab){
                 case "Humeur":LockerMood(s);break;
+                case "Groupe":LockerGroup(s);break;
                 case "Presse":LockerPress(s);break;
                 case "Contrats":LockerContracts(s);break;
                 default:LockerTraining(s);break;

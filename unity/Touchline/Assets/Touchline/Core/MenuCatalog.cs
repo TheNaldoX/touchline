@@ -12,11 +12,11 @@ namespace Touchline.Core
         public const string More="Plus";
         public static readonly (string title,string[] items)[] Groups=
         {
-            ("Aujourd’hui",new[]{"Club","Messages","Calendrier","Match","Presse"}),
+            ("Aujourd’hui",new[]{"Club","Messages","Calendrier","Match","Presse","Réseaux"}),
             ("Équipe",new[]{"Effectif","Tactique","Vestiaire","Staff et délégation","Formation","Santé","Équipes","Statistiques"}),
             ("Mercato",new[]{"Recrutement","Fins de contrat"}),
             ("Club",new[]{"Finances","Direction","Infrastructures","Vie du match","Sélection","Histoire du club"}),
-            ("Carrière",new[]{"Carrière","Coulisses","Réglages","Changer de club"}),
+            ("Carrière",new[]{"Carrière","Succès","Coulisses","Réglages","Changer de club"}),
         };
         // Barre du bas (plié) : Accueil, Effectif, Match, Mercato, Plus.
         public static readonly string[] BottomTabs={"Club","Effectif","Match","Recrutement",More};

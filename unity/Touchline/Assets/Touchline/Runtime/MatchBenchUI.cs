@@ -16,6 +16,10 @@ namespace Touchline
             // Joueur le plus fatigué parmi ceux qui n’ont pas déjà un remplaçant préparé : un deuxième changement ne repasse pas par la liste.
             var replaced=m.pendingSubstitutions.Where(p=>p.side==0).Select(p=>p.outgoing).ToArray();int selection=System.Array.IndexOf(available,available.OrderBy(a=>replaced.Contains(a.id)?1:0).ThenBy(a=>a.fitness).First());
             var labels=available.Select(a=>Database.Find(a.id).name+" · "+Mathf.RoundToInt(a.fitness)+" % de condition"+(a.injured?" · blessé":"")).ToList();
+            // L'adjoint propose en premier un joueur blessé, averti, fatigué ou adapté au score : le menu s'y place et un bouton l'explique.
+            var advice=MatchAssistant.SubstitutionSuggestions(m,id=>Database.Find(id)?.name??id);
+            if(advice.Count>0){int pick=System.Array.FindIndex(available,a=>a.id==advice[0].outgoing);if(pick>=0)selection=pick;}
+            foreach(var tip in advice.Take(2)){var card=Card(panel,"bench-suggestion");Text(card,"L’ADJOINT","eyebrow");Text(card,tip.text);}
             var outgoing=new DropdownField("Joueur à remplacer",labels,selection){name="bench-outgoing"};panel.Add(outgoing);
             Text(panel,"Les joueurs sont triés selon leur aisance au poste. Un changement préparé attend le prochain arrêt de jeu.","muted");
             var list=Scroll(panel);list.name="bench-candidates";

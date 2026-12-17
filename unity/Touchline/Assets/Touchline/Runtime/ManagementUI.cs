@@ -100,15 +100,14 @@ namespace Touchline
         void AdvanceToMatch()
         {
             if(Time.unscaledTime<continueAllowedAt)return;continueAllowedAt=Time.unscaledTime+.4f;
-            string failure=null;bool decision=false;
-            try{CloseFinishedMatch();int before=Career.life.serial;
-                for(int advanced=0;PhoneShortcuts.KeepAdvancing(Career.life.day,Career.life.nextFixture,advanced);advanced++){
-                    int serial=Career.life.serial;Career.AdvanceDay(Database);
-                    if(Career.life.messages.Any(m=>m.id>serial&&Career.MessageNeedsDecision(m))){decision=true;break;}}
-                newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();}
+            string failure=null;SimulationSummary summary=null;
+            try{CloseFinishedMatch();int before=Career.life.serial;summary=Career.SimulateUntilImportant(Database,PhoneShortcuts.MaxAdvanceDays);
+                newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();NotifyInForeground(before);}
             catch(Exception e){failure=e.Message;}
             page="Club";SaveSoon();Build();
-            if(failure!=null){Message(failure);if(Career.PendingNationalFixture()!=null)Button(modal.Q(className:"modal-panel"),"Match de sélection",()=>{CloseModal();nationalTab="Calendrier";Navigate("Sélection");});}else if(!decision&&Career.life.day>=Career.life.nextFixture)Navigate("Match");
+            if(failure!=null){Message(failure);if(Career.PendingNationalFixture()!=null)Button(modal.Q(className:"modal-panel"),"Match de sélection",()=>{CloseModal();nationalTab="Calendrier";Navigate("Sélection");});}
+            else if(summary!=null&&summary.days>0)SimulationSummaryModal(summary);
+            else if(Career.life.day>=Career.life.nextFixture)Navigate("Match");
         }
         void StartCareerMatch(bool delegated,bool quick=false)
         {
@@ -157,7 +156,7 @@ namespace Touchline
         {
             var s=Scroll(content);Text(s,"BÂTIR POUR DURER","eyebrow");Heading(s,"Infrastructures");Text(s,"Trésorerie "+Money(Career.life.cash)+" · Deux projets simultanés maximum","muted");var grid=Row(s,"facility-grid");
             foreach(var f in Career.life.facilities){var card=Card(grid,"facility-card");Text(card,f.kind=="training"?"01 / PERFORMANCE":f.kind=="medical"?"02 / SANTÉ":f.kind=="academy"?"03 / AVENIR":"04 / ACCUEIL","eyebrow");Text(card,Core.Career.FacilityName(f.kind),"section-title");Text(card,"NIVEAU "+f.level+" / 5","facility-level");var progress=new ProgressBar{lowValue=0,highValue=5,value=f.level};card.Add(progress);
-                Text(card,f.kind=="training"?"Accélère la progression des jeunes joueurs.":f.kind=="medical"?"Améliore la récupération et réduit le risque à l’entraînement.":f.kind=="academy"?"Renforce le développement des joueurs de moins de 24 ans.":"Augmente les recettes d’accueil des rencontres.","muted");
+                Text(card,f.kind=="training"?"Accélère la progression : +"+Mathf.RoundToInt((Career.TrainingFacilityGrowth()-1)*100)+" % aujourd’hui, +"+Mathf.RoundToInt(Core.Career.TrainingGrowthPerLevel*100)+" % par niveau.":f.kind=="stadium"?Career.StadiumSeats().ToString("N0",French)+" places"+(f.level<5?" → "+Career.StadiumSeatsNextLevel().ToString("N0",French)+" au niveau suivant (recettes de billetterie en hausse).":" (niveau maximal)."):f.kind=="medical"?"Améliore la récupération et réduit le risque à l’entraînement.":f.kind=="academy"?"Renforce le développement des joueurs de moins de 24 ans.":"Augmente les recettes d’accueil des rencontres.","muted");
                 var project=Career.life.projects.LastOrDefault(p=>p.kind==f.kind&&new[]{"requested","approved","building"}.Contains(p.status));
                 if(project!=null){Text(card,project.status=="requested"?"Demande au propriétaire • réponse le "+Touchline.Core.Career.Epoch.AddDays(project.due).ToString("dd MMM",French):project.status=="approved"?"Accord : le propriétaire couvre "+Money(project.contribution):"Travaux en cours • livraison le "+Touchline.Core.Career.Epoch.AddDays(project.due).ToString("dd MMM",French),"status-warning");if(project.status=="approved")Button(card,"Engager ma part · "+Money(project.cost-project.contribution),()=>RunDecision(()=>Career.StartApprovedProject(f.kind))).AddToClassList("primary");}
                 else if(f.level<5){Text(card,"Prochain niveau : "+Money(Career.ProjectCost(f.kind)),"project-price");Text(card,(30*(f.level+1)+(f.kind=="stadium"?60:0))+" jours de travaux","muted");Button(card,"Demander au propriétaire",()=>RunDecision(()=>Career.RequestProject(f.kind,true)));Button(card,"Financer avec le club",()=>Confirm("Investissement du club",Core.Career.FacilityName(f.kind)+" : engager "+Money(Career.ProjectCost(f.kind))+" ?",()=>RunDecision(()=>Career.RequestProject(f.kind,false))));}

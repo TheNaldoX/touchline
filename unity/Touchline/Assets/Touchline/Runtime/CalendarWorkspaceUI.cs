@@ -35,7 +35,7 @@ namespace Touchline
             var actions=Row(heading,"calendar-actions");bool hasCamp=Career.camps.Any(c=>(c.club==null||c.club==Career.club)&&Core.Career.CampYear(c)==Career.PreparationYear&&c.status!="cancelled");
             var campAction=Button(actions,hasCamp?"Suivre mon stage":"Organiser un stage",()=>{if(hasCamp){calendarTab="Préparation";Build();}else CalendarCampDialog();});campAction.name="calendar-camp";campAction.SetEnabled(hasCamp||CalendarCanPlan);
             var friendlyAction=Button(actions,"Proposer un amical",CalendarFriendlyDialog);friendlyAction.name="calendar-friendly";friendlyAction.SetEnabled(CalendarCanPlan);
-            CalendarOverviewStrip(scroll);
+            CalendarOverviewStrip(scroll);CupDrawSection(scroll);
             if(!CalendarCanPlan)Text(scroll,Career.Preseason?"Les réservations reprennent lorsque vos décisions de manager sont disponibles.":"Les stages et invitations seront disponibles à la prochaine préparation estivale. Les rendez-vous déjà confirmés restent visibles.","footnote");
             TabStrip(scroll,new[]{("Calendrier","Calendrier","calendar-tab-month"),("Préparation","Préparation","calendar-tab-preparation")},calendarTab,tab=>{calendarTab=tab;Build();}).name="calendar-tabs";
             if(calendarTab=="Préparation"){CalendarPreparation(scroll);return;}

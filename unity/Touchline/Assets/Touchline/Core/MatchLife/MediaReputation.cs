@@ -49,7 +49,7 @@ namespace Touchline.Core
                 j.stance=Mathx.Clamp(j.stance+d,-MediaStanceMax,MediaStanceMax);
                 if(biggest==null||Math.Abs(d)*j.reach>Math.Abs(bigDelta)*biggest.reach){biggest=j;bigDelta=d;}
             }
-            if(biggest!=null)Publish("press",biggest,Headline(biggest,bigDelta>=0?"warm":"cold",context.fixture?.id),null,null,bigDelta);
+            if(biggest!=null)Publish("press",biggest,QuoteHeadlineFor(biggest,context,answers)??Headline(biggest,bigDelta>=0?"warm":"cold",context.fixture?.id),null,null,bigDelta);
         }
         string Headline(Journalist j,string mood,string salt)
         {
