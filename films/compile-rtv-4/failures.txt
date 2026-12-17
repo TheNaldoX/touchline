@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.CareerStoriesTests.StoriesSurviveSerializationAndOldSavesGetEmptyState
+  msg: Expected: null But was: <Touchline.Core.StoriesState>
+  at: at Touchline.Tests.CareerStoriesTests.StoriesSurviveSerializationAndOldSavesGetEmptyState () [0x0014c] @EditMode/CareerStoriesTests.cs:120
