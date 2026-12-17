@@ -39,7 +39,7 @@ namespace Touchline
         // de caméra (changement de plan, début et fin de ralenti) pour ne jamais traîner entre deux plans.
         public const float MotionBlurIntensity=.22f,MotionBlurClamp=.03f;
         public const int CutHoldFrames=4;
-        int cutFrames;
+        int cutFrames;bool loggedSsao;
         public void Cut(){cutFrames=CutHoldFrames;if(profile!=null&&profile.TryGet<MotionBlur>(out var blur)&&blur.intensity.value!=0)blur.intensity.Override(0);}
         public static bool MotionBlurWanted(int quality)=>quality>=HighQuality;
 
@@ -97,6 +97,7 @@ namespace Touchline
         {
             int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality);
             RendererFeatureSwitch.SetSsao(RendererFeatureSwitch.SsaoWanted(quality)&&Enabled(quality));
+            if(!loggedSsao){loggedSsao=true;Debug.Log("TL_SSAO quality="+quality+" available="+RendererFeatureSwitch.Available+" active="+RendererFeatureSwitch.SsaoActive);}
             if(profile!=null&&profile.TryGet<MotionBlur>(out var motion)){float want=MotionBlurWanted(quality)&&cutFrames<=0?MotionBlurIntensity:0;if(motion.intensity.value!=want)motion.intensity.Override(want);}
             if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)&&dof.active!=(quality>=HighQuality))dof.active=quality>=HighQuality;
             if(!Night&&profile!=null&&profile.TryGet<Bloom>(out var bloom)){float day=quality>=HighQuality?DayBloomIntensity:0;if(bloom.intensity.value!=day)bloom.intensity.Override(day);}
