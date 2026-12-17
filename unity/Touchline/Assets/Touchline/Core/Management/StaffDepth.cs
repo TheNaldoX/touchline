@@ -7,14 +7,14 @@ namespace Touchline.Core
     // Rôles de staff spécialisés, budget de staff lié au conseil, effets sur entraînement, blessures et conseils de l'adjoint.
     public static class StaffRoles
     {
-        public const string CoachAttack="coachAttack",CoachDefence="coachDefence",CoachGk="coachGk",Physio="physio",Analyst="analyst";
-        public static readonly string[] Specialists={CoachAttack,CoachDefence,CoachGk,Physio,Analyst};
+        public const string CoachAttack="coachAttack",CoachDefence="coachDefence",CoachGk="coachGk",Physio="physio",Analyst="analyst",YouthCoach="youthCoach";
+        public static readonly string[] Specialists={CoachAttack,CoachDefence,CoachGk,Physio,Analyst,YouthCoach};
         public static readonly string[] Core={"assistant","fitness","scout","youth"};
-        public static string Label(string role)=>role switch{"assistant"=>"Adjoint","fitness"=>"Préparateur physique","scout"=>"Recruteur","youth"=>"Formation",
-            CoachAttack=>"Coach attaque et technique",CoachDefence=>"Coach défense",CoachGk=>"Entraîneur des gardiens",Physio=>"Kinésithérapeute",Analyst=>"Analyste vidéo",_=>role};
+        public static string Label(string role)=>role switch{"assistant"=>"Adjoint","fitness"=>"Préparateur physique","scout"=>"Recruteur","youth"=>"Directeur du centre",
+            CoachAttack=>"Coach attaque et technique",CoachDefence=>"Coach défense",CoachGk=>"Entraîneur des gardiens",Physio=>"Kinésithérapeute",Analyst=>"Analyste vidéo",YouthCoach=>"Entraîneur des jeunes",_=>role};
         // Compétence propre au rôle (1-20), affichée dans l'écran de staff.
-        public static string SkillLabel(string role)=>role switch{Physio=>"Soins",Analyst=>"Analyse",CoachAttack=>"Attaque",CoachDefence=>"Défense",CoachGk=>"Gardiens","fitness"=>"Préparation","scout"=>"Jugement","youth"=>"Formation",_=>"Tactique"};
-        public static int Skill(StaffMember s)=>s==null||s.wage<=0?0:s.role switch{Physio=>s.physio,Analyst=>s.analysis,CoachAttack=>s.attacking,CoachDefence=>s.defending,CoachGk=>s.goalkeeping,"fitness"=>s.coaching,"scout"=>s.judging,"youth"=>s.coaching,_=>s.tactics};
+        public static string SkillLabel(string role)=>role switch{Physio=>"Soins",Analyst=>"Analyse",CoachAttack=>"Attaque",CoachDefence=>"Défense",CoachGk=>"Gardiens","fitness"=>"Préparation","scout"=>"Jugement","youth"=>"Formation",YouthCoach=>"Pédagogie",_=>"Tactique"};
+        public static int Skill(StaffMember s)=>s==null||s.wage<=0?0:s.role switch{Physio=>s.physio,Analyst=>s.analysis,CoachAttack=>s.attacking,CoachDefence=>s.defending,CoachGk=>s.goalkeeping,"fitness"=>s.coaching,"scout"=>s.judging,"youth"=>s.coaching,YouthCoach=>s.coaching,_=>s.tactics};
     }
 
     public partial class Career
