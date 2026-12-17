@@ -53,6 +53,28 @@ namespace Touchline.Core
                 Add("chasing",3,"Nous sommes menés et le bloc reste prudent : une mentalité plus offensive ouvrirait davantage d’occasions.");
             return list.OrderByDescending(o=>o.priority).ToList();
         }
+        // ---- Suggestions de remplacement de l'adjoint (aucun effet sur le moteur : texte et bouton seulement) ----
+        public const float FatigueSubFitness=52f;        // condition (0–100) sous laquelle un joueur de champ est signalé
+        public const int FatigueSubMinute=50,CardSubMinute=60,ChasingSubMinute=65,ClosingSubMinute=80; // minutes de match
+        public const int MaxSubstitutions=5;
+        public sealed class SubstitutionSuggestion { public string outgoing,reason,text;public int priority; }
+        public static List<SubstitutionSuggestion> SubstitutionSuggestions(MatchState m,Func<string,string> name=null)
+        {
+            var list=new List<SubstitutionSuggestion>();name=name??(id=>id);
+            if(m.finished||m.halfTime||m.substitutions[0]+m.pendingSubstitutions.Count(p=>p.side==0)>=MaxSubstitutions)return list;
+            var pending=m.pendingSubstitutions.Where(p=>p.side==0).Select(p=>p.outgoing).ToList();
+            var field=m.actors.Where(a=>a.side==0&&!a.sentOff&&a.slot>0&&!pending.Contains(a.id)).ToList();if(field.Count==0)return list;
+            int minute=m.Minute;
+            void Add(Actor a,string reason,int priority,string text){if(list.All(x=>x.outgoing!=a.id))list.Add(new SubstitutionSuggestion{outgoing=a.id,reason=reason,priority=priority,text=text});}
+            foreach(var a in field.Where(a=>a.injured))Add(a,"injury",6,name(a.id)+" est touché : mieux vaut le remplacer avant que cela s’aggrave.");
+            foreach(var a in field.Where(a=>a.yellows>0&&minute>=CardSubMinute).OrderBy(a=>a.fitness))Add(a,"card",5,name(a.id)+" est averti et le match s’échauffe : un second jaune nous laisserait à dix.");
+            foreach(var a in field.Where(a=>a.fitness<FatigueSubFitness&&minute>=FatigueSubMinute).OrderBy(a=>a.fitness))Add(a,"fatigue",4,name(a.id)+" n’a plus que "+Mathf0(a.fitness)+" % de condition : un joueur frais changerait l’intensité.");
+            var tired=field.OrderBy(a=>a.fitness).First();
+            if(m.score[0]<m.score[1]&&minute>=ChasingSubMinute)Add(tired,"tactic",3,"Nous sommes menés : faire entrer un joueur offensif à la place de "+name(tired.id)+" relancerait l’attaque.");
+            else if(m.score[0]>m.score[1]&&m.score[0]-m.score[1]<=1&&minute>=ClosingSubMinute)Add(tired,"tactic",3,"Pour fermer le match, un joueur frais à la place de "+name(tired.id)+" garderait le bloc compact.");
+            return list.OrderByDescending(x=>x.priority).ToList();
+        }
+        static string Mathf0(float v)=>((int)Math.Round(v)).ToString();
         static string Level(float v,string low,string mid,string high)=>v<.38f?low:v>.62f?high:mid;
         // Descriptive thresholds only: these never change a player's decisions or shot outcome.
         const int ChanceReviewMinimumShots=6;

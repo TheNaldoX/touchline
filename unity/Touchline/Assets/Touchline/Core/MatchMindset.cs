@@ -22,6 +22,9 @@ namespace Touchline.Core
         // Consigne criée depuis la touche : impulsion temporaire jusqu'à shoutUntil (secondes de match).
         public float shoutComposure,shoutDrive,shoutUntil=-1,lastShout=-1000;
         public string lastShoutKind="";
+        // Ordre rapide en cours (MatchOrders) : leviers d'origine et appliqués, restaurés à l'échéance.
+        public float orderUntil=-1,lastOrder=-1000;public string lastOrderKind="";public float[] orderBase,orderApplied;
+        public bool OrderActive=>orderBase!=null&&orderBase.Length==6&&orderApplied!=null&&orderApplied.Length==6; // une sauvegarde peut rendre un tableau vide
         // Causeries déjà tenues : "moment|cible|ton".
         public List<string> talks=new List<string>();
         // Observations de l'adjoint déjà publiées (clé|minute).
@@ -62,6 +65,8 @@ namespace Touchline.Core
         public const float HalfTimeCarryOver=.5f;
         // Consignes criées : durée (minutes de match) et intervalle minimal entre deux cris.
         public const float ShoutMinutes=8f,ShoutCooldownMinutes=5f;
+        // Cris légers : impulsion sur l'échelle −1…+1 de l'état mental (comme « focus » 0,25 et « press » 0,35).
+        public const float EncourageComposure=.1f,EncourageDrive=.12f,DemandComposure=-.1f,DemandDrive=.3f;
         // Adjoint : une observation au plus toutes les 12 minutes.
         public const float ObservationMinutes=12f;
 
@@ -108,13 +113,15 @@ namespace Touchline.Core
         public static string Instruction(Tactic t,int slot)=>t?.withoutBall!=null&&slot>=0&&slot<t.withoutBall.Length?t.withoutBall[slot].instruction??"":"";
 
         // ---- Consignes depuis la touche (côté 0 : club dirigé) ----------------
-        public static readonly string[] ShoutKinds={"focus","press","calm","forward"};
-        public static string ShoutLabel(string kind)=>kind switch{"focus"=>"Concentration !","press"=>"Pressez !","calm"=>"Calmez le jeu","forward"=>"Allez de l’avant !",_=>kind};
+        public static readonly string[] ShoutKinds={"focus","press","calm","forward","encourage","demand"};
+        public static string ShoutLabel(string kind)=>kind switch{"focus"=>"Concentration !","press"=>"Pressez !","calm"=>"Calmez le jeu","forward"=>"Allez de l’avant !","encourage"=>"Encouragez-les !","demand"=>"Exigez plus !",_=>kind};
         public static string ShoutTradeoff(string kind)=>kind switch{
             "focus"=>"Sang-froid en hausse quelques minutes : moins de décisions hâtives.",
             "press"=>"Pressing plus large et plus rapide, mais la fatigue monte plus vite.",
             "calm"=>"Rythme plus patient et sang-froid, au prix d’un peu d’intensité.",
-            "forward"=>"Mentalité plus offensive et engagement ; davantage d’espaces derrière.",_=>""};
+            "forward"=>"Mentalité plus offensive et engagement ; davantage d’espaces derrière.",
+            "encourage"=>"Un peu plus d’engagement et de sang-froid, sans changer le plan de jeu.",
+            "demand"=>"Beaucoup plus d’engagement, mais des joueurs un peu plus crispés.",_=>""};
         public bool CanShout(int side=0)
         {
             var mind=Mind(side);return mind!=null&&!State.finished&&!State.halfTime&&State.clock-mind.lastShout>=ShoutCooldownMinutes*State.SecondsPerMinute;
@@ -128,6 +135,8 @@ namespace Touchline.Core
             if(kind=="focus")composure=.25f;
             else if(kind=="press")drive=.35f;
             else if(kind=="calm"){composure=.2f;drive=-.15f;t.tempo=Mathx.Clamp(t.tempo-.15f,0,1);}
+            else if(kind=="encourage"){composure=EncourageComposure;drive=EncourageDrive;}
+            else if(kind=="demand"){composure=DemandComposure;drive=DemandDrive;}
             else{drive=.2f;t.mentality=Mathx.Clamp(t.mentality+.15f,0,1);}
             mind.shoutComposure=composure;mind.shoutDrive=drive;mind.lastShout=State.clock;mind.shoutUntil=State.clock+ShoutMinutes*State.SecondsPerMinute;mind.lastShoutKind=kind;
             Emit("shout",side,null,"Depuis la touche : « "+ShoutLabel(kind)+" »");
@@ -139,7 +148,7 @@ namespace Touchline.Core
             if(State.mindset==null||State.mindset.Length!=2)return;
             for(int side=0;side<2;side++){var mind=State.mindset[side];if(mind==null)continue;
                 for(int i=0;i<11;i++){if(i<mind.composure.Length)mind.composure[i]*=HalfTimeCarryOver;if(i<mind.drive.Length)mind.drive[i]*=HalfTimeCarryOver;}
-                mind.shoutUntil=-1;}
+                mind.shoutUntil=-1;RestoreOrder(side);}
             // L'adversaire réagit au score comme un entraîneur : il secoue un groupe mené,
             // rassure un groupe qui mène largement.
             var away=State.mindset[1];if(away==null)return;int margin=State.score[1]-State.score[0];
@@ -162,7 +171,9 @@ namespace Touchline.Core
             var mind=Mind(0);if(mind==null||State.clock<mind.nextObservation)return;
             mind.nextObservation=State.clock+ObservationMinutes*State.SecondsPerMinute;
             if(State.clock<10*State.SecondsPerMinute)return;
-            foreach(var o in MatchAssistant.Observe(State)){
+            var advice=MatchAssistant.SubstitutionSuggestions(State,id=>roster.ContainsKey(id)?roster[id].name:id)
+                .Select(x=>new MatchObservation{key="sub-"+x.reason+"-"+x.outgoing,priority=x.priority+2,text=x.text});
+            foreach(var o in MatchAssistant.Observe(State).Concat(advice).OrderByDescending(o=>o.priority)){
                 if(mind.observations.Any(x=>x.StartsWith(o.key+"|",StringComparison.Ordinal)&&State.clock-float.Parse(x.Substring(o.key.Length+1),System.Globalization.CultureInfo.InvariantCulture)<30*State.SecondsPerMinute))continue;
                 mind.observations.Add(o.key+"|"+State.clock.ToString("R",System.Globalization.CultureInfo.InvariantCulture));
                 Emit("assistant",0,null,o.text);return;
