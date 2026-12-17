@@ -12,7 +12,7 @@ namespace Touchline
         public const string MaterialPath=MatchWeatherView.RainMaterialPath; // matière transparente existante (shader inclus dans l'APK)
         public const int Sides=10;                    // facettes d'un cône
         public const float ApexRadius=.8f,BaseRadius=15f; // m : à la lampe, au sol
-        public const float PeakAlpha=.085f;           // opacité maximale du rayon (0–1), près de la lampe
+        public const float PeakAlpha=.14f;           // opacité maximale du rayon (0–1), près de la lampe
         const float AimInward=.25f;                   // fraction de la position du mât visée au sol (vers le centre du terrain)
 
         // Visible seulement le soir et en qualité haute.
