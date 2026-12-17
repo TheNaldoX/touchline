@@ -30,6 +30,7 @@ namespace Touchline.Core
         public List<string> squad=new List<string>();   // effectif de la dernière semaine, pour repérer les transferts
         public int serial,lastScan=-1,lastBoardWarn=-1000,lastDivision=-1000,ultimatumStart=-1,ultimatumDue=-1,resignedDay=-1;
         public float cohesion=StoryRules.StartCohesion;
+        public OfficeState office;   // bureau du coach (null dans une ancienne sauvegarde, EnsureOffice le crée)
     }
     public sealed class StoryOption { public string key,label; }
 
@@ -62,6 +63,7 @@ namespace Touchline.Core
         public static string ArchetypeLabel(string archetype)=>archetype;
         public static StoryOption[] Options(string kind)
         {
+            if(OfficeRules.Handles(kind))return OfficeRules.Options(kind);
             StoryOption O(string k,string l)=>new StoryOption{key=k,label=l};
             switch(kind){
                 case Grievance:return new[]{O("reassure","Le rassurer"),O("promise","Promettre du temps de jeu"),O("ignore","Ne rien faire")};
@@ -161,6 +163,7 @@ namespace Touchline.Core
             if(life.day%7==3)StoriesWeek(db,s);
             UpcomingRivalry(db,s);
             CheckUltimatum(db,s);
+            OfficeDay(db,s);
         }
         void StoriesWeek(Database db,StoriesState s)
         {
@@ -269,11 +272,12 @@ namespace Touchline.Core
         void ExpireStory(Database db,StoryEvent e)
         {
             var s=EnsureStories();
-            ApplyStory(db,s,e,e.kind==StoryRules.Grievance||e.kind==StoryRules.Division?"ignore":e.kind==StoryRules.Rivalry?"calm":e.kind==StoryRules.Echo?"soften":"defend",true);
+            ApplyStory(db,s,e,OfficeRules.Handles(e.kind)?OfficeRules.ExpiryChoice(e.kind):e.kind==StoryRules.Grievance||e.kind==StoryRules.Division?"ignore":e.kind==StoryRules.Rivalry?"calm":e.kind==StoryRules.Echo?"soften":"defend",true);
         }
         void ApplyStory(Database db,StoriesState s,StoryEvent e,string choice,bool expired)
         {
             e.status=expired?"expired":"resolved";e.choice=choice;e.resolved=life.day;string note=null;
+            if(OfficeRules.Handles(e.kind)){note=ApplyOffice(db,s,e,choice,expired);if(e.status=="void")return;Mail("Vous",e.title,(expired?"Sans réponse. ":"")+note,e.player,null);return;}
             switch(e.kind){
                 case StoryRules.Grievance:{
                     var p=life.players.FirstOrDefault(x=>x.id==e.player);var d=db.Find(e.player);if(p==null||d==null||d.team!=club){e.status="void";return;}
