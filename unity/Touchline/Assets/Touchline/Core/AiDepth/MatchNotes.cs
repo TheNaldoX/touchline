@@ -45,6 +45,7 @@ namespace Touchline.Core
 
         // Compétition d'un match : null pour un amical (pas de note), "L" pour un championnat, sinon l'identifiant de la coupe.
         string NoteComp(Fixture f)=>f==null||f.league=="friendly"||world==null?null:IsLeagueCompetition(f.league)?LeagueComp:f.league;
+        public bool IsLeagueCompetitionId(string id)=>world!=null&&IsLeagueCompetition(id);
         Dictionary<string,int> NoteIndex()
         {
             if(noteIndex!=null)return noteIndex;

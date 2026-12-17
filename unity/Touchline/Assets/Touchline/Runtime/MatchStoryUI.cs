@@ -108,6 +108,10 @@ namespace Touchline
             Text(col,bits.Count==0?"Match solide et constant":string.Join(" · ",bits),"muted");
             var others=lines.Skip(1).Take(4).Select(l=>(Database.Find(l.id)==null?l.id:MatchPlayerLabels.Surname(Database.Find(l.id).name,Database.Find(l.id).nationality))+" "+l.rating.ToString("0.0",French));
             if(lines.Count>1)Text(card,"Ensuite : "+string.Join(" · ",others),"footnote");
+            var all=new Foldout{text="Notes de l’équipe ("+lines.Count+" joueurs)",value=false,name="match-notes-team"};all.AddToClassList("tl-card");all.AddToClassList("recruit-fold");parent.Add(all);
+            foreach(var l in lines){var who=Database.Find(l.id);var row=Row(all,"tl-note-row");var copy=new VisualElement();copy.AddToClassList("tl-note-copy");row.Add(copy);
+                Text(copy,who?.name??l.id,"tl-note-title");var bits=new List<string>{l.minutes+" min"};if(l.goals>0)bits.Add(l.goals+" B");if(l.assists>0)bits.Add(l.assists+" PD");if(l.saves>0)bits.Add(l.saves+" arrêts");if(l.tackles>0)bits.Add(l.tackles+" tacles");if(l.yellows>0)bits.Add("jaune");if(l.reds>0)bits.Add("rouge");if(l.errors>0)bits.Add("erreur fatale");
+                Text(copy,string.Join(" · ",bits),"tl-note-sub");NoteChip(row,l.rating);}
         }
 
         void MapsTab(VisualElement parent,MatchState m)
