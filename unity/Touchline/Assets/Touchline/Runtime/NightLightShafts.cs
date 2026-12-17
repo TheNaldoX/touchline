@@ -51,7 +51,7 @@ namespace Touchline
             for(int y=0;y<H;y++)for(int x=0;x<W;x++){float v=Fade((y+.5f)/H)*Mathf.Lerp(.7f,1f,Mathf.PerlinNoise(x*.9f,y*.2f));pixels[y*W+x]=new Color32(255,255,255,(byte)(255*Mathf.Clamp01(v)));}
             texture.SetPixels32(pixels);texture.Apply(false,true);return texture;
         }
-        sealed class ShaftCleanup:MonoBehaviour
+        public sealed class ShaftCleanup:MonoBehaviour
         {
             Mesh mesh;Texture2D texture;Material material;
             public void Set(Mesh m,Texture2D t,Material mat){mesh=m;texture=t;material=mat;}
