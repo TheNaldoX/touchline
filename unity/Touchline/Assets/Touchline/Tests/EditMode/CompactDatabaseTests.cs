@@ -20,6 +20,9 @@ namespace Touchline.Tests
         static string Json=>Path.Combine(DataDir,"database.json");
         static string Bin=>Path.Combine(DataDir,"database-compact.bytes");
 
+        // Vrai sous le vrai JsonUtility d'Unity (sous-objet absent instancie), faux avec le JsonUtility simule de tools/CoreTests.
+        static bool UnityConventions=>JsonUtility.FromJson<PlayerData>("{}").evidence!=null;
+
         [Test] public void CompactFileIsUpToDateWithTheJsonSource()
         {
             Assert.IsTrue(File.Exists(Bin),"database-compact.bytes absent : dotnet run -c Release --project tools/DbCompact");
@@ -32,7 +35,7 @@ namespace Touchline.Tests
         {
             var sw=Stopwatch.StartNew();var viaJson=JsonUtility.FromJson<Database>(File.ReadAllText(Json));double jsonMs=sw.Elapsed.TotalMilliseconds;
             var bytes=File.ReadAllBytes(Bin);sw.Restart();
-            var d=CompactDatabase.Decode(bytes,false);var viaBin=JsonUtility.FromJson<Database>(d.restJson);viaBin.players=d.players;double binMs=sw.Elapsed.TotalMilliseconds;
+            var d=CompactDatabase.Decode(bytes,UnityConventions);var viaBin=JsonUtility.FromJson<Database>(d.restJson);viaBin.players=d.players;double binMs=sw.Elapsed.TotalMilliseconds;
             TestContext.WriteLine("chargement base : json "+jsonMs.ToString("F0")+" ms, compact "+binMs.ToString("F0")+" ms ; "+viaBin.players.Length+" joueurs");
             Assert.Greater(viaJson.players.Length,28000);
             var diff=Compare(viaJson,viaBin,"db",0);
