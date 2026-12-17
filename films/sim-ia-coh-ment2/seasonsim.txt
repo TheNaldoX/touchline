@@ -1,0 +1,40 @@
+Base : 64 ligues, 1034 clubs, 28195 joueurs (0 générés en 1 ms)
+Club : Marseille — 2 saison(s), matchs du club tirés au sort
+
+  Front Office 2027 : fortune 1,7 M€, parts 0 %, abonnés 884,726, humeur 71, capacité 27,549, trésorerie 6,4 M€, dette 0,0 M€, confiance 91, statut employed
+  Front Office 2028 : fortune 2,2 M€, parts 0 %, abonnés 913,558, humeur 66, capacité 27,549, trésorerie 11,8 M€, dette 0,0 M€, confiance 63, statut employed
+79 matchs joués par le club, 414 s
+
+  Front Office 2028 : fortune 2,2 M€, parts 0 %, abonnés 913,558, humeur 66, capacité 27,549, trésorerie 11,8 M€, dette 0,0 M€, confiance 63, statut employed
+| Saison | Jour | Trésorerie club | Effectif | Force top 14 | Âge moyen | Salaire médian (monde) | Transferts IA cumulés |
+|---|---|---|---|---|---|---|---|
+| 2026 | 0 | 10,3 M€ | 26 | 76,9 | 26,0 | 1850 €/sem. | 0 |
+| 2027 | 374 | 6,4 M€ | 26 | 76,8 | 27,1 | 1650 €/sem. | 935 |
+| 2028 | 731 | 11,8 M€ | 18 | 75,1 | 27,6 | 1750 €/sem. | 2267 |
+
+Clubs jouables : 714. Taille d'effectif en fin de simulation : min 18, médiane 28, max 50 (début : médiane 27).
+Clubs sous 18 joueurs : 0 ; au-dessus de 40 : 3.
+Clubs jouables avec une ligne sous son minimum : GK 18, DF 89, MF 282, FW 2.
+Évolution de la force (top 14) des clubs : médiane +0,2, 10 % les plus bas -1,0, 10 % les plus hauts +1,4.
+Trésorerie des clubs IA : médiane 2,3 M€, négative pour 0 / 1151 (début : négative pour 0).
+Monde 2026 : 19277 joueurs, âge moyen 25.2, note moyenne 64.1, ≥80 : 469, ≤21 ans : 4537, ≥32 ans : 2086
+Monde 2027 : 20171 joueurs, âge moyen 25.4, note moyenne 63.9, ≥80 : 485, ≤21 ans : 4399, ≥32 ans : 2285
+Monde 2028 : 20103 joueurs, âge moyen 25.7, note moyenne 63.9, ≥80 : 523, ≤21 ans : 3971, ≥32 ans : 2204
+Clubs IA endettés : 45 / 714 (clubs jouables ; début 0), dette médiane des endettés 1,8 M€.
+Salaires joueurs / recettes : médiane 35 % → 37 %, clubs au-dessus de 70 % : 1 → 2.
+Résultat annuel moyen / recettes (clubs IA) : 10 % -3 %, médiane 6 %, 90 % 16 % ; en perte : 145 / 714.
+Joueurs sans club : 274 → 833.
+Plus forte progression : Jong AZ +4,4, Jong Ajax +3,8, Jong FC Utrecht +3,7
+Plus forte baisse : FC Anyang -3,0, Dijon FCO -2,9, Gangwon FC -2,7
+
+Palmarès enregistré (extrait) :
+- year=2026 club=366 competition=cup-eng
+- year=2026 club=83 competition=cup-esp
+- year=2026 club=2573 competition=cup-ita
+- year=2026 club=3822 competition=cup-por
+- year=2026 club=151 competition=cup-ned
+- year=2026 club=432 competition=cup-tur
+- year=2026 club=21540 competition=cup-aut
+- year=2026 club=3076 competition=cup-sui
+Changements de division : eng.1>eng.2 3, eng.2>eng.1 3, eng.2>eng.3 5, eng.3>eng.2 5, eng.3>eng.4 4, eng.4>eng.3 4, esp.1>esp.2 5, esp.2>esp.1 5, fra.1>fra.2 3, fra.2>fra.1 3, fra.2>fra.3 4, fra.3>fra.2 4, ger.1>ger.2 3, ger.2>ger.1 3, ger.2>ger.3 2, ger.3>ger.2 2, ita.1>ita.2 3, ita.2>ita.1 3, ned.1>ned.2 3, ned.2>ned.1 3, sco.1>sco.2 1, sco.2>sco.1 1, sui.1>sui.2 2, sui.2>sui.1 2
+exit=0
