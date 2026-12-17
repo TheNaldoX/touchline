@@ -1,3 +1,4 @@
+- Relances du gardien (`feat/anim-relances`) : le buste s arme en arrière avant le lâcher puis accompagne vers l avant, amplitude selon la distance visée (`KeeperDistributionLean`, 3 à 9°) ; tests `KeeperDistributionLeanTests`.
 - Contrôles et duels (`feat/anim-contacts`) : le buste se penche sur le ballon pendant un contrôle du pied et part vers l adversaire pendant un duel debout (`ContactLean`, 4° et 7°) ; tests `ContactLeanTests`.
 - Remplaçants (`feat/remplacants`) : trois remplaçants en chasubles jaunes qui s échauffent le long de la touche (`BenchWarmup`, aller-retours à 5 m/s au plus, hors du terrain) ; tests `BenchWarmupTests`.
 - Arbitre (`feat/arbitre`) : arbitre central procédural en noir (`PlayerView` hors des 22 acteurs), qui suit le jeu en diagonale à vitesse et accélération bornées (`RefereeMovement`) ; tests `RefereeMovementTests`.
