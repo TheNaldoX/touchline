@@ -62,6 +62,7 @@ namespace Touchline.Core
                 var pair=world.promotionPairs.FirstOrDefault(p=>p.upper==rule.upper);
                 if(pair==null){if(!LeagueFinished(rule.upper)||!LeagueFinished(rule.lower))continue;var upper=Table(rule.upper);var lower=Table(rule.lower).Where(t=>!db.clubs.First(c=>c.id==t.club).reserve).ToList();if(lower.Count<8||upper.Count<8)continue;
                     int down=rule.down>0?rule.down:rule.direct;pair=new PromotionPair{upper=rule.upper,lower=rule.lower,ranking=lower.Select(t=>t.club).ToList(),promoted=lower.Take(rule.direct).Select(t=>t.club).ToList(),relegated=upper.TakeLast(down).Select(t=>t.club).ToList(),defender=rule.down>0?null:upper[upper.Count-down-1].club};world.promotionPairs.Add(pair);var rank=pair.ranking;
+                    if(rule.mode=="direct"){pair.complete=true;continue;}   // montees et descentes directes, sans barrage (promoted/relegated deja remplis)
                     if(rule.gap>0&&lower[2].points-lower[3].points>rule.gap){pair.promoted.Add(rank[2]);pair.complete=true;continue;}
                     if(rule.mode=="duel"){AddPlayoff(pair,pair.defender,rank[2],0,2,false);pair.phase="final";}
                     else if(rule.mode=="ladder"){AddPlayoff(pair,rank[rule.entrants[1]-1],rank[rule.entrants[2]-1],0,rule.legs,false);pair.phase="first";}
