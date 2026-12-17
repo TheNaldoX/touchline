@@ -87,6 +87,19 @@ namespace Touchline
                 float progress=1-actor.actionTime/MatchSimulation.KeeperDistributionDuration;
                 bones["spine02"].localRotation*=Quaternion.Euler(KeeperDistributionLean.Degrees(Point.Distance(actor.position,actor.actionTarget),progress,MatchSimulation.KeeperDistributionContact/MatchSimulation.KeeperDistributionDuration),0,0);
             }
+            if(actor.slot!=0&&context.reaction==0){
+                // Contrôle du pied : le buste se penche sur le ballon ; duel debout : l'épaule part vers l'adversaire.
+                if(actor.action=="control"&&actor.actionKind=="control-foot")
+                    bones["spine02"].localRotation*=Quaternion.Euler(ContactLean.FootControl(1-actor.actionTime/.30f),0,0);
+                else if(actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel)
+                    bones["spine02"].localRotation*=Quaternion.Euler(ContactLean.StandingDuel(1-actor.actionTime/(MatchSimulation.TacklePreparation+.3f)),0,0);
+            }
+            if(actor.slot==0&&actor.action=="dive"&&context.reaction==0){
+                // Plongeon : le tronc s'incurve vers le ballon (portée), puis se plie légèrement à la réception (amorti).
+                float diveSide=Mathf.Sign(transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,0,actor.actionTarget.z)).x);
+                var dive=KeeperDiveStretch.Degrees(1-actor.actionTime/1.2f);
+                bones["spine02"].localRotation*=Quaternion.Euler(dive.y,0,-diveSide*dive.x);
+            }
             if(actor.action!="idle"&&actor.action!="run"||context.reaction!=0||context.keeperClaim.active)return;
             // Preserve the captured lower body: acceleration tips the torso,
             // not the physical root or the planted feet.
