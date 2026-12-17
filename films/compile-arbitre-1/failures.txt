@@ -1,0 +1,13 @@
+# 4 tests en échec
+## Touchline.Tests.ArenaPauseContinuityTests.CalmPresentationStopsCameraAndPoseWorkThenRestoresCurrentPlayers
+  msg: System.InvalidOperationException : Sequence contains no matching element
+  at: at Touchline.Tests.ArenaPauseContinuityTests.CalmPresentationStopsCameraAndPoseWorkThenRestoresCurrentPlayers () [0x00 @EditMode/ArenaPauseContinuityTests.cs:60
+## Touchline.Tests.ArenaPauseContinuityTests.ExplicitStateAdvanceWhilePausedRefreshesTheDisplayedPose
+  msg: System.InvalidOperationException : Sequence contains no matching element
+  at: at Touchline.Tests.ArenaPauseContinuityTests.ExplicitStateAdvanceWhilePausedRefreshesTheDisplayedPose () [0x00083] @EditMode/ArenaPauseContinuityTests.cs:47
+## Touchline.Tests.ArenaPauseContinuityTests.HalfTimeStillDisplaysTheFinalAuthoritativePlayerPositions
+  msg: System.InvalidOperationException : Sequence contains no matching element
+  at: at Touchline.Tests.ArenaPauseContinuityTests.HalfTimeStillDisplaysTheFinalAuthoritativePlayerPositions () [0x0006f] @EditMode/ArenaPauseContinuityTests.cs:38
+## Touchline.Tests.ArenaPauseContinuityTests.ManualPauseFreezesExactlyTheDisplayedBodyAndBall
+  msg: Referee moved on pause Expected: less than 9.99999975E-06f But was: 0.0857445002f
+  at: at Touchline.Tests.ArenaPauseContinuityTests.ManualPauseFreezesExactlyTheDisplayedBodyAndBall () [0x00147] @EditMode/ArenaPauseContinuityTests.cs:29
