@@ -1,0 +1,7 @@
+# 2 tests en échec
+## Touchline.Tests.LaunchCareerStorageTests.NewCatalogueContainsImportedPlayersWithoutFictionalExtension
+  msg: Expected: True But was: False
+  at: at Touchline.Tests.LaunchCareerStorageTests.NewCatalogueContainsImportedPlayersWithoutFictionalExtension () [0x00150] @EditMode/LaunchCareerStorageTests.cs:28
+## Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty
+  msg: Expected: 11520 But was: 13040
+  at: at Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty () [0x000f5] @EditMode/MotionTests.cs:17
