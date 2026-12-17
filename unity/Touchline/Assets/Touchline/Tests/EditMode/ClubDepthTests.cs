@@ -212,7 +212,7 @@ namespace Touchline.Tests
         // ---- defis ----
         [Test] public void ChallengePresetsPickClubsAndStart()
         {
-            Assert.AreEqual(3,Challenges.All.Length);Assert.IsTrue(Challenges.All.All(p=>p.rules.Length>0&&!string.IsNullOrEmpty(p.success)&&!string.IsNullOrEmpty(p.failure)));
+            Assert.AreEqual(4,Challenges.All.Length);Assert.IsTrue(Challenges.All.All(p=>p.rules.Length>0&&!string.IsNullOrEmpty(p.success)&&!string.IsNullOrEmpty(p.failure)));
             foreach(var cl in db.clubs.Select((x,i)=>new{x,i})){foreach(var p in db.players.Where(p=>p.team==cl.x.id))p.rating=50+cl.i*5;}
             Assert.AreEqual("c0",Challenges.PickClub(db,Challenges.Survive,"fra.1"));Assert.AreEqual("c2",Challenges.PickClub(db,Challenges.WinNoBudget,"fra.1"),"un prétendant : 2e effectif d'un championnat de 4 clubs");
             Assert.AreEqual("c0",Challenges.PickClub(db,Challenges.Youth,"fra.1"),"c0 est le seul club avec une academie");Assert.IsNull(Challenges.PickClub(db,Challenges.Survive,"inconnu"));

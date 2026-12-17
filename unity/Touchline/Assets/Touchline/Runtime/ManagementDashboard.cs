@@ -214,7 +214,7 @@ namespace Touchline
             Text(card,(fixture?.neutral==true?"Terrain neutre":home==Career.club?"À domicile":"À l’extérieur")+(string.IsNullOrWhiteSpace(venue)?"":" · "+venue)+weather+(fixture==null?" · Rencontre de préparation":" · "+Career.CompetitionName(Database,fixture.league)),"tl-fixture-venue").AddToClassList("manager-context");
             var actions=Row(card,"tl-actions");actions.AddToClassList("manager-card-actions");
             // Match à venir : une touche avance les jours jusqu’au match (arrêt si une décision arrive) au lieu d’une touche par jour.
-            if(!active&&day>life.day){var advance=Button(actions,"Jusqu’au match",AdvanceToMatch);advance.AddToClassList("primary");advance.name="manager-advance-to-match";advance.tooltip="Avancer jour après jour jusqu’au match ; s’arrête si une décision vous attend.";}
+            if(!active&&day>life.day){var advance=Button(actions,"Jusqu’au prochain événement",AdvanceToMatch);advance.AddToClassList("primary");advance.name="manager-advance-to-match";advance.tooltip="Avancer jour après jour jusqu’au match ; s’arrête si une décision vous attend.";}
             var prepare=Button(actions,active?"Reprendre la rencontre":"Préparer le match",()=>Navigate("Match"));if(active||day<=life.day)prepare.AddToClassList("primary");prepare.name="manager-prepare-match";
             Button(actions,"Préparer la tactique",()=>Navigate("Tactique")).name="manager-prepare-tactics";
             Button(actions,"Rapport sur l’adversaire",()=>{matchLifeTab="Adversaire";Navigate("Vie du match");}).name="manager-opponent-report";
