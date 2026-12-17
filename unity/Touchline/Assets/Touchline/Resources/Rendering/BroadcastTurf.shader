@@ -64,10 +64,10 @@ Shader "Touchline/BroadcastTurf"
 
             #define TURF_STRIPE_WIDTH 10.5      // m, comme PitchTurf.StripeWidth
             #define TURF_MACRO_SCALE 0.137      // échelle de la seconde lecture du détail (≈ 12,8 m par motif)
-            #define TURF_MACRO_STRENGTH 0.55    // part de cette lecture dans l'albédo
-            #define TURF_MOW 0.07               // ± luminosité selon le sens de tonte vu de la caméra
+            #define TURF_MACRO_STRENGTH 0.35    // part de cette lecture dans l'albédo
+            #define TURF_MOW 0.06               // ± luminosité selon le sens de tonte vu de la caméra (renforce les bandes de base vues de la tribune principale)
             #define TURF_GRAZING_POWER 3.0
-            #define TURF_GRAZING 0.55           // ciel renvoyé à incidence rasante (× albédo éclairci)
+            #define TURF_GRAZING 0.15           // ciel renvoyé à incidence rasante (× albédo éclairci) ; plus fort, voile gris qui effaçait les bandes
             #define TURF_SHEEN 0.10             // reflet doux du soleil en contre-jour
             #define TURF_SHEEN_POWER 4.0
 
@@ -88,16 +88,18 @@ Shader "Touchline/BroadcastTurf"
                 inputData.bakedGI = SampleSH(inputData.normalWS);
                 float band = floor((input.positionWS.x + 52.5) / TURF_STRIPE_WIDTH);
                 half lay = fmod(band, 2.0) < 0.5 ? 1.0h : -1.0h;
+                // Tondeuse menée d'une touche à l'autre (axe z) : brins couchés vers +z ou −z. Bande paire (plus claire à la base)
+                // couchée à l'opposé de la tribune principale (+z) : plus claire encore vue de là, inversée vue du côté opposé.
                 half2 toCamera = normalize(inputData.viewDirectionWS.xz + 1e-4);
-                surfaceData.albedo *= 1.0h - TURF_MOW * lay * toCamera.x;
+                surfaceData.albedo *= 1.0h + TURF_MOW * lay * toCamera.y;
 
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
 
                 Light mainLight = GetMainLight(inputData.shadowCoord, inputData.positionWS, inputData.shadowMask);
                 half grazing = pow(1.0h - saturate(dot(inputData.normalWS, inputData.viewDirectionWS)), TURF_GRAZING_POWER);
                 half luma = max(dot(surfaceData.albedo, half3(0.2126h, 0.7152h, 0.0722h)), 1e-3h);
-                half3 tint = lerp(surfaceData.albedo / luma, 1.0h, 0.6h) * luma; // même clarté, couleur adoucie
-                half3 sky = SampleSH(half3(0.0h, 1.0h, 0.0h));
+                half3 tint = lerp(surfaceData.albedo / luma, 1.0h, 0.3h) * luma; // même clarté, couleur à peine adoucie
+                half3 sky = min(SampleSH(half3(0.0h, 1.0h, 0.0h)), 1.0h); // ciel HDRI intense : borné
                 half back = pow(saturate(dot(-inputData.viewDirectionWS, mainLight.direction)), TURF_SHEEN_POWER);
                 half sun = mainLight.distanceAttenuation * mainLight.shadowAttenuation;
                 color.rgb += grazing * (tint * sky * TURF_GRAZING + mainLight.color * (sun * back * TURF_SHEEN) * lerp(tint / luma, 1.0h, 0.5h) * 0.1h);
