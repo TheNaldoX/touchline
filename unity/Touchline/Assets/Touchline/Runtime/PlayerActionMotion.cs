@@ -67,6 +67,8 @@ namespace Touchline
         readonly bool[] signalClap=new bool[2];
         Vector3 uprightContactPush;
         bool mecanimHasReadinessContext;
+        const float KeeperLoadDrop=.06f,KeeperLoadShift=.07f,KeeperLoadStance=.05f,KeeperLoadHands=.08f; // m : abaissement, transfert de poids, écart de chaque pied, ouverture de chaque main
+        const float KeeperLoadLean=6,KeeperLoadSideMetres=1.5f; // ° d'inclinaison du buste ; m latéraux pour un transfert complet
         void MecanimLocomotionContext(Actor actor,float dt,bool reset,PlayerMotionContext context)
         {
             float speed=actor.velocity.Length;
@@ -82,12 +84,18 @@ namespace Touchline
             readiness*=1-Mathf.InverseLerp(1,2.5f,speed);
             var left=Limb("L");var right=Limb("R");
             var lf=left.foot.position;var rf=right.foot.position;var lr=left.foot.rotation;var rr=right.foot.rotation;
-            body.localPosition+=Vector3.down*(.085f*readiness); // metres: same contextual crouch as the procedural presentation.
-            bones["spine02"].localRotation*=Quaternion.Euler(10*readiness,0,0);
+            // Appui de pré-plongeon (split step) : plus bas, pieds écartés, poids transféré vers le côté de la frappe, bras plus ouverts.
+            float load=Mathf.Clamp01(context.keeperReadiness.load)*(1-Mathf.InverseLerp(1,2.5f,speed));
+            float side=0;
+            if(load>0)side=Mathf.Clamp(transform.InverseTransformPoint(new Vector3(context.keeperReadiness.aim.x,0,context.keeperReadiness.aim.z)).x/KeeperLoadSideMetres,-1,1);
+            body.localPosition+=Vector3.down*(.085f*readiness+KeeperLoadDrop*load)+Vector3.right*(side*KeeperLoadShift*load); // metres: same contextual crouch as the procedural presentation.
+            bones["spine02"].localRotation*=Quaternion.Euler(10*readiness+KeeperLoadLean*load,0,0);
+            lf+=transform.right*(KeeperLoadStance*load);rf-=transform.right*(KeeperLoadStance*load);
             SolveCapturedSupport("L",lf,left.lowerLeg.position-left.upperLeg.position);left.foot.rotation=lr;
             SolveCapturedSupport("R",rf,right.lowerLeg.position-right.upperLeg.position);right.foot.rotation=rr;
-            SolveArm("L",Vector3.Lerp(left.wrist.position,transform.TransformPoint(new Vector3(.37f,.95f,.27f)),readiness));
-            SolveArm("R",Vector3.Lerp(right.wrist.position,transform.TransformPoint(new Vector3(-.37f,.95f,.27f)),readiness));
+            float handsOut=KeeperLoadHands*load;
+            SolveArm("L",Vector3.Lerp(left.wrist.position,transform.TransformPoint(new Vector3(.37f+handsOut,.95f,.27f)),Mathf.Max(readiness,load)));
+            SolveArm("R",Vector3.Lerp(right.wrist.position,transform.TransformPoint(new Vector3(-.37f-handsOut,.95f,.27f)),Mathf.Max(readiness,load)));
         }
         void MecanimUprightContact(Actor actor,float dt,bool reset,PlayerMotionContext context)
         {
