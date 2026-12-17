@@ -145,9 +145,12 @@ namespace Touchline
                 var context=new PlayerMotionContext();
                 if(current.gesture==CeremonyGesture.Celebrate){
                     // Course : bras écartés ; arrivé : geste de joie (Fist Pump, séquence 2), relancé à l'arrivée.
-                    bool arrived=!current.moving;a.actionSequence=arrived?2:0;
+                    bool arrived=!current.moving;a.actionSequence=arrived?CelebrationSequence(i):0; // le geste d'arrivée varie selon le buteur et le but
                     float g=arrived?.25f+current.gestureTime:Mathf.Clamp(current.gestureTime,.3f,2.9f);
                     if(g<2.99f){context.reaction=2;context.reactionTime=g;}
+                }else if(current.gesture==CeremonyGesture.Join&&current.gestureTime>=0&&current.gestureTime<2.99f){
+                    // Coéquipiers qui rejoignent : ils fêtent le but à leur tour (bras écartés en course, geste de joie à l'arrêt), au lieu de rester neutres.
+                    a.actionSequence=current.moving?0:CelebrationSequence(i+7);context.reaction=2;context.reactionTime=current.gestureTime;
                 }else if(current.gesture==CeremonyGesture.Dejected&&current.gestureTime<2.99f){context.reaction=-1;context.reactionTime=current.gestureTime;}
                 var target=ceremony==Ceremony.Goal?new Vector3(celebration.Corner.x,1.6f,celebration.Corner.z):ceremony==Ceremony.Final&&finalWhistle.Partner(i)>=0&&current.gesture!=CeremonyGesture.Applause?PlayerHead(finalWhistle.Partner(i)):look;
                 view.Render(a,alpha,dt,target,context);
@@ -219,6 +222,7 @@ namespace Touchline
                 }
             }
         }
+        int CelebrationSequence(int salt)=>Mathf.Abs(salt*3+celebratedGoals)%PlayerView.CelebrationVariants; // choix déterministe du geste de joie
         int CelebrationScorer(){for(int i=0;i<22;i++)if(celebration.Pose(i,0).gesture==CeremonyGesture.Celebrate)return i;return 0;}
 
         // Coup de sifflet final (synthèse : deux coups brefs et un long, trille à ~2,9 kHz).
