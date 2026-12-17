@@ -20,7 +20,7 @@ namespace Touchline
         // Réglé hors ligne sur une image de film (ACES appliqué à l'image d'avant) : même éclat des blancs et
         // des tribunes, ombre du toit non écrasée (contraste négatif = pied de courbe relevé).
         const float DayExposure=1.55f,DayContrast=-12,DaySaturation=14,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
-        const float NightExposure=1.55f,NightContrast=-8,NightSaturation=12;
+        const float NightExposure=1.45f,NightContrast=6,NightSaturation=8; // soir : contraste « projecteurs » (tribunes sombres, pelouse éclairée), verts moins vifs
         const float BloomThreshold=1.05f,BloomIntensity=.35f,BloomScatter=.55f;
         const float VignetteIntensity=.2f,VignetteSmoothness=.45f; // bords de l'image légèrement assombris (objectif de caméra)
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).

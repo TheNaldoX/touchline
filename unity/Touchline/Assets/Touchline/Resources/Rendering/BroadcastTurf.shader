@@ -84,6 +84,8 @@ Shader "Touchline/BroadcastTurf"
 
                 InputData inputData;
                 InitializeInputData(input, surfaceData.normalTS, inputData);
+                // Ambiance (harmoniques sphériques : ciel ou sondes de lumière du joueur) : InitializeInputData ne la remplit plus depuis URP 17.
+                inputData.bakedGI = SampleSH(inputData.normalWS);
                 float band = floor((input.positionWS.x + 52.5) / TURF_STRIPE_WIDTH);
                 half lay = fmod(band, 2.0) < 0.5 ? 1.0h : -1.0h;
                 half2 toCamera = normalize(inputData.viewDirectionWS.xz + 1e-4);

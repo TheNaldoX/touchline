@@ -72,6 +72,8 @@ Shader "Touchline/BroadcastCloth"
                 InitializeStandardLitSurfaceData(input.uv, surfaceData);
                 InputData inputData;
                 InitializeInputData(input, surfaceData.normalTS, inputData);
+                // Ambiance (harmoniques sphériques : ciel ou sondes de lumière du joueur) : InitializeInputData ne la remplit plus depuis URP 17.
+                inputData.bakedGI = SampleSH(inputData.normalWS);
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
 
                 Light mainLight = GetMainLight(inputData.shadowCoord, inputData.positionWS, inputData.shadowMask);

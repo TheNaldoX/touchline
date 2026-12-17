@@ -233,7 +233,7 @@ namespace Touchline
         const float ShadeTurfDesaturation=.35f; // part de gris de même luminance
         static Color ShadeTurf(Color c){float l=.3f*c.r+.59f*c.g+.11f*c.b;var r=Color.Lerp(c,new Color(l,l,l,c.a),ShadeTurfDesaturation);r.a=c.a;return r;}
         public const float BroadcastFieldOfView=40f; // ° vertical : focale plus longue qu'avant (46°), perspective « téléobjectif » de diffusion
-        const float DefaultZoom=.85f; // cadrage télé par défaut, plus serré (joueurs plus lisibles) ; réglable au pincement
+        const float DefaultZoom=.8f; // cadrage télé par défaut (minimum du pincement), serré (joueurs plus lisibles) ; réglable au pincement
         // Qualité moyenne et haute : brins en relief (PitchTurf.DetailMaterial) ; « économie » : matière Lit simple.
         Texture2D turfDetailAlbedo,turfDetailNormal;
         Material TurfMaterial(Color stripe){var colour=MatchWeatherView.Turf(stripe,weatherLook)/PitchTurf.MeanBrightness;Material m=null;
