@@ -56,6 +56,9 @@ CI 8x300 (films/sim-ment2-v5) : toutes les cibles AGENTS tenues (buts 2,69, cadr
 Reste : classe 6–10 à 66 % ; 0,15 but/match encore sans tir (passes/centres bas dans le but).
 ## Moteur, 3 points (fix/moteur-3points, Claude, 2026-12-16, PR ouverte)
 Poke sous pression limité à `CarrierPressurePokeReach` 1,05 m (le presseur à 1,3 m pèse mais ne chipe plus). Buts sans tir : `CrossEndLine` 53 m / `CrossOverhitDepth` 1 m, `BallPathIntoGoal` (gardien sur la trajectoire d'une passe non reprise) ; `--finishing` 200 : 0,02/match. `KeeperSavePivot` 72 / `Sensitivity` .5 (réflexes, plongeon, prise), `ShotFinishingDivisor` 205. CI 8x300 (films/sim-m3p-v1) : toutes cibles OK (buts 2,58), courbe 40,0/53,1/64,7/75,0, mentalité 20x200 DB +0,165 ± 0,065.
+## Recrutement 2 (feat/recrutement-2, Claude, 2026-12-17)
+Ajouts : `Core/RecruitmentIntelligence.cs` (couverture réseau, négociations, rumeurs, sous-évalués, recherche par attribut, comparaison effectif, personnalité d'agent sur les contre-offres), `Runtime/RecruitmentIntelligenceUI.cs` (sections repliables du hub, onglet Analyse). Tout est dérivé : aucun champ sauvegardé ajouté. Limites : focus sans valeur maximale, pas de promesses d'agent ni d'échanges de joueurs ; UI non vérifiée visuellement (compile CI seulement).
+
 ## Recrutement FM (feat/recrutement-fm, Claude, 2026-12-14)
 Ajouts : Suivis, Détection (pépites + journées de détection), radar fiche/comparateur, filtre Pépites, tri Potentiel ; tests ScoutingWatchTests (4). Moteur et IA intacts (hooks quotidiens du manager seulement ; la journée de détection consomme `Roll()` uniquement quand le manager l'organise). Limites : pépites limitées aux joueurs déjà observés (≥ 65 %), stagiaires sans contrat formel (comme la promotion annuelle), radar moyen par groupe d'attributs.
 ## Météo en 3D (feat/meteo-3d, Claude, 2026-12-14)

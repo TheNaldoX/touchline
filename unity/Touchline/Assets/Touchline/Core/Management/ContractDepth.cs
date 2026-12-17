@@ -100,7 +100,14 @@ namespace Touchline.Core
         }
         public ContractDecision EvaluateOffer(Database db,TransferOffer o,long legacyWage)
         {
-            var c=ContractContextFor(db,o.player,o.role,o.years,o.renewal,legacyWage);return ContractModel.Evaluate(c,o.wage,o.bonus,o.extras);
+            var c=ContractContextFor(db,o.player,o.role,o.years,o.renewal,legacyWage);var d=ContractModel.Evaluate(c,o.wage,o.bonus,o.extras);return ApplyAgentPersonality(o,d);
+        }
+        // La personnalité de l'agent ne change que le montant de la contre-offre (stable, jamais aléatoire).
+        ContractDecision ApplyAgentPersonality(TransferOffer o,ContractDecision d)
+        {
+            if(d==null||o.renewal||d.verdict!=ContractVerdict.Counter)return d;var agent=AgentFor(o.player);
+            if(agent.counterFactor!=1f){d.counterWage=(long)Math.Ceiling(d.counterWage*agent.counterFactor);d.reasons.Add("Agent "+agent.label.ToLowerInvariant()+" : "+agent.description);}
+            return d;
         }
         // Frais d'agent et prime de signature d'une offre (ancienne règle : deux semaines de salaire sans extras).
         public long ContractCosts(Database db,TransferOffer o)
