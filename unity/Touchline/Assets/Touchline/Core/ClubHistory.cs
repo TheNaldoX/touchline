@@ -6,7 +6,7 @@ namespace Touchline.Core
 {
     // Histoire du club gere : plus large victoire / defaite, affluence record, buteurs de tous les temps (depuis votre arrivee), classements saison par saison.
     [Serializable] public class ClubMatchRecord { public string opponent,competition;public int gf,ga,year;public bool home; }
-    [Serializable] public class ClubScorer { public string player,name;public int goals,apps; }
+    [Serializable] public class ClubScorer { public string player,name;public int goals,apps,firstYear,lastYear; }
     [Serializable] public class ClubSeasonRecord { public int year,rank,teams,points,won,draw,lost,gf,ga;public string league,cup; }
     [Serializable] public class ClubRecordBook
     {
@@ -36,10 +36,10 @@ namespace Touchline.Core
             int att=frontOffice?.lastAttendance??0;
             if(home&&att>b.attendance){b.attendance=att;b.attendanceOpponent=rec.opponent;b.attendanceYear=world.year;}
             if(lines!=null)foreach(var l in lines.Where(l=>db.Find(l.id)?.team==club)){
-                var s=b.scorers.FirstOrDefault(x=>x.player==l.id);if(s==null){if(l.goals==0)continue;s=new ClubScorer{player=l.id,name=db.Find(l.id)?.name??l.id};b.scorers.Add(s);}
-                s.goals+=l.goals;s.apps++;
+                var s=b.scorers.FirstOrDefault(x=>x.player==l.id);if(s==null){if(l.goals==0&&l.minutes<=0)continue;s=new ClubScorer{player=l.id,name=db.Find(l.id)?.name??l.id,firstYear=world.year};b.scorers.Add(s);}
+                s.goals+=l.goals;s.apps++;s.lastYear=world.year;
             }
-            if(b.scorers.Count>MaxScorersKept*2){var keep=b.scorers.OrderByDescending(x=>x.goals).Take(MaxScorersKept).ToList();b.scorers=keep;}
+            if(b.scorers.Count>MaxScorersKept*2){var keep=b.scorers.OrderByDescending(x=>x.goals*2+x.apps).Take(MaxScorersKept).ToList();b.scorers=keep;}
         }
 
         // Appele au debut de NewSeason, avant la remise a plat des divisions : classement final du club gere.

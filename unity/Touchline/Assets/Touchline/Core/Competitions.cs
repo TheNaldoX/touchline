@@ -21,6 +21,7 @@ namespace Touchline.Core
         public string activeFixture,managerStatus="employed",trainingFocus="balanced",owner="Propriétaire actuel";
         public NationalState national=new NationalState();   // selections nationales : absent des anciennes sauvegardes, instance vide
         public ClubDepthState clubDepth=new ClubDepthState();   // equipes reserve/U19, fin de contrat, secondes carrieres : absent des anciennes sauvegardes, instance vide
+        public SeasonStoryState story=new SeasonStoryState();   // cérémonies, archive, palmarès de l'entraîneur : absent des anciennes sauvegardes, instance vide
         public ClubHistoryState clubHistory=new ClubHistoryState();   // absent des anciennes sauvegardes : instance vide
         public bool enableEurope=true;public List<Division> divisions=new List<Division>();
         public List<Fixture> fixtures=new List<Fixture>();public List<Tournament> cups=new List<Tournament>();
@@ -161,7 +162,7 @@ namespace Touchline.Core
             cup.seeds.AddRange(ids.Skip(games).Take(ids.Count-games*2));
             if(!cup.european)AnnounceCupDraw(cup,day);
         }
-        void FinishCup(Tournament cup,string winner){cup.finished=true;world.honours.Add(new Honour{year=world.year,club=winner,competition=cup.id});if(winner==club){Account(life.revenue/100,"Prime de titre • "+cup.id);Mail("Présidence","Un trophée pour le club","Félicitations pour ce titre. Il rejoint le palmarès de votre carrière.");}}
+        void FinishCup(Tournament cup,string winner){cup.finished=true;world.honours.Add(new Honour{year=world.year,club=winner,competition=cup.id});if(winner==club){RecordManagerHonour(cup.id);Account(life.revenue/100,"Prime de titre • "+cup.id);Mail("Présidence","Un trophée pour le club","Félicitations pour ce titre. Il rejoint le palmarès de votre carrière.");}}
         void ProgressCups()
         {
             foreach(var cup in world.cups.Where(c=>!c.finished).ToArray()){
@@ -218,7 +219,7 @@ namespace Touchline.Core
             if(due.Length>0)fixtureDaySquads=db.players.GroupBy(p=>p.team??"").ToDictionary(g=>g.Key,g=>g.ToList());
             try{foreach(var f in due){SimulateFixture(db,f);if(f.home==club)Account(GateIncome(),"Billetterie • match dirigé par le successeur");}}
             finally{fixtureDaySquads=null;}
-            ProgressCups();ProgressPyramid(db);PreseasonDay(db);ResolveCalendar();ManagementDay(db);
+            ProgressCups();ProgressPyramid(db);PreseasonDay(db);ResolveCalendar();ManagementDay(db);StoryDay(db);
             if(life.day>=world.seasonEnd&&world.fixtures.Where(f=>f.league!="friendly"||f.day<=life.day).All(f=>f.played)&&world.cups.All(c=>c.finished))NewSeason(db);
             var next=NextFixture();life.nextFixture=world.managerStatus=="employed"&&next!=null?next.day:int.MaxValue;
         }
@@ -257,7 +258,7 @@ namespace Touchline.Core
         }
         void NewSeason(Database db)
         {
-            RecordClubSeason(db);ManagerSeasonReputation(db);
+            RecordClubSeason(db);RecordSeasonStory(db);ManagerSeasonReputation(db);
             foreach(var d in world.divisions){var table=Table(d.id);if(table.Count>0){world.honours.Add(new Honour{year=world.year,club=table[0].club,competition=d.id});d.clubs=table.Select(t=>t.club).ToList();}}
             AiStatsSeasonEnd(db);
             SponsorSeasonEnd(db);FoSeasonEnd(db);

@@ -81,6 +81,7 @@ namespace Touchline
             search.RegisterValueChangedCallback(_=>Populate());Populate();Button(panel,"Menu principal",()=>{CloseModal();ReturnToLaunchMenu();}).name="manager-main-menu";AnimateEntry(panel,true);
         }
         static string DirectoryHint(string id)=>id switch{
+            "Histoire du club"=>"Salle des trophées, records, légendes, archive des saisons, cérémonies et palmarès de l’entraîneur",
             "Sélection"=>"Sélection nationale : poste, liste de 23, matchs, qualifications et tournois",
             "Équipes"=>"Première équipe, réserve et U19 : effectifs, championnats simulés, statistiques estimées et mouvements de joueurs",
             "Fins de contrat"=>"Précontrats étrangers (Bosman), joueurs à approcher, marché des joueurs libres et reconversions d’anciens joueurs",
