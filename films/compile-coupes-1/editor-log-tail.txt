@@ -1,0 +1,80 @@
+Assets/Touchline/Runtime/DataEditorUI.cs(36,166): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+Assets/Touchline/Runtime/DataEditorUI.cs(54,189): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+Assets/Touchline/Runtime/DataEditorUI.cs(123,222): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+Assets/Touchline/Runtime/ShareCardsUI.cs(73,111): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+Assets/Touchline/Runtime/ShareCardsUI.cs(75,66): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+Assets/Touchline/Runtime/ShareCardsUI.cs(77,118): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+AssetDatabase: script compilation time: 8.463571s
+Scripts have compiler errors.
+
+Aborting batchmode due to failure:
+Scripts have compiler errors.
+
+
+SDL leaked 2 allocations
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Unity Editor version:    6000.3.24f1 (4e7b9b5b6244)
+Branch:                  6000.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026
+Kernel version:          7.0.0-1020-azure
+Architecture:            x86_64
+Available memory:        15983 MB
+Date:                    2026-12-17T00:56:41Z
+User audibert.victor13500@gmail.com logged in successfully
+[UnityConnect::TryLogin] Request Succeeded.
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2067)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-17T00:56:42.234817Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              d8d7c2a59d9b4f2cbf2cec74b7dddb52
+  Correlation Id:          b5959cd63c14f3acee93f0ea6024b93d
+  External correlation Id: 1574807949402681859
+  Machine Id:              oBzj8S0gY+TlI8Qn3vl9rjanPkA=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.25s, validation: 0.04s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-17T00:56:42.278424Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2067, launch time: 0.00, total connection time: 0.29s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token 5OEP_CTrzV...
+[Licensing::Client] Successfully processed license management request
+[Licensing::Module] Successfully returned the entitlement license
+[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
+[Licensing::Client] Successfully returned ULF license with serial number : "F4-U776-56HB-EXF8-B6C4-XXXX"

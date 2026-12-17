@@ -1,0 +1,62 @@
+1862:Assets/Touchline/Runtime/CupDrawUI.cs(35,38): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1863:Assets/Touchline/Runtime/CupDrawUI.cs(36,115): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1864:Assets/Touchline/Runtime/CupDrawUI.cs(39,66): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1865:Assets/Touchline/Runtime/CupDrawUI.cs(44,60): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1866:Assets/Touchline/Runtime/CupDrawUI.cs(60,105): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1867:Assets/Touchline/Runtime/CupDrawUI.cs(61,43): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1868:Assets/Touchline/Runtime/CupDrawUI.cs(63,82): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1869:Assets/Touchline/Runtime/CupDrawUI.cs(67,65): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1870:Assets/Touchline/Runtime/CupDrawUI.cs(72,125): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1871:Assets/Touchline/Runtime/CupDrawUI.cs(79,43): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1872:Assets/Touchline/Runtime/DataEditorUI.cs(20,102): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1873:Assets/Touchline/Runtime/DataEditorUI.cs(20,200): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1874:Assets/Touchline/Runtime/DataEditorUI.cs(22,66): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1875:Assets/Touchline/Runtime/DataEditorUI.cs(24,247): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1876:Assets/Touchline/Runtime/DataEditorUI.cs(36,166): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1877:Assets/Touchline/Runtime/DataEditorUI.cs(54,189): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1878:Assets/Touchline/Runtime/DataEditorUI.cs(123,222): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1879:Assets/Touchline/Runtime/ShareCardsUI.cs(73,111): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1880:Assets/Touchline/Runtime/ShareCardsUI.cs(75,66): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1881:Assets/Touchline/Runtime/ShareCardsUI.cs(77,118): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1886:Assets/Touchline/Runtime/CupDrawUI.cs(35,38): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1887:Assets/Touchline/Runtime/CupDrawUI.cs(36,115): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1888:Assets/Touchline/Runtime/CupDrawUI.cs(39,66): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1889:Assets/Touchline/Runtime/CupDrawUI.cs(44,60): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1890:Assets/Touchline/Runtime/CupDrawUI.cs(60,105): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1891:Assets/Touchline/Runtime/CupDrawUI.cs(61,43): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1892:Assets/Touchline/Runtime/CupDrawUI.cs(63,82): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1893:Assets/Touchline/Runtime/CupDrawUI.cs(67,65): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1894:Assets/Touchline/Runtime/CupDrawUI.cs(72,125): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1895:Assets/Touchline/Runtime/CupDrawUI.cs(79,43): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1896:Assets/Touchline/Runtime/DataEditorUI.cs(20,102): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1897:Assets/Touchline/Runtime/DataEditorUI.cs(20,200): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1898:Assets/Touchline/Runtime/DataEditorUI.cs(22,66): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1899:Assets/Touchline/Runtime/DataEditorUI.cs(24,247): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1900:Assets/Touchline/Runtime/DataEditorUI.cs(36,166): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1901:Assets/Touchline/Runtime/DataEditorUI.cs(54,189): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1902:Assets/Touchline/Runtime/DataEditorUI.cs(123,222): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1903:Assets/Touchline/Runtime/ShareCardsUI.cs(73,111): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1904:Assets/Touchline/Runtime/ShareCardsUI.cs(75,66): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1905:Assets/Touchline/Runtime/ShareCardsUI.cs(77,118): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1911:Assets/Touchline/Runtime/CupDrawUI.cs(35,38): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1912:Assets/Touchline/Runtime/CupDrawUI.cs(36,115): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1913:Assets/Touchline/Runtime/CupDrawUI.cs(39,66): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1914:Assets/Touchline/Runtime/CupDrawUI.cs(44,60): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1915:Assets/Touchline/Runtime/CupDrawUI.cs(60,105): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1916:Assets/Touchline/Runtime/CupDrawUI.cs(61,43): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1917:Assets/Touchline/Runtime/CupDrawUI.cs(63,82): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1918:Assets/Touchline/Runtime/CupDrawUI.cs(67,65): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1919:Assets/Touchline/Runtime/CupDrawUI.cs(72,125): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1920:Assets/Touchline/Runtime/CupDrawUI.cs(79,43): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1921:Assets/Touchline/Runtime/DataEditorUI.cs(20,102): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1922:Assets/Touchline/Runtime/DataEditorUI.cs(20,200): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1923:Assets/Touchline/Runtime/DataEditorUI.cs(22,66): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1925:Assets/Touchline/Runtime/DataEditorUI.cs(24,247): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1926:Assets/Touchline/Runtime/DataEditorUI.cs(36,166): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1927:Assets/Touchline/Runtime/DataEditorUI.cs(54,189): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1928:Assets/Touchline/Runtime/DataEditorUI.cs(123,222): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1929:Assets/Touchline/Runtime/ShareCardsUI.cs(73,111): error CS0029: Cannot implicitly convert type 'UnityEngine.Color32' to 'UnityEngine.UIElements.StyleColor'
+1930:Assets/Touchline/Runtime/ShareCardsUI.cs(75,66): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1931:Assets/Touchline/Runtime/ShareCardsUI.cs(77,118): error CS0119: 'TouchlineApp.Position(VisualElement, Slot)' is a method, which is not valid in the given context
+1933:Scripts have compiler errors.
+1936:Scripts have compiler errors.
