@@ -1,0 +1,11 @@
+# 3 tests en échec
+## Touchline.Tests.CompactDatabaseTests.DecodedDatabaseIsIdenticalToTheJson
+  msg: base compacte differente du JSON : db.players[32].evidence : valeur != null Expected: null But was: "db.players[32].evidence : valeur != null"
+  at: at Touchline.Tests.CompactDatabaseTests.DecodedDatabaseIsIdenticalToTheJson () [0x000f6] @EditMode/CompactDatabaseTests.cs:39
+  out: chargement base : json 2334 ms, compact 692 ms ; 28195 joueurs |
+## Touchline.Tests.LaunchCareerStorageTests.NewCatalogueContainsImportedPlayersWithoutFictionalExtension
+  msg: Expected: True But was: False
+  at: at Touchline.Tests.LaunchCareerStorageTests.NewCatalogueContainsImportedPlayersWithoutFictionalExtension () [0x00150] @EditMode/LaunchCareerStorageTests.cs:28
+## Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty
+  msg: Expected: 11520 But was: 13040
+  at: at Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty () [0x000f5] @EditMode/MotionTests.cs:17
