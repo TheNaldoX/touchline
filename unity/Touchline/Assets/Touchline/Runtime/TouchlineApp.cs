@@ -129,10 +129,6 @@ namespace Touchline
         {
             foreach(var spec in new[]{new[]{0f,50f,100f,.2f},new[]{21f,0f,58f,16f},new[]{21f,84f,58f,16f},new[]{39f,42f,22f,16f}}){var line=new VisualElement();line.pickingMode=PickingMode.Ignore;line.style.position=UnityEngine.UIElements.Position.Absolute;line.style.left=Length.Percent(spec[0]);line.style.top=Length.Percent(spec[1]);line.style.width=Length.Percent(spec[2]);line.style.height=Length.Percent(spec[3]);line.style.borderBottomWidth=line.style.borderTopWidth=line.style.borderLeftWidth=line.style.borderRightWidth=1;var color=new Color(.6f,.75f,.6f,.5f);line.style.borderBottomColor=line.style.borderTopColor=line.style.borderLeftColor=line.style.borderRightColor=color;if(spec[0]==39){line.style.borderBottomLeftRadius=line.style.borderBottomRightRadius=line.style.borderTopLeftRadius=line.style.borderTopRightRadius=50;}board.Add(line);}
         }
-        void AddSlider(VisualElement panel,string label,float value,Action<float> apply){var slider=new Slider(label,0,1){value=value};panel.Add(slider);slider.RegisterValueChangedCallback(e=>{apply(e.newValue);QueuePreferenceSave();});}
-        void AddToggle(VisualElement panel,string label,bool value,Action<bool> apply){var toggle=new Toggle(label){value=value};panel.Add(toggle);toggle.RegisterValueChangedCallback(e=>{apply(e.newValue);Save();});}
-        void Swap(int a,int b)=>Career.AssignTacticalPlayer(Database,a,Lineup[b]);
-        void ChoosePlayer(int index){selectedSlot=index;tacticalTab="Composition";Navigate("Tactique");}
         void Match()
         {
             if(Career.world!=null&&Career.match==null){ProfessionalMatchLobby();return;}

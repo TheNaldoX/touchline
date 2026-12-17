@@ -38,7 +38,7 @@ namespace Touchline.Tests
             Assert.IsFalse(c.world.fixtures.Any(f=>f.home=="c108"||f.away=="c108"||f.home=="c109"||f.away=="c109"));
         }
 
-        [Test] public void WorldwideIdentitiesKeepDatedBiographiesAndEstimatedFinanceLabels()
+        [Test, Category("Slow")] public void WorldwideIdentitiesKeepDatedBiographiesAndEstimatedFinanceLabels()
         {
             var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
             var worldLeagues=db.leagues.Where(l=>l.scoutingOnly).Select(l=>l.id).ToArray();
@@ -57,7 +57,7 @@ namespace Touchline.Tests
             Assert.IsTrue(worldClubs.All(c=>c.financeSource.StartsWith("Estimation")&&c.annualRevenue>=1200000));
         }
 
-        [Test] public void WorldwideStarsUseDatedAssessmentsWithoutCheapSalaryArbitrage()
+        [Test, Category("Slow")] public void WorldwideStarsUseDatedAssessmentsWithoutCheapSalaryArbitrage()
         {
             var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
             var messi=db.Find("45843");var ronaldo=db.Find("22774");var neymar=db.Find("132948");var wang=db.Find("365941");

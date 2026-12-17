@@ -9,7 +9,7 @@ namespace Touchline.Tests
     {
         [TestCase(0,33.55f)] [TestCase(0,-33.55f)]
         [TestCase(52.25f,12)] [TestCase(-52.25f,-12)]
-        public void AStationaryInPlayBallCanBeRecoveredBeyondFormationMargins(float x,float z)
+        [Category("Slow")] public void AStationaryInPlayBallCanBeRecoveredBeyondFormationMargins(float x,float z)
         {
             var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
             var clubs=db.clubs.Where(c=>c.playable).Take(2).ToArray();var career=new Career{club=clubs[0].id};

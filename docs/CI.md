@@ -7,6 +7,15 @@
 | Images, vidéos, captures d'interface | `film/<nom>` | 25 à 32 min (rendu) | `films/<nom>/` |
 | Fluidité sur émulateur | `qa/<nom>@<pack>` | | `films/qa-<nom>/` |
 | APK | `release/**`, tag `apk-*`, ou Run workflow | | artefact / Release |
+| Compilation + tests rapides seulement | `gh workflow run compile.yml -R TheNaldoX/touchline --ref <branche> -f name=<n> -f tests=true` | idem | idem |
+
+Workflows de données (ponctuels, sans effet sur le jeu, ne pas lancer deux workflows Wikipédia ensemble : 429) :
+`wikipedia-squads` (branche `squads/**`), `squad-resolve` / `squad-resolve-more` (`squads-resolve[-more]/**`), `open-data`, `efem-fetch`,
+`career-history`, `stadiums`, `polyhaven` (`polyhaven/**`) ; rejeu détaillé dans `docs/open-data.md` et `HANDOFF.md`.
+`runtime-tests` (`test/runtime-*`) : tests Runtime à la demande. `build-android` : APK. `match-film`, `qa-emulator` : voir lignes `film/` et `qa/` ci-dessus.
+
+Pull request : `gh pr create` est bloqué sur ce dépôt, utiliser `gh api repos/TheNaldoX/touchline/pulls -f title=… -f head=<branche> -f base=main -f body=…`
+(fusion : `gh api -X PUT repos/TheNaldoX/touchline/pulls/<n>/merge -f merge_method=merge`).
 
 Les tests EditMode tournent aussi à chaque push sur `main` (+~17 min, sans bloquer la compilation : `continue-on-error`) ; ils durent ~26 min au total.
 
