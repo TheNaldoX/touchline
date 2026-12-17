@@ -1,5 +1,6 @@
 # HANDOFF — Touchline
 Lire AGENTS.md. Une tâche/branche/PR ; une Unity locale OU CI, aucun Assets modifié pendant compilation/test/capture/build. Aucun nouvel agent. Préserver sauvegardes/APK/pack privé. Ne jamais imprimer database.json (132Mo).
+Base : source `database.json`, dérivé `database-compact.bytes` (chargé par TouchlineCatalogue) ; après toute édition de database.json, `dotnet run -c Release --project tools/DbCompact` (docs/DATABASE-FORMAT.md).
 
 ## Demande / état
 Six chantiers : caméra, IA/tactique, équilibre multi-graines, contacts/clips adaptés, U19 réels, 196échecs puis consolidation main. Aucun joueur fictif initial. Automation PAUSED. Quota69% utilisé ; réserver livraison à95%. Main non fusionnée, PR146–178 empilées draft. APK0.71 préservée ; APK0.72 publiée.
