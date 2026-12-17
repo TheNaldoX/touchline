@@ -23,7 +23,7 @@ jobs:
         run: |
           l="${{ inputs.leagues }}"
           if [ -z "$l" ] && [ "${GITHUB_EVENT_NAME}" = push ]; then n="${GITHUB_REF_NAME#squads/}"; case "$n" in all*) ;; *) l="$(echo "$n" | tr "+" " ")";; esac; fi
-          if [ -n "$l" ]; then echo "batches=[\"$l\"]" >> "$GITHUB_OUTPUT"
+          if [ -n "$l" ]; then echo "batches=$(python3 -c 'import json,sys; print(json.dumps([b.strip() for b in sys.argv[1].split(";") if b.strip()]))' "$l")" >> "$GITHUB_OUTPUT"   # lots separes par ;
           else echo 'batches=["fra.1 fra.2 por.1","eng.1 eng.2 ned.1","esp.1 esp.2 bel.1","ger.1 ger.2 tur.1","ita.1 ita.2 sco.1"]' >> "$GITHUB_OUTPUT"; fi
   fetch:
     needs: plan
@@ -73,7 +73,7 @@ jobs:
       - name: Publier sur data/open-data (commits normaux, jamais de force-push)
         run: |
           git clone -q --branch data/open-data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" dd
-          n=wikipedia-squads; [ "$(ls -d parts/*/ | wc -l)" -ge 5 ] || n="wikipedia-squads-partial-${GITHUB_REF_NAME//\//-}"
+          n=wikipedia-squads; [ -z "${{ inputs.leagues }}" ] && [ "$(ls -d parts/*/ | wc -l)" -ge 5 ] || n="wikipedia-squads-partial-${GITHUB_REF_NAME//\//-}"
           mkdir -p dd/squads; cp wikipedia-squads.json "dd/squads/$n.json"; cp fetch.log "dd/squads/$n.log"
           git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
           git -C dd add -A; git -C dd commit -qm "wikipedia-squads ${{ github.run_id }}" || exit 0; git -C dd push -q origin data/open-data
