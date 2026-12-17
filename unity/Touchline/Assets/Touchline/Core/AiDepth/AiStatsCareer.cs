@@ -8,7 +8,7 @@ namespace Touchline.Core
     // Saison en cours : un dictionnaire en mémoire, écrit en chaînes compactes (AiDepthState.statRows) à la sauvegarde ; saisons passées : agrégats compacts.
     public partial class Career
     {
-        public const int AiStatsArchiveSeasons=3,AiStatsArchiveMinApps=3,AwardYoungMaxAge=21,AwardMinAppsShare=40,AwardsKept=6;
+        public const int AiStatsArchiveSeasons=8,AiStatsArchiveMinApps=3,AwardYoungMaxAge=21,AwardMinAppsShare=40,AwardsKept=6;
         public const float AwardGoalWeight=.04f,AwardAssistWeight=.03f,AwardCleanSheetWeight=.02f;   // pondération de la note moyenne pour le meilleur joueur
         [NonSerialized] Dictionary<string,PlayerStatLine> aiLive;[NonSerialized] bool aiLiveDirty;
 
