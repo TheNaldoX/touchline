@@ -7,7 +7,7 @@ namespace Touchline
     // le ralenti d'un but (la tribune continue de célébrer).
     public sealed partial class MatchArena
     {
-        CrowdReaction crowdReaction;StadiumFlags flags;ContactShadows contactShadows;Texture2D contactTexture;
+        NightFlashes nightFlashes;CrowdReaction crowdReaction;StadiumFlags flags;ContactShadows contactShadows;Texture2D contactTexture;
         const int ContactCasters=23; // 22 joueurs + ballon
         public CrowdReaction CrowdLife=>crowdReaction;
         void BuildAtmosphere(Mesh crowd,CrowdRig rig,Material[] crowdMaterials)
@@ -83,7 +83,7 @@ namespace Touchline
             crowdReaction.Observe(Simulation,!QuietPresentation);upperReaction?.Observe(Simulation,!QuietPresentation);
             if(QuietPresentation)return;
             crowdReaction.Advance(frameDelta);upperReaction?.Advance(frameDelta);flags.Advance(frameDelta,crowdReaction.Excitement(0));
-            crowdCards?.Advance(frameDelta,crowdReaction.Excitement(0),crowdReaction.Excitement(1));
+            crowdCards?.Advance(frameDelta,crowdReaction.Excitement(0),crowdReaction.Excitement(1));nightFlashes?.Advance(frameDelta,Mathf.Max(crowdReaction.Excitement(0),crowdReaction.Excitement(1)));
         }
     }
 }
