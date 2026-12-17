@@ -149,6 +149,7 @@ namespace NUnit.Framework
         public static void DoesNotThrow(TestDelegate d, string msg = null, params object[] args) { try { d(); } catch (Exception e) { Fail0("exception " + e.GetType().Name + ": " + e.Message, msg, args); } }
     }
     public delegate void TestDelegate();
+    public static class TestContext { public static void WriteLine(string s) => System.Console.WriteLine(s); }
     public static class CollectionAssert
     {
         public static void AreEqual(IEnumerable e, IEnumerable a, string msg = null, params object[] args) => Assert.AreEqual(e, a, msg, args);
