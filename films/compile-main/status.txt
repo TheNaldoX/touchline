@@ -1,6 +1,6 @@
 compile=success
 tests=cancelled
 cache_exact_hit=true
-duree_s=2568
-commit=a699f1a
+duree_s=1096
+commit=4ee2ca3
 erreurs_cs=0
