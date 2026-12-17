@@ -5,6 +5,8 @@ namespace Touchline
 {
     public static class FootballBootMesh
     {
+        /// <summary>Longueur de référence du chausson (m) pour la stature du maillage source.</summary>
+        public const float Length=.29f;
         static Mesh shared;
         public static Mesh Shared
         {
@@ -12,7 +14,8 @@ namespace Touchline
                 if(shared!=null)return shared;
                 // Rounded sections: heel/collar, instep, toe and toe cap.
                 // The collar overlaps the sock around the ankle joint.
-                float[] z={-.07f,.025f,.15f,.22f},width={.044f,.057f,.056f,.025f},top={.105f,.075f,.012f,-.004f};
+                // Longueur .29 m pour une stature de 1,82 m (~28,7 cm à 1,80 m, empreinte au sol inchangée), largeur max ~.10 m, hauteur au cou-de-pied ~.10 m.
+                float[] z={-.07f,.025f,.15f,.22f},width={.040f,.050f,.048f,.022f},top={.095f,.035f,-.012f,-.02f};
                 var vertices=new Vector3[34];var triangles=new List<int>(192);
                 for(int section=0;section<4;section++)for(int edge=0;edge<8;edge++){
                     float angle=edge*Mathf.PI/4;float middle=(top[section]-.065f)*.5f,half=(top[section]+.065f)*.5f;
