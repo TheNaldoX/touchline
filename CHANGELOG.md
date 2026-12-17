@@ -1,3 +1,4 @@
+- Remplaçants (`feat/remplacants`) : trois remplaçants en chasubles jaunes qui s échauffent le long de la touche (`BenchWarmup`, aller-retours à 5 m/s au plus, hors du terrain) ; tests `BenchWarmupTests`.
 - Arbitre (`feat/arbitre`) : arbitre central procédural en noir (`PlayerView` hors des 22 acteurs), qui suit le jeu en diagonale à vitesse et accélération bornées (`RefereeMovement`) ; tests `RefereeMovementTests`.
 - Gardiens, plongeons (`feat/anim-plongeons`) : le tronc s incurve vers le ballon pendant le plongeon (9° au maximum, avant la prise) puis se plie de 3° à la réception (`KeeperDiveStretch`) ; tests `KeeperDiveStretchTests`.
 - Gardiens, pas chassés (`feat/anim-gardien`) : le buste penche et les pieds s écartent dans le sens du déplacement latéral (`KeeperShuffle`, 6° et 4 cm maximum, pondérés par la vigilance) ; tests `KeeperShuffleTests`.
