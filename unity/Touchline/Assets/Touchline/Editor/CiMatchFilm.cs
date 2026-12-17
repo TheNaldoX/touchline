@@ -211,6 +211,9 @@ namespace Touchline.Editor
                          if(near>=0&&arena.PlayerVisual(near)!=null)desired=NearbyCentroid(arena,sim,near,null);}}
                     for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v==null||sim.State.actors[k].sentOff)continue;var clipSeen=v.MecanimGestureClip;if(clipSeen==null&&sim.State.actors[k].action=="idle"&&sim.State.actors[k].velocity.Length<.3f)clipSeen="(attente) "+v.MecanimIdleVariant;if(clipSeen==null)continue;clipUsage.TryGetValue(clipSeen,out var n);clipUsage[clipSeen]=n+1;
                         if(sim.State.actors[k].id==focusId)focusTrace.AppendLine(FormattableString.Invariant($"{i}\t{sim.State.actors[k].action}\t{clipSeen}\t{sim.State.actors[k].velocity.Length:F2}\t{v.transform.eulerAngles.y:F0}"));}
+                    // Plans d'officiels (film/…banc…, film/…arbitre…) : la caméra suit les remplaçants à l'échauffement ou l'arbitre.
+                    if(Arg("-touchlineFilmFocus","")=="bench")desired=new Vector3(BenchWarmup.CentreX,.9f,BenchWarmup.TouchlineZ);
+                    else if(Arg("-touchlineFilmFocus","")=="referee"&&arena.RefereePosition.HasValue)desired=arena.RefereePosition.Value+Vector3.up*.9f;
                     focus=i==0?desired:Vector3.SmoothDamp(focus,desired,ref focusVelocity,.35f,40,1f/Fps);
                     {var heads=new List<Vector3>(22);for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v!=null&&!sim.State.actors[k].sentOff)heads.Add(v.transform.position);}
                      var basePosition=new Vector3(focus.x,3.4f,Mathf.Max(focus.z-12,-40));float wantedBack=BroadcastFraming.NearCameraBackoff(basePosition,focus,heads);followBack=i==0?wantedBack:Mathf.SmoothDamp(followBack,wantedBack,ref followBackVelocity,.3f,20,1f/Fps);basePosition.z-=followBack;float wantedHeight=BroadcastFraming.ClearOccluders(basePosition,focus,heads,3.4f);
