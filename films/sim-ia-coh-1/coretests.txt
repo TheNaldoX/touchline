@@ -1,0 +1,3 @@
+
+1627/1627 tests réussis en 39s
+exit=0

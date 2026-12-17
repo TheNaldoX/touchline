@@ -1,0 +1,307 @@
+Matchs équilibrés (écart < 1.5 pts) : 100 affiches, graine 1. Consigne du club dirigé : 0.2 → 0.8, le reste par défaut. IC95 apparié indicatif.
+
+### Mentalité 0.2 → 0.8
+| Mesure | Bas | Haut | Différence ± IC95 | Sens |
+|---|---:|---:|---:|---|
+| Buts pour | 1.36 | 1.34 | -0.02 ± 0.29 | non concluant |
+| Buts contre | 0.99 | 1.19 | 0.20 ± 0.29 | non concluant |
+| Différence de buts | 0.37 | 0.15 | -0.22 ± 0.37 | non concluant |
+| xG pour | 1.28 | 1.60 | 0.32 ± 0.17 | hausse |
+| xG contre | 1.09 | 1.20 | 0.11 ± 0.14 | non concluant |
+| Tirs pour | 10.88 | 15.02 | 4.14 ± 1.05 | hausse |
+| Tirs contre | 9.62 | 11.73 | 2.11 ± 0.88 | hausse |
+| Possession % | 53.04 | 53.53 | 0.49 ± 1.07 | non concluant |
+| Passes réussies % | 79.17 | 77.16 | -2.01 ± 0.62 | baisse |
+| Centres | 22.14 | 25.03 | 2.89 ± 1.68 | hausse |
+| Passes profondeur subies | 5.93 | 13.59 | 7.66 ± 0.97 | hausse |
+| Hors-jeu adverses | 1.82 | 2.80 | 0.98 ± 0.42 | hausse |
+| Récupérations | 96.89 | 103.19 | 6.30 ± 2.35 | hausse |
+| Récupérations hautes | 13.73 | 18.80 | 5.07 ± 1.42 | hausse |
+| Fautes | 10.51 | 8.91 | -1.60 ± 0.84 | baisse |
+| Condition finale % | 91.95 | 92.65 | 0.70 ± 0.18 | hausse |
+| Distance courue km | 101.12 | 93.79 | -7.33 ± 1.78 | baisse |
+| Tirs >20 m | 2.04 | 5.09 | 3.05 ± 0.52 | hausse |
+| xG >20 m | 0.08 | 0.15 | 0.07 ± 0.02 | hausse |
+| Buts >20 m | 0.16 | 0.17 | 0.01 ± 0.11 | non concluant |
+| xG <=20 m | 1.20 | 1.45 | 0.24 ± 0.16 | hausse |
+| Buts <=20 m | 1.13 | 1.09 | -0.04 ± 0.27 | non concluant |
+| Contre-attaques subies | 0.74 | 0.75 | 0.01 ± 0.25 | non concluant |
+| Tirs sur contre subis | 0.02 | 0.08 | 0.06 ± 0.05 | hausse |
+| Profondeur adv. contrôlées | 2.95 | 7.57 | 4.62 ± 0.62 | hausse |
+| Profondeur adv. hors-jeu | 0.54 | 1.28 | 0.74 ± 0.28 | hausse |
+| Profondeur adv. coupées | 1.76 | 3.10 | 1.34 ± 0.50 | hausse |
+| Profondeur adv. puis tir 5 s | 0.20 | 0.79 | 0.59 ± 0.21 | hausse |
+| Profondeur adv. contrôlées loin | 2.70 | 7.03 | 4.33 ± 0.60 | hausse |
+### Pressing 0.2 → 0.8
+| Mesure | Bas | Haut | Différence ± IC95 | Sens |
+|---|---:|---:|---:|---|
+| Buts pour | 1.14 | 1.40 | 0.26 ± 0.30 | non concluant |
+| Buts contre | 1.34 | 1.04 | -0.30 ± 0.30 | baisse |
+| Différence de buts | -0.20 | 0.36 | 0.56 ± 0.46 | hausse |
+| xG pour | 1.10 | 1.52 | 0.41 ± 0.16 | hausse |
+| xG contre | 1.38 | 0.97 | -0.40 ± 0.14 | baisse |
+| Tirs pour | 10.19 | 13.67 | 3.48 ± 0.99 | hausse |
+| Tirs contre | 14.50 | 9.26 | -5.24 ± 0.94 | baisse |
+| Possession % | 47.37 | 52.78 | 5.41 ± 1.06 | hausse |
+| Passes réussies % | 78.01 | 77.57 | -0.44 ± 0.51 | non concluant |
+| Centres | 20.13 | 24.43 | 4.30 ± 1.65 | hausse |
+| Passes profondeur subies | 7.15 | 7.53 | 0.38 ± 0.95 | non concluant |
+| Hors-jeu adverses | 1.85 | 1.53 | -0.32 ± 0.34 | non concluant |
+| Récupérations | 95.00 | 103.64 | 8.64 ± 2.05 | hausse |
+| Récupérations hautes | 9.23 | 17.63 | 8.40 ± 1.27 | hausse |
+| Fautes | 9.66 | 11.81 | 2.15 ± 0.91 | hausse |
+| Condition finale % | 96.31 | 87.92 | -8.40 ± 0.20 | baisse |
+| Distance courue km | 99.93 | 99.35 | -0.58 ± 1.72 | non concluant |
+| Tirs >20 m | 2.83 | 3.71 | 0.88 ± 0.53 | hausse |
+| xG >20 m | 0.09 | 0.12 | 0.03 ± 0.02 | hausse |
+| Buts >20 m | 0.14 | 0.06 | -0.08 ± 0.08 | non concluant |
+| xG <=20 m | 1.01 | 1.39 | 0.39 ± 0.16 | hausse |
+| Buts <=20 m | 0.95 | 1.24 | 0.29 ± 0.28 | hausse |
+| Contre-attaques subies | 0.55 | 0.57 | 0.02 ± 0.21 | non concluant |
+| Tirs sur contre subis | 0.09 | 0.04 | -0.05 ± 0.06 | non concluant |
+| Profondeur adv. contrôlées | 3.66 | 3.55 | -0.11 ± 0.59 | non concluant |
+| Profondeur adv. hors-jeu | 0.77 | 0.49 | -0.28 ± 0.21 | baisse |
+| Profondeur adv. coupées | 1.96 | 2.61 | 0.65 ± 0.49 | hausse |
+| Profondeur adv. puis tir 5 s | 0.42 | 0.29 | -0.13 ± 0.18 | non concluant |
+| Profondeur adv. contrôlées loin | 3.12 | 3.19 | 0.07 ± 0.54 | non concluant |
+### Ligne 0.2 → 0.8
+| Mesure | Bas | Haut | Différence ± IC95 | Sens |
+|---|---:|---:|---:|---|
+| Buts pour | 1.35 | 1.48 | 0.13 ± 0.30 | non concluant |
+| Buts contre | 1.18 | 0.99 | -0.19 ± 0.27 | non concluant |
+| Différence de buts | 0.17 | 0.49 | 0.32 ± 0.38 | non concluant |
+| xG pour | 1.36 | 1.52 | 0.16 ± 0.16 | hausse |
+| xG contre | 1.33 | 1.05 | -0.29 ± 0.16 | baisse |
+| Tirs pour | 11.80 | 13.69 | 1.89 ± 1.06 | hausse |
+| Tirs contre | 12.72 | 9.90 | -2.82 ± 1.00 | baisse |
+| Possession % | 50.74 | 56.47 | 5.72 ± 1.04 | hausse |
+| Passes réussies % | 77.87 | 77.18 | -0.68 ± 0.57 | baisse |
+| Centres | 21.41 | 25.58 | 4.17 ± 1.67 | hausse |
+| Passes profondeur subies | 5.22 | 12.43 | 7.21 ± 1.15 | hausse |
+| Hors-jeu adverses | 1.34 | 2.79 | 1.45 ± 0.37 | hausse |
+| Récupérations | 100.82 | 106.40 | 5.58 ± 2.37 | hausse |
+| Récupérations hautes | 13.56 | 18.64 | 5.08 ± 1.16 | hausse |
+| Fautes | 10.02 | 8.75 | -1.27 ± 0.80 | baisse |
+| Condition finale % | 92.01 | 92.57 | 0.56 ± 0.18 | hausse |
+| Distance courue km | 100.84 | 93.68 | -7.16 ± 1.73 | baisse |
+| Tirs >20 m | 3.02 | 3.38 | 0.36 ± 0.53 | non concluant |
+| xG >20 m | 0.10 | 0.11 | 0.00 ± 0.02 | non concluant |
+| Buts >20 m | 0.08 | 0.11 | 0.03 ± 0.08 | non concluant |
+| xG <=20 m | 1.25 | 1.42 | 0.16 ± 0.16 | hausse |
+| Buts <=20 m | 1.19 | 1.33 | 0.14 ± 0.29 | non concluant |
+| Contre-attaques subies | 0.62 | 0.66 | 0.04 ± 0.24 | non concluant |
+| Tirs sur contre subis | 0.12 | 0.09 | -0.03 ± 0.09 | non concluant |
+| Profondeur adv. contrôlées | 2.83 | 5.43 | 2.60 ± 0.68 | hausse |
+| Profondeur adv. hors-jeu | 0.41 | 1.19 | 0.78 ± 0.22 | hausse |
+| Profondeur adv. coupées | 1.31 | 4.07 | 2.76 ± 0.63 | hausse |
+| Profondeur adv. puis tir 5 s | 0.12 | 0.50 | 0.38 ± 0.16 | hausse |
+| Profondeur adv. contrôlées loin | 2.42 | 4.93 | 2.51 ± 0.67 | hausse |
+### Largeur 0.2 → 0.8
+| Mesure | Bas | Haut | Différence ± IC95 | Sens |
+|---|---:|---:|---:|---|
+| Buts pour | 1.54 | 1.31 | -0.23 ± 0.33 | non concluant |
+| Buts contre | 1.16 | 1.03 | -0.13 ± 0.28 | non concluant |
+| Différence de buts | 0.38 | 0.28 | -0.10 ± 0.42 | non concluant |
+| xG pour | 1.53 | 1.40 | -0.12 ± 0.16 | non concluant |
+| xG contre | 1.08 | 1.10 | 0.02 ± 0.13 | non concluant |
+| Tirs pour | 19.60 | 12.76 | -6.84 ± 1.33 | baisse |
+| Tirs contre | 9.91 | 9.86 | -0.05 ± 0.84 | non concluant |
+| Possession % | 49.78 | 50.56 | 0.78 ± 1.08 | non concluant |
+| Passes réussies % | 78.86 | 77.09 | -1.76 ± 0.55 | baisse |
+| Centres | 8.75 | 27.44 | 18.69 ± 1.66 | hausse |
+| Passes profondeur subies | 7.24 | 6.47 | -0.77 ± 1.04 | non concluant |
+| Hors-jeu adverses | 1.98 | 1.74 | -0.24 ± 0.32 | non concluant |
+| Récupérations | 101.83 | 100.26 | -1.57 ± 2.00 | non concluant |
+| Récupérations hautes | 14.87 | 16.01 | 1.14 ± 1.19 | non concluant |
+| Fautes | 9.75 | 10.25 | 0.50 ± 0.77 | non concluant |
+| Condition finale % | 92.01 | 92.16 | 0.15 ± 0.19 | non concluant |
+| Distance courue km | 98.49 | 99.70 | 1.21 ± 1.45 | non concluant |
+| Tirs >20 m | 8.17 | 3.33 | -4.84 ± 0.80 | baisse |
+| xG >20 m | 0.31 | 0.11 | -0.19 ± 0.03 | baisse |
+| Buts >20 m | 0.41 | 0.09 | -0.32 ± 0.15 | baisse |
+| xG <=20 m | 1.22 | 1.29 | 0.07 ± 0.16 | non concluant |
+| Buts <=20 m | 1.09 | 1.16 | 0.07 ± 0.29 | non concluant |
+| Contre-attaques subies | 0.46 | 0.61 | 0.15 ± 0.23 | non concluant |
+| Tirs sur contre subis | 0.02 | 0.10 | 0.08 ± 0.07 | hausse |
+| Profondeur adv. contrôlées | 3.47 | 3.12 | -0.35 ± 0.57 | non concluant |
+| Profondeur adv. hors-jeu | 0.79 | 0.62 | -0.17 ± 0.20 | non concluant |
+| Profondeur adv. coupées | 2.06 | 1.87 | -0.19 ± 0.49 | non concluant |
+| Profondeur adv. puis tir 5 s | 0.18 | 0.20 | 0.02 ± 0.12 | non concluant |
+| Profondeur adv. contrôlées loin | 3.07 | 2.78 | -0.29 ± 0.54 | non concluant |
+### Rythme 0.2 → 0.8
+| Mesure | Bas | Haut | Différence ± IC95 | Sens |
+|---|---:|---:|---:|---|
+| Buts pour | 1.44 | 1.30 | -0.14 ± 0.28 | non concluant |
+| Buts contre | 0.96 | 1.04 | 0.08 ± 0.25 | non concluant |
+| Différence de buts | 0.48 | 0.26 | -0.22 ± 0.42 | non concluant |
+| xG pour | 1.43 | 1.39 | -0.04 ± 0.17 | non concluant |
+| xG contre | 1.07 | 1.11 | 0.04 ± 0.13 | non concluant |
+| Tirs pour | 12.66 | 12.75 | 0.09 ± 1.06 | non concluant |
+| Tirs contre | 10.05 | 10.74 | 0.69 ± 0.77 | non concluant |
+| Possession % | 52.92 | 47.88 | -5.04 ± 1.05 | baisse |
+| Passes réussies % | 78.31 | 76.51 | -1.80 ± 0.54 | baisse |
+| Centres | 25.41 | 21.06 | -4.35 ± 1.51 | baisse |
+| Passes profondeur subies | 7.18 | 6.43 | -0.75 ± 1.01 | non concluant |
+| Hors-jeu adverses | 1.86 | 1.86 | 0.00 ± 0.35 | non concluant |
+| Récupérations | 98.71 | 101.99 | 3.28 ± 2.09 | hausse |
+| Récupérations hautes | 16.10 | 14.76 | -1.34 ± 1.08 | baisse |
+| Fautes | 11.25 | 11.22 | -0.03 ± 0.92 | non concluant |
+| Condition finale % | 92.14 | 92.10 | -0.04 ± 0.17 | non concluant |
+| Distance courue km | 99.24 | 99.58 | 0.35 ± 1.45 | non concluant |
+| Tirs >20 m | 3.14 | 3.71 | 0.57 ± 0.47 | hausse |
+| xG >20 m | 0.11 | 0.13 | 0.02 ± 0.02 | hausse |
+| Buts >20 m | 0.10 | 0.15 | 0.05 ± 0.10 | non concluant |
+| xG <=20 m | 1.32 | 1.27 | -0.06 ± 0.17 | non concluant |
+| Buts <=20 m | 1.24 | 1.12 | -0.12 ± 0.26 | non concluant |
+| Contre-attaques subies | 0.59 | 0.49 | -0.10 ± 0.20 | non concluant |
+| Tirs sur contre subis | 0.06 | 0.04 | -0.02 ± 0.07 | non concluant |
+| Profondeur adv. contrôlées | 3.41 | 3.22 | -0.19 ± 0.58 | non concluant |
+| Profondeur adv. hors-jeu | 0.60 | 0.60 | 0.00 ± 0.20 | non concluant |
+| Profondeur adv. coupées | 2.25 | 1.80 | -0.45 ± 0.48 | non concluant |
+| Profondeur adv. puis tir 5 s | 0.28 | 0.20 | -0.08 ± 0.16 | non concluant |
+| Profondeur adv. contrôlées loin | 3.04 | 2.81 | -0.23 ± 0.55 | non concluant |
+### Passes 0.2 → 0.8
+| Mesure | Bas | Haut | Différence ± IC95 | Sens |
+|---|---:|---:|---:|---|
+| Buts pour | 1.44 | 1.44 | 0.00 ± 0.30 | non concluant |
+| Buts contre | 1.07 | 1.10 | 0.03 ± 0.29 | non concluant |
+| Différence de buts | 0.37 | 0.34 | -0.03 ± 0.40 | non concluant |
+| xG pour | 1.35 | 1.32 | -0.03 ± 0.17 | non concluant |
+| xG contre | 1.17 | 1.09 | -0.07 ± 0.14 | non concluant |
+| Tirs pour | 11.16 | 12.02 | 0.86 ± 0.98 | non concluant |
+| Tirs contre | 10.78 | 10.14 | -0.64 ± 1.02 | non concluant |
+| Possession % | 51.51 | 46.67 | -4.84 ± 1.24 | baisse |
+| Passes réussies % | 79.06 | 72.84 | -6.22 ± 0.65 | baisse |
+| Centres | 18.65 | 24.53 | 5.88 ± 1.58 | hausse |
+| Passes profondeur subies | 5.75 | 6.47 | 0.72 ± 1.00 | non concluant |
+| Hors-jeu adverses | 1.80 | 1.99 | 0.19 ± 0.38 | non concluant |
+| Récupérations | 97.99 | 103.25 | 5.26 ± 2.08 | hausse |
+| Récupérations hautes | 13.08 | 15.76 | 2.68 ± 1.26 | hausse |
+| Fautes | 11.75 | 10.87 | -0.88 ± 0.92 | non concluant |
+| Condition finale % | 92.19 | 92.44 | 0.24 ± 0.15 | hausse |
+| Distance courue km | 98.24 | 96.60 | -1.64 ± 1.46 | baisse |
+| Tirs >20 m | 2.60 | 2.94 | 0.34 ± 0.45 | non concluant |
+| xG >20 m | 0.09 | 0.10 | 0.01 ± 0.02 | non concluant |
+| Buts >20 m | 0.09 | 0.14 | 0.05 ± 0.10 | non concluant |
+| xG <=20 m | 1.26 | 1.22 | -0.04 ± 0.17 | non concluant |
+| Buts <=20 m | 1.25 | 1.19 | -0.06 ± 0.28 | non concluant |
+| Contre-attaques subies | 0.49 | 0.50 | 0.01 ± 0.20 | non concluant |
+| Tirs sur contre subis | 0.04 | 0.04 | 0.00 ± 0.06 | non concluant |
+| Profondeur adv. contrôlées | 2.71 | 3.22 | 0.51 ± 0.53 | non concluant |
+| Profondeur adv. hors-jeu | 0.68 | 0.71 | 0.03 ± 0.25 | non concluant |
+| Profondeur adv. coupées | 1.85 | 1.78 | -0.07 ± 0.50 | non concluant |
+| Profondeur adv. puis tir 5 s | 0.13 | 0.18 | 0.05 ± 0.11 | non concluant |
+| Profondeur adv. contrôlées loin | 2.35 | 2.90 | 0.55 ± 0.51 | hausse |
+### Contre 0.2 → 0.8
+| Mesure | Bas | Haut | Différence ± IC95 | Sens |
+|---|---:|---:|---:|---|
+| Buts pour | 1.44 | 1.36 | -0.08 ± 0.32 | non concluant |
+| Buts contre | 1.11 | 1.21 | 0.10 ± 0.28 | non concluant |
+| Différence de buts | 0.33 | 0.15 | -0.18 ± 0.42 | non concluant |
+| xG pour | 1.46 | 1.42 | -0.04 ± 0.17 | non concluant |
+| xG contre | 1.06 | 1.37 | 0.31 ± 0.16 | hausse |
+| Tirs pour | 13.15 | 14.26 | 1.11 ± 1.04 | hausse |
+| Tirs contre | 10.27 | 11.12 | 0.85 ± 0.81 | hausse |
+| Possession % | 51.45 | 44.03 | -7.42 ± 1.09 | baisse |
+| Passes réussies % | 77.75 | 70.93 | -6.82 ± 0.73 | baisse |
+| Centres | 23.47 | 23.70 | 0.23 ± 1.73 | non concluant |
+| Passes profondeur subies | 6.91 | 6.78 | -0.13 ± 1.00 | non concluant |
+| Hors-jeu adverses | 1.93 | 1.92 | -0.01 ± 0.33 | non concluant |
+| Récupérations | 101.53 | 108.29 | 6.76 ± 2.24 | hausse |
+| Récupérations hautes | 16.08 | 16.21 | 0.13 ± 1.18 | non concluant |
+| Fautes | 10.55 | 10.73 | 0.18 ± 0.86 | non concluant |
+| Condition finale % | 92.07 | 92.22 | 0.15 ± 0.14 | hausse |
+| Distance courue km | 100.15 | 99.30 | -0.85 ± 1.46 | non concluant |
+| Tirs >20 m | 3.53 | 4.47 | 0.94 ± 0.48 | hausse |
+| xG >20 m | 0.11 | 0.14 | 0.02 ± 0.02 | hausse |
+| Buts >20 m | 0.07 | 0.20 | 0.13 ± 0.11 | hausse |
+| xG <=20 m | 1.34 | 1.28 | -0.06 ± 0.17 | non concluant |
+| Buts <=20 m | 1.29 | 1.11 | -0.18 ± 0.30 | non concluant |
+| Contre-attaques subies | 0.62 | 3.90 | 3.28 ± 0.50 | hausse |
+| Tirs sur contre subis | 0.04 | 0.11 | 0.07 ± 0.08 | non concluant |
+| Profondeur adv. contrôlées | 3.33 | 3.20 | -0.13 ± 0.54 | non concluant |
+| Profondeur adv. hors-jeu | 0.54 | 0.75 | 0.21 ± 0.21 | hausse |
+| Profondeur adv. coupées | 2.09 | 1.94 | -0.15 ± 0.53 | non concluant |
+| Profondeur adv. puis tir 5 s | 0.28 | 0.29 | 0.01 ± 0.16 | non concluant |
+| Profondeur adv. contrôlées loin | 2.87 | 2.71 | -0.16 ± 0.50 | non concluant |
+### DefenseCorner 0.2 → 0.8
+| Mesure | Bas | Haut | Différence ± IC95 | Sens |
+|---|---:|---:|---:|---|
+| Buts pour | 1.44 | 1.26 | -0.18 ± 0.23 | non concluant |
+| Buts contre | 1.11 | 1.23 | 0.12 ± 0.21 | non concluant |
+| Différence de buts | 0.33 | 0.03 | -0.30 ± 0.32 | non concluant |
+| xG pour | 1.46 | 1.37 | -0.09 ± 0.14 | non concluant |
+| xG contre | 1.06 | 1.19 | 0.13 ± 0.11 | hausse |
+| Tirs pour | 13.15 | 12.30 | -0.85 ± 0.86 | non concluant |
+| Tirs contre | 10.27 | 10.39 | 0.12 ± 0.75 | non concluant |
+| Possession % | 51.45 | 50.99 | -0.46 ± 0.70 | non concluant |
+| Passes réussies % | 77.75 | 77.84 | 0.10 ± 0.43 | non concluant |
+| Centres | 23.47 | 23.12 | -0.35 ± 1.27 | non concluant |
+| Passes profondeur subies | 6.91 | 6.63 | -0.28 ± 0.59 | non concluant |
+| Hors-jeu adverses | 1.93 | 1.80 | -0.13 ± 0.30 | non concluant |
+| Récupérations | 101.53 | 99.89 | -1.64 ± 1.80 | non concluant |
+| Récupérations hautes | 16.08 | 15.39 | -0.69 ± 1.00 | non concluant |
+| Fautes | 10.55 | 10.77 | 0.22 ± 0.66 | non concluant |
+| Condition finale % | 92.07 | 92.10 | 0.03 ± 0.12 | non concluant |
+| Distance courue km | 100.15 | 99.98 | -0.17 ± 1.14 | non concluant |
+| Tirs >20 m | 3.53 | 3.14 | -0.39 ± 0.37 | baisse |
+| xG >20 m | 0.11 | 0.10 | -0.01 ± 0.01 | baisse |
+| Buts >20 m | 0.07 | 0.08 | 0.01 ± 0.07 | non concluant |
+| xG <=20 m | 1.34 | 1.27 | -0.07 ± 0.14 | non concluant |
+| Buts <=20 m | 1.29 | 1.07 | -0.22 ± 0.21 | baisse |
+| Contre-attaques subies | 0.62 | 0.58 | -0.04 ± 0.17 | non concluant |
+| Tirs sur contre subis | 0.04 | 0.04 | 0.00 ± 0.05 | non concluant |
+| Profondeur adv. contrôlées | 3.33 | 3.23 | -0.10 ± 0.41 | non concluant |
+| Profondeur adv. hors-jeu | 0.54 | 0.59 | 0.05 ± 0.18 | non concluant |
+| Profondeur adv. coupées | 2.09 | 2.02 | -0.07 ± 0.32 | non concluant |
+| Profondeur adv. puis tir 5 s | 0.28 | 0.24 | -0.04 ± 0.11 | non concluant |
+| Profondeur adv. contrôlées loin | 2.87 | 2.81 | -0.06 ± 0.38 | non concluant |
+### DefenseCornerMixte 0.2 → 0.8
+| Mesure | Bas | Haut | Différence ± IC95 | Sens |
+|---|---:|---:|---:|---|
+| Buts pour | 1.44 | 1.41 | -0.03 ± 0.28 | non concluant |
+| Buts contre | 1.11 | 1.15 | 0.04 ± 0.21 | non concluant |
+| Différence de buts | 0.33 | 0.26 | -0.07 ± 0.33 | non concluant |
+| xG pour | 1.46 | 1.44 | -0.02 ± 0.14 | non concluant |
+| xG contre | 1.06 | 1.04 | -0.02 ± 0.10 | non concluant |
+| Tirs pour | 13.15 | 12.64 | -0.51 ± 0.80 | non concluant |
+| Tirs contre | 10.27 | 10.06 | -0.21 ± 0.73 | non concluant |
+| Possession % | 51.45 | 50.93 | -0.52 ± 0.77 | non concluant |
+| Passes réussies % | 77.75 | 77.60 | -0.15 ± 0.49 | non concluant |
+| Centres | 23.47 | 23.59 | 0.12 ± 1.46 | non concluant |
+| Passes profondeur subies | 6.91 | 6.96 | 0.05 ± 0.59 | non concluant |
+| Hors-jeu adverses | 1.93 | 1.95 | 0.02 ± 0.32 | non concluant |
+| Récupérations | 101.53 | 100.09 | -1.44 ± 1.77 | non concluant |
+| Récupérations hautes | 16.08 | 15.67 | -0.41 ± 0.94 | non concluant |
+| Fautes | 10.55 | 10.55 | 0.00 ± 0.78 | non concluant |
+| Condition finale % | 92.07 | 92.08 | 0.01 ± 0.14 | non concluant |
+| Distance courue km | 100.15 | 100.00 | -0.15 ± 1.29 | non concluant |
+| Tirs >20 m | 3.53 | 3.25 | -0.28 ± 0.34 | non concluant |
+| xG >20 m | 0.11 | 0.10 | -0.01 ± 0.01 | non concluant |
+| Buts >20 m | 0.07 | 0.14 | 0.07 ± 0.08 | non concluant |
+| xG <=20 m | 1.34 | 1.33 | -0.01 ± 0.14 | non concluant |
+| Buts <=20 m | 1.29 | 1.20 | -0.09 ± 0.25 | non concluant |
+| Contre-attaques subies | 0.62 | 0.60 | -0.02 ± 0.17 | non concluant |
+| Tirs sur contre subis | 0.04 | 0.02 | -0.02 ± 0.05 | non concluant |
+| Profondeur adv. contrôlées | 3.33 | 3.29 | -0.04 ± 0.39 | non concluant |
+| Profondeur adv. hors-jeu | 0.54 | 0.65 | 0.11 ± 0.17 | non concluant |
+| Profondeur adv. coupées | 2.09 | 2.03 | -0.06 ± 0.33 | non concluant |
+| Profondeur adv. puis tir 5 s | 0.28 | 0.20 | -0.08 ± 0.12 | non concluant |
+| Profondeur adv. contrôlées loin | 2.87 | 2.96 | 0.09 ± 0.38 | non concluant |
+Systèmes contre l'IA, 200 affiches équilibrées (écart < 1.5 pts), graine 1. Écart apparié au 4-3-3, IC95 indicatif.
+
+| Système | Buts pour | Buts contre | Diff. buts | xG diff. | Points/match | Écart points vs 4-3-3 ± IC95 | Signal |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 4-3-3 | 1.41 | 1.15 | 0.26 | 0.26 | 1.54 | 0.00 ± 0.00 | référence |
+| 4-4-2 | 1.07 | 0.99 | 0.08 | 0.16 | 1.37 | -0.17 ± 0.24 | ok |
+| 4-2-3-1 | 1.59 | 1.37 | 0.22 | 0.32 | 1.47 | -0.07 ± 0.24 | ok |
+| 3-4-2-1 | 1.68 | 1.33 | 0.34 | 0.21 | 1.55 | 0.01 ± 0.24 | ok |
+| 4-1-4-1 | 1.23 | 0.78 | 0.45 | 0.47 | 1.70 | 0.15 ± 0.24 | ok |
+| 4-3-1-2 | 2.12 | 1.08 | 1.03 | 0.79 | 1.94 | 0.39 ± 0.23 | domine ? |
+| 4-4-1-1 | 1.66 | 1.13 | 0.53 | 0.52 | 1.71 | 0.17 ± 0.24 | ok |
+| 4-1-2-1-2 | 1.92 | 0.97 | 0.95 | 0.65 | 2.03 | 0.48 ± 0.23 | domine ? |
+| 4-2-2-2 | 1.97 | 1.42 | 0.56 | 0.48 | 1.73 | 0.19 ± 0.25 | ok |
+| 3-5-2 | 1.04 | 1.09 | -0.05 | -0.17 | 1.35 | -0.19 ± 0.25 | ok |
+| 3-4-3 | 1.29 | 1.35 | -0.06 | -0.14 | 1.30 | -0.24 ± 0.25 | ok |
+| 5-3-2 | 0.63 | 1.04 | -0.41 | -0.38 | 1.04 | -0.50 ± 0.23 | faible ? |
+| 5-4-1 | 0.60 | 0.98 | -0.39 | -0.34 | 1.04 | -0.50 ± 0.23 | faible ? |
