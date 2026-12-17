@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.CompactSaveTests.CompactSaveIsMuchSmaller
+  msg: Expected: less than 86168 But was: 86728
+  at: at Touchline.Tests.CompactSaveTests.CompactSaveIsMuchSmaller () [0x0001d] @EditMode/CompactSaveTests.cs:51
