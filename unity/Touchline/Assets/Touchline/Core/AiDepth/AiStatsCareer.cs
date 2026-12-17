@@ -8,7 +8,7 @@ namespace Touchline.Core
     // Saison en cours : un dictionnaire en mémoire, écrit en chaînes compactes (AiDepthState.statRows) à la sauvegarde ; saisons passées : agrégats compacts.
     public partial class Career
     {
-        public const int AiStatsArchiveSeasons=3,AiStatsArchiveMinApps=3,AwardYoungMaxAge=21,AwardMinAppsShare=40,AwardsKept=6;
+        public const int AiStatsArchiveSeasons=8,AiStatsArchiveMinApps=3,AwardYoungMaxAge=21,AwardMinAppsShare=40,AwardsKept=6;
         public const float AwardGoalWeight=.04f,AwardAssistWeight=.03f,AwardCleanSheetWeight=.02f;   // pondération de la note moyenne pour le meilleur joueur
         [NonSerialized] Dictionary<string,PlayerStatLine> aiLive;[NonSerialized] bool aiLiveDirty;
 
@@ -27,15 +27,16 @@ namespace Touchline.Core
             if(world==null||aiLive==null||!aiLiveDirty)return;
             var d=AiDepth();d.statSeason=world.year;d.statRows=aiLive.Values.Select(AiStatCodec.Write).ToList();aiLiveDirty=false;
         }
-        void AiAddMatchLines(Database db,IEnumerable<PlayerMatchLine> lines,string clubId,bool estimated,bool league=false)
+        void AiAddMatchLines(Database db,IEnumerable<PlayerMatchLine> lines,string clubId,bool estimated,bool league=false,Fixture fixture=null)
         {
-            var live=AiLive();AiDepth().statSeason=world.year;
+            var live=AiLive();string comp=NoteComp(fixture);AiDepth().statSeason=world.year;
             foreach(var m in lines){
                 var p=db.Find(m.id);if(p==null)continue;string key=m.id+"|"+clubId;
                 if(!live.TryGetValue(key,out var l)){l=new PlayerStatLine{id=m.id,name=p.name,club=clubId,group=PlayerStats.Group(p.position),season=world.year};live[key]=l;}
                 l.apps++;l.minutes+=m.minutes;l.goals+=m.goals;l.assists+=m.assists;l.keyPasses+=m.keyPasses;l.yellows+=m.yellows;l.reds+=m.reds;l.saves+=m.saves;l.tackles+=m.tackles;
                 if(m.cleanSheet&&(l.group=="GK"||l.group=="DF"))l.cleanSheets++;l.ratingSum+=m.rating;l.estimated|=estimated;
                 if(league)AiDiscipline(p,m,l.yellows-m.yellows,l.yellows);
+                NoteAggregate(comp,m);
             }
             aiLiveDirty=true;
         }
@@ -45,14 +46,14 @@ namespace Touchline.Core
         void RecordAiFixtureStats(Database db,Fixture f,int homeRested,int awayRested)
         {
             if(f.league=="friendly"||world==null)return;
-            AiAddMatchLines(db,AiMatchStats.Estimate(SquadOf(db,f.home),f.hg,f.ag,homeRested,f.id+"/h",MixedIdentity),f.home,true,IsLeagueCompetition(f.league));
-            AiAddMatchLines(db,AiMatchStats.Estimate(SquadOf(db,f.away),f.ag,f.hg,awayRested,f.id+"/a",MixedIdentity),f.away,true,IsLeagueCompetition(f.league));
+            AiAddMatchLines(db,AiMatchStats.Estimate(SquadOf(db,f.home),f.hg,f.ag,homeRested,f.id+"/h",MixedIdentity),f.home,true,IsLeagueCompetition(f.league),f);
+            AiAddMatchLines(db,AiMatchStats.Estimate(SquadOf(db,f.away),f.ag,f.hg,awayRested,f.id+"/a",MixedIdentity),f.away,true,IsLeagueCompetition(f.league),f);
         }
         // Adversaire du club géré dans un match joué avec le moteur : lignes réelles.
         void RecordOpponentStats(Database db,Fixture f,List<PlayerMatchLine> lines)
         {
             if(lines==null||f.league=="friendly"||world==null)return;string opponent=f.home==club?f.away:f.home;
-            AiAddMatchLines(db,lines.Where(l=>db.Find(l.id)?.team==opponent),opponent,false);
+            AiAddMatchLines(db,lines.Where(l=>db.Find(l.id)?.team==opponent),opponent,false,false,f);
         }
 
         // ---- lectures ----
@@ -106,7 +107,7 @@ namespace Touchline.Core
         // ---- fin de saison : récompenses par championnat, archive compacte, courrier ----
         void AiStatsSeasonEnd(Database db)
         {
-            if(world==null)return;FlushAiStats();var d=AiDepth();var lines=SeasonStatLines(db);
+            if(world==null)return;FlushAiStats();NotesSeasonEnd();var d=AiDepth();var lines=SeasonStatLines(db);
             var owned=new List<SeasonAward>();
             foreach(var div in world.divisions){
                 var members=new HashSet<string>(div.clubs);var pool=lines.Where(l=>members.Contains(l.club)&&l.apps>0).ToList();if(pool.Count==0)continue;

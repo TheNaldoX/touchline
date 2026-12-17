@@ -27,24 +27,34 @@ namespace Touchline
                     var face=Vector3.Dot(n,ico[a])>0?new[]{a,b,c}:new[]{a,c,b};faces.Add(face);
                     for(int i=0;i<3;i++){neighbours[face[i]].Add(face[(i+1)%3]);neighbours[face[(i+1)%3]].Add(face[i]);}
                 }
-                var vertices=new List<Vector3>();var white=new List<int>();var black=new List<int>();
-                foreach(var f in faces){var polygon=new List<Vector3>();for(int i=0;i<3;i++){var a=ico[f[i]];var b=ico[f[(i+1)%3]];polygon.Add((a*2+b).normalized*.5f);polygon.Add((a+b*2).normalized*.5f);}Panel(polygon,vertices,white);}
+                var vertices=new List<Vector3>();var normals=new List<Vector3>();var white=new List<int>();var black=new List<int>();
+                foreach(var f in faces){var polygon=new List<Vector3>();for(int i=0;i<3;i++){var a=ico[f[i]];var b=ico[f[(i+1)%3]];polygon.Add((a*2+b).normalized*.5f);polygon.Add((a+b*2).normalized*.5f);}Panel(polygon,vertices,normals,white);}
                 for(int i=0;i<12;i++){
                     var polygon=new List<Vector3>();foreach(int other in neighbours[i])polygon.Add((ico[i]*2+ico[other]).normalized*.5f);
                     var normal=ico[i].normalized;var tangent=Vector3.ProjectOnPlane(polygon[0],normal).normalized;var bitangent=Vector3.Cross(normal,tangent);
-                    polygon.Sort((a,b)=>Mathf.Atan2(Vector3.Dot(a,bitangent),Vector3.Dot(a,tangent)).CompareTo(Mathf.Atan2(Vector3.Dot(b,bitangent),Vector3.Dot(b,tangent))));Panel(polygon,vertices,black);
+                    polygon.Sort((a,b)=>Mathf.Atan2(Vector3.Dot(a,bitangent),Vector3.Dot(a,tangent)).CompareTo(Mathf.Atan2(Vector3.Dot(b,bitangent),Vector3.Dot(b,tangent))));Panel(polygon,vertices,normals,black);
                 }
-                var normals=new List<Vector3>(vertices.Count);foreach(var v in vertices)normals.Add(v.normalized);
                 shared=new Mesh{name="Rounded 32-panel football"};shared.SetVertices(vertices);shared.SetNormals(normals);shared.subMeshCount=2;shared.SetTriangles(white,0);shared.SetTriangles(black,1);shared.RecalculateBounds();return shared;
             }
         }
-        static void Panel(List<Vector3> polygon,List<Vector3> vertices,List<int> indices)
+        // Coutures : le bord de chaque panneau s'enfonce de GrooveDepth (fraction du rayon) et sa normale penche vers le centre du panneau
+        // (panneau bombé, rainure ombrée entre deux panneaux) ; l'éclairage dessine les coutures sans texture.
+        const float GrooveDepth=.022f,GroovePower=5f,PuffTilt=.9f;
+        static void Panel(List<Vector3> polygon,List<Vector3> vertices,List<Vector3> normals,List<int> indices)
         {
+            int start=vertices.Count;
             var centre=Vector3.zero;foreach(var p in polygon)centre+=p;centre=centre.normalized*.5f;
             if(Vector3.Dot(Vector3.Cross(polygon[1]-polygon[0],polygon[2]-polygon[0]),centre)<0)polygon.Reverse();
             for(int i=0;i<polygon.Count;i++){
                 var a=centre;var b=polygon[i];var c=polygon[(i+1)%polygon.Count];var ab=(a+b).normalized*.5f;var bc=(b+c).normalized*.5f;var ca=(c+a).normalized*.5f;
                 Triangle(a,ab,ca,vertices,indices);Triangle(ab,b,bc,vertices,indices);Triangle(ca,bc,c,vertices,indices);Triangle(ab,bc,ca,vertices,indices);
+            }
+            var centreDirection=centre.normalized;float widest=.0001f;
+            for(int i=start;i<vertices.Count;i++)widest=Mathf.Max(widest,Vector3.Angle(vertices[i].normalized,centreDirection));
+            for(int i=start;i<vertices.Count;i++){
+                var direction=vertices[i].normalized;float edge=Mathf.Pow(Mathf.Clamp01(Vector3.Angle(direction,centreDirection)/widest),GroovePower);
+                vertices[i]=direction*.5f*(1-GrooveDepth*edge);
+                var inward=Vector3.ProjectOnPlane(centreDirection-direction,direction);normals.Add((direction+inward.normalized*PuffTilt*edge).normalized);
             }
         }
         static void Triangle(Vector3 a,Vector3 b,Vector3 c,List<Vector3> vertices,List<int> indices){int first=vertices.Count;vertices.Add(a);vertices.Add(b);vertices.Add(c);indices.Add(first);indices.Add(first+1);indices.Add(first+2);}

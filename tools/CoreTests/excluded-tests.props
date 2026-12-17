@@ -144,4 +144,5 @@
   <ExcludedTest Include="RealisticLookTests.cs" />
   <ExcludedTest Include="InterviewSetTests.cs" />
   <ExcludedTest Include="PhotoRealismTests.cs" />
+  <ExcludedTest Include="BroadcastLookTests.cs" />
 </ItemGroup></Project>

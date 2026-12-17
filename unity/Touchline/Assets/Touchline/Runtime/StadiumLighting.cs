@@ -18,7 +18,7 @@ namespace Touchline
         public const float SunElevation=36f;   // degrés au-dessus de l'horizon
         public const float SunYaw=-35f;        // degrés (rotation Y de la lumière)
         public const float SunIntensity=1.9f;  // même éclairement au sol qu'avant (1,5 à 48°)
-        public static readonly Color SunColor=new Color(1,.94f,.84f);
+        public static readonly Color SunColor=new Color(1,.92f,.80f); // soleil bas, plus chaud (ombres fraîches par l'ambiance du ciel)
         public static Quaternion SunRotation=>Quaternion.Euler(SunElevation,SunYaw,0);
 
         // Projecteurs : lumière principale haute, venant du côté caméra (visages éclairés).
@@ -109,6 +109,7 @@ namespace Touchline
             else Directional(parent,"Afternoon sun",SunRotation,SunIntensity,SunColor);
             return sky;
         }
+        public const float ShadowStrength=.9f; // 0–1 : ombres des joueurs et du ballon douces, jamais noires (l'ambiance les remplit)
         public const string FloodlightName="Floodlights";
         public static Quaternion FloodRotation(float yaw)=>Quaternion.Euler(FloodElevation,yaw,0);
         // Lacet (°) de la lumière des projecteurs pour une caméra qui regarde vers lookX (signe en x) :
@@ -131,7 +132,7 @@ namespace Touchline
         static void Directional(Transform parent,string name,Quaternion rotation,float intensity,Color color)
         {
             var light=new GameObject(name).AddComponent<Light>();light.transform.SetParent(parent,false);light.type=LightType.Directional;
-            light.intensity=intensity;light.color=color;light.shadows=LightShadows.Soft;light.transform.rotation=rotation;
+            light.intensity=intensity;light.color=color;light.shadows=LightShadows.Soft;light.shadowStrength=ShadowStrength;light.transform.rotation=rotation;
         }
     }
 }

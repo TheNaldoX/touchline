@@ -145,7 +145,7 @@ namespace Touchline
         const int HeadColumns=6,HeadRows=3;                       // lampes par tête
         public const int RoofLamps=24;
         const float RoofLampWidth=2.2f,RoofLampHeight=.5f,RoofLampSpan=57.5f; // m (rampe de -57,5 à 57,5 m)
-        static Vector3 MastHead(int x,int z)=>new Vector3(x*MastX,MastHeight,z*MastZ);
+        public static Vector3 MastHead(int x,int z)=>new Vector3(x*MastX,MastHeight,z*MastZ);
         static Vector3 HeadFacing(Vector3 head)=>(-head).normalized; // vers le rond central
         public static Mesh FloodlightMasts()
         {

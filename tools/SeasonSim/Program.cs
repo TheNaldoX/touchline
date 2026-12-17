@@ -91,6 +91,7 @@ static class P{
   if(a.Contains("--report"))ClubAiReport(db,c,snapshots);
   if(a.Contains("--aidepth"))AiDepthReport.Print(db,c);
   if(a.Contains("--story"))StoryReport.Print(db,c);
+  if(a.Contains("--notes"))NotesReport.Print(db,c,club);
   if(national)NationalReport.Print(db,c);
   if(a.Contains("--ailedger"))LedgerReport.Print(c);
   Console.WriteLine("Changements de division : "+string.Join(", ",db.clubs.Where(x=>startLeague.TryGetValue(x.id,out var l0)&&l0!=x.league).GroupBy(x=>startLeague[x.id]+">"+x.league).OrderBy(g=>g.Key).Select(g=>g.Key+" "+g.Count())));

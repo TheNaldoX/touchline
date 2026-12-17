@@ -10,6 +10,7 @@ namespace Touchline.Core
     {
         public const int StarterCount=11,MaxSubstitutions=3,FirstSubMinute=55,SubMinuteSpread=30,MatchMinutes=90;
         public const float ScorerSpread=20f,FinishingExponent=1f;   // plus les valeurs sont grandes, plus les buts sont répartis dans l'équipe
+        public const float FormSpread=1.4f;                         // amplitude (notes) de la forme du jour d'un joueur dans un match estimé
         public const float RestChance=.07f;                         // un titulaire du onze type est ménagé (0-1)
         public const float RedCardChance=.06f,AssistShare=.72f;     // exclusion par équipe et match ; part des buts avec passeur
         public const int ExtraKeyPassBase=5,ExtraKeyPassSpread=5;   // passes clés hors passes décisives, par équipe et match
@@ -89,7 +90,10 @@ namespace Touchline.Core
                 l.conceded=goalsAgainst;l.result=result;l.cleanSheet=goalsAgainst==0&&l.minutes>=PlayerStats.FullWeightMinutes;
                 l.tackles=(int)Math.Round((s.group=="DF"?1+h%4:s.group=="MF"?1+h%3:h%2)*share);
                 if(s.group=="GK")l.saves=(int)Math.Round(goalsAgainst*1.3f+h%4);
-                float rating=PlayerStats.Rating(l,s.group)+(s.p.rating+s.p.development-average)*.02f;
+                if(s.group=="GK")l.claims=(int)Math.Round((h/7%3)*share);else if(s.group=="DF")l.clearances=(int)Math.Round((1+h/7%4)*share);else if(s.group=="MF")l.clearances=(int)Math.Round((h/7%2)*share);
+                l.fouls=s.group=="GK"?0:(int)Math.Round((h/11%3)*share*(s.group=="FW"?.5f:1f));l.miscontrols=s.group=="GK"?0:(int)Math.Round((h/13%4)*share);
+                float form=((hash("form/"+key+"/"+s.p.id)%1000)/1000f+(hash("form2/"+key+"/"+s.p.id)%1000)/1000f-1f)*FormSpread*Math.Min(1f,share*1.5f);   // forme du jour : triangulaire, pour une dispersion proche du moteur
+                float rating=PlayerStats.Rating(l,s.group)+(s.p.rating+s.p.development-average)*.02f+form;
                 l.rating=Mathx.Clamp(rating,PlayerStats.MinRating,PlayerStats.MaxRating);output.Add(l);
             }
             return output;
@@ -122,6 +126,9 @@ namespace Touchline.Core
         public DutyState duty=new DutyState();
         public List<AiInjury> recent=new List<AiInjury>();      // blessures terminees recemment (risque de rechute)
         public List<AiClubStaff> staff=new List<AiClubStaff>();
+        public List<string> noteRows=new List<string>();       // notes de match : agrégats par joueur et compétition de la saison en cours (hors championnat)
+        public List<string> noteArchive=new List<string>();    // idem, saisons passées
+        public List<string> matchNotes=new List<string>();     // journal des notes des joueurs du club géré (saison en cours et précédente)
         public List<AiInjury> injuries=new List<AiInjury>();
         public List<string> statRows=new List<string>();       // saison en cours : une ligne par joueur et club
         public List<string> statArchive=new List<string>();    // saisons passées : agrégats compacts
@@ -142,13 +149,13 @@ namespace Touchline.Core
             var f=row.Split('|');if(f.Length<15)return null;int I(int i)=>int.Parse(f[i],Inv);
             return new PlayerStatLine{id=f[0],club=f[1],group=f[2],season=season,apps=I(3),minutes=I(4),goals=I(5),assists=I(6),keyPasses=I(7),ratingSum=I(8)/100f,yellows=I(9),reds=I(10),cleanSheets=I(11),saves=I(12),tackles=I(13),estimated=f[14]=="1"};
         }
-        // Archive : saison|id|club|groupe|matchs|minutes|buts|passes|clean sheets|note moyenne x10|estimé
+        // Archive : saison|id|club|groupe|matchs|minutes|buts|passes|clean sheets|note moyenne x10|estimé|jaunes|rouges (les deux derniers champs manquent dans les anciennes sauvegardes : 0)
         public static string WriteArchive(PlayerStatLine l)=>string.Join("|",new[]{l.season.ToString(Inv),l.id,l.club,l.group,l.apps.ToString(Inv),l.minutes.ToString(Inv),l.goals.ToString(Inv),l.assists.ToString(Inv),l.cleanSheets.ToString(Inv),
-            ((int)Math.Round(l.Rating*10)).ToString(Inv),l.estimated?"1":"0"});
+            ((int)Math.Round(l.Rating*10)).ToString(Inv),l.estimated?"1":"0",l.yellows.ToString(Inv),l.reds.ToString(Inv)});
         public static PlayerStatLine ReadArchive(string row)
         {
             var f=row.Split('|');if(f.Length<11)return null;int I(int i)=>int.Parse(f[i],Inv);int apps=I(4);
-            return new PlayerStatLine{season=I(0),id=f[1],club=f[2],group=f[3],apps=apps,minutes=I(5),goals=I(6),assists=I(7),cleanSheets=I(8),ratingSum=I(9)/10f*apps,estimated=f[10]=="1"};
+            return new PlayerStatLine{season=I(0),id=f[1],club=f[2],group=f[3],apps=apps,minutes=I(5),goals=I(6),assists=I(7),cleanSheets=I(8),ratingSum=I(9)/10f*apps,estimated=f[10]=="1",yellows=f.Length>=13?I(11):0,reds=f.Length>=13?I(12):0};
         }
     }
 }
