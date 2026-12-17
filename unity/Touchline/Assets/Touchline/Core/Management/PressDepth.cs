@@ -40,7 +40,7 @@ namespace Touchline.Core
         void ApplyPressBoardEffects(PressContext context,string[] answers)
         {
             bool already=world.press.Any(p=>p.fixture==context.fixture.id&&p.phase==context.phase);if(already)return;
-            MediaReact(context,answers);
+            RecordQuote(context,answers);MediaReact(context,answers);
             float board=0,supporters=0;foreach(var a in answers){var e=PressDepth.Effect(a,context.phase,context.result);board+=e.board;supporters+=e.supporters;}
             life.boardTrust=Mathx.Clamp(life.boardTrust+board/answers.Length*PressBoardScale,0,100);
             if(PressDepth.IsExtra(answers[0])||answers.Any(PressDepth.IsExtra))world.supporterTrust=Mathx.Clamp(world.supporterTrust+supporters/answers.Length,0,100);
