@@ -10,7 +10,7 @@ namespace Touchline.Core
     // et pronostics des consultants. Les décisions passent par la boîte de réception (StoryEvent, action "story").
     // Aucun tirage du générateur de la carrière ni du match : tout vient d'un hachage stable (graine de gestion,
     // club, jour), donc rejouable et SeasonSim inchangé. Noms de personnes, groupes et médias : fictifs.
-    [Serializable] public class PhoneCall { public int day;public string caller,role,subject,choice;public bool expired; }
+    [Serializable] public class PhoneCall { public int day;public string caller,role,subject,choice,kind;public bool expired; }
     [Serializable] public class FanSurvey { public int day;public float coach,ambition,atmosphere,owner=-1;public string[] groupNames;public float[] groupMoods; }
     [Serializable] public class ConsultantPick { public string fixture,consultant;public int own,other;public bool resolved; }
     [Serializable] public class ConsultantTally { public string consultant;public int right,exact,total; }
@@ -308,7 +308,7 @@ namespace Touchline.Core
         string ApplyOffice(Database db,StoriesState s,StoryEvent e,string choice,bool expired)
         {
             var o=EnsureOffice();string note;var p=e.player==null?null:life.players.FirstOrDefault(x=>x.id==e.player);var d=e.player==null?null:db.Find(e.player);
-            o.calls.Add(new PhoneCall{day=life.day,caller=e.rival??"",role=OfficeRules.CallRole(e.kind),subject=e.title,choice=choice,expired=expired});while(o.calls.Count>OfficeRules.MaxCalls)o.calls.RemoveAt(0);
+            o.calls.Add(new PhoneCall{day=life.day,kind=e.kind,caller=e.rival??"",role=OfficeRules.CallRole(e.kind),subject=e.title,choice=choice,expired=expired});while(o.calls.Count>OfficeRules.MaxCalls)o.calls.RemoveAt(0);
             switch(e.kind){
                 case OfficeRules.CallPress:{
                     bool tension=DressingCohesion<OfficeRules.PressTensionCohesion;
