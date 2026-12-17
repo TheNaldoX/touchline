@@ -1,0 +1,6 @@
+frame	actor	id	foot	action	speed_m_s	previous_y	current_y	screen_x	screen_y_from_bottom
+46	0	228707	0	dive	4.923	0.104	0.096	687.5	283.3
+67	6	152270	0	control	4.277	0.104	0.077	547.0	208.3
+68	6	152270	0	control	4.468	0.077	0.077	552.6	209.5
+69	6	152270	0	control	4.116	0.077	0.077	557.5	210.8
+72	6	152270	1	control	7.272	0.102	0.106	569.1	217.6
