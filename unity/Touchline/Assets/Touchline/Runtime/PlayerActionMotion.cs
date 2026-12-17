@@ -82,6 +82,11 @@ namespace Touchline
                 float kickElapsed=Mathf.Clamp(.64f-actor.actionTime,0,.64f);
                 bones["spine02"].localRotation*=Quaternion.Euler(KickDistanceLean.Degrees(Point.Distance(actor.position,actor.actionTarget),kickElapsed),0,0);
             }
+            if(actor.slot==0&&(actor.action=="keeper-throw"||actor.action=="keeper-roll")&&context.reaction==0){
+                // Relance : armé en arrière avant le lâcher, suivi vers l'avant ensuite, amplitude selon la distance visée.
+                float progress=1-actor.actionTime/MatchSimulation.KeeperDistributionDuration;
+                bones["spine02"].localRotation*=Quaternion.Euler(KeeperDistributionLean.Degrees(Point.Distance(actor.position,actor.actionTarget),progress,MatchSimulation.KeeperDistributionContact/MatchSimulation.KeeperDistributionDuration),0,0);
+            }
             if(actor.action!="idle"&&actor.action!="run"||context.reaction!=0||context.keeperClaim.active)return;
             // Preserve the captured lower body: acceleration tips the torso,
             // not the physical root or the planted feet.
