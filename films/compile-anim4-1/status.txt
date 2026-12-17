@@ -1,6 +1,6 @@
 compile=success
-tests=failure (total="140" passed="119" failed="21" )
-cache_exact_hit=true
-duree_s=528
-commit=38784ba
+tests=failure (total="3284" passed="3251" failed="1" )
+cache_exact_hit=false
+duree_s=2437
+commit=fe77844
 erreurs_cs=0
