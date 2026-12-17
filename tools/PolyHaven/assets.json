@@ -1,14 +1,23 @@
 {
-  "comment": "Ressources Poly Haven (CC0) du match 3D. Pour chaque emplacement : identifiants candidats par ordre de préférence, puis mots-clés de repli. Rejouer : pousser une branche polyhaven/<nom> (workflow polyhaven.yml).",
+  "comment": "Ressources Poly Haven (CC0) du match 3D. Pour chaque emplacement : identifiants candidats par ordre de préférence, puis mots-clés de repli. Rejouer : pousser une branche polyhaven/<nom> (workflow polyhaven.yml). ambientCG (CC0) : tools/PolyHaven/ambientcg.py, même workflow.",
   "resolution": "1k",
   "textures": [
-    {"slot": "turf",     "candidates": ["leafy_grass"], "keywords": ["grass","lawn"], "exclude": ["rock","mud","dirt","path","snow","sand","forest","dry","moss"]},
-    {"slot": "concrete", "candidates": ["concrete_floor_02","concrete_floor_worn_001","concrete_wall_008","concrete_slab_wall"], "keywords": ["concrete"], "exclude": ["brick","tiles","moss"]},
-    {"slot": "metal",    "candidates": ["corrugated_iron","metal_plate","metal_plate_02","green_metal_rust"], "keywords": ["metal"], "exclude": ["rust","grate"]}
+    {"slot": "turf", "candidates": ["leafy_grass"], "keywords": ["grass", "lawn"], "exclude": ["rock", "mud", "dirt", "path", "snow", "sand", "forest", "dry", "moss"]},
+    {"slot": "concrete", "candidates": ["concrete_floor_02", "concrete_floor_worn_001", "concrete_wall_008", "concrete_slab_wall"], "keywords": ["concrete"], "exclude": ["brick", "tiles", "moss"]},
+    {"slot": "metal", "candidates": ["corrugated_iron", "metal_plate", "metal_plate_02", "green_metal_rust"], "keywords": ["metal"], "exclude": ["rust", "grate"]}
   ],
   "hdris": [
-    {"slot": "day",      "candidates": ["kloofendal_48d_partly_cloudy_puresky","kloofendal_43d_clear_puresky","qwantani_puresky"], "keywords": ["puresky","partly"], "exclude": ["night","sunset","overcast"]},
-    {"slot": "overcast", "candidates": ["kloofendal_overcast_puresky","overcast_soil_puresky","kloofendal_overcast"], "keywords": ["overcast","cloudy"], "exclude": ["night"]},
-    {"slot": "night",    "candidates": ["moonless_golf","satara_night_no_lamps","dikhololo_night","rooftop_night"], "keywords": ["night"], "exclude": []}
-  ]
+    {"slot": "day", "candidates": ["kloofendal_48d_partly_cloudy_puresky", "kloofendal_43d_clear_puresky", "qwantani_puresky"], "keywords": ["puresky", "partly"], "exclude": ["night", "sunset", "overcast"]},
+    {"slot": "overcast", "candidates": ["kloofendal_overcast_puresky", "overcast_soil_puresky", "kloofendal_overcast"], "keywords": ["overcast", "cloudy"], "exclude": ["night"]},
+    {"slot": "night", "candidates": ["moonless_golf", "satara_night_no_lamps", "dikhololo_night", "rooftop_night"], "keywords": ["night"], "exclude": []}
+  ],
+  "ambientcg": [
+    {"slot": "turf", "candidates": ["Grass004"], "keywords": ["grass"], "exclude": ["dry", "dead", "artificial", "fake"]},
+    {"slot": "concrete", "candidates": ["Concrete034"], "keywords": ["concrete"], "exclude": ["tiles", "brick", "moss"]},
+    {"slot": "paintedmetal", "candidates": ["PaintedMetal009"], "keywords": ["painted metal"], "exclude": ["rust"]},
+    {"slot": "fence", "candidates": ["ChainlinkFence003"], "keywords": ["chainlink"], "exclude": []},
+    {"slot": "plastic", "candidates": ["Plastic010"], "keywords": ["plastic"], "exclude": []},
+    {"slot": "asphalt", "candidates": ["Asphalt026"], "keywords": ["asphalt"], "exclude": ["damaged"]}
+  ],
+  "models": ["bench", "camera", "barrier", "plant", "lamp", "light", "chair", "cone", "bottle"]
 }
