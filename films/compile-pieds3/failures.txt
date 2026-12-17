@@ -1,0 +1,7 @@
+# 2 tests en échec
+## Touchline.Tests.AnimationContactTests.BootLengthStaysRealisticForStature(2.1f)
+  msg: hauteur Expected: in range (0.12,0.18) But was: 0.184615359f
+  at: at Touchline.Tests.AnimationContactTests.BootLengthStaysRealisticForStature (System.Single stature) [0x000ab] @EditMode/AnimationContactTests.cs:51
+## Touchline.Tests.CareerStoriesTests.StoriesSurviveSerializationAndOldSavesGetEmptyState
+  msg: Expected: null But was: <Touchline.Core.StoriesState>
+  at: at Touchline.Tests.CareerStoriesTests.StoriesSurviveSerializationAndOldSavesGetEmptyState () [0x0014c] @EditMode/CareerStoriesTests.cs:120
