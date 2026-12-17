@@ -38,7 +38,7 @@ namespace Touchline
         // One RGB texture with mipmaps (~8 MiB): macro variation and fine blades
         // share the existing texture sample, with no extra material/render pass.
         public const int FieldWidth=2048,FieldHeight=1024;
-        const float DryRed=1.1f,DryGreen=.96f; // multiplicateurs au centre d'une plaque sèche
+        const float DryRed=1.1f,DryGreen=.96f,DampDarken=.94f; // multiplicateurs au centre d'une plaque sèche
         public static Color FieldPixel(float x,float z)
         {
             int gx=Mathf.RoundToInt(x/GrainTile*Size),gy=Mathf.RoundToInt(z/GrainTile*Size);
@@ -52,7 +52,10 @@ namespace Touchline
             // Plaques plus sèches (jaunies) et plus grasses (vert profond), à l'échelle de 10–20 m,
             // comme une vraie pelouse vue de la tribune de presse.
             float dry=Mathf.Clamp01((Mathf.PerlinNoise(71.7f+x*.06f,9.3f+z*.06f)-.45f)*2.2f);
-            return new Color(tone*Mathf.Lerp(.95f,1.02f,broad)*Mathf.Lerp(1,DryRed,dry),tone*Mathf.Lerp(1,DryGreen,dry),tone*Mathf.Lerp(.97f,.90f,broad),1);
+            // Zones humides (arrosage, rosée) : plus sombres et plus saturées, à l'échelle de 6–12 m.
+            float damp=Mathf.Clamp01((Mathf.PerlinNoise(131.4f+x*.11f,57.9f+z*.11f)-.5f)*2.4f)*(1-dry);
+            float wet=Mathf.Lerp(1,DampDarken,damp);
+            return new Color(tone*Mathf.Lerp(.95f,1.02f,broad)*Mathf.Lerp(1,DryRed,dry)*wet*Mathf.Lerp(1,.96f,damp),tone*Mathf.Lerp(1,DryGreen,dry)*wet,tone*Mathf.Lerp(.97f,.90f,broad)*wet*Mathf.Lerp(1,.92f,damp),1);
         }
         public static Vector2 FieldUv(Vector3 point)=>new Vector2((point.x+HalfLength)/(2*HalfLength),(point.z+HalfWidth)/(2*HalfWidth));
         public static Texture2D FieldTexture(bool keepReadable=false)
@@ -101,8 +104,9 @@ namespace Touchline
         public const int WearSize=128;                    // pixels de côté
         public const float WearHeight=.012f;              // m au-dessus du gazon, sous les lignes (0,025 m)
         public const float GoalmouthDepth=7f,GoalmouthWidth=11f,CentreWear=7f; // m
-        const float WearStrength=.55f;                    // part maximale de la teinte usée (centre de zone) ; .75 : tache sombre au rond central
-        static readonly Color Worn=new Color(.84f,.78f,.54f); // multiplicateur : herbe jaunie et terre (plus clair : jauni plutôt que gris-brun)
+        public const float PenaltySpot=11f,SpotWear=4.5f,CornerWear=4f; // m : distance du point de penalty à la ligne de but, taches du point et des coins
+        const float WearStrength=.66f;                    // part maximale de la teinte usée (centre de zone) ; .75 : tache sombre au rond central
+        static readonly Color Worn=new Color(.80f,.72f,.50f); // multiplicateur : herbe jaunie et terre (plus clair : jauni plutôt que gris-brun)
         static Texture2D wear;
         public static Texture2D WearTexture()
         {
@@ -136,6 +140,10 @@ namespace Touchline
             Patch(-HalfLength,-HalfLength+GoalmouthDepth,-GoalmouthWidth*.5f,GoalmouthWidth*.5f,false);
             Patch(HalfLength-GoalmouthDepth,HalfLength,-GoalmouthWidth*.5f,GoalmouthWidth*.5f,true);
             Patch(-CentreWear*.5f,CentreWear*.5f,-CentreWear*.5f,CentreWear*.5f,true);
+            // Points de penalty (11 m du but) : tache de piétinement ; coins : arrivée des corners et des courses sur l'aile.
+            float spot=HalfLength-PenaltySpot;
+            Patch(-spot-SpotWear*.5f,-spot+SpotWear*.5f,-SpotWear*.5f,SpotWear*.5f,true);Patch(spot-SpotWear*.5f,spot+SpotWear*.5f,-SpotWear*.5f,SpotWear*.5f,false);
+            for(int sx=-1;sx<=1;sx+=2)for(int sz=-1;sz<=1;sz+=2){float cx=sx*(HalfLength-CornerWear*.5f),cz=sz*(HalfWidth-CornerWear*.5f);Patch(cx-CornerWear*.5f,cx+CornerWear*.5f,cz-CornerWear*.5f,cz+CornerWear*.5f,sx*sz>0);}
             var mesh=new Mesh{name="Pitch wear patches"};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);mesh.RecalculateNormals();mesh.RecalculateBounds();return mesh;
         }
         public static Material WearMaterial()
