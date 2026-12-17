@@ -54,7 +54,7 @@ namespace Touchline.Core
         public int Level(string kind)=>life.facilities.First(f=>f.kind==kind).level;
         public ClubMessage Mail(string sender,string subject,string text,string player=null,string action=null,string reference=null)
         {
-            var msg=new ClubMessage{id=++life.serial,day=life.day,sender=sender,subject=subject,text=text,player=player,action=action,reference=reference,read=sender=="Vous"};life.messages.Add(msg);
+            var msg=new ClubMessage{id=++life.serial,day=life.day,sender=sender,subject=subject,text=text,player=player,action=action,reference=reference,read=sender=="Vous"};life.messages.Add(msg);if(subject=="Contrat signé")SocialOnSigning(text);
             while(life.messages.Count>300){
                 // Archive routine read mail first. Unread, pinned and actionable
                 // dossiers survive ordinary inbox churn without unbounded saves.
