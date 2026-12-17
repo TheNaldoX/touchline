@@ -228,6 +228,7 @@ namespace Touchline.Core
         public void ApplyDepthSuggestion(Database db,DepthSuggestion s)=>MoveToDepthTeam(db,s.player,s.to);
 
         // ---- lectures pour l'interface ----
+        public float FirstTeamStrength(Database db)=>Strength(db,club);
         public List<PlayerData> TopProspects(Database db,int n)=>AcademyPaths(db).Select(y=>db.Find(y.player)).Where(p=>p!=null&&p.team=="academy-"+club).OrderByDescending(p=>AcademyEstimate(db,p.id,true)).ThenBy(p=>p.id,StringComparer.Ordinal).Take(n).ToList();
         public List<PlayerData> LoanedYouth(Database db)=>AcademyPaths(db).Where(y=>y.group=="loan").Select(y=>db.Find(y.player)).Where(p=>p!=null).ToList();
         public List<PlayerData> TutoredYouth(Database db,string mentor)=>world.youth.Where(y=>y.mentor==mentor).Select(y=>db.Find(y.player)).Where(p=>p!=null&&p.team=="academy-"+club).ToList();

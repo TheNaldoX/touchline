@@ -13,6 +13,7 @@ namespace Touchline
     {
         string academyTab;string academyTeam=DepthTeams.U19;
         static readonly string[] AcademyTabs={"Aperçu","Équipes","Espoirs","Prêts","Plans","Staff","Parcours"};
+        const float PepiteMargin=8;   // potentiel estimé au-dessus de la force de l'équipe première : « pépite »
         const int HubTopProspects=12,HubProgressBars=12,HubResultsShown=6;   // espoirs listés, points de la courbe, derniers résultats
         void AcademyHub()
         {
@@ -89,7 +90,7 @@ namespace Touchline
             var list=SectionCard(body,"Meilleurs espoirs (potentiel estimé par le staff)",null,null,"academy-prospects");
             foreach(var p in Career.TopProspects(Database,HubTopProspects)){
                 float pot=Career.AcademyEstimate(Database,p.id,true);var y=Career.world.youth.FirstOrDefault(x=>x.player==p.id);
-                YouthRow(list,p,FrenchFootballPositions.Label(p.position)+" · "+PotentialText(p),pot>=Career.Strength(Database,Career.club)+8?"Pépite":null,ToneLime);
+                YouthRow(list,p,FrenchFootballPositions.Label(p.position)+" · "+PotentialText(p),pot>=Career.FirstTeamStrength(Database)+PepiteMargin?"Pépite":null,ToneLime);
                 Meter(list,"Progression vers le palier",y?.progress??0,((y?.progress??0)*100).ToString("0")+" %",ToneBlue);
             }
             if(!Career.TopProspects(Database,1).Any())Text(list,"Aucun jeune au centre.","empty-state");
