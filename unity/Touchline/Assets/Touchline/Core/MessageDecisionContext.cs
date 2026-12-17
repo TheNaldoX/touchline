@@ -20,6 +20,7 @@ namespace Touchline.Core {
    var outgoing=PendingOutgoingLoanAgreement(m);if(outgoing!=null)return outgoing.due+7;
    var staff=PendingStaffAgreement(m);if(staff!=null)return staff.due+7;
    var job=PendingJobApproach(m);if(job!=null)return job.until;
+   var story=StoryFor(m);if(story!=null)return story.due;
    if(m.action=="medical")return Injury(m.player)?.opened+2;
    if(m.action=="integrity")return life.investigations.FirstOrDefault(i=>i.status=="pending"&&i.alerted&&string.IsNullOrEmpty(i.response)&&(!string.IsNullOrEmpty(m.reference)?m.reference==IntegrityMessageReference(i):m.subject=="Une alerte interne vous concerne"&&m.day>=i.opened+3))?.due;
    return null;

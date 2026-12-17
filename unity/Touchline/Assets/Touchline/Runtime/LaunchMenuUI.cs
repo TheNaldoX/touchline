@@ -13,6 +13,7 @@ namespace Touchline
         Label launchBusyLabel;bool launchMenuVisible=true,careerSelected,validatedPrimary,lastCareerSaveSucceeded,launchBusy;
         string launchTab="Accueil",launchResumePage="Club",launchDraftManager="Victor",launchDraftClub="176",launchClubQuery="",launchLeague="Toutes";
         bool launchDraftReveal;
+        string bootOverrides="",newCareerOverrides="";   // JSON de l'éditeur appliqué au démarrage / à la carrière en cours de création
         Database launchCatalogue,bootCatalogue; // bootCatalogue : base chargée au démarrage, encore intacte ; consommée par la première nouvelle carrière (évite un second décodage de 58 Mo)
         DateTime primaryValidatedAt;
         LaunchCareerEntry[] launchEntries=Array.Empty<LaunchCareerEntry>();
@@ -237,12 +238,12 @@ namespace Touchline
                 Progress(step);yield return null;yield return null; // laisser l'interface se redessiner avant l'étape
                 try{
                     switch(step[0]){
-                        case 'L':if((!validatedPrimary||MenuSavePath!=SavePath)&&File.Exists(MenuSavePath))ValidatePrimaryBeforeReplacement();using(QaProbe.Stage("career.load")){db=bootCatalogue??TouchlineCatalogue.Load();bootCatalogue=null;}break;
+                        case 'L':if((!validatedPrimary||MenuSavePath!=SavePath)&&File.Exists(MenuSavePath))ValidatePrimaryBeforeReplacement();using(QaProbe.Stage("career.load")){bool fromBoot=bootCatalogue!=null;db=bootCatalogue??TouchlineCatalogue.Load();bootCatalogue=null;newCareerOverrides=OverridesStore.Json();if(!fromBoot||newCareerOverrides!=bootOverrides)OverridesStore.Apply(db,newCareerOverrides);}break;
                         case 'P':pending=System.Threading.Tasks.Task.Run(()=>{using(QaProbe.Stage("career.baseline"))baseline=SaveBaseline.From(db);});break;
                         case 'C':
                             // Le monde (calendriers, contrats, jeunes : plusieurs secondes sur téléphone) est généré hors du fil principal ;
                             // Core n'utilise aucune API Unity et l'interface n'y touche pas pendant l'écran de préparation.
-                            var created=new Career{club=launchDraftClub,manager=launchDraftManager.Trim(),revealAttributes=launchDraftReveal,saveBaseline=baseline,youthGenerationFromYear=Core.Career.ImportedRosterYear+1};state=created;bool visual=VisualValidation;
+                            var created=new Career{club=launchDraftClub,manager=launchDraftManager.Trim(),revealAttributes=launchDraftReveal,saveBaseline=baseline,youthGenerationFromYear=Core.Career.ImportedRosterYear+1,dbOverrides=newCareerOverrides??""};state=created;bool visual=VisualValidation;
                             pending=System.Threading.Tasks.Task.Run(()=>{
                                 using(QaProbe.Stage("career.select"))created.lineup=Core.Career.Select(db,created.club,created.tactic);
                                 using(QaProbe.Stage("career.ensureLife"))created.EnsureLife(db);

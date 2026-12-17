@@ -258,6 +258,7 @@ namespace Touchline
         void ManagerPage()
         {
             var s=Scroll(content);Heading(s,"Votre parcours");Text(s,Career.manager+" · "+Career.world.managerStatus,"display-title");Text(s,"Réputation : "+Career.life.reputation.ToString("0")+" · Confiance du conseil : "+Career.life.boardTrust.ToString("0")+" %");Text(s,"Propriétaire : "+Career.world.owner,"muted");
+            Text(s,Core.Career.ReputationTier(Career.life.reputation),"muted");ResignControl(s);
             ShowBoardObjective(s);ShowJobOffers(s);ShowClubNews(s);
             if(Career.world.managerStatus=="dismissed"){Text(s,"De nouveaux postes deviennent accessibles sept jours après votre départ.");foreach(var c in Database.clubs.Where(c=>c.id!=Career.club&&c.playable&&c.annualRevenue<=Career.life.revenue*1.5).Take(20))Button(s,"Postuler · "+c.name,()=>RunDecision(()=>Career.TakeJob(Database,c.id)));}
             Heading(s,"Archives des saisons");foreach(var h in Career.world.honours.Where(h=>h.club==Career.club).Reverse())Text(s,h.year+" · "+Career.CompetitionName(Database,h.competition));ShowClubHistory(s);
@@ -269,6 +270,7 @@ namespace Touchline
             var weatherEffects=new Toggle("Météo visible dans le match (pluie, ciel couvert)"){value=MatchWeatherView.Enabled};weatherEffects.name="settings-weather-effects";s.Add(weatherEffects);weatherEffects.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,e.newValue?1:0);PlayerPrefs.Save();}); // pris en compte au prochain match
             var immersion=new Toggle("Immersion d’avant-match (caméra bord terrain, interview, vestiaire)"){value=ImmersionEnabled};immersion.name="settings-immersion";s.Add(immersion);immersion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(ImmersionPreferenceKey,e.newValue?1:0);PlayerPrefs.Save();});
             Button(s,"Pack de logos (habillage TV)",LogoPackScreen).name="settings-logo-pack";
+            Button(s,"Éditeur de données (joueurs, clubs, maillots)",ShowDataEditor).name="settings-data-editor";
             var interfaceScale=new DropdownField("Taille de l’interface",new List<string>{"Compacte","Standard","Grande"},PlayerPrefs.GetInt("interface-size",1));s.Add(interfaceScale);
             interfaceScale.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("interface-size",interfaceScale.index);PlayerPrefs.Save();});
             Text(s,"L’interface s’adapte à l’écran ouvert ou fermé. Ce réglage change les textes et les commandes, indépendamment de la qualité 3D.","muted");
