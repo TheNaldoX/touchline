@@ -136,7 +136,7 @@ namespace Touchline.Core
             if(d.leagueClubs.Count>=4)foreach(var team in new[]{DepthTeams.Reserve,DepthTeams.U19})DepthPlayDue(db,d,team);
             ContractWatchDay(db,d);
             SyncSecondCareerStaff(db);
-            ChallengeDay(db);
+            ChallengeDay(db);SocialDay(db);AchievementsDay(db);
         }
         public void DepthPlayDueForTests(Database db){var d=Depth();foreach(var team in new[]{DepthTeams.Reserve,DepthTeams.U19})DepthPlayDue(db,d,team);}
         void DepthPlayDue(Database db,ClubDepthState d,string team)

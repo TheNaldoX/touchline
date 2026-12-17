@@ -14,7 +14,7 @@ namespace Touchline.Core
         // Division (1 = premiere) d'un club d'apres l'identifiant de sa division (fra.2 -> 2).
         public int ClubTier(string id)
         {
-            var d=world.divisions.FirstOrDefault(x=>x.clubs.Contains(id));if(d==null)return 1;
+            var d=world.divisions.FirstOrDefault(x=>x.clubs.Contains(id));if(d==null)return AmateurClubs.IsAmateurId(id)?AmateurClubs.MinimumTier:1;
             int dot=d.id.LastIndexOf('.');return dot>=0&&int.TryParse(d.id.Substring(dot+1),out var t)?Math.Max(1,t):1;
         }
         // Pays dont la coupe autorise les rencontres rejouees (avant les demi-finales) ; ailleurs, prolongation puis tirs au but.
@@ -37,6 +37,14 @@ namespace Touchline.Core
             var order=new List<string>();order.AddRange(players.Take(games));order.AddRange(seeded);order.AddRange(players.Skip(games));return order;
         }
 
+        // Ajoute les petits poucets d'une coupe nationale : le tableau devient une puissance de deux dont les clubs des divisions 1-2 sont exemptes du premier tour.
+        List<string> AddAmateurs(Database db,string country,List<string> ids)
+        {
+            if(Array.IndexOf(AmateurClubs.Countries,country)<0)return ids;
+            int pros=ids.Count(id=>ClubTier(id)<=2),existing=ids.Count-pros;if(pros<8)return ids;
+            int add=AmateurClubs.TargetAmateurs(pros,existing,out _)-existing;if(add<=0||add>AmateurClubs.MaxPerSeason)return ids;
+            var extra=AmateurClubs.Pick(country,world.year,add);AmateurClubs.Materialize(db,extra);return ids.Concat(extra).ToList();
+        }
         public List<string> CupDrawOrderForTests(List<string> ids)=>CupDrawOrder(ids);
 
         void AnnounceCupDraw(Tournament cup,int day)

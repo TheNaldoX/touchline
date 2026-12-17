@@ -82,6 +82,8 @@ namespace Touchline
         }
         static string DirectoryHint(string id)=>id switch{
             "Sélection"=>"Sélection nationale : poste, liste de 23, matchs, qualifications et tournois",
+            "Réseaux"=>"Fil d’actualité des supporters, journalistes et consultants (comptes fictifs) et humeur des tribunes",
+            "Succès"=>"Succès à débloquer, progression et défis de carrière",
             "Équipes"=>"Première équipe, réserve et U19 : effectifs, championnats simulés, statistiques estimées et mouvements de joueurs",
             "Fins de contrat"=>"Précontrats étrangers (Bosman), joueurs à approcher, marché des joueurs libres et reconversions d’anciens joueurs",
             "Vie du match"=>"Rapport d’adversaire, inscriptions des joueurs, jour de clôture du mercato, journalistes et rumeurs",

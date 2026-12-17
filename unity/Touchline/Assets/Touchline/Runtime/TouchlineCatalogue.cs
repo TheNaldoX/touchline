@@ -22,6 +22,8 @@ namespace Touchline
 
         public static Database ForSavedCareer(Database original,Career state)
         {
+            // Carrière créée avec des modifications de l'éditeur : même surcharge sur la base d'origine (idempotent), sinon la sauvegarde compacte ne se relirait pas.
+            if(!string.IsNullOrEmpty(state?.dbOverrides))OverridesStore.Apply(original,state.dbOverrides);else ClubKitCatalogue.Overrides=null;
             var world=state?.world;
             bool legacy=world!=null&&((world.rosterChanges?.Any(p=>GeneratedWorld.IsGenerated(p?.id))??false)
                 ||(world.contracts?.Any(c=>GeneratedWorld.IsGenerated(c?.player)||GeneratedWorld.IsGenerated(c?.club))??false)

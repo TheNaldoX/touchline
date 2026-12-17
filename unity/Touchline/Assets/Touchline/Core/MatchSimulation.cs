@@ -121,7 +121,7 @@ namespace Touchline.Core
             else{Move();CancelInvalidStandingDuels();if(m.restart<=0)UpdateBall();RecordMetrics();var owner=Owner;if(m.restart<=0&&owner!=null){m.decision-=Step;m.carryTime+=Step;if(m.decision<=0&&owner.controlTime<=0&&owner.action!="dive"&&owner.action!="claim"){m.decision=DecisionInterval(owner);Decide(owner);}}}
             if(m.period==1&&m.clock>=m.HalfDuration){m.clock=m.HalfDuration;m.halfTime=true;Emit("interval",0,null,"Mi-temps. Ajustez vos consignes.");MindsetHalfTime();ApplyPendingSubstitutions();}
             if(m.clock>=m.HalfDuration*2){m.clock=m.HalfDuration*2;m.finished=true;m.pendingSubstitutions.Clear();Emit("fulltime",0,null,"Fin de la rencontre.");}
-            if(!m.finished&&!m.halfTime){ReviewOpponent();MedicalDuringMatch();MindsetObservations();}
+            if(!m.finished&&!m.halfTime){ReviewOpponent();MedicalDuringMatch();MindsetObservations();OrderExpiry();}
             MaintainGoalContact();
             MaintainExitContact();
         }

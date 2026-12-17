@@ -118,6 +118,7 @@ namespace Touchline
             if(p!=null&&m.action=="medical"&&(!Career.PlayerMedicalResponsibility(p.id)||p.team!=Career.club))Button(actions,"Dossier médical historique",()=>MedicalDetail(p.id)).name="inbox-medical-history";
             if(Career.PendingCommercialAgreement(m)!=null)PlayerManagementButton(actions,"Vérifier le partenariat",()=>CommercialAgreementReview(m)).name="inbox-review-commercial";
             if(Career.PendingJobApproach(m)!=null){var approach=Button(actions,"Examiner l’approche",()=>JobApproachReview(m));approach.name="inbox-review-approach";}
+            StoryActions(panel,m);
             var transfer=Career.PendingTransferAgreement(m);var outgoing=Career.PendingOutgoingLoanAgreement(m);var staff=Career.PendingStaffAgreement(m);
             if(transfer!=null)PlayerManagementButton(actions,"Vérifier et signer l’accord",()=>TransferAgreementReview(transfer)).name="inbox-sign-transfer";
             else if(outgoing!=null)PlayerManagementButton(actions,"Vérifier et signer le prêt",()=>OutgoingLoanAgreementReview(outgoing)).name="inbox-sign-outgoing";

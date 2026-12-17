@@ -8,7 +8,7 @@ namespace Touchline.Tests
     public class InterfaceRedesignTests
     {
         // Pages servies par TouchlineApp.Build (la page par défaut « Club » est l'accueil).
-        static readonly string[] Pages={"Club","Staff et délégation","Calendrier","Recrutement","Formation","Équipes","Vie du match","Fins de contrat","Finances","Direction","Vestiaire","Statistiques","Presse","Carrière","Sélection","Réglages","Effectif","Tactique","Match","Messages","Santé","Infrastructures","Coulisses","Changer de club"};
+        static readonly string[] Pages={"Club","Staff et délégation","Calendrier","Recrutement","Formation","Équipes","Vie du match","Fins de contrat","Finances","Direction","Vestiaire","Statistiques","Presse","Carrière","Sélection","Réglages","Effectif","Tactique","Match","Messages","Santé","Infrastructures","Coulisses","Changer de club","Réseaux","Succès"};
 
         [Test] public void EveryPageAppearsExactlyOnceInTheSideMenu()
         {

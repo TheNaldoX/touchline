@@ -362,3 +362,4 @@ Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon
 | SoccerKicks (github.com/larocs/SoccerKicks), penalties et coups francs | CC0 1.0 (LICENSE du dépôt, vérifiée) | Examinée, non intégrée : conversion vers le squelette Mixamo non faite (voir HANDOFF) |
 | CMU Graphics Lab Motion Capture Database | Conditions déjà copiées dans `Resources/Animations/CMU-terms.txt` ; site non joignable depuis cette session | Non utilisée dans ce lot |
 | HDM05 (MPI) | CC BY-SA 3.0 d'après la demande du propriétaire ; hôte non joignable, licence non vérifiée ; partage à l'identique | Non utilisée |
+| Sons du match et des menus (`tl_*.ogg`) | Générés par `tools/Audio/make_audio.py`, CC0 | Intégrés, voir docs/AUDIO.md |
