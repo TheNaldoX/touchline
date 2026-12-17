@@ -30,7 +30,8 @@ namespace Touchline.Tests
             Assert.AreEqual(0,NightFlashes.Pulse(-1));Assert.AreEqual(0,NightFlashes.Pulse(NightFlashes.FlashSeconds+.01f));Assert.Greater(NightFlashes.Pulse(NightFlashes.FlashSeconds*.5f),.9f);
             Assert.LessOrEqual(NightFlashes.Count,64,"Un seul maillage de quadrilatères, un appel de rendu");
             Assert.IsFalse(NightFlashes.Wanted(true,0));Assert.IsTrue(NightFlashes.Wanted(true,1));Assert.IsFalse(NightFlashes.Wanted(false,2));
-            [Test] public void CloudLayerIsDaytimeAndCheapAndVaried()
+        }
+        [Test] public void CloudLayerIsDaytimeAndCheapAndVaried()
         {
             Assert.IsFalse(CloudLayer.Wanted(true,2,0),"Pas de nuages peints la nuit");Assert.IsFalse(CloudLayer.Wanted(false,0,0),"Aucune couche en qualité basse");Assert.IsFalse(CloudLayer.Wanted(false,2,.95f),"Ciel déjà couvert");Assert.IsTrue(CloudLayer.Wanted(false,1,0));
             float min=1,max=0;for(int y=0;y<CloudLayer.TextureSize;y+=8)for(int x=0;x<CloudLayer.TextureSize;x+=8){float d=CloudLayer.Density(x,y);min=Mathf.Min(min,d);max=Mathf.Max(max,d);}
