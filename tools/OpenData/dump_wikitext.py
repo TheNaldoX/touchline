@@ -14,7 +14,7 @@ for title in sys.argv[2].split(";"):
         hits = api(action="query", list="prefixsearch", pssearch=" ".join(title.split()[:3]), pslimit="8")["query"]["prefixsearch"]
         out.write("##### %s : ABSENT ; prefixes : %s\n\n" % (title, [h["title"] for h in hits])); continue
     t = pg["revisions"][0]["slots"]["main"]["content"]
-    out.write("##### %s (%d car.)\n" % (title, len(t)))
+    out.write("##### %s (%d car.) -> %s\n%s\n" % (title, len(t), pg["title"], re.sub(r"\s+", " ", t[:700])))
     for line in t.split("\n"):
         if re.match(r"^=+[^=].*=+\s*$", line) or re.match(r"^\s*\|?\s*(name|team)_[A-Za-z0-9]+\s*=", line) or "Sports table" in line or "#invoke:Sports" in line:
             out.write(line[:170] + "\n")
