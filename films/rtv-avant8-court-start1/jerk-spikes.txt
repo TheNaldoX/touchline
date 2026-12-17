@@ -1,0 +1,7 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	7	256773	run	track-runner	650	6.27
+4	16	288897	run	forward-option	631	5.45
+4	20	229744	run	carry	1084	6.74
+5	20	229744	run	carry	888	6.30
+65	20	229744	prepare-kick	carry	518	2.68
+119	16	288897	run	carry	565	1.41
