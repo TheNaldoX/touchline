@@ -114,7 +114,7 @@ namespace Touchline.Tests
         [Test] public void PitchWearSitsBetweenTurfAndLinesAndFadesOut()
         {
             var mesh=PitchTurf.WearPatches();try{
-                Assert.AreEqual(12,mesh.vertexCount);
+                Assert.AreEqual(36,mesh.vertexCount,"3 zones d'usure d'origine + 2 points de penalty + 4 coins");
                 foreach(var v in mesh.vertices){Assert.That(v.y,Is.InRange(.001f,.02f),"Sous les lignes, au-dessus du gazon");Assert.LessOrEqual(Mathf.Abs(v.x),PitchTurf.HalfLength);Assert.LessOrEqual(Mathf.Abs(v.z),PitchTurf.HalfWidth);}
                 foreach(var n in mesh.normals)Assert.Greater(n.y,.99f);
             }finally{Object.DestroyImmediate(mesh);}

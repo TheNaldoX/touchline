@@ -119,7 +119,7 @@ namespace Touchline
             float overcast=MatchWeatherView.SkyOvercast(weatherLook,floodlit);var photoSky=PhotoEnvironment.Choose(floodlit,overcast);bool photoLook=PhotoEnvironment.Enabled(PlayerPrefs.GetInt("render-quality",1));
             float sunAzimuth=PhotoEnvironment.LightAzimuth(StadiumLighting.SunRotation);
             if(photoLook){PhotoEnvironment.ApplyAmbient(photoSky,sunAzimuth);PhotoEnvironment.ApplyReflections(photoSky);} // ambiance et reflets du ciel photo, calculés une fois
-            StadiumSky.Create(world,floodlit,out var skyDome,out skyTexture,out _,overcast,photoLook?PhotoEnvironment.SkyTexture(photoSky):null,sunAzimuth);weatherView=MatchWeatherView.Create(world,weatherLook,floodlit,PlayerPrefs.GetInt("render-quality",1)); // pluie : un maillage devant la camérastadiumMeshes.Add(skyDome); // ciel dégradé et horizon (pas en qualité basse)
+            StadiumSky.Create(world,floodlit,out var skyDome,out skyTexture,out _,overcast,photoLook?PhotoEnvironment.SkyTexture(photoSky):null,sunAzimuth);weatherView=MatchWeatherView.Create(world,weatherLook,floodlit,PlayerPrefs.GetInt("render-quality",1)); if(NightLightShafts.Wanted(floodlit,PlayerPrefs.GetInt("render-quality",1)))NightLightShafts.Create(world); // pluie : un maillage devant la camérastadiumMeshes.Add(skyDome); // ciel dégradé et horizon (pas en qualité basse)
             players=new PlayerView[22];var m=simulation.State;
             var kits=MatchKit.ForClubs(Touchline.Core.ClubKitCatalogue.For(simulation.State.home,"#"+ColorUtility.ToHtmlStringRGB(homeColor)),Touchline.Core.ClubKitCatalogue.For(simulation.State.away,"#"+ColorUtility.ToHtmlStringRGB(awayColor))); // tenues réelles (catalogue) ou repli sur la couleur du club
             yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%2==1)yield return null;}
@@ -228,7 +228,7 @@ namespace Touchline
         static readonly Color BallWhite=new Color(.94f,.94f,.92f); // ballon : blanc propre, plus vif que la peinture des lignes
         const float BallSmoothness=.62f; // cuir synthétique verni : reflet net du soleil et des projecteurs
  // peinture laquée des montants (reflet net)
-        static readonly Color LightStripe=new Color(.235f,.44f,.11f),DarkStripe=new Color(.21f,.395f,.095f); // tonte (avant grain, sRGB) : vert jaune clair de diffusion ; écart ≈ 27 % en linéaire (l'ancien 29 % sRGB faisait ×1,7 : bandes sombres bouchées)
+        static readonly Color LightStripe=new Color(.255f,.47f,.12f),DarkStripe=new Color(.185f,.355f,.085f); // tonte (avant grain, sRGB) : vert jaune clair de diffusion ; écart ≈ 27 % en linéaire (l'ancien 29 % sRGB faisait ×1,7 : bandes sombres bouchées)
         // Gazon à l'ombre du toit (Unlit, sans lumière bleue du ciel) : moins saturé, sinon vert fluo une fois étalonné.
         const float ShadeTurfDesaturation=.35f; // part de gris de même luminance
         static Color ShadeTurf(Color c){float l=.3f*c.r+.59f*c.g+.11f*c.b;var r=Color.Lerp(c,new Color(l,l,l,c.a),ShadeTurfDesaturation);r.a=c.a;return r;}
