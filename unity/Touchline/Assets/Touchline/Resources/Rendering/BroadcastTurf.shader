@@ -64,6 +64,7 @@ Shader "Touchline/BroadcastTurf"
 
             #define TURF_STRIPE_WIDTH 10.5      // m, comme PitchTurf.StripeWidth
             #define TURF_MACRO_SCALE 0.137      // échelle de la seconde lecture du détail (≈ 12,8 m par motif)
+            #define TURF_DETAIL_MEAN_INV 4.8h   // 1 / albédo moyen linéaire du détail
             #define TURF_MACRO_STRENGTH 0.15    // part de cette lecture dans l'albédo (plus fort : taches de 13 m qui brouillent les bandes de 10,5 m)
             #define TURF_MOW 0.06               // ± luminosité selon le sens de tonte vu de la caméra (renforce les bandes de base vues de la tribune principale)
             #define TURF_GRAZING_POWER 3.0
@@ -79,7 +80,8 @@ Shader "Touchline/BroadcastTurf"
                 SurfaceData surfaceData;
                 InitializeStandardLitSurfaceData(input.uv, surfaceData);
                 float2 macroUv = input.uv * _DetailAlbedoMap_ST.xy * TURF_MACRO_SCALE + 0.37;
-                half macro = SAMPLE_TEXTURE2D(_DetailAlbedoMap, sampler_DetailAlbedoMap, macroUv).g * unity_ColorSpaceDouble.g;
+                // Détail gris moyen (sRGB 126 ≈ 0,21 linéaire) : rapporté à 1 en moyenne (unity_ColorSpaceDouble n'existe pas en URP).
+                half macro = SAMPLE_TEXTURE2D(_DetailAlbedoMap, sampler_DetailAlbedoMap, macroUv).g * TURF_DETAIL_MEAN_INV;
                 surfaceData.albedo *= lerp(1.0h, macro, TURF_MACRO_STRENGTH);
 
                 InputData inputData;

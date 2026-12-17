@@ -13,6 +13,7 @@ namespace Touchline.Tests
         {
             var m=Resources.Load<Material>(material);Assert.IsNotNull(m,material);
             Assert.AreEqual(shader,m.shader.name);Assert.IsTrue(m.shader.isSupported,shader+" doit compiler (sinon rendu rose)");
+            Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(m.shader),shader+" : erreur de compilation (variante de repli, pelouse terne)");
         }
         [Test] public void CameraIsLowerAndLongerThanBefore()
         {
