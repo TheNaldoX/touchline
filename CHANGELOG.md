@@ -1,3 +1,4 @@
+- Films de contrôle (`feat/film-bench`) : branches `film/…banc…` (caméra sur les remplaçants) et `film/…arbitre…` (caméra sur l arbitre), option `-touchlineFilmFocus`.
 - Célébrations en équipe (`feat/anim-celebrations`) : le geste d arrivée du buteur varie (5 variantes selon le buteur et le but) et les coéquipiers qui le rejoignent fêtent le but à leur tour (bras écartés en course, geste de joie à l arrêt) ; test `CelebrationVariantsTests`.
 - Relances du gardien (`feat/anim-relances`) : le buste s arme en arrière avant le lâcher puis accompagne vers l avant, amplitude selon la distance visée (`KeeperDistributionLean`, 3 à 9°) ; tests `KeeperDistributionLeanTests`.
 - Contrôles et duels (`feat/anim-contacts`) : le buste se penche sur le ballon pendant un contrôle du pied et part vers l adversaire pendant un duel debout (`ContactLean`, 4° et 7°) ; tests `ContactLeanTests`.
