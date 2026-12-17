@@ -95,7 +95,7 @@ namespace Touchline.Core
             if(m.action=="medical")return "Médical";
             if(m.action=="scout"||m.action=="transfer")return "Recrutement";
             if(m.action=="facilities"||m.action=="finance"||m.sender?.IndexOf("financ",StringComparison.OrdinalIgnoreCase)>=0||m.sender=="Présidence"||m.action=="integrity")return "Direction";
-            if(m.action=="talk"||m.player!=null&&m.sender=="Vous")return "Joueurs";
+            if(m.action=="talk"||m.action=="story"&&m.player!=null||m.player!=null&&m.sender=="Vous")return "Joueurs";
             return "Staff et club";
         }
         public bool MessageNeedsDecision(ClubMessage m)
@@ -111,6 +111,7 @@ namespace Touchline.Core
             if(m.action=="transfer")return PendingTransferAgreement(m)!=null||PendingOutgoingLoanAgreement(m)!=null;
             if(m.action=="staff")return PendingStaffAgreement(m)!=null;
             if(m.action=="finance")return PendingCommercialAgreement(m)!=null;
+            if(m.action=="story")return StoryFor(m)!=null;
             if(m.action=="jobs")return PendingJobApproach(m)!=null;
             if(m.action=="facilities")return life.projects.Any(p=>p.status=="approved"&&
                 (!string.IsNullOrEmpty(m.reference)?m.reference==FacilityMessageReference(p):m.subject=="Projet soutenu"&&m.day>=p.requested+3));
