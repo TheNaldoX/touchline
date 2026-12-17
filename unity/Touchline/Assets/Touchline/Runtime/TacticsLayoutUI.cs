@@ -97,6 +97,7 @@ namespace Touchline
             var head=Row(content,"tactics-title");head.AddToClassList("tac-head");Heading(head,"Tactique");
             TacticsFormationControl(head);
             var advice=Button(head,"Adjoint",()=>{tacticalTab="Adjoint";placement=false;Build();});advice.name="tactics-adjoint";advice.AddToClassList("tac-pill");advice.tooltip="Lecture tactique de votre adjoint";advice.EnableInClassList("active",tacticalTab=="Adjoint");
+            var shareLineup=Button(head,"Partager",ShareLineup);shareLineup.name="tactics-share";shareLineup.AddToClassList("tac-pill");shareLineup.tooltip="Composition en image PNG";
             TacticsMentality(head);
             if(Career.match!=null){var back=Button(head,"Retour au match",()=>Navigate("Match"));back.name="tactics-return-match";back.AddToClassList("primary");}
             // Onglets soulignés de la charte, sur une ligne défilante (plié comme déplié) : libellés jamais coupés.
