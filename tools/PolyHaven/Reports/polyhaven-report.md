@@ -13,5 +13,5 @@ Autres : kloofendal_48d_partly_cloudy_puresky, kloppenheim_06_puresky, autumn_fi
 Autres : kloofendal_48d_partly_cloudy_puresky, overcast_soil_puresky, kloofendal_48d_partly_cloudy, kloofendal_overcast_puresky, quarry_cloudy, fouriesburg_mountain_cloudy, kloofendal_38d_partly_cloudy, kloofendal_38d_partly_cloudy_puresky, overcast_soil, cloudy_vondelpark, cloudy_cliffside_road, kloofendal_overcast
 - overcast : soleil à 23.1° d'élévation, décalage -335 px
 ## night -> moonless_golf (candidat)
-Autres : dikhololo_night, satara_night, satara_night_no_lamps, rogland_clear_night, rooftop_night, solitude_night, clarens_night_02, pond_bridge_night, cobblestone_street_night, vignaioli_night, blue_lagoon_night, qwantani_night_puresky
+Autres : dikhololo_night, satara_night, satara_night_no_lamps, rogland_clear_night, rooftop_night, solitude_night, clarens_night_02, cobblestone_street_night, pond_bridge_night, vignaioli_night, blue_lagoon_night, qwantani_night_puresky
 - night : soleil à 6.4° d'élévation, décalage 0 px
