@@ -1,0 +1,2 @@
+ms par image (éditeur, rendu logiciel) : simulation+poses 7.4 · figeage des maillages (BakeMesh) 11.2 · rendu caméras 43425.8
+camera.Render (240 appels) : médiane 927 ms · p95 80031 · max 1380460 · 10 premiers 24787 ms · total 5211 s
