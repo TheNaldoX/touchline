@@ -1,0 +1,2 @@
+Log: TL_SSAO quality=2 available=True active=True
+Log: TOUCHLINE_FILM_OK /github/workspace/unity/Touchline/build/film/g4c-court-start1-haute-night
