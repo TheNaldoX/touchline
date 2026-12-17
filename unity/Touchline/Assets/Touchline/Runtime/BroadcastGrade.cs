@@ -43,7 +43,7 @@ namespace Touchline
         public static (bool aces,bool depthOfField,bool bloom) Describe(bool night)
         {
             var p=Profile(night);
-            try{return (p.TryGet<Tonemapping>(out var t)&&t.mode.value==TonemappingMode.ACES,p.TryGet<DepthOfField>(out var d)&&d.active,p.TryGet<Bloom>(out _));}
+            try{return (p.TryGet<Tonemapping>(out var t)&&t.mode.value==TonemappingMode.ACES,p.TryGet<DepthOfField>(out var d)&&d.active,p.TryGet<Bloom>(out var b)&&b.intensity.value>0);}
             finally{if(Application.isPlaying)Destroy(p);else DestroyImmediate(p);}
         }
 
@@ -55,9 +55,9 @@ namespace Touchline
             colour.postExposure.Override(night?NightExposure:DayExposure);
             profile.Add<Tonemapping>(true).mode.Override(TonemappingMode.ACES);
             var vignette=profile.Add<Vignette>(true);vignette.intensity.Override(VignetteIntensity);vignette.smoothness.Override(VignetteSmoothness);
-            var bloom=profile.Add<Bloom>(true);bloom.threshold.Override(night?BloomThreshold:DayBloomThreshold);bloom.intensity.Override(night?BloomIntensity:DayBloomIntensity);bloom.scatter.Override(night?BloomScatter:DayBloomScatter);
+            var bloom=profile.Add<Bloom>(true);bloom.threshold.Override(night?BloomThreshold:DayBloomThreshold);bloom.intensity.Override(night?BloomIntensity:0);bloom.scatter.Override(night?BloomScatter:DayBloomScatter);
             bloom.highQualityFiltering.Override(false);bloom.downscale.Override(BloomDownscaleMode.Quarter); // pyramide réduite : coût mobile limité
-            if(!night){bloom.active=false;profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature);} // jour : bloom activé par Apply en qualité haute
+            if(!night)profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature); // jour : intensité nulle (passe sautée par URP), DayBloomIntensity mise par Apply en qualité haute
             var dof=profile.Add<DepthOfField>(true);dof.mode.Override(DepthOfFieldMode.Gaussian);dof.gaussianStart.Override(DofStart);dof.gaussianEnd.Override(DofEnd);
             dof.gaussianMaxRadius.Override(DofMaxRadius);dof.highQualitySampling.Override(false);dof.active=false; // activée par Apply en qualité haute
             return profile;
@@ -77,7 +77,7 @@ namespace Touchline
         {
             int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality);
             if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)&&dof.active!=(quality>=HighQuality))dof.active=quality>=HighQuality;
-            if(!Night&&profile!=null&&profile.TryGet<Bloom>(out var bloom)&&bloom.active!=(quality>=HighQuality))bloom.active=quality>=HighQuality;
+            if(!Night&&profile!=null&&profile.TryGet<Bloom>(out var bloom)){float day=quality>=HighQuality?DayBloomIntensity:0;if(bloom.intensity.value!=day)bloom.intensity.Override(day);}
             if(volume!=null&&volume.enabled!=on)volume.enabled=on;
             if(target!=null){var data=target.GetUniversalAdditionalCameraData();if(data.renderPostProcessing!=on)data.renderPostProcessing=on;}
         }
