@@ -137,7 +137,7 @@ namespace Touchline
         }
 
 
-        void AcademyPage()=>AcademyWorkspace();
+        void AcademyPage()=>AcademyHub();
         void YouthLoanDialog(string id)
         {
             var panel=Modal("Proposer un prêt · "+Database.Find(id).name);panel.name="outgoing-loan-form";var s=Scroll(panel);

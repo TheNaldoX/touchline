@@ -10,7 +10,7 @@ namespace Touchline.Core
     {
         public const string First="first",Reserve="reserve",U19="u19";
         public static readonly string[] All={First,Reserve,U19};
-        public static string Label(string team)=>team==First?"Première":team==Reserve?"Réserve":team==U19?"U19":team;
+        public static string Label(string team)=>team==First?"Première":team==Reserve?"Réserve U21":team==U19?"U19":team;
     }
     [Serializable] public class DepthAssignment { public string player,team; }
     [Serializable] public class DepthResult { public string league;public int round;public string home,away;public int hg,ag; }
@@ -32,10 +32,11 @@ namespace Touchline.Core
         public List<ContractApproach> approaches=new List<ContractApproach>();
         public List<ContractReminder> reminders=new List<ContractReminder>();
         public List<SecondCareer> secondCareers=new List<SecondCareer>();
+        public YouthAcademyState academy=new YouthAcademyState();   // centre de formation (YouthAcademy.cs) : absent des anciennes sauvegardes
         public void Normalize()
         {
             leagueClubs??=new List<string>();assignments??=new List<DepthAssignment>();results??=new List<DepthResult>();stats??=new List<DepthStat>();seasons??=new List<DepthSeasonSummary>();
-            approaches??=new List<ContractApproach>();reminders??=new List<ContractReminder>();secondCareers??=new List<SecondCareer>();
+            approaches??=new List<ContractApproach>();reminders??=new List<ContractReminder>();secondCareers??=new List<SecondCareer>();academy??=new YouthAcademyState();
         }
     }
 }

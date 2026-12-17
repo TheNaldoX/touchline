@@ -38,9 +38,10 @@ namespace Touchline.Core
             // React to observed patterns over a review window, not to the
             // opponent's next random decision or a hidden future ball path.
             tactic.defensiveWidth=Mathx.Clamp(m.awayBaseDefensiveWidth+(crosses>=4?.10f:0),.2f,.8f);
-            tactic.line=Mathx.Clamp(m.awayBaseLine+(margin<0?.12f:margin>0?-.08f:0)*urgency-(through>=3?.06f:0),.15f,.85f);
+            int men=m.actors.Count(a=>a.side==1&&!a.sentOff)-m.actors.Count(a=>a.side==0&&!a.sentOff);
+            tactic.line=Mathx.Clamp(m.awayBaseLine+(margin<0?.12f:margin>0?-.08f:0)*urgency-(through>=3?.06f:0)+Math.Min(0,men)*AiManDownLineDrop,.15f,.85f);
             tactic.tempo=Mathx.Clamp(m.awayBaseTempo+(margin<0?.22f:margin>0?-.10f:0)*urgency,.15f,.9f);
-            tactic.mentality=Mathx.Clamp(m.awayBaseRisk+(margin<0?.25f:margin>0?-.17f:0)*urgency,.15f,.9f);
+            tactic.mentality=Mathx.Clamp(m.awayBaseRisk+(margin<0?.25f:margin>0?-.17f:0)*urgency+Mathx.Clamp(men,-2,2)*AiManAdvantageMentality,.15f,.9f);
             float fitness=0;int countFit=0;foreach(var a in m.actors)if(a.side==1&&!a.sentOff&&a.slot>0){fitness+=a.fitness;countFit++;}
             tactic.pressing=Mathx.Clamp(m.awayBasePress-(countFit>0&&fitness/countFit<65?.12f:0)+(margin<0?.1f*urgency:0),.2f,.85f);
             if(crosses>=4)Emit("opponent-adjustment",1,null,"L’adversaire élargit sa couverture pour limiter les centres.");
@@ -55,17 +56,39 @@ namespace Touchline.Core
             m.awayReviewAt=m.clock+10*m.SecondsPerMinute;
             if(m.substitutions[1]>=5||m.awayWindows.Count>=3)return;
             int count=0;
-            foreach(var actor in m.actors.Where(a=>!a.sentOff&&a.side==1&&a.slot>0).OrderBy(a=>a.fitness).ToArray()){
+            // Ordre FM : blessé d'abord (gardien compris, par un gardien), puis joueur averti exposé, puis fatigue.
+            foreach(var actor in m.actors.Where(a=>!a.sentOff&&a.side==1).OrderByDescending(a=>a.injured).ThenByDescending(a=>BookedRisk(m,a)).ThenBy(a=>a.fitness).ThenBy(a=>a.slot).ToArray()){
                 if(count>=2||m.substitutions[1]>=5)break;
-                if(!actor.injured&&(actor.fitness>90||Data(actor).fitness-actor.fitness<6))continue;
-                var role=tactic.withoutBall[actor.slot].role;
-                var replacement=roster.Values.Where(p=>p.unavailableDays<=0&&m.BelongsTo(p,1)&&!m.used.Contains(p.id)&&!p.Goalkeeper&&p.Fit(role)>=.65f&&p.fitness>actor.fitness+5)
-                    .OrderByDescending(p=>p.rating*p.Fit(role)*(.55f+p.fitness*.0045f)).ThenBy(p=>p.id,StringComparer.Ordinal).FirstOrDefault();
+                bool keeper=actor.slot==0,booked=BookedRisk(m,actor);
+                if(keeper&&!actor.injured)continue;
+                bool tired=actor.fitness<=90&&Data(actor).fitness-actor.fitness>=6;
+                if(!actor.injured&&!booked&&!tired)continue;
+                var slot=tactic.withoutBall[actor.slot];var role=slot.role;
+                var replacement=roster.Values.Where(p=>p.unavailableDays<=0&&m.BelongsTo(p,1)&&!m.used.Contains(p.id)&&p.Goalkeeper==keeper&&p.Fit(role)>=.65f&&(actor.injured||booked||p.fitness>actor.fitness+5))
+                    .OrderByDescending(p=>AiReplacementValue(p,role,slot.y,plan)).ThenBy(p=>p.id,StringComparer.Ordinal).FirstOrDefault();
                 if(replacement==null)continue;
-                float current=Data(actor).rating*Data(actor).Fit(role)*(.55f+actor.fitness*.0045f);
-                if(!actor.injured&&replacement.rating*replacement.Fit(role)*(.55f+replacement.fitness*.0045f)<current*.94f)continue;
+                float current=AiReplacementValue(Data(actor),role,slot.y,plan,actor.fitness);
+                if(!actor.injured&&AiReplacementValue(replacement,role,slot.y,plan)<current*(booked?AiBookedSwapTolerance:.94f))continue;
                 Substitute(1,actor.slot,replacement.id);count++;
             }
+        }
+        // Supériorité / infériorité numérique (cartons rouges) : par joueur d'écart, mentalité ±AiManAdvantageMentality,
+        // et ligne abaissée de AiManDownLineDrop par joueur en moins (0–1).
+        public const float AiManAdvantageMentality=.06f,AiManDownLineDrop=.05f;
+        // Joueur averti exposé à un second jaune : défenseur ou milieu défensif (profondeur de poste < AiBookedRoleDepth) après la minute AiBookedFromMinute.
+        public const int AiBookedFromMinute=55;
+        public const float AiBookedRoleDepth=50f;      // profondeur du poste (0 = sa ligne de but, 100 = but adverse)
+        public const float AiBookedSwapTolerance=.88f; // le remplaçant peut valoir 12 % de moins qu'un joueur averti
+        // Remplacement selon le score : l'équipe menée fait entrer de l'impact offensif sur les postes avancés,
+        // celle qui mène du sens défensif. Poids de 0 à AiPlanAttributeWeight sur la note (±4 % pour 20 points d'écart d'attribut).
+        public const float AiPlanAttributeWeight=.002f,AiPlanAttackRoleDepth=45f;
+        bool BookedRisk(MatchState m,Actor a)=>a.side==1&&a.slot>0&&a.yellows>0&&!a.sentOff&&m.Minute>=AiBookedFromMinute&&m.awayTactic.withoutBall[a.slot].y<AiBookedRoleDepth;
+        static float AiReplacementValue(PlayerData p,string role,float depth,string plan,float fitness=-1)
+        {
+            float f=fitness<0?p.fitness:fitness;float value=p.rating*p.Fit(role)*(.55f+f*.0045f);
+            if(plan=="chase"&&depth>=AiPlanAttackRoleDepth)value*=1+(p.Attribute("finishing")*.5f+p.Attribute("dribbling")*.5f-p.rating)*AiPlanAttributeWeight;
+            else if(plan=="protect")value*=1+(p.Attribute("defensiveAwareness")*.5f+p.Attribute("standingTackle")*.5f-p.rating)*AiPlanAttributeWeight*(depth<AiPlanAttackRoleDepth?1:.5f);
+            return value;
         }
     }
 }

@@ -7,14 +7,15 @@ namespace Touchline.Core
     // Rôles de staff spécialisés, budget de staff lié au conseil, effets sur entraînement, blessures et conseils de l'adjoint.
     public static class StaffRoles
     {
-        public const string CoachAttack="coachAttack",CoachDefence="coachDefence",CoachGk="coachGk",Physio="physio",Analyst="analyst";
+        public const string CoachAttack="coachAttack",CoachDefence="coachDefence",CoachGk="coachGk",Physio="physio",Analyst="analyst",YouthCoach="youthCoach";
         public static readonly string[] Specialists={CoachAttack,CoachDefence,CoachGk,Physio,Analyst};
+        public static readonly string[] AllSpecialists={CoachAttack,CoachDefence,CoachGk,Physio,Analyst,YouthCoach};   // + entraîneur des jeunes (compétence = coaching)
         public static readonly string[] Core={"assistant","fitness","scout","youth"};
-        public static string Label(string role)=>role switch{"assistant"=>"Adjoint","fitness"=>"Préparateur physique","scout"=>"Recruteur","youth"=>"Formation",
-            CoachAttack=>"Coach attaque et technique",CoachDefence=>"Coach défense",CoachGk=>"Entraîneur des gardiens",Physio=>"Kinésithérapeute",Analyst=>"Analyste vidéo",_=>role};
+        public static string Label(string role)=>role switch{"assistant"=>"Adjoint","fitness"=>"Préparateur physique","scout"=>"Recruteur","youth"=>"Directeur du centre",
+            CoachAttack=>"Coach attaque et technique",CoachDefence=>"Coach défense",CoachGk=>"Entraîneur des gardiens",Physio=>"Kinésithérapeute",Analyst=>"Analyste vidéo",YouthCoach=>"Entraîneur des jeunes",_=>role};
         // Compétence propre au rôle (1-20), affichée dans l'écran de staff.
-        public static string SkillLabel(string role)=>role switch{Physio=>"Soins",Analyst=>"Analyse",CoachAttack=>"Attaque",CoachDefence=>"Défense",CoachGk=>"Gardiens","fitness"=>"Préparation","scout"=>"Jugement","youth"=>"Formation",_=>"Tactique"};
-        public static int Skill(StaffMember s)=>s==null||s.wage<=0?0:s.role switch{Physio=>s.physio,Analyst=>s.analysis,CoachAttack=>s.attacking,CoachDefence=>s.defending,CoachGk=>s.goalkeeping,"fitness"=>s.coaching,"scout"=>s.judging,"youth"=>s.coaching,_=>s.tactics};
+        public static string SkillLabel(string role)=>role switch{Physio=>"Soins",Analyst=>"Analyse",CoachAttack=>"Attaque",CoachDefence=>"Défense",CoachGk=>"Gardiens","fitness"=>"Préparation","scout"=>"Jugement","youth"=>"Formation",YouthCoach=>"Pédagogie",_=>"Tactique"};
+        public static int Skill(StaffMember s)=>s==null||s.wage<=0?0:s.role switch{Physio=>s.physio,Analyst=>s.analysis,CoachAttack=>s.attacking,CoachDefence=>s.defending,CoachGk=>s.goalkeeping,"fitness"=>s.coaching,"scout"=>s.judging,"youth"=>s.coaching,YouthCoach=>s.coaching,_=>s.tactics};
     }
 
     public partial class Career
@@ -26,13 +27,13 @@ namespace Touchline.Core
         public void EnsureStaffDepth(Database db)
         {
             staffMarket??=new List<StaffMember>();
-            foreach(var role in StaffRoles.Specialists)for(int i=0;i<SpecialistCandidates;i++){
-                string id="staff-depth-"+role+"-"+i;if(staffMarket.Any(s=>s.id==id))continue;
+            foreach(var role in StaffRoles.AllSpecialists)for(int i=0;i<SpecialistCandidates;i++){
+                string id=(role==StaffRoles.YouthCoach?"staff-youth-":"staff-depth-")+role+"-"+i;if(staffMarket.Any(s=>s.id==id))continue;
                 int skill=6+(int)(MixedIdentity("skill/"+id)%12),second=Math.Max(1,Math.Min(20,skill+(int)(MixedIdentity("second/"+id)%5)-2));
                 long baseWage=Math.Max(900,(long)(Math.Max(1000000,life?.revenue??1000000)/52/StaffWageScaleDivisor*Math.Pow(skill/12.0,2)));
                 var member=new StaffMember{id=id,role=role,name=new[]{"Thomas","Karim","Julien","Mathieu","Samir","Olivier"}[(int)(MixedIdentity("n/"+id)%6)]+" "+new[]{"Roux","Haddad","Lefèvre","Navarro","Benoit","Costa"}[(int)(MixedIdentity("s/"+id)%6)],
                     tactics=second,coaching=second,judging=Math.Max(1,skill-3),judgingPotential=Math.Max(1,skill-4),people=second,wage=baseWage,club=null,until=0,fictional=true,source=null,biography="Profil fictif de la simulation."};
-                switch(role){case StaffRoles.Physio:member.physio=skill;break;case StaffRoles.Analyst:member.analysis=skill;break;case StaffRoles.CoachAttack:member.attacking=skill;break;case StaffRoles.CoachDefence:member.defending=skill;break;default:member.goalkeeping=skill;break;}
+                switch(role){case StaffRoles.Physio:member.physio=skill;break;case StaffRoles.Analyst:member.analysis=skill;break;case StaffRoles.CoachAttack:member.attacking=skill;break;case StaffRoles.CoachDefence:member.defending=skill;break;case StaffRoles.YouthCoach:member.coaching=skill;break;default:member.goalkeeping=skill;break;}
                 staffMarket.Add(member);
             }
         }
