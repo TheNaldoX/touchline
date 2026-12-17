@@ -73,7 +73,7 @@ namespace Touchline.Core
         }
         public static string Style(Tactic t)=>t.formation+" · "+Level(t.line,"bloc bas","bloc médian","ligne haute")+" · "+Level(t.pressing,"pressing mesuré","pressing modéré","pressing intense")+" · "+Level(t.directness,"jeu court","jeu mixte","jeu direct");
         static float Attr(PlayerData p,string key)=>p.Attribute(key);
-        public static OpponentReport Opponent(Database db,MatchState m)
+        public static OpponentReport Opponent(Database db,MatchState m,int depth=2)
         {
             var report=new OpponentReport{style=Style(m.awayTactic)};var t=m.awayTactic;
             var starters=m.actors.Where(a=>a.side==1&&a.slot>0).Select(a=>(slot:a.slot,p:db.Find(a.id))).Where(x=>x.p!=null).ToList();
@@ -84,7 +84,7 @@ namespace Touchline.Core
                 string reason=finishing>=78&&forward?"finisseur redoutable":pace>=85?"très rapide dans la profondeur":vision>=80?"créateur, voit la passe avant les autres":heading>=80?"dangereux dans les airs":"pièce maîtresse de leur animation";
                 report.danger.Add(new DangerMan{id=p.id,name=p.name,reason=reason,threat=threat});
             }
-            report.danger=report.danger.OrderByDescending(d=>d.threat).ThenBy(d=>d.id,StringComparer.Ordinal).Take(2).ToList();
+            report.danger=report.danger.OrderByDescending(d=>d.threat).ThenBy(d=>d.id,StringComparer.Ordinal).Take(Math.Max(1,depth)).ToList();
             report.plan=t.counterAttack?"Ils attendent pour partir en contre.":t.pressing>.62f?"Ils viennent presser haut dès la relance.":t.line<.38f?"Ils défendent bas et compact.":"Ils cherchent un match équilibré.";
             if(t.line>.55f)report.advice.Add("Leur ligne est haute : nos appels en profondeur peuvent faire mal.");
             if(t.pressing>.62f)report.advice.Add("Leur pressing est agressif : un jeu plus direct évite les pertes à la relance.");

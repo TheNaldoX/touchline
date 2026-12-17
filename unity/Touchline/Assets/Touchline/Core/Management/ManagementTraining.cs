@@ -58,7 +58,7 @@ namespace Touchline.Core
             foreach(var person in life.players){
                 var data=db.Find(person.id);if(data==null||data.team!=club)continue;
                 if(resting||Injury(person.id)!=null||person.restUntil>life.day||person.fitness<TrainingSessions.MinFitnessToLearn)continue;
-                float room=data.rating<data.potential?1:.3f,factor=TrainingSessions.AgeFactor(data.age)*room*(.7f+person.morale/300f)*eff.growth;
+                float room=data.rating<data.potential?1:.3f,factor=TrainingSessions.AgeFactor(data.age)*room*TrainingFacilityGrowth()*(.7f+person.morale/300f)*eff.growth;
                 var e=ProgressOf(person.id);
                 string main=eff.category=="technical"&&data.Goalkeeper?"goalkeeping":eff.category;
                 if(!string.IsNullOrEmpty(main))Accrue(e,main,TrainingSessions.CategoryRatePerDay*eff.categoryRate*CoachQuality(main)*factor);

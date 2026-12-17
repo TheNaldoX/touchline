@@ -19,10 +19,10 @@ namespace Touchline.Tests
         [Test] public void SpecialistCandidatesExistAndAreStable()
         {
             foreach(var role in StaffRoles.Specialists)Assert.AreEqual(Career.SpecialistCandidates,c.staffMarket.Count(s=>s.role==role&&s.id.StartsWith("staff-depth-")));
-            var ids=c.staffMarket.Where(s=>s.id.StartsWith("staff-depth-")).Select(s=>s.id+":"+StaffRoles.Skill(new StaffMember{role=s.role,wage=1,physio=s.physio,attacking=s.attacking,defending=s.defending,goalkeeping=s.goalkeeping})).ToList();
+            var ids=c.staffMarket.Where(s=>s.id.StartsWith("staff-depth-")).Select(s=>s.id+":"+StaffRoles.Skill(new StaffMember{role=s.role,wage=1,physio=s.physio,analysis=s.analysis,attacking=s.attacking,defending=s.defending,goalkeeping=s.goalkeeping})).ToList();
             var other=ManagementTestKit.NewCareer(db);other.EnsureStaffMarket(db);
-            CollectionAssert.AreEqual(ids,other.staffMarket.Where(s=>s.id.StartsWith("staff-depth-")).Select(s=>s.id+":"+StaffRoles.Skill(new StaffMember{role=s.role,wage=1,physio=s.physio,attacking=s.attacking,defending=s.defending,goalkeeping=s.goalkeeping})));
-            Assert.IsTrue(c.staffMarket.Where(s=>s.id.StartsWith("staff-depth-")).All(s=>StaffRoles.Skill(new StaffMember{role=s.role,wage=1,physio=s.physio,attacking=s.attacking,defending=s.defending,goalkeeping=s.goalkeeping})>=6));
+            CollectionAssert.AreEqual(ids,other.staffMarket.Where(s=>s.id.StartsWith("staff-depth-")).Select(s=>s.id+":"+StaffRoles.Skill(new StaffMember{role=s.role,wage=1,physio=s.physio,analysis=s.analysis,attacking=s.attacking,defending=s.defending,goalkeeping=s.goalkeeping})));
+            Assert.IsTrue(c.staffMarket.Where(s=>s.id.StartsWith("staff-depth-")).All(s=>StaffRoles.Skill(new StaffMember{role=s.role,wage=1,physio=s.physio,analysis=s.analysis,attacking=s.attacking,defending=s.defending,goalkeeping=s.goalkeeping})>=6));
         }
         [Test] public void AStrongPhysioCutsRiskAndSavesInjuryDays()
         {
