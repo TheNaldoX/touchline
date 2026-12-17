@@ -38,6 +38,8 @@ jobs:
           case "$n" in *-court*) extra="$extra -touchlineFilmSeconds=4";; esac
           # film/…-start<s>… : début du film à <s> s de match (ex. start1 : engagement, ballon au milieu du terrain).
           case "$n" in *-start[0-9]*) s="${n##*-start}"; extra="$extra -touchlineFilmStart=${s%%-*}";; esac
+          # film/…arret… : commence 1 s avant le premier arrêt du gardien (graine 731 par défaut).
+          case "$n" in *arret*) extra="$extra -touchlineFilmSave=true";; esac
           echo "extra=$extra" >> "$GITHUB_OUTPUT"
 
       - name: Libérer de l'espace disque
