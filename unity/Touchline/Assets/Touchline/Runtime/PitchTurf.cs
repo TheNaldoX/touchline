@@ -161,8 +161,8 @@ namespace Touchline
         // Deux lectures de texture de plus par pixel de gazon, aucun appel de rendu en plus.
         public const string DetailMaterialPath="Rendering/TurfDetail";
         public const float DetailTile=1.4f;                  // m couverts par une répétition
-        public const float DetailMin=.78f,DetailMax=1.2f;    // multiplicateur d'albédo (linéaire)
-        public const float DetailNormalScale=.95f;            // force du relief des brins
+        public const float DetailMin=.7f,DetailMax=1.28f;    // multiplicateur d'albédo (linéaire)
+        public const float DetailNormalScale=1.4f;            // force du relief des brins
         const float BladeSlope=2.2f;                         // pente maximale du relief (hauteur 0–1 par pixel)
         const float ColorSpaceDouble=4.59479f;               // unity_ColorSpaceDouble en espace linéaire
         public static float DetailHeight(int x,int y)=>Octave(x,y,64,11)*.45f+Octave(x*3,y,64,12)*.35f+Octave(x,y,128,13)*.2f;
