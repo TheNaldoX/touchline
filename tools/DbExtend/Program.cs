@@ -94,6 +94,7 @@ static class P
                 // Club existant du meme pays (ou du vivier europe) ?
                 bool reserveName=IsReserveName(w.title);
                 var cand=db.clubs.Where(c=>!c.reserve&&!reserveName&&(c.country==spec.country)).Select(c=>(c,s:ClubNameMatch.Similarity(w.title,c.name))).Where(x=>x.s>=SquadSync.ClubMatchMinimum).OrderByDescending(x=>x.s).FirstOrDefault();
+                if(cand.c!=null&&cand.c.league!=spec.id&&cand.c.league!="europe"&&!Specs.Any(s=>s.id==cand.c.league)&&cand.s<.95f)cand=(null,0f);   // ressemblance partielle avec un club d'un autre championnat : club distinct
                 if(cand.c!=null)
                 {
                     bool otherLeague=cand.c.league!=spec.id&&cand.c.league!="europe"&&!Specs.Any(s=>s.id==cand.c.league);
@@ -105,10 +106,12 @@ static class P
                 var players=w.players.Where(p=>!(p.section??"").ToLowerInvariant().Contains("loan")&&!(p.section??"").ToLowerInvariant().Contains("prêt")).ToList();
                 var seen=new HashSet<string>();players=players.Where(p=>seen.Add(string.IsNullOrEmpty(p.qid)?OpenDataImporter.Norm(Title(p)):p.qid)).ToList();
                 string clubId=NewClubId(spec,w.title,usedClubIds);
+                var poolIds=tmClubName.Where(kv=>tmClubCountry.TryGetValue(kv.Key,out var cn)&&cn==spec.en&&ClubNameMatch.Similarity(w.title,kv.Value)>=.8f).Select(kv=>kv.Key).ToList();
+                var clubPool=poolIds.SelectMany(i=>tmByClub[i]).ToList();
                 var squad=new List<PlayerData>();var tmUsed=0;var stale=false;int noBirth=0;
                 foreach(var wp in players)
                 {
-                    var t=FindTm(wp,w.title,tmByDob,tm);if(t!=null)tmUsed++;
+                    var t=FindTm(wp,w.title,tmByDob,clubPool);if(t!=null)tmUsed++;
                     // Joueur deja dans la base (meme naissance, nom compatible) : deplace, note EA conservee.
                     var ex=FindExisting(wp,t,existingByDob);
                     if(ex!=null&&(squad.Contains(ex)||placed.Contains(ex.id)))continue;   // deja place (liste en double ou pret)
@@ -126,6 +129,7 @@ static class P
                     }
                 }
                 if(squad.Count<16){flags.Add($"{spec.id} : {w.title} — club NON ajouté : {squad.Count} joueurs vérifiables seulement");foreach(var p in squad)if(created.Contains(p))created.Remove(p);continue;}
+                foreach(var extra in squad.Skip(34))created.Remove(extra);   // plus de 34 joueurs : seuls les 34 premiers sont gardes (pas d'orphelin dans la base)
                 squad=squad.Take(34).ToList();
                 var club=new ClubData{id=clubId,name=ClubDisplay(w.title),league=spec.id,country=spec.country,color=Color(clubId),logo="",playable=true,reserve=reserveName,
                     rosterSource=stale?"Wikipédia (CC BY-SA 4.0) + Transfermarkt (instantané 2025, non vérifié 26/27)":RosterLabel,rosterAsOf=asOf,sourceSeason="2026-27 "+spec.name+(stale?" · effectif partiellement non vérifié":"")+(StaleList.ContainsKey(spec.id)?" · "+StaleList[spec.id]:""),
@@ -243,11 +247,13 @@ static class P
         }
         return list;
     }
-    static Tm FindTm(WikiPlayer w,string club,Dictionary<string,List<Tm>> byDob,List<Tm> all)
+    static Tm FindTm(WikiPlayer w,string club,Dictionary<string,List<Tm>> byDob,List<Tm> pool)
     {
         string name=Title(w);
         if(!string.IsNullOrEmpty(w.birthDate)&&byDob.TryGetValue(w.birthDate,out var l)){var c=l.Select(t=>(t,s:NameMatch.Compat(name,t.name))).Where(x=>x.s>=2||x.s==1&&ClubNameMatch.Similarity(club,x.t.club)>=.8f).OrderByDescending(x=>x.s).FirstOrDefault();return c.t;}
-        return null;   // sans date de naissance : pas de rapprochement (evite les homonymes)
+        // Sans date de naissance : nom compatible (2+) parmi les joueurs du club Transfermarkt de meme nom (club et pays confirmes), sans ambiguite.
+        var m=pool.Select(t=>(t,s:NameMatch.Compat(name,t.name))).Where(x=>x.s>=2).ToList();
+        return m.Count==1?m[0].t:null;
     }
     static PlayerData FindExisting(WikiPlayer wp,Tm t,Dictionary<string,List<PlayerData>> byDob)
     {
@@ -288,7 +294,7 @@ static class P
             long tmValue=p.value;float z=(raw[i]-mean)/sd;
             p.rating=Math.Max(30f,Math.Min(92f,(float)Math.Round(leagueMean+OpenDataRatings.AgeMixCompensationValue+(pct-.5f)*10f+4.5f*z+OpenDataRatings.AgeRatingOffset(p.age))));
             p.potential=PotentialModel.Compute(p.id,p.rating,p.age,spec.id,spec.tier,tmValue);
-            p.value=tmValue>0?tmValue:OpenDataRatings.Value(p.rating,p.potential,p.age);
+            p.value=tmValue>0?tmValue:Math.Max(10000L,OpenDataRatings.Value(p.rating,p.potential,p.age));
             p.attributes=OpenDataRatings.BuildAttributes(p,OpenDataRatings.Archetype(p));
         }
     }

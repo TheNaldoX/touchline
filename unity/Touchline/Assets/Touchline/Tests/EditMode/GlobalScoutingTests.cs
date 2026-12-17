@@ -44,7 +44,7 @@ namespace Touchline.Tests
             var worldLeagues=db.leagues.Where(l=>l.scoutingOnly).Select(l=>l.id).ToArray();
             var worldClubs=db.clubs.Where(c=>worldLeagues.Contains(c.league)).ToArray();
             var ids=worldClubs.Select(c=>c.id).ToArray();var players=db.players.Where(p=>ids.Contains(p.team)).ToArray();
-            Assert.AreEqual(20,worldLeagues.Length,"15 championnats ESPN + ven.1, par.1, bol.1, tha.1, uae.1 (clubs EA isoles)");Assert.AreEqual(286+15,worldClubs.Length);Assert.AreEqual(8019+374-26+3,players.Length,"+ 374 joueurs EA des 15 clubs isoles, - 26 partis vers un club joue (effectifs Wikipédia du 2026-12-13), + 3 arrivées vérifiées (MLS, Liga MX : effectifs 4e passe)");
+            Assert.AreEqual(15,worldLeagues.Length,"15 championnats ESPN ; ven.1, par.1, bol.1, tha.1, uae.1 sont devenus jouables (feat/bdd-extension)");Assert.AreEqual(286,worldClubs.Length);Assert.AreEqual(7989,players.Length,"8 019 - 26 partis vers un club joué + 3 arrivées vérifiées - 7 joueurs EA déplacés vers les clubs ajoutés (feat/bdd-extension) ; les 15 clubs EA isolés sont maintenant dans des championnats jouables");
             Assert.IsTrue(worldClubs.All(c=>!c.playable));
             Assert.IsFalse(worldClubs.Any(c=>c.name=="TBD Home"||c.name=="TBD Away"),"Fixture placeholders are not clubs to scout or finance.");
             Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.birthDate)&&(p.rosterAsOf=="2026-10-05"||p.rosterAsOf=="2026-09-12"||p.rosterAsOf=="2026-12-13")));
