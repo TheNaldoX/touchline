@@ -62,6 +62,11 @@ Shader "Touchline/BroadcastCloth"
             #define RIM_SKY 0.45        // part de l'ambiance du ciel sur le bord
             #define RIM_SUN 0.35        // part de la lumière principale (maximale en contre-jour)
             #define RIM_WHITE 0.35      // le liseré tire vers le blanc (tissu satiné)
+            #define GROUND_AO 0.62      // luminosité au ras du sol (ombre de contact sur chaussettes et jambes)
+            #define GROUND_AO_HEIGHT 0.55 // m au-dessus de la pelouse où l'occlusion s'efface
+            #define GRASS_STAIN 0.16    // part de tache d'herbe sur le bas des chaussettes
+            #define GRASS_STAIN_HEIGHT 0.30 // m
+            #define GRASS_STAIN_COLOR half3(0.10, 0.17, 0.05)
 
             void BroadcastClothFragment(Varyings input, out half4 outColor : SV_Target0)
             {
@@ -74,7 +79,10 @@ Shader "Touchline/BroadcastCloth"
                 InitializeInputData(input, surfaceData.normalTS, inputData);
                 // Ambiance (harmoniques sphériques : ciel ou sondes de lumière du joueur) : InitializeInputData ne la remplit plus depuis URP 17.
                 inputData.bakedGI = SampleSH(inputData.normalWS);
+                half low = saturate(inputData.positionWS.y / GRASS_STAIN_HEIGHT);
+                surfaceData.albedo = lerp(GRASS_STAIN_COLOR * 0.5h + surfaceData.albedo * 0.5h, surfaceData.albedo, saturate(1.0h - GRASS_STAIN * (1.0h - low) * 3.0h));
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
+                color.rgb *= lerp(GROUND_AO, 1.0h, saturate(inputData.positionWS.y / GROUND_AO_HEIGHT));
 
                 Light mainLight = GetMainLight(inputData.shadowCoord, inputData.positionWS, inputData.shadowMask);
                 half rim = pow(1.0h - saturate(dot(inputData.normalWS, inputData.viewDirectionWS)), RIM_POWER);

@@ -68,7 +68,8 @@ Shader "Touchline/BroadcastTurf"
             #define TURF_GAIN 1.14h             // albédo plus clair (plan rapproché de jour moins sombre)
             #define TURF_RICHNESS 1.12h         // saturation de l'herbe autour de sa luminance
             #define TURF_MACRO_STRENGTH 0.15    // part de cette lecture dans l'albédo (plus fort : taches de 13 m qui brouillent les bandes de 10,5 m)
-            #define TURF_MOW 0.05               // ± luminosité selon le sens de tonte vu de la caméra (renforce les bandes de base vues de la tribune principale ; 0,10 doublait l'écart des couleurs de base)
+            #define TURF_MOW 0.075               // ± luminosité selon le sens de tonte vu de la caméra (renforce les bandes de base vues de la tribune principale ; 0,10 doublait l'écart des couleurs de base)
+            #define TURF_DAMP_GLOSS 0.35        // brillance ajoutée par unité de motif au-dessus de la moyenne
             #define TURF_GRAZING_POWER 3.0
             #define TURF_GRAZING 0.15           // ciel renvoyé à incidence rasante (× albédo éclairci) ; plus fort, voile gris qui effaçait les bandes
             #define TURF_SHEEN 0.10             // reflet doux du soleil en contre-jour
@@ -85,6 +86,8 @@ Shader "Touchline/BroadcastTurf"
                 // Détail gris moyen (sRGB 126 ≈ 0,21 linéaire) : rapporté à 1 en moyenne (unity_ColorSpaceDouble n'existe pas en URP).
                 half macro = SAMPLE_TEXTURE2D(_DetailAlbedoMap, sampler_DetailAlbedoMap, macroUv).g * TURF_DETAIL_MEAN_INV;
                 surfaceData.albedo *= lerp(1.0h, macro, TURF_MACRO_STRENGTH);
+                // Humidité : les zones claires du motif de grande échelle renvoient un peu plus de lumière (rosée, herbe plus lisse).
+                surfaceData.smoothness = saturate(surfaceData.smoothness + max(macro - 1.0h, 0.0h) * TURF_DAMP_GLOSS);
                 // Vert « retransmission » : herbe un peu plus claire et plus riche (saturation autour de la luminance), sans fluo.
                 half albedoLuma = dot(surfaceData.albedo, half3(0.2126h, 0.7152h, 0.0722h));
                 surfaceData.albedo = max(lerp(albedoLuma.xxx, surfaceData.albedo, TURF_RICHNESS) * TURF_GAIN, 0.0h);

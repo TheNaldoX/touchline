@@ -23,10 +23,17 @@ namespace Touchline
         const float NightExposure=1.45f,NightContrast=6,NightSaturation=8; // soir : contraste « projecteurs » (tribunes sombres, pelouse éclairée), verts moins vifs
         const float BloomThreshold=1.05f,BloomIntensity=.35f,BloomScatter=.55f;
         // Jour, qualité haute seulement : halo très léger des blancs au soleil (maillots, ballon, lignes), comme un objectif de diffusion.
-        const float DayBloomThreshold=1.3f,DayBloomIntensity=.12f,DayBloomScatter=.5f;
-        const float VignetteIntensity=.2f,VignetteSmoothness=.45f; // bords de l'image légèrement assombris (objectif de caméra)
+        const float DayBloomThreshold=1.15f,DayBloomIntensity=.2f,DayBloomScatter=.55f;
+        const float VignetteIntensity=.27f,VignetteSmoothness=.5f; // bords de l'image légèrement assombris (objectif de caméra)
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
         const float DofStart=85f,DofEnd=190f,DofMaxRadius=.8f;
+        // Ton partagé « cinéma » (virage colorimétrique, même LUT que le reste) : ombres fraîches, hautes lumières chaudes ;
+        // le soir, ombres bleu-vert (nuit sous les projecteurs) et hautes lumières neutres un peu chaudes.
+        static readonly Color DayShadowTone=new Color(.50f,.58f,.72f),DayHighlightTone=new Color(.86f,.74f,.60f);
+        static readonly Color NightShadowTone=new Color(.42f,.52f,.70f),NightHighlightTone=new Color(.74f,.72f,.66f);
+        const float DayToneBalance=-8,NightToneBalance=-14; // −100…100 : négatif = plus d'ombres teintées
+        // Ralenti de but (qualité haute) : fond flou dès 30 m, plan net sur l'action ; ResetFocus au retour au direct.
+        public const float ReplayFocusStart=30f,ReplayFocusEnd=95f;
 
         Camera target;VolumeProfile profile;Volume volume;int frames;
         public bool Night{get;private set;}
@@ -58,6 +65,8 @@ namespace Touchline
             var bloom=profile.Add<Bloom>(true);bloom.threshold.Override(night?BloomThreshold:DayBloomThreshold);bloom.intensity.Override(night?BloomIntensity:0);bloom.scatter.Override(night?BloomScatter:DayBloomScatter);
             bloom.highQualityFiltering.Override(false);bloom.downscale.Override(BloomDownscaleMode.Quarter); // pyramide réduite : coût mobile limité
             if(!night)profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature); // jour : intensité nulle (passe sautée par URP), DayBloomIntensity mise par Apply en qualité haute
+            var tone=profile.Add<SplitToning>(true);
+            tone.shadows.Override(night?NightShadowTone:DayShadowTone);tone.highlights.Override(night?NightHighlightTone:DayHighlightTone);tone.balance.Override(night?NightToneBalance:DayToneBalance);
             var dof=profile.Add<DepthOfField>(true);dof.mode.Override(DepthOfFieldMode.Gaussian);dof.gaussianStart.Override(DofStart);dof.gaussianEnd.Override(DofEnd);
             dof.gaussianMaxRadius.Override(DofMaxRadius);dof.highQualitySampling.Override(false);dof.active=false; // activée par Apply en qualité haute
             return profile;
@@ -73,6 +82,8 @@ namespace Touchline
         // Plan rapproché (interview) : net jusqu'à start m de la caméra, flou maximal à end m ; ResetFocus rend les valeurs du match.
         public void Focus(float start,float end){if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)){dof.gaussianStart.Override(start);dof.gaussianEnd.Override(end);}}
         public void ResetFocus()=>Focus(DofStart,DofEnd);
+        // Ralenti : profondeur de champ resserrée sur l'action (sans effet hors qualité haute, la passe est inactive).
+        public void ReplayFocus()=>Focus(ReplayFocusStart,ReplayFocusEnd);
         void Apply()
         {
             int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality);
