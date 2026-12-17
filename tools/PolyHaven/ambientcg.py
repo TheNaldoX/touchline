@@ -70,6 +70,26 @@ def fit(img):
     return img if s >= 1 else cv2.resize(img, (int(w * s), int(h * s)), interpolation=cv2.INTER_AREA)
 
 
+USED = set()
+
+
+def s_used(slot):
+    return slot in USED
+
+
+def turf_detail(albedo, normal, out):
+    """Gazon du jeu : remplace turf_detail.png / turf_normal.png de Poly Haven (même préparation que fetch.py)."""
+    from fetch import to_linear, to_srgb, luminance
+    lin = to_linear(albedo[..., ::-1].astype(np.float32) / 255)
+    ratio = lin / np.maximum(lin.reshape(-1, 3).mean(0), 1e-4)
+    grey = luminance(ratio)[..., None]
+    ratio = grey + (ratio - grey) * 0.35                 # couleur donnée par la pelouse du jeu
+    ratio = 1 + (ratio - 1) * 0.8                        # brins un peu adoucis (moiré lointain)
+    value = to_srgb(ratio / 4.59479)                     # ×2 d'Unity (_DETAIL_MULX2) neutre
+    cv2.imwrite(os.path.join(out, "turf_detail.png"), (value[..., ::-1] * 255 + 0.5).astype(np.uint8))
+    cv2.imwrite(os.path.join(out, "turf_normal.png"), normal)
+
+
 def material(asset, slot, out, rep):
     aid = asset["assetId"]
     urls = [u for u in links(asset) if "1K-JPG" in u] or [f"https://ambientcg.com/get?file={aid}_1K-JPG.zip"]
@@ -77,10 +97,11 @@ def material(asset, slot, out, rep):
     albedo, normal, rough = member(z, ["_Color"]), member(z, ["_NormalGL"]), member(z, ["_Roughness"])
     if albedo is None or normal is None:
         raise RuntimeError("Color/NormalGL absents : " + ", ".join(z.namelist()))
-    cv2.imwrite(os.path.join(out, f"acg_{slot}_albedo.jpg"), fit(albedo), [cv2.IMWRITE_JPEG_QUALITY, 92])
-    cv2.imwrite(os.path.join(out, f"acg_{slot}_normal.png"), fit(normal))
-    if rough is not None:
-        cv2.imwrite(os.path.join(out, f"acg_{slot}_rough.jpg"), fit(rough), [cv2.IMWRITE_JPEG_QUALITY, 90])
+    # Seules les matières utilisées vont dans Resources (tout Resources part dans l'APK) ; les autres : vignette seulement.
+    if s_used(slot):
+        cv2.imwrite(os.path.join(out, f"acg_{slot}_albedo.jpg"), fit(albedo), [cv2.IMWRITE_JPEG_QUALITY, 92])
+    if slot == "turf":
+        turf_detail(fit(albedo), fit(normal), out)
     cv2.imwrite(os.path.join(rep, f"acg-{slot}-{aid}.jpg"), cv2.resize(albedo, (256, 256), interpolation=cv2.INTER_AREA))
     # Teinte moyenne (sRGB) : utile pour régler la couleur du jeu sans relire l'image.
     mean = albedo.reshape(-1, 3).mean(0)[::-1]
@@ -104,6 +125,8 @@ def main():
     src = ["# Sources ambientCG", "", "Licence : CC0 1.0 (https://docs.ambientcg.com/license/). Téléchargées sans compte par `tools/PolyHaven/ambientcg.py` (workflow `polyhaven.yml`), 1K JPG réduites pour le mobile.", "",
            "| Fichier(s) | Ressource | Choix | Page |", "|---|---|---|---|"]
     for s in spec.get("ambientcg", []):
+        if s.get("use"):
+            USED.add(s["slot"])
         try:
             asset, how = search(s)
             if asset is None:

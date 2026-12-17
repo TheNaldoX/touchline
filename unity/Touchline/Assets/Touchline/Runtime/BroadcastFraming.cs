@@ -22,8 +22,9 @@ namespace Touchline
         }
         // Fit real world points using the actual viewport aspect ratio.
         // Portrait, unfolded and ultra-wide layouts must retain the ball.
-        // Pente de la caméra télé (descente par mètre d'avancée) : 0,58 ≈ 30°, proche des plans de diffusion.
-        public const float BroadcastPitch=.58f;
+        // Pente de la caméra télé (descente par mètre d'avancée) : 0,47 ≈ 25°, caméra principale de tribune (plus basse que 30° :
+        // joueurs moins écrasés, tribune d'en face visible comme à la télévision).
+        public const float BroadcastPitch=.47f;
         const float PortraitGoalApproachStart=8f; // m : ouverture plus étalée pour le champ horizontal étroit du téléphone
         const float GoalApproachStart=18f,GoalApproachFull=28f; // m depuis le milieu : ouverture progressive avant le dernier tiers
         const float GoalFocusStart=39f,GoalFocusFull=29f;       // m entre le regard et la ligne de but
@@ -33,8 +34,8 @@ namespace Touchline
         // longueur restent entiers, la largeur gardée autour du ballon est réduite (écran 2,3× plus haut que large).
         public const float PortraitTiltDegrees=45f;   // ° sous l'horizontale (90 = vue du dessus, ancienne vue)
         public const float PortraitLaneHalfWidth=5.5f;  // m : couloir proche lisible sur écran plié (paysage : 12)
-        const float LaneHalfLength=18f,LaneHalfWidth=12f; // m : couloirs de passe gardés autour du regard (paysage)
-        const float PortraitMinimumDistance=38f,MinimumDistance=46f,WideDistance=70f; // m à zoom 1
+        const float LaneHalfLength=15f,LaneHalfWidth=10f; // m : couloirs de passe gardés autour du regard (paysage ; plus serré = joueurs plus grands)
+        const float PortraitMinimumDistance=38f,MinimumDistance=42f,WideDistance=70f; // m à zoom 1
         public const float PortraitFocusFollow=.8f,PortraitFocusLimit=27f; // part de l'écart latéral du ballon suivie, borne (m)
         // Anticipation de la caméra : le regard devance le ballon de LookAheadSeconds x vitesse horizontale (m/s), borné à LookAheadMax m.
         // La caméra amortie (SmoothDamp) lisse ensuite le déplacement ; un ballon immobile ou tenu ne décale rien.

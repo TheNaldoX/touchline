@@ -12,7 +12,7 @@
     {"slot": "night", "candidates": ["moonless_golf", "satara_night_no_lamps", "dikhololo_night", "rooftop_night"], "keywords": ["night"], "exclude": []}
   ],
   "ambientcg": [
-    {"slot": "turf", "candidates": ["Grass004"], "keywords": ["grass"], "exclude": ["dry", "dead", "artificial", "fake"]},
+    {"slot": "turf", "candidates": ["Grass004"], "use": false, "keywords": ["grass"], "exclude": ["dry", "dead", "artificial", "fake"]},
     {"slot": "concrete", "candidates": ["Concrete034"], "keywords": ["concrete"], "exclude": ["tiles", "brick", "moss"]},
     {"slot": "paintedmetal", "candidates": ["PaintedMetal009"], "keywords": ["painted metal"], "exclude": ["rust"]},
     {"slot": "fence", "candidates": ["ChainlinkFence003"], "keywords": ["chainlink"], "exclude": []},
