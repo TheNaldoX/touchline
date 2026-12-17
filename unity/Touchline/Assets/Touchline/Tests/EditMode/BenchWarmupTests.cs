@@ -15,7 +15,7 @@ namespace Touchline.Tests
         }
         [Test] public void SubstitutesAreOutOfPhase()
         {
-            Assert.That(BenchWarmup.Position(2,0).x,Is.Not.EqualTo(BenchWarmup.Position(2,1).x).Within(.5f));
+            Assert.That(BenchWarmup.Position(0,0).x,Is.Not.EqualTo(BenchWarmup.Position(0,1).x).Within(.5f));
         }
     }
 }
