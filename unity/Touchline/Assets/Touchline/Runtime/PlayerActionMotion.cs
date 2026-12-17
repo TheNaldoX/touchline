@@ -77,12 +77,27 @@ namespace Touchline
             float readiness=keeperReadinessPresentation.Sample(context.keeperReadiness,dt,context.hasSimulationClock,context.simulationClock,reset);
             if(reset)mecanimHasReadinessContext=false;
             mecanimHasReadinessContext|=context.keeperReadiness.active;
+            if(actor.action=="kick"&&actor.slot!=0&&context.reaction==0){
+                // Le buste accompagne la livraison selon sa distance (passe courte : vers l'avant ; longue balle : cabré).
+                float kickElapsed=Mathf.Clamp(.64f-actor.actionTime,0,.64f);
+                bones["spine02"].localRotation*=Quaternion.Euler(KickDistanceLean.Degrees(Point.Distance(actor.position,actor.actionTarget),kickElapsed),0,0);
+            }
             if(actor.action!="idle"&&actor.action!="run"||context.reaction!=0||context.keeperClaim.active)return;
             // Preserve the captured lower body: acceleration tips the torso,
             // not the physical root or the planted feet.
             turnLean=turnLeanPresentation.Sample(actor.angle,speed,dt,context.hasSimulationClock,context.simulationClock,reset);
             // Gîte vers l'intérieur du virage (roulis du buste, bassin et appuis inchangés).
             bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f,0,-turnLean);
+            if(!reset&&dt>.0001f&&speed>=LocomotionSwingClearance.MinSpeed&&actor.action=="run")
+            {
+                // Dégagement du pied qui balance : vitesse du pied dans le monde mesurée depuis l'image précédente (pose finale).
+                for(int i=0;i<2;i++){
+                    var limb=Limb(Sides[i]);var foot=limb.foot.position;var step=foot-previousFeet[i];step.y=0;
+                    float lift=LocomotionSwingClearance.Lift(step.magnitude/dt,foot.y/Mathf.Max(.01f,transform.localScale.y));
+                    if(lift<=.001f)continue;var rotation=limb.foot.rotation;
+                    SolveCapturedSupport(Sides[i],foot+Vector3.up*(lift*transform.localScale.y),limb.lowerLeg.position-limb.upperLeg.position);limb.foot.rotation=rotation;
+                }
+            }
             if(actor.slot!=0||!mecanimHasReadinessContext||speed>=2.5f)return;
             readiness*=1-Mathf.InverseLerp(1,2.5f,speed);
             var left=Limb("L");var right=Limb("R");
