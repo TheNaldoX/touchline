@@ -100,15 +100,14 @@ namespace Touchline
         void AdvanceToMatch()
         {
             if(Time.unscaledTime<continueAllowedAt)return;continueAllowedAt=Time.unscaledTime+.4f;
-            string failure=null;bool decision=false;
-            try{CloseFinishedMatch();int before=Career.life.serial;
-                for(int advanced=0;PhoneShortcuts.KeepAdvancing(Career.life.day,Career.life.nextFixture,advanced);advanced++){
-                    int serial=Career.life.serial;Career.AdvanceDay(Database);
-                    if(Career.life.messages.Any(m=>m.id>serial&&Career.MessageNeedsDecision(m))){decision=true;break;}}
-                newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();}
+            string failure=null;SimulationSummary summary=null;
+            try{CloseFinishedMatch();int before=Career.life.serial;summary=Career.SimulateUntilImportant(Database,PhoneShortcuts.MaxAdvanceDays);
+                newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();NotifyInForeground(before);}
             catch(Exception e){failure=e.Message;}
             page="Club";SaveSoon();Build();
-            if(failure!=null){Message(failure);if(Career.PendingNationalFixture()!=null)Button(modal.Q(className:"modal-panel"),"Match de sélection",()=>{CloseModal();nationalTab="Calendrier";Navigate("Sélection");});}else if(!decision&&Career.life.day>=Career.life.nextFixture)Navigate("Match");
+            if(failure!=null){Message(failure);if(Career.PendingNationalFixture()!=null)Button(modal.Q(className:"modal-panel"),"Match de sélection",()=>{CloseModal();nationalTab="Calendrier";Navigate("Sélection");});}
+            else if(summary!=null&&summary.days>0)SimulationSummaryModal(summary);
+            else if(Career.life.day>=Career.life.nextFixture)Navigate("Match");
         }
         void StartCareerMatch(bool delegated,bool quick=false)
         {
