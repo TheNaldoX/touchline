@@ -7,6 +7,7 @@ namespace Touchline
     {
         // Arbitre central : un joueur procédural en noir, hors de la liste des 22 acteurs (ombres de contact, LOD et caméras inchangés).
         PlayerView refereeView;readonly RefereeMovement refereeMovement=new RefereeMovement();Actor refereeActor;
+        public Vector3? RefereePosition=>refereeView!=null?refereeView.transform.position:(Vector3?)null; // plans de film sur l'arbitre
         void BuildReferee(Transform parent)
         {
             var data=new PlayerData{id="referee",name="Arbitre",position="CM",preferredFoot="Right",heightCm=178};
