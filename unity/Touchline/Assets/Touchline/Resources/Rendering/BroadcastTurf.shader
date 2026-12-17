@@ -64,7 +64,7 @@ Shader "Touchline/BroadcastTurf"
 
             #define TURF_STRIPE_WIDTH 10.5      // m, comme PitchTurf.StripeWidth
             #define TURF_MACRO_SCALE 0.137      // échelle de la seconde lecture du détail (≈ 12,8 m par motif)
-            #define TURF_MACRO_STRENGTH 0.35    // part de cette lecture dans l'albédo
+            #define TURF_MACRO_STRENGTH 0.15    // part de cette lecture dans l'albédo (plus fort : taches de 13 m qui brouillent les bandes de 10,5 m)
             #define TURF_MOW 0.06               // ± luminosité selon le sens de tonte vu de la caméra (renforce les bandes de base vues de la tribune principale)
             #define TURF_GRAZING_POWER 3.0
             #define TURF_GRAZING 0.15           // ciel renvoyé à incidence rasante (× albédo éclairci) ; plus fort, voile gris qui effaçait les bandes
