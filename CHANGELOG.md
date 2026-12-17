@@ -1,3 +1,4 @@
+- Contrôles et duels (`feat/anim-contacts`) : le buste se penche sur le ballon pendant un contrôle du pied et part vers l adversaire pendant un duel debout (`ContactLean`, 4° et 7°) ; tests `ContactLeanTests`.
 - Remplaçants (`feat/remplacants`) : trois remplaçants en chasubles jaunes qui s échauffent le long de la touche (`BenchWarmup`, aller-retours à 5 m/s au plus, hors du terrain) ; tests `BenchWarmupTests`.
 - Arbitre (`feat/arbitre`) : arbitre central procédural en noir (`PlayerView` hors des 22 acteurs), qui suit le jeu en diagonale à vitesse et accélération bornées (`RefereeMovement`) ; tests `RefereeMovementTests`.
 - Gardiens, plongeons (`feat/anim-plongeons`) : le tronc s incurve vers le ballon pendant le plongeon (9° au maximum, avant la prise) puis se plie de 3° à la réception (`KeeperDiveStretch`) ; tests `KeeperDiveStretchTests`.
