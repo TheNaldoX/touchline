@@ -19,12 +19,22 @@ namespace Touchline
         // Exposition (IL) qui compense l'assombrissement des tons moyens par ACES ; contraste et saturation en échelles URP (−100…100).
         // Réglé hors ligne sur une image de film (ACES appliqué à l'image d'avant) : même éclat des blancs et
         // des tribunes, ombre du toit non écrasée (contraste négatif = pied de courbe relevé).
-        const float DayExposure=1.55f,DayContrast=-12,DaySaturation=14,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
-        const float NightExposure=1.55f,NightContrast=-8,NightSaturation=12;
-        const float BloomThreshold=1.05f,BloomIntensity=.35f,BloomScatter=.55f;
-        const float VignetteIntensity=.2f,VignetteSmoothness=.45f; // bords de l'image légèrement assombris (objectif de caméra)
+        const float DayExposure=1.7f,DayContrast=8,DaySaturation=20,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
+        const float NightExposure=1.55f,NightContrast=14,NightSaturation=14; // soir : contraste « projecteurs » (tribunes sombres, pelouse éclairée), verts moins vifs
+        const float BloomThreshold=.95f,BloomIntensity=.55f,BloomScatter=.65f;
+        // Jour, qualité haute seulement : halo très léger des blancs au soleil (maillots, ballon, lignes), comme un objectif de diffusion.
+        const float DayBloomThreshold=1.0f,DayBloomIntensity=.3f,DayBloomScatter=.6f;
+        const float NightVignetteIntensity=.42f; // soir : lumière des projecteurs concentrée au centre, bords sombres
+        const float VignetteIntensity=.3f,VignetteSmoothness=.5f; // bords de l'image légèrement assombris (objectif de caméra)
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
         const float DofStart=85f,DofEnd=190f,DofMaxRadius=.8f;
+        // Ton partagé « cinéma » (virage colorimétrique, même LUT que le reste) : ombres fraîches, hautes lumières chaudes ;
+        // le soir, ombres bleu-vert (nuit sous les projecteurs) et hautes lumières neutres un peu chaudes.
+        static readonly Color DayShadowTone=new Color(.42f,.54f,.74f),DayHighlightTone=new Color(.92f,.76f,.55f);
+        static readonly Color NightShadowTone=new Color(.34f,.48f,.72f),NightHighlightTone=new Color(.80f,.76f,.66f);
+        const float DayToneBalance=-8,NightToneBalance=-14; // −100…100 : négatif = plus d'ombres teintées
+        // Ralenti de but (qualité haute) : fond flou dès 30 m, plan net sur l'action ; ResetFocus au retour au direct.
+        public const float ReplayFocusStart=30f,ReplayFocusEnd=95f;
 
         Camera target;VolumeProfile profile;Volume volume;int frames;
         public bool Night{get;private set;}
@@ -37,11 +47,11 @@ namespace Touchline
             grade.Apply();return grade;
         }
         public static bool Enabled(int quality)=>quality>LowQuality;
-        // Résumé du profil (tests sans référence à URP) : tonemapping ACES, profondeur de champ active, bloom présent.
+        // Résumé du profil (tests sans référence à URP) : tonemapping ACES, profondeur de champ active, bloom actif hors qualité haute (soir seulement).
         public static (bool aces,bool depthOfField,bool bloom) Describe(bool night)
         {
             var p=Profile(night);
-            try{return (p.TryGet<Tonemapping>(out var t)&&t.mode.value==TonemappingMode.ACES,p.TryGet<DepthOfField>(out var d)&&d.active,p.TryGet<Bloom>(out _));}
+            try{return (p.TryGet<Tonemapping>(out var t)&&t.mode.value==TonemappingMode.ACES,p.TryGet<DepthOfField>(out var d)&&d.active,p.TryGet<Bloom>(out var b)&&b.intensity.value>0);}
             finally{if(Application.isPlaying)Destroy(p);else DestroyImmediate(p);}
         }
 
@@ -52,11 +62,12 @@ namespace Touchline
             colour.contrast.Override(night?NightContrast:DayContrast);colour.saturation.Override(night?NightSaturation:DaySaturation);
             colour.postExposure.Override(night?NightExposure:DayExposure);
             profile.Add<Tonemapping>(true).mode.Override(TonemappingMode.ACES);
-            var vignette=profile.Add<Vignette>(true);vignette.intensity.Override(VignetteIntensity);vignette.smoothness.Override(VignetteSmoothness);
-            if(night){
-                var bloom=profile.Add<Bloom>(true);bloom.threshold.Override(BloomThreshold);bloom.intensity.Override(BloomIntensity);bloom.scatter.Override(BloomScatter);
-                bloom.highQualityFiltering.Override(false);bloom.downscale.Override(BloomDownscaleMode.Quarter); // pyramide réduite : coût mobile limité
-            }else profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature);
+            var vignette=profile.Add<Vignette>(true);vignette.intensity.Override(night?NightVignetteIntensity:VignetteIntensity);vignette.smoothness.Override(VignetteSmoothness);
+            var bloom=profile.Add<Bloom>(true);bloom.threshold.Override(night?BloomThreshold:DayBloomThreshold);bloom.intensity.Override(night?BloomIntensity:0);bloom.scatter.Override(night?BloomScatter:DayBloomScatter);
+            bloom.highQualityFiltering.Override(false);bloom.downscale.Override(BloomDownscaleMode.Quarter); // pyramide réduite : coût mobile limité
+            if(!night)profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature); // jour : intensité nulle (passe sautée par URP), DayBloomIntensity mise par Apply en qualité haute
+            var tone=profile.Add<SplitToning>(true);
+            tone.shadows.Override(night?NightShadowTone:DayShadowTone);tone.highlights.Override(night?NightHighlightTone:DayHighlightTone);tone.balance.Override(night?NightToneBalance:DayToneBalance);
             var dof=profile.Add<DepthOfField>(true);dof.mode.Override(DepthOfFieldMode.Gaussian);dof.gaussianStart.Override(DofStart);dof.gaussianEnd.Override(DofEnd);
             dof.gaussianMaxRadius.Override(DofMaxRadius);dof.highQualitySampling.Override(false);dof.active=false; // activée par Apply en qualité haute
             return profile;
@@ -72,10 +83,13 @@ namespace Touchline
         // Plan rapproché (interview) : net jusqu'à start m de la caméra, flou maximal à end m ; ResetFocus rend les valeurs du match.
         public void Focus(float start,float end){if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)){dof.gaussianStart.Override(start);dof.gaussianEnd.Override(end);}}
         public void ResetFocus()=>Focus(DofStart,DofEnd);
+        // Ralenti : profondeur de champ resserrée sur l'action (sans effet hors qualité haute, la passe est inactive).
+        public void ReplayFocus()=>Focus(ReplayFocusStart,ReplayFocusEnd);
         void Apply()
         {
             int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality);
             if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)&&dof.active!=(quality>=HighQuality))dof.active=quality>=HighQuality;
+            if(!Night&&profile!=null&&profile.TryGet<Bloom>(out var bloom)){float day=quality>=HighQuality?DayBloomIntensity:0;if(bloom.intensity.value!=day)bloom.intensity.Override(day);}
             if(volume!=null&&volume.enabled!=on)volume.enabled=on;
             if(target!=null){var data=target.GetUniversalAdditionalCameraData();if(data.renderPostProcessing!=on)data.renderPostProcessing=on;}
         }

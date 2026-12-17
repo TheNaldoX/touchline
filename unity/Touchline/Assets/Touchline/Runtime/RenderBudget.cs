@@ -15,7 +15,7 @@ namespace Touchline
         public void RecordMatchFrame(float seconds,RenderTexture texture,int speed){if(MatchSpeed!=0&&MatchSpeed!=speed)matchFrames.Reset();matchFrames.Add(seconds);MatchSpeed=speed;if(texture!=null){MatchWidth=Mathf.RoundToInt(texture.width*Scale);MatchHeight=Mathf.RoundToInt(texture.height*Scale);}}
         public float FrameMilliseconds=>frame*1000;
         public float Scale=>pipeline==null?1:pipeline.renderScale;
-        public void SetQuality(int mode){Application.targetFrameRate=mode==0?30:60;PlayerView.EconomyLod=mode==0;next=0;ResetMatchSample();if(pipeline!=null){pipeline.renderScale=Cap();pipeline.msaaSampleCount=MsaaSamples(mode);pipeline.mainLightShadowmapResolution=mode==0?512:2048;pipeline.shadowCascadeCount=mode==0?1:2;pipeline.shadowDistance=mode==0?40:65;}}
+        public void SetQuality(int mode){Application.targetFrameRate=mode==0?30:60;PlayerView.EconomyLod=mode==0;next=0;ResetMatchSample();if(pipeline!=null){pipeline.renderScale=Cap();pipeline.msaaSampleCount=MsaaSamples(mode);pipeline.mainLightShadowmapResolution=mode==0?512:2048;pipeline.shadowCascadeCount=mode==0?1:2;pipeline.shadowDistance=mode==0?40:mode==2?85:65;}}
         void Awake(){var original=GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;if(original==null)return;pipeline=Instantiate(original);GraphicsSettings.defaultRenderPipeline=pipeline;QualitySettings.renderPipeline=pipeline;SetQuality(PlayerPrefs.GetInt("render-quality",1));}
         public static float ResolutionCap(int mode,int width,int height)=>Mathf.Clamp(Mathf.Sqrt(PixelBudget(mode)/Mathf.Max(1,(float)width*height)),.55f,1);
         // Pixel budgets and maximum texture dimensions, not UI logical units.

@@ -14,6 +14,7 @@ permissions:
 concurrency:
   group: polyhaven-${{ github.ref }}
   cancel-in-progress: true
+# ambientCG (CC0, ambientcg.com, sans compte) : tools/PolyHaven/ambientcg.py, sorties acg_<emplacement>_*.
 
 jobs:
   fetch:
@@ -27,6 +28,8 @@ jobs:
         run: pip install -q numpy opencv-python-headless
       - name: Téléchargement et préparation
         run: python tools/PolyHaven/fetch.py tools/PolyHaven/assets.json unity/Touchline/Assets/Touchline/Resources/Rendering/PolyHaven tools/PolyHaven/Reports
+      - name: ambientCG (CC0) et modèles Poly Haven
+        run: python tools/PolyHaven/ambientcg.py tools/PolyHaven/assets.json unity/Touchline/Assets/Touchline/Resources/Rendering/PolyHaven tools/PolyHaven/Reports || true
       - name: Commit sur la branche
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

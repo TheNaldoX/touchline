@@ -62,7 +62,8 @@ namespace Touchline
         const int IdleInput=0,JogInput=1,DribbleInput=2,RunInput=3,SprintInput=4,JogBackInput=5,RunBackInput=6,StrafeLeftInput=7,StrafeRightInput=8,ActionInput=9,JogSlowInput=11,JogFastInput=12,RunSlowInput=13,RunFastInput=14,MixerInputs=15;
         const float LoopRateMin=.7f,LoopRateMax=2.6f; // cadence relative ; au-delà, le verrouillage des pieds absorbe l'écart
         const float MoveBlendFrom=.25f,MoveBlendTo=1.3f;     // m/s : de l'arrêt à la course
-        const float ActionFadeIn=.10f,ActionFadeOut=.22f;     // s
+        const float StrikeFadeOut=.40f;                        // s : le suivi du geste de frappe (jambe qui passe devant) finit avant le retour a la course
+        const float ActionFadeIn=.10f,ActionFadeOut=.28f;     // s ; sortie plus longue (.22 : retour sec à la course après passe ou frappe)
         const float FallFadeIn=.55f; // s: a full-body drop needs longer than a foot delivery, including tall players at 30Hz.
         const float FallGroundFade=.30f,FallRecoveryFade=.35f; // s: matched outgoing/incoming fades; finish trip before the recovery slot is reused.
         const float LocomotionBlendRate=8f;                  // 1/s : lissage arrêt/course/conduite
@@ -307,14 +308,14 @@ namespace Touchline
                 // Grounded and standing-up phases crossfade at the same rate,
                 // avoiding an abrupt pelvis lift when the new phase takes over.
                 float fadeIn=actionClip=="Soccer Trip"?FallFadeIn:actionClip==FallenClip?FallGroundFade:actionClip==StandUpClip?FallRecoveryFade:ActionFadeIn;
-                float fadeOut=actionClip=="Soccer Trip"?FallGroundFade:actionClip==FallenClip||actionClip==StandUpClip?FallRecoveryFade:ActionFadeOut;
+                float fadeOut=actionClip=="Soccer Trip"?FallGroundFade:actionClip==FallenClip||actionClip==StandUpClip?FallRecoveryFade:PersonalStrike(actionClip)?StrikeFadeOut:ActionFadeOut;
                 float target=actionLive[i]?1:0;float rate=actionLive[i]?1/fadeIn:1/fadeOut;
                 actionWeights[i]=Mathf.MoveTowards(actionWeights[i],target,rate*dt);
                 if(celebrating&&i==activeAction){
                     // The turning clip needs a longer entry when joined after
                     // a shot, so its rotated pelvis does not snap into place.
                     float entrySeconds=actionClip==CapturedTurnCelebration?.55f:actionClip==KneeSlideClip?.4f:.25f;
-                    actionWeights[i]=Mathf.SmoothStep(0,1,(context.reactionTime-celebrationEntryTime)/entrySeconds)*(1-Mathf.SmoothStep(0,1,(context.reactionTime-2.6f)/.4f));
+                    actionWeights[i]=Mathf.SmoothStep(0,1,(context.reactionTime-celebrationEntryTime)/entrySeconds)*(1-Mathf.SmoothStep(0,1,(context.reactionTime-CelebrationFadeStart)/CelebrationFadeLength));
                 }
                 // Do not start headers or body receptions before their physical action clock advances.
                 if(i==activeAction&&(actor.action=="header"||MatchSimulation.IsBodyControl(actor)||actor.action=="fall"&&mecanimActionKey=="Soccer Trip"))actionWeights[i]=Mathf.Min(actionWeights[i],Mathf.Clamp01(mecanimActionElapsed/fadeIn));
@@ -480,6 +481,7 @@ namespace Touchline
         // Buteur qui court : bras écartés. Équipe qui encaisse, à l'arrêt : abattement (tête basse, mains sur les hanches).
         const float ArmsOutMinSpeed=1.5f; // m/s : en dessous, le buteur marche ou s'arrête
         float armsOutPhase;
+        const float CelebrationFadeStart=2.35f,CelebrationFadeLength=.65f; // s : sortie de geste plus longue (avant 2.6 / .4), retour au jeu sans a-coup
         const float ReactionDecisionDelay=.25f; // s après le but : vitesse du buteur fiable pour choisir le geste
         string reactionLock;int reactionLockSide;float reactionLockTime=-1;
         string ReactionClip(int sequence,float poseSpeed,int reaction)
