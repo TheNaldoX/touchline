@@ -14,6 +14,12 @@ SEASON = "2026–27"
 LEAGUES = {  # id du jeu -> titre de l'article de saison (Wikipedia anglais)
     "fra.1": "Ligue 1", "eng.1": "Premier League", "esp.1": "La Liga", "ger.1": "Bundesliga", "ita.1": "Serie A",
     "fra.2": "Ligue 2", "eng.2": "EFL Championship", "esp.2": "Segunda División", "ger.2": "2. Bundesliga", "ita.2": "Serie B",
+    # feat/bdd-extension : titres sans millesime = saison SEASON ; titre commencant par un millesime = article utilise tel quel (saisons calendaires d'Amerique du Sud)
+    "fra.3": "Championnat National", "sui.2": "Swiss Challenge League", "uae.1": "UAE Pro League", "tha.1": "Thai League 1", "qat.1": "Qatar Stars League",
+    "gre.1": "Super League Greece", "cze.1": "Czech First League", "cro.1": "Croatian Football League", "srb.1": "Serbian SuperLiga", "ukr.1": "Ukrainian Premier League",
+    "isr.1": "Israeli Premier League", "cyp.1": "Cypriot First Division", "hun.1": "Nemzeti Bajnoks\u00e1g I", "mar.1": "Botola Pro", "alg.1": "Algerian Ligue Professionnelle 1",
+    "tun.1": "Tunisian Ligue Professionnelle 1", "egy.1": "Egyptian Premier League", "par.1": "2026 Paraguayan Primera Divisi\u00f3n", "bol.1": "2026 Bolivian Primera Divisi\u00f3n",
+    "ven.1": "2026 Venezuelan Primera Divisi\u00f3n", "ita.3": "Serie C", "esp.3": "Primera Federaci\u00f3n",
     "por.1": "Primeira Liga", "ned.1": "Eredivisie", "bel.1": "Belgian Pro League", "tur.1": "Süper Lig", "sco.1": "Scottish Premiership",
 }
 CLUB_HINTS = {  # ville (premier lien du tableau de saison) -> article du club
@@ -178,10 +184,10 @@ def club_squad_uncached(title):
     return {"title": title, "revid": revid, "timestamp": ts, "players": []}
 
 def season_clubs(league_title):
-    page = SEASON + " " + league_title
+    page = league_title if league_title[:2].isdigit() else SEASON + " " + league_title
     text, revid, ts = wikitext(page)
-    if text is None: return page, []
-    m = re.search(r"^==\s*(Teams|Clubs|Stadiums and locations|Locations)\s*==\s*$", text, re.M | re.I)
+    if text is None: return page, [], {}
+    m = re.search(r"^={2,3}\s*(Teams|Clubs|Participating (?:teams|clubs)|Stadiums and locations|Stadia and locations|Locations|(?:Clubs|Teams) and (?:locations|stadiums|stadia))\s*={2,3}\s*$", text, re.M | re.I)
     body = text[m.end():] if m else text
     if m:
         e = re.search(r"^==[^=]", body, re.M)
@@ -189,16 +195,24 @@ def season_clubs(league_title):
     out, seen = [], set()
     pe = re.search(r"^=+\s*(Personnel|Managerial|Coaching|Kits?|Sponsor)", body, re.M | re.I)
     if pe: body = body[:pe.start()]
-    for row in re.split(r"^\|-", body, flags=re.M)[1:60]:
+    cuts = [x.start() for x in re.finditer(r"^\|-", body, re.M)]
+    heads = [(x.start(), x.group(1)) for x in re.finditer(r"^=+\s*(?:Group|Girone|Grupo)\s+([A-C]|I{1,3}|[1-3])\b", body, re.M | re.I)]
+    groups = {}
+    for ri in range(min(len(cuts), 120)):
+        row = body[cuts[ri]:cuts[ri + 1] if ri + 1 < len(cuts) else len(body)]
+        grp = ""
+        for hp, hg in heads:
+            if hp < cuts[ri]: grp = hg.upper()
         cands = []
         for cell in re.split(r"\n[|!]", row)[:4]:
             t, _ = link_title(cell)
             if t and not t.startswith(("File:", "Category:", "Image:")) and "stadium" not in t.lower() and t not in seen: cands.append(t)
         if cands:
-            seen.update(cands); out.append(cands[:3])   # une ligne = un club : premier lien, puis les suivants (ville) si pas d'effectif
-    return page, out
+            seen.update(cands); out.append(cands[:3]); groups[cands[0]] = grp   # une ligne = un club : premier lien, puis les suivants (ville) si pas d'effectif
+    return page, out, groups
 
 from html.parser import HTMLParser
+FR_EXTRA = {"mar", "alg", "tun", "sui"}   # pays hors NATIVE ou l'article francais est utile
 NATIVE = {"fra": "fr", "ger": "de", "esp": "es", "ita": "it", "por": "pt", "ned": "nl", "tur": "tr", "bel": "nl", "sco": None, "eng": None}
 SECTION_WORDS = re.compile(r"effectif|plantel|kader|plantilla|rosa\b|squadra|selectie|kadro|current squad|actual|aktuell|equipa|elenco|spelers|oyuncu", re.I)
 LOAN_WORDS = re.compile(r"pr[eê]t|leih|cedid|prestit|empr[eé]stimo|emprestad|verhuur|kiral|loan", re.I)
@@ -384,7 +398,7 @@ def main():
     except Exception: cache = {}
     result["incomplete"] = []
     for lg in want:
-        page, titles = season_clubs(LEAGUES[lg])
+        page, titles, groups = season_clubs(LEAGUES[lg])
         result["leagues"][lg] = {"seasonPage": page, "clubPages": [c[0] for c in titles]}
         sys.stderr.write("%s : %s -> %d clubs\n" % (lg, page, len(titles)))
         if not titles: result["problems"].append("%s : aucun club lu dans %s" % (lg, page))
@@ -403,7 +417,7 @@ def main():
             if sq and any(c["title"] == sq["title"] for c in result["clubs"]): continue
             if not sq or not sq["players"]:
                 result["problems"].append("%s : pas d'effectif lu pour %s" % (lg, "/".join(cands))); continue
-            sq["league"] = lg; result["clubs"].append(sq)
+            sq["league"] = lg; sq["group"] = groups.get(cands[0], ""); result["clubs"].append(sq)
             sys.stderr.write("  %s : %d joueurs\n" % (t, len(sq["players"])))
             signal.alarm(300)
             try:
@@ -413,7 +427,7 @@ def main():
                 if qc and SINCE:
                     arr = recent_arrivals(qc, SINCE)
                     if arr: sq["players"] = sq["players"] + arr; sys.stderr.write("    arrivees Wikidata : %d\n" % len(arr))
-                for lang in sorted({l for l in (NATIVE.get(lg.split(".")[0]), "fr") if l}):
+                for lang in sorted({l for l in (NATIVE.get(lg.split(".")[0]), "fr" if lg.split(".")[0] in NATIVE or lg.split(".")[0] in FR_EXTRA else None) if l}):
                     nat = native_squad(sq["title"], lang)
                     if nat and nat["players"]:
                         nat.update(league=lg, sourceOf=sq["title"]); result["clubs"].append(nat)
