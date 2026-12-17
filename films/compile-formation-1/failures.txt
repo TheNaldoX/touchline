@@ -1,0 +1,10 @@
+# 3 tests en échec
+## Touchline.Tests.CareerStoriesTests.StoriesSurviveSerializationAndOldSavesGetEmptyState
+  msg: Expected: null But was: <Touchline.Core.StoriesState>
+  at: at Touchline.Tests.CareerStoriesTests.StoriesSurviveSerializationAndOldSavesGetEmptyState () [0x0014c] @EditMode/CareerStoriesTests.cs:120
+## Touchline.Tests.CompactSaveTests.CompactSaveIsMuchSmaller
+  msg: Expected: less than 86524 But was: 87797
+  at: at Touchline.Tests.CompactSaveTests.CompactSaveIsMuchSmaller () [0x0001d] @EditMode/CompactSaveTests.cs:51
+## Touchline.Tests.StaffDepthTests.SpecialistCandidatesExistAndAreStable
+  msg: Expected: True But was: False
+  at: at Touchline.Tests.StaffDepthTests.SpecialistCandidatesExistAndAreStable () [0x0011c] @EditMode/StaffDepthTests.cs:25
