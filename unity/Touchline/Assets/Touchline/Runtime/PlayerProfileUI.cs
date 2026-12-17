@@ -24,6 +24,7 @@ namespace Touchline
             var p=Database.Find(id);if(p==null){Message("Ce joueur n’est plus disponible dans la base.");return;}
             if(arena!=null)arena.Paused=true;
             var panel=Modal(p.name);panel.AddToClassList("player-profile");panel.name="player-profile";panel.Children().First().AddToClassList("profile-top");
+            Button(panel,"Partager la fiche (image)",()=>SharePlayerCard(p)).name="profile-share";
             int knowledge=Career.world==null?(p.team==Career.club||Career.revealAttributes?100:0):Career.Knowledge(id);
             bool own=p.team==Career.club;
             var hero=Row(panel,"profile-hero");var portrait=new VisualElement();portrait.AddToClassList("profile-portrait");hero.Add(portrait);

@@ -9,7 +9,7 @@ namespace Touchline
     {
         void ShowClubHistory(VisualElement s)
         {
-            var book=Career.RecordBook(Career.club);Heading(s,"Histoire du club");
+            var book=Career.RecordBook(Career.club);Heading(s,"Histoire du club");Button(s,"Partager le bilan de saison (image)",ShareSeasonSummary).name="share-season";
             string Match(ClubMatchRecord r)=>r==null?"Aucun":r.gf+"-"+r.ga+(r.home?" contre ":" chez ")+ClubName(r.opponent)+" · "+Career.CompetitionName(Database,r.competition)+" "+r.year;
             Text(s,"Plus large victoire : "+Match(book.biggestWin));Text(s,"Pire défaite : "+Match(book.biggestDefeat));
             Text(s,"Affluence record : "+(book.attendance>0?book.attendance.ToString("N0",French)+" contre "+ClubName(book.attendanceOpponent)+" ("+book.attendanceYear+")":"Aucune"));

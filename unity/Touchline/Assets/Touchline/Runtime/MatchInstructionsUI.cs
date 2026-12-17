@@ -18,10 +18,24 @@ namespace Touchline
             QuickInstruction(body,MatchInstruction.Width,"Largeur offensive",new[]{"Étroite","Normale","Large"},"Écarter le jeu ouvre les couloirs et éloigne les soutiens.");
             QuickInstruction(body,MatchInstruction.Tempo,"Rythme",new[]{"Patient","Normal","Rapide"},"Décider plus vite exige davantage de précision technique.");
             QuickInstruction(body,MatchInstruction.Directness,"Passes",new[]{"Courtes","Mixtes","Directes"},"Jouer plus long accélère la progression mais expose aux interceptions.");
+            MatchOrdersCard(body);
             TouchlineShoutsCard(body);
             // The unfolded layout scales one UI unit to about .97 dp: 50 units
             // retain the 48 dp touch target in both native Fold layouts.
             panel.Query<UnityEngine.UIElements.Button>().ForEach(button=>button.style.minHeight=50);
+        }
+        // Ordres rapides : un geste, plusieurs leviers tactiques, rendus automatiquement après MatchSimulation.OrderMinutes.
+        void MatchOrdersCard(VisualElement parent)
+        {
+            var sim=arena?.Simulation;var m=sim?.State;if(m==null||m.mindset==null||m.mindset.Length!=2)return;
+            var card=Card(parent,"instruction-card");card.name="match-orders";Text(card,"Ordres rapides","section-title");
+            var row=Row(card,"instruction-options");row.style.flexWrap=Wrap.Wrap;
+            foreach(var kind in MatchSimulation.OrderKinds){
+                string chosen=kind;var b=Button(row,MatchSimulation.OrderLabel(kind),()=>{try{sim.Order(chosen);QueuePreferenceSave();CloseModal();}catch(System.Exception e){Message(e.Message);}});
+                b.name="order-"+kind;b.tooltip=MatchSimulation.OrderTradeoff(kind);b.style.minHeight=ImmersionTouchTarget;b.style.fontSize=13;b.style.flexGrow=1;b.style.flexBasis=Length.Percent(45);b.SetEnabled(sim.CanOrder());
+            }
+            var mind=m.mindset[0];
+            Text(card,mind.OrderActive?"En cours : « "+MatchSimulation.OrderLabel(mind.lastOrderKind)+" ». Vos réglages reviennent ensuite d’eux-mêmes.":"Dure environ "+MatchSimulation.OrderMinutes.ToString("0")+" minutes de match, puis vos réglages reviennent. "+(string.IsNullOrEmpty(mind.lastOrderKind)?"":MatchSimulation.OrderTradeoff(mind.lastOrderKind)),"muted");
         }
         void QuickInstruction(VisualElement body,MatchInstruction instruction,string title,string[] labels,string tradeoff)
         {

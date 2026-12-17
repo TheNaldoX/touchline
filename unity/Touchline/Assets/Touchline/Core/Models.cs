@@ -188,6 +188,8 @@ namespace Touchline.Core
         public const int ImportedRosterYear=2026;
         // Zero preserves legacy careers; new imported careers start intakes next season.
         public int youthGenerationFromYear;
+        // Surcharge de l'éditeur (JSON de DatabaseOverrides) appliquée à la base de cette carrière ; vide = base d'origine.
+        public string dbOverrides="";
         public int schema = 1;
         public string manager = "Victor", club = "176";
         public Tactic tactic = new Tactic();

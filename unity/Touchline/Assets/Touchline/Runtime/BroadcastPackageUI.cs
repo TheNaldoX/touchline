@@ -15,7 +15,7 @@ namespace Touchline
         const int TvStaggerMs=140;     // décalage entre deux bandeaux qui entrent à l'écran (ms)
         const int TvEnterDelayMs=30;   // attente avant de lancer la transition d'entrée (ms, une image)
         const int TvFormGames=5;       // résultats affichés dans la forme
-        static readonly Color TvYellowCard=new Color(.95f,.79f,.2f),TvRedCard=new Color(.9f,.24f,.25f),TvSubstitution=new Color(.35f,.85f,.55f);
+        static readonly Color TvYellowCard=new Color(.95f,.79f,.2f),TvRedCard=new Color(.9f,.24f,.25f),TvSubstitution=new Color(.35f,.85f,.55f),TvInjury=new Color(.98f,.55f,.15f);
         BroadcastIdentity tvIdentity;MatchState tvIdentityMatch;
 
         BroadcastIdentity MatchIdentity(MatchState m)
@@ -178,7 +178,7 @@ namespace Touchline
             foreach(var band in Enum.GetNames(typeof(BroadcastBandStyle)))matchSignal.RemoveFromClassList("tv-band-"+band.ToLowerInvariant());
             matchSignal.AddToClassList("tv-signal");matchSignal.AddToClassList(TvBandClass(id));
             TvPaint(matchSignal,kind=="goal"?id.secondary:id.primary);
-            var stripe=kind=="yellow"?TvYellowCard:kind=="red"?TvRedCard:kind=="substitution"?TvSubstitution:TvColor(id.accent,Color.white);
+            var stripe=kind=="yellow"?TvYellowCard:kind=="red"?TvRedCard:kind=="substitution"?TvSubstitution:kind=="injury"?TvInjury:TvColor(id.accent,Color.white);
             matchSignal.style.borderLeftColor=matchSignal.style.borderBottomColor=matchSignal.style.borderTopColor=matchSignal.style.borderRightColor=stripe;
             matchSignalTitle.style.color=kind=="goal"?TvColor(id.accent,Color.white):TvColor(id.ink,Color.white);
             if(MotionEnabled){matchSignal.AddToClassList("tv-anim");matchSignal.AddToClassList("tv-signal-enter");matchSignal.schedule.Execute(()=>matchSignal.RemoveFromClassList("tv-signal-enter")).StartingIn(TvEnterDelayMs);}

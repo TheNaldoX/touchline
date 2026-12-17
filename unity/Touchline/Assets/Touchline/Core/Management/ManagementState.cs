@@ -22,6 +22,7 @@ namespace Touchline.Core
         public int staffBudgetPercent,lastStaffBudgetRequest=-1000;   // relèvement de l'enveloppe du staff accordé par le conseil
         public List<PromiseRecord> promises=new List<PromiseRecord>();
         public List<ClauseRecord> clauses=new List<ClauseRecord>();
+        public StoriesState stories;   // histoires de carrière (null dans une ancienne sauvegarde, EnsureStories le crée)
         public uint seed;
     }
 }

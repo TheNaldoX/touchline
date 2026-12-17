@@ -20,7 +20,8 @@ namespace Touchline.Core
     }
     public static class Challenges
     {
-        public const string Survive="survive",WinNoBudget="league",Youth="youth";
+        public const string Survive="survive",WinNoBudget="league",Youth="youth",Europe="europe";
+        public const int EuropeSeasons=5,EuropeClubRankDivisor=5;   // un club modeste : environ un cinquième du classement de force en partant du bas
         public const int YouthRequiredInXi=5,YouthRequiredMatches=8;
         public static readonly ChallengePreset[] All={
             new ChallengePreset{id=Survive,name="Éviter la relégation",seasons=1,summary="Un club au plus petit effectif de son championnat. Une saison pour rester dans l’élite de votre division.",
@@ -31,7 +32,10 @@ namespace Touchline.Core
                 success="Le club termine premier de son championnat en trois saisons.",failure="Aucun titre en trois saisons, ou vous perdez votre poste."},
             new ChallengePreset{id=Youth,name="Générer la relève",seasons=2,summary="Faire jouer l’académie : au moins "+YouthRequiredInXi+" joueurs formés au club dans le onze de départ, sur "+YouthRequiredMatches+" matchs officiels.",
                 rules=new[]{"Club avec le plus de jeunes à l’académie du championnat choisi.","Comptent : joueurs de l’académie au départ et jeunes intégrés ensuite.","Deux saisons au maximum."},
-                success=YouthRequiredInXi+" joueurs formés au club dans le onze, sur "+YouthRequiredMatches+" matchs officiels.",failure="Objectif non atteint en deux saisons, ou vous perdez votre poste."}};
+                success=YouthRequiredInXi+" joueurs formés au club dans le onze, sur "+YouthRequiredMatches+" matchs officiels.",failure="Objectif non atteint en deux saisons, ou vous perdez votre poste."},
+            new ChallengePreset{id=Europe,name="Un promu sur le toit de l’Europe",seasons=EuropeSeasons,summary="Un club modeste de votre championnat, cinq saisons pour remporter la Ligue des champions.",
+                rules=new[]{"Club imposé : un effectif modeste du championnat choisi.","Mercato et finances habituels.","Cinq saisons au maximum."},
+                success="Le club remporte la Ligue des champions.",failure="Pas de victoire en Ligue des champions en cinq saisons, ou vous perdez votre poste."}};
         public static ChallengePreset Find(string id)=>All.FirstOrDefault(p=>p.id==id);
 
         // Club propose par scenario dans un championnat donne (deterministe, sans tirage).
@@ -52,6 +56,7 @@ namespace Touchline.Core
             switch(presetId){
                 case Survive:return eligible[0].id;
                 case WinNoBudget:return eligible[Math.Max(0,eligible.Count-1-Math.Min(3,eligible.Count/4))].id;   // 4e meilleur effectif (ou 1/4 haut pour un petit championnat)
+                case Europe:return eligible[Math.Min(eligible.Count-1,Math.Max(1,eligible.Count/EuropeClubRankDivisor))].id;
                 default:return eligible.OrderByDescending(c=>academy[c.id]).ThenByDescending(c=>strength[c.id]).ThenBy(c=>c.id,StringComparer.Ordinal).First().id;
             }
         }
@@ -91,6 +96,7 @@ namespace Touchline.Core
         {
             if(!ChallengeActive||world==null)return;
             if(world.managerStatus!="employed"){EndChallenge(db,false,"Le conseil vous a limogé.");return;}
+            if(challenge.id==Challenges.Europe&&world.honours.Any(h=>h.club==club&&h.competition=="ucl"&&h.year>=challenge.startYear)){EndChallenge(db,true,"Ligue des champions remportée avec ce club.");return;}
             while(ChallengeActive&&world.year>challenge.nextEvalYear){
                 int year=challenge.nextEvalYear;var record=RecordBook(club).seasons.FirstOrDefault(s=>s.year==year);challenge.nextEvalYear++;
                 if(record==null)continue;challenge.seasonRanks.Add(record.rank);
@@ -103,6 +109,8 @@ namespace Touchline.Core
                     case Challenges.WinNoBudget:
                         if(record.rank==1&&!relegated)EndChallenge(db,true,"Champion en "+played+" saison(s), sans indemnité de transfert.");
                         else if(played>=preset.seasons)EndChallenge(db,false,"Pas de titre en "+preset.seasons+" saisons : meilleur classement "+challenge.seasonRanks.Min()+"e.");break;
+                    case Challenges.Europe:
+                        if(played>=preset.seasons)EndChallenge(db,false,"Pas de Ligue des champions remportée en "+preset.seasons+" saisons : meilleur classement "+challenge.seasonRanks.Min()+"e.");break;
                     default:
                         if(played>=preset.seasons)EndChallenge(db,false,"Seulement "+challenge.qualifyingMatches+" match(s) sur "+Challenges.YouthRequiredMatches+" avec "+Challenges.YouthRequiredInXi+" joueurs formés au club dans le onze (record "+challenge.bestAcademyXi+").");break;
                 }
