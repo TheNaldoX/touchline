@@ -75,8 +75,8 @@ namespace Touchline.Core
         }
 
         // ---- Lecture ----
-        // unityDefaults : reproduit ce que JsonUtility d'Unity donne pour une cle absente (chaine "", tableau vide,
-        // sous-objet `evidence` instancie). Faux : valeurs exactes du JSON (null), comme le JsonUtility simule des tests.
+        // unityDefaults : le JsonUtility d'Unity instancie un sous-objet absent (`evidence`, birthDate null) ; chaines et
+        // tableaux absents restent null. Faux : `evidence` reste null, comme avec le JsonUtility simule des tests.
         public static Decoded Decode(byte[] data, bool unityDefaults)
         {
             if (data == null || data.Length < 5 + HashLength || data[0] != Magic[0] || data[1] != Magic[1] || data[2] != Magic[2] || data[3] != Magic[3])
@@ -87,7 +87,7 @@ namespace Touchline.Core
             int restLen = r.Var(); string rest = null;
             if (restLen > 0) { rest = Encoding.UTF8.GetString(data, r.pos, restLen - 1); r.pos += restLen - 1; }
             int n = r.Var();
-            var table = new string[n + 1]; table[0] = unityDefaults ? "" : null;
+            var table = new string[n + 1]; table[0] = null;
             for (int i = 1; i <= n; i++) { int len = r.Var(); table[i] = len == 0 ? "" : Encoding.UTF8.GetString(data, r.pos, len); r.pos += len; }
             int count = r.Var(); var players = new PlayerData[count];
             for (int k = 0; k < count; k++)
@@ -99,16 +99,16 @@ namespace Touchline.Core
                 p.surname = table[r.Var()]; p.givenNames = table[r.Var()]; p.birthDate = table[r.Var()]; p.physiqueSource = table[r.Var()];
                 p.tmId = table[r.Var()]; p.contractUntil = table[r.Var()]; p.positionLevels = table[r.Var()];
                 if (r.Byte() == 1) p.evidence = new PlayerIdentityEvidence { birthDate = table[r.Var()] };
-                else if (unityDefaults) p.evidence = new PlayerIdentityEvidence { birthDate = "" };
+                else if (unityDefaults) p.evidence = new PlayerIdentityEvidence();
                 int pc = r.Var();
-                if (pc == 0) p.positions = unityDefaults ? new string[0] : null;
+                if (pc == 0) p.positions = null;
                 else { var pos = new string[pc - 1]; for (int i = 0; i < pos.Length; i++) pos[i] = table[r.Var()]; p.positions = pos; }
                 p.age = (int)r.Zig(); p.number = (int)r.Zig(); p.unavailableDays = (int)r.Zig(); p.heightCm = (int)r.Zig(); p.weightKg = (int)r.Zig(); p.caps = (int)r.Zig(); p.capGoals = (int)r.Zig();
                 p.injuryProneness = r.Float(); p.development = r.Float(); p.performanceModifier = r.Float();
                 p.rating = r.Float(); p.potential = r.Float(); p.fitness = r.Float(); p.morale = r.Float();
                 p.value = r.Zig(); p.wage = r.Zig();
                 int ac = r.Var();
-                if (ac == 0) p.attributes = unityDefaults ? new AttributeValue[0] : null;
+                if (ac == 0) p.attributes = null;
                 else
                 {
                     var at = new AttributeValue[ac - 1];

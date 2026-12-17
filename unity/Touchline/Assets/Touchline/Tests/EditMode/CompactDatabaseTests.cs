@@ -44,7 +44,7 @@ namespace Touchline.Tests
 
         [Test] public void UnityDefaultsModeMatchesUnityJsonUtilityConventions()
         {
-            // JsonUtility d'Unity donne "" aux chaines absentes, un tableau vide aux tableaux absents et instancie les sous-objets.
+            // JsonUtility d'Unity instancie le sous-objet absent `evidence` ; le reste reste null.
             var raw=JsonUtility.FromJson<Database>(File.ReadAllText(Json));
             var d=CompactDatabase.Decode(File.ReadAllBytes(Bin),true);
             Assert.AreEqual(raw.players.Length,d.players.Length);
@@ -73,13 +73,7 @@ namespace Touchline.Tests
             CollectionAssert.AreEqual(expected,actual);
         }
 
-        static void Normalize(PlayerData p)
-        {
-            foreach(var f in typeof(PlayerData).GetFields(BindingFlags.Public|BindingFlags.Instance))if(f.FieldType==typeof(string)&&f.GetValue(p)==null)f.SetValue(p,"");
-            p.evidence=p.evidence??new PlayerIdentityEvidence();p.evidence.birthDate=p.evidence.birthDate??"";
-            p.positions=p.positions??new string[0];p.attributes=p.attributes??new AttributeValue[0];
-            foreach(var a in p.attributes)a.key=a.key??"";
-        }
+        static void Normalize(PlayerData p){p.evidence=p.evidence??new PlayerIdentityEvidence();}
 
         // Comparaison profonde des champs serialises ; renvoie la premiere difference ou null. Flottants compares bit a bit.
         static string Compare(object a,object b,string path,int depth)
