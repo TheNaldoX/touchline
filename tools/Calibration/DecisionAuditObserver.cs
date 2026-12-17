@@ -38,7 +38,7 @@ namespace Touchline.Analysis
         public const float CoolDown=3f;            // délai minimal entre deux comptages du même acteur (s)
         readonly Func<int,int> direction;
         readonly Dictionary<string,float> last=new Dictionary<string,float>();
-        string key;int seen;
+        string key;int seen;readonly Dictionary<string,string> lastAction=new Dictionary<string,string>();
 
         public DecisionAuditObserver(Func<int,int> direction){this.direction=direction;}
 
@@ -94,7 +94,7 @@ namespace Touchline.Analysis
                     foreach(var k in m.actors)if(!k.sentOff&&k.side!=from.side&&k.slot==0){
                         var ab=goal-e.position;float len=ab.Length;if(len<1)break;
                         var ak=k.position-e.position;float cross=Math.Abs(ab.x*ak.z-ab.z*ak.x)/len;
-                        if(cross>KeeperLineOffset&&Point.Distance(k.position,goal)<12f)Counts[10]++;break;}
+                        if(cross>KeeperLineOffset&&Point.Distance(k.position,goal)<12f){Counts[10]++;if(Dbg!=null)lock(Dbg){var kk="keeper "+(k.intent??"-")+"/"+(k.action??"-")+" d="+(int)(len/5)*5+" off="+(int)cross;Dbg.TryGetValue(kk,out var c);Dbg[kk]=c+1;}}break;}
                 }
                 else if(e.kind=="clearance")
                 {
@@ -109,6 +109,8 @@ namespace Touchline.Analysis
                 string k=b.from+b.start.x+b.start.z;
                 if(k!=key){
                     key=k;var from=Array.Find(m.actors,a=>a.id==b.from);
+                    if(Dbg!=null&&from!=null&&from.slot>0){int wd=direction(from.side);float sx=b.start.x*wd;
+                        if(sx>20&&Math.Abs(b.start.z)>18){float ex=b.end.x*wd;var kk="ailier "+(sx>40?"40+":sx>30?"30-40":"20-30")+" "+b.kind+(b.kind=="pass"?(ex<sx-3?" arrière":Math.Abs(b.end.z)<12?" axe":" côté"):"")+" pression="+(NearestOpp(m,from.side,b.start)<3?"oui":"non");lock(Dbg){Dbg.TryGetValue(kk,out var c);Dbg[kk]=c+1;}}}
                     if(from!=null&&from.slot>0&&!from.sentOff){
                         int dir=direction(from.side);float fwd=(b.end.x-b.start.x)*dir;
                         if(b.kind=="pass"&&fwd<-3&&NearestOpp(m,from.side,b.start)>FreeMate
@@ -118,6 +120,15 @@ namespace Touchline.Analysis
                         if(b.kind=="pass"&&NearestOpp(m,from.side,b.end)<1.5f&&FreeForward(m,from,b.start,Math.Max(-2,fwd+4),28,false,dir))Counts[11]++;
                     }
                 }
+            }
+            if(Dbg!=null)foreach(var a in m.actors){
+                string prev;lastAction.TryGetValue(a.id,out prev);
+                if((a.action=="kick"||a.action=="header")&&prev!=a.action){
+                    float dist=Point.Distance(a.position,b.position);
+                    var kk="contact "+a.action+" h="+(b.height<.5f?"0-.5":b.height<1.2f?".5-1.2":b.height<1.7f?"1.2-1.7":"1.7+")+" kind="+(b.kind??"-");
+                    lock(Dbg){Dbg.TryGetValue(kk,out var c);Dbg[kk]=c+1;}
+                }
+                lastAction[a.id]=a.action;
             }
             var carrier=string.IsNullOrEmpty(b.owner)?null:Array.Find(m.actors,x=>x.id==b.owner);
             if(carrier!=null&&carrier.slot>0&&m.restart<=0){
@@ -156,7 +167,7 @@ namespace Touchline.Analysis
                         if(dist<10f&&d.position.x*ad>x-.5f)goalside=true;
                         else if(dist<5f&&d.velocity.Length<2f){statik=true;sk=(d.intent??"-")+"/"+(d.action??"-")+"/"+(d.slot);}
                     }
-                    if(!goalside&&statik&&Gate("r"+a.id,m.clock,6f)){Counts[6]++;if(Dbg!=null)lock(Dbg){var kk="static "+sk+" ball="+(m.ball.kind??"-");Dbg.TryGetValue(kk,out var c);Dbg[kk]=c+1;}}
+                    if(!goalside&&statik&&Gate("r"+a.id,m.clock,6f)){Counts[6]++;if(Dbg!=null)lock(Dbg){var kk="statique "+sk+" ball="+(m.ball.kind??"-");Dbg.TryGetValue(kk,out var c);Dbg[kk]=c+1;}}
                 }
             }
         }
