@@ -26,7 +26,7 @@ namespace Touchline
         }
         void OpponentBriefingCard(VisualElement parent)
         {
-            if(Career.match==null)return;var report=MatchAssistant.Opponent(Database,Career.match);
+            if(Career.match==null)return;var report=MatchAssistant.Opponent(Database,Career.match,Career.OpponentReportDepth());
             var card=Card(parent,"immersion-card");card.name="immersion-opponent";Text(card,"RAPPORT SUR L’ADVERSAIRE","eyebrow");
             Text(card,report.style,"section-title");Text(card,report.plan);
             foreach(var d in report.danger)Text(card,"Danger : "+d.name+" · "+d.reason+".","immersion-danger");

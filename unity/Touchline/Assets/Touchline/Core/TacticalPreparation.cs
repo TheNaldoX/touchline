@@ -98,7 +98,7 @@ namespace Touchline.Core
             float gain=(focus=="tactical"?2.5f:focus=="physical"?.4f:focus=="setpieces"?.6f:focus=="recovery"?.3f:1f)*(resting?.5f:1);
             float styleRate=focus=="tactical"?.15f:focus=="balanced"?.06f:.03f;
             bool planned=TrainingScheduleOn;SessionEffect session=planned?ScheduledEffect():default;
-            if(planned){gain=session.familiarity*(resting?.5f:1);styleRate=session.familiarity>=1.8f?.15f:session.familiarity>=.8f?.06f:.03f;}
+            if(planned){gain=session.familiarity*(resting?.5f:1)*OpponentPrepFactor();styleRate=session.familiarity>=1.8f?.15f:session.familiarity>=.8f?.06f:.03f;}
             foreach(var f in prep.formations)if(f.formation!=tactic.formation)f.value=Math.Max(FamiliarityFloor,f.value-.25f);
             var current=FormationEntry(tactic.formation);current.value=Math.Min(100,current.value+gain);
             var target=StyleOf(tactic);for(int i=0;i<6;i++)prep.style[i]+=(target[i]-prep.style[i])*styleRate;
