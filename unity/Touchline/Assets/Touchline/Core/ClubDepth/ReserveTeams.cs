@@ -149,19 +149,45 @@ namespace Touchline.Core
                 foreach(var pair in rounds[next]){
                     var r=new DepthResult{league=team,round=next,home=pair[0],away=pair[1]};
                     bool own=pair[0]==club||pair[1]==club;float hs,aws;
-                    List<PlayerData> xi=null,bench=null;
+                    List<PlayerData> xi=null,bench=null;MatchState engine=null;
                     if(own&&world.managerStatus=="employed"){
                         var pool=DepthSquad(db,team).Where(p=>DepthAvailable(p,day)).ToList();xi=DepthEleven(pool,out bench);var own11=EstimatedStrength(xi.Select(DepthRating));
+                        if(team==DepthTeams.U19&&YouthEngine){engine=PlayYouthEngineMatch(db,pair[0]==club?pair[1]:pair[0],pool,d.year+":"+next,out var exi,out var ebench);if(engine!=null){xi=exi;bench=ebench;}}
                         hs=pair[0]==club?own11:strengths[pair[0]];aws=pair[1]==club?own11:strengths[pair[1]];
                     }else{hs=strengths[pair[0]];aws=strengths[pair[1]];}
                     float diff=(hs-aws)/22f;string key=team+":"+d.year+":"+next+":"+pair[0]+":"+pair[1];
-                    r.hg=DepthPoisson(Mathx.Clamp(1.45f+diff,.25f,3.4f),key+":h");r.ag=DepthPoisson(Mathx.Clamp(1.1f-diff,.25f,3.1f),key+":a");
+                    if(engine!=null){bool ownHome=pair[0]==club;r.hg=engine.score[ownHome?0:1];r.ag=engine.score[ownHome?1:0];}
+                    else{r.hg=DepthPoisson(Mathx.Clamp(1.45f+diff,.25f,3.4f),key+":h");r.ag=DepthPoisson(Mathx.Clamp(1.1f-diff,.25f,3.1f),key+":a");}
                     d.results.Add(r);
-                    if(xi!=null)DepthRecordOwnMatch(db,d,team,r,xi,bench,pair[0]==club,key);
+                    if(xi!=null)DepthRecordOwnMatch(db,d,team,r,xi,bench,pair[0]==club,key,engine);
                 }
                 next++;
             }
             if(team==DepthTeams.U19)d.nextU19Round=next;else d.nextReserveRound=next;
+        }
+        // Matchs U19 du club géré joués avec le vrai moteur (11 contre les plus jeunes de l'adversaire) ; repli sur le calcul en bloc si l'effectif ne le permet pas.
+        public static bool YouthEngine=true;
+        public const int YouthOpponentPoolSize=18,YouthPeriodSeconds=2700;
+        List<PlayerData> YouthOpponentPool(Database db,string opponent)
+        {
+            var all=db.players.Where(p=>p.team==opponent&&p.unavailableDays<=0).ToList();
+            var keepers=all.Where(p=>p.Goalkeeper).OrderBy(p=>p.age).ThenBy(p=>p.id,StringComparer.Ordinal).Take(2).ToList();
+            var field=all.Where(p=>!p.Goalkeeper).OrderBy(p=>p.age).ThenBy(p=>p.id,StringComparer.Ordinal).Take(YouthOpponentPoolSize-keepers.Count).ToList();
+            return keepers.Count>=1&&field.Count>=11?keepers.Concat(field).ToList():null;
+        }
+        MatchState PlayYouthEngineMatch(Database db,string opponent,List<PlayerData> pool,string key,out List<PlayerData> xi,out List<PlayerData> bench)
+        {
+            xi=null;bench=null;
+            try{
+                var theirs=YouthOpponentPool(db,opponent);if(theirs==null||pool.Count<12||!pool.Any(p=>p.Goalkeeper))return null;
+                var ids=SelectFrom(pool,tactic);if(ids==null||ids.Length!=11||ids.Distinct().Count()!=11)return null;
+                var byId=pool.ToDictionary(p=>p.id);if(ids.Any(i=>!byId.ContainsKey(i)))return null;
+                uint seed=(uint)(DepthUnit("youth-seed:"+key+":"+opponent)*1000000)+1;
+                var sim=MatchSimulation.CreateNational(db,tactic,club,ids,opponent,theirs,pool.Select(p=>p.id).ToList(),seed,YouthPeriodSeconds);
+                sim.PlayToEnd();
+                xi=ids.Select(i=>byId[i]).ToList();var set=new HashSet<string>(ids);bench=pool.Where(p=>!set.Contains(p.id)).Take(7).ToList();
+                return sim.State;
+            }catch(Exception){xi=null;bench=null;return null;}
         }
         static int DepthPoisson(float mean,string key)
         {
@@ -195,18 +221,25 @@ namespace Touchline.Core
             if(total<=0)return pool[(int)(DepthUnit(key)*pool.Count)%pool.Count];
             float at=DepthUnit(key)*total;foreach(var p in pool){at-=weight(p)*(p.rating+p.development)/50f;if(at<=0)return p;}return pool[pool.Count-1];
         }
-        void DepthRecordOwnMatch(Database db,ClubDepthState d,string team,DepthResult r,List<PlayerData> xi,List<PlayerData> bench,bool home,string key)
+        void DepthRecordOwnMatch(Database db,ClubDepthState d,string team,DepthResult r,List<PlayerData> xi,List<PlayerData> bench,bool home,string key,MatchState engine=null)
         {
             int gf=home?r.hg:r.ag,ga=home?r.ag:r.hg;var minutes=new Dictionary<string,int>();foreach(var p in xi)minutes[p.id]=90;
             var used=new List<PlayerData>(xi);var starters=new HashSet<string>(xi.Select(p=>p.id));
-            int subs=Math.Min(SubstitutionsPerMatch,bench.Count);var leaving=new HashSet<string>();
+            int subs=engine!=null?0:Math.Min(SubstitutionsPerMatch,bench.Count);var leaving=new HashSet<string>();
             for(int i=0;i<subs;i++){
                 int minute=55+(int)(DepthUnit(key+":sm"+i)*25);var outgoing=xi.Where(p=>!p.Goalkeeper&&!leaving.Contains(p.id)).OrderBy(p=>DepthUnit(key+":so"+i+p.id)).FirstOrDefault();
                 var incoming=bench.Where(p=>!used.Contains(p)&&!p.Goalkeeper).OrderByDescending(DepthRating).FirstOrDefault();if(outgoing==null||incoming==null)break;
                 leaving.Add(outgoing.id);minutes[outgoing.id]=minute;minutes[incoming.id]=90-minute;used.Add(incoming);
             }
             var goals=new Dictionary<string,int>();var assists=new Dictionary<string,int>();
-            for(int g=0;g<gf;g++){
+            if(engine!=null){
+                var ids=new HashSet<string>(used.Select(x=>x.id));
+                foreach(var e in engine.events)if(e.kind=="goal"&&e.side==0&&e.player!=null&&ids.Contains(e.player)){
+                    goals[e.player]=(goals.TryGetValue(e.player,out var gn)?gn:0)+1;
+                    if(e.assist!=null&&e.assist!=e.player&&ids.Contains(e.assist))assists[e.assist]=(assists.TryGetValue(e.assist,out var an)?an:0)+1;
+                }
+            }
+            for(int g=0;g<(engine!=null?0:gf);g++){
                 var scorer=PickWeighted(used,PositionScoringWeight,key+":g"+g);if(scorer==null)break;goals[scorer.id]=(goals.TryGetValue(scorer.id,out var n)?n:0)+1;
                 if(DepthUnit(key+":ac"+g)<.7f){var helper=PickWeighted(used,PositionAssistWeight,key+":a"+g,scorer);if(helper!=null)assists[helper.id]=(assists.TryGetValue(helper.id,out var m)?m:0)+1;}
             }

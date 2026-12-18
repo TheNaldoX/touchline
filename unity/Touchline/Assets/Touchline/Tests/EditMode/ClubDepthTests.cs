@@ -73,6 +73,19 @@ namespace Touchline.Tests
             CollectionAssert.AreEqual(first,c2.Depth().results.Select(r=>r.round+r.home+r.hg+"-"+r.ag+r.away).ToList());
             uint before=c.life.seed;c.life.day=Day(8,11);var d=c.Depth();int results=d.results.Count;d.nextReserveRound=99;d.nextU19Round=99;c.DepthPlayDueForTests(db);Assert.AreEqual(results,d.results.Count);Assert.AreEqual(Career.DepthUnit("x"),Career.DepthUnit("x"));
         }
+        [Test] public void YouthEngineMatchesKeepStatsConsistentWithTheirResults()
+        {
+            Assert.IsTrue(Career.YouthEngine);
+            PlayReserveSeasonStart();var d=c.Depth();var own=d.results.Where(r=>r.league==DepthTeams.U19&&(r.home==c.club||r.away==c.club)).ToList();Assert.Greater(own.Count,0);
+            int scored=own.Sum(r=>r.home==c.club?r.hg:r.ag);int credited=c.DepthStatsOf(DepthTeams.U19,c.world.year).Sum(s=>s.goals);
+            Assert.LessOrEqual(credited,scored);
+        }
+        [Test] public void YouthEngineCanBeDisabledForTheBlockSimulation()
+        {
+            Career.YouthEngine=false;
+            try{PlayReserveSeasonStart();var d=c.Depth();Assert.IsTrue(d.results.Any(r=>r.league==DepthTeams.U19));}
+            finally{Career.YouthEngine=true;}
+        }
         void AddAcademyTo(Database other)
         {
             var list=other.players.ToList();var keep=db;db=other;AddAcademy(14);db=keep;
