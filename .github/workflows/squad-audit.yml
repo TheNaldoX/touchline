@@ -1,0 +1,53 @@
+name: squad-audit
+# Audit des effectifs de la base contre Wikidata (P54, CC0) : joueurs partis (transferts reels, libres), rapport par club, puis correction de database.json
+# et regeneration de database-compact.bytes (dotnet run -c Release --project tools/DbCompact). Resultat pousse sur data/squad-audit-<run> (a fusionner par PR).
+# Declenchement : workflow_dispatch ou push d'une branche squads-audit/**. S'appuie sur squads/resolved*.json (QID des joueurs) de data/open-data.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Nombre maximal de joueurs interroges (0 = tous)"
+        default: "0"
+  push:
+    branches: ['squads-audit/**']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests des scripts
+        run: cd tools/OpenData && python3 -m unittest test_squad_audit
+      - name: Recuperer les QID des joueurs
+        run: |
+          git fetch -q origin data/open-data
+          mkdir -p in out
+          git show origin/data/open-data:squads/resolved.json > in/resolved.json
+          git show origin/data/open-data:squads/resolved2.json > in/resolved2.json
+      - name: Auditer
+        run: |
+          python3 tools/OpenData/audit_squads.py unity/Touchline/Assets/Touchline/Resources/Data/database.json in/resolved.json in/resolved2.json -o out/audit.json -r out/audit.md --limit "${{ github.event.inputs.limit || '0' }}" 2>&1 | tee out/audit.log | tail -60
+      - name: Corriger database.json
+        run: |
+          D=unity/Touchline/Assets/Touchline/Resources/Data/database.json
+          python3 tools/OpenData/apply_squad_audit.py $D out/audit.json out/database.json tools/SquadSync/Reports/squad-audit-applied.json | tee -a out/audit.log
+          cp out/database.json $D
+      - name: Regenerer database-compact.bytes
+        run: dotnet run -c Release --project tools/DbCompact 2>&1 | tail -5
+      - name: Pousser la branche de donnees
+        run: |
+          B="data/squad-audit-${{ github.run_id }}"
+          cp out/audit.md tools/SquadSync/Reports/squad-audit.md
+          git config user.name open-data-bot; git config user.email open-data-bot@users.noreply.github.com
+          git checkout -q -b "$B"
+          git add unity/Touchline/Assets/Touchline/Resources/Data/database.json unity/Touchline/Assets/Touchline/Resources/Data/database-compact.bytes tools/SquadSync/Reports/squad-audit-applied.json tools/SquadSync/Reports/squad-audit.md
+          git commit -qm "Effectifs : audit Wikidata (transferts reels, joueurs libres)"
+          git push -q origin "$B"
+          echo "branche : $B" | tee -a out/audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: squad-audit
+          path: out/audit.*
