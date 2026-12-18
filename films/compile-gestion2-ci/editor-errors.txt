@@ -1,0 +1,8 @@
+1784:Assets/Touchline/Core/SeasonAwards.cs(9,33): error CS0101: The namespace 'Touchline.Core' already contains a definition for 'SeasonAward'
+1785:Assets/Touchline/Core/SeasonAwards.cs(9,6): error CS0579: Duplicate 'Serializable' attribute
+1790:Assets/Touchline/Core/SeasonAwards.cs(9,33): error CS0101: The namespace 'Touchline.Core' already contains a definition for 'SeasonAward'
+1791:Assets/Touchline/Core/SeasonAwards.cs(9,6): error CS0579: Duplicate 'Serializable' attribute
+1885:Assets/Touchline/Core/SeasonAwards.cs(9,33): error CS0101: The namespace 'Touchline.Core' already contains a definition for 'SeasonAward'
+1886:Assets/Touchline/Core/SeasonAwards.cs(9,6): error CS0579: Duplicate 'Serializable' attribute
+1888:Scripts have compiler errors.
+1891:Scripts have compiler errors.
