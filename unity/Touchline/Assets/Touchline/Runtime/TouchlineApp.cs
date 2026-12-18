@@ -23,7 +23,7 @@ namespace Touchline
             Database=TouchlineCatalogue.Load();bootOverrides=OverridesStore.Json();OverridesStore.Apply(Database,bootOverrides);   // clubs créés visibles dans le choix du club
             Career=new Career();
             document=GetComponent<UIDocument>()??gameObject.AddComponent<UIDocument>();document.panelSettings=Instantiate(Resources.Load<PanelSettings>("TouchlinePanel"));ApplyViewport();root=document.rootVisualElement;
-            root.styleSheets.Add(Resources.Load<StyleSheet>("UI/Touchline"));root.styleSheets.Add(Resources.Load<StyleSheet>(ThemeStyleSheet));root.AddToClassList("app");root.RegisterCallback<GeometryChangedEvent>(e=>{bool small=!InterfaceViewport.WideLayout(e.newRect.width,e.newRect.height);bool narrow=e.newRect.width<600;bool shortWide=e.newRect.width>=InterfaceViewport.WideLayoutMinWidth&&e.newRect.height<InterfaceViewport.WideLayoutMinHeight;bool changed=small!=compact||narrow!=root.ClassListContains("narrow")||shortWide!=root.ClassListContains("short-wide");compact=small;root.EnableInClassList("narrow",narrow);root.EnableInClassList("short-wide",shortWide);if(changed)root.schedule.Execute(ReflowInterface);});InitializeLaunchExperience();if(QaProbe.Requested)StartCoroutine(QaAutoplayRoutine());
+            root.styleSheets.Add(Resources.Load<StyleSheet>("UI/Touchline"));root.styleSheets.Add(Resources.Load<StyleSheet>(ThemeStyleSheet));root.AddToClassList("app");root.RegisterCallback<GeometryChangedEvent>(e=>{bool small=!InterfaceViewport.WideLayout(e.newRect.width,e.newRect.height);bool narrow=e.newRect.width<600;bool shortWide=e.newRect.width>=InterfaceViewport.WideLayoutMinWidth&&e.newRect.height<InterfaceViewport.WideLayoutMinHeight;bool changed=small!=compact||narrow!=root.ClassListContains("narrow")||shortWide!=root.ClassListContains("short-wide");compact=small;root.EnableInClassList("narrow",narrow);root.EnableInClassList("short-wide",shortWide);if(changed)root.schedule.Execute(ReflowInterface);});InstallNameLinks();InitializeLaunchExperience();if(QaProbe.Requested)StartCoroutine(QaAutoplayRoutine());
         }
         void Update()
         {
@@ -95,7 +95,7 @@ namespace Touchline
                 validatedPrimary=true;primaryValidatedAt=File.GetLastWriteTimeUtc(SavePath);lastCareerSaveSucceeded=true;}
             catch(Exception error){Debug.LogWarning("Échec de sauvegarde : "+error.Message);}
         }
-        void Navigate(string destination){if(launchMenuVisible||!careerSelected||delegatingMatch)return;bool hadMatch=Career.match!=null;RecordNavigation(destination);if(arena!=null)arena.Paused=true;if(destination!="Match")CloseFinishedMatch();page=destination;Build();if(hadMatch||queuedPreferenceSave)SaveSoon();}
+        void Navigate(string destination){if(launchMenuVisible||!careerSelected||delegatingMatch)return;navigationSerial++;bool hadMatch=Career.match!=null;RecordNavigation(destination);if(arena!=null)arena.Paused=true;if(destination!="Match")CloseFinishedMatch();page=destination;Build();if(hadMatch||queuedPreferenceSave)SaveSoon();}
         void Build()
         {
             // Share needs within a screen, never across rebuilds after a manager decision.
@@ -171,7 +171,7 @@ namespace Touchline
         }
         void CreateArena(MatchSimulation sim){matchAnalysisTab="Statistiques";allMatchEvents=false;if(arena!=null)Destroy(arena.gameObject);BindMatchKits();arena=new GameObject("Native Unity match").AddComponent<MatchArena>();arena.Initialize(Database,sim);arena.Broadcast.SetMode(MatchBroadcast.ResolveMode(PlayerPrefs.GetInt("match-view-mode",-1),PlayerPrefs.GetInt("match-highlights",1)));arena.Broadcast.QuietSpeed=PlayerPrefs.GetInt(sim.State.HalfDuration==2700?"match-quiet-speed-full":"match-quiet-speed",sim.State.HalfDuration==2700?60:12);arena.PlayerSelected=PlayerProfile;arena.SaveRequested=Save;arena.gameObject.SetActive(page=="Match");}
         public bool PointerOverInterface(Vector2 screenPoint){var element=root.panel.Pick(RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(screenPoint.x,Screen.height-screenPoint.y)));return element!=null&&element!=root&&element!=content;}
-        VisualElement Modal(string title){CloseModal();modal=new VisualElement();modal.AddToClassList("modal-backdrop");root.Add(modal);if(!launchMenuVisible&&Career?.life!=null)ShowManagerNotifications();var panel=Row(modal,"modal-panel");var top=Row(panel);Heading(top,title);Button(top,"Fermer",CloseModal);AnimateEntry(panel,true);return panel;}
+        VisualElement Modal(string title){navigationSerial++;CloseModal();modal=new VisualElement();modal.AddToClassList("modal-backdrop");root.Add(modal);if(!launchMenuVisible&&Career?.life!=null)ShowManagerNotifications();var panel=Row(modal,"modal-panel");var top=Row(panel);Heading(top,title);Button(top,"Fermer",CloseModal);AnimateEntry(panel,true);return panel;}
         void CloseModal(){if(delegatingMatch)return;if(modal?.name=="prematch-presentation")CancelPresentation();modal?.RemoveFromHierarchy();modal=null;if(anthem!=null)anthem.Stop();if(!launchMenuVisible&&root!=null&&Career?.life!=null)ShowManagerNotifications();}
         void Confirm(string title,string text,Action apply){var panel=Modal(title);panel.Add(new Label(text));Button(panel,"Confirmer",()=>{CloseModal();apply();});}
         void Message(string text){Modal("Information").Add(new Label(text));}
