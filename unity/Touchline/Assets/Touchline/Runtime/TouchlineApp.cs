@@ -19,7 +19,7 @@ namespace Touchline
         string SavePath=>CareerFilePath;
         void Awake()
         {
-            Instance=this;LogRing.Install();Application.targetFrameRate=60;Screen.sleepTimeout=SleepTimeout.NeverSleep;gameObject.AddComponent<RenderBudget>();
+            Instance=this;LogRing.Install();Application.targetFrameRate=60;Screen.sleepTimeout=SleepTimeout.NeverSleep;BatterySaver.Apply();gameObject.AddComponent<RenderBudget>();
             Database=TouchlineCatalogue.Load();bootOverrides=OverridesStore.Json();OverridesStore.Apply(Database,bootOverrides);   // clubs créés visibles dans le choix du club
             Career=new Career();
             document=GetComponent<UIDocument>()??gameObject.AddComponent<UIDocument>();document.panelSettings=Instantiate(Resources.Load<PanelSettings>("TouchlinePanel"));ApplyViewport();root=document.rootVisualElement;
