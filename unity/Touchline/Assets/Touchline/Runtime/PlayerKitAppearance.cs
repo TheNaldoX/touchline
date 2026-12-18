@@ -26,7 +26,7 @@ namespace Touchline
         MatchKit WornKit=>keeperAppearance&&kit.keeper!=null?kit.keeper:kit;
         void ApplyKit()
         {
-            var worn=WornKit;bool textured=worn.Textured;
+            var worn=WornKit;const bool textured=true; // toujours texturé : les plis (creux assombris) sont cuits dans la couleur, même pour une tenue unie
             // Matte fabric distinguishes cloth from skin and boot leather.
             shirt.SetFloat("_Smoothness",.08f);ownedMaterials[2].SetFloat("_Smoothness",.08f);ownedMaterials[3].SetFloat("_Smoothness",.04f);
             shirt.SetTexture("_BumpMap",KitTexture.FoldNormals(ShirtPart));

@@ -33,7 +33,15 @@ namespace Touchline
         public static MatchKit Plain(Color team)
         {
             var kit=new MatchKit{pattern=KitPattern.Plain,shirt=team,trim=team,shorts=team*.58f,socks=team*.8f};
-            kit.shorts.a=kit.socks.a=1;Prints(kit);kit.key="plain";
+            kit.shorts.a=kit.socks.a=1;Prints(kit);kit.key="plain|"+ColorUtility.ToHtmlStringRGB(team);
+            kit.keeper=Keeper(new Color(.85f,.65f,.12f),1);return kit;
+        }
+
+        // Arbitre : graphite (pas noir pur, sinon silhouette sans relief) avec manches jaunes, short noir et chaussettes grises.
+        public static MatchKit Referee()
+        {
+            var kit=new MatchKit{pattern=KitPattern.Sleeves,shirt=new Color(.16f,.17f,.19f),trim=new Color(.93f,.80f,.14f),shorts=new Color(.07f,.07f,.08f),socks=new Color(.20f,.21f,.23f)};
+            kit.shorts.a=kit.socks.a=1;Prints(kit);kit.key="referee";
             kit.keeper=Keeper(new Color(.85f,.65f,.12f),1);return kit;
         }
 
