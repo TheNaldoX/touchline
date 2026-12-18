@@ -6,7 +6,7 @@ namespace Touchline
     // Le pied d'appui (immobile dans le repère du monde) et le pied haut ne sont pas touchés.
     public static class LocomotionSwingClearance
     {
-        public const float MaxLiftMetres=.065f;  // m : dégagement ajouté à pleine vitesse de balancier
+        public const float MaxLiftMetres=.05f;   // m : dégagement ajouté à pleine vitesse de balancier
         public const float FullSpeed=4.5f;       // m/s : vitesse du pied dans le monde pour le dégagement complet
         public const float MinSpeed=1.5f;        // m/s : en dessous, pied d'appui ou pas lent : aucun ajout
         public const float FadeOutHeight=.20f;   // m : au-dessus, le pied est déjà dégagé
