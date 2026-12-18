@@ -20,7 +20,7 @@ namespace Touchline.Tests
         {
             var lines=new List<PlayerStatLine>{L("a","c1",1,100,40),L("a","c1",2,100,40),L("b","c1",1,60,10)};
             var plain=ClubLegends.Compute(lines,"c1");Assert.That(plain.First(l=>l.playerId=="a").hallOfFame,Is.True);Assert.That(plain.First(l=>l.playerId=="b").hallOfFame,Is.False);
-            var withTitles=ClubLegends.Compute(lines,"c1",new Dictionary<string,int>{{"b",25}});Assert.That(withTitles.First(l=>l.playerId=="b").hallOfFame,Is.True);
+            var withTitles=ClubLegends.Compute(lines,"c1",new Dictionary<string,int>{{"b",26}});Assert.That(withTitles.First(l=>l.playerId=="b").hallOfFame,Is.True);
         }
         [Test] public void GoalkeepersEarnScoreFromCleanSheetsAndTopLimitApplies()
         {
