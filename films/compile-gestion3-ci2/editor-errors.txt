@@ -1,0 +1,5 @@
+1786:Assets/Touchline/Core/SeasonStory.cs(28,25): error CS0101: The namespace 'Touchline.Core' already contains a definition for 'ClubLegend'
+1791:Assets/Touchline/Core/SeasonStory.cs(28,25): error CS0101: The namespace 'Touchline.Core' already contains a definition for 'ClubLegend'
+1889:Assets/Touchline/Core/SeasonStory.cs(28,25): error CS0101: The namespace 'Touchline.Core' already contains a definition for 'ClubLegend'
+1891:Scripts have compiler errors.
+1894:Scripts have compiler errors.
