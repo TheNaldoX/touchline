@@ -105,7 +105,7 @@ namespace Touchline
             // not the physical root or the planted feet.
             turnLean=turnLeanPresentation.Sample(actor.angle,speed,dt,context.hasSimulationClock,context.simulationClock,reset);
             // Gîte vers l'intérieur du virage (roulis du buste, bassin et appuis inchangés).
-            bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f,0,-turnLean);
+            bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f+PlayerVariety.PostureDegrees(motionIdentity),0,-turnLean+PlayerVariety.SideDegrees(motionIdentity));
             if(!reset&&dt>.0001f&&speed>=LocomotionSwingClearance.MinSpeed&&actor.action=="run")
             {
                 // Dégagement du pied qui balance : vitesse du pied dans le monde mesurée depuis l'image précédente (pose finale).
