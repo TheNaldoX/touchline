@@ -73,7 +73,7 @@ namespace Touchline
         void ProfileRealCareer(VisualElement body,PlayerData player)
         {
             if(realCareer==null){var asset=Resources.Load<TextAsset>("Data/career-history");realCareer=asset==null?new RealCareerHistory(""):RealCareerHistory.FromGzip(asset.bytes);}
-            var history=realCareer.Find(player.tmId);if(history==null||(history.transfers.Count==0&&history.seasons.Count==0))return;
+            var history=realCareer.Find(RealCareerHistory.KeyOf(player));if(history==null||(history.transfers.Count==0&&history.seasons.Count==0))return;
             var card=ProvenanceCard(body,"HISTORIQUE RÉEL","Parcours avant votre carrière, d’après Transfermarkt (jeu de données salimt/football-datasets, instantané de septembre 2025). Lecture seule : il n’alimente ni les statistiques ni les contrats du jeu.");
             card.name="player-real-career";
             if(history.transfers.Count>0){

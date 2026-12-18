@@ -1,3 +1,4 @@
+- Wikidata via la CI pour les joueurs sans tmId : `tools/OpenData/fetch_wikidata_players.py` + workflow `wikidata-players` (lieu de naissance, pays, clubs) fusionnés dans career-history.bytes sous la clé `wd:<id>` ; `RealCareerHistory.KeyOf` ; tests Core et Python.
 - Fair-play financier : résultat net suivi par saison (historique `fairPlayHistory`, estimé revenus - coût d effectif - achats), pertes cumulées prises en compte au verdict ; tests Core.
 - Trophées individuels (`feat/gestion-2`) : `SeasonAwards` calcule meilleur buteur, meilleur passeur, joueur de la saison, meilleur jeune (21 ans max) et meilleur gardien à partir des statistiques (noms génériques) ; tests `SeasonAwardsTests`. Pas encore d écran.
 - Défi « Monter en division » (`feat/defi-promotion`) : cinquième scénario du mode défi (club d effectif médian, deux saisons pour être promu ; `Challenges.Promotion`) ; test `PromotionChallengeIsWonOnPromotionAndLostAfterTwoSeasons`.
