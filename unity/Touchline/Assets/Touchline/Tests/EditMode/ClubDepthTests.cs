@@ -218,6 +218,18 @@ namespace Touchline.Tests
             Assert.AreEqual("c0",Challenges.PickClub(db,Challenges.Youth,"fra.1"),"c0 est le seul club avec une academie");Assert.IsNull(Challenges.PickClub(db,Challenges.Survive,"inconnu"));
             Assert.Throws<ArgumentException>(()=>c.StartChallenge(db,"nope"));
         }
+        [Test] public void FairPlayIsOffByDefaultAndDoesNotBlockPurchases()
+        {
+            c.life.cash=500000000;c.life.day=Day(7,1);var target=db.players.First(p=>p.team=="c1");
+            Assert.IsFalse(c.life.fairPlayEnforced);
+            Assert.DoesNotThrow(()=>c.ProposeTransfer(db,target.id,target.value,target.wage*2,3,"rotation"));
+        }
+        [Test] public void EnforcedFairPlayFreezesPurchasesWhenWagesOutweighRevenue()
+        {
+            c.life.cash=500000000;c.life.day=Day(7,1);c.life.revenue=1;c.SetFairPlayEnforced(true);
+            var target=db.players.First(p=>p.team=="c1");
+            Assert.Throws<InvalidOperationException>(()=>c.ProposeTransfer(db,target.id,target.value,target.wage*2,3,"rotation"));
+        }
         [Test] public void NoBudgetChallengeLocksTransferFees()
         {
             c.life.cash=500000000;Assert.Greater(c.TransferBudget,0);c.StartChallenge(db,Challenges.WinNoBudget);Assert.IsTrue(c.ChallengeNoBudget);Assert.AreEqual(0,c.TransferBudget);
