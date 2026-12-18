@@ -75,16 +75,16 @@ namespace Touchline.Tests
         }
         [Test] public void YouthEngineMatchesKeepStatsConsistentWithTheirResults()
         {
-            Assert.IsTrue(Career.YouthEngine);
-            PlayReserveSeasonStart();var d=c.Depth();var own=d.results.Where(r=>r.league==DepthTeams.U19&&(r.home==c.club||r.away==c.club)).ToList();Assert.Greater(own.Count,0);
+            Career.YouthEngine=true;
+            try{PlayReserveSeasonStart();}finally{Career.YouthEngine=false;}
+            var d=c.Depth();var own=d.results.Where(r=>r.league==DepthTeams.U19&&(r.home==c.club||r.away==c.club)).ToList();Assert.Greater(own.Count,0);
             int scored=own.Sum(r=>r.home==c.club?r.hg:r.ag);int credited=c.DepthStatsOf(DepthTeams.U19,c.world.year).Sum(s=>s.goals);
             Assert.LessOrEqual(credited,scored);
         }
-        [Test] public void YouthEngineCanBeDisabledForTheBlockSimulation()
+        [Test] public void YouthEngineIsOffByDefaultForFastSimulations()
         {
-            Career.YouthEngine=false;
-            try{PlayReserveSeasonStart();var d=c.Depth();Assert.IsTrue(d.results.Any(r=>r.league==DepthTeams.U19));}
-            finally{Career.YouthEngine=true;}
+            Assert.IsFalse(Career.YouthEngine);
+            PlayReserveSeasonStart();var d=c.Depth();Assert.IsTrue(d.results.Any(r=>r.league==DepthTeams.U19));
         }
         void AddAcademyTo(Database other)
         {

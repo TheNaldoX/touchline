@@ -166,7 +166,7 @@ namespace Touchline.Core
             if(team==DepthTeams.U19)d.nextU19Round=next;else d.nextReserveRound=next;
         }
         // Matchs U19 du club géré joués avec le vrai moteur (11 contre les plus jeunes de l'adversaire) ; repli sur le calcul en bloc si l'effectif ne le permet pas.
-        public static bool YouthEngine=true;
+        public static bool YouthEngine;   // activé par l'application (Runtime) : les tests et simulations rapides gardent le calcul en bloc
         public const int YouthOpponentPoolSize=18,YouthPeriodSeconds=2700;
         List<PlayerData> YouthOpponentPool(Database db,string opponent)
         {
