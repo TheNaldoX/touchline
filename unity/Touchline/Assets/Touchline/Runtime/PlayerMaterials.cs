@@ -13,6 +13,7 @@ namespace Touchline
         const float KnitTiling=140;         // répétitions de la maille par unité d'UV (~6 mm par motif sur le maillot)
         const float KnitStrength=.8f;      // force des normales de maille (0–1)
         const float ClothSmoothness=.10f;
+        const float FoldStrength=1.6f;      // force de la carte de normales des plis du maillot (1 = d'origine)
         static Shader skinShader;static bool skinShaderChecked;static Material clothTemplate;static Texture2D knitNormal,neutralDetail;
 
         static Material SkinMaterial(Color color)
@@ -26,7 +27,7 @@ namespace Touchline
             if(clothTemplate==null)clothTemplate=Resources.Load<Material>("Rendering/PlayerClothMaterial");
             var m=clothTemplate!=null?new Material(clothTemplate):Material(color);m.name="Player cloth";m.color=color;m.SetFloat("_Smoothness",ClothSmoothness);
             m.SetTexture("_DetailNormalMap",KnitNormal);m.SetTexture("_DetailAlbedoMap",NeutralDetail);m.SetTextureScale("_DetailAlbedoMap",Vector2.one*KnitTiling);
-            m.SetFloat("_DetailNormalMapScale",KnitStrength);m.EnableKeyword("_NORMALMAP");m.EnableKeyword("_DETAIL_MULX2");
+            m.SetFloat("_DetailNormalMapScale",KnitStrength);m.SetFloat("_BumpScale",FoldStrength);m.EnableKeyword("_NORMALMAP");m.EnableKeyword("_DETAIL_MULX2");
             return m;
         }
         // Maille piquée : petites alvéoles (normales en espace tangent, encodage Unity standard).

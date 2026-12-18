@@ -1811,3 +1811,26 @@ Button.prematch-selected { background-color: #1D2848; border-width: 1px; border-
 .narrow .imm-body-number { font-size: 13px; margin-top: 6px; }
 .narrow .imm-coach-locker { top: 50%; left: 0; width: 30%; }
 .narrow .imm-tone { width: 48%; }
+
+/* Polish des écrans (feat/graphismes-6) : hiérarchie plus nette, cartes en relief, onglets et boutons lisibles. Placé en dernier : surcharge les règles d'avant. */
+.heading { letter-spacing: 1px; color: #F3F7FF; }
+.section-title { padding-bottom: 6px; border-bottom-width: 2px; border-bottom-color: #C6F432; letter-spacing: .5px; }
+.card { background-color: #17213D; border-width: 1px; border-top-width: 2px; border-color: #26335A; border-top-color: #34426A; border-radius: 12px; }
+Button { transition-property: background-color, color, border-color, translate; transition-duration: .14s; }
+Button:hover { border-color: #4A5C92; background-color: #22305A; }
+Button:active { translate: 0 1px; }
+Button.primary { border-radius: 10px; border-bottom-width: 3px; border-bottom-color: #8FB522; }
+Button.active { border-width: 1px; border-bottom-width: 3px; border-bottom-color: #C6F432; }
+.stat-row { min-height: 38px; padding: 0 4px; }
+.stat-row:hover { background-color: rgba(198,244,50,.06); }
+/* Polish 2 : cartes de chiffres, lignes d'effectif, détail du joueur. */
+.metric-card { border-left-width: 4px; border-left-color: #C6F432; background-color: #1A2545; }
+.metric-value { font-size: 34px; color: #E9FBA8; }
+.muted { color: #9DA9C8; }
+.squad-player-row { border-bottom-color: #2A3860; }
+.squad-row-portrait { border-radius: 30px; width: 56px; height: 56px; border-width: 2px; border-color: #34426A; }
+.squad-row-name { font-size: 18px; color: #F3F7FF; }
+.squad-row-detail { font-size: 13px; color: #A4B0CE; }
+.squad-row-status { font-size: 13px; -unity-font-style: bold; }
+.squad-row-condition { font-size: 18px; -unity-font-style: bold; }
+.squad-player-row:hover { background-color: #1F2B4E; }
