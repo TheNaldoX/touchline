@@ -224,6 +224,22 @@ namespace Touchline.Tests
             var target=db.players.First(p=>p.team=="c1");c.life.day=Day(7,1);
             Assert.Throws<InvalidOperationException>(()=>c.ProposeTransfer(db,target.id,target.value,target.wage*2,3,"rotation"));
         }
+        [Test] public void PromotionChallengeIsWonOnPromotionAndLostAfterTwoSeasons()
+        {
+            string start=c.world.divisions.First(d=>d.clubs.Contains("c0")).id;
+            db.leagues=new[]{new LeagueData{id=start,tier=2},new LeagueData{id="top",tier=1}};c.world.divisions.Add(new Division{id="top",clubs=new List<string>()});
+            Assert.AreEqual(5,Challenges.All.Length);StringAssert.Contains("division",Challenges.Find(Challenges.Promotion).summary);
+            c.StartChallenge(db,Challenges.Promotion);Assert.IsTrue(c.ChallengeActive);
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=start,rank=2,teams=20,points=80});
+            foreach(var dv in c.world.divisions)dv.clubs.Remove("c0");c.world.divisions.First(dv=>dv.id=="top").clubs.Add("c0");c.world.year++;c.ChallengeDayForTests(db);
+            Assert.AreEqual("won",c.challenge.status);StringAssert.Contains("Promu",c.challenge.reason);
+            // échec : toujours dans la même division après deux saisons
+            foreach(var dv in c.world.divisions)dv.clubs.Remove("c0");c.world.divisions.First(dv=>dv.id==start).clubs.Add("c0");
+            c.challenge=null;c.StartChallenge(db,Challenges.Promotion);
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=start,rank=8,teams=20});c.world.year++;c.ChallengeDayForTests(db);Assert.IsTrue(c.ChallengeActive,"une seule saison jouée");
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=start,rank=7,teams=20});c.world.year++;c.ChallengeDayForTests(db);
+            Assert.AreEqual("lost",c.challenge.status);
+        }
         [Test] public void SurviveChallengeIsWonOrLostAtSeasonEnd()
         {
             c.StartChallenge(db,Challenges.Survive);Assert.IsTrue(c.ChallengeActive);string league=c.world.divisions.First(d=>d.clubs.Contains("c0")).id;

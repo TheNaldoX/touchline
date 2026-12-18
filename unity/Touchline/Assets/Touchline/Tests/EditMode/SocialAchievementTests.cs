@@ -75,7 +75,7 @@ namespace Touchline.Tests
         }
         [Test] public void EuropeChallengeIsWonByTheChampionsLeague()
         {
-            Assert.AreEqual(4,Challenges.All.Length);var p=Challenges.Find(Challenges.Europe);Assert.IsNotNull(p);Assert.AreEqual(Challenges.EuropeSeasons,p.seasons);
+            Assert.AreEqual(5,Challenges.All.Length);var p=Challenges.Find(Challenges.Europe);Assert.IsNotNull(p);Assert.AreEqual(Challenges.EuropeSeasons,p.seasons);
             Assert.IsNotNull(Challenges.PickClub(db,Challenges.Europe,"fra.1"));
             c.challenge=null;c.StartChallenge(db,Challenges.Europe);Assert.IsTrue(c.ChallengeActive);
             c.world.honours.Add(new Honour{year=c.world.year,club="c0",competition="ucl"});c.ChallengeDayForTests(db);Assert.AreEqual("won",c.challenge.status);
