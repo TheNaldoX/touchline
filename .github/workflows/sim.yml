@@ -115,11 +115,11 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: SeasonSim 2 saisons
+      - name: SeasonSim 3 saisons
         working-directory: tools/SeasonSim
         run: |
           mkdir -p "$GITHUB_WORKSPACE/out"
-          set +e; dotnet run -c Release -- 2 2>&1 | tee "$GITHUB_WORKSPACE/out/seasonsim.txt"; rc=${PIPESTATUS[0]}; echo "exit=$rc" >> "$GITHUB_WORKSPACE/out/seasonsim.txt"; exit 0
+          set +e; dotnet run -c Release -- 3 --story 2>&1 | tee "$GITHUB_WORKSPACE/out/seasonsim.txt"; rc=${PIPESTATUS[0]}; echo "exit=$rc" >> "$GITHUB_WORKSPACE/out/seasonsim.txt"; exit 0
       - uses: actions/upload-artifact@v4
         with:
           name: sim-seasonsim

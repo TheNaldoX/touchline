@@ -81,6 +81,7 @@ namespace Touchline
             search.RegisterValueChangedCallback(_=>Populate());Populate();Button(panel,"Menu principal",()=>{CloseModal();ReturnToLaunchMenu();}).name="manager-main-menu";AnimateEntry(panel,true);
         }
         static string DirectoryHint(string id)=>id switch{
+            "Histoire du club"=>"Salle des trophées, records, légendes, archive des saisons, cérémonies et palmarès de l’entraîneur",
             "Sélection"=>"Sélection nationale : poste, liste de 23, matchs, qualifications et tournois",
             "Réseaux"=>"Fil d’actualité des supporters, journalistes et consultants (comptes fictifs) et humeur des tribunes",
             "Succès"=>"Succès à débloquer, progression et défis de carrière",
