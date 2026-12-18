@@ -1,0 +1,717 @@
+{
+"asOf": "2026-12-18",
+"applied": [
+{
+"id": "105405",
+"team": "free"
+},
+{
+"id": "108103",
+"team": "free"
+},
+{
+"id": "108622",
+"team": "free"
+},
+{
+"id": "113733",
+"team": "free"
+},
+{
+"id": "129426",
+"team": "8"
+},
+{
+"id": "131212",
+"team": "free"
+},
+{
+"id": "131591",
+"team": "free"
+},
+{
+"id": "138341",
+"team": "2683"
+},
+{
+"id": "139748",
+"team": "free"
+},
+{
+"id": "144620",
+"team": "free"
+},
+{
+"id": "146290",
+"team": "free"
+},
+{
+"id": "150070",
+"team": "free"
+},
+{
+"id": "150124",
+"team": "free"
+},
+{
+"id": "150166",
+"team": "free"
+},
+{
+"id": "159255",
+"team": "free"
+},
+{
+"id": "159337",
+"team": "free"
+},
+{
+"id": "164148",
+"team": "free"
+},
+{
+"id": "164279",
+"team": "free"
+},
+{
+"id": "164581",
+"team": "free"
+},
+{
+"id": "170183",
+"team": "free"
+},
+{
+"id": "172151",
+"team": "free"
+},
+{
+"id": "174016",
+"team": "free"
+},
+{
+"id": "175069",
+"team": "free"
+},
+{
+"id": "178225",
+"team": "free"
+},
+{
+"id": "182187",
+"team": "2674"
+},
+{
+"id": "192793",
+"team": "free"
+},
+{
+"id": "194800",
+"team": "free"
+},
+{
+"id": "196855",
+"team": "free"
+},
+{
+"id": "199142",
+"team": "free"
+},
+{
+"id": "202096",
+"team": "free"
+},
+{
+"id": "202696",
+"team": "free"
+},
+{
+"id": "202700",
+"team": "1936"
+},
+{
+"id": "205924",
+"team": "free"
+},
+{
+"id": "207701",
+"team": "free"
+},
+{
+"id": "207729",
+"team": "free"
+},
+{
+"id": "219449",
+"team": "free"
+},
+{
+"id": "219593",
+"team": "free"
+},
+{
+"id": "227283",
+"team": "free"
+},
+{
+"id": "237065",
+"team": "free"
+},
+{
+"id": "247018",
+"team": "free"
+},
+{
+"id": "248784",
+"team": "free"
+},
+{
+"id": "254115",
+"team": "free"
+},
+{
+"id": "256614",
+"team": "free"
+},
+{
+"id": "261363",
+"team": "570"
+},
+{
+"id": "266846",
+"team": "142"
+},
+{
+"id": "270505",
+"team": "18966"
+},
+{
+"id": "270889",
+"team": "18418"
+},
+{
+"id": "271911",
+"team": "free"
+},
+{
+"id": "273590",
+"team": "793"
+},
+{
+"id": "276692",
+"team": "2925"
+},
+{
+"id": "277352",
+"team": "free"
+},
+{
+"id": "282388",
+"team": "free"
+},
+{
+"id": "290593",
+"team": "216"
+},
+{
+"id": "291307",
+"team": "384"
+},
+{
+"id": "291407",
+"team": "free"
+},
+{
+"id": "297328",
+"team": "18418"
+},
+{
+"id": "305447",
+"team": "182"
+},
+{
+"id": "305554",
+"team": "909"
+},
+{
+"id": "306289",
+"team": "free"
+},
+{
+"id": "307118",
+"team": "382"
+},
+{
+"id": "309320",
+"team": "free"
+},
+{
+"id": "309838",
+"team": "88"
+},
+{
+"id": "314829",
+"team": "free"
+},
+{
+"id": "332875",
+"team": "free"
+},
+{
+"id": "343994",
+"team": "free"
+},
+{
+"id": "346269",
+"team": "free"
+},
+{
+"id": "354887",
+"team": "free"
+},
+{
+"id": "359239",
+"team": "free"
+},
+{
+"id": "364401",
+"team": "free"
+},
+{
+"id": "364416",
+"team": "8089"
+},
+{
+"id": "380672",
+"team": "free"
+},
+{
+"id": "381406",
+"team": "free"
+},
+{
+"id": "382614",
+"team": "free"
+},
+{
+"id": "392320",
+"team": "184"
+},
+{
+"id": "410687",
+"team": "17544"
+},
+{
+"id": "418662",
+"team": "131701"
+},
+{
+"id": "43372",
+"team": "free"
+},
+{
+"id": "83178",
+"team": "183"
+},
+{
+"id": "83802",
+"team": "free"
+},
+{
+"id": "ea-165153",
+"team": "free"
+},
+{
+"id": "ea-178088",
+"team": "free"
+},
+{
+"id": "ea-183544",
+"team": "free"
+},
+{
+"id": "ea-189558",
+"team": "free"
+},
+{
+"id": "ea-190700",
+"team": "free"
+},
+{
+"id": "ea-190939",
+"team": "free"
+},
+{
+"id": "ea-191730",
+"team": "free"
+},
+{
+"id": "ea-192102",
+"team": "free"
+},
+{
+"id": "ea-192546",
+"team": "free"
+},
+{
+"id": "ea-194201",
+"team": "free"
+},
+{
+"id": "ea-198046",
+"team": "free"
+},
+{
+"id": "ea-204152",
+"team": "free"
+},
+{
+"id": "ea-207553",
+"team": "free"
+},
+{
+"id": "ea-208053",
+"team": "free"
+},
+{
+"id": "ea-208250",
+"team": "ea-europe-apoel-fc"
+},
+{
+"id": "ea-209062",
+"team": "free"
+},
+{
+"id": "ea-209063",
+"team": "free"
+},
+{
+"id": "ea-214777",
+"team": "free"
+},
+{
+"id": "ea-226633",
+"team": "free"
+},
+{
+"id": "ea-230767",
+"team": "free"
+},
+{
+"id": "ea-238273",
+"team": "ea-rou-farul-constanta"
+},
+{
+"id": "ea-242351",
+"team": "free"
+},
+{
+"id": "ea-243210",
+"team": "free"
+},
+{
+"id": "ea-247912",
+"team": "free"
+},
+{
+"id": "ea-248104",
+"team": "ea-rou-cfr-1907-cluj"
+},
+{
+"id": "ea-255134",
+"team": "free"
+},
+{
+"id": "ea-258208",
+"team": "ea-pol-korona-kielce"
+},
+{
+"id": "ea-262465",
+"team": "ea-rou-cfr-1907-cluj"
+},
+{
+"id": "ea-263208",
+"team": "ea-pol-korona-kielce"
+},
+{
+"id": "ea-267467",
+"team": "ea-europe-qarabag-fk"
+},
+{
+"id": "ea-268402",
+"team": "free"
+},
+{
+"id": "ea-270339",
+"team": "ea-europe-qarabag-fk"
+},
+{
+"id": "ea-271611",
+"team": "free"
+},
+{
+"id": "ea-274686",
+"team": "free"
+},
+{
+"id": "ea-275225",
+"team": "free"
+},
+{
+"id": "ea-70312",
+"team": "free"
+},
+{
+"id": "ea-70331",
+"team": "18966"
+},
+{
+"id": "ea-72884",
+"team": "free"
+},
+{
+"id": "ea-73406",
+"team": "ea-rou-fcsb"
+},
+{
+"id": "ea-73858",
+"team": "free"
+},
+{
+"id": "ea-75895",
+"team": "free"
+},
+{
+"id": "ea-77463",
+"team": "20906"
+},
+{
+"id": "ea-77609",
+"team": "free"
+},
+{
+"id": "ea-79876",
+"team": "free"
+},
+{
+"id": "ea-80096",
+"team": "190"
+},
+{
+"id": "ea-80872",
+"team": "free"
+},
+{
+"id": "wp-Q5438709",
+"team": "free"
+},
+{
+"id": "tm-308441",
+"team": "free"
+},
+{
+"id": "wp-Q6577868",
+"team": "free"
+},
+{
+"id": "tm-64868",
+"team": "free"
+},
+{
+"id": "tm-187798",
+"team": "free"
+},
+{
+"id": "wp-Q21013664",
+"team": "free"
+},
+{
+"id": "tm-157543",
+"team": "free"
+},
+{
+"id": "wp-Q28950928",
+"team": "5264"
+},
+{
+"id": "tm-167685",
+"team": "ea-rou-cfr-1907-cluj"
+},
+{
+"id": "tm-368559",
+"team": "free"
+},
+{
+"id": "tm-111196",
+"team": "443"
+},
+{
+"id": "tm-131075",
+"team": "free"
+},
+{
+"id": "tm-321528",
+"team": "86"
+},
+{
+"id": "tm-42205",
+"team": "570"
+},
+{
+"id": "tm-54906",
+"team": "107"
+},
+{
+"id": "tm-1273447",
+"team": "free"
+},
+{
+"id": "tm-1273448",
+"team": "wp-esp-barakaldo-cf"
+},
+{
+"id": "tm-141835",
+"team": "free"
+},
+{
+"id": "tm-1451837",
+"team": "free"
+},
+{
+"id": "tm-295082",
+"team": "free"
+},
+{
+"id": "tm-634106",
+"team": "wp-esp-barakaldo-cf"
+},
+{
+"id": "tm-634928",
+"team": "free"
+},
+{
+"id": "tm-710678",
+"team": "free"
+},
+{
+"id": "tm-938722",
+"team": "free"
+},
+{
+"id": "tm-888293",
+"team": "wp-esp-barakaldo-cf"
+},
+{
+"id": "tm-1055874",
+"team": "492"
+},
+{
+"id": "tm-1056955",
+"team": "free"
+},
+{
+"id": "tm-1120228",
+"team": "free"
+},
+{
+"id": "tm-1171530",
+"team": "wp-esp-pontevedra-cf"
+},
+{
+"id": "tm-710653",
+"team": "free"
+},
+{
+"id": "tm-834488",
+"team": "3788"
+},
+{
+"id": "tm-938726",
+"team": "wp-esp-ud-logrones"
+},
+{
+"id": "tm-938727",
+"team": "wp-esp-arenas-club-de-getxo"
+},
+{
+"id": "tm-938730",
+"team": "3842"
+},
+{
+"id": "tm-1056960",
+"team": "free"
+},
+{
+"id": "tm-1189287",
+"team": "free"
+},
+{
+"id": "tm-192736",
+"team": "free"
+},
+{
+"id": "tm-380602",
+"team": "free"
+},
+{
+"id": "tm-442767",
+"team": "free"
+},
+{
+"id": "tm-625043",
+"team": "free"
+},
+{
+"id": "tm-709182",
+"team": "3842"
+},
+{
+"id": "tm-821040",
+"team": "free"
+},
+{
+"id": "tm-380277",
+"team": "free"
+},
+{
+"id": "tm-605466",
+"team": "wp-esp-cd-mirandes"
+},
+{
+"id": "tm-634460",
+"team": "95"
+},
+{
+"id": "tm-834492",
+"team": "wp-esp-ud-ibiza"
+},
+{
+"id": "tm-510993",
+"team": "11487"
+},
+{
+"id": "tm-1013488",
+"team": "free"
+},
+{
+"id": "tm-255757",
+"team": "free"
+},
+{
+"id": "tm-1120211",
+"team": "wp-esp-sd-ponferradina"
+},
+{
+"id": "tm-634459",
+"team": "free"
+},
+{
+"id": "tm-510960",
+"team": "wp-esp-ud-ibiza"
+},
+{
+"id": "tm-147078",
+"team": "free"
+}
+]
+}

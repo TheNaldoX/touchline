@@ -1,0 +1,2339 @@
+# Audit des effectifs (Wikidata P54, CC0) au 2026-12-18
+
+Joueurs interroges 25964, retrouves 11596.
+Verdicts : abroad 64, conflict 1737, free 58, moved 61, noclub 4241, ok 4128, unclear 1307
+Appels echoues : 0
+
+## Clubs sans QID fiable (493 clubs de >= 11 joueurs)
+
+- Fortaleza (36 joueurs)
+- Goiás (36 joueurs)
+- Rosario Central (36 joueurs)
+- Portsmouth (36 joueurs)
+- Remo (36 joueurs)
+- Sekhukhune United FC (36 joueurs)
+- Jeonbuk Hyundai (36 joueurs)
+- Recoleta (36 joueurs)
+- Gimcheon Sangmu (36 joueurs)
+- Técnico Universitario (35 joueurs)
+- Leones (35 joueurs)
+- Huachipato (35 joueurs)
+- Deportivo Pereira (35 joueurs)
+- Criciúma (35 joueurs)
+- São Bernardo (35 joueurs)
+- AmaZulu (35 joueurs)
+- Daejeon Hana (35 joueurs)
+- Gangwon FC (35 joueurs)
+- Universidad de Chile (34 joueurs)
+- Boyacá Chicó FC (34 joueurs)
+- Sarmiento (Junín) (34 joueurs)
+- Barracas Central (34 joueurs)
+- Heart of Midlothian (34 joueurs)
+- Ponte Preta (34 joueurs)
+- AJ Auxerre (34 joueurs)
+- Vitória de Guimaraes (34 joueurs)
+- Pohang Steelers (34 joueurs)
+- Ulsan HD FC (34 joueurs)
+- Gwangju FC (34 joueurs)
+- Atalanta BC Under-23 (34 joueurs)
+- Mirassol (33 joueurs)
+- Marumo Gallants (33 joueurs)
+- Al Fateh (33 joueurs)
+- TS Galaxy FC (33 joueurs)
+- FC Anyang (33 joueurs)
+- Bucheon FC 1995 (33 joueurs)
+- FC Rouen (33 joueurs)
+- SC Aubagne Air Bel (33 joueurs)
+- Tigre (32 joueurs)
+- Manta F.C. (32 joueurs)
+- Alianza FC (32 joueurs)
+- América Mineiro (32 joueurs)
+- Newell's Old Boys (32 joueurs)
+- Universidad de Concepción (32 joueurs)
+- Millwall (32 joueurs)
+- Cobresal (32 joueurs)
+- Kruger United (32 joueurs)
+- Unión La Calera (32 joueurs)
+- Albacete (31 joueurs)
+- Gimnasia La Plata (31 joueurs)
+- Aldosivi (31 joueurs)
+- Alverca (31 joueurs)
+- Waasland-Beveren (31 joueurs)
+- Liverpool (31 joueurs)
+- Sport (31 joueurs)
+- FC Utrecht (31 joueurs)
+- Chesterfield (31 joueurs)
+- Wrexham (31 joueurs)
+- Falkirk (31 joueurs)
+- Norwich City (31 joueurs)
+- Málaga (31 joueurs)
+- Clermont Foot (31 joueurs)
+- Delfín (31 joueurs)
+- Emelec (31 joueurs)
+- C.D. Nacional (31 joueurs)
+- Athletic (31 joueurs)
+- Rio Ave (31 joueurs)
+- Hannover 96 (31 joueurs)
+- Incheon United (31 joueurs)
+- Calcio Lecco 1912 (31 joueurs)
+- Sorrento Calcio 1945 (31 joueurs)
+- Defensa y Justicia (30 joueurs)
+- Athletico-PR (30 joueurs)
+- Notts County (30 joueurs)
+- Gillingham (30 joueurs)
+- Deportivo Cali (30 joueurs)
+- Fortaleza CEIF (30 joueurs)
+- Arezzo (30 joueurs)
+- Coritiba (30 joueurs)
+- Deportivo Pasto (30 joueurs)
+- Vila Nova (30 joueurs)
+- Vitória (30 joueurs)
+- Stockport County (30 joueurs)
+- RB Salzburg (30 joueurs)
+- Chapecoense (30 joueurs)
+- Llaneros FC (30 joueurs)
+- Austria Vienna (30 joueurs)
+- Salford City (30 joueurs)
+- CRB (30 joueurs)
+- Red Bull Bragantino (30 joueurs)
+- Orense (30 joueurs)
+- La Serena (30 joueurs)
+- Willem II (30 joueurs)
+- Banfield (30 joueurs)
+- ADO Den Haag (30 joueurs)
+- Operário PR (30 joueurs)
+- Londrina (30 joueurs)
+- TSV Eintracht Braunschweig (30 joueurs)
+- Atlante (30 joueurs)
+- KAA Gent (30 joueurs)
+- FC Luzern (30 joueurs)
+- Chippa United (30 joueurs)
+- Independiente Rivadavia (30 joueurs)
+- Peterborough United (30 joueurs)
+- Avaí (30 joueurs)
+- Cerro Porteño (30 joueurs)
+- SV Waldhof Mannheim (30 joueurs)
+- TSV Havelse (30 joueurs)
+- Valenciennes FC (30 joueurs)
+- FC Villefranche Beaujolais (30 joueurs)
+- Atlético Goianiense (29 joueurs)
+- Náutico (29 joueurs)
+- Deportes Concepcion (29 joueurs)
+- Leyton Orient (29 joueurs)
+- Sporting Cristal (29 joueurs)
+- ADT (29 joueurs)
+- Cuiabá (29 joueurs)
+- Motherwell (29 joueurs)
+- Crawley Town (29 joueurs)
+- Universidad Católica (Quito) (29 joueurs)
+- PEC Zwolle (29 joueurs)
+- Everton CD (29 joueurs)
+- Santa Clara (29 joueurs)
+- Kocaelispor (29 joueurs)
+- Defensor Sporting (29 joueurs)
+- Novorizontino (29 joueurs)
+- Ceará (29 joueurs)
+- Casa Pia (29 joueurs)
+- Huddersfield Town (29 joueurs)
+- Braga (29 joueurs)
+- Botafogo-SP (29 joueurs)
+- Juventude (29 joueurs)
+- Energie Cottbus (29 joueurs)
+- Nantes (29 joueurs)
+- Genclerbirligi (29 joueurs)
+- Rapid Vienna (29 joueurs)
+- Al Taawoun (29 joueurs)
+- Dynamo Dresden (29 joueurs)
+- Fortuna Düsseldorf (29 joueurs)
+- Preußen Münster (29 joueurs)
+- FC Stade Nyonnais (29 joueurs)
+- SS Audace Cerignola (29 joueurs)
+- Antequera CF (29 joueurs)
+- Tenerife (28 joueurs)
+- Al Faisaly (28 joueurs)
+- Independiente del Valle (28 joueurs)
+- Gimnasia (Mendoza) (28 joueurs)
+- AS Nancy Lorraine (28 joueurs)
+- Jaguares de Córdoba (28 joueurs)
+- Guayaquil City FC (28 joueurs)
+- Ñublense (28 joueurs)
+- Al Khaleej (28 joueurs)
+- Toluca (28 joueurs)
+- Lommel SK (28 joueurs)
+- St Mirren (28 joueurs)
+- Arminia Bielefeld (28 joueurs)
+- Danubio (28 joueurs)
+- Estudiantes de Río Cuarto (28 joueurs)
+- SpVgg Greuther Fürth (28 joueurs)
+- Libertad (Ecuador) (28 joueurs)
+- Once Caldas (28 joueurs)
+- Al Hazem (28 joueurs)
+- VfL Osnabruck (28 joueurs)
+- Polokwane City FC (28 joueurs)
+- Académico de Viseu (28 joueurs)
+- Barnsley (28 joueurs)
+- Cesena (28 joueurs)
+- Bolívar (28 joueurs)
+- Olimpia (28 joueurs)
+- Jahn Regensburg (28 joueurs)
+- FC Seoul (28 joueurs)
+- 1. FC Saarbrücken (28 joueurs)
+- FC Ingolstadt 04 (28 joueurs)
+- TSG Hoffenheim II (28 joueurs)
+- Calcio Foggia 1920 (28 joueurs)
+- Shabab Al Ahli Club (28 joueurs)
+- Ratchaburi F.C. (28 joueurs)
+- AS Giana Erminio (28 joueurs)
+- Newport County (27 joueurs)
+- Stellenbosch (27 joueurs)
+- Bristol City (27 joueurs)
+- FC Famalicao (27 joueurs)
+- Atlético Grau (27 joueurs)
+- Cremonese (27 joueurs)
+- Atlético Bucaramanga (27 joueurs)
+- Gil Vicente (27 joueurs)
+- Adelaide United (27 joueurs)
+- Modena (27 joueurs)
+- Juan Pablo II (27 joueurs)
+- Deportivo Moquegua (27 joueurs)
+- Grimsby Town (27 joueurs)
+- Instituto (Córdoba) (27 joueurs)
+- Shandong Taishan (27 joueurs)
+- Mushuc Runa (27 joueurs)
+- Estrela (27 joueurs)
+- Viktoria Plzen (27 joueurs)
+- Troyes (27 joueurs)
+- FC Vaduz (27 joueurs)
+- Erzurum BB (27 joueurs)
+- Doncaster Rovers (27 joueurs)
+- Dundee (27 joueurs)
+- Kilmarnock (27 joueurs)
+- Northampton Town (27 joueurs)
+- Wuhan Three Towns (27 joueurs)
+- Audax Italiano (27 joueurs)
+- Cúcuta Deportivo (27 joueurs)
+- KV Kortrijk (27 joueurs)
+- Parma (27 joueurs)
+- Zulte-Waregem (27 joueurs)
+- Bromley (27 joueurs)
+- SK Sturm Graz (27 joueurs)
+- MSV Duisburg (27 joueurs)
+- Dundalk (27 joueurs)
+- AC Horsens (27 joueurs)
+- Drogheda United (27 joueurs)
+- Jeju United (27 joueurs)
+- FC Würzburger Kickers (27 joueurs)
+- Viktoria Köln (27 joueurs)
+- HNK Rijeka (27 joueurs)
+- Unionistas de Salamanca CF (27 joueurs)
+- US Concarneau (27 joueurs)
+- FC Zbrojovka Brno (27 joueurs)
+- AEK Larnaca FC (27 joueurs)
+- SS Monopoli 1966 (27 joueurs)
+- Bristol Rovers (26 joueurs)
+- Amed SFK (26 joueurs)
+- Fleetwood Town (26 joueurs)
+- Independiente Medellín (26 joueurs)
+- Sport Boys (26 joueurs)
+- Virtus Entella (26 joueurs)
+- Puebla (26 joueurs)
+- Las Palmas (26 joueurs)
+- Eyupspor (26 joueurs)
+- Bahia (26 joueurs)
+- Liga de Quito (26 joueurs)
+- Colchester United (26 joueurs)
+- FC Cajamarca (26 joueurs)
+- Mantova (26 joueurs)
+- Milton Keynes Dons (26 joueurs)
+- Yunnan Yukun (26 joueurs)
+- Sport Huancayo (26 joueurs)
+- Racing (Montevideo) (26 joueurs)
+- Port Vale (26 joueurs)
+- St Johnstone (26 joueurs)
+- Odense BK (26 joueurs)
+- Cercle Brugge KSV (26 joueurs)
+- 1. FC Heidenheim 1846 (26 joueurs)
+- Al Fayha (26 joueurs)
+- Excelsior (26 joueurs)
+- Goztepe (26 joueurs)
+- Maritimo (26 joueurs)
+- Juve Stabia (26 joueurs)
+- Sligo Rovers (26 joueurs)
+- Bohemians (26 joueurs)
+- Odisha FC (26 joueurs)
+- NorthEast United (26 joueurs)
+- Mohun Bagan SG (26 joueurs)
+- Casertana FC (26 joueurs)
+- AD Alcorcón (26 joueurs)
+- Kerala Blasters (26 joueurs)
+- SC Fortuna Köln (26 joueurs)
+- Rot-Weiss Essen (26 joueurs)
+- FC Stade Lausanne-Ouchy (26 joueurs)
+- UC AlbinoLeffe (26 joueurs)
+- Campobasso FC (26 joueurs)
+- US Grosseto 1912 (26 joueurs)
+- US Salernitana 1919 (26 joueurs)
+- Real Avilés Industrial CF (26 joueurs)
+- Preston North End (25 joueurs)
+- Coquimbo Unido (25 joueurs)
+- Deportes Limache (25 joueurs)
+- Watford (25 joueurs)
+- Lanús (25 joueurs)
+- Walsall (25 joueurs)
+- Rotherham United (25 joueurs)
+- Palestino (25 joueurs)
+- Wycombe Wanderers (25 joueurs)
+- Sydney FC (25 joueurs)
+- Montevideo City Torque (25 joueurs)
+- Vicenza (25 joueurs)
+- Accrington Stanley (25 joueurs)
+- Swindon Town (25 joueurs)
+- Estoril (25 joueurs)
+- TSV Hartberg (25 joueurs)
+- León (25 joueurs)
+- Deportivo Cuenca (25 joueurs)
+- Rochdale (25 joueurs)
+- Al Riyadh (25 joueurs)
+- Burton Albion (25 joueurs)
+- Cambridge United (25 joueurs)
+- Guingamp (25 joueurs)
+- Oldham Athletic (25 joueurs)
+- Pumas UNAM (25 joueurs)
+- Talleres (Córdoba) (25 joueurs)
+- Reading (25 joueurs)
+- Sudtirol (25 joueurs)
+- LASK Linz (25 joueurs)
+- Rodez Aveyron (25 joueurs)
+- St Patrick's Athletic (25 joueurs)
+- KS Wieczysta Kraków (25 joueurs)
+
+## Detail Marseille
+
+Clubs les plus frequents : Q132885 Olympique de Marseille x16; Q15786 1. FC Nürnberg x1; Q51976 SV Werder Bremen x1; Q19597 Rangers F.C. x1; Q192071 FC Nantes x1
+
+- Geoffrey Kondogbia : Valencia CF 2017-01-01>2018-01-01 | R.C. Lens 2010-01-01>2012-01-01 | AS Monaco FC 2013-01-01>2015-01-01 | Valencia CF 2018-01-01>2020-11-03 | Sevilla FC 2012-01-01>2013-01-01 | Inter Milan 2015-01-01>2018-01-01 | Atlético Madrid 2020-11-03>2023-07-01 | Olympique de Marseille 2023-07-01>
+- Emerson : aucune correspondance
+- Pierre-Emile Højbjerg : Schalke 04 2015-08-01>2016-01-01 | Southampton F.C. 2016-01-01>2020-08-01 | Tottenham Hotspur F.C. 2020-08-01>2025-01-01 | FC Bayern Munich 2013-01-01>2015-01-01 | Olympique de Marseille 2024-01-01>2025-01-01 | FC Bayern Munich II 2012-01-01>2014-01-01 | FC Augsburg 2015-01-01>2015-06-01 | Olympique de Marseille 2025-01-01> | FC Augsburg 2015-01-07>2015-06-30
+- Neal Maupay : OGC Nice 2012-01-01>2015-01-01 | AS Saint-Étienne 2015-01-01>2015-01-01
+- Ulisses Garcia : Grasshopper Club Zürich 2014-01-01>2015-01-01 | 1. FC Nürnberg > | SV Werder Bremen 2015-01-01>
+- Jeffrey de Lange : aucune correspondance
+- Derek Cornelius : Vancouver Whitecaps FC 2019-01-01>2022-01-01 | VfB Lübeck 2015-01-01>2016-01-01 | Malmö FF 2023-01-01>2024-08-01 | Panetolikos F.C. 2021-01-01>2022-01-01 | FK Javor Ivanjica 2017-01-01>2018-01-01 | VfR Neumünster 2016-01-01>2016-01-01 | Olympique de Marseille 2024-01-01> | Rangers F.C. 2025-09-01>2026-01-01
+- Amine Harit : FC Nantes > | Olympique de Marseille > | Schalke 04 >
+- Nayef Aguerd : FUS de Rabat 2014-01-01>2018-01-01 | Real Sociedad 2024-08-30>2025-06-30 | Stade Rennais F.C. 2020-01-01>2022-01-01 | Dijon FCO 2018-01-01>2020-01-01 | West Ham United F.C. 2022-01-01>2025-09-01 | Olympique de Marseille 2025-01-01>
+- Facundo Medina : Talleres de Córdoba 2018-01-01>2020-01-01 | R.C. Lens 2020-01-01>2026-07-01 | Olympique de Marseille 2025-08-01>2026-07-01 | Olympique de Marseille 2026-07-01>
+- Angel Gomes : Manchester United F.C. 2017-01-01>2020-01-01 | Boavista F.C. 2020-01-01>2021-01-01 | Lille OSC 2020-01-01>2025-07-04 | Olympique de Marseille 2025-07-04>2026-02-02 | Wolverhampton Wanderers F.C. 2026-02-02>2026-06-30 | Olympique de Marseille 2026-06-30>
+- Amine Gouiri : Olympique Lyonnais 2017-01-01>2020-01-01 | OGC Nice 2020-01-01>2022-09-01 | Stade Rennais F.C. 2022-09-01>2025-01-31 | Olympique de Marseille 2025-01-31>
+- Timothy Weah : Juventus FC 2023-07-01> | Paris Saint-Germain FC 2017-01-01>2019-01-01 | Celtic F.C. 2019-01-07>2019-06-30 | Lille OSC 2019-07-01>2023-07-01 | Olympique de Marseille 2025-08-06>
+- Faris Moumbagna : aucune correspondance
+- Himad Abdelli : Le Havre AC >
+- Théo Vermot : aucune correspondance
+- Igor Paixão : Olympique de Marseille >
+- CJ Egan-Riley : aucune correspondance
+- Bamo Meïté : Olympique de Marseille 2023-09-01> | Stade Lavallois 2019-01-01>2021-01-01 | F.C. Lorient 2021-01-01>
+- Jelle Van Neck : Club NXT >
+- Tochukwu Nnadi : aucune correspondance
+- Keyliane Abdallah : Olympique de Marseille >
+- Tadjidine Mmadi : aucune correspondance
+- Nouhoum Kamissoko : aucune correspondance
+- Hamed Junior Traoré : AFC Bournemouth 2023-01-01>2026-01-01 | Olympique de Marseille 2025-01-01>2026-01-01 | Olympique de Marseille 2026-07-01> | Genoa CFC 2026-07-01>
+
+## moved (61)
+
+- Marcos Rojo (Racing Club) -> Estudiantes de La Plata Estudiantes de La Plata depuis 2026-01-01
+- Germán Pezzella (River Plate) -> Peñarol Club Atlético Peñarol depuis 2026-09-01
+- Rodinei (Olympiacos) -> Santos Santos F.C. depuis 2026-09-02
+- Niclas Eliasson (AEK Athens) -> Internacional S.C. Internacional depuis 2026-08-17
+- Michael Folorunsho (Monza) -> Cagliari Cagliari Calcio depuis 2025-07-01
+- Ludovit Reis (Werder Bremen) -> Club Brugge Club Brugge K.V. depuis 2025-07-01
+- Steven Benda (Nottingham Forest) -> Feyenoord Rotterdam Feyenoord Rotterdam depuis 2026-02-03
+- Stephen Eustáquio (Swansea City) -> LAFC Los Angeles FC depuis 2026-01-01
+- Giuliano Galoppo (River Plate) -> Atlanta United FC Atlanta United FC depuis 2026-01-01
+- Haroune Camara (Neom SC) -> Al Shabab Al-Shabab Football Club depuis 2026-01-01
+- Gianluca Gaetano (Atalanta) -> Cagliari Cagliari Calcio depuis 2025-07-01
+- Roberto Piccoli (Bologna) -> Cagliari Cagliari Calcio depuis 2025-07-01
+- Gennaro Borrelli (Caykur Rizespor) -> Cagliari Cagliari Calcio depuis 2025-07-01
+- Evann Guessand (Crystal Palace) -> Aston Villa Aston Villa F.C. depuis 2025-08-01
+- Kevin Zenón (Boca Juniors) -> Atlas Atlas F.C. depuis 2026-01-01
+- Brennan Johnson (Everton) -> Crystal Palace Crystal Palace F.C. depuis 2026-01-01
+- Matías Galarza (River Plate) -> Atlanta United FC Atlanta United FC depuis 2026-01-01
+- Anzor Mekvabishvili (CSU Craiova) -> Chicago Fire FC Chicago Fire FC depuis 2026-09-01
+- Youssoufa Moukoko (Çorum FK) -> F.C. København F.C. Copenhagen depuis 2025-07-01
+- James Trafford (Leeds United) -> Manchester City Manchester City F.C. depuis 2025-07-01
+- Ramón Terrats (Getafe) -> Espanyol RCD Espanyol de Barcelona depuis 2025-07-01
+- João Lameira (SC Oțelul Galați) -> CSU Craiova CS Universitatea Craiova depuis 2026-09-02
+- Tyler Bindon (Charlton Athletic) -> Sheffield United Sheffield United F.C. depuis 2025-07-01
+- Lucas Herrington (Hull City) -> Colorado Rapids Colorado Rapids depuis 2026-01-01
+- Jules Ahoka (Sunderland) -> Antwerp Royal Antwerp F.C. depuis 2026-01-01
+- Koki Ando (Antwerp) -> Mito Hollyhock Mito HollyHock depuis 2026-01-01
+- Santiago Rodríguez (Botafogo) -> Columbus Crew Columbus Crew depuis 2026-01-01
+- Anastasios Bakasetas (Panathinaikos) -> APOEL FC APOEL F.C. depuis 2026-09-05
+- Jovan Marković (FC Botoșani) -> Farul Constanța FC Viitorul Constanța depuis 2025-08-01
+- Árpád Tordai (UTA Arad) -> CFR 1907 Cluj CFR Cluj depuis 2026-09-01
+- Ondřej Lingr (Houston Dynamo FC) -> Korona Kielce Korona Kielce depuis 2026-01-01
+- Cristian Ignat (FC Rapid 1923) -> CFR 1907 Cluj CFR Cluj depuis 2026-09-01
+- Michael Ameyaw (Raków Częstochowa) -> Korona Kielce Korona Kielce depuis 2026-01-01
+- Taofeek Ismaheel (Górnik Zabrze) -> Qarabağ FK Qarabağ FK depuis 2026-01-01
+- Diego Rosa (APOEL FC) -> Qarabağ FK Qarabağ FK depuis 2026-01-01
+- Amin Boudri (Hammarby IF) -> LAFC Los Angeles FC depuis 2026-01-01
+- Meriton Korenica (CFR 1907 Cluj) -> FCSB FCSB depuis 2026-09-01
+- Christopher Applewhite (Nashville SC) -> Austin FC Austin FC depuis 2026-01-01
+- Joyeux Masanka Bungi (RB Leipzig) -> Red Bull New York Red Bull New York depuis 2026-01-01
+- Juan Bauza (Levadiakos F.C.) -> Atlético Nacional Atlético Nacional depuis 2025-07-01
+- Alessandro Micai (Spezia Calcio) -> CFR 1907 Cluj CFR Cluj depuis 2025-07-01
+- Stefan de Vrij (Inter Milan Under-23) -> Panathinaikos Panathinaikos F.C. depuis 2026-07-01
+- Denzel Dumfries (Inter Milan Under-23) -> Real Madrid Real Madrid Club de Fútbol depuis 2026-07-01
+- Yann Sommer (Inter Milan Under-23) -> Club Brugge Club Brugge K.V. depuis 2026-07-01
+- Matteo Darmian (Inter Milan Under-23) -> Bologna Bologna F.C. 1909 depuis 2026-10-01
+- Ander Sustatxa (Arenas Club de Getxo) -> Barakaldo CF Barakaldo CF depuis 2026-01-01
+- Urko Collado (Arenas Club de Getxo) -> Barakaldo CF Barakaldo CF depuis 2026-01-01
+- Carlos Mattheus (Arenas Club de Getxo) -> Barakaldo CF Barakaldo CF depuis 2026-01-01
+- Manex Gibelalde (Athletic Bilbao B) -> Grasshoppers Grasshopper Club Zürich depuis 2026-01-01
+- Iker Galindo (Athletic Bilbao B) -> Pontevedra CF Pontevedra CF depuis 2026-01-01
+- Aimar Duñabeitia (Athletic Bilbao B) -> Sporting Gijón Sporting de Gijón depuis 2026-01-01
+- Miguel Barandalla (Athletic Bilbao B) -> UD Logroñés UD Logroñés depuis 2026-01-01
+- Eneko Ebro (Athletic Bilbao B) -> Arenas Club de Getxo Arenas Club de Getxo depuis 2026-01-01
+- Ibon Sánchez (Athletic Bilbao B) -> Cádiz Cádiz Club de Fútbol depuis 2026-01-01
+- Beñat de Jesús (Barakaldo CF) -> Cádiz Cádiz Club de Fútbol depuis 2026-01-01
+- Iker Unzueta (CD Lugo) -> CD Mirandés CD Mirandés depuis 2026-01-01
+- Álex Balboa (CD Lugo) -> Real Valladolid Real Valladolid depuis 2026-01-01
+- Iker Varela (CD Mirandés) -> UD Ibiza UD Ibiza depuis 2026-01-01
+- Alain Ribeiro (Pontevedra CF) -> CD Sabadell Centre d'Esports Sabadell Futbol Club depuis 2026-01-01
+- Aymane Jelbat (UD Ourense) -> SD Ponferradina Sociedad Deportiva Ponferradina depuis 2026-01-01
+- Erik Ruiz (Zamora CF) -> UD Ibiza UD Ibiza depuis 2026-01-01
+
+## free (58)
+
+- Lucas Silva (Cruzeiro) ->  fin 2015-01-01
+- Fernando Muslera (Estudiantes de La Plata) ->  fin 2026-12-01
+- Sven Ulreich (Bayern Munich) ->  fin 2025-06-30
+- Martin Boyle (Hibernian) ->  fin 2015-01-01
+- Stefan Bell (Mainz) ->  fin 2013-01-01
+- Tim Ream (Charlotte FC) ->  fin 2026-01-01
+- Shun Nagasawa (Kyoto Sanga) ->  fin 2012-01-01
+- Memphis Depay (Corinthians) ->  fin 2026-01-01
+- Zhang Xizhe (BEIJING GUOAN) ->  fin 2015-01-01
+- Edison Flores (Universitario) ->  fin 2016-01-01
+- Jesper Gustavsson (Mjällby AIF) ->  fin 2015-01-01
+- Ezgjan Alioski (FC Lugano) ->  fin 2016-01-01
+- Rafael Tolói (São Paulo) ->  fin 2015-01-01
+- Takuya Iwanami (Vissel Kobe) ->  fin 2018-01-01
+- Manolis Saliakas (Olympiacos) ->  fin 2019-01-01
+- Patrick Berg (Bodo/Glimt) ->  fin 2022-01-01
+- Wei Shihao (Chengdu Rongcheng) ->  fin 2022-01-01
+- Ádám Nagy (Ferencvaros) ->  fin 2016-07-14
+- Craig Forsyth (Derby County) ->  fin 2013-01-01
+- Ross Doohan (Celtic) ->  fin 2022-01-01
+- Ryo Hatsuse (Gamba Osaka) ->  fin 2018-01-01
+- Olivier Deman (Werder Bremen) ->  fin 2023-08-31
+- Geovane Jesus (FC Dallas) ->  fin 2023-01-01
+- Belal Halbouni (Vancouver Whitecaps) ->  fin 2025-01-01
+- Caden Glover (St. Louis CITY SC) ->  fin 2024-01-01
+- Tyler Hall (Inter Miami CF) ->  fin 2025-01-01
+- Tyson Pearce (St. Louis CITY SC) ->  fin 2025-01-01
+- Cole Mrowka (Columbus Crew) ->  fin 2026-10-01
+- Hugo Lloris (LAFC) ->  fin 2026-01-01
+- Karim Benzema (Al Hilal) ->  fin 2026-08-31
+- Juan Mata (Melbourne Victory) ->  fin 2026-01-01
+- Graham Burke (Shamrock Rovers) ->  fin 2018-01-01
+- Ibrahim Koné (Boulogne) ->  fin 2013-01-01
+- Niklas Hult (IF Elfsborg) ->  fin 2014-01-01
+- Pontus Jansson (Malmö FF) ->  fin 2014-01-01
+- Jens Jønsson (AGF) ->  fin 2016-08-26
+- Marcus Rohdén (IF Elfsborg) ->  fin 2011-01-01
+- Dimitrios Pelkas (PAOK FC) ->  fin 2013-01-01
+- Per Frick (IF Elfsborg) ->  fin 2013-01-01
+- Christos Gravius (GAIS) ->  fin 2026-01-01
+- Renato Sanches (Paris Saint-Germain) ->  fin 2026-09-01
+- Theerathon Bunmathan (Buriram United) ->  fin 2016-07-01
+- Heine Gikling Bruseth (Kristiansund BK) ->  fin 2026-01-01
+- Nimfasha Berchimas (Charlotte FC) ->  fin 2024-01-01
+- Mohamed Bawa (GAIS) ->  fin 2026-01-01
+- Dimitrios Kottas (PAOK FC) ->  fin 2025-01-01
+- Aleksandr Guboglo (CF Montréal) ->  fin 2025-01-01
+- Darius Randell (Minnesota United FC) ->  fin 2025-01-01
+- Dani Bolt (Qarabağ FK) ->  fin 2026-01-01
+- Fawaz Awana (Baniyas Club) ->  fin 2009-01-01
+- Caio Lucas (Sharjah FC) ->  fin 2021-06-30
+- Thitiphan Puangchan (Bangkok United F.C.) ->  fin 2021-11-30
+- Sokratis Dioudis (Aris Thessaloniki F.C.) ->  fin 2014-01-01
+- Manu García (Aris Thessaloniki F.C.) ->  fin 2025-01-01
+- Dimitrios Kourbelis (Asteras Tripolis F.C.) ->  fin 2016-01-01
+- Ádám Nagy (Spezia Calcio) ->  fin 2026-07-31
+- Francesco Acerbi (Inter Milan Under-23) ->  fin 2026-07-01
+- Fran Vélez (FC Cartagena) ->  fin 2026-01-22
+
+## abroad (64)
+
+- Ashley Barnes (Burnley) ->  Paulton Rovers F.C.
+- Hugo Rodallega (Independiente Santa Fe) ->  Club Independiente Santa Fe
+- Brahian Alemán (Cerro) ->  Club de Gimnasia y Esgrima La Plata, Liga Deportiva Universitaria de Quito
+- Nick Marsman (Go Ahead Eagles) ->  Renofa Yamaguchi FC
+- Hobie Verhulst (AZ Alkmaar) ->  FC Volendam
+- Sei Muroya (FC Tokyo) ->  Hannover 96
+- Alex Cairns (Leeds United) ->  Rotherham United F.C.
+- Zlatko Tripic (Viking FK) ->  Göztepe S.K.
+- Luca Lezzerini (Fiorentina) ->  Brescia Calcio
+- Júlio Tavares (Dijon FCO) ->  Al-Faisaly FC
+- Omar Colley (Al Diriyah) ->  Al-Feiha FC
+- Niklas Lomb (Bayer Leverkusen) ->  SC Preußen Münster
+- Horacio Calcaterra (Universitario) ->  Club Sporting Cristal
+- Nico Ratti (FC Andorra) ->  CF Badalona Futur
+- Mohammed Al-Owais (Al Hilal) ->  Al-Ula Club
+- Anastasios Chatzigiovanis (Omonia Nicosia) ->  OFI Crete F.C.
+- Carlos Saavedra (Comerciantes Unidos) ->  Club Juan Aurich
+- Brady Scott (LA Galaxy) ->  1. FC Köln II
+- Haruya Fujii (Nagoya Grampus) ->  K.V. Kortrijk
+- Gonzalo Plata (Flamengo) ->  FC Dinamo Moscow
+- Jakub Markovic (Slavia Prague) ->  Baník Ostrava B, FC Baník Ostrava
+- Axel Norén (Mjällby AIF) ->  Sölvesborgs GoIF
+- Ali Al-Hassan (Al Nassr) ->  Al Fateh SC
+- Julien Maggiotti (Stade Laval) ->  SC Bastia
+- Dave Kwakman (AZ Alkmaar) ->  FC Volendam
+- Israel Boatwright (Inter Miami CF) ->  Inter Miami CF II
+- Stanislav Lapkes (Columbus Crew) ->  Columbus Crew 2, Sarasota Paradise
+- Remko Pasveer (FC Twente) ->  Jong PSV
+- Bartosz Salamon (Carrarese) ->  Ars et Labor Ferrara Calcio
+- Sunil Chhetri (Bengaluru FC) ->  Mumbai City FC
+- Simen Rafn (Fredrikstad FK) ->  Gefle IF
+- Enda Stevens (Shamrock Rovers) ->  Portsmouth F.C.
+- Damian Dąbrowski (Zagłębie Lubin) ->  KS Cracovia
+- Sebastian Holmén (IF Elfsborg) ->  FC Dinamo Moscow
+- Leandro Díaz (Atlético Tucumán) ->  Ferro Carril Oeste
+- Aly Abeid (CFR 1907 Cluj) ->  JS Kabylie
+- Ion Gheorghe (FC Voluntari) ->  FC Gloria Buzău
+- Alan Benítez (Libertad) ->  S.L. Benfica B
+- Dennis Gjengaar (Red Bull New York) ->  FK Ørn-Horten, Odds BK, Vålerenga Fotball
+- Alin Roman (UTA Arad) ->  FC Politehnica Iași
+- Konstantinos Thymianis (PAOK FC) ->  Xanthi F.C.
+- Aidan Stokes (Red Bull New York) ->  Red Bull New York II
+- Sebastián Soria (Qatar SC) ->  Al-Rayyan
+- Galder Herranz (Arenas Club de Getxo) ->  SD Eibar B
+- Álvaro Vázquez (Arenas Club de Getxo) ->  Gimnàstic de Tarragona
+- Ander Honrado (Arenas Club de Getxo) ->  Club Portugalete
+- Jon Sillero (Arenas Club de Getxo) ->  Real Avilés CF
+- Paul Álvarez (Arenas Club de Getxo) ->  Real Unión
+- Christian Mutilva (Arenas Club de Getxo) ->  Unionistas de Salamanca CF
+- Oier Gastesi (Arenas Club de Getxo) ->  CD Tenerife B
+- Eric Gamen (Athletic Bilbao B) ->  UD Logroñés B
+- Endika Buján (Athletic Bilbao B) ->  Racing Club de Ferrol
+- Iker Alday (Athletic Bilbao B) ->  Q61365635, Real Avilés CF
+- Urtzi Albizua (Barakaldo CF) ->  Real Unión
+- Aitor Galarza (Barakaldo CF) ->  Real Unión
+- Sabin Merino (Barakaldo CF) ->  Basque Country regional football team
+- Ekaitz Molina (Barakaldo CF) ->  Terrassa FC
+- Iñigo Muñoz (Barakaldo CF) ->  Real Avilés CF
+- Oier López (Barakaldo CF) ->  Q582342
+- Imanol Torre (Barakaldo CF) ->  Salamanca CF UDS
+- Santi Samanes (CD Lugo) ->  CS Concordia Chiajna
+- Urki Txoperena (UD Logroñés) ->  Salamanca CF UDS
+- Andoni Ugarte (UD Logroñés) ->  Sestao River Club
+- Nacho Castillo (UD Ourense) ->  Real Jaén
+
+## conflict (1737)
+
+- Cristian Cuevas (Universidad Católica) -> Sint-Truidense debut ancien ou club d'origine non termine : Sint-Truidense V.V.
+- Evanilson (AFC Bournemouth) -> Fluminense debut ancien ou club d'origine non termine : Fluminense F.C.
+- Rodolfo Cota (América) -> Pachuca debut ancien ou club d'origine non termine : CF Pachuca
+- Damián Suárez (Cerro) -> Getafe debut ancien ou club d'origine non termine : Getafe CF
+- Alex McCarthy (Leicester City) -> Crystal Palace debut ancien ou club d'origine non termine : Crystal Palace F.C.
+- Liam Henderson (Sampdoria) -> Celtic debut ancien ou club d'origine non termine : Celtic F.C.
+- Morgan Williams (York City) -> Coventry City debut ancien ou club d'origine non termine : Coventry City F.C.
+- David Button (Ipswich Town) -> Brentford debut ancien ou club d'origine non termine : Brentford F.C.
+- Alexander Díaz (Deportivo Riestra) -> San Lorenzo debut ancien ou club d'origine non termine : San Lorenzo de Almagro
+- Mauro Vigorito (Como) -> Lecce debut ancien ou club d'origine non termine : US Lecce
+- Wanderson (Cruzeiro) -> Getafe debut ancien ou club d'origine non termine : Getafe CF
+- Tjaronn Chery (NEC Nijmegen) -> Queens Park Rangers debut ancien ou club d'origine non termine : Queens Park Rangers F.C.
+- Gustavo Gómez (Palmeiras) -> Boca Juniors debut ancien ou club d'origine non termine : Boca Juniors
+- Francis Coquelin (Stade Laval) -> Valencia debut ancien ou club d'origine non termine : Valencia CF
+- Joël Mall (Young Boys) -> Grasshoppers debut ancien ou club d'origine non termine : Grasshopper Club Zürich
+- Jens Grahl (Eintracht Frankfurt) -> VfB Stuttgart debut ancien ou club d'origine non termine : VfB Stuttgart
+- Bryan Linssen (NEC Nijmegen) -> FC Groningen debut ancien ou club d'origine non termine : FC Groningen
+- Nuno Santos (Sporting CP) -> Benfica debut ancien ou club d'origine non termine : S.L. Benfica
+- Mathieu Peybernes (Sochaux) -> CD Lugo debut ancien ou club d'origine non termine : Club Deportivo Lugo
+- Yannick Thoelen (Antwerp) -> KV Mechelen debut ancien ou club d'origine non termine : KV Mechelen
+- Siphelele Mthembu (Durban City) -> Orlando Pirates debut ancien ou club d'origine non termine : Orlando Pirates F.C.
+- Bernardo Cuesta (Melgar) -> Atlético Junior debut ancien ou club d'origine non termine : Junior de Barranquilla
+- Federico Mancuello (Argentinos Juniors) -> Flamengo debut ancien ou club d'origine non termine : Clube de Regatas do Flamengo
+- Barry Bannan (Sheffield Wednesday) -> Celtic debut ancien ou club d'origine non termine : Celtic F.C.
+- Karl Darlow (Manchester United) -> Leeds United debut ancien ou club d'origine non termine : Leeds United F.C.
+- Marco D'Alessandro (Catanzaro) -> Atalanta debut ancien ou club d'origine non termine : Atalanta BC
+- Cristian Borja (América) -> Sporting CP debut ancien ou club d'origine non termine : Sporting CP
+- Mahamadou Diawara (Red Star FC 93) -> Lyon debut ancien ou club d'origine non termine : Olympique Lyonnais
+- Esteban Pavez (Alianza Lima) -> Colo Colo debut ancien ou club d'origine non termine : Club Social y Deportivo Colo-Colo
+- Gao Di (Zhejiang Professional FC) -> Shanghai Shenhua debut ancien ou club d'origine non termine : Shanghai Shenhua F.C.
+- Ryan Allsop (Birmingham City) -> AFC Bournemouth debut ancien ou club d'origine non termine : AFC Bournemouth
+- Jack Hunt (York City) -> Sheffield Wednesday debut ancien ou club d'origine non termine : Sheffield Wednesday F.C.
+- Esteban Andrada (Monterrey) -> Real Zaragoza debut ancien ou club d'origine non termine : Real Zaragoza
+- Simon Moore (Sunderland) -> Cardiff City debut ancien ou club d'origine non termine : Cardiff City F.C.
+- Charlie Taylor (Derby County) -> Burnley debut ancien ou club d'origine non termine : Burnley F.C.
+- Bram Nuytinck (NEC Nijmegen) -> Anderlecht debut ancien ou club d'origine non termine : R.S.C. Anderlecht
+- Florian Lejeune (Rayo Vallecano) -> Girona debut ancien ou club d'origine non termine : Girona FC
+- Jens Toornstra (Sparta Rotterdam) -> Feyenoord Rotterdam debut ancien ou club d'origine non termine : Feyenoord Rotterdam
+- Daniel Bentley (Coventry City) -> Wolverhampton Wanderers debut ancien ou club d'origine non termine : Wolverhampton Wanderers F.C.
+- Jake Bidwell (Coventry City) -> Swansea City debut ancien ou club d'origine non termine : Swansea City A.F.C.
+- Adam Forshaw (Blackburn Rovers) -> Middlesbrough debut ancien ou club d'origine non termine : Middlesbrough F.C.
+- Paulo Victor (Alanyaspor) -> Flamengo debut ancien ou club d'origine non termine : Clube de Regatas do Flamengo
+- Antonio Caracciolo (Pisa) -> Hellas Verona debut ancien ou club d'origine non termine : Hellas Verona FC
+- Gianluca Lapadula (Universitario) -> Juventus debut ancien ou club d'origine non termine : Juventus FC
+- Claudio Aquino (Colo Colo) -> Fluminense debut ancien ou club d'origine non termine : Fluminense F.C.
+- Zhang Linpeng (Shanghai Port) -> Chengdu Rongcheng debut ancien ou club d'origine non termine : Guangzhou F.C.
+- Andreas Hansen (FC Nordsjælland) -> Brøndby IF debut ancien ou club d'origine non termine : Brøndby IF
+- Ibrahim Zaid (Nottingham Forest) -> Al Hilal debut ancien ou club d'origine non termine : Al Hilal SFC
+- Peter Ankersen (FC Nordsjælland) -> F.C. København debut ancien ou club d'origine non termine : F.C. Copenhagen
+- Stefan Medina (Monterrey) -> Pachuca debut ancien ou club d'origine non termine : CF Pachuca
+- Luis Sandoval (Deportes Tolima) -> Atlético Junior debut ancien ou club d'origine non termine : Junior de Barranquilla
+- Tom King (Everton) -> Stevenage debut ancien ou club d'origine non termine : Stevenage F.C.
+- Jonas Martin (Boulogne) -> Real Betis debut ancien ou club d'origine non termine : Real Betis Balompié
+- Kevin Müller (Schalke 04) -> VfB Stuttgart debut ancien ou club d'origine non termine : VfB Stuttgart
+- Alan Aguerre (Central Córdoba (Santiago del Estero)) -> Vélez Sarsfield debut ancien ou club d'origine non termine : Club Atlético Vélez Sarsfield
+- Arild Østbø (Viking FK) -> Sarpsborg 08 debut ancien ou club d'origine non termine : Sarpsborg 08 FF
+- Benjamin Lecomte (Fulham) -> AS Monaco debut ancien ou club d'origine non termine : AS Monaco FC
+- Nathaniel Chalobah (Charlton Athletic) -> Fulham debut ancien ou club d'origine non termine : Fulham F.C.
+- Steven Skrzybski (Holstein Kiel) -> 1. FC Union Berlin debut ancien ou club d'origine non termine : 1. FC Union Berlin
+- Mirko Pigliacelli (Catanzaro) -> Palermo debut ancien ou club d'origine non termine : Palermo F.C.
+- Thomas Delaney (F.C. København) -> Sevilla debut ancien ou club d'origine non termine : Sevilla FC
+- Alexander Lundin (Mjällby AIF) -> Västerås SK debut ancien ou club d'origine non termine : Västerås SK Fotboll
+- Jorge Pulido (Almería) -> Real Madrid debut ancien ou club d'origine non termine : Real Madrid Club de Fútbol
+- Matt Ingram (West Bromwich Albion) -> Hull City debut ancien ou club d'origine non termine : Hull City A.F.C.
+- Rodrigo Battaglia (Boca Juniors) -> Atlético-MG debut ancien ou club d'origine non termine : Clube Atlético Mineiro
+- Ignasi Miquel (Leganés) -> Barcelona debut ancien ou club d'origine non termine : FC Barcelona
+- Matt Crooks (Hull City) -> Rangers debut ancien ou club d'origine non termine : Rangers F.C.
+- Philipp Ziereis (Melbourne Victory) -> St. Pauli debut ancien ou club d'origine non termine : FC St. Pauli
+- Jack Duncan (Melbourne Victory) -> Randers FC debut ancien ou club d'origine non termine : Randers FC
+- Danny da Costa (Mainz) -> Bayer Leverkusen debut ancien ou club d'origine non termine : Bayer 04 Leverkusen
+- George Long (Southampton) -> Sheffield United debut ancien ou club d'origine non termine : Sheffield United F.C.
+- Guido Carrillo (Estudiantes de La Plata) -> Southampton debut ancien ou club d'origine non termine : Southampton F.C.
+- Wellington Silva (Chengdu Rongcheng) -> Internacional debut ancien ou club d'origine non termine : S.C. Internacional
+- Carlos Cáceda (Melgar) -> Universitario debut ancien ou club d'origine non termine : Club Universitario de Deportes
+- Juan Cruz (Real Oviedo) -> Elche debut ancien ou club d'origine non termine : Elche CF
+- Abdón Prats (Mallorca) -> CD Mirandés debut ancien ou club d'origine non termine : CD Mirandés
+- Alexander Schwolow (Mainz) -> Hertha Berlin debut ancien ou club d'origine non termine : Hertha BSC
+- Gianluca Caprari (Padova) -> Delfino Pescara 1936 debut ancien ou club d'origine non termine : Delfino Pescara 1936
+- Marcos Acuña (River Plate) -> Boca Juniors debut ancien ou club d'origine non termine : Boca Juniors
+- Adam Reach (Lincoln City) -> Middlesbrough debut ancien ou club d'origine non termine : Middlesbrough F.C.
+- Ryo Takeuchi (Fagiano Okayama) -> Shimizu S-Pulse debut ancien ou club d'origine non termine : Shimizu S-Pulse
+- Iván Balliu (Rayo Vallecano) -> Barcelona debut ancien ou club d'origine non termine : FC Barcelona
+- Steve Rouiller (Servette) -> FC Sion debut ancien ou club d'origine non termine : FC Sion
+- Fábio (Fluminense) -> Cruzeiro debut ancien ou club d'origine non termine : Cruzeiro E.C.
+- Gianni Rodríguez (Cerro) -> Peñarol debut ancien ou club d'origine non termine : Club Atlético Peñarol
+- Cláudio Winck (Kasimpasa) -> Internacional debut ancien ou club d'origine non termine : S.C. Internacional
+- Hiroki Akino (Avispa Fukuoka) -> Kashiwa Reysol debut ancien ou club d'origine non termine : Kashiwa Reysol
+- Liam Walsh (Luton Town) -> Everton debut ancien ou club d'origine non termine : Everton F.C.
+- Janis Blaswich (Bayer Leverkusen) -> Borussia Mönchengladbach debut ancien ou club d'origine non termine : Borussia Mönchengladbach
+- Mads Pedersen (Hertha Berlin) -> FC Nordsjælland debut ancien ou club d'origine non termine : FC Nordsjælland
+- Veton Berisha (Viking FK) -> Hammarby IF debut ancien ou club d'origine non termine : Hammarby Fotboll
+- Ethan Galbraith (Stoke City) -> Manchester United debut ancien ou club d'origine non termine : Manchester United F.C.
+- Zhang Jiaqi (Zhejiang Professional FC) -> Chengdu Rongcheng debut ancien ou club d'origine non termine : Guangzhou F.C.
+- Alexis Sauvage (Stade de Reims) -> Stade Laval debut ancien ou club d'origine non termine : Stade Lavallois
+- Paulo Gazzaniga (Girona) -> Tottenham Hotspur debut ancien ou club d'origine non termine : Tottenham Hotspur F.C.
+- Jordan Smith (Hibernian) -> Nottingham Forest debut ancien ou club d'origine non termine : Nottingham Forest F.C.
+- Alan Patrick (Internacional) -> Flamengo debut ancien ou club d'origine non termine : Clube de Regatas do Flamengo
+- Ayrton Preciado (Aucas) -> Santos debut ancien ou club d'origine non termine : Santos Laguna
+- Rubén Blanco (Yokohama F. Marinos) -> Celta Vigo debut ancien ou club d'origine non termine : RC Celta de Vigo
+- Jordan Ferri (Sampdoria) -> Lyon debut ancien ou club d'origine non termine : Olympique Lyonnais
+- Filip Bednarek (Sparta Rotterdam) -> Heerenveen debut ancien ou club d'origine non termine : SC Heerenveen
+- Stephen Welsh (Swansea City) -> Celtic debut ancien ou club d'origine non termine : Celtic F.C.
+- Carlos Clerc (Real Valladolid) -> Girona debut ancien ou club d'origine non termine : Girona FC
+- Will Hughes (Crystal Palace) -> Derby County debut ancien ou club d'origine non termine : Derby County F.C.
+- Christian Walton (Ipswich Town) -> Brighton & Hove Albion debut ancien ou club d'origine non termine : Brighton & Hove Albion F.C.
+- Jack Bonham (Bolton Wanderers) -> Brentford debut ancien ou club d'origine non termine : Brentford F.C.
+- Moi Gómez (Osasuna) -> Getafe debut ancien ou club d'origine non termine : Getafe CF
+- João Carlos Teixeira (Shanghai Shenhua) -> Liverpool debut ancien ou club d'origine non termine : Liverpool F.C.
+- Philipp Hofmann (VfL Bochum) -> Brentford debut ancien ou club d'origine non termine : Brentford F.C.
+- Mikael Ishak (Lech Poznan) -> Randers FC debut ancien ou club d'origine non termine : Randers FC
+- Anthony Jung (SC Freiburg) -> Brøndby IF debut ancien ou club d'origine non termine : Brøndby IF
+- Janik Haberer (1. FC Union Berlin) -> SC Freiburg debut ancien ou club d'origine non termine : SC Freiburg
+- Jakob Busk (FC Nordsjælland) -> 1. FC Union Berlin debut ancien ou club d'origine non termine : 1. FC Union Berlin
+- Wu Lei (Shanghai Port) -> Espanyol debut ancien ou club d'origine non termine : RCD Espanyol de Barcelona
+- Vitinho (Corinthians) -> Flamengo debut ancien ou club d'origine non termine : Clube de Regatas do Flamengo
+- Marius Müller (Aberdeen) -> VfL Wolfsburg debut ancien ou club d'origine non termine : VfL Wolfsburg
+- Guillermo Celis (Atlético Junior) -> Deportes Tolima debut ancien ou club d'origine non termine : Deportes Tolima
+- Reyaad Pieterse (Mamelodi Sundowns) -> Kaizer Chiefs debut ancien ou club d'origine non termine : Kaizer Chiefs F.C.
+- Dominik Kohr (Mainz) -> Eintracht Frankfurt debut ancien ou club d'origine non termine : Eintracht Frankfurt
+- Onur Bulut (Istanbul Basaksehir) -> SC Freiburg debut ancien ou club d'origine non termine : SC Freiburg
+- Matías Dituro (Elche) -> Celta Vigo debut ancien ou club d'origine non termine : RC Celta de Vigo
+- Ali Sowe (Caykur Rizespor) -> Lecce debut ancien ou club d'origine non termine : US Lecce
+- Fernando Zuqui (Universidad Católica) -> Boca Juniors debut ancien ou club d'origine non termine : Boca Juniors
+- Branimir Hrgota (St. Pauli) -> Eintracht Frankfurt debut ancien ou club d'origine non termine : Eintracht Frankfurt
+- Kevin Stöger (Borussia Mönchengladbach) -> SC Paderborn 07 debut ancien ou club d'origine non termine : SC Paderborn 07
+- Léo Baptistão (Almería) -> Villarreal debut ancien ou club d'origine non termine : Villarreal CF
+- Marc-Oliver Kempf (Como) -> SC Freiburg debut ancien ou club d'origine non termine : SC Freiburg
+- Rodolfo Pizarro (Pachuca) -> Atlas debut ancien ou club d'origine non termine : Atlas F.C.
+- Andreas Cornelius (F.C. København) -> Atalanta debut ancien ou club d'origine non termine : Atalanta BC
+- Anderson Santamaría (Universitario) -> Melgar debut ancien ou club d'origine non termine : FBC Melgar
+- Haitam Aleesami (Bodo/Glimt) -> IFK Göteborg debut ancien ou club d'origine non termine : IFK Göteborg
+- Boubacar Fofana (Sochaux) -> Lyon debut ancien ou club d'origine non termine : Olympique Lyonnais
+- Claudio Baeza (Vélez Sarsfield) -> Colo Colo debut ancien ou club d'origine non termine : Club Social y Deportivo Colo-Colo
+- Marcus Bettinelli (Manchester City) -> Chelsea debut ancien ou club d'origine non termine : Chelsea F.C.
+- Rubén Peña (Leganés) -> Villarreal debut ancien ou club d'origine non termine : Villarreal CF
+- Wladimiro Falcone (Lecce) -> Sampdoria debut ancien ou club d'origine non termine : U.C. Sampdoria
+- Federico Barba (Palermo) -> VfB Stuttgart debut ancien ou club d'origine non termine : VfB Stuttgart
+- Semi Ajayi (Hull City) -> West Bromwich Albion debut ancien ou club d'origine non termine : West Bromwich Albion F.C.
+- Morgan Fox (Wigan Athletic) -> Sheffield Wednesday debut ancien ou club d'origine non termine : Sheffield Wednesday F.C.
+- Christian Nørgaard (Everton) -> Fiorentina debut ancien ou club d'origine non termine : ACF Fiorentina
+- Dudu (Atlético-MG) -> Cruzeiro debut ancien ou club d'origine non termine : Cruzeiro E.C.
+- Alexander Meyer (Borussia Dortmund) -> VfB Stuttgart debut ancien ou club d'origine non termine : VfB Stuttgart
+- Pere Pons (CD Sabadell) -> Girona debut ancien ou club d'origine non termine : Girona FC
+- Álex Muñoz (Almería) -> Real Zaragoza debut ancien ou club d'origine non termine : Real Zaragoza
+- Marvin Peersman (Telstar) -> SC Cambuur debut ancien ou club d'origine non termine : SC Cambuur
+- Andrew Nabbout (Melbourne City FC) -> Urawa Red Diamonds debut ancien ou club d'origine non termine : Urawa Red Diamonds
+- Greg Leigh (Oxford United) -> Manchester City debut ancien ou club d'origine non termine : Manchester City F.C.
+- Devante Cole (Luton Town) -> Wigan Athletic debut ancien ou club d'origine non termine : Wigan Athletic F.C.
+- Juan Infante (Atlético Tucumán) -> Platense debut ancien ou club d'origine non termine : Club Atlético Platense
+- Siebe Schrijvers (OH Leuven) -> Club Brugge debut ancien ou club d'origine non termine : Club Brugge K.V.
+- Jonas Meffert (Holstein Kiel) -> SC Freiburg debut ancien ou club d'origine non termine : SC Freiburg
+- Loïs Diony (Omonia Nicosia) -> Dijon FCO debut ancien ou club d'origine non termine : Dijon FCO
+- Andrea Petagna (Pisa) -> Atalanta debut ancien ou club d'origine non termine : Atalanta BC
+- Laurent Abergel (Nice) -> Lorient debut ancien ou club d'origine non termine : F.C. Lorient
+- Niccolò Belloni (Carrarese) -> Inter Milan Under-23 debut ancien ou club d'origine non termine : Inter Milan
+- Germán Parreño (Deportivo) -> Girona debut ancien ou club d'origine non termine : Girona FC
+- Felipe Aguilar (Central Córdoba (Santiago del Estero)) -> Atlético Nacional debut ancien ou club d'origine non termine : Atlético Nacional
+- Callum O'Dowda (Ferencvaros) -> Oxford United debut ancien ou club d'origine non termine : Oxford United F.C.
+- Luis Advíncula (Alianza Lima) -> Universitario debut ancien ou club d'origine non termine : Club Universitario de Deportes
+- Toni Martínez (Alavés) -> West Ham United debut ancien ou club d'origine non termine : West Ham United F.C.
+- Simone Scuffet (Pisa) -> Napoli debut ancien ou club d'origine non termine : SSC Napoli
+- David Douline (Servette) -> Sochaux debut ancien ou club d'origine non termine : Clermont Foot 63
+- Lewis Travis (Derby County) -> Blackburn Rovers debut ancien ou club d'origine non termine : Blackburn Rovers F.C.
+- Timon Wellenreuther (VfL Wolfsburg) -> Mallorca debut ancien ou club d'origine non termine : RCD Mallorca
+- Carlos Salcedo (Monterrey) -> Fiorentina debut ancien ou club d'origine non termine : ACF Fiorentina
+- Thembela Sikhakhane (Richards Bay FC) -> Golden Arrows debut ancien ou club d'origine non termine : Lamontville Golden Arrows F.C.
+- Michael Zetterer (Leeds United) -> Werder Bremen debut ancien ou club d'origine non termine : SV Werder Bremen
+- Camilo Vargas (Atlas) -> Argentinos Juniors debut ancien ou club d'origine non termine : Argentinos Juniors
+- Matheus Vidotto (Tokyo Verdy 1969) -> Corinthians debut ancien ou club d'origine non termine : S.C. Corinthians Paulista
+- Kazuya Miyahara (Tokyo Verdy 1969) -> Sanfrecce Hiroshima debut ancien ou club d'origine non termine : Sanfrecce Hiroshima
+- Alfredo Morelos (Atlético Nacional) -> HJK Helsinki debut ancien ou club d'origine non termine : Helsingin Jalkapalloklubi
+- Sebastian Schonlau (Holstein Kiel) -> Vancouver Whitecaps debut ancien ou club d'origine non termine : Vancouver Whitecaps FC
+- Carlos Strandberg (Qingdao Hainiu) -> Malmö FF debut ancien ou club d'origine non termine : Malmö FF
+- Jan Gyamerah (SV Elversberg) -> VfL Bochum debut ancien ou club d'origine non termine : VfL Bochum
+- Guillermo Varela (Flamengo) -> F.C. København debut ancien ou club d'origine non termine : F.C. Copenhagen
+- Bas Kuipers (Sparta Rotterdam) -> Go Ahead Eagles debut ancien ou club d'origine non termine : Go Ahead Eagles
+- Miha Zajc (Dinamo Zagreb) -> Fenerbahce debut ancien ou club d'origine non termine : Fenerbahçe Istanbul
+- Javier Güemez (Santos) -> América debut ancien ou club d'origine non termine : Club América
+- Ryan Hardie (Bolton Wanderers) -> Rangers debut ancien ou club d'origine non termine : Rangers F.C.
+- Joe Lumley (Sheffield Wednesday) -> Queens Park Rangers debut ancien ou club d'origine non termine : Queens Park Rangers F.C.
+- Josh Laurent (Burnley) -> Wigan Athletic debut ancien ou club d'origine non termine : Wigan Athletic F.C.
+- Kenny Tete (Fulham) -> Lyon debut ancien ou club d'origine non termine : Olympique Lyonnais
+- Nicolai Poulsen (AGF) -> Randers FC debut ancien ou club d'origine non termine : Randers FC
+- Dante Stipica (Hajduk Split) -> Pogoń Szczecin debut ancien ou club d'origine non termine : Pogoń Szczecin
+- Matt Grimes (Coventry City) -> Blackburn Rovers debut ancien ou club d'origine non termine : Blackburn Rovers F.C.
+- Luca Waldschmidt (FC Cologne) -> Eintracht Frankfurt debut ancien ou club d'origine non termine : Eintracht Frankfurt
+- Callum Elder (Lincoln City) -> Leicester City debut ancien ou club d'origine non termine : Leicester City F.C.
+- Christopher Cadden (Aberdeen) -> Oxford United debut ancien ou club d'origine non termine : Oxford United F.C.
+- Alex Mowatt (Derby County) -> Leeds United debut ancien ou club d'origine non termine : Leeds United F.C.
+- Dillon Phillips (Hull City) -> Charlton Athletic debut ancien ou club d'origine non termine : Charlton Athletic F.C.
+- Stefan Simic (Omonia Nicosia) -> AC Milan debut ancien ou club d'origine non termine : AC Milan
+- Pietro Ceccaroni (Palermo) -> Spezia Calcio debut ancien ou club d'origine non termine : Spezia Calcio
+- Philip Billing (FC Midtjylland) -> AFC Bournemouth debut ancien ou club d'origine non termine : AFC Bournemouth
+- Steve Mounié (FC Augsburg) -> Montpellier debut ancien ou club d'origine non termine : Montpellier Hérault Sport Club
+- Yordan Osorio (Deportes Tolima) -> FC Porto debut ancien ou club d'origine non termine : FC Porto
+- Patrick Ciurria (Monza) -> Spezia Calcio debut ancien ou club d'origine non termine : Spezia Calcio
+- Ryan Hedges (Derby County) -> Stevenage debut ancien ou club d'origine non termine : Stevenage F.C.
+- Ángel Romero (Boca Juniors) -> Colo Colo debut ancien ou club d'origine non termine : Club Social y Deportivo Colo-Colo
+- Diego Rico (Osasuna) -> Real Sociedad debut ancien ou club d'origine non termine : Real Sociedad
+- André Ramalho (Corinthians) -> Bayer Leverkusen debut ancien ou club d'origine non termine : Bayer 04 Leverkusen
+- Kieran Dowell (Hull City) -> Everton debut ancien ou club d'origine non termine : Everton F.C.
+- Freddie Woodman (Liverpool) -> Newcastle United debut ancien ou club d'origine non termine : Newcastle United F.C.
+- Callum Robinson (Cardiff City) -> Aston Villa debut ancien ou club d'origine non termine : Aston Villa F.C.
+- Demarai Gray (Birmingham City) -> Everton debut ancien ou club d'origine non termine : Everton F.C.
+- Josh Brownhill (Al Shabab) -> Burnley debut ancien ou club d'origine non termine : Burnley F.C.
+- Habib Maïga (Ferencvaros) -> Saint-Étienne debut ancien ou club d'origine non termine : AS Saint-Étienne
+- Oliver Sail (Auckland FC) -> Wellington Phoenix FC debut ancien ou club d'origine non termine : Wellington Phoenix FC
+- Gennaro Tutino (Sampdoria) -> Napoli debut ancien ou club d'origine non termine : SSC Napoli
+- Arturo Calabresi (Pisa) -> AS Roma debut ancien ou club d'origine non termine : AS Roma
+- Eduardo Bauermann (Pachuca) -> Internacional debut ancien ou club d'origine non termine : S.C. Internacional
+- Danilo Barbosa (Grêmio) -> Standard Liege debut ancien ou club d'origine non termine : Standard Liège
+- Marek Rodák (Al Ettifaq) -> Fulham debut ancien ou club d'origine non termine : Fulham F.C.
+- Sheraldo Becker (Mainz) -> 1. FC Union Berlin debut ancien ou club d'origine non termine : 1. FC Union Berlin
+- Augusto Batalla (Rayo Vallecano) -> River Plate debut ancien ou club d'origine non termine : Club Atlético River Plate
+- Emanuel Mammana (Vélez Sarsfield) -> River Plate debut ancien ou club d'origine non termine : Club Atlético River Plate
+- Kento Misao (Kashima Antlers) -> OH Leuven debut ancien ou club d'origine non termine : Oud-Heverlee Leuven
+- Kevin Álvarez (América) -> Pachuca debut ancien ou club d'origine non termine : CF Pachuca
+- Joaquín Correa (Estudiantes de La Plata) -> Juventus debut ancien ou club d'origine non termine : Juventus FC
+- Walter Benítez (Crystal Palace) -> Nice debut ancien ou club d'origine non termine : OGC Nice
+- Gastón Álvarez (Al Qadsiah) -> Cerro debut ancien ou club d'origine non termine : Defensor Sporting Club
+- Carl Starfelt (Celta Vigo) -> IFK Göteborg debut ancien ou club d'origine non termine : IFK Göteborg
+- Lawrence Vigouroux (Swansea City) -> Liverpool debut ancien ou club d'origine non termine : Liverpool F.C.
+- Elton Acolatse (Ferencvaros) -> Ajax Amsterdam debut ancien ou club d'origine non termine : AFC Ajax
+- Francesco Di Mariano (Padova) -> AS Roma debut ancien ou club d'origine non termine : AS Roma
+- Franck Honorat (Borussia Mönchengladbach) -> Nice debut ancien ou club d'origine non termine : OGC Nice
+- Joachim Andersen (Fulham) -> Sampdoria debut ancien ou club d'origine non termine : U.C. Sampdoria
+- Sam Gallagher (Stoke City) -> Southampton debut ancien ou club d'origine non termine : Southampton F.C.
+- Karol Mets (VfL Bochum) -> Viking FK debut ancien ou club d'origine non termine : Viking FK
+- Edenilson (Botafogo) -> Grêmio debut ancien ou club d'origine non termine : Grêmio FBPA
+- João Schmidt (Santos) -> São Paulo debut ancien ou club d'origine non termine : São Paulo FC
+- Alex Santana (Corinthians) -> Internacional debut ancien ou club d'origine non termine : S.C. Internacional
+- Marlos Moreno (Atlético Nacional) -> Flamengo debut ancien ou club d'origine non termine : Clube de Regatas do Flamengo
+- Yimmi Chará (Atlético Junior) -> Atlético-MG debut ancien ou club d'origine non termine : Clube Atlético Mineiro
+- Mory Diaw (Al Shabab) -> Paris Saint-Germain debut ancien ou club d'origine non termine : Paris Saint-Germain FC
+- Reece Burke (Charlton Athletic) -> West Ham United debut ancien ou club d'origine non termine : West Ham United F.C.
+- Matteo Pisseri (Frosinone) -> Catanzaro debut ancien ou club d'origine non termine : Unione Sportiva Catanzaro
+- Élber (Kashima Antlers) -> Cruzeiro debut ancien ou club d'origine non termine : Cruzeiro E.C.
+- Alisson (Fluminense) -> Grêmio debut ancien ou club d'origine non termine : Grêmio FBPA
+- Fabián Balbuena (Grêmio) -> West Ham United debut ancien ou club d'origine non termine : West Ham United F.C.
+- Marco Bürki (FC Thun) -> Young Boys debut ancien ou club d'origine non termine : BSC Young Boys
+- Ewandro (Omonia Nicosia) -> Udinese debut ancien ou club d'origine non termine : Udinese Calcio
+- Paul Seguin (Hertha Berlin) -> VfL Wolfsburg debut ancien ou club d'origine non termine : VfL Wolfsburg
+- Giangiacomo Magnani (Palermo) -> Sassuolo debut ancien ou club d'origine non termine : US Sassuolo Calcio
+- Leopold Zingerle (RB Leipzig) -> Bayern Munich debut ancien ou club d'origine non termine : FC Bayern Munich
+- Aziz Behich (Melbourne City FC) -> PSV Eindhoven debut ancien ou club d'origine non termine : PSV Eindhoven
+- Guillermo Maripán (Internacional) -> Alavés debut ancien ou club d'origine non termine : Deportivo Alavés
+- Marlon (Shakhtar Donetsk) -> Fluminense debut ancien ou club d'origine non termine : Fluminense F.C.
+- Jairo Vélez (Alianza Lima) -> Vélez Sarsfield debut ancien ou club d'origine non termine : Club Atlético Vélez Sarsfield
+- Álvaro Medrán (Al Ettifaq) -> Eibar debut ancien ou club d'origine non termine : SD Eibar
+- Morato (West Ham United) -> São Paulo debut ancien ou club d'origine non termine : São Paulo FC
+- Antonio Barreca (Padova) -> Cagliari debut ancien ou club d'origine non termine : Cagliari Calcio
+- Emmanuel Gyasi (Palermo) -> Spezia Calcio debut ancien ou club d'origine non termine : Spezia Calcio
+- Bruno Henrique (Flamengo) -> VfL Wolfsburg debut ancien ou club d'origine non termine : VfL Wolfsburg
+- Thiago Mendes (Vasco da Gama) -> São Paulo debut ancien ou club d'origine non termine : São Paulo FC
+- Jeison Angulo (Independiente Santa Fe) -> Deportes Tolima debut ancien ou club d'origine non termine : Deportes Tolima
+- Carlos Palacios (Boca Juniors) -> Internacional debut ancien ou club d'origine non termine : S.C. Internacional
+- Koki Yonekura (JEF United Ichihara-Chiba) -> Gamba Osaka debut ancien ou club d'origine non termine : Gamba Osaka
+- Albian Ajeti (FC Basel) -> FC Augsburg debut ancien ou club d'origine non termine : FC Augsburg
+- Fidan Aliti (Alanyaspor) -> Kalmar FF debut ancien ou club d'origine non termine : Kalmar FF
+- Benjamin Kololli (FC Sion) -> Young Boys debut ancien ou club d'origine non termine : BSC Young Boys
+- Lewis Ferguson (Bologna) -> Rangers debut ancien ou club d'origine non termine : Rangers F.C.
+- Ezequiel Ham (Atlético Tucumán) -> Argentinos Juniors debut ancien ou club d'origine non termine : Argentinos Juniors
+- Erick Pulgar (Flamengo) -> Bologna debut ancien ou club d'origine non termine : Bologna F.C. 1909
+- Marvin Friedrich (1. FC Union Berlin) -> FC Augsburg debut ancien ou club d'origine non termine : FC Augsburg
+- Pau López (FC Andorra) -> Real Betis debut ancien ou club d'origine non termine : Real Betis Balompié
+- James Bree (Southampton) -> Aston Villa debut ancien ou club d'origine non termine : Aston Villa F.C.
+- Cyle Larin (Southampton) -> Besiktas debut ancien ou club d'origine non termine : Beşiktaş J.K.
+- Léo Jardim (Vasco da Gama) -> Grêmio debut ancien ou club d'origine non termine : Grêmio FBPA
+- Carljohan Eriksson (FC Nordsjælland) -> Mjällby AIF debut ancien ou club d'origine non termine : Mjällby AIF
+- Jérémie Boga (Juventus) -> Sassuolo debut ancien ou club d'origine non termine : US Sassuolo Calcio
+- Gaëtan Laborde (Al Diriyah) -> Sochaux debut ancien ou club d'origine non termine : Clermont Foot 63
+- Oskar Zawada (FC Groningen) -> FC Twente debut ancien ou club d'origine non termine : FC Twente
+- Smail Prevljak (Dinamo Zagreb) -> RB Leipzig debut ancien ou club d'origine non termine : RB Leipzig
+- Iván Alejo (Real Valladolid) -> Eibar debut ancien ou club d'origine non termine : SD Eibar
+- Patrick Pflücke (Royal Charleroi SC) -> KV Mechelen debut ancien ou club d'origine non termine : KV Mechelen
+- Augusto Lotti (Platense) -> Racing Club debut ancien ou club d'origine non termine : Racing Club
+- Kevin Diks (Borussia Mönchengladbach) -> F.C. København debut ancien ou club d'origine non termine : F.C. Copenhagen
+- Pierre Lemonnier (Red Star FC 93) -> Stade Rennais debut ancien ou club d'origine non termine : Stade Rennais F.C.
+- Lucas Ramon (São Paulo) -> Grêmio debut ancien ou club d'origine non termine : Grêmio FBPA
+- Haris Belkebla (Angers) -> Boulogne debut ancien ou club d'origine non termine : US Boulogne
+- Josh Cullen (Burnley) -> Anderlecht debut ancien ou club d'origine non termine : R.S.C. Anderlecht
+- Guilherme Arana (Fluminense) -> Corinthians debut ancien ou club d'origine non termine : S.C. Corinthians Paulista
+- Lucas Pirard (Standard Liege) -> Union St.-Gilloise debut ancien ou club d'origine non termine : Royale Union Saint-Gilloise
+- Hauke Wahl (VfL Wolfsburg) -> SC Paderborn 07 debut ancien ou club d'origine non termine : SC Paderborn 07
+- Cameron Burgess (Swansea City) -> Fulham debut ancien ou club d'origine non termine : Fulham F.C.
+- Jack Hendry (Al Ettifaq) -> Wigan Athletic debut ancien ou club d'origine non termine : Wigan Athletic F.C.
+- Kevin Lasagna (Padova) -> Udinese debut ancien ou club d'origine non termine : Udinese Calcio
+- Antonio Palumbo (Palermo) -> Sampdoria debut ancien ou club d'origine non termine : U.C. Sampdoria
+- Sondre Brunstad Fet (Bodo/Glimt) -> Aalesunds FK debut ancien ou club d'origine non termine : Aalesunds FK
+- Giovanni González (River Plate) -> Mallorca debut ancien ou club d'origine non termine : RCD Mallorca
+- Dimitar Mitov (St. Pauli) -> Aberdeen debut ancien ou club d'origine non termine : Aberdeen F.C.
+- Saidy Janko (Young Boys) -> Celtic debut ancien ou club d'origine non termine : Celtic F.C.
+- Rolando Mandragora (Torino) -> Udinese debut ancien ou club d'origine non termine : Udinese Calcio
+- Jacopo Petriccione (Catanzaro) -> Fiorentina debut ancien ou club d'origine non termine : ACF Fiorentina
+- Olivier Kemen (Istanbul Basaksehir) -> Lyon debut ancien ou club d'origine non termine : Olympique Lyonnais
+- Florent Hadergjonaj (Alanyaspor) -> Young Boys debut ancien ou club d'origine non termine : BSC Young Boys
+- Oliver Burke (1. FC Union Berlin) -> RB Leipzig debut ancien ou club d'origine non termine : RB Leipzig
+- Ben Godfrey (Rangers) -> Ipswich Town debut ancien ou club d'origine non termine : Ipswich Town F.C.
+- Guido Mainero (Platense) -> Vélez Sarsfield debut ancien ou club d'origine non termine : Club Atlético Vélez Sarsfield
+- Connal Trueman (Sheffield Wednesday) -> Birmingham City debut ancien ou club d'origine non termine : Birmingham City F.C.
+- Thiago Maia (Internacional) -> Santos debut ancien ou club d'origine non termine : Santos F.C.
+- Josh Vickers (Derby County) -> Lincoln City debut ancien ou club d'origine non termine : Lincoln City F.C.
+- Dodi (Grêmio) -> Fluminense debut ancien ou club d'origine non termine : Fluminense F.C.
+- Emiliano Amor (San Lorenzo) -> Vélez Sarsfield debut ancien ou club d'origine non termine : Club Atlético Vélez Sarsfield
+- Javi Muñoz (Almería) -> Real Madrid debut ancien ou club d'origine non termine : Real Madrid Club de Fútbol
+- Nicolas Bürgy (FC Thun) -> Young Boys debut ancien ou club d'origine non termine : BSC Young Boys
+- Clinton Mata (Lyon) -> Club Brugge debut ancien ou club d'origine non termine : Club Brugge K.V.
+- Kieran Tierney (Celtic) -> Arsenal debut ancien ou club d'origine non termine : Arsenal F.C.
+- Sam Cosgrove (Auckland FC) -> Wigan Athletic debut ancien ou club d'origine non termine : Wigan Athletic F.C.
+- Darnell Furlong (Ipswich Town) -> Queens Park Rangers debut ancien ou club d'origine non termine : Queens Park Rangers F.C.
+- Cyril Mandouki (Stade Laval) -> Paris FC debut ancien ou club d'origine non termine : Paris FC
+- Bersant Celina (Al Ettifaq) -> Swansea City debut ancien ou club d'origine non termine : Swansea City A.F.C.
+- Fábio Cardoso (Sevilla) -> Rangers debut ancien ou club d'origine non termine : Rangers F.C.
+- Agustín Rossi (Flamengo) -> Al Nassr debut ancien ou club d'origine non termine : Al-Nassr
+- Jerry St. Juste (Feyenoord Rotterdam) -> Heerenveen debut ancien ou club d'origine non termine : SC Heerenveen
+- Joe Rothwell (Sheffield United) -> Manchester United debut ancien ou club d'origine non termine : Manchester United F.C.
+- Jeremy Dudziak (BEIJING GUOAN) -> Hertha Berlin debut ancien ou club d'origine non termine : Hertha BSC
+- Lucas Cháves (Panathinaikos) -> Argentinos Juniors debut ancien ou club d'origine non termine : Argentinos Juniors
+- Danilo Arboleda (San Lorenzo) -> Al Ain FC debut ancien ou club d'origine non termine : Al Ain FC
+- Juan Camilo Roa (Águilas Doradas) -> Atlético Junior debut ancien ou club d'origine non termine : Junior de Barranquilla
+- Olivier Boscagli (Brighton & Hove Albion) -> Nice debut ancien ou club d'origine non termine : OGC Nice
+- Deniz Hümmet (Gamba Osaka) -> Djurgårdens IF debut ancien ou club d'origine non termine : Djurgårdens IF Fotboll
+- Juninho Bacuna (Gaziantep FK) -> FC Groningen debut ancien ou club d'origine non termine : FC Groningen
+- Leonardo Sequeira (Central Córdoba (Santiago del Estero)) -> Real Oviedo debut ancien ou club d'origine non termine : Real Oviedo
+- Eldor Shomurodov (Istanbul Basaksehir) -> AS Roma debut ancien ou club d'origine non termine : AS Roma
+- Bright Osayi-Samuel (Birmingham City) -> Fenerbahce debut ancien ou club d'origine non termine : Fenerbahçe Istanbul
+- Nicholas D'Agostino (Viking FK) -> Melbourne Victory debut ancien ou club d'origine non termine : Melbourne Victory FC
+- Menzi Masuku (Golden Arrows) -> Orlando Pirates debut ancien ou club d'origine non termine : Orlando Pirates F.C.
+- Miguel Vargas (Universitario) -> Universidad Católica debut ancien ou club d'origine non termine : Club Deportivo Universidad Católica
+- Calvin Verdonk (Lille) -> NEC Nijmegen debut ancien ou club d'origine non termine : N.E.C.
+- Emanuel Gularte (Sporting Gijón) -> Montevideo Wanderers debut ancien ou club d'origine non termine : Montevideo Wanderers Fútbol Club
+- Chadrac Akolo (BEIJING GUOAN) -> VfB Stuttgart debut ancien ou club d'origine non termine : VfB Stuttgart
+- Marvin Wanitzek (Karlsruher SC) -> VfB Stuttgart debut ancien ou club d'origine non termine : VfB Stuttgart
+- Grigoris Kastanos (Hellas Verona) -> Delfino Pescara 1936 debut ancien ou club d'origine non termine : Delfino Pescara 1936
+- Naoki Maeda (Sanfrecce Hiroshima) -> Urawa Red Diamonds debut ancien ou club d'origine non termine : Urawa Red Diamonds
+- Joris Kramer (Go Ahead Eagles) -> AZ Alkmaar debut ancien ou club d'origine non termine : AZ Alkmaar
+- Alfonso Pedraza (Lazio) -> Villarreal debut ancien ou club d'origine non termine : Villarreal CF
+- Ryan Nyambe (Derby County) -> Blackburn Rovers debut ancien ou club d'origine non termine : Blackburn Rovers F.C.
+- Dipo Akinyemi (York City) -> Stevenage debut ancien ou club d'origine non termine : Stevenage F.C.
+- Andreas Helmersen (Bodo/Glimt) -> Rosenborg BK debut ancien ou club d'origine non termine : Rosenborg BK
+- Taylan Antalyali (Caykur Rizespor) -> Galatasaray debut ancien ou club d'origine non termine : Galatasaray S.K.
+- Raphael Sallinger (Hibernian) -> Kaiserslautern debut ancien ou club d'origine non termine : 1. FC Kaiserslautern
+- Lukas Görtler (St. Gallen) -> Kaiserslautern debut ancien ou club d'origine non termine : 1. FC Kaiserslautern
+- Thaciano (Santos) -> Grêmio debut ancien ou club d'origine non termine : Grêmio FBPA
+- Pelle Clement (FC Groningen) -> Luton Town debut ancien ou club d'origine non termine : Reading F.C.
+- Bernardo (TSG Hoffenheim) -> RB Leipzig debut ancien ou club d'origine non termine : RB Leipzig
+- David (Vasco da Gama) -> Cruzeiro debut ancien ou club d'origine non termine : Cruzeiro E.C.
+- Jhojan Valencia (Universidad Católica) -> Independiente Santa Fe debut ancien ou club d'origine non termine : Deportivo Cali
+- Domingos Duarte (São Paulo) -> Sporting CP debut ancien ou club d'origine non termine : Sporting CP
+- Cameron Carter-Vickers (Celtic) -> Tottenham Hotspur debut ancien ou club d'origine non termine : Tottenham Hotspur F.C.
+- Yusuke Kobayashi (JEF United Ichihara-Chiba) -> Kashiwa Reysol debut ancien ou club d'origine non termine : Kashiwa Reysol
+- Ben Davies (Bolton Wanderers) -> Rangers debut ancien ou club d'origine non termine : Rangers F.C.
+- Ryan Mmaee (Atlas) -> Stoke City debut ancien ou club d'origine non termine : Stoke City F.C.
+- Ivan Prtajin (Kaiserslautern) -> Udinese debut ancien ou club d'origine non termine : Udinese Calcio
+- Abdoulaye Faye (Celta Vigo) -> Örgryte IS debut ancien ou club d'origine non termine : Örgryte IS Fotboll
+- Dawid Kownacki (Werder Bremen) -> Sampdoria debut ancien ou club d'origine non termine : U.C. Sampdoria
+- Ulisses Garcia (Marseille) -> Werder Bremen debut ancien ou club d'origine non termine : SV Werder Bremen
+- Lyanco (Atlético-MG) -> São Paulo debut ancien ou club d'origine non termine : São Paulo FC
+- Tom Baack (SC Paderborn 07) -> VfL Bochum debut ancien ou club d'origine non termine : VfL Bochum
+- Giorgi Kvilitaia (Holstein Kiel) -> Anorthosis Famagusta FC debut ancien ou club d'origine non termine : Anorthosis Famagusta FC
+- Carl Klaus (1. FC Union Berlin) -> SV Darmstadt 98 debut ancien ou club d'origine non termine : SV Darmstadt 98
+- Dennis Geiger (NEC Nijmegen) -> TSG Hoffenheim debut ancien ou club d'origine non termine : TSG 1899 Hoffenheim
+- Matthias Bader (SV Darmstadt 98) -> Karlsruher SC debut ancien ou club d'origine non termine : Karlsruher SC
+- Pierre Lees-Melou (Paris FC) -> Dijon FCO debut ancien ou club d'origine non termine : Dijon FCO
+- Alec Georgen (Lorient) -> Paris Saint-Germain debut ancien ou club d'origine non termine : Paris Saint-Germain FC
+- Isac Lidberg (Borussia Mönchengladbach) -> Hammarby IF debut ancien ou club d'origine non termine : Hammarby Fotboll
+- Stefan Gartenmann (Sampdoria) -> Heerenveen debut ancien ou club d'origine non termine : SC Heerenveen
+- Paul Onuachu (Trabzonspor) -> FC Midtjylland debut ancien ou club d'origine non termine : FC Midtjylland
+- Gabriel Suazo (Sevilla) -> Toulouse debut ancien ou club d'origine non termine : Toulouse FC
+- Visar Musliu (Sint-Truidense) -> St. Gallen debut ancien ou club d'origine non termine : FC St. Gallen
+- Chris Willock (Cardiff City) -> Benfica debut ancien ou club d'origine non termine : S.L. Benfica
+- Odsonne Édouard (Lens) -> Toulouse debut ancien ou club d'origine non termine : Toulouse FC
+- Francesco Ruberto (FC Sion) -> FC Thun debut ancien ou club d'origine non termine : FC Thun
+- Amara Conde (SV Elversberg) -> VfL Wolfsburg debut ancien ou club d'origine non termine : VfL Wolfsburg
+- Pablo Maffeo (Valencia) -> Mallorca debut ancien ou club d'origine non termine : RCD Mallorca
+- Lima (Santos) -> Mallorca debut ancien ou club d'origine non termine : RCD Mallorca
+- Diego Herazo (San Lorenzo) -> Deportes Tolima debut ancien ou club d'origine non termine : Deportes Tolima
+- Ever Valencia (Deportes Tolima) -> Wisła Kraków debut ancien ou club d'origine non termine : Wisła Kraków
+- Aboubakary Kanté (Stade Laval) -> Paris FC debut ancien ou club d'origine non termine : Paris FC
+- Anto Grgic (FC Lugano) -> FC Zürich debut ancien ou club d'origine non termine : FC Zürich
+- Allan (Corinthians) -> Sint-Truidense debut ancien ou club d'origine non termine : Sint-Truidense V.V.
+- Tendayi Darikwa (Lincoln City) -> Nottingham Forest debut ancien ou club d'origine non termine : Nottingham Forest F.C.
+- Matthew Clarke (Derby County) -> Ipswich Town debut ancien ou club d'origine non termine : Ipswich Town F.C.
+- Jon McLaughlin (Middlesbrough) -> Rangers debut ancien ou club d'origine non termine : Rangers F.C.
+- Ricardo Santos (Sheffield Wednesday) -> Bolton Wanderers debut ancien ou club d'origine non termine : Bolton Wanderers F.C.
+- Dael Fry (Birmingham City) -> Middlesbrough debut ancien ou club d'origine non termine : Middlesbrough F.C.
+- Aubrey Modiba (Mamelodi Sundowns) -> Orlando Pirates debut ancien ou club d'origine non termine : Orlando Pirates F.C.
+- Jannik Huth (SC Freiburg) -> Mainz debut ancien ou club d'origine non termine : 1. FSV Mainz 05
+- Svante Ingelsson (Stoke City) -> Kalmar FF debut ancien ou club d'origine non termine : Kalmar FF
+- Jean-Victor Makengo (Lorient) -> Toulouse debut ancien ou club d'origine non termine : Toulouse FC
+- Niklas Schmidt (Toulouse) -> SV Elversberg debut ancien ou club d'origine non termine : VfL Osnabrück
+- Janni Serra (AGF) -> VfL Bochum debut ancien ou club d'origine non termine : VfL Bochum
+- Markus Schubert (SC Paderborn 07) -> Schalke 04 debut ancien ou club d'origine non termine : Schalke 04
+- Endre Botka (Ferencvaros) -> Vasas SC debut ancien ou club d'origine non termine : Kispest-Honvéd FC
+- Edimilson Fernandes (Young Boys) -> Fiorentina debut ancien ou club d'origine non termine : ACF Fiorentina
+- Liam Bossin (Feyenoord Rotterdam) -> Anderlecht debut ancien ou club d'origine non termine : R.S.C. Anderlecht
+- Suat Serdar (Hellas Verona) -> Mainz debut ancien ou club d'origine non termine : 1. FSV Mainz 05
+- Sebastian Pedersen (Orlando Pirates) -> HamKam Fotball debut ancien ou club d'origine non termine : Hamarkameratene
+- Jamiro Monteiro (NEC Nijmegen) -> SC Cambuur debut ancien ou club d'origine non termine : SC Cambuur
+- Julian Faye Lund (Bodo/Glimt) -> Rosenborg BK debut ancien ou club d'origine non termine : Rosenborg BK
+- Pablo Fornals (Real Betis) -> West Ham United debut ancien ou club d'origine non termine : West Ham United F.C.
+- Tyrese Campbell (Sheffield United) -> Stoke City debut ancien ou club d'origine non termine : Stoke City F.C.
+- Callum Slattery (Sheffield Wednesday) -> Southampton debut ancien ou club d'origine non termine : Southampton F.C.
+- Trevoh Chalobah (Como) -> Chelsea debut ancien ou club d'origine non termine : Chelsea F.C.
+- Oleksandr Zubkov (AEK Athens) -> Shakhtar Donetsk debut ancien ou club d'origine non termine : FC Shakhtar Donetsk
+- Emmanuel Iyoha (1. FC Magdeburg) -> Bayer Leverkusen debut ancien ou club d'origine non termine : Bayer 04 Leverkusen
+- Joe Bell (Viking FK) -> Brøndby IF debut ancien ou club d'origine non termine : Brøndby IF
+- Nikola Moro (Bologna) -> Dinamo Zagreb debut ancien ou club d'origine non termine : GNK Dinamo Zagreb
+- Tomás Conechny (Racing Club) -> San Lorenzo debut ancien ou club d'origine non termine : San Lorenzo de Almagro
+- Rogério (VfL Wolfsburg) -> Juventus debut ancien ou club d'origine non termine : Juventus FC
+- Orel Mangala (Getafe) -> Anderlecht debut ancien ou club d'origine non termine : R.S.C. Anderlecht
+- Alexis Claude-Maurice (FC Augsburg) -> Nice debut ancien ou club d'origine non termine : OGC Nice
+- Moussa Diakité (Caykur Rizespor) -> Cádiz debut ancien ou club d'origine non termine : Cádiz Club de Fútbol
+- Amadou Haidara (Lens) -> RB Leipzig debut ancien ou club d'origine non termine : RB Leipzig
+- Marlon (Grêmio) -> Fluminense debut ancien ou club d'origine non termine : Fluminense F.C.
+- Oussama Idrissi (Pachuca) -> FC Groningen debut ancien ou club d'origine non termine : FC Groningen
+- Ronaldo (Internacional) -> Flamengo debut ancien ou club d'origine non termine : Clube de Regatas do Flamengo
+- Terence Vancooten (Stevenage) -> Luton Town debut ancien ou club d'origine non termine : Reading F.C.
+- Fabian Reese (VfL Wolfsburg) -> Hertha Berlin debut ancien ou club d'origine non termine : Hertha BSC
+- Fábio Carvalho (Brentford) -> Hull City debut ancien ou club d'origine non termine : Hull City A.F.C.
+- Dujon Sterling (Rangers) -> Chelsea debut ancien ou club d'origine non termine : Chelsea F.C.
+- Atakan Akkaynak (Çorum FK) -> Caykur Rizespor debut ancien ou club d'origine non termine : Çaykur Rizespor
+- Filippo Sgarbi (Padova) -> Inter Milan Under-23 debut ancien ou club d'origine non termine : Inter Milan
+- Lewie Coyle (Hull City) -> Leeds United debut ancien ou club d'origine non termine : Leeds United F.C.
+- Sergio Akieme (Stade de Reims) -> Almería debut ancien ou club d'origine non termine : Unión Deportiva Almería
+- Antoine Rabillard (Le Mans) -> Marseille debut ancien ou club d'origine non termine : Olympique de Marseille
+- Jacob Bruun Larsen (Burnley) -> VfB Stuttgart debut ancien ou club d'origine non termine : VfB Stuttgart
+- Nicholas Pierini (Sassuolo) -> Spezia Calcio debut ancien ou club d'origine non termine : Spezia Calcio
+- Josh Tymon (Swansea City) -> Hull City debut ancien ou club d'origine non termine : Hull City A.F.C.
+- Fabio Depaoli (Sampdoria) -> AS Cittadella debut ancien ou club d'origine non termine : AC ChievoVerona
+- Maycon (Atlético-MG) -> Corinthians debut ancien ou club d'origine non termine : S.C. Corinthians Paulista
+- Felix Uduokhai (1. FC Union Berlin) -> VfL Wolfsburg debut ancien ou club d'origine non termine : VfL Wolfsburg
+- Danilho Doekhi (Lazio) -> 1. FC Union Berlin debut ancien ou club d'origine non termine : 1. FC Union Berlin
+- Keinan Davis (Udinese) -> Stevenage debut ancien ou club d'origine non termine : Stevenage F.C.
+- Jan Bamert (FC Thun) -> Grasshoppers debut ancien ou club d'origine non termine : Grasshopper Club Zürich
+- Mathias Pereira Lage (St. Pauli) -> Sochaux debut ancien ou club d'origine non termine : Clermont Foot 63
+- Nahuel Bustos (Independiente Santa Fe) -> Pachuca debut ancien ou club d'origine non termine : CF Pachuca
+- Perr Schuurs (NEC Nijmegen) -> Ajax Amsterdam debut ancien ou club d'origine non termine : AFC Ajax
+- Bautista Merlini (Platense) -> San Lorenzo debut ancien ou club d'origine non termine : San Lorenzo de Almagro
+- Christian Rivera (Pachuca) -> Independiente Santa Fe debut ancien ou club d'origine non termine : Deportivo Cali
+- Léo Duarte (Atlético-MG) -> AC Milan debut ancien ou club d'origine non termine : AC Milan
+- Marlon Freitas (Palmeiras) -> Fluminense debut ancien ou club d'origine non termine : Fluminense F.C.
+- Devis Vásquez (AS Roma) -> AC Milan debut ancien ou club d'origine non termine : AC Milan
+- Cao Haiqing (Dalian Yingbo) -> Zhejiang Professional FC debut ancien ou club d'origine non termine : Zhejiang Professional F.C.
+- Sun Zheng'ao (Qingdao Hainiu) -> Zhejiang Professional FC debut ancien ou club d'origine non termine : Zhejiang Professional F.C.
+- Elias Cobbaut (Sparta Prague) -> KV Mechelen debut ancien ou club d'origine non termine : KV Mechelen
+- Jens Stage (Werder Bremen) -> AGF debut ancien ou club d'origine non termine : Aarhus Gymnastikforening
+- Luiz Araújo (Flamengo) -> Lille debut ancien ou club d'origine non termine : Lille OSC
+- Idrissa Touré (Monza) -> RB Leipzig debut ancien ou club d'origine non termine : RB Leipzig
+- Luis Sinisterra (Cruzeiro) -> Feyenoord Rotterdam debut ancien ou club d'origine non termine : Feyenoord Rotterdam
+- Kyle Walker-Peters (West Ham United) -> Tottenham Hotspur debut ancien ou club d'origine non termine : Tottenham Hotspur F.C.
+- Mihlali Mayambela (Omonia Nicosia) -> Degerfors IF debut ancien ou club d'origine non termine : Degerfors IF
+- Paolo Fuentes (Comerciantes Unidos) -> Melgar debut ancien ou club d'origine non termine : FBC Melgar
+- Nicolás Benegas (Deportivo Riestra) -> Boca Juniors debut ancien ou club d'origine non termine : Boca Juniors
+- Diego Rossi (Monterrey) -> Columbus Crew debut ancien ou club d'origine non termine : Columbus Crew
+- Capixaba (Shimizu S-Pulse) -> Atlético-MG debut ancien ou club d'origine non termine : Clube Atlético Mineiro
+- Alessio Castro-Montes (FC Cologne) -> Sint-Truidense debut ancien ou club d'origine non termine : Sint-Truidense V.V.
+- Gustavo Hamer (Coventry City) -> Feyenoord Rotterdam debut ancien ou club d'origine non termine : Feyenoord Rotterdam
+- Jesper Karlström (Udinese) -> Djurgårdens IF debut ancien ou club d'origine non termine : Djurgårdens IF Fotboll
+- Marko Tolic (Zhejiang Professional FC) -> Dinamo Zagreb debut ancien ou club d'origine non termine : GNK Dinamo Zagreb
+- Taiki Hirato (Shimizu S-Pulse) -> Kashima Antlers debut ancien ou club d'origine non termine : Kashima Antlers
+- Kazunari Ichimi (Tokyo Verdy 1969) -> Gamba Osaka debut ancien ou club d'origine non termine : Gamba Osaka
+- Yoichi Naganuma (Urawa Red Diamonds) -> Sanfrecce Hiroshima debut ancien ou club d'origine non termine : Sanfrecce Hiroshima
+- Gustaf Nilsson (Hertha Berlin) -> Club Brugge debut ancien ou club d'origine non termine : Club Brugge K.V.
+- Chiedozie Ogbene (Lincoln City) -> Brentford debut ancien ou club d'origine non termine : Brentford F.C.
+- Rasmus Nicolaisen (Toulouse) -> FC Midtjylland debut ancien ou club d'origine non termine : FC Midtjylland
+- Valentin Rosier (Osasuna) -> Sporting CP debut ancien ou club d'origine non termine : Sporting CP
+- Dario Maresic (Hajduk Split) -> Wolfsberger debut ancien ou club d'origine non termine : SK Sturm Graz
+- Nonato (Fluminense) -> Internacional debut ancien ou club d'origine non termine : S.C. Internacional
+- Peter Vindahl Jensen (Sampdoria) -> Sparta Prague debut ancien ou club d'origine non termine : AC Sparta Prague
+- Jens Odgaard (Bologna) -> Inter Milan Under-23 debut ancien ou club d'origine non termine : Inter Milan
+- Tobias Salquist (FC Nordsjælland) -> Silkeborg IF debut ancien ou club d'origine non termine : Silkeborg IF
+- Dereck Kutesa (AEK Athens) -> FC Basel debut ancien ou club d'origine non termine : FC Basel
+- Gabriel Rojas (Cruzeiro) -> San Lorenzo debut ancien ou club d'origine non termine : San Lorenzo de Almagro
+- Jordan Lotomba (Celtic) -> Young Boys debut ancien ou club d'origine non termine : BSC Young Boys
+- Andi Zeqiri (Standard Liege) -> Racing Genk debut ancien ou club d'origine non termine : K.R.C. Genk
+- Phil Neumann (Birmingham City) -> Schalke 04 debut ancien ou club d'origine non termine : Schalke 04
+- Patrick Cutrone (Monza) -> Wolverhampton Wanderers debut ancien ou club d'origine non termine : Wolverhampton Wanderers F.C.
+- Stefan Posch (Mainz) -> TSG Hoffenheim debut ancien ou club d'origine non termine : TSG 1899 Hoffenheim
+- Carel Eiting (Omonia Nicosia) -> Ajax Amsterdam debut ancien ou club d'origine non termine : AFC Ajax
+- Mads Bech Sørensen (FC Midtjylland) -> Brentford debut ancien ou club d'origine non termine : Brentford F.C.
+- Dominik Kotarski (F.C. København) -> Ajax Amsterdam debut ancien ou club d'origine non termine : AFC Ajax
+- Phillipp Mwene (Mainz) -> Kaiserslautern debut ancien ou club d'origine non termine : 1. FC Kaiserslautern
+- Yoan Severin (Servette) -> Lyon debut ancien ou club d'origine non termine : Olympique Lyonnais
+- Philippe Sandler (NEC Nijmegen) -> Manchester City debut ancien ou club d'origine non termine : Manchester City F.C.
+- Kevin Quevedo (Alianza Lima) -> Melgar debut ancien ou club d'origine non termine : FBC Melgar
+- Aleix Febas (Celta Vigo) -> Real Madrid debut ancien ou club d'origine non termine : Real Madrid Club de Fútbol
+- Jean-Ricner Bellegarde (Wolverhampton Wanderers) -> Strasbourg debut ancien ou club d'origine non termine : RC Strasbourg Alsace
+- Mohamed El Hankouri (Standard Liege) -> Feyenoord Rotterdam debut ancien ou club d'origine non termine : Feyenoord Rotterdam
+- Daan Heymans (Racing Genk) -> KVC Westerlo debut ancien ou club d'origine non termine : K.V.C. Westerlo
+- Charles (Corinthians) -> Internacional debut ancien ou club d'origine non termine : S.C. Internacional
+- Daniel Parra (Querétaro) -> Monterrey debut ancien ou club d'origine non termine : Club de Fútbol Monterrey
+- Yan Valery (Sheffield Wednesday) -> Southampton debut ancien ou club d'origine non termine : Southampton F.C.
+- Santi Comesaña (Villarreal) -> Rayo Vallecano debut ancien ou club d'origine non termine : Rayo Vallecano
+- Ryan Fallowfield (York City) -> Hull City debut ancien ou club d'origine non termine : Hull City A.F.C.
+- Denis Genreau (Melbourne Victory) -> Deportivo debut ancien ou club d'origine non termine : Deportivo de A Coruña
+- Fatih Aksoy (Alanyaspor) -> Besiktas debut ancien ou club d'origine non termine : Beşiktaş J.K.
+- Yehvann Diouf (Nice) -> Stade de Reims debut ancien ou club d'origine non termine : Stade de Reims
+- Jean-Kévin Duverne (Omonia Nicosia) -> Lens debut ancien ou club d'origine non termine : R.C. Lens
+- Houssem Aouar (Al Ittihad) -> AS Roma debut ancien ou club d'origine non termine : AS Roma
+- Mouctar Diakhaby (Valencia) -> Lyon debut ancien ou club d'origine non termine : Olympique Lyonnais
+- Berkay Özcan (Istanbul Basaksehir) -> VfB Stuttgart debut ancien ou club d'origine non termine : VfB Stuttgart
+- Leonardo Fernández (Peñarol) -> Tigres UANL debut ancien ou club d'origine non termine : Tigres UANL
+- Santiago Bueno (América) -> Barcelona debut ancien ou club d'origine non termine : FC Barcelona
+- George Hirst (Stoke City) -> Sheffield Wednesday debut ancien ou club d'origine non termine : Sheffield Wednesday F.C.
+- Lorenzo Carissoni (Padova) -> Monza debut ancien ou club d'origine non termine : AC Monza
+- Owen Wijndal (Ajax Amsterdam) -> AZ Alkmaar debut ancien ou club d'origine non termine : AZ Alkmaar
+- Homer Martínez (Deportes Tolima) -> Atlético Junior debut ancien ou club d'origine non termine : Junior de Barranquilla
+- Mauro Silveira (Atlético Junior) -> Montevideo Wanderers debut ancien ou club d'origine non termine : Montevideo Wanderers Fútbol Club
+- Martin Terrier (Bayer Leverkusen) -> Lyon debut ancien ou club d'origine non termine : Olympique Lyonnais
+- Luca Zanimacchia (Padova) -> Genoa debut ancien ou club d'origine non termine : Genoa CFC
+- Fran Beltrán (Girona) -> Celta Vigo debut ancien ou club d'origine non termine : RC Celta de Vigo
+- Iván Morales (Argentinos Juniors) -> Colo Colo debut ancien ou club d'origine non termine : Club Social y Deportivo Colo-Colo
+- Emmanuel Latte Lath (1. FC Union Berlin) -> Atlanta United FC debut ancien ou club d'origine non termine : Atlanta United FC
+- Evan Ndicka (AS Roma) -> Eintracht Frankfurt debut ancien ou club d'origine non termine : Eintracht Frankfurt
+- Enzo Ebosse (Udinese) -> Lens debut ancien ou club d'origine non termine : R.C. Lens
+- Arnaud Nordin (Stade Rennais) -> Montpellier debut ancien ou club d'origine non termine : Montpellier Hérault Sport Club
+- Grady Diangana (Elche) -> West Ham United debut ancien ou club d'origine non termine : West Ham United F.C.
+- Mads Emil Madsen (F.C. København) -> Silkeborg IF debut ancien ou club d'origine non termine : Silkeborg IF
+- Joe Rankin-Costello (Charlton Athletic) -> Blackburn Rovers debut ancien ou club d'origine non termine : Blackburn Rovers F.C.
+- Marcus Tavernier (AFC Bournemouth) -> Middlesbrough debut ancien ou club d'origine non termine : Middlesbrough F.C.
+- Gabriel Osho (Cardiff City) -> Luton Town debut ancien ou club d'origine non termine : Reading F.C.
+- Jayden Bogle (Leeds United) -> Derby County debut ancien ou club d'origine non termine : Derby County F.C.
+- Nathan Trott (Cardiff City) -> West Ham United debut ancien ou club d'origine non termine : West Ham United F.C.
+- Dara O'Shea (Ipswich Town) -> West Bromwich Albion debut ancien ou club d'origine non termine : West Bromwich Albion F.C.
+- Thibaud Verlinden (OH Leuven) -> Stoke City debut ancien ou club d'origine non termine : Stoke City F.C.
+- Conor Coventry (Charlton Athletic) -> West Ham United debut ancien ou club d'origine non termine : West Ham United F.C.
+- Ryan Giles (Hull City) -> Wolverhampton Wanderers debut ancien ou club d'origine non termine : Wolverhampton Wanderers F.C.
+- Dion Sanderson (Derby County) -> Wolverhampton Wanderers debut ancien ou club d'origine non termine : Wolverhampton Wanderers F.C.
+- Mukhtar Ali (Al Ittihad) -> Al Nassr debut ancien ou club d'origine non termine : Al-Nassr
+- Aynsley Pears (Blackburn Rovers) -> Middlesbrough debut ancien ou club d'origine non termine : Middlesbrough F.C.
+- Juan Cabal (Juventus) -> Atlético Nacional debut ancien ou club d'origine non termine : Atlético Nacional
+- Fraser Murray (Wigan Athletic) -> Hibernian debut ancien ou club d'origine non termine : Hibernian F.C.
+- Nahuel Ferraresi (Botafogo) -> Manchester City debut ancien ou club d'origine non termine : Manchester City F.C.
+- Leo Bengtsson (Lech Poznan) -> Hammarby IF debut ancien ou club d'origine non termine : Hammarby Fotboll
+- Joël Piroe (West Ham United) -> PSV Eindhoven debut ancien ou club d'origine non termine : PSV Eindhoven
+- Gerardo Arteaga (Monterrey) -> Racing Genk debut ancien ou club d'origine non termine : K.R.C. Genk
+- Justin Kluivert (AFC Bournemouth) -> RB Leipzig debut ancien ou club d'origine non termine : RB Leipzig
+- Felix Götze (SC Paderborn 07) -> Bayern Munich debut ancien ou club d'origine non termine : FC Bayern Munich
+- Juan Ignacio Díaz (Universidad Católica) -> Estudiantes de La Plata debut ancien ou club d'origine non termine : Estudiantes de La Plata
+- Azor Matusiwa (Ipswich Town) -> Ajax Amsterdam debut ancien ou club d'origine non termine : AFC Ajax
+- Robert Glatzel (VfL Wolfsburg) -> Kaiserslautern debut ancien ou club d'origine non termine : 1. FC Kaiserslautern
+- Jamie Cumming (Oxford United) -> Chelsea debut ancien ou club d'origine non termine : Chelsea F.C.
+- Samuele Birindelli (Monza) -> Pisa debut ancien ou club d'origine non termine : Pisa SC
+- Calvin Stengs (AZ Alkmaar) -> Feyenoord Rotterdam debut ancien ou club d'origine non termine : Feyenoord Rotterdam
+- Jovane Cabral (Grêmio) -> Sporting CP debut ancien ou club d'origine non termine : Sporting CP
+- Gabriel Gudmundsson (Leeds United) -> Halmstads BK debut ancien ou club d'origine non termine : Halmstads BK
+- Óscar Melendo (Shanghai Port) -> Espanyol debut ancien ou club d'origine non termine : RCD Espanyol de Barcelona
+- Kaj Sierhuis (NEC Nijmegen) -> Ajax Amsterdam debut ancien ou club d'origine non termine : AFC Ajax
+- Antonio Candela (Catanzaro) -> Spezia Calcio debut ancien ou club d'origine non termine : Spezia Calcio
+- Filippo Delli Carri (Sampdoria) -> Delfino Pescara 1936 debut ancien ou club d'origine non termine : Delfino Pescara 1936
+- Giacomo Vrioni (Wolfsberger) -> Sampdoria debut ancien ou club d'origine non termine : U.C. Sampdoria
+- Liam Cullen (Leicester City) -> Swansea City debut ancien ou club d'origine non termine : Swansea City A.F.C.
+- Romain Perraud (Lille) -> Paris FC debut ancien ou club d'origine non termine : Paris FC
+- Boubacar Kamara (Aston Villa) -> Marseille debut ancien ou club d'origine non termine : Olympique de Marseille
+- Jordan Torunarigha (Hamburg SV) -> Hertha Berlin debut ancien ou club d'origine non termine : Hertha BSC
+- Michael Obafemi (Burnley) -> Southampton debut ancien ou club d'origine non termine : Southampton F.C.
+- Pietro Pellegri (Torino) -> AS Monaco debut ancien ou club d'origine non termine : AS Monaco FC
+- Luca Pellegrini (Lazio) -> AS Roma debut ancien ou club d'origine non termine : AS Roma
+- Nicolò Zaniolo (Udinese) -> Fiorentina debut ancien ou club d'origine non termine : ACF Fiorentina
+- Ryan Manning (Southampton) -> Queens Park Rangers debut ancien ou club d'origine non termine : Queens Park Rangers F.C.
+- Lukas Watkowiak (St. Gallen) -> Mainz debut ancien ou club d'origine non termine : 1. FSV Mainz 05
+- Alex Cochrane (Birmingham City) -> Brighton & Hove Albion debut ancien ou club d'origine non termine : Brighton & Hove Albion F.C.
+- Raphael Obermair (SC Paderborn 07) -> Bayern Munich debut ancien ou club d'origine non termine : FC Bayern Munich
+- Ben Brereton Díaz (Sheffield United) -> Nottingham Forest debut ancien ou club d'origine non termine : Nottingham Forest F.C.
+- Max Bird (Birmingham City) -> Derby County debut ancien ou club d'origine non termine : Derby County F.C.
+- Félix Torres (Internacional) -> Corinthians debut ancien ou club d'origine non termine : S.C. Corinthians Paulista
+- Daniel Fuzato (Vasco da Gama) -> AS Roma debut ancien ou club d'origine non termine : AS Roma
+- Umut Bozok (Istanbul Basaksehir) -> Lorient debut ancien ou club d'origine non termine : F.C. Lorient
+- Tomás Cuello (Atlético-MG) -> Atlético Tucumán debut ancien ou club d'origine non termine : Atlético Tucumán
+- Dennis Johnsen (Palermo) -> Ajax Amsterdam debut ancien ou club d'origine non termine : AFC Ajax
+- Elliot Watt (Samsunspor) -> Wolverhampton Wanderers debut ancien ou club d'origine non termine : Wolverhampton Wanderers F.C.
+- Haruya Ide (Vissel Kobe) -> JEF United Ichihara-Chiba debut ancien ou club d'origine non termine : JEF United Chiba
+- Hannes Delcroix (FC Lugano) -> Anderlecht debut ancien ou club d'origine non termine : R.S.C. Anderlecht
+- Raoul Petretta (SV Darmstadt 98) -> FC Basel debut ancien ou club d'origine non termine : FC Basel
+- Carlos Vinícius (Grêmio) -> Napoli debut ancien ou club d'origine non termine : SSC Napoli
+- Efraín Orona (Santos) -> Pachuca debut ancien ou club d'origine non termine : CF Pachuca
+- Adam Bareiro (Boca Juniors) -> River Plate debut ancien ou club d'origine non termine : Club Atlético River Plate
+- Jørgen Strand Larsen (Crystal Palace) -> Wolverhampton Wanderers debut ancien ou club d'origine non termine : Wolverhampton Wanderers F.C.
+- Iago (São Paulo) -> FC Augsburg debut ancien ou club d'origine non termine : FC Augsburg
+- Zhang Huachen (Dalian Yingbo) -> Shanghai Port debut ancien ou club d'origine non termine : Shanghai Port F.C.
+- Yang Liyu (BEIJING GUOAN) -> Chengdu Rongcheng debut ancien ou club d'origine non termine : Guangzhou F.C.
+- Madallah Al-Olayan (Al Ettifaq) -> Al Hilal debut ancien ou club d'origine non termine : Al Hilal SFC
+- Kei Chinen (Yokohama F. Marinos) -> Kawasaki Frontale debut ancien ou club d'origine non termine : Kawasaki Frontale
+- Riyadh Sharahili (Neom SC) -> Abha debut ancien ou club d'origine non termine : Abha
+- Dylan Vente (Heerenveen) -> Feyenoord Rotterdam debut ancien ou club d'origine non termine : Feyenoord Rotterdam
+- Yoshitake Suzuki (Fagiano Okayama) -> FC Tokyo debut ancien ou club d'origine non termine : FC Tokyo
+- Takuya Uchida (Nagoya Grampus) -> FC Tokyo debut ancien ou club d'origine non termine : FC Tokyo
+- Towa Yamane (Fagiano Okayama) -> Cerezo Osaka debut ancien ou club d'origine non termine : Cerezo Osaka
+- Dani Raba (Valencia) -> Villarreal debut ancien ou club d'origine non termine : Villarreal CF
+- Pedrinho (Shakhtar Donetsk) -> Corinthians debut ancien ou club d'origine non termine : S.C. Corinthians Paulista
+- Liu Ruofan (Shanghai Port) -> Shanghai Shenhua debut ancien ou club d'origine non termine : Shanghai Shenhua F.C.
+- Kristoffer Zachariassen (Ferencvaros) -> Sarpsborg 08 debut ancien ou club d'origine non termine : Sarpsborg 08 FF
+- Nicolás Domínguez (Nottingham Forest) -> Vélez Sarsfield debut ancien ou club d'origine non termine : Club Atlético Vélez Sarsfield
+- Guzmán Corujo (San Lorenzo) -> Nacional debut ancien ou club d'origine non termine : Club Nacional de Football
+- Vitão (Flamengo) -> Palmeiras debut ancien ou club d'origine non termine : Sociedade Esportiva Palmeiras
+- Chidera Ejuke (Sevilla) -> Antwerp debut ancien ou club d'origine non termine : Royal Antwerp F.C.
+- Felix Beijmo (F.C. København) -> Brommapojkarna debut ancien ou club d'origine non termine : IF Brommapojkarna
+- Fabio Rojas (Comerciantes Unidos) -> Alianza Lima debut ancien ou club d'origine non termine : Club Alianza Lima
+- Gonzalo Goñi (Platense) -> Boca Juniors debut ancien ou club d'origine non termine : Boca Juniors
+
+## unclear (1307)
+
+- Régis Gurtner (Lens) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Wu Wei (Zhejiang Professional FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Tianjin Tianhai F.C.
+- Josh Magennis (Stevenage) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Kilmarnock F.C.
+- Paul Delecroix (Dijon FCO) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Chamois Niortais F.C.
+- Ben Amos (Burnley) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Agustín Farías (Universidad Católica) ->  club actuel hors jeu mais appartenance au club de la base non terminee : C.D. Palestino
+- Robin Himmelmann (Karlsruher SC) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Mamadou Loum (Sporting Gijón) ->  club actuel hors jeu mais appartenance au club de la base non terminee : S.C. Braga B
+- Fernando Zampedri (Universidad Católica) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Rosario Central
+- Javier Castro (Cádiz) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AD Alcorcón
+- Edgar González (CD Sabadell) ->  club actuel hors jeu mais appartenance au club de la base non terminee : RCD Espanyol B
+- Darren Keet (Durban City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : K.V. Kortrijk
+- Ricardo Márquez (Águilas Doradas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Millonarios
+- Mathieu Gorgelin (Lens) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Le Havre AC
+- Markus Pink (Wolfsberger) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SV Mattersburg
+- Milton Casco (Atlético Nacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bolivia
+- Luke Ayling (Middlesbrough) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bristol City F.C.
+- Michael Frey (Antwerp) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Luzern
+- Emanuel Olivera (Independiente Santa Fe) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Boca Unidos, Club Atlético Colón
+- Michael Sollbauer (SV Josko Ried) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Wolfsberger AC
+- Benjamin Leroy (Lorient) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- James Shea (Luton Town) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AFC Wimbledon, Luton Town F.C.
+- Bobby De Cordova-Reid (Leicester City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bristol City F.C.
+- Cláudio Ramos (FC Porto) ->  club actuel hors jeu mais appartenance au club de la base non terminee : CD Tondela
+- Pietro Terracciano (AC Milan) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Empoli FC, U.S. Salernitana 1919
+- Matteo Grandi (Venezia) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AC Cesena
+- Léo Pereira (Flamengo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Athletico Paranaense
+- Wang Gang (BEIJING GUOAN) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Guizhou Renhe F.C.
+- Carl Piergianni (Stevenage) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Boston United F.C.
+- Ignacio Arce (Deportivo Riestra) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Crucero del Norte Mutual Club
+- Juan Escobar (Melgar) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sportivo Luqueño
+- Lars Unnerstall (FC Twente) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Fortuna Düsseldorf
+- Daniel Batz (Borussia Mönchengladbach) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SV Elversberg
+- Guillermo Allison (Querétaro) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cruz Azul
+- Steven Berghuis (Ajax Amsterdam) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Pavao Pervan (VfL Wolfsburg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : LASK Linz
+- Fernando de Paul (Colo Colo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Universidad de Chile, San Luis de Quillota
+- Jordy Clasie (AZ Alkmaar) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Brendan Hamill (Melbourne Victory) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Western Sydney Wanderers FC
+- Jordan Obita (Hibernian) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Marcos López (F.C. København) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Reno 1868 FC
+- Ashley Palmer (York City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Buxton F.C., Droylsden F.C., Stockport County F.C.
+- Portu (Girona) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sevilla FC
+- Kal Naismith (Luton Town) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Portsmouth F.C.
+- Gerrit Nauber (Go Ahead Eagles) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sportfreunde Lotte
+- Sonny Bradley (Lincoln City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Luton Town F.C.
+- Grant Kekana (Mamelodi Sundowns) ->  club actuel hors jeu mais appartenance au club de la base non terminee : University of Pretoria F.C.
+- Nahki Wells (Luton Town) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Rodrigo Ely (Almería) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Rob Schoofs (Union St.-Gilloise) ->  club actuel hors jeu mais appartenance au club de la base non terminee : KAA Gent
+- Jordan Clark (Luton Town) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Shrewsbury Town F.C.
+- Joe Newell (Hibernian) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Rotherham United F.C.
+- Dimitri Foulquier (Valencia) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Granada CF
+- Ondrej Kolar (Slavia Prague) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FK Varnsdorf
+- Rani Khedira (1. FC Union Berlin) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Bill Tuiloma (Wellington Phoenix FC) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Cameron Howieson (Auckland FC) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Markus Kolke (Werder Bremen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Viktoria Aschaffenburg
+- Harold Rivera (Atlético Junior) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Jaguares de Córdoba
+- Darío Denis (Cerro) ->  club actuel hors jeu mais appartenance au club de la base non terminee : C.A. Bella Vista, Centro Atlético Fénix
+- Gonzalo Freitas (Montevideo Wanderers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Liverpool F.C. (Montevideo)
+- Donovan Léon (Abha) ->  club actuel hors jeu mais appartenance au club de la base non terminee : French Guiana football team, Stade Brestois 29
+- Leandro Zazpe (Montevideo Wanderers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Centro Atlético Fénix
+- Frederik Ronnow (1. FC Union Berlin) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Fabricio Formiliano (Montevideo Wanderers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Newell's Old Boys
+- Álvaro Montero (Boca Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Millonarios
+- Patrick Bamford (Sheffield United) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Pedro Bigas (Elche) ->  club actuel hors jeu mais appartenance au club de la base non terminee : UD Las Palmas
+- Conor Townsend (West Bromwich Albion) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Scunthorpe United F.C.
+- John Egan (Hull City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Gillingham F.C.
+- Louis Thompson (Stevenage) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Norwich City F.C., Swindon Town F.C.
+- Robin Pröpper (FC Twente) ->  club actuel hors jeu mais appartenance au club de la base non terminee : De Graafschap, Heracles Almelo
+- Julián Fernández (Atlético Tucumán) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atletico All Boys
+- Timo Becker (Schalke 04) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Rot-Weiss Essen
+- Jesse Joronen (Palermo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Brescia Calcio
+- Stiven Tapiero (Aucas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Atlético de Cali
+- Jhonny Vidales (Melgar) ->  club actuel hors jeu mais appartenance au club de la base non terminee : C.S. Marítimo, Sport Huancayo
+- Ahmed Al-Kassar (Al Qadsiah) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Al-Feiha FC
+- Li Shuai (Shanghai Port) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Dalian Professional F.C.
+- Frank Acheampong (Dalian Yingbo) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Rodrigo Aliendro (Vélez Sarsfield) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Chacarita Juniors
+- Erik Godoy (Argentinos Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Tigre
+- Jordy Croux (Yokohama F. Marinos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Willem II
+- John Edison García (Águilas Doradas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cúcuta Deportivo
+- Cephas Malele (Dalian Yingbo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Al-Tai FC
+- Óliver Torres (Monterrey) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Goro Kawanami (Fagiano Okayama) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Albirex Niigata
+- Adrien Thomasson (Stade Rennais) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Nantes
+- Lawrence Shankland (Rangers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : St. Mirren F.C.
+- Yaw Yeboah (Qingdao Hainiu) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Tobias Müller (1. FC Magdeburg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hallescher FC
+- Mathieu Michel (Montpellier) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Nîmes Olympique
+- Juan Pablo Vigón (Tigres UANL) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Chiapas F.C.
+- Numa Lavanchy (FC Sion) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Lausanne-Sport
+- Felipe Gallegos (Auckland FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Necaxa
+- Michael Brouwer (Sparta Rotterdam) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Heracles Almelo
+- Conor McGrandles (Lincoln City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Norwich City F.C.
+- Kevin Akpoguma (Frosinone) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Fortuna Düsseldorf
+- Rui Silva (Sporting CP) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Jamal Lowe (Sheffield Wednesday) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hampton & Richmond Borough F.C.
+- Neal Maupay (Marseille) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Aldo Rocha (Atlas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club León
+- Birger Verstraete (OH Leuven) ->  club actuel hors jeu mais appartenance au club de la base non terminee : K.V. Kortrijk, KAA Gent
+- Saulo Decarli (Grasshoppers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Eintracht Braunschweig
+- Edoardo Goldaniga (Como) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Ridgeciano Haps (Venezia) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Erick Castillo (Alianza Lima) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Barcelona S.C.
+- José Sá (Wolverhampton Wanderers) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- John Souttar (Rangers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Heart of Midlothian F.C.
+- Aaron Calver (Auckland FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sydney FC
+- Wes Burns (Leicester City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bristol City F.C., Fleetwood Town F.C.
+- Frank Lozano (Águilas Doradas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Boyacá Chicó F.C.
+- Ruben Aguilar (Lens) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AJ Auxerre
+- Cristian Bordacahar (Melgar) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ferro Carril Oeste
+- Alejandro Duarte (Alianza Lima) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Deportivo Llacuabamba
+- Marcel Engelhardt (Holstein Kiel) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Eintracht Braunschweig
+- Lorenzo Montipò (Venezia) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Novara Calcio, Siena FC
+- Sondre Tronstad (SK Brann) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FK Haugesund
+- Matías Fernández (Colo Colo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Santiago Wanderers
+- Federico Di Francesco (Catanzaro) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ars et Labor Ferrara Calcio, Lanciano Calcio 1920
+- Viljar Vevatne (Viking FK) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bryne FK
+- Brandon Peterson (Kaizer Chiefs) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cape Town Spurs F.C.
+- Agustín García Basso (Universidad Católica) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Sportivo Belgrano
+- Alexis Zapata (Independiente Santa Fe) ->  club actuel hors jeu mais appartenance au club de la base non terminee : A.C. Perugia Calcio
+- Cristian Arango (Atlético Nacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Envigado Fútbol Club, Valencia CF Mestalla
+- Kenan Karaman (Schalke 04) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Matías Sen (Comerciantes Unidos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Villa San Carlos
+- Sean Klaiber (VfL Bochum) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Dordrecht, FC Utrecht
+- Maximilian Rohr (SV Elversberg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Carl Zeiss Jena
+- Juan Cruz Randazzo (Deportivo Riestra) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Arsenal Fútbol Club
+- Scott McKenna (Dinamo Zagreb) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ayr United F.C.
+- Tashreeq Morris (Durban City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cape Town Spurs F.C.
+- Luke O'Nien (Sunderland) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Wycombe Wanderers F.C.
+- Jordan Lefort (Angers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Amiens SC
+- Amari'i Bell (Charlton Athletic) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Fleetwood Town F.C.
+- Lewis Smith (Aberdeen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hamilton Academical F.C.
+- Birger Meling (F.C. København) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Stabæk Fotball
+- Alberto (Castellón) ->  club actuel hors jeu mais appartenance au club de la base non terminee : C.D. Tenerife
+- Alexis Cossio (Comerciantes Unidos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Sporting Cristal
+- Hassane Kamara (Udinese) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Yeferson Soteldo (Fluminense) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Zamora F.C.
+- Max Lowe (Sheffield Wednesday) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Shrewsbury Town F.C.
+- Adam Armstrong (Wolverhampton Wanderers) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Nicky Cadden (Hibernian) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Motherwell F.C.
+- Érick Aguirre (Monterrey) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Morelia
+- Andre De Jong (Orlando Pirates) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Real Kings F.C.
+- Ben Pearson (Stoke City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Preston North End F.C.
+- Carlton Morris (Derby County) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hamilton Academical F.C., Norwich City F.C.
+- Matías Ramírez (Águilas Doradas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ferro Carril Oeste, Godoy Cruz Antonio Tomba
+- Marco Ilaimaharitra (Standard Liege) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Sochaux-Montbéliard
+- Frankie Kent (Oxford United) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Colchester United F.C.
+- Max O'Leary (West Bromwich Albion) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bristol City F.C., Kidderminster Harriers F.C.
+- Milton Céliz (Deportivo Riestra) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Juan Aurich
+- Lisandro Magallán (Vélez Sarsfield) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Defensa y Justicia
+- Christian Mafla (Independiente Santa Fe) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Atlético Bucaramanga
+- Danielzinho (São Paulo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Boa Esporte Clube
+- Jonathan Gradit (Lens) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Stade Malherbe Caen, Tours FC
+- Alan Browne (Sunderland) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Preston North End F.C.
+- Tchê Tchê (Vasco da Gama) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Boa Esporte Clube
+- Rafael Ratão (Shanghai Shenhua) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Luverdense Esporte Clube
+- Mauricio Lemos (Peñarol) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Rubin Kazan, UD Las Palmas
+- Williams Riveros (Universitario) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Delfín Sporting Club
+- Benito Raman (KV Mechelen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : KAA Gent
+- Alexis Martín Arias (Nacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club de Gimnasia y Esgrima La Plata
+- Jeff Hardeveld (Telstar) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Utrecht, Heracles Almelo
+- Martín Benítez (Atlético Tucumán) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Independiente
+- Fernando Gorriarán (Tigres UANL) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Brayan Cortés (Argentinos Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Deportes Iquique
+- Tino Casali (VfL Bochum) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FK Austria Wien
+- Antonio Sivera (Alavés) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Valencia CF Mestalla
+- Myenty Abena (Gaziantep FK) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Spartak Moscow
+- Wu Xinghan (Tianjin Jinmen Tiger) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Shandong Taishan F.C.
+- Otávio (Fluminense) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Athletico Paranaense
+- Sho Inagaki (Nagoya Grampus) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ventforet Kofu
+- Ricardo Chávez (Monterrey) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Juárez
+- Álvaro Madrid (Colo Colo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Everton de Viña del Mar
+- Guilherme Schettine (Tianjin Jinmen Tiger) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Athletico Paranaense
+- Li Songyi (Shanghai Shenhua) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Shandong Taishan F.C.
+- Eric Smith (St. Pauli) ->  club actuel hors jeu mais appartenance au club de la base non terminee : IFK Norrköping, IFK Norrköping FK, KAA Gent
+- Leonardo Heredia (Platense) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Plaza Colonia
+- Fredy (Çorum FK) ->  club actuel hors jeu mais appartenance au club de la base non terminee : C.R.D. Libolo
+- Joachim Soltvedt (SK Brann) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sogndal Fotball
+- Scott Wright (Birmingham City) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Janik Bachmann (Schalke 04) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hannover 96
+- Remi Matthews (Crystal Palace) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Norwich City F.C.
+- Jordan Houghton (Stevenage) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Milton Keynes Dons F.C.
+- Kristoffer Ajer (Brentford) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Kilmarnock F.C.
+- Maximilian Wittek (VfL Bochum) ->  club actuel hors jeu mais appartenance au club de la base non terminee : TSV 1860 München
+- Eric Remedi (Peñarol) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Bingourou Kamara (Lorient) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Tours FC
+- Jeff King (York City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Prescot Cables F.C., St. Mirren F.C.
+- Gabriel Compagnucci (Atlético Tucumán) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Belgrano
+- Kevin Minda (Melgar) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Liga Deportiva Universitaria de Quito
+- Rúben Neves (Al Hilal) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Fábio Abreu (BEIJING GUOAN) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Mattia Finotto (Carrarese) ->  club actuel hors jeu mais appartenance au club de la base non terminee : A.C. Sambonifacese
+- Asger Sørensen (F.C. København) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Red Bull Salzburg
+- Lucas Rodríguez (Nacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : C.A. Rentistas
+- Lars Jorgen Salvesen (Derby County) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Strømsgodset TF
+- Dumisani Msibi (Golden Arrows) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Witbank Spurs F.C.
+- Conor Chaplin (Leicester City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Portsmouth F.C.
+- Philippe Rommens (Ferencvaros) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Jong PSV
+- Jason Kerr (Hibernian) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Queen of the South F.C.
+- Mathieu Maertens (SC Cambuur) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cercle Brugge K.S.V.
+- Jean Butez (Como) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Royal Excel Mouscron
+- Florian Le Joncour (SV Elversberg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : En Avant de Guingamp, Stade Malherbe Caen, US Concarneau
+- Lubambo Musonda (1. FC Magdeburg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Gandzasar-Kapan FC
+- Omar Alderete (Sunderland) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club de Gimnasia y Esgrima La Plata
+- Benjaloud Youssouf (Sochaux) ->  club actuel hors jeu mais appartenance au club de la base non terminee : US Orléans
+- Alan Mozo (Pachuca) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Pumas UNAM
+- Carlos Coronel (São Paulo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Liefering, Philadelphia Union II
+- Jáder Obrian (Independiente Santa Fe) ->  club actuel hors jeu mais appartenance au club de la base non terminee : América de Cali
+- Marcinho (Kawasaki Frontale) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Fortaleza E.C.
+- Lisandro Alzugaray (Universitario) ->  club actuel hors jeu mais appartenance au club de la base non terminee : CD San José
+- Marcos Peano (RAAL La Louvière) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Unión de Santa Fe
+- Dario Melnjak (Hajduk Split) ->  club actuel hors jeu mais appartenance au club de la base non terminee : K.S.C. Lokeren Oost-Vlaanderen
+- Okan Kocuk (Samsunspor) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bursaspor
+- Jostein Gundersen (Bodo/Glimt) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Tromsø IL
+- Luuk Brouwers (Heerenveen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Den Bosch
+- Mats Deijl (Feyenoord Rotterdam) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Den Bosch
+- Sebastián Prieto (Argentinos Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Temperley
+- Carlens Arcus (Angers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : ES Troyes AC, RC Haïtien
+- Gerrit Holtmann (VfL Bochum) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Eintracht Braunschweig, Eintracht Braunschweig II
+- Mateus (Nagoya Grampus) ->  club actuel hors jeu mais appartenance au club de la base non terminee : RB Omiya Ardija
+- Vincent Marchetti (Paris FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : A.C. Ajaccio
+- Jorge Segura (FC Zürich) ->  club actuel hors jeu mais appartenance au club de la base non terminee : América de Cali
+- Alex Palmer (Ipswich Town) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Kidderminster Harriers F.C.
+- Lawrence Ati Zigi (St. Gallen) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Luciano Sánchez (Argentinos Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Independiente Rivadavia
+- Camilo Cándido (Nacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Rampla Juniors Football Club
+- Waldemar Anton (Borussia Dortmund) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Tim Skarke (1. FC Union Berlin) ->  club actuel hors jeu mais appartenance au club de la base non terminee : 1. FC Heidenheim 1846
+- Luca Marseiler (SV Darmstadt 98) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SpVgg Unterhaching
+- Pablo Sabbag (Cerezo Osaka) ->  club actuel hors jeu mais appartenance au club de la base non terminee : CD Tondela
+- Horacio Tijanovich (Central Córdoba (Santiago del Estero)) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club de Gimnasia y Esgrima La Plata
+- Rémy Descamps (Lyon) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Nantes
+- Yohan Demoncy (Sochaux) ->  club actuel hors jeu mais appartenance au club de la base non terminee : US Orléans
+- Luka Lochoshvili (FC Cologne) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Dinamo Tbilisi
+- Samuel Yohou (Le Mans) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Jonathan Mexique (Sochaux) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cercle Brugge K.S.V.
+- Niklas Kolbe (Hertha Berlin) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SSV Ulm 1846 Fußball
+- David Turnbull (Cardiff City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Motherwell F.C.
+- Oliver Abildgaard (Sampdoria) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AaB Fodbold, Rubin Kazan
+- Nahuel Estévez (Palermo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Comunicaciones F.C.
+- Pablo Rosario (FC Porto) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Almere City FC
+- Lassana Coulibaly (Lecce) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SC Bastia
+- Éverson (Atlético-MG) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ceará Sporting Club
+- Mehmet Umut Nayir (Trabzonspor) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ankaraspor, Yeni Malatyaspor
+- Martin Ove Roseth (Viking FK) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sogndal Fotball
+- Xavier Lenogue (Boulogne) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AJ Auxerre
+- Thabo Nodada (Durban City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Mpumalanga Black Aces F.C.
+- Manuel Capasso (Atlas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Aldosivi
+- Daniel Arzani (Ferencvaros) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Macarthur FC
+- Marcus Edwards (Burnley) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Excelsior Rotterdam
+- Duván Vergara (Racing Club) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Envigado Fútbol Club
+- Yuri Ribeiro (Blackburn Rovers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : S.L. Benfica B
+- Gautier Larsonneur (Saint-Étienne) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Stade Brestois 29
+- Etienne Vaessen (FC Groningen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : RKC Waalwijk
+- Bruno Rodrigues (Cruzeiro) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Athletico Paranaense
+- Juan Álvarez (San Lorenzo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Banfield
+- Callum McCowatt (Silkeborg IF) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Auckland City FC
+- James McGarry (Wellington Phoenix FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Melbourne Knights Football Club, Wellington Phoenix FC Reserves
+- Alan Cervantes (América) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club León
+- Marcelo Allende (Mamelodi Sundowns) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Necaxa, Club de Deportes Santa Cruz
+- Alan Franco (Tigres UANL) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Independiente
+- Lamine Fomba (Servette) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AJ Auxerre
+- Ousmane Diakite (West Bromwich Albion) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Liefering
+- Boubacar Traoré (Wolverhampton Wanderers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Metz
+- Reeve Frosler (Kaizer Chiefs) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bidvest Wits F.C.
+- Reinildo Mandava (Sunderland) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AD Fafe
+- Dean David (Yokohama F. Marinos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Maccabi Haifa F.C.
+- Jamal Salim (Richards Bay FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Al-Merrikh SC
+- Linton Maina (FC Cologne) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hannover 96
+- Mitchell van Bergen (Sparta Rotterdam) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SBV Vitesse
+- James Penrice (Rangers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Partick Thistle F.C.
+- Callum Brittain (Middlesbrough) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Milton Keynes Dons F.C.
+- Scott Wharton (Blackburn Rovers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cambridge United F.C.
+- Frank Thierry Boya (Tijuana) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Royal Excel Mouscron
+- Patson Daka (Hamburg SV) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Nchanga Rangers F.C., Power Dynamos F.C.
+- Aliou Dieng (Valencia) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Al Ahly SC
+- Julián Quiñones (Al Qadsiah) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Lobos de la BUAP
+- Matthieu Udol (Lens) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Metz
+- Nicolas Kocik (Le Mans) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Valenciennes F.C.
+- Alessandro Confente (Pisa) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AS Reggina 1914
+- Zhang Yuning (BEIJING GUOAN) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SBV Vitesse
+- Milton Valenzuela (Atlas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Independiente
+- Nicolás Sansotre (Deportivo Riestra) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Almagro
+- Lucas Di Yorio (Santos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Aldosivi
+- Facundo Cambeses (Racing Club) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Banfield
+- Tomás Molina (Argentinos Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Huracán
+- Xie Pengfei (Shanghai Shenhua) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Jiangsu F.C.
+- Feng Zhuoyi (Chengdu Rongcheng) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Henan F.C.
+- Mirahmetjan Muzepper (Chengdu Rongcheng) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Henan F.C.
+- Chi Zhongguo (BEIJING GUOAN) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Yanbian Funde F.C.
+- Che Shiwei (Qingdao Hainiu) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hebei F.C.
+- Frederik Tingager (AGF) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Odense Boldklub
+- Iván Rojas (Águilas Doradas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Envigado Fútbol Club
+- Kasey Palmer (Luton Town) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Huddersfield Town A.F.C.
+- Iván López (Deportivo Riestra) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ferro Carril Oeste
+- Wilter Ayoví (Comerciantes Unidos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Independiente del Valle
+- Guillermo May (Melbourne Victory) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Deportivo Fabril
+- Claudio Bravo (Argentinos Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Banfield
+- Igor (Santos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Associação Atlética Ponte Preta
+- Nicola Mosti (Catanzaro) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Empoli FC
+- Maximiliano Lovera (Independiente Santa Fe) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Rosario Central
+- Hiroto Goya (JEF United Ichihara-Chiba) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Rony (Santos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Athletico Paranaense
+- Gonzalo Escobar (Santos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Colón, Club Atlético Temperley
+- Artur (São Paulo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Red Bull Bragantino
+- Yuta Kamiya (Fagiano Okayama) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Shonan Bellmare
+- Ylber Ramadani (Çorum FK) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Partizani Tirana
+- Alfons Sampsted (Go Ahead Eagles) ->  club actuel hors jeu mais appartenance au club de la base non terminee : IF Sylvia, IFK Norrköping, IFK Norrköping FK, Landskrona BoIS, Þór Akureyri
+- Mitsuki Saito (Kyoto Sanga) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Shonan Bellmare
+- Kei Ishikawa (Shimizu S-Pulse) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Vegalta Sendai
+- Marius Funk (VfB Stuttgart) ->  club actuel hors jeu mais appartenance au club de la base non terminee : VfB Stuttgart II
+- Mark Brink Christensen (FC Nordsjælland) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Esbjerg fB
+- Mathías Villasanti (Grêmio) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cerro Porteño
+- Timo Hübers (FC Cologne) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hannover 96
+- Lucas Höler (SC Freiburg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : 1. FSV Mainz 05 II
+- Emre Demir (Alanyaspor) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Kayserispor
+- José Luis Rodríguez (Real Oviedo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FK Crvena zvezda
+- Tomás Alarcón (Colo Colo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : O'Higgins F.C.
+- Jair Amador Silos (Eibar) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sociedad Deportiva Huesca
+- Maarten Paes (Ajax Amsterdam) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Li Hailong (Qingdao Hainiu) ->  club actuel hors jeu mais appartenance au club de la base non terminee : S.C.U. Torreense
+- Erick Wiemberg (Colo Colo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Deportes Valdivia
+- Lukas Malicsek (SV Josko Ried) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Admira Wacker
+- Dylan Bronn (Servette) ->  club actuel hors jeu mais appartenance au club de la base non terminee : KAA Gent
+- Ezequiel Piovi (Estudiantes de La Plata) ->  club actuel hors jeu mais appartenance au club de la base non terminee : A.C.R. Messina
+- Gastón Suso (Atlético Tucumán) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Godoy Cruz Antonio Tomba
+- Yuki Nogami (Nagoya Grampus) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Yokohama FC
+- Brandon Thomas-Asante (Coventry City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Milton Keynes Dons F.C.
+- Serdar Dursun (Gaziantep FK) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Alfie Jones (Middlesbrough) ->  club actuel hors jeu mais appartenance au club de la base non terminee : St. Mirren F.C.
+- Li Yang (Chengdu Rongcheng) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Vitória S.C.
+- Gijs Smal (Feyenoord Rotterdam) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Volendam
+- Harry Pickering (Blackburn Rovers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Crewe Alexandra F.C.
+- Ethan Pinnock (Coventry City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Forest Green Rovers F.C.
+- Ryan Yates (Nottingham Forest) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Barrow A.F.C., Shrewsbury Town F.C.
+- Youssef Maleh (Lecce) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AC Cesena
+- Akin Famewo (Bolton Wanderers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Norwich City F.C.
+- Agustín Canobbio (Fluminense) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Athletico Paranaense
+- Sam Kersten (Heerenveen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Den Bosch
+- Jon Mellish (Wigan Athletic) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Carlisle United F.C.
+- Arthur Read (York City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Luton Town F.C.
+- Lewis Freestone (Stevenage) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Peterborough United F.C.
+- Todd Cantwell (Blackburn Rovers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Norwich City F.C.
+- Max Aarons (AFC Bournemouth) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Norwich City F.C.
+- Juan Brunetta (Tigres UANL) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Godoy Cruz Antonio Tomba
+- Kjell Scherpen (Ipswich Town) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Emmen
+- Juriën Gaari (Abha) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Kozakken Boys, RKC Waalwijk
+- Thibault De Smet (Paris FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : KAA Gent
+- Ben Wilmot (Stoke City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Watford F.C.
+- Ephron Mason-Clark (Coventry City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Barnet F.C.
+- Marco Farfan (Tigres UANL) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Filip Ugrinic (Valencia) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Luzern
+- Lachlan Brook (Auckland FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Adelaide United Football Club
+- Michal Sadílek (Slavia Prague) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Jong PSV
+- Warleson (Botafogo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cercle Brugge K.S.V.
+- Alberto Quiles Piosa (Tianjin Jinmen Tiger) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Recreativo de Huelva
+- Martijn Kaars (St. Pauli) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Volendam
+- Demba Thiam (Monza) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ars et Labor Ferrara Calcio
+- Liam Morrison (Queens Park Rangers) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Bryan Reynolds (Stade Rennais) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Bryan Lasme (Schalke 04) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Sochaux-Montbéliard
+- Felix Horn Myhre (West Bromwich Albion) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Vålerenga Fotball
+- Marino Arzamendia (Deportivo Riestra) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Olimpia
+- Gianfranco Chávez (Alianza Lima) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Sporting Cristal
+- Ross Stewart (Swansea City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : St. Mirren F.C.
+- Gastón Togni (Platense) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Independiente
+- Alberto Dossena (Como) ->  club actuel hors jeu mais appartenance au club de la base non terminee : A.C. Perugia Calcio, Siena FC
+- Víctor Méndez (Colo Colo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Unión Española
+- Akinari Kawazura (Mito Hollyhock) ->  club actuel hors jeu mais appartenance au club de la base non terminee : RB Omiya Ardija
+- Liu Junshuai (Qingdao Hainiu) ->  club actuel hors jeu mais appartenance au club de la base non terminee : S.C.U. Torreense
+- Diego Lainez (Tigres UANL) ->  club actuel hors jeu mais appartenance au club de la base non terminee : S.C. Braga
+- Yang Shuai (Shanghai Shenhua) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Chongqing Liangjiang Athletic F.C.
+- Martin Frese (Hellas Verona) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Boldklubben Frem
+- Facundo Labandeira (Montevideo Wanderers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : C.A. Progreso
+- Julien Masson (Sochaux) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Valenciennes F.C.
+- Nahuel Arena (Cerro) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Godoy Cruz Antonio Tomba
+- Francis de Vries (Auckland FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Flint City Bucks, IFK Värnamo, Nyköpings BIS
+- Gabriel Strefezza (Palermo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ars et Labor Ferrara Calcio
+- Hugo Vetlesen (Club Brugge) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Stabæk Fotball
+- Ola Brynhildsen (Bodo/Glimt) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Stabæk Fotball
+- Lukas Daschner (St. Gallen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : MSV Duisburg
+- Gao Tianyi (Shanghai Shenhua) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Jiangsu F.C.
+- Matteo Gabbia (AC Milan) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Villareal
+- Franco Pardo (Santos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Belgrano
+- Louis Yamaguchi (Kawasaki Frontale) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Extremadura UD
+- Luís Maximiano (Neom SC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Granada CF
+- Ali Al-Asmari (Al Shabab) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ohod Club
+- Thabo Cele (Mamelodi Sundowns) ->  club actuel hors jeu mais appartenance au club de la base non terminee : S.L. Benfica B
+- Florent Muslija (SC Freiburg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hannover 96
+- Japhet Tanganga (Sheffield United) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Millwall F.C.
+- Ren Komatsu (Vissel Kobe) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Blaublitz Akita
+- Ulrich Meleke (Gaziantep FK) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Al Bataeh Club
+- Yanis Barka (Dijon FCO) ->  club actuel hors jeu mais appartenance au club de la base non terminee : A.S. Nancy-Lorraine
+- Mads Hedenstad Christiansen (AGF) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Lillestrøm SK
+- Samuel Mráz (Servette) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Empoli FC, FK Senica
+- Tosin Aiyegun (Lorient) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FK Ventspils
+- Melle Meulensteen (Go Ahead Eagles) ->  club actuel hors jeu mais appartenance au club de la base non terminee : RKC Waalwijk
+- René Renner (Wolfsberger) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Wacker Innsbruck
+- Giorgi Chakvetadze (Udinese) ->  club actuel hors jeu mais appartenance au club de la base non terminee : KAA Gent
+- Brighton Labeau (FC Thun) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Mauro Júnior (PSV Eindhoven) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Jong PSV
+- Nicky Souren (SC Cambuur) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Roda JC Kerkrade
+- Luke McCowan (Celtic) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ayr United F.C.
+- Harvey Knibbs (Charlton Athletic) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cambridge United F.C.
+- Danel Sinani (Sampdoria) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Norwich City F.C.
+- Brenden Aaronson (Leeds United) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Ethan Erhahon (Bolton Wanderers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : St. Mirren F.C.
+- Brandon Austin (Tottenham Hotspur) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Pasquale Mazzocchi (Venezia) ->  club actuel hors jeu mais appartenance au club de la base non terminee : A.C. Perugia Calcio, Parma Calcio 1913
+- Goduine Koyalipou (Lens) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Chamois Niortais F.C.
+- Grégoire Coudert (Burnley) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Tours FC
+- Jack Iredale (Hibernian) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Perth Glory FC
+- Guillermo Paiva (Atlético Junior) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Zamora F.C.
+- Miguel Merentiel (Boca Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : El Tanque Sisley
+- Herbert Bockhorn (1. FC Magdeburg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SV Werder Bremen II
+- Kjetil Haug (Go Ahead Eagles) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sogndal Fotball
+- Mohamed Kanno (Al Hilal) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Michael Cooper (Sheffield United) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Plymouth Argyle F.C.
+- Ben House (Lincoln City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Swindon Town F.C.
+- Joshua Key (Swansea City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Exeter City F.C.
+- Harrison Burrows (Sheffield United) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Peterborough United F.C.
+- Christoph Klarer (Birmingham City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SKN St. Pölten
+- Haashim Domingo (Durban City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Raufoss Fotball
+- Tommy St. Jago (KV Mechelen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Utrecht
+- Gianluca Busio (Venezia) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sporting Kansas City II
+- Miguel Atienza (Leganés) ->  club actuel hors jeu mais appartenance au club de la base non terminee : CF Fuenlabrada
+- Óscar Valentín (Rayo Vallecano) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Rayo Vallecano B
+- Gideon Mensah (FC Cologne) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Red Bull Salzburg
+- Justo Giani (Universidad Católica) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Quilmes Atlético Club
+- Christos Mandas (Lazio) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Braian Oyola (Aucas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Atlanta
+- Francisco González (Tijuana) ->  club actuel hors jeu mais appartenance au club de la base non terminee : O'Higgins F.C.
+- Yacine Adli (Al Shabab) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Girondins de Bordeaux
+- Illan Meslier (Arsenal) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Koki Saito (Queens Park Rangers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Yokohama FC
+- Elijah Just (Swansea City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AC Horsens
+- Gabriel Brazão (Santos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Parma Calcio 1913
+- Thomas Carrique (FC Andorra) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Girondins de Bordeaux
+- Roger Brugué (Levante) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Gimnàstic de Tarragona, UE Figueres
+- Lennard Maloney (Mainz) ->  club actuel hors jeu mais appartenance au club de la base non terminee : 1. FC Heidenheim 1846
+- Simone Canestrelli (Pisa) ->  club actuel hors jeu mais appartenance au club de la base non terminee : U.C. AlbinoLeffe
+- Luis Ingolotti (Atlético Tucumán) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Aldosivi
+- Joshua Kitolano (Bodo/Glimt) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Odds BK
+- Vitinho (Botafogo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cercle Brugge K.S.V.
+- Ben Lhassine Kone (Frosinone) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Cosenza Calcio
+- Timo Stavitski (Mjällby AIF) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Stade Malherbe Caen
+- Oliver Steurer (SV Josko Ried) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Rot-Weiss Essen
+- George Sykes-Kenworthy (York City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bradford City A.F.C.
+- Ciaron Brown (Oxford United) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Wealdstone F.C.
+- Walter Scott (Wellington Phoenix FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Perth Glory FC
+- Felippe Cardoso (Zhejiang Professional FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Associação Atlética Ponte Preta
+- Louis D'Arrigo (Melbourne Victory) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Adelaide United Football Club
+- Odin Bjørtuft (Bodo/Glimt) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Odds BK
+- Ola Solbakken (FC Nordsjælland) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ranheim Fotball
+- Gastón Lodico (Racing Club) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Lanús
+- Francisco Álvarez (Argentinos Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : San Martín de San Juan
+- Júnior Santos (Botafogo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Associação Atlética Ponte Preta
+- Adrián Mora (Atlas) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Toluca FC
+- Johan Carbonero (Internacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Once Caldas
+- Marco Imperiale (Catanzaro) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Empoli FC, Siena FC
+- Takumi Nagura (V-Varen Nagasaki) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Ryukyu Okinawa
+- Temma Matsuda (Kyoto Sanga) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Shonan Bellmare
+- Rodrigo Garro (Corinthians) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Instituto Atlético Central Córdoba
+- André Silva (São Paulo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Rio Ave F.C.
+- Jorge Murrugarra (Universitario) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Deportivo Coopsol
+- Dawhan (BEIJING GUOAN) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Centro Sportivo Alagoano
+- Cao Yongjing (BEIJING GUOAN) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Guizhou Renhe F.C.
+- Sun Guowen (Zhejiang Professional FC) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Abduhamit Abdugheni (BEIJING GUOAN) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Jiangsu F.C.
+- Jordan Beyer (Burnley) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Fortuna Düsseldorf
+- Cristian Cásseres Jr. (Toulouse) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Red Bull New York II
+- Kaj de Rooij (Real Valladolid) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Eindhoven
+- Vladimir Loroña (Tigres UANL) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Puebla F.C.
+- Paul Jaeckel (1. FC Magdeburg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SpVgg Greuther Fürth
+- Daam Foulon (Antwerp) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sportkring Beveren
+- Kevin Sessa (Hertha Berlin) ->  club actuel hors jeu mais appartenance au club de la base non terminee : 1. FC Heidenheim 1846
+- Matheus Bueno (Kashima Antlers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Coritiba F.C.
+- Edwin Herrera (Atlético Junior) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Independiente Santa Fe
+- Evert Linthorst (Go Ahead Eagles) ->  club actuel hors jeu mais appartenance au club de la base non terminee : VVV-Venlo
+- Jari Vlak (Castellón) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Volendam
+- Torbjørn Heggem (Bologna) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Ranheim Fotball
+- Filippo Ranocchia (Palermo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : A.C. Perugia Calcio
+- Fatih Kaya (Samsunspor) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Ingolstadt 04
+- Raffael Behounek (Wolfsberger) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SV Horn
+- Kayne Ramsay (Charlton Athletic) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Southampton F.C. Academy
+- Teddy Bouriaud (Stade Laval) ->  club actuel hors jeu mais appartenance au club de la base non terminee : A.S. Nancy-Lorraine
+- Costinha (Brighton & Hove Albion) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Valentin Antov (Monza) ->  club actuel hors jeu mais appartenance au club de la base non terminee : PFC CSKA Sofia
+- Adam Jakobsen (Castellón) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Vejle Boldklub
+- Stjepan Radeljic (Dinamo Zagreb) ->  club actuel hors jeu mais appartenance au club de la base non terminee : HNK Rijeka
+- Jean Patric (Vissel Kobe) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Septemvri Sofia PFC
+- Tim Boss (SV Elversberg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SC Fortuna Köln
+- Tobias Mohr (Standard Liege) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SpVgg Greuther Fürth
+- Nikki Havenaar (Union St.-Gilloise) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SV Horn
+- Amos Pieper (Werder Bremen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Arminia Bielefeld
+- Loreintz Rosier (Abha) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Vitória S.C. B
+- Santiago Ormeño (Montevideo Wanderers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club León
+- Alessandro Di Pardo (Sampdoria) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Juventus F.C. Next Gen
+- Charles Vanhoutte (Feyenoord Rotterdam) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Antoine Bernier (Royal Charleroi SC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : RFC Seraing
+- Malcom Edjouma (Qingdao Hainiu) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Samuele Ricci (Como) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Empoli FC
+- Lewis Miller (Blackburn Rovers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Central Coast Mariners FC
+- Adrián de la Fuente (Levante) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Real Madrid Castilla
+- Randy Nteka (Rayo Vallecano) ->  club actuel hors jeu mais appartenance au club de la base non terminee : CF Fuenlabrada
+- Cameron Devlin (Rangers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sydney FC
+- Jeisson Quiñones (Yokohama F. Marinos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Bogotá F.C.
+- Sem Steijn (Feyenoord Rotterdam) ->  club actuel hors jeu mais appartenance au club de la base non terminee : ADO Den Haag
+- Augustus Kargbo (Blackburn Rovers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : F.C. Crotone
+- Sakarias Opsahl (SK Brann) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Vålerengens IF
+- Nordin Bakker (FC Midtjylland) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Volendam
+- Makhtar Gueye (Shanghai Shenhua) ->  club actuel hors jeu mais appartenance au club de la base non terminee : RWDM Brussels
+- Yalcin Kayan (Samsunspor) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Göztepe S.K.
+- Himad Abdelli (Marseille) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Le Havre AC
+- Abdel Abqar (Getafe) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Málaga CF
+- Fabian Kunze (Kaiserslautern) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Arminia Bielefeld
+- Leonardo Marchi (Central Córdoba (Santiago del Estero)) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Arsenal Fútbol Club
+- Jacopo Segre (Palermo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Piacenza Calcio
+- Mariano Bracamonte (Deportivo Riestra) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Deportivo Morón
+- Mike Eerdhuijzen (KV Mechelen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Volendam
+- James Hill (AFC Bournemouth) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Fleetwood Town F.C.
+- Ewoud Pletinckx (OH Leuven) ->  club actuel hors jeu mais appartenance au club de la base non terminee : S.V. Zulte Waregem
+- John Tolkin (Holstein Kiel) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Julián Araujo (AFC Bournemouth) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Brayan Castrillón (Atlético Junior) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Deportivo Independiente Medellín
+- Milan van Ewijk (Coventry City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : ADO Den Haag
+- Justin de Haas (Valencia) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Jong AZ
+- Ryan Teague (KV Mechelen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sydney FC
+- Ezequiel Bullaude (Santos) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Godoy Cruz Antonio Tomba
+- Juan Requena (Universitario) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Newell's Old Boys
+- Federico Bonini (Almería) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Virtus Entella
+- Álvaro Valles (Real Betis) ->  club actuel hors jeu mais appartenance au club de la base non terminee : UD Las Palmas Atlético
+- Aaron Hickey (Brentford) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Heart of Midlothian F.C.
+- David Nemeth (St. Pauli) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SV Mattersburg
+- Konstantinos Tzolakis (Hull City) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Marco Carnesecchi (Atalanta) ->  club actuel hors jeu mais appartenance au club de la base non terminee : AC Cesena
+- Alexander Bernabei (Internacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Lanús
+- Yuta Higuchi (Kashima Antlers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sagan Tosu
+- Keita Takahata (V-Varen Nagasaki) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Oita Trinita
+- Gonzalo Lencina (Platense) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Belgrano
+- Zuriko Davitashvili (Saint-Étienne) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Dinamo Tbilisi, Rubin Kazan
+- Sebastián Cáceres (Celta Vigo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Liverpool F.C. (Montevideo)
+- Emiliano Ancheta (Nacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Danubio F.C.
+- Alan García (Montevideo Wanderers) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Danubio F.C.
+- Godson Kyeremeh (Red Star FC 93) ->  club actuel hors jeu mais appartenance au club de la base non terminee : F.C. Annecy, Stade Malherbe Caen
+- Thore Baardsen Pedersen (SK Brann) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FK Haugesund
+- Adonis Preciado (Tijuana) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Mushuc Runa Sporting Club
+- Macklin Freke (Melbourne City FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Brisbane Roar FC
+- Yoshinori Suzuki (Kyoto Sanga) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Oita Trinita
+- Gan Chao (Chengdu Rongcheng) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Guizhou Renhe F.C.
+- Aníbal Moreno (River Plate) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Newell's Old Boys
+- Huang Jiahui (Tianjin Jinmen Tiger) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Dalian Professional F.C.
+- He Yupeng (BEIJING GUOAN) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Dalian Professional F.C.
+- Ma Zhen (Shanghai Shenhua) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Tianjin Tianhai F.C.
+- Alan Velasco (Boca Juniors) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Independiente
+- Tao Qianglong (Zhejiang Professional FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Hebei F.C.
+- Waleed Al-Ahmed (Al Qadsiah) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Al-Faisaly FC
+- Rodrigo Villagra (Internacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Rosario Central
+- Bryang Kayo (OH Leuven) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Loudoun United FC, Orange County SC
+- Gaga Slonina (Chelsea) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Facundo Batista (Peñarol) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Chiasso
+- Hicham Boudaoui (Nice) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Paradou AC
+- Vetle Dragsnes (SK Brann) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Mjøndalen IF Fotball
+- Magnus Knudsen (AGF) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Rostov, Lillestrøm SK
+- Martín Barrios (Platense) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Racing Club de Montevideo
+- Alexandre Lauray (Le Mans) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Girondins de Bordeaux
+- Fali Candé (Sassuolo) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Atlético Clube de Portugal
+- Billy Mitchell (Sheffield Wednesday) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Millwall F.C.
+- Vitinho (Internacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Associação Ferroviária de Esportes
+- Santiago Pierotti (Lecce) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Atlético Colón
+- Nando Pijnaker (Auckland FC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Eastern Suburbs AFC
+- Maik Nawrocki (Lens) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SV Werder Bremen II
+- Jairo Concha (Universitario) ->  club actuel hors jeu mais appartenance au club de la base non terminee : CD Universidad San Martín
+- Khellven (Palmeiras) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Club Athletico Paranaense, Sociedade Esportiva, Recreativa e Cultural Guarani
+- Amir Saipi (Castellón) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Schaffhausen
+- Christian Olivares (St. Louis CITY SC) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Real Monarchs
+- Felix Correia (Sevilla) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Jong AZ
+- Adam Idah (Swansea City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Norwich City F.C.
+- Fuchi Honda (Kyoto Sanga) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Sagan Tosu
+- Gabriel Segal (D.C. United) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Loudoun United FC
+- Giorgi Guliashvili (Racing Santander) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FK Sarajevo
+- Paulinho (Internacional) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Boavista F.C.
+- Philip Otele (FC Basel) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Al-Wahda S.C.C.
+- Michael Svoboda (Brighton & Hove Albion) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SV Schwechat
+- Andrew Omobamidele (Anderlecht) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Norwich City F.C.
+- Philippe Paulin Keny (FC Zürich) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Tours FC
+- João Ferreira (Saint-Étienne) ->  club actuel hors jeu mais appartenance au club de la base non terminee : S.L. Benfica B
+- Adil Aouchiche (Schalke 04) ->  toutes les appartenances sont terminees mais pas celle du club de la base
+- Ruben Roosken (Oxford United) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Emmen
+- Woyo Coulibaly (Leicester City) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Le Havre AC
+- Jamie Leweling (VfB Stuttgart) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SpVgg Greuther Fürth
+- Alexander Nollenberger (1. FC Magdeburg) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FV Illertissen
+- Marcel Hoffmeier (SC Paderborn 07) ->  club actuel hors jeu mais appartenance au club de la base non terminee : SV Lippstadt 08
+- Filip Bilbija (Derby County) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Ingolstadt 04
+- Antonios Papadopoulos (FC Lugano) ->  club actuel hors jeu mais appartenance au club de la base non terminee : Stuttgarter Kickers
+- Ringo Meerveld (Heerenveen) ->  club actuel hors jeu mais appartenance au club de la base non terminee : FC Den Bosch
+
+## noclub (4241)
+
+- Marlon de Jesús (UTC) ->  club de la base sans identifiant Wikidata fiable
+- Liam Rose (Macarthur FC) ->  club de la base sans identifiant Wikidata fiable
+- Andrew Hughes (Preston North End) ->  club de la base sans identifiant Wikidata fiable
+- Cristopher Toselli (Universidad de Chile) ->  club de la base sans identifiant Wikidata fiable
+- Nery Veloso (Deportes Concepcion) ->  club de la base sans identifiant Wikidata fiable
+- Wang Peng (Qingdao West Coast) ->  club de la base sans identifiant Wikidata fiable
+- Manuel Fernández (Coquimbo Unido) ->  club de la base sans identifiant Wikidata fiable
+- Martín Cáceres (Juventud) ->  club de la base sans identifiant Wikidata fiable
+- Alfonso Parot (Deportes Limache) ->  club de la base sans identifiant Wikidata fiable
+- Matt Smith (Newport County) ->  club de la base sans identifiant Wikidata fiable
+- Richard Smallwood (Bristol Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Joaquin Larrivey (Deportes Concepcion) ->  club de la base sans identifiant Wikidata fiable
+- Joe Day (Cheltenham Town) ->  club de la base sans identifiant Wikidata fiable
+- Ignacio Fernández (Gimnasia La Plata) ->  club de la base sans identifiant Wikidata fiable
+- Julián López (Defensa y Justicia) ->  club de la base sans identifiant Wikidata fiable
+- Marco Sala (US Avellino) ->  club de la base sans identifiant Wikidata fiable
+- Luis Arce (UTC) ->  club de la base sans identifiant Wikidata fiable
+- Santiago González (Sporting Cristal) ->  club de la base sans identifiant Wikidata fiable
+- Ángel Di María (Rosario Central) ->  club de la base sans identifiant Wikidata fiable
+- Gökhan Gül (Amed SFK) ->  club de la base sans identifiant Wikidata fiable
+- Leonardo Sigali (Aldosivi) ->  club de la base sans identifiant Wikidata fiable
+- Felipe Pardo (Alianza FC) ->  club de la base sans identifiant Wikidata fiable
+- Alexandre Mendy (Al Faisaly) ->  club de la base sans identifiant Wikidata fiable
+- Ched Evans (Fleetwood Town) ->  club de la base sans identifiant Wikidata fiable
+- Bradley Grobler (Stellenbosch) ->  club de la base sans identifiant Wikidata fiable
+- Joe Williams (Bristol City) ->  club de la base sans identifiant Wikidata fiable
+- Justin Smith (Eldense) ->  club de la base sans identifiant Wikidata fiable
+- Sebastián Sosa (Juventud) ->  club de la base sans identifiant Wikidata fiable
+- Diego Churín (Sarmiento (Junín)) ->  club de la base sans identifiant Wikidata fiable
+- Luiz Gustavo (Athletico-PR) ->  club de la base sans identifiant Wikidata fiable
+- Éver Banega (Defensa y Justicia) ->  club de la base sans identifiant Wikidata fiable
+- Marco Ruben (Rosario Central) ->  club de la base sans identifiant Wikidata fiable
+- Albert Adomah (Walsall) ->  club de la base sans identifiant Wikidata fiable
+- Jhon Murillo (América de Cali) ->  club de la base sans identifiant Wikidata fiable
+- Paul Mullin (Rotherham United) ->  club de la base sans identifiant Wikidata fiable
+- Danovis Banguero (Millonarios) ->  club de la base sans identifiant Wikidata fiable
+- Kener Arce (Técnico Universitario) ->  club de la base sans identifiant Wikidata fiable
+- Pablo Lavandeira (Atlético Grau) ->  club de la base sans identifiant Wikidata fiable
+- Garath McCleary (Gillingham) ->  club de la base sans identifiant Wikidata fiable
+- Milan Djuric (Cremonese) ->  club de la base sans identifiant Wikidata fiable
+- Fernando Tobio (Barracas Central) ->  club de la base sans identifiant Wikidata fiable
+- Yoshimar Yotún (Sporting Cristal) ->  club de la base sans identifiant Wikidata fiable
+- Ezequiel Muñoz (Gimnasia (Mendoza)) ->  club de la base sans identifiant Wikidata fiable
+- Geoffrey Lembet (AS Nancy Lorraine) ->  club de la base sans identifiant Wikidata fiable
+- Christian Cueva (Sport Boys) ->  club de la base sans identifiant Wikidata fiable
+- Danilo Lerda (Albion FC) ->  club de la base sans identifiant Wikidata fiable
+- Simone Colombi (Virtus Entella) ->  club de la base sans identifiant Wikidata fiable
+- Brice Maubleu (Pau) ->  club de la base sans identifiant Wikidata fiable
+- Damián Martínez (Barracas Central) ->  club de la base sans identifiant Wikidata fiable
+- Damián Fernández (Defensa y Justicia) ->  club de la base sans identifiant Wikidata fiable
+- Sergi Gómez (Alverca) ->  club de la base sans identifiant Wikidata fiable
+- Carlos Bacca (Deportivo Cali) ->  club de la base sans identifiant Wikidata fiable
+- Álex Suárez (Las Palmas) ->  club de la base sans identifiant Wikidata fiable
+- Daniel Cataño (Independiente Medellín) ->  club de la base sans identifiant Wikidata fiable
+- Ahmed Kashi (Annecy) ->  club de la base sans identifiant Wikidata fiable
+- Christian Brüls (Waasland-Beveren) ->  club de la base sans identifiant Wikidata fiable
+- César Rigamonti (Gimnasia (Mendoza)) ->  club de la base sans identifiant Wikidata fiable
+- Andrea Seculin (Arezzo) ->  club de la base sans identifiant Wikidata fiable
+- Maicon (Coritiba) ->  club de la base sans identifiant Wikidata fiable
+- Jordan Bowery (Mansfield Town) ->  club de la base sans identifiant Wikidata fiable
+- Eduardo Salvio (Lanús) ->  club de la base sans identifiant Wikidata fiable
+- Cristian Olivera (Bahia) ->  club de la base sans identifiant Wikidata fiable
+- Gabriel Arias (Newell's Old Boys) ->  club de la base sans identifiant Wikidata fiable
+- Bart Vriends (Adelaide United) ->  club de la base sans identifiant Wikidata fiable
+- Paul McGinn (Motherwell) ->  club de la base sans identifiant Wikidata fiable
+- Sergio Padt (FC Utrecht) ->  club de la base sans identifiant Wikidata fiable
+- Marlon Pack (Portsmouth) ->  club de la base sans identifiant Wikidata fiable
+- Mauro Díaz (Universidad Católica (Quito)) ->  club de la base sans identifiant Wikidata fiable
+- Aaron Connolly (Leyton Orient) ->  club de la base sans identifiant Wikidata fiable
+- Danny Andrew (Fleetwood Town) ->  club de la base sans identifiant Wikidata fiable
+- Iván Marcone (Independiente) ->  club de la base sans identifiant Wikidata fiable
+- Arquímedes Figuera (UTC) ->  club de la base sans identifiant Wikidata fiable
+- Diego Moreno (Independiente Medellín) ->  club de la base sans identifiant Wikidata fiable
+- Sebastián Gómez (Coritiba) ->  club de la base sans identifiant Wikidata fiable
+- Jack Payne (Colchester United) ->  club de la base sans identifiant Wikidata fiable
+- Jordan Gibson (Crewe Alexandra) ->  club de la base sans identifiant Wikidata fiable
+- Javier Aquino (FC Juárez) ->  club de la base sans identifiant Wikidata fiable
+- Tom Aldred (Brisbane Roar) ->  club de la base sans identifiant Wikidata fiable
+- Matías Pisano (Deportivo Pasto) ->  club de la base sans identifiant Wikidata fiable
+- Ralf Seuntjens (Lommel SK) ->  club de la base sans identifiant Wikidata fiable
+- Leandro Chichizola (Modena) ->  club de la base sans identifiant Wikidata fiable
+- Lucas Castro (Aldosivi) ->  club de la base sans identifiant Wikidata fiable
+- Janio Posito (Juan Pablo II) ->  club de la base sans identifiant Wikidata fiable
+- Will Grigg (Chesterfield) ->  club de la base sans identifiant Wikidata fiable
+- Rhyan Grant (Sydney FC) ->  club de la base sans identifiant Wikidata fiable
+- Marc Mateu (Tenerife) ->  club de la base sans identifiant Wikidata fiable
+- Brayan Angulo (Deportivo Moquegua) ->  club de la base sans identifiant Wikidata fiable
+- Andy Cook (Grimsby Town) ->  club de la base sans identifiant Wikidata fiable
+- Hiroshi Ibusuki (Western Sydney Wanderers) ->  club de la base sans identifiant Wikidata fiable
+- Gastón Ramírez (Boston River) ->  club de la base sans identifiant Wikidata fiable
+- Ivan Marconi (Virtus Entella) ->  club de la base sans identifiant Wikidata fiable
+- Anselmo Ramon (Goiás) ->  club de la base sans identifiant Wikidata fiable
+- Nick Viergever (PEC Zwolle) ->  club de la base sans identifiant Wikidata fiable
+- Misael Dávila (Deportes Concepcion) ->  club de la base sans identifiant Wikidata fiable
+- Diego Novoa (Atlético Bucaramanga) ->  club de la base sans identifiant Wikidata fiable
+- Marquinhos Gabriel (Vila Nova) ->  club de la base sans identifiant Wikidata fiable
+- Rodrigo Odriozola (Huachipato) ->  club de la base sans identifiant Wikidata fiable
+- Avilés Hurtado (Deportivo Cali) ->  club de la base sans identifiant Wikidata fiable
+- James Belshaw (Notts County) ->  club de la base sans identifiant Wikidata fiable
+- Edson Aubert (FC Cajamarca) ->  club de la base sans identifiant Wikidata fiable
+- Luca Caldirola (Benevento) ->  club de la base sans identifiant Wikidata fiable
+- Jesús Gallardo (Toluca) ->  club de la base sans identifiant Wikidata fiable
+- Jean Carlos Blanco (Manta F.C.) ->  club de la base sans identifiant Wikidata fiable
+- José David Moya (Deportivo Cali) ->  club de la base sans identifiant Wikidata fiable
+- Ivo Pinto (Fortuna Sittard) ->  club de la base sans identifiant Wikidata fiable
+- Tom Bradshaw (Rotherham United) ->  club de la base sans identifiant Wikidata fiable
+- Ruben Gabrielsen (Lillestrom) ->  club de la base sans identifiant Wikidata fiable
+- Declan John (St Mirren) ->  club de la base sans identifiant Wikidata fiable
+- Ben Osborn (Stockport County) ->  club de la base sans identifiant Wikidata fiable
+- Hugo Nervo (Huracán) ->  club de la base sans identifiant Wikidata fiable
+- Jonathan Benítez (Palestino) ->  club de la base sans identifiant Wikidata fiable
+- Tom Naylor (Chesterfield) ->  club de la base sans identifiant Wikidata fiable
+- Fredrik Gulbrandsen (Lillestrom) ->  club de la base sans identifiant Wikidata fiable
+- Zander Clark (Heart of Midlothian) ->  club de la base sans identifiant Wikidata fiable
+- Willian Maranhão (Vila Nova) ->  club de la base sans identifiant Wikidata fiable
+- Renato Ibarra (Mushuc Runa) ->  club de la base sans identifiant Wikidata fiable
+- Matty James (Wrexham) ->  club de la base sans identifiant Wikidata fiable
+- Joe Edwards (Plymouth Argyle) ->  club de la base sans identifiant Wikidata fiable
+- Omar Campos (Cruz Azul) ->  club de la base sans identifiant Wikidata fiable
+- Dardo Miloc (Barracas Central) ->  club de la base sans identifiant Wikidata fiable
+- Augusto Max (Gimnasia La Plata) ->  club de la base sans identifiant Wikidata fiable
+- Dominik Schmid (RB Salzburg) ->  club de la base sans identifiant Wikidata fiable
+- Loris Benito (Estrela) ->  club de la base sans identifiant Wikidata fiable
+- Anderson Plata (Deportivo Pereira) ->  club de la base sans identifiant Wikidata fiable
+- Diego Armas (Técnico Universitario) ->  club de la base sans identifiant Wikidata fiable
+- Luis Rojas (Universidad de Concepción) ->  club de la base sans identifiant Wikidata fiable
+- Vincent Sasso (Le Havre AC) ->  club de la base sans identifiant Wikidata fiable
+- Francesco Bardi (Mantova) ->  club de la base sans identifiant Wikidata fiable
+- Danny Batth (Millwall) ->  club de la base sans identifiant Wikidata fiable
+- Andreas Weimann (Cheltenham Town) ->  club de la base sans identifiant Wikidata fiable
+- Juan Palma (Boyacá Chicó FC) ->  club de la base sans identifiant Wikidata fiable
+- Carlos Henao (Jaguares de Córdoba) ->  club de la base sans identifiant Wikidata fiable
+- Leonardo Gil (Huracán) ->  club de la base sans identifiant Wikidata fiable
+- Filippo Costa (Vicenza) ->  club de la base sans identifiant Wikidata fiable
+- Nathaniel Mendez-Laing (Milton Keynes Dons) ->  club de la base sans identifiant Wikidata fiable
+- Giovanni Augusto (Chapecoense) ->  club de la base sans identifiant Wikidata fiable
+- Omar Beckles (Gillingham) ->  club de la base sans identifiant Wikidata fiable
+- Anthony Moris (Al Khaleej) ->  club de la base sans identifiant Wikidata fiable
+- Rómulo Otero (Criciúma) ->  club de la base sans identifiant Wikidata fiable
+- Cristian Palacios (Everton CD) ->  club de la base sans identifiant Wikidata fiable
+- Seamus Conneely (Accrington Stanley) ->  club de la base sans identifiant Wikidata fiable
+- Cris Martínez (Huachipato) ->  club de la base sans identifiant Wikidata fiable
+- Joshua King (Al Khaleej) ->  club de la base sans identifiant Wikidata fiable
+- Jayden Stockley (AFC Wimbledon) ->  club de la base sans identifiant Wikidata fiable
+- Ryan Tafazolli (Swindon Town) ->  club de la base sans identifiant Wikidata fiable
+- Joel Robles (Estoril) ->  club de la base sans identifiant Wikidata fiable
+- Camilo Mayada (Deportivo Maldonado) ->  club de la base sans identifiant Wikidata fiable
+- Scott Bain (Falkirk) ->  club de la base sans identifiant Wikidata fiable
+- Kenny McLean (Norwich City) ->  club de la base sans identifiant Wikidata fiable
+- Simone Verdi (Benevento) ->  club de la base sans identifiant Wikidata fiable
+- Kadeem Harris (Gillingham) ->  club de la base sans identifiant Wikidata fiable
+- Yorleys Mena (Llaneros FC) ->  club de la base sans identifiant Wikidata fiable
+- Guillermo Pacheco (Cobresal) ->  club de la base sans identifiant Wikidata fiable
+- Carlos Izquierdoz (Lanús) ->  club de la base sans identifiant Wikidata fiable
+- Aleksandar Dragovic (Austria Vienna) ->  club de la base sans identifiant Wikidata fiable
+- Joe Shaughnessy (Newcastle Jets) ->  club de la base sans identifiant Wikidata fiable
+- Michael Hoyos (Sporting Cristal) ->  club de la base sans identifiant Wikidata fiable
+- Rogelio Funes Mori (Universidad de Concepción) ->  club de la base sans identifiant Wikidata fiable
+- Oliver Norwood (Stockport County) ->  club de la base sans identifiant Wikidata fiable
+- Rafael Caroca (Huachipato) ->  club de la base sans identifiant Wikidata fiable
+- Luciano Pons (Atlético Bucaramanga) ->  club de la base sans identifiant Wikidata fiable
+- Luke Garbutt (Salford City) ->  club de la base sans identifiant Wikidata fiable
+- Lee Nicholls (Preston North End) ->  club de la base sans identifiant Wikidata fiable
+- Marcelo Carné (Cuiabá) ->  club de la base sans identifiant Wikidata fiable
+- Luciano Castan (Criciúma) ->  club de la base sans identifiant Wikidata fiable
+- Eduard Bello (Deportivo Cali) ->  club de la base sans identifiant Wikidata fiable
+- Joe McDonnell (AFC Wimbledon) ->  club de la base sans identifiant Wikidata fiable
+- Óscar Opazo (Everton CD) ->  club de la base sans identifiant Wikidata fiable
+- Pablo Parra (Universidad de Concepción) ->  club de la base sans identifiant Wikidata fiable
+- Enzo Roco (Palestino) ->  club de la base sans identifiant Wikidata fiable
+- Brian Montenegro (Defensor Sporting) ->  club de la base sans identifiant Wikidata fiable
+- Ronnie Fernández (Palestino) ->  club de la base sans identifiant Wikidata fiable
+- Dixon Arroyo (Guayaquil City FC) ->  club de la base sans identifiant Wikidata fiable
+- Cristian Penilla (Alianza Atlético) ->  club de la base sans identifiant Wikidata fiable
+- Ángel Ledesma (Manta F.C.) ->  club de la base sans identifiant Wikidata fiable
+- Tiago Volpi (Red Bull Bragantino) ->  club de la base sans identifiant Wikidata fiable
+- Emerson Santos (América Mineiro) ->  club de la base sans identifiant Wikidata fiable
+- Leandro Sosa (Danubio) ->  club de la base sans identifiant Wikidata fiable
+- Sebastián Fernández (Danubio) ->  club de la base sans identifiant Wikidata fiable
+- Zhang Chengdong (Qingdao West Coast) ->  club de la base sans identifiant Wikidata fiable
+- Juan Cruz (Málaga) ->  club de la base sans identifiant Wikidata fiable
+- Lucas Sasha (Fortaleza) ->  club de la base sans identifiant Wikidata fiable
+- Ryan Leonard (Millwall) ->  club de la base sans identifiant Wikidata fiable
+- Simone Romagnoli (Empoli) ->  club de la base sans identifiant Wikidata fiable
+- Jack Grimmer (Wycombe Wanderers) ->  club de la base sans identifiant Wikidata fiable
+- Ollie Clarke (Swindon Town) ->  club de la base sans identifiant Wikidata fiable
+- Yeison Gordillo (Barracas Central) ->  club de la base sans identifiant Wikidata fiable
+- Curtis Nelson (Milton Keynes Dons) ->  club de la base sans identifiant Wikidata fiable
+- Lucas Mugni (Ceará) ->  club de la base sans identifiant Wikidata fiable
+- Sebastian Gallegos (Palestino) ->  club de la base sans identifiant Wikidata fiable
+- Henrikh Mkhitaryan (Internazionale) ->  club de la base sans identifiant Wikidata fiable
+- Nampalys Mendy (Metz) ->  club de la base sans identifiant Wikidata fiable
+- Antoni Sarcevic (Bradford City) ->  club de la base sans identifiant Wikidata fiable
+- Fainer Torijano (Deportivo Pasto) ->  club de la base sans identifiant Wikidata fiable
+- Frank Fabra (Independiente Medellín) ->  club de la base sans identifiant Wikidata fiable
+- Nicolás Gaitán (Aldosivi) ->  club de la base sans identifiant Wikidata fiable
+- André Geraldes (Casa Pia) ->  club de la base sans identifiant Wikidata fiable
+- Rafael Delgado (La Serena) ->  club de la base sans identifiant Wikidata fiable
+- Gabriel Graciani (Ñublense) ->  club de la base sans identifiant Wikidata fiable
+- Matías Zaldivia (Universidad de Chile) ->  club de la base sans identifiant Wikidata fiable
+- Tom Ince (Tranmere Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Pedro Velasco (Orense) ->  club de la base sans identifiant Wikidata fiable
+- Roberto Bochi (Aldosivi) ->  club de la base sans identifiant Wikidata fiable
+- Josué Pesqueira (Coritiba) ->  club de la base sans identifiant Wikidata fiable
+- Maxime Colin (Metz) ->  club de la base sans identifiant Wikidata fiable
+- Pedro Gallese (Deportivo Cali) ->  club de la base sans identifiant Wikidata fiable
+- Antonio Díaz (Universidad de Concepción) ->  club de la base sans identifiant Wikidata fiable
+- Zacharie Boucher (Troyes) ->  club de la base sans identifiant Wikidata fiable
+- Nick Powell (Bradford City) ->  club de la base sans identifiant Wikidata fiable
+- Stephen Kingsley (Heart of Midlothian) ->  club de la base sans identifiant Wikidata fiable
+- Murray Wallace (Huddersfield Town) ->  club de la base sans identifiant Wikidata fiable
+- Trent Sainsbury (Central Coast Mariners) ->  club de la base sans identifiant Wikidata fiable
+- Conor Thomas (Crewe Alexandra) ->  club de la base sans identifiant Wikidata fiable
+- Benjamin Büchel (FC Vaduz) ->  club de la base sans identifiant Wikidata fiable
+- Andy Yiadom (AFC Wimbledon) ->  club de la base sans identifiant Wikidata fiable
+- Tiago Sá (Braga) ->  club de la base sans identifiant Wikidata fiable
+- Davide Bariti (Virtus Entella) ->  club de la base sans identifiant Wikidata fiable
+- Bryan Rabello (O'Higgins) ->  club de la base sans identifiant Wikidata fiable
+- Luis Carabalí (Boyacá Chicó FC) ->  club de la base sans identifiant Wikidata fiable
+- Ángel Sepúlveda (Guadalajara) ->  club de la base sans identifiant Wikidata fiable
+- Luuk Koopmans (Fortuna Sittard) ->  club de la base sans identifiant Wikidata fiable
+- Tobias Kainz (TSV Hartberg) ->  club de la base sans identifiant Wikidata fiable
+- Onel Hernández (Port Vale) ->  club de la base sans identifiant Wikidata fiable
+- Scott Wootton (Perth Glory) ->  club de la base sans identifiant Wikidata fiable
+- Mustafa Yumlu (Erzurum BB) ->  club de la base sans identifiant Wikidata fiable
+- Osvaldo González (Universidad de Concepción) ->  club de la base sans identifiant Wikidata fiable
+- Wouter van der Steen (Willem II) ->  club de la base sans identifiant Wikidata fiable
+- Ryan Fraser (Macarthur FC) ->  club de la base sans identifiant Wikidata fiable
+- James Husband (Doncaster Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Mattia Valoti (Vicenza) ->  club de la base sans identifiant Wikidata fiable
+- Felix Klaus (SpVgg Greuther Fürth) ->  club de la base sans identifiant Wikidata fiable
+- Cauley Woodrow (Wycombe Wanderers) ->  club de la base sans identifiant Wikidata fiable
+- Connor Ripley (Swindon Town) ->  club de la base sans identifiant Wikidata fiable
+- Jhon Chancellor (Universidad Católica (Quito)) ->  club de la base sans identifiant Wikidata fiable
+- Cesar Fuentes (Deportes Limache) ->  club de la base sans identifiant Wikidata fiable
+- Romario Caicedo (Guayaquil City FC) ->  club de la base sans identifiant Wikidata fiable
+- Lucas Mancinelli (Deportivo Cuenca) ->  club de la base sans identifiant Wikidata fiable
+- Manuel De Luca (Cremonese) ->  club de la base sans identifiant Wikidata fiable
+- Sebastian Rodriguez (Danubio) ->  club de la base sans identifiant Wikidata fiable
+- Lorenzo Faravelli (Necaxa) ->  club de la base sans identifiant Wikidata fiable
+- Massadio Haidara (Kocaelispor) ->  club de la base sans identifiant Wikidata fiable
+- Rodrigo Rey (Independiente) ->  club de la base sans identifiant Wikidata fiable
+- Walter Chala (Manta F.C.) ->  club de la base sans identifiant Wikidata fiable
+- Augusto Solari (Unión (Santa Fe)) ->  club de la base sans identifiant Wikidata fiable
+- Salvador Ichazo (Independiente Medellín) ->  club de la base sans identifiant Wikidata fiable
+- Danilo Ortiz (Deportivo Pereira) ->  club de la base sans identifiant Wikidata fiable
+- Didier Moreno (Independiente Medellín) ->  club de la base sans identifiant Wikidata fiable
+- Leandro Maciel (Botafogo-SP) ->  club de la base sans identifiant Wikidata fiable
+- Simon Murray (Dundee) ->  club de la base sans identifiant Wikidata fiable
+- Mickey Demetriou (Crewe Alexandra) ->  club de la base sans identifiant Wikidata fiable
+- Luca Parodi (Virtus Entella) ->  club de la base sans identifiant Wikidata fiable
+- Cecilio Waterman (Universidad de Concepción) ->  club de la base sans identifiant Wikidata fiable
+- Guillermo de los Santos (Defensor Sporting) ->  club de la base sans identifiant Wikidata fiable
+- Mattijs Branderhorst (Fortuna Sittard) ->  club de la base sans identifiant Wikidata fiable
+- Storm Roux (Central Coast Mariners) ->  club de la base sans identifiant Wikidata fiable
+- Diego Zabala (Liverpool) ->  club de la base sans identifiant Wikidata fiable
+- Ryan Thomas (PEC Zwolle) ->  club de la base sans identifiant Wikidata fiable
+- Gastón Brugman (Modena) ->  club de la base sans identifiant Wikidata fiable
+- Rory McKenzie (Kilmarnock) ->  club de la base sans identifiant Wikidata fiable
+- Lucas Menossi (Unión (Santa Fe)) ->  club de la base sans identifiant Wikidata fiable
+- Miguel Trauco (Sport Boys) ->  club de la base sans identifiant Wikidata fiable
+- Daniel Borges (Mirassol) ->  club de la base sans identifiant Wikidata fiable
+- Matthias Maak (Austria Lustenau) ->  club de la base sans identifiant Wikidata fiable
+- Wang Tong (Shandong Taishan) ->  club de la base sans identifiant Wikidata fiable
+- Lawrence Thomas (Western Sydney Wanderers) ->  club de la base sans identifiant Wikidata fiable
+- Josh Scowen (Wycombe Wanderers) ->  club de la base sans identifiant Wikidata fiable
+- Sam Walker (Watford) ->  club de la base sans identifiant Wikidata fiable
+- Luis Segovia (Liga de Quito) ->  club de la base sans identifiant Wikidata fiable
+- Milan Borjan (Al Riyadh) ->  club de la base sans identifiant Wikidata fiable
+- Lukas Hinterseer (WSG Swarovski Tirol) ->  club de la base sans identifiant Wikidata fiable
+- Facundo Tealde (Deportivo Maldonado) ->  club de la base sans identifiant Wikidata fiable
+- Jonathan Galván (Instituto (Córdoba)) ->  club de la base sans identifiant Wikidata fiable
+- Leonardo Bittencourt (Energie Cottbus) ->  club de la base sans identifiant Wikidata fiable
+- Ellis Harrison (Bristol Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Francisco Meza (Llaneros FC) ->  club de la base sans identifiant Wikidata fiable
+- Trézéguet (Al Riyadh) ->  club de la base sans identifiant Wikidata fiable
+- Tom Nichols (Swindon Town) ->  club de la base sans identifiant Wikidata fiable
+- Javier Burrai (Millonarios) ->  club de la base sans identifiant Wikidata fiable
+- Marco Chiosa (Arezzo) ->  club de la base sans identifiant Wikidata fiable
+- Fernando Alarcón (Instituto (Córdoba)) ->  club de la base sans identifiant Wikidata fiable
+- Maxime Dupé (Nantes) ->  club de la base sans identifiant Wikidata fiable
+- John Stones (Internazionale) ->  club de la base sans identifiant Wikidata fiable
+- Elliott Hewitt (Mansfield Town) ->  club de la base sans identifiant Wikidata fiable
+- Jason Holt (St Johnstone) ->  club de la base sans identifiant Wikidata fiable
+- Luciano Cabral (Independiente) ->  club de la base sans identifiant Wikidata fiable
+- Raúl Ruidíaz (Atlético Grau) ->  club de la base sans identifiant Wikidata fiable
+- Stephen McLaughlin (Mansfield Town) ->  club de la base sans identifiant Wikidata fiable
+- Gastón Rodríguez (Montevideo City Torque) ->  club de la base sans identifiant Wikidata fiable
+- Gastón Silva (Progreso) ->  club de la base sans identifiant Wikidata fiable
+- Gabriel Cortez (Libertad (Ecuador)) ->  club de la base sans identifiant Wikidata fiable
+- Junior Sornoza (Independiente del Valle) ->  club de la base sans identifiant Wikidata fiable
+- Joris van Overeem (FC Utrecht) ->  club de la base sans identifiant Wikidata fiable
+- Antonio Briseño (Toluca) ->  club de la base sans identifiant Wikidata fiable
+- Paul Nardi (AJ Auxerre) ->  club de la base sans identifiant Wikidata fiable
+- George Evans (Burton Albion) ->  club de la base sans identifiant Wikidata fiable
+- Ibrahim Coulibaly (Clermont Foot) ->  club de la base sans identifiant Wikidata fiable
+- Vicente Fernández (Everton CD) ->  club de la base sans identifiant Wikidata fiable
+- Martín Rodríguez (Erzurum BB) ->  club de la base sans identifiant Wikidata fiable
+- Joshua Smits (Adelaide United) ->  club de la base sans identifiant Wikidata fiable
+- Samuel Radlinger (Austria Vienna) ->  club de la base sans identifiant Wikidata fiable
+- Jesé (Las Palmas) ->  club de la base sans identifiant Wikidata fiable
+- Jorge Arias (Millonarios) ->  club de la base sans identifiant Wikidata fiable
+- Michael Barrios (Once Caldas) ->  club de la base sans identifiant Wikidata fiable
+- Craig Sibbald (Falkirk) ->  club de la base sans identifiant Wikidata fiable
+- Diego Rubio (La Serena) ->  club de la base sans identifiant Wikidata fiable
+- Hugo González (Toluca) ->  club de la base sans identifiant Wikidata fiable
+- Jack Price (Shrewsbury Town) ->  club de la base sans identifiant Wikidata fiable
+- Michael Ihiekwe (Blackpool) ->  club de la base sans identifiant Wikidata fiable
+- Jak Alnwick (Huddersfield Town) ->  club de la base sans identifiant Wikidata fiable
+- Bouna Sarr (Metz) ->  club de la base sans identifiant Wikidata fiable
+- Patrick Bauer (Cambridge United) ->  club de la base sans identifiant Wikidata fiable
+- Matteo Bianchetti (Cremonese) ->  club de la base sans identifiant Wikidata fiable
+- Neill Byrne (Doncaster Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Kenny Lala (Brest) ->  club de la base sans identifiant Wikidata fiable
+- Daryl van Mieghem (ADO Den Haag) ->  club de la base sans identifiant Wikidata fiable
+- Facundo Callejo (Cusco FC) ->  club de la base sans identifiant Wikidata fiable
+- Juan Manuel Tévez (Cusco FC) ->  club de la base sans identifiant Wikidata fiable
+- Gwion Edwards (Exeter City) ->  club de la base sans identifiant Wikidata fiable
+- Alvaro Ampuero (Cusco FC) ->  club de la base sans identifiant Wikidata fiable
+- Laurent Jans (Waasland-Beveren) ->  club de la base sans identifiant Wikidata fiable
+- Valeri Qazaishvili (Shandong Taishan) ->  club de la base sans identifiant Wikidata fiable
+- Rodrigo Perea (Guayaquil City FC) ->  club de la base sans identifiant Wikidata fiable
+- Tom James (Bristol Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Massimo Luongo (Millwall) ->  club de la base sans identifiant Wikidata fiable
+- Stefano Scognamillo (Benevento) ->  club de la base sans identifiant Wikidata fiable
+- Armando Izzo (US Avellino) ->  club de la base sans identifiant Wikidata fiable
+- Sebastián Sosa (Everton CD) ->  club de la base sans identifiant Wikidata fiable
+- Eder Chaux (Independiente Medellín) ->  club de la base sans identifiant Wikidata fiable
+- Matteo Ricci (Ascoli) ->  club de la base sans identifiant Wikidata fiable
+- Bruno Varela (Al Hazem) ->  club de la base sans identifiant Wikidata fiable
+- Sam Hoskins (Northampton Town) ->  club de la base sans identifiant Wikidata fiable
+- Adrian Dabasse (AS Nancy Lorraine) ->  club de la base sans identifiant Wikidata fiable
+- Arthur Masuaku (Konyaspor) ->  club de la base sans identifiant Wikidata fiable
+- Fredy Hinestroza (Atlético Bucaramanga) ->  club de la base sans identifiant Wikidata fiable
+- Irven Ávila (Sporting Cristal) ->  club de la base sans identifiant Wikidata fiable
+- Francisco Pizzini (Emelec) ->  club de la base sans identifiant Wikidata fiable
+- William Pottker (Londrina) ->  club de la base sans identifiant Wikidata fiable
+- Benjamin Uphoff (TSV Eintracht Braunschweig) ->  club de la base sans identifiant Wikidata fiable
+- Leonardo Valencia (Deportes Limache) ->  club de la base sans identifiant Wikidata fiable
+- Wandisile Letlabika (Kruger United) ->  club de la base sans identifiant Wikidata fiable
+- Franco Fragapane (Unión (Santa Fe)) ->  club de la base sans identifiant Wikidata fiable
+- Paul Digby (Colchester United) ->  club de la base sans identifiant Wikidata fiable
+- Oliver Norburn (Oldham Athletic) ->  club de la base sans identifiant Wikidata fiable
+- Nicolás Pasquini (Sarmiento (Junín)) ->  club de la base sans identifiant Wikidata fiable
+- Igor Lichnovsky (Universidad de Chile) ->  club de la base sans identifiant Wikidata fiable
+- Coll Donaldson (Falkirk) ->  club de la base sans identifiant Wikidata fiable
+- Osvaldo Bosso (Ñublense) ->  club de la base sans identifiant Wikidata fiable
+- Dia Saba (Amed SFK) ->  club de la base sans identifiant Wikidata fiable
+- Marcus Fraser (St Mirren) ->  club de la base sans identifiant Wikidata fiable
+- Miguel Araujo (Sporting Cristal) ->  club de la base sans identifiant Wikidata fiable
+- Marcelo Díaz (Universidad de Chile) ->  club de la base sans identifiant Wikidata fiable
+- Max Crocombe (Millwall) ->  club de la base sans identifiant Wikidata fiable
+- Fernando Romero (Deportes Concepcion) ->  club de la base sans identifiant Wikidata fiable
+- Jamie Walker (Grimsby Town) ->  club de la base sans identifiant Wikidata fiable
+- Mádson (Novorizontino) ->  club de la base sans identifiant Wikidata fiable
+- Jed Wallace (Bristol City) ->  club de la base sans identifiant Wikidata fiable
+- Ricardo Esgaio (Gil Vicente) ->  club de la base sans identifiant Wikidata fiable
+- Ross Fitzsimons (Northampton Town) ->  club de la base sans identifiant Wikidata fiable
+- Samuel Stanton (St Johnstone) ->  club de la base sans identifiant Wikidata fiable
+- Jay Lynch (Fleetwood Town) ->  club de la base sans identifiant Wikidata fiable
+- Matty Pearson (Doncaster Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Connor Jennings (Tranmere Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Bobby Allain (Grenoble) ->  club de la base sans identifiant Wikidata fiable
+- Bryan Carrasco (Palestino) ->  club de la base sans identifiant Wikidata fiable
+- Eduardo Vargas (Universidad de Chile) ->  club de la base sans identifiant Wikidata fiable
+- Eduardo Brock (Novorizontino) ->  club de la base sans identifiant Wikidata fiable
+- Cole Stockton (Accrington Stanley) ->  club de la base sans identifiant Wikidata fiable
+- Tonny Vilhena (Willem II) ->  club de la base sans identifiant Wikidata fiable
+- Claudio Sepúlveda (Huachipato) ->  club de la base sans identifiant Wikidata fiable
+- Richard (Ceará) ->  club de la base sans identifiant Wikidata fiable
+- Rodrigo Dourado (FC Juárez) ->  club de la base sans identifiant Wikidata fiable
+- Leonardo Pico (Fortaleza CEIF) ->  club de la base sans identifiant Wikidata fiable
+- Niccolò Brighenti (Vicenza) ->  club de la base sans identifiant Wikidata fiable
+- Jefferson Orejuela (FC Cajamarca) ->  club de la base sans identifiant Wikidata fiable
+- Craig Goodwin (Adelaide United) ->  club de la base sans identifiant Wikidata fiable
+- Neri Bandiera (Cienciano del Cusco) ->  club de la base sans identifiant Wikidata fiable
+- Alejandro Hohberg (Cienciano del Cusco) ->  club de la base sans identifiant Wikidata fiable
+- Andy Vidal (Cusco FC) ->  club de la base sans identifiant Wikidata fiable
+- Rafael Guarderas (Atlético Grau) ->  club de la base sans identifiant Wikidata fiable
+- Rafael Carrascal (América de Cali) ->  club de la base sans identifiant Wikidata fiable
+- Will Vaulks (Tranmere Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Peng Xinli (Qingdao West Coast) ->  club de la base sans identifiant Wikidata fiable
+- Sam Finley (Tranmere Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Fernando Elizari (América Mineiro) ->  club de la base sans identifiant Wikidata fiable
+- Lucas Zelarayán (Belgrano (Córdoba)) ->  club de la base sans identifiant Wikidata fiable
+- Lee Evans (Northampton Town) ->  club de la base sans identifiant Wikidata fiable
+- Ian Lawlor (Crewe Alexandra) ->  club de la base sans identifiant Wikidata fiable
+- Maximiliano Meza (Independiente) ->  club de la base sans identifiant Wikidata fiable
+- George Honeyman (Blackpool) ->  club de la base sans identifiant Wikidata fiable
+- Lewis Thomas (Bristol City) ->  club de la base sans identifiant Wikidata fiable
+- Josh Murphy (Portsmouth) ->  club de la base sans identifiant Wikidata fiable
+- Miguel Parrales (Orense) ->  club de la base sans identifiant Wikidata fiable
+- Yesus Cabrera (Boyacá Chicó FC) ->  club de la base sans identifiant Wikidata fiable
+- Marcos Júnior (Cuiabá) ->  club de la base sans identifiant Wikidata fiable
+- Alex Grant (Newcastle Jets) ->  club de la base sans identifiant Wikidata fiable
+- Jhonder Cádiz (Wuhan Three Towns) ->  club de la base sans identifiant Wikidata fiable
+- Matías Catalán (Talleres (Córdoba)) ->  club de la base sans identifiant Wikidata fiable
+- Gonzalo Montes (Montevideo City Torque) ->  club de la base sans identifiant Wikidata fiable
+- Auremir (Náutico) ->  club de la base sans identifiant Wikidata fiable
+- Kévin Rodrigues (Genclerbirligi) ->  club de la base sans identifiant Wikidata fiable
+- Enzo Martínez (Gimnasia La Plata) ->  club de la base sans identifiant Wikidata fiable
+- Tang Miao (Shenzhen Xinpengcheng) ->  club de la base sans identifiant Wikidata fiable
+- Marcelo Ortiz (Audax Italiano) ->  club de la base sans identifiant Wikidata fiable
+- Ian Henderson (Rochdale) ->  club de la base sans identifiant Wikidata fiable
+- Sebastián Sáez (Unión La Calera) ->  club de la base sans identifiant Wikidata fiable
+- Carlos Eduardo (Mirassol) ->  club de la base sans identifiant Wikidata fiable
+- Matías Campos López (Unión La Calera) ->  club de la base sans identifiant Wikidata fiable
+- Leonel Nazareno (Leones) ->  club de la base sans identifiant Wikidata fiable
+- Pierce Sweeney (Cheltenham Town) ->  club de la base sans identifiant Wikidata fiable
+- Derik Osede (Deportivo Pasto) ->  club de la base sans identifiant Wikidata fiable
+- Omar Mascarell (Al Khaleej) ->  club de la base sans identifiant Wikidata fiable
+- Cristian Benavente (Sporting Cristal) ->  club de la base sans identifiant Wikidata fiable
+- Alex Gilbey (Milton Keynes Dons) ->  club de la base sans identifiant Wikidata fiable
+- Drey Wright (Dundee) ->  club de la base sans identifiant Wikidata fiable
+- Lucas Lima (Goiás) ->  club de la base sans identifiant Wikidata fiable
+- Aaron Tshibola (Kilmarnock) ->  club de la base sans identifiant Wikidata fiable
+- Will Norris (Salford City) ->  club de la base sans identifiant Wikidata fiable
+- Tommaso Cancellotti (US Avellino) ->  club de la base sans identifiant Wikidata fiable
+- Tatsuki Nara (Macarthur FC) ->  club de la base sans identifiant Wikidata fiable
+- Ramón Arias (Tigre) ->  club de la base sans identifiant Wikidata fiable
+- Bryan Oña (Técnico Universitario) ->  club de la base sans identifiant Wikidata fiable
+- Álvaro López (Albion FC) ->  club de la base sans identifiant Wikidata fiable
+- Renaud Ripart (Troyes) ->  club de la base sans identifiant Wikidata fiable
+- Luke Leahy (Wycombe Wanderers) ->  club de la base sans identifiant Wikidata fiable
+- Axel Werner (Rosario Central) ->  club de la base sans identifiant Wikidata fiable
+- Callum Paterson (Milton Keynes Dons) ->  club de la base sans identifiant Wikidata fiable
+- Héctor Villalba (Barcelona SC) ->  club de la base sans identifiant Wikidata fiable
+- Joe Ironside (Tranmere Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Jon Guthrie (Northampton Town) ->  club de la base sans identifiant Wikidata fiable
+- Bradley Dack (Gillingham) ->  club de la base sans identifiant Wikidata fiable
+- Deniz Turuc (Konyaspor) ->  club de la base sans identifiant Wikidata fiable
+- Tom Anderson (Shrewsbury Town) ->  club de la base sans identifiant Wikidata fiable
+- Federico Lanzillota (La Serena) ->  club de la base sans identifiant Wikidata fiable
+- Charlie Webster (Burton Albion) ->  club de la base sans identifiant Wikidata fiable
+- Ángelo Henríquez (La Serena) ->  club de la base sans identifiant Wikidata fiable
+- Rubén Duarte (Pumas UNAM) ->  club de la base sans identifiant Wikidata fiable
+- Piotr Zielinski (Internazionale) ->  club de la base sans identifiant Wikidata fiable
+- Mark O'Hara (Kilmarnock) ->  club de la base sans identifiant Wikidata fiable
+- Mosa Lebusa (Stellenbosch) ->  club de la base sans identifiant Wikidata fiable
+- Emiliano Rigoni (Belgrano (Córdoba)) ->  club de la base sans identifiant Wikidata fiable
+- Ibrahim Amadou (Chongqing Tonglianglong) ->  club de la base sans identifiant Wikidata fiable
+- Louis Schaub (Rapid Vienna) ->  club de la base sans identifiant Wikidata fiable
+- Davy Roef (KAA Gent) ->  club de la base sans identifiant Wikidata fiable
+- Bruno Godeau (Waasland-Beveren) ->  club de la base sans identifiant Wikidata fiable
+- Tim Chow (Shenzhen Xinpengcheng) ->  club de la base sans identifiant Wikidata fiable
+- Barbero (Arouca) ->  club de la base sans identifiant Wikidata fiable
+- Danny Ward (Wrexham) ->  club de la base sans identifiant Wikidata fiable
+- Mauro Goicoechea (Danubio) ->  club de la base sans identifiant Wikidata fiable
+- Edwin Velasco (Deportivo Cali) ->  club de la base sans identifiant Wikidata fiable
+- Blair Spittal (Heart of Midlothian) ->  club de la base sans identifiant Wikidata fiable
+- Ebrahim Seedat (Kruger United) ->  club de la base sans identifiant Wikidata fiable
+- Ben Garuccio (Sydney FC) ->  club de la base sans identifiant Wikidata fiable
+- Leonardo Bertone (FC Luzern) ->  club de la base sans identifiant Wikidata fiable
+- Maximiliano Amondarain (Cienciano del Cusco) ->  club de la base sans identifiant Wikidata fiable
+- Liam Lindsay (Preston North End) ->  club de la base sans identifiant Wikidata fiable
+- Matías Sepúlveda (Lanús) ->  club de la base sans identifiant Wikidata fiable
+- Lucas Colitto (Cusco FC) ->  club de la base sans identifiant Wikidata fiable
+- Octavio Rivero (Universidad de Chile) ->  club de la base sans identifiant Wikidata fiable
+- Craig Halkett (Heart of Midlothian) ->  club de la base sans identifiant Wikidata fiable
+- Gautier Lloris (Brest) ->  club de la base sans identifiant Wikidata fiable
+- Craig MacGillivray (Milton Keynes Dons) ->  club de la base sans identifiant Wikidata fiable
+- Gustavo Torres (Cúcuta Deportivo) ->  club de la base sans identifiant Wikidata fiable
+- Michael Smith (Mansfield Town) ->  club de la base sans identifiant Wikidata fiable
+- Jorge Cardona (Once Caldas) ->  club de la base sans identifiant Wikidata fiable
+- Gianmarco Vannucchi (Benevento) ->  club de la base sans identifiant Wikidata fiable
+- Eren Tozlu (Erzurum BB) ->  club de la base sans identifiant Wikidata fiable
+- Andrea Fulignati (Cremonese) ->  club de la base sans identifiant Wikidata fiable
+- Rodrigo Contreras (Millonarios) ->  club de la base sans identifiant Wikidata fiable
+- Hugo Silveira (Danubio) ->  club de la base sans identifiant Wikidata fiable
+- Carlos Cuero (Técnico Universitario) ->  club de la base sans identifiant Wikidata fiable
+- Raffaele Di Gennaro (Internazionale) ->  club de la base sans identifiant Wikidata fiable
+- Hakeeb Adelakun (Doncaster Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Christian Burgess (KAA Gent) ->  club de la base sans identifiant Wikidata fiable
+- Andrés Rentería (Jaguares de Córdoba) ->  club de la base sans identifiant Wikidata fiable
+- Christian Doidge (Newport County) ->  club de la base sans identifiant Wikidata fiable
+- Dellatorre (Vila Nova) ->  club de la base sans identifiant Wikidata fiable
+- Adrien Monfray (Troyes) ->  club de la base sans identifiant Wikidata fiable
+- Ivan Provedel (Internazionale) ->  club de la base sans identifiant Wikidata fiable
+- Romario Ibarra (Deportivo Cuenca) ->  club de la base sans identifiant Wikidata fiable
+- Rhys Oates (Mansfield Town) ->  club de la base sans identifiant Wikidata fiable
+- Marcelo Morales (Universidad de Chile) ->  club de la base sans identifiant Wikidata fiable
+- Rod McDonald (Notts County) ->  club de la base sans identifiant Wikidata fiable
+- Josh Windass (Wrexham) ->  club de la base sans identifiant Wikidata fiable
+- Connor Pain (Macarthur FC) ->  club de la base sans identifiant Wikidata fiable
+- Aaron McGowan (Port Vale) ->  club de la base sans identifiant Wikidata fiable
+- Tomás Martínez (Barcelona SC) ->  club de la base sans identifiant Wikidata fiable
+- Horacio Benincasa (ADT) ->  club de la base sans identifiant Wikidata fiable
+- Pieter Gerkens (KAA Gent) ->  club de la base sans identifiant Wikidata fiable
+- Gastón Pereiro (Juventud) ->  club de la base sans identifiant Wikidata fiable
+- Kevin Paredes (FC Utrecht) ->  club de la base sans identifiant Wikidata fiable
+- Juan Pablo Zuluaga (Operário PR) ->  club de la base sans identifiant Wikidata fiable
+- Jean Pierre Archimbaud (Mantova) ->  club de la base sans identifiant Wikidata fiable
+- Facundo Barceló (Liverpool) ->  club de la base sans identifiant Wikidata fiable
+- Patrick Mainka (1. FC Heidenheim 1846) ->  club de la base sans identifiant Wikidata fiable
+- Rafael Ramos (Ceará) ->  club de la base sans identifiant Wikidata fiable
+- Ricardo Horta (Braga) ->  club de la base sans identifiant Wikidata fiable
+- Ramón Martínez (Deportes Limache) ->  club de la base sans identifiant Wikidata fiable
+- José Salinas (Málaga) ->  club de la base sans identifiant Wikidata fiable
+- Maximilian Bauer (Arminia Bielefeld) ->  club de la base sans identifiant Wikidata fiable
+- Tommaso Biasci (US Avellino) ->  club de la base sans identifiant Wikidata fiable
+- Gonzalo Escalante (La Serena) ->  club de la base sans identifiant Wikidata fiable
+- Antonio Puertas (Albacete) ->  club de la base sans identifiant Wikidata fiable
+- Favio Álvarez (Banfield) ->  club de la base sans identifiant Wikidata fiable
+- Alberto Cerri (Arezzo) ->  club de la base sans identifiant Wikidata fiable
+- José Manzaneda (Cusco FC) ->  club de la base sans identifiant Wikidata fiable
+- João Carvalho (Estoril) ->  club de la base sans identifiant Wikidata fiable
+- Germán Conti (Gimnasia La Plata) ->  club de la base sans identifiant Wikidata fiable
+- Mikael Mandron (Stockport County) ->  club de la base sans identifiant Wikidata fiable
+- Abderrazak Hamdallah (Al Taawoun) ->  club de la base sans identifiant Wikidata fiable
+- Victor Lekhal (Al Riyadh) ->  club de la base sans identifiant Wikidata fiable
+- Li Tixiang (Liaoning Tieren) ->  club de la base sans identifiant Wikidata fiable
+- Yu Rui (Shenzhen Xinpengcheng) ->  club de la base sans identifiant Wikidata fiable
+- Abbubaker Mobara (Chippa United) ->  club de la base sans identifiant Wikidata fiable
+- Francesco Forte (Virtus Entella) ->  club de la base sans identifiant Wikidata fiable
+- Callum Camps (Stockport County) ->  club de la base sans identifiant Wikidata fiable
+- Bryan Vejar (Deportes Concepcion) ->  club de la base sans identifiant Wikidata fiable
+- Christofer Gonzáles (Sporting Cristal) ->  club de la base sans identifiant Wikidata fiable
+- Donervon Daniels (Oldham Athletic) ->  club de la base sans identifiant Wikidata fiable
+- Scott Tanser (Falkirk) ->  club de la base sans identifiant Wikidata fiable
+- Juan Espínola (Barracas Central) ->  club de la base sans identifiant Wikidata fiable
+- Jack Marriott (Reading) ->  club de la base sans identifiant Wikidata fiable
+- Jordan McGhee (Motherwell) ->  club de la base sans identifiant Wikidata fiable
+- Gerard Gumbau (Granada) ->  club de la base sans identifiant Wikidata fiable
+- Lukas Spendlhofer (TSV Hartberg) ->  club de la base sans identifiant Wikidata fiable
+- Adrien Hunou (Clermont Foot) ->  club de la base sans identifiant Wikidata fiable
+- Brendan Chardonnet (Brest) ->  club de la base sans identifiant Wikidata fiable
+- Jimmy Medranda (Llaneros FC) ->  club de la base sans identifiant Wikidata fiable
+- Helton Leite (Vila Nova) ->  club de la base sans identifiant Wikidata fiable
+- Gustavo (América Mineiro) ->  club de la base sans identifiant Wikidata fiable
+- Federico Álvarez (Tigre) ->  club de la base sans identifiant Wikidata fiable
+- Franco Bechtholdt (Cobresal) ->  club de la base sans identifiant Wikidata fiable
+- Yago Pikachu (Remo) ->  club de la base sans identifiant Wikidata fiable
+- David Barbona (Defensa y Justicia) ->  club de la base sans identifiant Wikidata fiable
+- Renato César (Deportivo Maldonado) ->  club de la base sans identifiant Wikidata fiable
+- Danilo Barcelos (Ponte Preta) ->  club de la base sans identifiant Wikidata fiable
+- Andrei Girotto (Al Faisaly) ->  club de la base sans identifiant Wikidata fiable
+- Jiang Zhipeng (Shenzhen Xinpengcheng) ->  club de la base sans identifiant Wikidata fiable
+- Diogo Barbosa (Juventude) ->  club de la base sans identifiant Wikidata fiable
+- Emanuel Cecchini (Juventud) ->  club de la base sans identifiant Wikidata fiable
+- Jemerson (São Bernardo) ->  club de la base sans identifiant Wikidata fiable
+- Federico Fattori (Talleres (Córdoba)) ->  club de la base sans identifiant Wikidata fiable
+- Gibrán Lajud (Atlético de San Luis) ->  club de la base sans identifiant Wikidata fiable
+- Onurcan Piri (Kocaelispor) ->  club de la base sans identifiant Wikidata fiable
+- Ignacio Pussetto (Huracán) ->  club de la base sans identifiant Wikidata fiable
+- Leonardo Godoy (Independiente) ->  club de la base sans identifiant Wikidata fiable
+- Franco Leys (Deportivo Pasto) ->  club de la base sans identifiant Wikidata fiable
+- Ryan Croasdale (Port Vale) ->  club de la base sans identifiant Wikidata fiable
+- Walter Clar (Atlante) ->  club de la base sans identifiant Wikidata fiable
+- Alireza Jahanbakhsh (Excelsior) ->  club de la base sans identifiant Wikidata fiable
+- Ricardo Adé (Liga de Quito) ->  club de la base sans identifiant Wikidata fiable
+- Hernán Menosse (Deportivo Maldonado) ->  club de la base sans identifiant Wikidata fiable
+- Thomas Didillon (Willem II) ->  club de la base sans identifiant Wikidata fiable
+- Vincent Vermeij (Dynamo Dresden) ->  club de la base sans identifiant Wikidata fiable
+- Daniel Porozo (Sport Huancayo) ->  club de la base sans identifiant Wikidata fiable
+- Mauricio Martínez (Sarmiento (Junín)) ->  club de la base sans identifiant Wikidata fiable
+- Ben Purrington (Bristol Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Javier Ferreira (Estudiantes de Río Cuarto) ->  club de la base sans identifiant Wikidata fiable
+- Francesco Zampano (Modena) ->  club de la base sans identifiant Wikidata fiable
+- Paulinho (Toluca) ->  club de la base sans identifiant Wikidata fiable
+- Danilo Soares (Austria Lustenau) ->  club de la base sans identifiant Wikidata fiable
+- Kieffer Moore (Wrexham) ->  club de la base sans identifiant Wikidata fiable
+- Darío Benedetto (Barcelona SC) ->  club de la base sans identifiant Wikidata fiable
+- Luan Polli (Athletic) ->  club de la base sans identifiant Wikidata fiable
+- Salvatore Molina (Sudtirol) ->  club de la base sans identifiant Wikidata fiable
+- Nehuén Paz (Banfield) ->  club de la base sans identifiant Wikidata fiable
+- Ramiro Carrera (Lanús) ->  club de la base sans identifiant Wikidata fiable
+- Gonzalo Mastriani (América Mineiro) ->  club de la base sans identifiant Wikidata fiable
+- Filippo De Col (Arezzo) ->  club de la base sans identifiant Wikidata fiable
+- Curtis Jones (Internazionale) ->  club de la base sans identifiant Wikidata fiable
+- David Bates (Amed SFK) ->  club de la base sans identifiant Wikidata fiable
+- Alan Forrest (Dundee) ->  club de la base sans identifiant Wikidata fiable
+- Jerson Malagón (Jaguares de Córdoba) ->  club de la base sans identifiant Wikidata fiable
+- Joe Wright (Dundee) ->  club de la base sans identifiant Wikidata fiable
+- Nelson Espinoza (Unión La Calera) ->  club de la base sans identifiant Wikidata fiable
+- Israel Poblete (Universidad de Chile) ->  club de la base sans identifiant Wikidata fiable
+- Shaun Rooney (Fleetwood Town) ->  club de la base sans identifiant Wikidata fiable
+- Dean Campbell (Notts County) ->  club de la base sans identifiant Wikidata fiable
+- Jorge Grant (Salford City) ->  club de la base sans identifiant Wikidata fiable
+- Cameron Dawson (Bradford City) ->  club de la base sans identifiant Wikidata fiable
+- Emmanuel Dieseruvwe (Rochdale) ->  club de la base sans identifiant Wikidata fiable
+- Omar Govea (Guadalajara) ->  club de la base sans identifiant Wikidata fiable
+- Baily Cargill (Mansfield Town) ->  club de la base sans identifiant Wikidata fiable
+- Fred Onyedinma (Wycombe Wanderers) ->  club de la base sans identifiant Wikidata fiable
+- Jake Cooper (Millwall) ->  club de la base sans identifiant Wikidata fiable
+- Stuart Moore (Wycombe Wanderers) ->  club de la base sans identifiant Wikidata fiable
+- Joe Lolley (Newcastle Jets) ->  club de la base sans identifiant Wikidata fiable
+- Dilan Zúñiga (Palestino) ->  club de la base sans identifiant Wikidata fiable
+- Janoi Donacien (Northampton Town) ->  club de la base sans identifiant Wikidata fiable
+- Denis Vavro (Viktoria Plzen) ->  club de la base sans identifiant Wikidata fiable
+- Wang Shangyuan (Henan) ->  club de la base sans identifiant Wikidata fiable
+- Liam Gordon (Gillingham) ->  club de la base sans identifiant Wikidata fiable
+- Rob Hunt (Colchester United) ->  club de la base sans identifiant Wikidata fiable
+- Conor Shaughnessy (Portsmouth) ->  club de la base sans identifiant Wikidata fiable
+- Brad Halliday (Dundee) ->  club de la base sans identifiant Wikidata fiable
+- Pedro Castro (CRB) ->  club de la base sans identifiant Wikidata fiable
+- Victor Andrade (Náutico) ->  club de la base sans identifiant Wikidata fiable
+- Jack Baird (St Johnstone) ->  club de la base sans identifiant Wikidata fiable
+- Patrick Brough (Tranmere Rovers) ->  club de la base sans identifiant Wikidata fiable
+- Zach Clough (Newcastle Jets) ->  club de la base sans identifiant Wikidata fiable
+- Kayden Jackson (Bradford City) ->  club de la base sans identifiant Wikidata fiable
