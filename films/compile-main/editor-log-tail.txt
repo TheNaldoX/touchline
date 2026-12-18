@@ -15,7 +15,7 @@ debugger-agent: Unable to listen on 44
 [Package Manager] Server process was shutdown
 Checking for leaked weakptr:
   Found no leaked weakptrs.
-##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797603103223,"processId":1744,"allocatedMemory":11804471,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1084656},{"Manager":17706},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":80780},{"Material":1410},{"GfxDevice":36040},{"Animation":456},{"Audio":3032},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1621992},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":832},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":504366},{"DynamicArray":96607},{"HashMap":86888},{"Utility":2658752},{"Curl":1664},{"PoolAlloc":1952},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":194808},{"WebRequest":589},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":74469},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4550032},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797606136135,"processId":1736,"allocatedMemory":11804244,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1084656},{"Manager":17742},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":80780},{"Material":1410},{"GfxDevice":36040},{"Animation":456},{"Audio":3032},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1621992},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":832},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":504103},{"DynamicArray":96607},{"HashMap":86888},{"Utility":2658752},{"Curl":1664},{"PoolAlloc":1952},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":194808},{"WebRequest":589},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":74469},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4550032},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
 [UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
 [UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
 [UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
@@ -55,25 +55,25 @@ Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
 Kernel version:          7.0.0-1024-azure
 Architecture:            x86_64
 Available memory:        15983 MB
-Date:                    2026-12-18T14:11:43Z
+Date:                    2026-12-18T15:02:16Z
 User audibert.victor13500@gmail.com logged in successfully
 [UnityConnect::TryLogin] Request Succeeded.
 [Licensing::Module] Trying to connect to existing licensing client channel...
 [Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
-[Licensing::Module] Successfully launched the LicensingClient (PId: 2206)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-18T14:11:44.674721Z"
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2217)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-18T15:02:17.564219Z"
 [SignatureVerifier] Application signature verification not supported on this platform.
 [Licensing::Client] Handshaking with LicensingClient:
   Version:                 1.18.3+d7ffd15
-  Session Id:              2ede40a5e256470aae0d8210a20a44f2
-  Correlation Id:          64453b11e0a8e9f7b0852708eff24bb8
-  External correlation Id: 3444108222742125794
-  Machine Id:              97i4b97PvcUgtK3PUKVRa7MdLLc=
+  Session Id:              10271321ef664822bf3b4f96b667c016
+  Correlation Id:          d35006927864f41a40427b2e35741c2a
+  External correlation Id: 7628654385325249321
+  Machine Id:              INKtDzzsU6Cl1kmPFz/3j3LC6IQ=
 [Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.25s, validation: 0.07s, handshake: 0.00s)
-[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-18T14:11:44.746618Z"
-[Licensing::Module] Connected to LicensingClient (PId: 2206, launch time: 0.00, total connection time: 0.32s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-18T15:02:17.636427Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2217, launch time: 0.00, total connection time: 0.32s)
 [Licensing::Client] Successfully updated the access token
-[Licensing::Module] Successfully updated the access token O414gpo4IO...
+[Licensing::Module] Successfully updated the access token 3VE1Vu6flE...
 [Licensing::Client] Successfully processed license management request
 [Licensing::Module] Successfully returned the entitlement license
 [Licensing::Client] Successfully queried for the EntitlementGroupsDetails
