@@ -1811,3 +1811,15 @@ Button.prematch-selected { background-color: #1D2848; border-width: 1px; border-
 .narrow .imm-body-number { font-size: 13px; margin-top: 6px; }
 .narrow .imm-coach-locker { top: 50%; left: 0; width: 30%; }
 .narrow .imm-tone { width: 48%; }
+
+/* Polish des écrans (feat/graphismes-6) : hiérarchie plus nette, cartes en relief, onglets et boutons lisibles. Placé en dernier : surcharge les règles d'avant. */
+.heading { letter-spacing: 1px; color: #F3F7FF; }
+.section-title { padding-bottom: 6px; border-bottom-width: 2px; border-bottom-color: #C6F432; letter-spacing: .5px; }
+.card { background-color: #17213D; border-width: 1px; border-top-width: 2px; border-color: #26335A; border-top-color: #34426A; border-radius: 12px; }
+Button { transition-property: background-color, color, border-color, translate; transition-duration: .14s; }
+Button:hover { border-color: #4A5C92; background-color: #22305A; }
+Button:active { translate: 0 1px; }
+Button.primary { border-radius: 10px; border-bottom-width: 3px; border-bottom-color: #8FB522; }
+Button.active { border-width: 1px; border-bottom-width: 3px; border-bottom-color: #C6F432; }
+.stat-row { min-height: 38px; padding: 0 4px; }
+.stat-row:hover { background-color: rgba(198,244,50,.06); }

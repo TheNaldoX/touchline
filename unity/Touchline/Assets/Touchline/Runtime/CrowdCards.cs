@@ -40,7 +40,7 @@ namespace Touchline
         static float Unit(uint h,int shift)=>((h>>shift)&255)/255f;
         static readonly Color[] Skins={new Color(.93f,.76f,.64f),new Color(.82f,.62f,.48f),new Color(.64f,.45f,.32f),new Color(.42f,.28f,.2f),new Color(.29f,.19f,.14f)};
         static readonly Color[] Hairs={new Color(.08f,.06f,.05f),new Color(.24f,.15f,.08f),new Color(.45f,.32f,.18f),new Color(.72f,.6f,.38f),new Color(.55f,.55f,.55f)};
-        static readonly Color[] Neutrals={new Color(.1f,.12f,.16f),new Color(.85f,.85f,.83f),new Color(.32f,.33f,.36f),new Color(.16f,.2f,.32f),new Color(.45f,.12f,.12f),new Color(.2f,.3f,.22f),new Color(.6f,.55f,.45f)};
+        static readonly Color[] Neutrals={new Color(.1f,.12f,.16f),new Color(.85f,.85f,.83f),new Color(.32f,.33f,.36f),new Color(.16f,.2f,.32f),new Color(.45f,.12f,.12f),new Color(.2f,.3f,.22f),new Color(.6f,.55f,.45f),new Color(.72f,.18f,.16f),new Color(.12f,.38f,.55f),new Color(.9f,.78f,.25f),new Color(.88f,.88f,.9f),new Color(.3f,.18f,.35f),new Color(.1f,.45f,.38f)};
         // Part des supporters aux couleurs du club par rangée de l'atlas (le reste en habits neutres).
         static float ClubShare(int strip)=>strip==HomeEnd||strip==AwaySection?.75f:.28f;
         static void DrawPlace(Color32[] pixels,int strip,int place,Color home,Color away,Color seat,float occupancy,uint h)

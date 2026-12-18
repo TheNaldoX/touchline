@@ -11,7 +11,7 @@ namespace Touchline
         public const int TextureSize=256;
         public const float Radius=76f,MinElevation=6f;         // m, ° : sous le dôme du ciel (80 m)
         public const float CloudDegreesPerSecond=.35f;         // dérive du ciel (~17 min par tour)
-        public const float Coverage=.5f,Softness=.22f;         // part du ciel couverte, douceur des bords (0–1)
+        public const float Coverage=.56f,Softness=.2f;         // part du ciel couverte, douceur des bords (0–1)
         public const float PeakAlpha=.8f;                      // opacité d'un cœur de nuage
         public static bool Wanted(bool night,int quality,float overcast)=>!night&&quality>BroadcastGrade.LowQuality&&overcast<.85f;
         // Densité 0–1 du nuage au point (x,y) de la texture périodique (4 octaves de bruit de valeur).
