@@ -57,12 +57,20 @@ def current(memberships, as_of):
     return [m for m in memberships if not m["end"] or m["end"] > as_of]
 
 def club_qids(players, memberships, as_of):
-    """QID Wikidata de chaque club du jeu : club P54 actuel le plus frequent parmi ses joueurs."""
+    """QID Wikidata de chaque club du jeu : club P54 le plus frequent parmi ses joueurs (appartenances sans fin, ou terminees depuis moins de 18 mois) ;
+    un QID n'est attribue qu'au club du jeu qui le compte le plus."""
+    cutoff = (datetime.date.fromisoformat(as_of) - datetime.timedelta(days=548)).isoformat()
     votes = collections.defaultdict(collections.Counter)
     for p in players:
-        for m in current(memberships.get(p["id"], []), as_of):
-            votes[p["team"]][m["club"]] += 1
-    return {team: c.most_common(1)[0][0] for team, c in votes.items() if c.most_common(1)[0][1] >= 3}
+        for m in memberships.get(p["id"], []):
+            if not m["end"] or m["end"] >= cutoff:
+                votes[p["team"]][m["club"]] += 1
+    best = {}
+    for team, c in votes.items():
+        q, n = c.most_common(1)[0]
+        if n >= 3 and (q not in best or n > best[q][1]):
+            best[q] = (team, n)
+    return {team: q for q, (team, n) in best.items()}
 
 def verdict(player, memberships, game_clubs, as_of, moved_since):
     """game_clubs : {qid club Wikidata -> id club du jeu}. Renvoie (verdict, cible, detail)."""
@@ -74,17 +82,19 @@ def verdict(player, memberships, game_clubs, as_of, moved_since):
         return "noclub", None, "club de la base sans identifiant Wikidata fiable"
     if own and any(m["club"] == own for m in now):
         return "ok", None, ""
+    own_ended = any(m["club"] == own and m["end"] and m["end"] <= as_of for m in memberships)
     if now:
         targets = sorted((m for m in now if m["club"] in game_clubs), key=lambda m: m["start"] or "0000", reverse=True)
         if targets:
             m = targets[0]
-            if m["start"] >= moved_since:
+            if m["start"] >= moved_since and (own_ended or not any(x["club"] == own for x in memberships)):
                 return "moved", game_clubs[m["club"]], m["label"] + " depuis " + (m["start"] or "?")
-            return "conflict", game_clubs[m["club"]], "debut ancien : " + m["label"]
-        return "abroad", None, ", ".join(sorted({m["label"] for m in now}))
-    ended = [m for m in memberships if own and m["club"] == own and m["end"]]
-    if ended:
-        return "free", None, "fin " + max(m["end"] for m in ended)
+            return "conflict", game_clubs[m["club"]], "debut ancien ou club d'origine non termine : " + m["label"]
+        if own_ended:
+            return "abroad", None, ", ".join(sorted({m["label"] for m in now}))
+        return "unclear", None, "club actuel hors jeu mais appartenance au club de la base non terminee : " + ", ".join(sorted({m["label"] for m in now}))
+    if own_ended:
+        return "free", None, "fin " + max(m["end"] for m in memberships if m["club"] == own and m["end"])
     return "unclear", None, "toutes les appartenances sont terminees mais pas celle du club de la base"
 
 def run_query(query, failures):
@@ -129,6 +139,9 @@ def main():
     lines = ["# Audit des effectifs (Wikidata P54, CC0) au " + a.as_of, "", "Joueurs interroges %d, retrouves %d." % (len(players), len(memberships)),
              "Verdicts : " + ", ".join("%s %d" % kv for kv in sorted(count.items())), "Appels echoues : %d" % len(failures), ""]
     clubs = {c["id"]: c["name"] for c in db["clubs"]}
+    known = set(game.values());sizes = collections.Counter(p["team"] for p in players)
+    lines += ["## Clubs sans QID fiable (%d clubs de >= 11 joueurs)" % sum(1 for t, n in sizes.items() if n >= 11 and t not in known), ""]
+    lines += ["- %s (%d joueurs)" % (clubs.get(t, t), n) for t, n in sizes.most_common() if n >= 11 and t not in known][:300] + [""]
     for kind in ("moved", "free", "abroad", "conflict", "unclear", "noclub"):
         rows_k = [r for r in result if r["verdict"] == kind]
         lines += ["## " + kind + " (%d)" % len(rows_k), ""] + ["- %s (%s) -> %s %s" % (r["name"], clubs.get(r["team"], r["team"]), clubs.get(r["target"], r["target"] or ""), r["detail"]) for r in rows_k[:600]] + [""]

@@ -15,8 +15,10 @@ class T(unittest.TestCase):
         self.assertEqual(self.v([m("QOM", "2022-07-01", "2026-08-30"), m("QPSG", "2026-08-30")]), "moved")
     def test_old_conflicting_start_is_not_applied(self):
         self.assertEqual(self.v([m("QPSG", "2019-07-01")]), "conflict")
+        self.assertEqual(self.v([m("QOM", "2022-07-01"), m("QPSG", "2026-07-01", "2027-06-30")]), "ok")
     def test_abroad_and_free_and_unknown(self):
         self.assertEqual(self.v([m("QOM", "2022-07-01", "2026-08-30"), m("QZ", "2026-09-01")]), "abroad")
+        self.assertEqual(self.v([m("QZ", "2026-09-01")]), "unclear")
         self.assertEqual(self.v([m("QOM", "2022-07-01", "2026-06-30")]), "free")
         self.assertEqual(self.v([]), "unknown")
     def test_future_end_is_still_current(self):
