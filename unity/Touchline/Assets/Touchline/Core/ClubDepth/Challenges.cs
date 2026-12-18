@@ -20,7 +20,8 @@ namespace Touchline.Core
     }
     public static class Challenges
     {
-        public const string Survive="survive",WinNoBudget="league",Youth="youth",Europe="europe";
+        public const string Survive="survive",WinNoBudget="league",Youth="youth",Europe="europe",Promotion="promotion";
+        public const int PromotionSeasons=2;
         public const int EuropeSeasons=5,EuropeClubRankDivisor=5;   // un club modeste : environ un cinquième du classement de force en partant du bas
         public const int YouthRequiredInXi=5,YouthRequiredMatches=8;
         public static readonly ChallengePreset[] All={
@@ -35,7 +36,10 @@ namespace Touchline.Core
                 success=YouthRequiredInXi+" joueurs formés au club dans le onze, sur "+YouthRequiredMatches+" matchs officiels.",failure="Objectif non atteint en deux saisons, ou vous perdez votre poste."},
             new ChallengePreset{id=Europe,name="Un promu sur le toit de l’Europe",seasons=EuropeSeasons,summary="Un club modeste de votre championnat, cinq saisons pour remporter la Ligue des champions.",
                 rules=new[]{"Club imposé : un effectif modeste du championnat choisi.","Mercato et finances habituels.","Cinq saisons au maximum."},
-                success="Le club remporte la Ligue des champions.",failure="Pas de victoire en Ligue des champions en cinq saisons, ou vous perdez votre poste."}};
+                success="Le club remporte la Ligue des champions.",failure="Pas de victoire en Ligue des champions en cinq saisons, ou vous perdez votre poste."},
+            new ChallengePreset{id=Promotion,name="Monter en division",seasons=PromotionSeasons,summary="Un club du milieu de tableau de votre championnat. Deux saisons pour monter dans la division supérieure.",
+                rules=new[]{"Club imposé : un effectif moyen du championnat choisi (choisir une division inférieure).","Mercato et finances habituels.","Deux saisons au maximum."},
+                success="Le club est promu dans la division supérieure.",failure="Pas de promotion en deux saisons, ou vous perdez votre poste."}};
         public static ChallengePreset Find(string id)=>All.FirstOrDefault(p=>p.id==id);
 
         // Club propose par scenario dans un championnat donne (deterministe, sans tirage).
@@ -57,6 +61,7 @@ namespace Touchline.Core
                 case Survive:return eligible[0].id;
                 case WinNoBudget:return eligible[Math.Max(0,eligible.Count-1-Math.Min(3,eligible.Count/4))].id;   // 4e meilleur effectif (ou 1/4 haut pour un petit championnat)
                 case Europe:return eligible[Math.Min(eligible.Count-1,Math.Max(1,eligible.Count/EuropeClubRankDivisor))].id;
+                case Promotion:return eligible[eligible.Count/2].id;   // effectif médian du championnat
                 default:return eligible.OrderByDescending(c=>academy[c.id]).ThenByDescending(c=>strength[c.id]).ThenBy(c=>c.id,StringComparer.Ordinal).First().id;
             }
         }
@@ -109,6 +114,10 @@ namespace Touchline.Core
                     case Challenges.WinNoBudget:
                         if(record.rank==1&&!relegated)EndChallenge(db,true,"Champion en "+played+" saison(s), sans indemnité de transfert.");
                         else if(played>=preset.seasons)EndChallenge(db,false,"Pas de titre en "+preset.seasons+" saisons : meilleur classement "+challenge.seasonRanks.Min()+"e.");break;
+                    case Challenges.Promotion:
+                        bool promoted=now!=null&&now!=record.league&&Tier(db,now)<Tier(db,record.league);
+                        if(promoted)EndChallenge(db,true,"Promu après une "+record.rank+"e place sur "+record.teams+" en "+played+" saison(s).");
+                        else if(played>=preset.seasons)EndChallenge(db,false,"Pas de promotion en "+preset.seasons+" saisons : meilleur classement "+challenge.seasonRanks.Min()+"e.");break;
                     case Challenges.Europe:
                         if(played>=preset.seasons)EndChallenge(db,false,"Pas de Ligue des champions remportée en "+preset.seasons+" saisons : meilleur classement "+challenge.seasonRanks.Min()+"e.");break;
                     default:

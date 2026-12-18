@@ -212,17 +212,45 @@ namespace Touchline.Tests
         // ---- defis ----
         [Test] public void ChallengePresetsPickClubsAndStart()
         {
-            Assert.AreEqual(4,Challenges.All.Length);Assert.IsTrue(Challenges.All.All(p=>p.rules.Length>0&&!string.IsNullOrEmpty(p.success)&&!string.IsNullOrEmpty(p.failure)));
+            Assert.AreEqual(5,Challenges.All.Length);Assert.IsTrue(Challenges.All.All(p=>p.rules.Length>0&&!string.IsNullOrEmpty(p.success)&&!string.IsNullOrEmpty(p.failure)));
             foreach(var cl in db.clubs.Select((x,i)=>new{x,i})){foreach(var p in db.players.Where(p=>p.team==cl.x.id))p.rating=50+cl.i*5;}
             Assert.AreEqual("c0",Challenges.PickClub(db,Challenges.Survive,"fra.1"));Assert.AreEqual("c2",Challenges.PickClub(db,Challenges.WinNoBudget,"fra.1"),"un prétendant : 2e effectif d'un championnat de 4 clubs");
             Assert.AreEqual("c0",Challenges.PickClub(db,Challenges.Youth,"fra.1"),"c0 est le seul club avec une academie");Assert.IsNull(Challenges.PickClub(db,Challenges.Survive,"inconnu"));
             Assert.Throws<ArgumentException>(()=>c.StartChallenge(db,"nope"));
+        }
+        [Test] public void FairPlayIsOffByDefaultAndDoesNotBlockPurchases()
+        {
+            c.life.cash=500000000;c.life.day=Day(7,1);var target=db.players.First(p=>p.team=="c1");
+            Assert.IsFalse(c.life.fairPlayEnforced);
+            Assert.DoesNotThrow(()=>c.ProposeTransfer(db,target.id,target.value,target.wage*2,3,"rotation"));
+        }
+        [Test] public void EnforcedFairPlayFreezesPurchasesWhenWagesOutweighRevenue()
+        {
+            c.life.cash=500000000;c.life.day=Day(7,1);c.life.revenue=1;c.SetFairPlayEnforced(true);
+            var target=db.players.First(p=>p.team=="c1");
+            Assert.Throws<InvalidOperationException>(()=>c.ProposeTransfer(db,target.id,target.value,target.wage*2,3,"rotation"));
         }
         [Test] public void NoBudgetChallengeLocksTransferFees()
         {
             c.life.cash=500000000;Assert.Greater(c.TransferBudget,0);c.StartChallenge(db,Challenges.WinNoBudget);Assert.IsTrue(c.ChallengeNoBudget);Assert.AreEqual(0,c.TransferBudget);
             var target=db.players.First(p=>p.team=="c1");c.life.day=Day(7,1);
             Assert.Throws<InvalidOperationException>(()=>c.ProposeTransfer(db,target.id,target.value,target.wage*2,3,"rotation"));
+        }
+        [Test] public void PromotionChallengeIsWonOnPromotionAndLostAfterTwoSeasons()
+        {
+            string start=c.world.divisions.First(d=>d.clubs.Contains("c0")).id;
+            db.leagues=new[]{new LeagueData{id=start,tier=2},new LeagueData{id="top",tier=1}};c.world.divisions.Add(new Division{id="top",clubs=new List<string>()});
+            Assert.AreEqual(5,Challenges.All.Length);StringAssert.Contains("division",Challenges.Find(Challenges.Promotion).summary);
+            c.StartChallenge(db,Challenges.Promotion);Assert.IsTrue(c.ChallengeActive);
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=start,rank=2,teams=20,points=80});
+            foreach(var dv in c.world.divisions)dv.clubs.Remove("c0");c.world.divisions.First(dv=>dv.id=="top").clubs.Add("c0");c.world.year++;c.ChallengeDayForTests(db);
+            Assert.AreEqual("won",c.challenge.status);StringAssert.Contains("Promu",c.challenge.reason);
+            // échec : toujours dans la même division après deux saisons
+            foreach(var dv in c.world.divisions)dv.clubs.Remove("c0");c.world.divisions.First(dv=>dv.id==start).clubs.Add("c0");
+            c.challenge=null;c.StartChallenge(db,Challenges.Promotion);
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=start,rank=8,teams=20});c.world.year++;c.ChallengeDayForTests(db);Assert.IsTrue(c.ChallengeActive,"une seule saison jouée");
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=start,rank=7,teams=20});c.world.year++;c.ChallengeDayForTests(db);
+            Assert.AreEqual("lost",c.challenge.status);
         }
         [Test] public void SurviveChallengeIsWonOrLostAtSeasonEnd()
         {
