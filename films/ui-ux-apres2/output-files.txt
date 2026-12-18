@@ -1,0 +1,17 @@
+total 2196
+drwxr-xr-x 2 root root   4096 Dec 18 21:11 .
+drwxr-xr-x 3 root root   4096 Dec 18 20:21 ..
+-rw-r--r-- 1 root root  25947 Dec 18 21:10 audit-progress.txt
+-rw-r--r-- 1 root root  26050 Dec 18 21:11 audit.txt
+-rw-r--r-- 1 root root 369107 Dec 18 21:05 deplie-ux-effectif.png
+-rw-r--r-- 1 root root 147104 Dec 18 21:03 deplie-ux-messagerie-tout-lu.png
+-rw-r--r-- 1 root root 188882 Dec 18 20:42 deplie-ux-messagerie-transferts.png
+-rw-r--r-- 1 root root 147104 Dec 18 20:39 deplie-ux-messagerie.png
+-rw-r--r-- 1 root root 169476 Dec 18 21:10 deplie-ux-statistiques.png
+-rw-r--r-- 1 root root 352581 Dec 18 20:32 plie-ux-effectif.png
+-rw-r--r-- 1 root root 126122 Dec 18 20:29 plie-ux-messagerie-tout-lu.png
+-rw-r--r-- 1 root root 172033 Dec 18 20:27 plie-ux-messagerie-transferts.png
+-rw-r--r-- 1 root root 293264 Dec 18 20:24 plie-ux-messagerie.png
+-rw-r--r-- 1 root root 146115 Dec 18 20:35 plie-ux-statistiques.png
+-rw-r--r-- 1 root root   1696 Dec 18 21:10 progress.txt
+-rw-r--r-- 1 root root  43901 Dec 18 21:11 unity-messages.txt
