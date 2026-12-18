@@ -1,3 +1,4 @@
+- Défi « Monter en division » (`feat/defi-promotion`) : cinquième scénario du mode défi (club d effectif médian, deux saisons pour être promu ; `Challenges.Promotion`) ; test `PromotionChallengeIsWonOnPromotionAndLostAfterTwoSeasons`.
 - Fair-play financier branché au mercato (option, désactivée par défaut) : achats gelés en infraction, plafond de dépense annuel en alerte ; tests Core.
 - Légendes du club (`feat/gestion-3`) : `ClubLegends` classe les joueurs d un club par ancienneté, production et titres (score), avec seuil d entrée au temple de la renommée (400) ; tests `ClubLegendsTests`. Pas encore d écran.
 - Fair-play financier (`feat/gestion-1`) : `FinancialFairPlay` (coût d effectif / revenus 70 % alerte, 85 % interdiction d achats nets ; pertes cumulées sur 3 saisons ; retrait de 3 à 9 points si les deux limites sont franchies) et `Career.FairPlay(db)` ; tests `FinancialFairPlayTests`. Pas encore d écran ni de branchement au mercato.
