@@ -104,8 +104,9 @@ namespace Touchline
             // Preserve the captured lower body: acceleration tips the torso,
             // not the physical root or the planted feet.
             turnLean=turnLeanPresentation.Sample(actor.angle,speed,dt,context.hasSimulationClock,context.simulationClock,reset);
+            float varietyWeight=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.5f,3.5f,speed)); // la silhouette individuelle n'apparaît qu'en course établie : aucun saut au démarrage ni après une chute
             // Gîte vers l'intérieur du virage (roulis du buste, bassin et appuis inchangés).
-            bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f,0,-turnLean);
+            bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f+PlayerVariety.PostureDegrees(motionIdentity)*varietyWeight,0,-turnLean+PlayerVariety.SideDegrees(motionIdentity)*varietyWeight);
             if(!reset&&dt>.0001f&&speed>=LocomotionSwingClearance.MinSpeed&&actor.action=="run")
             {
                 // Dégagement du pied qui balance : vitesse du pied dans le monde mesurée depuis l'image précédente (pose finale).
