@@ -1847,3 +1847,11 @@ Button.active { border-width: 1px; border-bottom-width: 3px; border-bottom-color
 
 /* Noms de joueurs et de clubs touchables (repérés par NameLinks.cs). */
 .name-link { color: #B7CDFF; }
+
+/* Cibles tactiles : minimum 48 px pour les champs, onglets, puces, curseurs et interrupteurs. */
+TextField .unity-base-field__input, DropdownField .unity-base-field__input, IntegerField .unity-base-field__input, FloatField .unity-base-field__input, .scout-form .unity-base-field__input, .recruit-advanced-row .unity-base-field__input,
+.inbox-search-row .unity-base-field__input, .conversation-development-dialog .unity-base-field__input { min-height: 48px; }
+.inbox-search-row .unity-base-field__input { height: 48px; }
+.recruit-tabs > Button, .map-chip { min-height: 48px; }
+.narrow .tac-slider, .tac-slider { min-height: 48px; max-height: none; }
+.unity-toggle { min-height: 48px; align-items: center; }
