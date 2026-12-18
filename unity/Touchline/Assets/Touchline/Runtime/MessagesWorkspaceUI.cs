@@ -45,7 +45,7 @@ namespace Touchline
         string InboxType(ClubMessage m)
         {
             string sender=(m.sender??"").ToLowerInvariant();
-            if(sender.Contains("press")||sender.Contains("médi")||sender.Contains("medi")||sender.Contains("journal")||sender.Contains("rumeur")||sender.Contains("réseaux")||sender.Contains("supporter"))return "Médias";
+            if(sender.Contains("press")||sender.Contains("média")||sender.Contains("media")||sender.Contains("journal")||sender.Contains("rumeur")||sender.Contains("réseaux")||sender.Contains("supporter"))return "Médias";
             switch(Career.MessageCategory(m)){
                 case "Recrutement":return "Transferts";
                 case "Joueurs":case "Médical":return "Joueurs";
