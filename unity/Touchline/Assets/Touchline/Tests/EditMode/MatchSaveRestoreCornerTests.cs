@@ -9,7 +9,7 @@ namespace Touchline.Tests
     // et les zones des défenseurs font partie de l'état sauvegardé, sinon le tirage est refait et la graine diverge.
     public class MatchSaveRestoreCornerTests
     {
-        [Test] public void RestoringDuringACornerKeepsTheSameMatch()
+        [Test, Category("Slow")] public void RestoringDuringACornerKeepsTheSameMatch()
         {
             var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);var clubs=db.clubs.Where(c=>c.playable).Take(2).ToArray();
             var career=new Career{club=clubs[0].id};career.lineup=Career.Select(db,career.club,career.tactic);

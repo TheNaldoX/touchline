@@ -9,4 +9,9 @@ pensé pour le Galaxy Z Fold 8. Usage personnel, hors ligne.
 - Tâches à venir : [BACKLOG.md](BACKLOG.md)
 - Historique : [CHANGELOG.md](CHANGELOG.md)
 
+## Build et tests
+- Tests du cœur sans Unity : `cd tools/CoreTests && dotnet run -c Release -- --fast` (saute les tests `[Category("Slow")]`, ~1 min ; sans `--fast` : tout, la CI lance tout).
+- Calibration du moteur : `tools/Calibration` (`dotnet run -c Release -- 200 1`) ; saisons : `tools/SeasonSim`.
+- Compilation Unity, simulations, films, QA émulateur, APK : par la CI, voir [docs/CI.md](docs/CI.md). État courant et pièges : [HANDOFF.md](HANDOFF.md).
+
 Les APK sont publiés dans les Releases GitHub, pas dans le dépôt.

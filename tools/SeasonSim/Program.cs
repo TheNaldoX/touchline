@@ -90,6 +90,7 @@ static class P{
   FoLine(c);Report(db,c,snapshots);
   if(a.Contains("--report"))ClubAiReport(db,c,snapshots);
   if(a.Contains("--aidepth"))AiDepthReport.Print(db,c);
+  if(a.Contains("--story"))StoryReport.Print(db,c);
   if(a.Contains("--notes"))NotesReport.Print(db,c,club);
   if(national)NationalReport.Print(db,c);
   if(a.Contains("--ailedger"))LedgerReport.Print(c);

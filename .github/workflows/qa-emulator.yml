@@ -186,7 +186,7 @@ jobs:
           QA_MATCH_SECONDS: ${{ needs.meta.outputs.match_seconds }}
           QA_PROFILER: ${{ needs.meta.outputs.profiler == 'true' && '1' || '0' }}
           # Branche qa/selection… : parcours « match de sélection » (QaNationalScenario.cs) au lieu du parcours club.
-          QA_SCENARIO: ${{ contains(needs.meta.outputs.name, 'selection') && 'national' || contains(needs.meta.outputs.name, 'sponsor') && 'sponsors' || contains(needs.meta.outputs.name, 'refonte') && 'ui' || '' }}
+          QA_SCENARIO: ${{ contains(needs.meta.outputs.name, 'selection') && 'national' || contains(needs.meta.outputs.name, 'sponsor') && 'sponsors' || contains(needs.meta.outputs.name, 'refonte') && 'ui' || contains(needs.meta.outputs.name, 'saison') && 'saison' || '' }}
         with:
           api-level: 34
           arch: x86_64

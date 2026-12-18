@@ -108,7 +108,7 @@ namespace Touchline.Tests
     public class EaTmDatabaseTests
     {
         static Database Db()=>JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
-        [Test] public void EveryPlayerHasCoherentRatingPotentialValueWageAndAttributes()
+        [Test, Category("Slow")] public void EveryPlayerHasCoherentRatingPotentialValueWageAndAttributes()
         {
             var db=Db();
             foreach(var p in db.players)
@@ -117,19 +117,19 @@ namespace Touchline.Tests
                 Assert.GreaterOrEqual(p.attributes.Length,31,p.id);if(p.id.StartsWith("ea-"))Assert.AreEqual(40,p.attributes.Length,p.id);Assert.IsTrue(p.attributes.All(a=>a.value>=0&&a.value<=99),p.id);
             }
         }
-        [Test] public void StarsCarryEaRatingTransfermarktValueAndNationalCaps()
+        [Test, Category("Slow")] public void StarsCarryEaRatingTransfermarktValueAndNationalCaps()
         {
             var db=Db();var haaland=db.players.Where(p=>p.name=="Erling Haaland").OrderByDescending(p=>p.rating).First();
             Assert.AreEqual(91,haaland.rating);Assert.IsFalse(string.IsNullOrEmpty(haaland.tmId));Assert.Greater(haaland.value,100000000);Assert.Greater(haaland.caps,30);
             StringAssert.Contains("Transfermarkt",haaland.valueSource);
         }
-        [Test] public void EaPlayersAreAddedWithTheirSourceAndUniqueIds()
+        [Test, Category("Slow")] public void EaPlayersAreAddedWithTheirSourceAndUniqueIds()
         {
             var db=Db();var ea=db.players.Where(p=>p.id.StartsWith("ea-")).ToArray();
             Assert.Greater(ea.Length,1000);Assert.AreEqual(db.players.Length,db.players.Select(p=>p.id).Distinct().Count());
             Assert.IsTrue(ea.All(p=>p.source.Contains("EA SPORTS")&&!string.IsNullOrEmpty(p.birthDate)&&(p.team=="free"||db.clubs.Any(c=>c.id==p.team))));
         }
-        [Test] public void LeagueAveragesFollowTheStrengthOrderOfTheLeagues()
+        [Test, Category("Slow")] public void LeagueAveragesFollowTheStrengthOrderOfTheLeagues()
         {
             var db=Db();var club=db.clubs.ToDictionary(c=>c.id);
             float Avg(string l)=>db.players.Where(p=>club.TryGetValue(p.team,out var c)&&c.league==l).Average(p=>p.rating);

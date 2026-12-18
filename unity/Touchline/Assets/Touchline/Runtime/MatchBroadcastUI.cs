@@ -79,22 +79,30 @@ namespace Touchline
             bool narrow=root.ClassListContains("narrow");
             clock.text=FixtureDisplayOrder(m).Score(m)+(narrow?"\n":"     ")+BroadcastClock(m.clock,m.SecondsPerMinute)+(narrow?"":m.halfTime?" · MI-TEMPS":m.finished?" · TERMINÉ":arena.Paused?" · PAUSE":"");
         }
+        // Entrées du dernier texte d'état construit (voir RefreshBroadcastVisibility).
+        string statusText,statusSpeedText,statusReason,shownViewModeText;MatchViewingMode shownViewMode;int statusSpeedValue,statusQuietSpeed;
+        bool statusReplaying,statusFinished,statusHalfTime,statusQuiet,statusPaused,statusEnabled,statusBudget;
         void RefreshBroadcastVisibility()
         {
             if(arena==null||quietPanel==null||broadcastImage?.panel==null)return;
             bool replaying=arena.GoalReplayActive;bool quiet=arena.QuietPresentation&&!replaying;
             if(quietShown!=quiet){quietShown=quiet;broadcastImage.style.display=quiet?DisplayStyle.None:DisplayStyle.Flex;quietPanel.style.display=quiet?DisplayStyle.Flex:DisplayStyle.None;if(quiet){RefreshBroadcastData();AnimateEntry(quietPanel);}}
-            broadcastMode.text="Vue : "+(arena.Broadcast.Mode==MatchViewingMode.Extended?"Étendus":MatchBroadcast.ModeName(arena.Broadcast.Mode));
+            var viewMode=arena.Broadcast.Mode;if(viewMode!=shownViewMode||shownViewModeText==null){shownViewMode=viewMode;shownViewModeText="Vue : "+(viewMode==MatchViewingMode.Extended?"Étendus":MatchBroadcast.ModeName(viewMode));}broadcastMode.text=shownViewModeText; // texte en cache : pas de concaténation à chaque image
             foreach(var control in goalReplayControls)if(control!=null){control.style.display=replaying?DisplayStyle.Flex:DisplayStyle.None;control.SetEnabled(replaying);}
             if(goalReplaySkip!=null&&!replaying&&arena.InMatchCeremony){goalReplaySkip.style.display=DisplayStyle.Flex;goalReplaySkip.SetEnabled(true);} // célébration, fin de match : passables d'un tap
             if(goalReplaySkip!=null)goalReplaySkip.text=replaying?"Passer le replay":"Passer";
             if(goalReplaySpeed!=null)goalReplaySpeed.text=arena.GoalReplaySpeed<1?"Replay ×0,5":"Replay ×1";
             broadcastMode.style.display=replaying?DisplayStyle.None:DisplayStyle.Flex;broadcastSpeed.style.display=replaying?DisplayStyle.None:DisplayStyle.Flex;
             var state=arena.Simulation.State;
-            string text=replaying?"REPLAY DU BUT":state.finished?"RENCONTRE TERMINÉE":state.halfTime?"MI-TEMPS · Ajustez vos consignes":quiet?(arena.Paused?"EN PAUSE · TABLEAU DE BORD":"SUIVI DU MATCH · CHRONO ×"+arena.Broadcast.QuietSpeed+(arena.Broadcast.BudgetLimited?" · charge adaptée":"")):arena.Paused?"EN PAUSE · "+arena.Broadcast.Reason:arena.Broadcast.Enabled?"EN DIRECT · "+arena.Broadcast.Reason+" · ×"+arena.Speed:"MATCH INTÉGRAL · ×"+arena.Speed;
+            int speedNow=arena.Speed,quietSpeedNow=arena.Broadcast.QuietSpeed;string reasonNow=arena.Broadcast.Reason;bool pausedNow=arena.Paused,enabledNow=arena.Broadcast.Enabled,budgetNow=arena.Broadcast.BudgetLimited;
+            // Le texte d'état change rarement : on ne le reconstruit (concaténations) que si une de ses entrées change.
+            if(statusText==null||statusReplaying!=replaying||statusFinished!=state.finished||statusHalfTime!=state.halfTime||statusQuiet!=quiet||statusPaused!=pausedNow||statusEnabled!=enabledNow||statusBudget!=budgetNow||statusSpeedValue!=speedNow||statusQuietSpeed!=quietSpeedNow||!string.Equals(statusReason,reasonNow))
+            {statusReplaying=replaying;statusFinished=state.finished;statusHalfTime=state.halfTime;statusQuiet=quiet;statusPaused=pausedNow;statusEnabled=enabledNow;statusBudget=budgetNow;statusSpeedValue=speedNow;statusQuietSpeed=quietSpeedNow;statusReason=reasonNow;statusSpeedText="×"+speedNow;
+                statusText=replaying?"REPLAY DU BUT":state.finished?"RENCONTRE TERMINÉE":state.halfTime?"MI-TEMPS · Ajustez vos consignes":quiet?(pausedNow?"EN PAUSE · TABLEAU DE BORD":"SUIVI DU MATCH · CHRONO ×"+quietSpeedNow+(budgetNow?" · charge adaptée":"")):pausedNow?"EN PAUSE · "+reasonNow:enabledNow?"EN DIRECT · "+reasonNow+" · ×"+speedNow:"MATCH INTÉGRAL · ×"+speedNow;}
+            string text=statusText;
             if(broadcastStatus.text!=text)broadcastStatus.text=text;
-            if(broadcastSpeed!=null)broadcastSpeed.text="×"+arena.Speed;
-            if(quietSituation!=null)quietSituation.text=QuietSituationText();
+            if(broadcastSpeed!=null)broadcastSpeed.text=statusSpeedText;
+            if(quietSituation!=null&&quiet)quietSituation.text=QuietSituationText();
             broadcastStatus.EnableInClassList("broadcast-live",!quiet&&!arena.Paused&&!replaying);
         }
         void RefreshMatchFeedback()
@@ -139,6 +147,5 @@ namespace Touchline
             while(at<3)quietMoments[at++].text="";
         }
         static int CountSentOff(MatchState m,int side){int count=0;foreach(var actor in m.actors)if(actor.side==side&&actor.sentOff)count++;return count;}
-        static string ShortPlayerName(string name)=>MatchPlayerLabels.Surname(name);
     }
 }

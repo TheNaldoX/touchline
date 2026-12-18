@@ -111,7 +111,7 @@ namespace Touchline.Tests
             c.SetNationalSquad(db,french.Take(15));CollectionAssert.AreEqual(french.Take(15).ToList(),c.NationalSquadIds(db));
             var lineup=c.NationalLineup(db);Assert.AreEqual(11,lineup.Length);Assert.IsTrue(lineup.All(id=>french.Take(15).Contains(id)));
         }
-        [Test] public void NationalMatchRunsOnTheMatchEngineAndRecordsTheResult()
+        [Test, Category("Slow")] public void NationalMatchRunsOnTheMatchEngineAndRecordsTheResult()
         {
             c.NationalDayForTests(db);c.AppointNationalManager(db,"France");var f=c.NextNationalFixture();c.life.day=f.day;c.life.nextFixture=int.MaxValue;c.NationalDayForTests(db);
             var squad=c.NationalSquadIds(db);var sim=c.PrepareNationalMatch(db,5);Assert.AreEqual(squad.Count,sim.State.homeSquad.Count);Assert.IsTrue(sim.State.actors.Take(11).All(a=>squad.Contains(a.id)));
@@ -215,7 +215,7 @@ namespace Touchline.Tests
             var edited=c.lineup.ToArray();c.SetTacticContext(false,db);
             CollectionAssert.AreEqual(club,c.lineup);CollectionAssert.AreEqual(edited,c.NationalLineup(db));
         }
-        [Test] public void ArenaMatchIsRecordedThroughRecordMatchWithoutTouchingTheClubLineup()
+        [Test, Category("Slow")] public void ArenaMatchIsRecordedThroughRecordMatchWithoutTouchingTheClubLineup()
         {
             c.NationalDayForTests(db);c.AppointNationalManager(db,"France");var f=c.NextNationalFixture();c.life.day=f.day;c.life.nextFixture=int.MaxValue;c.NationalDayForTests(db);
             var club=c.lineup;var sim=c.StartNationalArenaMatch(db,9);Assert.AreSame(sim.State,c.match);Assert.Throws<InvalidOperationException>(()=>c.AdvanceDay(db));
@@ -224,7 +224,7 @@ namespace Touchline.Tests
         }
         // Parcours complet d'un match de sélection en 3D (QA : Runtime/QaNationalScenario.cs) : convocation, coup d'envoi, remplacement à la pause
         // depuis la liste (même convoqué, même sans club), fin du match, puis résultat, Elo et calendrier mis à jour par RecordMatch.
-        [Test] public void ArenaMatchFromCallUpToEloAndCalendar()
+        [Test, Category("Slow")] public void ArenaMatchFromCallUpToEloAndCalendar()
         {
             c.NationalDayForTests(db);c.AppointNationalManager(db,"France");c.SetNationalSquad(db,c.NationalSquadIds(db));
             var f=c.NextNationalFixture();c.life.day=f.day;c.life.nextFixture=int.MaxValue;c.NationalDayForTests(db);Assert.AreSame(f,c.PendingNationalFixture());
