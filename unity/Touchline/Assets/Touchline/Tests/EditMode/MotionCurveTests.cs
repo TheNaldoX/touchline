@@ -53,5 +53,17 @@ namespace Touchline.Tests
             var mid=curve.Position(b,far,Step,.5f);var lerp=Point.Lerp(b,far,.5f);
             Assert.AreEqual(lerp.x,mid.x,1e-4f);Assert.AreEqual(lerp.z,mid.z,1e-4f);
         }
+
+        [Test]
+        public void StationaryPlayerDoesNotOvershootAfterMoving()
+        {
+            // Un joueur qui s'arrête : la racine reste sur sa position de simulation, pas de bosse répétée à chaque pas.
+            var curve=new MotionCurve();var a=new Point(0,0);var b=new Point(.2f,0);
+            curve.Observe(a,b,Step);curve.Observe(b,b,Step);
+            for(int tick=0;tick<4;tick++){
+                curve.Observe(b,b,Step);
+                for(int f=0;f<=3;f++){var p=curve.Position(b,b,Step,f/3f);Assert.AreEqual(b.x,p.x,1e-5f,"Débordement au pas "+tick);Assert.AreEqual(b.z,p.z,1e-5f);}
+            }
+        }
     }
 }

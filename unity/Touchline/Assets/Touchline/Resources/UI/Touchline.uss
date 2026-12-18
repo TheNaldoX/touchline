@@ -1834,3 +1834,24 @@ Button.active { border-width: 1px; border-bottom-width: 3px; border-bottom-color
 .squad-row-status { font-size: 13px; -unity-font-style: bold; }
 .squad-row-condition { font-size: 18px; -unity-font-style: bold; }
 .squad-player-row:hover { background-color: #1F2B4E; }
+
+/* Messagerie à plat (correctifs UX) : puces défilantes, sections, actions directes, cibles de 48 px. */
+.inbox-chips { flex-shrink: 0; flex-grow: 0; height: 56px; margin-bottom: 6px; }
+.inbox-chips .unity-scroll-view__content-container { flex-direction: row; align-items: center; }
+.inbox-chips .inbox-chip { flex-shrink: 0; flex-grow: 0; height: 48px; min-height: 48px; min-width: 64px; margin: 0 8px 0 0; padding: 4px 16px; border-radius: 24px; font-size: 14px; }
+.inbox-chips .inbox-chip.active { background-color: #2F6BFF; color: #FFFFFF; -unity-font-style: bold; }
+.inbox-section { align-items: center; justify-content: space-between; margin: 12px 4px 4px 4px; }
+.inbox-thread-tap { padding: 2px 0; }
+.inbox-inline-actions, .inbox-thread .inbox-thread-actions { flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.inbox-action-button, .inbox-thread Button { min-height: 48px; padding-left: 14px; padding-right: 14px; margin: 0 8px 6px 0; }
+
+/* Noms de joueurs et de clubs touchables (repérés par NameLinks.cs). */
+.name-link { color: #B7CDFF; }
+
+/* Cibles tactiles : minimum 48 px pour les champs, onglets, puces, curseurs et interrupteurs. */
+TextField .unity-base-field__input, DropdownField .unity-base-field__input, IntegerField .unity-base-field__input, FloatField .unity-base-field__input, .scout-form .unity-base-field__input, .recruit-advanced-row .unity-base-field__input,
+.inbox-search-row .unity-base-field__input, .conversation-development-dialog .unity-base-field__input { min-height: 48px; }
+.inbox-search-row .unity-base-field__input { height: 48px; }
+.recruit-tabs > Button, .map-chip { min-height: 48px; }
+.narrow .tac-slider, .tac-slider { min-height: 48px; max-height: none; }
+.unity-toggle { min-height: 48px; align-items: center; }

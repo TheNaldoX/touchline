@@ -12,7 +12,7 @@ namespace Touchline
         {
             var data=new PlayerData{id="referee",name="Arbitre",position="CM",preferredFoot="Right",heightCm=178};
             var go=new GameObject("Referee");go.transform.SetParent(parent);refereeView=go.AddComponent<PlayerView>();
-            refereeView.Build(data,0,5,MatchKit.Plain(new Color(.04f,.04f,.05f)));
+            refereeView.Build(data,0,5,MatchKit.Referee());
             refereeActor=new Actor{id="referee",side=0,slot=5,action="idle"};
         }
         // Remplaçants qui s'échauffent le long de la touche (trois silhouettes en chasubles jaunes).
