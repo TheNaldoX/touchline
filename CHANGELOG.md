@@ -1,4 +1,5 @@
 - Audit des effectifs contre Wikidata (P54, CC0) : `tools/OpenData/audit_squads.py`, `apply_squad_audit.py` et workflow `squad-audit` (transferts réels entre clubs du jeu, joueurs libres, rapport par club, régénération de database-compact.bytes) ; tests Core et Python.
+- Promesses aux agents : temps de jeu offert à une recrue (suivi comme promesse d apparitions) et départ autorisé ; confiance des agents (agentTrust), conséquences sur le joueur si rompues ; tests Core.
 - Fair-play financier : résultat net suivi par saison (historique `fairPlayHistory`, estimé revenus - coût d effectif - achats), pertes cumulées prises en compte au verdict ; tests Core.
 - Trophées individuels (`feat/gestion-2`) : `SeasonAwards` calcule meilleur buteur, meilleur passeur, joueur de la saison, meilleur jeune (21 ans max) et meilleur gardien à partir des statistiques (noms génériques) ; tests `SeasonAwardsTests`. Pas encore d écran.
 - Défi « Monter en division » (`feat/defi-promotion`) : cinquième scénario du mode défi (club d effectif médian, deux saisons pour être promu ; `Challenges.Promotion`) ; test `PromotionChallengeIsWonOnPromotionAndLostAfterTwoSeasons`.

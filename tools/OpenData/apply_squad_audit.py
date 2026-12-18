@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Applique audit_squads.py a database.json : verdicts « moved » (transfert reel entre clubs du jeu) et « free » (libre).
+"""Applique audit_squads.py a database.json : « moved » (transfert reel entre clubs du jeu), « free » (libre) et « abroad » (parti hors du jeu : rejoint les libres).
 
 Usage : apply_squad_audit.py <database.json> <audit.json> <sortie database.json> [<journal.json>]
 Ne touche jamais aux joueurs des initialLoans ni a un joueur dont le club de la base n'existe plus. Ecrit un journal sur la sortie standard."""
@@ -16,7 +16,7 @@ def apply(db, audit, date):
             continue
         if r["verdict"] == "moved" and r["target"] in clubs:
             p["team"] = r["target"];p["rosterSource"] = "Wikidata P54 (CC0), releve du " + date;p["rosterAsOf"] = date;moved += 1;applied.append({"id": p["id"], "team": p["team"]})
-        elif r["verdict"] == "free":
+        elif r["verdict"] in ("free", "abroad"):
             p["team"] = "free";p["rosterSource"] = "Wikidata P54 (CC0), releve du " + date;p["rosterAsOf"] = date;freed += 1;applied.append({"id": p["id"], "team": "free"})
     return moved, freed, applied
 
