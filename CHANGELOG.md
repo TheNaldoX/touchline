@@ -1,3 +1,4 @@
+- Fair-play financier : résultat net suivi par saison (historique `fairPlayHistory`, estimé revenus - coût d effectif - achats), pertes cumulées prises en compte au verdict ; tests Core.
 - Défi « Monter en division » (`feat/defi-promotion`) : cinquième scénario du mode défi (club d effectif médian, deux saisons pour être promu ; `Challenges.Promotion`) ; test `PromotionChallengeIsWonOnPromotionAndLostAfterTwoSeasons`.
 - Fair-play financier branché au mercato (option, désactivée par défaut) : achats gelés en infraction, plafond de dépense annuel en alerte ; tests Core.
 - Légendes du club (`feat/gestion-3`) : `ClubLegends` classe les joueurs d un club par ancienneté, production et titres (score), avec seuil d entrée au temple de la renommée (400) ; tests `ClubLegendsTests`. Pas encore d écran.

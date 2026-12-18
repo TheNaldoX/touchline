@@ -19,7 +19,7 @@ namespace Touchline.Core
         public int version=1,day,serial,nextFixture=6,matches,medicalCount;public uint seed=825671;
         public string training="balanced",lastResult="La préparation commence",financeSource,financeLeague;
         public long cash,revenue,financeBaselineRevenue,financeBaselineGate;public float boardTrust=70,reputation=70,suspicion;
-        public bool fairPlayEnforced;public long fairPlaySpent;   // règle de fair-play financier appliquée au mercato (désactivée par défaut ; absente des anciennes sauvegardes = faux)
+        public bool fairPlayEnforced;public long fairPlaySpent;public List<FairPlaySeason> fairPlayHistory=new List<FairPlaySeason>();   // règle de fair-play financier appliquée au mercato (désactivée par défaut ; absente des anciennes sauvegardes = faux)
         public bool recordedMatch,corruptionEnabled;public int managerBanUntil,schemeCooldown=-30;public int leadershipUntil;
         public List<PlayerLife> players=new List<PlayerLife>();public List<PlayerLife> retiredPlayers=new List<PlayerLife>();public List<LoanPlayerHistory> loanedPlayers=new List<LoanPlayerHistory>();public List<ClubMessage> messages=new List<ClubMessage>();
         public List<MedicalCase> medical=new List<MedicalCase>();public List<Facility> facilities=new List<Facility>();

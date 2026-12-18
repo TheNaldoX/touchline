@@ -230,6 +230,16 @@ namespace Touchline.Tests
             var target=db.players.First(p=>p.team=="c1");
             Assert.Throws<InvalidOperationException>(()=>c.ProposeTransfer(db,target.id,target.value,target.wage*2,3,"rotation"));
         }
+        [Test] public void FairPlayHistoryKeepsClosedSeasonsAndCumulativeLossesRestrict()
+        {
+            c.life.revenue=100000000;c.life.fairPlaySpent=1000;
+            for(int i=0;i<5;i++)c.RecordFairPlaySeason(db);
+            Assert.AreEqual(FinancialFairPlay.WindowSeasons,c.life.fairPlayHistory.Count);
+            Assert.AreEqual(c.life.revenue-c.AnnualEmploymentCosts(db).Total-1000,c.life.fairPlayHistory[0].result);
+            c.life.fairPlayHistory.Clear();
+            for(int i=1;i<=3;i++)c.life.fairPlayHistory.Add(new FairPlaySeason{year=i,revenue=100000000,squadCost=60000000,result=-25000000});
+            Assert.GreaterOrEqual(c.FairPlay(db).level,FairPlayLevel.Restricted);
+        }
         [Test] public void NoBudgetChallengeLocksTransferFees()
         {
             c.life.cash=500000000;Assert.Greater(c.TransferBudget,0);c.StartChallenge(db,Challenges.WinNoBudget);Assert.IsTrue(c.ChallengeNoBudget);Assert.AreEqual(0,c.TransferBudget);
