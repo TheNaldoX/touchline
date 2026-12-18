@@ -1,0 +1,6 @@
+frame	actor	id	foot	action	speed_m_s	previous_y	current_y	screen_x	screen_y_from_bottom
+21	14	159047	0	tackle	5.964	0.106	0.108	445.3	125.8
+22	14	159047	0	tackle	4.082	0.108	0.109	447.3	124.2
+60	19	274745	0	idle	4.019	0.082	0.086	638.2	399.9
+76	5	159543	0	idle	4.530	0.108	0.091	402.1	48.8
+99	6	152270	0	control	4.780	0.080	0.105	498.0	252.2

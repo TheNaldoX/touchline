@@ -1,0 +1,13 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	7	256773	run	support	596	4.45
+4	12	290591	run	track-runner	571	4.97
+4	13	287005	run	mark	688	5.17
+4	14	159047	run	press	607	4.42
+4	15	240233	run	cover	801	7.39
+4	17	355061	run	mark	807	6.21
+4	18	214596	run	shape	696	5.34
+18	14	159047	tackle	duel	551	3.47
+20	5	159543	prepare-kick	prepare-delivery	653	2.84
+20	14	159047	tackle	duel	617	1.95
+24	14	159047	tackle	duel	857	0.05
+25	14	159047	tackle	duel	836	0.00
