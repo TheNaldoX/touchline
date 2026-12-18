@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.KeeperAppearanceTests.PositionChangesReuseGlovesAndRestoreTeamShirt
+  msg: Expected: not null But was: null
+  at: at Touchline.Tests.KeeperAppearanceTests.PositionChangesReuseGlovesAndRestoreTeamShirt () [0x00079] @EditMode/KeeperAppearanceTests.cs:28
