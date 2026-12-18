@@ -11,7 +11,6 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         static readonly string[] ScoutFocusLabels = { "Besoins de l’effectif", "Exploration d’un territoire", "Jeunes talents (≤ 21 ans)", "Joueurs libres", "Suivi de ma sélection" };
-        static string ScoutFocusLabel(string focus) => ScoutFocusLabels[Math.Max(0, Array.IndexOf(Core.Career.ScoutFocuses, focus))];
 
         void ScoutingDepartmentPanel(VisualElement parent)
         {

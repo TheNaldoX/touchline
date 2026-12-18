@@ -92,6 +92,6 @@ namespace Touchline.Tests
 {
     public class PlayerAttributeImpactTests
     {
-        [NUnit.Framework.Test] public void AttributesAffectRelevantExecutionAndPlayingChoices()=>NUnit.Framework.Assert.DoesNotThrow(()=>PlayerAttributeImpactScenarios.Run());
+        [NUnit.Framework.Test, NUnit.Framework.Category("Slow")] public void AttributesAffectRelevantExecutionAndPlayingChoices()=>NUnit.Framework.Assert.DoesNotThrow(()=>PlayerAttributeImpactScenarios.Run());
     }
 }

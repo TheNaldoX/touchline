@@ -16,7 +16,7 @@ namespace Touchline.Tests
             for(long monthly=0;monthly<=2000000;monthly+=10)
                 if(Career.MonthlySalary(Career.WeeklySalary(monthly))!=monthly)Assert.Fail(monthly+" € par mois réaffiché "+Career.MonthlySalary(Career.WeeklySalary(monthly))+" €");
         }
-        [Test] public void StoredWeeklyWagesAreNeverChangedByADisplayedAmountSentBack()
+        [Test, Category("Slow")] public void StoredWeeklyWagesAreNeverChangedByADisplayedAmountSentBack()
         {
             // Formulaire prérempli avec le mensuel affiché puis renvoyé : la semaine stockée ne bouge pas.
             for(long weekly=0;weekly<=500000;weekly++)

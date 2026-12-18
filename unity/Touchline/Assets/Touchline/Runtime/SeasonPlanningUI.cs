@@ -8,7 +8,6 @@ namespace Touchline
 {
     public sealed partial class TouchlineApp
     {
-        void PreseasonPanel(VisualElement parent)=>CalendarPreparation(parent);
         void ActiveLoanContractDialog(string id)
         {
             var player=Database.Find(id);var loan=Career.world.contracts.FirstOrDefault(c=>c.player==id&&!string.IsNullOrEmpty(c.parent));
