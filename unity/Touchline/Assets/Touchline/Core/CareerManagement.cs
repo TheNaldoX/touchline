@@ -19,7 +19,7 @@ namespace Touchline.Core
         public int version=1,day,serial,nextFixture=6,matches,medicalCount;public uint seed=825671;
         public string training="balanced",lastResult="La préparation commence",financeSource,financeLeague;
         public long cash,revenue,financeBaselineRevenue,financeBaselineGate;public float boardTrust=70,reputation=70,suspicion;
-        public bool fairPlayEnforced;public long fairPlaySpent;public List<FairPlaySeason> fairPlayHistory=new List<FairPlaySeason>();   // règle de fair-play financier appliquée au mercato (désactivée par défaut ; absente des anciennes sauvegardes = faux)
+        public List<AgentPromise> agentPromises=new List<AgentPromise>();public float agentTrust=60;public bool fairPlayEnforced;public long fairPlaySpent;public List<FairPlaySeason> fairPlayHistory=new List<FairPlaySeason>();   // règle de fair-play financier appliquée au mercato (désactivée par défaut ; absente des anciennes sauvegardes = faux)
         public bool recordedMatch,corruptionEnabled;public int managerBanUntil,schemeCooldown=-30;public int leadershipUntil;
         public List<PlayerLife> players=new List<PlayerLife>();public List<PlayerLife> retiredPlayers=new List<PlayerLife>();public List<LoanPlayerHistory> loanedPlayers=new List<LoanPlayerHistory>();public List<ClubMessage> messages=new List<ClubMessage>();
         public List<MedicalCase> medical=new List<MedicalCase>();public List<Facility> facilities=new List<Facility>();
@@ -75,7 +75,7 @@ namespace Touchline.Core
             EnsureLife(db);OffPitch(allowSuspended:true,requireEmployment:false);if(match?.finished==true&&!life.recordedMatch)RecordMatch(db);
             if(life.day>=life.nextFixture)throw new InvalidOperationException("Une rencontre est prévue aujourd’hui. Jouez-la ou déléguez-la avant de continuer.");
             if(NationalMatchBlocking())throw new InvalidOperationException("Un match de sélection est prévu aujourd’hui. Jouez-le ou simulez-le depuis l’écran Sélection avant de continuer.");
-            DeadlineFinish(db);life.day++;SynchronizePlayerAges(db);ProcessLoanParentWageChanges(db);StaffDay(db);DepthDay(db);PromiseDay(db);MoodDay(db);StoriesDay(db);ClauseRisesDay(db);ReleaseClauseDay(db);
+            DeadlineFinish(db);life.day++;SynchronizePlayerAges(db);ProcessLoanParentWageChanges(db);StaffDay(db);DepthDay(db);PromiseDay(db);AgentPromiseDay(db);MoodDay(db);StoriesDay(db);ClauseRisesDay(db);ReleaseClauseDay(db);
             foreach(var p in life.players){var injury=Injury(p.id);
                 if(injury!=null){if(p.promiseUntil>=0)p.promiseUntil++;if(injury.treatment=="pending"&&life.day-injury.opened>=2){injury.treatment="conservative";Mail("Staff médical","Soins conservateurs engagés",db.Find(p.id).name+" : nous engageons les soins conservateurs en attendant une éventuelle autre décision.",p.id,"medical");}
                     if(injury.treatment!="pending")injury.remaining=Math.Max(0,injury.remaining-(PhysioSavesADay(injury.id,life.day)?2:1));
