@@ -106,6 +106,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-press-interview-",StringComparison.Ordinal))return BuildPressInterviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-tactics-redesign",StringComparison.Ordinal))return BuildTacticsRedesignSteps();
             if(Path.GetFileName(Output).StartsWith("ui-match-story",StringComparison.Ordinal))return BuildMatchStorySteps();
+            if(Path.GetFileName(Output).StartsWith("ui-ux",StringComparison.Ordinal))return BuildUxSteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
             if(FocusedCell)return BuildFocusedCellSteps();
@@ -292,6 +293,32 @@ namespace Touchline.Editor
             audit.AppendLine("Trois questions et phrases concrètes, aucun effet avant fin, trois réponses archivées, deux formats. Salle stylisée UI, pas environnement3D.");return list;
         }
         // Pages de l'ergonomie : bureau avec fiche de match et raccourcis, effectif, Direction (7 onglets), Statistiques, fiche joueur (onglets).
+        // Messagerie à plat, puces de filtre, effectif touchable et noms cliquables (correctifs UX).
+        static List<Action> BuildUxSteps()
+        {
+            var list=new List<Action>();string playerId=null;
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);playerId=squad[0].id;
+                c.Mail("Staff médical","Blessure légère","Une gêne à la cuisse : repos conseillé.",squad[1].id,"medical");
+                c.Mail("Agent","Offre de transfert","Un club propose un échange.",squad[2].id,"transfer");
+                c.Mail("Direction financière","Budget du mois","Le budget salarial est tendu.",null,"finance");
+                c.Mail("Présidence","Objectif de saison","Le conseil attend une place européenne.",null,"direction");
+                c.Mail("Presse","Rumeur du jour","Un journal évoque un départ.",squad[3].id,null);
+                c.Mail("Adjoint","Entretien demandé","Le joueur souhaite parler de son temps de jeu.",squad[4].id,"talk");
+                c.Mail("Recrutement","Rapport reçu","Un nouveau profil à examiner.",null,"scout");});
+            foreach(var s in Screens){var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Messages");});
+                list.Add(()=>Capture(screen.tag+"-ux-messagerie"));
+                list.Add(()=>{Click("inbox-chip-Transferts");});
+                list.Add(()=>Capture(screen.tag+"-ux-messagerie-transferts"));
+                list.Add(()=>{Click("inbox-chip-Non lus");Click("inbox-mark-all-read");});
+                list.Add(()=>{Capture(screen.tag+"-ux-messagerie-tout-lu");audit.AppendLine("Non lus après « Tout marquer comme lu » : "+App.Career.life.messages.Count(m=>!m.read));Call("Navigate","Effectif");});
+                list.Add(()=>Capture(screen.tag+"-ux-effectif"));
+                list.Add(()=>{Call("Navigate","Statistiques");});
+                list.Add(()=>Capture(screen.tag+"-ux-statistiques"));
+                list.Add(()=>{Call("Navigate","Club");});
+            }
+            audit.AppendLine("Scénario UX : messagerie (puces, sections, actions directes), effectif, statistiques.");return list;
+        }
         static List<Action> BuildErgoPagesSteps()
         {
             var list=new List<Action>();string playerId=null;

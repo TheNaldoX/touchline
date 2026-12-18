@@ -38,55 +38,110 @@ namespace Touchline
             var dismiss=Button(banner,"×",()=>{dismissedNotifications.Add(message.id);ShowManagerNotifications();});dismiss.tooltip="Masquer cette notification. Le dossier reste dans la messagerie.";
             AnimateEntry(banner,false);
         }
+        // Messagerie à plat : puces de filtre rapides, sections par type, actions directes sur chaque carte.
+        static readonly string[] InboxChips={"Tous","Non lus","À traiter","Transferts","Joueurs","Conseil","Médias","Épinglés"};
+        const int InboxPageSize=25;int inboxShown=InboxPageSize;
+        // Type d'un message pour les puces et les sections (une seule valeur par message).
+        string InboxType(ClubMessage m)
+        {
+            string sender=(m.sender??"").ToLowerInvariant();
+            if(sender.Contains("press")||sender.Contains("médi")||sender.Contains("medi")||sender.Contains("journal")||sender.Contains("rumeur")||sender.Contains("réseaux")||sender.Contains("supporter"))return "Médias";
+            switch(Career.MessageCategory(m)){
+                case "Recrutement":return "Transferts";
+                case "Joueurs":case "Médical":return "Joueurs";
+                case "Direction":return "Conseil";
+                default:return "Staff et club";
+            }
+        }
+        string InboxSummary()=>Career.life.messages.Count(m=>!m.read)+" non lu(s) · "+Career.life.messages.Count(Career.MessageNeedsDecision)+" message(s) liés à une décision";
         void InboxWorkspace()
         {
             content.AddToClassList("inbox-page");var title=Row(content,"inbox-titlebar");Heading(title,"Messagerie");
-            Text(title,Career.life.messages.Count(m=>!m.read)+" non lu(s) · "+Career.life.messages.Count(Career.MessageNeedsDecision)+" message(s) liés à une décision","inbox-summary").name="inbox-summary";
+            Text(title,InboxSummary(),"inbox-summary").name="inbox-summary";
             var tools=Row(content,"inbox-toolbar");var directActions=Row(tools,"inbox-direct-actions");PlayerManagementButton(directActions,"Contacter un joueur",ContactPicker).AddToClassList("primary");
-            var filters=Row(tools,"inbox-filters");filters.name="inbox-primary-filters";
+            var markAll=Button(directActions,"Tout marquer comme lu",()=>{var unread=Career.life.messages.Where(m=>!m.read).ToArray();if(unread.Length==0)return;foreach(var m in unread)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();Toast(unread.Length+" message(s) marqué(s) lu(s)");});markAll.name="inbox-mark-all-read";markAll.AddToClassList("inbox-action-button");
+            markAll.tooltip="Marque tous les messages lus. Une décision attendue reste à traiter jusqu’à votre choix.";
+            var chipScroll=new ScrollView(ScrollViewMode.Horizontal){name="inbox-primary-filters"};chipScroll.AddToClassList("inbox-chips");chipScroll.verticalScrollerVisibility=ScrollerVisibility.Hidden;chipScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;content.Add(chipScroll);
             var searchRow=Row(content,"inbox-search-row");var search=new TextField("Recherche"){value=inboxSearch,name="inbox-search",tooltip="Contact, sujet ou texte du message"};search.AddToClassList("inbox-search-field");searchRow.Add(search);
-            var categories=new List<string>{"Toutes","Médical","Joueurs","Direction","Recrutement","Staff et club"};var category=new DropdownField("Catégorie",categories,Math.Max(0,categories.IndexOf(inboxCategory))){name="inbox-category"};category.AddToClassList("inbox-category");searchRow.Add(category);
             var body=Scroll(content);body.name="inbox-workspace";var list=new VisualElement();list.name="inbox-thread-list";body.Add(list);
-            if(!new[]{"Tous","Non lus","À traiter","Épinglés"}.Contains(inboxFilter))inboxFilter="Tous";
-            foreach(var name in new[]{"Tous","Non lus","À traiter","Épinglés"})
+            if(!InboxChips.Contains(inboxFilter))inboxFilter="Tous";
+            var chipButtons=new List<Button>();
+            void Chips(){foreach(var b in chipButtons)b.EnableInClassList("active",(string)b.userData==inboxFilter);}
+            foreach(var name in InboxChips)
             {
-                var button=Button(filters,name,()=>{inboxFilter=name;foreach(var b in filters.Query<Button>().ToList())b.EnableInClassList("active",b.text==name);PopulateInbox(list);body.scrollOffset=Vector2.zero;});button.AddToClassList("inbox-primary-filter");button.EnableInClassList("active",inboxFilter==name);
+                int count=name=="Tous"?0:CountInbox(name);
+                var chip=Button(chipScroll.contentContainer,count>0?name+" · "+count:name,()=>{inboxFilter=name;inboxShown=InboxPageSize;Chips();PopulateInbox(list);body.scrollOffset=Vector2.zero;});
+                chip.userData=name;chip.name="inbox-chip-"+name;chip.AddToClassList("inbox-primary-filter");chip.AddToClassList("inbox-chip");chipButtons.Add(chip);
             }
-            var mark=Button(directActions,"Marquer ces messages lus",()=>{var unread=FilteredMessages().Where(m=>!m.read).ToArray();if(unread.Length==0)return;foreach(var m in unread)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();});mark.name="inbox-mark-visible-read";mark.tooltip="Marque uniquement les messages correspondant aux filtres d’état, catégorie et recherche actuels. Une décision reste à traiter.";
-            tools.Add(filters);IVisualElementScheduledItem pendingSearch=null;
-            category.RegisterValueChangedCallback(e=>{inboxCategory=e.newValue;pendingSearch?.Pause();PopulateInbox(list);body.scrollOffset=Vector2.zero;});
-            search.RegisterValueChangedCallback(e=>{inboxSearch=e.newValue;pendingSearch?.Pause();mark.SetEnabled(false);pendingSearch=search.schedule.Execute(()=>{PopulateInbox(list);body.scrollOffset=Vector2.zero;}).StartingIn(120);});PopulateInbox(list);
-            Text(body,"Lire un message ne résout pas une décision. À traiter reste visible jusqu’à votre choix ou l’expiration du dossier. Les dates sont celles de votre carrière.","footnote");
+            Chips();IVisualElementScheduledItem pendingSearch=null;
+            search.RegisterValueChangedCallback(e=>{inboxSearch=e.newValue;inboxShown=InboxPageSize;pendingSearch?.Pause();pendingSearch=search.schedule.Execute(()=>{PopulateInbox(list);body.scrollOffset=Vector2.zero;}).StartingIn(120);});PopulateInbox(list);
         }
+        bool InboxMatches(ClubMessage m,string filter)
+        {
+            switch(filter){
+                case "Non lus":return !m.read;
+                case "À traiter":return Career.MessageNeedsDecision(m);
+                case "Épinglés":return m.pinned;
+                case "Transferts":case "Joueurs":case "Conseil":case "Médias":return InboxType(m)==filter;
+                default:return true;
+            }
+        }
+        int CountInbox(string filter)=>filter=="Non lus"||filter=="À traiter"?Career.life.messages.Count(m=>InboxMatches(m,filter)):Career.life.messages.Count(m=>!m.read&&InboxMatches(m,filter));
         ClubMessage[] FilteredMessages()
         {
-            var messages=Career.life.messages.AsEnumerable();
-            if(inboxFilter=="Non lus")messages=messages.Where(m=>!m.read);else if(inboxFilter=="À traiter")messages=messages.Where(Career.MessageNeedsDecision);else if(inboxFilter=="Épinglés")messages=messages.Where(m=>m.pinned);
-            if(inboxCategory!="Toutes")messages=messages.Where(m=>Career.MessageCategory(m)==inboxCategory);
+            var messages=Career.life.messages.Where(m=>InboxMatches(m,inboxFilter));
             return messages.Where(m=>MessageContains(m.sender+" "+m.subject+" "+m.text+" "+Database.Find(m.player)?.name,inboxSearch.Trim())).ToArray();
         }
         void PopulateInbox(VisualElement list)
         {
-            list.Clear();var filtered=FilteredMessages();var mark=root.Q<Button>("inbox-mark-visible-read");mark?.SetEnabled(filtered.Any(m=>!m.read));
+            list.Clear();var filtered=FilteredMessages();
             var groups=Career.OrderedMessages(filtered).GroupBy(Career.MessageThreadKey).ToArray();
-            // Index the complete history once; each card still reports its whole conversation.
             var threads=Career.life.messages.ToLookup(Career.MessageThreadKey);
-            if(groups.Length==0){Text(Card(list),"Aucune conversation dans cette sélection.","empty-state");return;}
-            foreach(var group in groups)
+            if(groups.Length==0){Text(Card(list),"Aucun message dans cette sélection.","empty-state");return;}
+            string SectionOf(IGrouping<string,ClubMessage> g)=>g.Any(Career.MessageNeedsDecision)?"À traiter":InboxType(g.First());
+            var order=new[]{"À traiter","Transferts","Joueurs","Conseil","Médias","Staff et club"};
+            var sections=groups.GroupBy(SectionOf).OrderBy(g=>Array.IndexOf(order,g.Key)).ToArray();
+            int budget=inboxShown;
+            foreach(var section in sections)
             {
-                var latest=group.OrderByDescending(m=>m.id).First();var important=Career.OrderedMessages(group).First();var displayed=group.Any(Career.MessageNeedsDecision)?important:latest;var whole=threads[group.Key].ToArray();int unread=whole.Count(m=>!m.read);
-                var card=Card(list,"inbox-thread");card.name="inbox-thread-"+latest.id;card.EnableInClassList("inbox-unread",group.Any(m=>!m.read));
-                var row=Row(card,"inbox-thread-heading");Text(row,Database.Find(latest.player)?.name??latest.sender,"section-title");Text(row,Core.Career.Epoch.AddDays(displayed.day).ToString("dd MMM",French),"inbox-date");
-                Text(card,displayed.subject,"inbox-subject");string preview=(displayed.text??"").Replace('\r',' ').Replace('\n',' ');var previewLabel=Text(card,preview.Length>140?preview.Substring(0,137)+"…":preview,"inbox-thread-preview");previewLabel.tooltip=displayed.text??"";if(displayed.id!=latest.id)Text(card,"Dernier échange : "+latest.subject+" · "+Core.Career.Epoch.AddDays(latest.day).ToString("dd MMM",French),"inbox-status");
-                var meta=Row(card,"inbox-thread-actions");Text(meta,Career.MessageCategory(displayed)+" · "+whole.Length+" échange(s)"+(unread>0?" · "+unread+" non lu(s)":" · lu")+(group.Any(Career.MessageNeedsDecision)?" · À TRAITER":"")+(whole.Any(m=>m.pinned)?" · ÉPINGLÉ":""),"inbox-status");
-                if(Career.MessageNeedsDecision(important))Text(card,Career.MessageDecisionTiming(important),"inbox-status");
-                Button(meta,group.Any(Career.MessageNeedsDecision)?"Lire et décider":"Lire",()=>OpenMessage(displayed.id));
+                if(budget<=0)break;
+                int unreadInSection=section.Sum(g=>g.Count(m=>!m.read));
+                var header=Row(list,"inbox-section");Text(header,section.Key.ToUpperInvariant()+" · "+section.Count(),"eyebrow");if(unreadInSection>0)Text(header,unreadInSection+" non lu(s)","inbox-status");
+                foreach(var group in section)
+                {
+                    if(budget--<=0)break;
+                    BuildInboxCard(list,group,threads[group.Key].ToArray());
+                }
             }
+            if(groups.Length>inboxShown){var more=Button(list,"Afficher plus ("+(groups.Length-inboxShown)+")",()=>{inboxShown+=InboxPageSize;PopulateInbox(list);});more.name="inbox-show-more";more.AddToClassList("inbox-action-button");}
+        }
+        void BuildInboxCard(VisualElement list,IGrouping<string,ClubMessage> group,ClubMessage[] whole)
+        {
+            var latest=group.OrderByDescending(m=>m.id).First();var important=Career.OrderedMessages(group).First();var displayed=group.Any(Career.MessageNeedsDecision)?important:latest;int unread=whole.Count(m=>!m.read);
+            var card=Card(list,"inbox-thread");card.name="inbox-thread-"+latest.id;card.EnableInClassList("inbox-unread",group.Any(m=>!m.read));
+            var tap=new VisualElement();tap.AddToClassList("inbox-thread-tap");card.Add(tap);
+            var row=Row(tap,"inbox-thread-heading");Text(row,Database.Find(latest.player)?.name??latest.sender,"section-title");Text(row,Core.Career.Epoch.AddDays(displayed.day).ToString("dd MMM",French),"inbox-date");
+            Text(tap,displayed.subject,"inbox-subject");string preview=(displayed.text??"").Replace('\r',' ').Replace('\n',' ');var previewLabel=Text(tap,preview.Length>140?preview.Substring(0,137)+"…":preview,"inbox-thread-preview");previewLabel.tooltip=displayed.text??"";
+            Text(tap,InboxType(displayed)+" · "+whole.Length+" échange(s)"+(unread>0?" · "+unread+" non lu(s)":" · lu")+(group.Any(Career.MessageNeedsDecision)?" · À TRAITER":"")+(whole.Any(m=>m.pinned)?" · ÉPINGLÉ":""),"inbox-status");
+            if(Career.MessageNeedsDecision(important))Text(tap,Career.MessageDecisionTiming(important),"inbox-status");
+            // Toucher le texte ouvre la conversation complète.
+            tap.RegisterCallback<ClickEvent>(_=>OpenMessage(displayed.id));
+            // Actions directes : fiche, répondre, accepter/refuser (accord à signer), ouvrir la destination, sans passer par la conversation.
+            var p=Database.Find(displayed.player);
+            var actions=Row(card,"inbox-inline-actions");
+            MessageActions(card,displayed);
+            bool own=p!=null&&p.team==Career.club&&!Career.PlayerRetirementEffective(p.id)&&Career.life.players.Any(l=>l.id==p.id);
+            if(own&&displayed.action!="talk"&&displayed.action!="medical")PlayerManagementButton(actions,"Répondre",()=>Conversation(p.id)).name="inbox-reply";
+            var pin=Button(actions,whole.Any(m=>m.pinned)?"Désépingler":"Épingler",()=>{bool to=!whole.Any(m=>m.pinned);foreach(var m in whole)m.pinned=to;SaveSoon();PopulateInbox(list);});pin.name="inbox-pin-inline";
+            if(unread>0)Button(actions,"Marquer lu",()=>{foreach(var m in whole)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();}).name="inbox-read-inline";
+            // Agir sur un message le marque lu.
+            foreach(var b in card.Query<Button>().ToList()){if(b.name=="inbox-read-inline"||b.name=="inbox-pin-inline")continue;b.clicked+=()=>{bool any=false;foreach(var m in whole)if(!m.read){m.read=true;any=true;}if(any)SaveSoon();};}
+            foreach(var b in card.Query<Button>().ToList())b.AddToClassList("inbox-action-button");
         }
         void RefreshInboxReadState()
         {
             var workspace=root?.Q("inbox-workspace");if(workspace==null)return;
-            var summary=root.Q<Label>("inbox-summary");if(summary!=null)summary.text=Career.life.messages.Count(m=>!m.read)+" non lu(s) · "+Career.life.messages.Count(Career.MessageNeedsDecision)+" message(s) liés à une décision";
+            var summary=root.Q<Label>("inbox-summary");if(summary!=null)summary.text=InboxSummary();
             var list=workspace.Q("inbox-thread-list");if(list!=null)PopulateInbox(list);
         }
         void OpenMessageThread(int id)
