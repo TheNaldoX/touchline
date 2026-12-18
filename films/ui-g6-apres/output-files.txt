@@ -1,0 +1,26 @@
+total 4604
+drwxr-xr-x 2 root root   4096 Dec 18 08:32 .
+drwxr-xr-x 3 root root   4096 Dec 18 07:36 ..
+-rw-r--r-- 1 root root  51171 Dec 18 08:32 audit-progress.txt
+-rw-r--r-- 1 root root  51315 Dec 18 08:32 audit.txt
+-rw-r--r-- 1 root root 296214 Dec 18 08:13 deplie-bureau.png
+-rw-r--r-- 1 root root 294397 Dec 18 08:17 deplie-effectif.png
+-rw-r--r-- 1 root root 290491 Dec 18 08:25 deplie-tactique-avec-ballon.png
+-rw-r--r-- 1 root root 220847 Dec 18 08:30 deplie-tactique-cpa.png
+-rw-r--r-- 1 root root 182558 Dec 18 08:32 deplie-tactique-plans.png
+-rw-r--r-- 1 root root 200479 Dec 18 08:27 deplie-tactique-roles.png
+-rw-r--r-- 1 root root 310964 Dec 18 08:21 deplie-tactique.png
+-rw-r--r-- 1 root root 125555 Dec 18 08:07 plie-accueil.png
+-rw-r--r-- 1 root root 339305 Dec 18 07:40 plie-bureau.png
+-rw-r--r-- 1 root root 201428 Dec 18 08:01 plie-calendrier.png
+-rw-r--r-- 1 root root 275967 Dec 18 07:43 plie-effectif.png
+-rw-r--r-- 1 root root 203308 Dec 18 07:59 plie-entrainement.png
+-rw-r--r-- 1 root root 241522 Dec 18 08:03 plie-messages.png
+-rw-r--r-- 1 root root 230452 Dec 18 08:06 plie-plus.png
+-rw-r--r-- 1 root root 264468 Dec 18 07:51 plie-tactique-avec-ballon.png
+-rw-r--r-- 1 root root 200797 Dec 18 07:55 plie-tactique-cpa.png
+-rw-r--r-- 1 root root 164202 Dec 18 07:57 plie-tactique-plans.png
+-rw-r--r-- 1 root root 183082 Dec 18 07:53 plie-tactique-roles.png
+-rw-r--r-- 1 root root 292169 Dec 18 07:47 plie-tactique.png
+-rw-r--r-- 1 root root   1818 Dec 18 08:32 progress.txt
+-rw-r--r-- 1 root root  43901 Dec 18 08:32 unity-messages.txt
