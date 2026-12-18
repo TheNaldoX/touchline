@@ -109,7 +109,7 @@ namespace Touchline
             }
         }
         const float SkinShadeVariant=.9f;  // seconde nuance de chaque texture de peau (multiplicateur)
-        const float SkinSmoothness=.36f,HairSmoothness=.42f;
+        const float SkinSmoothness=.36f,HairSmoothness=.58f;
         // Couleurs de cheveux (indices de PlayerLook.hairShade) : noir -> blond clair.
         static readonly Color[] HairShades={
             new Color(.035f,.03f,.028f),new Color(.11f,.075f,.05f),new Color(.24f,.15f,.085f),new Color(.40f,.28f,.16f),
