@@ -100,6 +100,7 @@ namespace Touchline.Core
             if(role=="youth"&&p.age>=24)throw new ArgumentException("Le statut de jeune en développement est réservé aux joueurs de moins de 24 ans.");
             if(world.offers.Any(o=>o.player==id&&OfferForManagedClub(o)&&(o.status=="pending"||o.status=="accepted")))throw new InvalidOperationException("Une négociation est déjà ouverte.");
             if(!renewal&&fee>TransferBudget)throw new InvalidOperationException("L’offre dépasse l’enveloppe de recrutement.");
+            if(!renewal&&fee>0)EnforceFairPlay(db,fee);
             // A loan reallocates an existing gross salary; it does not amend the parent contract.
             if(loan)wage=p.wage;
             long effectiveWage=loan?wage*terms.loanWagePercent/100:wage;

@@ -263,7 +263,7 @@ namespace Touchline.Core
         }
         void NewSeason(Database db)
         {
-            RecordClubSeason(db);RecordSeasonStory(db);ManagerSeasonReputation(db);
+            life.fairPlaySpent=0;RecordClubSeason(db);RecordSeasonStory(db);ManagerSeasonReputation(db);
             foreach(var d in world.divisions){var table=Table(d.id);if(table.Count>0){world.honours.Add(new Honour{year=world.year,club=table[0].club,competition=d.id});d.clubs=table.Select(t=>t.club).ToList();}}
             AiStatsSeasonEnd(db);
             SponsorSeasonEnd(db);FoSeasonEnd(db);
