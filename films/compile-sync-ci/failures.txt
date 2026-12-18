@@ -1,0 +1,10 @@
+# 3 tests en échec
+## Touchline.Tests.GlobalScoutingTests.WorldwideIdentitiesKeepDatedBiographiesAndEstimatedFinanceLabels
+  msg: effectifs EA des clubs isolés restants, plus les arrivées vérifiées, moins les joueurs déplacés vers les clubs ajoutés (feat/bdd-extension) Expected: 8298 But was: 8292
+  at: at Touchline.Tests.GlobalScoutingTests.WorldwideIdentitiesKeepDatedBiographiesAndEstimatedFinanceLabels () [0x0011b] @EditMode/GlobalScoutingTests.cs:47
+## Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty
+  msg: Expected: 13040 But was: 13052
+  at: at Touchline.Tests.MotionTests.ImportedStaturesKeepProvenanceAndUnknownsRemainEmpty () [0x000f5] @EditMode/MotionTests.cs:17
+## Touchline.Tests.SimulationTests.AllImportedClubsAndPlayersRemainAvailable
+  msg: Expected: 19895 But was: 19958
+  at: at Touchline.Tests.SimulationTests.AllImportedClubsAndPlayersRemainAvailable () [0x00194] @EditMode/SimulationTests.cs:35
