@@ -1823,3 +1823,14 @@ Button.primary { border-radius: 10px; border-bottom-width: 3px; border-bottom-co
 Button.active { border-width: 1px; border-bottom-width: 3px; border-bottom-color: #C6F432; }
 .stat-row { min-height: 38px; padding: 0 4px; }
 .stat-row:hover { background-color: rgba(198,244,50,.06); }
+/* Polish 2 : cartes de chiffres, lignes d'effectif, détail du joueur. */
+.metric-card { border-left-width: 4px; border-left-color: #C6F432; background-color: #1A2545; }
+.metric-value { font-size: 34px; color: #E9FBA8; }
+.muted { color: #9DA9C8; }
+.squad-player-row { border-bottom-color: #2A3860; }
+.squad-row-portrait { border-radius: 30px; width: 56px; height: 56px; border-width: 2px; border-color: #34426A; }
+.squad-row-name { font-size: 18px; color: #F3F7FF; }
+.squad-row-detail { font-size: 13px; color: #A4B0CE; }
+.squad-row-status { font-size: 13px; -unity-font-style: bold; }
+.squad-row-condition { font-size: 18px; -unity-font-style: bold; }
+.squad-player-row:hover { background-color: #1F2B4E; }
