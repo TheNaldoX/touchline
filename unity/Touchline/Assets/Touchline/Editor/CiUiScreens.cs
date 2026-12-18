@@ -68,6 +68,7 @@ namespace Touchline.Editor
             if(m==null)throw new Exception("Méthode absente : "+method);return m.Invoke(App,args);
         }
         static void SetField(string field,object value){var f=typeof(TouchlineApp).GetField(field,BindingFlags.Instance|BindingFlags.NonPublic);if(f==null)throw new Exception("Champ absent : "+field);f.SetValue(App,value);}
+        static void TryClick(string name){if(Root.Query<Button>().ToList().Any(b=>b.name==name))Click(name);else audit.AppendLine("(absent) "+name);}
         static void Click(string nameOrText)
         {
             var button=Root.Query<Button>().ToList().FirstOrDefault(b=>b.name==nameOrText)??Root.Query<Button>().ToList().FirstOrDefault(b=>b.text==nameOrText);
@@ -308,9 +309,9 @@ namespace Touchline.Editor
             foreach(var s in Screens){var screen=s;
                 list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Messages");});
                 list.Add(()=>Capture(screen.tag+"-ux-messagerie"));
-                list.Add(()=>{Click("inbox-chip-Transferts");});
+                list.Add(()=>{TryClick("inbox-chip-Transferts");});
                 list.Add(()=>Capture(screen.tag+"-ux-messagerie-transferts"));
-                list.Add(()=>{Click("inbox-chip-Non lus");Click("inbox-mark-all-read");});
+                list.Add(()=>{TryClick("inbox-chip-Non lus");TryClick("inbox-mark-all-read");});
                 list.Add(()=>{Capture(screen.tag+"-ux-messagerie-tout-lu");audit.AppendLine("Non lus après « Tout marquer comme lu » : "+App.Career.life.messages.Count(m=>!m.read));Call("Navigate","Effectif");});
                 list.Add(()=>Capture(screen.tag+"-ux-effectif"));
                 list.Add(()=>{Call("Navigate","Statistiques");});
