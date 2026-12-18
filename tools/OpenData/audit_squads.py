@@ -110,6 +110,7 @@ def run_query(query, failures):
 def main():
     ap = argparse.ArgumentParser();ap.add_argument("db")
     ap.add_argument("-o", required=True);ap.add_argument("-r");ap.add_argument("--as-of", default=datetime.date.today().isoformat())
+    ap.add_argument("--debug-team", default="", help="ids de clubs du jeu dont les appartenances sont detaillees dans le rapport (separes par des virgules)")
     ap.add_argument("--moved-since", default="2025-06-01");ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
     db = json.load(open(a.db, encoding="utf-8"))
@@ -142,6 +143,14 @@ def main():
     known = set(game.values());sizes = collections.Counter(p["team"] for p in players)
     lines += ["## Clubs sans QID fiable (%d clubs de >= 11 joueurs)" % sum(1 for t, n in sizes.items() if n >= 11 and t not in known), ""]
     lines += ["- %s (%d joueurs)" % (clubs.get(t, t), n) for t, n in sizes.most_common() if n >= 11 and t not in known][:300] + [""]
+    for t in [x for x in a.debug_team.split(",") if x]:
+        lines += ["## Detail " + clubs.get(t, t), ""]
+        votes = collections.Counter(m["club"] + " " + m["label"] for p in players if p["team"] == t for m in memberships.get(p["id"], []) if not m["end"] or m["end"] >= "2025-07-01")
+        lines += ["Clubs les plus frequents : " + "; ".join("%s x%d" % kv for kv in votes.most_common(5)), ""]
+        for p in players:
+            if p["team"] == t:
+                lines.append("- %s : %s" % (p["name"], " | ".join("%s %s>%s" % (m["label"], m["start"], m["end"]) for m in memberships.get(p["id"], [])) or "aucune correspondance"))
+        lines.append("")
     for kind in ("moved", "free", "abroad", "conflict", "unclear", "noclub"):
         rows_k = [r for r in result if r["verdict"] == kind]
         lines += ["## " + kind + " (%d)" % len(rows_k), ""] + ["- %s (%s) -> %s %s" % (r["name"], clubs.get(r["team"], r["team"]), clubs.get(r["target"], r["target"] or ""), r["detail"]) for r in rows_k[:600]] + [""]

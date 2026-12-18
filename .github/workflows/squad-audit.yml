@@ -23,7 +23,7 @@ jobs:
       - run: mkdir -p out
       - name: Auditer
         run: |
-          python3 tools/OpenData/audit_squads.py unity/Touchline/Assets/Touchline/Resources/Data/database.json -o out/audit.json -r out/audit.md --limit "${{ github.event.inputs.limit || '0' }}" 2>&1 | tee out/audit.log | tail -60
+          python3 tools/OpenData/audit_squads.py unity/Touchline/Assets/Touchline/Resources/Data/database.json -o out/audit.json -r out/audit.md --debug-team 176 --limit "${{ github.event.inputs.limit || '0' }}" 2>&1 | tee out/audit.log | tail -60
       - name: Corriger database.json
         run: |
           D=unity/Touchline/Assets/Touchline/Resources/Data/database.json
