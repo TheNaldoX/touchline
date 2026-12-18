@@ -37,6 +37,9 @@ namespace Touchline
             kit.keeper=Keeper(new Color(.85f,.65f,.12f),1);return kit;
         }
 
+        // Tenue blanche sans motif : sert de base aux plis des maillots unis (la couleur vient du matériau).
+        static MatchKit whiteShirt;
+        public static MatchKit WhiteShirt{get{if(whiteShirt==null){whiteShirt=new MatchKit{pattern=KitPattern.Plain,shirt=Color.white,trim=Color.white,shorts=Color.white,socks=Color.white,key="plain-white"};}return whiteShirt;}}
         // Arbitre : graphite (pas noir pur, sinon silhouette sans relief) avec manches jaunes, short noir et chaussettes grises.
         public static MatchKit Referee()
         {
