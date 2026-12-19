@@ -34,6 +34,8 @@ namespace Touchline.Core
             if(bytes==null||bytes.Length==0)return new RealCareerHistory("");
             using(var gz=new GZipStream(new MemoryStream(bytes),CompressionMode.Decompress))using(var r=new StreamReader(gz,Encoding.UTF8))return new RealCareerHistory(r.ReadToEnd());
         }
+        // Clé d'un joueur dans le fichier : identifiant Transfermarkt, sinon « wd: » + identifiant du jeu (données Wikidata des joueurs sans tmId).
+        public static string KeyOf(PlayerData p)=>p==null?null:!string.IsNullOrEmpty(p.tmId)?p.tmId:"wd:"+p.id;
         public RealCareer Find(string tmId)
         {
             if(string.IsNullOrEmpty(tmId)||!index.TryGetValue(tmId,out var pos))return null;

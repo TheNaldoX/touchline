@@ -51,7 +51,7 @@ namespace Touchline
                     colour=Color.Lerp(colour,kit.trim,Mathf.Clamp01(.5f+(CrestRadius-r)/EdgeSoftness)*(1-Mathf.Clamp01(.5f+(CrestInner-r)/EdgeSoftness)));}
                 if(front!=null&&!sleeve&&p.z>.02f)colour=Color.Lerp(colour,kit.sponsorColour,front.Ink(-p.x,p.y));
                 if(side!=null&&sleeve&&p.x<0&&p.y>SleeveCentreY)colour=Color.Lerp(colour,kit.sponsorColour,side.Ink(-p.z,p.x));
-                colour*=FabricShade(p);colour.a=1;pixels[i]=colour;
+                colour*=FabricShade(p)*FoldCavity(p,sleeve);colour.a=1;pixels[i]=colour;
             }
             var texture=new Texture2D(Width,Height,TextureFormat.RGB24,true,false){name="Kit "+kit.key,wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear,anisoLevel=2};
             texture.SetPixels32(pixels);texture.Apply(true,true);
@@ -117,23 +117,40 @@ namespace Touchline
         }
         // Plis légers du maillot (carte de normales dans l'espace UV du maillot, partagée par toutes les tenues) :
         // vagues horizontales à la taille, plis obliques sous les aisselles, anneaux aux manches.
-        const float FoldStrength=2.2f;        // force des normales de plis
+        const float FoldStrength=3.4f;        // force des normales de plis
         const float WaistFoldPeriod=.045f,WaistFoldTop=1.16f,WaistFoldBottom=1.0f; // m
         const float ArmpitFoldPeriod=.05f,SleeveFoldPeriod=.03f;                     // m
         static Texture2D folds;static HumanPart foldsFor;
+        // Hauteur de pli (sans unité, environ -1..1) au point p du maillot : taille, aisselles, manches,
+        // plus des plis de drapé obliques de l'aisselle vers le sternum et un drapé large sur le ventre.
+        public static float FoldHeight(Vector3 p,bool sleeve)
+        {
+            float h=0;
+            if(sleeve)h=.5f*Mathf.Sin(Mathf.Abs(p.x)/SleeveFoldPeriod*Mathf.PI*2)*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.22f,.30f,Mathf.Abs(p.x)));
+            else{
+                float ax=Mathf.Abs(p.x);
+                float waist=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(WaistFoldBottom,WaistFoldTop,p.y));
+                h+=waist*Mathf.Sin((p.y+.01f*Mathf.Sin(p.x*40))/WaistFoldPeriod*Mathf.PI*2);
+                float armpit=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.10f,.18f,ax))*Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.22f,1.36f,p.y));
+                h+=.7f*armpit*Mathf.Sin((p.y+ax*.9f)/ArmpitFoldPeriod*Mathf.PI*2);
+                // Drapé de poitrine : 3 à 4 plis qui descendent en oblique, d'amplitude irrégulière.
+                float chest=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.10f,1.20f,p.y))*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.34f,1.42f,p.y)))*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.03f,.08f,ax))*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.15f,.20f,ax)));
+                float irregular=.55f+.45f*Mathf.Sin(ax*31+p.y*17+1.3f);
+                h+=1.2f*chest*irregular*Mathf.Sin((p.y+ax*1.4f)/.032f*Mathf.PI*2);
+                // Drapé large du ventre : deux ondulations de 9 cm de période, qui se creusent vers les hanches.
+                float belly=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.98f,1.08f,p.y))*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.20f,1.28f,p.y)));
+                h+=.8f*belly*Mathf.Sin((p.y*1.0f-p.x*2.4f)/.09f*Mathf.PI*2);
+            }
+            return h;
+        }
+        const float CavityDepth=.16f;        // assombrissement maximal au creux d'un pli
+        // Occlusion de cuvette cuite dans la couleur : visible de loin, quand la carte de normales ne l'est plus.
+        public static float FoldCavity(Vector3 p,bool sleeve)=>1-CavityDepth*Mathf.Clamp01(.5f-.5f*FoldHeight(p,sleeve));
         public static Texture2D FoldNormals(HumanPart shirt)
         {
             if(folds!=null&&foldsFor==shirt)return folds;
             Prepare(shirt);foldsFor=shirt;var height=new float[Width*Height];
-            for(int i=0;i<height.Length;i++){if(regions[i]==0)continue;var p=positions[i];bool sleeve=regions[i]==2;float h=0;
-                if(sleeve)h=.5f*Mathf.Sin(Mathf.Abs(p.x)/SleeveFoldPeriod*Mathf.PI*2)*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.22f,.30f,Mathf.Abs(p.x)));
-                else{
-                    float waist=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(WaistFoldBottom,WaistFoldTop,p.y));
-                    h+=waist*Mathf.Sin((p.y+.01f*Mathf.Sin(p.x*40))/WaistFoldPeriod*Mathf.PI*2);
-                    float armpit=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.10f,.18f,Mathf.Abs(p.x)))*Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.22f,1.36f,p.y));
-                    h+=.7f*armpit*Mathf.Sin((p.y+Mathf.Abs(p.x)*.9f)/ArmpitFoldPeriod*Mathf.PI*2);
-                }
-                height[i]=h*.5f;}
+            for(int i=0;i<height.Length;i++){if(regions[i]==0)continue;height[i]=FoldHeight(positions[i],regions[i]==2)*.5f;}
             folds=PlayerView.NormalTexture(height,Width,Height,FoldStrength,"Shirt folds",TextureWrapMode.Clamp,regions);return folds;
         }
         // Trois bandes fines sur le dessus de l'épaule, du col au bout de la manche.

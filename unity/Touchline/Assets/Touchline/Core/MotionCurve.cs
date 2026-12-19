@@ -26,6 +26,11 @@ namespace Touchline.Core
             var chord=(position-previous)/step;
             bool continuous=hasCurrent&&Point.Distance(previous,lastPosition)<.001f;
             if(chord.Length>MaxPlausibleSpeed){hasCurrent=hasPrevious=false;lastPrevious=previous;lastPosition=position;return;}
+            // Pas immobile (position inchangée) : segment plat, tangentes nulles. Sinon la tangente d'arrivée du pas précédent
+            // fait déborder la courbe de quelques centimètres, et comme un pas identique n'est pas réobservé (retour anticipé
+            // ci-dessus) ce débordement se répète à chaque pas (10 Hz) tant que le joueur reste immobile : racine qui oscille
+            // et pieds posés qui glissent (duel debout, attente).
+            if(chord.x==0&&chord.z==0){chordPrevious=chord;chordCurrent=chord;hasCurrent=hasPrevious=true;lastPrevious=previous;lastPosition=position;return;}
             chordPrevious=continuous?chordCurrent:chord;hasPrevious=continuous||hasCurrent;
             chordCurrent=chord;hasCurrent=true;lastPrevious=previous;lastPosition=position;
         }

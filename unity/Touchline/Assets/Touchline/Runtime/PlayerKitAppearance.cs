@@ -26,13 +26,13 @@ namespace Touchline
         MatchKit WornKit=>keeperAppearance&&kit.keeper!=null?kit.keeper:kit;
         void ApplyKit()
         {
-            var worn=WornKit;bool textured=worn.Textured;
+            var worn=WornKit;bool textured=worn.Textured; // tenue unie : texture blanche des plis (creux assombris), teinte par la couleur du matériau
             // Matte fabric distinguishes cloth from skin and boot leather.
             shirt.SetFloat("_Smoothness",.08f);ownedMaterials[2].SetFloat("_Smoothness",.08f);ownedMaterials[3].SetFloat("_Smoothness",.04f);
             shirt.SetTexture("_BumpMap",KitTexture.FoldNormals(ShirtPart));
             // La maille suit les UV transformés du maillot (bande v recadrée) : même pas apparent en hauteur.
             shirt.SetTextureScale("_DetailAlbedoMap",new Vector2(KnitTiling,KnitTiling/KitTexture.Scale.y));
-            shirt.mainTexture=textured?KitTexture.For(worn,ShirtPart):null;shirt.color=textured?Color.white:worn.shirt;
+            shirt.mainTexture=KitTexture.For(textured?worn:MatchKit.WhiteShirt,ShirtPart);shirt.color=textured?Color.white:worn.shirt;
             // Recadrage UV toujours appliqué : la carte de plis (normales) partage les UV de la texture de maillot.
             shirt.mainTextureScale=KitTexture.Scale;shirt.mainTextureOffset=KitTexture.Offset;
             ownedMaterials[2].color=worn.shorts;ownedMaterials[3].color=worn.socks;
