@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.GlobalScoutingTests.WorldwideIdentitiesKeepDatedBiographiesAndEstimatedFinanceLabels
+  msg: Only unique full-name and concordant MLS club matches may use the dated public salary guide. Expected: 602 But was: 601
+  at: at Touchline.Tests.GlobalScoutingTests.WorldwideIdentitiesKeepDatedBiographiesAndEstimatedFinanceLabels () [0x002a3] @EditMode/GlobalScoutingTests.cs:55
