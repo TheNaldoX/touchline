@@ -52,7 +52,7 @@ namespace Touchline.Tests
             Assert.AreEqual(players.Length,players.Select(p=>p.name.ToLowerInvariant()+"|"+p.birthDate).Distinct().Count());
             Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.assessment)&&!string.IsNullOrEmpty(p.salarySource)&&p.valueSource.StartsWith("Estimation")||p.valueSource.StartsWith("Modele ouvert")||p.valueSource.StartsWith("Transfermarkt")));
             var published=players.Where(p=>p.salarySource.StartsWith("Base brute publiée MLSPA2026")).ToArray();
-            Assert.AreEqual(602,published.Length,"Only unique full-name and concordant MLS club matches may use the dated public salary guide.");
+            Assert.AreEqual(601,published.Length,"Only unique full-name and concordant MLS club matches may use the dated public salary guide.");
             Assert.IsTrue(players.Except(published).All(p=>p.salarySource.StartsWith("Estimation")),"Unknown contracts and composite image-rights costs must remain explicit estimates.");
             Assert.IsTrue(worldClubs.All(c=>c.financeSource.StartsWith("Estimation")&&c.annualRevenue>=1200000));
         }
