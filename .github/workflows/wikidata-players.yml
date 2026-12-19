@@ -1,0 +1,43 @@
+name: wikidata-players
+# Lieu de naissance, pays et clubs (Wikidata, CC0) pour les joueurs sans tmId : fusionnes dans Resources/Data/career-history.bytes sous la cle wd:<id>.
+# Declenchement manuel (workflow_dispatch) ou push d'une branche wikidata/** ; le resultat est pousse sur une branche data/wikidata-career-<run>, a fusionner par PR.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Nombre maximal de joueurs interroges (0 = tous)"
+        default: "0"
+  push:
+    branches: ['wikidata/**']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests du script
+        run: cd tools/OpenData && python3 -m unittest test_wikidata_players
+      - name: Interroger Wikidata
+        run: |
+          mkdir -p out
+          python3 tools/OpenData/fetch_wikidata_players.py unity/Touchline/Assets/Touchline/Resources/Data/database.json out/wikidata-players.txt.gz "${{ github.event.inputs.limit || '0' }}" 2>&1 | tee out/wikidata-players.log | tail -30
+      - name: Fusionner dans career-history.bytes
+        run: |
+          python3 tools/OpenData/merge_wikidata_career.py unity/Touchline/Assets/Touchline/Resources/Data/career-history.bytes out/wikidata-players.txt.gz out/career-history.bytes | tee -a out/wikidata-players.log
+          cp out/career-history.bytes unity/Touchline/Assets/Touchline/Resources/Data/career-history.bytes
+      - name: Pousser la branche de donnees
+        run: |
+          B="data/wikidata-career-${{ github.run_id }}"
+          git config user.name open-data-bot; git config user.email open-data-bot@users.noreply.github.com
+          git checkout -q -b "$B"
+          git add unity/Touchline/Assets/Touchline/Resources/Data/career-history.bytes
+          git commit -qm "career-history : lieux de naissance et clubs Wikidata (joueurs sans tmId)"
+          git push -q origin "$B"
+          echo "branche : $B" | tee -a out/wikidata-players.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wikidata-players
+          path: out/wikidata-players.log

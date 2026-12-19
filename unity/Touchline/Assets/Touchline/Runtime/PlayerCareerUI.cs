@@ -15,7 +15,7 @@ namespace Touchline
         RealCareer RealCareerOf(PlayerData p)
         {
             if(realCareer==null){var asset=Resources.Load<TextAsset>("Data/career-history");realCareer=asset==null?new RealCareerHistory(""):RealCareerHistory.FromGzip(asset.bytes);}
-            return string.IsNullOrEmpty(p.tmId)?null:realCareer.Find(p.tmId);
+            return realCareer.Find(RealCareerHistory.KeyOf(p));
         }
         static string[] CareerCells(CareerRow r)=>new[]{r.apps.ToString(),r.minutes>0?r.minutes.ToString():"-",r.goals.ToString(),r.assists.ToString(),r.yellows.ToString(),r.reds.ToString(),r.Rating>0?r.Rating.ToString("0.0",French):"-"};
 

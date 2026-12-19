@@ -27,7 +27,7 @@ namespace Touchline
         void ProfileRealSeasons(VisualElement body,PlayerData p)
         {
             if(realCareer==null){var asset=Resources.Load<TextAsset>("Data/career-history");realCareer=asset==null?new RealCareerHistory(""):RealCareerHistory.FromGzip(asset.bytes);}
-            var rows=RealCareerHistory.SeasonRows(realCareer.Find(p.tmId),Core.Career.ImportedRosterYear);if(rows.Count==0)return;
+            var rows=RealCareerHistory.SeasonRows(realCareer.Find(RealCareerHistory.KeyOf(p)),Core.Career.ImportedRosterYear);if(rows.Count==0)return;
             var card=Card(body);card.name="profile-stats-real";Text(card,"Saisons réelles (réel)","section-title");
             StatRow(card,"Saison",RealStatColumns,true);
             foreach(var s in rows)StatRow(card,s.season+" · "+s.club+" (réel)",new[]{s.apps.ToString(),s.minutes>0?s.minutes.ToString():"-",s.goals.ToString(),s.assists.ToString()});
