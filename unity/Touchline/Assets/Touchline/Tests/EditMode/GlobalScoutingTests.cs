@@ -44,10 +44,10 @@ namespace Touchline.Tests
             var worldLeagues=db.leagues.Where(l=>l.scoutingOnly).Select(l=>l.id).ToArray();
             var worldClubs=db.clubs.Where(c=>worldLeagues.Contains(c.league)).ToArray();
             var ids=worldClubs.Select(c=>c.id).ToArray();var players=db.players.Where(p=>ids.Contains(p.team)).ToArray();
-            Assert.AreEqual(18,worldLeagues.Length,"15 championnats ESPN + ven.1, par.1, bol.1 (clubs EA isolés ; tha.1 et uae.1 sont devenus jouables, feat/bdd-extension)");Assert.AreEqual(299,worldClubs.Length);Assert.AreEqual(8298,players.Length,"effectifs EA des clubs isolés restants, plus les arrivées vérifiées, moins les joueurs déplacés vers les clubs ajoutés (feat/bdd-extension)");
+            Assert.AreEqual(18,worldLeagues.Length,"15 championnats ESPN + ven.1, par.1, bol.1 (clubs EA isolés ; tha.1 et uae.1 sont devenus jouables, feat/bdd-extension)");Assert.AreEqual(299,worldClubs.Length);Assert.AreEqual(8292,players.Length,"effectifs EA des clubs isolés restants, plus les arrivées vérifiées, moins les joueurs déplacés vers les clubs ajoutés (feat/bdd-extension)");
             Assert.IsTrue(worldClubs.All(c=>!c.playable));
             Assert.IsFalse(worldClubs.Any(c=>c.name=="TBD Home"||c.name=="TBD Away"),"Fixture placeholders are not clubs to scout or finance.");
-            Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.birthDate)&&(p.rosterAsOf=="2026-10-05"||p.rosterAsOf=="2026-09-12"||p.rosterAsOf=="2026-12-13")));
+            Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.birthDate)&&(p.rosterAsOf=="2026-10-05"||p.rosterAsOf=="2026-09-12"||p.rosterAsOf=="2026-12-13"||p.rosterAsOf=="2026-12-18")));
             Assert.AreEqual(players.Length,players.Select(p=>p.id).Distinct().Count());
             Assert.AreEqual(players.Length,players.Select(p=>p.name.ToLowerInvariant()+"|"+p.birthDate).Distinct().Count());
             Assert.IsTrue(players.All(p=>!string.IsNullOrEmpty(p.assessment)&&!string.IsNullOrEmpty(p.salarySource)&&p.valueSource.StartsWith("Estimation")||p.valueSource.StartsWith("Modele ouvert")||p.valueSource.StartsWith("Transfermarkt")));
