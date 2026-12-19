@@ -1,0 +1,46 @@
+name: squad-crosscheck
+# Controle croise des effectifs (pages d'effectif Wikipedia en/fr/langue native deja relevees dans data/open-data:squads/wikipedia-squads.json,
+# plus transferts de la saison) : joueurs partis (deux sources concordantes), puis correction de database.json et regeneration de database-compact.bytes.
+# Declenchement : workflow_dispatch ou push d'une branche crosscheck/**. Resultat pousse sur data/squad-crosscheck-<run> (a fusionner par PR).
+on:
+  workflow_dispatch:
+  push:
+    branches: ['crosscheck/**']
+permissions:
+  contents: write
+jobs:
+  crosscheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests des scripts
+        run: cd tools/OpenData && python3 -m unittest test_squad_crosscheck test_squad_audit
+      - name: Controle croise
+        run: |
+          mkdir -p out
+          git fetch -q origin data/open-data
+          git show origin/data/open-data:squads/wikipedia-squads.json > out/wikipedia-squads.json
+          python3 tools/OpenData/squad_crosscheck.py unity/Touchline/Assets/Touchline/Resources/Data/database.json out/wikipedia-squads.json -o out/audit.json -r out/audit.md | tee out/audit.log | head -80
+      - name: Corriger database.json
+        run: |
+          D=unity/Touchline/Assets/Touchline/Resources/Data/database.json
+          python3 tools/OpenData/apply_squad_audit.py $D out/audit.json out/database.json tools/SquadSync/Reports/squad-audit-applied.json | tee -a out/audit.log
+          cp out/database.json $D
+      - name: Regenerer database-compact.bytes
+        run: dotnet run -c Release --project tools/DbCompact 2>&1 | tail -5
+      - name: Pousser la branche de donnees
+        run: |
+          B="data/squad-crosscheck-${{ github.run_id }}"
+          cp out/audit.md tools/SquadSync/Reports/squad-audit.md
+          git config user.name open-data-bot; git config user.email open-data-bot@users.noreply.github.com
+          git checkout -q -b "$B"
+          git add unity/Touchline/Assets/Touchline/Resources/Data/database.json unity/Touchline/Assets/Touchline/Resources/Data/database-compact.bytes tools/SquadSync/Reports/squad-audit-applied.json tools/SquadSync/Reports/squad-audit.md
+          git commit -qm "Effectifs : controle croise des pages Wikipedia (joueurs partis)"
+          git push -q origin "$B"
+          echo "branche : $B" | tee -a out/audit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: squad-crosscheck
+          path: out/audit.*
