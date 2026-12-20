@@ -38,16 +38,17 @@ namespace Touchline
                 var brand=Row(nav,"tl-brand");var crest=ClubLogo(Career.club);
                 if(crest!=null){var logo=new Image{image=crest,scaleMode=ScaleMode.ScaleToFit};logo.AddToClassList("tl-brand-crest");logo.AddToClassList("nav-crest");brand.Add(logo);}else Text(brand,"T","tl-brand-mark");
                 var brandCopy=new VisualElement();brandCopy.AddToClassList("tl-team-copy");brandCopy.style.marginLeft=0;brand.Add(brandCopy);Text(brandCopy,"Touchline","tl-brand-name");Text(brandCopy,Own.name,"tl-brand-club");
-                var search=new TextField{name="nav-search",value=navigationQuery};search.AddToClassList("tl-nav-search");search.textEdition.placeholder="Joueur, contrat, menu…";search.tooltip="Rechercher un menu : joueur, contrat, stade…";nav.Add(search);
+                var search=new TextField{name="nav-search",value=navigationQuery};search.AddToClassList("tl-nav-search");search.textEdition.placeholder="Joueur, contrat, menu…";search.tooltip="Rechercher un joueur, un club ou un menu";nav.Add(search);
                 var list=Scroll(nav);list.AddToClassList("tl-nav-scroll");list.name="nav-list";
                 void Populate(){list.Clear();string query=navigationQuery.Trim();int shown=0;
                     foreach(var group in Core.MenuCatalog.Groups){var matches=group.items.Where(id=>query.Length==0||DirectoryMatches(Core.MenuCatalog.Label(id),query)||DirectoryMatches(PageLabel(id),query)||DirectoryMatches(DirectoryHint(id),query)).ToArray();if(matches.Length==0)continue;
                         Text(list,group.title.ToUpper(French),"tl-nav-caption");
                         foreach(var item in matches){var id=item;var b=Button(list,Core.MenuCatalog.Label(id),()=>Navigate(id));b.name="manager-nav-"+id;b.AddToClassList("tl-nav-item");b.tooltip=DirectoryHint(id);if(id==page)b.AddToClassList("active");shown++;
                             int count=NavigationBadge(id);if(count>0){var badge=Text(b,count>99?"99+":count.ToString(),"tl-nav-badge");badge.AddToClassList("manager-nav-badge");badge.pickingMode=PickingMode.Ignore;if(id!="Messages")badge.AddToClassList("tl-tone-orange");if(id=="Messages")b.AddToClassList("unread-nav");}}}
-                    if(shown==0)Text(list,"Aucun menu trouvé. Essayez « contrat », « stade » ou « entraînement ».","tl-nav-empty");}
+                    int before=list.childCount;AppendEntityResults(list,query);shown+=list.childCount-before;
+                    if(shown==0)Text(list,"Aucun résultat. Essayez un nom de joueur ou de club, « contrat », « stade » ou « entraînement ».","tl-nav-empty");}
                 search.RegisterValueChangedCallback(e=>{navigationQuery=e.newValue??"";Populate();});Populate();
-                var footer=new VisualElement();footer.AddToClassList("tl-nav-footer");nav.Add(footer);Text(footer,"Carrière "+(Career.world?.year??2026)+" · hors connexion","tl-nav-caption");
+                var footer=new VisualElement();footer.AddToClassList("tl-nav-footer");nav.Add(footer);ReportButton(footer);Text(footer,"Carrière "+(Career.world?.year??2026)+" · hors connexion","tl-nav-caption");
                 var main=new VisualElement();main.AddToClassList("tl-main");shell.Add(main);
                 var header=Row(main,"header");ShellHeader(header);
                 content=new VisualElement();content.AddToClassList("content");main.Add(content);
@@ -63,7 +64,8 @@ namespace Touchline
             Text(copy,Core.MenuCatalog.Label(page),"tl-page-title").name="page-title";
             var actions=Row(header,"tl-header-actions");actions.AddToClassList("header-actions");
             int unread=Career.life.messages.Count(m=>!m.read);
-            if(compact){var inbox=Button(actions,"✉",()=>Navigate("Messages"));inbox.name="manager-nav-Messages";inbox.AddToClassList("tl-icon-button");inbox.tooltip=unread+" message(s) non lu(s)";inbox.EnableInClassList("active",page=="Messages");
+            if(compact){
+                var inbox=Button(actions,"✉",()=>Navigate("Messages"));inbox.name="manager-nav-Messages";inbox.AddToClassList("tl-icon-button");inbox.tooltip=unread+" message(s) non lu(s)";inbox.EnableInClassList("active",page=="Messages");
                 if(unread>0){inbox.AddToClassList("unread-nav");var badge=Text(inbox,unread>99?"99+":unread.ToString(),"tl-icon-badge");badge.AddToClassList("manager-nav-badge");badge.pickingMode=PickingMode.Ignore;}}
             else{var inbox=Button(actions,"Boîte de réception · "+unread,()=>Navigate("Messages"));inbox.name="header-inbox";inbox.AddToClassList("tl-inbox-button");inbox.EnableInClassList("tl-unread",unread>0);}
             var go=Button(actions,"Continuer  →",ContinueDay);go.AddToClassList("primary");go.name="manager-continue";go.tooltip="Avancer d’un jour. Une rencontre à disputer doit être terminée avant de poursuivre.";
@@ -85,7 +87,7 @@ namespace Touchline
         void MoreMenu()=>ClubDirectory();
         void RunDecision(Action action)=>RunDecision(action,Message);
         bool deferNextSave;
-        void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);if(deferNextSave){deferNextSave=false;QueuePreferenceSave();}else SaveSoon();if(!delegatingMatch)Build();}catch(Exception e){onError(e.Message);}}
+        void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);if(deferNextSave){deferNextSave=false;QueuePreferenceSave();}else SaveSoon();if(!delegatingMatch)Build();}catch(Exception e){onError(FriendlyError(e));}}
         // Match de sélection : la sortie du match mène au calendrier de la sélection (résultat, Elo), pas au bureau du club.
         bool NationalMatchLive=>Career.match!=null&&!Career.match.finished&&Career.match.homeSquad.Count>0;
         static string FinishedMatchExit(MatchState m)=>m.homeSquad.Count>0?"Retour à la sélection":"Retour au club";
@@ -95,7 +97,7 @@ namespace Touchline
         {
             if(Time.unscaledTime<continueAllowedAt)return;continueAllowedAt=Time.unscaledTime+.4f;
             try{CloseFinishedMatch();int before=Career.life.serial;Career.AdvanceDay(Database);newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();NotifyInForeground(before);page="Club";SaveSoon();Build();var go=root.Q<Button>("manager-continue");if(go!=null){go.SetEnabled(false);go.schedule.Execute(()=>go.SetEnabled(true)).StartingIn(400);}}
-            catch(Exception e){Message(e.Message);if(Career.life.day>=Career.life.nextFixture)Button(modal.Q(className:"modal-panel"),"Préparer le match",()=>Navigate("Match"));else if(Career.PendingNationalFixture()!=null)Button(modal.Q(className:"modal-panel"),"Match de sélection",()=>{CloseModal();nationalTab="Calendrier";Navigate("Sélection");});}
+            catch(Exception e){Message(FriendlyError(e));if(Career.life.day>=Career.life.nextFixture)Button(modal.Q(className:"modal-panel"),"Préparer le match",()=>Navigate("Match"));else if(Career.PendingNationalFixture()!=null)Button(modal.Q(className:"modal-panel"),"Match de sélection",()=>{CloseModal();nationalTab="Calendrier";Navigate("Sélection");});}
         }
         void AdvanceToMatch()
         {
@@ -103,7 +105,7 @@ namespace Touchline
             string failure=null;SimulationSummary summary=null;
             try{CloseFinishedMatch();int before=Career.life.serial;summary=Career.SimulateUntilImportant(Database,PhoneShortcuts.MaxAdvanceDays);
                 newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();NotifyInForeground(before);}
-            catch(Exception e){failure=e.Message;}
+            catch(Exception e){failure=FriendlyError(e);}
             page="Club";SaveSoon();Build();
             if(failure!=null){Message(failure);if(Career.PendingNationalFixture()!=null)Button(modal.Q(className:"modal-panel"),"Match de sélection",()=>{CloseModal();nationalTab="Calendrier";Navigate("Sélection");});}
             else if(summary!=null&&summary.days>0)SimulationSummaryModal(summary);

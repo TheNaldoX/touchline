@@ -41,3 +41,13 @@ Les jobs Unity utilisent `runs-on: ${{ vars.UNITY_RUNNER || 'ubuntu-latest' }}`.
 6. Les secrets Unity restent utilisés par game-ci. Limites : sur Windows, `game-ci/unity-builder` utilise l'Unity installé (pas de Docker) ;
    le rendu logiciel Mesa de `film/` et l'émulateur de `qa/` ne sont pas garantis : essayer `compile/` puis `release/` d'abord.
    Le cache GitHub et le nettoyage disque sont ignorés sur ce runner (la Library locale persiste).
+
+## Mesurer la fluidité sur un vrai Galaxy Z Fold (procédure)
+L'émulateur `qa/` est x86_64 en rendu logiciel : ses chiffres servent à comparer des écrans entre eux (relatif), jamais à annoncer des fps réels. Pour un chiffre absolu :
+1. Installer l'APK ARM64 (`fr.personal.touchline.unity`) ; le parcours `-qa-autoplay` est lu depuis les arguments Unity de l'intent (voir `tools/qa/run-emulator.sh`, variable `ACT`) : le lancer sur un APK normal suffit, aucune compilation QA x86 n'est nécessaire. Activer Réglages, Développeur, Options pour développeurs, USB debugging, puis brancher le Fold en USB (ou `adb connect` en Wi-Fi).
+2. `adb logcat -c`, lancer le jeu avec `adb shell am start -n $ACT -e unity "-qa-autoplay -qa-match-seconds=120"` (le même parcours que l'émulateur, mais sur le matériel ; définir d'abord `ACT=$(adb shell cmd package resolve-activity --brief fr.personal.touchline.unity | tail -1 | tr -d '\r')`, comme `tools/qa/run-emulator.sh`).
+3. Faire la mesure deux fois : écran déplié, puis plié (le parcours est identique).
+4. `adb logcat -d -s Unity > fold.log` puis `grep -E "TL_QA_(HITCH|CTX|SUMMARY)" fold.log` : fps p50/p5, à-coups > 50 et > 100 ms par écran ou minute de match, part des à-coups avec ramasse-miettes, allocations par image (mêmes lignes que `films/qa-<nom>/metrics.txt`).
+5. En jeu, Réglages puis Fluidité du match affiche aussi les dernières images ; à garder avec la même qualité graphique (`render-quality`) que l'émulateur pour comparer.
+6. Pour le détail d'une image : option `profiler` du workflow `qa/` (fichier `.raw`, 30 s de match, émulateur) ou profileur Unity relié en USB (APK de développement uniquement).
+Comparer toujours deux APK sur le même appareil, même température (laisser refroidir 5 minutes entre deux essais) et batterie > 50 %, économiseur d'énergie désactivé.

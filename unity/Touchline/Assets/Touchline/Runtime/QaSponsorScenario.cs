@@ -17,7 +17,7 @@ namespace Touchline
             var offer=c.world.sponsors.FirstOrDefault(d=>d.status=="offer"&&!c.SponsorSlotLocked(d.slot));
             if(offer!=null){
                 yield return QaScreen("sponsors-offre",()=>{financeTab="Partenaires";sponsorSlotTab=offer.slot;Navigate("Finances");});
-                try{c.NegotiateSponsor(c.world.sponsors.IndexOf(offer),(long)(offer.annual*1.15f),offer.years,offer.bonusTitle,offer.bonusEurope,offer.bonusSurvival,true);}catch(Exception e){failure=e.Message;QaProbe.Mark("ERROR","négociation : "+e.Message);}
+                try{c.NegotiateSponsor(c.world.sponsors.IndexOf(offer),(long)(offer.annual*1.15f),offer.years,offer.bonusTitle,offer.bonusEurope,offer.bonusSurvival,true);}catch(Exception e){failure=FriendlyError(e);QaProbe.Mark("ERROR","négociation : "+e.Message);}
                 QaProbe.Mark("SPONSORS","after="+offer.status+" asking="+offer.asking);
                 yield return QaScreen("sponsors-reponse",()=>{financeTab="Partenaires";sponsorSlotTab=offer.slot;Navigate("Finances");});
             }else QaProbe.Mark("SPONSORS","no open offer");

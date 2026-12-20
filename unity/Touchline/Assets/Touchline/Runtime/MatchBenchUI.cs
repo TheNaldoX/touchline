@@ -35,7 +35,7 @@ namespace Touchline
                     Text(copy,FrenchFootballPositions.Label(player.position)+" · "+Mathf.RoundToInt(player.fitness)+" % · "+(player.Familiarity(role)!='\0'?"Poste : "+Core.PositionFamiliarity.Label(player.Familiarity(role)).ToLower(System.Globalization.CultureInfo.GetCultureInfo("fr-FR")):fit>=.8f?"Adaptation possible":"Poste inhabituel"),"muted");
                     string restriction=Career.LineupRestriction(Database,target.slot,player.id);if(Career.life.managerBanUntil>Career.life.day)restriction="Vous êtes suspendu : la gestion revient à votre staff.";
                     if(restriction!=null)Text(copy,restriction,"bench-unavailable");
-                    var choose=Button(row,"Faire entrer",()=>{try{Career.AssignTacticalPlayer(Database,target.slot,player.id);SaveSoon();CloseModal();MatchBench();UpdatePendingBanner();}catch(System.Exception e){Message(e.Message);}});choose.name="bench-enter-"+player.id;choose.SetEnabled(restriction==null);
+                    var choose=Button(row,"Faire entrer",()=>{try{Career.AssignTacticalPlayer(Database,target.slot,player.id);SaveSoon();CloseModal();MatchBench();UpdatePendingBanner();}catch(System.Exception e){Message(FriendlyError(e));}});choose.name="bench-enter-"+player.id;choose.SetEnabled(restriction==null);
                 }
                 if(candidates.Length==0)Text(list,"Aucun autre joueur disponible sur le banc.","empty-state");
             }

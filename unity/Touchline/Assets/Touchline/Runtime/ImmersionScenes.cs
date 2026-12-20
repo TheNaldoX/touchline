@@ -121,7 +121,7 @@ namespace Touchline
                 if(question<2){question++;Show();Tw(card,tvSceneTime,.35f,new Vector2(0,20),Vector2.zero,0,1,1,1,EaseOutCubic);return;}
                 card.Clear();
                 try{Career.PressInterview("before",replies);Career.ApplyLife(Database);SaveSoon();Text(card,"Déclaration enregistrée : la presse, le vestiaire et la pression en tiennent compte.","imm-question-text");}
-                catch(Exception e){Text(card,e.Message,"status-warning");}
+                catch(Exception e){Text(card,FriendlyError(e),"status-warning");}
                 Button(card,"Continuer →",()=>CloseScene(true)).name="imm-interview-continue";
             }
             Show();ApplyScene();
@@ -167,7 +167,7 @@ namespace Touchline
                 set.answerAt=tvSceneTime;set.talkUntil=tvSceneTime+InterviewReplyLength;talkingUntil=set.talkUntil;card.Clear();sceneChoices.Clear();
                 if(question<2){question++;scenePendingAt=set.talkUntil;scenePending=Ask;return;}
                 try{Career.PressInterview("before",replies);Career.ApplyLife(Database);SaveSoon();Text(card,"Déclaration enregistrée : la presse, le vestiaire et la pression en tiennent compte.","imm-question-text");}
-                catch(Exception e){Text(card,e.Message,"status-warning");}
+                catch(Exception e){Text(card,FriendlyError(e),"status-warning");}
                 Button(card,"Continuer →",()=>CloseScene(true)).name="imm-interview-continue";
             }
             scenePendingAt=InterviewFirstQuestion;scenePending=Ask;
@@ -221,7 +221,7 @@ namespace Touchline
             void Talk(string tone){
                 List<TalkReaction> reactions;
                 try{reactions=Career.GiveTeamTalk(Database,tone,null);SaveSoon();}
-                catch(Exception e){card.Clear();Text(card,e.Message,"status-warning");Button(card,"Continuer →",()=>CloseScene(true)).name="imm-locker-continue";return;}
+                catch(Exception e){card.Clear();Text(card,FriendlyError(e),"status-warning");Button(card,"Continuer →",()=>CloseScene(true)).name="imm-locker-continue";return;}
                 talkingUntil=tvSceneTime+1.8f;float start=tvSceneTime+.6f;int k=0;
                 foreach(var r in reactions){
                     if(!seated.TryGetValue(r.player,out var fig))continue;float score=r.composure+r.drive;var bubble=fig.Q<Label>("imm-bubble");
