@@ -1,0 +1,28 @@
+name: check-player
+# Verification ponctuelle d'un joueur sur des sources ouvertes (Wikidata P54 avec qualificatifs, Wikipedia en/fr/it : infobox et introduction).
+# Lecture seule, une requete a la fois, agent explicite. Resultat dans le journal du job. Declenchement : workflow_dispatch.
+on:
+  push:
+    branches: ['check/**']
+  workflow_dispatch:
+    inputs:
+      qid:
+        description: "Identifiant Wikidata du joueur (ex. Q43559571)"
+        required: false
+        default: ""
+      titles:
+        description: "Articles Wikipedia au format langue:Titre, separes par des points-virgules"
+        required: false
+        default: ""
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verifier les joueurs du fichier tools/OpenData/check_player.args ou de l entree manuelle
+        run: |
+          if [ -n "${{ inputs.qid }}" ]; then python3 tools/OpenData/check_player.py "${{ inputs.qid }}" "${{ inputs.titles }}"
+          else while IFS='|' read -r q t; do [ -n "$q" ] && python3 tools/OpenData/check_player.py "$q" "$t"; done < tools/OpenData/check_player.args; fi

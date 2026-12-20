@@ -5,6 +5,11 @@ on:
   push:
     branches: ['squads-resolve/**']
   workflow_dispatch:
+    inputs:
+      absent:
+        description: "Fichier des joueurs absents (defaut : tools/SquadSync/Reports/absent-players.json ; lot restreint : tools/SquadSync/Reports/extra/absent-players.json)"
+        required: false
+        default: "tools/SquadSync/Reports/absent-players.json"
 permissions:
   contents: write
 jobs:
@@ -20,7 +25,7 @@ jobs:
           restore-keys: resolve-cache-
       - name: Reprise (resultats deja obtenus)
         run: git fetch -q --depth=1 origin data/open-data && git show FETCH_HEAD:squads/resolved.json > seed.json || echo '{}' > seed.json
-      - run: BUDGET_MIN=38 python3 tools/OpenData/resolve_players.py tools/SquadSync/Reports/absent-players.json resolved.json seed.json 2>&1 | tail -n 100
+      - run: BUDGET_MIN=38 python3 tools/OpenData/resolve_players.py "${{ inputs.absent || 'tools/SquadSync/Reports/absent-players.json' }}" resolved.json seed.json 2>&1 | tail -n 100
       - uses: actions/upload-artifact@v4
         if: always()
         with:

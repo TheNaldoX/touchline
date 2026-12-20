@@ -1,0 +1,7 @@
+{
+ "wp-Q43559571": {
+  "keep": "257058",
+  "note": "Hamed Junior Traore (Q43559571) etait present deux fois : EA 257058 a Genoa (pret depuis Marseille jusqu'au 2027-06-30, deja dans initialLoans) et wp-Q43559571 cree a Marseille depuis l'effectif Wikipedia. Meme personne, meme date de naissance (2000-02-16), meme QID. Troisieme source (workflow check-player, 2026-12-20) : Wikidata P54 Genoa CFC debut 2026-07 sans fin (rang prefere), Wikipedia italienne (rev. 2026-12-14) ligne de pret vers Genoa depuis 2026, Wikipedia francaise (rev. 2026-12-06) numero de club 25 comme a Genoa.",
+  "sources": ["https://www.wikidata.org/wiki/Q43559571", "https://it.wikipedia.org/wiki/Hamed_Traor%C3%A8", "https://fr.wikipedia.org/wiki/Hamed_Junior_Traor%C3%A9"]
+ }
+}
