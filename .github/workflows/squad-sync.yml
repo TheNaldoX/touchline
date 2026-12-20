@@ -74,6 +74,10 @@ jobs:
         run: |
           R=unity/Touchline/Assets/Touchline/Resources/Data
           python3 tools/OpenData/apply_manual_dedupe.py $R/database.json $R/data-provenance.json tools/SquadSync/Reports/manual-dedupe.json | tee -a out/audit.log
+      - name: Corrections verifiees (deplacements annules, joueurs crees sans date de naissance)
+        run: |
+          R=unity/Touchline/Assets/Touchline/Resources/Data
+          python3 tools/OpenData/apply_manual_fixes.py $R/database.json $R/data-provenance.json tools/SquadSync/Reports/manual-moves-undo.json | tee -a out/audit.log
       - name: Regenerer database-compact.bytes
         run: dotnet run -c Release --project tools/DbCompact 2>&1 | tail -5
       - name: Pousser la branche de donnees
