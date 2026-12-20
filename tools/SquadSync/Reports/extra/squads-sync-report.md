@@ -2,9 +2,9 @@
 
 Source : Wikipedia (anglais), sections « Current squad », licence CC BY-SA 4.0 ; relevé du 2026-12-17 ; licence CC BY-SA 4.0. Clubs lus : 19 ; clubs ignorés : 1.
 - ignoré : Libertad (Club Libertad) : liste Wikipédia peu concordante (13/28 joueurs de l'effectif reconnus)
-Prêts initiaux : 960. Joueurs résolus via Wikidata/Wikipédia : 0 déplacés, 5 confirmés, 1 à l'étranger (retirés), 0 retraités, 29 non résolus.
-Prêtés absents de la base, créés au club d'accueil : 0. Absents résolus : 6 sur 35.
-Joueurs : 0 ajoutés, 35 absents de la liste (conservés), 0 déplacés entre clubs du jeu.
+Prêts initiaux : 960. Joueurs résolus via Wikidata/Wikipédia : 0 déplacés, 5 confirmés, 0 à l'étranger (retirés), 0 retraités, 29 non résolus.
+Prêtés absents de la base, créés au club d'accueil : 0. Absents résolus : 5 sur 34.
+Joueurs : 0 ajoutés, 34 absents de la liste (conservés), 0 déplacés entre clubs du jeu.
 
 ## Par club
 
@@ -26,7 +26,7 @@ Joueurs : 0 ajoutés, 35 absents de la liste (conservés), 0 déplacés entre cl
 | Independiente Petrolero | 34 | 34 | 0 | 0 | 0 | 0 | 0 |
 | Libertad | 28 | 28 | ignoré : liste Wikipédia peu concordante (13/28 joueurs de l'effectif reconnus) | | | | |
 | Olimpia | 33 | 33 | 0 | 0 | 0 | 0 | 2 |
-| PAOK FC | 35 | 35 | 0 | 1 | 0 | 0 | 1 |
+| PAOK FC | 34 | 34 | 0 | 0 | 0 | 0 | 1 |
 | PFC Ludogorets | 30 | 30 | 0 | 2 | 0 | 0 | 0 |
 | Qarabağ FK | 30 | 30 | 0 | 5 | 0 | 0 | 0 |
 | UCV FC | 27 | 27 | 0 | 2 | 0 | 0 | 2 |
@@ -65,8 +65,7 @@ Joueurs : 0 ajoutés, 35 absents de la liste (conservés), 0 déplacés entre cl
 ### Independiente Petrolero (Club Independiente Petrolero) 34 -> 34
 ### Olimpia (Club Olimpia) 33 -> 33
 - non ajoutés (prêtés hors du club) : Tobías Morínigo (prêté, non ajouté), Luis Abreu (prêté, non ajouté)
-### PAOK FC (PAOK FC) 35 -> 35
-- absents de la liste (conservés) : Alexander Jeremejeff
+### PAOK FC (PAOK FC) 34 -> 34
 - non ajoutés (prêtés hors du club) : Mahamadou Balde (prêté, non ajouté)
 ### PFC Ludogorets (PFC Ludogorets Razgrad) 30 -> 30
 - absents de la liste (conservés) : Idan Nachmias, Olivier Verdon
@@ -91,7 +90,6 @@ Joueurs : 0 ajoutés, 35 absents de la liste (conservés), 0 déplacés entre cl
 
 ## Joueurs à l'étranger (retirés du jeu)
 
-- PAOK FC : Alexander Jeremejeff -> Persija Jakarta
 
 ## Retraités
 
