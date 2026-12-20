@@ -288,6 +288,7 @@ namespace Touchline
             FinalBallContacts(actor,actionTime,alpha,ballPosition,context);
             FinalDuelContact(actor,actionTime);
             PinSupportFoot(actor,dt,reset);
+            LimitGroundedFootSpeed(actor,poseSpeed,dt,reset);
             KeepBootsAbovePitch(actor.action=="dive"?body.forward:transform.forward,actor.action=="slide"&&slideHasEntryPose&&MatchSimulation.SlidingDuelDuration-actionTime<.15f);
             HandPose(actor,actionTime,dt,reset,context);
             FinalKeeperDistributionContact(actor,actionTime,ballPosition);

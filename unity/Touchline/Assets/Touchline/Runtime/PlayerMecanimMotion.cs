@@ -387,7 +387,6 @@ namespace Touchline
             BodyReceptionPreparation(actor,context);
             MecanimStrikeSupport(actor,remaining);
             MecanimPassContact(actor,remaining);
-            LimitGroundedFootSpeed(actor,poseSpeed,dt,reset||contactSupports||capturedContactSupports);
             if(actor.action=="tackle"||actor.action=="block"){
                 if(reset||poseAction!=actor.action||poseSequence!=actor.actionSequence){
                     float contactLateral=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z)).x;
@@ -654,9 +653,11 @@ namespace Touchline
         const float GroundFootMaxSpeed=1.2f; // m/s au sol : borne du déplacement horizontal d'un pied posé
         const float GroundFootMaxPoseSpeed=1.5f; // m/s : au-delà, le joueur court et le pied balaie le sol légitimement
         public string FootLockDebug(int foot)=>"lock="+(footLocked[foot]?1:0)+" w="+footLockWeight[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" step="+footStep[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" adj="+adjustStep[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" stand="+standingSupportWeight.ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" stop="+(stoppingSteps.Active?1:0);
-        void LimitGroundedFootSpeed(Actor actor,float poseSpeed,float dt,bool contactOwned)
+        float groundLimitIdleTime;const float GroundLimitSettle=.5f; // s d'immobilité avant d'agir : pas de borne juste après un relevé, un tacle ou une course
+        void LimitGroundedFootSpeed(Actor actor,float poseSpeed,float dt,bool reset)
         {
-            if(contactOwned||!initialized||dt<=0||poseSpeed>GroundFootMaxPoseSpeed||actor.action!="idle"&&actor.action!="run"&&actor.action!="control")return;
+            if(reset||!initialized||dt<=0||actor.action!="idle"||poseSpeed>GroundFootMaxPoseSpeed){groundLimitIdleTime=0;return;}
+            groundLimitIdleTime+=dt;if(groundLimitIdleTime<GroundLimitSettle)return;
             float scale=transform.localScale.y,maxStep=GroundFootMaxSpeed*dt*scale;
             for(int i=0;i<2;i++){
                 var foot=Limb(Sides[i]).foot;var p=foot.position;var before=previousFeet[i];
