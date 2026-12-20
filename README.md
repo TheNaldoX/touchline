@@ -7,7 +7,7 @@ pensé pour le Galaxy Z Fold 8. Usage personnel, hors ligne.
 - Code : `unity/Touchline/Assets/Touchline/` — `Core` (règles, moteur), `Runtime` (affichage), `Editor`, `Tests`
 - Règles de contribution (humains et agents IA) : [AGENTS.md](AGENTS.md)
 - Tâches à venir : [BACKLOG.md](BACKLOG.md)
-- Historique : [CHANGELOG.md](CHANGELOG.md)
+- Historique : [CHANGELOG.md](CHANGELOG.md) (ancien : [docs/archive/](docs/archive/))
 
 ## Build et tests
 - Tests du cœur sans Unity : `cd tools/CoreTests && dotnet run -c Release -- --fast` (saute les tests `[Category("Slow")]`, ~1 min ; sans `--fast` : tout, la CI lance tout).
