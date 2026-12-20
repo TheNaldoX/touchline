@@ -339,3 +339,14 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .tl-note-filters Button { min-height: 36px; margin: 0 6px 6px 0; padding: 0 12px; }
 .tl-note-summary { flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
 .tl-note-summary .tl-note { margin-right: 8px; }
+
+/* Recherche globale, premiers pas, signalement discret ; cibles tactiles de 48 px minimum. */
+.tl-icon-button { width: 48px; min-width: 48px; height: 48px; min-height: 48px; }
+.history-button { min-width: 48px; width: 48px; min-height: 48px; }
+.tl-nav-search { min-height: 48px; }
+.tl-nav-search .unity-base-field__input { min-height: 44px; }
+.narrow .recruit-workspace .recruit-tabs > Button { min-height: 48px; height: 48px; }
+.search-result { min-height: 56px; }
+.report-link { min-height: 48px; margin: 2px 0 4px 0; background-color: rgba(0,0,0,0); border-width: 0; color: var(--tl-text-soft); font-size: 13px; -unity-text-align: middle-left; opacity: .85; }
+.first-steps { border-left-width: 3px; border-left-color: var(--tl-lime); }
+.first-step { min-height: 56px; }
