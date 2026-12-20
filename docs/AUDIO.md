@@ -3,7 +3,7 @@
 ## Source et licence
 Tous les sons de `Resources/Audio/tl_*.ogg` sont **générés par `tools/Audio/make_audio.py`** (synthèse numpy, graine fixe, aucun échantillon tiers) : domaine public / **CC0 1.0**, aucune attribution requise. Aucun téléchargement : le shell n'a pas d'accès web et la synthèse évite toute question de licence.
 Rejouer : `python3 tools/Audio/make_audio.py unity/Touchline/Assets/Touchline/Resources/Audio` (numpy + ffmpeg/libvorbis ; réécrit aussi les `.meta`).
-Les hymnes `ucl/uel/uecl.mp3` sont un autre lot (voir ATTRIBUTIONS.md).
+Les hymnes officiels des compétitions européennes (`ucl/uel/uecl.mp3`, enregistrements protégés) ont été retirés du dépôt public ; `PrematchPresentationUI` ne joue un hymne que si `Resources/Audio/<id de compétition>` existe.
 
 ## Contenu et budget mémoire
 Mono, 22,05 kHz, OGG/Vorbis (`.meta` : Vorbis, mono forcé). Taille disque ≈ 250 Ko au total ; mémoire = octets compressés tant que rien ne joue (`loadType` 1 compressé en mémoire, 2 flux pour la musique) :
