@@ -652,20 +652,33 @@ namespace Touchline
         // recalculée par IK. Hors contacts capturés (tacle, glissade, contrôle du pied) et hors course (le balancier vit en l'air).
         const float GroundFootMaxSpeed=1.2f; // m/s au sol : borne du déplacement horizontal d'un pied posé
         const float GroundFootMaxPoseSpeed=1.5f; // m/s : au-delà, le joueur court et le pied balaie le sol légitimement
-        public string FootLockDebug(int foot)=>"lock="+(footLocked[foot]?1:0)+" w="+footLockWeight[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" step="+footStep[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" adj="+adjustStep[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" stand="+standingSupportWeight.ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" stop="+(stoppingSteps.Active?1:0);
+        public string FootLockDebug(int foot)=>"lock="+(footLocked[foot]?1:0)+" w="+footLockWeight[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" step="+footStep[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" adj="+adjustStep[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" stand="+standingSupportWeight.ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" stop="+(stoppingSteps.Active?1:0)+" lim="+groundLimitState+groundLimitClamps+" idleT="+groundLimitIdleTime.ToString("F2",System.Globalization.CultureInfo.InvariantCulture);
         float groundLimitIdleTime;const float GroundLimitSettle=.5f; // s d'immobilité avant d'agir : pas de borne juste après un relevé, un tacle ou une course
+        readonly Vector3[] groundLimitFeet=new Vector3[2];bool groundLimitHasFeet;string groundLimitState="-";int groundLimitClamps;
         void LimitGroundedFootSpeed(Actor actor,float poseSpeed,float dt,bool reset)
         {
-            if(reset||!initialized||dt<=0||actor.action!="idle"||poseSpeed>GroundFootMaxPoseSpeed){groundLimitIdleTime=0;return;}
-            groundLimitIdleTime+=dt;if(groundLimitIdleTime<GroundLimitSettle)return;
-            float scale=transform.localScale.y,maxStep=GroundFootMaxSpeed*dt*scale;
-            for(int i=0;i<2;i++){
-                var foot=Limb(Sides[i]).foot;var p=foot.position;var before=previousFeet[i];
-                if(p.y>=FootContactHeight*scale||before.y>=FootContactHeight*scale)continue;
-                var d=p-before;d.y=0;if(d.magnitude<=maxStep)continue;
-                var target=before+d.normalized*maxStep;target.y=p.y;var rotation=foot.rotation;
-                SolveCapturedSupport(Sides[i],target,Limb(Sides[i]).lowerLeg.position-Limb(Sides[i]).upperLeg.position);foot.rotation=rotation;
+            // Mémorise la position finale du pied à chaque image : la borne se compare à ce qui a été affiché, pas à un état intermédiaire.
+            var recorded=new[]{Limb(Sides[0]).foot.position,Limb(Sides[1]).foot.position};
+            bool had=groundLimitHasFeet;groundLimitHasFeet=true;
+            if(reset||!initialized||!had||dt<=0){groundLimitIdleTime=0;groundLimitState="r";}
+            else if(actor.action!="idle"){groundLimitIdleTime=0;groundLimitState="a";}
+            else if(poseSpeed>GroundFootMaxPoseSpeed){groundLimitIdleTime=0;groundLimitState="s";}
+            else{
+                groundLimitIdleTime+=dt;
+                if(groundLimitIdleTime<GroundLimitSettle)groundLimitState="t";
+                else{
+                    groundLimitState="g";float scale=transform.localScale.y,maxStep=GroundFootMaxSpeed*dt*scale;
+                    for(int i=0;i<2;i++){
+                        var foot=Limb(Sides[i]).foot;var p=foot.position;var before=groundLimitFeet[i];
+                        if(p.y>=FootContactHeight*scale||before.y>=FootContactHeight*scale)continue;
+                        var d=p-before;d.y=0;if(d.magnitude<=maxStep)continue;
+                        var target=before+d.normalized*maxStep;target.y=p.y;var rotation=foot.rotation;
+                        SolveCapturedSupport(Sides[i],target,Limb(Sides[i]).lowerLeg.position-Limb(Sides[i]).upperLeg.position);foot.rotation=rotation;
+                        groundLimitState="k";groundLimitClamps++;
+                    }
+                }
             }
+            groundLimitFeet[0]=Limb(Sides[0]).foot.position;groundLimitFeet[1]=Limb(Sides[1]).foot.position;
         }
         const float KneeForwardBias=.10f,KneePoleClearRatio=.25f; // part de la cuisse ajoutée vers l'avant ; écart relatif du genou à l'axe hanche-cible au-delà duquel la capture décide seule
         // Jambe capturée presque tendue : la projection du genou sur le plan de la jambe change de signe d'une image à l'autre et
