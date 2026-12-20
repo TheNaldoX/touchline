@@ -72,6 +72,7 @@ namespace Touchline.Core
         {
             {"Rodez AF","Rodez Aveyron"},{"Hertha BSC","Hertha Berlin"},{"KRC Genk","Racing Genk"},{"Oud-Heverlee Leuven","OH Leuven"},{"Vitória S.C.","Vitória de Guimaraes"},
             {"Kasımpaşa S.K.","Kasimpasa"},{"Amed S.F.K.","Amed SFK"},{"Erzurumspor F.K.","Erzurum BB"},{"1. FC Köln","FC Cologne"},{"FC Schalke 04","Schalke 04"},{"Deportivo Alavés","Alavés"},{"Deportivo de A Coruña","Deportivo"},
+            {"Helsingin Jalkapalloklubi","HJK Helsinki"},{"Universidad Central de Venezuela F.C.","UCV FC"},
         };
         // Appariement club Wikipedia -> club du jeu (un pour un, meilleur score d'abord, meme championnat de preference).
         public static Dictionary<WikiClub,ClubData> MatchClubs(Database db,IEnumerable<WikiClub> wiki,SquadSyncReport rep=null)

@@ -28,6 +28,7 @@ CLUB_HINTS = {  # ville (premier lien du tableau de saison) -> article du club
     "Palermo": "Palermo FC", "Bolzano": "FC S\u00fcdtirol", "Spiesen-Elversberg": "SV Elversberg", "Wolfsburg": "VfL Wolfsburg", "Osnabr\u00fcck": "VfL Osnabr\u00fcck",
     "Gelsenkirchen": "FC Schalke 04", "Arouca, Portugal": "F.C. Arouca", "Funchal": "C.S. Mar\u00edtimo", "The Hague": "ADO Den Haag",
 }
+ES_FALLBACK = {"par", "bol", "ven"}   # dette-3 : pays dont l'article anglais du club n'a parfois pas de liste de joueurs
 DIRECT = {  # dette-3 : clubs sans article de saison dans LEAGUES (vivier non jouable "europe") ; une liste de titres candidats par club, essayes dans l'ordre
     "europe": [["HJK Helsinki"], ["Qaraba\u011f FK"], ["PFC Ludogorets Razgrad"]],
 }
@@ -119,6 +120,7 @@ def params_of(parts):
     return named, pos
 
 PLAYER = re.compile(r"^(football squad player|fs player|football squad2 player|fs2 player|football squad3 player|fs3 player)$", re.I)
+WRAPPER = re.compile(r"^(fs2?|fs3|football squad2?|football squad3)$", re.I)
 SECTION = re.compile(r"^(football squad (start|mid|end|2 start|2 mid|2 end)|football squad(2|3)? (start|mid|end)|fs (start|mid|end)|fs2 (start|mid|end))$", re.I)
 
 def link_title(s):
@@ -146,6 +148,10 @@ def parse_squad(text, seen=None):
         if SECTION.match(low) or low.startswith("football squad") and "player" not in low:
             named, _ = params_of(parts)
             section = clean(named.get("title", "")) if named.get("title") else ""
+            continue
+        if WRAPPER.match(low):   # {{Fs2 | ... | list = {{Fs2 start}} {{Fs2 player}} ... }} : les joueurs sont dans le parametre list
+            named, _ = params_of(parts)
+            if named.get("list"): players += parse_squad(named["list"], seen)
             continue
         if PLAYER.match(low):
             named, _ = params_of(parts)
@@ -422,6 +428,12 @@ def main():
                 for t in [CLUB_HINTS[c] for c in cands if c in CLUB_HINTS]:   # la ligne ne donne que la ville : titre connu de l'article du club
                     sq = club_squad(t)
                     if sq and sq["players"]: break
+            if (not sq or not sq["players"]) and lg.split(".")[0] in ES_FALLBACK:   # article anglais sans effectif : liste de l'article espagnol, en entree anglaise unique (une seule source)
+                try: nat = native_squad(cands[0], "es")
+                except Exception as e: nat = None; sys.stderr.write("fallback es %s : %s\n" % (cands[0], e))
+                if nat and nat["players"]:
+                    sq = {"title": cands[0], "revid": nat.get("revid"), "timestamp": nat.get("timestamp"), "players": nat["players"], "note": "liste de Wikipedia en espagnol (l'article anglais n'a pas d'effectif)"}
+                    t = cands[0]; RESOLVED[t] = t
             if sq: sq["title"] = RESOLVED.get(t, t)
             if sq and any(c["title"] == sq["title"] for c in result["clubs"]): continue
             if not sq or not sq["players"]:
