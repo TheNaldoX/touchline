@@ -22,6 +22,7 @@ namespace Touchline
             Button(title,compact?"Menus":"Tous les menus",MoreMenu).name="manager-directory";
 
             ManagerFixtureCard(s,fixture,employed);
+            if(employed)FirstStepsGuide(s);
             if(employed)HomeShortcuts(s);
             var grid=Row(s,"tl-grid");grid.name="manager-home-grid";
             ManagerDecisionCard(grid,employed);

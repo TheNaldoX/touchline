@@ -16,7 +16,7 @@ namespace Touchline
             try{var targets=Database.players.Where(p=>p.team!=Career.club&&Database.clubs.Any(c=>c.id==p.team&&c.playable)).OrderByDescending(p=>p.value).Take(4).ToList();
                 foreach(var t in targets)if(!Career.shortlist.Contains(t.id))Career.ToggleShortlist(t.id);
                 for(int i=0;i<QaInterfaceMatches&&Career.life.nextFixture!=int.MaxValue;i++){Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);DelegateQaFixture();Career.AdvanceDay(Database);}}
-            catch(Exception e){failure=e.Message;QaProbe.Mark("ERROR","préparation "+e.Message);}
+            catch(Exception e){failure=FriendlyError(e);QaProbe.Mark("ERROR","préparation "+e.Message);}
             // Bandeaux de décision masqués : ils couvriraient la moitié des captures d'écrans (la messagerie garde les dossiers).
             foreach(var m in Career.life.messages)dismissedNotifications.Add(m.id);
             yield return QaScreen("ui-accueil",()=>Navigate("Club"));

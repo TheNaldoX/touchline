@@ -90,7 +90,7 @@ namespace Touchline
                 AddToClassList("recruit-player-row");var portrait=new VisualElement();portrait.AddToClassList("recruit-portrait");Add(portrait);initials=Text(portrait,"","squad-row-initials");photo=new Image{scaleMode=ScaleMode.ScaleToFit};photo.AddToClassList("recruit-photo");portrait.Add(photo);
                 var copy=new VisualElement();copy.AddToClassList("recruit-copy");Add(copy);copy.RegisterCallback<ClickEvent>(_=>{if(player!=null)app.recruitSelect?.Invoke(player);});identity=Text(copy,"","recruit-player-name");detail=Text(copy,"","recruit-player-detail");var actions=Row(this,"recruit-player-actions");
                 open=Button(actions,"Fiche",()=>{if(player!=null)app.PlayerProfile(player);});
-                observe=Button(actions,"Observer",()=>{if(player==null)return;try{app.Career.Scout(app.Database,player);app.SaveSoon();refresh();}catch(Exception e){app.Message(e.Message);}});
+                observe=Button(actions,"Observer",()=>{if(player==null)return;try{app.Career.Scout(app.Database,player);app.SaveSoon();refresh();}catch(Exception e){app.Message(FriendlyError(e));}});
                 agent=Button(actions,"Agent / offre",()=>{if(player!=null)app.TransferDialog(player);});
                 shortlist=Button(actions,"☆",()=>{if(player==null)return;app.Career.ToggleShortlist(player);app.SaveSoon();refresh();});shortlist.AddToClassList("recruit-star");
                 RegisterCallback<DetachFromPanelEvent>(_=>Release());
@@ -125,7 +125,7 @@ namespace Touchline
             var departure=Career.AnnouncedFreeAgentRelease(Database,p.id);if(departure!=null)KeyValue(card,"Marché",string.IsNullOrEmpty(departure.contractEndsOn)?"libération annoncée":"fin annoncée "+DateTime.Parse(departure.contractEndsOn).ToString("dd MMM",French),ToneOrange);
             var actions=Row(card,"tl-actions");Button(actions,"Fiche complète",()=>PlayerProfile(p.id)).name="recruit-detail-open";
             var offer=Button(actions,"Agent / offre",()=>TransferDialog(p.id));offer.name="recruit-detail-offer";offer.AddToClassList("primary");
-            bool pending=Career.ReportFor(p.id)?.confidence<90;var observe=Button(actions,pending?"En cours":knowledge>=90?"Observé":Career.ReportFor(p.id)!=null?"Actualiser":"Observer",()=>{try{Career.Scout(Database,p.id);SaveSoon();refresh();}catch(Exception e){Message(e.Message);}});observe.name="recruit-detail-observe";observe.SetEnabled(!pending&&knowledge<90);
+            bool pending=Career.ReportFor(p.id)?.confidence<90;var observe=Button(actions,pending?"En cours":knowledge>=90?"Observé":Career.ReportFor(p.id)!=null?"Actualiser":"Observer",()=>{try{Career.Scout(Database,p.id);SaveSoon();refresh();}catch(Exception e){Message(FriendlyError(e));}});observe.name="recruit-detail-observe";observe.SetEnabled(!pending&&knowledge<90);
             Button(actions,followed?"★ Suivi":"☆ Suivre",()=>{Career.ToggleShortlist(p.id);SaveSoon();refresh();}).name="recruit-detail-shortlist";
         }
         void RecruitmentDossiers(VisualElement parent)

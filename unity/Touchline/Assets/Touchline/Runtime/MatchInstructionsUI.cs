@@ -31,7 +31,7 @@ namespace Touchline
             var card=Card(parent,"instruction-card");card.name="match-orders";Text(card,"Ordres rapides","section-title");
             var row=Row(card,"instruction-options");row.style.flexWrap=Wrap.Wrap;
             foreach(var kind in MatchSimulation.OrderKinds){
-                string chosen=kind;var b=Button(row,MatchSimulation.OrderLabel(kind),()=>{try{sim.Order(chosen);QueuePreferenceSave();CloseModal();}catch(System.Exception e){Message(e.Message);}});
+                string chosen=kind;var b=Button(row,MatchSimulation.OrderLabel(kind),()=>{try{sim.Order(chosen);QueuePreferenceSave();CloseModal();}catch(System.Exception e){Message(FriendlyError(e));}});
                 b.name="order-"+kind;b.tooltip=MatchSimulation.OrderTradeoff(kind);b.style.minHeight=ImmersionTouchTarget;b.style.fontSize=13;b.style.flexGrow=1;b.style.flexBasis=Length.Percent(45);b.SetEnabled(sim.CanOrder());
             }
             var mind=m.mindset[0];

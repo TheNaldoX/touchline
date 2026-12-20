@@ -67,10 +67,31 @@ namespace Touchline
         {
             if(navigationSerial!=serialAtClick||launchMenuVisible||Career==null)return;
             var label=e.target as Label;if(label==null||InsideControl(label,root))return;
-            var hit=ResolveName(label.text);if(hit==null)return;
+            var hit=ResolveName(label.text);
+            if(hit==null){
+                // Nom intégré dans une phrase (actualité, message, résultat) : une seule fiche → ouverture directe, sinon choix.
+                var inside=NamesInside(label.text);if(inside.Length==0)return;e.StopPropagation();
+                if(inside.Length==1){OpenNamed(inside[0]);return;}
+                var panel=Modal("Ouvrir une fiche");var list=Scroll(panel);
+                foreach(var n in inside){var target=n;Button(list,target.label,()=>OpenNamed(target)).name="name-choice";}
+                return;
+            }
             e.StopPropagation();
             if(hit.Value.player)PlayerProfile(hit.Value.id);else ClubProfile(hit.Value.id);
         }
+        const int SentenceMaxLength=140,SentenceMaxNames=4,SentenceMinNameLength=6; // phrases courtes seulement ; fiches proposées ; évite les noms trop courts (faux positifs)
+        readonly Dictionary<string,(bool player,string id,string label)[]> sentenceNames=new Dictionary<string,(bool,string,string)[]>();
+        (bool player,string id,string label)[] NamesInside(string text)
+        {
+            if(Database==null||launchMenuVisible||string.IsNullOrEmpty(text)||text.Length>SentenceMaxLength)return Array.Empty<(bool,string,string)>();
+            IndexNames();if(sentenceNames.TryGetValue(text,out var known))return known;
+            if(sentenceNames.Count>400)sentenceNames.Clear();
+            var found=new List<(bool,string,string)>();
+            if(clubByName!=null)foreach(var kv in clubByName)if(kv.Key.Length>=SentenceMinNameLength&&text.IndexOf(kv.Key,StringComparison.OrdinalIgnoreCase)>=0){found.Add((false,kv.Value,kv.Key));if(found.Count>=SentenceMaxNames)break;}
+            if(playerByName!=null&&found.Count<SentenceMaxNames)foreach(var kv in playerByName)if(kv.Value!=null&&kv.Key.Length>=SentenceMinNameLength&&kv.Key.IndexOf(' ')>0&&text.IndexOf(kv.Key,StringComparison.OrdinalIgnoreCase)>=0){found.Add((true,kv.Value,kv.Key));if(found.Count>=SentenceMaxNames)break;}
+            var result=found.ToArray();sentenceNames[text]=result;return result;
+        }
+        void OpenNamed((bool player,string id,string label) n){if(n.player)PlayerProfile(n.id);else if(Career.world!=null)ClubProfile(n.id);}
         // Repère discret des noms touchables (couleur d'accent) sur l'écran affiché ; recalculé aussi après le défilement d'une liste.
         void MarkNameLinks()
         {

@@ -94,7 +94,7 @@ namespace Touchline
             string Line(NationalFixture f)=>NationalDate(f.day)+" · "+(f.comp=="FR"?"Amical":f.comp.StartsWith("Q")?"Qualifications":Core.Career.TournamentLabel(n.comps.FirstOrDefault(c=>c.id==f.comp)?.kind))+" · "+Core.Career.NationLabel(f.home)+(f.played?"  "+f.hg+" – "+f.ag+(f.penHome+f.penAway>0?" ("+f.penHome+"-"+f.penAway+" tab)":"")+"  ":"  –  ")+Core.Career.NationLabel(f.away);
             if(today!=null){
                 var card=Card(s);Text(card,"Match du jour","section-title");Text(card,Line(today));
-                try{var xi=Career.NationalLineup(Database).Select(id=>Database.Find(id).name.Split(' ').Last());Text(card,"Onze : "+string.Join(", ",xi),"muted");}catch(Exception e){Text(card,e.Message,"status-warning");}
+                try{var xi=Career.NationalLineup(Database).Select(id=>Database.Find(id).name.Split(' ').Last());Text(card,"Onze : "+string.Join(", ",xi),"muted");}catch(Exception e){Text(card,FriendlyError(e),"status-warning");}
                 Text(card,"Consignes de la sélection (écran Tactique > Sélection). La 3D utilise les couleurs des pays ; le mode rapide ne montre que le résultat.","footnote");
                 Button(card,"Jouer en 3D",PlayNationalArena).AddToClassList("primary");
                 Button(card,"Jouer sans arène (rapide)",PlayNationalEngine);
@@ -116,7 +116,7 @@ namespace Touchline
                     var next=xi.ToList();next[next.IndexOf(xiPick)]=id;xiPick=null;RunDecision(()=>Career.SetNationalLineup(Database,next));});
                     if(xiPick==id)b.AddToClassList("primary");}
                 foreach(var id in xi)Entry(id,true);foreach(var id in bench)Entry(id,false);
-            }catch(Exception e){Text(card,e.Message,"status-warning");}
+            }catch(Exception e){Text(card,FriendlyError(e),"status-warning");}
         }
         void PlayNationalArena()
         {
@@ -124,13 +124,13 @@ namespace Touchline
                 CloseFinishedMatch();Career.SetTacticContext(false,Database);var sim=Career.StartNationalArenaMatch(Database,unchecked((uint)DateTime.UtcNow.Ticks));
                 deferNextSave=true;var loading=Modal("Préparation du match");Text(loading,"Mise en place du stade et des joueurs…","muted");
                 StartCoroutine(CreateArenaSteps(sim,()=>{CloseModal();page="Match";arena.Paused=true;presentationPending=false;Build();QueuePreferenceSave();}));
-            }catch(Exception e){Career.match=null;Message(e.Message);}
+            }catch(Exception e){Career.match=null;Message(FriendlyError(e));}
         }
         void PlayNationalEngine()
         {
             try{
                 var sim=Career.PrepareNationalMatch(Database,unchecked((uint)DateTime.UtcNow.Ticks));var loading=Modal("Match de sélection");var label=Text(loading,"Coup d’envoi…","muted");StartCoroutine(NationalMatchSteps(sim,label));
-            }catch(Exception e){Message(e.Message);}
+            }catch(Exception e){Message(FriendlyError(e));}
         }
         IEnumerator NationalMatchSteps(MatchSimulation sim,Label label)
         {
@@ -142,7 +142,7 @@ namespace Touchline
             }
             CloseModal();
             try{Career.RecordNationalMatch(Database,sim.State);SaveSoon();Build();var last=Career.NationalStateView.fixtures.Where(f=>f.played&&f.viaEngine).OrderByDescending(f=>f.day).First();Message(Core.Career.NationLabel(last.home)+" "+last.hg+" – "+last.ag+" "+Core.Career.NationLabel(last.away)+(last.penHome+last.penAway>0?" ("+last.penHome+"-"+last.penAway+" tab)":""));}
-            catch(Exception e){Message(e.Message);}
+            catch(Exception e){Message(FriendlyError(e));}
         }
 
         List<NationalCompetition> NationalCompsOf(string nation)=>Career.NationalStateView.comps.Where(c=>c.field.Contains(nation)).OrderByDescending(c=>c.year).ThenBy(c=>c.qualifying?0:1).ToList();
