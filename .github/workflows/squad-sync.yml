@@ -56,6 +56,10 @@ jobs:
           python3 tools/OpenData/squad_crosscheck.py $D out/wikipedia-squads.json -o out/audit.json -r tools/SquadSync/Reports/squad-audit.md | tee out/audit.log | head -60
           python3 tools/OpenData/apply_squad_audit.py $D out/audit.json out/database.json tools/SquadSync/Reports/squad-audit-applied.json | tee -a out/audit.log
           cp out/database.json $D
+      - name: Doublons verifies a la main (tools/SquadSync/Reports/manual-dedupe.json)
+        run: |
+          R=unity/Touchline/Assets/Touchline/Resources/Data
+          python3 tools/OpenData/apply_manual_dedupe.py $R/database.json $R/data-provenance.json tools/SquadSync/Reports/manual-dedupe.json | tee -a out/audit.log
       - name: Regenerer database-compact.bytes
         run: dotnet run -c Release --project tools/DbCompact 2>&1 | tail -5
       - name: Pousser la branche de donnees
