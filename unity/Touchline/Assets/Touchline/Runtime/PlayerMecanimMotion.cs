@@ -387,6 +387,7 @@ namespace Touchline
             BodyReceptionPreparation(actor,context);
             MecanimStrikeSupport(actor,remaining);
             MecanimPassContact(actor,remaining);
+            LimitGroundedFootSpeed(actor,poseSpeed,dt,reset||contactSupports||capturedContactSupports);
             if(actor.action=="tackle"||actor.action=="block"){
                 if(reset||poseAction!=actor.action||poseSequence!=actor.actionSequence){
                     float contactLateral=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z)).x;
@@ -645,6 +646,24 @@ namespace Touchline
                 if(footLockWeight[i]<=0)continue;
                 var target=Vector3.Lerp(p,new Vector3(footLockPoint[i].x,p.y,footLockPoint[i].z),footLockWeight[i]);var rotation=foot.rotation;
                 SolveCapturedSupport(side,target,kneePole);foot.rotation=rotation;
+            }
+        }
+        // Un pied au sol d'un joueur quasi immobile ne glisse pas plus vite qu'un pas de replacement lent : si la pose (verrou, pas de
+        // replacement, appui debout) le déplace davantage d'une image à l'autre, il rejoint sa cible à cette vitesse et la jambe est
+        // recalculée par IK. Hors contacts capturés (tacle, glissade, contrôle du pied) et hors course (le balancier vit en l'air).
+        const float GroundFootMaxSpeed=1.2f; // m/s au sol : borne du déplacement horizontal d'un pied posé
+        const float GroundFootMaxPoseSpeed=1.5f; // m/s : au-delà, le joueur court et le pied balaie le sol légitimement
+        public string FootLockDebug(int foot)=>"lock="+(footLocked[foot]?1:0)+" w="+footLockWeight[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" step="+footStep[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" adj="+adjustStep[foot].ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" stand="+standingSupportWeight.ToString("F2",System.Globalization.CultureInfo.InvariantCulture)+" stop="+(stoppingSteps.Active?1:0);
+        void LimitGroundedFootSpeed(Actor actor,float poseSpeed,float dt,bool contactOwned)
+        {
+            if(contactOwned||!initialized||dt<=0||poseSpeed>GroundFootMaxPoseSpeed||actor.action!="idle"&&actor.action!="run"&&actor.action!="control")return;
+            float scale=transform.localScale.y,maxStep=GroundFootMaxSpeed*dt*scale;
+            for(int i=0;i<2;i++){
+                var foot=Limb(Sides[i]).foot;var p=foot.position;var before=previousFeet[i];
+                if(p.y>=FootContactHeight*scale||before.y>=FootContactHeight*scale)continue;
+                var d=p-before;d.y=0;if(d.magnitude<=maxStep)continue;
+                var target=before+d.normalized*maxStep;target.y=p.y;var rotation=foot.rotation;
+                SolveCapturedSupport(Sides[i],target,Limb(Sides[i]).lowerLeg.position-Limb(Sides[i]).upperLeg.position);foot.rotation=rotation;
             }
         }
         const float KneeForwardBias=.10f,KneePoleClearRatio=.25f; // part de la cuisse ajoutée vers l'avant ; écart relatif du genou à l'axe hanche-cible au-delà duquel la capture décide seule
