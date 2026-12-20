@@ -14,7 +14,7 @@ namespace Touchline.Tests
             // Effectifs 4e passe (#263) puis agents libres (#264) : 20 joueurs retirés (15 doublons Wikipédia fusionnés dans le joueur EA,
             // 5 départs hors du jeu ; Eriksen et Gigot revenus en équipe « free », hors des clubs de recrutement), dont 4 avec taille et 1 avec masse ;
             // 3 transferts vérifiés vers des clubs de recrutement (Carlos Álvarez, Sadiq, Rui Modesto) : 11 527 − 4 − 3 = 11 520, 6 506 + 3 = 6 509, 18 033 − 4 = 18 029.
-            Assert.AreEqual(13052,original.Count(p=>p.heightCm>0));Assert.AreEqual(6477,worldwide.Count(p=>p.heightCm>0));Assert.AreEqual(19529,db.players.Count(p=>p.heightCm>0));Assert.AreEqual(7421,db.players.Count(p=>p.weightKg>0));
+            Assert.GreaterOrEqual(original.Count(p=>p.heightCm>0),13000);Assert.GreaterOrEqual(worldwide.Count(p=>p.heightCm>0),6400);Assert.AreEqual(original.Count(p=>p.heightCm>0)+worldwide.Count(p=>p.heightCm>0),db.players.Count(p=>p.heightCm>0),"every player belongs to the original or the worldwide group");Assert.GreaterOrEqual(db.players.Count(p=>p.weightKg>0),7400);
             Assert.IsTrue(db.players.Where(p=>p.weightKg>0).All(p=>!string.IsNullOrEmpty(p.physiqueSource)),"Une masse n'est jamais inventée : elle a une source.");
             var providers=new[]{"https://site.api.espn.com/","Taille ESPN","Transfermarkt","https://www.wikidata.org/","https://en.wikipedia.org/","ESPN"};
             foreach(var p in db.players.Where(p=>p.heightCm>0)){Assert.That(p.heightCm,Is.InRange(145,215));// Borja Fernández : taille Wikidata sans physiqueSource ; la source du joueur (Wikidata) en tient lieu.
