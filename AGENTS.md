@@ -9,6 +9,7 @@ et le mettre à jour en fin de session.
 ## Sobriété du travail
 
 - Garder `HANDOFF.md` court : état courant, preuves, limites et prochaine étape ; historique dans Git/PR.
+- `HANDOFF.md` et `CHANGELOG.md` restent sous ~20 Ko : l'ancien contenu va, sans perte, dans `docs/archive/HANDOFF-archive.md` et `docs/archive/CHANGELOG-archive.md` (lire l'archive seulement si besoin). Conflit de fusion sur ces deux fichiers : garder les deux côtés.
 - Lire les fichiers utiles avec des recherches ciblées ; enregistrer les longs logs et n’afficher que les résultats/erreurs.
 - Stabiliser un lot et passer les tests locaux avant Unity. Ne relancer des contrôles réussis que si le code concerné ou une incertitude le justifie.
 - Pour la CI, utiliser une attente scriptée ; éviter les interrogations répétées sans changement d’état. Les vérifications obligatoires ci-dessous restent applicables.
