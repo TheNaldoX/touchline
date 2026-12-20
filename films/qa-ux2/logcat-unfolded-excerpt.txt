@@ -1,0 +1,261 @@
+12-20 20:49:41.861   542  1013 I am_proc_died: [0,1047,WebViewLoader-x86_64,-700,0]
+12-20 20:49:52.377   542   579 I am_wtf  : [0,542,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10120; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<cae25b9 com.google.android.apps.wellbeing.action.SCREEN_TURNING_OFF/u0,reasonCode:UNKNOWN,duration:20000,callingUid:10120>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-20 20:49:52.968   542   604 I am_kill : [0,3691,com.android.intentresolver,0,change com.android.intentresolver]
+12-20 20:49:53.207   542   604 I am_kill : [0,3737,com.android.nfc,905,change com.android.nfc]
+12-20 20:49:53.687   542   604 I am_kill : [0,2744,com.google.android.gm,0,change com.google.android.gm]
+12-20 20:49:56.587   542   604 I am_kill : [0,4202,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-20 20:50:05.790  4730  4801 I Unity   : TL_QA_STAGE catalogue.compact ms=329 alloc_kb=0
+12-20 20:50:05.920  4730  4801 I Unity   : TL_QA_STAGE catalogue.parse ms=129 alloc_kb=0
+12-20 20:50:06.125  4730  4801 I Unity   : TL_QA_START pass=unfolded screen=720x616 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+12-20 20:50:06.126  4730  4801 I Unity   : TL_QA_QUALITY render-quality=0
+12-20 20:50:09.369  4730  4801 I Unity   : TL_QA_SHOT unfolded-menu
+12-20 20:50:09.950  4730  4801 I Unity   : TL_QA_STAGE career.load ms=0 alloc_kb=0
+12-20 20:50:10.979   542  1798 I ActivityManager: Process com.android.externalstorage (pid 2575) has died: cch+99 CEM 
+12-20 20:50:10.979   542  1798 I am_proc_died: [0,2575,com.android.externalstorage,999,19]
+12-20 20:50:14.342  4730  5092 I Unity   : TL_QA_STAGE career.baseline ms=3869 alloc_kb=0
+12-20 20:50:14.840  4730  5093 I Unity   : TL_QA_STAGE career.select ms=31 alloc_kb=0
+12-20 20:50:15.107  4730  5093 I Unity   : TL_QA_STAGE career.ensureLife ms=254 alloc_kb=0
+12-20 20:50:16.756  1155  1185 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:16.901  1155  1185 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:17.466  1155  1185 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:17.778  1573  5183 W libc    : Access denied finding property "ro.hardware.chipname"
+12-20 20:50:18.863  3006  3066 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:18.863  3006  3066 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:18.880  3006  5208 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:18.880  3006  5208 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:19.680  3006  3064 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:19.712  3006  3064 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:22.627  4730  5093 I Unity   : TL_QA_STAGE career.ensureWorld ms=7520 alloc_kb=0
+12-20 20:50:23.555  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=253 alloc_kb=0
+12-20 20:50:23.976  4730  4801 I Unity   : TL_QA_STAGE save.write ms=420 alloc_kb=0
+12-20 20:50:23.976  4730  4801 I Unity   : TL_QA_STAGE career.save ms=675 alloc_kb=0
+12-20 20:50:24.110  4730  4801 I Unity   : TL_QA_STAGE career.build ms=130 alloc_kb=0
+12-20 20:50:27.825  4730  4801 I Unity   : TL_QA_SHOT unfolded-bureau
+12-20 20:50:27.874  4730  4801 I Unity   : TL_QA_STAGE screen.Effectif ms=44 alloc_kb=0
+12-20 20:50:28.849  3006  3064 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:28.851  3006  3064 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:31.815  4730  4801 I Unity   : TL_QA_SHOT unfolded-Effectif
+12-20 20:50:31.835  4730  4801 I Unity   : TL_QA_STAGE screen.Direction ms=19 alloc_kb=0
+12-20 20:50:33.601   542   578 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-20 20:50:34.048  3006  3064 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:34.048  3006  3064 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:35.976  4730  4801 I Unity   : TL_QA_SHOT unfolded-Direction
+12-20 20:50:36.004  4730  4801 I Unity   : TL_QA_STAGE screen.Statistiques ms=27 alloc_kb=0
+12-20 20:50:38.600  3006  3064 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:38.600  3006  3064 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:39.507   542   578 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-20 20:50:40.033  4730  4801 I Unity   : TL_QA_SHOT unfolded-Statistiques
+12-20 20:50:40.130  4730  4801 I Unity   : TL_QA_STAGE screen.Tactique ms=92 alloc_kb=0
+12-20 20:50:40.940   542  2527 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10147; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-20 20:50:41.024  1155  4385 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:41.041  1155  1177 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:41.081  1155  4385 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:41.314   542   604 I ActivityManager: Killing 4304:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-20 20:50:41.314   542   604 I am_kill : [0,4304,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-20 20:50:41.404  1155  4385 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:42.020  1155  4385 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:42.066  1155  4385 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:42.067  1155  4385 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:43.370  1155  1177 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:43.876  1155  1177 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:43.903  4730  4801 I Unity   : TL_QA_SHOT unfolded-Tactique
+12-20 20:50:44.091  4730  4801 I Unity   : TL_QA_STAGE screen.Calendrier ms=184 alloc_kb=0
+12-20 20:50:44.851  1155  1177 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:44.986  3006  3067 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:44.986  3006  3067 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:45.444  1155  1177 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:45.596  1155  1177 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:45.600  1155  1177 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-20 20:50:47.277  3006  3064 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:47.277  3006  3064 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:48.207  4730  4801 I Unity   : TL_QA_SHOT unfolded-Calendrier
+12-20 20:50:48.283  4730  4801 I Unity   : TL_QA_STAGE screen.Tactique-roles ms=75 alloc_kb=0
+12-20 20:50:50.438   542   578 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-20 20:50:51.165  3006  3064 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:51.165  3006  3064 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:52.094  4730  4801 I Unity   : TL_QA_SHOT unfolded-Tactique-roles
+12-20 20:50:52.281  4730  4801 I Unity   : TL_QA_STAGE screen.Tactique-phases ms=185 alloc_kb=0
+12-20 20:50:53.976  3006  3077 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:50:53.976  3006  3077 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:50:55.504   542  1791 I ActivityManager: Process com.google.android.gms (pid 1573) has died: fg  BFGS
+12-20 20:50:55.504   542  1791 I am_proc_died: [0,1573,com.google.android.gms,0,5]
+12-20 20:50:55.602   542  2212 I ActivityManager: Process com.google.android.gms.persistent (pid 1522) has died: fg  BFGS
+12-20 20:50:55.602   542  2212 I am_proc_died: [0,1522,com.google.android.gms.persistent,0,5]
+12-20 20:50:56.453  4730  4801 I Unity   : TL_QA_SHOT unfolded-Tactique-phases
+12-20 20:50:56.512  4730  4801 I Unity   : TL_QA_STAGE screen.Tactique-sans-ballon ms=58 alloc_kb=0
+12-20 20:51:00.132  4730  4801 I Unity   : TL_QA_SHOT unfolded-Tactique-sans-ballon
+12-20 20:51:00.183  4730  4801 I Unity   : TL_QA_STAGE screen.Tactique-systeme ms=50 alloc_kb=0
+12-20 20:51:01.377  3006  6134 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:51:01.377  3006  6134 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:51:02.227  3006  6134 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:51:02.267  3006  6134 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:51:05.206  4730  4801 I Unity   : TL_QA_SHOT unfolded-Tactique-systeme
+12-20 20:51:05.708  4730  4801 I Unity   : TL_QA_STAGE screen.Equipes ms=500 alloc_kb=0
+12-20 20:51:09.695  4730  4801 I Unity   : TL_QA_SHOT unfolded-Equipes
+12-20 20:51:09.719  4730  4801 I Unity   : TL_QA_STAGE screen.Fins-de-contrat ms=23 alloc_kb=0
+12-20 20:51:13.562  4730  4801 I Unity   : TL_QA_SHOT unfolded-Fins-de-contrat
+12-20 20:51:13.629  4730  4801 I Unity   : TL_QA_STAGE screen.Vie-du-match ms=65 alloc_kb=0
+12-20 20:51:17.323  4730  4801 I Unity   : TL_QA_SHOT unfolded-Vie-du-match
+12-20 20:51:17.379  4730  4801 I Unity   : TL_QA_STAGE screen.Selection ms=55 alloc_kb=0
+12-20 20:51:18.218  1194  1194 I ContentCaptureHelper: Setting logging level to DEBUG
+12-20 20:51:21.044  4730  4801 I Unity   : TL_QA_SHOT unfolded-Selection
+12-20 20:51:21.994  4730  4801 I Unity   : TL_QA_STAGE screen.Recrutement-suivis ms=103 alloc_kb=0
+12-20 20:51:25.787  4730  4801 I Unity   : TL_QA_SHOT unfolded-Recrutement-suivis
+12-20 20:51:25.829  4730  4801 I Unity   : TL_QA_STAGE screen.Recrutement-detection ms=42 alloc_kb=0
+12-20 20:51:29.784  4730  4801 I Unity   : TL_QA_SHOT unfolded-Recrutement-detection
+12-20 20:51:30.273  4730  4801 I Unity   : TL_QA_STAGE screen.Recrutement-marche ms=487 alloc_kb=0
+12-20 20:51:34.287  4730  4801 I Unity   : TL_QA_SHOT unfolded-Recrutement-marche
+12-20 20:51:34.709  4730  4801 I Unity   : TL_QA_STAGE screen.Profil-radar ms=419 alloc_kb=0
+12-20 20:51:39.001  4730  4801 I Unity   : TL_QA_SHOT unfolded-Profil-radar
+12-20 20:51:39.231  4730  4801 I Unity   : TL_QA_STAGE screen.Comparaison-radar ms=221 alloc_kb=0
+12-20 20:51:44.078  4730  4801 I Unity   : TL_QA_SHOT unfolded-Comparaison-radar
+12-20 20:51:44.119  4730  4801 I Unity   : TL_QA_STAGE screen.Reglages ms=38 alloc_kb=0
+12-20 20:51:46.637  3006  7200 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:51:46.637  3006  7200 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:51:48.066  4730  4801 I Unity   : TL_QA_SHOT unfolded-Reglages
+12-20 20:51:48.105  4730  4801 I Unity   : TL_QA_STAGE screen.Pack-logos ms=38 alloc_kb=0
+12-20 20:51:52.635  4730  4801 I Unity   : TL_QA_SHOT unfolded-Pack-logos
+12-20 20:51:52.676  4730  4801 I Unity   : TL_QA_STAGE screen.lobby ms=39 alloc_kb=0
+12-20 20:51:56.350  4730  4801 I Unity   : TL_QA_SHOT unfolded-lobby
+12-20 20:51:56.375  4730  4801 I Unity   : TL_QA_STAGE match.prepareLineup ms=23 alloc_kb=0
+12-20 20:51:56.458  4730  4801 I Unity   : TL_QA_STAGE match.create ms=77 alloc_kb=0
+12-20 20:51:56.481  4730  4801 I Unity   : TL_QA_STAGE match.context ms=15 alloc_kb=0
+12-20 20:51:58.173  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=24 alloc_kb=0
+12-20 20:51:58.738  4730  7388 I Unity   : TL_QA_STAGE save.write.thread ms=559 alloc_kb=0
+12-20 20:51:58.755  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=16 alloc_kb=0
+12-20 20:51:59.273  4730  4801 I Unity   : TL_QA_STAGE save.write ms=517 alloc_kb=0
+12-20 20:52:00.554  4730  4801 I Unity   : TL_QA_CLIPS loaded=87 new=12/12
+12-20 20:52:23.382  4730  4801 I Unity   : TL_QA_STAGE match.all ms=27031 alloc_kb=0
+12-20 20:52:24.861  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=21 alloc_kb=0
+12-20 20:52:25.505  4730  7389 I Unity   : TL_QA_STAGE save.write.thread ms=640 alloc_kb=0
+12-20 20:52:25.526  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=19 alloc_kb=0
+12-20 20:52:25.980  4730  4801 I Unity   : TL_QA_STAGE save.write ms=453 alloc_kb=0
+12-20 20:52:27.414  3006  7529 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:52:27.414  3006  7529 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:52:32.362  4730  4801 I Unity   : TL_QA_SHOT unfolded-prematch
+12-20 20:52:39.751  4730  4801 I Unity   : TL_QA_STAGE screen.tv-generique ms=0 alloc_kb=0
+12-20 20:52:47.195   542  2523 I ActivityManager: Process com.google.android.gms.ui (pid 4534) has died: cch+75 CEM 
+12-20 20:52:47.195   542  2523 I am_proc_died: [0,4534,com.google.android.gms.ui,975,19]
+12-20 20:52:48.583  4730  4801 I Unity   : TL_QA_SHOT unfolded-tv-generique
+12-20 20:52:48.584  4730  4801 I Unity   : TL_QA_STAGE screen.tv-affiche ms=0 alloc_kb=0
+12-20 20:52:56.357  4730  4801 I Unity   : TL_QA_SHOT unfolded-tv-affiche
+12-20 20:52:56.357  4730  4801 I Unity   : TL_QA_STAGE screen.tv-compo ms=0 alloc_kb=0
+12-20 20:53:03.625  4730  4801 I Unity   : TL_QA_SHOT unfolded-tv-compo
+12-20 20:53:03.625  4730  4801 I Unity   : TL_QA_STAGE screen.tv-chiffres ms=0 alloc_kb=0
+12-20 20:53:11.332  4730  4801 I Unity   : TL_QA_SHOT unfolded-tv-chiffres
+12-20 20:53:11.347  4730  4801 I Unity   : TL_QA_STAGE screen.tv-pl-generique ms=0 alloc_kb=0
+12-20 20:53:18.530  4730  4801 I Unity   : TL_QA_SHOT unfolded-tv-pl-generique
+12-20 20:53:18.535  4730  4801 I Unity   : TL_QA_STAGE screen.tv-pl-affiche ms=4 alloc_kb=0
+12-20 20:53:26.377  4730  4801 I Unity   : TL_QA_SHOT unfolded-tv-pl-affiche
+12-20 20:53:26.378  4730  4801 I Unity   : TL_QA_STAGE screen.tv-pl-compo ms=0 alloc_kb=0
+12-20 20:53:34.541  4730  4801 I Unity   : TL_QA_SHOT unfolded-tv-pl-compo
+12-20 20:53:34.542  4730  4801 I Unity   : TL_QA_STAGE screen.tv-pl-chiffres ms=0 alloc_kb=0
+12-20 20:53:41.709  4730  4801 I Unity   : TL_QA_SHOT unfolded-tv-pl-chiffres
+12-20 20:53:41.802  4730  4801 I Unity   : TL_QA_STAGE screen.interview ms=89 alloc_kb=0
+12-20 20:53:51.289  4730  4801 I Unity   : TL_QA_SHOT unfolded-interview
+12-20 20:53:51.290  4730  4801 I Unity   : TL_QA_STAGE screen.interview-reponse ms=0 alloc_kb=0
+12-20 20:53:56.040  3006  6134 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:53:56.040  3006  6134 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:53:58.968  4730  4801 I Unity   : TL_QA_SHOT unfolded-interview-reponse
+12-20 20:53:58.980  4730  4801 I Unity   : TL_QA_STAGE screen.vestiaire ms=9 alloc_kb=0
+12-20 20:54:06.457  4730  4801 I Unity   : TL_QA_SHOT unfolded-vestiaire
+12-20 20:54:06.489  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=21 alloc_kb=0
+12-20 20:54:06.504  4730  4801 I Unity   : TL_QA_STAGE screen.vestiaire-reactions ms=42 alloc_kb=0
+12-20 20:54:07.254  4730  7929 I Unity   : TL_QA_STAGE save.write.thread ms=760 alloc_kb=0
+12-20 20:54:14.511  4730  4801 I Unity   : TL_QA_SHOT unfolded-vestiaire-reactions
+12-20 20:54:15.157  4730  4801 I Unity   : TL_QA_STADIUM tier3 tier=3
+12-20 20:54:16.276  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=29 alloc_kb=0
+12-20 20:54:16.880  4730  4801 I Unity   : TL_QA_STAGE save.write ms=603 alloc_kb=0
+12-20 20:54:25.184  4730  4801 I Unity   : TL_QA_SHOT unfolded-stadium-tier3-tv
+12-20 20:54:33.384  4730  4801 I Unity   : TL_QA_SHOT unfolded-stadium-tier3-wide
+12-20 20:54:39.498  4730  4801 I Unity   : TL_QA_SHOT unfolded-stadium-tier3-tactical
+12-20 20:54:39.961  4730  4801 I Unity   : TL_QA_STADIUM tier1 tier=1
+12-20 20:54:41.339  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=24 alloc_kb=0
+12-20 20:54:41.935  4730  4801 I Unity   : TL_QA_STAGE save.write ms=594 alloc_kb=0
+12-20 20:54:48.963  4730  4801 I Unity   : TL_QA_SHOT unfolded-stadium-tier1-tv
+12-20 20:54:51.701  1194  1194 I ContentCaptureHelper: Setting logging level to DEBUG
+12-20 20:54:56.884  4730  4801 I Unity   : TL_QA_SHOT unfolded-stadium-tier1-wide
+12-20 20:55:04.448  4730  4801 I Unity   : TL_QA_SHOT unfolded-stadium-tier1-tactical
+12-20 20:55:05.969  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=49 alloc_kb=0
+12-20 20:55:06.544  4730  4801 I Unity   : TL_QA_STAGE save.write ms=573 alloc_kb=0
+12-20 20:55:55.819  4730  4801 I Unity   : TL_QA_GOAL goal at clock=3372s, jumped to clock=3362s
+12-20 20:56:04.293  4730  4801 I Unity   : TL_QA_SHOT unfolded-match-1
+12-20 20:56:04.884  4730  4801 I Unity   : TL_QA_GOAL scored at clock=3372s
+12-20 20:56:05.484  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-01
+12-20 20:56:08.410  3006  3064 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 20:56:08.410  3006  3064 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 20:56:08.870  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-02
+12-20 20:56:12.672  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-03
+12-20 20:56:14.982  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-04
+12-20 20:56:18.142  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-05
+12-20 20:56:21.434  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-06
+12-20 20:56:24.056  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-07
+12-20 20:56:27.275  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-08
+12-20 20:56:29.472  4730  4801 I Unity   : TL_QA_SHOT unfolded-match-2
+12-20 20:56:29.472  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-09
+12-20 20:56:32.722  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-10
+12-20 20:56:34.808  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-11
+12-20 20:56:37.648  4730  4801 I Unity   : TL_QA_SHOT unfolded-goal-12
+12-20 20:56:54.245  4730  4801 I Unity   : TL_QA_SHOT unfolded-match-3
+12-20 20:57:35.992  4730  4801 I Unity   : TL_QA_STAGE options.modal ms=0 alloc_kb=0
+12-20 20:57:35.995  4730  4801 I Unity   : TL_QA_STAGE options.all ms=4 alloc_kb=0
+12-20 20:57:43.202  4730  4801 I Unity   : TL_QA_SHOT unfolded-match-options
+12-20 20:57:43.207  4730  4801 I Unity   : TL_QA_SUMMARY pass=unfolded frames=616 fps_p50=1.9 fps_p5=0.6 p99_ms=2466.7 max_ms=3167 hitch50=580 hitch100=540 gc_frames=32 hitch50_with_gc=32 gc_frame_share=5.2% hitch_with_gc_share=6% alloc_kb_per_hitch=2349 alloc_kb_per_normal=27
+12-20 20:57:43.209  4730  4801 I Unity   : TL_QA_CTX name=match:min50 frames=88 s=92.3 fps_p50=0.9 fps_p5=0.6 max_ms=1933 hitch50=86 hitch100=79 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=48
+12-20 20:57:43.209  4730  4801 I Unity   : TL_QA_CTX name=seek-goal frames=44 s=51.3 fps_p50=0.8 fps_p5=0.5 max_ms=2600 hitch50=44 hitch100=44 gc_frames=2 hitch_with_gc=2 alloc_kb_per_frame=2938
+12-20 20:57:43.209  4730  4801 I Unity   : TL_QA_CTX name=create-career frames=47 s=14.0 fps_p50=3.8 fps_p5=1.6 max_ms=733 hitch50=44 hitch100=42 gc_frames=14 hitch_with_gc=14 alloc_kb_per_frame=11787
+12-20 20:57:43.209  4730  4801 I Unity   : TL_QA_CTX name=match-start frames=30 s=36.0 fps_p50=0.9 fps_p5=0.3 max_ms=3167 hitch50=30 hitch100=27 gc_frames=4 hitch_with_gc=4 alloc_kb_per_frame=7563
+12-20 20:57:43.210  4730  4801 I Unity   : TL_QA_CTX name=boot frames=26 s=7.0 fps_p50=3.8 fps_p5=2.0 max_ms=533 hitch50=22 hitch100=19 gc_frames=3 hitch_with_gc=3 alloc_kb_per_frame=1930
+12-20 20:57:43.210  4730  4801 I Unity   : TL_QA_CTX name=stadium-tier3 frames=19 s=25.0 fps_p50=0.9 fps_p5=0.3 max_ms=2967 hitch50=18 hitch100=18 gc_frames=2 hitch_with_gc=2 alloc_kb_per_frame=3337
+12-20 20:57:43.210  4730  4801 I Unity   : TL_QA_CTX name=stadium-tier1 frames=18 s=25.0 fps_p50=0.8 fps_p5=0.3 max_ms=2933 hitch50=18 hitch100=18 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=3484
+12-20 20:57:43.210  4730  4801 I Unity   : TL_QA_CTX name=screen:Equipes frames=14 s=4.5 fps_p50=3.3 fps_p5=1.7 max_ms=600 hitch50=13 hitch100=13 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=3407
+12-20 20:57:43.211  4730  4801 I Unity   : TL_QA_CTX name=screen:Fins-de-contrat frames=14 s=3.9 fps_p50=3.8 fps_p5=2.0 max_ms=500 hitch50=14 hitch100=12 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=37
+12-20 20:57:43.211  4730  4801 I Unity   : TL_QA_CTX name=screen:Recrutement-marche frames=13 s=4.5 fps_p50=3.0 fps_p5=1.4 max_ms=700 hitch50=13 hitch100=12 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=765
+12-20 20:57:43.214  4730  4801 I Unity   : TL_QA_CTX name=screen:Pack-logos frames=11 s=4.6 fps_p50=2.3 fps_p5=2.1 max_ms=467 hitch50=11 hitch100=11 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=301
+12-20 20:57:43.214  4730  4801 I Unity   : TL_QA_CTX name=screen:Direction frames=13 s=4.2 fps_p50=3.0 fps_p5=1.8 max_ms=567 hitch50=12 hitch100=10 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=122
+12-20 20:57:43.214  4730  4801 I Unity   : TL_QA_CTX name=screen:Effectif frames=12 s=4.0 fps_p50=3.0 fps_p5=1.7 max_ms=600 hitch50=12 hitch100=10 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=780
+12-20 20:57:43.214  4730  4801 I Unity   : TL_QA_CTX name=screen:Tactique-phases frames=12 s=4.4 fps_p50=2.7 fps_p5=1.7 max_ms=600 hitch50=12 hitch100=10 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=277
+12-20 20:57:43.215  4730  4801 I Unity   : TL_QA_CTX name=screen:Recrutement-suivis frames=14 s=4.7 fps_p50=3.3 fps_p5=1.0 max_ms=967 hitch50=11 hitch100=10 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=2446
+12-20 20:57:43.215  4730  4801 I Unity   : TL_QA_CTX name=screen:Recrutement-detection frames=13 s=4.0 fps_p50=3.0 fps_p5=1.6 max_ms=633 hitch50=11 hitch100=10 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=197
+12-20 20:57:43.215  4730  4801 I Unity   : TL_QA_CTX name=screen:Tactique-sans-ballon frames=12 s=3.7 fps_p50=3.0 fps_p5=2.1 max_ms=467 hitch50=10 hitch100=10 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=148
+12-20 20:57:43.215  4730  4801 I Unity   : TL_QA_CTX name=screen:Vie-du-match frames=13 s=3.8 fps_p50=3.3 fps_p5=2.0 max_ms=500 hitch50=12 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=453
+12-20 20:57:43.215  4730  4801 I Unity   : TL_QA_CTX name=screen:Tactique-roles frames=12 s=3.8 fps_p50=2.7 fps_p5=1.4 max_ms=700 hitch50=11 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=281
+12-20 20:57:43.216  4730  4801 I Unity   : TL_QA_CTX name=screen:Selection frames=12 s=3.7 fps_p50=4.3 fps_p5=1.9 max_ms=533 hitch50=11 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=65
+12-20 20:57:43.216  4730  4801 I Unity   : TL_QA_CTX name=screen:Statistiques frames=13 s=4.1 fps_p50=3.3 fps_p5=1.7 max_ms=600 hitch50=10 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=115
+12-20 20:57:43.216  4730  4801 I Unity   : TL_QA_CTX name=screen:lobby frames=12 s=3.7 fps_p50=3.3 fps_p5=1.8 max_ms=567 hitch50=10 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=38
+12-20 20:57:43.216  4730  4801 I Unity   : TL_QA_CTX name=screen:Tactique frames=11 s=3.9 fps_p50=3.0 fps_p5=1.4 max_ms=700 hitch50=10 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=727
+12-20 20:57:43.216  4730  4801 I Unity   : TL_QA_CTX name=screen:Reglages frames=11 s=4.0 fps_p50=3.0 fps_p5=1.6 max_ms=633 hitch50=10 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=60
+12-20 20:57:43.217  4730  4801 I Unity   : TL_QA_CTX name=screen:Comparaison-radar frames=9 s=5.1 fps_p50=2.0 fps_p5=1.0 max_ms=1033 hitch50=9 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=307
+12-20 20:57:43.217  4730  4801 I Unity   : TL_QA_CTX name=screen:Calendrier frames=11 s=4.3 fps_p50=2.5 fps_p5=1.2 max_ms=867 hitch50=10 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=914
+12-20 20:57:43.217  4730  4801 I Unity   : TL_QA_CTX name=screen:Tactique-systeme frames=10 s=5.1 fps_p50=1.6 fps_p5=1.1 max_ms=933 hitch50=8 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=168
+12-20 20:57:43.217  4730  4801 I Unity   : TL_QA_CTX name=screen:Profil-radar frames=10 s=4.7 fps_p50=2.0 fps_p5=1.0 max_ms=1033 hitch50=7 hitch100=7 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=6848
+12-20 20:57:43.218  4730  4801 I Unity   : TL_QA_CTX name=screen:tv-generique frames=7 s=8.8 fps_p50=0.8 fps_p5=0.6 max_ms=1633 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=8
+12-20 20:57:43.218  4730  4801 I Unity   : TL_QA_CTX name=screen:tv-pl-compo frames=7 s=8.2 fps_p50=1.0 fps_p5=0.5 max_ms=1900 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=13
+12-20 20:57:43.218  4730  4801 I Unity   : TL_QA_CTX name=match-options frames=7 s=7.2 fps_p50=0.7 fps_p5=0.6 max_ms=1633 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=28
+12-20 20:57:43.218  4730  4801 I Unity   : TL_QA_CTX name=screen:interview frames=7 s=9.6 fps_p50=0.8 fps_p5=0.4 max_ms=2233 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=2938
+12-20 20:57:43.219  4730  4801 I Unity   : TL_QA_CTX name=prematch frames=6 s=7.4 fps_p50=0.8 fps_p5=0.7 max_ms=1400 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=8
+12-20 20:57:43.219  4730  4801 I Unity   : TL_QA_CTX name=screen:tv-affiche frames=6 s=7.8 fps_p50=0.8 fps_p5=0.7 max_ms=1400 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=10
+12-20 20:57:43.219  4730  4801 I Unity   : TL_QA_CTX name=screen:tv-compo frames=6 s=7.3 fps_p50=0.7 fps_p5=0.6 max_ms=1567 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=24
+12-20 20:57:43.220  4730  4801 I Unity   : TL_QA_CTX name=screen:tv-chiffres frames=6 s=7.7 fps_p50=0.9 fps_p5=0.6 max_ms=1733 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=16
+12-20 20:57:43.220  4730  4801 I Unity   : TL_QA_CTX name=screen:tv-pl-generique frames=6 s=7.2 fps_p50=0.8 fps_p5=0.7 max_ms=1467 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=946
+12-20 20:57:43.220  4730  4801 I Unity   : TL_QA_CTX name=screen:tv-pl-affiche frames=6 s=7.9 fps_p50=0.8 fps_p5=0.6 max_ms=1567 hitch50=6 hitch100=6 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=9
+12-20 20:57:43.220  4730  4801 I Unity   : TL_QA_CTX name=screen:tv-pl-chiffres frames=6 s=7.2 fps_p50=1.0 fps_p5=0.6 max_ms=1667 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=14
+12-20 20:57:43.221  4730  4801 I Unity   : TL_QA_CTX name=screen:interview-reponse frames=6 s=7.7 fps_p50=0.9 fps_p5=0.5 max_ms=1833 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=8
+12-20 20:57:43.221  4730  4801 I Unity   : TL_QA_CTX name=screen:vestiaire frames=6 s=7.5 fps_p50=0.8 fps_p5=0.7 max_ms=1533 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=59
+12-20 20:57:43.221  4730  4801 I Unity   : TL_QA_CTX name=screen:vestiaire-reactions frames=6 s=8.1 fps_p50=0.7 fps_p5=0.7 max_ms=1533 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=4523
+12-20 20:57:43.221  4730  4801 I Unity   : TL_QA_CTX name=match-replay:min50 frames=4 s=7.9 fps_p50=0.5 fps_p5=0.4 max_ms=2333 hitch50=4 hitch100=4 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=13
+12-20 20:57:43.222  4730  4801 I Unity   : TL_QA_TOP t=143.7 dt=3167ms ctx=match-start gcd=0 alloc_kb=1 main=3167.3ms
+12-20 20:57:43.223  4730  4801 I Unity   : TL_QA_TOP t=254.2 dt=2967ms ctx=stadium-tier3 gcd=0 alloc_kb=2 main=2970.1ms
+12-20 20:57:43.223  4730  4801 I Unity   : TL_QA_TOP t=279.5 dt=2933ms ctx=stadium-tier1 gcd=0 alloc_kb=22 main=2936.4ms
+12-20 20:57:43.223  4730  4801 I Unity   : TL_QA_TOP t=114.9 dt=2900ms ctx=match-start gcd=1 alloc_kb=62681 main=2904.3ms
+12-20 20:57:43.224  4730  4801 I Unity   : TL_QA_TOP t=269.9 dt=2633ms ctx=stadium-tier3 gcd=0 alloc_kb=14 main=2622.8ms
+12-20 20:57:43.224  4730  4801 I Unity   : TL_QA_TOP t=303.7 dt=2600ms ctx=seek-goal gcd=0 alloc_kb=1194 main=2606.1ms
+12-20 20:57:43.224  4730  4801 I Unity   : TL_QA_TOP t=286.7 dt=2467ms ctx=stadium-tier1 gcd=0 alloc_kb=9 main=2462.0ms
+12-20 20:57:43.224  4730  4801 I Unity   : TL_QA_TOP t=136.7 dt=2400ms ctx=match-start gcd=0 alloc_kb=62 main=2414.0ms
+12-20 20:57:43.225  4730  4801 I Unity   : TL_QA_TOP t=346.8 dt=2367ms ctx=seek-goal gcd=0 alloc_kb=1235 main=2352.3ms
+12-20 20:57:43.225  4730  4801 I Unity   : TL_QA_TOP t=133.9 dt=2333ms ctx=match-start gcd=0 alloc_kb=74 main=2339.4ms
+12-20 20:57:46.273  4730  4801 I Unity   : TL_QA_REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261220-205744 files=info.txt:678,log.txt:20369,screenshot.png:299635
+12-20 20:57:46.273  4730  4801 I Unity   : TL_QA_DONE ok
+12-20 20:57:47.377  4730  4801 I Unity   : TL_QA_REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261220-205746 files=info.txt:678,log.txt:20370,screenshot.png:299474
+12-20 20:57:48.415  4730  4801 I Unity   : TL_QA_STAGE save.snapshot ms=671 alloc_kb=0
+12-20 20:57:49.048  4730  4801 I Unity   : TL_QA_STAGE save.write ms=632 alloc_kb=0

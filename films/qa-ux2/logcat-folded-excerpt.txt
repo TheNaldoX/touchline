@@ -1,0 +1,324 @@
+12-20 20:49:41.861   542  1013 I am_proc_died: [0,1047,WebViewLoader-x86_64,-700,0]
+12-20 20:49:52.377   542   579 I am_wtf  : [0,542,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10120; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<cae25b9 com.google.android.apps.wellbeing.action.SCREEN_TURNING_OFF/u0,reasonCode:UNKNOWN,duration:20000,callingUid:10120>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-20 20:49:52.968   542   604 I am_kill : [0,3691,com.android.intentresolver,0,change com.android.intentresolver]
+12-20 20:49:53.207   542   604 I am_kill : [0,3737,com.android.nfc,905,change com.android.nfc]
+12-20 20:49:53.687   542   604 I am_kill : [0,2744,com.google.android.gm,0,change com.google.android.gm]
+12-20 20:49:56.587   542   604 I am_kill : [0,4202,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-20 20:50:10.979   542  1798 I am_proc_died: [0,2575,com.android.externalstorage,999,19]
+12-20 20:50:41.314   542   604 I am_kill : [0,4304,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-20 20:50:55.504   542  1791 I am_proc_died: [0,1573,com.google.android.gms,0,5]
+12-20 20:50:55.602   542  2212 I am_proc_died: [0,1522,com.google.android.gms.persistent,0,5]
+12-20 20:52:47.195   542  2523 I am_proc_died: [0,4534,com.google.android.gms.ui,975,19]
+12-20 20:57:58.773   542  1828 I am_kill : [0,4730,fr.personal.touchline.unity,101,stop fr.personal.touchline.unity due to from pid 9127]
+12-20 20:58:05.861  9307  9376 I Unity   : TL_QA_STAGE catalogue.compact ms=229 alloc_kb=0
+12-20 20:58:05.937  9307  9376 I Unity   : TL_QA_STAGE catalogue.parse ms=76 alloc_kb=0
+12-20 20:58:06.072  9307  9376 I Unity   : TL_QA_START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+12-20 20:58:06.073  9307  9376 I Unity   : TL_QA_QUALITY render-quality=0
+12-20 20:58:09.122  9307  9376 I Unity   : TL_QA_SHOT folded-menu
+12-20 20:58:10.375  9307  9376 I Unity   : TL_QA_STAGE career.load ms=0 alloc_kb=0
+12-20 20:58:12.417  9307  9964 I Unity   : TL_QA_STAGE career.baseline ms=1947 alloc_kb=0
+12-20 20:58:12.823  9307  9965 I Unity   : TL_QA_STAGE career.select ms=2 alloc_kb=0
+12-20 20:58:12.845  9307  9965 I Unity   : TL_QA_STAGE career.ensureLife ms=21 alloc_kb=0
+12-20 20:58:15.873  9307  9965 I Unity   : TL_QA_STAGE career.ensureWorld ms=3022 alloc_kb=0
+12-20 20:58:16.190  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=21 alloc_kb=0
+12-20 20:58:16.572  9307  9376 I Unity   : TL_QA_STAGE save.write ms=381 alloc_kb=0
+12-20 20:58:16.572  9307  9376 I Unity   : TL_QA_STAGE career.save ms=403 alloc_kb=0
+12-20 20:58:16.616  9307  9376 I Unity   : TL_QA_STAGE career.build ms=42 alloc_kb=0
+12-20 20:58:19.798  9307  9376 I Unity   : TL_QA_SHOT folded-bureau
+12-20 20:58:19.842  9307  9376 I Unity   : TL_QA_STAGE screen.Effectif ms=43 alloc_kb=0
+12-20 20:58:23.082  9307  9376 I Unity   : TL_QA_SHOT folded-Effectif
+12-20 20:58:23.144  9307  9376 I Unity   : TL_QA_STAGE screen.Direction ms=61 alloc_kb=0
+12-20 20:58:26.374  9307  9376 I Unity   : TL_QA_SHOT folded-Direction
+12-20 20:58:26.456  9307  9376 I Unity   : TL_QA_STAGE screen.Statistiques ms=80 alloc_kb=0
+12-20 20:58:29.615  9307  9376 I Unity   : TL_QA_SHOT folded-Statistiques
+12-20 20:58:29.827  9307  9376 I Unity   : TL_QA_STAGE screen.Tactique ms=211 alloc_kb=0
+12-20 20:58:33.113  9307  9376 I Unity   : TL_QA_SHOT folded-Tactique
+12-20 20:58:33.299  9307  9376 I Unity   : TL_QA_STAGE screen.Calendrier ms=185 alloc_kb=0
+12-20 20:58:36.610  9307  9376 I Unity   : TL_QA_SHOT folded-Calendrier
+12-20 20:58:36.648  9307  9376 I Unity   : TL_QA_STAGE screen.Tactique-roles ms=35 alloc_kb=0
+12-20 20:58:39.859  9307  9376 I Unity   : TL_QA_SHOT folded-Tactique-roles
+12-20 20:58:39.905  9307  9376 I Unity   : TL_QA_STAGE screen.Tactique-phases ms=45 alloc_kb=0
+12-20 20:58:43.044  9307  9376 I Unity   : TL_QA_SHOT folded-Tactique-phases
+12-20 20:58:43.064  9307  9376 I Unity   : TL_QA_STAGE screen.Tactique-sans-ballon ms=19 alloc_kb=0
+12-20 20:58:46.155  9307  9376 I Unity   : TL_QA_SHOT folded-Tactique-sans-ballon
+12-20 20:58:46.206  9307  9376 I Unity   : TL_QA_STAGE screen.Tactique-systeme ms=49 alloc_kb=0
+12-20 20:58:49.775  9307  9376 I Unity   : TL_QA_SHOT folded-Tactique-systeme
+12-20 20:58:50.086  9307  9376 I Unity   : TL_QA_STAGE screen.Equipes ms=309 alloc_kb=0
+12-20 20:58:53.387  9307  9376 I Unity   : TL_QA_SHOT folded-Equipes
+12-20 20:58:53.443  9307  9376 I Unity   : TL_QA_STAGE screen.Fins-de-contrat ms=56 alloc_kb=0
+12-20 20:58:56.531  9307  9376 I Unity   : TL_QA_SHOT folded-Fins-de-contrat
+12-20 20:58:56.596  9307  9376 I Unity   : TL_QA_STAGE screen.Vie-du-match ms=64 alloc_kb=0
+12-20 20:58:59.719  9307  9376 I Unity   : TL_QA_SHOT folded-Vie-du-match
+12-20 20:58:59.739  9307  9376 I Unity   : TL_QA_STAGE screen.Selection ms=19 alloc_kb=0
+12-20 20:59:02.893  9307  9376 I Unity   : TL_QA_SHOT folded-Selection
+12-20 20:59:03.728  9307  9376 I Unity   : TL_QA_STAGE screen.Recrutement-suivis ms=95 alloc_kb=0
+12-20 20:59:06.867  9307  9376 I Unity   : TL_QA_SHOT folded-Recrutement-suivis
+12-20 20:59:06.887  9307  9376 I Unity   : TL_QA_STAGE screen.Recrutement-detection ms=20 alloc_kb=0
+12-20 20:59:10.037  9307  9376 I Unity   : TL_QA_SHOT folded-Recrutement-detection
+12-20 20:59:10.351  9307  9376 I Unity   : TL_QA_STAGE screen.Recrutement-marche ms=312 alloc_kb=0
+12-20 20:59:13.647  9307  9376 I Unity   : TL_QA_SHOT folded-Recrutement-marche
+12-20 20:59:13.962  9307  9376 I Unity   : TL_QA_STAGE screen.Profil-radar ms=309 alloc_kb=0
+12-20 20:59:17.788  9307  9376 I Unity   : TL_QA_SHOT folded-Profil-radar
+12-20 20:59:17.846  9307  9376 I Unity   : TL_QA_STAGE screen.Comparaison-radar ms=37 alloc_kb=0
+12-20 20:59:21.470  9307  9376 I Unity   : TL_QA_SHOT folded-Comparaison-radar
+12-20 20:59:21.493  9307  9376 I Unity   : TL_QA_STAGE screen.Reglages ms=19 alloc_kb=0
+12-20 20:59:24.674  9307  9376 I Unity   : TL_QA_SHOT folded-Reglages
+12-20 20:59:24.687  9307  9376 I Unity   : TL_QA_STAGE screen.Pack-logos ms=9 alloc_kb=0
+12-20 20:59:28.189  9307  9376 I Unity   : TL_QA_SHOT folded-Pack-logos
+12-20 20:59:28.203  9307  9376 I Unity   : TL_QA_STAGE screen.lobby ms=13 alloc_kb=0
+12-20 20:59:31.332  9307  9376 I Unity   : TL_QA_SHOT folded-lobby
+12-20 20:59:31.403  9307  9376 I Unity   : TL_QA_STAGE match.prepareLineup ms=39 alloc_kb=0
+12-20 20:59:31.452  9307  9376 I Unity   : TL_QA_STAGE match.create ms=48 alloc_kb=0
+12-20 20:59:31.460  9307  9376 I Unity   : TL_QA_STAGE match.context ms=6 alloc_kb=0
+12-20 20:59:32.645  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=20 alloc_kb=0
+12-20 20:59:33.298  9307 12854 I Unity   : TL_QA_STAGE save.write.thread ms=642 alloc_kb=0
+12-20 20:59:33.334  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=34 alloc_kb=0
+12-20 20:59:34.003  9307  9376 I Unity   : TL_QA_STAGE save.write ms=667 alloc_kb=0
+12-20 20:59:34.708  9307  9376 I Unity   : TL_QA_CLIPS loaded=87 new=12/12
+12-20 20:59:48.350  9307  9376 I Unity   : TL_QA_STAGE match.all ms=16992 alloc_kb=0
+12-20 20:59:49.327  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=18 alloc_kb=0
+12-20 20:59:50.047  9307 12854 I Unity   : TL_QA_STAGE save.write.thread ms=711 alloc_kb=0
+12-20 20:59:50.063  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=15 alloc_kb=0
+12-20 20:59:50.513  9307  9376 I Unity   : TL_QA_STAGE save.write ms=448 alloc_kb=0
+12-20 20:59:50.877   542   579 I ActivityManager: Killing 2661:com.google.android.tts/u0a146 (adj 955): empty #17
+12-20 20:59:50.877   542   579 I am_kill : [0,2661,com.google.android.tts,955,empty #17]
+12-20 20:59:50.890   542   579 I ActivityManager: Killing 2836:com.android.chrome/u0a150 (adj 985): empty #18
+12-20 20:59:50.890   542   579 I am_kill : [0,2836,com.android.chrome,985,empty #18]
+12-20 20:59:50.891   542   579 I ActivityManager: Killing 4555:com.google.android.marvin.talkback/u0a139 (adj 955): empty #19
+12-20 20:59:50.891   542   579 I am_kill : [0,4555,com.google.android.marvin.talkback,955,empty #19]
+12-20 20:59:50.891   542   579 I ActivityManager: Killing 5822:com.google.android.settings.intelligence/u0a118 (adj 965): empty #20
+12-20 20:59:50.891   542   579 I am_kill : [0,5822,com.google.android.settings.intelligence,965,empty #20]
+12-20 20:59:50.891   542   579 I ActivityManager: Killing 7141:com.google.android.webview/u0a133 (adj 999): empty #21
+12-20 20:59:50.891   542   579 I am_kill : [0,7141,com.google.android.webview,999,empty #21]
+12-20 20:59:50.891   542   579 I ActivityManager: Killing 2188:com.google.android.partnersetup/u0a124 (adj 965): empty #22
+12-20 20:59:50.891   542   579 I am_kill : [0,2188,com.google.android.partnersetup,965,empty #22]
+12-20 20:59:50.891   542   579 I ActivityManager: Killing 2183:com.google.process.gapps/u0a128 (adj 999): empty #23
+12-20 20:59:50.891   542   579 I am_kill : [0,2183,com.google.process.gapps,999,empty #23]
+12-20 20:59:50.891   542   579 I ActivityManager: Killing 2177:android.process.media/u0a87 (adj 999): empty #24
+12-20 20:59:50.892   542   579 I am_kill : [0,2177,android.process.media,999,empty #24]
+12-20 20:59:50.892   542   579 I ActivityManager: Killing 2138:com.google.android.as.oss/u0a121 (adj 999): empty #25
+12-20 20:59:50.892   542   579 I am_kill : [0,2138,com.google.android.as.oss,999,empty #25]
+12-20 20:59:50.892   542   579 I ActivityManager: Killing 3821:com.google.android.configupdater/u0a130 (adj 999): empty #26
+12-20 20:59:50.892   542   579 I am_kill : [0,3821,com.google.android.configupdater,999,empty #26]
+12-20 20:59:50.892   542   579 I ActivityManager: Killing 3937:com.google.android.rkpdapp/u0a183 (adj 999): empty #27
+12-20 20:59:50.892   542   579 I am_kill : [0,3937,com.google.android.rkpdapp,999,empty #27]
+12-20 20:59:50.896   542   579 I ActivityManager: Killing 1155:com.android.settings/1000 (adj 999): empty #28
+12-20 20:59:50.896   542   579 I am_kill : [0,1155,com.android.settings,999,empty #28]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 3904:com.google.android.packageinstaller/u0a94 (adj 999): empty #29
+12-20 20:59:50.897   542   579 I am_kill : [0,3904,com.google.android.packageinstaller,999,empty #29]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 5112:com.android.externalstorage/u0a85 (adj 999): empty #30
+12-20 20:59:50.897   542   579 I am_kill : [0,5112,com.android.externalstorage,999,empty #30]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 4561:com.google.android.healthconnect.controller/u0a171 (adj 999): empty #31
+12-20 20:59:50.897   542   579 I am_kill : [0,4561,com.google.android.healthconnect.controller,999,empty #31]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 4497:com.android.emergency/u0a166 (adj 999): empty #32
+12-20 20:59:50.897   542   579 I am_kill : [0,4497,com.android.emergency,999,empty #32]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 2298:com.android.providers.calendar/u0a89 (adj 999): empty #33
+12-20 20:59:50.897   542   579 I am_kill : [0,2298,com.android.providers.calendar,999,empty #33]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 2816:com.google.android.documentsui/u0a98 (adj 999): empty #34
+12-20 20:59:50.897   542   579 I am_kill : [0,2816,com.google.android.documentsui,999,empty #34]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 2017:com.google.android.devicelockcontroller/u0a176 (adj 999): empty #35
+12-20 20:59:50.897   542   579 I am_kill : [0,2017,com.google.android.devicelockcontroller,999,empty #35]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 3767:com.android.shell/2000 (adj 999): empty #36
+12-20 20:59:50.897   542   579 I am_kill : [0,3767,com.android.shell,999,empty #36]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 3708:com.android.dynsystem:dynsystem/1000 (adj 999): empty #37
+12-20 20:59:50.897   542   579 I am_kill : [0,3708,com.android.dynsystem:dynsystem,999,empty #37]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 2977:com.android.imsserviceentitlement/u0a117 (adj 999): empty #38
+12-20 20:59:50.897   542   579 I am_kill : [0,2977,com.android.imsserviceentitlement,999,empty #38]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 3649:com.android.dynsystem/1000 (adj 999): empty #39
+12-20 20:59:50.897   542   579 I am_kill : [0,3649,com.android.dynsystem,999,empty #39]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 1771:com.android.managedprovisioning/u0a99 (adj 999): empty #40
+12-20 20:59:50.897   542   579 I am_kill : [0,1771,com.android.managedprovisioning,999,empty #40]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 1355:com.google.android.cellbroadcastreceiver/u0a191 (adj 999): empty #41
+12-20 20:59:50.897   542   579 I am_kill : [0,1355,com.google.android.cellbroadcastreceiver,999,empty #41]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 1425:com.android.cellbroadcastreceiver/u0a91 (adj 999): empty #42
+12-20 20:59:50.897   542   579 I am_kill : [0,1425,com.android.cellbroadcastreceiver,999,empty #42]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 3603:com.android.camera2/u0a143 (adj 999): empty #43
+12-20 20:59:50.897   542   579 I am_kill : [0,3603,com.android.camera2,999,empty #43]
+12-20 20:59:50.897   542   579 I ActivityManager: Killing 3272:com.google.android.webview:webview_service/u0a133 (adj 999): empty #44
+12-20 20:59:50.898   542   579 I am_kill : [0,3272,com.google.android.webview:webview_service,999,empty #44]
+12-20 20:59:50.898   542   579 I ActivityManager: Killing 3491:com.google.android.onetimeinitializer/u0a126 (adj 999): empty #45
+12-20 20:59:50.898   542   579 I am_kill : [0,3491,com.google.android.onetimeinitializer,999,empty #45]
+12-20 20:59:50.898   542   579 I ActivityManager: Killing 3455:com.android.carrierdefaultapp/u0a106 (adj 999): empty #46
+12-20 20:59:50.898   542   579 I am_kill : [0,3455,com.android.carrierdefaultapp,999,empty #46]
+12-20 20:59:50.898   542   579 I ActivityManager: Killing 3319:com.android.traceur/u0a116 (adj 999): empty #47
+12-20 20:59:50.898   542   579 I am_kill : [0,3319,com.android.traceur,999,empty #47]
+12-20 20:59:50.898   542   579 I ActivityManager: Killing 1879:com.google.android.googlesdksetup/u0a157 (adj 999): empty #48
+12-20 20:59:50.898   542   579 I am_kill : [0,1879,com.google.android.googlesdksetup,999,empty #48]
+12-20 20:59:50.898   542   579 I ActivityManager: Killing 2724:com.android.localtransport/1000 (adj 999): empty #49
+12-20 20:59:50.898   542   579 I am_kill : [0,2724,com.android.localtransport,999,empty #49]
+12-20 20:59:50.898   542   579 I ActivityManager: Killing 2078:com.android.carrierconfig/u0a163 (adj 999): empty #50
+12-20 20:59:50.898   542   579 I am_kill : [0,2078,com.android.carrierconfig,999,empty #50]
+12-20 20:59:50.898   542   579 I ActivityManager: Killing 1233:com.android.bluetooth/1002 (adj 999): empty #51
+12-20 20:59:50.898   542   579 I am_kill : [0,1233,com.android.bluetooth,999,empty #51]
+12-20 20:59:50.898   542   579 I ActivityManager: Killing 1975:com.android.printspooler/u0a104 (adj 999): empty #52
+12-20 20:59:50.898   542   579 I am_kill : [0,1975,com.android.printspooler,999,empty #52]
+12-20 20:59:50.898   542   579 I ActivityManager: Killing 1916:com.android.keychain/1000 (adj 999): empty #53
+12-20 20:59:50.898   542   579 I am_kill : [0,1916,com.android.keychain,999,empty #53]
+12-20 20:59:50.928   542  2014 I am_proc_died: [0,1425,com.android.cellbroadcastreceiver,999,19]
+12-20 20:59:50.944   542  2014 I am_proc_died: [0,4497,com.android.emergency,999,19]
+12-20 20:59:51.023   542  1014 I am_proc_died: [0,4555,com.google.android.marvin.talkback,955,19]
+12-20 20:59:51.030   542  1014 I am_proc_died: [0,3491,com.google.android.onetimeinitializer,999,19]
+12-20 20:59:51.031   542  2014 I am_proc_died: [0,7141,com.google.android.webview,999,19]
+12-20 20:59:51.032   542   980 I am_proc_died: [0,2836,com.android.chrome,985,19]
+12-20 20:59:51.034   542  2014 I am_proc_died: [0,2661,com.google.android.tts,955,19]
+12-20 20:59:51.062   542  2549 I am_proc_died: [0,4561,com.google.android.healthconnect.controller,999,19]
+12-20 20:59:51.062   542  1967 I am_proc_died: [0,3937,com.google.android.rkpdapp,999,19]
+12-20 20:59:51.066   542  2517 I am_proc_died: [0,3904,com.google.android.packageinstaller,999,19]
+12-20 20:59:51.068   542  1015 I am_proc_died: [0,2078,com.android.carrierconfig,999,19]
+12-20 20:59:51.068   542  1205 I am_proc_died: [0,2977,com.android.imsserviceentitlement,999,19]
+12-20 20:59:51.068   542   976 I am_proc_died: [0,2177,android.process.media,999,19]
+12-20 20:59:51.069   542  1965 I am_proc_died: [0,1916,com.android.keychain,999,19]
+12-20 20:59:51.069   542   674 I am_proc_died: [0,5112,com.android.externalstorage,999,19]
+12-20 20:59:51.070   542   564 I am_proc_died: [0,1355,com.google.android.cellbroadcastreceiver,999,19]
+12-20 20:59:51.071   542  2277 I am_proc_died: [0,1771,com.android.managedprovisioning,999,19]
+12-20 20:59:51.071   542  2518 I am_proc_died: [0,1975,com.android.printspooler,999,19]
+12-20 20:59:51.071   542  2523 I am_proc_died: [0,3649,com.android.dynsystem,999,19]
+12-20 20:59:51.072   542  1013 I am_proc_died: [0,3821,com.google.android.configupdater,999,19]
+12-20 20:59:51.093   542  1791 I am_proc_died: [0,2188,com.google.android.partnersetup,965,19]
+12-20 20:59:51.095   542  2528 I am_proc_died: [0,3767,com.android.shell,999,19]
+12-20 20:59:51.096   542  2520 I am_proc_died: [0,2298,com.android.providers.calendar,999,19]
+12-20 20:59:51.097   542  2538 I am_proc_died: [0,5822,com.google.android.settings.intelligence,965,19]
+12-20 20:59:51.097   542  2277 I am_proc_died: [0,1879,com.google.android.googlesdksetup,999,19]
+12-20 20:59:51.098   542  1014 I am_proc_died: [0,1155,com.android.settings,999,19]
+12-20 20:59:51.099   542  2517 I am_proc_died: [0,2138,com.google.android.as.oss,999,19]
+12-20 20:59:51.100   542  1828 I am_proc_died: [0,3319,com.android.traceur,999,19]
+12-20 20:59:51.101   542  2530 I am_proc_died: [0,3455,com.android.carrierdefaultapp,999,19]
+12-20 20:59:51.101   542   981 I am_proc_died: [0,2816,com.google.android.documentsui,999,19]
+12-20 20:59:51.102   542   563 I am_proc_died: [0,3603,com.android.camera2,999,19]
+12-20 20:59:51.103   542   831 I am_proc_died: [0,2183,com.google.process.gapps,999,19]
+12-20 20:59:51.103   542  1966 I am_proc_died: [0,2017,com.google.android.devicelockcontroller,999,19]
+12-20 20:59:51.104   542  2272 I am_proc_died: [0,3708,com.android.dynsystem:dynsystem,999,19]
+12-20 20:59:51.104   542  1965 I am_proc_died: [0,2724,com.android.localtransport,999,19]
+12-20 20:59:51.107   542  1798 I am_proc_died: [0,1233,com.android.bluetooth,999,19]
+12-20 20:59:51.108   542  2528 I am_proc_died: [0,3272,com.google.android.webview:webview_service,999,19]
+12-20 20:59:55.670  9307  9376 I Unity   : TL_QA_SHOT folded-prematch
+12-20 21:00:00.237   542  1966 I ActivityManager: Killing 3997:com.google.android.projection.gearhead:shared/u0a123 (adj 975): empty #17
+12-20 21:00:00.237   542  1966 I am_kill : [0,3997,com.google.android.projection.gearhead:shared,975,empty #17]
+12-20 21:00:00.244   542  1966 I am_proc_died: [0,3997,com.google.android.projection.gearhead:shared,975,19]
+12-20 21:00:01.103  9307  9376 I Unity   : TL_QA_STAGE screen.tv-generique ms=0 alloc_kb=0
+12-20 21:00:06.249  9307  9376 I Unity   : TL_QA_SHOT folded-tv-generique
+12-20 21:00:06.249  9307  9376 I Unity   : TL_QA_STAGE screen.tv-affiche ms=0 alloc_kb=0
+12-20 21:00:12.238  9307  9376 I Unity   : TL_QA_SHOT folded-tv-affiche
+12-20 21:00:12.239  9307  9376 I Unity   : TL_QA_STAGE screen.tv-compo ms=0 alloc_kb=0
+12-20 21:00:16.289  3006  5261 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-20 21:00:16.289  3006  5261 W libc    : Access denied finding property "service.adb.tls.port"
+12-20 21:00:17.616  9307  9376 I Unity   : TL_QA_SHOT folded-tv-compo
+12-20 21:00:17.617  9307  9376 I Unity   : TL_QA_STAGE screen.tv-chiffres ms=0 alloc_kb=0
+12-20 21:00:22.824  9307  9376 I Unity   : TL_QA_SHOT folded-tv-chiffres
+12-20 21:00:22.840  9307  9376 I Unity   : TL_QA_STAGE screen.tv-pl-generique ms=0 alloc_kb=0
+12-20 21:00:27.850  9307  9376 I Unity   : TL_QA_SHOT folded-tv-pl-generique
+12-20 21:00:27.852  9307  9376 I Unity   : TL_QA_STAGE screen.tv-pl-affiche ms=0 alloc_kb=0
+12-20 21:00:32.805  9307  9376 I Unity   : TL_QA_SHOT folded-tv-pl-affiche
+12-20 21:00:32.806  9307  9376 I Unity   : TL_QA_STAGE screen.tv-pl-compo ms=0 alloc_kb=0
+12-20 21:00:37.339  9307  9376 I Unity   : TL_QA_SHOT folded-tv-pl-compo
+12-20 21:00:37.340  9307  9376 I Unity   : TL_QA_STAGE screen.tv-pl-chiffres ms=0 alloc_kb=0
+12-20 21:00:42.807  9307  9376 I Unity   : TL_QA_SHOT folded-tv-pl-chiffres
+12-20 21:00:42.959  9307  9376 I Unity   : TL_QA_STAGE screen.interview ms=150 alloc_kb=0
+12-20 21:00:49.063  9307  9376 I Unity   : TL_QA_SHOT folded-interview
+12-20 21:00:49.064  9307  9376 I Unity   : TL_QA_STAGE screen.interview-reponse ms=0 alloc_kb=0
+12-20 21:00:54.750  9307  9376 I Unity   : TL_QA_SHOT folded-interview-reponse
+12-20 21:00:54.771  9307  9376 I Unity   : TL_QA_STAGE screen.vestiaire ms=18 alloc_kb=0
+12-20 21:01:00.304  9307  9376 I Unity   : TL_QA_SHOT folded-vestiaire
+12-20 21:01:00.361  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=52 alloc_kb=0
+12-20 21:01:00.364  9307  9376 I Unity   : TL_QA_STAGE screen.vestiaire-reactions ms=59 alloc_kb=0
+12-20 21:01:00.955  9307 13748 I Unity   : TL_QA_STAGE save.write.thread ms=579 alloc_kb=0
+12-20 21:01:00.965  6231  6301 I PhenotypeProcessReaper: Killing process to refresh experiment configuration
+12-20 21:01:01.019   542   563 I ActivityManager: Process com.google.android.gms (pid 6231) has died: cch+5 CEM 
+12-20 21:01:01.019   542   563 I am_proc_died: [0,6231,com.google.android.gms,905,19]
+12-20 21:01:05.475  9307  9376 I Unity   : TL_QA_SHOT folded-vestiaire-reactions
+12-20 21:01:06.085  9307  9376 I Unity   : TL_QA_STADIUM tier3 tier=3
+12-20 21:01:06.409  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=34 alloc_kb=0
+12-20 21:01:06.983  9307  9376 I Unity   : TL_QA_STAGE save.write ms=571 alloc_kb=0
+12-20 21:01:11.611  9307  9376 I Unity   : TL_QA_SHOT folded-stadium-tier3-tv
+12-20 21:01:17.558  9307  9376 I Unity   : TL_QA_SHOT folded-stadium-tier3-wide
+12-20 21:01:23.788  9307  9376 I Unity   : TL_QA_SHOT folded-stadium-tier3-tactical
+12-20 21:01:24.238  9307  9376 I Unity   : TL_QA_STADIUM tier1 tier=1
+12-20 21:01:24.626  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=20 alloc_kb=0
+12-20 21:01:25.256  9307  9376 I Unity   : TL_QA_STAGE save.write ms=629 alloc_kb=0
+12-20 21:01:30.276  9307  9376 I Unity   : TL_QA_SHOT folded-stadium-tier1-tv
+12-20 21:01:36.140  9307  9376 I Unity   : TL_QA_SHOT folded-stadium-tier1-wide
+12-20 21:01:41.432  9307  9376 I Unity   : TL_QA_SHOT folded-stadium-tier1-tactical
+12-20 21:01:42.314  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=71 alloc_kb=0
+12-20 21:01:43.067  9307  9376 I Unity   : TL_QA_STAGE save.write ms=751 alloc_kb=0
+12-20 21:02:15.935  9307  9376 I Unity   : TL_QA_GOAL goal at clock=4354s, jumped to clock=4344s
+12-20 21:02:20.255  9307  9376 I Unity   : TL_QA_GOAL scored at clock=4354s
+12-20 21:02:21.412  9307  9376 I Unity   : TL_QA_SHOT folded-goal-01
+12-20 21:02:23.652  9307  9376 I Unity   : TL_QA_SHOT folded-goal-02
+12-20 21:02:24.519  9307  9376 I Unity   : TL_QA_SHOT folded-match-1
+12-20 21:02:26.080  9307  9376 I Unity   : TL_QA_SHOT folded-goal-03
+12-20 21:02:28.391  9307  9376 I Unity   : TL_QA_SHOT folded-goal-04
+12-20 21:02:31.137  9307  9376 I Unity   : TL_QA_SHOT folded-goal-05
+12-20 21:02:33.202  9307  9376 I Unity   : TL_QA_SHOT folded-goal-06
+12-20 21:02:35.776  9307  9376 I Unity   : TL_QA_SHOT folded-match-2
+12-20 21:02:35.776  9307  9376 I Unity   : TL_QA_SHOT folded-goal-07
+12-20 21:02:38.428  9307  9376 I Unity   : TL_QA_SHOT folded-goal-08
+12-20 21:02:41.222  9307  9376 I Unity   : TL_QA_SHOT folded-goal-09
+12-20 21:02:43.631  9307  9376 I Unity   : TL_QA_SHOT folded-goal-10
+12-20 21:02:45.661  9307  9376 I Unity   : TL_QA_SHOT folded-goal-11
+12-20 21:02:46.829  9307  9376 I Unity   : TL_QA_SHOT folded-match-3
+12-20 21:02:47.742  9307  9376 I Unity   : TL_QA_SHOT folded-goal-12
+12-20 21:03:01.061  9307  9376 I Unity   : TL_QA_STAGE options.modal ms=0 alloc_kb=0
+12-20 21:03:01.070  9307  9376 I Unity   : TL_QA_STAGE options.all ms=10 alloc_kb=0
+12-20 21:03:07.083  9307  9376 I Unity   : TL_QA_SHOT folded-match-options
+12-20 21:03:07.086  9307  9376 I Unity   : TL_QA_SUMMARY pass=folded frames=803 fps_p50=5.0 fps_p5=0.9 p99_ms=1433.3 max_ms=2567 hitch50=765 hitch100=693 gc_frames=24 hitch50_with_gc=24 gc_frame_share=3.0% hitch_with_gc_share=3% alloc_kb_per_hitch=1957 alloc_kb_per_normal=159
+12-20 21:03:07.087  9307  9376 I Unity   : TL_QA_CTX name=match:min70 frames=65 s=41.1 fps_p50=1.6 fps_p5=0.9 max_ms=1267 hitch50=63 hitch100=61 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=36
+12-20 21:03:07.087  9307  9376 I Unity   : TL_QA_CTX name=seek-goal frames=58 s=34.5 fps_p50=1.8 fps_p5=0.9 max_ms=2500 hitch50=57 hitch100=50 gc_frames=2 hitch_with_gc=2 alloc_kb_per_frame=2411
+12-20 21:03:07.088  9307  9376 I Unity   : TL_QA_CTX name=boot frames=43 s=7.5 fps_p50=6.0 fps_p5=3.8 max_ms=933 hitch50=41 hitch100=34 gc_frames=4 hitch_with_gc=4 alloc_kb_per_frame=6834
+12-20 21:03:07.088  9307  9376 I Unity   : TL_QA_CTX name=create-career frames=34 s=5.8 fps_p50=6.0 fps_p5=3.0 max_ms=400 hitch50=32 hitch100=31 gc_frames=7 hitch_with_gc=7 alloc_kb_per_frame=13105
+12-20 21:03:07.089  9307  9376 I Unity   : TL_QA_CTX name=match-start frames=32 s=24.3 fps_p50=1.4 fps_p5=0.4 max_ms=2567 hitch50=29 hitch100=25 gc_frames=4 hitch_with_gc=4 alloc_kb_per_frame=7076
+12-20 21:03:07.089  9307  9376 I Unity   : TL_QA_CTX name=stadium-tier1 frames=23 s=17.6 fps_p50=1.4 fps_p5=0.9 max_ms=2567 hitch50=23 hitch100=23 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=2718
+12-20 21:03:07.089  9307  9376 I Unity   : TL_QA_CTX name=stadium-tier3 frames=23 s=18.3 fps_p50=1.4 fps_p5=0.8 max_ms=2433 hitch50=22 hitch100=22 gc_frames=2 hitch_with_gc=2 alloc_kb_per_frame=2748
+12-20 21:03:07.090  9307  9376 I Unity   : TL_QA_CTX name=screen:Direction frames=22 s=3.3 fps_p50=7.5 fps_p5=6.0 max_ms=200 hitch50=22 hitch100=21 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=63
+12-20 21:03:07.090  9307  9376 I Unity   : TL_QA_CTX name=screen:Statistiques frames=21 s=3.2 fps_p50=6.0 fps_p5=3.8 max_ms=267 hitch50=20 hitch100=19 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=208
+12-20 21:03:07.090  9307  9376 I Unity   : TL_QA_CTX name=screen:Tactique-roles frames=20 s=3.3 fps_p50=6.0 fps_p5=5.0 max_ms=267 hitch50=20 hitch100=19 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=161
+12-20 21:03:07.091  9307  9376 I Unity   : TL_QA_CTX name=screen:Recrutement-marche frames=20 s=3.6 fps_p50=6.0 fps_p5=4.3 max_ms=333 hitch50=20 hitch100=19 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=258
+12-20 21:03:07.091  9307  9376 I Unity   : TL_QA_CTX name=screen:Tactique frames=20 s=3.5 fps_p50=6.0 fps_p5=4.3 max_ms=367 hitch50=19 hitch100=19 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=387
+12-20 21:03:07.091  9307  9376 I Unity   : TL_QA_CTX name=screen:lobby frames=22 s=3.2 fps_p50=7.5 fps_p5=4.3 max_ms=267 hitch50=22 hitch100=18 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=11
+12-20 21:03:07.091  9307  9376 I Unity   : TL_QA_CTX name=screen:Calendrier frames=21 s=3.5 fps_p50=6.0 fps_p5=3.8 max_ms=300 hitch50=20 hitch100=18 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=517
+12-20 21:03:07.092  9307  9376 I Unity   : TL_QA_CTX name=screen:Tactique-phases frames=19 s=3.2 fps_p50=6.0 fps_p5=4.3 max_ms=233 hitch50=19 hitch100=18 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=167
+12-20 21:03:07.092  9307  9376 I Unity   : TL_QA_CTX name=screen:Vie-du-match frames=21 s=3.2 fps_p50=6.0 fps_p5=4.3 max_ms=300 hitch50=18 hitch100=18 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=273
+12-20 21:03:07.092  9307  9376 I Unity   : TL_QA_CTX name=screen:Fins-de-contrat frames=23 s=3.1 fps_p50=7.5 fps_p5=4.3 max_ms=233 hitch50=21 hitch100=17 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=18
+12-20 21:03:07.093  9307  9376 I Unity   : TL_QA_CTX name=screen:Selection frames=21 s=3.2 fps_p50=6.0 fps_p5=4.3 max_ms=233 hitch50=21 hitch100=17 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=27
+12-20 21:03:07.093  9307  9376 I Unity   : TL_QA_CTX name=screen:Recrutement-detection frames=19 s=3.2 fps_p50=6.0 fps_p5=3.8 max_ms=267 hitch50=19 hitch100=17 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=119
+12-20 21:03:07.093  9307  9376 I Unity   : TL_QA_CTX name=screen:Effectif frames=20 s=3.3 fps_p50=6.0 fps_p5=3.3 max_ms=300 hitch50=18 hitch100=16 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=423
+12-20 21:03:07.094  9307  9376 I Unity   : TL_QA_CTX name=screen:Equipes frames=20 s=3.6 fps_p50=6.0 fps_p5=3.8 max_ms=433 hitch50=17 hitch100=16 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=2374
+12-20 21:03:07.094  9307  9376 I Unity   : TL_QA_CTX name=screen:Recrutement-suivis frames=22 s=4.0 fps_p50=6.0 fps_p5=3.8 max_ms=867 hitch50=19 hitch100=15 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=1542
+12-20 21:03:07.094  9307  9376 I Unity   : TL_QA_CTX name=screen:Reglages frames=18 s=3.2 fps_p50=6.0 fps_p5=2.7 max_ms=367 hitch50=17 hitch100=14 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=129
+12-20 21:03:07.095  9307  9376 I Unity   : TL_QA_CTX name=screen:Tactique-sans-ballon frames=20 s=3.1 fps_p50=6.0 fps_p5=3.3 max_ms=333 hitch50=16 hitch100=13 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=74
+12-20 21:03:07.095  9307  9376 I Unity   : TL_QA_CTX name=screen:Profil-radar frames=15 s=4.1 fps_p50=3.7 fps_p5=2.3 max_ms=433 hitch50=14 hitch100=13 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=4563
+12-20 21:03:07.095  9307  9376 I Unity   : TL_QA_CTX name=screen:Comparaison-radar frames=13 s=3.7 fps_p50=3.8 fps_p5=1.8 max_ms=567 hitch50=13 hitch100=12 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=211
+12-20 21:03:07.096  9307  9376 I Unity   : TL_QA_CTX name=screen:Tactique-systeme frames=14 s=3.6 fps_p50=4.3 fps_p5=2.1 max_ms=467 hitch50=13 hitch100=11 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=108
+12-20 21:03:07.096  9307  9376 I Unity   : TL_QA_CTX name=screen:Pack-logos frames=15 s=3.5 fps_p50=4.3 fps_p5=2.1 max_ms=467 hitch50=12 hitch100=11 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=216
+12-20 21:03:07.097  9307  9376 I Unity   : TL_QA_CTX name=match-options frames=9 s=6.0 fps_p50=1.5 fps_p5=0.9 max_ms=1167 hitch50=9 hitch100=9 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=22
+12-20 21:03:07.097  9307  9376 I Unity   : TL_QA_CTX name=screen:tv-compo frames=9 s=5.4 fps_p50=1.6 fps_p5=1.0 max_ms=967 hitch50=9 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=19
+12-20 21:03:07.097  9307  9376 I Unity   : TL_QA_CTX name=screen:tv-affiche frames=8 s=6.0 fps_p50=1.4 fps_p5=0.9 max_ms=1167 hitch50=8 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=6
+12-20 21:03:07.098  9307  9376 I Unity   : TL_QA_CTX name=screen:tv-chiffres frames=8 s=5.2 fps_p50=1.6 fps_p5=0.8 max_ms=1200 hitch50=8 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=10
+12-20 21:03:07.098  9307  9376 I Unity   : TL_QA_CTX name=screen:tv-pl-chiffres frames=8 s=5.5 fps_p50=1.6 fps_p5=0.9 max_ms=1133 hitch50=8 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=10
+12-20 21:03:07.098  9307  9376 I Unity   : TL_QA_CTX name=screen:vestiaire frames=8 s=5.6 fps_p50=1.6 fps_p5=0.9 max_ms=1100 hitch50=8 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=45
+12-20 21:03:07.098  9307  9376 I Unity   : TL_QA_CTX name=screen:interview-reponse frames=9 s=5.7 fps_p50=1.3 fps_p5=0.8 max_ms=1200 hitch50=9 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=5
+12-20 21:03:07.099  9307  9376 I Unity   : TL_QA_CTX name=prematch frames=8 s=5.4 fps_p50=1.3 fps_p5=1.0 max_ms=1033 hitch50=8 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=5
+12-20 21:03:07.099  9307  9376 I Unity   : TL_QA_CTX name=screen:tv-generique frames=8 s=5.1 fps_p50=1.5 fps_p5=1.0 max_ms=967 hitch50=8 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=6
+12-20 21:03:07.099  9307  9376 I Unity   : TL_QA_CTX name=screen:vestiaire-reactions frames=8 s=5.1 fps_p50=1.5 fps_p5=0.9 max_ms=1067 hitch50=8 hitch100=7 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=3392
+12-20 21:03:07.100  9307  9376 I Unity   : TL_QA_CTX name=screen:interview frames=8 s=6.2 fps_p50=1.4 fps_p5=0.7 max_ms=1433 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=2571
+12-20 21:03:07.100  9307  9376 I Unity   : TL_QA_CTX name=screen:tv-pl-generique frames=8 s=5.0 fps_p50=1.4 fps_p5=0.9 max_ms=1100 hitch50=8 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=709
+12-20 21:03:07.100  9307  9376 I Unity   : TL_QA_CTX name=screen:tv-pl-compo frames=7 s=4.5 fps_p50=1.4 fps_p5=0.8 max_ms=1233 hitch50=7 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=9
+12-20 21:03:07.101  9307  9376 I Unity   : TL_QA_CTX name=screen:tv-pl-affiche frames=8 s=5.0 fps_p50=1.6 fps_p5=0.9 max_ms=1167 hitch50=8 hitch100=5 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=7
+12-20 21:03:07.101  9307  9376 I Unity   : TL_QA_CTX name=match-replay:min70 frames=5 s=4.0 fps_p50=1.2 fps_p5=1.1 max_ms=900 hitch50=5 hitch100=5 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=9
+12-20 21:03:07.102  9307  9376 I Unity   : TL_QA_TOP t=107.1 dt=2567ms ctx=match-start gcd=0 alloc_kb=0 main=2561.7ms
+12-20 21:03:07.102  9307  9376 I Unity   : TL_QA_TOP t=201.9 dt=2567ms ctx=stadium-tier1 gcd=0 alloc_kb=2 main=2587.2ms
+12-20 21:03:07.103  9307  9376 I Unity   : TL_QA_TOP t=219.6 dt=2500ms ctx=seek-goal gcd=0 alloc_kb=758 main=2487.4ms
+12-20 21:03:07.103  9307  9376 I Unity   : TL_QA_TOP t=183.4 dt=2433ms ctx=stadium-tier3 gcd=0 alloc_kb=2 main=2445.2ms
+12-20 21:03:07.103  9307  9376 I Unity   : TL_QA_TOP t=88.9 dt=2367ms ctx=match-start gcd=1 alloc_kb=62599 main=2339.9ms
+12-20 21:03:07.104  9307  9376 I Unity   : TL_QA_TOP t=99.9 dt=1700ms ctx=match-start gcd=0 alloc_kb=72 main=1677.4ms
+12-20 21:03:07.104  9307  9376 I Unity   : TL_QA_TOP t=240.6 dt=1500ms ctx=seek-goal gcd=0 alloc_kb=953 main=1526.5ms
+12-20 21:03:07.104  9307  9376 I Unity   : TL_QA_TOP t=97.3 dt=1467ms ctx=match-start gcd=0 alloc_kb=237 main=1450.7ms
+12-20 21:03:07.105  9307  9376 I Unity   : TL_QA_TOP t=158.2 dt=1433ms ctx=screen:interview gcd=0 alloc_kb=20539 main=1430.0ms
+12-20 21:03:07.130  9307  9376 I Unity   : TL_QA_TOP t=104.6 dt=1300ms ctx=match-start gcd=1 alloc_kb=54037 main=1321.5ms
+12-20 21:03:08.379  9307  9376 I Unity   : TL_QA_REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261220-210307 files=info.txt:676,log.txt:19904,screenshot.png:173306
+12-20 21:03:08.379  9307  9376 I Unity   : TL_QA_DONE ok
+12-20 21:03:08.931  9307  9376 I Unity   : TL_QA_REPORT dir=/storage/emulated/0/Android/data/fr.personal.touchline.unity/files/reports/20261220-210308 files=info.txt:676,log.txt:19929,screenshot.png:172709
+12-20 21:03:09.058   542  1967 I ActivityManager: Killing 1793:com.google.android.apps.youtube.music/u0a156 (adj 945): empty #17
+12-20 21:03:09.058   542  1967 I am_kill : [0,1793,com.google.android.apps.youtube.music,945,empty #17]
+12-20 21:03:09.094   542  2520 I am_proc_died: [0,1793,com.google.android.apps.youtube.music,945,19]
+12-20 21:03:09.490  9307  9376 I Unity   : TL_QA_STAGE save.snapshot ms=44 alloc_kb=0
+12-20 21:03:10.420  9307  9376 I Unity   : TL_QA_STAGE save.write ms=926 alloc_kb=0
