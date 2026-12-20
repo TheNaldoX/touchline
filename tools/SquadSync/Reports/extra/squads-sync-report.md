@@ -2,114 +2,78 @@
 
 Source : Wikipedia (anglais), sections « Current squad », licence CC BY-SA 4.0 ; relevé du 2026-12-17 ; licence CC BY-SA 4.0. Clubs lus : 19 ; clubs ignorés : 1.
 - ignoré : Libertad (Club Libertad) : liste Wikipédia peu concordante (13/28 joueurs de l'effectif reconnus)
-Prêts initiaux : 957. Joueurs résolus via Wikidata/Wikipédia : 0 déplacés, 0 confirmés, 0 à l'étranger (retirés), 0 retraités, 35 non résolus.
-Prêtés absents de la base, créés au club d'accueil : 1. Absents résolus : 0 sur 35.
-Joueurs : 101 ajoutés, 35 absents de la liste (conservés), 28 déplacés entre clubs du jeu.
+Prêts initiaux : 960. Joueurs résolus via Wikidata/Wikipédia : 0 déplacés, 5 confirmés, 1 à l'étranger (retirés), 0 retraités, 29 non résolus.
+Prêtés absents de la base, créés au club d'accueil : 0. Absents résolus : 6 sur 35.
+Joueurs : 0 ajoutés, 35 absents de la liste (conservés), 0 déplacés entre clubs du jeu.
 
 ## Par club
 
 | Club | Avant | Après | Ajoutés | Absents | Arrivées | Départs | Non appariés |
 |---|---|---|---|---|---|---|---|
-| APOEL FC | 27 | 32 | 6 | 2 | 1 | 2 | 6 |
-| Academia Puerto Cabello | 27 | 31 | 2 | 3 | 2 | 0 | 2 |
-| Al Ain FC | 28 | 33 | 4 | 2 | 1 | 0 | 12 |
-| Always Ready | 16 | 24 | 6 | 1 | 2 | 0 | 6 |
-| Blooming | 25 | 31 | 6 | 2 | 0 | 0 | 6 |
-| Bolívar | 28 | 30 | 2 | 0 | 0 | 0 | 3 |
-| Buriram United | 33 | 36 | 2 | 2 | 1 | 0 | 8 |
-| Carabobo FC | 18 | 30 | 9 | 0 | 3 | 0 | 9 |
-| Caracas FC | 24 | 25 | 1 | 0 | 0 | 0 | 1 |
-| Cerro Porteño | 29 | 36 | 4 | 4 | 3 | 0 | 6 |
-| Deportivo La Guaira | 21 | 32 | 9 | 3 | 2 | 0 | 9 |
-| Dynamo Kyiv | 36 | 36 | 3 | 5 | 0 | 3 | 6 |
-| HJK Helsinki | 28 | 36 | 9 | 1 | 0 | 1 | 10 |
-| Independiente Petrolero | 11 | 34 | 20 | 0 | 3 | 0 | 20 |
+| APOEL FC | 32 | 32 | 0 | 2 | 0 | 0 | 0 |
+| Academia Puerto Cabello | 31 | 31 | 0 | 3 | 0 | 0 | 0 |
+| Al Ain FC | 33 | 33 | 0 | 2 | 0 | 0 | 8 |
+| Always Ready | 24 | 24 | 0 | 1 | 0 | 0 | 0 |
+| Blooming | 31 | 31 | 0 | 2 | 0 | 0 | 0 |
+| Bolívar | 30 | 30 | 0 | 0 | 0 | 0 | 1 |
+| Buriram United | 36 | 36 | 0 | 2 | 0 | 0 | 6 |
+| Carabobo FC | 30 | 30 | 0 | 0 | 0 | 0 | 0 |
+| Caracas FC | 25 | 25 | 0 | 0 | 0 | 0 | 0 |
+| Cerro Porteño | 36 | 36 | 0 | 4 | 0 | 0 | 2 |
+| Deportivo La Guaira | 32 | 32 | 0 | 3 | 0 | 0 | 0 |
+| Dynamo Kyiv | 36 | 36 | 0 | 5 | 0 | 0 | 4 |
+| HJK Helsinki | 36 | 36 | 0 | 1 | 0 | 0 | 1 |
+| Independiente Petrolero | 34 | 34 | 0 | 0 | 0 | 0 | 0 |
 | Libertad | 28 | 28 | ignoré : liste Wikipédia peu concordante (13/28 joueurs de l'effectif reconnus) | | | | |
-| Olimpia | 28 | 33 | 3 | 0 | 2 | 0 | 6 |
-| PAOK FC | 29 | 35 | 3 | 1 | 3 | 0 | 4 |
-| PFC Ludogorets | 24 | 30 | 5 | 2 | 1 | 0 | 5 |
-| Qarabağ FK | 25 | 30 | 3 | 5 | 2 | 0 | 3 |
-| UCV FC | 21 | 27 | 4 | 2 | 2 | 0 | 6 |
+| Olimpia | 33 | 33 | 0 | 0 | 0 | 0 | 2 |
+| PAOK FC | 35 | 35 | 0 | 1 | 0 | 0 | 1 |
+| PFC Ludogorets | 30 | 30 | 0 | 2 | 0 | 0 | 0 |
+| Qarabağ FK | 30 | 30 | 0 | 5 | 0 | 0 | 0 |
+| UCV FC | 27 | 27 | 0 | 2 | 0 | 0 | 2 |
 
 ## Détail par club
 
-### APOEL FC (APOEL FC) 27 -> 32
-- ajoutés : Oliver Zelenika, Álvaro_Carrillo_(footballer), Ioannis Avraamides, Konstantinos Giannakou, Stavros Georgiou, Stratos Voniatis
+### APOEL FC (APOEL FC) 32 -> 32
 - absents de la liste (conservés) : Charles Yaw Appiah, Georgios Angelopoulos
-- arrivées : Anastasios Bakasetas (Panathinaikos)
-- départs : Diego Rosa -> Qarabağ FK, Andreas Christodoulou -> Krasava ENY Ypsonas FC (prêt)
-### Academia Puerto Cabello (Academia Puerto Cabello) 27 -> 31
-- ajoutés : Giovani Bamba, Musa Isah
+### Academia Puerto Cabello (Academia Puerto Cabello) 31 -> 31
 - absents de la liste (conservés) : Pierangelo Pagnano, José Manuel Hernández, Musa Isah
-- arrivées : Marlon Carabalí (Cúcuta Deportivo), José Hernández (Mushuc Runa)
-### Al Ain FC (Al Ain FC) 28 -> 33
-- ajoutés : Hazem Mohammad, Khalid Al-Hassani, Yussif Suleiman, Vedad Alibasic
+### Al Ain FC (Al Ain FC) 33 -> 33
 - absents de la liste (conservés) : Hazim Mohammed, Eisa Khalfan
-- arrivées : Abdoul Karim Traore (OH Leuven)
 - non ajoutés (prêtés hors du club) : Sékou Gassama (prêté, non ajouté), Kaua Bastian (prêté, non ajouté), Hope Yusuf (prêté, non ajouté), Khauan Schlickmann (prêté, non ajouté), Dramane Koumare (prêté, non ajouté), Kouame Autonne (prêté, non ajouté), Rilwanu Sarki (prêté, non ajouté), Josna Loulendo (prêté, non ajouté)
-### Always Ready (Club Always Ready) 16 -> 24
-- ajoutés : Nicolás Villarroel, Alvaro Quiroga, Saidt Mustafá, Carmelo Algarañaz, Edisson Restrepo, Matías Collazo
+### Always Ready (Club Always Ready) 24 -> 24
 - absents de la liste (conservés) : Carlos Collazo
-- arrivées : José Herrera (Red Bull Bragantino), Ramon Pascal Lundqvist (IFK Göteborg)
-### Blooming (Club Blooming) 25 -> 31
-- ajoutés : Carlos Jiménez, Juan Camacho, Juan Gonzáles, Eduardo Justiniano, Luis Chávez, Gerardo Cuasace
+### Blooming (Club Blooming) 31 -> 31
 - absents de la liste (conservés) : Saúl Severiche, Roberto Melgar
-### Bolívar (Club Bolívar) 28 -> 30
-- ajoutés : Leonardo Zabala, Heiden Butrón
+### Bolívar (Club Bolívar) 30 -> 30
 - non ajoutés (prêtés hors du club) : Jesús Velásquez (prêté, non ajouté)
-### Buriram United (Buriram United F.C.) 33 -> 36
-- ajoutés : Reza Asadi, Lucas Ahijado
+### Buriram United (Buriram United F.C.) 36 -> 36
 - absents de la liste (conservés) : Robert Žulj, Peter Žulj
-- arrivées : Rubén Sánchez (Elche)
 - non ajoutés (prêtés hors du club) : Maxx Creevey (prêté, non ajouté), Phumworraphon Wannabutr (prêté, non ajouté), Paripan Wongsa (prêté, non ajouté), Dutsadee Buranajutanon (prêté, non ajouté), Pongsakron Hanrattana (prêté, non ajouté), Thanison Paiboonkitjaroen (prêté, non ajouté)
-### Carabobo FC (Carabobo F.C.) 18 -> 30
-- ajoutés : Darwin Machís, Keiber Roa, José Durán, Exon Arzú, Diego Gil, Dimas Meza, Sebastián Calabrese, Félix Diaz, Ezequiel Crespo
-- arrivées : Miguel Baeza (C.D. Nacional), Bryan García (Deportivo Cuenca), Jonathan Meier (Kilmarnock)
-### Caracas FC (Caracas F.C.) 24 -> 25
-- ajoutés : Luigi Pagano
-### Cerro Porteño (Cerro Porteño) 29 -> 36
-- ajoutés : Derlis Rodríguez, Cristhian Paredes, Gatito Fernández, Santiago Mosquera
+### Carabobo FC (Carabobo F.C.) 30 -> 30
+### Caracas FC (Caracas F.C.) 25 -> 25
+### Cerro Porteño (Cerro Porteño) 36 -> 36
 - absents de la liste (conservés) : Matías Pérez, Roberto Fernández, Darío Espínola, Matías Vera
-- arrivées : Fabricio Domínguez (Tenerife), Miguel Ángel Martínez (US Livorno 1915), Agustín Rodríguez (Comerciantes Unidos)
 - non ajoutés (prêtés hors du club) : Luis Amarilla (prêté, non ajouté), Rodrigo Gómez (prêté, non ajouté)
-### Deportivo La Guaira (Deportivo La Guaira F.C.) 21 -> 32
-- ajoutés : Carlos Rojas, Juan Castellano, Jesús González, Maike Villero, Sebastián Zeballos, Maiken González, Helzon Pomozy, Gabriel Vargas, Tobías Quiroz
+### Deportivo La Guaira (Deportivo La Guaira F.C.) 32 -> 32
 - absents de la liste (conservés) : Martín Gianoli, Juan Castellanos, Abraham Pacheco
-- arrivées : Juan Herrera (Central Español Fútbol Club), Matías Catalán (Talleres (Córdoba))
 ### Dynamo Kyiv (FC Dynamo Kyiv) 36 -> 36
-- ajoutés : Heorhiy Bushchan, Navin Malysh, Vitaliy Buyalskyi
 - absents de la liste (conservés) : Vitalii Buialskii, Vladislav Blănuță, Reshat Ramadani, Maksym Diachuk, Maksym Bragaru
-- départs : Oleksiy Gusev -> FC Chornomorets Odesa (prêt), Oleksandr Syrota -> Amed SFK (prêt), Roman Salenko -> FC Zorya Luhansk (prêt)
-- non ajoutés (prêtés hors du club) : Aleksandre Peikrishvili (prêté, non ajouté), Samba Diallo (prêté, non ajouté), Andriy Matkevych (prêté, non ajouté)
-### HJK Helsinki (HJK Helsinki) 28 -> 36
-- ajoutés : Nikolai Alho, Osku Maukonen, Lukas Kuusisto, Francis Etu, Kaius Hardén, Nils Svensson, Vilho Tuokkola, Joona Veteli, Alex Lietsa
+- non ajoutés (prêtés hors du club) : Oleksiy Husiev (prêté, non ajouté), Aleksandre Peikrishvili (prêté, non ajouté), Samba Diallo (prêté, non ajouté), Andriy Matkevych (prêté, non ajouté)
+### HJK Helsinki (HJK Helsinki) 36 -> 36
 - absents de la liste (conservés) : Amara Nallo
-- départs : Miska Ylitolva -> Kalmar FF (prêt)
 - non ajoutés (prêtés hors du club) : Salem Bouajila (prêté, non ajouté)
-### Independiente Petrolero (Club Independiente Petrolero) 11 -> 34
-- ajoutés : Lázaro Cresencio, José Gutiérrez, Cristian Urdininea, Joel Bejarano, Santiago Chavez, Raúl Rocabado, Kent Sánchez, Wilfedo Soleto, Joshua Montaño, Gustavo Mendoza, Dalmiro Chuipa, Pablo Grass, Roni Santos, Roberto Villavicencio, David Morales, Rodrigo Zamora, Deyvid Sejas, José Soria, Gilbert Álvarez, Jefferson Carioca
-- arrivées : Luis Rodriguez (Real Valladolid), Luis Palma (Lech Poznan), Gean Toledo (Orense)
-### Olimpia (Club Olimpia) 28 -> 33
-- ajoutés : Javier Domínguez, César Miño, Pedro Zarza
-- arrivées : Gabriel Ávalos (Independiente), Rodney Redes (Liga de Quito)
-- non ajoutés (prêtés hors du club) : Tobías Morínigo (prêté, non ajouté), Luis Abreu (prêté, non ajouté), Faustino Barone (prêté, non ajouté)
-### PAOK FC (PAOK FC) 29 -> 35
-- ajoutés : Pantelis Chatzidiakos, Ognjen Ugrešić, Simon Banza
+### Independiente Petrolero (Club Independiente Petrolero) 34 -> 34
+### Olimpia (Club Olimpia) 33 -> 33
+- non ajoutés (prêtés hors du club) : Tobías Morínigo (prêté, non ajouté), Luis Abreu (prêté, non ajouté)
+### PAOK FC (PAOK FC) 35 -> 35
 - absents de la liste (conservés) : Alexander Jeremejeff
-- arrivées : Aritz Elustondo (Real Sociedad), Diogo Costa (FC Porto), Diego Palacios (Universidad Católica (Quito))
 - non ajoutés (prêtés hors du club) : Mahamadou Balde (prêté, non ajouté)
-### PFC Ludogorets (PFC Ludogorets Razgrad) 24 -> 30
-- ajoutés : Ivan Zhelizko, Aleksandar Marinov, Simeon Shishkov, Omar Rekik, Yelisey Syrov
+### PFC Ludogorets (PFC Ludogorets Razgrad) 30 -> 30
 - absents de la liste (conservés) : Idan Nachmias, Olivier Verdon
-- arrivées : Amir Hadžiahmetović (Besiktas)
-### Qarabağ FK (Qarabağ FK) 25 -> 30
-- ajoutés : Reda Khadra, Behlul Mustafazade, Musa Qurbanlı
+### Qarabağ FK (Qarabağ FK) 30 -> 30
 - absents de la liste (conservés) : Abdellah Zoubir, Mateusz Kochalski, Musa Qurbanli, Bahlul Mustafazada, Dani Bolt
-- arrivées : Taofeek Ismaheel (Górnik Zabrze), Diego Rosa (APOEL FC)
-### UCV FC (Universidad Central de Venezuela F.C.) 21 -> 27
-- ajoutés : Juan Alegría, Gianmarco Martínez, Jorge Hernández, Junior Araujo
+### UCV FC (Universidad Central de Venezuela F.C.) 27 -> 27
 - absents de la liste (conservés) : Vicente Rodríguez, Daniel De Sousa
-- arrivées : Rafael (Real Salt Lake), José Manuel López (Palmeiras)
 - non ajoutés (prêtés hors du club) : Jean Polo (prêté, non ajouté), Brayan Matamoros (prêté, non ajouté)
 
 ## Prêts
@@ -117,14 +81,17 @@ Joueurs : 101 ajoutés, 35 absents de la liste (conservés), 28 déplacés entre
 - APOEL FC : prêtés Andreas Christodoulou -> Krasava ENY Ypsonas FC, Vitor Meer -> Iraklis F.C.
 - Al Ain FC : prêtés Teun Gijselhart -> Deportivo
 - Bolívar : prêtés  ; reçus Damián Batallini (de Argentinos Juniors)
-- Dynamo Kyiv : prêtés Oleksiy Gusev -> FC Chornomorets Odesa, Oleksandr Syrota -> Amed SFK, Maksym Braharu -> FC Polissya Zhytomyr, Roman Salenko -> FC Zorya Luhansk
+- Carabobo FC : prêtés  ; reçus Darwin Machís (de América de Cali)
+- Deportivo La Guaira : prêtés  ; reçus Tobías Quiroz (de Lanús)
+- Dynamo Kyiv : prêtés Oleksandr Syrota -> Amed SFK, Maksym Braharu -> FC Polissya Zhytomyr, Roman Salenko -> FC Zorya Luhansk ; reçus Heorhiy Bushchan (de FC Polissya Zhytomyr)
 - HJK Helsinki : prêtés Miska Ylitolva -> Kalmar FF
-- Olimpia : prêtés Marino Arzamendia -> Deportivo Riestra, Faustino Barone -> Sport (créé) ; reçus Alan Rodríguez (de Rosario Central)
+- Olimpia : prêtés Marino Arzamendia -> Deportivo Riestra, Faustino Barone -> Sport ; reçus Alan Rodríguez (de Rosario Central)
 - PAOK FC : prêtés Luka Gugeshashvili -> Goztepe, Jonathan Gomez -> VfL Osnabruck ; reçus Cherif Ndiaye (de Samsunspor)
 - PFC Ludogorets : prêtés  ; reçus Nathan Fernandes (de Botafogo), Rwan Cruz (de Botafogo), Mihail Polendakov (de Sheffield United)
 
 ## Joueurs à l'étranger (retirés du jeu)
 
+- PAOK FC : Alexander Jeremejeff -> Persija Jakarta
 
 ## Retraités
 
@@ -136,14 +103,13 @@ Joueurs : 101 ajoutés, 35 absents de la liste (conservés), 28 déplacés entre
 - Al Ain FC : Hazim Mohammed (page introuvable), Eisa Khalfan (page introuvable)
 - Always Ready : Carlos Collazo (page introuvable)
 - Blooming : Saúl Severiche (page introuvable), Roberto Melgar (page introuvable)
-- Buriram United : Robert Žulj (page introuvable), Peter Žulj (page introuvable)
-- Cerro Porteño : Matías Pérez (page introuvable), Roberto Fernández (page introuvable), Darío Espínola (page introuvable), Matías Vera (page introuvable)
-- Deportivo La Guaira : Martín Gianoli (page introuvable), Juan Castellanos (page introuvable), Abraham Pacheco (page introuvable)
-- Dynamo Kyiv : Vitalii Buialskii (page introuvable), Vladislav Blănuță (page introuvable), Reshat Ramadani (page introuvable), Maksym Diachuk (page introuvable), Maksym Bragaru (page introuvable)
+- Buriram United : Robert Žulj (Wikidata : SpVgg Greuther Fürth depuis 2014-01-01), Peter Žulj (Wikidata : R.S.C. Anderlecht depuis 2019-00-00)
+- Cerro Porteño : Matías Pérez (Wikidata : Club Atlético Lanús depuis 0000), Roberto Fernández (page introuvable), Darío Espínola (page introuvable), Matías Vera (page introuvable)
+- Deportivo La Guaira : Martín Gianoli (aucun club courant), Juan Castellanos (page introuvable), Abraham Pacheco (page introuvable)
+- Dynamo Kyiv : Vitalii Buialskii (page introuvable), Reshat Ramadani (aucun club courant), Maksym Diachuk (aucun club courant), Maksym Bragaru (aucun club courant)
 - HJK Helsinki : Amara Nallo (page introuvable)
-- PAOK FC : Alexander Jeremejeff (page introuvable)
-- PFC Ludogorets : Idan Nachmias (page introuvable), Olivier Verdon (page introuvable)
-- Qarabağ FK : Abdellah Zoubir (page introuvable), Mateusz Kochalski (page introuvable), Musa Qurbanli (page introuvable), Bahlul Mustafazada (page introuvable), Dani Bolt (page introuvable)
+- PFC Ludogorets : Idan Nachmias (Wikidata : Maccabi Tel Aviv F.C. depuis 0000)
+- Qarabağ FK : Bahlul Mustafazada (page introuvable), Dani Bolt (aucun club courant)
 - UCV FC : Vicente Rodríguez (page introuvable), Daniel De Sousa (page introuvable)
 
 ## Clubs Wikipédia sans club du jeu
