@@ -1,0 +1,7 @@
+# 2 tests en échec
+## Touchline.Tests.BddExtensionTests.AddedLeaguesArePlayableWithCompleteSquadsAndProvenance
+  msg: US Livorno 1915 Expected: greater than or equal to 16 But was: 15
+  at: at Touchline.Tests.BddExtensionTests.AddedLeaguesArePlayableWithCompleteSquadsAndProvenance () [0x00115] @EditMode/BddExtensionTests.cs:27
+## Touchline.Tests.GlobalScoutingTests.WorldwideIdentitiesKeepDatedBiographiesAndEstimatedFinanceLabels
+  msg: Expected: True But was: False
+  at: at Touchline.Tests.GlobalScoutingTests.WorldwideIdentitiesKeepDatedBiographiesAndEstimatedFinanceLabels () [0x0017f] @EditMode/GlobalScoutingTests.cs:50
