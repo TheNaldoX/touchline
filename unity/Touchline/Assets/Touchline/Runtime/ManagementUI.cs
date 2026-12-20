@@ -64,7 +64,7 @@ namespace Touchline
             Text(copy,Core.MenuCatalog.Label(page),"tl-page-title").name="page-title";
             var actions=Row(header,"tl-header-actions");actions.AddToClassList("header-actions");
             int unread=Career.life.messages.Count(m=>!m.read);
-            if(compact){var find=Button(actions,"⌕",MoreMenu);find.name="header-search";find.AddToClassList("tl-icon-button");find.tooltip="Rechercher un joueur, un club ou un menu";
+            if(compact){
                 var inbox=Button(actions,"✉",()=>Navigate("Messages"));inbox.name="manager-nav-Messages";inbox.AddToClassList("tl-icon-button");inbox.tooltip=unread+" message(s) non lu(s)";inbox.EnableInClassList("active",page=="Messages");
                 if(unread>0){inbox.AddToClassList("unread-nav");var badge=Text(inbox,unread>99?"99+":unread.ToString(),"tl-icon-badge");badge.AddToClassList("manager-nav-badge");badge.pickingMode=PickingMode.Ignore;}}
             else{var inbox=Button(actions,"Boîte de réception · "+unread,()=>Navigate("Messages"));inbox.name="header-inbox";inbox.AddToClassList("tl-inbox-button");inbox.EnableInClassList("tl-unread",unread>0);}
