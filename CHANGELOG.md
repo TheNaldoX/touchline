@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Tests de données (`tune/dette-2-tests-fragiles`) : les comptes de base codés en dur (28 252 joueurs, 19 958 dans les clubs d'origine, 601 salaires MLSPA, dates de relevé, tailles et masses) deviennent des seuils minimaux et des invariants (partition clubs d'origine + recrutement, unicité des identifiants), pour ne plus casser à chaque mise à jour de `database.json`.
 - Juridique (`fix/dette-1`) : vérifié qu'aucun logo officiel ne reste dans `Resources/Logos` (143 blasons originaux générés seulement ; repli pack joueur > blason > insigne `LogoPack`) ; retrait des hymnes officiels `ucl/uel/uecl.mp3` (5,9 Mo, enregistrements protégés), la présentation d'avant-match n'en joue plus si le fichier manque.
 - Documentation (`refactor/dette-4-archives`) : `HANDOFF.md` (64 Ko) et `CHANGELOG.md` (86 Ko) allégés (10 et 9 Ko), historique déplacé sans perte dans `docs/archive/`.
 - Contrôle croisé des effectifs (Wikipédia en/fr/native + transferts de saison, sans QID de club) : `tools/OpenData/squad_crosscheck.py`, workflow `squad-crosscheck`, application à database.json (deux sources exigées) ; tests Python et Core.
