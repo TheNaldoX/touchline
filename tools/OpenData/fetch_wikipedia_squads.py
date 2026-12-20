@@ -179,7 +179,7 @@ def club_squad_uncached(title):
         for t in templates(title):
             if re.search(r"squad|effectif", t, re.I) and not re.search(r"^Template:(Football squad|Fs )", t, re.I):
                 tt, _, _ = wikitext(t)
-                if tt: texts.append(tt)
+                if tt: texts.append(tt); sys.stderr.write("  modele transclus %s : %d car., debut : %s\n" % (t, len(tt), re.sub(r"\s+", " ", tt[:260])))
     for tx in texts:
         seen = []
         pl = parse_squad(tx, seen)

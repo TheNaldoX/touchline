@@ -31,18 +31,21 @@ jobs:
           EXTRA="${{ inputs.extra }}"; KEEP="${{ inputs.extra_leagues }}"
           if [ -n "$EXTRA" ]; then
             for f in $EXTRA; do git show origin/data/open-data:squads/$f.json > out/extra-$f.json; done
-            python3 - "$KEEP" out/extra-*.json <<'PY'
+            python3 - "$KEEP" $(for f in $EXTRA; do echo out/extra-$f.json; done) <<'PY'
           import json, sys
           keep = sys.argv[1].split()
+          merged = {}   # un seul releve par club (titre, langue) : le fichier cite en dernier l'emporte
+          meta = None
           for f in sys.argv[2:]:
-              d = json.load(open(f, encoding="utf-8"))
-              if keep:
-                  d["clubs"] = [c for c in d["clubs"] if c.get("league") in keep]
-                  d["leagues"] = {k: v for k, v in d["leagues"].items() if k in keep}
-              json.dump(d, open(f, "w", encoding="utf-8"), ensure_ascii=False)
-              print(f, len(d["clubs"]), "clubs gardes")
+              d = json.load(open(f, encoding="utf-8")); meta = meta or d
+              for c in d["clubs"]:
+                  if not keep or c.get("league") in keep: merged[(c["title"], c.get("lang"))] = c
+              print(f, len(d["clubs"]), "clubs lus")
+          out = {"source": meta.get("source"), "license": meta.get("license"), "fetchedAt": meta.get("fetchedAt"), "leagues": {}, "clubs": list(merged.values()), "problems": [], "incomplete": []}
+          json.dump(out, open("out/extra-merged.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print(len(out["clubs"]), "clubs supplementaires gardes")
           PY
-            python3 tools/OpenData/merge_squads.py out/merged.json out/wikipedia-squads.json out/extra-*.json
+            python3 tools/OpenData/merge_squads.py out/merged.json out/wikipedia-squads.json out/extra-merged.json
             mv out/merged.json out/wikipedia-squads.json
           fi
       - name: SquadSync (arrivants, deplacements)
