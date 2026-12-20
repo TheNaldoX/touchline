@@ -1,0 +1,16 @@
+frame	actor	id	foot	action	speed_m_s	previous_y	current_y	screen_x	screen_y_from_bottom	state
+99	20	229744	0	idle	10.954	0.103	0.119	1436.7	284.8	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+109	17	355061	0	idle	10.314	0.109	0.117	1182.2	280.5	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+111	16	288897	0	idle	10.038	0.109	0.115	1069.3	362.3	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+118	15	240233	0	idle	10.580	0.100	0.119	1540.0	-29.2	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+157	1	159051	0	idle	10.177	0.110	0.117	3045.6	21.8	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+187	7	256773	1	idle	6.293	0.098	0.117	1315.3	367.3	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+187	12	290591	0	idle	10.644	0.100	0.119	840.5	387.4	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+285	20	229744	0	idle	10.954	0.103	0.119	1436.7	284.8	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+295	17	355061	0	idle	10.314	0.109	0.117	1182.2	280.5	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+297	16	288897	0	idle	10.038	0.109	0.115	1069.3	362.3	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+304	15	240233	0	idle	10.580	0.100	0.119	1540.0	-29.2	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+343	1	159051	0	idle	10.177	0.110	0.117	3045.6	21.8	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+373	7	256773	1	idle	6.293	0.098	0.117	1315.3	367.3	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+373	12	290591	0	idle	10.644	0.100	0.119	840.5	387.4	lock=0 w=0.00 step=0.00 adj=0.00 stand=1.00 stop=0
+442	17	355061	0	control	4.509	0.091	0.077	387.7	256.2	lock=0 w=0.00 step=0.00 adj=0.00 stand=0.00 stop=0
