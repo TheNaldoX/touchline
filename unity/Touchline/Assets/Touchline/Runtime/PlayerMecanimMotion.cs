@@ -658,7 +658,6 @@ namespace Touchline
         void LimitGroundedFootSpeed(Actor actor,float poseSpeed,float dt,bool reset)
         {
             // Mémorise la position finale du pied à chaque image : la borne se compare à ce qui a été affiché, pas à un état intermédiaire.
-            var recorded=new[]{Limb(Sides[0]).foot.position,Limb(Sides[1]).foot.position};
             bool had=groundLimitHasFeet;groundLimitHasFeet=true;
             if(reset||!initialized||!had||dt<=0){groundLimitIdleTime=0;groundLimitState="r";}
             else if(actor.action!="idle"){groundLimitIdleTime=0;groundLimitState="a";}
