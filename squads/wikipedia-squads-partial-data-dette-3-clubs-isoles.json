@@ -42,7 +42,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q11866428"
+     "qid": "Q11866428",
+     "birthDate": "1990-10-20",
+     "natName": "Finland",
+     "posName": "goalkeeper"
     },
     {
      "name": "Till Cissokho",
@@ -54,7 +57,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q63170716"
+     "qid": "Q63170716",
+     "birthDate": "2000-02-08",
+     "natName": "Senegal",
+     "posName": "defender",
+     "heightCm": 200
     },
     {
      "name": "Alexander Ring",
@@ -66,7 +73,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q547529"
+     "qid": "Q547529",
+     "birthDate": "1991-04-09",
+     "natName": "Finland",
+     "posName": "midfielder",
+     "heightCm": 173
     },
     {
      "name": "Ville Tikkanen",
@@ -78,7 +89,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q55363881"
+     "qid": "Q55363881",
+     "birthDate": "1999-08-08",
+     "natName": "Finland",
+     "posName": "defender",
+     "heightCm": 183
     },
     {
      "name": "Alfie Cicale",
@@ -90,7 +105,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q125382550"
+     "qid": "Q125382550",
+     "birthDate": "2002-04-19",
+     "natName": "United Kingdom"
     },
     {
      "name": "Pyry Mentu",
@@ -102,7 +119,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q131338660"
+     "qid": "Q131338660",
+     "birthDate": "2006-11-01",
+     "natName": "Finland"
     },
     {
      "name": "Mads Borchers",
@@ -114,7 +133,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q122761164"
+     "qid": "Q122761164",
+     "birthDate": "2002-06-18",
+     "natName": "Kingdom of Denmark"
     },
     {
      "name": "Lucas Lingman",
@@ -126,7 +147,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q20914016"
+     "qid": "Q20914016",
+     "birthDate": "1998-01-25",
+     "natName": "Finland",
+     "posName": "midfielder",
+     "heightCm": 178
     },
     {
      "name": "Martin Kirilov",
@@ -138,7 +163,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q123574250"
+     "qid": "Q123574250",
+     "birthDate": "2007-08-08",
+     "natName": "Finland"
     },
     {
      "name": "Mitja Haapanen",
@@ -161,7 +188,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q123685616"
+     "qid": "Q123685616",
+     "birthDate": "2006-03-21",
+     "natName": "Finland"
     },
     {
      "name": "Leonel Montano",
@@ -173,7 +202,9 @@
      "other": "Silkeborg]]",
      "otherRaw": "{{small|on loan from [[Silkeborg IF|Silkeborg]]}}",
      "captain": false,
-     "qid": "Q106957242"
+     "qid": "Q106957242",
+     "birthDate": "1999-10-02",
+     "natName": "Kingdom of Denmark"
     },
     {
      "name": "Jere Kallinen",
@@ -185,7 +216,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q108004290"
+     "qid": "Q108004290",
+     "birthDate": "2002-01-10",
+     "natName": "Finland",
+     "posName": "midfielder"
     },
     {
      "name": "Antton Nylund",
@@ -208,7 +242,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q4063210"
+     "qid": "Q4063210",
+     "birthDate": "1993-03-12",
+     "natName": "Finland",
+     "posName": "wing half",
+     "heightCm": 172
     },
     {
      "name": "David Ezeh",
@@ -220,7 +258,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q122932301"
+     "qid": "Q122932301",
+     "birthDate": "2006-02-13",
+     "natName": "Finland"
     },
     {
      "name": "Teemu Pukki",
@@ -232,7 +272,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q366753"
+     "qid": "Q366753",
+     "birthDate": "1990-03-29",
+     "natName": "Finland",
+     "posName": "forward",
+     "heightCm": 180
     },
     {
      "name": "Liam Möller",
@@ -244,7 +288,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q120893614"
+     "qid": "Q120893614",
+     "birthDate": "2004-12-21",
+     "natName": "Finland",
+     "heightCm": 182
     },
     {
      "name": "Emil Leveälahti",
@@ -267,7 +314,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q23699003"
+     "qid": "Q23699003",
+     "birthDate": "1998-08-24",
+     "natName": "Finland",
+     "posName": "forward",
+     "heightCm": 183
     },
     {
      "name": "Santeri Haarala",
@@ -279,7 +330,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q54861550"
+     "qid": "Q54861550",
+     "birthDate": "1999-12-17",
+     "natName": "Finland",
+     "posName": "midfielder",
+     "heightCm": 180
     },
     {
      "name": "Jasper Samooja",
@@ -302,7 +357,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q135670442"
+     "qid": "Q135670442",
+     "birthDate": "1998-05-30",
+     "natName": "Serbia",
+     "heightCm": 191
     },
     {
      "name": "Mouhamed Guèye",
@@ -325,7 +383,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q122981719"
+     "qid": "Q122981719",
+     "birthDate": "2007-02-15",
+     "natName": "Finland"
     },
     {
      "name": "Eemil Toivonen",
@@ -337,7 +397,8 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q133839159"
+     "qid": "Q133839159",
+     "birthDate": "2006-12-12"
     },
     {
      "name": "Matej Marković",
@@ -349,7 +410,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q50888201"
+     "qid": "Q50888201",
+     "birthDate": "1996-07-22",
+     "posName": "goalkeeper",
+     "heightCm": 192
     },
     {
      "name": "Joona Veteli",
@@ -361,7 +425,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q20249612"
+     "qid": "Q20249612",
+     "birthDate": "1995-04-21",
+     "natName": "Finland",
+     "posName": "midfielder"
     },
     {
      "name": "Roni Hudd",
@@ -373,7 +440,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q115724797"
+     "qid": "Q115724797",
+     "birthDate": "2005-01-20",
+     "natName": "Finland"
     },
     {
      "name": "Miska Ylitolva",
@@ -385,7 +454,11 @@
      "other": "at Kalmar FF until 31 December 2026",
      "otherRaw": "at [[Kalmar FF]] until 31 December 2026",
      "captain": false,
-     "qid": "Q111359108"
+     "qid": "Q111359108",
+     "birthDate": "2004-05-23",
+     "natName": "Finland",
+     "posName": "defender",
+     "heightCm": 178
     },
     {
      "name": "Lukas Kuusisto",
@@ -430,7 +503,8 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q130214832"
+     "qid": "Q130214832",
+     "birthDate": "2002-05-09"
     },
     {
      "name": "Vilho Tuokkola",
@@ -552,7 +626,8 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q125160938"
+     "qid": "Q125160938",
+     "birthDate": "2004-04-20"
     },
     {
      "name": "Salem Bouajila",
@@ -564,7 +639,11 @@
      "other": "at SV Ried II until 30 June 2025",
      "otherRaw": "at [[SV Ried|SV Ried II]] until 30 June 2025",
      "captain": false,
-     "qid": "Q136182276"
+     "qid": "Q136182276",
+     "birthDate": "2007-08-01",
+     "natName": "Finland",
+     "posName": "centre-forward",
+     "heightCm": 195
     }
    ],
    "templates": [
@@ -628,7 +707,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q18015360"
+     "qid": "Q18015360",
+     "birthDate": "1994-06-12",
+     "natName": "Azerbaijan",
+     "posName": "goalkeeper",
+     "heightCm": 184
     },
     {
      "name": "Matheus Silva",
@@ -640,7 +723,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q100552599"
+     "qid": "Q100552599",
+     "birthDate": "1997-10-03",
+     "natName": "Brazil",
+     "posName": "defender",
+     "heightCm": 182
     },
     {
      "name": "Bence Várkonyi",
@@ -652,7 +739,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q140420403"
+     "qid": "Q140420403",
+     "birthDate": "2002-03-18",
+     "natName": "Hungary"
     },
     {
      "name": "Bruno Langa",
@@ -664,7 +753,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q85016758"
+     "qid": "Q85016758",
+     "birthDate": "1997-10-31",
+     "natName": "Mozambique",
+     "heightCm": 169
     },
     {
      "name": "Jaly Mouaddib",
@@ -676,7 +768,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q129640914"
+     "qid": "Q129640914",
+     "birthDate": "2000-11-18",
+     "natName": "France"
     },
     {
      "name": "Marko Janković",
@@ -688,7 +782,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q17811642"
+     "qid": "Q17811642",
+     "birthDate": "1995-07-09",
+     "natName": "Montenegro",
+     "posName": "midfielder",
+     "heightCm": 172
     },
     {
      "name": "Zakaria Sawo",
@@ -700,7 +798,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q115621819"
+     "qid": "Q115621819",
+     "birthDate": "2000-01-11",
+     "natName": "Sweden",
+     "posName": "forward",
+     "heightCm": 185
     },
     {
      "name": "Joni Montiel",
@@ -712,7 +814,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q22006981"
+     "qid": "Q22006981",
+     "birthDate": "1998-09-03",
+     "natName": "Spain",
+     "posName": "midfielder",
+     "heightCm": 173
     },
     {
      "name": "Reda Khadra",
@@ -724,7 +830,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q104814097"
+     "qid": "Q104814097",
+     "birthDate": "2001-07-04",
+     "natName": "Germany",
+     "heightCm": 175
     },
     {
      "name": "Behlul Mustafazade",
@@ -736,7 +845,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q31296035"
+     "qid": "Q31296035",
+     "birthDate": "1997-02-27",
+     "natName": "Azerbaijan",
+     "posName": "defender",
+     "heightCm": 191
     },
     {
      "name": "Taofeek Ismaheel",
@@ -748,7 +861,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q107746109"
+     "qid": "Q107746109",
+     "birthDate": "2000-07-16",
+     "natName": "Nigeria",
+     "posName": "forward",
+     "heightCm": 170
     },
     {
      "name": "Kady Borges",
@@ -760,7 +877,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q52252223"
+     "qid": "Q52252223",
+     "birthDate": "1996-05-02",
+     "natName": "Brazil",
+     "posName": "midfielder",
+     "heightCm": 170
     },
     {
      "name": "Oleksiy Kashchuk",
@@ -772,7 +893,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q64031864"
+     "qid": "Q64031864",
+     "birthDate": "2000-06-29",
+     "natName": "Ukraine",
+     "posName": "midfielder",
+     "heightCm": 182
     },
     {
      "name": "Musa Qurbanlı",
@@ -784,7 +909,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q74683680"
+     "qid": "Q74683680",
+     "birthDate": "2002-04-13",
+     "natName": "Azerbaijan",
+     "posName": "forward",
+     "heightCm": 183
     },
     {
      "name": "Martin Zlomislić",
@@ -796,7 +925,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q83795769"
+     "qid": "Q83795769",
+     "birthDate": "1998-08-16",
+     "natName": "Bosnia and Herzegovina",
+     "posName": "goalkeeper",
+     "heightCm": 190
     },
     {
      "name": "Čebrails Makreckis",
@@ -808,7 +941,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q105604996"
+     "qid": "Q105604996",
+     "birthDate": "2000-05-10",
+     "natName": "Latvia",
+     "posName": "attacking midfielder",
+     "heightCm": 180
     },
     {
      "name": "Renaldo Cephas",
@@ -820,7 +957,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q121378572"
+     "qid": "Q121378572",
+     "birthDate": "1999-12-08",
+     "natName": "Jamaica",
+     "heightCm": 179
     },
     {
      "name": "Hikmat Jabrayilzade",
@@ -843,7 +983,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q76376134"
+     "qid": "Q76376134",
+     "birthDate": "2002-10-12",
+     "natName": "Brazil",
+     "posName": "midfielder",
+     "heightCm": 185
     },
     {
      "name": "Pedro Bicalho",
@@ -855,7 +999,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q96361581"
+     "qid": "Q96361581",
+     "birthDate": "2001-04-23",
+     "natName": "Brazil",
+     "posName": "midfielder",
+     "heightCm": 179
     },
     {
      "name": "Jérémie Gnali",
@@ -878,7 +1026,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q99337064"
+     "qid": "Q99337064",
+     "birthDate": "2000-10-26",
+     "natName": "Azerbaijan",
+     "posName": "defender",
+     "heightCm": 180
     },
     {
      "name": "Badavi Guseynov",
@@ -890,7 +1042,11 @@
      "other": "captain",
      "otherRaw": "[[Captain (association football)|captain]]",
      "captain": true,
-     "qid": "Q4152768"
+     "qid": "Q4152768",
+     "birthDate": "1991-07-11",
+     "natName": "Azerbaijan",
+     "posName": "defender",
+     "heightCm": 183
     },
     {
      "name": "Samuel Lobato",
@@ -902,7 +1058,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q115105532"
+     "qid": "Q115105532",
+     "birthDate": "2001-10-19",
+     "natName": "Portugal",
+     "heightCm": 184
     },
     {
      "name": "Abbas Hüseynov",
@@ -914,7 +1073,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q21094795"
+     "qid": "Q21094795",
+     "birthDate": "1995-06-13",
+     "natName": "Azerbaijan",
+     "posName": "defender",
+     "heightCm": 179
     },
     {
      "name": "Nijat Mammadzade",
@@ -1311,7 +1474,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q19759640"
+     "qid": "Q19759640",
+     "birthDate": "1996-11-11",
+     "natName": "Sweden",
+     "posName": "midfielder",
+     "heightCm": 179
     },
     {
      "name": "Anton Nedyalkov",
@@ -1323,7 +1490,11 @@
      "other": "captain",
      "otherRaw": "[[Captain (association football)|captain]]",
      "captain": true,
-     "qid": "Q4775926"
+     "qid": "Q4775926",
+     "birthDate": "1993-04-30",
+     "natName": "Bulgaria",
+     "posName": "full-back",
+     "heightCm": 181
     },
     {
      "name": "Hossam Abdelmaguid",
@@ -1335,7 +1506,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q98937753"
+     "qid": "Q98937753",
+     "birthDate": "2001-04-30",
+     "natName": "Egypt",
+     "heightCm": 193
     },
     {
      "name": "Georgi Terziev",
@@ -1347,7 +1521,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q969069"
+     "qid": "Q969069",
+     "birthDate": "1992-04-18",
+     "natName": "Bulgaria",
+     "posName": "defender"
     },
     {
      "name": "Ivan Zhelizko",
@@ -1359,7 +1536,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q106832036"
+     "qid": "Q106832036",
+     "birthDate": "2001-02-12",
+     "natName": "Ukraine",
+     "posName": "midfielder",
+     "heightCm": 186
     },
     {
      "name": "Amir Hadžiahmetović",
@@ -1371,7 +1552,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q22833412"
+     "qid": "Q22833412",
+     "birthDate": "1997-03-08",
+     "natName": "Bosnia and Herzegovina",
+     "posName": "midfielder",
+     "heightCm": 179
     },
     {
      "name": "Kwadwo Duah",
@@ -1383,7 +1568,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q26255779"
+     "qid": "Q26255779",
+     "birthDate": "1997-02-24",
+     "natName": "Switzerland",
+     "posName": "midfielder",
+     "heightCm": 185
     },
     {
      "name": "Nathan Fernandes",
@@ -1395,7 +1584,11 @@
      "other": "on loan from Botafogo",
      "otherRaw": "on loan from [[Botafogo FR|Botafogo]]",
      "captain": false,
-     "qid": "Q118903033"
+     "qid": "Q118903033",
+     "birthDate": "2005-02-16",
+     "natName": "Brazil",
+     "posName": "winger",
+     "heightCm": 193
     },
     {
      "name": "Caio Vidal",
@@ -1407,7 +1600,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q104718095"
+     "qid": "Q104718095",
+     "birthDate": "2000-11-04",
+     "natName": "Brazil",
+     "posName": "defender",
+     "heightCm": 174
     },
     {
      "name": "Rwan Cruz",
@@ -1419,7 +1616,11 @@
      "other": "on loan from Botafogo",
      "otherRaw": "on loan from [[Botafogo FR|Botafogo]]",
      "captain": false,
-     "qid": "Q110818507"
+     "qid": "Q110818507",
+     "birthDate": "2001-05-20",
+     "natName": "Brazil",
+     "posName": "forward",
+     "heightCm": 187
     },
     {
      "name": "Ivo Grbić",
@@ -1431,7 +1632,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q21932130"
+     "qid": "Q21932130",
+     "birthDate": "1996-01-18",
+     "natName": "Croatia",
+     "posName": "goalkeeper",
+     "heightCm": 195
     },
     {
      "name": "Petar Stanić",
@@ -1443,7 +1648,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q107417015"
+     "qid": "Q107417015",
+     "birthDate": "2001-08-14",
+     "heightCm": 186
     },
     {
      "name": "Edvin Kurtulus",
@@ -1455,7 +1662,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q76848505"
+     "qid": "Q76848505",
+     "birthDate": "2000-03-05",
+     "natName": "Kosovo",
+     "posName": "defender",
+     "heightCm": 187
     },
     {
      "name": "Son",
@@ -1467,7 +1678,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q66669266"
+     "qid": "Q66669266",
+     "birthDate": "1994-03-30",
+     "natName": "Spain",
+     "posName": "wing half",
+     "heightCm": 178
     },
     {
      "name": "Ivaylo Chochev",
@@ -1479,7 +1694,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q10554763"
+     "qid": "Q10554763",
+     "birthDate": "1993-02-18",
+     "natName": "Bulgaria",
+     "posName": "midfielder",
+     "heightCm": 188
     },
     {
      "name": "Aguibou Camara",
@@ -1491,7 +1710,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q72134904"
+     "qid": "Q72134904",
+     "birthDate": "2001-05-20",
+     "natName": "Guinea",
+     "posName": "midfielder",
+     "heightCm": 170
     },
     {
      "name": "Mihail Polendakov",
@@ -1503,7 +1726,9 @@
      "other": "on loan from Sheffield United",
      "otherRaw": "on loan from [[Sheffield United F.C.|Sheffield United]]",
      "captain": false,
-     "qid": "Q124293060"
+     "qid": "Q124293060",
+     "birthDate": "2007-06-05",
+     "heightCm": 179
     },
     {
      "name": "Deroy Duarte",
@@ -1515,7 +1740,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q39082970"
+     "qid": "Q39082970",
+     "birthDate": "1999-07-04",
+     "natName": "Kingdom of the Netherlands",
+     "posName": "midfielder",
+     "heightCm": 177
     },
     {
      "name": "Filip Kaloč",
@@ -1527,7 +1756,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q60595505"
+     "qid": "Q60595505",
+     "birthDate": "2000-02-27",
+     "natName": "Czech Republic",
+     "posName": "midfielder",
+     "heightCm": 190
     },
     {
      "name": "Bernard Tekpetey",
@@ -1539,7 +1772,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q27132167"
+     "qid": "Q27132167",
+     "birthDate": "1997-09-03",
+     "natName": "Ghana",
+     "posName": "midfielder",
+     "heightCm": 172
     },
     {
      "name": "Hendrik Bonmann",
@@ -1551,7 +1788,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q14613572"
+     "qid": "Q14613572",
+     "birthDate": "1994-01-22",
+     "natName": "Germany",
+     "posName": "goalkeeper",
+     "heightCm": 194
     },
     {
      "name": "Aleksandar Marinov",
@@ -1574,7 +1815,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q134698286"
+     "qid": "Q134698286",
+     "birthDate": "2006-05-18",
+     "natName": "Bulgaria"
     },
     {
      "name": "Omar Rekik",
@@ -1586,7 +1829,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q96678415"
+     "qid": "Q96678415",
+     "birthDate": "2001-12-20",
+     "natName": "Kingdom of the Netherlands",
+     "posName": "centre-back",
+     "heightCm": 186
     },
     {
      "name": "Yelisey Syrov",
@@ -1598,7 +1845,8 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q131752799"
+     "qid": "Q131752799",
+     "birthDate": "2008-01-16"
     },
     {
      "name": "Erick Marcus",
@@ -1610,7 +1858,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q116984814"
+     "qid": "Q116984814",
+     "birthDate": "2004-03-01",
+     "natName": "Brazil",
+     "heightCm": 172
     },
     {
      "name": "Vinícius Nogueira",
@@ -1622,7 +1873,11 @@
      "other": "at Orlando City until 30 June 2027",
      "otherRaw": "at [[Orlando City SC|Orlando City]] until 30 June 2027",
      "captain": false,
-     "qid": "Q117834461"
+     "qid": "Q117834461",
+     "birthDate": "2001-12-11",
+     "natName": "Brazil",
+     "posName": "full-back",
+     "heightCm": 180
     },
     {
      "name": "Ivan Yordanov",
@@ -1634,7 +1889,11 @@
      "other": "at Lokomotiv Sofia until 30 June 2027",
      "otherRaw": "at [[FC Lokomotiv 1929 Sofia|Lokomotiv Sofia]] until 30 June 2027",
      "captain": false,
-     "qid": "Q66707398"
+     "qid": "Q66707398",
+     "birthDate": "2000-11-07",
+     "natName": "Bulgaria",
+     "posName": "midfielder",
+     "heightCm": 170
     },
     {
      "name": "Yves Erick Bile",
@@ -1646,7 +1905,10 @@
      "other": "at Hapoel Petah Tikva until 30 June 2027",
      "otherRaw": "at [[Hapoel Petah Tikva F.C.|Hapoel Petah Tikva]] until 30 June 2027",
      "captain": false,
-     "qid": "Q120362468"
+     "qid": "Q120362468",
+     "birthDate": "2004-12-24",
+     "natName": "Ivory Coast",
+     "heightCm": 181
     },
     {
      "name": "Emerson Rodríguez",
@@ -1658,7 +1920,11 @@
      "other": "at Independiente Santa Fe until 30 June 2027",
      "otherRaw": "at [[Independiente Santa Fe]] until 30 June 2027",
      "captain": false,
-     "qid": "Q102347078"
+     "qid": "Q102347078",
+     "birthDate": "2000-08-25",
+     "natName": "Colombia",
+     "posName": "midfielder",
+     "heightCm": 174
     },
     {
      "name": "Alberto Salido",
@@ -1670,7 +1936,9 @@
      "other": "at Botev Plovdiv until 30 June 2027",
      "otherRaw": "at [[Botev Plovdiv]] until 30 June 2027",
      "captain": false,
-     "qid": "Q135718444"
+     "qid": "Q135718444",
+     "birthDate": "2000-01-19",
+     "natName": "Spain"
     },
     {
      "name": "Marcelinho",
@@ -1682,7 +1950,11 @@
      "other": "2011–20",
      "otherRaw": "2011–20",
      "captain": false,
-     "qid": "Q3445830"
+     "qid": "Q3445830",
+     "birthDate": "1984-08-24",
+     "natName": "Brazil",
+     "posName": "midfielder",
+     "heightCm": 177
     }
    ],
    "templates": [
@@ -1746,7 +2018,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q97274758"
+     "qid": "Q97274758",
+     "birthDate": "1998-05-16",
+     "natName": "Uruguay",
+     "posName": "goalkeeper",
+     "heightCm": 186
     },
     {
      "name": "Rodrigo Gómez",
@@ -1791,7 +2067,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q5948091"
+     "qid": "Q5948091",
+     "birthDate": "1992-03-01",
+     "natName": "Colombia",
+     "posName": "defender",
+     "heightCm": 187
     },
     {
      "name": "César Ramírez",
@@ -1858,7 +2138,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q107639366"
+     "qid": "Q107639366",
+     "birthDate": "1998-07-28",
+     "natName": "Paraguay"
     },
     {
      "name": "Alfredo Machado",
@@ -1881,7 +2163,10 @@
      "other": "on loan from Club Olimpia",
      "otherRaw": "{{small|on loan from [[Club Olimpia]]}}",
      "captain": false,
-     "qid": "Q111518227"
+     "qid": "Q111518227",
+     "birthDate": "2001-11-10",
+     "natName": "Paraguay",
+     "heightCm": 170
     },
     {
      "name": "Pedro Delvalle",
@@ -1959,7 +2244,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q100243356"
+     "qid": "Q100243356",
+     "birthDate": "1991-02-08",
+     "heightCm": 179
     },
     {
      "name": "Óscar Romero",
@@ -1982,7 +2269,11 @@
      "other": "on loan from Rosario Central",
      "otherRaw": "{{small|on loan from [[Rosario Central]]}}",
      "captain": false,
-     "qid": "Q122745797"
+     "qid": "Q122745797",
+     "birthDate": "2002-08-06",
+     "natName": "Argentina",
+     "posName": "forward",
+     "heightCm": 182
     },
     {
      "name": "Ángel Aguayo",
@@ -2005,7 +2296,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q28057726"
+     "qid": "Q28057726",
+     "birthDate": "1998-03-26",
+     "natName": "Argentina",
+     "posName": "midfielder",
+     "heightCm": 167
     },
     {
      "name": "Miguel Urquiza",
@@ -2028,7 +2323,10 @@
      "other": "on loan from Cerro Porteño",
      "otherRaw": "{{small|on loan from [[Cerro Porteño]]}}",
      "captain": false,
-     "qid": "Q131608385"
+     "qid": "Q131608385",
+     "birthDate": "2004-12-17",
+     "natName": "Paraguay",
+     "posName": "midfielder"
     },
     {
      "name": "Henry Riquelme",
@@ -2123,7 +2421,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q42115727"
+     "qid": "Q42115727",
+     "birthDate": "2000-04-04",
+     "natName": "Argentina",
+     "posName": "goalkeeper",
+     "heightCm": 177
     },
     {
      "name": "Fabricio Domínguez",
@@ -2135,7 +2437,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q56377883"
+     "qid": "Q56377883",
+     "birthDate": "1998-06-24",
+     "natName": "Uruguay",
+     "posName": "midfielder",
+     "heightCm": 179
     },
     {
      "name": "Abel Luciatti",
@@ -2147,7 +2453,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q30899621"
+     "qid": "Q30899621",
+     "birthDate": "1993-02-18",
+     "natName": "Argentina",
+     "posName": "defender",
+     "heightCm": 180
     },
     {
      "name": "Alexis Cañete",
@@ -2170,7 +2480,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q29016229"
+     "qid": "Q29016229",
+     "birthDate": "1998-01-22",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 180
     },
     {
      "name": "Lucas Merolla",
@@ -2182,7 +2496,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q50416186"
+     "qid": "Q50416186",
+     "birthDate": "1995-06-27",
+     "natName": "Argentina",
+     "posName": "defender",
+     "heightCm": 193
     },
     {
      "name": "Derlis Rodríguez",
@@ -2194,7 +2512,8 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q132593740"
+     "qid": "Q132593740",
+     "birthDate": "1997-09-18"
     },
     {
      "name": "Cristhian Paredes",
@@ -2206,7 +2525,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q28065903"
+     "qid": "Q28065903",
+     "birthDate": "1998-05-18",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 180
     },
     {
      "name": "Cecilio Domínguez",
@@ -2218,7 +2541,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q5056492"
+     "qid": "Q5056492",
+     "birthDate": "1994-08-11",
+     "natName": "Paraguay",
+     "posName": "wing half",
+     "heightCm": 175
     },
     {
      "name": "Juan Iturbe",
@@ -2230,7 +2557,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q968361"
+     "qid": "Q968361",
+     "birthDate": "1993-06-04",
+     "natName": "Argentina",
+     "posName": "midfielder",
+     "heightCm": 172
     },
     {
      "name": "Ángel Martínez",
@@ -2253,7 +2584,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q42318721"
+     "qid": "Q42318721",
+     "birthDate": "1993-12-08",
+     "natName": "Argentina",
+     "posName": "full-back",
+     "heightCm": 170
     },
     {
      "name": "Lucas Quintana",
@@ -2265,7 +2600,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q131987570"
+     "qid": "Q131987570",
+     "birthDate": "2005-01-02",
+     "natName": "Paraguay",
+     "heightCm": 187
     },
     {
      "name": "Blas Riveros",
@@ -2277,7 +2615,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q20950164"
+     "qid": "Q20950164",
+     "birthDate": "1998-02-03",
+     "natName": "Paraguay",
+     "posName": "full-back",
+     "heightCm": 178
     },
     {
      "name": "Iván Ramírez",
@@ -2289,7 +2631,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q16580314"
+     "qid": "Q16580314",
+     "birthDate": "1994-01-25",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 177
     },
     {
      "name": "Gabriel Aguayo",
@@ -2301,7 +2647,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q125975871"
+     "qid": "Q125975871",
+     "birthDate": "2005-02-10",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 170
     },
     {
      "name": "Ariel Gamarra",
@@ -2313,7 +2663,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q126282410"
+     "qid": "Q126282410",
+     "birthDate": "2003-00-00",
+     "heightCm": 179
     },
     {
      "name": "Pablo Vegetti",
@@ -2325,7 +2677,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q15146754"
+     "qid": "Q15146754",
+     "birthDate": "1988-10-15",
+     "natName": "Argentina",
+     "posName": "attacker",
+     "heightCm": 187
     },
     {
      "name": "Agustín Almendra",
@@ -2337,7 +2693,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q47157434"
+     "qid": "Q47157434",
+     "birthDate": "2000-02-11",
+     "natName": "Argentina",
+     "posName": "midfielder",
+     "heightCm": 177
     },
     {
      "name": "Sergio Araujo",
@@ -2349,7 +2709,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q967138"
+     "qid": "Q967138",
+     "birthDate": "1992-01-28",
+     "natName": "Argentina",
+     "posName": "forward",
+     "heightCm": 180
     },
     {
      "name": "Gustavo Velázquez",
@@ -2361,7 +2725,11 @@
      "other": "captain",
      "otherRaw": "[[Captain (association football)|captain]]",
      "captain": true,
-     "qid": "Q20888302"
+     "qid": "Q20888302",
+     "birthDate": "1991-04-17",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 180
     },
     {
      "name": "Gatito Fernández",
@@ -2373,7 +2741,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q781683"
+     "qid": "Q781683",
+     "birthDate": "1988-03-29",
+     "natName": "Paraguay",
+     "posName": "goalkeeper",
+     "heightCm": 191
     },
     {
      "name": "Robert Piris Da Motta",
@@ -2385,7 +2757,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q20950163"
+     "qid": "Q20950163",
+     "birthDate": "1994-07-26",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 178
     },
     {
      "name": "Jonathan Torres",
@@ -2397,7 +2773,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q22675374"
+     "qid": "Q22675374",
+     "birthDate": "1996-12-29",
+     "natName": "Argentina",
+     "posName": "forward",
+     "heightCm": 184
     },
     {
      "name": "Carlos Franco",
@@ -2420,7 +2800,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q20735770"
+     "qid": "Q20735770",
+     "birthDate": "1991-07-27",
+     "natName": "Argentina",
+     "posName": "midfielder",
+     "heightCm": 184
     },
     {
      "name": "Ignacio Aliseda",
@@ -2432,7 +2816,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q57293205"
+     "qid": "Q57293205",
+     "birthDate": "2000-03-14",
+     "natName": "Argentina",
+     "posName": "midfielder",
+     "heightCm": 169
     },
     {
      "name": "César Bobadilla",
@@ -2455,7 +2843,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q23035726"
+     "qid": "Q23035726",
+     "birthDate": "1995-02-07",
+     "natName": "Colombia",
+     "posName": "attacker",
+     "heightCm": 168
     },
     {
      "name": "Carlos Chena",
@@ -2489,7 +2881,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q122223203"
+     "qid": "Q122223203",
+     "birthDate": "2004-01-09",
+     "heightCm": 179
     },
     {
      "name": "Amín Cristaldo",
@@ -2523,7 +2917,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q61622997"
+     "qid": "Q61622997",
+     "birthDate": "2000-07-06",
+     "natName": "Argentina",
+     "posName": "midfielder",
+     "heightCm": 179
     },
     {
      "name": "Luis Amarilla",
@@ -2535,7 +2933,11 @@
      "other": "{{small|at BRA Juventude until 31 December 2026}}",
      "otherRaw": "{{small|at {{flagicon|BRA}} [[Esporte Clube Juventude|Juventude]] until 31 December 2026}}",
      "captain": false,
-     "qid": "Q16297388"
+     "qid": "Q16297388",
+     "birthDate": "1995-08-25",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 182
     },
     {
      "name": "Alan Núñez",
@@ -2547,7 +2949,11 @@
      "other": "{{small|at ARG Argentinos Juniors until 31 December 2027}}",
      "otherRaw": "{{small|at {{flagicon|ARG}} [[Argentinos Juniors]] until 31 December 2027}}",
      "captain": false,
-     "qid": "Q124844796"
+     "qid": "Q124844796",
+     "birthDate": "2004-10-01",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 176
     },
     {
      "name": "Héctor Bobadilla",
@@ -2570,7 +2976,9 @@
      "other": "{{small|at PAR Rubio Ñu until 31 December 2026}}",
      "otherRaw": "{{small|at {{flagicon|PAR}} [[Club Rubio Ñu|Rubio Ñu]] until 31 December 2026}}",
      "captain": false,
-     "qid": "Q132158122"
+     "qid": "Q132158122",
+     "birthDate": "2003-02-13",
+     "natName": "Paraguay"
     },
     {
      "name": "Rodrigo Gómez",
@@ -2593,7 +3001,10 @@
      "other": "{{small|at PAR 2 de Mayo until 31 December 2026}}",
      "otherRaw": "{{small|at {{flagicon|PAR}} [[Club 2 de Mayo|2 de Mayo]] until 31 December 2026}}",
      "captain": false,
-     "qid": "Q131608385"
+     "qid": "Q131608385",
+     "birthDate": "2004-12-17",
+     "natName": "Paraguay",
+     "posName": "midfielder"
     }
    ],
    "templates": [
@@ -2611,6 +3022,175 @@
    "league": "par.1",
    "group": "",
    "clubQid": "Q914086"
+  },
+  {
+   "title": "Club General Caballero (Juan León Mallorquín)",
+   "revid": 176656737,
+   "timestamp": "2026-12-08T14:50:30Z",
+   "players": [
+    {
+     "name": "Miller Mareco",
+     "wikiTitle": "Miller Mareco",
+     "number": "6",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Ismael Quílez",
+     "wikiTitle": "Ismael Quílez",
+     "number": null,
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q3802584",
+     "birthDate": "1989-11-16",
+     "natName": "Argentina",
+     "posName": "defender",
+     "heightCm": 172
+    },
+    {
+     "name": "Cristian Amarilla",
+     "wikiTitle": "Cristian Amarilla",
+     "number": "5",
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q62057559",
+     "birthDate": "1993-11-08",
+     "natName": "Argentina",
+     "posName": "forward"
+    },
+    {
+     "name": "Silvio Torales",
+     "wikiTitle": "Silvio Torales",
+     "number": "8",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q3960958",
+     "birthDate": "1991-09-23",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 174
+    },
+    {
+     "name": "Jorge Mendoza",
+     "wikiTitle": "Jorge Mendoza",
+     "number": "17",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q5935603",
+     "birthDate": "1989-05-15",
+     "natName": "Paraguay",
+     "posName": "midfielder"
+    },
+    {
+     "name": "Blas Caceres",
+     "wikiTitle": "Blas Caceres",
+     "number": "21",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Gaspar Vega",
+     "wikiTitle": "Gaspar Vega",
+     "number": "32",
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q5526559",
+     "birthDate": "1957-02-22",
+     "natName": "Belize"
+    },
+    {
+     "name": "Clementino González",
+     "wikiTitle": "Clementino González",
+     "number": "9",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q61953880",
+     "birthDate": "1990-06-04",
+     "posName": "forward"
+    },
+    {
+     "name": "Nicolás Maná",
+     "wikiTitle": "Nicolás Maná",
+     "number": "11",
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q27901938",
+     "birthDate": "1994-03-25",
+     "natName": "Argentina",
+     "posName": "forward",
+     "heightCm": 178
+    },
+    {
+     "name": "Fernando Lesme",
+     "wikiTitle": "Fernando Lesme",
+     "number": "33",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q115121596",
+     "birthDate": "2002-04-08",
+     "natName": "Paraguay"
+    },
+    {
+     "name": "Santiago Irala",
+     "wikiTitle": "Santiago Irala",
+     "number": null,
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q56809126",
+     "birthDate": "1999-01-03",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 185
+    }
+   ],
+   "note": "liste de Wikipedia en espagnol (l'article anglais n'a pas d'effectif)",
+   "league": "par.1",
+   "group": "",
+   "clubQid": "Q60853020"
   },
   {
    "title": "Club Guaraní",
@@ -2649,7 +3229,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q88094634"
+     "qid": "Q88094634",
+     "birthDate": "1996-03-31",
+     "heightCm": 183
     },
     {
      "name": "Patricio Tanda",
@@ -2661,7 +3243,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q102136062"
+     "qid": "Q102136062",
+     "birthDate": "2002-04-05",
+     "natName": "Argentina",
+     "posName": "midfielder",
+     "heightCm": 177
     },
     {
      "name": "Paul Riveros",
@@ -2695,7 +3281,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q15975282"
+     "qid": "Q15975282",
+     "birthDate": "1992-05-08",
+     "natName": "Paraguay",
+     "posName": "wing half",
+     "heightCm": 178
     },
     {
      "name": "Maximiliano Añasco",
@@ -2718,7 +3308,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q39082075"
+     "qid": "Q39082075",
+     "birthDate": "1992-11-14",
+     "natName": "Argentina",
+     "posName": "forward",
+     "heightCm": 180
     },
     {
      "name": "Antonino Martínez",
@@ -2818,7 +3412,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q47452374"
+     "qid": "Q47452374",
+     "birthDate": "1995-05-20",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 183
     },
     {
      "name": "Jonathan Espínola",
@@ -2830,7 +3428,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q137591619"
+     "qid": "Q137591619",
+     "birthDate": "2002-04-18",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 182
     },
     {
      "name": "Giovanni Gómez",
@@ -2897,7 +3499,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q85785397"
+     "qid": "Q85785397",
+     "birthDate": "1998-09-29",
+     "posName": "goalkeeper"
     },
     {
      "name": "Leandro Allende",
@@ -2964,7 +3568,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q18719921"
+     "qid": "Q18719921",
+     "birthDate": "1992-06-30",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 184
     },
     {
      "name": "Fernando Fernández",
@@ -2976,7 +3584,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q18627175"
+     "qid": "Q18627175",
+     "birthDate": "1992-01-08",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 180
     },
     {
      "name": "César Ramírez",
@@ -2999,7 +3611,10 @@
      "other": "at Audax Italiano until 30 June 2027",
      "otherRaw": "at [[Audax Italiano]] until 30 June 2027",
      "captain": false,
-     "qid": "Q108336346"
+     "qid": "Q108336346",
+     "birthDate": "2003-03-28",
+     "natName": "Argentina",
+     "heightCm": 180
     },
     {
      "name": "Bruno Díaz",
@@ -3038,6 +3653,302 @@
    "clubQid": "Q605044"
   },
   {
+   "title": "Club Libertad",
+   "revid": 176653514,
+   "timestamp": "2026-12-08T09:02:27Z",
+   "players": [
+    {
+     "name": "Rodrigo Morínigo",
+     "wikiTitle": "Rodrigo Morínigo",
+     "number": "12",
+     "pos": "GK",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q85877169",
+     "birthDate": "1998-10-07",
+     "natName": "Paraguay",
+     "heightCm": 189
+    },
+    {
+     "name": "Iván Ramírez Segovia",
+     "wikiTitle": "Iván Ramírez Segovia",
+     "number": "2",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Robert Rojas Chávez",
+     "wikiTitle": "Robert Rojas Chávez",
+     "number": "3",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Néstor Giménez",
+     "wikiTitle": "Néstor Giménez",
+     "number": "4",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q28370750",
+     "birthDate": "1901-01-01",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 175
+    },
+    {
+     "name": "Diego Viera",
+     "wikiTitle": "Diego Viera",
+     "number": "5",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q5274839",
+     "birthDate": "1972-04-10",
+     "natName": "Uruguay",
+     "posName": "forward",
+     "heightCm": 188
+    },
+    {
+     "name": "Alan Benítez",
+     "wikiTitle": "Alan Benítez",
+     "number": "15",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q16297740",
+     "birthDate": "1994-01-25",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 147
+    },
+    {
+     "name": "Alexis Duarte",
+     "wikiTitle": "Alexis Duarte",
+     "number": "16",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q60842090",
+     "birthDate": "2000-03-12",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 185
+    },
+    {
+     "name": "Matías Espinoza",
+     "wikiTitle": "Matías Espinoza",
+     "number": "17",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q70411691",
+     "birthDate": "1997-09-19",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 179
+    },
+    {
+     "name": "Álvaro Campuzano",
+     "wikiTitle": "Álvaro Campuzano",
+     "number": "6",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q122557561",
+     "birthDate": "1995-06-12",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 185
+    },
+    {
+     "name": "Portland Timbers",
+     "wikiTitle": "Portland Timbers",
+     "number": "7",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q1031200"
+    },
+    {
+     "name": "Ceará Sporting Club",
+     "wikiTitle": "Ceará Sporting Club",
+     "number": "19",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q1052219"
+    },
+    {
+     "name": "Lucas Sanabria",
+     "wikiTitle": "Lucas Sanabria",
+     "number": "21",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q125690556"
+    },
+    {
+     "name": "Hernesto Caballero",
+     "wikiTitle": "Hernesto Caballero",
+     "number": "26",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q31232950",
+     "birthDate": "1991-04-09",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 183
+    },
+    {
+     "name": "Federico Carrizo",
+     "wikiTitle": "Federico Carrizo",
+     "number": "8",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q5857546",
+     "birthDate": "1991-05-17",
+     "natName": "Argentina",
+     "posName": "midfielder",
+     "heightCm": 170
+    },
+    {
+     "name": "Lorenzo Melgarejo",
+     "wikiTitle": "Lorenzo Melgarejo",
+     "number": "10",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q963953",
+     "birthDate": "1990-08-10",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 171
+    },
+    {
+     "name": "Iván Franco",
+     "wikiTitle": "Iván Franco",
+     "number": "18",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q50105172",
+     "birthDate": "2000-04-16",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 165
+    },
+    {
+     "name": "Hugo Fernández Martínez",
+     "wikiTitle": "Hugo Fernández Martínez",
+     "number": "20",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Rodrigo Villalba",
+     "wikiTitle": "Rodrigo Villalba",
+     "number": "24",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q23664912",
+     "birthDate": "1985-04-08",
+     "natName": "Argentina"
+    },
+    {
+     "name": "Marcelo Fernández Benítez",
+     "wikiTitle": "Marcelo Fernández Benítez",
+     "number": "28",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantel actual",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Nicolás Freire",
+     "wikiTitle": null,
+     "qid": "Q16236140",
+     "birthDate": "1994-02-18",
+     "number": null,
+     "pos": "",
+     "nat": "",
+     "section": "Wikidata (depuis 2026-05-01)",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "natName": "Argentina",
+     "posName": "defender",
+     "heightCm": 186
+    }
+   ],
+   "note": "liste de Wikipedia en espagnol (l'article anglais n'a pas d'effectif)",
+   "league": "par.1",
+   "group": "",
+   "clubQid": "Q848642"
+  },
+  {
    "title": "Club Nacional",
    "revid": 1391080662,
    "timestamp": "2026-12-12T06:23:40Z",
@@ -3052,7 +3963,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q20641268"
+     "qid": "Q20641268",
+     "birthDate": "1989-03-25",
+     "natName": "Paraguay",
+     "posName": "goalkeeper",
+     "heightCm": 187
     },
     {
      "name": "Mauro Coronel",
@@ -3097,7 +4012,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q3960958"
+     "qid": "Q3960958",
+     "birthDate": "1991-09-23",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 174
     },
     {
      "name": "Ignacio Bailone",
@@ -3109,7 +4028,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q20015879"
+     "qid": "Q20015879",
+     "birthDate": "1994-01-20",
+     "natName": "Argentina",
+     "posName": "forward",
+     "heightCm": 190
     },
     {
      "name": "Fabrizio Jara",
@@ -3121,7 +4044,8 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q132318093"
+     "qid": "Q132318093",
+     "birthDate": "2002-08-19"
     },
     {
      "name": "Hugo Adrián Benítez",
@@ -3144,7 +4068,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q31202463"
+     "qid": "Q31202463",
+     "birthDate": "1998-07-25",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 168
     },
     {
      "name": "Matías Almeida",
@@ -3189,7 +4117,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q3696464"
+     "qid": "Q3696464",
+     "birthDate": "1994-10-19",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 176
     },
     {
      "name": "Jordan Santacruz",
@@ -3256,7 +4188,8 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q106704985"
+     "qid": "Q106704985",
+     "birthDate": "2002-05-23"
     },
     {
      "name": "Carlos Espínola",
@@ -3279,7 +4212,11 @@
      "other": "captain",
      "otherRaw": "[[Captain (association football)|captain]]",
      "captain": true,
-     "qid": "Q152492"
+     "qid": "Q152492",
+     "birthDate": "1981-08-16",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 191
     },
     {
      "name": "Roberto Ramírez",
@@ -3302,7 +4239,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q47453547"
+     "qid": "Q47453547",
+     "birthDate": "1997-02-25",
+     "natName": "Paraguay",
+     "posName": "midfielder"
     },
     {
      "name": "Alejandro Samudio",
@@ -3336,7 +4276,11 @@
      "other": "vice-captain",
      "otherRaw": "[[Captain (association football)#Vice-captain|vice-captain]]",
      "captain": true,
-     "qid": "Q60735377"
+     "qid": "Q60735377",
+     "birthDate": "1996-04-05",
+     "natName": "Paraguay",
+     "posName": "goalkeeper",
+     "heightCm": 189
     },
     {
      "name": "Mauricio Cabrera",
@@ -3359,7 +4303,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q923326"
+     "qid": "Q923326",
+     "birthDate": "1990-07-25",
+     "natName": "Paraguay",
+     "posName": "wing half"
     },
     {
      "name": "Franco Pelozo",
@@ -3398,7 +4345,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q18020415"
+     "qid": "Q18020415",
+     "birthDate": "1993-04-21",
+     "natName": "Paraguay",
+     "posName": "goalkeeper",
+     "heightCm": 191
     },
     {
      "name": "Bryan Bentaberry",
@@ -3421,7 +4372,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q2642525"
+     "qid": "Q2642525",
+     "birthDate": "1994-01-10",
+     "natName": "New Zealand",
+     "posName": "forward",
+     "heightCm": 179
     },
     {
      "name": "Juan Fernando Alfaro",
@@ -3444,7 +4399,11 @@
      "other": "captain",
      "otherRaw": "[[Captain (association football)|captain]]",
      "captain": true,
-     "qid": "Q2478579"
+     "qid": "Q2478579",
+     "birthDate": "1990-05-22",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 174
     },
     {
      "name": "Fernando Cardozo",
@@ -3456,7 +4415,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q30061435"
+     "qid": "Q30061435",
+     "birthDate": "2001-02-08",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 173
     },
     {
      "name": "Alex Franco",
@@ -3479,7 +4442,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q14592575"
+     "qid": "Q14592575",
+     "birthDate": "1990-10-12",
+     "natName": "Paraguay",
+     "posName": "attacker",
+     "heightCm": 187
     },
     {
      "name": "Derlis González",
@@ -3491,7 +4458,11 @@
      "other": "vice-captain",
      "otherRaw": "[[Captain (association football)#Vice-captain|vice-captain]]",
      "captain": true,
-     "qid": "Q2511522"
+     "qid": "Q2511522",
+     "birthDate": "1994-03-20",
+     "natName": "Argentina",
+     "posName": "Portero",
+     "heightCm": 172
     },
     {
      "name": "Sebastián Ferreira",
@@ -3503,7 +4474,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q30122644"
+     "qid": "Q30122644",
+     "birthDate": "1998-02-13",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 180
     },
     {
      "name": "Sebastián Lentinelly",
@@ -3515,7 +4490,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q62071496"
+     "qid": "Q62071496",
+     "birthDate": "1997-08-07",
+     "posName": "goalkeeper",
+     "heightCm": 186
     },
     {
      "name": "Lucas Verza",
@@ -3549,7 +4527,11 @@
      "other": "Athletico-PR]]",
      "otherRaw": "{{small|on loan from [[Club Athletico Paranaense|Athletico-PR]]}}",
      "captain": false,
-     "qid": "Q115952095"
+     "qid": "Q115952095",
+     "birthDate": "2000-10-20",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 180
     },
     {
      "name": "Javier Domínguez",
@@ -3572,7 +4554,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q86878740"
+     "qid": "Q86878740",
+     "birthDate": "2000-02-22",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 173
     },
     {
      "name": "Sebastián Quintana",
@@ -3595,7 +4581,11 @@
      "other": "Fluminense]]",
      "otherRaw": "{{small|on loan from [[Fluminense FC|Fluminense]]}}",
      "captain": false,
-     "qid": "Q124805566"
+     "qid": "Q124805566",
+     "birthDate": "2004-02-09",
+     "natName": "Paraguay",
+     "posName": "attacking midfielder",
+     "heightCm": 178
     },
     {
      "name": "Eduardo Delmas",
@@ -3629,7 +4619,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q61659838"
+     "qid": "Q61659838",
+     "birthDate": "1999-02-05",
+     "natName": "Paraguay",
+     "posName": "midfielder"
     },
     {
      "name": "Esteban Matus",
@@ -3641,7 +4634,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q132129889"
+     "qid": "Q132129889",
+     "birthDate": "2002-02-12",
+     "natName": "Chile",
+     "heightCm": 170
     },
     {
      "name": "Tiago Caballero",
@@ -3664,7 +4660,11 @@
      "other": "Racing]]",
      "otherRaw": "{{small|on loan from [[Racing Club de Avellaneda|Racing]]}}",
      "captain": false,
-     "qid": "Q38807051"
+     "qid": "Q38807051",
+     "birthDate": "1996-03-30",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 176
     },
     {
      "name": "Raúl Cáceres",
@@ -3676,7 +4676,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q3930827"
+     "qid": "Q3930827",
+     "birthDate": "1991-09-18",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 180
     },
     {
      "name": "César Miño",
@@ -3688,7 +4692,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q114656337"
+     "qid": "Q114656337",
+     "birthDate": "2007-05-31",
+     "natName": "Paraguay",
+     "heightCm": 176
     },
     {
      "name": "Iván Leguizamón",
@@ -3700,7 +4707,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q117069386"
+     "qid": "Q117069386",
+     "birthDate": "2002-07-03",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 174
     },
     {
      "name": "Alan Rodríguez",
@@ -3712,7 +4723,10 @@
      "other": "on loan from Rosario Central",
      "otherRaw": "{{small|on loan from [[Rosario Central]]}}",
      "captain": false,
-     "qid": "Q60842103"
+     "qid": "Q60842103",
+     "birthDate": "2000-08-15",
+     "natName": "Paraguay",
+     "posName": "defender"
     },
     {
      "name": "Braian Romero",
@@ -3724,7 +4738,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q19060912"
+     "qid": "Q19060912",
+     "birthDate": "1991-06-15",
+     "natName": "Argentina",
+     "posName": "forward",
+     "heightCm": 175
     },
     {
      "name": "Pedro Zarza",
@@ -3769,7 +4787,10 @@
      "other": "Athletico-PR]]",
      "otherRaw": "{{small|on loan from [[Club Athletico Paranaense|Athletico-PR]]}}",
      "captain": false,
-     "qid": "Q120266554"
+     "qid": "Q120266554",
+     "birthDate": "2002-01-14",
+     "natName": "Paraguay",
+     "heightCm": 170
     },
     {
      "name": "Pedro González",
@@ -3836,7 +4857,10 @@
      "other": "Guaraní]] until 31 December 2026",
      "otherRaw": "{{small|at [[Club Guaraní|Guaraní]] until 31 December 2026}}",
      "captain": false,
-     "qid": "Q111518227"
+     "qid": "Q111518227",
+     "birthDate": "2001-11-10",
+     "natName": "Paraguay",
+     "heightCm": 170
     },
     {
      "name": "Luis Abreu",
@@ -3859,7 +4883,11 @@
      "other": "at Deportivo Riestra until 31 December 2027",
      "otherRaw": "{{small|at [[Deportivo Riestra]] until 31 December 2027}}",
      "captain": false,
-     "qid": "Q42891233"
+     "qid": "Q42891233",
+     "birthDate": "1998-01-19",
+     "natName": "Paraguay",
+     "posName": "goalkeeper",
+     "heightCm": 190
     },
     {
      "name": "Axel Alfonzo",
@@ -3871,7 +4899,9 @@
      "other": "Limache]] until 31 December 2026",
      "otherRaw": "{{small|at [[Deportes Limache|Limache]] until 31 December 2026}}",
      "captain": false,
-     "qid": "Q133826129"
+     "qid": "Q133826129",
+     "birthDate": "2004-05-07",
+     "natName": "Paraguay"
     },
     {
      "name": "Erik López",
@@ -3883,7 +4913,11 @@
      "other": "Municipal]] until 31 December 2026",
      "otherRaw": "{{small|at [[C.S.D. Municipal|Municipal]] until 31 December 2026}}",
      "captain": false,
-     "qid": "Q68159439"
+     "qid": "Q68159439",
+     "birthDate": "2001-11-27",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 176
     },
     {
      "name": "Faustino Barone",
@@ -3895,7 +4929,10 @@
      "other": "at Sportivo Trinidense until 31 December 2026",
      "otherRaw": "{{small|at [[Sportivo Trinidense]] until 31 December 2026}}",
      "captain": false,
-     "qid": "Q119980429"
+     "qid": "Q119980429",
+     "birthDate": "2006-05-11",
+     "natName": "Uruguay",
+     "heightCm": 181
     }
    ],
    "templates": [
@@ -3962,7 +4999,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q102183790"
+     "qid": "Q102183790",
+     "birthDate": "2001-05-16",
+     "natName": "Argentina"
     },
     {
      "name": "Hugo Benítez",
@@ -4073,7 +5112,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q17632888"
+     "qid": "Q17632888",
+     "birthDate": "1995-10-07",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 182
     },
     {
      "name": "Carlos Favero",
@@ -4129,7 +5172,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q101178602"
+     "qid": "Q101178602",
+     "birthDate": "2000-11-15",
+     "natName": "Argentina",
+     "posName": "midfielder"
     },
     {
      "name": "Fabián Franco",
@@ -4185,7 +5231,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q55810411"
+     "qid": "Q55810411",
+     "birthDate": "1992-06-28",
+     "natName": "Paraguay",
+     "posName": "centre-back",
+     "heightCm": 176
     },
     {
      "name": "Ariel Ávalos",
@@ -4274,7 +5324,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q5662936"
+     "qid": "Q5662936",
+     "birthDate": "1992-10-14",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 185
     }
    ],
    "templates": [
@@ -4369,7 +5423,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q111754536"
+     "qid": "Q111754536",
+     "birthDate": "2004-01-15",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 172
     },
     {
      "name": "Aldo Maiz",
@@ -4381,7 +5439,10 @@
      "other": "on loan from Defensa y Justicia",
      "otherRaw": "on loan from [[Defensa y Justicia]]",
      "captain": false,
-     "qid": "Q65956665"
+     "qid": "Q65956665",
+     "birthDate": "2000-08-27",
+     "posName": "midfielder",
+     "heightCm": 172
     },
     {
      "name": "Walter González",
@@ -4393,7 +5454,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q18719754"
+     "qid": "Q18719754",
+     "birthDate": "1995-05-21",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 175
     },
     {
      "name": "Giovanni Bogado",
@@ -4405,7 +5470,11 @@
      "other": "on loan from Rosario Central",
      "otherRaw": "on loan from [[Rosario Central]]",
      "captain": false,
-     "qid": "Q30061340"
+     "qid": "Q30061340",
+     "birthDate": "2001-09-16",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 179
     },
     {
      "name": "Óscar Ruiz",
@@ -4417,7 +5486,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q18637933"
+     "qid": "Q18637933",
+     "birthDate": "1991-05-14",
+     "natName": "Paraguay",
+     "posName": "wing half",
+     "heightCm": 173
     },
     {
      "name": "Francisco Mongelos",
@@ -4473,7 +5546,10 @@
      "other": "on loan from CA Huracán",
      "otherRaw": "on loan from [[Club Atlético Huracán|CA Huracán]]",
      "captain": false,
-     "qid": "Q122173489"
+     "qid": "Q122173489",
+     "birthDate": "2001-03-23",
+     "natName": "Paraguay",
+     "heightCm": 183
     },
     {
      "name": "Iván Maggi",
@@ -4485,7 +5561,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q76760521"
+     "qid": "Q76760521",
+     "birthDate": "1999-06-14",
+     "natName": "Argentina",
+     "posName": "forward"
     },
     {
      "name": "Marcelo Ojeda",
@@ -4508,7 +5587,8 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q105758914"
+     "qid": "Q105758914",
+     "birthDate": "2002-01-22"
     },
     {
      "name": "Alexis Cantero",
@@ -4520,7 +5600,11 @@
      "other": "on loan from Club Olimpia",
      "otherRaw": "on loan from [[Club Olimpia]]",
      "captain": false,
-     "qid": "Q116284858"
+     "qid": "Q116284858",
+     "birthDate": "2003-02-05",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 175
     },
     {
      "name": "Samuel Beltrán",
@@ -4598,7 +5682,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q20872122"
+     "qid": "Q20872122",
+     "birthDate": "1995-01-15",
+     "natName": "Argentina",
+     "posName": "forward",
+     "heightCm": 172
     },
     {
      "name": "Angel Espinola",
@@ -4703,7 +5791,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q37231"
+     "qid": "Q37231",
+     "birthDate": "1987-10-15",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 175
     },
     {
      "name": "Luis de la Cruz",
@@ -4715,7 +5807,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q21005566"
+     "qid": "Q21005566",
+     "birthDate": "1991-03-23",
+     "natName": "Paraguay",
+     "posName": "goalkeeper"
     },
     {
      "name": "Oscar Giménez",
@@ -4738,7 +5833,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q27901938"
+     "qid": "Q27901938",
+     "birthDate": "1994-03-25",
+     "natName": "Argentina",
+     "posName": "forward",
+     "heightCm": 178
     },
     {
      "name": "Luis Abreu",
@@ -4772,7 +5871,10 @@
      "other": "on loan from Club Olimpia",
      "otherRaw": "{{small|on loan from [[Club Olimpia]]}}",
      "captain": false,
-     "qid": "Q119980429"
+     "qid": "Q119980429",
+     "birthDate": "2006-05-11",
+     "natName": "Uruguay",
+     "heightCm": 181
     },
     {
      "name": "Sergio Mendoza",
@@ -4817,7 +5919,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q17364536"
+     "qid": "Q17364536",
+     "birthDate": "1992-10-06",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 183
     },
     {
      "name": "Alan Cano",
@@ -4840,7 +5946,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q61953880"
+     "qid": "Q61953880",
+     "birthDate": "1990-06-04",
+     "posName": "forward"
     },
     {
      "name": "Gustavo Viera",
@@ -4852,7 +5960,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q19578192"
+     "qid": "Q19578192",
+     "birthDate": "1995-08-28",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 175
     },
     {
      "name": "Junior Gamarra",
@@ -4875,7 +5987,11 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q5202516"
+     "qid": "Q5202516",
+     "birthDate": "1990-05-22",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 176
     },
     {
      "name": "Fabrizio Baruja",
@@ -4898,7 +6014,10 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q63818369"
+     "qid": "Q63818369",
+     "birthDate": "1999-02-20",
+     "natName": "Argentina",
+     "posName": "defender"
     },
     {
      "name": "Tomás Rayer",
@@ -4965,7 +6084,9 @@
      "other": "",
      "otherRaw": "",
      "captain": false,
-     "qid": "Q108055520"
+     "qid": "Q108055520",
+     "birthDate": "2000-12-11",
+     "heightCm": 179
     },
     {
      "name": "Ronaldo Báez",
@@ -4988,7 +6109,9 @@
      "other": "at Deportes Concepción until 30 June 2027",
      "otherRaw": "at [[Deportes Concepción (Chile)|Deportes Concepción]] until 30 June 2027",
      "captain": false,
-     "qid": "Q60840381"
+     "qid": "Q60840381",
+     "birthDate": "2000-04-24",
+     "natName": "Paraguay"
     }
    ],
    "templates": [
@@ -5003,13 +6126,414 @@
    "league": "par.1",
    "group": "",
    "clubQid": "Q2980011"
+  },
+  {
+   "title": "Club Atlético Tembetary",
+   "revid": 176656868,
+   "timestamp": "2026-12-08T15:05:01Z",
+   "players": [
+    {
+     "name": "Club Atlético Lanús",
+     "wikiTitle": "Club Atlético Lanús",
+     "number": "1",
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q324589"
+    },
+    {
+     "name": "Club Deportivo Santaní",
+     "wikiTitle": "Club Deportivo Santaní",
+     "number": "12",
+     "pos": "GK",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Club Deportivo Santaní",
+     "wikiTitle": "Club Deportivo Santaní",
+     "number": "3",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Sportivo Luqueño",
+     "wikiTitle": "Sportivo Luqueño",
+     "number": "4",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q602515"
+    },
+    {
+     "name": "Club Atlético 3 de Febrero",
+     "wikiTitle": "Club Atlético 3 de Febrero",
+     "number": "5",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q2134801"
+    },
+    {
+     "name": "Club Sol de América",
+     "wikiTitle": "Club Sol de América (Asunción)",
+     "number": "22",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q39074113"
+    },
+    {
+     "name": "Rolando García Guerreño",
+     "wikiTitle": "Rolando García Guerreño",
+     "number": "24",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q3940270",
+     "birthDate": "1990-02-10",
+     "natName": "Paraguay",
+     "posName": "defender",
+     "heightCm": 183
+    },
+    {
+     "name": "Club Sol de América",
+     "wikiTitle": "Club Sol de América (Asunción)",
+     "number": "26",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q39074113"
+    },
+    {
+     "name": "Club Sportivo Trinidense",
+     "wikiTitle": "Club Sportivo Trinidense",
+     "number": "29",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q2980011"
+    },
+    {
+     "name": "Nicolás Malvacio",
+     "wikiTitle": "Nicolás Malvacio",
+     "number": "33",
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Club Atlético Peñarol",
+     "wikiTitle": "Club Atlético Peñarol",
+     "number": null,
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q16320"
+    },
+    {
+     "name": "Resistencia Sport Club",
+     "wikiTitle": "Resistencia Sport Club",
+     "number": null,
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q7315634"
+    },
+    {
+     "name": "Club Atlético Progreso",
+     "wikiTitle": "Club Atlético Progreso",
+     "number": null,
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q420106"
+    },
+    {
+     "name": "Club Olimpia",
+     "wikiTitle": "Club Olimpia",
+     "number": "6",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q604589"
+    },
+    {
+     "name": "Club Sol de América",
+     "wikiTitle": "Club Sol de América (Asunción)",
+     "number": "8",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q39074113"
+    },
+    {
+     "name": "Resistencia Sport Club",
+     "wikiTitle": "Resistencia Sport Club",
+     "number": "11",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q7315634"
+    },
+    {
+     "name": "Club Atlético 3 de Febrero",
+     "wikiTitle": "Club Atlético 3 de Febrero",
+     "number": "15",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q2134801"
+    },
+    {
+     "name": "Club Atlético Talleres",
+     "wikiTitle": "Club Atlético Talleres (Córdoba)",
+     "number": "19",
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q1022939"
+    },
+    {
+     "name": "Willian Candia",
+     "wikiTitle": "Willian Candia",
+     "number": "20",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q16648115",
+     "birthDate": "1993-03-27",
+     "natName": "Paraguay",
+     "posName": "midfielder",
+     "heightCm": 172
+    },
+    {
+     "name": "Club Atlético Independiente",
+     "wikiTitle": "Club Atlético Independiente",
+     "number": "21",
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q214978"
+    },
+    {
+     "name": "Rodrigo Rojas",
+     "wikiTitle": "Rodrigo Rojas",
+     "number": "23",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q108500142"
+    },
+    {
+     "name": "Marcos Riveros",
+     "wikiTitle": "Marcos Riveros",
+     "number": "28",
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q3846658",
+     "birthDate": "1988-09-04",
+     "natName": "Paraguay",
+     "posName": "midfielder"
+    },
+    {
+     "name": "Club Deportivo Santaní",
+     "wikiTitle": "Club Deportivo Santaní",
+     "number": null,
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Club Deportivo Santaní",
+     "wikiTitle": "Club Deportivo Santaní",
+     "number": null,
+     "pos": "MF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Aaron Spetale",
+     "wikiTitle": "Aaron Spetale",
+     "number": "9",
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Club Nacional",
+     "wikiTitle": "Club Nacional (Paraguay)",
+     "number": "10",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q603101"
+    },
+    {
+     "name": "Club Atlético Boca Unidos",
+     "wikiTitle": "Club Atlético Boca Unidos",
+     "number": "14",
+     "pos": "FW",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q2602791"
+    },
+    {
+     "name": "Darío Lezcano",
+     "wikiTitle": "Darío Lezcano",
+     "number": "25",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q1165954",
+     "birthDate": "1990-06-30",
+     "natName": "Paraguay",
+     "posName": "forward",
+     "heightCm": 178
+    },
+    {
+     "name": "Marcelo González Cabral",
+     "wikiTitle": "Marcelo González Cabral",
+     "number": "40",
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false
+    },
+    {
+     "name": "Iván Cazal",
+     "wikiTitle": "Iván Cazal",
+     "number": null,
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q104840287",
+     "birthDate": "1999-03-22"
+    },
+    {
+     "name": "Club Rubio Ñu",
+     "wikiTitle": "Club Rubio Ñu",
+     "number": null,
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q603085"
+    },
+    {
+     "name": "Club Olimpia",
+     "wikiTitle": "Club Olimpia",
+     "number": null,
+     "pos": "DF",
+     "nat": "",
+     "section": "Plantilla 2025",
+     "other": "",
+     "otherRaw": "",
+     "captain": false,
+     "qid": "Q604589"
+    }
+   ],
+   "note": "liste de Wikipedia en espagnol (l'article anglais n'a pas d'effectif)",
+   "league": "par.1",
+   "group": "",
+   "clubQid": "Q5136147"
   }
  ],
  "problems": [
-  "par.1 : pas d'effectif lu pour Recoleta FC",
-  "par.1 : pas d'effectif lu pour Club General Caballero (Juan León Mallorquín)",
-  "par.1 : pas d'effectif lu pour Club Libertad",
-  "par.1 : pas d'effectif lu pour Club Atlético Tembetary"
+  "par.1 : pas d'effectif lu pour Recoleta FC"
  ],
  "incomplete": [],
  "source": "Wikipedia (anglais), sections « Current squad », licence CC BY-SA 4.0",

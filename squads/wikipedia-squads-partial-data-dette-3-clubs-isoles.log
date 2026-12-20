@@ -1,23 +1,27 @@
 europe : clubs directs -> 3 clubs
   HJK Helsinki : 46 joueurs
   Qarabağ FK : 57 joueurs
+sparql Q723476 (essai 0): HTTP Error 502: Bad Gateway
   PFC Ludogorets Razgrad : 32 joueurs
+sparql Q1339086 (essai 0): HTTP Error 429: Too Many Requests
 par.1 : 2025 Paraguayan Primera División season -> 12 clubs
   Club 2 de Mayo : 32 joueurs
   Cerro Porteño : 41 joueurs
   aucun joueur lu dans Recoleta FC (revid 1388053903) ; modeles vus : ["Infobox football club|name = Recoleta|image = Recoleta FC.svg|full_name = Recoleta Football Club|nickname = ''Los Canarios'', ''Los Funebreros''"]
   aucun joueur lu dans Club General Caballero (Juan León Mallorquín) (revid 1388172893) ; modeles vus : ['Infobox football club|name = General Caballero JLM|image = Club General Caballero (Juan León Mallorquín).svg|image_size =|full_name = Club General Bernardino Caballero']
+  Club General Caballero (Juan León Mallorquín) : 11 joueurs
   Club Guaraní : 36 joueurs
   modele transclus Template:Club Libertad squad : 3983 car., debut : {{Fs2 | name = Club Libertad squad | teamname = Club Libertad | bgcolor = white | textcolor = black | bordercolor = black | format = {{{format|navbox}}} | date = 3 August 2026 | references = | list = {{Fs2 start | format={{
-  aucun joueur lu dans Club Libertad (revid 1387971282) ; modeles vus : ['Fs2|name        = Club Libertad squad|teamname    = Club Libertad|bgcolor     = white|textcolor   = black', 'Club Libertad squad|format=table']
+  aucun joueur lu dans Club Libertad (revid 1387971282) ; modeles vus : ['Fs2|name        = Club Libertad squad|teamname    = Club Libertad|bgcolor     = white|textcolor   = black', 'Fs2 start|format={{{format|navbox}}}<!--start of 1st column for table-', 'Fs2 mid|format={{{format|navbox}}}<!--start of 2nd column for table-', 'Fs2 end|format={{{format|navbox}}}', 'Fs2 manager|format={{{format|navbox}}}|nat=PAR|first=Nelson|last=Valdez', 'Club Libertad squad|format=table']
+  Club Libertad : 19 joueurs
+    arrivees Wikidata : 1
   Club Nacional : 29 joueurs
   Club Olimpia : 44 joueurs
+sparql Q604589 (essai 0): HTTP Error 429: Too Many Requests
   Sportivo Ameliano : 32 joueurs
   Sportivo Luqueño : 28 joueurs
   Sportivo Trinidense : 32 joueurs
   aucun joueur lu dans Club Atlético Tembetary (revid 1387996234) ; modeles vus : ["Infobox football club|image    = [[Image:Club tembetary.jpg|150px|C. A. Tembetary]|name     = Tembetary|full_name = Club Atlético Tembetary|nickname = ''Los Rojiverdes''<small> (''The Red and Greens''"]
+  Club Atlético Tembetary : 32 joueurs
 PROBLEME par.1 : pas d'effectif lu pour Recoleta FC
-PROBLEME par.1 : pas d'effectif lu pour Club General Caballero (Juan León Mallorquín)
-PROBLEME par.1 : pas d'effectif lu pour Club Libertad
-PROBLEME par.1 : pas d'effectif lu pour Club Atlético Tembetary
-11 clubs, 4 problemes
+14 clubs, 1 problemes
