@@ -4,6 +4,15 @@ name: squad-sync
 # Declenchement : workflow_dispatch ou push d'une branche squadsync/**. Ne pas lancer en meme temps que wikipedia-squads.
 on:
   workflow_dispatch:
+    inputs:
+      extra:
+        description: "Releves supplementaires de data/open-data:squads/ (noms sans .json, separes par des espaces), fusionnes avec wikipedia-squads.json"
+        required: false
+        default: ""
+      extra_leagues:
+        description: "Si extra est renseigne : ids de championnats gardes dans ces releves (separes par des espaces) ; vide = tous"
+        required: false
+        default: ""
   push:
     branches: ['squadsync/**']
 permissions:
@@ -19,6 +28,23 @@ jobs:
           mkdir -p out
           git fetch -q origin data/open-data
           for f in wikipedia-squads resolved resolved2; do git show origin/data/open-data:squads/$f.json > out/$f.json; done
+          EXTRA="${{ inputs.extra }}"; KEEP="${{ inputs.extra_leagues }}"
+          if [ -n "$EXTRA" ]; then
+            for f in $EXTRA; do git show origin/data/open-data:squads/$f.json > out/extra-$f.json; done
+            python3 - "$KEEP" out/extra-*.json <<'PY'
+          import json, sys
+          keep = sys.argv[1].split()
+          for f in sys.argv[2:]:
+              d = json.load(open(f, encoding="utf-8"))
+              if keep:
+                  d["clubs"] = [c for c in d["clubs"] if c.get("league") in keep]
+                  d["leagues"] = {k: v for k, v in d["leagues"].items() if k in keep}
+              json.dump(d, open(f, "w", encoding="utf-8"), ensure_ascii=False)
+              print(f, len(d["clubs"]), "clubs gardes")
+          PY
+            python3 tools/OpenData/merge_squads.py out/merged.json out/wikipedia-squads.json out/extra-*.json
+            mv out/merged.json out/wikipedia-squads.json
+          fi
       - name: SquadSync (arrivants, deplacements)
         run: |
           A=unity/Touchline/Assets/Touchline

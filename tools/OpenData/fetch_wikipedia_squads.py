@@ -28,6 +28,9 @@ CLUB_HINTS = {  # ville (premier lien du tableau de saison) -> article du club
     "Palermo": "Palermo FC", "Bolzano": "FC S\u00fcdtirol", "Spiesen-Elversberg": "SV Elversberg", "Wolfsburg": "VfL Wolfsburg", "Osnabr\u00fcck": "VfL Osnabr\u00fcck",
     "Gelsenkirchen": "FC Schalke 04", "Arouca, Portugal": "F.C. Arouca", "Funchal": "C.S. Mar\u00edtimo", "The Hague": "ADO Den Haag",
 }
+DIRECT = {  # dette-3 : clubs sans article de saison dans LEAGUES (vivier non jouable "europe") ; une liste de titres candidats par club, essayes dans l'ordre
+    "europe": [["HJK Helsinki"], ["Qaraba\u011f FK"], ["PFC Ludogorets Razgrad"]],
+}
 API = "https://en.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
 CACHE_PATH = os.environ.get("SQUAD_CACHE", "cache/squads-cache.json")   # reprise : un club deja lu aujourd'hui n'est pas relu
@@ -181,6 +184,7 @@ def club_squad_uncached(title):
         seen = []
         pl = parse_squad(tx, seen)
         if pl: return {"title": title, "revid": revid, "timestamp": ts, "players": pl, "templates": seen[:40]}
+    sys.stderr.write("  aucun joueur lu dans %s (revid %s) ; modeles vus : %s\n" % (title, revid, seen[:8] if texts else []))
     return {"title": title, "revid": revid, "timestamp": ts, "players": []}
 
 def season_clubs(league_title):
@@ -403,7 +407,7 @@ def main():
     except Exception: cache = {}
     result["incomplete"] = []
     for lg in want:
-        page, titles, groups = season_clubs(LEAGUES[lg])
+        page, titles, groups = ("clubs directs", DIRECT[lg], {}) if lg in DIRECT else season_clubs(LEAGUES[lg])
         result["leagues"][lg] = {"seasonPage": page, "clubPages": [c[0] for c in titles]}
         sys.stderr.write("%s : %s -> %d clubs\n" % (lg, page, len(titles)))
         if not titles: result["problems"].append("%s : aucun club lu dans %s" % (lg, page))
