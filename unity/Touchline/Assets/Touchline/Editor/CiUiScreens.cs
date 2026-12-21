@@ -109,6 +109,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-tactics-redesign",StringComparison.Ordinal))return BuildTacticsRedesignSteps();
             if(Path.GetFileName(Output).StartsWith("ui-match-story",StringComparison.Ordinal))return BuildMatchStorySteps();
             if(Path.GetFileName(Output).StartsWith("ui-donnees",StringComparison.Ordinal))return BuildDataCenterSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-fiche",StringComparison.Ordinal))return BuildFicheSteps();
             if(Path.GetFileName(Output).StartsWith("ui-ux",StringComparison.Ordinal))return BuildUxSteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
@@ -297,6 +298,31 @@ namespace Touchline.Editor
         }
         // Pages de l'ergonomie : bureau avec fiche de match et raccourcis, effectif, Direction (7 onglets), Statistiques, fiche joueur (onglets).
         // Messagerie à plat, puces de filtre, effectif touchable et noms cliquables (correctifs UX).
+        // Résolutions réelles du Galaxy Z Fold (capture de l'appareil : 2208x1670 déplié) : déplié, plié portrait, plié paysage.
+        static readonly (string tag,int width,int height)[] DeviceScreens={("reel",2208,1670),("plie-reel",904,2316),("paysage",2316,904)};
+        const float MinProfileBodyShare=.5f,MinProfileBodyShareWide=.55f; // part minimale de la hauteur d'écran pour la zone de contenu des onglets
+        static float ShareOfScreen(string elementName){var e=Root.Q(elementName);if(e==null)throw new Exception("Zone absente : "+elementName);return e.worldBound.height/Root.worldBound.height;}
+        static void RequireShare(string label,string elementName,float minimum)
+        {
+            float share=ShareOfScreen(elementName);audit.AppendLine("   AUDIT "+label+" : "+elementName+" = "+(share*100).ToString("0.0",CultureInfo.InvariantCulture)+" % de la hauteur (minimum "+(minimum*100).ToString("0",CultureInfo.InvariantCulture)+" %)");
+            if(share<minimum)throw new Exception(label+" : zone "+elementName+" trop basse ("+(share*100).ToString("0.0",CultureInfo.InvariantCulture)+" % < "+(minimum*100).ToString("0",CultureInfo.InvariantCulture)+" %)");
+        }
+        static List<Action> BuildFicheSteps()
+        {
+            var list=new List<Action>();string playerId=null,clubId=null;
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);playerId=App.Database.players.FirstOrDefault(p=>p.name=="Amine Harit")?.id??App.Database.Squad(c.club)[0].id;clubId=App.Database.clubs.First(x=>x.playable&&x.id!=c.club).id;});
+            foreach(var s in DeviceScreens){var screen=s;bool wide=screen.tag=="reel";float minimum=wide?MinProfileBodyShareWide:MinProfileBodyShare;
+                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Club");});
+                foreach(var tab in new[]{"Vue d’ensemble","Attributs","Statistiques"}){var t=tab;
+                    list.Add(()=>{SetField("profileStartTab",t);App.PlayerProfile(playerId);});
+                    list.Add(()=>{Capture(screen.tag+"-fiche-"+t.Replace(" ","-").Replace("’",""));RequireShare("Fiche joueur "+screen.tag+" "+t,"profile-body",minimum);});
+                    list.Add(()=>Call("CloseModal"));}
+                list.Add(()=>Call("ClubProfile",clubId));
+                list.Add(()=>{Capture(screen.tag+"-fiche-club");});
+                list.Add(()=>Call("CloseModal"));
+            }
+            audit.AppendLine("Parcours ciblé : fiche joueur (3 onglets) et fiche club aux résolutions réelles du Fold, avec contrôle de la hauteur de la zone de contenu.");return list;
+        }
         static List<Action> BuildUxSteps()
         {
             var list=new List<Action>();string playerId=null;
