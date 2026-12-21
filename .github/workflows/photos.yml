@@ -1,0 +1,55 @@
+name: photos
+# Photos de joueurs, stades et villes (Wikidata CC0 + Wikimedia Commons, licences libres). Un seul workflow Wikimedia a la fois.
+# Declenchement : push d'une branche photos/** ou workflow_dispatch. Resultat : branche data/photos-<run>, a recopier dans StreamingAssets/Photos.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['photos/**']
+permissions:
+  contents: write
+concurrency:
+  group: wikimedia-api
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: data/open-data
+          path: od
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: photos-cache-${{ github.run_id }}
+          restore-keys: photos-cache-
+      - name: Reprise du cache SPARQL d'une execution precedente (facultatif)
+        run: |
+          git fetch -q origin data/photos-50759748678:refs/remotes/seed 2>/dev/null && git archive refs/remotes/seed cache | tar -x || true
+          ls cache 2>/dev/null | wc -l
+      - run: pip install pillow
+      - run: cd tools/OpenData && python3 -m unittest test_fetch_photos
+      - name: Recuperer les photos
+        run: |
+          mkdir -p out
+          python3 tools/OpenData/fetch_photos.py unity/Touchline/Assets/Touchline/Resources/Data/database.json od out --max-minutes 300 2>&1 | tee out/photos.log | tail -60
+          ls -l out | head -30
+      - name: Publier sur data/photos-run
+        if: always()
+        run: |
+          B="data/photos-${{ github.run_id }}"
+          git config user.name open-data-bot; git config user.email open-data-bot@users.noreply.github.com
+          mkdir -p "$RUNNER_TEMP/pub"; cp out/*.bin out/photos-index.txt out/report.md out/photos.log out/entities.json "$RUNNER_TEMP/pub/" 2>/dev/null || true
+          git checkout -q --orphan "$B"; git rm -rfq . >/dev/null 2>&1 || true; git clean -fdxq
+          cp "$RUNNER_TEMP"/pub/* . 2>/dev/null || true
+          git add -A; git commit -qm "photos ${{ github.run_id }}"; git push -q origin "$B"
+          echo "branche : $B"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: photos-report
+          path: |
+            out/report.md
+            out/photos.log

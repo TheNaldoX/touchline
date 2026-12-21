@@ -101,6 +101,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSnapshotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-dashboard-results-",StringComparison.Ordinal))return BuildDashboardResultsSteps();
             if(Path.GetFileName(Output).StartsWith("ui-ergo-pages",StringComparison.Ordinal))return BuildErgoPagesSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-photos",StringComparison.Ordinal))return BuildPhotoSteps();
             if(Path.GetFileName(Output).StartsWith("ui-management-depth",StringComparison.Ordinal))return BuildManagementDepthSteps();
             if(Path.GetFileName(Output).StartsWith("ui-match-life",StringComparison.Ordinal))return BuildMatchLifeSteps();
             if(Path.GetFileName(Output).StartsWith("ui-national",StringComparison.Ordinal))return BuildNationalSteps();
@@ -320,6 +321,31 @@ namespace Touchline.Editor
                 list.Add(()=>{Call("Navigate","Club");});
             }
             audit.AppendLine("Scénario UX : messagerie (puces, sections, actions directes), effectif, statistiques.");return list;
+        }
+        // Photos : fiche joueur et fiche club avec photo, puis sans photo (repli), plié et déplié ; écran des crédits.
+        static List<Action> BuildPhotoSteps()
+        {
+            var list=new List<Action>();string withPlayer=null,withoutPlayer=null,withClub=null,withoutClub=null;
+            list.Add(()=>{
+                var index=PhotoArchive.Index;audit.AppendLine("Index photos : "+index.CountOf(PhotoEntry.PlayerKind)+" joueurs, "+index.CountOf(PhotoEntry.StadiumKind)+" stades, "+index.CountOf(PhotoEntry.CityKind)+" villes, rejetées "+index.Rejected);
+                App.Career.EnsureWorld(App.Database);
+                withPlayer=App.Database.players.FirstOrDefault(p=>index.Player(p.id)!=null&&p.team!="retired")?.id;
+                withoutPlayer=App.Database.players.FirstOrDefault(p=>index.Player(p.id)==null&&p.team!="retired")?.id;
+                withClub=App.Database.clubs.FirstOrDefault(c=>c.playable&&index.Stadium(c.id)!=null&&index.City(c.id)!=null)?.id;
+                withoutClub=App.Database.clubs.FirstOrDefault(c=>c.playable&&index.Stadium(c.id)==null&&index.City(c.id)==null)?.id;
+                audit.AppendLine("Joueur avec photo "+withPlayer+", sans "+withoutPlayer+" ; club avec photos "+withClub+", sans "+withoutClub);
+            });
+            foreach(var s in Screens){var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);if(withPlayer!=null)App.PlayerProfile(withPlayer);});
+                list.Add(()=>{}); list.Add(()=>{});
+                list.Add(()=>{Capture(screen.tag+"-photos-joueur-avec");Call("CloseModal");if(withoutPlayer!=null)App.PlayerProfile(withoutPlayer);});
+                list.Add(()=>{Capture(screen.tag+"-photos-joueur-sans");Call("CloseModal");if(withClub!=null)Call("ClubProfile",withClub);});
+                list.Add(()=>{}); list.Add(()=>{});
+                list.Add(()=>{Capture(screen.tag+"-photos-club-avec");Call("CloseModal");if(withoutClub!=null)Call("ClubProfile",withoutClub);});
+                list.Add(()=>{Capture(screen.tag+"-photos-club-sans");Call("CloseModal");Call("PhotoCreditsScreen");});
+                list.Add(()=>{Capture(screen.tag+"-photos-credits");Call("CloseModal");});
+            }
+            return list;
         }
         static List<Action> BuildErgoPagesSteps()
         {

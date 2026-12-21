@@ -363,3 +363,5 @@ Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon
 | CMU Graphics Lab Motion Capture Database | Conditions déjà copiées dans `Resources/Animations/CMU-terms.txt` ; site non joignable depuis cette session | Non utilisée dans ce lot |
 | HDM05 (MPI) | CC BY-SA 3.0 d'après la demande du propriétaire ; hôte non joignable, licence non vérifiée ; partage à l'identique | Non utilisée |
 | Sons du match et des menus (`tl_*.ogg`) | Générés par `tools/Audio/make_audio.py`, CC0 | Intégrés, voir docs/AUDIO.md |
+
+Photos de joueurs, de stades et de villes : Wikimedia Commons (CC0, domaine public, CC BY, CC BY-SA), redimensionnées et recadrées ; identifiants Wikidata (CC0). Auteur, licence et page de chaque fichier : `docs/PHOTO_CREDITS.md` et écran Paramètres > Crédits des photos ; schéma et régénération : `docs/PHOTOS.md`.
