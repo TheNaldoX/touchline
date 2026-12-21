@@ -173,6 +173,7 @@ namespace Touchline.Core
             for(int i=0;i<11;i++)if(!Available(lineup[i])){var replacement=db.Squad(club).Where(p=>Available(p.id)&&!selected.Contains(p.id)).OrderByDescending(p=>p.rating*p.Fit(tactic.withoutBall[i].role)*p.fitness).FirstOrDefault();if(replacement==null)throw new InvalidOperationException("Effectif disponible insuffisant.");lineup[i]=replacement.id;selected.Add(replacement.id);}
             ApplyLife(db);
         }
+        public const float MatchInjuryBase=.009f,MatchInjuryFitnessScale=35f;   // risque de blessure après un match joué : base, puis x (1 + manque de condition / 35) x fragilité x rechute (lu aussi par le Centre des données)
         public void RecordMatch(Database db)
         {
             if(match==null||!match.finished||life.recordedMatch)return;life.recordedMatch=true;if(match.homeSquad.Count>0){RecordNationalMatch(db,match);return;}AddMatchSummary(db);life.matches++;RecordFormationMatch(match.homeTactic?.formation??tactic.formation,match.score[0],match.score[1],match.metrics!=null&&match.metrics.Length>0&&match.metrics[0]!=null?match.metrics[0].xg:0);life.lastResult=db.clubs?.FirstOrDefault(c=>c.id==match.away)?.name+" • "+match.score[0]+" – "+match.score[1];life.boardTrust=Mathx.Clamp(life.boardTrust+(match.score[0]>match.score[1]?1:match.score[0]<match.score[1]?-.5f:0),0,100);life.reputation=Mathx.Clamp(life.reputation+(match.score[0]>match.score[1]?.2f:match.score[0]<match.score[1]?-.1f:0),0,100);
@@ -187,7 +188,7 @@ namespace Touchline.Core
                 }
                 p.morale=Mathx.Clamp(p.morale+(match.score[0]>match.score[1]?2:match.score[0]<match.score[1]?-2:0),10,100);var injury=Injury(p.id);
                 if(minutes>0&&injury?.reliefUntil>=life.day&&Roll()<.28f){injury.remaining+=7;injury.relapsed=true;injury.reliefUntil=-1;Mail("Staff médical","Aggravation après le match",db.Find(p.id).name+" : le retour sous antalgie a aggravé les symptômes. Sept jours supplémentaires estimés.",p.id,"medical");}
-                if(minutes>0&&injury==null&&Roll()<.009f*(1+(100-p.fitness)/35)*InjuryProneness.Factor(db.Find(p.id))*RelapseFactor(p.id))OpenInjury(db,p.id,RollInjuryType(p.id,Roll()<.1f?"ligament":"muscle"));
+                if(minutes>0&&injury==null&&Roll()<MatchInjuryBase*(1+(100-p.fitness)/MatchInjuryFitnessScale)*InjuryProneness.Factor(db.Find(p.id))*RelapseFactor(p.id))OpenInjury(db,p.id,RollInjuryType(p.id,Roll()<.1f?"ligament":"muscle"));
             }
             if(world==null)Account(life.revenue*(70+Level("stadium")*3)/10000,"Recettes de la rencontre de préparation");life.nextFixture=life.day+7;PreparationAfterMatch();Mail("Adjoint","Débrief de la rencontre",life.lastResult+". Le bilan physique est disponible dans Santé."+(estimatedConditionCount>0?" Condition estimée pour "+estimatedConditionCount+" joueur(s) sorti(s) : mesure de sortie absente ou inexploitable.":""));RecordWorldMatch(db);ApplyLife(db);
         }

@@ -41,7 +41,7 @@ namespace Touchline.Editor
                 string name=Arg("-touchlineFilm","film");if(!System.Text.RegularExpressions.Regex.IsMatch(name,"^[a-zA-Z0-9.-]+$"))throw new Exception("Nom de film invalide");
                 bool cameraCrossing=name.Contains("camera-crossing"); // diagnostic de cadrage : ballon imposé, pas un match simulé
                 float start=float.Parse(Arg("-touchlineFilmStart","95"),System.Globalization.CultureInfo.InvariantCulture);
-                float seconds=Mathf.Clamp(float.Parse(Arg("-touchlineFilmSeconds","15"),System.Globalization.CultureInfo.InvariantCulture),1,40);
+                float seconds=Mathf.Clamp(float.Parse(Arg("-touchlineFilmSeconds","15"),System.Globalization.CultureInfo.InvariantCulture),1,40);if(name.Contains("-hd"))seconds=Mathf.Min(seconds,2);
                 uint seed=uint.Parse(Arg("-touchlineFilmSeed","731"));
                 if(cameraCrossing){start=0;seconds=8;}
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
@@ -158,7 +158,8 @@ namespace Touchline.Editor
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
                 LifeMotion.Enabled=!name.Contains("sans-vie"); // film témoin : mêmes images sans le calque regard/respiration
                 bool portraitFilm=name.Contains("portrait");
-                int width=portraitFilm?540:Width,height=portraitFilm?1260:cameraCrossing?728:Height;
+                bool hdFilm=name.Contains("-hd"); // « -hd » dans le nom : 1920x1080 (juger les textures ; rendu logiciel ~4x plus lent, 2 s au plus)
+                 int width=portraitFilm?540:hdFilm?Width*2:Width,height=portraitFilm?1260:cameraCrossing?728:hdFilm?Height*2:Height;
                 var target=new RenderTexture(width,height,24){antiAliasing=4};target.Create(); // même MSAA que TouchlineURP (4×)
                 arena.MatchCamera.targetTexture=target;arena.MatchCamera.aspect=(float)width/height;
                 {var probe=new GameObject("Probe camera").AddComponent<Camera>();probe.enabled=false;probe.clearFlags=CameraClearFlags.SolidColor;probe.backgroundColor=Color.red;probe.cullingMask=0;probe.targetTexture=target;
