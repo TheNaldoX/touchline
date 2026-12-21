@@ -107,7 +107,7 @@ namespace Touchline
             float varietyWeight=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.5f,3.5f,speed)); // la silhouette individuelle n'apparaît qu'en course établie : aucun saut au démarrage ni après une chute
             // Gîte vers l'intérieur du virage (roulis du buste, bassin et appuis inchangés).
             bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f+PlayerVariety.PostureDegrees(motionIdentity)*varietyWeight,0,-turnLean+PlayerVariety.SideDegrees(motionIdentity)*varietyWeight);
-            if(!reset&&dt>.0001f&&speed>=LocomotionSwingClearance.MinSpeed&&actor.action=="run")
+            if(!reset&&dt>.0001f&&(actor.action=="run"||actor.action=="idle")) // le filtre est la vitesse du pied (MinSpeed), pas celle du joueur : un pied qui balaie le sol à l'arrêt (clips d'attente) est dégagé aussi
             {
                 // Dégagement du pied qui balance : vitesse du pied dans le monde mesurée depuis l'image précédente (pose finale).
                 for(int i=0;i<2;i++){
