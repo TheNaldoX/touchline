@@ -1,0 +1,92 @@
+# Match naturel : mesure du « robotique » et correctifs
+
+Demande de Victor : le match, les choix et le mouvement des joueurs font trop robotiques. Ce document fixe des mesures, les chiffre sur `main` avant toute modification, puis tient le journal des lots (garder seulement ce qui améliore le score ET garde la calibration).
+
+## Outil
+
+`cd tools/Calibration && dotnet run -c Release -- --natural 400 1 etiquette` : observateur passif (`NaturalnessAudit.cs`, aucun tirage du hasard, lit l'état toutes les 0,1 s), mêmes affiches que la calibration pour une graine donnée. `TUNE=Champ=valeur,...` règle un champ statique public de `MatchSimulation` pour un essai (aussi pour la calibration ordinaire). `AUDIT_DBG=1` ajoute le détail du DecisionAuditObserver.
+
+## Limites de la mesure (à lire avant les chiffres)
+
+- Les cibles sont des **hypothèses de conception posées avant la première mesure** (jamais ajustées sur les résultats), pas des données de suivi réelles. Un score de 100 ne prouve pas la ressemblance à un vrai match, il dit seulement que la mesure ne trouve pas de défaut.
+- Le score composite est la moyenne des 7 familles, chacune moyenne de scores 0 à 100 (1 dans la bande cible, décroissance linéaire jusqu'à 0 à une distance de tolérance). Il est sensible au choix des cibles : il sert à comparer avant/après sur les mêmes matchs, pas à noter le jeu.
+- Mesures par tick de 0,1 s sur le jeu ouvert (hors arrêts de jeu). L'écart entre échantillons de 40, 100 et 400 matchs d'une même configuration atteint 1 à 2 points : une variation du composite inférieure à 2 points est du bruit.
+- La métrique « écart de réussite selon la qualité de passe » est confondue par les postes (gardiens et défenseurs à faible attribut font des passes faciles) ; elle est standardisée par distance et pression mais reste imparfaite.
+
+## Diagnostic sur `main` (dd615005), 400 matchs, graine 1
+
+Famille, mesure, valeur avant, valeur après le lot 1, cible, score avant -> après.
+
+| F | Mesure | Avant | Après lot 1 | Cible | Score |
+|---|---|---:|---:|---|---|
+| a | virages instantanés (>360°/s à >2,5 m/s) | 0,03 % des ticks | 0,03 % des ticks | <= 0,5 | 100 -> 100 |
+| a | décélération p99,9 | 16,00 m/s² | 16,00 m/s² | <= 8 | 0 -> 0 |
+| a | profil de vitesses (distance à la référence : 35/24/23/14/4 %) | 0,23 écart | 0,23 écart | <= 0,10 | 56 -> 56 |
+| a | distance par joueur de champ et match (km) | 9,43 km | 9,33 km | 9 à 12 | 100 -> 100 |
+| a | inversions de cap consécutives (tremblement) | 3,94 % des ticks tournants | 3,93 % des ticks tournants | <= 10 | 100 -> 100 |
+| b | ligne défensive parfaitement plate (écart < 1 m) | 3,47 % des ticks | 3,51 % des ticks | <= 10 | 100 -> 100 |
+| b | respiration de la ligne (écart-type de son écart) | 4,56 m | 4,55 m | >= 1,2 (moyenne 6,5 m) | 100 -> 100 |
+| b | irrégularité des intervalles latéraux de la ligne (CV) | 0,35 CV | 0,35 CV | >= 0,25 | 100 -> 100 |
+| b | équipe au pas (70 % des mobiles à ±0,35 m/s de la médiane) | 10,61 % des ticks | 10,64 % des ticks | <= 15 | 100 -> 100 |
+| b | alignement moyen des vitesses entre coéquipiers (cosinus) | 0,56 cos | 0,56 cos | <= 0,45 | 72 -> 72 |
+| c | dispersion du délai de réaction après une perte (écart-type par événement) | 0,33 s | 0,33 s | >= 0,35 | 95 -> 95 |
+| c | joueurs réagissant dès le premier tick (<= 0,1 s) | 0,19 % | 0,18 % | <= 25 | 100 -> 100 |
+| c | variation du temps de conservation du ballon (CV) | 0,45 CV | 0,45 CV | >= 0,70 (moyenne 3,4 s) | 51 -> 51 |
+| d | écart de réussite des passes libre (>8 m) / pressé (<2 m) (78 / 80 / 85 / 88 %) | 10,50 points | 10,15 points | >= 12 | 88 -> 85 |
+| d | écart de réussite selon la qualité de passe (passes de 8 à 25 m, adversaire à >= 3 m ; tiers bas / milieu / haut : 93 / 90 / 90 %) | -2,08 points | -2,10 points | >= 6 | 0 -> 0 |
+| d | mauvais contrôles par match | 38,83 par match | 38,36 par match | 15 à 45 | 100 -> 100 |
+| e | décisions peu logiques (DecisionAuditObserver) | 21,64 par match | 21,59 par match | <= 4 | 0 -> 0 |
+| e | part du critère le plus répétitif | 37,90 % | 36,98 % | <= 40 | 100 -> 100 |
+| f | diversité des séquences de 4 passes (distincts / total, par match) | 0,80 ratio | 0,81 ratio | >= 0,85 | 84 -> 85 |
+| f | entropie des types de passes | 0,80 bits | 0,81 bits | >= 0,9 | 80 -> 83 |
+| f | variation du rythme (CV des passes par neuvième de match, par match) | 0,14 CV | 0,15 CV | >= 0,08 | 100 -> 100 |
+| g | orientation des joueurs lents vers le ballon (écart moyen) | 76,09 degrés | 17,99 degrés | <= 55 | 58 -> 100 |
+| g | coéquipiers du porteur immobiles (< 0,6 m/s) | 12,17 % | 12,11 % | <= 25 | 100 -> 100 |
+| g | porteur avec >= 3 options de passe dégagées | 47,06 % des ticks | 47,04 % des ticks | >= 55 | 80 -> 80 |
+| a | pompage de vitesse (demi-cycles >= 3 m/s en < 2,5 s sans changement d'intention) par joueur de champ et match | 355,72 par joueur | 350,12 par joueur | <= 60 | 0 -> 0 |
+| g | départs en course (> 5 m/s après >= 0,5 s sous 2 m/s) | 43,72 par match | 43,72 par match | 150 à 450 | 47 -> 47 |
+
+Composite : **72,5 / 100 avant** (famille a trajectoires 59,4 ; b synchronisation 94,4 ; c réaction 81,8 ; d erreurs 62,5 ; e décisions 50,0 ; f variété 88,1 ; g hors ballon 71,2).
+
+### Ce que le diagnostic montre
+
+1. **Pompage de vitesse** (famille a) : un joueur sans ballon alterne accélération et freinage (par exemple 6,3 puis 1,5 puis 5,9 puis 2,2 m/s en 3 s en « repli », trace relevée sur un match) car son point de destination saute (changement d'intention, déplacement du bloc) et le contrôleur proportionnel `vitesse = min(2 x distance, vitesse max)` s'arrête sur le point puis repart. 356 demi-cycles d'au moins 3 m/s par joueur de champ et par match, dont 141 en intention « support ». La vitesse de croisière est aussi constante (plateaux à 6,02 ou 4,83 m/s pendant plus d'une seconde : vitesse max par intention).
+2. **Décélérations irréalistes** : p99,9 à 16 m/s² (freinage de tacle à 20 m/s², `StandingDuelRecoverBrake`).
+3. **Profil de vitesses** : 35/24/23/14/4 % (marche, trot, course, course rapide, sprint) contre une référence de conception 50/32/11/5/2 : trop de course rapide et de sprint, trop peu de marche.
+4. **Regard** : les joueurs lents regardent dans le sens de leur déplacement : écart moyen de 76 degrés au ballon.
+5. **Décisions** : 21,6 décisions peu logiques par match selon `DecisionAuditObserver`, dominées par « défenseur statique qui perd son coureur » (8,2) et « pressing désordonné, 3 presseurs ou plus » (6,6), puis « joueurs agglutinés » (3,5).
+6. **Erreurs humaines** : la réussite des passes ne dépend presque pas de la qualité de passe du joueur (93/90/90 % pour les tiers bas/milieu/haut sur des passes comparables) ni de sa fatigue. La pression joue (78 % pressé contre 88 % libre).
+7. **Rythme de décision** : le temps de conservation du ballon varie peu (CV 0,45 contre 0,70 visé).
+8. Déjà satisfaisant selon ces mesures : alignement des lignes (3,5 % de lignes parfaitement plates, respiration 4,6 m), dispersion des réactions (0,33 s), mauvais contrôles (38,8 par match), variété des passes.
+
+## Journal des lots
+
+### Lot 1 : regard et mesure (feat/match-naturel-1)
+- Outil de mesure et ce document.
+- Gardé : les joueurs lents (moins de 2 m/s), sans ballon, à 12 à 45 m du ballon regardent le jeu (`MatchFacing.cs`). Écart au ballon 76 -> 18 degrés. Sous 12 m on garde le comportement historique : essayé jusqu'au contact, l'orientation change les « blocs préparés » de `MatchBall` (dégagements vers l'extérieur) et fait monter les corners de 8,6 à 11,5 et baisser les touches de 48,7 à 44,2.
+- Essayé et retiré (3 essais, mesurés puis supprimés) :
+  1. Délai de réaction individuel (0,10 s + vision + fatigue + tempérament tiré de l'identifiant, 0 à 0,5 s) puis lissage du premier ordre du point de destination (constante 0,12 s + 0,003 par point de vision manquant) sur tous les déplacements sans ballon : pompage 356 -> 325 par joueur, score composite 70,2 -> 71,3 (même échantillon de 40 matchs), tirs 23,3 -> 26,2.
+  2. Même mécanisme avec constantes plus grandes (0,35 s ; 0,6 s avec effort 0,9 s) : pompage 230 puis 176, mais tirs 28,0 puis 29,9 et passes 785 puis 769 : calibration hors fourchette (les défenseurs en retard concèdent trop de tirs).
+  3. Lissage limité aux déplacements offensifs (facteur 2,2 à 4 sur le lissage, effort 0,7 à 0,9 s) : pompage 292 puis 261, composite 69,9 à 71,0 (pas mieux que le bruit), tirs 21,5 à 26,0.
+  Conclusion : un lissage du but suivi ne règle pas le pompage tant que le contrôleur de vitesse reste proportionnel ; à traiter dans le lot mouvement (profil de vitesse, pas seulement la cible).
+- Essayé et retiré : oscillation d'allure par joueur (+-7 % de la vitesse visée, deux sinusoïdes de phase propre) et gigue du délai entre décisions (facteur 0,6 à 1,8 de moyenne 1). Aucune mesure n'a bougé (CV de conservation 0,45 -> 0,46) et les fautes baissent à 19,7 (fourchette 20 à 26).
+- Calibration 8 graines x 100 (matchs identiques avant/après) :
+
+| Stat | Avant | Après lot 1 | Fourchette |
+|---|---:|---:|---|
+| Buts | 2,71 | 2,71 | 2,5 à 3,0 |
+| xG | 2,52 | 2,47 | |
+| Tirs | 23,18 | 23,21 | 22 à 28 |
+| Tirs cadrés | 7,72 | 7,63 | 7 à 10 |
+| Corners | 8,58 | 8,50 | 8 à 11 |
+| Fautes | 20,83 | 20,63 | 20 à 26 |
+| Jaunes | 3,68 | 3,71 | 3 à 5 |
+| Penaltys | 0,23 | 0,23 | 0,20 à 0,35 |
+| Hors-jeu | 4,37 | 4,49 | 3 à 5 |
+| Touches | 48,80 | 48,73 | 35 à 50 |
+| Passes | 842,5 | 842,7 | |
+| Réussite passes % | 76,89 | 76,92 | 75 à 87 |
+| Victoire du favori % | 60,71 | 56,76 | 52 à 62 |
+| Possession du favori % | 55,00 | 55,40 | 52 à 62 |
+
+Composite 72,5 -> 74,0 (famille g 71,2 -> 81,7, le reste dans le bruit).

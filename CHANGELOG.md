@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Match naturel, lot 1 (`feat/match-naturel-1`) : outil `--natural` (score de naturel composite, 72,5 sur `main`), diagnostic dans `docs/MATCH_NATUREL.md`, joueurs lents sans ballon qui regardent le jeu (écart au ballon 76 -> 18 degrés, composite 74,0, calibration inchangée sur 8 x 100 matchs), CoreTests : 19 fichiers de tests Runtime exclus pour que le projet compile.
 - Centre des données, lot 2 (`feat/centre-donnees-2`) : section Joueur (par 90 min, percentiles poste/championnat/effectif, xG et xA mesurés, régularité, charge, rendement contre prix, joueurs similaires, chaleur) ; menu latéral à 48 px ; moteur inchangé.
 - Rendu lot 2 (`feat/photoreal-2`) : plaques de pelouse à grande échelle, tonte plus douce, grain fin et aberration chromatique légère en qualité haute ; films avant/après, budget décor inchangé, `docs/RENDU.md`.
 - Centre des données, lot 1 (`feat/centre-donnees-1`) : écran Données (menu Équipe), observateur passif du match (chaleur, passes, phases arrêtées), lignes de match conservées par saison, xPoints, PPDA, inclinaison, tirs par zone ; moteur inchangé (calibration 100 matchs graine 1 identique), audit et formules dans `docs/CENTRE_DONNEES.md`.
