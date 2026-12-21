@@ -39,7 +39,12 @@ run_pass() { # nom taille densité taille-enregistrement secondes-de-match déla
   sleep 2; kill "$watch" 2>/dev/null; kill "$logpid" 2>/dev/null
   adb shell am force-stop "$PKG"
 }
+if [ "$SCENARIO" = match ]; then # match complet (QaMatchScenario.cs) : deux mi-temps jouees en direct, beaucoup plus long
+  run_pass unfolded 720x616 140 720x616 "${QA_MATCH_SECONDS_FULL:-1500}" 2300
+  run_pass folded 302x772 140 302x772 120 1000
+else
 run_pass unfolded 720x616 140 720x616 "$SECS" 900
 run_pass folded 302x772 140 302x772 "$SECS_FOLDED" 600
+fi
 adb shell wm size reset; adb shell wm density reset
 kill $(jobs -p) 2>/dev/null; pkill -f "tail -n +1 -F" 2>/dev/null; pkill -f screenrecord 2>/dev/null; exit 0

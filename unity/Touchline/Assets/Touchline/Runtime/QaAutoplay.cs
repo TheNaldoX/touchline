@@ -104,6 +104,7 @@ namespace Touchline
             if(QaProbe.TextValue("-qa-scenario","")=="national"){yield return QaNationalRoutine(metrics,pass);yield break;} // parcours « sélection » (QaNationalScenario.cs)
             if(QaProbe.TextValue("-qa-scenario","")=="saison"){yield return QaSeasonRoutine(metrics,pass);yield break;} // parcours « histoire du club » (QaSeasonScenario.cs)
             if(QaProbe.TextValue("-qa-scenario","")=="sponsors"){yield return QaSponsorRoutine(metrics,pass);yield break;} // parcours « partenariats » (QaSponsorScenario.cs)
+            if(QaProbe.TextValue("-qa-scenario","")=="match"){yield return QaMatchRoutine(metrics,pass);yield break;} // parcours « match complet » (QaMatchScenario.cs)
             if(QaProbe.TextValue("-qa-scenario","")=="ui"){yield return QaInterfaceRoutine(metrics,pass);yield break;} // parcours « refonte » (QaInterfaceScenario.cs)
             foreach(var screen in new[]{"Effectif","Direction","Statistiques","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}
             yield return QaScreen("Tactique-roles",()=>{tacticalTab="Rôles";Navigate("Tactique");});tacticalTab="Composition";
