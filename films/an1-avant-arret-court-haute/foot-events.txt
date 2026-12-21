@@ -1,0 +1,2 @@
+frame	actor	id	foot	action	speed_m_s	previous_y	current_y	screen_x	screen_y_from_bottom
+45	11	248699	0	dive	4.602	0.110	0.099	272.1	235.2

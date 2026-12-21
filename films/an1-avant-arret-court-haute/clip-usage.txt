@@ -1,0 +1,11 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  Sprint Turn (miroir) : 110
+  (attente) Soccer Idle : 50
+  Sprint Turn : 44
+  Goalkeeper Diving Save : 33
+  (attente) Soccer Idle Weight Shift : 30
+  Strike Forward Jog : 21
+  Turn 90 (miroir) : 13
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
