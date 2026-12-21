@@ -19,7 +19,7 @@ namespace Touchline
         // Exposition (IL) qui compense l'assombrissement des tons moyens par ACES ; contraste et saturation en échelles URP (−100…100).
         // Réglé hors ligne sur une image de film (ACES appliqué à l'image d'avant) : même éclat des blancs et
         // des tribunes, ombre du toit non écrasée (contraste négatif = pied de courbe relevé).
-        const float DayExposure=1.7f,DayContrast=8,DaySaturation=20,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
+        const float DayExposure=1.7f,DayContrast=8,DaySaturation=8,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
         const float NightExposure=1.75f,NightContrast=8,NightSaturation=6; // soir : contraste « projecteurs » (tribunes sombres, pelouse éclairée), verts moins vifs
         const float BloomThreshold=.95f,BloomIntensity=.55f,BloomScatter=.65f;
         // Jour, qualité haute seulement : halo très léger des blancs au soleil (maillots, ballon, lignes), comme un objectif de diffusion.
