@@ -361,7 +361,8 @@ namespace Touchline
             Text(xg,"Somme des xG pour moins xG contre, match après match (échelle de "+F1(lo)+" à "+F1(hi)+"). Une courbe qui monte : l’équipe domine le jeu même si le score ne suit pas.","dc-help");
             var ha=SectionCard(aside,"Domicile et extérieur",name:"data-trend-split");
             foreach(var home in new[]{true,false}){var sp=SeasonTrends.Split(league,home);
-                KeyValue(ha,home?"Domicile":"Extérieur",sp.matches==0?"aucun match":F2(sp.Ppg)+" pts/match · attendu "+F2(sp.XPpg)+" · xG "+F2(sp.xgF/sp.matches)+"-"+F2(sp.xgA/sp.matches));}
+                KeyValue(ha,home?"Domicile":"Extérieur",sp.matches==0?"aucun match":F2(sp.Ppg)+" pts/match");
+                if(sp.matches>0)Text(ha,"Attendu "+F2(sp.XPpg)+" pts/match · xG "+F2(sp.xgF/sp.matches)+" pour, "+F2(sp.xgA/sp.matches)+" contre","dc-help");}
             Text(ha,"Points par match réels, puis attendus, puis xG pour et contre moyens.","dc-help");
         }
 
