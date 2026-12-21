@@ -1,0 +1,10 @@
+# 3 tests en échec
+## Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(30)
+  msg: Aucun à-coup de la tête Expected: less than 300.0f But was: 330.672272f
+  at: at Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet (System.Int32 fps) [ @EditMode/LifeMotionTests.cs:45
+## Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(60)
+  msg: Aucun à-coup de la tête Expected: less than 300.0f But was: 338.108246f
+  at: at Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet (System.Int32 fps) [ @EditMode/LifeMotionTests.cs:45
+## Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(120)
+  msg: Aucun à-coup de la tête Expected: less than 300.0f But was: 344.277893f
+  at: at Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet (System.Int32 fps) [ @EditMode/LifeMotionTests.cs:45
