@@ -1,0 +1,260 @@
+Parcours ciblé : Centre des données, section Équipe, deux résolutions natives.
+Matchs enregistrés : 6, cumuls joueurs : 11
+## plie-donnees-haut · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 25 · < 48 dp : 6 · textes 59 · < 12 sp : 16 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Équipe » 78×47 dp
+   petit bouton ×1 « Joueur » 79×47 dp
+   petit bouton ×1 « Santé » 70×47 dp
+   petit bouton ×1 « Adversaire » 106×47 dp
+   petit bouton ×1 « Après-match » 123×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-label 10.0 sp] ex. « Matchs »
+   coupé « Après-match » x 351–474
+
+## plie-donnees-tirs · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 1 · textes 40 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-chaleur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 1 · textes 37 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-reseau · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 1 · textes 51 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-5-derniers · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 1 · textes 51 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-joueur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 1 · textes 34 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-joueur-valeur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 1 · textes 52 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-joueur-chaleur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 1 · textes 35 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-sante · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 22 · < 48 dp : 1 · textes 49 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-adversaire · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 18 · < 48 dp : 1 · textes 39 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-apres-match · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 1 · textes 47 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-apres-match-bas · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 1 · textes 47 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-recrutement · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 30 · < 48 dp : 1 · textes 38 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-tendances · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 1 · textes 24 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+
+## plie-donnees-export · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 9 · textes 36 · < 12 sp : 6 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Équipe » 78×47 dp
+   petit bouton ×1 « Joueur » 79×47 dp
+   petit bouton ×1 « Santé » 70×47 dp
+   petit bouton ×1 « Adversaire » 106×47 dp
+   petit bouton ×1 « Après-match » 123×47 dp
+   petit bouton ×1 « Partager le bilan en image » 320×44 dp
+   petit bouton ×1 « Copier le tableau (CSV) » 320×44 dp
+   petit bouton ×1 « Enregistrer le fichier CSV » 320×44 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+   coupé « Après-match » x 351–474
+
+## deplie-donnees-haut · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 30 · < 48 dp : 9 · textes 67 · < 12 sp : 14 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit bouton ×1 « Équipe » 78×47 dp
+   petit bouton ×1 « Joueur » 79×47 dp
+   petit bouton ×1 « Santé » 70×47 dp
+   petit bouton ×1 « Adversaire » 106×47 dp
+   petit bouton ×1 « Après-match » 123×47 dp
+   petit bouton ×1 « Recrutement » 121×47 dp
+   petit bouton ×1 « Tendances » 107×47 dp
+   petit texte ×10 [unity-text-element.unity-label 10.0 sp] ex. « Matchs »
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Tendances » x 814–922
+
+## deplie-donnees-tirs · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 32 · < 48 dp : 2 · textes 66 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 7
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Timothy Weah » x 735–867
+   coupé « Angel Gomes » x 742–867
+   coupé « Pierre-Emile Højbjerg » x 703–882
+   coupé « Emerson » x 790–882
+   coupé « 17 » x 819–836
+   coupé « 11 » x 819–834
+   coupé « Igor Paixão » x 731–841
+
+## deplie-donnees-chaleur · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 26 · < 48 dp : 2 · textes 58 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 4
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Timothy Weah » x 735–867
+   coupé « Angel Gomes » x 742–867
+   coupé « Pierre-Emile Højbjerg » x 703–882
+   coupé « Emerson » x 790–882
+
+## deplie-donnees-reseau · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 34 · < 48 dp : 2 · textes 73 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 8
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Timothy Weah » x 735–867
+   coupé « Angel Gomes » x 742–867
+   coupé « Pierre-Emile Højbjerg » x 703–882
+   coupé « Emerson » x 790–882
+   coupé « 17 » x 819–836
+   coupé « 11 » x 819–834
+   coupé « Igor Paixão » x 731–841
+   coupé « Pierre-Emile Højbjerg » x 720–899
+
+## deplie-donnees-5-derniers · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 34 · < 48 dp : 2 · textes 73 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 8
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Timothy Weah » x 735–867
+   coupé « Angel Gomes » x 742–867
+   coupé « Pierre-Emile Højbjerg » x 703–882
+   coupé « Emerson » x 790–882
+   coupé « 17 » x 819–836
+   coupé « 11 » x 819–834
+   coupé « Igor Paixão » x 731–841
+   coupé « Pierre-Emile Højbjerg » x 720–899
+
+## deplie-donnees-joueur · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 18 · < 48 dp : 2 · textes 40 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
+## deplie-donnees-joueur-valeur · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 20 · < 48 dp : 2 · textes 51 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
+## deplie-donnees-joueur-chaleur · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 18 · < 48 dp : 2 · textes 40 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
+## deplie-donnees-sante · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 22 · < 48 dp : 2 · textes 45 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
+## deplie-donnees-adversaire · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 20 · < 48 dp : 2 · textes 50 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
+## deplie-donnees-apres-match · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 16 · < 48 dp : 2 · textes 43 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
+## deplie-donnees-apres-match-bas · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 16 · < 48 dp : 2 · textes 51 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
+## deplie-donnees-recrutement · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 40 · < 48 dp : 9 · textes 54 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit bouton ×1 « Équipe » 78×47 dp
+   petit bouton ×1 « Joueur » 79×47 dp
+   petit bouton ×1 « Santé » 70×47 dp
+   petit bouton ×1 « Adversaire » 106×47 dp
+   petit bouton ×1 « Après-match » 123×47 dp
+   petit bouton ×1 « Recrutement » 121×47 dp
+   petit bouton ×1 « Tendances » 107×47 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Tendances » x 814–922
+
+## deplie-donnees-tendances · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 23 · < 48 dp : 9 · textes 45 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit bouton ×1 « Équipe » 78×47 dp
+   petit bouton ×1 « Joueur » 79×47 dp
+   petit bouton ×1 « Santé » 70×47 dp
+   petit bouton ×1 « Adversaire » 106×47 dp
+   petit bouton ×1 « Après-match » 123×47 dp
+   petit bouton ×1 « Recrutement » 121×47 dp
+   petit bouton ×1 « Tendances » 107×47 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Tendances » x 814–922
+
+## deplie-donnees-export · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 33 · < 48 dp : 12 · textes 46 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit bouton ×1 « Équipe » 78×47 dp
+   petit bouton ×1 « Joueur » 79×47 dp
+   petit bouton ×1 « Santé » 70×47 dp
+   petit bouton ×1 « Adversaire » 106×47 dp
+   petit bouton ×1 « Après-match » 123×47 dp
+   petit bouton ×1 « Recrutement » 121×47 dp
+   petit bouton ×1 « Tendances » 107×47 dp
+   petit bouton ×1 « Partager le bilan en image » 513×44 dp
+   petit bouton ×1 « Copier le tableau (CSV) » 513×44 dp
+   petit bouton ×1 « Enregistrer le fichier CSV » 513×44 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Tendances » x 814–922
+
