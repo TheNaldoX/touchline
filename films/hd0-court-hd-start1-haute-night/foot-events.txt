@@ -1,0 +1,6 @@
+frame	actor	id	foot	action	speed_m_s	previous_y	current_y	screen_x	screen_y_from_bottom
+14	13	287005	0	idle	4.250	0.084	0.088	113.7	611.7
+16	10	384005	0	idle	4.213	0.083	0.087	1085.5	752.0
+22	6	152270	0	idle	4.377	0.085	0.090	1562.8	533.1
+31	9	259743	0	kick	4.735	0.098	0.118	929.4	515.8
+39	18	214596	0	run	4.904	0.084	0.096	400.4	136.5
