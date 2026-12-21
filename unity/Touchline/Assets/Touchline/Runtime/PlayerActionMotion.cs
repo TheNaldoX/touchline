@@ -100,7 +100,7 @@ namespace Touchline
                 var dive=KeeperDiveStretch.Degrees(1-actor.actionTime/1.2f);
                 bones["spine02"].localRotation*=Quaternion.Euler(dive.y,0,-diveSide*dive.x);
             }
-            if(!reset&&dt>.0001f&&(actor.action=="run"||actor.action=="idle")) // le filtre est la vitesse du pied (MinSpeed), pas celle du joueur : un pied qui balaie le sol à l'arrêt (clips d'attente) est dégagé aussi
+            if(!reset&&dt>.0001f&&(actor.action=="run"&&speed>=LocomotionSwingClearance.MinSpeed||actor.action=="idle"&&speed<LocomotionSwingClearance.MinSpeed)) // à l'arrêt (action idle), le pied qui balaie le sol dans les clips d'attente est dégagé aussi ; le filtre reste la vitesse du pied (MinSpeed)
             {
                 // Dégagement du pied qui balance : vitesse du pied dans le monde mesurée depuis l'image précédente (pose finale).
                 for(int i=0;i<2;i++){
