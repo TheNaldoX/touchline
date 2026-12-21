@@ -49,7 +49,7 @@ namespace Touchline.Core
         }
         void InitializeEmployment(Database db){ImportFreeAgents(db);EnsureStaffMarket(db);foreach(var p in db.Squad(club))Contract(db,p.id);GenerateSponsors(db);}
         public long WageBudget=>GrossWageCeiling(FinanceLeague,life.revenue,(life.staff?.members.Sum(s=>s.wage)??0)*52);
-        public long TransferBudget=>ChallengeNoBudget?0:Math.Max(0,Math.Min(life.cash-life.revenue/40-CommittedPurchases,life.revenue*12/100+FrontOfficeBoard.SurplusTransferRoom(life.cash,life.revenue)-world.transferSpent-(world.contracts.Where(c=>c.club==club&&c.IsLoan).Sum(c=>c.terms?.obligationFee??0))));
+        public long TransferBudget=>life==null||world==null||world.contracts==null?0:ChallengeNoBudget?0:Math.Max(0,Math.Min(life.cash-life.revenue/40-CommittedPurchases,life.revenue*12/100+FrontOfficeBoard.SurplusTransferRoom(life.cash,life.revenue)-world.transferSpent-(world.contracts.Where(c=>c.club==club&&c.IsLoan).Sum(c=>c.terms?.obligationFee??0))));
         public ClubBudgetSummary BudgetSummary(Database db)
         {
             var b=new ClubBudgetSummary();if(life==null||world==null||db==null)return b;
