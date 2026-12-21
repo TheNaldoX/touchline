@@ -1,0 +1,143 @@
+Index photos : 9332 joueurs, 728 stades, 760 villes, rejetées 0
+Joueur avec photo 100531, sans 101029 ; club avec photos 172, sans 174
+## plie-photos-joueur-avec · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 33 · < 48 dp : 8 · textes 80 · < 12 sp : 7 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Jusqu’au prochain événement » 316×44 dp
+   petit bouton ×1 « Préparer le match » 149×44 dp
+   petit bouton ×1 « Préparer la tactique » 159×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 191×44 dp
+   petit bouton ×1 « Calendrier » 117×44 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 366×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Dernier résultat : La préparation commence »
+   coupé « Statistiques » x 355–455
+
+## plie-photos-joueur-sans · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 33 · < 48 dp : 8 · textes 81 · < 12 sp : 7 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Jusqu’au prochain événement » 316×44 dp
+   petit bouton ×1 « Préparer le match » 149×44 dp
+   petit bouton ×1 « Préparer la tactique » 159×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 191×44 dp
+   petit bouton ×1 « Calendrier » 117×44 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 366×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Dernier résultat : La préparation commence »
+   coupé « Statistiques » x 355–455
+
+## plie-photos-club-avec · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 25 · < 48 dp : 9 · textes 57 · < 12 sp : 9 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 316×44 dp
+   petit bouton ×1 « Préparer le match » 149×44 dp
+   petit bouton ×1 « Préparer la tactique » 159×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 191×44 dp
+   petit bouton ×1 « Calendrier » 117×44 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Sources et finances publiées » 335×44 dp
+   petit bouton ×1 « Fiche » 73×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+   petit texte ×3 [unity-text-element.unity-label 11.0 sp] ex. « Dernier résultat : La préparation commence »
+
+## plie-photos-club-sans · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 12 · textes 59 · < 12 sp : 7 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 316×44 dp
+   petit bouton ×1 « Préparer le match » 149×44 dp
+   petit bouton ×1 « Préparer la tactique » 159×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 191×44 dp
+   petit bouton ×1 « Calendrier » 117×44 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Sources et finances publiées » 335×44 dp
+   petit bouton ×4 « Fiche » 73×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Dernier résultat : La préparation commence »
+
+## plie-photos-credits · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 23 · < 48 dp : 7 · textes 54 · < 12 sp : 7 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 316×44 dp
+   petit bouton ×1 « Préparer le match » 149×44 dp
+   petit bouton ×1 « Préparer la tactique » 159×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 191×44 dp
+   petit bouton ×1 « Calendrier » 117×44 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Dernier résultat : La préparation commence »
+
+## deplie-photos-joueur-avec · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 40 · < 48 dp : 9 · textes 87 · < 12 sp : 5 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 218×44 dp
+   petit bouton ×1 « Préparer le match » 133×44 dp
+   petit bouton ×1 « Préparer la tactique » 143×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 181×44 dp
+   petit bouton ×1 « Calendrier » 104×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 735×44 dp
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Relations » x 798–898
+
+## deplie-photos-joueur-sans · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 40 · < 48 dp : 9 · textes 89 · < 12 sp : 5 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 218×44 dp
+   petit bouton ×1 « Préparer le match » 133×44 dp
+   petit bouton ×1 « Préparer la tactique » 143×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 181×44 dp
+   petit bouton ×1 « Calendrier » 104×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 735×44 dp
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+   coupé « Relations » x 798–898
+
+## deplie-photos-club-avec · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 28 · < 48 dp : 10 · textes 63 · < 12 sp : 7 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 218×44 dp
+   petit bouton ×1 « Préparer le match » 133×44 dp
+   petit bouton ×1 « Préparer la tactique » 143×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 181×44 dp
+   petit bouton ×1 « Calendrier » 104×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Sources et finances publiées » 659×44 dp
+   petit bouton ×1 « Fiche » 73×44 dp
+   petit texte ×7 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
+## deplie-photos-club-sans · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 31 · < 48 dp : 13 · textes 65 · < 12 sp : 5 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 218×44 dp
+   petit bouton ×1 « Préparer le match » 133×44 dp
+   petit bouton ×1 « Préparer la tactique » 143×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 181×44 dp
+   petit bouton ×1 « Calendrier » 104×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Sources et finances publiées » 659×44 dp
+   petit bouton ×4 « Fiche » 73×44 dp
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
+## deplie-photos-credits · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 26 · < 48 dp : 8 · textes 60 · < 12 sp : 5 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 181×44 dp
+   petit bouton ×1 « Continuer  → » 129×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 218×44 dp
+   petit bouton ×1 « Préparer le match » 133×44 dp
+   petit bouton ×1 « Préparer la tactique » 143×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 181×44 dp
+   petit bouton ×1 « Calendrier » 104×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « AUJOURD’HUI »
+
