@@ -170,5 +170,23 @@ namespace Touchline.Tests
             Assert.AreEqual(2,h.meetings.Count);Assert.AreEqual(1,h.Won);Assert.AreEqual(1,h.Drawn);Assert.AreEqual(3,h.GoalsFor);Assert.AreEqual(20,h.meetings[0].day);Assert.IsTrue(h.meetings[1].hasXg);Assert.IsFalse(h.meetings[0].hasXg);
             Assert.AreEqual(0,MatchReports.Meetings(null,null,"c0","c1").meetings.Count);Assert.AreEqual(0,c.HeadToHeadWith("c1").meetings.Count);Assert.AreEqual(0,c.MatchDayNotes(1,2026).Count);
         }
+
+        [Test] public void AdjustedRatingIsBoundedAndNeutralAtSix()
+        {
+            Assert.AreEqual(0f,RecruitmentAnalytics.AdjustedRating(0,70,70));Assert.AreEqual(6f,RecruitmentAnalytics.AdjustedRating(6,70,90),1e-5f);
+            Assert.AreEqual(7f,RecruitmentAnalytics.AdjustedRating(7,70,70),1e-5f);Assert.AreEqual(6f+1f*1.3f,RecruitmentAnalytics.AdjustedRating(7,50,100),1e-4f);Assert.AreEqual(6f+1f*.7f,RecruitmentAnalytics.AdjustedRating(7,100,10),1e-4f);
+            Assert.AreEqual(7f,RecruitmentAnalytics.AdjustedRating(7,0,80),1e-5f);   // niveau inconnu : pas d'ajustement
+            var levels=RecruitmentAnalytics.LeagueLevels(db);Assert.AreEqual(65f,levels["fra.1"],1e-3f);
+        }
+        [Test] public void ScoutBoardRanksValueForMoneyAndFilters()
+        {
+            var others=db.Squad("c1").Where(p=>!p.Goalkeeper).Take(4).ToList();
+            for(int k=0;k<others.Count;k++){others[k].value=k==0?1000000:20000000;others[k].age=k==3?35:24;
+                c.playerStats.Add(new PlayerStatLine{id=others[k].id,name=others[k].name,club="c1",group="MF",season=c.world.year,apps=10,minutes=900,goals=k,ratingSum=(k==0?7.5f:6.5f)*10});}
+            var board=c.BuildScoutBoard(db,new ScoutFilter());Assert.AreEqual(4,board.Count);Assert.AreEqual(others[0].id,board[0].rates.id);Assert.Greater(board[0].gap,board[3].gap);
+            Assert.AreEqual(3,c.BuildScoutBoard(db,new ScoutFilter{maxAge=30}).Count);Assert.AreEqual(1,c.BuildScoutBoard(db,new ScoutFilter{maxValue=2000000}).Count);Assert.AreEqual(0,c.BuildScoutBoard(db,new ScoutFilter{group="GK"}).Count);
+            Assert.AreEqual(0,c.BuildScoutBoard(db,new ScoutFilter{minMinutes=5000}).Count);Assert.AreEqual(others[3].id,c.BuildScoutBoard(db,new ScoutFilter{sort="goals"})[0].rates.id);
+            Assert.AreEqual(0,new Career().BuildScoutBoard(db,null).Count);
+        }
     }
 }

@@ -89,6 +89,14 @@ Indices de jeu calculés depuis les règles et les données du jeu ; aucun diagn
 - **Comparaison à la saison** : valeur du match contre la moyenne des autres matchs analysés de la même saison ; vert si meilleur (PPDA : plus bas est meilleur), absent sans autre match.
 - **Joueurs marquants** : notes du journal de match du jour (`MatchNote`), 5 meilleures.
 
+## Formules (lot 5, Recrutement)
+
+- **Niveau d'un championnat** : moyenne des notes (0-100) des joueurs de la base dont le club en fait partie.
+- **Note ajustée** : `6 + (note moyenne - 6) x r`, avec `r = niveau du championnat du joueur / niveau de votre championnat` borné entre 0,7 et 1,3 ; sans niveau connu, pas d'ajustement.
+- **Rendement contre prix** : percentile de la note ajustée moins percentile de la valeur marchande, parmi les joueurs du même poste ayant au moins 450 minutes (hors votre club). Positif : rend plus qu'il ne coûte.
+- **Classement** : joueurs des autres clubs, filtrables par poste, âge maximal et valeur maximale, triés par rendement/prix, note ajustée, buts, passes clés ou tacles par 90 min ; 30 lignes. Lignes des autres clubs estimées à partir des scores (pas du moteur), signalé à l'écran. Suivi par `ToggleFavourite`, passage au mercato par l'écran Recrutement existant.
+- **Comparateur** : deux joueurs du classement côte à côte, meilleure valeur de chaque ligne en vert.
+
 ## Taille de sauvegarde
 
 Par match : environ 40 entiers et deux courtes chaînes (tirs, duos). Détail des tirs et duos conservé pour 2 saisons, cumuls joueurs pour 3 saisons, 400 lignes au plus. Mesures dans la PR.

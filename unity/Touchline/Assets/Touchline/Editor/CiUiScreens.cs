@@ -746,7 +746,8 @@ namespace Touchline.Editor
                 list.Add(()=>{if(Root.Q("data-health-list")==null)throw new Exception("Section Santé absente");Capture(screen.tag+"-donnees-sante");Click("data-section-Adversaire");});
                 list.Add(()=>{if(Root.Q("data-opp-head")==null)throw new Exception("Section Adversaire absente");Capture(screen.tag+"-donnees-adversaire");Click("data-section-Après-match");});
                 list.Add(()=>{if(Root.Q("data-post-head")==null)throw new Exception("Section Après-match absente");Capture(screen.tag+"-donnees-apres-match");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-post-compare"));});
-                list.Add(()=>{Capture(screen.tag+"-donnees-apres-match-bas");Call("Navigate","Club");});
+                list.Add(()=>{Capture(screen.tag+"-donnees-apres-match-bas");Click("data-section-Recrutement");});
+                list.Add(()=>{if(Root.Q("data-scout-list")==null)throw new Exception("Section Recrutement absente");Capture(screen.tag+"-donnees-recrutement");Call("Navigate","Club");});
             }
             return list;
         }

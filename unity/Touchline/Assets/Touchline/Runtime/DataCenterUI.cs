@@ -12,7 +12,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string dataSection="Équipe",dataComp="";int dataSeason=-1,dataLast;bool dataShowTheirShots;
-        static readonly string[] DataSections={"Équipe","Joueur","Santé","Adversaire","Après-match"};string dataPlayerId,dataMatchKey;
+        static readonly string[] DataSections={"Équipe","Joueur","Santé","Adversaire","Après-match","Recrutement"};string dataPlayerId,dataMatchKey,dataScoutId,dataScoutGroup="",dataScoutSort="gap",dataCompareA,dataCompareB;int dataScoutAge;long dataScoutValue;
 
         void DataCenterPage()
         {
@@ -25,6 +25,7 @@ namespace Touchline
             TabStrip(s,DataSections,dataSection,k=>{dataSection=k;Build();},"data-section-");
             if(dataSection=="Santé"){DataHealth(s);return;}
             if(dataSection=="Adversaire"){DataOpponent(s);return;}
+            if(dataSection=="Recrutement"){DataRecruitment(s);return;}
             if(dataSection=="Après-match"){DataPostMatch(s,state);return;}
             DataFilters(s,seasons);
             var records=TeamAnalytics.Filter(state.matches,dataSeason,dataComp,dataLast,Career.IsLeagueCompetitionId);
@@ -283,6 +284,49 @@ namespace Touchline
             var phases=SectionCard(aside,"Phases dominantes",name:"data-post-phases");
             KeyValue(phases,"Possession",rec.possF+" %");KeyValue(phases,"Inclinaison du terrain",(rec.finalThirdF+rec.finalThirdA>0?Mathf.RoundToInt(100f*TeamAnalytics.FieldTilt(rec.finalThirdF,rec.finalThirdA))+" %":"n.d."));
             KeyValue(phases,"Corners pour / contre",rec.cornersF+" / "+rec.cornersA);KeyValue(phases,"Danger sur coups de pied arrêtés",F2(rec.spXgF)+" / "+F2(rec.spXgA)+" xG");KeyValue(phases,"Récupérations hautes",rec.highRecF+" / "+rec.highRecA);
+        }
+
+        // ---- Section Recrutement ----
+        void DataRecruitment(VisualElement s)
+        {
+            var g=DataChipRow(s,"data-scout-group");
+            foreach(var (label,key) in new[]{("Tous postes",""),("Gardiens","GK"),("Défenseurs","DF"),("Milieux","MF"),("Attaquants","FW")}){var k=key;DataChip(g,label,dataScoutGroup==key,()=>dataScoutGroup=k,"data-scout-g-"+(key==""?"all":key));}
+            var f2=DataChipRow(s,"data-scout-limits");
+            foreach(var (label,age) in new[]{("Tout âge",0),("23 ans max",23),("27 ans max",27)}){var a=age;DataChip(f2,label,dataScoutAge==age,()=>dataScoutAge=a,"data-scout-age-"+age);}
+            foreach(var (label,v) in new[]{("Tout budget",0L),("5 M€ max",5000000L),("20 M€ max",20000000L)}){var vv=v;DataChip(f2,label,dataScoutValue==v,()=>dataScoutValue=vv,"data-scout-val-"+v);}
+            var f3=DataChipRow(s,"data-scout-sort");
+            foreach(var (label,key) in new[]{("Rendement / prix","gap"),("Note ajustée","rating"),("Buts / 90","goals"),("Passes clés / 90","keyPasses"),("Tacles / 90","tackles")}){var k=key;DataChip(f3,label,dataScoutSort==key,()=>dataScoutSort=k,"data-scout-s-"+key);}
+            var rows=Career.BuildScoutBoard(Database,new ScoutFilter{group=dataScoutGroup,maxAge=dataScoutAge,maxValue=dataScoutValue,sort=dataScoutSort});
+            var (main,aside)=SplitColumns(s,"data-columns");
+            var list=SectionCard(main,"Classement data · "+rows.Count+" joueurs",name:"data-scout-list");
+            Button(list,"Ouvrir le mercato",()=>Navigate("Recrutement")).AddToClassList("dc-chip");
+            foreach(var r in rows){var id=r.rates.id;ListItem(list,r.rates.name+" · "+r.age+" ans",ClubName(r.club)+" · "+(r.value>0?(r.value/1000000f).ToString("0.0",French)+" M€":"valeur n.d.")+" · note "+F1(r.adjusted)+" ajustée",()=>{dataScoutId=id;Build();},id==dataScoutId?ToneLime:null,null,(r.gap>=0?"+":"")+Mathf.RoundToInt(r.gap),r.gap>=PlayerAnalytics.ValueGapGood?ToneLime:r.gap<=-PlayerAnalytics.ValueGapGood?ToneOrange:ToneBlue,"data-scout-"+id);}
+            if(rows.Count==0)Text(list,"Aucun joueur ne correspond : élargissez les filtres. Seuls les joueurs avec au moins "+PlayerAnalytics.MinMinutesForPercentile+" minutes sont classés.","muted");
+            Text(list,"Pastille : écart entre le rang de la note ajustée et le rang de la valeur marchande parmi les joueurs du même poste (positif = rend plus qu’il ne coûte). Note ajustée : l’écart à 6 est pondéré par le niveau du championnat du joueur comparé au vôtre (de 0,7 à 1,3). Statistiques des autres clubs estimées à partir des scores, pas du moteur.","dc-help");
+            var sel=rows.FirstOrDefault(r=>r.rates.id==dataScoutId);
+            if(sel!=null){
+                var id=sel.rates.id;var p=Database.Find(id);var card=SectionCard(aside,sel.rates.name,name:"data-scout-detail");
+                KeyValue(card,"Poste · âge",(p==null?sel.rates.group:p.position)+" · "+sel.age+" ans");KeyValue(card,"Rang de la note / de la valeur","P"+Mathf.RoundToInt(sel.ratingPct)+" / P"+Mathf.RoundToInt(sel.valuePct));
+                foreach(var m in PlayerAnalytics.Metrics(sel.rates.group).Where(m=>!m.measuredOnly))KeyValue(card,m.label,m.key=="cleanSheets"?Mathf.RoundToInt(PlayerAnalytics.Value(sel.rates,m.key)*100)+" %":F2(PlayerAnalytics.Value(sel.rates,m.key)));
+                Button(card,"Ouvrir la fiche",()=>PlayerProfile(id,()=>Navigate("Données"),"Retour aux données")).AddToClassList("dc-chip");
+                bool fav=Career.IsFavourite(id);Button(card,fav?"Ne plus suivre":"Suivre",()=>{Career.ToggleFavourite(id);SaveSoon();Build();}).AddToClassList("dc-chip");
+                Button(card,"Ajouter au comparateur",()=>{if(dataCompareA==null||dataCompareB!=null){dataCompareA=id;dataCompareB=null;}else if(dataCompareA!=id)dataCompareB=id;Build();}).AddToClassList("dc-chip");
+            }
+            var a1=rows.FirstOrDefault(r=>r.rates.id==dataCompareA);var b1=rows.FirstOrDefault(r=>r.rates.id==dataCompareB);
+            var cmp=SectionCard(aside,"Comparateur",name:"data-scout-compare");
+            if(a1==null)Text(cmp,"Sélectionnez un joueur puis « Ajouter au comparateur », deux fois, pour les voir côte à côte.","muted");
+            else if(b1==null)Text(cmp,a1.rates.name+" ajouté. Choisissez un second joueur.","muted");
+            else{
+                var head=Row(cmp,"tl-kv");Text(head,"","tl-kv-label");Text(head,a1.rates.name,"tl-kv-value");Text(head,b1.rates.name,"tl-kv-value");
+                void Pair(string label,string x,string y,bool? firstBetter){var row=Row(cmp,"tl-kv");Text(row,label,"tl-kv-label");var l=Text(row,x,"tl-kv-value");var r=Text(row,y,"tl-kv-value");if(firstBetter==true)l.AddToClassList("tl-text-lime");else if(firstBetter==false)r.AddToClassList("tl-text-lime");}
+                Pair("Âge",a1.age.ToString(),b1.age.ToString(),a1.age<b1.age?(bool?)true:a1.age>b1.age?(bool?)false:null);
+                Pair("Valeur (M€)",(a1.value/1000000f).ToString("0.0",French),(b1.value/1000000f).ToString("0.0",French),a1.value<b1.value?(bool?)true:a1.value>b1.value?(bool?)false:null);
+                Pair("Note ajustée",F1(a1.adjusted),F1(b1.adjusted),a1.adjusted>b1.adjusted?(bool?)true:a1.adjusted<b1.adjusted?(bool?)false:null);
+                foreach(var m in PlayerAnalytics.Metrics(a1.rates.group).Where(m=>!m.measuredOnly&&m.key!="rating")){float x=PlayerAnalytics.Value(a1.rates,m.key),y=PlayerAnalytics.Value(b1.rates,m.key);Pair(m.label,F2(x),F2(y),x>y?(bool?)true:x<y?(bool?)false:null);}
+                Pair("Rang rendement / prix",(a1.gap>=0?"+":"")+Mathf.RoundToInt(a1.gap),(b1.gap>=0?"+":"")+Mathf.RoundToInt(b1.gap),a1.gap>b1.gap?(bool?)true:a1.gap<b1.gap?(bool?)false:null);
+                Button(cmp,"Vider le comparateur",()=>{dataCompareA=null;dataCompareB=null;Build();}).AddToClassList("dc-chip");
+                Text(cmp,"En vert : la meilleure valeur de chaque ligne (pour l’âge et la valeur, la plus basse).","dc-help");
+            }
         }
     }
 }
