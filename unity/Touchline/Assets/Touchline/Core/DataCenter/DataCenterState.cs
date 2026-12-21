@@ -39,7 +39,7 @@ namespace Touchline.Core
         public List<DataPlayerSeason> players=new List<DataPlayerSeason>();
     }
 
-    public sealed class ShotRow { public int minute,side;public float u,v,xg;public char outcome,origin;public string player; }
+    public sealed class ShotRow { public int minute,side;public float u,v,xg;public char outcome,origin;public string player,keyPass=""; }   // keyPass : passeur du tir (absent des lignes enregistrées avant le lot 2)
 
     public static class DataCenter
     {
@@ -69,7 +69,7 @@ namespace Touchline.Core
             var rows=ShotRows(m,d);var sb=new StringBuilder();
             foreach(var s in rows){
                 if(sb.Length>0)sb.Append(';');
-                sb.Append(s.minute).Append('|').Append((int)Math.Round(s.u*100)).Append('|').Append((int)Math.Round(s.v*100)).Append('|').Append((int)Math.Round(s.xg*1000)).Append('|').Append(s.outcome).Append('|').Append(s.side).Append('|').Append(s.player).Append('|').Append(s.origin);
+                sb.Append(s.minute).Append('|').Append((int)Math.Round(s.u*100)).Append('|').Append((int)Math.Round(s.v*100)).Append('|').Append((int)Math.Round(s.xg*1000)).Append('|').Append(s.outcome).Append('|').Append(s.side).Append('|').Append(s.player).Append('|').Append(s.origin).Append('|').Append(s.keyPass);
                 if(IsSetPiece(s.origin)){if(s.side==0){r.spShotsF++;r.spXgF+=s.xg;}else{r.spShotsA++;r.spXgA+=s.xg;}}
             }
             r.shots=sb.ToString();
@@ -87,7 +87,7 @@ namespace Touchline.Core
                 if(e.kind!="shot")continue;if(k>=dots.Count)break;var dot=dots[k++];
                 char origin='p';
                 if(d?.marks!=null)for(int i=d.marks.Count-1;i>=0;i--){var mk=d.marks[i];if(mk.side==e.side&&e.time>=mk.time&&e.time-mk.time<=SetPieceWindowSeconds){origin=mk.kind=="corner"?'c':mk.kind=="free-kick"?'f':mk.kind=="throw-in"?'t':'n';break;}}
-                list.Add(new ShotRow{minute=dot.minute,side=dot.side,u=dot.u,v=dot.v,xg=dot.xg,outcome=OutcomeCode(dot.outcome),origin=origin,player=dot.player??""});
+                list.Add(new ShotRow{minute=dot.minute,side=dot.side,u=dot.u,v=dot.v,xg=dot.xg,outcome=OutcomeCode(dot.outcome),origin=origin,player=dot.player??"",keyPass=e.keyPass??""});
             }
             return list;
         }
@@ -97,7 +97,7 @@ namespace Touchline.Core
             foreach(var token in text.Split(';')){
                 var f=token.Split('|');if(f.Length<8)continue;
                 if(!int.TryParse(f[0],NumberStyles.Integer,Inv,out int min)||!int.TryParse(f[1],NumberStyles.Integer,Inv,out int u)||!int.TryParse(f[2],NumberStyles.Integer,Inv,out int v)||!int.TryParse(f[3],NumberStyles.Integer,Inv,out int xg)||!int.TryParse(f[5],NumberStyles.Integer,Inv,out int side))continue;
-                list.Add(new ShotRow{minute=min,u=u/100f,v=v/100f,xg=xg/1000f,outcome=f[4].Length>0?f[4][0]:'O',side=side,player=f[6],origin=f[7].Length>0?f[7][0]:'p'});
+                list.Add(new ShotRow{minute=min,u=u/100f,v=v/100f,xg=xg/1000f,outcome=f[4].Length>0?f[4][0]:'O',side=side,player=f[6],origin=f[7].Length>0?f[7][0]:'p',keyPass=f.Length>8?f[8]:""});
             }
             return list;
         }

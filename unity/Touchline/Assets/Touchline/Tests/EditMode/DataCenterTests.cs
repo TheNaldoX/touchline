@@ -87,5 +87,45 @@ namespace Touchline.Tests
             var json=JsonUtility.ToJson(c.world);var back=JsonUtility.FromJson<CareerWorld>(json.Replace("\"dataCenter\"","\"unknownField\""));
             Assert.IsNotNull(back.dataCenter);Assert.AreEqual(0,back.dataCenter.matches.Count);
         }
+
+        [Test] public void PercentileAndPer90AreBounded()
+        {
+            Assert.AreEqual(-1f,PlayerAnalytics.Percentile(1,new float[0]));Assert.AreEqual(-1f,PlayerAnalytics.Percentile(1,null));
+            var pop=new float[]{1,2,3,4};Assert.AreEqual(100f*3.5f/4f*0f+87.5f,PlayerAnalytics.Percentile(4,pop),1e-3f);Assert.AreEqual(0f,PlayerAnalytics.Percentile(0,pop));Assert.AreEqual(100f,PlayerAnalytics.Percentile(9,pop));
+            Assert.AreEqual(0f,PlayerAnalytics.Per90(5,0));Assert.AreEqual(1f,PlayerAnalytics.Per90(2,180),1e-5f);
+        }
+        [Test] public void SpreadLoadAndValueGapLabels()
+        {
+            Assert.AreEqual(-1f,PlayerAnalytics.RatingSpread(new float[]{6,7}));Assert.AreEqual(0f,PlayerAnalytics.RatingSpread(new float[]{6,6,6,6}),1e-5f);
+            Assert.AreEqual("Très régulier",PlayerAnalytics.SpreadLabel(.2f));Assert.AreEqual("Irrégulier",PlayerAnalytics.SpreadLabel(1.5f));Assert.AreEqual("Pas assez de matchs",PlayerAnalytics.SpreadLabel(-1));
+            var notes=new[]{new MatchNote{day=100,minutes=90},new MatchNote{day=95,minutes=60},new MatchNote{day=10,minutes=90}};
+            Assert.AreEqual(150,PlayerAnalytics.RecentMinutes(notes,100));Assert.AreEqual("Charge légère",PlayerAnalytics.LoadLabel(150));Assert.AreEqual("Charge lourde",PlayerAnalytics.LoadLabel(600));
+            Assert.IsTrue(float.IsNaN(PlayerAnalytics.ValueGap(-1,50)));Assert.AreEqual("Rend plus qu'il ne coûte",PlayerAnalytics.ValueGapLabel(PlayerAnalytics.ValueGap(90,40)));Assert.AreEqual("Coûte plus qu'il ne rend",PlayerAnalytics.ValueGapLabel(-30));
+        }
+        [Test] public void SimilarPlayersAreClosestInProfile()
+        {
+            PlayerRates R(string id,float g,float a,float k,float t,float r)=>new PlayerRates{id=id,group="FW",minutes=900,goals=g,assists=a,keyPasses=k,tackles=t,rating=r};
+            var target=R("t",.8f,.2f,1.5f,.3f,7f);var pool=new List<PlayerRates>{R("far",0,1,0,3,5f),R("near",.75f,.25f,1.4f,.3f,6.9f),R("mid",.4f,.4f,1f,1f,6.5f)};
+            var sim=PlayerAnalytics.Similar(target,pool,2);Assert.AreEqual("near",sim[0].id);Assert.AreEqual(2,sim.Count);Assert.AreEqual(0,PlayerAnalytics.Similar(target,new List<PlayerRates>(),3).Count);
+        }
+        [Test] public void PlayerCardHandlesMissingAndMinimalData()
+        {
+            Assert.IsNull(c.BuildPlayerDataCard(db,"p0",c.world.year));
+            var id=db.Squad(c.club).First(p=>!p.Goalkeeper).id;
+            c.playerStats.Add(new PlayerStatLine{id=id,name="X",club=c.club,group="MF",season=c.world.year,apps=2,minutes=120,goals=1,ratingSum=13f});
+            var card=c.BuildPlayerDataCard(db,id,c.world.year);Assert.IsNotNull(card);Assert.Greater(card.rows.Count,3);
+            foreach(var row in card.rows)Assert.AreEqual(-1f,row.leaguePct);   // moins de 450 minutes : aucun rang
+            Assert.IsTrue(card.rows.Any(r=>r.def.measuredOnly&&!r.available));Assert.AreEqual(0,card.similar.Count);Assert.IsTrue(float.IsNaN(card.valueGap));
+            c.playerStats.Add(new PlayerStatLine{id="other",name="Y",club=c.club,group="MF",season=c.world.year,apps=10,minutes=900,goals=2,ratingSum=65f});
+            c.playerStats.Add(new PlayerStatLine{id=id,name="X",club=c.club,group="MF",season=c.world.year-1,apps=20,minutes=1800,goals=5,ratingSum=130f});
+            Assert.IsNotNull(c.BuildPlayerDataCard(db,id,c.world.year-1));
+        }
+        [Test] public void ShotRowsCarryTheKeyPassAndOldRowsStillParse()
+        {
+            var rows=DataCenter.ParseShots("12|88|47|85|G|0|p5|c|p7;40|70|20|30|O|0|p5|p");
+            Assert.AreEqual("p7",rows[0].keyPass);Assert.AreEqual("",rows[1].keyPass);
+            var rec=new DataMatchRecord{shots="12|88|47|100|G|0|p5|c|p7;40|70|20|300|O|0|p5|p|p5;3|1|1|500|S|1|p9|p|p5"};
+            var t=PlayerAnalytics.ShotTotals(new[]{rec},"p5");Assert.AreEqual(.4f,t.xg,1e-4f);Assert.AreEqual(2,t.shots);Assert.AreEqual(.1f,PlayerAnalytics.ShotTotals(new[]{rec},"p7").xa,1e-4f);
+        }
     }
 }
