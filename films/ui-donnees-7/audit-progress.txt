@@ -1,0 +1,896 @@
+Parcours ciblé : Centre des données, section Équipe, deux résolutions natives.
+Matchs enregistrés : 6, cumuls joueurs : 11
+## plie-donnees-haut · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 66 · < 48 dp : 66 · textes 190 · < 12 sp : 190 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×35 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×16 [unity-text-element.unity-label 2.9 sp] ex. « Matchs »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×47 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×37 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×13 [unity-text-element.unity-label 4.4 sp] ex. « 6 »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-tirs · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 66 · < 48 dp : 66 · textes 190 · < 12 sp : 190 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×35 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×16 [unity-text-element.unity-label 2.9 sp] ex. « Matchs »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×47 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×37 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×13 [unity-text-element.unity-label 4.4 sp] ex. « 6 »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-chaleur · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 66 · < 48 dp : 66 · textes 190 · < 12 sp : 190 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×35 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×16 [unity-text-element.unity-label 2.9 sp] ex. « Matchs »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×47 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×37 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×13 [unity-text-element.unity-label 4.4 sp] ex. « 6 »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-reseau · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 66 · < 48 dp : 66 · textes 190 · < 12 sp : 190 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×35 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×16 [unity-text-element.unity-label 2.9 sp] ex. « Matchs »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×47 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×37 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×13 [unity-text-element.unity-label 4.4 sp] ex. « 6 »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-5-derniers · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 66 · < 48 dp : 66 · textes 189 · < 12 sp : 189 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×35 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×15 [unity-text-element.unity-label 2.9 sp] ex. « Matchs »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×47 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×37 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×13 [unity-text-element.unity-label 4.4 sp] ex. « 5 »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-joueur · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 60 · < 48 dp : 60 · textes 142 · < 12 sp : 142 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×18 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×29 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×17 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×19 [unity-text-element.unity-label 4.1 sp] ex. « 6 / 540 »
+   petit texte ×7 [unity-text-element.unity-label 4.4 sp] ex. « Jeffrey de Lange · GB · 28 ans »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×11 [unity-text-element.unity-label 5.3 sp] ex. « › »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-joueur-valeur · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 60 · < 48 dp : 60 · textes 142 · < 12 sp : 142 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×18 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×29 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×17 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×19 [unity-text-element.unity-label 4.1 sp] ex. « 6 / 540 »
+   petit texte ×7 [unity-text-element.unity-label 4.4 sp] ex. « Jeffrey de Lange · GB · 28 ans »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×11 [unity-text-element.unity-label 5.3 sp] ex. « › »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-joueur-chaleur · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 60 · < 48 dp : 60 · textes 142 · < 12 sp : 142 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×18 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×29 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×17 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×19 [unity-text-element.unity-label 4.1 sp] ex. « 6 / 540 »
+   petit texte ×7 [unity-text-element.unity-label 4.4 sp] ex. « Jeffrey de Lange · GB · 28 ans »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×11 [unity-text-element.unity-label 5.3 sp] ex. « › »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-sante · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 65 · < 48 dp : 65 · textes 172 · < 12 sp : 172 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×10 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×5 [unity-text-element.unity-label 2.9 sp] ex. « Blessés »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×49 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×8 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×27 [unity-text-element.unity-label 4.1 sp] ex. « Geoffrey Kondogbia · MIL »
+   petit texte ×8 [unity-text-element.unity-label 4.4 sp] ex. « 0 »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×24 [unity-text-element.unity-label 5.3 sp] ex. « › »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-adversaire · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 46 · < 48 dp : 46 · textes 98 · < 12 sp : 98 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×9 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×12 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×14 [unity-text-element.unity-label 4.1 sp] ex. « 4-3-3 »
+   petit texte ×5 [unity-text-element.unity-label 4.4 sp] ex. « Strasbourg · 21/08/2026 »
+   petit texte ×3 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×4 [unity-text-element.unity-label 5.3 sp] ex. « › »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-apres-match · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 47 · < 48 dp : 47 · textes 99 · < 12 sp : 99 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×16 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×20 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×16 [unity-text-element.unity-label 4.1 sp] ex. « cup »
+   petit texte ×5 [unity-text-element.unity-label 4.4 sp] ex. « Marseille 0-0 Angers »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-apres-match-bas · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 47 · < 48 dp : 47 · textes 99 · < 12 sp : 99 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×16 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×20 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×16 [unity-text-element.unity-label 4.1 sp] ex. « cup »
+   petit texte ×5 [unity-text-element.unity-label 4.4 sp] ex. « Marseille 0-0 Angers »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-recrutement · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 58 · < 48 dp : 58 · textes 76 · < 12 sp : 76 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×27 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×3 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×2 [unity-text-element.unity-label 4.1 sp] ex. « Aucun joueur ne correspond : élargissez les fil… »
+   petit texte ×2 [unity-text-element.unity-label 4.4 sp] ex. « Classement data · 0 joueurs »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-tendances · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 41 · < 48 dp : 41 · textes 68 · < 12 sp : 68 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×10 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×8 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×3 [unity-text-element.unity-label 4.1 sp] ex. « +0,3 pts »
+   petit texte ×4 [unity-text-element.unity-label 4.4 sp] ex. « Projection de fin de saison »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 5.0 sp] ex. « Aucun match de championnat joué cette saison : … »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## plie-donnees-export · 1080×2520 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 1404 · hauteur 3276
+   boutons visibles 51 · < 48 dp : 51 · textes 67 · < 12 sp : 67 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×20 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×4 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 4.4 sp] ex. « Exporter vos données »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## deplie-donnees-haut · 2184×1968 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 2839 · hauteur 2558
+   boutons visibles 66 · < 48 dp : 66 · textes 178 · < 12 sp : 178 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×35 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×15 [unity-text-element.unity-label 2.9 sp] ex. « Matchs »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×41 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×32 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×13 [unity-text-element.unity-label 4.4 sp] ex. « 5 »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## deplie-donnees-tirs · 2184×1968 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 2839 · hauteur 2558
+   boutons visibles 51 · < 48 dp : 51 · textes 153 · < 12 sp : 153 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×1 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×1 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×20 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×5 [unity-text-element.unity-label 2.9 sp] ex. « 1 »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×45 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×36 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×6 [unity-text-element.unity-label 4.4 sp] ex. « xG pour moins xG contre, match par match »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+
+## deplie-donnees-chaleur · 2184×1968 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 2839 · hauteur 2558
+   boutons visibles 51 · < 48 dp : 51 · textes 153 · < 12 sp : 153 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×1 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×1 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×20 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×5 [unity-text-element.unity-label 2.9 sp] ex. « 1 »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×45 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×36 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×6 [unity-text-element.unity-label 4.4 sp] ex. « xG pour moins xG contre, match par match »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+
+## deplie-donnees-reseau · 2184×1968 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 2839 · hauteur 2558
+   boutons visibles 51 · < 48 dp : 51 · textes 153 · < 12 sp : 153 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×1 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×1 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×20 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×5 [unity-text-element.unity-label 2.9 sp] ex. « 1 »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×45 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×36 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×6 [unity-text-element.unity-label 4.4 sp] ex. « xG pour moins xG contre, match par match »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+
+## deplie-donnees-5-derniers · 2184×1968 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 2839 · hauteur 2558
+   boutons visibles 51 · < 48 dp : 51 · textes 153 · < 12 sp : 153 · plus petit texte 2.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×1 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×1 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×20 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×5 [unity-text-element.unity-label 2.9 sp] ex. « 1 »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×1 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×45 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×36 [unity-text-element.unity-label 4.1 sp] ex. « 1V 2N 2D »
+   petit texte ×6 [unity-text-element.unity-label 4.4 sp] ex. « xG pour moins xG contre, match par match »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+
+## deplie-donnees-joueur · 2184×1968 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 2839 · hauteur 2558
+   boutons visibles 60 · < 48 dp : 60 · textes 142 · < 12 sp : 142 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×18 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×29 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×17 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×19 [unity-text-element.unity-label 4.1 sp] ex. « 6 / 540 »
+   petit texte ×7 [unity-text-element.unity-label 4.4 sp] ex. « Jeffrey de Lange · GB · 28 ans »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×11 [unity-text-element.unity-label 5.3 sp] ex. « › »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
+## deplie-donnees-joueur-valeur · 2184×1968 px · échelle 0.77 · 1 unité UI = 0.29 dp · largeur logique 2839 · hauteur 2558
+   boutons visibles 60 · < 48 dp : 60 · textes 142 · < 12 sp : 142 · plus petit texte 3.2 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 56×14 dp
+   petit bouton ×1 « Boîte de réception » 56×14 dp
+   petit bouton ×1 « Calendrier » 56×14 dp
+   petit bouton ×1 « Match » 56×14 dp
+   petit bouton ×1 « Presse » 56×14 dp
+   petit bouton ×1 « Réseaux » 56×14 dp
+   petit bouton ×1 « Effectif » 56×14 dp
+   petit bouton ×1 « Tactique » 56×14 dp
+   petit bouton ×1 « Vestiaire » 56×14 dp
+   petit bouton ×1 « Staff & délégation » 56×14 dp
+   petit bouton ×1 « Centre de formation » 56×14 dp
+   petit bouton ×2 « Santé » 56×14 dp
+   petit bouton ×1 « Équipes » 56×14 dp
+   petit bouton ×1 « Statistiques » 56×14 dp
+   petit bouton ×1 « Données » 56×14 dp
+   petit bouton ×2 « Recrutement » 56×14 dp
+   petit bouton ×1 « Fins de contrat » 56×14 dp
+   petit bouton ×1 « Finances & partenaires » 56×14 dp
+   petit bouton ×1 « Direction » 56×14 dp
+   petit bouton ×1 « Infrastructures » 56×14 dp
+   petit bouton ×1 « Vie du match » 56×14 dp
+   petit bouton ×1 « Sélection » 56×14 dp
+   petit bouton ×1 « Histoire du club » 56×14 dp
+   petit bouton ×1 « Carrière » 56×14 dp
+   petit bouton ×1 « Succès » 56×14 dp
+   petit texte ×1 [unity-text-element.unity-button 3.8 sp] ex. « Signaler un problème »
+   petit texte ×28 [unity-text-element.unity-button 4.1 sp] ex. « Accueil »
+   petit texte ×18 [unity-text-element.unity-button 4.4 sp] ex. « Boîte de réception · 9 »
+   petit texte ×2 [unity-text-element.unity-button 5.9 sp] ex. « ‹ »
+   petit texte ×7 [unity-text-element.unity-label 3.2 sp] ex. « AUJOURD’HUI »
+   petit texte ×29 [unity-text-element.unity-label 3.5 sp] ex. « Marseille »
+   petit texte ×17 [unity-text-element.unity-label 3.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×19 [unity-text-element.unity-label 4.1 sp] ex. « 6 / 540 »
+   petit texte ×7 [unity-text-element.unity-label 4.4 sp] ex. « Jeffrey de Lange · GB · 28 ans »
+   petit texte ×1 [unity-text-element.unity-label 4.7 sp] ex. « Touchline »
+   petit texte ×11 [unity-text-element.unity-label 5.3 sp] ex. « › »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Données »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Centre des données »
+
