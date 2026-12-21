@@ -32,17 +32,17 @@ namespace Touchline.Tests
                 var actor=new Actor{id="life-gaze",slot=9,action="idle"};var ball=new Vector3(8,.11f,4);
                 var context=new PlayerMotionContext{hasSimulationClock=true,simulationClock=100};
                 view.Render(actor,1,0,ball,context);
-                float previous=view.HeadWorldYaw();var feet=new[]{view.FootPosition(true),view.FootPosition(false)};float worst=0;
+                float previous=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());var feet=new[]{view.FootPosition(true),view.FootPosition(false)};float worst=0;
                 for(int f=1;f<=fps*3;f++){
                     context.simulationClock=100+Mathf.Floor(f/(float)fps*10)/10;view.Render(actor,1,1f/fps,ball,context);
-                    float yaw=view.HeadWorldYaw();worst=Mathf.Max(worst,Mathf.Abs(Mathf.DeltaAngle(previous,yaw))*fps);previous=yaw;
+                    float yaw=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());worst=Mathf.Max(worst,Mathf.Abs(Mathf.DeltaAngle(previous,yaw))*fps);previous=yaw;
                 }
                 var local=go.transform.InverseTransformPoint(ball);float bearing=Mathf.Atan2(local.x,local.z)*Mathf.Rad2Deg;
                 float headRelative=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());
                 Assert.AreEqual(Mathf.Sign(bearing),Mathf.Sign(headRelative),"La tête se tourne du côté du ballon");
                 Assert.Greater(Mathf.Abs(headRelative),Mathf.Min(Mathf.Abs(bearing),LifeMotion.GazeYawLimit)*.4f,"Le regard est visible");
                 Assert.LessOrEqual(Mathf.Abs(headRelative),LifeMotion.GazeYawLimit+8,"Amplitude limitée");
-                Assert.Less(worst,LifeMotion.GazeTurnRate+120,"Aucun à-coup de la tête");
+                Assert.Less(worst,LifeMotion.GazeTurnRate+90,"Aucun à-coup de la tête");
                 Assert.Less(Vector3.Distance(feet[0],view.FootPosition(true)),.03f,"Le calque ne déplace pas les appuis");
             }finally{Object.DestroyImmediate(go);}
         }
