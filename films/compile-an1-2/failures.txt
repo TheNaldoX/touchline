@@ -1,0 +1,5 @@
+# 1 tests en échec
+## Touchline.Tests.BodyControlCarryHandoffTests.RealBodyControlExitDoesNotInstantlyApplyMaximumDribbleContact(120)
+  msg: The first rendered locomotion frame must not jump directly into a full dribble foot-contact overlay. Expected: less than 0.0500000007f But was: 0.0537470244f
+  at: at Touchline.Tests.BodyControlCarryHandoffTests.RealBodyControlExitDoesNotInstantlyApplyMaximumDribbleContact (System.In @EditMode/BodyControlCarryHandoffTests.cs:25
+  out: 120fps firstCarryLeft=0.017564 firstCarryRight=0.053747 |
