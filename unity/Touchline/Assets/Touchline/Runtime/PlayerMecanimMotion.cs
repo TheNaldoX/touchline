@@ -375,6 +375,7 @@ namespace Touchline
             // At exact zero progress a reception still owns the outgoing
             // standing anchors; release them only as cushioning actually starts.
             bool contactSupports=actor.action=="slide"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel||actor.action=="control"&&actor.actionKind=="control-foot"&&remaining<.3f-.00001f||MatchSimulation.IsBodyControl(actor)&&remaining<MatchSimulation.BodyControlDuration(actor.actionKind)-.00001f;
+            footContactOwned=!reset&&(contactSupports||capturedContactSupports);footHandoffEntry=!reset&&contactSupports&&!capturedContactSupports&&(actor.action=="control"&&actor.actionKind=="control-foot"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel);
             MecanimFootLock(dt,reset||contactSupports||capturedContactSupports);
             capturedContactSupports=contactSupports;
             MecanimStandingSupport(actor,poseSpeed,dt,reset);
@@ -612,6 +613,10 @@ namespace Touchline
         const float FootLockBlend=12f;      // 1/s : sortie du verrouillage quand la pose lève le pied
         readonly Vector3[] footLockPoint=new Vector3[2];readonly bool[] footLocked=new bool[2];readonly float[] footLockWeight=new float[2];
         readonly float[] footStep=new float[2];readonly Vector3[] footStepFrom=new Vector3[2];
+        // Passage de la locomotion à un contact capturé (contrôle du pied, tacle debout) : un pied posé qui se retrouve à plus de
+        // FootHandoffGap de l'endroit où il était affiché ne saute pas (jusqu'à 0,41 m en une image) ; il le rejoint par un pas de replacement.
+        const float FootHandoffGap=.10f; // m, joueur de 1,82 m
+        bool footContactOwned,footHandoffEntry;
         void MecanimFootLock(float dt,bool reset)
         {
             for(int i=0;i<2;i++){
@@ -619,13 +624,21 @@ namespace Touchline
                 // Stabilize the ankle without twisting the captured knee back
                 // toward the actor's facing direction (especially on the ground).
                 var kneePole=leg.lowerLeg.position-leg.upperLeg.position;
-                if(reset){footLocked[i]=false;footLockWeight[i]=0;footStep[i]=0;continue;}
                 bool contact=p.y<FootContactHeight*transform.localScale.y;
+                if(reset){
+                    if(footContactOwned&&dt>0){
+                        if(footHandoffEntry&&footStep[i]<=0&&contact&&previousFeet[i].y<FootContactHeight*transform.localScale.y){
+                            var gap=previousFeet[i]-p;gap.y=0;
+                            if(gap.magnitude>FootHandoffGap*transform.localScale.y){footStepFrom[i]=previousFeet[i];footStep[i]=Mathf.Epsilon;}
+                        }
+                        if(footStep[i]<=0){footLocked[i]=false;footLockWeight[i]=0;continue;}
+                    }else{footLocked[i]=false;footLockWeight[i]=0;footStep[i]=0;continue;}
+                }
                 if(footStep[i]>0){
                     // Pas de replacement : du point posé vers la place du pied dans la pose, en arc.
                     footStep[i]=Mathf.Min(1,footStep[i]+dt/FootStepDuration);float eased=Mathf.SmoothStep(0,1,footStep[i]);
                     var stepTarget=Vector3.Lerp(new Vector3(footStepFrom[i].x,p.y,footStepFrom[i].z),p,eased);stepTarget.y=p.y+Mathf.Sin(footStep[i]*Mathf.PI)*FootStepLift*transform.localScale.y;
-                    if(footStep[i]>=1){footStep[i]=0;footLocked[i]=contact;footLockPoint[i]=p;footLockWeight[i]=contact?1:0;}
+                    if(footStep[i]>=1){footStep[i]=0;bool keep=contact&&!reset;footLocked[i]=keep;footLockPoint[i]=p;footLockWeight[i]=keep?1:0;}
                     var stepRotation=foot.rotation;SolveCapturedSupport(side,stepTarget,kneePole);foot.rotation=stepRotation;continue;
                 }
                 // Verrouillage immédiat sur la position affichée du pied (pas de saut, pas de glissement d'entrée).
@@ -647,6 +660,8 @@ namespace Touchline
                 SolveCapturedSupport(side,target,kneePole);foot.rotation=rotation;
             }
         }
+        // Diagnostic des films (foot-events.txt) : état du verrou, du pas de replacement et de l'appui debout d'un pied.
+        public string FootLockDebug(int foot)=>System.FormattableString.Invariant($"lock={(footLocked[foot]?1:0)} w={footLockWeight[foot]:F2} step={footStep[foot]:F2} stand={standingSupportWeight:F2} stop={(stoppingSteps.Active?1:0)}");
         const float KneeForwardBias=.10f,KneePoleClearRatio=.25f; // part de la cuisse ajoutée vers l'avant ; écart relatif du genou à l'axe hanche-cible au-delà duquel la capture décide seule
         // Jambe capturée presque tendue : la projection du genou sur le plan de la jambe change de signe d'une image à l'autre et
         // le genou basculait (avant/arrière ou de côté). Un léger biais vers l'avant du joueur (sens anatomique de flexion) lève
