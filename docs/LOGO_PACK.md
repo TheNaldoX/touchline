@@ -16,6 +16,6 @@ Dossier (affiché dans **Réglages > Pack de logos**, qui crée aussi les sous-d
 - Formats : `.png`, `.jpg`, `.jpeg` ; 4 Mo maximum ; image carrée conseillée (affichée en « ajuster »).
 - Ordre de recherche : identifiant, puis alias (`ClubData.logo`), puis extensions dans l'ordre ci-dessus.
 - Panneau de l'interview 3D : logos du club, du diffuseur, de la compétition et des partenaires en mosaïque ; chaque case sans image garde le nom en lettres. Le micro porte le logo du diffuseur s'il existe.
-- Sans image : blason original généré livré pour certains clubs (`Resources/Logos`, `tools/OpenData/make_crests.py`), sinon insigne généré (initiales et couleur du club, ou teinte tirée du nom). Le dépôt ne livre plus aucun logo officiel (clubs, compétitions).
+- Sans image : blason original généré livré pour certains clubs (`Resources/Logos`, `tools/OpenData/make_crests.py`), sinon insigne généré (initiales et couleur du club, ou teinte tirée du nom). Les logos officiels (clubs, compétitions) sont de retour dans `Resources/Logos` sur décision du propriétaire ; les droits des tiers restent inchangés. Ordre de chargement des blasons de club : pack du joueur, puis `Resources/Logos`, puis insigne généré.
 - Après ajout d'images : **Relire le dossier** dans l'écran, ou relancer le jeu.
 - Règles de nommage et repli : `Core/Original/LogoPack.cs` (testé dans `BroadcastIdentityTests`).
