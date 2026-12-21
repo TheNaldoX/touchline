@@ -58,6 +58,7 @@ Toutes les valeurs sont vues du club dirigé (côté 0). Repère d'équipe : x v
 - **Phases arrêtées** : tir pris dans les 12 s suivant le début d'un corner, coup franc ou touche du même camp ; penalties exclus.
 - **Chaleur** : un relevé par seconde de jeu, balle en jeu, case d'une grille 8 x 6 dans le repère de l'équipe ; cumul saisonnier par joueur.
 - **Réseau de passes** : compte des passes réussies par duo (30 duos les plus fréquents par match conservés).
+- **Transitions** : `TeamMetrics.counters` compte les ballons récupérés par une équipe dont la consigne de contre-attaque est active ; ce n'est pas un compte de contre-attaques abouties. L'écran le libelle ainsi.
 - **Forme** : lettres V/N/D des 5 et 10 derniers matchs du filtre.
 
 ## Taille de sauvegarde

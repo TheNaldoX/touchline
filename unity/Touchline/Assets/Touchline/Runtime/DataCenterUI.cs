@@ -86,10 +86,10 @@ namespace Touchline
             Text(sp,"Tirs pris dans les 12 secondes qui suivent un corner, un coup franc ou une touche ; penalties exclus.","dc-help");
 
             var tr=SectionCard(aside,"Transitions et jeu direct",name:"data-transitions");
-            KeyValue(tr,"Contre-attaques menées / match",F1(t.countersF));KeyValue(tr,"Contre-attaques subies / match",F1(t.countersA));
+            KeyValue(tr,"Ballons récupérés en mode contre-attaque (nous) / match",F1(t.countersF));KeyValue(tr,"Ballons récupérés en mode contre-attaque (eux) / match",F1(t.countersA));
             KeyValue(tr,"Centres (pour / contre)",records.Sum(r=>r.crossesF)+" / "+records.Sum(r=>r.crossesA));KeyValue(tr,"Passes en profondeur (pour / contre)",records.Sum(r=>r.throughF)+" / "+records.Sum(r=>r.throughA));
             KeyValue(tr,"Fautes (pour / contre)",records.Sum(r=>r.foulsF)+" / "+records.Sum(r=>r.foulsA));KeyValue(tr,"Hors-jeu (pour / contre)",records.Sum(r=>r.offsidesF)+" / "+records.Sum(r=>r.offsidesA));
-            Text(tr,"Contre-attaque : ballon récupéré face à un bloc dépassé. Une passe en profondeur vise l’espace derrière la défense.","dc-help");
+            Text(tr,"Mode contre-attaque : récupérations d’une équipe dont la consigne de contre-attaque est active (le compteur du moteur ne vérifie pas que le bloc adverse est dépassé). Une passe en profondeur vise l’espace derrière la défense.","dc-help");
 
             DataHeat(aside,state);DataNetwork(aside,records);
         }
