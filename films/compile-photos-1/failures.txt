@@ -1,0 +1,9 @@
+# 2 tests en échec
+## Touchline.Tests.PortraitLoadingTests.ConcurrentSubscribersShareOneActualDecodeAndFailureDoesNotBlockQueuedPhotos
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.PortraitStore.Load (System.String id, System.Action`1[T] complete) [0x000ed]
+  at: at Touchline.Tests.PortraitLoadingTests+<ConcurrentSubscribersShareOneActualDecodeAndFailureDoesNotBlockQueuedPhotos>d @EditMode/PortraitLoadingTests.cs:62
+## Touchline.Tests.PortraitLoadingTests.DeactivationAndDestructionCompleteWaitingSubscribersAndReleaseCachedTexture
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.PortraitStore.Load (System.String id, System.Action`1[T] complete) [0x000ed]
+  at: at Touchline.Tests.PortraitLoadingTests+<DeactivationAndDestructionCompleteWaitingSubscribersAndReleaseCachedTexture>d @EditMode/PortraitLoadingTests.cs:91
