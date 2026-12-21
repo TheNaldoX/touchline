@@ -137,9 +137,8 @@ namespace Touchline
         // BoardRowPixels par motif, quatre motifs par club, formes inventées sans
         // texte ni marque. Bordure sombre de 2 px par ligne (cadre et marge de mipmap).
         public const int BoardDesignsPerClub=4,BoardDesigns=2*BoardDesignsPerClub;
-        public const int BoardScale=4;           // définition de l'atlas (x4 : texte net de près, 1 024 x 1 024 px ; avant 256 x 256)
-        public const int BoardAtlasWidth=256*BoardScale,BoardRowPixels=32*BoardScale,BoardAtlasHeight=BoardDesigns*BoardRowPixels;
-        const int BoardBorder=2*BoardScale; // px
+        public const int BoardAtlasWidth=256,BoardRowPixels=32,BoardAtlasHeight=BoardDesigns*BoardRowPixels;
+        const int BoardBorder=2; // px
         public static readonly Color BoardFrame=new Color(.05f,.055f,.065f),BoardNavy=new Color(.06f,.08f,.13f);
         static readonly Color LightInk=new Color(.95f,.95f,.92f),DarkInk=new Color(.07f,.08f,.1f);
         // Encre contrastée avec la couleur du club (claire sur couleur sombre et inversement).
@@ -154,23 +153,23 @@ namespace Touchline
         {
             if(y<BoardBorder||y>=BoardRowPixels-BoardBorder)return BoardFrame;
             var club=design<BoardDesignsPerClub?home:away;club.a=1;var ink=Contrast(club);
-            float fx=x/(float)BoardScale,cy=y/(float)BoardScale-16+.5f; // motifs dessinés en unités de l'ancien atlas 256 x 32 ; cy : depuis l'axe du panneau
+            float cy=y-BoardRowPixels*.5f+.5f; // px depuis l'axe du panneau
             switch(design%BoardDesignsPerClub){
                 case 0: // chevrons
-                    return Mathf.Repeat(fx+Mathf.Abs(cy)*1.6f,48)<12?ink:club;
+                    return Mathf.Repeat(x+Mathf.Abs(cy)*1.6f,48)<12?ink:club;
                 case 1:{ // pastilles cerclées sur fond nuit
-                    float dx=Mathf.Repeat(fx-26,52)-26,r=Mathf.Sqrt(dx*dx+cy*cy);
+                    float dx=Mathf.Repeat(x-26,52)-26,r=Mathf.Sqrt(dx*dx+cy*cy);
                     return r<5?ink:r<10?club:Mathf.Abs(cy)<1.5f?club:BoardNavy;}
                 case 2: // biseau aux couleurs du club et trois carrés
-                    if(fx<96+cy*1.2f)return club;
-                    return Mathf.Abs(cy)<6&&fx>=132&&fx<240&&Mathf.Repeat(fx-132,36)<12?club:ink;
+                    if(x<96+cy*1.2f)return club;
+                    return Mathf.Abs(cy)<6&&x>=132&&x<240&&Mathf.Repeat(x-132,36)<12?club:ink;
                 default: // vague
-                    return Mathf.Abs(cy-7*Mathf.Sin(2*Mathf.PI*fx/128f))<3.5f?ink:club;
+                    return Mathf.Abs(cy-7*Mathf.Sin(2*Mathf.PI*x/128f))<3.5f?ink:club;
             }
         }
         // Panneaux à LED avec les partenaires du match (Career.MatchBannerTexts : texte seulement, aucun logo) :
         // un nom par motif, encre contrastée sur la couleur du club, même atlas et mêmes UV que les motifs.
-        const float BoardTextHeight=15f*BoardScale,BoardTextStroke=1.5f*BoardScale,BoardTextWidth=.86f; // px, demi-épaisseur (px), part de la largeur
+        const float BoardTextHeight=15f,BoardTextStroke=1.5f,BoardTextWidth=.86f; // px, demi-épaisseur (px), part de la largeur
         public static Texture2D BoardAtlas(Color home,Color away,IList<string> texts,bool readable=false)
         {
             var names=new List<string[]>();
