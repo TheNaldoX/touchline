@@ -1,0 +1,5 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	3	159047	run	restart-shape	578	4.13
+4	10	336388	run	restart-shape	533	3.35
+4	13	287474	run	restart-shape	581	4.11
+4	21	271137	run	restart-shape	527	3.42
