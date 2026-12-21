@@ -1,0 +1,50 @@
+using System.Linq;
+using NUnit.Framework;
+using UnityEngine;
+using Touchline.Core;
+
+namespace Touchline.Tests
+{
+    public class LifeMotionTests
+    {
+        [Test]
+        public void GazeFadesIntoTheSprintAndStaysWithinNeckLimits()
+        {
+            Assert.AreEqual(1,LifeMotion.GazeWeight(0),1e-5f);Assert.AreEqual(0,LifeMotion.GazeWeight(9),1e-5f);
+            float previous=1;for(float v=0;v<=9;v+=.25f){float w=LifeMotion.GazeWeight(v);Assert.LessOrEqual(w,previous+1e-6f);previous=w;}
+            var behind=LifeMotion.GazeAngles(new Vector3(0,0,-5));Assert.AreEqual(LifeMotion.GazeYawLimit,Mathf.Abs(behind.y),1e-3f,"Un ballon derrière ne retourne pas la tête");
+            var above=LifeMotion.GazeAngles(new Vector3(0,40,1));Assert.AreEqual(-LifeMotion.GazePitchUp,above.x,1e-3f);
+            var below=LifeMotion.GazeAngles(new Vector3(0,-5,1));Assert.AreEqual(LifeMotion.GazePitchDown,below.x,1e-3f);
+        }
+        [Test]
+        public void BreathingGrowsWithEffortAndPlayersAreOutOfPhase()
+        {
+            Assert.Greater(LifeMotion.BreathHz(1),LifeMotion.BreathHz(0));Assert.Greater(LifeMotion.BreathDegrees(1),LifeMotion.BreathDegrees(0));
+            Assert.Greater(LifeMotion.EffortTarget(7,100),LifeMotion.EffortTarget(0,100));Assert.Greater(LifeMotion.EffortTarget(0,40),LifeMotion.EffortTarget(0,100));
+            Assert.AreNotEqual(LifeMotion.BreathOffset(11),LifeMotion.BreathOffset(12));
+        }
+        [TestCase(30)][TestCase(60)][TestCase(120)]
+        public void StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(int fps)
+        {
+            var go=new GameObject("Gaze");
+            try{
+                var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="life-gaze",heightCm=182},0,9,Color.blue);
+                var actor=new Actor{id="life-gaze",slot=9,action="idle"};var ball=new Vector3(8,.11f,4);
+                var context=new PlayerMotionContext{hasSimulationClock=true,simulationClock=100};
+                view.Render(actor,1,0,ball,context);
+                float previous=view.HeadWorldYaw();var feet=new[]{view.FootPosition(true),view.FootPosition(false)};float worst=0;
+                for(int f=1;f<=fps*3;f++){
+                    context.simulationClock=100+Mathf.Floor(f/(float)fps*10)/10;view.Render(actor,1,1f/fps,ball,context);
+                    float yaw=view.HeadWorldYaw();worst=Mathf.Max(worst,Mathf.Abs(Mathf.DeltaAngle(previous,yaw))*fps);previous=yaw;
+                }
+                var local=go.transform.InverseTransformPoint(ball);float bearing=Mathf.Atan2(local.x,local.z)*Mathf.Rad2Deg;
+                float headRelative=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());
+                Assert.AreEqual(Mathf.Sign(bearing),Mathf.Sign(headRelative),"La tête se tourne du côté du ballon");
+                Assert.Greater(Mathf.Abs(headRelative),Mathf.Min(Mathf.Abs(bearing),LifeMotion.GazeYawLimit)*.4f,"Le regard est visible");
+                Assert.LessOrEqual(Mathf.Abs(headRelative),LifeMotion.GazeYawLimit+8,"Amplitude limitée");
+                Assert.Less(worst,LifeMotion.GazeTurnRate+120,"Aucun à-coup de la tête");
+                Assert.Less(Vector3.Distance(feet[0],view.FootPosition(true)),.03f,"Le calque ne déplace pas les appuis");
+            }finally{Object.DestroyImmediate(go);}
+        }
+    }
+}
