@@ -25,7 +25,7 @@ namespace Touchline
         // Jour, qualité haute seulement : halo très léger des blancs au soleil (maillots, ballon, lignes), comme un objectif de diffusion.
         const float DayBloomThreshold=1.0f,DayBloomIntensity=.3f,DayBloomScatter=.6f;
         // Défauts d'objectif et de capteur (qualité haute seulement, très légers) : aberration chromatique sur les bords, grain fin.
-        const float AberrationIntensity=.12f,GrainIntensity=.14f,GrainResponse=.8f;
+        const float AberrationIntensity=.05f,GrainIntensity=.14f,GrainResponse=.8f;
         const float NightVignetteIntensity=.32f; // soir : lumière des projecteurs concentrée au centre, bords sombres
         const float VignetteIntensity=.3f,VignetteSmoothness=.5f; // bords de l'image légèrement assombris (objectif de caméra)
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
