@@ -734,7 +734,7 @@ namespace Touchline.Editor
                     foreach(var l in PlayerStats.FromMatch(sim.State.used,sim.State.events,0,sim.State.HalfDuration*2f,sim.State.score[0],sim.State.score[1],id=>PlayerStats.Group(App.Database.Find(id)?.position))){var pl=App.Database.Find(l.id);if(pl!=null&&pl.team==c.club)PlayerStats.Add(c.playerStats,l,pl.name,c.club,PlayerStats.Group(pl.position),c.world.year);}}
                 audit.AppendLine("Matchs enregistrés : "+state.matches.Count+", cumuls joueurs : "+state.players.Count);});
             foreach(var s in Screens){var screen=s;
-                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Données");});
+                list.Add(()=>{Resize(screen.width,screen.height);SetField("dataSection","Équipe");Call("Navigate","Données");});
                 list.Add(()=>{if(Root.Q("data-team-stats")==null)throw new Exception("Section Équipe absente");Capture(screen.tag+"-donnees-haut");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-shots"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-tirs");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-heat"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-chaleur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-network"));});
@@ -742,7 +742,14 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-donnees-5-derniers");Click("data-section-Joueur");});
                 list.Add(()=>{if(Root.Q("data-player-rates")==null)throw new Exception("Section Joueur absente");Capture(screen.tag+"-donnees-joueur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-value"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-joueur-valeur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-heat"));});
-                list.Add(()=>{Capture(screen.tag+"-donnees-joueur-chaleur");Call("Navigate","Club");});
+                list.Add(()=>{Capture(screen.tag+"-donnees-joueur-chaleur");Click("data-section-Santé");});
+                list.Add(()=>{if(Root.Q("data-health-list")==null)throw new Exception("Section Santé absente");Capture(screen.tag+"-donnees-sante");Click("data-section-Adversaire");});
+                list.Add(()=>{if(Root.Q("data-opp-head")==null)throw new Exception("Section Adversaire absente");Capture(screen.tag+"-donnees-adversaire");Click("data-section-Après-match");});
+                list.Add(()=>{if(Root.Q("data-post-head")==null)throw new Exception("Section Après-match absente");Capture(screen.tag+"-donnees-apres-match");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-post-compare"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-apres-match-bas");Click("data-section-Recrutement");});
+                list.Add(()=>{if(Root.Q("data-scout-list")==null)throw new Exception("Section Recrutement absente");Capture(screen.tag+"-donnees-recrutement");Click("data-section-Tendances");});
+                list.Add(()=>{if(Root.Q("data-projection")==null)throw new Exception("Section Tendances absente");Capture(screen.tag+"-donnees-tendances");Click("data-section-Export");});
+                list.Add(()=>{if(Root.Q("data-export")==null)throw new Exception("Section Export absente");Capture(screen.tag+"-donnees-export");Call("Navigate","Club");});
             }
             return list;
         }

@@ -70,6 +70,42 @@ Toutes les valeurs sont vues du club dirigé (côté 0). Repère d'équipe : x v
 - **Rendement contre prix** : percentile de la note moyenne moins percentile de la valeur marchande parmi les joueurs du même poste du championnat ; +20 ou plus rend plus qu'il ne coûte, -20 ou moins l'inverse.
 - **Joueurs similaires** : distance euclidienne entre profils (buts, passes, passes clés, tacles, note par 90 min, selon le poste), chaque axe centré réduit sur la population ; 5 plus proches.
 
+## Formules (lot 3, section Santé)
+
+Indices de jeu calculés depuis les règles et les données du jeu ; aucun diagnostic médical.
+
+- **Risque estimé** : le jeu tire une blessure après chaque match joué avec une probabilité `0,009 x (1 + (100 - condition) / 35) x fragilité x rechute` (`Career.MatchInjuryBase`, `MatchInjuryFitnessScale`, `InjuryProneness.Factor`, `RelapseFactor`). L'écran affiche cette probabilité en % : 0,9 % pour un joueur à 100 de condition sans fragilité.
+- **Charge** : minutes des 7 derniers jours (aiguë) et des 28 derniers jours (chronique) d'après le journal des notes de match officiels.
+- **Rapport charge aiguë / chronique** : `minutes 7 j / (minutes 28 j / 4)` ; au-dessus de 1,5 la charge récente est brutale. Indéfini sans charge chronique.
+- **Fatigue cumulée** : condition actuelle du joueur (`PlayerData.fitness`) et jours de repos depuis son dernier match.
+- **Conseil** : indisponible si blessé ; ménager si risque >= 2 % ou condition < 60 ; faire tourner si rapport > 1,5 ou >= 540 min sur 28 j ; à surveiller si risque >= 1,3 % ; frais si condition >= 90 et <= 180 min sur 28 j.
+- **Bilan entraînement** : somme des effets de condition de la semaine planifiée (`WeekFitnessBalance`).
+
+## Formules (lot 4, Adversaire et Après-match)
+
+- **Adversaire** : rapport existant de l'adjoint (`OppositionReport`) présenté avec des cartes ; ajout de l'historique des confrontations : fixtures jouées (championnat et coupes, amicaux exclus) de `world.history` et du calendrier en cours, avec les xG du Centre quand le match a été analysé. Les xG et phases arrêtées des confrontations viennent de `DataMatchRecord` ; sans confrontation, l'écran le dit.
+- **Courbe d'xG cumulé** : somme des xG des tirs de chaque camp jusqu'à la minute m (0-90) ; les tirs au-delà de la 90e comptent à la 90e.
+- **Moments clés** : buts et occasions de xG >= 0,3, dans l'ordre.
+- **Comparaison à la saison** : valeur du match contre la moyenne des autres matchs analysés de la même saison ; vert si meilleur (PPDA : plus bas est meilleur), absent sans autre match.
+- **Joueurs marquants** : notes du journal de match du jour (`MatchNote`), 5 meilleures.
+
+## Formules (lot 5, Recrutement)
+
+- **Niveau d'un championnat** : moyenne des notes (0-100) des joueurs de la base dont le club en fait partie.
+- **Note ajustée** : `6 + (note moyenne - 6) x r`, avec `r = niveau du championnat du joueur / niveau de votre championnat` borné entre 0,7 et 1,3 ; sans niveau connu, pas d'ajustement.
+- **Rendement contre prix** : percentile de la note ajustée moins percentile de la valeur marchande, parmi les joueurs du même poste ayant au moins 450 minutes (hors votre club). Positif : rend plus qu'il ne coûte.
+- **Classement** : joueurs des autres clubs, filtrables par poste, âge maximal et valeur maximale, triés par rendement/prix, note ajustée, buts, passes clés ou tacles par 90 min ; 30 lignes. Lignes des autres clubs estimées à partir des scores (pas du moteur), signalé à l'écran. Suivi par `ToggleFavourite`, passage au mercato par l'écran Recrutement existant.
+- **Comparateur** : deux joueurs du classement côte à côte, meilleure valeur de chaque ligne en vert.
+
+## Formules (lot 6, Tendances et Export)
+
+- **Séries cumulées** : points réels, points attendus (voir lot 1), différence de buts et différence de xG, match après match, championnat de la saison choisie ; le point 0 précède le premier match.
+- **Projection de fin de saison** : `points actuels + matchs restants x rythme`. Les points et matchs restants viennent du classement et du calendrier du championnat. Rythme = points par match réels ; dès 5 matchs de championnat analysés, moyenne à parts égales des points réels et des points attendus par match.
+- **Fourchette** : `projection +- 1,28 x ecart-type x racine(matchs restants)`, bornée entre les points actuels et le maximum possible. Écart-type des points par match mesuré sur vos matchs (dès 8 matchs), sinon 1,2. La fourchette suppose des matchs indépendants et ne simule pas les autres clubs.
+- **Comparaison à l'objectif** : total du club classé à la place visée par le conseil, rapporté à une saison complète au rythme actuel de ce club (`points / matchs joués x (matchs joués + vos matchs restants)`). L'objectif lui-même est lu, jamais créé.
+- **Domicile et extérieur** : points par match réels et attendus, xG pour et contre moyens, séparés selon le lieu.
+- **Export** : image PNG 1080x1350 du bilan filtré (ShareImage, feuille de partage Android) ; CSV d'un match par ligne (séparateur point-virgule, décimale virgule, UTF-8 avec marque), copié dans le presse-papiers ou enregistré dans le dossier de partage de l'application.
+
 ## Taille de sauvegarde
 
 Par match : environ 40 entiers et deux courtes chaînes (tirs, duos). Détail des tirs et duos conservé pour 2 saisons, cumuls joueurs pour 3 saisons, 400 lignes au plus. Mesures dans la PR.
