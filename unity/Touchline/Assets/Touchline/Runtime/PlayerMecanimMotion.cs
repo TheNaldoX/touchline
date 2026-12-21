@@ -647,6 +647,8 @@ namespace Touchline
                 SolveCapturedSupport(side,target,kneePole);foot.rotation=rotation;
             }
         }
+        // Diagnostic des films (foot-events.txt) : état du verrou, du pas de replacement et de l'appui debout d'un pied.
+        public string FootLockDebug(int foot)=>System.FormattableString.Invariant($"lock={(footLocked[foot]?1:0)} w={footLockWeight[foot]:F2} step={footStep[foot]:F2} stand={standingSupportWeight:F2} stop={(stoppingSteps.Active?1:0)}");
         const float KneeForwardBias=.10f,KneePoleClearRatio=.25f; // part de la cuisse ajoutée vers l'avant ; écart relatif du genou à l'axe hanche-cible au-delà duquel la capture décide seule
         // Jambe capturée presque tendue : la projection du genou sur le plan de la jambe change de signe d'une image à l'autre et
         // le genou basculait (avant/arrière ou de côté). Un léger biais vers l'avant du joueur (sens anatomique de flexion) lève
