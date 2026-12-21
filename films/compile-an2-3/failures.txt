@@ -1,0 +1,10 @@
+# 3 tests en échec
+## Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(30)
+  msg: Le calque ne déplace pas les appuis Expected: less than 0.0299999993f But was: 0.184634894f
+  at: at Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet (System.Int32 fps) [ @EditMode/LifeMotionTests.cs:46
+## Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(60)
+  msg: Le calque ne déplace pas les appuis Expected: less than 0.0299999993f But was: 0.17397441f
+  at: at Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet (System.Int32 fps) [ @EditMode/LifeMotionTests.cs:46
+## Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(120)
+  msg: Le calque ne déplace pas les appuis Expected: less than 0.0299999993f But was: 0.169156536f
+  at: at Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet (System.Int32 fps) [ @EditMode/LifeMotionTests.cs:46
