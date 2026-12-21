@@ -24,6 +24,13 @@ namespace Touchline
         const float JitterMinBrightness=.62f;          // multiplicateur le plus sombre (luminosité seule)
         public static bool HueJitter(int material)=>material==2||material==3;
         public static Vector2 JitterUv(int texel)=>new Vector2((texel+.5f)/JitterTexels,.5f);
+        // Dégradé vertical par supporter (occlusion ambiante fausse, sans coût de rendu) : la texture a JitterRows lignes,
+        // bas du corps (assise, rang de devant) sombre, épaules et tête claires ; le sommet v lit entre les centres de lignes.
+        public const int JitterRows=8;
+        public const float RowShadeBottom=.5f,RowShadeTop=1f,GradientHeight=.9f; // multiplicateurs ; m de hauteur au-dessus de l'assise
+        public static float RowShade(float t)=>Mathf.Lerp(RowShadeBottom,RowShadeTop,Mathf.SmoothStep(0,1,Mathf.Clamp01(t)));
+        public static float RowMean(){float sum=0;for(int r=0;r<JitterRows;r++)sum+=RowShade(r/(JitterRows-1f));return sum/JitterRows;}
+        public static Vector2 JitterUv(int texel,float t)=>new Vector2((texel+.5f)/JitterTexels,(.5f+Mathf.Clamp01(t)*(JitterRows-1))/JitterRows);
         // Multiplicateurs de vêtements courants (gris clair, beige, bleu jean, bordeaux, kaki, noir), avant luminosité.
         static readonly Color[] ClothingTints={new Color(1,1,1),new Color(1,.82f,.62f),new Color(.6f,.7f,1),new Color(.9f,.5f,.48f),new Color(.7f,.76f,.55f),new Color(.45f,.46f,.5f)};
         public static Color Jitter(int texel,bool hue)
@@ -38,12 +45,12 @@ namespace Touchline
         public static float JitterMean(bool hue)
         {
             float sum=0;for(int i=1;i<JitterTexels;i++){var c=Jitter(i,hue);sum+=.3f*c.r+.59f*c.g+.11f*c.b;}
-            return sum/(JitterTexels-1);
+            return sum/(JitterTexels-1)*RowMean(); // les lignes de dégradé assombrissent la moyenne : la matière la compense
         }
         public static Texture2D JitterTexture(bool hue)
         {
-            var texture=new Texture2D(JitterTexels,1,TextureFormat.RGB24,false){name=hue?"Crowd clothing tints":"Crowd brightness",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Point};
-            for(int i=0;i<JitterTexels;i++)texture.SetPixel(i,0,Jitter(i,hue));
+            var texture=new Texture2D(JitterTexels,JitterRows,TextureFormat.RGB24,false){name=hue?"Crowd clothing tints":"Crowd brightness",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
+            for(int i=0;i<JitterTexels;i++)for(int r=0;r<JitterRows;r++){var c=Jitter(i,hue);if(i>0){float k=RowShade(r/(JitterRows-1f));c.r*=k;c.g*=k;c.b*=k;}texture.SetPixel(i,r,c);} // texel 0 (neutre, drapeaux) sans dégradé
             texture.Apply(false,true);return texture;
         }
         public const float DefaultOccupancy=.84f; // part des sièges occupés
@@ -220,7 +227,7 @@ namespace Touchline
                 if(vertices.Count==first)return;
                 // Teinte propre au supporter : texel 1…JitterTexels-1 (le texel 0, neutre, reste aux drapeaux sans UV).
                 uint h=(uint)personStart.Count*2654435761u;h^=h>>15;int texel=1+(int)(h%(JitterTexels-1));
-                for(int i=first;i<vertices.Count;i++)uv[i]=JitterUv(texel);
+                for(int i=first;i<vertices.Count;i++)uv[i]=JitterUv(texel,(vertices[i].y-seat.y)/GradientHeight);
                 personStart.Add(first);personSeat.Add(seat);personVisiting.Add(visiting);
             }
             public CrowdRig Rig()=>new CrowdRig(personStart.ToArray(),personSeat.ToArray(),personVisiting.ToArray(),raise.ToArray());
