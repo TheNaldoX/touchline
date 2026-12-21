@@ -1,0 +1,105 @@
+propriete Transfermarkt player ID P2446
+tm 72 joueurs avec image
+tm 129 joueurs avec image
+tm 172 joueurs avec image
+tm 224 joueurs avec image
+tm 272 joueurs avec image
+tm 346 joueurs avec image
+tm 393 joueurs avec image
+tm 463 joueurs avec image
+tm 535 joueurs avec image
+tm 637 joueurs avec image
+tm 741 joueurs avec image
+tm 877 joueurs avec image
+tm 1005 joueurs avec image
+tm 1161 joueurs avec image
+tm 1315 joueurs avec image
+tm 1448 joueurs avec image
+tm 1587 joueurs avec image
+tm 1724 joueurs avec image
+tm 1850 joueurs avec image
+tm 1989 joueurs avec image
+tm 2121 joueurs avec image
+tm 2251 joueurs avec image
+tm 2387 joueurs avec image
+tm 2510 joueurs avec image
+tm 2637 joueurs avec image
+tm 2775 joueurs avec image
+tm 2909 joueurs avec image
+tm 3013 joueurs avec image
+tm 3128 joueurs avec image
+tm 3258 joueurs avec image
+tm 3379 joueurs avec image
+tm 3518 joueurs avec image
+tm 3627 joueurs avec image
+tm 3730 joueurs avec image
+tm 3829 joueurs avec image
+tm 3930 joueurs avec image
+tm 4034 joueurs avec image
+tm 4135 joueurs avec image
+tm 4261 joueurs avec image
+tm 4361 joueurs avec image
+tm 4467 joueurs avec image
+tm 4553 joueurs avec image
+tm 4669 joueurs avec image
+tm 4780 joueurs avec image
+tm 4873 joueurs avec image
+tm 4978 joueurs avec image
+tm 5061 joueurs avec image
+tm 5153 joueurs avec image
+tm 5229 joueurs avec image
+tm 5309 joueurs avec image
+tm 5414 joueurs avec image
+tm 5515 joueurs avec image
+tm 5620 joueurs avec image
+tm 5705 joueurs avec image
+tm 5802 joueurs avec image
+tm 5891 joueurs avec image
+tm 5979 joueurs avec image
+tm 6052 joueurs avec image
+tm 6130 joueurs avec image
+tm 6236 joueurs avec image
+tm 6324 joueurs avec image
+tm 6411 joueurs avec image
+tm 6494 joueurs avec image
+tm 6568 joueurs avec image
+tm 6642 joueurs avec image
+tm 6701 joueurs avec image
+tm 6762 joueurs avec image
+tm 6843 joueurs avec image
+tm 6924 joueurs avec image
+tm 7017 joueurs avec image
+tm 7111 joueurs avec image
+tm 7177 joueurs avec image
+tm 7234 joueurs avec image
+tm 7294 joueurs avec image
+tm 7383 joueurs avec image
+tm 7459 joueurs avec image
+tm 7517 joueurs avec image
+tm 7571 joueurs avec image
+tm 7633 joueurs avec image
+tm 7669 joueurs avec image
+tm 7722 joueurs avec image
+tm 7784 joueurs avec image
+tm 7842 joueurs avec image
+tm 7897 joueurs avec image
+tm 7905 joueurs avec image
+wp 441 joueurs avec image
+nom+naissance 1121 joueurs avec image
+clubs apparies 815 sur 1034
+clubs avec stade P115 786
+entites : joueurs 9467 clubs avec photo 805
+licences libres : joueurs 9237 sur 9357 ; lieux 1406 sur 1423
+retry 500 15
+retry 500 30
+retry 429 45
+retry 429 60
+retry 429 75
+retry 429 90
+# Photos : rapport
+
+- joueurs avec photo : 9332 sur 28298 (51.8 Mo)
+- stades : 728, villes : 760 (51.6 Mo)
+- clubs apparies a Wikidata : 815 sur 1034
+- sortie partielle (temps) : False
+
