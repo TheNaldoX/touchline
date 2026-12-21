@@ -127,5 +127,26 @@ namespace Touchline.Tests
             var rec=new DataMatchRecord{shots="12|88|47|100|G|0|p5|c|p7;40|70|20|300|O|0|p5|p|p5;3|1|1|500|S|1|p9|p|p5"};
             var t=PlayerAnalytics.ShotTotals(new[]{rec},"p5");Assert.AreEqual(.4f,t.xg,1e-4f);Assert.AreEqual(2,t.shots);Assert.AreEqual(.1f,PlayerAnalytics.ShotTotals(new[]{rec},"p7").xa,1e-4f);
         }
+
+        [Test] public void AcwrRiskAndAdviceFollowTheGameRules()
+        {
+            Assert.AreEqual(-1f,HealthAnalytics.Acwr(90,0));Assert.AreEqual(1f,HealthAnalytics.Acwr(90,360),1e-4f);Assert.AreEqual(2f,HealthAnalytics.Acwr(180,360),1e-4f);
+            Assert.AreEqual(.9f,HealthAnalytics.MatchInjuryRiskPct(100,0,1),1e-4f);
+            Assert.Greater(HealthAnalytics.MatchInjuryRiskPct(50,0,1),HealthAnalytics.MatchInjuryRiskPct(90,0,1));
+            Assert.Greater(HealthAnalytics.MatchInjuryRiskPct(80,1.6f,1),HealthAnalytics.MatchInjuryRiskPct(80,.6f,1));Assert.Greater(HealthAnalytics.MatchInjuryRiskPct(80,1,2),HealthAnalytics.MatchInjuryRiskPct(80,1,1));
+            Assert.AreEqual(HealthAnalytics.MatchInjuryRiskPct(100,0,1),HealthAnalytics.MatchInjuryRiskPct(150,0,.2f),1e-4f);   // bornes : condition 0-100, rechute au moins x1
+            string tone;Assert.AreEqual("Indisponible",HealthAnalytics.Advice(true,0,100,1,0,out tone));Assert.AreEqual("red",tone);
+            Assert.AreEqual("Ménager : repos conseillé",HealthAnalytics.Advice(false,0.9f,50,1,200,out tone));
+            Assert.AreEqual("Charge élevée : faire tourner",HealthAnalytics.Advice(false,1f,85,1.8f,300,out tone));Assert.AreEqual("orange",tone);
+            Assert.AreEqual("Frais : peut jouer plus",HealthAnalytics.Advice(false,.9f,95,.5f,90,out tone));Assert.AreEqual("lime",tone);
+            Assert.AreEqual("Rien à signaler",HealthAnalytics.Advice(false,1f,80,1f,300,out tone));
+        }
+        [Test] public void HealthSummaryCoversTheSquadAndWorksWithoutNotes()
+        {
+            var h=c.BuildHealth(db);Assert.AreEqual(db.Squad(c.club).Count,h.rows.Count);Assert.AreEqual(0,h.injured);
+            foreach(var r in h.rows){Assert.AreEqual(-1f,r.acwr);Assert.AreEqual(-1,r.restDays);Assert.Greater(r.riskPct,0f);}
+            var p=db.Squad(c.club)[0];p.fitness=40;var low=c.BuildHealth(db);Assert.IsTrue(low.rows.First(r=>r.id==p.id).tone=="red");Assert.AreEqual(p.id,low.rows[0].id);
+            Assert.AreEqual(0,new Career().BuildHealth(db).rows.Count);
+        }
     }
 }

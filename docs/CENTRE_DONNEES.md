@@ -70,6 +70,17 @@ Toutes les valeurs sont vues du club dirigé (côté 0). Repère d'équipe : x v
 - **Rendement contre prix** : percentile de la note moyenne moins percentile de la valeur marchande parmi les joueurs du même poste du championnat ; +20 ou plus rend plus qu'il ne coûte, -20 ou moins l'inverse.
 - **Joueurs similaires** : distance euclidienne entre profils (buts, passes, passes clés, tacles, note par 90 min, selon le poste), chaque axe centré réduit sur la population ; 5 plus proches.
 
+## Formules (lot 3, section Santé)
+
+Indices de jeu calculés depuis les règles et les données du jeu ; aucun diagnostic médical.
+
+- **Risque estimé** : le jeu tire une blessure après chaque match joué avec une probabilité `0,009 x (1 + (100 - condition) / 35) x fragilité x rechute` (`Career.MatchInjuryBase`, `MatchInjuryFitnessScale`, `InjuryProneness.Factor`, `RelapseFactor`). L'écran affiche cette probabilité en % : 0,9 % pour un joueur à 100 de condition sans fragilité.
+- **Charge** : minutes des 7 derniers jours (aiguë) et des 28 derniers jours (chronique) d'après le journal des notes de match officiels.
+- **Rapport charge aiguë / chronique** : `minutes 7 j / (minutes 28 j / 4)` ; au-dessus de 1,5 la charge récente est brutale. Indéfini sans charge chronique.
+- **Fatigue cumulée** : condition actuelle du joueur (`PlayerData.fitness`) et jours de repos depuis son dernier match.
+- **Conseil** : indisponible si blessé ; ménager si risque >= 2 % ou condition < 60 ; faire tourner si rapport > 1,5 ou >= 540 min sur 28 j ; à surveiller si risque >= 1,3 % ; frais si condition >= 90 et <= 180 min sur 28 j.
+- **Bilan entraînement** : somme des effets de condition de la semaine planifiée (`WeekFitnessBalance`).
+
 ## Taille de sauvegarde
 
 Par match : environ 40 entiers et deux courtes chaînes (tirs, duos). Détail des tirs et duos conservé pour 2 saisons, cumuls joueurs pour 3 saisons, 400 lignes au plus. Mesures dans la PR.
