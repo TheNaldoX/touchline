@@ -1867,10 +1867,11 @@ TextField .unity-base-field__input, DropdownField .unity-base-field__input, Inte
 .photo-credit-row { margin: 4px 0 8px 0; padding: 8px 10px; border-radius: 8px; background-color: #151E36; }
 .photo-credits-pager { flex-direction: row; align-items: center; justify-content: center; }
 .photo-credits-pager > Button { min-width: 120px; }
-.profile-portrait .profile-photo-credit { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 2px 4px; font-size: 9px; white-space: normal; color: #E8EDF7; background-color: rgba(10,16,32,0.6); }
+.profile-identity .profile-photo-credit { margin: 2px 0 0 0; font-size: 12px; color: #8C98B4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Centre des données : puces de filtre (cible tactile 48 dp minimum) et textes d'aide */
 .dc-chip { min-height: 48px; min-width: 48px; margin: 2px 4px 2px 0; padding-left: 14px; padding-right: 14px; }
 .dc-chip.active { background-color: #C6F432; color: #0B1B2B; }
 .dc-help { font-size: 13px; color: #B4C2D1; white-space: normal; margin-top: 4px; margin-bottom: 6px; }
 .dc-line-chart { height: 180px; margin-top: 8px; margin-bottom: 8px; align-self: stretch; }
 .dc-filters { flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+.narrow .profile-portrait .portrait-missing { display: none; }
