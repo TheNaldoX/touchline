@@ -1,0 +1,8 @@
+home=176 away=160 seed=731 start=11.5 seconds=15 fps=30 clock_end=26.5 score=0-0 standing_duel_clock=12.0
+mecanim=True ready=True
+graphics=OpenGLCore llvmpipe (LLVM 15.0.7, 256 bits) OpenGL 4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4
+pipeline=TouchlineURP quality=TouchlineURP
+weather=none
+probe-red mean=255/0/0
+frame 0 broadcast mean=212/213/212 camera=(-16.69, 15.33, 39.24) enabled=True
+frame 449 broadcast mean=75/106/59 camera=(17.61, 14.90, 40.82) enabled=True
