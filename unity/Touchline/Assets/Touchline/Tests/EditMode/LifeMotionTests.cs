@@ -23,28 +23,34 @@ namespace Touchline.Tests
             Assert.Greater(LifeMotion.EffortTarget(7,100),LifeMotion.EffortTarget(0,100));Assert.Greater(LifeMotion.EffortTarget(0,40),LifeMotion.EffortTarget(0,100));
             Assert.AreNotEqual(LifeMotion.BreathOffset(11),LifeMotion.BreathOffset(12));
         }
-        [TestCase(30)][TestCase(60)][TestCase(120)]
-        public void StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(int fps)
+        static Vector3[] RunStanding(bool life,int fps,out float worst,out float headRelative,out float bearing)
         {
-            var go=new GameObject("Gaze");
+            LifeMotion.Enabled=life;var go=new GameObject("Gaze");worst=0;
             try{
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="life-gaze",heightCm=182},0,9,Color.blue);
                 var actor=new Actor{id="life-gaze",slot=9,action="idle"};var ball=new Vector3(8,.11f,4);
                 var context=new PlayerMotionContext{hasSimulationClock=true,simulationClock=100};
                 view.Render(actor,1,0,ball,context);
-                float previous=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());var feet=new[]{view.FootPosition(true),view.FootPosition(false)};float worst=0;
+                float previous=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());
                 for(int f=1;f<=fps*3;f++){
                     context.simulationClock=100+Mathf.Floor(f/(float)fps*10)/10;view.Render(actor,1,1f/fps,ball,context);
                     float yaw=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());if(f>fps/5)worst=Mathf.Max(worst,Mathf.Abs(Mathf.DeltaAngle(previous,yaw))*fps);previous=yaw;
                 }
-                var local=go.transform.InverseTransformPoint(ball);float bearing=Mathf.Atan2(local.x,local.z)*Mathf.Rad2Deg;
-                float headRelative=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());
-                Assert.AreEqual(Mathf.Sign(bearing),Mathf.Sign(headRelative),"La tête se tourne du côté du ballon");
-                Assert.Greater(Mathf.Abs(headRelative),Mathf.Min(Mathf.Abs(bearing),LifeMotion.GazeYawLimit)*.4f,"Le regard est visible");
-                Assert.LessOrEqual(Mathf.Abs(headRelative),LifeMotion.GazeYawLimit+8,"Amplitude limitée");
-                Assert.Less(worst,LifeMotion.GazeTurnRate+90,"Aucun à-coup de la tête");
-                Assert.Less(Vector3.Distance(feet[0],view.FootPosition(true)),.03f,"Le calque ne déplace pas les appuis");
-            }finally{Object.DestroyImmediate(go);}
+                var local=go.transform.InverseTransformPoint(ball);bearing=Mathf.Atan2(local.x,local.z)*Mathf.Rad2Deg;
+                headRelative=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());
+                return new[]{view.FootPosition(true),view.FootPosition(false)};
+            }finally{Object.DestroyImmediate(go);LifeMotion.Enabled=true;}
+        }
+        [TestCase(30)][TestCase(60)][TestCase(120)]
+        public void StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(int fps)
+        {
+            var withLife=RunStanding(true,fps,out float worst,out float headRelative,out float bearing);
+            var without=RunStanding(false,fps,out float worstWithout,out float headWithout,out _);
+            Assert.AreEqual(Mathf.Sign(bearing),Mathf.Sign(headRelative),"La tête se tourne du côté du ballon");
+            Assert.Greater(Mathf.Abs(headRelative),Mathf.Abs(headWithout)+Mathf.Min(Mathf.Abs(bearing),LifeMotion.GazeYawLimit)*.25f,"Le regard est visible par rapport au calque coupé");
+            Assert.LessOrEqual(Mathf.Abs(headRelative),LifeMotion.GazeYawLimit+8,"Amplitude limitée");
+            Assert.Less(worst,Mathf.Max(worstWithout,0)+LifeMotion.GazeTurnRate+30,"Aucun à-coup de la tête");
+            for(int i=0;i<2;i++)Assert.Less(Vector3.Distance(withLife[i],without[i]),.002f,"Le calque ne déplace pas les appuis");
         }
     }
 }
