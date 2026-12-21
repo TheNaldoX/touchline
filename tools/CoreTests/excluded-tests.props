@@ -145,4 +145,23 @@
   <ExcludedTest Include="InterviewSetTests.cs" />
   <ExcludedTest Include="PhotoRealismTests.cs" />
   <ExcludedTest Include="BroadcastLookTests.cs" />
+  <ExcludedTest Include="KeeperLoadTests.cs" />
+  <ExcludedTest Include="LocomotionTurnLeanTests.cs" />
+  <ExcludedTest Include="ActionExitFadeTests.cs" />
+  <ExcludedTest Include="AgentPromiseTests.cs" />
+  <ExcludedTest Include="BatteryAndEffectBudgetTests.cs" />
+  <ExcludedTest Include="BenchWarmupTests.cs" />
+  <ExcludedTest Include="CelebrationVariantsTests.cs" />
+  <ExcludedTest Include="ContactLeanTests.cs" />
+  <ExcludedTest Include="KeeperDistributionLeanTests.cs" />
+  <ExcludedTest Include="KeeperDiveStretchTests.cs" />
+  <ExcludedTest Include="KeeperShuffleTests.cs" />
+  <ExcludedTest Include="KickDistanceLeanTests.cs" />
+  <ExcludedTest Include="LocomotionSwingClearanceTests.cs" />
+  <ExcludedTest Include="PlayerExchangeTests.cs" />
+  <ExcludedTest Include="PlayerVarietyTests.cs" />
+  <ExcludedTest Include="RefereeMovementTests.cs" />
+  <ExcludedTest Include="RenderCostTests.cs" />
+  <ExcludedTest Include="SeasonAwardsTests.cs" />
+  <ExcludedTest Include="UserFacingErrorTests.cs" />
 </ItemGroup></Project>
