@@ -30,3 +30,6 @@ Film `court-start1-night` (graine 731, camera de diffusion, 22 joueurs, 120 imag
 - Changement de LOD : echange de maillage avec hysteresis, sans fondu (pas de saut de position, mais un changement de silhouette possible). Fondu par tramage non tente.
 - gpuSkinning reste a 0 (`ProjectSettings.asset`) : le gain n'est pas mesurable sans appareil (rendu logiciel en CI) et les formes de melange (visage, morphologie) passent par le CPU ; non active.
 - Le calque regard/respiration et les correctifs de pieds n'ajoutent aucune allocation par image (champs de la vue, pas de liste ni de chaine).
+
+## Essai non garde : pores de peau (lot C, 1 essai)
+Hauteur de pores generee sous Blender (`bpy` 5.3.1 en venv, Cycles CPU, Voronoi + bruit, rendue repetable), normales de detail dans `PlayerSkin.shader`. Compilation et 3400 tests verts (`compile-an3-1`), mais film `court-start1` avant/apres : visage de quelques pixels en plan serre de diffusion, difference d'image moyenne 1,6/255 sans detail de peau perceptible. Retire (aucun gain visible). Pour qu'une peau plus fine se voie, il faut un plan beaucoup plus rapproche ou un autre modele de tete (retopologie), pas une texture de detail.
