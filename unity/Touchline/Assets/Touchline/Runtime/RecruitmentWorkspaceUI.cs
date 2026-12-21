@@ -115,7 +115,7 @@ namespace Touchline
             var card=SectionCard(parent,p==null?"Fiche du joueur":p.name,name:"recruit-detail");if(p==null){Text(card,"Touchez un joueur de la liste pour afficher sa fiche.","muted");return;}
             int knowledge=Career.Knowledge(p.id);var report=knowledge>=40?Career.ScoutReportCard(Database,p.id,CachedRecruitmentOverview()):null;bool followed=Career.shortlist.Contains(p.id);bool known=report!=null&&report.ability.known;
             var head=Row(card,"tl-detail-head");Text(head,string.Concat(p.name.Split(' ').Where(x=>x.Length>0).Take(2).Select(x=>x.Substring(0,1))),"tl-avatar");
-            var who=new VisualElement();who.AddToClassList("tl-item-copy");head.Add(who);Text(who,p.age+" ans · "+FrenchFootballPositions.PlayerLabel(p),"tl-row-title");Text(who,ClubName(p.team)+(GeneratedWorld.IsGenerated(p.team)?" (fictif)":"")+" · "+p.nationality,"tl-row-sub");
+            var who=new VisualElement();who.AddToClassList("tl-item-copy");head.Add(who);Text(who,p.age+" ans · "+FrenchFootballPositions.PlayerLabel(p),"tl-row-title");Text(who,ClubName(p.team)+(GeneratedWorld.IsGenerated(p.team)?" (fictif)":"")+" · "+Core.Career.NationLabel(p.nationality),"tl-row-sub");
             Badge(head,known?"Note "+report.grade:knowledge>=40?"Partiel":"À observer",known?ToneLime:knowledge>=40?ToneBlue:ToneNeutral);
             Meter(card,"Connaissance",knowledge/100f,knowledge+" %",knowledge>=90?ToneLime:knowledge>=40?ToneBlue:ToneOrange);
             KeyValue(card,"Valeur estimée",Money(p.value));KeyValue(card,"Salaire / mois",Money(Core.Career.MonthlySalary(p.wage)));
