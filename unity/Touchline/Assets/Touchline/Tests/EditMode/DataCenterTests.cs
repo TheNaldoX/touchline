@@ -148,5 +148,27 @@ namespace Touchline.Tests
             var p=db.Squad(c.club)[0];p.fitness=40;var low=c.BuildHealth(db);Assert.IsTrue(low.rows.First(r=>r.id==p.id).tone=="red");Assert.AreEqual(p.id,low.rows[0].id);
             Assert.AreEqual(0,new Career().BuildHealth(db).rows.Count);
         }
+
+        [Test] public void XgCurveIsCumulativeAndBounded()
+        {
+            var shots=new[]{new ShotRow{minute=10,side=0,xg=.5f,outcome='G'},new ShotRow{minute=10,side=1,xg=.1f},new ShotRow{minute=95,side=0,xg=.2f},new ShotRow{minute=-3,side=1,xg=.2f}};
+            var c=MatchReports.Curve(shots);Assert.AreEqual(0f,c.us[9]);Assert.AreEqual(.5f,c.us[10],1e-5f);Assert.AreEqual(.7f,c.us[90],1e-5f);Assert.AreEqual(.3f,c.them[90],1e-5f);Assert.AreEqual(.2f,c.them[0],1e-5f);
+            Assert.AreEqual(0f,MatchReports.Curve(null).us[90]);Assert.AreEqual(1,MatchReports.KeyMoments(shots).Count(s=>s.outcome=='G'));Assert.AreEqual(0,MatchReports.KeyMoments(null).Count);
+        }
+        [Test] public void CompareUsesTheOtherMatchesOfTheSeason()
+        {
+            var a=R(2,0,2f,.5f);a.possF=60;var b=R(0,1,1f,1.5f);b.possF=40;var c2=R(1,1,1f,1f);
+            var rows=MatchReports.Compare(a,new[]{a,b,c2});var xg=rows.First(r=>r.label=="xG pour");Assert.IsTrue(xg.hasSeason);Assert.AreEqual(1f,xg.season,1e-4f);Assert.IsTrue(xg.Better);
+            var against=rows.First(r=>r.label=="xG contre");Assert.IsTrue(against.Better);
+            var alone=MatchReports.Compare(a,new[]{a});Assert.IsFalse(alone.First().hasSeason);Assert.IsFalse(alone.First().Better);
+        }
+        [Test] public void HeadToHeadListsOnlyOfficialMeetingsWithThatOpponent()
+        {
+            var fx=new[]{new Fixture{id="1",league="fra.1",home="c0",away="c1",hg=2,ag=0,played=true,day=10},new Fixture{id="2",league="fra.1",home="c1",away="c0",hg=1,ag=1,played=true,day=20},
+                new Fixture{id="3",league="friendly",home="c0",away="c1",hg=5,ag=0,played=true,day=30},new Fixture{id="4",league="fra.1",home="c0",away="c2",hg=1,ag=0,played=true,day=40},new Fixture{id="5",league="fra.1",home="c0",away="c1",hg=0,ag=0,played=false,day=50},new Fixture{id="1",league="fra.1",home="c0",away="c1",hg=2,ag=0,played=true,day=10}};
+            var h=MatchReports.Meetings(fx,new[]{new DataMatchRecord{opponent="c1",day=10,xgF=1.5f,season=2026}},"c0","c1");
+            Assert.AreEqual(2,h.meetings.Count);Assert.AreEqual(1,h.Won);Assert.AreEqual(1,h.Drawn);Assert.AreEqual(3,h.GoalsFor);Assert.AreEqual(20,h.meetings[0].day);Assert.IsTrue(h.meetings[1].hasXg);Assert.IsFalse(h.meetings[0].hasXg);
+            Assert.AreEqual(0,MatchReports.Meetings(null,null,"c0","c1").meetings.Count);Assert.AreEqual(0,c.HeadToHeadWith("c1").meetings.Count);Assert.AreEqual(0,c.MatchDayNotes(1,2026).Count);
+        }
     }
 }

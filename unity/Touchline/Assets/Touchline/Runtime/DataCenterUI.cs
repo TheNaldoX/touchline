@@ -12,7 +12,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string dataSection="Équipe",dataComp="";int dataSeason=-1,dataLast;bool dataShowTheirShots;
-        static readonly string[] DataSections={"Équipe","Joueur","Santé"};string dataPlayerId;
+        static readonly string[] DataSections={"Équipe","Joueur","Santé","Adversaire","Après-match"};string dataPlayerId,dataMatchKey;
 
         void DataCenterPage()
         {
@@ -24,6 +24,8 @@ namespace Touchline
             Text(s,ClubName(Career.club)+" · matchs officiels analysés par le moteur ; amicaux exclus. Les autres clubs ne sont pas joués par le moteur, leurs données détaillées n’existent pas.","dc-help");
             TabStrip(s,DataSections,dataSection,k=>{dataSection=k;Build();},"data-section-");
             if(dataSection=="Santé"){DataHealth(s);return;}
+            if(dataSection=="Adversaire"){DataOpponent(s);return;}
+            if(dataSection=="Après-match"){DataPostMatch(s,state);return;}
             DataFilters(s,seasons);
             var records=TeamAnalytics.Filter(state.matches,dataSeason,dataComp,dataLast,Career.IsLeagueCompetitionId);
             if(dataSection=="Joueur"){DataPlayers(s,records);return;}
@@ -216,6 +218,71 @@ namespace Touchline
             Text(help,"Risque : probabilité estimée qu’un joueur se blesse après un match, d’après la règle du jeu (base 0,9 % pour un joueur frais, majorée par le manque de condition, la fragilité du joueur et une blessure récente). Ce n’est pas un diagnostic médical.","dc-help");
             Text(help,"Charge x1,0 : la semaine récente est à l’image des quatre dernières semaines ; au-dessus de 1,5 elle est brutale. Minutes comptées sur les matchs officiels ; les amicaux et l’entraînement ne sont pas dans ce compte.","dc-help");
             Text(help,"Bilan entraînement : effet attendu sur la condition de la semaine de travail planifiée (Calendrier).","dc-help");
+        }
+
+        // ---- Section Adversaire ----
+        void DataOpponent(VisualElement s)
+        {
+            var r=Career.BuildOppositionReport(Database);
+            if(r==null){Text(s,"Aucune rencontre à préparer pour l’instant.","empty-state").name="data-empty";return;}
+            var (main,aside)=SplitColumns(s,"data-columns");
+            var head=SectionCard(main,r.clubName+" · "+Core.Career.Epoch.AddDays(r.fixture.day).ToString("dd/MM/yyyy"),name:"data-opp-head");
+            KeyValue(head,"Système probable",r.formation);KeyValue(head,"Style",r.style);KeyValue(head,"Forme",r.formSummary);KeyValue(head,"Fiabilité du rapport",r.Reliability);
+            Text(head,"Plus votre adjoint (tactique) et votre recruteur (jugement) sont bons, plus ces chiffres sont justes.","dc-help");
+            var traits=SectionCard(main,"Forces et faiblesses comparées",name:"data-opp-traits");
+            void Trait(string label,float they,float us){KeyValue(traits,label,"Eux "+Mathf.RoundToInt(they)+" · Nous "+Mathf.RoundToInt(us),they>us+5?ToneOrange:us>they+5?ToneLime:null);}
+            Trait("Jeu aérien",r.aerial,r.ownAerial);Trait("Vitesse",r.pace,r.ownPace);Trait("Coups de pied arrêtés",r.setPieces,r.ownSetPieces);Trait("Discipline",r.discipline,r.ownDiscipline);
+            foreach(var t in r.strengths)Text(traits,"+ "+t);foreach(var t in r.weaknesses)Text(traits,"- "+t,"muted");
+            Text(traits,"Échelle 0-100, estimée par le staff. Orange : l’adversaire a l’avantage, vert : vous l’avez.","dc-help");
+            var keys=SectionCard(main,"Joueurs clés",name:"data-opp-keys");
+            foreach(var p in r.keyPlayers){var id=p.id;ListItem(keys,p.name+" · "+FrenchFootballPositions.Short(p.position),p.note,()=>PlayerProfile(id,()=>Navigate("Données"),"Retour aux données"),null,null,Mathf.RoundToInt(p.rating).ToString(),ToneBlue);}
+            if(r.keyPlayers.Count==0)Text(keys,"Aucun joueur clé identifié.","muted");
+            var h=Career.HeadToHeadWith(r.club);var h2h=SectionCard(aside,"Historique des confrontations",name:"data-opp-h2h");
+            if(h.meetings.Count==0)Text(h2h,"Aucune confrontation officielle enregistrée avec ce club depuis votre arrivée.","muted");
+            else{
+                KeyValue(h2h,"Bilan",h.Won+"V "+h.Drawn+"N "+h.Lost+"D · "+h.GoalsFor+"-"+h.GoalsAgainst);
+                foreach(var m in h.meetings.Take(MatchReports.MaxMeetingsShown))KeyValue(h2h,Core.Career.Epoch.AddDays(m.day).ToString("dd/MM/yyyy")+(m.home?" · domicile":" · extérieur")+" · "+Career.CompetitionName(Database,m.comp),m.gf+"-"+m.ga+" "+m.Result+(m.hasXg?" · xG "+F1(m.xgF)+"-"+F1(m.xgA):""),m.gf>m.ga?ToneLime:m.gf<m.ga?ToneRed:null);
+                var recs=Career.DataState().matches.Where(x=>x.opponent==r.club).ToList();
+                if(recs.Count>0)Text(h2h,"Sur "+recs.Count+" match(s) analysé(s) : "+F2(recs.Average(x=>x.xgF))+" xG créés et "+F2(recs.Average(x=>x.xgA))+" concédés par match ; coups de pied arrêtés : "+F2(recs.Sum(x=>x.spXgF))+" xG pour, "+F2(recs.Sum(x=>x.spXgA))+" contre.","dc-help");
+            }
+            var tac=SectionCard(aside,"Suggestion tactique",name:"data-opp-advice");
+            foreach(var a in r.advice){var advice=a;Text(tac,advice.text);Button(tac,"Appliquer · "+advice.Label,()=>RunDecision(()=>{Career.ApplyReportAdvice(advice);Message("Consigne appliquée : "+advice.Label+".");})).AddToClassList("dc-chip");}
+            if(r.advice.Count==0)Text(tac,"Aucune consigne particulière : vos réglages actuels conviennent à ce profil.","muted");
+        }
+
+        // ---- Section Après-match ----
+        void DataPostMatch(VisualElement s,DataCenterState state)
+        {
+            var all=state.matches.OrderByDescending(x=>x.season).ThenByDescending(x=>x.day).Take(10).ToList();
+            if(all.Count==0){Text(s,"Aucun match analysé pour l’instant. Le rapport apparaît après un match officiel.","empty-state").name="data-empty";return;}
+            string Key(DataMatchRecord x)=>x.season+"|"+x.day+"|"+x.opponent;
+            var rec=all.FirstOrDefault(x=>Key(x)==dataMatchKey)??all[0];dataMatchKey=Key(rec);
+            var list=DataChipRow(s,"data-match-chips");
+            foreach(var x in all){var k=Key(x);DataChip(list,x.Result+" "+x.gf+"-"+x.ga+" · "+ClubName(x.opponent),k==dataMatchKey,()=>dataMatchKey=k,"data-match-"+x.day);}
+            var shots=DataCenter.ParseShots(rec.shots);var (main,aside)=SplitColumns(s,"data-columns");
+            var head=SectionCard(main,ClubName(Career.club)+" "+rec.gf+"-"+rec.ga+" "+ClubName(rec.opponent),name:"data-post-head");
+            KeyValue(head,Core.Career.Epoch.AddDays(rec.day).ToString("dd/MM/yyyy")+(rec.home?" · domicile":" · extérieur"),Career.CompetitionName(Database,rec.comp));
+            KeyValue(head,"xG pour / contre",F2(rec.xgF)+" / "+F2(rec.xgA),rec.xgF>=rec.xgA?ToneLime:ToneOrange);KeyValue(head,"Points attendus",F1(TeamAnalytics.ExpectedPoints(rec.xgF,rec.xgA))+" pour "+rec.Points+" obtenus");
+            var curveCard=SectionCard(main,"xG cumulé au fil du match",name:"data-post-curve");
+            if(shots.Count==0)Text(curveCard,"Le détail des tirs de ce match n’est plus conservé (2 saisons).","muted");
+            else{
+                var c=MatchReports.Curve(shots);float max=Mathf.Max(c.us[XgCurve.Minutes],c.them[XgCurve.Minutes])*1.1f;
+                var chart=new LineChartElement();chart.name="data-post-curve-chart";chart.SetSeries(max,(c.us,LineChartElement.Us),(c.them,LineChartElement.Them));curveCard.Add(chart);
+                Text(curveCard,"Vert : votre équipe · orange : "+ClubName(rec.opponent)+". De la 0e à la 90e minute, échelle jusqu’à "+F1(max)+" xG.","dc-help");
+                foreach(var m in MatchReports.KeyMoments(shots)){var id=m.player;var who=Database.Find(id);
+                    var row=ListItem(curveCard,m.minute+"′ · "+(m.outcome=='G'?"But":"Grosse occasion")+(m.side==0?" pour nous":" adverse"),(who?.name??"")+" · "+F2(m.xg)+" xG",who==null?null:(System.Action)(()=>PlayerProfile(id,()=>Navigate("Données"),"Retour aux données")),m.side==0?ToneLime:ToneOrange);}
+            }
+            var cmp=SectionCard(aside,"Comparé à la moyenne de la saison",name:"data-post-compare");
+            var others=state.matches.Where(x=>x.season==rec.season).ToList();
+            foreach(var row in MatchReports.Compare(rec,others)){
+                string fmt=row.decimals==2?"0.00":"0.0";string season=row.hasSeason?row.season.ToString(fmt,French):"n.d.";
+                KeyValue(cmp,row.label,row.match.ToString(fmt,French)+" · saison "+season,!row.hasSeason?null:row.Better?ToneLime:ToneOrange);}
+            Text(cmp,"Vert : mieux que votre moyenne des autres matchs de la saison, orange : moins bien.","dc-help");
+            var top=SectionCard(aside,"Joueurs marquants",name:"data-post-players");
+            foreach(var n in Career.MatchDayNotes(rec.day,rec.season).Take(5)){var id=n.id;var p=Database.Find(id);ListItem(top,p?.name??id,n.minutes+" min"+(n.goals>0?" · "+n.goals+" but(s)":"")+(n.assists>0?" · "+n.assists+" passe(s) D":""),()=>PlayerProfile(id,()=>Navigate("Données"),"Retour aux données"),null,null,F1(n.rating),ToneBlue);}
+            var phases=SectionCard(aside,"Phases dominantes",name:"data-post-phases");
+            KeyValue(phases,"Possession",rec.possF+" %");KeyValue(phases,"Inclinaison du terrain",(rec.finalThirdF+rec.finalThirdA>0?Mathf.RoundToInt(100f*TeamAnalytics.FieldTilt(rec.finalThirdF,rec.finalThirdA))+" %":"n.d."));
+            KeyValue(phases,"Corners pour / contre",rec.cornersF+" / "+rec.cornersA);KeyValue(phases,"Danger sur coups de pied arrêtés",F2(rec.spXgF)+" / "+F2(rec.spXgA)+" xG");KeyValue(phases,"Récupérations hautes",rec.highRecF+" / "+rec.highRecA);
         }
     }
 }
