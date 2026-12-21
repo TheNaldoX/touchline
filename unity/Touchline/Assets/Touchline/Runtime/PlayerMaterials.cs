@@ -20,7 +20,11 @@ namespace Touchline
         {
             if(!skinShaderChecked){skinShaderChecked=true;skinShader=Resources.Load<Shader>("Rendering/PlayerSkin");if(skinShader!=null&&!skinShader.isSupported)skinShader=null;}
             if(skinShader==null)return Material(color);
-            var m=new Material(skinShader){name="Player skin"};m.color=color;m.SetFloat("_Smoothness",SkinSmoothness);return m;
+            var m=new Material(skinShader){name="Player skin"};m.color=color;m.SetFloat("_Smoothness",SkinSmoothness);
+            var pores=PoreNormal;if(pores!=null){ // pores : normales de détail répétées (hauteur générée sous Blender, tools/Blender/make_skin_pores.py)
+                m.SetTexture("_DetailNormalMap",pores);m.SetTexture("_DetailAlbedoMap",NeutralDetail);m.SetTextureScale("_DetailAlbedoMap",Vector2.one*PoreTiling);
+                m.SetFloat("_DetailNormalMapScale",PoreStrength);m.EnableKeyword("_NORMALMAP");m.EnableKeyword("_DETAIL_MULX2");}
+            return m;
         }
         public static Material ClothMaterial(Color color)
         {
@@ -39,6 +43,14 @@ namespace Touchline
                 height[y*KnitSize+x]=Mathf.Sin(u*2)*Mathf.Sin(v*2)*.6f+Mathf.Sin(u*4+v*2)*.25f; // alvéoles + léger biais de tricot
             }
             knitNormal=NormalTexture(height,KnitSize,KnitSize,1.2f,"Knit normal",TextureWrapMode.Repeat);return knitNormal;}}
+        const float PoreTiling=14,PoreStrength=.7f; // répétitions de la carte sur l'atlas de peau ; force des normales de pores
+        static Texture2D poreNormal;static bool poreChecked;
+        static Texture2D PoreNormal{get{
+            if(poreChecked)return poreNormal;poreChecked=true;
+            var asset=Resources.Load<TextAsset>("Models/skin-pores");if(asset==null||asset.bytes==null)return null;
+            var bytes=asset.bytes;int n=Mathf.RoundToInt(Mathf.Sqrt(bytes.Length));if(n*n!=bytes.Length)return null;
+            var height=new float[bytes.Length];for(int i=0;i<bytes.Length;i++)height[i]=bytes[i]/255f;
+            poreNormal=NormalTexture(height,n,n,2.2f,"Skin pores normal",TextureWrapMode.Repeat);return poreNormal;}}
         static Texture2D NeutralDetail{get{
             if(neutralDetail!=null)return neutralDetail;
             neutralDetail=new Texture2D(4,4,TextureFormat.RGBA32,false,true){name="Neutral detail albedo",wrapMode=TextureWrapMode.Repeat};
