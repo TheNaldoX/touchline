@@ -113,3 +113,15 @@ Essayé et retiré (3 essais maximum par amélioration) :
 - Non traités : technique (premier toucher, dribbles, une touche), gardien et arbitre, « défenseur statique qui perd son coureur » (8,3 par match).
 
 Film CI avant/apres (film/mn2-avant-start300 sur main, film/mn2-apres-start300 sur le lot 2, planches lues) : jeu lisible dans les deux, pas de saut ni de pose cassée visibles. Les deux films ne montrent pas la même séquence (la trajectoire du match diverge dès les premières secondes), donc les métriques ne se comparent qu'à titre indicatif : à-coup de trajectoire moyen 37,4 -> 38,1 m/s3 (p95 122,8 -> 120,8, max 854 -> 645), rotation moyenne 51 -> 62 degrés/s, glissement du pied posé moyen 0,12 -> 0,15 m/s (p95 0,67 -> 1,16 avec un mélange d'actions différent). Verdict : non dégradé, pas de gain visible à cette échelle.
+
+### Lot 3 : suivi du coureur par le défenseur (essai retiré, doc seule)
+Anticipation de la vitesse du coureur suivi (`desired += vitesse du coureur x k`, coureur le plus proche à moins de 9 m, plafonnée à la vitesse max du défenseur), 3 essais, 8 x 100 matchs :
+
+| k | défenseur statique | composite | buts | fautes | victoire du favori % | verdict |
+|---|---:|---:|---:|---:|---:|---|
+| 0 (lot 2) | 8,28 | 74,2 | 2,65 | 20,18 | 56,0 | référence |
+| 1,5 | 6,85 | 75,5 | 3,00 | 19,49 | 64,3 | fautes et favori hors fourchette |
+| 0,6 | 7,70 | 75,0 | 2,85 | 19,99 | 60,1 | fautes à 19,99 (fourchette 20 à 26) |
+| 0,4 | 8,06 | 74,7 | 2,76 | 20,14 | 63,1 | favori hors fourchette (bruit de 3 points sur ce sous-ensemble) |
+
+Gain de composite de 0,5 à 1,3 point (bruit), baisse des fautes dès que le gain existe : retiré.
