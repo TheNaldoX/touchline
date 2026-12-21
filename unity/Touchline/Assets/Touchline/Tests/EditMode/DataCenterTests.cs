@@ -188,5 +188,35 @@ namespace Touchline.Tests
             Assert.AreEqual(0,c.BuildScoutBoard(db,new ScoutFilter{minMinutes=5000}).Count);Assert.AreEqual(others[3].id,c.BuildScoutBoard(db,new ScoutFilter{sort="goals"})[0].rates.id);
             Assert.AreEqual(0,new Career().BuildScoutBoard(db,null).Count);
         }
+
+        [Test] public void CumulativeSeriesStartAtZeroAndAddUp()
+        {
+            var recs=new[]{new DataMatchRecord{gf=2,ga=0,xgF=1.5f,xgA=.5f},new DataMatchRecord{gf=0,ga=0,xgF=.5f,xgA=.5f}};
+            var t=SeasonTrends.Cumulative(recs);Assert.AreEqual(2,t.matches);Assert.AreEqual(0f,t.points[0]);Assert.AreEqual(3f,t.points[1]);Assert.AreEqual(4f,t.points[2]);Assert.AreEqual(2f,t.goalDiff[2]);Assert.AreEqual(1f,t.xgDiff[2],1e-5f);
+            Assert.Greater(t.expected[2],t.expected[1]);Assert.AreEqual(1,SeasonTrends.Cumulative(null).points.Length);
+        }
+        [Test] public void ProjectionUsesRealPaceThenBlendsExpected()
+        {
+            Assert.IsFalse(SeasonTrends.Project(0,0,38,null).available);
+            var few=SeasonTrends.Project(4,8,34,new List<DataMatchRecord>());Assert.IsTrue(few.available);Assert.IsFalse(few.usesExpected);Assert.AreEqual(2f,few.rate,1e-5f);Assert.AreEqual(8+34*2f,few.projected,1e-3f);
+            var recs=Enumerable.Range(0,10).Select(i=>new DataMatchRecord{gf=1,ga=0,xgF=.5f,xgA=1.5f}).ToList();
+            var p=SeasonTrends.Project(10,30,28,recs);Assert.IsTrue(p.usesExpected);Assert.Less(p.rate,p.ppg);Assert.AreEqual(30+28*p.rate,p.projected,1e-3f);
+            Assert.LessOrEqual(p.low,p.projected);Assert.GreaterOrEqual(p.high,p.projected);Assert.LessOrEqual(p.high,30+3*28);Assert.GreaterOrEqual(p.low,30);
+            Assert.AreEqual(SeasonTrends.DefaultPointsSd,SeasonTrends.PointsSd(new List<DataMatchRecord>()));
+            var done=SeasonTrends.Project(38,80,0,null);Assert.AreEqual(80f,done.projected);Assert.AreEqual(80f,done.low);Assert.AreEqual(80f,done.high);
+        }
+        [Test] public void CsvHasHeaderOneRowPerMatchAndFrenchDecimals()
+        {
+            var recs=new[]{new DataMatchRecord{season=2026,day=12,comp="fra.1",opponent="c1",home=true,gf=2,ga=1,xgF=1.25f,xgA=.5f}};
+            var csv=SeasonTrends.MatchesCsv(recs,id=>"Club; \"un\"",id=>"Championnat");var lines=csv.TrimEnd('\n').Split('\n');
+            Assert.AreEqual(2,lines.Length);Assert.IsTrue(lines[1].Contains("1,25"));Assert.IsTrue(lines[1].Contains("\"Club; \"\"un\"\"\""));
+            Assert.AreEqual(1,SeasonTrends.MatchesCsv(null,null,null).TrimEnd('\n').Split('\n').Length);
+        }
+        [Test] public void HomeAwaySplitSeparatesVenues()
+        {
+            var recs=new[]{new DataMatchRecord{home=true,gf=1,ga=0,xgF=1,xgA=0},new DataMatchRecord{home=false,gf=0,ga=2,xgF=0,xgA=1},new DataMatchRecord{home=true,gf=1,ga=1}};
+            var h=SeasonTrends.Split(recs,true);var a=SeasonTrends.Split(recs,false);Assert.AreEqual(2,h.matches);Assert.AreEqual(4,h.points);Assert.AreEqual(1,a.matches);Assert.AreEqual(0,a.points);Assert.AreEqual(0f,new HomeAwaySplit().Ppg);
+        }
+        [Test] public void ProjectionIsEmptyWithoutWorld(){Assert.IsFalse(new Career().BuildSeasonProjection().available);}
     }
 }
