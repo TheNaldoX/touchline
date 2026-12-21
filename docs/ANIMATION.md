@@ -20,3 +20,13 @@ Calque regard et respiration (film `court-start1-night`, graine 731, memes image
 | ecart tete-ballon, moyenne / mediane / p95 | 68,2 / 60,1 / 155,3 deg | 40,0 / 25,3 / 115,8 deg |
 | vitesse de la tete relative au corps, moyenne / p95 / max | 72,5 / 218,6 / 595,9 deg/s | 85,7 / 230,6 / 482,9 deg/s |
 | glissement du pied pose, a-coup, rotation | p95 2,17 m/s, 113,48 m/s3, 210,00 deg/s | identiques au chiffre pres |
+
+## Budget des joueurs (lot D, mesure avant modification)
+Film `court-start1-night` (graine 731, camera de diffusion, 22 joueurs, 120 images), `budget-joueurs.txt` et `timing.txt` :
+- Triangles par joueur : LOD0 27 124, LOD1 9 867, LOD2 3 481. Part d'ecran des seuils : `PlayerView.LodCameras`, hysteresis, mode Economie plus tot (`PlayerAppearance.UpdateLod`).
+- Images-joueur par niveau en plan large : LOD0 0, LOD1 494, LOD2 2 146. Triangles par image : moyenne 102 871, max 108 512 (596 728 si tout etait en LOD0).
+- Appels de rendu : 202 par image pour les joueurs, autant pour la passe d'ombre.
+- Editeur CI (rendu logiciel, pas Android) : simulation et poses 9,4 ms/image, figeage des maillages (BakeMesh) 10,8 ms/image.
+- Changement de LOD : echange de maillage avec hysteresis, sans fondu (pas de saut de position, mais un changement de silhouette possible). Fondu par tramage non tente.
+- gpuSkinning reste a 0 (`ProjectSettings.asset`) : le gain n'est pas mesurable sans appareil (rendu logiciel en CI) et les formes de melange (visage, morphologie) passent par le CPU ; non active.
+- Le calque regard/respiration et les correctifs de pieds n'ajoutent aucune allocation par image (champs de la vue, pas de liste ni de chaine).
