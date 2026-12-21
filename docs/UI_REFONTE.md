@@ -1,6 +1,7 @@
 # Refonte de l'interface
 
 Cible : Galaxy Z Fold du propriétaire. Écran déplié mesuré sur ses captures d'origine : **2448 x 1848** (les images à 2212 x 1670 sont des aperçus réduits). Le menu latéral y mesurait 512/2212 de la largeur pour 214 unités : il joue avec la taille d'interface « petite » (924 x 698 unités). En taille normale le même écran fait 832 x 628 unités.
+La mise en page dépend de la place disponible (`LayoutPlan`), jamais d'une taille d'écran précise ; le harnais la contrôle à 2448 x 1848 et 2212 x 1670, en interface normale et petite, plus plié et paysage.
 Les règles mesurables et leur contrôle CI sont dans `docs/UI_REGLES.md` et `docs/UI_AUDIT.md` (agent AUDIT). Les briefs par groupe d'écrans sont dans `docs/UI_MIGRATION.md`.
 
 ## 1. Diagnostic (code lu au commit f18c959b)

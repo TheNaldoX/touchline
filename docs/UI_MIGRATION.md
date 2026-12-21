@@ -5,7 +5,7 @@
 ## Commun à tous les briefs
 - Branche `feat/ux-<groupe>` depuis `main` à jour, un groupe par PR, rebasage par fusion de `main` (jamais de force-push).
 - Avant de toucher un écran : lister ses actions et leurs `name`. Après : toutes présentes, mêmes `name`.
-- Acceptation, aux quatre formats de `UxFormats` (`Editor/CiUiScroll.cs` : déplié normal, déplié petite taille, plié, paysage) :
+- Acceptation, à tous les formats de `UxFormats` (`Editor/CiUiScroll.cs` : déplié 2448 x 1848 et 2212 x 1670 en interface normale et petite, plié, paysage) :
   1. contenu défilant >= 55 % de la hauteur dès l'ouverture, bandeau de chiffres et filtres compris dans le reste ;
   2. aucune action coupée en bas : `KitScreen` pour tout formulaire ou toute fiche avec actions ;
   3. aucun texte tronqué, superposé, en anglais, ni URL ou date ISO ;
@@ -32,7 +32,7 @@ Fichiers : `SquadUI`, `PlayerProfileUI`, `PlayerCareerUI`, `PlayerStatsUI`, `Pla
 
 ## T. Tactique
 Fichiers : `TacticsLayoutUI`, `TacticalBoardUI`, `TacticsDepthUI`, `TacticsExtrasUI`. Partir de fix/tactique-fold.
-- Terrain entier visible sans défiler aux quatre formats ; volet droit = remplaçants du poste choisi, note et écart.
+- Terrain entier visible sans défiler à tous les formats ; volet droit = remplaçants du poste choisi, note et écart.
 - Remplacer : toucher le poste, toucher le remplaçant ; `ToastUndo` après chaque changement.
 - Consignes par thème (Avec ballon, Sans ballon, Transitions) sans reconstruire l'écran (11 `Build()` aujourd'hui).
 - Mesures : 0 étiquette superposée ; remplacement en 3 touches depuis l'accueil.

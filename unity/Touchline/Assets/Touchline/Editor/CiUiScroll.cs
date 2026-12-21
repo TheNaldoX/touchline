@@ -11,8 +11,8 @@ namespace Touchline.Editor
     // défiler, reconstruire deux fois de suite, faire passer un jour, changer de page et revenir, puis comparer la position.
     public static partial class CiUiScreens
     {
-        // Fold déplié : taille des captures d'origine du téléphone (2448×1848), aux deux tailles d'interface utiles.
-        static readonly (string tag,int width,int height,int size)[] UxFormats={("deplie",2448,1848,1),("deplie-petite",2448,1848,0),("plie",1080,2520,1),("paysage",2520,1080,1)};
+        // Fold déplié : les deux tailles de capture reçues (2448×1848 et 2212×1670), en interface normale et petite.
+        static readonly (string tag,int width,int height,int size)[] UxFormats={("deplie",2448,1848,1),("deplie-petite",2448,1848,0),("deplie-2212",2212,1670,1),("deplie-2212-petite",2212,1670,0),("plie",1080,2520,1),("paysage",2520,1080,1)};
         const float ScrollTolerance=2f,ScrollWanted=360f;
         static ScrollView MainScroll()=>Root.Q(className:"content").Query<ScrollView>().ToList()
             .Where(s=>s.mode!=ScrollViewMode.Horizontal&&s.contentViewport.layout.height>40).OrderByDescending(s=>s.contentViewport.layout.height*s.contentViewport.layout.width).FirstOrDefault();
@@ -58,7 +58,7 @@ namespace Touchline.Editor
             // Pli puis dépli : la proportion parcourue est gardée.
             list.Add(()=>{PlayerPrefs.SetInt("interface-size",1);Resize(UxFormats[0].width,UxFormats[0].height);SetField("recruitmentTab","Marché");Call("Navigate","Recrutement");});
             list.Add(()=>MainScroll().scrollOffset=new Vector2(0,5000));
-            list.Add(()=>Resize(UxFormats[2].width,UxFormats[2].height));list.Add(()=>{});
+            list.Add(()=>Resize(1080,2520));list.Add(()=>{});
             list.Add(()=>{if(MainScroll().scrollOffset.y<1000)throw new Exception("Marché remonté au pli : "+MainScroll().scrollOffset.y);checks++;audit.AppendLine(checks+" contrôles de position effectués.");});
             return list;
         }
