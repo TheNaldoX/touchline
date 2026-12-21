@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -8,6 +9,13 @@ namespace Touchline
     // entre l'en-tête de l'application et le contenu, libellé court de la boîte de réception quand l'en-tête manque de place.
     public sealed partial class TouchlineApp
     {
+        // Source affichable : jamais d'adresse web ni de date technique (« https://en.wikipedia.org/... (consulté 2026-12-14) » devient « Wikipédia (consulté le 14/12/2026) »).
+        public static string PublicSource(string raw)
+        {
+            if(string.IsNullOrEmpty(raw))return "";
+            string text=Regex.Replace(raw,@"https?://([^/\s;)]+)[^\s;)]*",m=>{var host=m.Groups[1].Value.ToLowerInvariant();if(host.StartsWith("www."))host=host.Substring(4);return host.EndsWith("wikipedia.org")?"Wikipédia":host.EndsWith("wikidata.org")?"Wikidata":host;});
+            return Regex.Replace(text,@"\(consulté (\d{4})-(\d{2})-(\d{2})\)",m=>"(consulté le "+m.Groups[3].Value+"/"+m.Groups[2].Value+"/"+m.Groups[1].Value+")");
+        }
         static string NormTitle(string s)=>(s??"").Trim().ToLowerInvariant();
         void ErgoPostBuild()
         {

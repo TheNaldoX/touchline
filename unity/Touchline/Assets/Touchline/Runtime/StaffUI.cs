@@ -67,7 +67,7 @@ namespace Touchline
         void StaffSummary(VisualElement panel,StaffMember m)
         {
             Text(panel,(m.fictional?"Fictif":"Identité réelle")+" · "+(m.club==null?"Libre":ClubName(m.club))+" · "+Money(Core.Career.MonthlySalary(m.wage))+" / mois","muted");Text(panel,"Tactique "+m.tactics+" · Entraînement "+m.coaching+" · Évaluation "+m.judging+" · Relationnel "+m.people+(m.judgingPotential>0?" · Potentiel "+m.judgingPotential:"")+(Array.IndexOf(StaffRoles.Specialists,m.role)>=0?" · "+StaffRoles.SkillLabel(m.role)+" "+StaffRoles.Skill(new StaffMember{role=m.role,wage=1,physio=m.physio,attacking=m.attacking,defending=m.defending,goalkeeping=m.goalkeeping}):"")+" / 20");Text(panel,m.biography??"Profil de simulation.","footnote");
-            if(m.source!=null)Text(panel,"Source : "+m.source,"footnote");
+            if(m.source!=null)Text(panel,"Source : "+PublicSource(m.source),"footnote");
         }
         void StaffDialog(string id)
         {
