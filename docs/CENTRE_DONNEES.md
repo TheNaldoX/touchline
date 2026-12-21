@@ -1,0 +1,66 @@
+# Centre des données
+
+Écran « Données » (menu Équipe) : l'analyse d'un département data de club, calculée uniquement depuis les données réelles du jeu. Ce document liste l'existant (audit du 2026-12-21), les manques et le plan de lots, puis chaque formule.
+
+## Contraintes
+
+- Le moteur de match ne change pas : l'enregistrement passe par un observateur passif (`MatchDataCapture.Sample`, appelé après chaque pas de `MatchSimulation.Advance`). Il lit `MatchState`, n'appelle jamais `Roll()`. Preuve : `tools/Calibration -- 100 1` identique avant et après (`diff` vide).
+- Seuls les matchs du club dirigé passent par le moteur. Les autres clubs n'ont que des scores et des lignes joueurs estimées (`AiMatchStats`) : aucune donnée détaillée (xG, pressing, chaleur) n'existe pour eux. L'écran le dit.
+- Données dérivées et compactes. Les anciennes sauvegardes se chargent sans erreur (champs ajoutés avec valeur par défaut, `CareerWorld.dataCenter`, `MatchState.data`).
+
+## Existant (audit)
+
+| Domaine | Où | Contenu | Limite |
+|---|---|---|---|
+| Stats de match d'équipe | `TeamMetrics` (`MatchState.metrics`), `MatchAnalysisUI.MatchStatistics` | possession, tirs, xG, passes, largeur, ligne, récupérations hautes, centres, corners, fautes, contre-attaques | perdu à la fin du match, sauf `MatchSummary` |
+| Résumé de match | `MatchSummary` (40 derniers) | buts, tirs, cadrés, possession, xG, buteurs, homme du match | pas de zones, pressing, phases arrêtées, une saison environ |
+| Carte des tirs et chaleur d'un match | `MatchMaps`, `MatchStoryUI` (onglet Cartes) | tirs avec issue et xG ; chaleur par actions marquantes (événements) | un seul match, jamais conservé ; chaleur sans les passes |
+| Notes de match | `PlayerStats.Rating`, `MatchNotes` | note 0-10 par poste, journal du club géré, agrégats par compétition | pas de lecture par 90 min ni percentiles |
+| Statistiques joueurs | `PlayerStatLine`, `AiMatchStats`, `LeagueLeaders` | matchs, minutes, buts, passes, passes clés, tacles, notes ; autres clubs estimés | pas de xG/xA individuel, pas de par 90 |
+| Historique joueur | `PlayerStatHistory`, `RealCareerHistory` | saisons du jeu et saisons réelles importées | |
+| Radar de scouting | `PlayerRadar`, `RadarChartElement`, `PlayerComparisonUI` | huit axes d'attributs, fourchettes du recruteur | attributs, pas rendement en match |
+| Rapport d'adversaire | `OppositionReport`, `PrematchBriefing` | style, formation, forces/faiblesses, joueurs clés, conseils | n'utilise pas les matchs passés contre lui |
+| Après-match | `MatchAssistant.ChanceReview`, `MatchStoryUI` | revue des occasions, homme du match | pas de courbe d'xG, pas de comparaison à la moyenne |
+| Santé | `Injuries`, `InjuryProneness`, `RelapseFactor`, `Medical()` | blessures, rechutes, fragilité | pas de charge ni de fatigue cumulée lisibles |
+| Recrutement | `RecruitmentIntelligence`, `UndervaluedTargets`, `SearchByAttribute` | cibles sous-évaluées, recherche par attribut, comparateur | pas de rendement par prix |
+| Objectifs et saison | `BoardObjectives`, `SeasonStory`, `ClubHistory` | objectifs du conseil, archive des saisons | pas de projection |
+| Outils d'audit moteur | `tools/Calibration` (`DecisionAuditObserver`, `CounterObserver`, ...) | observateurs lecture seule hors jeu | non embarqués dans le jeu |
+| Export | `ShareImage`, `ShareCardsUI` | planche PNG 1080x1350 et feuille de partage Android | pas de CSV |
+
+## Manques par rapport à un département data
+
+- Analystes de performance : historique d'équipe sur plusieurs saisons, xPoints, PPDA, inclinaison, réseau de passes, chaleur positionnelle, phases arrêtées.
+- Scouts data : métriques par 90 min, percentiles par poste, rendement par prix, joueurs similaires.
+- Préparation physique et santé : charge de match et d'entraînement, fatigue cumulée, risque estimé, rotation.
+- Aide à la décision : rapport d'adversaire nourri par les confrontations, rapport d'après-match, projection de fin de saison.
+
+## Plan de lots (une branche `feat/centre-donnees-N`, une PR chacun)
+
+1. Socle et section Équipe : observateur passif, lignes de match, xG/xPoints, PPDA, inclinaison, tirs par zone, phases arrêtées, chaleur d'équipe, réseau de passes (duos), filtres saison / compétition / période.
+2. Section Joueur : par 90 min, percentiles vs poste et championnat, charge de jeu, régularité, rendement, similaires, chaleur individuelle.
+3. Préparation physique et santé.
+4. Adversaire et après-match.
+5. Recrutement data, comparateur.
+6. Tendances saison, projection, export (image via `ShareImage` ; CSV seulement si une API d'écriture existe).
+
+## Formules (lot 1)
+
+Toutes les valeurs sont vues du club dirigé (côté 0). Repère d'équipe : x vers le but adverse, z retourné pour le camp qui attaque vers -x, inversion à la seconde période (`MatchDataCapture.Direction`).
+
+- **xG** : somme des xG des tirs du moteur (`TeamMetrics.xg`). Ce xG sous-estime les buts : buts/xG = 1,18 sur 100 matchs (calibration, graine 1).
+- **Points attendus (xPoints)** : par match, deux lois de Poisson indépendantes de moyennes `xG x 1,18` (`EngineXgScale`), tronquées à 10 buts ; `xPts = 3 x P(victoire) + P(nul)`. Chance = points réels - xPoints, cumulés.
+- **Passe réussie observée** : le ballon passe d'un joueur à un coéquipier en moins de 8 s. Remises en jeu longues (touches, six mètres) non comptées. Environ 94 % des passes réussies du moteur sur un match test.
+- **PPDA** : passes réussies de l'adversaire parties de ses 60 % de terrain côté son but (x <= +10,5 m dans son repère) divisées par nos actions défensives (tacles, interceptions, fautes) dont la position est dans ces mêmes 60 % (u >= 0,4). Indéfini sans action défensive. Plus bas = pressing plus intense.
+- **Inclinaison du terrain** : passes réussies parties du dernier tiers (x >= 17,5 m) de l'équipe / (les siennes + celles de l'adversaire).
+- **Passe progressive** : réussie et gagnant au moins 10 m vers le but adverse.
+- **Hauteur du bloc** : `AverageLine + 52,5` du moteur, distance moyenne des défenseurs à leur propre but.
+- **Tirs par zone** : distance au but et décalage latéral : petite surface (<= 5,5 m, <= 9,16 m), surface axe (<= 16,5 m, <= 9,16 m), surface côtés (<= 16,5 m, <= 20,16 m), hors surface proche (<= 25 m), loin.
+- **Phases arrêtées** : tir pris dans les 12 s suivant le début d'un corner, coup franc ou touche du même camp ; penalties exclus.
+- **Chaleur** : un relevé par seconde de jeu, balle en jeu, case d'une grille 8 x 6 dans le repère de l'équipe ; cumul saisonnier par joueur.
+- **Réseau de passes** : compte des passes réussies par duo (30 duos les plus fréquents par match conservés).
+- **Transitions** : `TeamMetrics.counters` compte les ballons récupérés par une équipe dont la consigne de contre-attaque est active ; ce n'est pas un compte de contre-attaques abouties. L'écran le libelle ainsi.
+- **Forme** : lettres V/N/D des 5 et 10 derniers matchs du filtre.
+
+## Taille de sauvegarde
+
+Par match : environ 40 entiers et deux courtes chaînes (tirs, duos). Détail des tirs et duos conservé pour 2 saisons, cumuls joueurs pour 3 saisons, 400 lignes au plus. Mesures dans la PR.

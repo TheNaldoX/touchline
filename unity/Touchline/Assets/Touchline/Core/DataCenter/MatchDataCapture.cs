@@ -1,0 +1,105 @@
+using System;
+using System.Collections.Generic;
+
+namespace Touchline.Core
+{
+    // Activité d'un joueur dans un match (ou cumul d'une saison) : chaleur par position, passes, passes progressives, réceptions.
+    // Grille Cols x Rows dans le repère de l'équipe : colonne 0 = son propre but, dernière colonne = but adverse ; ligne 0 = côté z négatif de son repère (voir CellOf).
+    [Serializable] public class PlayerHeat
+    {
+        public string id;public int side;
+        public int[] cells=new int[MatchDataCapture.Cells];
+        public float sx,sz;public int n;                // somme des positions (repère de l'équipe) et nombre de relevés : position moyenne
+        public int passes,progressive,received;         // passes réussies, passes progressives, ballons reçus d'un coéquipier
+        public float AverageX=>n>0?sx/n:0;public float AverageZ=>n>0?sz/n:0;
+    }
+    [Serializable] public class PassLink { public string from,to;public int count; }
+    [Serializable] public class SetPieceMark { public string kind;public int side;public float time; }
+
+    // Observateur passif du match, appelé après chaque pas du moteur (MatchSimulation.Advance). Il ne lit que MatchState :
+    // aucune écriture sur le moteur, aucun appel à Roll(), donc des matchs strictement identiques avec ou sans lui.
+    // Il relève ce que les évènements ne contiennent pas : positions des joueurs (cartes de chaleur), passes réussies (réseau, tiers,
+    // zones de pressing) et l'origine des tirs (corner, coup franc, touche).
+    [Serializable] public class MatchDataCapture
+    {
+        public const int Cols=8,Rows=6,Cells=Cols*Rows;
+        public const int SampleEveryTicks=10;           // un relevé de positions par seconde de jeu (pas de .1 s)
+        public const float PitchLength=105f,PitchWidth=68f;
+        public const float PassWindowSeconds=8f;        // une passe réussie : le ballon change de joueur du même camp en moins de 8 s
+        public const float ProgressiveGain=10f;         // m gagnés vers le but adverse pour qu'une passe soit progressive
+        public const float FinalThirdFromGoal=17.5f;    // m : le dernier tiers commence à 17,5 m de la ligne médiane vers le but adverse
+        public const float PressZoneX=10.5f;            // m : les 60 % du terrain côté propre but (de -52,5 à +10,5 dans le repère de l'équipe)
+        public const int MaxMarks=400;
+
+        public int tick;
+        public List<PlayerHeat> heat=new List<PlayerHeat>();
+        public List<PassLink> links=new List<PassLink>();
+        public List<SetPieceMark> marks=new List<SetPieceMark>();
+        public int[] passesDone=new int[2],progressivePasses=new int[2],finalThirdPasses=new int[2],ownZonePasses=new int[2];
+        public string lastOwner,lastPhase;public int lastSide=-1;public float lastOwnerClock=-100;public Point ownedAt;
+
+        public static int Direction(MatchState s,int side)=>(side==0?1:-1)*(s.period==2?-1:1);
+
+        // Case de la grille pour une position du terrain, vue de l'équipe : colonne 0 devant son but, ligne 0 à sa gauche.
+        public static int CellOf(float xTeam,float zTeam)
+        {
+            int col=(int)((xTeam+PitchLength/2f)/PitchLength*Cols),row=(int)((zTeam+PitchWidth/2f)/PitchWidth*Rows);
+            col=col<0?0:col>=Cols?Cols-1:col;row=row<0?0:row>=Rows?Rows-1:row;
+            return row*Cols+col;
+        }
+
+        PlayerHeat HeatOf(string id,int side)
+        {
+            for(int i=0;i<heat.Count;i++)if(heat[i].id==id)return heat[i];
+            var h=new PlayerHeat{id=id,side=side};heat.Add(h);return h;
+        }
+        static Actor ActorOf(MatchState s,string id){foreach(var a in s.actors)if(a!=null&&a.id==id)return a;return null;}
+        static string Owner(MatchState s)=>string.IsNullOrEmpty(s.ball.owner)?null:s.ball.owner;
+
+        public void Sample(MatchState s)
+        {
+            if(s?.actors==null||s.ball==null)return;
+            tick++;
+            // Origine des tirs : un coup de pied arrêté commence quand la phase change.
+            string phase=s.phase;
+            if(phase!=lastPhase){
+                lastPhase=phase;
+                if((phase=="corner"||phase=="free-kick"||phase=="throw-in"||phase=="penalty")&&marks.Count<MaxMarks&&s.restartSide>=0&&s.restartSide<2)
+                    marks.Add(new SetPieceMark{kind=phase,side=s.restartSide,time=s.clock});
+            }
+            // Passes réussies : le ballon passe d'un joueur à un coéquipier.
+            var owner=Owner(s);
+            if(owner!=null){
+                if(owner!=lastOwner){
+                    var cur=ActorOf(s,owner);
+                    if(cur!=null){
+                        if(lastOwner!=null&&lastSide==cur.side&&s.clock-lastOwnerClock<=PassWindowSeconds)RegisterPass(s,lastOwner,cur);
+                        lastOwner=owner;lastSide=cur.side;
+                    }
+                }
+                lastOwnerClock=s.clock;ownedAt=s.ball.position;
+            }
+            // Positions : un relevé par seconde, ballon en jeu seulement.
+            if(tick%SampleEveryTicks==0&&s.restart<=0&&!s.halfTime&&!s.finished){
+                foreach(var a in s.actors){
+                    if(a==null||a.sentOff||string.IsNullOrEmpty(a.id))continue;
+                    int dir=Direction(s,a.side);float x=a.position.x*dir,z=a.position.z*dir;
+                    var h=HeatOf(a.id,a.side);h.cells[CellOf(x,z)]++;h.sx+=x;h.sz+=z;h.n++;
+                }
+            }
+        }
+
+        void RegisterPass(MatchState s,string from,Actor to)
+        {
+            int side=to.side,dir=Direction(s,side);float x0=ownedAt.x*dir,x1=to.position.x*dir;
+            passesDone[side]++;
+            if(x0>=FinalThirdFromGoal)finalThirdPasses[side]++;
+            if(x0<=PressZoneX)ownZonePasses[side]++;
+            bool progressive=x1-x0>=ProgressiveGain;if(progressive)progressivePasses[side]++;
+            var passer=HeatOf(from,side);passer.passes++;if(progressive)passer.progressive++;
+            HeatOf(to.id,side).received++;
+            for(int i=0;i<links.Count;i++)if(links[i].from==from&&links[i].to==to.id){links[i].count++;return;}
+            links.Add(new PassLink{from=from,to=to.id,count=1});
+        }
+    }
+}

@@ -22,6 +22,7 @@ namespace Touchline.Core
         public NationalState national=new NationalState();   // selections nationales : absent des anciennes sauvegardes, instance vide
         public ClubDepthState clubDepth=new ClubDepthState();   // equipes reserve/U19, fin de contrat, secondes carrieres : absent des anciennes sauvegardes, instance vide
         public SeasonStoryState story=new SeasonStoryState();   // cérémonies, archive, palmarès de l'entraîneur : absent des anciennes sauvegardes, instance vide
+        public DataCenterState dataCenter=new DataCenterState();   // Centre des données : absent des anciennes sauvegardes, instance vide
         public ClubHistoryState clubHistory=new ClubHistoryState();   // absent des anciennes sauvegardes : instance vide
         public bool enableEurope=true;public List<Division> divisions=new List<Division>();
         public List<Fixture> fixtures=new List<Fixture>();public List<Tournament> cups=new List<Tournament>();
@@ -232,7 +233,7 @@ namespace Touchline.Core
         {
             ProcessMedicalEvents(db);
             if(world==null)return;var f=world.fixtures.FirstOrDefault(x=>x.id==world.activeFixture);
-            if(f==null||f.played)return;bool home=f.home==club;CommitFixture(f,match.score[home?0:1],match.score[home?1:0]);var playedLines=RecordPlayerStats(db,f);FoMatchPlayed(db,f,playedLines);RecordClubMatch(db,f,playedLines);ChallengeAfterMatch(db,f);SocialAfterMatch(db,f,match.events);AchievementsAfterMatch(f);
+            if(f==null||f.played)return;bool home=f.home==club;CommitFixture(f,match.score[home?0:1],match.score[home?1:0]);var playedLines=RecordPlayerStats(db,f);RecordDataCenter(f);FoMatchPlayed(db,f,playedLines);RecordClubMatch(db,f,playedLines);ChallengeAfterMatch(db,f);SocialAfterMatch(db,f,match.events);AchievementsAfterMatch(f);
             if(home||f.neutral)Account(GateIncome(f.neutral?.5f:1),"Billetterie • "+f.league);
             foreach(var e in match.events.Where(e=>e.kind=="red"&&e.side==0))if(life.players.Any(p=>p.id==e.player)){Person(e.player).banUntil=NextFixture()?.day+1??life.day+8;Mail("Secrétariat sportif","Suspension après exclusion",db.Find(e.player).name+" manquera la prochaine rencontre, toutes compétitions confondues dans cette simulation.",e.player);}
             ApplyYellowCards(db,f,match.events);

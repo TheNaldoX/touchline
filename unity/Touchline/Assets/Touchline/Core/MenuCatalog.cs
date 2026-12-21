@@ -13,7 +13,7 @@ namespace Touchline.Core
         public static readonly (string title,string[] items)[] Groups=
         {
             ("Aujourd’hui",new[]{"Club","Messages","Calendrier","Match","Presse","Réseaux"}),
-            ("Équipe",new[]{"Effectif","Tactique","Vestiaire","Staff et délégation","Formation","Santé","Équipes","Statistiques"}),
+            ("Équipe",new[]{"Effectif","Tactique","Vestiaire","Staff et délégation","Formation","Santé","Équipes","Statistiques","Données"}),
             ("Mercato",new[]{"Recrutement","Fins de contrat"}),
             ("Club",new[]{"Finances","Direction","Infrastructures","Vie du match","Sélection","Histoire du club"}),
             ("Carrière",new[]{"Carrière","Succès","Coulisses","Réglages","Changer de club"}),
