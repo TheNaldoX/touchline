@@ -1,0 +1,6 @@
+chargement base : json 2286 ms, compact 137 ms ; 28298 joueurs
+ÉCHEC KeeperDistributionTurnTests.SaveDuringTurnResumesIdentically : attendu "{"home":"a","away":"b","homeSquad":[],"awaySquad":[],"seed":3646857555,"homeForm":-0.08862,"awayForm":0.026676007,"homeCountry":"","awayCountry":"","weather":{"kind":"clear","temperature":15,"wind":3,"pitch":"sec"},"venueSide":0,"remainder":0,"clock":4.2,"restart":0,"decision":1.4691131,"carryTime":0,"period":1,"restartSide":0,"periodSeconds":360,"halfTime":false,"finished":false,"profess
+ÉCHEC StandingDuelTests.ReleasedPassCancelsTheCommittedTarget : attendu "{"home":"a","away":"b","homeSquad":[],"awaySquad":[],"seed":2230671998,"homeForm":-0.08862,"awayForm":0.026676007,"homeCountry":"","awayCountry":"","weather":{"kind":"clear","temperature":15,"wind":3,"pitch":"sec"},"venueSide":0,"remainder":0.029999999999999943,"clock":0.5,"restart":0,"decision":0.51022875,"carryTime":0.3,"period":1,"restartSide":0,"periodSeconds":360,"halfTime":false,"fi
+
+1738/1740 tests réussis en 61s
+exit=1
