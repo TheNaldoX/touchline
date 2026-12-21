@@ -1,0 +1,13 @@
+Décor (qualité 1) : 76716 triangles, 40 appels de rendu (sans ombres ni joueurs)
+44112 Batched seated supporters
+7704 Upper tier supporters
+7216 Woven goal net
+7216 Woven goal net
+5090 Stadium bowl moyen LOD0
+2400 Sky backdrop
+720 Ball · diameter 22 cm
+584 Waving flags
+472 Crowd cards
+402 Regulation pitch markings
+288 Grouped benches and corner posts
+180 Perimeter boards
