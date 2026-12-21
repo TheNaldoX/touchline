@@ -1,0 +1,10 @@
+# 3 tests en échec
+## Touchline.Tests.MatchSaveRestoreCornerTests.RestoringDuringACornerKeepsTheSameMatch
+  msg: La graine 751 doit amener un corner « mixte » en première période Expected string length 6 but was 9. Strings differ at index 0. Expected: "corner" But was: "free-kick" -----------^
+  at: at Touchline.Tests.MatchSaveRestoreCornerTests.RestoringDuringACornerKeepsTheSameMatch () [0x000e4] @EditMode/MatchSaveRestoreCornerTests.cs:19
+## Touchline.Tests.SimulationTests.CustomAttackingSlotSurvivesMovementLogic
+  msg: Expected: less than -12.0f But was: -2.50282478f
+  at: at Touchline.Tests.SimulationTests.CustomAttackingSlotSurvivesMovementLogic () [0x0008d] @EditMode/SimulationTests.cs:39
+## Touchline.Tests.SimulationTests.DifferentDutyChangesRunDepthWithoutMovingTheWideChannel
+  msg: Expected: greater than 8.0f But was: 1.1931057f
+  at: at Touchline.Tests.SimulationTests.DifferentDutyChangesRunDepthWithoutMovingTheWideChannel () [0x000e0] @EditMode/SimulationTests.cs:47
