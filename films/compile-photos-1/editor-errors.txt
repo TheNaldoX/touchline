@@ -1,0 +1,5 @@
+1894:Assets/Touchline/Runtime/PortraitStore.cs(36,27): error CS0102: The type 'PortraitStore' already contains a definition for 'Entry'
+1899:Assets/Touchline/Runtime/PortraitStore.cs(36,27): error CS0102: The type 'PortraitStore' already contains a definition for 'Entry'
+1902:Assets/Touchline/Runtime/PortraitStore.cs(36,27): error CS0102: The type 'PortraitStore' already contains a definition for 'Entry'
+1905:Scripts have compiler errors.
+1908:Scripts have compiler errors.
