@@ -107,8 +107,8 @@ namespace Touchline.Core
                 if(p.intent=="counter"&&p!=owner)maxSpeed*=TransitionRunSpeed;
                 if(possession>=0&&p.side!=possession&&CounterOn(possession)&&State.clock-State.turnoverAt<TransitionRecoveryWindow)maxSpeed*=TransitionRecoveryFactor(p,owner);
                 if(p.intent=="press")maxSpeed*=(.83f+Tactic(p.side).pressing*.17f)*(1+Drive(p)*DrivePressSpeed);
-                targets[i]=ArrivalGoal(i,p,targets[i]);if(arrivalOn[i]){maxSpeed*=CruiseFactor(p.id);maxSpeed=Math.Min(maxSpeed,JogCeiling(Point.Distance(targets[i],p.position)));}
-                MoveActor(p,targets[i],maxSpeed);
+                var goal=ArrivalGoal(i,p,targets[i]);if(arrivalOn[i]){maxSpeed*=CruiseFactor(p.id);maxSpeed=Math.Min(maxSpeed,JogCeiling(Point.Distance(goal,p.position)));}
+                MoveActor(p,goal,maxSpeed); // targets[i] reste la destination tactique brute (affichage, tests) ; le joueur suit la destination lissée
                 p.fitness=Mathx.Clamp(p.fitness-(Step*State.LegacyTimeScale)*(.012f+p.velocity.Length*p.velocity.Length*.0006f)*(1.2f-Skill(p,"stamina")*.004f)*FatigueFactor(p)*(State.weather?.FatigueFactor??1f),15,100);
             }
             ResolvePlayerContacts();
