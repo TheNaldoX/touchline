@@ -1,0 +1,11 @@
+1282:Assets/Touchline/Runtime/PickerSheetUI.cs(25,42): warning CS0618: 'EventBase.PreventDefault()' is obsolete: 'Use StopPropagation and/or FocusController.IgnoreEvent. Before proceeding, make sure you understand the latest changes to UIToolkit event propagation rules by visiting Unity's manual page https://docs.unity3d.com/Manual/UIE-Events-Dispatching.html'
+1283:Assets/Touchline/Runtime/MessagesWorkspaceUI.cs(15,48): warning CS0414: The field 'TouchlineApp.inboxCategory' is assigned but its value is never used
+1832:Assets/Touchline/Editor/CiUiScreens.cs(23,22): error CS0102: The type 'CiUiScreens' already contains a definition for 'Flag'
+1837:Assets/Touchline/Editor/CiUiScreens.cs(23,22): error CS0102: The type 'CiUiScreens' already contains a definition for 'Flag'
+1839:Assets/Touchline/Runtime/MessagesWorkspaceUI.cs(15,48): warning CS0414: The field 'TouchlineApp.inboxCategory' is assigned but its value is never used
+1841:Assets/Touchline/Runtime/PickerSheetUI.cs(25,42): warning CS0618: 'EventBase.PreventDefault()' is obsolete: 'Use StopPropagation and/or FocusController.IgnoreEvent. Before proceeding, make sure you understand the latest changes to UIToolkit event propagation rules by visiting Unity's manual page https://docs.unity3d.com/Manual/UIE-Events-Dispatching.html'
+1842:Assets/Touchline/Runtime/MessagesWorkspaceUI.cs(15,48): warning CS0414: The field 'TouchlineApp.inboxCategory' is assigned but its value is never used
+1843:Assets/Touchline/Editor/CiUiScreens.cs(23,22): error CS0102: The type 'CiUiScreens' already contains a definition for 'Flag'
+1844:Assets/Touchline/Runtime/MessagesWorkspaceUI.cs(15,48): warning CS0414: The field 'TouchlineApp.inboxCategory' is assigned but its value is never used
+1847:Scripts have compiler errors.
+1850:Scripts have compiler errors.
