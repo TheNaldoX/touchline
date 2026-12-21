@@ -32,6 +32,13 @@ namespace Touchline.Tests
             Assert.That(InterfaceViewport.WideLayout(1080/folded,2520/folded),Is.False);
         }
 
+        // Taille réelle des captures du Fold déplié : menu latéral aux tailles d'interface petite et normale ; pas en téléphone paysage.
+        [Test] public void RealUnfoldedScreenKeepsSideMenu()
+        {
+            foreach(int size in new[]{0,1}){float scale=InterfaceViewport.Scale(2448,1848,size);Assert.That(InterfaceViewport.WideLayout(2448/scale,1848/scale),Is.True,"taille "+size);}
+            float phone=InterfaceViewport.Scale(2400,1080);Assert.That(InterfaceViewport.WideLayout(2400/phone,1080/phone),Is.False);
+        }
+
         [Test] public void MentalityShortcutMatchesNearestLevel()
         {
             Assert.That(PhoneShortcuts.MentalityLevels.Length,Is.EqualTo(PhoneShortcuts.MentalityLabels.Length));
