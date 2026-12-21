@@ -6,6 +6,7 @@ Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-a
 
 ## Récent
 - Animation joueurs (`feat/anim-joueurs-2`) : regard (nuque/tête vers le ballon) et respiration des joueurs de champ en calque additif (`PlayerLifeMotion.cs`), écart tête-ballon moyen 68,2 -> 40,0 deg sur le film court-start1-night, glissement/à-coup/rotation inchangés ; mesures dans `docs/ANIMATION.md`.
+- Match naturel, lot 2 (`feat/match-naturel-2`) : soutien à destination lissée, plafond de trot, vitesses de croisière individuelles, porteur laissé au presseur et au couvreur (pompage 356 -> 236, pressing désordonné 6,6 -> 4,5, composite 72,5 -> 74,2, calibration 8 x 100 dans les fourchettes).
 - Centre des données : bloc Domicile et extérieur lisible en colonne étroite (dépliage du Fold), valeur courte sur la ligne et détail dessous.
 - Rendu foule (`feat/photoreal-6`) : banque de 32 sprites de spectateurs rendus sous Blender (`tools/Blender/make_crowd_bank.py`) recomposés dans `CrowdCards.Atlas`, repli procédural ; films HD avant/après, budget décor inchangé, `docs/RENDU.md`.
 - Budget de transferts : renvoie 0 sans vie ou monde de carrière chargé au lieu de lever une exception pendant le redessin du tableau de bord (dépliage du Fold) ; test ajouté.
