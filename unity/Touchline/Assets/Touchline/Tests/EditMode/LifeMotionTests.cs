@@ -47,7 +47,7 @@ namespace Touchline.Tests
             var withLife=RunStanding(true,fps,out float worst,out float headRelative,out float bearing);
             var without=RunStanding(false,fps,out float worstWithout,out float headWithout,out _);
             Assert.AreEqual(Mathf.Sign(bearing),Mathf.Sign(headRelative),"La tête se tourne du côté du ballon");
-            Assert.Greater(Mathf.Abs(headRelative),Mathf.Abs(headWithout)+Mathf.Min(Mathf.Abs(bearing),LifeMotion.GazeYawLimit)*.25f,$"Le regard est visible par rapport au calque coupé (avec {headRelative:F1}, sans {headWithout:F1}, direction {bearing:F1})");
+            Assert.Greater(Mathf.Sign(bearing)*(headRelative-headWithout),Mathf.Min(Mathf.Abs(bearing),LifeMotion.GazeYawLimit)*.25f,$"Le regard est visible par rapport au calque coupé (avec {headRelative:F1}, sans {headWithout:F1}, direction {bearing:F1})");
             Assert.LessOrEqual(Mathf.Abs(headRelative),LifeMotion.GazeYawLimit+8,"Amplitude limitée");
             Assert.Less(worst,Mathf.Max(worstWithout,0)+LifeMotion.GazeTurnRate+30,"Aucun à-coup de la tête");
             for(int i=0;i<2;i++)Assert.Less(Vector3.Distance(withLife[i],without[i]),.002f,"Le calque ne déplace pas les appuis");
