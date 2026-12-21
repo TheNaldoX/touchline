@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Animation joueurs (`feat/anim-joueurs-2`) : regard (nuque/tête vers le ballon) et respiration des joueurs de champ en calque additif (`PlayerLifeMotion.cs`), écart tête-ballon moyen 68,2 -> 40,0 deg sur le film court-start1-night, glissement/à-coup/rotation inchangés ; mesures dans `docs/ANIMATION.md`.
 - Centre des données : bloc Domicile et extérieur lisible en colonne étroite (dépliage du Fold), valeur courte sur la ligne et détail dessous.
 - Rendu foule (`feat/photoreal-6`) : banque de 32 sprites de spectateurs rendus sous Blender (`tools/Blender/make_crowd_bank.py`) recomposés dans `CrowdCards.Atlas`, repli procédural ; films HD avant/après, budget décor inchangé, `docs/RENDU.md`.
 - Budget de transferts : renvoie 0 sans vie ou monde de carrière chargé au lieu de lever une exception pendant le redessin du tableau de bord (dépliage du Fold) ; test ajouté.
