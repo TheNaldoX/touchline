@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Animation pieds (`feat/anim-joueurs-1`) : pas de replacement à l entrée du contrôle du pied et du duel debout, pied qui balaie le sol dégagé à l arrêt ; sauts de pied >= 10 cm 34 -> 14, max 0,414 -> 0,188 m, glissement p95 2,17 -> 1,92 m/s, jerk et rotation identiques (film court-start1, graine 731).
 - Centre des données : bloc Domicile et extérieur lisible en colonne étroite (dépliage du Fold), valeur courte sur la ligne et détail dessous.
 - Rendu foule (`feat/photoreal-6`) : banque de 32 sprites de spectateurs rendus sous Blender (`tools/Blender/make_crowd_bank.py`) recomposés dans `CrowdCards.Atlas`, repli procédural ; films HD avant/après, budget décor inchangé, `docs/RENDU.md`.
 - Budget de transferts : renvoie 0 sans vie ou monde de carrière chargé au lieu de lever une exception pendant le redessin du tableau de bord (dépliage du Fold) ; test ajouté.
