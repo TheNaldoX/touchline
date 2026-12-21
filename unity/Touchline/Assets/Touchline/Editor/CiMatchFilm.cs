@@ -178,7 +178,7 @@ namespace Touchline.Editor
                 var prevFoot=new Vector3[2];var curFoot=new Vector3[2];var supportByAction=new Dictionary<string,List<float>>();var slides=new List<float>();var slidesByAction=new Dictionary<string,List<float>>();var yawByAction=new Dictionary<string,List<float>>();var jerks=new List<float>();var jerkSpikes=new System.Text.StringBuilder("frame\tactor\tid\taction\tintent\tjerk\tspeed_m_s\n");var yawRates=new List<float>();float dt=1f/Fps;
                 var rootTrace=new System.Text.StringBuilder("frame\tid\tkind\troot_x\troot_z\tprev_x\tprev_z\tsim_x\tsim_z\tspeed\n");
                 const float FootTraceThreshold=4f; // m/s: locate the most visible grounded-foot jumps in this editor diagnostic
-                var footEvents=new System.Text.StringBuilder("frame\tactor\tid\tfoot\taction\tspeed_m_s\tprevious_y\tcurrent_y\tscreen_x\tscreen_y_from_bottom\tactor_speed\tstate\n");
+                var footTrace=new System.Text.StringBuilder("frame\tactor\tfoot\taction\tx\ty\tz\tactor_speed\tclip\tstate\n");var footEvents=new System.Text.StringBuilder("frame\tactor\tid\tfoot\taction\tspeed_m_s\tprevious_y\tcurrent_y\tscreen_x\tscreen_y_from_bottom\tactor_speed\tstate\n");
                 Vector3 previousCamera=Vector3.zero;float largestCameraStep=0;var clipUsage=new Dictionary<string,int>();var focusTrace=new System.Text.StringBuilder("frame\taction\tgesture_clip\tspeed_m_s\tyaw_deg\n");
                 for(int i=0;i<count;i++){
                     if(cameraCrossing){
@@ -194,7 +194,8 @@ namespace Touchline.Editor
                         if(projected.z<=0||projected.x<.1f||projected.x>.9f||projected.y<.1f||projected.y>.9f)throw new Exception("Ballon hors cadrage diagnostic, image "+i);
                     }
                     for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v==null||sim.State.actors[k].sentOff)continue;var rootPosition=v.transform.position;float yaw=v.transform.eulerAngles.y;
-                        for(int f=0;f<2;f++){var foot=v.FootPosition(f==0);if(i>1&&foot.y<.12f&&lastFeet[k*2+f].y<.12f){var d=foot-lastFeet[k*2+f];d.y=0;float speed=d.magnitude/dt;slides.Add(speed);var key=sim.State.actors[k].action;
+                        for(int f=0;f<2;f++){var foot=v.FootPosition(f==0);if(i<=130)footTrace.AppendLine(FormattableString.Invariant($"{i}\t{k}\t{f}\t{sim.State.actors[k].action}\t{foot.x:F3}\t{foot.y:F3}\t{foot.z:F3}\t{sim.State.actors[k].velocity.Length:F2}\t{v.MecanimGestureClip??v.MecanimIdleVariant}\t{v.FootLockDebug(f)}"));
+                            if(i>1&&foot.y<.12f&&lastFeet[k*2+f].y<.12f){var d=foot-lastFeet[k*2+f];d.y=0;float speed=d.magnitude/dt;slides.Add(speed);var key=sim.State.actors[k].action;
                             if(speed>=FootTraceThreshold){var screen=arena.MatchCamera.WorldToScreenPoint(foot);footEvents.AppendLine(FormattableString.Invariant($"{i}\t{k}\t{sim.State.actors[k].id}\t{f}\t{key}\t{speed:F3}\t{lastFeet[k*2+f].y:F3}\t{foot.y:F3}\t{screen.x:F1}\t{screen.y:F1}\t{sim.State.actors[k].velocity.Length:F2}\t{v.FootLockDebug(f)}"));}
                             if(!slidesByAction.TryGetValue(key,out var list))slidesByAction[key]=list=new List<float>();list.Add(d.magnitude/dt);}prevFoot[f]=lastFeet[k*2+f];curFoot[f]=foot;lastFeet[k*2+f]=foot;}
                         // Appui : seul le pied le plus bas, au sol et sans vitesse verticale, compte comme glissant (le pied qui balaie pour frapper ou tacler est exclu).
@@ -229,7 +230,7 @@ namespace Touchline.Editor
                 }
                 File.WriteAllText(Path.Combine(output,"clip-usage.txt"),"clips Mecanim d'action (image-joueur, 22 joueurs) :\n"+string.Join("\n",clipUsage.OrderByDescending(x=>x.Value).Select(x=>"  "+x.Key+" : "+x.Value))+"\n\ntrace du joueur suivi :\n"+focusTrace);
                 if(keyFrame>=0)File.WriteAllText(Path.Combine(output,"key-frame.txt"),keyFrame.ToString());
-                File.WriteAllText(Path.Combine(output,"foot-events.txt"),footEvents.ToString());
+                File.WriteAllText(Path.Combine(output,"foot-events.txt"),footEvents.ToString());File.WriteAllText(Path.Combine(output,"foot-trace.txt"),footTrace.ToString());
                 string Stats(List<float> values){if(values.Count==0)return "—";values.Sort();return $"moyenne {values.Average():0.00} · médiane {values[values.Count/2]:0.00} · p95 {values[(int)(values.Count*.95f)]:0.00} · max {values[values.Count-1]:0.00} (n={values.Count})";}
                 File.WriteAllText(Path.Combine(output,"jerk-spikes.txt"),jerkSpikes.ToString());
                 File.WriteAllText(Path.Combine(output,"root-trace.txt"),rootTrace.ToString());
