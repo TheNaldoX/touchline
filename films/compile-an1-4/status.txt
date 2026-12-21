@@ -1,0 +1,6 @@
+compile=success
+tests=cancelled
+cache_exact_hit=true
+duree_s=2576
+commit=53c49ac
+erreurs_cs=0
