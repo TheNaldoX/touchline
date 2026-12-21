@@ -24,6 +24,8 @@ namespace Touchline
         const float BloomThreshold=.95f,BloomIntensity=.55f,BloomScatter=.65f;
         // Jour, qualité haute seulement : halo très léger des blancs au soleil (maillots, ballon, lignes), comme un objectif de diffusion.
         const float DayBloomThreshold=1.0f,DayBloomIntensity=.3f,DayBloomScatter=.6f;
+        // Défauts d'objectif et de capteur (qualité haute seulement, très légers) : aberration chromatique sur les bords, grain fin.
+        const float AberrationIntensity=.05f,GrainIntensity=.14f,GrainResponse=.8f;
         const float NightVignetteIntensity=.32f; // soir : lumière des projecteurs concentrée au centre, bords sombres
         const float VignetteIntensity=.3f,VignetteSmoothness=.5f; // bords de l'image légèrement assombris (objectif de caméra)
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
@@ -75,6 +77,8 @@ namespace Touchline
             if(!night)profile.Add<WhiteBalance>(true).temperature.Override(DayTemperature); // jour : intensité nulle (passe sautée par URP), DayBloomIntensity mise par Apply en qualité haute
             var tone=profile.Add<SplitToning>(true);
             tone.shadows.Override(night?NightShadowTone:DayShadowTone);tone.highlights.Override(night?NightHighlightTone:DayHighlightTone);tone.balance.Override(night?NightToneBalance:DayToneBalance);
+            profile.Add<ChromaticAberration>(true).intensity.Override(0); // activée par Apply en qualité haute
+            var grain=profile.Add<FilmGrain>(true);grain.type.Override(FilmGrainLookup.Thin2);grain.intensity.Override(0);grain.response.Override(GrainResponse);
             var blur=profile.Add<MotionBlur>(true);blur.mode.Override(MotionBlurMode.CameraOnly);blur.quality.Override(MotionBlurQuality.Low);blur.intensity.Override(0);blur.clamp.Override(MotionBlurClamp);
             var dof=profile.Add<DepthOfField>(true);dof.mode.Override(DepthOfFieldMode.Gaussian);dof.gaussianStart.Override(DofStart);dof.gaussianEnd.Override(DofEnd);
             dof.gaussianMaxRadius.Override(DofMaxRadius);dof.highQualitySampling.Override(false);dof.active=false; // activée par Apply en qualité haute
@@ -101,6 +105,8 @@ namespace Touchline
             if(profile!=null&&profile.TryGet<MotionBlur>(out var motion)){float want=MotionBlurWanted(quality)&&cutFrames<=0?MotionBlurIntensity:0;if(motion.intensity.value!=want)motion.intensity.Override(want);}
             if(profile!=null&&profile.TryGet<DepthOfField>(out var dof)&&dof.active!=(quality>=HighQuality))dof.active=quality>=HighQuality;
             if(!Night&&profile!=null&&profile.TryGet<Bloom>(out var bloom)){float day=quality>=HighQuality?DayBloomIntensity:0;if(bloom.intensity.value!=day)bloom.intensity.Override(day);}
+            if(profile!=null&&profile.TryGet<ChromaticAberration>(out var aberration)){float want=quality>=HighQuality?AberrationIntensity:0;if(aberration.intensity.value!=want)aberration.intensity.Override(want);}
+            if(profile!=null&&profile.TryGet<FilmGrain>(out var grain)){float want=quality>=HighQuality?GrainIntensity:0;if(grain.intensity.value!=want)grain.intensity.Override(want);}
             if(volume!=null&&volume.enabled!=on)volume.enabled=on;
             if(target!=null){var data=target.GetUniversalAdditionalCameraData();if(data.renderPostProcessing!=on)data.renderPostProcessing=on;}
         }
