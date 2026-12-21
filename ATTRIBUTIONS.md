@@ -4,7 +4,7 @@ Notes : EA SPORTS FC 27 (jeu de données communautaire), valeurs et carrières :
 
 Notes : EFEM.club / FMInside (avec autorisation). Notes utilisées avec l'accord des auteurs des sites.
 
-Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, CC BY, CC BY-SA), redimensionnées. Données joueurs : Wikidata (CC0). Stades et capacités des clubs : Wikidata (CC0, propriétés P115 et P1083). Blasons des clubs sans logo : dessins originaux générés par `tools/OpenData/make_crests.py` (aucun logo réel).
+Portraits : miniatures Wikimedia Commons (licences libres CC0, domaine public, CC BY, CC BY-SA), redimensionnées. Données joueurs : Wikidata (CC0). Stades et capacités des clubs : Wikidata (CC0, propriétés P115 et P1083). Blasons des clubs : logos officiels de clubs et de compétitions (`Resources/Logos`) et hymnes officiels `ucl/uel/uecl.mp3` (`Resources/Audio`), remis dans le dépôt sur décision explicite du propriétaire ; les droits des tiers (marques, logos, enregistrements) restent inchangés et ne sont pas concédés par ce dépôt. Pour les clubs sans logo officiel : dessins originaux générés par `tools/OpenData/make_crests.py`.
 
 Effectifs actuels des clubs : Wikipédia (anglais, français et langue du championnat), sections « Current squad » des articles de club, licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), récupérés par l'API MediaWiki (`tools/OpenData/fetch_wikipedia_squads.py`, workflow `wikipedia-squads`) ; seuls les noms, numéros, postes et mentions de prêt sont repris, avec la révision de l'article et la date du relevé affichées dans « Sources et fiabilité ». Dates de naissance : Wikidata (CC0). Les joueurs ajoutés à partir de ces listes sont notés par le modèle ouvert Touchline.
 
@@ -363,3 +363,5 @@ Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon
 | CMU Graphics Lab Motion Capture Database | Conditions déjà copiées dans `Resources/Animations/CMU-terms.txt` ; site non joignable depuis cette session | Non utilisée dans ce lot |
 | HDM05 (MPI) | CC BY-SA 3.0 d'après la demande du propriétaire ; hôte non joignable, licence non vérifiée ; partage à l'identique | Non utilisée |
 | Sons du match et des menus (`tl_*.ogg`) | Générés par `tools/Audio/make_audio.py`, CC0 | Intégrés, voir docs/AUDIO.md |
+
+Photos de joueurs, de stades et de villes : Wikimedia Commons (CC0, domaine public, CC BY, CC BY-SA), redimensionnées et recadrées ; identifiants Wikidata (CC0). Auteur, licence et page de chaque fichier : `docs/PHOTO_CREDITS.md` et écran Paramètres > Crédits des photos ; schéma et régénération : `docs/PHOTOS.md`.

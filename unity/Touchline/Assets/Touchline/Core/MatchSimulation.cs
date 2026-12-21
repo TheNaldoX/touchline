@@ -105,7 +105,7 @@ namespace Touchline.Core
         {
             if(double.IsNaN(seconds)||double.IsInfinity(seconds)||seconds<0)throw new ArgumentOutOfRangeException(nameof(seconds));
             if(State.finished||State.halfTime)return;State.remainder+=seconds;
-            while(State.remainder+1e-9>=.1&&!State.finished&&!State.halfTime){State.remainder=Math.Max(0,State.remainder-.1);Tick();}
+            while(State.remainder+1e-9>=.1&&!State.finished&&!State.halfTime){State.remainder=Math.Max(0,State.remainder-.1);Tick();(State.data??=new MatchDataCapture()).Sample(State);}   // observateur passif du Centre des données : lit l'état, ne tire aucun hasard
             if(State.finished||State.halfTime)State.remainder=0;
         }
         void TickCore()

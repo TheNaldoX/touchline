@@ -65,10 +65,12 @@ Shader "Touchline/BroadcastTurf"
             #define TURF_STRIPE_WIDTH 10.5      // m, comme PitchTurf.StripeWidth
             #define TURF_MACRO_SCALE 0.137      // échelle de la seconde lecture du détail (≈ 12,8 m par motif)
             #define TURF_DETAIL_MEAN_INV 4.8h   // 1 / albédo moyen linéaire du détail
-            #define TURF_GAIN 1.14h             // albédo plus clair (plan rapproché de jour moins sombre)
-            #define TURF_RICHNESS 1.12h         // saturation de l'herbe autour de sa luminance
-            #define TURF_MACRO_STRENGTH 0.3    // part de cette lecture dans l'albédo (plus fort : taches de 13 m qui brouillent les bandes de 10,5 m)
-            #define TURF_MOW 0.09               // ± luminosité selon le sens de tonte vu de la caméra (renforce les bandes de base vues de la tribune principale ; 0,10 doublait l'écart des couleurs de base)
+            #define TURF_GAIN 1.06h             // albédo plus clair (plan rapproché de jour moins sombre)
+            #define TURF_RICHNESS 1.0h         // saturation de l'herbe autour de sa luminance
+            #define TURF_MACRO_STRENGTH 0.4    // part de cette lecture dans l'albédo (plus fort : taches de 13 m qui brouillent les bandes de 10,5 m)
+            #define TURF_MOW 0.045               // ± luminosité selon le sens de tonte vu de la caméra (renforce les bandes de base vues de la tribune principale ; 0,10 doublait l'écart des couleurs de base)
+            #define TURF_PLAQUE_SCALE 0.05      // échelle de la lecture de grande échelle (≈ 35 m par motif)
+            #define TURF_PLAQUE_STRENGTH 0.35   // part de cette lecture dans l'albédo
             #define TURF_DAMP_GLOSS 0.35        // brillance ajoutée par unité de motif au-dessus de la moyenne
             #define TURF_GRAZING_POWER 3.0
             #define TURF_GRAZING 0.2           // ciel renvoyé à incidence rasante (× albédo éclairci) ; plus fort, voile gris qui effaçait les bandes
@@ -86,6 +88,9 @@ Shader "Touchline/BroadcastTurf"
                 // Détail gris moyen (sRGB 126 ≈ 0,21 linéaire) : rapporté à 1 en moyenne (unity_ColorSpaceDouble n'existe pas en URP).
                 half macro = SAMPLE_TEXTURE2D(_DetailAlbedoMap, sampler_DetailAlbedoMap, macroUv).g * TURF_DETAIL_MEAN_INV;
                 surfaceData.albedo *= lerp(1.0h, macro, TURF_MACRO_STRENGTH);
+                // Plaques de grande échelle (~35 m) : relit le détail très étiré (1 lecture), casse l'uniformité des bandes.
+                half plaque = SAMPLE_TEXTURE2D(_DetailAlbedoMap, sampler_DetailAlbedoMap, input.uv * _DetailAlbedoMap_ST.xy * TURF_PLAQUE_SCALE + 0.71).g * TURF_DETAIL_MEAN_INV;
+                surfaceData.albedo *= lerp(1.0h, plaque, TURF_PLAQUE_STRENGTH);
                 // Humidité : les zones claires du motif de grande échelle renvoient un peu plus de lumière (rosée, herbe plus lisse).
                 surfaceData.smoothness = saturate(surfaceData.smoothness + max(macro - 1.0h, 0.0h) * TURF_DAMP_GLOSS);
                 // Vert « retransmission » : herbe un peu plus claire et plus riche (saturation autour de la luminance), sans fluo.

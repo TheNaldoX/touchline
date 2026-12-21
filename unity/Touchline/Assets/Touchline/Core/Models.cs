@@ -213,6 +213,7 @@ namespace Touchline.Core
         public string id; public int side, slot; public Point position, velocity, previous;
         public float angle, stride, actionTime, fitness=100;
         public float duelCooldown, controlTime, diveSide=1;
+        public Point supportGoal;public bool supportGoalOn;public float supportGoalClock; // destination de soutien lissée (MatchArrival), enregistrée pour qu'une reprise de match soit identique
         public float runBehind; // secondes restantes d'un appel en profondeur
         public float overlap; // secondes restantes d'un débordement de latéral
         public float thirdMan; // secondes restantes d'une course de troisième homme
@@ -298,6 +299,7 @@ namespace Touchline.Core
         public bool awayExploitingLine,awayBaseCounter;public float awayBaseDirectness=-1;
         public string awayPlan="balanced";
         public TeamMetrics[] metrics={new TeamMetrics(),new TeamMetrics()};
+        public MatchDataCapture data;   // Centre des données : relevé passif (chaleur, passes, coups de pied arrêtés) ; absent des anciennes sauvegardes, créé au premier pas
         public Actor[] actors;
         public BallState ball = new BallState();
         public Tactic homeTactic, awayTactic;

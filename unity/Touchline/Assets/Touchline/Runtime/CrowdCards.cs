@@ -60,6 +60,18 @@ namespace Touchline
             int shoulders=10+(int)(Unit(h2,8)*4);                    // demi-largeur des épaules (px)
             int torsoTop=34+(int)(Unit(h2,16)*6);                    // px : taille assis
             int cx=SeatPixels/2+lean;
+            if(CrowdBank.Available){ // sprites rendus sous Blender (CrowdBank), recomposés aux couleurs du jeu ; sinon dessin procédural ci-dessous
+                int variant=(int)(Hash(h,29)%(uint)CrowdBank.Variants);var cloth=shirt;var neutral=new Color(.16f,.16f,.18f);
+                for(int y=0;y<StripPixels;y++)for(int x=0;x<SeatPixels;x++){
+                    if(!CrowdBank.Sample(variant,x,y,SeatPixels,StripPixels,cloth,hair,skin,neutral,out var c,out float alpha))continue;
+                    int px=x0+Mathf.Clamp(x+lean/3,0,SeatPixels-1),index=(y0+y)*AtlasWidth+px;var under=pixels[index];
+                    float u=under.a/255f,total=alpha+u*(1-alpha);
+                    var blended=total<=0?Color.clear:(c*alpha+new Color(under.r/255f,under.g/255f,under.b/255f)*(u*(1-alpha)))/total;
+                    pixels[index]=new Color32((byte)(Mathf.Clamp01(blended.r)*255),(byte)(Mathf.Clamp01(blended.g)*255),(byte)(Mathf.Clamp01(blended.b)*255),(byte)(Mathf.Clamp01(Mathf.Max(total,u))*255));
+                }
+                if(strip==HomeEnd&&Unit(Hash(h,17),0)<.2f)for(int y=StripPixels-5;y<StripPixels-1;y++)for(int x=0;x<SeatPixels;x++)Put(x,y,(x/4)%2==0?home:Color.Lerp(Color.white,home,.25f),.95f);
+                return;
+            }
             // Buste : épaules arrondies, plus clair en haut, côtés ombrés (volume).
             for(int y=10;y<=torsoTop;y++){
                 float t=(y-10f)/(torsoTop-10f);int half=Mathf.RoundToInt(Mathf.Lerp(shoulders-2,shoulders,t));
