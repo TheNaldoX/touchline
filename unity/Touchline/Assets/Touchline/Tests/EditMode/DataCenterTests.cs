@@ -218,5 +218,12 @@ namespace Touchline.Tests
             var h=SeasonTrends.Split(recs,true);var a=SeasonTrends.Split(recs,false);Assert.AreEqual(2,h.matches);Assert.AreEqual(4,h.points);Assert.AreEqual(1,a.matches);Assert.AreEqual(0,a.points);Assert.AreEqual(0f,new HomeAwaySplit().Ppg);
         }
         [Test] public void ProjectionIsEmptyWithoutWorld(){Assert.IsFalse(new Career().BuildSeasonProjection().available);}
+
+        // Le tableau de bord se redessine (dépliage du Fold) sans monde de carrière chargé : le budget de transferts vaut 0 au lieu de lever une exception.
+        [Test] public void TransferBudgetIsZeroWithoutLifeOrWorld()
+        {
+            Assert.AreEqual(0L,new Career().TransferBudget);
+            c.world=null;Assert.AreEqual(0L,c.TransferBudget);
+        }
     }
 }
