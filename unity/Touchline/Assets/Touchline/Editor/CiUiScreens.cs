@@ -18,7 +18,7 @@ namespace Touchline.Editor
     // fréquents (bureau, effectif, tactique, menus, match, banc, régie) et écrit
     // dans build/film/<nom>/ : <écran>.png et audit.txt (cibles tactiles et tailles
     // de texte converties en dp, éléments qui débordent de l'écran).
-    [InitializeOnLoad] public static class CiUiScreens
+    [InitializeOnLoad] public static partial class CiUiScreens
     {
         const string Flag="CiUiScreens",OutputKey="CiUiScreensOutput";
         // Densité Android du Fold (≈ 420 dpi) : pixels physiques par dp, pour les deux écrans.
@@ -83,6 +83,7 @@ namespace Touchline.Editor
 
         static List<Action> BuildSteps()
         {
+            if(IsAudit)return BuildAuditSteps();
             if(FocusedImmersionFilm)return BuildImmersionFilmSteps();
             if(FocusedTv)return BuildTvIntroSteps();
             if(Path.GetFileName(Output).StartsWith("ui-existing-youth-",StringComparison.Ordinal))return BuildExistingYouthSteps();
@@ -1116,7 +1117,7 @@ namespace Touchline.Editor
             float now=Time.realtimeSinceStartup;if(startedAt<0){startedAt=now;Application.logMessageReceived+=(m,st,t)=>{if(log.Length<200000)log.AppendLine(t+": "+m+(t==LogType.Exception?"\n"+st:""));};}
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
             if(now-startedAt>RunTimeoutSeconds){Finish("délai dépassé à l'étape "+stage);return;}
-            if(++frames<(FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
+            if(++frames<(FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||IsAudit?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
             steps??=BuildSteps();
             if(stage<0)stage=0;
             if(stage>=steps.Count){Finish(failures==0?null:failures+" étape(s) en échec");return;}
@@ -1131,6 +1132,7 @@ namespace Touchline.Editor
         static void Finish(string failure)
         {
             SessionState.SetBool(Flag,false);
+            if(IsAudit){try{var gate=AuditFinish();if(failure==null)failure=gate;}catch(Exception e){Debug.LogException(e);}}
             try{
                 File.WriteAllText(Path.Combine(Output,"audit.txt"),"Audit d'interface Touchline · 1 dp = "+DevicePixelsPerDp+" px physiques · seuils : cible tactile "+MinTouchDp+" dp, texte "+MinTextSp+" sp\n"+(failure!=null?"ÉCHEC : "+failure+"\n":"")+"\n"+audit);
                 File.WriteAllText(Path.Combine(Output,"unity-messages.txt"),log.ToString());
