@@ -20,6 +20,8 @@ namespace Touchline.Core
         };
         // Barre du bas (plié) : Accueil, Effectif, Match, Mercato, Plus.
         public static readonly string[] BottomTabs={"Club","Effectif","Match","Recrutement",More};
+        // Rail (déplié, paysage) : une touche pour les écrans du quotidien, « Plus » pour tout le reste et la recherche.
+        public static readonly string[] RailTabs={"Club","Messages","Effectif","Tactique","Match","Recrutement",More};
         public static IEnumerable<string> AllPages=>Groups.SelectMany(g=>g.items);
         // Libellé du menu (maquettes validées) ; l'identifiant de page reste inchangé.
         public static string Label(string id)=>id switch
@@ -28,9 +30,10 @@ namespace Touchline.Core
             "Coulisses"=>"Zone grise","Staff et délégation"=>"Staff & délégation",_=>id
         };
         // Libellé court de la barre du bas.
-        public static string TabLabel(string id)=>id switch{"Club"=>"Accueil","Recrutement"=>"Mercato",_=>id};
+        public static string TabLabel(string id)=>id switch{"Club"=>"Accueil","Recrutement"=>"Mercato","Messages"=>"Messages",_=>id};
         // Onglet actif de la barre du bas pour une page : Plus si la page n'a pas d'onglet.
-        public static string ActiveTab(string page)=>page=="Fins de contrat"?"Recrutement":Array.IndexOf(BottomTabs,page)>=0?page:More;
+        public static string ActiveTab(string page)=>ActiveTab(page,BottomTabs);
+        public static string ActiveTab(string page,string[] tabs)=>page=="Fins de contrat"?"Recrutement":Array.IndexOf(tabs,page)>=0?page:More;
     }
 
     // Pronostic d'avant-match affiché à l'accueil (présentation seulement : le moteur ne le lit pas).

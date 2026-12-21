@@ -13,26 +13,20 @@ namespace Touchline
             var s=Scroll(content);s.name="manager-dashboard";s.AddToClassList("manager-dashboard");s.AddToClassList("tl-home");
             var life=Career.life;var fixture=Career.NextFixture();
             bool employed=Career.world==null||Career.world.managerStatus=="employed";
-            // Salutation : date, compétition et journée, accès au menu complet.
-            var title=Row(s,"tl-greeting");title.AddToClassList("manager-dashboard-title");
-            var identity=new VisualElement();identity.AddToClassList("tl-greeting-copy");identity.AddToClassList("manager-title-copy");title.Add(identity);
-            Text(identity,HomeDateLine(fixture),"tl-greeting-meta");
-            Text(identity,employed?"Bonjour, "+(string.IsNullOrWhiteSpace(Career.manager)?"coach":Career.manager):"Votre prochaine étape","tl-greeting-title");
-            Text(identity,"Saison "+(Career.world?.year??2026)+" / "+((Career.world?.year??2026)+1),"tl-greeting-meta");
-            Button(title,compact?"Menus":"Tous les menus",MoreMenu).name="manager-directory";
-
-            ManagerFixtureCard(s,fixture,employed);
-            if(employed)FirstStepsGuide(s);
-            if(employed)HomeShortcuts(s);
+            // L’essentiel d’abord : ce qui attend une décision, puis le prochain match. La date et la journée sont dans l’en-tête.
+            var top=new VisualElement{name="manager-home-top"};top.AddToClassList("kit-home-top");s.Add(top);top.style.flexDirection=shellPlan.twoPane?FlexDirection.Row:FlexDirection.Column;
+            VisualElement today=top,next=top;if(shellPlan.twoPane){today=new VisualElement();today.AddToClassList("kit-pane-list");top.Add(today);next=new VisualElement();next.AddToClassList("kit-pane-detail");top.Add(next);}
+            ManagerDecisionCard(today,employed);ManagerFixtureCard(next,fixture,employed);
+            if(employed)FirstStepsGuide(today);
+            if(employed&&!shellPlan.rail)HomeShortcuts(s);
             var grid=Row(s,"tl-grid");grid.name="manager-home-grid";
-            ManagerDecisionCard(grid,employed);
             if(!employed){ManagerInbox(s);return;}
             ManagerSportingSummary(s,grid);
             HomeClubGlance(grid);
             HomeOffice(grid);
             HomeScouting(grid);
             HomeSquadForm(grid);
-            ManagerFavourites(s);
+            if(Career.favouritePlayers?.Count>0)ManagerFavourites(s);
             var work=Row(s,"manager-work-grid");var training=Card(work,"manager-work-card");
             Text(training,"PERFORMANCE / PROCHAINE JOURNÉE","eyebrow");Text(training,"La charge du groupe","section-title");
             bool delegationRequested=life.staff?.training==true;
@@ -220,7 +214,6 @@ namespace Touchline
             var prepare=Button(actions,active?"Reprendre la rencontre":"Préparer le match",()=>Navigate("Match"));if(active||day<=life.day)prepare.AddToClassList("primary");prepare.name="manager-prepare-match";
             Button(actions,"Préparer la tactique",()=>Navigate("Tactique")).name="manager-prepare-tactics";
             Button(actions,"Rapport sur l’adversaire",()=>{matchLifeTab="Adversaire";Navigate("Vie du match");}).name="manager-opponent-report";
-            Button(actions,"Calendrier",()=>Navigate("Calendrier"));
             if(!active){string rival=home==Career.club?away:home;var odds=MatchForecast.Percentages(MatchForecast.Odds(SquadStrength(Career.club),SquadStrength(rival),home==Career.club,fixture?.neutral==true));
                 var forecast=Text(actions,"Pronostic : "+odds.win+" % · "+odds.draw+" % · "+odds.loss+" %","tl-forecast");forecast.name="manager-forecast";forecast.tooltip="Victoire · nul · défaite, d’après le niveau des onze les plus forts et le terrain (indicatif).";}
             Text(card,"Dernier résultat : "+life.lastResult,"manager-last-result").AddToClassList("muted");
@@ -241,12 +234,11 @@ namespace Touchline
         void ManagerDecisionCard(VisualElement parent,bool employed)
         {
             var card=Card(parent,"manager-decisions");card.AddToClassList("tl-card");card.name="manager-decisions";
-            var head=Row(card,"tl-section-head");Text(head,"À traiter","tl-section-title");int count=0;var life=Career.life;
+            var head=Row(card,"tl-section-head");Text(head,"À faire aujourd’hui","tl-section-title");var life=Career.life;var tasks=new System.Collections.Generic.List<(string title,string detail,string key,bool urgent,Action open,string tone)>();
             if(!employed){Text(card,"Votre mandat est terminé. Les dossiers médicaux, les budgets et les négociations restent à la charge du club.","muted");Button(card,"Carrière",()=>Navigate("Carrière"));return;}
-            void Decision(string title,string detail,string destination,string key,bool warning=false,Action open=null,string tone=null){count++;var b=Button(card,"",()=>{if(open!=null)open();else if(destination=="Recrutement")OpenRecruitmentAgreements();else Navigate(destination);});b.name="manager-decision-"+key;b.AddToClassList("manager-decision");b.EnableInClassList("manager-decision-warning",warning);
-                var dot=new VisualElement{pickingMode=PickingMode.Ignore};dot.AddToClassList("tl-dot");dot.AddToClassList(ToneClass(tone??(warning?ToneRed:ToneOrange)));b.Add(dot);
-                var copy=new VisualElement{pickingMode=PickingMode.Ignore};copy.AddToClassList("tl-item-copy");b.Add(copy);
-                Text(copy,title,"manager-decision-title").pickingMode=PickingMode.Ignore;Text(copy,detail,"manager-decision-detail").pickingMode=PickingMode.Ignore;Text(b,"›","tl-chevron").pickingMode=PickingMode.Ignore;}
+            void Decision(string title,string detail,string destination,string key,bool warning=false,Action open=null,string tone=null)=>tasks.Add((title,detail,key,warning,open??(destination=="Recrutement"?(Action)OpenRecruitmentAgreements:()=>Navigate(destination)),tone??(warning?ToneRed:ToneOrange)));
+            if(Career.match!=null&&!Career.match.finished)Decision("Rencontre en cours","Reprendre là où vous l’avez laissée","Match","match",true,null,ToneLime);
+            else if(life.day>=life.nextFixture)Decision("Match aujourd’hui","Composition, causerie et coup d’envoi","Match","match",true,null,ToneLime);
             int medical=life.medical.Count(c=>c.closed<0&&string.IsNullOrEmpty(c.responsibilityEndedReason)&&c.treatment=="pending"&&Career.PlayerMedicalResponsibility(c.player)&&Database.Find(c.player)?.team==Career.club);
             if(medical>0)Decision("Avis médical attendu",medical+" dossier(s) sans protocole choisi","Santé","medical",true);
             if(life.managerBanUntil>life.day)Decision("Suspension du manager","Décisions confiées au staff jusqu’au "+Touchline.Core.Career.Epoch.AddDays(life.managerBanUntil).ToString("dd MMM",French),"Staff et délégation","suspension",true);
@@ -273,10 +265,13 @@ namespace Touchline
             var expiring=ExpiringContracts().OrderBy(c=>c.until).ToArray();
             if(expiring.Length>0){var first=Database.Find(expiring[0].player);Decision(expiring.Length>1?expiring.Length+" contrats à prolonger":"Contrat à prolonger",(first?.name??"Un joueur")+" · fin le "+AgreementDate(expiring[0].until),"Fins de contrat","contracts",expiring[0].until<=life.day+ExpiringContractDays/2,()=>{if(first!=null&&expiring.Length==1)PlayerProfile(first.id);else Navigate("Effectif");},ToneOrange);}
             if(Career.world!=null){var press=Career.Conference("before");if(press.Available&&press.fixture!=null)Decision("Conférence de presse","Avant "+ClubName(press.fixture.home==Career.club?press.fixture.away:press.fixture.home),"Presse","press",false,null,ToneBlue);}
-            if(count==0){Text(card,"Aucune décision urgente détectée","manager-all-clear");Text(card,"Préparez votre groupe et consultez les messages de vos collaborateurs.","muted");}
-            if(employed){var links=Row(card,"manager-card-actions");Button(links,"Effectif",()=>Navigate("Effectif"));Button(links,"Infrastructures",()=>Navigate("Infrastructures"));}
+            var (shown,hidden)=TodayPlan.Pick(tasks,t=>t.urgent,HomeTaskLimit,homeAllTasks);
+            foreach(var t in shown)KitTask(card,t.title,t.detail,t.urgent,t.tone,t.open,"manager-decision-"+t.key);
+            if(tasks.Count==0){Text(card,"Aucune décision urgente détectée","manager-all-clear");Text(card,"Rien ne vous retient : avancez d’un jour ou préparez la suite.","muted");}
+            if(hidden>0||homeAllTasks&&tasks.Count>HomeTaskLimit){var more=Button(card,hidden>0?"Voir les "+hidden+" autres":"Réduire la liste",()=>{homeAllTasks=hidden>0;Build();});more.AddToClassList("tl-link");more.name="manager-decisions-more";}
         }
 
+        const int HomeTaskLimit=5;bool homeAllTasks; // tâches affichées d’emblée ; les urgentes le sont toujours
         void ManagerMetric(VisualElement parent,string label,string value,string detail,string destination,bool warning)
         {
             var button=Button(parent,"",()=>Navigate(destination));button.AddToClassList("manager-metric");button.AddToClassList("tl-tile");button.EnableInClassList("manager-metric-warning",warning);button.EnableInClassList("tl-warning",warning);

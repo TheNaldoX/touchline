@@ -1,0 +1,74 @@
+/* Système de design (docs/UI_REFONTE.md). Chargé après TouchlineTheme.uss, dont il reprend les couleurs.
+   Jetons : espacements 4/8/12/16/24, textes 12/14/16/20, cible tactile 48, rayons 10/14. */
+:root, .app {
+    --kit-space-1: 4px; --kit-space-2: 8px; --kit-space-3: 12px; --kit-space-4: 16px; --kit-space-5: 24px;
+    --kit-text-meta: 12px; --kit-text-body: 14px; --kit-text-title: 16px; --kit-text-page: 20px;
+    --kit-touch: 48px; --kit-radius-control: 10px; --kit-radius-card: 14px;
+}
+
+/* ---------- Coquille ---------- */
+.kit-workspace { flex-grow: 1; flex-direction: column; min-height: 0; min-width: 0; }
+.kit-rail .kit-workspace { flex-direction: row; }
+.kit-main { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 0; flex-direction: column; background-color: var(--tl-bg); }
+.kit-nav { flex-shrink: 0; background-color: var(--tl-panel); }
+.kit-rail .kit-nav { width: 84px; flex-direction: column; border-right-width: 1px; border-right-color: var(--tl-border); padding: 6px 4px; }
+.kit-bottom .kit-nav { height: 62px; flex-direction: row; border-top-width: 1px; border-top-color: var(--tl-border); padding: 2px 4px; }
+.kit-nav-crest { width: 40px; height: 40px; align-self: center; margin: 4px 0 8px 0; flex-shrink: 0; }
+.app .kit-nav-item { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 48px; max-height: 72px; margin: 1px; padding: 2px 0; border-width: 0; border-radius: 12px; background-color: rgba(0,0,0,0); color: var(--tl-muted); flex-direction: column; align-items: center; justify-content: center; }
+.kit-bottom .kit-nav-item { max-height: 58px; }
+.app .kit-nav-item.active { color: var(--tl-lime); background-color: var(--tl-control-strong); }
+.kit-nav-label { font-size: 12px; margin: 2px 0 0 0; padding: 0; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.kit-icon { width: 24px; height: 24px; flex-shrink: 0; }
+.kit-count { position: absolute; top: 2px; right: 10px; min-width: 20px; height: 18px; margin: 0; padding: 0 5px; border-radius: 9px; font-size: 12px; background-color: var(--tl-red); color: #FFFFFF; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Inter-Bold.ttf"); }
+.kit-icon-button .kit-count { right: 0; }
+.kit-header { flex-shrink: 0; height: 60px; flex-direction: row; align-items: center; padding: 0 12px 0 4px; }
+.kit-short .kit-header { height: 52px; }
+.app .kit-icon-button { width: 48px; min-width: 48px; height: 48px; min-height: 48px; margin: 0; padding: 0; align-items: center; justify-content: center; border-width: 0; background-color: rgba(0,0,0,0); color: var(--tl-text-soft); flex-shrink: 0; }
+.app .kit-icon-button.active { color: var(--tl-lime); background-color: rgba(0,0,0,0); }
+.kit-icon-button:disabled { opacity: .3; }
+.kit-title { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; margin: 0 4px; justify-content: center; }
+.kit-title-text { font-size: 20px; margin: 0; padding: 0; color: var(--tl-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -unity-font-definition: url("Fonts/SpaceGrotesk-Bold.ttf"); }
+.kit-title-meta { font-size: 12px; margin: 0; padding: 0; color: var(--tl-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kit-bottom .kit-title-text { font-size: 18px; }
+.app .kit-continue { height: 48px; min-height: 48px; margin: 0 0 0 6px; padding: 0 16px; flex-shrink: 0; }
+.kit-bottom .kit-continue { padding: 0 12px; }
+.live-match .kit-nav, .live-match .kit-header { display: none; }
+.app.tl-shell .kit-main > .content { flex-shrink: 1; flex-basis: 0; padding: 4px 12px 8px 12px; }
+.app.live-match .kit-main > .content { padding: 0; }
+
+/* ---------- Composants ---------- */
+.kit-screen { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.kit-screen-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.kit-action-bar { flex-shrink: 0; flex-direction: row; justify-content: flex-end; padding: 8px 0 4px 0; border-top-width: 1px; border-top-color: var(--tl-border); }
+.kit-action-bar > Button { min-height: 48px; min-width: 120px; margin: 0 0 0 8px; padding: 0 16px; }
+.kit-bottom .kit-action-bar > Button { flex-grow: 1; flex-basis: 0; min-width: 0; }
+.kit-panes { flex-direction: row; flex-grow: 1; min-height: 0; }
+.kit-pane-list { flex-grow: 5; flex-shrink: 1; flex-basis: 0; min-width: 0; }
+.kit-pane-detail { flex-grow: 4; flex-shrink: 1; flex-basis: 0; min-width: 0; margin-left: 12px; }
+.kit-empty { align-items: center; padding: 24px 16px; }
+.kit-empty-title { font-size: 16px; color: var(--tl-text); white-space: normal; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.kit-empty-text { font-size: 14px; color: var(--tl-muted); white-space: normal; -unity-text-align: middle-center; margin-bottom: 8px; }
+.kit-undo { position: absolute; left: 50%; bottom: 76px; translate: -50% 0; max-width: 92%; flex-direction: row; align-items: center; padding: 4px 6px 4px 16px; border-radius: 12px; background-color: #1D2848; border-width: 1px; border-color: var(--tl-border); }
+.kit-undo-text { flex-shrink: 1; font-size: 14px; color: var(--tl-text); white-space: normal; }
+.kit-undo > Button { min-height: 48px; margin: 0 0 0 8px; padding: 0 12px; border-width: 0; background-color: rgba(0,0,0,0); color: var(--tl-lime); }
+.app .tl-card .kit-task { min-height: 56px; margin: 0 0 6px 0; }
+.app .tl-card .kit-task-urgent { border-left-width: 4px; border-left-color: var(--tl-red); }
+
+/* ---------- Écrans existants dans la coquille ---------- */
+.app .tl-stat-strip { padding: 4px; margin-bottom: 4px; border-radius: 12px; }
+.app .tl-stat-value, .app .tl-stat-label { margin: 0; padding: 0; }
+.app .tl-stat-label { font-size: 12px; }
+.app .kit-main > .manager-notification { position: relative; left: 0; right: 0; bottom: 0; margin: 0 12px 8px 12px; padding: 4px 4px 4px 12px; flex-shrink: 0; flex-wrap: nowrap; }
+.app .kit-main > .manager-notification Label { margin: 0; padding: 0; }
+.app .kit-main > .manager-notification .eyebrow, .app .kit-main > .manager-notification .muted { display: none; }
+.app .kit-main > .manager-notification > Button { min-height: 48px; min-width: 48px; }
+
+/* ---------- Accueil ---------- */
+.kit-home-top { flex-direction: row; align-items: flex-start; }
+.kit-home-top > .kit-pane-list, .kit-home-top > .kit-pane-detail { flex-grow: 1; }
+.app .tl-home .kit-home-top .tl-card { width: 100%; min-width: 0; flex-grow: 0; padding: 12px; margin: 0 0 12px 0; }
+.kit-pane-detail .tl-team, .kit-pane-detail .tl-team-away { flex-direction: column; width: 40%; }
+.kit-pane-detail .tl-team-copy, .kit-pane-detail .tl-team-away .tl-team-copy { margin: 4px 0 0 0; align-items: center; }
+.kit-pane-detail .tl-team-name, .kit-pane-detail .tl-team-sub, .kit-pane-detail .tl-team-away .tl-team-name, .kit-pane-detail .tl-team-away .tl-team-sub { -unity-text-align: upper-center; }
+.kit-pane-detail .tl-team-name { font-size: 16px; }
+.kit-pane-detail .tl-forecast { width: 100%; -unity-text-align: middle-left; }

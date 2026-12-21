@@ -48,11 +48,12 @@ namespace Touchline.Editor
                     var row=Root.Q<ListView>("squad-list").Query<Button>(className:"squad-fav").ToList().First();using(var e=NavigationSubmitEvent.GetPooled()){e.target=row;row.SendEvent(e);}});
                 list.Add(()=>{if(squadScrolls&&Mathf.Abs(MainScroll().scrollOffset.y-squadAt)>ScrollTolerance)throw new Exception(format.tag+" : effectif déplacé par un favori");checks++;Root.Q<DropdownField>("squad-sort").value="Nom";});
                 list.Add(()=>{if(MainScroll().scrollOffset.y>ScrollTolerance)throw new Exception(format.tag+" : nouvel ordre lu au milieu de la liste");Root.Q<DropdownField>("squad-sort").value="Sélection";checks++;});
-                // Menu latéral : ouvrir une page ne fait pas remonter le menu, et la page ouverte y reste visible.
+                // Menu complet : rouvert là où il a été laissé.
                 float menuAt=0;
-                list.Add(()=>{var menu=Root.Q<ScrollView>("nav-list");if(menu==null){audit.AppendLine(format.tag+" : pas de menu latéral dans ce format.");return;}menu.ScrollTo(Root.Q("manager-nav-Finances"));});
-                list.Add(()=>{var menu=Root.Q<ScrollView>("nav-list");if(menu==null)return;menuAt=menu.scrollOffset.y;if(menuAt<60)throw new Exception(format.tag+" : le menu devrait défiler");Click("manager-nav-Finances");});
-                list.Add(()=>{var menu=Root.Q<ScrollView>("nav-list");if(menu==null)return;Capture(format.tag+"-menu");if(Mathf.Abs(menu.scrollOffset.y-menuAt)>ScrollTolerance)throw new Exception(format.tag+" : menu remonté de "+menuAt+" à "+menu.scrollOffset.y);checks++;});
+                list.Add(()=>Call("MoreMenu"));
+                list.Add(()=>{var menu=Root.Q<ScrollView>("directory-results");menu.scrollOffset=new Vector2(0,MaxOffset(menu)*.7f);menuAt=menu.scrollOffset.y;Call("Navigate","Finances");});
+                list.Add(()=>Call("MoreMenu"));
+                list.Add(()=>{var menu=Root.Q<ScrollView>("directory-results");Capture(format.tag+"-menu");if(Mathf.Abs(menu.scrollOffset.y-menuAt)>90)throw new Exception(format.tag+" : menu remonté de "+menuAt+" à "+menu.scrollOffset.y);checks++;Call("CloseModal");}); // 90 : la ligne « accès récents » peut s'allonger
             }
             // Pli puis dépli : la proportion parcourue est gardée.
             list.Add(()=>{PlayerPrefs.SetInt("interface-size",1);Resize(UxFormats[0].width,UxFormats[0].height);SetField("recruitmentTab","Marché");Call("Navigate","Recrutement");});
@@ -60,6 +61,38 @@ namespace Touchline.Editor
             list.Add(()=>Resize(UxFormats[2].width,UxFormats[2].height));list.Add(()=>{});
             list.Add(()=>{if(MainScroll().scrollOffset.y<1000)throw new Exception("Marché remonté au pli : "+MainScroll().scrollOffset.y);checks++;audit.AppendLine(checks+" contrôles de position effectués.");});
             return list;
+        }
+
+        // film/ui-refonte-N : coquille, accueil et écrans existants dans la coquille, aux quatre formats réels.
+        const float MinContentShare=.70f;
+        static List<Action> BuildRefonteSteps()
+        {
+            var list=new List<Action>();
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);c.Mail("Agent","Offre de transfert","Un club propose un échange.",squad[2].id,"transfer");
+                c.life.medical.Add(new MedicalCase{id=c.life.serial+1,player=squad[1].id,diagnosis="Gêne à la cuisse",remaining=9,opened=c.life.day,closed=-1,treatment="pending"});});
+            foreach(var f in UxFormats){var format=f;
+                list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Club");});list.Add(()=>{});
+                foreach(var page in new[]{"Club","Recrutement","Effectif","Messages","Finances","Calendrier","Tactique","Données"}){var id=page;
+                    list.Add(()=>{if(id=="Recrutement")SetField("recruitmentTab","Marché");Call("Navigate",id);});
+                    list.Add(()=>{Capture(format.tag+"-"+Array.IndexOf(MenuCatalog.AllPages.ToArray(),id).ToString("00")+"-"+id.Replace("é","e"));CheckShell(format.tag+" · "+id);});}
+                list.Add(()=>Call("GlobalSearch"));list.Add(()=>{Root.Q<TextField>("directory-search").value="ber";});
+                list.Add(()=>{Capture(format.tag+"-recherche");if(Root.Query(className:"search-result").ToList().Count==0)throw new Exception("Recherche globale sans résultat");Call("CloseModal");Call("KitGallery");});
+                list.Add(()=>{Capture(format.tag+"-composants");var bar=Root.Q("kit-gallery-actions");if(bar==null||bar.worldBound.yMax>Root.worldBound.yMax+1)throw new Exception(format.tag+" : barre d'actions coupée");Call("Navigate","Club");});
+            }
+            // Jour de match : l'action principale mène au match au lieu de refuser d'avancer.
+            list.Add(()=>{var c=App.Career;c.life.day=c.life.nextFixture;Call("Navigate","Club");});
+            list.Add(()=>{Capture("jour-de-match");Click("manager-continue");});
+            list.Add(()=>{if(Root.Q<Label>("page-title")?.text!="Match")throw new Exception("L'action du jour de match n'ouvre pas le match");});
+            return list;
+        }
+        static void CheckShell(string where)
+        {
+            var screen=Root.worldBound;var content=Root.Q(className:"content");float share=content.worldBound.height/screen.height;var problems=new List<string>();
+            if(share<MinContentShare)problems.Add("contenu "+(share*100).ToString("0")+" % de la hauteur");
+            foreach(var b in Root.Q(className:"kit-nav").Query<Button>().ToList().Concat(Root.Q(className:"kit-header").Query<Button>().ToList())){var r=b.worldBound;if(r.width<44||r.height<44||r.xMin<-1||r.yMin<-1||r.xMax>screen.xMax+1||r.yMax>screen.yMax+1)problems.Add("bouton "+b.name+" "+r);}
+            string title=Root.Q<Label>("page-title").text;if(content.Query<Label>(className:"heading").ToList().Any(h=>Visible(h)&&PageTitles.Repeats(title,h.text)))problems.Add("titre en double");
+            audit.AppendLine(where+" : contenu "+(share*100).ToString("0")+" %"+(problems.Count==0?"":" · "+string.Join(" ; ",problems)));
+            if(problems.Count>0)throw new Exception(where+" : "+string.Join(" ; ",problems));
         }
     }
 }
