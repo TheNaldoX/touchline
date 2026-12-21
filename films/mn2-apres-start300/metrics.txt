@@ -1,0 +1,24 @@
+pied posé, glissement (m/s) : moyenne 0.15 · médiane 0.00 · p95 1.16 · max 12.91 (n=4172)
+à-coup de trajectoire (m/s³) : moyenne 38.07 · médiane 19.92 · p95 120.80 · max 644.56 (n=9812)
+rotation (°/s) : moyenne 61.54 · médiane 12.08 · p95 299.45 · max 357.24 (n=9812)
+
+glissement par action :
+  run : moyenne 0.08 · médiane 0.00 · p95 0.52 · max 4.40 (n=2431)
+  idle : moyenne 0.18 · médiane 0.00 · p95 1.37 · max 7.17 (n=1540)
+  kick : moyenne 0.26 · médiane 0.00 · p95 2.22 · max 2.67 (n=83)
+  prepare-kick : moyenne 0.25 · médiane 0.00 · p95 1.50 · max 2.90 (n=64)
+  control : moyenne 2.24 · médiane 2.01 · p95 5.13 · max 12.91 (n=54)
+
+glissement du pied d'appui par action :
+  run : moyenne 0.05 · médiane 0.00 · p95 0.09 · max 4.40 (n=1730)
+  idle : moyenne 0.05 · médiane 0.00 · p95 0.09 · max 3.49 (n=848)
+  kick : moyenne 0.12 · médiane 0.00 · p95 1.53 · max 2.22 (n=70)
+  prepare-kick : moyenne 0.24 · médiane 0.00 · p95 1.24 · max 2.90 (n=50)
+  control : moyenne 0.99 · médiane 0.40 · p95 3.20 · max 3.42 (n=28)
+
+rotation par action :
+  run : moyenne 66.59 · médiane 19.63 · p95 301.95 · max 355.24 (n=8445)
+  idle : moyenne 13.70 · médiane 0.00 · p95 75.89 · max 357.24 (n=1063)
+  prepare-kick : moyenne 129.00 · médiane 122.52 · p95 240.89 · max 304.54 (n=156)
+  kick : moyenne 27.58 · médiane 0.00 · p95 135.00 · max 194.21 (n=88)
+  control : moyenne 72.67 · médiane 61.80 · p95 195.00 · max 213.73 (n=60)
