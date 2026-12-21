@@ -81,6 +81,14 @@ Indices de jeu calculés depuis les règles et les données du jeu ; aucun diagn
 - **Conseil** : indisponible si blessé ; ménager si risque >= 2 % ou condition < 60 ; faire tourner si rapport > 1,5 ou >= 540 min sur 28 j ; à surveiller si risque >= 1,3 % ; frais si condition >= 90 et <= 180 min sur 28 j.
 - **Bilan entraînement** : somme des effets de condition de la semaine planifiée (`WeekFitnessBalance`).
 
+## Formules (lot 4, Adversaire et Après-match)
+
+- **Adversaire** : rapport existant de l'adjoint (`OppositionReport`) présenté avec des cartes ; ajout de l'historique des confrontations : fixtures jouées (championnat et coupes, amicaux exclus) de `world.history` et du calendrier en cours, avec les xG du Centre quand le match a été analysé. Les xG et phases arrêtées des confrontations viennent de `DataMatchRecord` ; sans confrontation, l'écran le dit.
+- **Courbe d'xG cumulé** : somme des xG des tirs de chaque camp jusqu'à la minute m (0-90) ; les tirs au-delà de la 90e comptent à la 90e.
+- **Moments clés** : buts et occasions de xG >= 0,3, dans l'ordre.
+- **Comparaison à la saison** : valeur du match contre la moyenne des autres matchs analysés de la même saison ; vert si meilleur (PPDA : plus bas est meilleur), absent sans autre match.
+- **Joueurs marquants** : notes du journal de match du jour (`MatchNote`), 5 meilleures.
+
 ## Taille de sauvegarde
 
 Par match : environ 40 entiers et deux courtes chaînes (tirs, duos). Détail des tirs et duos conservé pour 2 saisons, cumuls joueurs pour 3 saisons, 400 lignes au plus. Mesures dans la PR.

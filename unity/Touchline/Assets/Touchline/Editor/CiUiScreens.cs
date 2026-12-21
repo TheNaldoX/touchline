@@ -743,7 +743,10 @@ namespace Touchline.Editor
                 list.Add(()=>{if(Root.Q("data-player-rates")==null)throw new Exception("Section Joueur absente");Capture(screen.tag+"-donnees-joueur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-value"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-joueur-valeur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-heat"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-joueur-chaleur");Click("data-section-Santé");});
-                list.Add(()=>{if(Root.Q("data-health-list")==null)throw new Exception("Section Santé absente");Capture(screen.tag+"-donnees-sante");Call("Navigate","Club");});
+                list.Add(()=>{if(Root.Q("data-health-list")==null)throw new Exception("Section Santé absente");Capture(screen.tag+"-donnees-sante");Click("data-section-Adversaire");});
+                list.Add(()=>{if(Root.Q("data-opp-head")==null)throw new Exception("Section Adversaire absente");Capture(screen.tag+"-donnees-adversaire");Click("data-section-Après-match");});
+                list.Add(()=>{if(Root.Q("data-post-head")==null)throw new Exception("Section Après-match absente");Capture(screen.tag+"-donnees-apres-match");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-post-compare"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-apres-match-bas");Call("Navigate","Club");});
             }
             return list;
         }

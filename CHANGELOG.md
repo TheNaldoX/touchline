@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Centre des données, lot 4 (`feat/centre-donnees-4`) : sections Adversaire (rapport, historique des confrontations, suggestion tactique) et Après-match (courbe d'xG cumulé, moments clés, comparaison à la saison, joueurs marquants).
 - Centre des données, lot 3 (`feat/centre-donnees-3`) : section Santé (charge 7/28 jours, rapport aigu/chronique, risque de blessure estimé par la règle du jeu, conseils de rotation) ; constantes du risque de blessure nommées sans changer le moteur.
 - Centre des données, lot 2 (`feat/centre-donnees-2`) : section Joueur (par 90 min, percentiles poste/championnat/effectif, xG et xA mesurés, régularité, charge, rendement contre prix, joueurs similaires, chaleur) ; menu latéral à 48 px ; moteur inchangé.
 - Rendu lot 2 (`feat/photoreal-2`) : plaques de pelouse à grande échelle, tonte plus douce, grain fin et aberration chromatique légère en qualité haute ; films avant/après, budget décor inchangé, `docs/RENDU.md`.
