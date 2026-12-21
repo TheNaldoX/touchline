@@ -15,7 +15,7 @@ namespace Touchline.Core
         public static float JogPerMeter=.25f;         // m/s par mètre de distance à la destination, ajouté à JogBase
         public static bool CarrierLeftToPressers=true;  // vrai : seuls le presseur et le couvreur désignés marquent le porteur ; les autres gardent leur zone ou leur homme
         public static float CruiseSpread=.05f;        // écart relatif maximal de la vitesse de croisière entre joueurs (tempérament stable tiré de l'identifiant)
-        readonly Point[] arrivalGoal=new Point[22];readonly float[] arrivalStamp=new float[22];readonly bool[] arrivalOn=new bool[22],arrivalSmooth=new bool[22];
+        readonly bool[] arrivalOn=new bool[22];
         static uint ArrivalHash(string id){uint h=2166136261;foreach(char c in id){h^=c;h*=16777619;}h^=h>>13;h*=0x85ebca6b;h^=h>>16;return h;}
         public static float CruiseFactor(string id)=>1+CruiseSpread*((ArrivalHash(id)%2001)/1000f-1f);
         public static float JogCeiling(float distance)=>JogBase+JogPerMeter*distance;
@@ -23,14 +23,14 @@ namespace Touchline.Core
         Point ArrivalGoal(int i,Actor p,Point raw)
         {
             arrivalOn[i]=false;
-            if(!ArrivalEnabled||p.slot==0||p.intent!="support"&&p.intent!="shape"||ContactMobility(p)==0){arrivalSmooth[i]=false;return raw;}
+            if(!ArrivalEnabled||p.slot==0||p.intent!="support"&&p.intent!="shape"||ContactMobility(p)==0){p.supportGoalOn=false;return raw;}
             arrivalOn[i]=true;
-            if(p.intent=="shape"){arrivalSmooth[i]=false;return raw;}
-            if(!arrivalSmooth[i]||State.clock-arrivalStamp[i]>Step*2.5f)arrivalGoal[i]=raw;
-            else arrivalGoal[i]=SupportSmoothing<=0?raw:arrivalGoal[i]+(raw-arrivalGoal[i])*(1-(float)Math.Exp(-Step/SupportSmoothing));
+            if(p.intent=="shape"){p.supportGoalOn=false;return raw;}
+            if(!p.supportGoalOn||State.clock-p.supportGoalClock>Step*2.5f)p.supportGoal=raw;
+            else p.supportGoal=SupportSmoothing<=0?raw:p.supportGoal+(raw-p.supportGoal)*(1-(float)Math.Exp(-Step/SupportSmoothing));
             // Le lissage retarde l'avancée, jamais le recul : une destination derrière la ligne de hors-jeu se suit sans délai.
-            int dir=Direction(p.side);if((arrivalGoal[i].x-raw.x)*dir>0)arrivalGoal[i].x=raw.x;
-            arrivalStamp[i]=State.clock;arrivalSmooth[i]=true;return arrivalGoal[i];
+            int dir=Direction(p.side);if((p.supportGoal.x-raw.x)*dir>0)p.supportGoal.x=raw.x;
+            p.supportGoalClock=State.clock;p.supportGoalOn=true;return p.supportGoal;
         }
     }
 }
