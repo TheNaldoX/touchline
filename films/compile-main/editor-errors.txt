@@ -1,5 +1,5 @@
-1325:Assets/Touchline/Runtime/MessagesWorkspaceUI.cs(15,48): warning CS0414: The field 'TouchlineApp.inboxCategory' is assigned but its value is never used
-1342:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
-1353:Assets/Touchline/Runtime/MessagesWorkspaceUI.cs(15,48): warning CS0414: The field 'TouchlineApp.inboxCategory' is assigned but its value is never used
-1354:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
-2008:TOUCHLINE_COMPILE_OK
+1324:Assets/Touchline/Runtime/MessagesWorkspaceUI.cs(15,48): warning CS0414: The field 'TouchlineApp.inboxCategory' is assigned but its value is never used
+1341:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+1351:Assets/Touchline/Runtime/MessagesWorkspaceUI.cs(15,48): warning CS0414: The field 'TouchlineApp.inboxCategory' is assigned but its value is never used
+1352:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+2009:TOUCHLINE_COMPILE_OK
