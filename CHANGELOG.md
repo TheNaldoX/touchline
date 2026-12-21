@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Rendu lot 2 (`feat/photoreal-2`) : plaques de pelouse à grande échelle, tonte plus douce, grain fin et aberration chromatique légère en qualité haute ; films avant/après, budget décor inchangé, `docs/RENDU.md`.
 - Centre des données, lot 1 (`feat/centre-donnees-1`) : écran Données (menu Équipe), observateur passif du match (chaleur, passes, phases arrêtées), lignes de match conservées par saison, xPoints, PPDA, inclinaison, tirs par zone ; moteur inchangé (calibration 100 matchs graine 1 identique), audit et formules dans `docs/CENTRE_DONNEES.md`.
 - Rendu photoréaliste lot A/B 1 (`feat/photoreal-1`) : pelouse naturelle (bandes de tonte ~14 % au lieu de ~27 %, vert moins saturé, saturation jour 20 à 8), plus d'ombre de coque le soir ; films avant/après jour et nuit, budget décor inchangé, `docs/RENDU.md`.
 - Médias restaurés (`feat/restaure-medias`) : logos officiels de `Resources/Logos` (retirés par 76667f0a) et hymnes `ucl/uel/uecl.mp3` (retirés par 4f7be17b) remis sur décision du propriétaire ; droits des tiers inchangés ; chargeur `ClubLogo` inchangé (pack joueur > Resources > insigne).
