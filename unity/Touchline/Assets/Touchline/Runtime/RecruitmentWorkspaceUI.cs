@@ -33,8 +33,8 @@ namespace Touchline
             if(recruitmentTab=="Suivis"){ShortlistTrackingPanel(Scroll(content));return;}if(recruitmentTab=="Détection"){DetectionPanel(Scroll(content));return;}if(recruitmentTab=="Analyse"){AnalysisPanel(Scroll(content));return;}if(recruitmentTab=="Missions"){ScoutingMissions(Scroll(content));return;}if(recruitmentTab=="Rapports"){ScoutingReports(Scroll(content));return;}if(recruitmentTab!="Marché"){RecruitmentDossiers(Scroll(content));return;}
             // Déplié : recherche et liste à gauche, fiche compacte du joueur touché à droite. Plié : une colonne, la fiche s'ouvre en fenêtre.
             VisualElement host=content,detail=null;
-            if(!compact){var (main,aside)=SplitColumns(content,"recruit-market");main.parent.AddToClassList("recruit-market-split");host=main;detail=aside;detail.AddToClassList("recruit-detail");}
-            var toolbar=Row(host,"recruit-toolbar");var searchTools=Row(toolbar,"recruit-search-tools");var field=new TextField("Nom"){value=recruitSearch,name="recruit-search",tooltip="Rechercher un joueur par son nom"};searchTools.Add(field);
+            if(!compact){var (main,aside)=SplitColumns(content,"recruit-market");main.parent.AddToClassList("recruit-market-split");host=main;aside.AddToClassList("recruit-detail-aside");detail=Scroll(aside).contentContainer;detail.AddToClassList("recruit-detail");}
+            var toolbar=Row(host,"recruit-toolbar");var searchTools=Row(toolbar,"recruit-search-tools");var field=new TextField{value=recruitSearch,name="recruit-search",tooltip="Rechercher un joueur par son nom"};field.textEdition.placeholder="Rechercher un joueur par son nom";searchTools.Add(field);
             var clear=Button(searchTools,"Effacer",()=>{field.value="";});clear.name="recruit-clear";
             Button(searchTools,"Réinitialiser",ResetRecruitmentFilters).name="recruit-reset";
             var filters=Row(toolbar,"recruit-filters");
@@ -114,19 +114,24 @@ namespace Touchline
         {
             var card=SectionCard(parent,p==null?"Fiche du joueur":p.name,name:"recruit-detail");if(p==null){Text(card,"Touchez un joueur de la liste pour afficher sa fiche.","muted");return;}
             int knowledge=Career.Knowledge(p.id);var report=knowledge>=40?Career.ScoutReportCard(Database,p.id,CachedRecruitmentOverview()):null;bool followed=Career.shortlist.Contains(p.id);bool known=report!=null&&report.ability.known;
-            var head=Row(card,"tl-detail-head");Text(head,string.Concat(p.name.Split(' ').Where(x=>x.Length>0).Take(2).Select(x=>x.Substring(0,1))),"tl-avatar");
-            var who=new VisualElement();who.AddToClassList("tl-item-copy");head.Add(who);Text(who,p.age+" ans · "+FrenchFootballPositions.PlayerLabel(p),"tl-row-title");Text(who,ClubName(p.team)+(GeneratedWorld.IsGenerated(p.team)?" (fictif)":"")+" · "+p.nationality,"tl-row-sub");
-            Badge(head,known?"Note "+report.grade:knowledge>=40?"Partiel":"À observer",known?ToneLime:knowledge>=40?ToneBlue:ToneNeutral);
+            var head=Row(card,"tl-detail-head");var avatar=new VisualElement();avatar.AddToClassList("tl-avatar");avatar.AddToClassList("tl-avatar-photo");head.Add(avatar);Text(avatar,string.Concat(p.name.Split(' ').Where(x=>x.Length>0).Take(2).Select(x=>x.Substring(0,1))),"tl-avatar-initials");
+            var avatarPhoto=new Image{scaleMode=ScaleMode.ScaleAndCrop};avatarPhoto.AddToClassList("tl-avatar-image");avatarPhoto.style.display=DisplayStyle.None;avatar.Add(avatarPhoto);
+            portraits??=gameObject.AddComponent<PortraitStore>();portraits.Load(p.id,texture=>{if(texture==null||avatar.panel==null)return;avatarPhoto.image=texture;avatarPhoto.style.display=DisplayStyle.Flex;avatar.Q<Label>().style.display=DisplayStyle.None;});
+            var who=new VisualElement();who.AddToClassList("tl-item-copy");head.Add(who);Text(who,p.age+" ans · "+FrenchFootballPositions.PlayerLabel(p),"tl-row-title");Text(who,ClubName(p.team)+(GeneratedWorld.IsGenerated(p.team)?" (fictif)":"")+" · "+Core.Career.NationLabel(p.nationality),"tl-row-sub");
+            var statusBadge=Badge(who,known?"Note "+report.grade:knowledge>=40?"Partiel":"À observer",known?ToneLime:knowledge>=40?ToneBlue:ToneNeutral);statusBadge.AddToClassList("tl-badge-line");
+            // Actions principales en tête de fiche : visibles sans défilement, en une touche.
+            var actions=Row(card,"tl-actions");actions.AddToClassList("tl-actions-top");actions.style.borderTopWidth=0;
+            var offer=Button(actions,"Agent / offre",()=>TransferDialog(p.id));offer.name="recruit-detail-offer";offer.AddToClassList("primary");
+            bool pending=Career.ReportFor(p.id)?.confidence<90;var observe=Button(actions,pending?"En cours":knowledge>=90?"Observé":Career.ReportFor(p.id)!=null?"Actualiser":"Observer",()=>{try{Career.Scout(Database,p.id);SaveSoon();refresh();}catch(Exception e){Message(FriendlyError(e));}});observe.name="recruit-detail-observe";observe.SetEnabled(!pending&&knowledge<90);
+            Button(actions,followed?"★ Suivi":"☆ Suivre",()=>{Career.ToggleShortlist(p.id);SaveSoon();refresh();}).name="recruit-detail-shortlist";
+            Button(actions,"Fiche complète",()=>PlayerProfile(p.id)).name="recruit-detail-open";
             Meter(card,"Connaissance",knowledge/100f,knowledge+" %",knowledge>=90?ToneLime:knowledge>=40?ToneBlue:ToneOrange);
             KeyValue(card,"Valeur estimée",Money(p.value));KeyValue(card,"Salaire / mois",Money(Core.Career.MonthlySalary(p.wage)));
             if(known)KeyValue(card,"Niveau",ClubRatingScale.Range(report.ability,ClubRatingBaseline()));
             if(report!=null&&report.potential.known)KeyValue(card,"Potentiel",ClubRatingScale.Range(report.potential,ClubRatingBaseline()));
             if(report!=null&&!string.IsNullOrEmpty(report.fit))KeyValue(card,"Adaptation",report.fit);
             var departure=Career.AnnouncedFreeAgentRelease(Database,p.id);if(departure!=null)KeyValue(card,"Marché",string.IsNullOrEmpty(departure.contractEndsOn)?"libération annoncée":"fin annoncée "+DateTime.Parse(departure.contractEndsOn).ToString("dd MMM",French),ToneOrange);
-            var actions=Row(card,"tl-actions");Button(actions,"Fiche complète",()=>PlayerProfile(p.id)).name="recruit-detail-open";
-            var offer=Button(actions,"Agent / offre",()=>TransferDialog(p.id));offer.name="recruit-detail-offer";offer.AddToClassList("primary");
-            bool pending=Career.ReportFor(p.id)?.confidence<90;var observe=Button(actions,pending?"En cours":knowledge>=90?"Observé":Career.ReportFor(p.id)!=null?"Actualiser":"Observer",()=>{try{Career.Scout(Database,p.id);SaveSoon();refresh();}catch(Exception e){Message(FriendlyError(e));}});observe.name="recruit-detail-observe";observe.SetEnabled(!pending&&knowledge<90);
-            Button(actions,followed?"★ Suivi":"☆ Suivre",()=>{Career.ToggleShortlist(p.id);SaveSoon();refresh();}).name="recruit-detail-shortlist";
+            
         }
         void RecruitmentDossiers(VisualElement parent)
         {

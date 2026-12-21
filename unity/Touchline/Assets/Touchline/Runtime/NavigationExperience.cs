@@ -50,6 +50,7 @@ namespace Touchline
         }
         void FinishPage()
         {
+            ErgoPostBuild();
             bool changed=builtPage!=page;builtPage=page;builtScrollKey=ScrollPageKey;var current=content;
             if(pageScroll.TryGetValue(builtScrollKey,out var positions))current.schedule.Execute(()=>{var scrolls=current.Query<ScrollView>().ToList();for(int i=0;i<Math.Min(scrolls.Count,positions.Length);i++)scrolls[i].scrollOffset=positions[i];}).StartingIn(35);
             if(changed&&page!="Match")AnimateEntry(current);

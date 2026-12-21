@@ -12,7 +12,7 @@ namespace Touchline
         VisualElement pickerSheet;
         void InstallPickerSheet()
         {
-            var sheet=Resources.Load<StyleSheet>("UI/TouchlinePicker");if(sheet!=null)root.styleSheets.Add(sheet);
+            var sheet=Resources.Load<StyleSheet>("UI/TouchlinePicker");if(sheet!=null)root.styleSheets.Add(sheet);var ergo=Resources.Load<StyleSheet>("UI/TouchlineErgo");if(ergo!=null)root.styleSheets.Add(ergo);
             root.RegisterCallback<PointerDownEvent>(e=>InterceptPicker(e,e.target),TrickleDown.TrickleDown);
             root.RegisterCallback<MouseDownEvent>(e=>InterceptPicker(e,e.target),TrickleDown.TrickleDown);
             root.RegisterCallback<ClickEvent>(e=>InterceptPicker(e,e.target),TrickleDown.TrickleDown);
