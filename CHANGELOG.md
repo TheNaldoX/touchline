@@ -6,6 +6,7 @@ Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-a
 
 ## Récent
 - Match naturel, lot 2 (`feat/match-naturel-2`) : soutien à destination lissée, plafond de trot, vitesses de croisière individuelles, porteur laissé au presseur et au couvreur (pompage 356 -> 236, pressing désordonné 6,6 -> 4,5, composite 72,5 -> 74,2, calibration 8 x 100 dans les fourchettes).
+- Centre des données : hauteur des courbes (Painter2D) définie en USS, elles étaient invisibles ; l'audit UI repart de la section Équipe entre le plié et le déplié.
 - Match naturel, lot 1 (`feat/match-naturel-1`) : outil `--natural` (score de naturel composite, 72,5 sur `main`), diagnostic dans `docs/MATCH_NATUREL.md`, joueurs lents sans ballon qui regardent le jeu (écart au ballon 76 -> 18 degrés, composite 74,0, calibration inchangée sur 8 x 100 matchs), CoreTests : 19 fichiers de tests Runtime exclus pour que le projet compile.
 - Centre des données, lot 6 (`feat/centre-donnees-6`) : sections Tendances (points réels et attendus cumulés, xG cumulé, domicile/extérieur, projection de fin de saison avec fourchette et comparaison à l'objectif du conseil) et Export (image de partage, CSV copié ou enregistré).
 - Centre des données, lot 5 (`feat/centre-donnees-5`) : section Recrutement (classement rendement/prix ajusté au niveau du championnat, filtres, suivi, comparateur côte à côte).
