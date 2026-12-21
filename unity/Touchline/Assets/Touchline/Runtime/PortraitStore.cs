@@ -39,9 +39,9 @@ namespace Touchline
         public string Credit(string id){EnsureCatalog();if(id==null)return null;if(photos.TryGetValue(id,out var e))return e.CreditLine;return credits.TryGetValue(id,out var c)?c:null;}
         void EnsureCatalog()
         {
+            if(photos==null){photos=new Dictionary<string,PhotoEntry>();foreach(var photo in PhotoArchive.Index.All)photos[photo.StoreKey]=photo;}
             if(files!=null)return;
-            files=new Dictionary<string,string>();credits=new Dictionary<string,string>();photos=new Dictionary<string,PhotoEntry>();
-            foreach(var photo in PhotoArchive.Index.All)photos[photo.StoreKey]=photo;
+            files=new Dictionary<string,string>();credits=new Dictionary<string,string>();
             var data=Resources.Load<TextAsset>("Data/portraits");
             var entries=data==null?null:JsonUtility.FromJson<Catalog>(data.text)?.entries;
             if(entries==null)return;
