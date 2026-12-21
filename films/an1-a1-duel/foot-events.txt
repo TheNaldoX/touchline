@@ -1,0 +1,17 @@
+frame	actor	id	foot	action	speed_m_s	previous_y	current_y	screen_x	screen_y_from_bottom	actor_speed	state
+18	20	229744	1	tackle	11.033	0.115	0.116	509.1	203.4	1.04	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+19	20	229744	1	tackle	5.284	0.116	0.115	513.4	203.3	1.04	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+20	20	229744	1	tackle	5.997	0.115	0.113	518.1	203.3	0.03	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+21	20	229744	1	tackle	5.558	0.113	0.112	522.5	203.5	0.03	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+22	20	229744	1	tackle	4.107	0.112	0.110	525.6	203.6	0.03	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+55	6	152270	1	control	4.512	0.110	0.110	543.8	263.1	3.47	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+56	6	152270	1	control	4.406	0.110	0.116	543.9	263.3	2.75	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+57	6	152270	1	control	5.046	0.116	0.118	544.8	263.2	2.75	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+58	6	152270	1	control	8.206	0.118	0.115	547.3	263.5	2.75	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+209	8	289114	0	control	4.144	0.117	0.112	271.3	100.8	0.87	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+217	8	289114	1	control	5.567	0.110	0.110	375.4	105.6	0.00	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+218	8	289114	1	control	5.278	0.110	0.110	378.6	104.2	0.73	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+238	8	289114	0	prepare-kick	4.323	0.082	0.116	441.4	86.8	3.48	lock=1 w=1.00 step=0.00 stand=0.00 stop=0
+295	5	159543	1	control	5.941	0.110	0.110	413.3	159.2	0.00	lock=1 w=1.00 step=0.93 stand=0.00 stop=0
+296	5	159543	1	control	5.794	0.110	0.110	412.3	160.0	0.56	lock=0 w=0.00 step=0.00 stand=0.00 stop=0
+319	5	159543	1	run	4.425	0.110	0.110	419.7	165.1	4.48	lock=1 w=1.00 step=0.00 stand=0.00 stop=0
