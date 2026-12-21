@@ -29,7 +29,7 @@ namespace Touchline
         // Public dense en imposteurs (CrowdCards) : qualités moyenne et haute ; densité selon l'affluence du club géré
         // à domicile (taux de remplissage de la saison), sinon StadiumAtmosphere.DefaultOccupancy.
         CrowdCards crowdCards;Texture2D crowdCardAtlas;
-        const float CardDaylight=.92f;        // multiplicateur (Unlit) : supporters à l'ombre des toits, moins vifs que la pelouse au soleil
+        const float CardDaylight=.78f;        // multiplicateur (Unlit) : supporters à l'ombre des toits, moins vifs que la pelouse au soleil
         const float MinimumOccupancy=.15f;    // tribunes jamais vides à l'écran
         void BuildCrowdCards(Color home,Color away,bool night,Color far)
         {

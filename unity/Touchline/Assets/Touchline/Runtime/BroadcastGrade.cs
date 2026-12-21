@@ -27,7 +27,7 @@ namespace Touchline
         const float NightVignetteIntensity=.32f; // soir : lumière des projecteurs concentrée au centre, bords sombres
         const float VignetteIntensity=.3f,VignetteSmoothness=.5f; // bords de l'image légèrement assombris (objectif de caméra)
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
-        const float DofStart=85f,DofEnd=190f,DofMaxRadius=.8f;
+        const float DofStart=76f,DofEnd=150f,DofMaxRadius=1f;
         // Ton partagé « cinéma » (virage colorimétrique, même LUT que le reste) : ombres fraîches, hautes lumières chaudes ;
         // le soir, ombres bleu-vert (nuit sous les projecteurs) et hautes lumières neutres un peu chaudes.
         static readonly Color DayShadowTone=new Color(.42f,.54f,.74f),DayHighlightTone=new Color(.92f,.76f,.55f);
