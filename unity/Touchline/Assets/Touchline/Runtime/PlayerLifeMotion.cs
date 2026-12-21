@@ -7,6 +7,7 @@ namespace Touchline
     // capture : le bassin, les jambes et les appuis ne bougent pas, aucun état du moteur n'est lu au-delà de l'acteur affiché.
     public static class LifeMotion
     {
+        public static bool Enabled=true; // films témoins (nom « sans-vie ») et tests : coupe le calque
         public const float GazeYawLimit=50,GazePitchUp=15,GazePitchDown=25;      // ° : amplitude maximale de la nuque et de la tête
         public const float GazeTurnRate=210;                                       // °/s : vitesse maximale du regard
         public const float GazeFullSpeed=3.5f,GazeFadeSpeed=7.5f;                 // m/s : le regard se fond dans la course en sprint
@@ -40,6 +41,7 @@ namespace Touchline
         Vector2 gazeState;float effortState,breathCycle,gazeWeightState;
         void MecanimLifeLayer(Actor actor,float dt,bool reset,Vector3 ballPosition,PlayerMotionContext context)
         {
+            if(!LifeMotion.Enabled)return;
             if(reset){gazeState=Vector2.zero;gazeWeightState=0;breathCycle=LifeMotion.BreathOffset(motionIdentity);effortState=0;}
             bool free=actor.slot!=0&&(actor.action=="idle"||actor.action=="run")&&context.reaction==0&&!context.keeperClaim.active&&!actor.sentOff;
             float speed=actor.velocity.Length;

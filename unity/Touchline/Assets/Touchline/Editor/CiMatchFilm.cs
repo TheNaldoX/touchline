@@ -156,6 +156,7 @@ namespace Touchline.Editor
                  File.WriteAllText(Path.Combine(output,"budget-decor.txt"),FormattableString.Invariant($"Décor (qualité {PlayerPrefs.GetInt("render-quality",1)}) : {decorTriangles} triangles, {decorCalls} appels de rendu (sans ombres ni joueurs)\n")+string.Join("\n",heaviest.Take(12).Select(h=>h.tris+" "+h.name))+"\n");}
                 if(cameraCrossing){arena.Paused=true;arena.SetAutomaticGoalReplays(false);if(arena.TacticalCamera)arena.CameraMode();}
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
+                LifeMotion.Enabled=!name.Contains("sans-vie"); // film témoin : mêmes images sans le calque regard/respiration
                 bool portraitFilm=name.Contains("portrait");
                 int width=portraitFilm?540:Width,height=portraitFilm?1260:cameraCrossing?728:Height;
                 var target=new RenderTexture(width,height,24){antiAliasing=4};target.Create(); // même MSAA que TouchlineURP (4×)
@@ -203,7 +204,7 @@ namespace Touchline.Editor
                         if(i>3&&(rootPosition-lastRoot[k]).magnitude<.5f){float jerk=(acceleration-lastAcceleration[k]).magnitude/dt;jerks.Add(jerk);if(jerk>500)jerkSpikes.AppendLine(FormattableString.Invariant($"{i}\t{k}\t{sim.State.actors[k].id}\t{sim.State.actors[k].action}\t{sim.State.actors[k].intent}\t{jerk:F0}\t{velocity.magnitude:F2}"));yawRates.Add(Mathf.Abs(Mathf.DeltaAngle(lastYaw[k],yaw))/dt);var key=sim.State.actors[k].action;if(!yawByAction.TryGetValue(key,out var list))yawByAction[key]=list=new List<float>();list.Add(Mathf.Abs(Mathf.DeltaAngle(lastYaw[k],yaw))/dt);}
                         {var ac=sim.State.actors[k];if(ac.action=="tackle")rootTrace.AppendLine(FormattableString.Invariant($"{i}\t{ac.id}\t{ac.actionKind}\t{rootPosition.x:F4}\t{rootPosition.z:F4}\t{ac.previous.x:F4}\t{ac.previous.z:F4}\t{ac.position.x:F4}\t{ac.position.z:F4}\t{ac.velocity.Length:F3}"));}
                         {var ac=sim.State.actors[k];float headYaw=v.HeadWorldYaw();
-                         if(i>3&&ac.slot!=0&&(ac.action=="idle"||ac.action=="run")){var toBall=arena.BallDisplayPosition-rootPosition;toBall.y=0;if(toBall.magnitude>1&&toBall.magnitude<35){gazeErrors.Add(Mathf.Abs(Mathf.DeltaAngle(headYaw,Mathf.Atan2(toBall.x,toBall.z)*Mathf.Rad2Deg)));headRates.Add(Mathf.Abs(Mathf.DeltaAngle(lastHeadYaw[k],headYaw))/dt);}}
+                         if(i>3&&ac.slot!=0&&(ac.action=="idle"||ac.action=="run")){var toBall=arena.BallDisplayPosition-rootPosition;toBall.y=0;if(toBall.magnitude>1&&toBall.magnitude<35){gazeErrors.Add(Mathf.Abs(Mathf.DeltaAngle(headYaw,Mathf.Atan2(toBall.x,toBall.z)*Mathf.Rad2Deg)));headRates.Add(Mathf.Abs(Mathf.DeltaAngle(lastHeadYaw[k]-lastYaw[k],headYaw-yaw))/dt);}}
                          lastHeadYaw[k]=headYaw;}
                         lastRoot[k]=rootPosition;lastVelocity[k]=velocity;lastAcceleration[k]=acceleration;lastYaw[k]=yaw;}
                     var desired=arena.BallDisplayPosition;desired.y=.9f;

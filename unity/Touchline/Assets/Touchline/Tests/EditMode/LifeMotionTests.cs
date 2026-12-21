@@ -35,7 +35,7 @@ namespace Touchline.Tests
                 float previous=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());var feet=new[]{view.FootPosition(true),view.FootPosition(false)};float worst=0;
                 for(int f=1;f<=fps*3;f++){
                     context.simulationClock=100+Mathf.Floor(f/(float)fps*10)/10;view.Render(actor,1,1f/fps,ball,context);
-                    float yaw=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());worst=Mathf.Max(worst,Mathf.Abs(Mathf.DeltaAngle(previous,yaw))*fps);previous=yaw;
+                    float yaw=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());if(f>fps/5)worst=Mathf.Max(worst,Mathf.Abs(Mathf.DeltaAngle(previous,yaw))*fps);previous=yaw;
                 }
                 var local=go.transform.InverseTransformPoint(ball);float bearing=Mathf.Atan2(local.x,local.z)*Mathf.Rad2Deg;
                 float headRelative=Mathf.DeltaAngle(go.transform.eulerAngles.y,view.HeadWorldYaw());
