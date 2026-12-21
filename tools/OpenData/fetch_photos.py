@@ -108,7 +108,7 @@ def http(url, data=None, tries=6, accept=None):
                 log("retry", e.code, wait)
                 time.sleep(min(wait, 300))
                 continue
-            if e.code in (400, 404):
+            if e.code in (400, 404, 413, 414):
                 return None
             raise
         except Exception as e:
@@ -330,10 +330,10 @@ def choose_city(club_q, venue_q, cities, info):
 def commons_meta(titles, width):
     meta = {}
     titles = sorted(set(titles))
-    for chunk in batches(titles, 50):
+    for chunk in batches(titles, 40):
         t = "|".join("File:" + n for n in chunk)
-        body = cached("commons%d|%s" % (width, t), lambda: (time.sleep(0.4), http(COMMONS + "?" + urllib.parse.urlencode({
-            "action": "query", "titles": t, "prop": "imageinfo", "iiprop": "extmetadata|mime|size|url", "iiurlwidth": width, "format": "json", "redirects": 1})))[1])
+        body = cached("commons%d|%s" % (width, t), lambda: (time.sleep(0.4), http(COMMONS, urllib.parse.urlencode({
+            "action": "query", "titles": t, "prop": "imageinfo", "iiprop": "extmetadata|mime|size|url", "iiurlwidth": width, "format": "json", "redirects": 1}).encode())))[1])
         if not body:
             continue
         js = json.loads(body).get("query", {})
