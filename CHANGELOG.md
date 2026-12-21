@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Rendu foule (`feat/photoreal-6`) : banque de 32 sprites de spectateurs rendus sous Blender (`tools/Blender/make_crowd_bank.py`) recomposés dans `CrowdCards.Atlas`, repli procédural ; films HD avant/après, budget décor inchangé, `docs/RENDU.md`.
 - Centre des données, lot 6 (`feat/centre-donnees-6`) : sections Tendances (points réels et attendus cumulés, xG cumulé, domicile/extérieur, projection de fin de saison avec fourchette et comparaison à l'objectif du conseil) et Export (image de partage, CSV copié ou enregistré).
 - Centre des données, lot 5 (`feat/centre-donnees-5`) : section Recrutement (classement rendement/prix ajusté au niveau du championnat, filtres, suivi, comparateur côte à côte).
 - Centre des données, lot 4 (`feat/centre-donnees-4`) : sections Adversaire (rapport, historique des confrontations, suggestion tactique) et Après-match (courbe d'xG cumulé, moments clés, comparaison à la saison, joueurs marquants).
