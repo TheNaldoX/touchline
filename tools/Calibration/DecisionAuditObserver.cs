@@ -168,7 +168,7 @@ namespace Touchline.Analysis
                     foreach(var d in m.actors){
                         if(d.sentOff||d.side==a.side||d.slot<=0)continue;float dist=Point.Distance(d.position,a.position);
                         if(dist<10f&&d.position.x*ad>x-.5f)goalside=true;
-                        else if(dist<5f&&d.velocity.Length<2f){statik=true;sk=(d.intent??"-")+"/"+(d.action??"-")+"/"+(d.slot);}
+                        else if(dist<5f&&d.velocity.Length<2f){statik=true;sk=(d.intent??"-")+"/"+(d.action??"-")+"/behind"+(int)((x-d.position.x*ad)/2)*2+"/side"+(int)(Math.Abs(d.position.z-a.position.z)/2)*2+"/runnerv"+(int)(a.velocity.Length);}
                     }
                     if(!goalside&&statik&&Gate("r"+a.id,m.clock,6f)){Counts[6]++;if(Dbg!=null)lock(Dbg){var kk="statique "+sk+" ball="+(m.ball.kind??"-");Dbg.TryGetValue(kk,out var c);Dbg[kk]=c+1;}}
                 }
