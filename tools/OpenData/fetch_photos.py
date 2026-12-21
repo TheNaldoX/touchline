@@ -333,7 +333,7 @@ def commons_meta(titles, width):
     for chunk in batches(titles, 40):
         t = "|".join("File:" + n for n in chunk)
         body = cached("commons%d|%s" % (width, t), lambda: (time.sleep(0.4), http(COMMONS, urllib.parse.urlencode({
-            "action": "query", "titles": t, "prop": "imageinfo", "iiprop": "extmetadata|mime|size|url", "iiurlwidth": width, "format": "json", "redirects": 1}).encode())))[1])
+            "action": "query", "titles": t, "prop": "imageinfo", "iiprop": "extmetadata|mime|size|url", "iiurlwidth": width, "format": "json", "redirects": 1}).encode()))[1])
         if not body:
             continue
         js = json.loads(body).get("query", {})
