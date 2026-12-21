@@ -1867,3 +1867,4 @@ TextField .unity-base-field__input, DropdownField .unity-base-field__input, Inte
 .photo-credit-row { margin: 4px 0 8px 0; padding: 8px 10px; border-radius: 8px; background-color: #151E36; }
 .photo-credits-pager { flex-direction: row; align-items: center; justify-content: center; }
 .photo-credits-pager > Button { min-width: 120px; }
+.profile-portrait .profile-photo-credit { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 2px 4px; font-size: 9px; white-space: normal; color: #E8EDF7; background-color: rgba(10,16,32,0.6); }
