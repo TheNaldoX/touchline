@@ -375,7 +375,7 @@ namespace Touchline
             // At exact zero progress a reception still owns the outgoing
             // standing anchors; release them only as cushioning actually starts.
             bool contactSupports=actor.action=="slide"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel||actor.action=="control"&&actor.actionKind=="control-foot"&&remaining<.3f-.00001f||MatchSimulation.IsBodyControl(actor)&&remaining<MatchSimulation.BodyControlDuration(actor.actionKind)-.00001f;
-            footContactOwned=!reset&&(contactSupports||capturedContactSupports);footHandoffEntry=!reset&&contactSupports&&!capturedContactSupports;
+            footContactOwned=!reset&&(contactSupports||capturedContactSupports);footHandoffEntry=!reset&&contactSupports&&!capturedContactSupports&&(actor.action=="control"&&actor.actionKind=="control-foot"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel);
             MecanimFootLock(dt,reset||contactSupports||capturedContactSupports);
             capturedContactSupports=contactSupports;
             MecanimStandingSupport(actor,poseSpeed,dt,reset);
