@@ -364,3 +364,33 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .player-profile > .profile-body { flex-grow: 1; flex-shrink: 1; min-height: 120px; }
 .player-profile .profile-actions { margin-top: 4px; }
 .narrow .player-profile .profile-portrait, .short-wide .player-profile .profile-portrait { width: 64px; height: 64px; }
+
+/* Tactique, composition : en-tête sur une ligne, terrain à 60 % de la largeur, remplaçants à droite avec note et écart. */
+.tac-head { flex-wrap: nowrap; margin-bottom: 0; }
+.tac-head .tac-mentality { flex-basis: 0; flex-grow: 1; flex-shrink: 1; min-width: 220px; margin-left: 8px; }
+.tac-head .tac-mentality-value { width: 170px; }
+.tac-tools { margin-bottom: 2px; flex-wrap: nowrap; align-items: center; }
+.tac-tools > .muted { flex-basis: 0; flex-grow: 1; flex-shrink: 1; }
+.tactics-workspace > .tac-side { width: 40%; min-width: 300px; max-width: 40%; flex-basis: auto; }
+.tac-banner { padding: 10px 12px; margin: 0 0 6px 0; border-left-width: 3px; border-left-color: var(--tl-lime); }
+.tac-banner .section-title { margin: 0; font-size: 16px; }
+.tac-filter-row { flex-wrap: nowrap; align-items: center; margin: 0 0 4px 0; }
+.tac-filter-row > TextField { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 120px; margin: 0 8px 0 0; min-height: 48px; }
+.tac-filter-row > Toggle { flex-shrink: 0; min-height: 48px; margin: 0; }
+.bench-player { min-height: 72px; align-items: center; }
+.bench-rating { width: 44px; height: 44px; border-radius: 22px; margin: 0 8px 0 0; background-color: var(--tl-control-strong); color: var(--tl-lime); font-size: 18px; -unity-text-align: middle-center; -unity-font-style: bold; flex-shrink: 0; }
+.bench-detail { font-size: 12px; color: var(--tl-muted); margin: 0; white-space: normal; }
+.bench-delta { font-size: 12px; margin: 1px 0 0 0; }
+.bench-delta-up { color: var(--tl-lime); }
+.bench-delta-down { color: var(--tl-orange); }
+.bench-delta-same { color: var(--tl-muted); }
+.bench-player .tac-assign { min-width: 104px; min-height: 48px; margin: 0 0 0 6px; background-color: var(--tl-lime); color: #0A0F1C; border-width: 0; -unity-font-style: bold; font-size: 14px; }
+.tac-name { background-color: rgba(10,15,28,.78); }
+.tac-dot { border-width: 4px; }
+.tac-number { color: var(--tl-text); }
+.narrow .tac-head { flex-wrap: wrap; }
+.narrow .tac-head .tac-mentality { flex-basis: 100%; min-width: 0; margin-left: 0; }
+.narrow .tac-tools { flex-wrap: wrap; }
+.narrow .tac-tools > .muted { display: flex; flex-basis: 100%; }
+.narrow .bench-player .tac-assign { min-width: 88px; }
+.short-wide .tac-tools > .muted { display: none; }
