@@ -19,9 +19,6 @@ Shader "Touchline/PlayerSkin"
         [HDR] _EmissionColor("Color", Color) = (0,0,0)
         _DetailAlbedoMapScale("Scale", Range(0.0, 2.0)) = 1.0
         _DetailNormalMapScale("Scale", Range(0.0, 2.0)) = 1.0
-        [NoScaleOffset] _BumpMap("Normal Map", 2D) = "bump" {}
-        _DetailAlbedoMap("Detail Albedo", 2D) = "linearGrey" {}
-        [NoScaleOffset] _DetailNormalMap("Detail Normal Map", 2D) = "bump" {}
         _Parallax("Scale", Range(0.005, 0.08)) = 0.005
         _ClearCoatMask("Clear Coat Mask", Float) = 0.0
         _ClearCoatSmoothness("Clear Coat Smoothness", Float) = 0.0
@@ -51,8 +48,6 @@ Shader "Touchline/PlayerSkin"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
-            #pragma shader_feature_local _NORMALMAP
-            #pragma shader_feature_local_fragment _DETAIL_MULX2
             #pragma multi_compile_fog
             #pragma multi_compile_instancing
 
