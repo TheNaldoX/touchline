@@ -61,6 +61,15 @@ Toutes les valeurs sont vues du club dirigé (côté 0). Repère d'équipe : x v
 - **Transitions** : `TeamMetrics.counters` compte les ballons récupérés par une équipe dont la consigne de contre-attaque est active ; ce n'est pas un compte de contre-attaques abouties. L'écran le libelle ainsi.
 - **Forme** : lettres V/N/D des 5 et 10 derniers matchs du filtre.
 
+## Formules (lot 2, section Joueur)
+
+- **Par 90 min** : `compte x 90 / minutes`. Buts, passes décisives, passes clés, tacles et interceptions, arrêts viennent de `PlayerStatLine` ; xG = somme des xG des tirs du joueur, xA = somme des xG des tirs qu'il a servis (`MatchEvent.keyPass`), passes progressives depuis `DataPlayerSeason`. xG, xA et progressives n'existent que pour le club dirigé, mesurés par le moteur ; ils sont absents des anciennes lignes.
+- **Percentile** : (joueurs strictement inférieurs + moitié des égaux) / effectif de la population x 100. Populations : joueurs du même poste (GK, DF, MF, FW) avec au moins 450 minutes ; championnat de la saison en cours (lignes des autres clubs estimées à partir des scores, signalé à l'écran) et effectif du club. Pas de rang sous 450 minutes.
+- **Régularité** : écart-type des notes de match de la saison (au moins 4 notes) ; sous 0,6 très régulier, sous 0,9 régulier.
+- **Charge de jeu** : minutes sur les 28 derniers jours (journal de notes) ; au moins 540 min charge lourde, au plus 180 min légère.
+- **Rendement contre prix** : percentile de la note moyenne moins percentile de la valeur marchande parmi les joueurs du même poste du championnat ; +20 ou plus rend plus qu'il ne coûte, -20 ou moins l'inverse.
+- **Joueurs similaires** : distance euclidienne entre profils (buts, passes, passes clés, tacles, note par 90 min, selon le poste), chaque axe centré réduit sur la population ; 5 plus proches.
+
 ## Taille de sauvegarde
 
 Par match : environ 40 entiers et deux courtes chaînes (tirs, duos). Détail des tirs et duos conservé pour 2 saisons, cumuls joueurs pour 3 saisons, 400 lignes au plus. Mesures dans la PR.

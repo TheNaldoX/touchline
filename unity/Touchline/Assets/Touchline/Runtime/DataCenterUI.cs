@@ -12,7 +12,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string dataSection="Équipe",dataComp="";int dataSeason=-1,dataLast;bool dataShowTheirShots;
-        static readonly string[] DataSections={"Équipe"};
+        static readonly string[] DataSections={"Équipe","Joueur"};string dataPlayerId;
 
         void DataCenterPage()
         {
@@ -25,6 +25,7 @@ namespace Touchline
             TabStrip(s,DataSections,dataSection,k=>{dataSection=k;Build();},"data-section-");
             DataFilters(s,seasons);
             var records=TeamAnalytics.Filter(state.matches,dataSeason,dataComp,dataLast,Career.IsLeagueCompetitionId);
+            if(dataSection=="Joueur"){DataPlayers(s,records);return;}
             if(records.Count==0){Text(s,"Aucun match analysé pour ces filtres. Les données s’enregistrent à chaque match officiel joué.","empty-state").name="data-empty";return;}
             DataTeam(s,records,state);
         }
@@ -135,6 +136,64 @@ namespace Touchline
                 Text(row,"→","tl-kv-label");var to=Button(row,pb?.name??b,()=>PlayerProfile(b,()=>Navigate("Données"),"Retour aux données"));to.AddToClassList("dc-chip");Text(row,kv.Value.ToString(),"tl-kv-value");
             }
             Text(card,"Les 8 duos qui s’échangent le plus de passes réussies (de → vers). Touchez un nom pour ouvrir la fiche.","dc-help");
+        }
+
+        // ---- Section Joueur ----
+        void DataPlayers(VisualElement s,List<DataMatchRecord> records)
+        {
+            var lines=(Career.playerStats??new List<PlayerStatLine>()).Where(l=>l.club==Career.club&&l.season==dataSeason).OrderByDescending(l=>l.minutes).ToList();
+            if(lines.Count==0){Text(s,"Aucun joueur n’a encore de statistiques pour cette saison.","empty-state").name="data-empty";return;}
+            if(!lines.Any(l=>l.id==dataPlayerId))dataPlayerId=lines[0].id;
+            var (main,aside)=SplitColumns(s,"data-columns");
+            var list=SectionCard(aside,"Effectif · "+lines.Count+" joueurs",name:"data-player-list");
+            foreach(var l in lines){var id=l.id;ListItem(list,l.name,l.apps+" matchs · "+l.minutes+" min",()=>{dataPlayerId=id;Build();},id==dataPlayerId?ToneLime:null,tag:l.apps>0?StatRating(l):null,tagTone:ToneBlue,name:"data-player-"+l.id);}
+            var card=Career.BuildPlayerDataCard(Database,dataPlayerId,dataSeason);var p=Database.Find(dataPlayerId);
+            if(card==null||p==null){Text(main,"Données indisponibles pour ce joueur.","empty-state");return;}
+            var head=SectionCard(main,p.name+" · "+p.position+" · "+p.age+" ans",name:"data-player-head");
+            KeyValue(head,"Matchs / minutes",card.rates.apps+" / "+card.rates.minutes);KeyValue(head,"Note moyenne",card.rates.apps>0?F1(card.rates.rating):"n.d.");
+            KeyValue(head,"Condition actuelle",Mathf.RoundToInt(p.fitness)+" %");
+            Button(head,"Ouvrir la fiche",()=>PlayerProfile(dataPlayerId,()=>Navigate("Données"),"Retour aux données")).AddToClassList("dc-chip");
+            bool enough=card.rates.minutes>=PlayerAnalytics.MinMinutesForPercentile;
+            var per=SectionCard(main,"Rendement par 90 minutes",name:"data-player-rates");
+            foreach(var row in card.rows){
+                if(!row.available){KeyValue(per,row.def.label,"non mesuré (joueur arrivé ou lignes estimées)");continue;}
+                string pct=(row.leaguePct>=0?"Championnat P"+Mathf.RoundToInt(row.leaguePct):"")+(row.leaguePct>=0&&row.squadPct>=0?" · ":"")+(row.squadPct>=0?"Effectif P"+Mathf.RoundToInt(row.squadPct):"");
+                float shown=row.leaguePct>=0?row.leaguePct:row.squadPct;
+                string v=row.def.key=="cleanSheets"?Mathf.RoundToInt(row.value*100)+" %":F2(row.value);
+                Meter(per,row.def.label+" : "+v,shown>=0?shown/100f:0f,pct.Length>0?pct:"n.d.",shown>=66?ToneLime:shown>=33?ToneBlue:ToneOrange);
+                Text(per,row.def.help,"dc-help");
+            }
+            Text(per,enough?"P72 : le joueur fait mieux que 72 % des joueurs du même poste. Championnat : lignes en grande partie estimées à partir des scores (pas du moteur) ; seul votre club est mesuré par le moteur.":"Moins de "+PlayerAnalytics.MinMinutesForPercentile+" minutes : pas de comparaison, les moyennes par 90 minutes sont trop instables.","dc-help");
+            if(card.leaguePool>0)Text(per,"Comparés : "+card.leaguePool+" joueurs du championnat au même poste, "+card.squadPool+" dans l’effectif.","dc-help");
+            var form=SectionCard(main,"Régularité et charge",name:"data-player-form");
+            if(card.ratings.Count>0){var last=card.ratings.Skip(Math.Max(0,card.ratings.Count-15)).ToList();BarChart(form,"data-player-ratings",last,last.Select((r,i)=>F1(r)).ToList(),6f);}
+            KeyValue(form,"Régularité des notes",PlayerAnalytics.SpreadLabel(card.spread)+(card.spread>=0?" (écart "+F2(card.spread)+")":""));
+            KeyValue(form,"Minutes sur "+PlayerAnalytics.LoadWindowDays+" jours",card.recentMinutes+" · "+PlayerAnalytics.LoadLabel(card.recentMinutes));
+            Text(form,"Barres : notes des 15 derniers matchs, vert au-dessus de 6, rouge en dessous. Écart faible = notes proches les unes des autres.","dc-help");
+            var money=SectionCard(main,"Valeur marchande et rendement",name:"data-player-value");
+            KeyValue(money,"Valeur marchande",p.value>0?(p.value/1000000f).ToString("0.0",French)+" M€":"n.d.");
+            KeyValue(money,"Rapport qualité / prix",PlayerAnalytics.ValueGapLabel(card.valueGap),float.IsNaN(card.valueGap)?null:card.valueGap>=PlayerAnalytics.ValueGapGood?ToneLime:card.valueGap<=-PlayerAnalytics.ValueGapGood?ToneOrange:null);
+            if(!float.IsNaN(card.valueGap))KeyValue(money,"Écart rendement - prix (points de percentile)",(card.valueGap>=0?"+":"")+Mathf.RoundToInt(card.valueGap));
+            Text(money,"Compare le rang de la note du joueur au rang de sa valeur marchande parmi les joueurs du même poste du championnat.","dc-help");
+            var sim=SectionCard(aside,"Joueurs similaires",name:"data-player-similar");
+            foreach(var r in card.similar){var id=r.id;var q=Database.Find(id);ListItem(sim,r.name??id,(q==null?"":ClubName(q.team)+" · ")+r.minutes+" min"+(r.estimated?" (est.)":""),()=>PlayerProfile(id,()=>Navigate("Données"),"Retour aux données"),null,null,F1(r.rating),ToneBlue);}
+            if(card.similar.Count==0)Text(sim,"Pas assez de joueurs comparables.","muted");
+            Text(sim,"Profils les plus proches en buts, passes, passes clés, tacles et note par 90 minutes, au même poste.","dc-help");
+            DataPlayerHeat(aside,records.Count>=0?Career.DataState():null);
+        }
+        void DataPlayerHeat(VisualElement parent,DataCenterState state)
+        {
+            var card=SectionCard(parent,"Chaleur du joueur",name:"data-player-heat");
+            var d=state?.players.FirstOrDefault(x=>x.id==dataPlayerId&&x.season==dataSeason);int peak=d==null?0:d.cells.Max();
+            if(peak<=0){Text(card,"Pas de positions relevées (joueur sans match analysé par le moteur).","muted");return;}
+            var pitch=MapPitch(card,"data-player-heat-map");
+            for(int row=0;row<MatchDataCapture.Rows;row++)for(int col=0;col<MatchDataCapture.Cols;col++){
+                int v=d.cells[row*MatchDataCapture.Cols+col];if(v*10<peak)continue;
+                var cell=new VisualElement{pickingMode=PickingMode.Ignore};cell.AddToClassList("map-heat");
+                cell.style.left=Length.Percent(col*100f/MatchDataCapture.Cols);cell.style.top=Length.Percent(row*100f/MatchDataCapture.Rows);cell.style.width=Length.Percent(100f/MatchDataCapture.Cols);cell.style.height=Length.Percent(100f/MatchDataCapture.Rows);
+                cell.style.backgroundColor=new Color(.95f,.55f,.25f,.12f+.6f*Mathf.Pow((float)v/peak,1.4f));pitch.Add(cell);
+            }
+            Text(card,"Positions relevées ballon en jeu, attaque vers la droite, "+d.matches+" matchs.","dc-help");
         }
     }
 }

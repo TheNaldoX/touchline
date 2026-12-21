@@ -730,7 +730,8 @@ namespace Touchline.Editor
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var state=c.DataState();
                 var opponents=App.Database.clubs.Where(x=>x.playable&&x.id!=c.club).Take(3).Select(x=>x.id).ToList();
                 for(int i=0;i<6;i++){var opponent=opponents[i%opponents.Count];var sim=MatchSimulation.Create(App.Database,c,opponent,(uint)(731+i),360);sim.PlayToEnd();
-                    state.matches.Add(DataCenter.Build(sim.State,c.world.year,c.life.day+i,i%3==2?"cup":c.world.divisions.First(d=>d.clubs.Contains(c.club)).id,opponent,i%2==0));DataCenter.AddPlayers(state,sim.State.data,c.world.year);}
+                    state.matches.Add(DataCenter.Build(sim.State,c.world.year,c.life.day+i,i%3==2?"cup":c.world.divisions.First(d=>d.clubs.Contains(c.club)).id,opponent,i%2==0));DataCenter.AddPlayers(state,sim.State.data,c.world.year);
+                    foreach(var l in PlayerStats.FromMatch(sim.State.used,sim.State.events,0,sim.State.HalfDuration*2f,sim.State.score[0],sim.State.score[1],id=>PlayerStats.Group(App.Database.Find(id)?.position))){var pl=App.Database.Find(l.id);if(pl!=null&&pl.team==c.club)PlayerStats.Add(c.playerStats,l,pl.name,c.club,PlayerStats.Group(pl.position),c.world.year);}}
                 audit.AppendLine("Matchs enregistrés : "+state.matches.Count+", cumuls joueurs : "+state.players.Count);});
             foreach(var s in Screens){var screen=s;
                 list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Données");});
@@ -738,7 +739,10 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-donnees-tirs");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-heat"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-chaleur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-network"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-reseau");Click("data-last-5");});
-                list.Add(()=>{Capture(screen.tag+"-donnees-5-derniers");Call("Navigate","Club");});
+                list.Add(()=>{Capture(screen.tag+"-donnees-5-derniers");Click("data-section-Joueur");});
+                list.Add(()=>{if(Root.Q("data-player-rates")==null)throw new Exception("Section Joueur absente");Capture(screen.tag+"-donnees-joueur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-value"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-joueur-valeur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-heat"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-joueur-chaleur");Call("Navigate","Club");});
             }
             return list;
         }
