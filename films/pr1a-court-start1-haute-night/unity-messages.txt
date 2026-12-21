@@ -1,0 +1,2 @@
+Log: TL_SSAO quality=2 available=True active=False
+Log: TOUCHLINE_FILM_OK /github/workspace/unity/Touchline/build/film/pr1a-court-start1-haute-night
