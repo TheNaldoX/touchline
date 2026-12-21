@@ -96,3 +96,18 @@ Composite 72,5 -> 74,0 (famille g 71,2 -> 81,7, le reste dans le bruit).
 - Zone morte du point de soutien (2,5 m) : pompage 356 -> 483 par joueur (pire).
 - Vitesse visée des déplacements de soutien et de forme à 80 % (400 matchs) : profil de vitesses 56 -> 69 sur 100, famille a 59,3 -> 61,6, mais variété 89,4 -> 80,0 (passes 843 -> 899, séquences plus courtes), composite 74,0 -> 73,0.
 - Constat sur les décisions peu logiques : « défenseur statique » (8,0 par match, surtout CD en intention de suivi de coureur à moins de 2 m/s) et « pressing désordonné » (6,4, surtout presseur + couvreur + marquage qui convergent sur un dribbleur qui fonce dans le bloc) sont des heuristiques de l'observateur ; une correction du comportement demande de revoir la vitesse de suivi du coureur (P-contrôleur sans anticipation) et la convergence des marquages, non traité.
+
+### Lot 2 : soutien sans pompage, plafond de trot, porteur laissé aux presseurs (feat/match-naturel-2)
+Gardé (`MatchArrival.cs`, 3 changements dans `MatchMovement.cs`) :
+- Destination de soutien lissée (constante 0,9 s) ; le lissage retarde l'avancée, jamais le recul (sans cela le hors-jeu monte à 6,0 par match : les soutiens restaient au-delà de la ligne).
+- Plafond de vitesse des déplacements de position et de soutien : 3 m/s + 0,25 m/s par mètre de distance à la destination (trot près, course loin) ; les appels, replis, marquages et pressings ne sont pas touchés.
+- Vitesse de croisière propre à chaque joueur (plus ou moins 5 %, tempérament tiré de l'identifiant, aucun tirage).
+- Seuls le presseur et le couvreur désignés marquent le porteur (`CarrierLeftToPressers`) : « pressing désordonné » 6,6 -> 4,5 par match.
+- Mesures (400 matchs, graine 1) : pompage 356 -> 236 par joueur et match, profil de vitesses 35/24/23/14/4 -> 36/29/19/11/4 % (écart 0,23 -> 0,17), famille a 59,4 -> 64,9, composite 72,5 -> 74,2 (même niveau que le lot 1, 74,0 : le gain de la famille a est compensé par une famille d de 61,8 et une variété légèrement plus basse). Le pompage reste loin de la cible (60).
+- Calibration 8 x 100 : buts 2,65, tirs 24,93, tirs cadrés 8,01, corners 8,95, fautes 20,18, jaunes 3,53, penaltys 0,22, hors-jeu 4,04, touches 46,36, passes 858,9, réussite 77,8 %, victoire du favori 56,0 %, possession 55,4 % : tout dans les fourchettes.
+
+Essayé et retiré (3 essais maximum par amélioration) :
+- Profil d'arrivée sqrt(2 x freinage x distance) avec anticipation de la vitesse de la destination et lissage 0,25 s sur tous les déplacements : pompage 356 -> 411 (pire), profil de vitesses 0,26 (pire).
+- Plafond de trot seul (3,5 puis 3 m/s) : pompage 315 puis 273 ; avec lissage 0,5 s puis 0,9 s : 197 puis 153 mais les mêmes lissages appliqués aux appels et à la défense font tomber les buts à 2,02 à 2,45 et augmentent les décisions peu logiques (famille e 40,9) : restreint au soutien.
+- Portée de réception selon le contrôle de balle du receveur (pente 0,12 et 0,25) et perte de qualité de passe par fatigue (0,3 point par point de condition) : écart de réussite selon la qualité du passeur -0,4 et -1,4 points (cible 6), composite 74,0 et 74,3 : aucun effet mesurable, retiré.
+- Non traités : technique (premier toucher, dribbles, une touche), gardien et arbitre, « défenseur statique qui perd son coureur » (8,3 par match).

@@ -68,7 +68,7 @@ namespace Touchline.Core
                     else if(coverPress[p.side]==i&&press&&t.pressing>.35f&&Point.Distance(p.position,focus)<(radius+3)*(1+Understanding(p.side)*UnderstandingCoverReach)){q=focus+(new Point(-dir*52.5f,0)-focus).Normalized*(4.8f-t.pressing*2);p.intent="cover";}
                     else{
                         // Track a runner only inside this player's zone; retain cover.
-                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0&&!(o==owner&&carrierDoubled[p.side])){float d=Point.Distance(o.position,q)-(IsRunner(o,dir)?RunnerReachBonus:0);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
+                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0&&!(o==owner&&(carrierDoubled[p.side]||CarrierLeftToPressers&&firstPress[p.side]!=i&&coverPress[p.side]!=i))){float d=Point.Distance(o.position,q)-(IsRunner(o,dir)?RunnerReachBonus:0);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
                         if(slot.y<60)threat=CloseGoalSideMark(p,threat,m.actors,dir);
                         bool boxMarked=boxMark[p.side][i]!=null;if(boxMarked){threat=boxMark[p.side][i];}
                         if(threat!=null&&slot.y<60){q=boxMarked?Point.Lerp(q,threat.position-new Point(dir*BoxMarkGoalSide,0),BoxMarkPull):Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p)+RunnerPull(p,threat,dir));p.intent=threat==owner?"mark-carrier":"mark";q=RunnerInterception(p,threat,q,dir,boxMarked);}
@@ -107,6 +107,7 @@ namespace Touchline.Core
                 if(p.intent=="counter"&&p!=owner)maxSpeed*=TransitionRunSpeed;
                 if(possession>=0&&p.side!=possession&&CounterOn(possession)&&State.clock-State.turnoverAt<TransitionRecoveryWindow)maxSpeed*=TransitionRecoveryFactor(p,owner);
                 if(p.intent=="press")maxSpeed*=(.83f+Tactic(p.side).pressing*.17f)*(1+Drive(p)*DrivePressSpeed);
+                targets[i]=ArrivalGoal(i,p,targets[i]);if(arrivalOn[i]){maxSpeed*=CruiseFactor(p.id);maxSpeed=Math.Min(maxSpeed,JogCeiling(Point.Distance(targets[i],p.position)));}
                 MoveActor(p,targets[i],maxSpeed);
                 p.fitness=Mathx.Clamp(p.fitness-(Step*State.LegacyTimeScale)*(.012f+p.velocity.Length*p.velocity.Length*.0006f)*(1.2f-Skill(p,"stamina")*.004f)*FatigueFactor(p)*(State.weather?.FatigueFactor??1f),15,100);
             }
