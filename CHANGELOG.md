@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Centre des données : hauteur des courbes (Painter2D) définie en USS, elles étaient invisibles ; l'audit UI repart de la section Équipe entre le plié et le déplié.
 - Centre des données, lot 6 (`feat/centre-donnees-6`) : sections Tendances (points réels et attendus cumulés, xG cumulé, domicile/extérieur, projection de fin de saison avec fourchette et comparaison à l'objectif du conseil) et Export (image de partage, CSV copié ou enregistré).
 - Centre des données, lot 5 (`feat/centre-donnees-5`) : section Recrutement (classement rendement/prix ajusté au niveau du championnat, filtres, suivi, comparateur côte à côte).
 - Centre des données, lot 4 (`feat/centre-donnees-4`) : sections Adversaire (rapport, historique des confrontations, suggestion tactique) et Après-match (courbe d'xG cumulé, moments clés, comparaison à la saison, joueurs marquants).
