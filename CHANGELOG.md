@@ -6,6 +6,7 @@ Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-a
 
 ## Récent
 - Animation pieds (`feat/anim-joueurs-1`) : pas de replacement à l entrée du contrôle du pied et du duel debout, pied qui balaie le sol dégagé à l arrêt ; sauts de pied >= 10 cm 34 -> 14, max 0,414 -> 0,188 m, glissement p95 2,17 -> 1,92 m/s, jerk et rotation identiques (film court-start1, graine 731).
+- Match naturel, lot 3 (`feat/match-naturel-3`, doc seule) : suivi du coureur par anticipation essayé 3 fois puis retiré (fautes ou victoire du favori hors fourchette), chiffres dans `docs/MATCH_NATUREL.md`.
 - Animation joueurs (`feat/anim-joueurs-2`) : regard (nuque/tête vers le ballon) et respiration des joueurs de champ en calque additif (`PlayerLifeMotion.cs`), écart tête-ballon moyen 68,2 -> 40,0 deg sur le film court-start1-night, glissement/à-coup/rotation inchangés ; mesures dans `docs/ANIMATION.md`.
 - Match naturel, lot 2 (`feat/match-naturel-2`) : soutien à destination lissée, plafond de trot, vitesses de croisière individuelles, porteur laissé au presseur et au couvreur (pompage 356 -> 236, pressing désordonné 6,6 -> 4,5, composite 72,5 -> 74,2, calibration 8 x 100 dans les fourchettes).
 - Centre des données : bloc Domicile et extérieur lisible en colonne étroite (dépliage du Fold), valeur courte sur la ligne et détail dessous.
