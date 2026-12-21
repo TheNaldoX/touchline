@@ -1855,3 +1855,15 @@ TextField .unity-base-field__input, DropdownField .unity-base-field__input, Inte
 .recruit-tabs > Button, .map-chip { min-height: 48px; }
 .narrow .tac-slider, .tac-slider { min-height: 48px; max-height: none; }
 .unity-toggle { min-height: 48px; align-items: center; }
+
+/* Photos (Wikimedia Commons) : bandeau ville + stade de la fiche club, crédits */
+.club-photos { flex-direction: row; margin: 4px 0 12px 0; }
+.club-photo-frame { flex-grow: 1; flex-basis: 0; min-width: 0; height: 160px; margin: 0 4px; border-radius: 12px; overflow: hidden; background-color: #151E36; justify-content: flex-end; }
+.club-photo-image { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.club-photo-caption { white-space: normal; font-size: 16px; color: #FFFFFF; padding: 16px 10px 0 10px; background-color: rgba(10,16,32,0.55); -unity-font-style: bold; }
+.club-photo-credit { white-space: normal; font-size: 11px; color: #C9D2E6; padding: 0 10px 6px 10px; background-color: rgba(10,16,32,0.55); }
+.narrow .club-photos { flex-direction: column; }
+.narrow .club-photo-frame { flex-grow: 0; flex-basis: auto; width: 100%; height: 132px; margin: 0 0 8px 0; }
+.photo-credit-row { margin: 4px 0 8px 0; padding: 8px 10px; border-radius: 8px; background-color: #151E36; }
+.photo-credits-pager { flex-direction: row; align-items: center; justify-content: center; }
+.photo-credits-pager > Button { min-width: 120px; }
