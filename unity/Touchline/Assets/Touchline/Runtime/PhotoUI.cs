@@ -15,7 +15,7 @@ namespace Touchline
         void ClubPhotoBanner(VisualElement parent,ClubData club)
         {
             portraits??=gameObject.AddComponent<PortraitStore>();
-            var city=portraits.Entry("c:"+club.id);var stadium=portraits.Entry("s:"+club.id);
+            var city=portraits.PhotoOf("c:"+club.id);var stadium=portraits.PhotoOf("s:"+club.id);
             if(city==null&&stadium==null)return;
             var box=new VisualElement{name="club-photos"};box.AddToClassList("club-photos");parent.Add(box);
             if(city!=null)VenuePhoto(box,"c:"+club.id,"club-city-photo",city.label,city);

@@ -33,7 +33,7 @@ namespace Touchline
         public int TexturesDecoded { get; private set; }
         public bool Contains(string id){EnsureCatalog();return id!=null&&(photos.ContainsKey(id)||files.ContainsKey(id));}
         // Entrée d'index (photo embarquée : joueur « id », stade « s:id », ville « c:id »), ou null.
-        public PhotoEntry Entry(string id){EnsureCatalog();return id!=null&&photos.TryGetValue(id,out var e)?e:null;}
+        public PhotoEntry PhotoOf(string id){EnsureCatalog();return id!=null&&photos.TryGetValue(id,out var e)?e:null;}
         static bool IsVenue(string id)=>id.Length>2&&id[1]==':'&&(id[0]=='s'||id[0]=='c');
         // Credit de la photo (Wikimedia Commons), ou null.
         public string Credit(string id){EnsureCatalog();if(id==null)return null;if(photos.TryGetValue(id,out var e))return e.CreditLine;return credits.TryGetValue(id,out var c)?c:null;}
