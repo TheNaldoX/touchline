@@ -12,7 +12,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string dataSection="Équipe",dataComp="";int dataSeason=-1,dataLast;bool dataShowTheirShots;
-        static readonly string[] DataSections={"Équipe","Joueur"};string dataPlayerId;
+        static readonly string[] DataSections={"Équipe","Joueur","Santé"};string dataPlayerId;
 
         void DataCenterPage()
         {
@@ -23,6 +23,7 @@ namespace Touchline
             if(dataSeason<0||!seasons.Contains(dataSeason))dataSeason=Career.world.year;
             Text(s,ClubName(Career.club)+" · matchs officiels analysés par le moteur ; amicaux exclus. Les autres clubs ne sont pas joués par le moteur, leurs données détaillées n’existent pas.","dc-help");
             TabStrip(s,DataSections,dataSection,k=>{dataSection=k;Build();},"data-section-");
+            if(dataSection=="Santé"){DataHealth(s);return;}
             DataFilters(s,seasons);
             var records=TeamAnalytics.Filter(state.matches,dataSeason,dataComp,dataLast,Career.IsLeagueCompetitionId);
             if(dataSection=="Joueur"){DataPlayers(s,records);return;}
@@ -194,6 +195,27 @@ namespace Touchline
                 cell.style.backgroundColor=new Color(.95f,.55f,.25f,.12f+.6f*Mathf.Pow((float)v/peak,1.4f));pitch.Add(cell);
             }
             Text(card,"Positions relevées ballon en jeu, attaque vers la droite, "+d.matches+" matchs.","dc-help");
+        }
+
+        // ---- Section Santé et préparation physique ----
+        void DataHealth(VisualElement s)
+        {
+            var h=Career.BuildHealth(Database);
+            StatStrip(s,"data-health-stats",("Blessés",h.injured.ToString(),h.injured>0?ToneOrange:null),("À ménager",h.toRest.ToString(),h.toRest>0?ToneOrange:null),("Frais",h.fresh.ToString(),ToneLime),("Condition moyenne",Mathf.RoundToInt(h.averageFitness)+" %",null),("Bilan entraînement",(h.weekBalance>=0?"+":"")+F1(h.weekBalance),h.weekBalance>=0?ToneLime:ToneOrange));
+            var (main,aside)=SplitColumns(s,"data-columns");
+            var card=SectionCard(main,"Charge, fatigue et risque par joueur",name:"data-health-list");
+            foreach(var r in h.rows){var id=r.id;
+                string sub=r.injured?"Blessé · "+r.injuryDays+" j estimés":"Condition "+Mathf.RoundToInt(r.fitness)+" % · risque "+F1(r.riskPct)+" % · "+r.minutes28+" min sur 28 j"+(r.acwr>=0?" · charge x"+F2(r.acwr):"")+(r.restDays>=0?" · "+r.restDays+" j de repos":"");
+                ListItem(card,r.name+" · "+r.position,sub,()=>PlayerProfile(id,()=>Navigate("Données"),"Retour aux données"),null,null,r.advice,r.tone=="red"?ToneRed:r.tone=="orange"?ToneOrange:r.tone=="lime"?ToneLime:ToneBlue,"data-health-"+id);}
+            if(h.rows.Count==0)Text(card,"Aucun joueur dans l’effectif.","muted");
+            var rot=SectionCard(aside,"Conseils de rotation",name:"data-health-rotation");
+            foreach(var r in h.rows.Where(r=>!r.injured&&(r.tone=="red"||r.tone=="orange")).Take(5))KeyValue(rot,"Ménager : "+r.name,r.advice,r.tone=="red"?ToneRed:ToneOrange);
+            foreach(var r in h.rows.Where(r=>r.tone=="lime").Take(3))KeyValue(rot,"Peut jouer plus : "+r.name,Mathf.RoundToInt(r.fitness)+" % · "+r.minutes28+" min",ToneLime);
+            if(h.toRest==0&&h.fresh==0&&h.rows.All(r=>r.tone!="orange"))Text(rot,"Aucun conseil de rotation particulier pour l’instant.","muted");
+            var help=SectionCard(aside,"Comment lire ces chiffres",name:"data-health-help");
+            Text(help,"Risque : probabilité estimée qu’un joueur se blesse après un match, d’après la règle du jeu (base 0,9 % pour un joueur frais, majorée par le manque de condition, la fragilité du joueur et une blessure récente). Ce n’est pas un diagnostic médical.","dc-help");
+            Text(help,"Charge x1,0 : la semaine récente est à l’image des quatre dernières semaines ; au-dessus de 1,5 elle est brutale. Minutes comptées sur les matchs officiels ; les amicaux et l’entraînement ne sont pas dans ce compte.","dc-help");
+            Text(help,"Bilan entraînement : effet attendu sur la condition de la semaine de travail planifiée (Calendrier).","dc-help");
         }
     }
 }
