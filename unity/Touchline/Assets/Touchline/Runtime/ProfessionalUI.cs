@@ -37,6 +37,22 @@ namespace Touchline
         int LoanMaximumDays(Employment parent)=>Math.Min(365,Math.Max(0,parent.until-Career.life.day));
         int LoanDefaultDays(Employment parent)=>Math.Min(LoanMaximumDays(parent),Math.Max(28,Career.world.seasonEnd-Career.life.day));
         bool LoanDurationValid(Employment parent,int days)=>days>=28&&days<=LoanMaximumDays(parent);
+        // Durée d'un prêt : de 28 jours à l'échéance du contrat parent (365 au plus) ; puces 3 mois, 6 mois, 1 an quand elles tiennent.
+        NumberSpec LoanDaysSpec(Employment parent)
+        {
+            int max=LoanMaximumDays(parent);int top=max>=28?max:365;
+            var spec=NumberSpec.Days(28,top).Recommend(LoanDefaultDays(parent),"Par défaut");
+            foreach(var (label,days) in new[]{("3 mois",91),("6 mois",182),("1 an",365)})if(days<=top)spec.Preset(label,days);
+            return spec;
+        }
+        // Compare un montant saisi à la fourchette indicative de l'agent ; null sans fourchette.
+        string AgentRangeHint(long value,long low,long high,out string tone)
+        {
+            tone=null;if(high<=0)return null;string range=" ("+Money(low)+" à "+Money(high)+")";
+            if(value<low){tone="warn";return "Sous la fourchette indicative de l’agent"+range+".";}
+            if(value>high){tone="warn";return "Au-dessus de la fourchette indicative de l’agent"+range+".";}
+            tone="ok";return "Dans la fourchette indicative de l’agent"+range+".";
+        }
         string LoanDurationText(Employment parent,int days)
         {
             int maximum=LoanMaximumDays(parent);
@@ -60,45 +76,56 @@ namespace Touchline
             var contract=Career.Contract(Database,id);Text(s,"Échéance actuelle : "+Core.Career.Epoch.AddDays(contract.until).ToString("dd MMM yyyy",French)+(contract.estimated?" · estimation de jeu":""),"muted");
             var permanent=new TransferFormDraft{fee=own||p.team=="free"?0:normalPrevious?.fee??p.value,monthly=Core.Career.MonthlySalary(normalPrevious?.wage??(long)(p.wage*1.12f)),years=normalPrevious?.years??3,role=Array.IndexOf(PlayingTimeRoles.All,PlayingTimeRoles.Normalize(normalPrevious?.role??(own?contract.role:"rotation"))),bonus=normalPrevious?.bonus??0,clause=normalPrevious?.clause??0,precontract=normalPrevious?.precontract==true,upfront=normalPrevious?.terms?.upfrontPercent??100,instalments=normalPrevious?.terms?.instalments??0};
             var borrowed=new TransferFormDraft{fee=loanPrevious?.fee??loanRange.feeHigh,monthly=Core.Career.MonthlySalary(p.wage),years=loanPrevious?.years??3,role=Array.IndexOf(PlayingTimeRoles.All,PlayingTimeRoles.Normalize(loanPrevious?.role??"rotation")),bonus=loanPrevious?.bonus??0,clause=loanPrevious?.clause??0,share=loanPrevious?.terms?.loanWagePercent??100,days=loanPrevious?.terms!=null?loanPrevious.terms.loanEndDay-Career.life.day:LoanDefaultDays(contract),option=loanPrevious?.terms?.optionFee??0,obligation=loanPrevious?.terms?.obligationFee??0,appearances=loanPrevious?.terms?.obligationAppearances??0,recall=loanPrevious?.terms?.recall==true};
-            var fee=new LongField("Indemnité proposée (€)");fee.name="negotiation-fee";s.Add(fee);fee.SetEnabled(!own&&p.team!="free");
-            var wage=new LongField("Salaire mensuel proposé (€)");wage.name="negotiation-monthly-wage";s.Add(wage);var years=new IntegerField("Durée (années)");years.name="negotiation-years";s.Add(years);
+            // Champs de nombre (NumberField) : plafonds ronds autour de la valeur du joueur, repères de l'agent en puces.
+            long feeCap=NumberStepping.NiceCeiling(Math.Max(1000000L,Math.Max(p.value*3,Math.Max(permanent.fee,borrowed.fee)*2)));
+            long wageCap=NumberStepping.NiceCeiling(Math.Max(100000L,Math.Max(Core.Career.MonthlySalary(p.wage)*4,Math.Max(permanent.monthly,Core.Career.MonthlySalary(p.wage))*3)));
+            var feeSpec=NumberSpec.Euro(0,feeCap).Recommend(permanent.fee>0?permanent.fee:p.value,normalPrevious!=null?"Contre-offre":"Valeur estimée");if(Career.TransferBudget>0&&Career.TransferBudget<=feeCap)feeSpec.Preset("Mon budget",Career.TransferBudget);
+            var fee=new NumberField("Indemnité de transfert",feeSpec);fee.name="negotiation-fee";s.Add(fee);fee.SetEnabled(!own&&p.team!="free");
+            var wageSpec=NumberSpec.Euro(0,wageCap).Recommend(permanent.monthly>0?permanent.monthly:Core.Career.MonthlySalary(p.wage),normalPrevious!=null?"Contre-offre":"Proposition").Preset("Agent : bas",range.monthlyLow).Preset("Agent : haut",range.monthlyHigh).NoMax();
+            var wage=new NumberField("Salaire mensuel proposé",wageSpec);wage.name="negotiation-monthly-wage";s.Add(wage);
+            var years=new NumberField("Durée du contrat",NumberSpec.Years(1,5)).Segmented();years.name="negotiation-years";s.Add(years);
             var roleCard=new VisualElement();roleCard.AddToClassList("negotiation-role-card");agent.Add(roleCard);
             var role=new DropdownField("Temps de jeu promis",PlayingTimeRoles.All.Select(PlayingTimeRoles.Label).ToList(),2);role.name="negotiation-role";roleCard.Add(role);
             var roleDescription=Text(roleCard,"","notice");roleDescription.name="negotiation-role-description";
             var roleDetails=new Foldout{text="Avis détaillé de l’agent",value=false,name="negotiation-agent-details"};agent.Add(roleDetails);roleDetails.Add(agentMessage);roleDetails.Add(roleDescription);
-            Action refreshAgent=null;
+            Action refreshAgent=null,refreshCost=null;AgentEstimate lastEstimate=range;
             Action refreshRole=()=>{string promised=PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)];roleDescription.text=PlayingTimeRoles.Description(promised)+(promised=="youth"&&p.age>=24?" Ce statut est réservé aux joueurs de moins de 24 ans. Choisissez un autre engagement.":"");if(promised=="youth"&&p.age>=24)roleDetails.value=true;refreshAgent?.Invoke();};
             role.RegisterValueChangedCallback(_=>refreshRole());
             if(own)Text(roleCard,"Engagement actuel : "+PlayingTimeRoles.Label(contract.role),"muted").name="negotiation-current-role";
             Text(roleDetails,"Promesse suivie après signature : son utilisation et ses indisponibilités médicales comptent dans sa satisfaction.","footnote");
             var clauses=new Foldout{text="Primes et clauses",value=false,name="negotiation-extra-clauses"};s.Add(clauses);
-            var bonus=new LongField("Prime de présence (€)");bonus.name="negotiation-bonus";clauses.Add(bonus);var clause=new LongField("Clause libératoire (€), 0 = aucune");clause.name="negotiation-clause";clauses.Add(clause);
+            var bonus=new NumberField("Prime de présence (par apparition)",NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(100000L,Core.Career.MonthlySalary(p.wage)))).Zero("Aucune").NoMax());bonus.name="negotiation-bonus";clauses.Add(bonus);
+            var clause=new NumberField("Clause libératoire",NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(1000000L,p.value*5))).Zero("Aucune").Preset("Valeur du joueur",p.value).Preset("2 x sa valeur",p.value*2).NoRelative());clause.name="negotiation-clause";clauses.Add(clause);
             var pre=new Toggle("Précontrat : arrivée après le contrat actuel");pre.name="negotiation-precontract";s.Add(pre);pre.SetEnabled(Career.CanPrecontract(Database,id));
             var loan=new Toggle("Négocier un prêt");loan.name="negotiation-loan";s.Add(loan);loan.SetEnabled(!own&&p.team!="free"&&!contract.IsLoan&&LoanMaximumDays(contract)>=28);if(!own&&p.team!="free"&&!contract.IsLoan&&LoanMaximumDays(contract)<28)Text(s,LoanDurationText(contract,0),"notice").name="negotiation-loan-unavailable";
             var terms=new Foldout{text="Prêt : salaire, durée et achat",value=false};terms.name="negotiation-loan-terms";s.Add(terms);
-            var share=new IntegerField("Salaire pris en charge (%)");share.name="negotiation-loan-share";terms.Add(share);var days=new IntegerField("Durée du prêt (jours)");days.name="negotiation-loan-days";terms.Add(days);
-            var option=new LongField("Option d’achat (€), 0 = aucune");option.name="negotiation-loan-option";terms.Add(option);var obligation=new LongField("Obligation d’achat (€), 0 = aucune");obligation.name="negotiation-loan-obligation";terms.Add(obligation);var appearances=new IntegerField("Déclenchement après apparitions (0 = automatique)");appearances.name="negotiation-loan-appearances";terms.Add(appearances);var recall=new Toggle("Rappel possible pendant le mercato");recall.name="negotiation-loan-recall";terms.Add(recall);
-            var payments=new Foldout{text="Échelonnement de l’indemnité",value=false};s.Add(payments);var upfront=new IntegerField("Part payée immédiatement (%)");upfront.name="negotiation-upfront";payments.Add(upfront);var instalments=new IntegerField("Échéances trimestrielles (0 à 4)");instalments.name="negotiation-instalments";payments.Add(instalments);
+            var share=new NumberField("Part du salaire que vous payez",NumberSpec.Percent(0,100).Preset("Moitié",50).Preset("Tout",100));share.name="negotiation-loan-share";terms.Add(share);
+            var days=new NumberField("Durée du prêt",LoanDaysSpec(contract));days.name="negotiation-loan-days";terms.Add(days);
+            var option=new NumberField("Option d’achat",NumberSpec.Euro(0,feeCap).Zero("Aucune").Preset("Valeur du joueur",p.value).NoRelative());option.name="negotiation-loan-option";terms.Add(option);
+            var obligation=new NumberField("Obligation d’achat",NumberSpec.Euro(0,feeCap).Zero("Aucune").Preset("Valeur du joueur",p.value).NoRelative());obligation.name="negotiation-loan-obligation";terms.Add(obligation);
+            var appearances=new NumberField("Apparitions qui déclenchent l’obligation",NumberSpec.Count(0,50,"matchs").Zero("Automatique").NoMax());appearances.name="negotiation-loan-appearances";terms.Add(appearances);var recall=new Toggle("Rappel possible pendant le mercato");recall.name="negotiation-loan-recall";terms.Add(recall);
+            var payments=new Foldout{text="Échelonnement de l’indemnité",value=false};s.Add(payments);var upfront=new NumberField("Part payée à la signature",NumberSpec.Percent(0,100).Preset("Tout",100).Preset("Moitié",50));upfront.name="negotiation-upfront";payments.Add(upfront);var instalments=new NumberField("Échéances trimestrielles",NumberSpec.Count(0,4)).Segmented();instalments.name="negotiation-instalments";payments.Add(instalments);
             var endDate=Text(terms,"","muted");endDate.name="negotiation-loan-end-date";var contribution=Text(terms,"","notice");contribution.name="loan-monthly-contributions";bool loading=false;Button submit=null;
             Action refreshContribution=()=>{
                 contribution.style.display=loan.value?DisplayStyle.Flex:DisplayStyle.None;
-                endDate.text=LoanDurationText(contract,days.value);endDate.EnableInClassList("notice",!LoanDurationValid(contract,days.value));
-                bool valid=share.value>=0&&share.value<=100;submit?.SetEnabled(PlayerManagementAvailable&&(PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)]!="youth"||p.age<24)&&(!loan.value||(valid&&loan.enabledSelf&&LoanDurationValid(contract,days.value))));
+                endDate.text=LoanDurationText(contract,days.intValue);endDate.EnableInClassList("notice",!LoanDurationValid(contract,days.intValue));
+                bool valid=share.value>=0&&share.value<=100;submit?.SetEnabled(PlayerManagementAvailable&&(PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)]!="youth"||p.age<24)&&(!loan.value||(valid&&loan.enabledSelf&&LoanDurationValid(contract,days.intValue))));
                 if(!valid){contribution.text="Pourcentage invalide : indiquez une prise en charge entre 0 et 100 %. Aucun accord ne sera envoyé avec cette valeur.";return;}
                 long borrower=p.wage*share.value/100,owner=p.wage-borrower;contribution.text="Votre club : "+Money(Core.Career.MonthlySalary(borrower))+" / mois · "+ClubName(p.team)+" : "+Money(Core.Career.MonthlySalary(owner))+" / mois. Répartition du contrat parent, sans augmentation salariale.";
             };
             refreshAgent=()=>{
                 string promised=PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)];
-                var estimate=loan.value?loanRange:Career.PlayerAgent(Database,id,role:promised);agentMessage.text=estimate.message;
+                var estimate=loan.value?loanRange:Career.PlayerAgent(Database,id,role:promised);lastEstimate=estimate;agentMessage.text=estimate.message;
                 agentConditions.text="Indemnité indicative : "+Money(pre.value?0:estimate.feeLow)+" à "+Money(pre.value?0:estimate.feeHigh)+(loan.value?" · Contrat parent : "+Money(estimate.monthlyLow)+" / mois. Votre part se règle en pourcentage.":" · Salaire : "+Money(estimate.monthlyLow)+" à "+Money(estimate.monthlyHigh)+" / mois");
+                refreshCost?.Invoke();
                 if(agentInterest==null)return;
                 if(loan.value){agentInterest.text="Prêt : accord du club propriétaire et du joueur encore à obtenir. Salaire du contrat parent conservé.";return;}
                 var interest=Career.PlayerTransferInterest(Database,id,promised);agentInterest.text="Projet : "+PlayingTimeRoles.Label(promised)+" · "+interest.label+(interest.reasons.Count>0?" · "+string.Join(" ",interest.reasons):"");
             };
-            Action<TransferFormDraft> capture=d=>{d.fee=fee.value;d.monthly=wage.value;d.years=years.value;d.role=role.index;d.bonus=bonus.value;d.clause=clause.value;d.precontract=pre.value;d.share=share.value;d.days=days.value;d.option=option.value;d.obligation=obligation.value;d.appearances=appearances.value;d.recall=recall.value;d.upfront=upfront.value;d.instalments=instalments.value;};
+            Action<TransferFormDraft> capture=d=>{d.fee=fee.value;d.monthly=wage.value;d.years=years.intValue;d.role=role.index;d.bonus=bonus.value;d.clause=clause.value;d.precontract=pre.value;d.share=share.intValue;d.days=days.intValue;d.option=option.value;d.obligation=obligation.value;d.appearances=appearances.intValue;d.recall=recall.value;d.upfront=upfront.intValue;d.instalments=instalments.intValue;};
             Action<bool> restore=isLoan=>{
                 loading=true;var d=isLoan?borrowed:permanent;loan.SetValueWithoutNotify(isLoan);pre.SetValueWithoutNotify(!isLoan&&d.precontract);fee.SetValueWithoutNotify(d.fee);wage.SetValueWithoutNotify(isLoan?Core.Career.MonthlySalary(p.wage):d.monthly);years.SetValueWithoutNotify(d.years);role.SetValueWithoutNotify(role.choices[Mathf.Clamp(d.role,0,role.choices.Count-1)]);bonus.SetValueWithoutNotify(d.bonus);clause.SetValueWithoutNotify(d.clause);share.SetValueWithoutNotify(d.share);days.SetValueWithoutNotify(d.days);option.SetValueWithoutNotify(d.option);obligation.SetValueWithoutNotify(d.obligation);appearances.SetValueWithoutNotify(d.appearances);recall.SetValueWithoutNotify(d.recall);upfront.SetValueWithoutNotify(d.upfront);instalments.SetValueWithoutNotify(d.instalments);
-                wage.SetEnabled(!isLoan);wage.label=isLoan?"Salaire mensuel du contrat parent (€)":"Salaire mensuel proposé (€)";terms.SetEnabled(isLoan);terms.value=isLoan;terms.style.display=isLoan?DisplayStyle.Flex:DisplayStyle.None;payments.SetEnabled(!isLoan&&!pre.value);payments.style.display=!isLoan&&!own&&p.team!="free"?DisplayStyle.Flex:DisplayStyle.None;years.SetEnabled(!isLoan);clauses.value=d.bonus>0||d.clause>0;
+                wage.SetEnabled(!isLoan);wage.label=isLoan?"Salaire mensuel du contrat parent":"Salaire mensuel proposé";terms.SetEnabled(isLoan);terms.value=isLoan;terms.style.display=isLoan?DisplayStyle.Flex:DisplayStyle.None;payments.SetEnabled(!isLoan&&!pre.value);payments.style.display=!isLoan&&!own&&p.team!="free"?DisplayStyle.Flex:DisplayStyle.None;years.SetEnabled(!isLoan);clauses.value=d.bonus>0||d.clause>0;
                 loading=false;refreshContribution();refreshRole();
             };
             loan.RegisterValueChangedCallback(e=>{if(loading)return;capture(e.previousValue?borrowed:permanent);restore(e.newValue);});
@@ -113,11 +140,18 @@ namespace Touchline
             var footer=new VisualElement{name="negotiation-footer"};footer.AddToClassList("negotiation-footer");panel.Add(footer);var summary=Text(footer,"","muted");summary.name="negotiation-sticky-cost";
             costCard.style.paddingTop=costCard.style.paddingBottom=12;
             foreach(var label in new[]{costNow,costLater,costSalary,costClauses,costWarning}){label.style.marginTop=4;label.style.marginBottom=4;}
-            Action refreshCost=()=>{
+            refreshCost=()=>{
                 if(loading)return;
+                {
+                    string feeTone=null,wageTone=null;
+                    string feeHint=!pre.value&&fee.enabledSelf?AgentRangeHint(fee.value,lastEstimate.feeLow,lastEstimate.feeHigh,out feeTone):null;
+                    fee.SetHint(feeHint,feeTone);
+                    string wageHint=!loan.value?AgentRangeHint(wage.value,lastEstimate.monthlyLow,lastEstimate.monthlyHigh,out wageTone):"Salaire du contrat parent conservé : seule votre part se règle ci-dessous.";
+                    wage.SetHint(wageHint,wageTone);
+                }
                 try{
                     var quote=Career.PreviewTransferCost(Database,id,fee.value,loan.value?p.wage:Core.Career.WeeklySalary(wage.value),loan.value,pre.value,
-                        new MarketTerms{loanWagePercent=loan.value?share.value:100,loanEndDay=Career.life.day+days.value,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.value:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.value,instalments=loan.value||pre.value?0:instalments.value});
+                        new MarketTerms{loanWagePercent=loan.value?share.intValue:100,loanEndDay=Career.life.day+days.intValue,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.intValue:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.intValue,instalments=loan.value||pre.value?0:instalments.intValue});
                     costNow.text="À la signature : "+Money(quote.cashAtSignature)+" · dont agent "+Money(quote.agentFee);
                     summary.text=Money(quote.cashAtSignature)+" à signer · "+Money(quote.monthlyWage)+" / mois";
                     costLater.text="Indemnité totale : "+Money(quote.fee)+(quote.deferredFee>0?" · reste "+Money(quote.deferredFee)+" en "+quote.instalments+" échéances trimestrielles.":" · aucun paiement différé.");
@@ -131,7 +165,7 @@ namespace Touchline
             foreach(var field in new[]{share,days,appearances,upfront,instalments})field.RegisterValueChangedCallback(_=>refreshCost());
             foreach(var field in new[]{loan,pre,recall})field.RegisterValueChangedCallback(_=>refreshCost());
             void ShowError(string message){error.text=message+" Vos conditions sont conservées : corrigez-les puis renvoyez l’offre.";error.style.display=DisplayStyle.Flex;error.schedule.Execute(()=>{s.ScrollTo(error);error.Focus();});}
-            submit=Button(footer,"Envoyer à l’agent",()=>{error.style.display=DisplayStyle.None;RunDecision(()=>Career.ProposeTransfer(Database,id,fee.value,loan.value?p.wage:Core.Career.WeeklySalary(wage.value),years.value,PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)],loan.value,bonus.value,clause.value,new MarketTerms{loanWagePercent=loan.value?share.value:100,loanEndDay=Career.life.day+days.value,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.value:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.value,instalments=loan.value||pre.value?0:instalments.value},pre.value),ShowError);});submit.name="negotiation-send";submit.AddToClassList("primary");
+            submit=Button(footer,"Envoyer à l’agent",()=>{error.style.display=DisplayStyle.None;RunDecision(()=>Career.ProposeTransfer(Database,id,fee.value,loan.value?p.wage:Core.Career.WeeklySalary(wage.value),years.intValue,PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)],loan.value,bonus.value,clause.value,new MarketTerms{loanWagePercent=loan.value?share.intValue:100,loanEndDay=Career.life.day+days.intValue,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.intValue:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.intValue,instalments=loan.value||pre.value?0:instalments.intValue},pre.value),ShowError);});submit.name="negotiation-send";submit.AddToClassList("primary");
             restore(loanPrevious!=null);
             refreshCost();
         }

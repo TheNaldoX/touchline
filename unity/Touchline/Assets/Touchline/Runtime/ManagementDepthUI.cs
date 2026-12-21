@@ -152,21 +152,33 @@ namespace Touchline
             var p=Database.Find(id);var contract=Career.Contract(Database,id);var panel=Modal("Renouvellement · "+p.name);var form=Scroll(panel);
             var legacy=(long)(p.wage*1.08f);var ctx=Career.ContractContextFor(Database,id,contract.role,3,true,legacy);
             Text(form,"Ses attentes dépendent de : "+ContractModel.Reasons(ctx)+". Repère mensuel : "+Money(Core.Career.MonthlySalary(ContractModel.DemandedWeekly(ctx)))+".","muted");
-            var wage=new LongField("Salaire mensuel (€)"){value=Core.Career.MonthlySalary(ContractModel.DemandedWeekly(ctx))};form.Add(wage);
-            var years=new IntegerField("Durée (1 à 5 ans)"){value=3};form.Add(years);
+            // Champs de nombre : salaire avec le souhait du joueur en repère, durée en boutons, primes et clauses en euros.
+            long demanded=Core.Career.MonthlySalary(ContractModel.DemandedWeekly(ctx)),currentMonthly=Core.Career.MonthlySalary(contract.wage);
+            long wageCap=NumberStepping.NiceCeiling(Math.Max(Math.Max(demanded*3,currentMonthly*3),100000L));
+            long bonusCap=NumberStepping.NiceCeiling(Math.Max(100000L,demanded));
+            var wage=new NumberField("Salaire mensuel",NumberSpec.Euro(0,wageCap).Recommend(demanded,"Souhait du joueur").Preset("Salaire actuel",currentMonthly).NoMax()){value=demanded,name="contract-wage"};form.Add(wage);
+            var years=new NumberField("Durée du contrat",NumberSpec.Years(1,5)).Segmented();years.value=3;years.name="contract-years";form.Add(years);
             var roles=PlayingTimeRoles.All.ToList();var role=new DropdownField("Statut promis",roles.Select(PlayingTimeRoles.Label).ToList(),Math.Max(0,roles.IndexOf(PlayingTimeRoles.Normalize(contract.role))));role.style.minHeight=48;form.Add(role);
-            var appearance=new LongField("Prime de présence (€)"){value=contract.appearanceBonus};form.Add(appearance);
-            var goal=new LongField("Prime par but (€)"){value=Career.ClausesOf(id)?.goalBonus??0};form.Add(goal);
-            var clean=new LongField("Prime de clean sheet (€)"){value=Career.ClausesOf(id)?.cleanSheetBonus??0};form.Add(clean);
-            var signing=new LongField("Prime de signature (€)"){value=0};form.Add(signing);
-            var rise=new FloatField("Hausse annuelle (0 à 20 %)"){value=0};form.Add(rise);
-            var release=new LongField("Clause libératoire (€, 0 = aucune ; au moins la valeur du joueur)"){value=contract.releaseClause};form.Add(release);
-            var minFee=new LongField("Indemnité minimale vers une division supérieure (€)"){value=Career.ClausesOf(id)?.minFeeHigherDivision??0};form.Add(minFee);
+            NumberField Money1(string label,long current,long cap,string name,Action<NumberSpec> tune=null)
+            {
+                var spec=NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(cap,current))).Zero("Aucune").NoRelative();tune?.Invoke(spec);
+                var f=new NumberField(label,spec){value=current,name=name};form.Add(f);return f;
+            }
+            var appearance=Money1("Prime de présence (par apparition)",contract.appearanceBonus,bonusCap,"contract-appearance");
+            var goal=Money1("Prime par but",Career.ClausesOf(id)?.goalBonus??0,bonusCap,"contract-goal");
+            var clean=Money1("Prime de clean sheet",Career.ClausesOf(id)?.cleanSheetBonus??0,bonusCap,"contract-clean");
+            var signing=Money1("Prime de signature (payée une fois)",0,Math.Max(100000L,demanded*6),"contract-signing");
+            var rise=new NumberField("Hausse annuelle du salaire",NumberSpec.Percent(0,20).WithStep(1)){value=0,name="contract-rise"};form.Add(rise);
+            var release=Money1("Clause libératoire (au moins la valeur du joueur)",contract.releaseClause,Math.Max(1000000L,p.value*5),"contract-release",sp=>sp.Preset("Valeur du joueur",p.value).Preset("2 x sa valeur",p.value*2));
+            var minFee=Money1("Indemnité minimale vers une division supérieure",Career.ClausesOf(id)?.minFeeHigherDivision??0,Math.Max(1000000L,p.value*3),"contract-minfee",sp=>sp.Preset("Valeur du joueur",p.value));
             var quote=Text(form,"","footnote");
-            void Refresh(){long weekly=Core.Career.WeeklySalary(wage.value);quote.text="Commission de l’agent : "+Money(Career.AgentFeeQuote(Database,id,weekly,Math.Max(1,years.value)))+" ; prime de signature : "+Money(signing.value)+". Payées à la signature.";}
-            foreach(var f in new INotifyValueChanged<long>[]{wage,appearance,goal,clean,signing,release,minFee})f.RegisterValueChangedCallback(_=>Refresh());years.RegisterValueChangedCallback(_=>Refresh());Refresh();
-            Button(panel,"Envoyer à l’agent",()=>{CloseModal();RunDecision(()=>Career.ProposeTransfer(Database,id,0,Core.Career.WeeklySalary(wage.value),years.value,roles[role.index],bonus:appearance.value,clause:release.value,
-                extras:new ContractExtras{signingFee=signing.value,goalBonus=goal.value,cleanSheetBonus=clean.value,yearlyRisePercent=rise.value,minFeeHigherDivision=minFee.value}));}).name="contract-send";
+            void Refresh(){long weekly=Core.Career.WeeklySalary(wage.value);quote.text="Commission de l’agent : "+Money(Career.AgentFeeQuote(Database,id,weekly,Math.Max(1,years.intValue)))+" ; prime de signature : "+Money(signing.value)+". Payées à la signature.";
+                long payroll=Career.Payroll(Database)-contract.wage+weekly,ceiling=Career.WageBudget;string ending=" Masse salariale après ce contrat : "+Money(Core.Career.MonthlySalary(payroll))+" / mois pour un plafond de "+Money(Core.Career.MonthlySalary(ceiling))+".";
+                wage.SetHint((wage.value<demanded?"Sous le souhait du joueur ("+Money(demanded)+" / mois).":wage.value>demanded?"Au-dessus du souhait du joueur ("+Money(demanded)+" / mois).":"Conforme au souhait du joueur.")+ending,payroll>ceiling?"bad":wage.value<demanded?"warn":"ok");
+                release.SetHint(release.value>0&&release.value<p.value?"La clause doit être au moins égale à sa valeur ("+Money(p.value)+").":null,"warn");}
+            foreach(var f in new INotifyValueChanged<long>[]{wage,appearance,goal,clean,signing,release,minFee,years,rise})f.RegisterValueChangedCallback(_=>Refresh());Refresh();
+            Button(panel,"Envoyer à l’agent",()=>{CloseModal();RunDecision(()=>Career.ProposeTransfer(Database,id,0,Core.Career.WeeklySalary(wage.value),years.intValue,roles[role.index],bonus:appearance.value,clause:release.value,
+                extras:new ContractExtras{signingFee=signing.value,goalBonus=goal.value,cleanSheetBonus=clean.value,yearlyRisePercent=(float)rise.value,minFeeHigherDivision=minFee.value}));}).name="contract-send";
         }
     }
 }

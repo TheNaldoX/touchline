@@ -106,19 +106,30 @@ namespace Touchline
             if(!string.IsNullOrEmpty(d.sector))Text(box,d.sector+(string.IsNullOrEmpty(d.country)?"":", "+d.country),"muted");
             Text(box,"Proposition : "+Money(d.asking>0?d.asking:d.annual)+" / an sur "+d.years+" ans"+(d.offerUntil>0?" · valable jusqu’au "+Core.Career.Epoch.AddDays(d.offerUntil).ToString("dd MMM",French):""),"body-text");
             string bonus=BonusLine(d);if(bonus!="")Text(box,bonus,"muted");
-            var amount=new LongField("Montant annuel (€)"){value=d.asking>0?d.asking:d.annual};box.Add(amount);
-            int maxYears=d.slot==SponsorSlots.Naming?10:5;var years=new SliderInt("Durée (ans)",1,maxYears){value=Math.Max(1,Math.Min(maxYears,d.years)),showInputField=true};box.Add(years);
-            var title=new LongField("Bonus titre (€)"){value=d.bonusTitle};var europe=new LongField("Bonus qualification européenne (€)"){value=d.bonusEurope};var survival=new LongField("Bonus maintien (€)"){value=d.bonusSurvival};
-            box.Add(title);box.Add(europe);box.Add(survival);
-            var exclusive=new Toggle("Exclusivité dans le secteur ("+(string.IsNullOrEmpty(d.sector)?"secteur":d.sector)+")"){value=d.exclusive};box.Add(exclusive);
-            var risk=new Label();risk.AddToClassList("notice");risk.name="sponsor-risk-"+index;box.Add(risk);
+            // Champs de nombre : montant avec repère « proposition », durée en boutons, primes en € ou en % du montant annuel.
+            long proposal=d.asking>0?d.asking:d.annual;
+            long annualCap=NumberStepping.NiceCeiling(Math.Max(Math.Max(proposal*2,d.ceiling>0?d.ceiling*2:0),1000000L));
+            var amount=new NumberField("Montant annuel",NumberSpec.Euro(1000,annualCap).Recommend(proposal,"Proposition")){value=proposal,name="sponsor-amount-"+index};box.Add(amount);
+            int maxYears=d.slot==SponsorSlots.Naming?10:5;
+            var years=new NumberField("Durée du contrat",NumberSpec.Years(1,maxYears)).Segmented();years.value=Math.Max(1,Math.Min(maxYears,d.years));years.name="sponsor-years-"+index;box.Add(years);
             int level=SponsorMarket.ClubLevel(Career.life.revenue,Career.life.reputation);
-            void Refresh(){float r=SponsorMarket.PreviewRisk(d,amount.value,years.value,title.value,europe.value,survival.value,exclusive.value,level);
-                risk.text=d.ceiling<=0?"":r<=0?"La marque devrait accepter ces conditions.":"Au-delà de son budget : contre-proposition probable, risque de retrait "+(r*100).ToString("0")+" %.";}
+            NumberField Bonus(string label,long current,float chance,string when,string key)
+            {
+                var spec=NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(annualCap,current))).Zero("Aucun");if(current>0)spec.Recommend(current,"Proposition");
+                var f=new NumberField(label,spec).PercentOf(()=>amount.value);f.value=current;f.name="sponsor-bonus-"+key+"-"+index;box.Add(f);
+                void Hint(){f.SetHint(f.value<=0?"Aucun versement.":"Versé "+when+". Chance estimée pour votre niveau de club : "+(chance*100).ToString("0")+" %, coût attendu "+Money((long)(f.value*chance))+".");}
+                f.RegisterValueChangedCallback(_=>Hint());Hint();return f;
+            }
+            var title=Bonus("Bonus titre",d.bonusTitle,SponsorMarket.TitleChance(level),"si vous êtes champion","title");
+            var europe=Bonus("Bonus qualification européenne",d.bonusEurope,SponsorMarket.EuropeChance(level),"en cas de qualification européenne","europe");
+            var survival=Bonus("Bonus maintien",d.bonusSurvival,SponsorMarket.SurvivalChance(level),"si le club se maintient","survival");
+            var exclusive=new Toggle("Exclusivité dans le secteur ("+(string.IsNullOrEmpty(d.sector)?"secteur":d.sector)+")"){value=d.exclusive};box.Add(exclusive);
+            void Refresh(){float r=SponsorMarket.PreviewRisk(d,amount.value,years.intValue,title.value,europe.value,survival.value,exclusive.value,level);
+                amount.SetHint(d.ceiling<=0?null:r<=0?"La marque devrait accepter ces conditions.":"Au-delà de son budget : contre-proposition probable, risque de retrait "+(r*100).ToString("0")+" %.",d.ceiling<=0?null:r<=0?"ok":"warn");}
             amount.RegisterValueChangedCallback(_=>Refresh());years.RegisterValueChangedCallback(_=>Refresh());title.RegisterValueChangedCallback(_=>Refresh());
             europe.RegisterValueChangedCallback(_=>Refresh());survival.RegisterValueChangedCallback(_=>Refresh());exclusive.RegisterValueChangedCallback(_=>Refresh());Refresh();
             var actions=Row(box,"inbox-thread-actions");actions.style.flexWrap=Wrap.Wrap;
-            var negotiate=Button(actions,"Proposer",()=>RunDecision(()=>Career.NegotiateSponsor(index,amount.value,years.value,title.value,europe.value,survival.value,exclusive.value)));negotiate.name="sponsor-negotiate-"+index;
+            var negotiate=Button(actions,"Proposer",()=>RunDecision(()=>Career.NegotiateSponsor(index,amount.value,years.intValue,title.value,europe.value,survival.value,exclusive.value)));negotiate.name="sponsor-negotiate-"+index;
             negotiate.SetEnabled(Career.life.day>=d.counterDay);if(Career.life.day<d.counterDay)Text(box,"Réponse reçue : nouvelle proposition possible dans "+(d.counterDay-Career.life.day)+" j.","footnote");
             if(d.status=="accepted"||d.status=="counter"){var sign=Button(actions,"Signer à "+Money(d.asking)+" / an",()=>RunDecision(()=>Career.SignSponsor(index)));sign.AddToClassList("primary");sign.name="sponsor-sign-"+index;}
             var decline=Button(actions,"Refuser",()=>RunDecision(()=>Career.DeclineSponsor(index)));decline.name="sponsor-decline-"+index;
