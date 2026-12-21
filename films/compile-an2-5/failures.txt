@@ -1,0 +1,10 @@
+# 3 tests en échec
+## Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(30)
+  msg: Le regard est visible par rapport au calque coupé (avec 26.1, sans -21.1, direction 63.4) Expected: greater than 33.5880127f But was: 26.1357594f
+  at: at Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet (System.Int32 fps) [ @EditMode/LifeMotionTests.cs:50
+## Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(60)
+  msg: Le regard est visible par rapport au calque coupé (avec 26.1, sans -21.1, direction 63.4) Expected: greater than 33.5880127f But was: 26.1357594f
+  at: at Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet (System.Int32 fps) [ @EditMode/LifeMotionTests.cs:50
+## Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet(120)
+  msg: Le regard est visible par rapport au calque coupé (avec 26.1, sans -21.1, direction 63.4) Expected: greater than 33.5880127f But was: 26.1357498f
+  at: at Touchline.Tests.LifeMotionTests.StandingPlayerLooksTowardTheBallContinuouslyWithoutMovingTheFeet (System.Int32 fps) [ @EditMode/LifeMotionTests.cs:50
