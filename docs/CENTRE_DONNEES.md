@@ -97,6 +97,15 @@ Indices de jeu calculés depuis les règles et les données du jeu ; aucun diagn
 - **Classement** : joueurs des autres clubs, filtrables par poste, âge maximal et valeur maximale, triés par rendement/prix, note ajustée, buts, passes clés ou tacles par 90 min ; 30 lignes. Lignes des autres clubs estimées à partir des scores (pas du moteur), signalé à l'écran. Suivi par `ToggleFavourite`, passage au mercato par l'écran Recrutement existant.
 - **Comparateur** : deux joueurs du classement côte à côte, meilleure valeur de chaque ligne en vert.
 
+## Formules (lot 6, Tendances et Export)
+
+- **Séries cumulées** : points réels, points attendus (voir lot 1), différence de buts et différence de xG, match après match, championnat de la saison choisie ; le point 0 précède le premier match.
+- **Projection de fin de saison** : `points actuels + matchs restants x rythme`. Les points et matchs restants viennent du classement et du calendrier du championnat. Rythme = points par match réels ; dès 5 matchs de championnat analysés, moyenne à parts égales des points réels et des points attendus par match.
+- **Fourchette** : `projection +- 1,28 x ecart-type x racine(matchs restants)`, bornée entre les points actuels et le maximum possible. Écart-type des points par match mesuré sur vos matchs (dès 8 matchs), sinon 1,2. La fourchette suppose des matchs indépendants et ne simule pas les autres clubs.
+- **Comparaison à l'objectif** : total du club classé à la place visée par le conseil, rapporté à une saison complète au rythme actuel de ce club (`points / matchs joués x (matchs joués + vos matchs restants)`). L'objectif lui-même est lu, jamais créé.
+- **Domicile et extérieur** : points par match réels et attendus, xG pour et contre moyens, séparés selon le lieu.
+- **Export** : image PNG 1080x1350 du bilan filtré (ShareImage, feuille de partage Android) ; CSV d'un match par ligne (séparateur point-virgule, décimale virgule, UTF-8 avec marque), copié dans le presse-papiers ou enregistré dans le dossier de partage de l'application.
+
 ## Taille de sauvegarde
 
 Par match : environ 40 entiers et deux courtes chaînes (tirs, duos). Détail des tirs et duos conservé pour 2 saisons, cumuls joueurs pour 3 saisons, 400 lignes au plus. Mesures dans la PR.

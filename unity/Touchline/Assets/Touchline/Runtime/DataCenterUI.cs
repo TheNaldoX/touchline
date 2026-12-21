@@ -12,7 +12,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string dataSection="Équipe",dataComp="";int dataSeason=-1,dataLast;bool dataShowTheirShots;
-        static readonly string[] DataSections={"Équipe","Joueur","Santé","Adversaire","Après-match","Recrutement"};string dataPlayerId,dataMatchKey,dataScoutId,dataScoutGroup="",dataScoutSort="gap",dataCompareA,dataCompareB;int dataScoutAge;long dataScoutValue;
+        static readonly string[] DataSections={"Équipe","Joueur","Santé","Adversaire","Après-match","Recrutement","Tendances","Export"};string dataPlayerId,dataMatchKey,dataScoutId,dataScoutGroup="",dataScoutSort="gap",dataCompareA,dataCompareB;int dataScoutAge;long dataScoutValue;
 
         void DataCenterPage()
         {
@@ -26,6 +26,8 @@ namespace Touchline
             if(dataSection=="Santé"){DataHealth(s);return;}
             if(dataSection=="Adversaire"){DataOpponent(s);return;}
             if(dataSection=="Recrutement"){DataRecruitment(s);return;}
+            if(dataSection=="Tendances"){DataTrends(s,state);return;}
+            if(dataSection=="Export"){DataExport(s,state);return;}
             if(dataSection=="Après-match"){DataPostMatch(s,state);return;}
             DataFilters(s,seasons);
             var records=TeamAnalytics.Filter(state.matches,dataSeason,dataComp,dataLast,Career.IsLeagueCompetitionId);
@@ -327,6 +329,68 @@ namespace Touchline
                 Button(cmp,"Vider le comparateur",()=>{dataCompareA=null;dataCompareB=null;Build();}).AddToClassList("dc-chip");
                 Text(cmp,"En vert : la meilleure valeur de chaque ligne (pour l’âge et la valeur, la plus basse).","dc-help");
             }
+        }
+
+        // ---- Sections Tendances et Export ----
+        void DataTrends(VisualElement s,DataCenterState state)
+        {
+            var proj=Career.BuildSeasonProjection();
+            var league=TeamAnalytics.Filter(state.matches,Career.world.year,"L",0,Career.IsLeagueCompetitionId);
+            var card=SectionCard(s,"Projection de fin de saison",name:"data-projection");
+            if(!proj.available)Text(card,"Aucun match de championnat joué cette saison : la projection apparaît après la première journée.","empty-state").name="data-empty";
+            else{
+                KeyValue(card,"Classement actuel",proj.rank+"e · "+proj.points+" pts en "+proj.played+" matchs");
+                KeyValue(card,"Rythme retenu",F2(proj.rate)+" pts par match"+(proj.usesExpected?" (réel "+F2(proj.ppg)+", attendu "+F2(proj.xPpg)+")":" (réel seul, trop peu de matchs analysés)"));
+                KeyValue(card,"Total projeté",Mathf.RoundToInt(proj.projected)+" pts ("+Mathf.RoundToInt(proj.low)+" à "+Mathf.RoundToInt(proj.high)+")",ToneLime);
+                KeyValue(card,"Matchs restants",proj.remaining.ToString());
+                if(proj.targetRank>0){
+                    KeyValue(card,"Objectif du conseil",proj.targetRank+"e place");
+                    if(proj.targetPace>=0){bool ahead=proj.projected>=proj.targetPace;KeyValue(card,"Club classé à l’objectif, au rythme actuel",Mathf.RoundToInt(proj.targetPace)+" pts",ahead?ToneLime:ToneOrange);
+                        Text(card,ahead?"Au rythme actuel, vous finissez devant le total du club classé à votre objectif.":"Au rythme actuel, vous finissez derrière le total du club classé à votre objectif.","dc-help");}
+                }
+                Text(card,"Total projeté : points actuels plus matchs restants fois le rythme retenu. Rythme : moyenne des points réels et des points attendus par match (dès 5 matchs analysés). Fourchette : 80 % des cas si les points par match varient comme sur vos matchs (écart-type "+F2(proj.sd)+"). Les résultats des autres clubs ne sont pas simulés.","dc-help");
+            }
+            if(league.Count==0){Text(s,"Aucun match de championnat analysé cette saison pour les courbes.","empty-state").name="data-trend-empty";return;}
+            var t=SeasonTrends.Cumulative(league);var (main,aside)=SplitColumns(s,"data-columns");
+            var pts=SectionCard(main,"Points cumulés et points attendus",name:"data-trend-points");
+            var c1=new LineChartElement();c1.name="data-trend-points-chart";c1.SetSeries(Mathf.Max(t.points[t.matches],t.expected[t.matches])*1.1f+1,(t.points,LineChartElement.Us),(t.expected,LineChartElement.Them));pts.Add(c1);
+            Text(pts,"Vert : points obtenus. Orange : points que valaient vos occasions. Si le vert passe au-dessus de l’orange, l’équipe a eu de la réussite et le rythme risque de baisser.","dc-help");
+            KeyValue(pts,"Réel moins attendu",(t.points[t.matches]-t.expected[t.matches]>=0?"+":"")+F1(t.points[t.matches]-t.expected[t.matches])+" pts",t.points[t.matches]>=t.expected[t.matches]?ToneLime:ToneOrange);
+            var xg=SectionCard(main,"Danger créé moins danger concédé, cumulé",name:"data-trend-xg");
+            var c2=new LineChartElement();c2.name="data-trend-xg-chart";float lo=Mathf.Min(0,t.xgDiff.Min()),hi=Mathf.Max(.5f,t.xgDiff.Max());c2.SetSeries(hi-lo,(t.xgDiff.Select(v=>v-lo).ToArray(),LineChartElement.Us));xg.Add(c2);
+            Text(xg,"Somme des xG pour moins xG contre, match après match (échelle de "+F1(lo)+" à "+F1(hi)+"). Une courbe qui monte : l’équipe domine le jeu même si le score ne suit pas.","dc-help");
+            var ha=SectionCard(aside,"Domicile et extérieur",name:"data-trend-split");
+            foreach(var home in new[]{true,false}){var sp=SeasonTrends.Split(league,home);
+                KeyValue(ha,home?"Domicile":"Extérieur",sp.matches==0?"aucun match":F2(sp.Ppg)+" pts/match · attendu "+F2(sp.XPpg)+" · xG "+F2(sp.xgF/sp.matches)+"-"+F2(sp.xgA/sp.matches));}
+            Text(ha,"Points par match réels, puis attendus, puis xG pour et contre moyens.","dc-help");
+        }
+
+        void DataExport(VisualElement s,DataCenterState state)
+        {
+            var records=TeamAnalytics.Filter(state.matches,dataSeason,dataComp,dataLast,Career.IsLeagueCompetitionId);
+            DataFilters(s,state.matches.Select(r=>r.season).Distinct().Concat(new[]{Career.world.year}).Distinct().OrderByDescending(x=>x).ToList());
+            var card=SectionCard(s,"Exporter vos données",name:"data-export");
+            Text(card,records.Count+" match(s) selon les filtres ci-dessus.","dc-help").name="data-export-count";
+            if(records.Count==0){Text(card,"Rien à exporter pour ces filtres.","empty-state");return;}
+            Button(card,"Partager le bilan en image",()=>DataShareImage(records)).name="data-export-image";
+            Button(card,"Copier le tableau (CSV)",()=>{GUIUtility.systemCopyBuffer=DataCsv(records);Message("Tableau copié ("+records.Count+" lignes).");}).name="data-export-copy";
+            Button(card,"Enregistrer le fichier CSV",()=>{try{var dir=System.IO.Path.Combine(Application.persistentDataPath,"partages");System.IO.Directory.CreateDirectory(dir);var path=System.IO.Path.Combine(dir,"donnees-"+Career.world.year+".csv");System.IO.File.WriteAllText(path,DataCsv(records),new System.Text.UTF8Encoding(true));Message("Fichier enregistré : "+path);}catch(Exception e){Message("Enregistrement impossible : "+e.Message);}}).name="data-export-file";
+            Text(card,"CSV : un match par ligne, séparateur point-virgule, décimale virgule, encodage UTF-8 avec marque : il s’ouvre directement dans un tableur en français. Colonnes : "+string.Join(", ",SeasonTrends.CsvColumns)+".","dc-help");
+        }
+        string DataCsv(List<DataMatchRecord> records)=>SeasonTrends.MatchesCsv(records,id=>ClubName(id),id=>Career.CompetitionName(Database,id));
+        void DataShareImage(List<DataMatchRecord> records)
+        {
+            var t=TeamAnalytics.Aggregate(records);string club=ClubName(Career.club);var form=TeamAnalytics.FormLetters(records,TeamAnalytics.FormShort);
+            ShareCard("donnees-"+Career.world.year,club+" · bilan data",root=>{
+                var frame=ShareFrame(root,"Centre des données · "+records.Count+" matchs",club);
+                var main=SharePanel(frame);ShareText(main,"Points réels / attendus",34,ShareImage.Muted);ShareText(main,t.points+" / "+F1(t.xPoints),120,ShareImage.Accent,true);
+                ShareStat(main,"Bilan",t.won+" V · "+t.drawn+" N · "+t.lost+" D");ShareStat(main,"Buts",t.gf+" – "+t.ga);ShareStat(main,"xG pour / contre",F1(t.xgF)+" / "+F1(t.xgA));
+                var style=SharePanel(frame);ShareText(style,"Style de jeu",34,ShareImage.Muted);
+                ShareStat(style,"Possession",Mathf.RoundToInt(t.possession)+" %");ShareStat(style,"PPDA",t.hasPpdaF?F1(t.ppdaF):"n.d.");ShareStat(style,"Inclinaison du terrain",t.hasTilt?Mathf.RoundToInt(t.tilt*100)+" %":"n.d.");
+                ShareStat(style,"Tirs / cadrés par match",F1(t.shotsF)+" / "+F1(t.sotF));
+                var f=SharePanel(frame);ShareText(f,"Cinq derniers matchs",34,ShareImage.Muted);ShareText(f,string.Join("  ",form),64,ShareImage.Text,true);
+                ShareFooter(frame);
+            });
         }
     }
 }
