@@ -107,6 +107,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-press-interview-",StringComparison.Ordinal))return BuildPressInterviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-tactics-redesign",StringComparison.Ordinal))return BuildTacticsRedesignSteps();
             if(Path.GetFileName(Output).StartsWith("ui-match-story",StringComparison.Ordinal))return BuildMatchStorySteps();
+            if(Path.GetFileName(Output).StartsWith("ui-donnees",StringComparison.Ordinal))return BuildDataCenterSteps();
             if(Path.GetFileName(Output).StartsWith("ui-ux",StringComparison.Ordinal))return BuildUxSteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
@@ -718,6 +719,26 @@ namespace Touchline.Editor
                 list.Add(()=>{if(Root.Q("match-shot-map")==null||Root.Q("match-heat-map")==null)throw new Exception("Cartes absentes");Capture(screen.tag+"-cartes");Call("CloseModal");});
                 list.Add(()=>{SetField("matchAnalysisTab","Cartes");Call("MatchAnalysis");var tab=Root.Q("match-motm");tab?.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(Root.Q("match-heat-map"));});
                 list.Add(()=>{Capture(screen.tag+"-zones");Call("CloseModal");});
+            }
+            return list;
+        }
+        // Centre des données : six matchs réels du moteur enregistrés comme en jeu, puis l'écran Données plié et déplié (haut, tirs, chaleur et réseau).
+        static List<Action> BuildDataCenterSteps()
+        {
+            audit.AppendLine("Parcours ciblé : Centre des données, section Équipe, deux résolutions natives.");
+            var list=new List<Action>();
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var state=c.DataState();
+                var opponents=App.Database.clubs.Where(x=>x.playable&&x.id!=c.club).Take(3).Select(x=>x.id).ToList();
+                for(int i=0;i<6;i++){var opponent=opponents[i%opponents.Count];var sim=MatchSimulation.Create(App.Database,c,opponent,(uint)(731+i),360);sim.PlayToEnd();
+                    state.matches.Add(DataCenter.Build(sim.State,c.world.year,c.life.day+i,i%3==2?"cup":c.world.divisions.First(d=>d.clubs.Contains(c.club)).id,opponent,i%2==0));DataCenter.AddPlayers(state,sim.State.data,c.world.year);}
+                audit.AppendLine("Matchs enregistrés : "+state.matches.Count+", cumuls joueurs : "+state.players.Count);});
+            foreach(var s in Screens){var screen=s;
+                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Données");});
+                list.Add(()=>{if(Root.Q("data-team-stats")==null)throw new Exception("Section Équipe absente");Capture(screen.tag+"-donnees-haut");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-shots"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-tirs");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-heat"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-chaleur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-network"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-reseau");Click("data-last-5");});
+                list.Add(()=>{Capture(screen.tag+"-donnees-5-derniers");Call("Navigate","Club");});
             }
             return list;
         }

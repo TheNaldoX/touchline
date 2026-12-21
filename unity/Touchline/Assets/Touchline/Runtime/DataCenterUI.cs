@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UIElements;
+using Touchline.Core;
+
+namespace Touchline
+{
+    // Centre des données : écran « Données » du menu Équipe. Lot 1 : section Équipe (xG, points attendus, pressing, inclinaison, tirs, phases arrêtées, chaleur, passes).
+    // Tout est calculé depuis DataMatchRecord / DataPlayerSeason (voir docs/CENTRE_DONNEES.md) ; aucun chiffre n'est inventé.
+    public sealed partial class TouchlineApp
+    {
+        string dataSection="Équipe",dataComp="";int dataSeason=-1,dataLast;bool dataShowTheirShots;
+        static readonly string[] DataSections={"Équipe"};
+
+        void DataCenterPage()
+        {
+            var s=Scroll(content);s.name="data-workspace";Heading(s,"Centre des données");
+            if(Career.world==null){Text(s,"Le Centre des données s’ouvre avec une carrière en cours.","empty-state");return;}
+            var state=Career.DataState();var seasons=state.matches.Select(r=>r.season).Distinct().OrderByDescending(x=>x).ToList();
+            if(!seasons.Contains(Career.world.year))seasons.Insert(0,Career.world.year);
+            if(dataSeason<0||!seasons.Contains(dataSeason))dataSeason=Career.world.year;
+            Text(s,ClubName(Career.club)+" · matchs officiels analysés par le moteur ; amicaux exclus. Les autres clubs ne sont pas joués par le moteur, leurs données détaillées n’existent pas.","dc-help");
+            TabStrip(s,DataSections,dataSection,k=>{dataSection=k;Build();},"data-section-");
+            DataFilters(s,seasons);
+            var records=TeamAnalytics.Filter(state.matches,dataSeason,dataComp,dataLast,Career.IsLeagueCompetitionId);
+            if(records.Count==0){Text(s,"Aucun match analysé pour ces filtres. Les données s’enregistrent à chaque match officiel joué.","empty-state").name="data-empty";return;}
+            DataTeam(s,records,state);
+        }
+
+        VisualElement DataChipRow(VisualElement parent,string name){var row=new VisualElement();row.AddToClassList("dc-filters");row.name=name;parent.Add(row);return row;}
+        void DataChip(VisualElement row,string text,bool active,Action pick,string name){var b=Button(row,text,()=>{pick();Build();});b.AddToClassList("dc-chip");b.EnableInClassList("active",active);b.name=name;}
+        void DataFilters(VisualElement s,List<int> seasons)
+        {
+            var row=DataChipRow(s,"data-filters");
+            foreach(var y in seasons.Take(5)){var yy=y;DataChip(row,y+"–"+(y+1),dataSeason==y,()=>dataSeason=yy,"data-season-"+y);}
+            var row2=DataChipRow(s,"data-filters-2");
+            foreach(var (label,key) in new[]{("Toutes compétitions",""),("Championnat","L"),("Coupes","C")}){var k=key;DataChip(row2,label,dataComp==key,()=>dataComp=k,"data-comp-"+(key==""?"all":key));}
+            foreach(var (label,n) in new[]{("Saison",0),("10 derniers",10),("5 derniers",5)}){var nn=n;DataChip(row2,label,dataLast==n,()=>dataLast=nn,"data-last-"+n);}
+        }
+        static string F1(float v)=>v.ToString("0.0",French);
+        static string F2(float v)=>v.ToString("0.00",French);
+
+        void DataTeam(VisualElement s,List<DataMatchRecord> records,DataCenterState state)
+        {
+            var t=TeamAnalytics.Aggregate(records);
+            StatStrip(s,"data-team-stats",("Matchs",t.matches.ToString(),null),("Points",t.points+" ("+F1(t.xPoints)+" att.)",t.LuckPoints>=0?ToneLime:ToneOrange),("xG pour",F2(t.xgF/t.matches),ToneLime),("xG contre",F2(t.xgA/t.matches),ToneBlue),("Possession",Mathf.RoundToInt(t.possession)+" %",null));
+            if(t.matches<TeamAnalytics.MinMatchesForRate)Text(s,"Moins de "+TeamAnalytics.MinMatchesForRate+" matchs : ces moyennes bougent beaucoup d’un match à l’autre.","dc-help");
+            var (main,aside)=SplitColumns(s,"data-columns");
+
+            var form=SectionCard(main,"Forme et chance",name:"data-form");
+            FormChips(form,TeamAnalytics.FormLetters(records,TeamAnalytics.FormShort));
+            KeyValue(form,"Sur 5 matchs",FormGuide.Summary(TeamAnalytics.FormLetters(records,TeamAnalytics.FormShort)));KeyValue(form,"Sur 10 matchs",FormGuide.Summary(TeamAnalytics.FormLetters(records,TeamAnalytics.FormLong)));
+            KeyValue(form,"Points réels / attendus",t.points+" / "+F1(t.xPoints),t.LuckPoints>=0?ToneLime:ToneOrange);
+            KeyValue(form,"Chance (points)",(t.LuckPoints>=0?"+":"")+F1(t.LuckPoints),t.LuckPoints>=0?ToneLime:ToneOrange);
+            KeyValue(form,"Buts marqués / encaissés",t.gf+" / "+t.ga);KeyValue(form,"xG pour / contre",F1(t.xgF)+" / "+F1(t.xgA));
+            Text(form,"Points attendus : ce que les occasions créées et concédées valaient sur chaque match. Un écart positif veut dire que l’équipe a eu de la réussite, négatif qu’elle en a manqué ; il tend à s’effacer avec le temps.","dc-help");
+
+            var trend=SectionCard(main,"xG pour moins xG contre, match par match",name:"data-trend");
+            var window=records.Skip(Math.Max(0,records.Count-20)).ToList();
+            BarChart(trend,"data-trend-chart",window.Select(r=>r.xgF-r.xgA).ToList(),window.Select((r,i)=>(i+1).ToString()).ToList());
+            Text(trend,"Une barre verte : l’équipe a créé plus de danger qu’elle n’en a concédé. Rouge : l’inverse. 20 derniers matchs du filtre, du plus ancien au plus récent.","dc-help");
+
+            var press=SectionCard(main,"Pressing et territoire",name:"data-press");
+            KeyValue(press,"PPDA (notre pressing)",t.hasPpdaF?F1(t.ppdaF):"n.d.");KeyValue(press,"PPDA adverse (leur pressing)",t.hasPpdaA?F1(t.ppdaA):"n.d.");
+            KeyValue(press,"Inclinaison du terrain",t.hasTilt?Mathf.RoundToInt(t.tilt*100)+" %":"n.d.");KeyValue(press,"Récupérations hautes / match",F1(t.highRecF));KeyValue(press,"Passes progressives / match",F1(t.progressiveF));
+            KeyValue(press,"Hauteur du bloc depuis notre but",t.lineF>0?F1(t.lineF)+" m":"n.d.");
+            Text(press,"PPDA : passes réussies que l’adversaire enchaîne dans ses 60 % de terrain pour chacune de nos actions défensives dans cette zone. Plus il est bas, plus le pressing est intense. Inclinaison : part des passes réussies dans le dernier tiers, 50 % = équilibre.","dc-help");
+
+            var shots=SectionCard(main,"Tirs et qualité des occasions",name:"data-shots");
+            KeyValue(shots,"Tirs / cadrés (pour)",F1(t.shotsF)+" / "+F1(t.sotF));KeyValue(shots,"Tirs / cadrés (contre)",F1(t.shotsA)+" / "+F1(t.sotA));
+            KeyValue(shots,"xG par tir (pour)",t.shotsF>0?F2(t.xgF/t.matches/t.shotsF):"n.d.");
+            var ours=TeamAnalytics.Shots(records,0);var theirs=TeamAnalytics.Shots(records,1);
+            if(ours.Count==0&&theirs.Count==0)Text(shots,"Le détail des tirs est conservé pour les "+DataCenter.ShotDetailSeasons+" dernières saisons.","dc-help");
+            else{
+                var chips=DataChipRow(shots,"data-shot-chips");DataChip(chips,"Nos tirs",!dataShowTheirShots,()=>dataShowTheirShots=false,"data-shots-ours");DataChip(chips,"Tirs adverses",dataShowTheirShots,()=>dataShowTheirShots=true,"data-shots-theirs");
+                var list=dataShowTheirShots?theirs:ours;DataShotMap(shots,list);
+                var zones=TeamAnalytics.ZoneStats(list);for(int i=0;i<zones.Length;i++)if(zones[i].shots>0)KeyValue(shots,TeamAnalytics.ZoneLabels[i],zones[i].shots+" tirs · "+F2(zones[i].xg)+" xG · "+zones[i].goals+" buts");
+            }
+
+            var sp=SectionCard(aside,"Phases arrêtées",name:"data-setpieces");
+            KeyValue(sp,"Corners pour / contre",records.Sum(r=>r.cornersF)+" / "+records.Sum(r=>r.cornersA));
+            KeyValue(sp,"Danger créé (xG, corner, coup franc, touche)",F2(records.Sum(r=>r.spXgF))+" xG · "+records.Sum(r=>r.spShotsF)+" tirs",ToneLime);
+            KeyValue(sp,"Danger concédé",F2(records.Sum(r=>r.spXgA))+" xG · "+records.Sum(r=>r.spShotsA)+" tirs",ToneOrange);
+            Text(sp,"Tirs pris dans les 12 secondes qui suivent un corner, un coup franc ou une touche ; penalties exclus.","dc-help");
+
+            var tr=SectionCard(aside,"Transitions et jeu direct",name:"data-transitions");
+            KeyValue(tr,"Ballons récupérés en mode contre-attaque (nous) / match",F1(t.countersF));KeyValue(tr,"Ballons récupérés en mode contre-attaque (eux) / match",F1(t.countersA));
+            KeyValue(tr,"Centres (pour / contre)",records.Sum(r=>r.crossesF)+" / "+records.Sum(r=>r.crossesA));KeyValue(tr,"Passes en profondeur (pour / contre)",records.Sum(r=>r.throughF)+" / "+records.Sum(r=>r.throughA));
+            KeyValue(tr,"Fautes (pour / contre)",records.Sum(r=>r.foulsF)+" / "+records.Sum(r=>r.foulsA));KeyValue(tr,"Hors-jeu (pour / contre)",records.Sum(r=>r.offsidesF)+" / "+records.Sum(r=>r.offsidesA));
+            Text(tr,"Mode contre-attaque : récupérations d’une équipe dont la consigne de contre-attaque est active (le compteur du moteur ne vérifie pas que le bloc adverse est dépassé). Une passe en profondeur vise l’espace derrière la défense.","dc-help");
+
+            DataHeat(aside,state);DataNetwork(aside,records);
+        }
+
+        void DataShotMap(VisualElement parent,List<ShotRow> list)
+        {
+            var pitch=MapPitch(parent,"data-shot-map");
+            foreach(var sh in list){
+                var dot=new VisualElement{pickingMode=PickingMode.Ignore};dot.AddToClassList("map-shot");dot.AddToClassList(dataShowTheirShots?"map-shot-theirs":"map-shot-ours");
+                dot.AddToClassList("map-shot-"+(sh.outcome=='G'?"goal":sh.outcome=='S'?"save":sh.outcome=='W'?"post":"miss"));
+                float size=10+Mathf.Clamp(sh.xg,0,.8f)*30f;dot.style.width=size;dot.style.height=size;dot.style.borderTopLeftRadius=size/2;dot.style.borderTopRightRadius=size/2;dot.style.borderBottomLeftRadius=size/2;dot.style.borderBottomRightRadius=size/2;
+                dot.style.left=Length.Percent(sh.u*100);dot.style.top=Length.Percent(sh.v*100);dot.style.translate=new Translate(Length.Percent(-50),Length.Percent(-50));pitch.Add(dot);
+            }
+            Text(parent,list.Count+" tirs. Attaque vers la droite. Plein : but · anneau : arrêté ou poteau · pâle : non cadré ou contré. La taille suit le xG de l’occasion.","dc-help");
+        }
+
+        void DataHeat(VisualElement parent,DataCenterState state)
+        {
+            var card=SectionCard(parent,"Carte de chaleur de l’équipe",name:"data-heat");
+            var cells=new int[MatchDataCapture.Cells];int matches=0;
+            foreach(var p in state.players.Where(p=>p.season==dataSeason)){for(int i=0;i<cells.Length;i++)cells[i]+=p.cells[i];matches=Math.Max(matches,p.matches);}
+            int peak=cells.Length==0?0:cells.Max();
+            if(peak<=0){Text(card,"Pas encore de positions relevées pour cette saison.","muted");return;}
+            var pitch=MapPitch(card,"data-heat-map");
+            for(int row=0;row<MatchDataCapture.Rows;row++)for(int col=0;col<MatchDataCapture.Cols;col++){
+                int v=cells[row*MatchDataCapture.Cols+col];if(v*10<peak)continue;
+                var cell=new VisualElement{pickingMode=PickingMode.Ignore};cell.AddToClassList("map-heat");
+                cell.style.left=Length.Percent(col*100f/MatchDataCapture.Cols);cell.style.top=Length.Percent(row*100f/MatchDataCapture.Rows);cell.style.width=Length.Percent(100f/MatchDataCapture.Cols);cell.style.height=Length.Percent(100f/MatchDataCapture.Rows);
+                cell.style.backgroundColor=new Color(.95f,.55f,.25f,.12f+.6f*Mathf.Pow((float)v/peak,1.4f));pitch.Add(cell);
+            }
+            Text(card,"Où les joueurs se tiennent, ballon en jeu (un relevé par seconde). Attaque vers la droite. Saison entière, tous les matchs analysés.","dc-help");
+        }
+
+        void DataNetwork(VisualElement parent,List<DataMatchRecord> records)
+        {
+            var card=SectionCard(parent,"Réseau de passes",name:"data-network");
+            var totals=new Dictionary<(string,string),int>();
+            foreach(var r in records)foreach(var l in DataCenter.ParseLinks(r.links)){var key=(l.from,l.to);totals.TryGetValue(key,out int c);totals[key]=c+l.count;}
+            if(totals.Count==0){Text(card,"Le réseau de passes est conservé pour les "+DataCenter.ShotDetailSeasons+" dernières saisons.","muted");return;}
+            foreach(var kv in totals.OrderByDescending(k=>k.Value).Take(8)){
+                string a=kv.Key.Item1,b=kv.Key.Item2;var pa=Database.Find(a);var pb=Database.Find(b);
+                var row=Row(card,"tl-kv");var from=Button(row,pa?.name??a,()=>PlayerProfile(a,()=>Navigate("Données"),"Retour aux données"));from.AddToClassList("dc-chip");
+                Text(row,"→","tl-kv-label");var to=Button(row,pb?.name??b,()=>PlayerProfile(b,()=>Navigate("Données"),"Retour aux données"));to.AddToClassList("dc-chip");Text(row,kv.Value.ToString(),"tl-kv-value");
+            }
+            Text(card,"Les 8 duos qui s’échangent le plus de passes réussies (de → vers). Touchez un nom pour ouvrir la fiche.","dc-help");
+        }
+    }
+}
