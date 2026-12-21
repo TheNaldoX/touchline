@@ -25,6 +25,8 @@ namespace Touchline.Core
         public string recommendedLabel="Proposition";
         public bool relativePresets=true;       // puces « -10 % » et « +10 % » autour du repère (euros seulement)
         public bool maxPreset=true;             // puce « Max » (euros seulement)
+        public bool proportional;               // Count : pas proportionnel à l'ordre de grandeur comme les euros (capacité d'un stade)
+        public string[] labels;                 // textes des valeurs min, min+1, ... (échelle nommée : mentalité)
         public readonly List<NumberPreset> extraPresets=new List<NumberPreset>();
 
         public NumberSpec(NumberUnit unit,long min,long max)
@@ -44,6 +46,11 @@ namespace Touchline.Core
         public NumberSpec Preset(string label,long value){extraPresets.Add(new NumberPreset(label,value));return this;}
         public NumberSpec NoRelative(){relativePresets=false;return this;}
         public NumberSpec NoMax(){maxPreset=false;return this;}
+        public NumberSpec Proportional(){proportional=true;return this;}
+        public NumberSpec WithLabels(params string[] names){labels=names;return this;}
+
+        // Pas et valeurs rondes calculés sur une grille absolue (0, 100, 200...) plutôt que depuis le minimum.
+        public bool AutoGrid=>step==0&&(unit==NumberUnit.Euro||proportional);
 
         public long Clamp(long value)=>value<min?min:value>max?max:value;
         public bool InRange(long value)=>value>=min&&value<=max;

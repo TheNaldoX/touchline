@@ -190,6 +190,15 @@ namespace Touchline.Tests
             Assert.AreEqual(1000000,NumberStepping.NiceCeiling(1000000));Assert.AreEqual(2000000,NumberStepping.NiceCeiling(1000001));Assert.AreEqual(5000000,NumberStepping.NiceCeiling(3015738));
             Assert.AreEqual(10000000,NumberStepping.NiceCeiling(5000001));Assert.GreaterOrEqual(NumberStepping.NiceCeiling(long.MaxValue/3),long.MaxValue/3);
         }
+        [Test] public void NamedScaleAndProportionalCounts()
+        {
+            var mentality=NumberSpec.Count(0,4).WithLabels("Très défensive","Défensive","Équilibrée","Offensive","Très offensive");
+            Assert.AreEqual("Équilibrée",NumberFormatFr.Format(2,mentality));Assert.AreEqual("Très offensive",NumberFormatFr.Format(4,mentality));Assert.AreEqual("7",NumberFormatFr.Format(7,mentality));
+            var seats=NumberSpec.Count(0,120000,"places").Proportional();
+            Assert.AreEqual("15"+N+"000"+N+"places",NumberFormatFr.Format(15000,seats));
+            Assert.AreEqual(16000,NumberStepping.Advance(15000,true,seats));Assert.AreEqual(14000,NumberStepping.Advance(15000,false,seats));
+            Assert.AreEqual(15000,NumberStepping.Snap(15020,seats));
+        }
         [Test] public void SpecRejectsInvertedBounds()
         {
             Assert.Throws<System.ArgumentException>(()=>NumberSpec.Euro(10,5));

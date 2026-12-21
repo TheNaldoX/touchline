@@ -12,6 +12,7 @@ namespace Touchline.Core
         public static string Format(long value,NumberSpec spec)
         {
             if(value==0&&!string.IsNullOrEmpty(spec.zeroText))return spec.zeroText;
+            if(spec.labels!=null&&value>=spec.min&&value-spec.min<spec.labels.Length)return spec.labels[(int)(value-spec.min)];
             return FormatPlain(value,spec);
         }
 

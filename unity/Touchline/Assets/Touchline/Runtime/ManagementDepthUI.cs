@@ -111,8 +111,8 @@ namespace Touchline
         void SigningPromiseDialog(string id,string name)
         {
             var panel=Modal("Promettre un renfort");Text(panel,name+" attend un joueur à son poste. Sans arrivée conforme d’ici six semaines, la promesse est rompue.","muted");
-            var group=new DropdownField("Poste",new List<string>{"GK","DF","MF","FW"},2);group.style.minHeight=48;panel.Add(group);var rating=new IntegerField("Note minimale"){value=70};panel.Add(rating);
-            Button(panel,"Promettre",()=>{CloseModal();RunDecision(()=>Career.MakePromise(Database,id,PromiseKinds.Signing,rating.value,group.value));});
+            var group=new DropdownField("Poste",new List<string>{"GK","DF","MF","FW"},2);group.style.minHeight=48;panel.Add(group);var rating=new NumberField("Note minimale du renfort",NumberSpec.Count(50,95)){value=70,name="promise-min-rating"};panel.Add(rating);
+            Button(panel,"Promettre",()=>{CloseModal();RunDecision(()=>Career.MakePromise(Database,id,PromiseKinds.Signing,rating.intValue,group.value));});
         }
         void LockerPress(VisualElement s)
         {

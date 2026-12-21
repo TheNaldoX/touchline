@@ -113,11 +113,11 @@ namespace Touchline
             int maxYears=d.slot==SponsorSlots.Naming?10:5;
             var years=new NumberField("Durée du contrat",NumberSpec.Years(1,maxYears)).Segmented();years.value=Math.Max(1,Math.Min(maxYears,d.years));years.name="sponsor-years-"+index;box.Add(years);
             int level=SponsorMarket.ClubLevel(Career.life.revenue,Career.life.reputation);
-            NumberField Bonus(string label,long current,float chance,string when,string key)
+            NumberField Bonus(string label,long current,float chance,string occasion,string key)
             {
                 var spec=NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(annualCap,current))).Zero("Aucun");if(current>0)spec.Recommend(current,"Proposition");
                 var f=new NumberField(label,spec).PercentOf(()=>amount.value);f.value=current;f.name="sponsor-bonus-"+key+"-"+index;box.Add(f);
-                void Hint(){f.SetHint(f.value<=0?"Aucun versement.":"Versé "+when+". Chance estimée pour votre niveau de club : "+(chance*100).ToString("0")+" %, coût attendu "+Money((long)(f.value*chance))+".");}
+                void Hint(){f.SetHint(f.value<=0?"Aucun versement.":"Versé "+occasion+". Chance estimée pour votre niveau de club : "+(chance*100).ToString("0")+" %, coût attendu "+Money((long)(f.value*chance))+".");}
                 f.RegisterValueChangedCallback(_=>Hint());Hint();return f;
             }
             var title=Bonus("Bonus titre",d.bonusTitle,SponsorMarket.TitleChance(level),"si vous êtes champion","title");

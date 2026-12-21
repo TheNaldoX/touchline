@@ -18,7 +18,7 @@ namespace Touchline
         NumberSpec percentSpec;
         Func<long> percentBase;
         string percentBaseName="du montant";
-        bool percentMode,segmented,editing;
+        bool percentMode,segmented,fillSegments,editing;
         string hintText,hintTone;
 
         VisualElement body,modeRow,stepRow,valueBox,editRow,sliderBlock,rail,fill,thumb,mark,boundsRow,chipRow,segmentRow;
@@ -50,9 +50,10 @@ namespace Touchline
         }
 
         // ---------- Configuration ----------
-        public NumberField Segmented()
+        // Boutons segmentés (durée en années, échéances, échelle nommée) ; fill : une seule ligne, cellules de largeur égale.
+        public NumberField Segmented(bool fill=false)
         {
-            segmented=true;Build();Refresh();return this;
+            segmented=true;fillSegments=fill;Build();Refresh();return this;
         }
         // Primes : bascule € / % d'une base (le montant annuel). La valeur reste en euros ; le pourcentage n'est qu'une façon de la saisir.
         public NumberField PercentOf(Func<long> baseAmount,string baseName="du montant annuel")
@@ -110,12 +111,12 @@ namespace Touchline
         void BuildSegments()
         {
             stepRow=sliderBlock=chipRow=null;
-            segmentRow=new VisualElement();segmentRow.AddToClassList("tl-num-segments");body.Add(segmentRow);
+            segmentRow=new VisualElement();segmentRow.AddToClassList("tl-num-segments");segmentRow.EnableInClassList("tl-num-segments-fill",fillSegments);body.Add(segmentRow);
             for(long v=spec.min;v<=spec.max;v++)
             {
-                long target=v;var b=new Button(()=>UserSet(target)){text=NumberFormatFr.Format(v,spec)};b.AddToClassList("tl-num-seg");b.AddToClassList("tl-num-seg-cell");segmentRow.Add(b);segments.Add((b,v));
+                long target=v;var b=new Button(()=>UserSet(target)){text=NumberFormatFr.Format(v,spec)};b.AddToClassList("tl-num-seg");b.AddToClassList("tl-num-seg-cell");b.EnableInClassList("tl-num-seg-fill",fillSegments);segmentRow.Add(b);segments.Add((b,v));
             }
-            valueLabel=subLabel=null;
+            valueLabel=subLabel=null;editRow=null;editor=null;
         }
 
         void BuildStepper()

@@ -25,6 +25,7 @@ namespace Touchline.Core
             {
                 case NumberUnit.Euro:return ProportionalStep(reference);
                 case NumberUnit.Days:return 7;
+                case NumberUnit.Count:return spec.proportional?ProportionalStep(reference):1;
                 case NumberUnit.Percent:return spec.Span>30?5:1;
                 default:return 1;
             }
@@ -44,7 +45,7 @@ namespace Touchline.Core
             if(value>spec.max)return spec.max;
             if(up&&value==spec.max)return value;
             if(!up&&value==spec.min)return value;
-            long step=StepSize(up?value:value-1,spec);long origin=spec.step>0||spec.unit!=NumberUnit.Euro?spec.min:0;
+            long step=StepSize(up?value:value-1,spec);long origin=spec.AutoGrid?0:spec.min;
             long offset=value-origin;long next;
             if(up)next=origin+(FloorDiv(offset,step)+1)*step;
             else{long q=FloorDiv(offset,step);next=origin+(offset%step==0?q-1:q)*step;}
@@ -57,7 +58,7 @@ namespace Touchline.Core
         public static long Snap(long value,NumberSpec spec)
         {
             long v=spec.Clamp(value);
-            long step=StepSize(v,spec);long origin=spec.step>0||spec.unit!=NumberUnit.Euro?spec.min:0;
+            long step=StepSize(v,spec);long origin=spec.AutoGrid?0:spec.min;
             long snapped=origin+(long)Math.Round((v-origin)/(double)step,MidpointRounding.AwayFromZero)*step;
             snapped=spec.Clamp(snapped);
             if(spec.hasRecommended&&spec.InRange(spec.recommended)&&Math.Abs(v-spec.recommended)*2<=StepSize(spec.recommended,spec))return spec.recommended;
@@ -70,7 +71,7 @@ namespace Touchline.Core
         // Échelle du curseur : linéaire pour une étendue modeste, courbe (carré, cube) pour qu'une large plage en euros reste maniable.
         public static int Curve(NumberSpec spec)
         {
-            if(spec.unit!=NumberUnit.Euro)return 1;
+            if(spec.unit!=NumberUnit.Euro&&!spec.proportional)return 1;
             long span=spec.Span;
             int curve=span>300000000L?3:span>20000000L?2:1;
             if(curve==1&&spec.hasRecommended&&spec.recommended>0&&span/(double)spec.recommended>=20)curve=2;
@@ -129,7 +130,7 @@ namespace Touchline.Core
         // Arrondi à la valeur ronde la plus proche sans accrocher le repère (sinon -10 % retomberait sur la proposition).
         static long RoundTo(long value,NumberSpec spec)
         {
-            long v=spec.Clamp(value);long step=StepSize(v,spec);long origin=spec.step>0||spec.unit!=NumberUnit.Euro?spec.min:0;
+            long v=spec.Clamp(value);long step=StepSize(v,spec);long origin=spec.AutoGrid?0:spec.min;
             return spec.Clamp(origin+(long)Math.Round((v-origin)/(double)step,MidpointRounding.AwayFromZero)*step);
         }
     }

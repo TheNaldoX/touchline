@@ -392,3 +392,8 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .tl-num-hint-ok { color: var(--tl-lime); }
 .tl-num-hint-warn { color: var(--tl-orange); }
 .tl-num-hint-bad { color: var(--tl-red); }
+.tl-num-segments-fill { flex-wrap: nowrap; }
+.tl-num-seg-fill { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0 4px 0 0; padding: 4px; font-size: 12px; white-space: normal; }
+.tac-mentality > .tl-num { flex-direction: row; align-items: center; margin: 0; flex-grow: 1; }
+.tac-mentality .tl-num-label { margin: 0 10px 0 0; flex-shrink: 0; }
+.tac-mentality .tl-num-seg-cell { min-height: 44px; margin-bottom: 0; }
