@@ -168,7 +168,10 @@ namespace Touchline
             foreach(var l in score.Query<Label>().ToList())if(l.name!="match-score")TvInk(l,id.ink);
             if(viewport==null)return;
             var bug=new VisualElement{name="tv-channel-bug",pickingMode=PickingMode.Ignore};bug.AddToClassList("tv-channel-bug");TvPaint(bug,id.primary);TvAccent(bug,id.accent);viewport.Add(bug);
-            var code=new Label(id.shortCode){pickingMode=PickingMode.Ignore};code.AddToClassList("tv-bug-code");code.style.backgroundColor=TvColor(id.accent,Color.white);code.style.color=TvColor(id.primary,Color.black);bug.Add(code);
+            // Logo de la compétition s'il existe (pack ou Resources), sinon le code court de la compétition.
+            var logoTexture=LogoPackStore.Load(LogoPack.Leagues,id.competitionId);
+            if(logoTexture!=null)TvBadge(bug,LogoPack.Leagues,id.competitionId,id.competitionName,id.secondary,null,"tv-badge-bug",id.shortCode);
+            else{var code=new Label(id.shortCode){pickingMode=PickingMode.Ignore};code.AddToClassList("tv-bug-code");code.style.backgroundColor=TvColor(id.accent,Color.white);code.style.color=TvColor(id.primary,Color.black);bug.Add(code);}
             var name=new Label(id.HasBroadcaster?id.broadcaster:"Touchline TV"){pickingMode=PickingMode.Ignore};name.AddToClassList("tv-bug-name");TvInk(name,id.ink);bug.Add(name);
         }
         // Bandeaux d'événements (but, carton, remplacement…) aux couleurs du diffuseur.
