@@ -298,6 +298,7 @@ namespace Touchline.Core
         public bool awayExploitingLine,awayBaseCounter;public float awayBaseDirectness=-1;
         public string awayPlan="balanced";
         public TeamMetrics[] metrics={new TeamMetrics(),new TeamMetrics()};
+        public MatchDataCapture data;   // Centre des données : relevé passif (chaleur, passes, coups de pied arrêtés) ; absent des anciennes sauvegardes, créé au premier pas
         public Actor[] actors;
         public BallState ball = new BallState();
         public Tactic homeTactic, awayTactic;

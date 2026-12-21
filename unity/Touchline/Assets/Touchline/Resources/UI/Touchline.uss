@@ -1855,3 +1855,9 @@ TextField .unity-base-field__input, DropdownField .unity-base-field__input, Inte
 .recruit-tabs > Button, .map-chip { min-height: 48px; }
 .narrow .tac-slider, .tac-slider { min-height: 48px; max-height: none; }
 .unity-toggle { min-height: 48px; align-items: center; }
+
+/* Centre des données : puces de filtre (cible tactile 48 dp minimum) et textes d'aide */
+.dc-chip { min-height: 48px; min-width: 48px; margin: 2px 4px 2px 0; padding-left: 14px; padding-right: 14px; }
+.dc-chip.active { background-color: #C6F432; color: #0B1B2B; }
+.dc-help { font-size: 13px; color: #B4C2D1; white-space: normal; margin-top: 4px; margin-bottom: 6px; }
+.dc-filters { flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
