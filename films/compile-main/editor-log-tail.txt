@@ -1,73 +1,3 @@
-Preloading 0 native plugins for Editor in 0.00 ms.
-Asset Pipeline Refresh (id=8d82cd768f714b062a54d56b22f6f4c6): Total: 13.478 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
-	Summary:
-		Imports: total=181 (actual=181, local cache=0, cache server=0)
-		Asset DB Process Time: managed=14 ms, native=1100 ms
-		Asset DB Callback time: managed=295 ms, native=2265 ms
-		Scripting: domain reloads=1, domain reload time=254 ms, compile time=9536 ms, other=10 ms
-		Project Asset Count: scripts=77, non-scripts=104
-		Asset File Changes: new=276, changed=276, moved=0, deleted=0
-		Scan Filter Count: 1
-	InvokeCustomDependenciesCallbacks: 0.004ms
-	InvokePackagesCallback: 1701.226ms
-	ApplyChangesToAssetFolders: 0.224ms
-	Scan: 73.014ms
-	OnSourceAssetsModified: 1.443ms
-	CategorizeAssetsWithTransientArtifact: 0.414ms
-	ProcessAssetsWithTransientArtifactChanges: 2.324ms
-	CategorizeAssets: 1.652ms
-	ImportOutOfDateAssets: 980.610ms (-9102.755ms without children)
-		ImportManagerImport: 546.144ms (143.261ms without children)
-			ImportInProcess: 402.325ms
-			UpdateCategorizedAssets: 0.559ms
-		CompileScripts: 9536.312ms
-		ReloadNativeAssets: 0.002ms
-		UnloadImportedAssets: 0.437ms
-		ReloadImportedAssets: 0.047ms
-		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.032ms
-		InitializingProgressBar: 0.009ms
-		PostProcessAllAssetNotificationsAddChangedAssets: 0.000ms
-		OnDemandSchedulerStart: 0.382ms
-	PostProcessAllAssets: 867.385ms
-	Hotreload: 1.149ms
-	GatherAllCurrentPrimaryArtifactRevisions: 0.025ms
-	UnloadStreamsBegin: 1.452ms
-	PersistCurrentRevisions: 0.146ms
-	UnloadStreamsEnd: 0.009ms
-	GenerateScriptTypeHashes: 0.362ms
-	Untracked: 9846.922ms
-
-Application.AssetDatabase Initial Refresh End
-Scanning for USB devices : 0.193ms
-Start importing ProjectSettings/ProjectSettings.asset using Guid(00000000000000004000000000000000) (LibraryAssetImporter) -> (artifact id: '123f9176fcbc34cf6507a4c54bc40227') in 0.002582317 seconds
-Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
-Preloading 0 native plugins for Editor in 0.00 ms.
-Asset Pipeline Refresh (id=86dbbccebea05d9bc9af8c5c68530d20): Total: 0.013 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
-Initializing Unity extensions:
-UpdateMenuTitleForLanguage: 10
-[MODES] ModeService[none].Initialize
-[MODES] ModeService[none].LoadModes
-[MODES] Loading mode Default (0) for mode-current-id-BlankProject
-Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
-Unloading 115 unused Assets / (341.5 KB). Loaded Objects now: 744.
-Memory consumption went from 84.1 MB to 83.8 MB.
-Total: 14.244484 ms (FindLiveObjects: 0.095383 ms CreateObjectMapping: 0.011637 ms MarkObjects: 13.671544 ms  DeleteObjects: 0.464217 ms)
-
-[Licensing::Client] Successfully resolved entitlement details
-Batchmode quit successfully invoked - shutting down!
-Killing ADB server in 0.053231 seconds.
-The command could not be loaded, possibly because:
-  * You intended to execute a .NET application:
-      The application 'build-server' does not exist.
-  * You intended to execute a .NET SDK command:
-      No .NET SDKs were found.
-
-Download a .NET SDK:
-https://aka.ms/dotnet-download
-
-Learn about SDK resolution:
-https://aka.ms/dotnet/sdk-not-found
-Curl error 42: Callback aborted
 [Physics::Module] Cleanup current backend.
 [Physics::Module] Id: 0xf2b8ea05
 Input System module state changed to: ShutdownInProgress.
@@ -78,3 +8,73 @@ Input System module state changed to: Shutdown.
 AcceleratorClientConnectionCallback - disconnected - :0
 [40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
       Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+Cleanup mono
+debugger-agent: Unable to listen on 44
+[Package Manager] Server process was shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797877065862,"processId":1752,"allocatedMemory":12098226,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1084656},{"Manager":17706},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":80140},{"Material":486},{"GfxDevice":36040},{"Animation":456},{"Audio":3032},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1622632},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":832},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":504133},{"DynamicArray":96607},{"HashMap":86888},{"Utility":2658752},{"Curl":1664},{"PoolAlloc":1952},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":194808},{"WebRequest":589},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":74469},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4844944},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Unity Editor version:    6000.3.24f1 (4e7b9b5b6244)
+Branch:                  6000.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+Kernel version:          7.0.0-1024-azure
+Architecture:            x86_64
+Available memory:        15983 MB
+Date:                    2026-12-21T18:17:46Z
+User audibert.victor13500@gmail.com logged in successfully
+[UnityConnect::TryLogin] Request Succeeded.
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2194)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-21T18:17:47.446752Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              23a75546f76b4c5e8f4ee5cb3db954a7
+  Correlation Id:          b20f82af37142f6407e5b492c79dd6ee
+  External correlation Id: 3234951318932464469
+  Machine Id:              SRWMhg7SXz9RYeUb0dbhqtiJjYg=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.25s, validation: 0.07s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-21T18:17:47.517279Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2194, launch time: 0.00, total connection time: 0.32s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token 8DECrI0cu5...
+[Licensing::Client] Successfully processed license management request
+[Licensing::Module] Successfully returned the entitlement license
+[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
+[Licensing::Client] Successfully returned ULF license with serial number : "F4-U776-56HB-EXF8-B6C4-XXXX"
