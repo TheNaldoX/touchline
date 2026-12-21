@@ -4,8 +4,8 @@ Cible : Galaxy Z Fold du propriétaire. Écran déplié mesuré sur ses captures
 Les règles mesurables et leur contrôle CI sont dans `docs/UI_REGLES.md` et `docs/UI_AUDIT.md` (agent AUDIT). Les briefs par groupe d'écrans sont dans `docs/UI_MIGRATION.md`.
 
 ## 1. Diagnostic (code lu au commit f18c959b)
-- 28 pages, 1 écran par `case` dans `TouchlineApp.Build`, environ 45 fenêtres (`Modal`), environ 75 menus déroulants natifs, plus de 60 champs numériques, 9 onglets dans la fiche joueur, 8 dans le recrutement.
-- `Build()` détruit toute l'interface (`root.Clear()`) ; plus de 90 appels dans l'interface, souvent pour changer un onglet ou un filtre.
+- 28 pages, 1 écran par `case` dans `TouchlineApp.Build`, 49 ouvertures de fenêtre (`Modal`), 74 menus déroulants natifs, 57 champs numériques, 9 onglets dans la fiche joueur, 8 dans le recrutement.
+- `Build()` détruit toute l'interface (`root.Clear()`) ; 92 appels dans l'interface, souvent pour changer un onglet ou un filtre.
 - Cause des listes qui remontaient : (a) le menu latéral était recréé à chaque page sans jamais relire sa position ; (b) la position des listes était relue par **rang** et reposée **une seule fois après 35 ms**, donc perdue si la mise en page n'était pas prête, si une liste apparaissait, ou si deux reconstructions se suivaient ; (c) « Continuer » n'était pas dans l'historique, Retour ne ramenait pas à l'écran quitté.
 - À la taille normale, le Fold déplié recevait la mise en page « plié » : 628 unités de haut, seuil à 680.
 - Sur les captures, en-tête + titre répété + bandeau de chiffres + onglets + filtres occupent 62 % de la hauteur du Marché ; la liste en a 35 %.

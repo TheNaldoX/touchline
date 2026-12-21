@@ -59,7 +59,8 @@ namespace Touchline
             bool employed=Career.world==null||Career.world.managerStatus=="employed";
             if(!employed||page=="Match")return (ContinueLabel,ContinueDay);
             if(Career.match!=null&&!Career.match.finished)return ("Au match  →",()=>Navigate("Match"));
-            return Career.match==null&&Career.life.day>=Career.life.nextFixture?("Au match  →",()=>Navigate("Match")):(ContinueLabel,ContinueDay);
+            if(Career.match==null&&Career.life.day>=Career.life.nextFixture)return ("Au match  →",()=>Navigate("Match"));
+            return (ContinueLabel,ContinueDay);
         }
         // Recherche accessible partout : le menu complet s'ouvre avec le champ actif (joueurs, clubs, menus).
         void GlobalSearch(){MoreMenu();var field=modal?.Q<TextField>("directory-search");field?.schedule.Execute(()=>field.Focus()).StartingIn(60);}
