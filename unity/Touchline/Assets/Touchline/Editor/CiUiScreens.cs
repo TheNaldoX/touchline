@@ -734,7 +734,7 @@ namespace Touchline.Editor
                     foreach(var l in PlayerStats.FromMatch(sim.State.used,sim.State.events,0,sim.State.HalfDuration*2f,sim.State.score[0],sim.State.score[1],id=>PlayerStats.Group(App.Database.Find(id)?.position))){var pl=App.Database.Find(l.id);if(pl!=null&&pl.team==c.club)PlayerStats.Add(c.playerStats,l,pl.name,c.club,PlayerStats.Group(pl.position),c.world.year);}}
                 audit.AppendLine("Matchs enregistrés : "+state.matches.Count+", cumuls joueurs : "+state.players.Count);});
             foreach(var s in Screens){var screen=s;
-                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Données");});
+                list.Add(()=>{Resize(screen.width,screen.height);SetField("dataSection","Équipe");Call("Navigate","Données");});
                 list.Add(()=>{if(Root.Q("data-team-stats")==null)throw new Exception("Section Équipe absente");Capture(screen.tag+"-donnees-haut");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-shots"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-tirs");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-heat"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-chaleur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-network"));});
