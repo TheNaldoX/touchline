@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "281525"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q57389807"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Youssef%20el%20Kachati.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "282365"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61828627"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Liefering%20gegen%20FC%20Wacker%20Innsbruck%20%2821.%20September%202019%29%2028.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "282562"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q71806775"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ali%20Youssef%20%28H%C3%A4cken%20vs%20Qaraba%C4%9F%2C%20UEFA%20Europa%20League%2C%205%20October%202023%29.jpg"
+      }
+    } ]
+  }
+}

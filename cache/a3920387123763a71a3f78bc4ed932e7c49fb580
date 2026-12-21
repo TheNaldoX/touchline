@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "195034"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15640723"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mammana.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "193452"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16146319"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sam%20Adekugbe%20WC2022.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "194865"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17859780"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ali%20Gholizadeh%20Lech%20Pozna%C5%84%202023%20prezentacja.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "195326"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18921648"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ismael%20Diaz%20England%20v%20Panama%2027%20June%2026-176.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "195312"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58932452"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Arg%20vs%20mex%20acuna%20lautaro%20y%20kevinalvarez%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "330040"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99294910"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20RB%20Salzburg%20gegen%20SK%20Rapid%20Wien%20%282023-09-03%29%2058%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "329490"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107622204"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Liefering%20gegen%20SKU%20Amstetten%20%2813.%20August%202021%29%2015.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "329464"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108072834"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2026-03-04%20Jonas%20Krumrey.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "329383"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111016177"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Vitor-roque-palmeiras-internacional-sep2025.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "328740"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113467730"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%93scar%20Zambrano%2022112026%20%284%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "328740"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113467730"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%93scar%20Zambrano%2022112026%20%282%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "328740"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113467730"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%93scar%20Zambrano%2022112026%20%283%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "328740"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113467730"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%93scar%20Zambrano%2022112026%20%281%29.jpg"
+      }
+    } ]
+  }
+}

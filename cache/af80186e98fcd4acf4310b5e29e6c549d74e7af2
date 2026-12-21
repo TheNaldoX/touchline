@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "361458"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130553298"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Thalys-palmeiras-sport-ago-25.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "361457"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q132173087"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Benedetti-Palmeiras-Santos-mai26.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "361402"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137882031"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Santi%20beltran%20foto%20vieja.png"
+      }
+    } ]
+  }
+}

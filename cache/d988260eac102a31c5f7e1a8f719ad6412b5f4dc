@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "398284"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131755963"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ash%20Hay.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "398302"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136521960"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Houston%20Dynamo%20vs%20LAFC%20%28Apr%202025%29%2023%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "398701"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137561637"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/James%20Bogere.jpg"
+      }
+    } ]
+  }
+}

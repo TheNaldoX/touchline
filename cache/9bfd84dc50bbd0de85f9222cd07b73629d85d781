@@ -1,0 +1,34 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "300981"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q83780921"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bryan%20Limbombe%20-%20Heracles%20-%2053242538391%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "300981"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q83780921"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bryan%20Limbombe.JPG"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "102983"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17305036"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Audax%20Italiano%20-%20Deportes%20Iquique%2C%202018-09-22%20-%20Manuel%20Fern%C3%A1ndez%20-%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "107874"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60734039"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Morgan%20Williams%20YTFC.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "101760"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1530912"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/U20-WorldCup2007-Toselli.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "100531"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2453243"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Marlon%20de%20Jesus%20%2816231570375%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "101277"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3023450"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cristi%C3%A1n%20Cuevas%20Universidad%20Cat%C3%B3lica%20v%20Coquimbo%20Unido%2020230723%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "101762"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3120076"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/NeryVeloso.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "108478"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3830453"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/20160824%20RBS%20DIN%206930.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "103425"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4722087"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Universidad%20Cat%C3%B3lica%20-%20Rosario%20Central%2020190313%2006.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "106583"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6447402"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Emelec%200%20River%201%20%28Ignacio%20Mart%C3%ADn%20Fern%C3%A1ndez%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "104067"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62004673"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/El%20Tunche%20Rivera%20entrenando%20previo%20al%20partido%20de%20Universitario%20vs%20Comerciantes%20Unidos%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "107960"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113997693"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Matteo%20Prati.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "101537"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q118926390"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Matias%20Gimenez%20Rojas.jpg"
+      }
+    } ]
+  }
+}

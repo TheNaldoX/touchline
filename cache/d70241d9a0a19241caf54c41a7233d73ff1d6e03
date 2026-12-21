@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-273878"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116013557"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nihal%20Sudeesh%20with%20Kerala%20Blasters%20FC%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-274259"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125739523"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Robson%20Matheus%20Scotland%20v%20Bolivia%206%20June%202026-54.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-274085"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140939191"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Conor%20McManus%2019042026%20%281%29.jpg"
+      }
+    } ]
+  }
+}

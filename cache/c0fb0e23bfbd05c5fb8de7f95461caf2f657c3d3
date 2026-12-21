@@ -1,0 +1,112 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "191253"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5221201"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dante%20stipica.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "191014"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16557046"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Everton%20-%20Uni%C3%B3n%20Espa%C3%B1ola%2C%202018-04-28%20-%20Dilan%20Z%C3%BA%C3%B1iga%20-%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "191701"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20081128"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Colo-Colo%20v%20Palestino%2020200128%2019.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "191786"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20675902"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/DC%20United%20vs.%20Deportivo%20%C3%81rabe%20Unido%20%2816%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "190423"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22098123"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Raith%20Rovers%20LC%20G3%20%28H%29%201%20%282%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "190392"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48773031"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Israel%20Poblete%20Universidad%20de%20Chile%20v%20O%27Higgins%2020230807%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "191806"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48839143"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Orlando%20Mosquera%20England%20v%20Panama%2027%20June%2026-167.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "192094"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60734756"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Acciesu19-Basel-24102018-1%20%28Smith%29.jpg"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-77973"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115621819"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Qaraba%C4%9F%20%E2%80%93%20Neft%C3%A7i%2017%20Oct%202026%20images%2031.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-77968"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q133473182"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%28Liam%20Mackenzie%29%20Whitecaps%20FC%202%20v%20Los%20Angeles%20FC%202%202026-03-28%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-78205"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q134893419"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Max%20Murray%20NYCFC%20v%20Chicago%2025%20July%202026-213.jpg"
+      }
+    } ]
+  }
+}

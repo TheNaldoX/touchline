@@ -1,0 +1,34 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-263513"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19282226"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/250930%20FC%20%EC%84%9C%EC%9A%B8%20vs%20%EB%B6%80%EB%A6%AC%EB%9E%8C%20%28Sasalak%20Haiprakhon%29%202.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-263147"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107074880"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alexandru%20Musi%20-%20Dinamo%20Bucuresti%20vs%20Petrolul%20Ploiesti%2C%2026%20August%202023.jpg"
+      }
+    } ]
+  }
+}

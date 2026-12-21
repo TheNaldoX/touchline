@@ -1,0 +1,86 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "359849"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q86588880"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pe%C3%B1arol%20gole%C3%B3%204-0%20a%20The%20Strongest%20-%20240814-5979-jikatu%20%28Pedro%20Milans%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "359828"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111051427"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Uruguay%201%20Italia%200%20a%20Italia%20-%20Uruguay%20campe%C3%B3n%20Mundial%20Sub%2020%202023%20230611-4404-jikatu%20%2852989021307%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "359922"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111906198"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Joaquin%20Valiente%20NY%20Red%20Bulls%20v%20FC%20Dallas%202%20May%202026-35.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "359826"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116790173"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Uruguay%201%20Italia%200%20a%20Italia%20-%20Uruguay%20campe%C3%B3n%20Mundial%20Sub%2020%202023%20230611-4425-jikatu%20%2852989759954%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "359707"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122789533"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Damion%20Downs%2C%202025%20CONCACAF%20Gold%20Cup%2C%2002%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "359758"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138302739"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Diego%20Monreal%20Audax%20Italiano%20v%20Curic%C3%B3%20Unido%2020230724%2001.jpg"
+      }
+    } ]
+  }
+}

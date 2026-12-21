@@ -1,0 +1,99 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-86490"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22006039"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ioannis%20Kousoulos%202019.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-86587"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107624555"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/KapfenbergJudenburg16.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-86425"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116732250"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Vladan%20Bubanja%202025.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-86578"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116896626"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Liefering%20vs.%20Young%20Violets%20Austria%20Wien%20%282023-06-04%29%2022.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-86453"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138454614"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%81d%C3%A1m%20Cz%C3%A9kus%202023.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-86572"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139891029"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Petar%20Petrovi%C4%87%20%28footballer%2C%20born%202005%29%2021%20SK%20Sturm%20Graz%2020260805%20%282%29%20%28cropped%29.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-86520"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140762043"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gabriel%20Indio%202026.jpg"
+      }
+    } ]
+  }
+}

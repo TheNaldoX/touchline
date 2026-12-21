@@ -1,0 +1,112 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "186780"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5484517"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Franco%20Bechtholdt%20Audax%20Italiano%20v%20Curic%C3%B3%20Unido%2020230724%2002.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "187021"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6424887"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jiang%20Zhipeng.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "186776"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14755607"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lucas%20Evangelista%202018.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "188458"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15147916"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Go%20Ahead%20Eagles%20-%20FC%20Volendam%20-%2052914773781%20%28Bas%20Kuipers%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "187842"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15534391"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/ArsenalTula-CSKA%20%282%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "188476"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15845957"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Argentina%20x%20Honduras%20-%20Futebol%20masculino%20-%20Olimp%C3%ADadas%20Rio%202016%20%2828611938670%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "190381"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16299052"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nelson%20espinoza.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "188363"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28663869"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mat%C3%ADas%20Sen%20Declarando%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

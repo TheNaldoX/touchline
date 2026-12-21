@@ -1,0 +1,26 @@
+{
+  "head" : {
+    "vars" : [ "cid", "q" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-villarreal-cf-b"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1094113"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-ud-ibiza"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30587901"
+      }
+    } ]
+  }
+}

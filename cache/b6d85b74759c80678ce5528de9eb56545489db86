@@ -1,0 +1,2470 @@
+{
+  "head" : {
+    "vars" : [ "c", "cl", "ban", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q45"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Portugal"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Capela%20Das%20Almas%20Oporto%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Carte%20du%20Portugal.png"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42148"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chuncheon"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Chuncheon%20Bridge%20Banner.JPG"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Chuncheon-01.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42157"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pohang"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pohang%20skyline%20page%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Korea-Pohang-Goryongpo%20Beach-01.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q419"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Peru"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Peru%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cuarentena%20Lima%20%2819%20de%20marzo%202%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42163"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sangju"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hamchangmound2.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42163"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sangju"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sangju%20City%20Hall.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42168"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Clermont-Ferrand"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Grande%20roue%20-%20Clermont-Ferrand.jpg"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Clermont-Ferrand%20banner%20Notre%20Dame%20cathedral%20and%20city%20view.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42199"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Principality of Ansbach"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42824"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mato Grosso"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/WV%20banner%20Mato%20Grosso%20Barra%20Garcas%20view.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cidade%20de%20pedra.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42810"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Le Havre"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Le%20Havre%20banner%20Foreshore%202.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Le%20Havre.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43463"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fortaleza"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fortaleza%20banner%20Beira%20Mar.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Praia%20do%20Mucuripe.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43295"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Villeneuve-d'Ascq"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Villeneuve%20d%27Ascq.-%20Place%20de%20la%20R%C3%A9publique%20bis.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jielbeaumadier%20chateau%20flers%20neige%20vda%2020101221%201.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44210"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Córdoba"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/C%C3%B3rdoba%20banner2.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Montaje%20CBA%209.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42448"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sheffield"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sheffield%20Wikivoyage%20Banner%202.png"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sheffield%20City.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43407"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Shandong"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Shandong%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mount%20Tai%202.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43475"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Derby"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Derby%20Wikivoyage%20Banner.png"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Derby%20Montage.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42585"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kingdom of Bohemia"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q495"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Turin"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Torino%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Turin%20Montage.png"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43509"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Guayaquil"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Atardecer%20en%20Guayaquil.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gye13.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q472"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sofia"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sofia%20banner.JPG"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Panoramic%20view%20over%20central%20Sofia%20and%20the%20Vitosha%20Mountain%202017-10-08.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42716"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saint-Étienne"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Saint-Etienne%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Vueste1.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44059"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "La Plata"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/La%20Plata%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ciudad%20La%20Plata%20montage.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44759"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Córdoba Province"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/WV%20banner%20Cordoba%20province%20Altas%20Cumbres.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cordoba%20Province%20Montage%202.png"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43684"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Henan"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Henan%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Henan%20floods%20July%2026%2C%202020.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44754"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Buenos Aires Province"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Buenos%20Aires%20Province%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Provinz%20Buenos%20Aires%20Rio%20de%20la%20Plata%20Argentinien%20NASA.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q45632"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Santiago province"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alameda.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q45797"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dunkirk"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dunkerquepaysage2.png"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dunkerque%20banner.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42308"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kharkiv"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0%20%D0%BD%D0%B0%20%D0%BC%D0%B0%D0%B9%D0%B4%D0%B0%D0%BD%20%D0%A1%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%B8.png"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BE%D0%B1%D0%BE%D1%80%20%D0%B2%D0%B7%D0%B8%D0%BC%D0%BA%D1%83%2C%20%D0%B0%D0%B5%D1%80%D0%BE%D1%84%D0%BE%D1%82%D0%BE.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44237"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mendoza"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mendoza%20City%20banner%20typical%20view%20of%20the%20city.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ciudad%20de%20Mendoza%2C%20la%20cuarta%20ciudad%20m%C3%A1s%20poblada%20del%20pa%C3%ADs..jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44244"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Santa Fe"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Santa%20Fe%20Postal%20Panor%C3%A1mica%20%28cropped%29.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Santa%20Fe%20Montage.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4191"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lucerne"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Luzern%20Kapellbruecke%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/00%200055%20Buildings%20in%20Lucerne.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q414"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Argentina"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Argentina%20Banner%205.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Flag%20of%20Argentina.svg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43070"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Donetsk"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Donetsk%20WV%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%92%D0%B8%D0%B4%20%D0%B8%D0%B7%20%D0%94%D0%BE%D0%BD%D0%B5%D1%86%D0%BA%D0%BE%D0%B9%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%BD%D0%BE%D0%B9%20%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20003.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42800"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Belo Horizonte"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Belo%20Horizonte%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Belo%20Horizonte%2C%20Brasil%20horizon%20view.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q490"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Milan"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Milano%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Milano%2C%20Duomo%20with%20Milan%20Cathedral%20and%20Galleria%20Vittorio%20Emanuele%20II%2C%202016.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43196"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cincinnati"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cincinnati%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cincinnati%20Skyline%20from%20Devou%20Park.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47887"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nijmegen"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nijmegen%20Wikivoyage%20Banner.png"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2009-05-01%20in%20Nijmegen%2001.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44823"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Santa Fe Province"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/WV%20banner%20Santa%20Fe%20province%20Parana%20river%20landscape.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Casa%20de%20Gobierno%20de%20Santa%20Fe.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q45301"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Trabzon"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Trabzon%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Trabzon%2Charbour.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44797"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mendoza Province"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mendoza%20banner%20vineyards.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Malarg%C3%BCe%20Department%2C%20Mendoza%20Province%2C%20Argentina%20-%20panoramio%20%2828%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4361"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Curitiba"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Curitiba%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Curitiba%20Eixos%20e%20densidade%2078%20%2824160257688%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44255"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "San Miguel de Tucumán"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/San%20Miguel%20de%20Tucum%C3%A1n%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cathedral%20tucuman2.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q43233"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Espírito Santo"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Esp%C3%ADrito%20Santo%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rio%20Doce%20Delta.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4582"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rancagua"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rancagua%20Chile%20Wikivoyage%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Plaza%20de%20los%20H%C3%A9roes%2C%20Rancagua%2020241013%2004.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48344"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Recife"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bacia%20do%20Pina%20e%20Cais%20Jos%C3%A9%20Estelita%20%28cropped%29.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Recife%20-%20In%C3%ADcio%20da%20Avenida%20Boa%20Viagem.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48026"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "South West England"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dorset%20banner%20Branscombe.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Durdle%20Door%20in%20Dorset%20-%202017-10-03%20B.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41283"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gwangju"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gwangju%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%EB%AC%B4%EC%A7%84%EA%B3%A0%EC%84%B1%EC%A7%80%EC%97%90%EC%84%9C%20%EB%82%B4%EB%A0%A4%EB%8B%A4%EB%B3%B8%20%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%8B%9C%EA%B0%80%EC%A7%80.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41164"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jeju Province"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gotjawal%20Forest%20on%20Jeju%20Island-01.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41997"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Talcahuano"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Talcahuano.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q49233"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Orlando"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Orlando%20-Eye-%20Ferris%20Wheel%2003%20banner02.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Orlando%2C%20Florida%20%28cropped%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50189"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Annecy"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Annecy%20banner%20Footbridge%20over%20river.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Annecy-palais2.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q431690"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alverca do Ribatejo"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alverca%20Airport%20-%20April%202019.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q432559"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "canton of Pau-Sud"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q433697"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Altach"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Altach4.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q433697"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Altach"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kapf%20Panorama%20Rheintal.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50615"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Akershus"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Akershus%20banner.JPG"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Baerum%20panorama%20IMG%208405.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48278"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Medellín"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Medellin%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Panor%C3%A1mica%20de%20Medell%C3%ADn%20desde%20el%20Cerro%20El%20Picacho.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50619"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Vestfold"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Vestfold%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Oseberghaugen%2C%20Norge%20Viking%20burial%20mound%2C%20T%C3%B8nsberg%2C%20Norway%20hoarfrost%20November%202011.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q483481"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rize Province"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rize%20districts.png"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42099"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bucheon"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%EB%B6%80%EC%B2%9C%EB%A1%9C%20%EB%B6%80%ED%9D%A5%EB%A1%9C%20%EC%9E%A5%EB%A7%90%EB%A1%9C%EC%9D%B8%EA%B7%BC%202%202025%20%28cropped%29.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bucheoncityhall2025.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42103"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seogwipo"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cheonjiyeon%20Waterfall%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Squid%20Boats%20in%20the%20Harbor.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42120"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Anyang"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Anyang%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Anyang%20city.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42142"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jeju"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jeju%20City%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jeju%20-%20Hallasan.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50624"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rogaland"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Preikestolen%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Obrestad%20fyr%20utsiktspunkt%20%28light%20house%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5083"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Seattle"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Seattle%203%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Seattle%20aerial%202%2C%20May%202023.png"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4656"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pula"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Anfiteatro%20de%20Pula%2C%20Croacia%2C%202017-04-16%2C%20DD%2001-06%20PAN%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pula%20Aerial%20View.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q445936"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Weser-Ems Government Region"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q446716"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rodenkirchen"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cologne%20Oval%20Offices%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rodenkirchen%2C%20Hauptstrasse.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q446870"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kalk"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kalker-HS-07-04-07.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q450374"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Multnomah County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Multcocourthouse.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42056"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gangneung"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gangneung%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gyeongpo%20Lake%20Cherry%20Blossoms.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q483154"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gaziantep Province"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gaziantepskyline.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48320"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kobe"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kobe%20Wikivoyage%20banner.png"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kobe%20Port%20Tower%20and%20Maritime%20Museum%2C%20November%202016.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48320"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kobe"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kobe%20Wikivoyage%20banner.png"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Chang%27an%20gate%20%28Nankinmachi%2C%20Kobe%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48320"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kobe"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kobe%20Wikivoyage%20banner.png"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ikuta%20Shrine%20201208.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41329"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Linz"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Linz%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/PlacodeLinz.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4970"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hangzhou"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hangzhou%20Banner.png"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Huanglong%20%26%20Broken%20Bridge%20-%20Hangzhou%20City%20%26%20West%20Lake%20near%20Broken%20Bridge.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50627"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Møre og Romsdal"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Romsdalsfjorden%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Blick%20von%20der%20Dalsnibba%20in%20den%20Geirangerfjord.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50630"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nordland"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Norrland%20Wikivoyage%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Berge%20Sieben%20Schwestern%20Norwegen.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41428"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rio de Janeiro"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rio%20de%20Janeiro%20State%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dedo%20de%20Deus%20Serra%20dos%20%C3%93rg%C3%A3os%2006.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41587"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Goiás"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Formosa%20WV%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Morro%20cabeludo%20-%20Parque%20dos%20Pireneus%20-%20Piren%C3%B3polis%20-%20Goi%C3%A1s%2001.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41154"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "North Gyeongsang"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/North%20Gyeongsang%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Uljin%20hupo%20port.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q487801"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Barakaldo"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Done%20Bidendiko%20Dorreak.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41876"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Reims"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Reims%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Collage%20Reims.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q476067"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mueang Prachuap Khiri Khan"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%AB%E0%B8%A7%E0%B9%89%E0%B8%B2%E0%B8%81%E0%B8%AD%20%E0%B8%88.%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B5%E0%B8%A3%E0%B8%B5%E0%B8%82%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C%20%2C%20Wah%20Kor%20Beach%20-%20panoramio.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q476434"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Phra Nakhon Si Ayutthaya"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q483040"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Samsun Province"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Districts%20of%20Samsun.png"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q484556"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Salt Lake County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Matheson%20Court%20House%20Salt%20Lake%20City%20UT%20-%20panoramio.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q484038"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brøndby Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Broendby%20Raadhus.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50631"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Troms"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Havnnes%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Arn%C3%B8yh%C3%B8gda%2C%20Laukslettinden%2C%20Tjuvtinden%20%26%20R%C3%B8dhetta%2C%202012%20March.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50364"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Nam District"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nam-gu%20Ulsan.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50384"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dongan-gu"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50388"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mapo District"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mapo-gu%20SEOUL.png"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q493826"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lyngby-Taarbæk Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lyngby-Taarb%C3%A6k%20Kommune%20Town%20Hall.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q494624"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Broward County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ft.%20Lauderdale%2C%20FL%2C%20Courthouse%2C%20Broward%20County%2C%2011-21-2010%20%2810%29.JPG"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Broward%20County%20WV%20banner.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q50614"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Østfold"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%98stfold%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/R%C3%B8denes%202006.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q459495"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beşiktaş"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Istanbul%20asv2020-02%20img57%20Be%C5%9Fikta%C5%9F%20BANNER.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Besiktas%20Montage.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q459748"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pathum Thani"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/004%20Barge%20on%20Chao%20Phraya%20River%20%28Menam%29%20in%20Pathum%20Thani%20province%2C%20Thailand.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41819"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kansas City"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kansas%20City%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kansas%20City%20-%20Downtown%20-%20panoramio%20%2815%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41967"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Upper Austria"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/RastplatzGaishorn%20banner%20Countryside.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/B130%20mit%20Schl%C3%B6gener%20Schlinge%202010.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q489660"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Andahuaylas"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Andahuaylas%20WV%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Andahuaylas%20panoramic%20view.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q489897"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Platte County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Platte-courthouse.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q490157"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fairfield County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fairfield%20County%20%28Ohio%29%20Courhouse.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q468782"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Huancayo"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Torre%20Torre%28%20Huancayo%29%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Huancayo%20Peru.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q467471"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kashima"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kashima-jingu%20roumon%20%28cropped%29.JPG"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ibaraki-Kashima-City-Office.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q467471"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kashima"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kashima-jingu%20roumon%20%28cropped%29.JPG"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kashima-jingu%20romon%20gate.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q485204"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cass County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cass%20County%20Missouri%20Courthouse%2020191026-6991.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q494690"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Carson"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Carson%20Banner.png"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Carson%20California.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q496567"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eibar"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Eibar%202.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q502370"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Furth im Wald"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Furth%20im%20Wald%20Stadtplatz1.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q492533"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Andorra"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Andorra%20-%20Casco%20hist%C3%B3rico%201992.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q502962"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Viborg Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Viborgs%20nye%20r%C3%A5dhus%20set%20fra%20vandt%C3%A5rnet.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q502993"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Uherské Hradiště"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Uhersk%C3%A9%20Hradi%C5%A1t%C4%9B%2C%20Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20%282%29.jpg"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Uhersk%C3%A9%20Hradi%C5%A1t%C4%9B%2C%20Masarykovo%20n%C3%A1m%C4%9Bst%C3%AD%20banderolo.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41278"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ulsan"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ulsan-banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Shade%20Of%20Taehwagang%20%2871978891%29.jpeg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q490505"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hudson County"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/WV%20banner%20Hudson%20County%20Bayonne.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ellis%20Island%20photo%20Don%20Ramey%20Logan.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q485524"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Delaware County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Delaware%20County%20Courthouse%20%E2%80%94%20Delaware%2C%20Ohio.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q486398"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "DeKalb County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/DeKalb%20County%2C%20Georgia%20Court%20House.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q484474"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Clay County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Liberty%20Courthouse.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q484552"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Algeciras"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Vista%20A%C3%A9rea%20del%20Puerto%20de%20Algeciras.jpg"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Algeciras%20Rinconcillo%20beach%20banner.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q471969"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lille metropolis"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Parc%20Henti%20Matisse%20-%20Lille%20-%202011-11-30%20-%20P1290559-P1290565-P1290734-P1290740.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Vieille%20Bourse%20de%20Lille%20-%20France.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q473914"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ibiza"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ibiza%20town%2C%20heading%20to%20Formentera%20%28160735916%29%20banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ibiza%20City%20from%20Mirador%20asv2023-04%20img1.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4574078"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Widzew"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4587972"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ekeberg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sj%C3%B8mannskolen%2C%20Oslo%207jun2005.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4655713"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "A Capital Federal"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4815602"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Athlone"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Athlone%2C%20Cape%20Town%2C%20just%20after%20the%20demolition%20of%20the%20Athlone%20Cooling%20Towers.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4863126"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Barra Funda District"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42900680"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ålesund"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%22Alesund%20ist%20ber%C3%BChmt%20f%C3%BCr%20seine%20Jugendstilarchitektur%22.%2014.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q486472"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kansas City"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Quality-i70%20%28cropped%29.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Quality-i70.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q475931"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Westerlo"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Westerlo%2C%20stadhuis%20foto6%202009-08-30%2009.29.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q476002"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mueang Buri Ram"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Buriram%20District.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q476013"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mueang Chon Buri"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Khao%20Khiao%20Massif-74.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q491201"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ramsey County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Saint%20Paul%20City%20Hall.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q492420"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Getxo"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/VistaEreaga.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q486633"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fulton County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Atlanta%20Fulton%20County%20Courthouse%202012%2009%2015%2005%206218.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q503138"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Furesø Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hareskovby%20-%20Annexg%C3%A5rd%20sep09.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q503361"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Malmö Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Malm%C3%B6%20stadshus%20%28kommunhus%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q503375"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tottenham"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tottenham%2CBruce%20Castle%2C%20Tower.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q504125"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Copenhagen Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Copenhagen%20skyline%20as%20seen%20from%20Rundet%C3%A5rn%20%2837897078631%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q496368"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Wrexham"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Wrexham%20Wikivoyage%20Banner.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Skyline%20of%20Wrexham%20town%20centre.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q496496"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Yuxi"
+      },
+      "ban" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Yuxi%20%28cropped%29.jpg"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%E7%8E%89%E6%BA%AA%E5%A4%A9%E9%99%85%E7%BA%BF%20-%20%E8%88%AA%E6%8B%8D%20-%202024-10-22%2023.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q505151"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Silkeborg Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hjejlen.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q506250"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stockholm Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stockholms%20stadshus%20september%202011.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q506877"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Herning Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Herning%20-%20udsigt%20mod%20nord.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q507770"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mecklenburg County"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/East%20Avenue%20Tabernacle.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q508153"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kalmar Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kalmar%20City%20Hall.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q509469"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Degerfors Municipality"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Degerfors%20Komunkontor1.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4169280"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dublin City"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dublin%20city%20coa.png"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4225638"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kovalivka"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kovalivka%20%28Vasylkivskiy%20rayon%29%20014.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4255904"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lebedyn"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B5%D0%B1%D0%B5%D0%B4%D0%B8%D0%BD%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D0%B8%D1%80.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4261706"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Subprefecture of Itaquera"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4262119"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Subprefecture of Lapa"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4352005"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Subprefecture of Butantã"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4442915"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stolichna Municipality"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4446443"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Surakhany raion"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Suraxan%C4%B1%20At%C9%99%C5%9Fgah%20M%C9%99b%C9%99di.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4540228"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Masazır"
+      }
+    } ]
+  }
+}

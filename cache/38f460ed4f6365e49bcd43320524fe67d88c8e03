@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "289073"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65548517"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kings%20Kangwa%202022.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "288892"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q68185009"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Shunta%20Tanaka%202026.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "289076"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107586352"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Vicente%20Pizarro%20Everton%20v%20Colo-Colo%2020230806%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "289129"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114337849"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dylan%20Escobar%20Universidad%20Cat%C3%B3lica%20v%20Coquimbo%20Unido%2020230723%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "289438"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q134393608"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tabatadze%20-%20Cadiz%20-%20Partido%20C%C3%A1diz%20vs%20Cultural%20Leonesa%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

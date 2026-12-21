@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-244374"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19972577"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%A8%D0%B0%D0%BF%D0%B0%D1%80%D0%B5%D0%BD%D0%BA%D0%BE.%201%20%D0%BB%D0%B8%D1%81%D1%82%D0%BE%D0%BF%D0%B0%D0%B4%D0%B0%202021%20%D1%80%D0%BE%D0%BA%D1%83%20%E2%80%94%201288138%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-244147"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20745197"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Adrian%20Paun%20-%20CFR%20Cluj%20vs%20FCSB%2C%2017%20April%202022%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-244154"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24451783"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sebastian%20Mailat%20-%20Petrolul%20Ploiesti%20vs%20Botosani%2C%2029%20April%202023.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-244474"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24451816"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mihai%20Bordeianu%20-%20CFR%20Cluj%20vs%20FCSB%2C%2017%20April%202022%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-244834"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55446801"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Audax%20Italiano%20-%20Deportes%20Iquique%2C%202018-09-22%20-%20Edwuin%20Pern%C3%ADa%20-%2002.jpg"
+      }
+    } ]
+  }
+}

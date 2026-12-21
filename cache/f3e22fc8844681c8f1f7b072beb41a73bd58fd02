@@ -1,0 +1,34 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "411273"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131401994"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Luca%20Weinhandl%2039%20SK%20Sturm%20Graz%2020260805%20%284%29%20%28cropped%29.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "411235"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q133701998"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Iker%20monreal.jpg"
+      }
+    } ]
+  }
+}

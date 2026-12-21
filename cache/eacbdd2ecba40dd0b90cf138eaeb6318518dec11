@@ -1,0 +1,60 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "302332"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82251502"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nawaf%20Al-Aqidi%202023%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "302051"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105641783"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tiago%20Palacios%20-%202026%20Copa%20Libertadores%20final.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "302516"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108153171"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Joao%20Grimaldo.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "302163"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112080517"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jonathan%20Villagra%20Uni%C3%B3n%20Espa%C3%B1ola%20v%20Huachipato%2020230812%2001.jpg"
+      }
+    } ]
+  }
+}

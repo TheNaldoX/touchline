@@ -1,0 +1,173 @@
+propriete Transfermarkt player ID P2446
+tm 72 joueurs avec image
+retry TimeoutError('The read operation timed out')
+tm 129 joueurs avec image
+tm 172 joueurs avec image
+tm 224 joueurs avec image
+tm 272 joueurs avec image
+tm 346 joueurs avec image
+tm 393 joueurs avec image
+tm 463 joueurs avec image
+tm 535 joueurs avec image
+tm 637 joueurs avec image
+tm 741 joueurs avec image
+tm 877 joueurs avec image
+tm 1005 joueurs avec image
+tm 1161 joueurs avec image
+tm 1315 joueurs avec image
+tm 1448 joueurs avec image
+tm 1587 joueurs avec image
+tm 1724 joueurs avec image
+tm 1850 joueurs avec image
+tm 1989 joueurs avec image
+tm 2121 joueurs avec image
+tm 2251 joueurs avec image
+tm 2387 joueurs avec image
+tm 2510 joueurs avec image
+tm 2637 joueurs avec image
+tm 2775 joueurs avec image
+tm 2909 joueurs avec image
+tm 3013 joueurs avec image
+tm 3128 joueurs avec image
+tm 3258 joueurs avec image
+tm 3379 joueurs avec image
+tm 3518 joueurs avec image
+tm 3627 joueurs avec image
+tm 3730 joueurs avec image
+tm 3829 joueurs avec image
+tm 3930 joueurs avec image
+tm 4034 joueurs avec image
+tm 4135 joueurs avec image
+tm 4261 joueurs avec image
+tm 4361 joueurs avec image
+tm 4467 joueurs avec image
+tm 4553 joueurs avec image
+tm 4669 joueurs avec image
+tm 4780 joueurs avec image
+tm 4873 joueurs avec image
+tm 4978 joueurs avec image
+tm 5061 joueurs avec image
+tm 5153 joueurs avec image
+tm 5229 joueurs avec image
+tm 5309 joueurs avec image
+tm 5414 joueurs avec image
+tm 5515 joueurs avec image
+tm 5620 joueurs avec image
+tm 5705 joueurs avec image
+tm 5802 joueurs avec image
+tm 5891 joueurs avec image
+tm 5979 joueurs avec image
+tm 6052 joueurs avec image
+tm 6130 joueurs avec image
+tm 6236 joueurs avec image
+tm 6324 joueurs avec image
+tm 6411 joueurs avec image
+tm 6494 joueurs avec image
+tm 6568 joueurs avec image
+tm 6642 joueurs avec image
+tm 6701 joueurs avec image
+tm 6762 joueurs avec image
+tm 6843 joueurs avec image
+tm 6924 joueurs avec image
+tm 7017 joueurs avec image
+tm 7111 joueurs avec image
+tm 7177 joueurs avec image
+tm 7234 joueurs avec image
+tm 7294 joueurs avec image
+tm 7383 joueurs avec image
+tm 7459 joueurs avec image
+tm 7517 joueurs avec image
+retry 429 120
+tm 7571 joueurs avec image
+tm 7633 joueurs avec image
+tm 7669 joueurs avec image
+tm 7722 joueurs avec image
+tm 7784 joueurs avec image
+tm 7842 joueurs avec image
+tm 7897 joueurs avec image
+tm 7905 joueurs avec image
+retry 429 120
+wp 441 joueurs avec image
+retry 429 120
+retry 502 15
+retry 502 15
+retry 429 120
+retry 429 120
+retry 502 15
+retry 429 120
+retry 502 15
+retry 429 120
+retry 502 15
+retry 502 15
+retry 429 120
+retry 502 15
+retry 502 15
+retry 429 120
+retry TimeoutError('The read operation timed out')
+retry 429 120
+retry TimeoutError('The read operation timed out')
+retry 502 15
+retry 429 120
+retry 429 120
+retry 429 120
+retry 502 15
+retry 429 120
+retry 502 15
+retry 502 30
+retry 429 120
+retry 429 120
+retry 502 15
+retry 429 120
+nom+naissance 1121 joueurs avec image
+retry 429 120
+clubs apparies 815 sur 1034
+retry 429 120
+clubs avec stade P115 786
+retry 503 15
+retry TimeoutError('The read operation timed out')
+retry TimeoutError('The read operation timed out')
+retry TimeoutError('The read operation timed out')
+retry 502 15
+retry 429 120
+retry TimeoutError('The read operation timed out')
+retry TimeoutError('The read operation timed out')
+retry TimeoutError('The read operation timed out')
+retry 502 15
+retry TimeoutError('The read operation timed out')
+retry TimeoutError('The read operation timed out')
+entites : joueurs 9467 clubs avec photo 805
+Traceback (most recent call last):
+  File "/home/runner/work/touchline/touchline/tools/OpenData/fetch_photos.py", line 544, in <module>
+    main(a[0], a[1], a[2], mm)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/touchline/touchline/tools/OpenData/fetch_photos.py", line 475, in main
+    pmeta = commons_meta([t for _, t in pl.values()], PLAYER_FETCH_WIDTH)
+  File "/home/runner/work/touchline/touchline/tools/OpenData/fetch_photos.py", line 335, in commons_meta
+    body = cached("commons%d|%s" % (width, t), lambda: (time.sleep(0.4), http(COMMONS + "?" + urllib.parse.urlencode({
+        "action": "query", "titles": t, "prop": "imageinfo", "iiprop": "extmetadata|mime|size|url", "iiurlwidth": width, "format": "json", "redirects": 1})))[1])
+  File "/home/runner/work/touchline/touchline/tools/OpenData/fetch_photos.py", line 125, in cached
+    body = fn()
+  File "/home/runner/work/touchline/touchline/tools/OpenData/fetch_photos.py", line 335, in <lambda>
+    body = cached("commons%d|%s" % (width, t), lambda: (time.sleep(0.4), http(COMMONS + "?" + urllib.parse.urlencode({
+                                                                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "action": "query", "titles": t, "prop": "imageinfo", "iiprop": "extmetadata|mime|size|url", "iiurlwidth": width, "format": "json", "redirects": 1})))[1])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/touchline/touchline/tools/OpenData/fetch_photos.py", line 103, in http
+    with urllib.request.urlopen(req, timeout=120) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 414: URI Too Long

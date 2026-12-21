@@ -1,0 +1,1425 @@
+{
+  "head" : {
+    "vars" : [ "tm", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "tm" : {
+        "type" : "literal",
+        "value" : "54906"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44788"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/20150616%20-%20Portugal%20-%20Italie%20-%20Gen%C3%A8ve%20-%20Matteo%20Darmian%201.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "54775"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112949"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Magnus%20Wolff%20Eikrem%20%28Molde%20FK%29%20-%20Norway%20national%20under-21%20football%20team%20%2801%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "55089"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129116"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Oliver%20Baumann%20Ecuador%20v%20Germany%2025%20June%202026-066.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "54781"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q182063"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nicolas%20Otamendi%20Argentina%20v%20Egypt%207%20July%202026-030.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "54935"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q194107"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mart%C3%ADn%20C%C3%A1ceres%20against%20Chile.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "54935"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q194107"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Martin%20caceres.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "55000"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q930346"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fiorillo.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "55338"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1031647"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Willian-palmeiras-wikipedia%20%28cropped%29.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "54534"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2479934"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Agustin-Marchesin.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552240"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24006191"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Vinicius%20-%20S%C3%A9rie%20A%20-%20S%C3%83O%20PAULO%200%20X%200%20JUVENTUDE%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546000"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28853715"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Santos%200%20x%200%20S%C3%A3o%20Paulo.%20Jogo%20v%C3%A1lido%20pelo%20Brasileir%C3%A3o%202018%2C%20disputado%20no%20dia%2016%20de%20setembro%2C%20na%20Vila%20Belmiro%20%2830856646808%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549361"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29025007"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Inter%20Miami%20CF%202-2%20Club%20Necaxa%20%282%20August%202025%29%2032%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549294"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q33167378"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fernando%20Beltran%20jugando%20para%20chivas.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552955"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q33296979"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Santiago%20Gim%C3%A9nez.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549960"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42678995"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B8%D0%BC%D1%83%D1%80%20%D0%A1%D1%82%D0%B5%D1%86%D1%8C%D0%BA%D0%BE%D0%B2%20%E2%80%94%20%D0%A4%D0%9A%20%D0%9A%D0%B0%D1%80%D0%BF%D0%B0%D1%82%D0%B8%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%20%282024%29%20full%20image.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549960"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42678995"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%A2%D0%B8%D0%BC%D1%83%D1%80%20%D0%A1%D1%82%D0%B5%D1%86%D1%8C%D0%BA%D0%BE%D0%B2%20%E2%80%94%20%D0%A4%D0%9A%20%D0%9A%D0%B0%D1%80%D0%BF%D0%B0%D1%82%D0%B8%20%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%20%282025%29%20full%20image.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550641"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42842712"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Reece%20Staunton%202021-07-11%201.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553875"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q44080929"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pedro%20Porro%20Argentina%20v%20Spain%2019%20July%202026-177%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546543"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q46372260"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Darwin%20N%C3%BA%C3%B1ez%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552242"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47537608"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Botafogo-SP%20x%20Atl%C3%A9tico-GO%20-%202023%20-%20Gabriel%20Baralhas.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553458"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47900157"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/250930%20FC%20%EC%84%9C%EC%9A%B8%20vs%20%EB%B6%80%EB%A6%AC%EB%9E%8C%20%28Guilherme%20Bissoli%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550495"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55065337"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Red%20Bull%20Salzburg%20gegen%20TSV%20Hartberg%20%282024-0317%29%2008a%2005.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552541"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55730019"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/250831%20FC%20%EC%84%9C%EC%9A%B8%20%EC%84%A0%EC%88%98%20%ED%8C%AC%EC%82%AC%EC%9D%B8%ED%9A%8C%20%28%EB%B0%95%EC%88%98%EC%9D%BC%29%203.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "548650"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55997480"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Osman%20Bukari.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552549"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56633268"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Matheus%20Henrique%20Match%20Football%20Spezia%20Calcio%20x%20US%20Sassuolo%20Calcio%20Stade%20Alberto%20Picco%20-%20La%20Spezia%20%28IT42%29%20-%202022-08-27%20-%202%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "545487"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56678278"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lens%20-%20Paris%20FC%20%2805-08-2020%29%2012.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547039"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q57395537"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Isaak%20Davies%2004052025%20%284%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "545332"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q57409385"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mikkel%20Kaufmann.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "545331"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58303447"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mathias%20Ross%2003102026%20%282%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552912"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58806645"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bruno%20M%C3%A9ndez%20Corinthians.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553459"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q59207905"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/S%C3%A9rie%20A%20-%20S%C3%83O%20PAULO%200%20X%200%20JUVENTUDE%20-%20Igor%20Gomes%20em%202022.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550829"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q59914031"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Matj%20kova-1772635856.JPG"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550550"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60621615"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gon%C3%A7alo%20Ramos%20USMNT%20v%20Portugal%20Mar%2031%202026-32%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546213"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61680332"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2022128151209%202022-05-08%20Fussball%20Eintracht%20Frankfurt%20vs%20Borussia%20M%C3%B6nchengladbach%20-%20Sven%20-%201D%20X%20MK%20II%20-%200341%20-%20B70I6452%20%28Tuta%20cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547499"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62075473"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bart%20van%20Rooij.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547499"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62075473"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bart%20van%20Rooij%202026.JPG"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "548031"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65552955"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Austria%20national%20under-17%20football%20team%20-%20Teamcamp%2020180905%20%2817%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "545538"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65675678"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lameck%20Banda%202019.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550549"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65956786"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tom%C3%A1s%20Franco%20Tavares.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "554397"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66466832"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Antonis%20Siatounis%2C%20Monza%20v%20Alessandria%20%282021%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "548298"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66697751"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sydney%20FC%20banner%20%28cropped%20F%C3%A1bio%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "548347"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q74046843"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Zinga%20asse%20sco%202425.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550957"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77862076"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Celtic-20240722-059%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547786"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q77977211"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Louis%20Munteanu%20-%20Romania%20U21%20vs%20Switzerland%20U21%2C%2015%20October%202024.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553509"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q84037786"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Luke%20Offord.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546415"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q85741648"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Andr%C3%A1s%20N%C3%A9meth%2C%20FC%20Salzburg%20%28U19%29%20versus%20KRC%20Genk%20%28U19%29%20%28UEFA%20Youth%20League%2017.%20September%202019%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "545375"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q94786863"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/250702%20FC%20%EC%84%9C%EC%9A%B8%20vs%20%EC%A0%84%EB%B6%81%20%28Tiago%20Orob%C3%B3%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553285"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q96678433"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2021-08-08%20FC%20Carl%20Zeiss%20Jena%20gegen%201.%20FC%20K%C3%B6ln%20%28DFB-Pokal%29%20by%20Sandro%20Halank%E2%80%93100.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "548470"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97059685"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Teden%20Mengi%2C%20July%202021.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550116"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98046171"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ilario%20Monterisi%2030%20a%20-%20Frosinone%20Calcio%20-%20DSC%204338%20AF.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552223"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98929151"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Filip%20Stankovi%C4%87%20-%20Go%20Ahead%20Eagles%20-%20FC%20Volendam%20-%2052914784046%20%282023%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553772"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101246164"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Oleksandr%20Romanchuk%20%28footballer%2C%20born%201999%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "554282"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105824445"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Szymon%20W%C5%82odarczyk%2017%20SK%20Sturm%20Graz%2020260805%20%282%29%20%28cropped%29.JPG"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553399"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106221571"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jeffrey%20Gal%20Philadelphia%20Chicago%2010.26.25-011%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "548348"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108077699"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kiliann%20Sildillia.JPG"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546944"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108286893"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Taylor%20Gardner-Hickman%2014032026%20%282%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "545546"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109615452"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Narek%20Grigoryan.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "554098"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110026390"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Keenan%20Appiah-Forson.jpeg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553282"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q118918006"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tjark%20Ernst%2020250416.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "551505"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27909473"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Al%20taamari%20asse%20mhsc%202425.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547754"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42325958"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ianis%20Stoica%20-%20CFR%20Cluj%20-%20FCSB%200-1%20%2852014309400%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547924"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42368767"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Apostolos%20Stamatelopoulos.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "551695"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47015355"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lassina%20Traor%C3%A9.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546292"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q47582419"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/220622%20FC%EC%84%9C%EC%9A%B8%20vs%20%EC%9A%B8%EC%82%B0%20%ED%98%84%EB%8C%80%20FC%20%28Leonardo%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546803"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48877857"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jose%20Fajardo%20England%20v%20Panama%2027%20June%2026-010.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546926"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q52348645"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jay%20Idzes%20%28Indonesia-China%205%20June%202025%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549815"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55081237"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Matheus%20Thuler%20%2826926085948%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547822"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55767522"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alexi%20Pitu%20Osasuna%202023%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553816"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55767835"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2023-06-10%20-%20Purata%20entering%20the%20stadium.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553816"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55767835"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Inter%20Miami%20CF%202-1%20UANL%20%2820%20August%202025%29%2018%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "551275"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56248401"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Marco%20Tulio%202023.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552958"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56522618"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rafael%20Dur%C3%A1n%20Mart%C3%ADnez.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547382"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56599812"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cameron%20Pring%2011042026%20%281%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546172"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q59206576"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Inter%20X%20Fluminense%20-%202025-07-30%202%20%28Nonato%29.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552057"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q59782306"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Adam%20Hlo%C5%BEek%2C%202022-07-31%2C%20Saisoner%C3%B6ffnung%20Bayer%2004%2C%20Leverkusen%20%282%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549791"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61694519"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kargbo%20Sierra%20Leonais%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547443"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63699796"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pedro%20Raul%20-%20S%C3%89RIE%20A%20-%20CORINTHIANS%201%20X%200%20GOI%C3%81S%20-%20IMG%202324%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550178"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64010028"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tubarao%20Persija%20-%201001034769%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550108"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64031898"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Salzburg%20gegen%20AS%20Roma%20%28UEFA%20Euroleague%20play-off%2C%202023-02-16%29%2014%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "554251"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65921425"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Yasser%20Larouci%202022.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "554284"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65973532"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/GAE%20-%20Vitesse%20-%2052498793614%20%28Kacper%20Koz%C5%82owski%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552425"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66528894"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Moncayola1.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "554389"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q67228775"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Konstantinos%20Tzolakis%20%28cropped%29%2C%202023%E2%80%9324%20UEFA%20Europa%20Conference%20League%20Quarter-Final%20game%20Fenerbah%C3%A7e%20-%20Olympiacos%20FC%20penalty%20shootout%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "552655"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q67243168"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Troy%20Parrott%202025.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546217"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q84346661"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Thiago%20Couto%20-%20S%C3%A9rie%20A%20-%20S%C3%83O%20PAULO%200%20X%200%20JUVENTUDE%20-%2052176268935%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546712"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q85410990"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Echauffement%20Tunisie%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "553469"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q86493810"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gabriel%20Sara%20Galatasaray%2020261123%20%287%29%20%28cropped%29.JPG"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "554173"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q87461718"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Malachi%20Fagan-Walcott%202026-04-18%201.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549440"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95618487"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20RB%20Salzburg%20gegen%20Derby%20County%20%282025-07-18%20Testspiel%29%2024%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549440"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q95618487"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jacob%20Widell%20Zetterstrom%20France%20v%20Sweden%206.30.26-003.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "554403"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97486765"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Christos%20during%20soccer%20game%202020.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "551182"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q98998042"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Partido%20Galicia%20-%20Panam%C3%A1%20en%20Bala%C3%ADdos%20166.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549006"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99955331"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gon%C3%A7alo%20In%C3%A1cio%20USMNT%20v%20Portugal%20Mar%2031%202026-42%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549378"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105754161"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sander%20Tangvik%20Morocco%20v%20Norway%207%20June%202026-46.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549027"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106475413"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Next%20Generation%20Trophy%202018%20-Erster%20Tag%2005.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546530"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106714098"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Raniele%202020.png"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "548729"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106882153"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Zeki%20Amdouni%2028112026%20%281%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "546253"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107062492"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/DRAFT%20FUTEBOL%202019-%20Express%C3%A3o%20Paulista%200%20%282%29%20x%20%283%29%200%20%C3%81gua%20Santa%20-%2049191182773%20-%20Dad%C3%A1%20Belmonte.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "548254"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q107094087"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nathan%20Ngoy%20USMNT%20v%20Belgium%20Mar%2028%202026-190%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "551007"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109123066"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Eli%20King%200802025%20%281%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "548846"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110761645"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Diego%20-%20S%C3%89RIE%20A%20-%20CORINTHIANS%201%20X%200%20GOI%C3%81S%20-%20IMG%202975%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549016"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111365608"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/NCFC%20vs%20Charlotte%20%282025%20US%20Open%20Cup%29%20056%20%28cropped%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "545503"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112022692"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/260322%20FC%20%EC%84%9C%EC%9A%B8%20vs%20%EA%B4%91%EC%A3%BC%20%28%EC%B2%9C%EC%84%B1%ED%9B%88%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549553"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113482245"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/260712%20FC%20%EC%84%9C%EC%9A%B8%20vs%20%EA%B0%95%EC%9B%90%20%28Marko%20Tu%C4%87i%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "551981"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113535241"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pe%C3%B1arol%200-1%20Benfica%20-%20Final%20Intercontinental%20Sub%2020%20-%20220821-3222-jikatu%20%28Jo%C3%A3o%20Tom%C3%A9%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "549041"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115105532"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Qaraba%C4%9F%20FK%20v%20IF%20Vestri%2C%209%20July%202026%20%2886252%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "550978"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q119432409"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/260411%20FC%20%EC%84%9C%EC%9A%B8%20vs%20%EC%A0%84%EB%B6%81%20%28%EC%A1%B0%EC%9C%84%EC%A0%9C%29.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "551184"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q122609919"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Deportivo%20da%20Coru%C3%B1a%20-%20CD%20Castell%C3%B3n%2C%20ida%20da%20final%20da%20Primeira%20RFEF%202023-24%20-%201.jpg"
+      }
+    }, {
+      "tm" : {
+        "type" : "literal",
+        "value" : "547724"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124254204"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Marcel%20Scalese%202022.png"
+      }
+    } ]
+  }
+}

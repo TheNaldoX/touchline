@@ -1,0 +1,60 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "336379"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q96098566"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Liefering%20gegen%20First%20Vienna%20FC%20%282022-08-12%29%2010.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "336346"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q101198640"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Red%20Bull%20Salzburg%20gegen%20Grazer%20AK%20%282025-08-09%20Bundesliga%20Zweite%20Runde%29%2031.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "336104"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109605287"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/GAE%20-%20PAOK%20Saloniki%20-%20kouleriakis.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "336480"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111914282"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Entrenamiento%20Argentina%20Sub20%20previo%20al%20mundial%20-%20BugWarp%20%2845%29%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

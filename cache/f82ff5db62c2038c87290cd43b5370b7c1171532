@@ -1,0 +1,86 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "181330"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3018091"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Vozinha%20Fifa%20World%20Cup%202026%20Saudia%20Arabia%20vs%20Cabo%20Verde%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "179181"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3180551"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Marvin%20Peersman%20Hapoel%202018.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "180871"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10862202"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/TucuContreras.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "179281"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15147738"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Maxi%20Amondarain.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "180047"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17399584"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Thomas%20Strakosha01.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "179904"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27786411"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Palestino%20-%20O%27Higgins%2020190405%2023.jpg"
+      }
+    } ]
+  }
+}

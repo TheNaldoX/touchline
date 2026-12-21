@@ -1,0 +1,34 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "382843"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q134707766"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Luis%20Marim%C3%B3n%20en%20Millonarios.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "381619"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136368712"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tylon%20Smith%2003042026%20%281%29.jpg"
+      }
+    } ]
+  }
+}

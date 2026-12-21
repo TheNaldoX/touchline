@@ -1,0 +1,34 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "418618"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27917571"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/J.League-All-Star-Game-DAZN-Cup---2026-06-13%2002638--Issei-Takahashi.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "418535"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139893874"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SK%20Slavia%20Praha%2020261019%20%2821%29%20%28cropped%29.JPG"
+      }
+    } ]
+  }
+}

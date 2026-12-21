@@ -1,0 +1,161 @@
+{
+  "head" : {
+    "vars" : [ "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1405670"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/WSG%20Wattens%20vs.%20FC%20Liefering%2010.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137527430"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Manex%20Lozano.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137830199"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kevin%20K%C3%B6rmendi%202025.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137864483"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Laurent%20Mendy%20Hearts%20v%20Dundee%20United%209%20Aug%202026-065.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137998263"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bence%20Zsolt%20V%C3%A9kony.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138003910"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kevin%20Mondovics.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138302645"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/CE%20Europa%20-%20UE%20Sant%20Andreu%20%2849334591132%29%20-%20Jordi%20Cano.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138321537"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Luka%20Bentt%2C%20Brentford%20F.C.%2C%20April%202026.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139185338"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Linus%20G%C3%BCther%20%282025%E2%80%9326%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139770039"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ayoub%20Al-Oui%20Canada%20v%20Qatar%2018%20June%202026-001%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140033172"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sturm%20U19%20-%20Girona%20U19%202024-11-27%20Marc%20Aznar.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140065551"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Federico%20Croci%2025072026%20%283%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140855232"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Abdelnour%20Soualhia%202026.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140855236"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Noach%20Shenkman%202026.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q140985431"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lacine%20Megnan%20Pave%20Num.%202%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141158470"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mathis%20Mout%2C%20Monza%20vs.%20Sassuolo%202026-09-18%2001%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141441283"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Anis%20Soubeir.jpg"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "276057"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66537043"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/ThiagoVecino.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "276026"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q73633914"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Federico%20Gattoni%20en%20Anderletch.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "275073"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104771420"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Federico%20Mateos%20Universidad%20de%20Chile%20v%20O%27Higgins%2020230807%2001.jpg"
+      }
+    } ]
+  }
+}

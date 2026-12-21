@@ -1,0 +1,112 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "166278"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2761910"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Irven%20Avila.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "167195"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4094820"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Miguel%20Borja%202016.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "168320"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6054208"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Audax%20Italiano%20v%20Colo-Colo%2020200209%2034.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "167061"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28370762"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jeisson%20Palacios%20Revolution%20Nashville%206.25.25-071%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "168514"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1353070"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Marcelo%20D%C3%ADaz%20Audax%20Italiano%20v%20Curic%C3%B3%20Unido%2020230724%2002.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "166747"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11688787"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Audax%20Italiano%20v%20Colo-Colo%2020200209%2050.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "168385"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15229440"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dia%20Saba.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "166323"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20645743"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alvaro%20montero%20in%202024.jpg"
+      }
+    } ]
+  }
+}

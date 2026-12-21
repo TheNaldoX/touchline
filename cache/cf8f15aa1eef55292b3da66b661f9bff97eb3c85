@@ -1,0 +1,530 @@
+{
+  "head" : {
+    "vars" : [ "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62657"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Norberto%20Murara%20Neto%202019.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q644989"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nemanja%20Gudelj.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q767469"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alg%C3%A9rie%20-%20Arm%C3%A9nie%20-%2020140531%20-%20Yacine%20Brahimi.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5558173"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2016-17%20Serie%20A%20-%20AC%20Milan%20v%20FC%20Crotone%20-%20M%27Baye%20Niang%27s%20penalty%20v%20Alex%20Cordaz%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5605391"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Federico%20Ceccherini.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5879003"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Poblete%20%28123%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6125208"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kaewprom.JPG"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6147586"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jamie%20Vardy%202018.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6148608"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jan%20Bo%C5%99il%2020180601%20AUSCZE%203910%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6298012"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jo%C3%A3o%20Aniceto%20Grandela%20Nunes.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6402104"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stenio%20Junior.JPG"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6425681"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FBBP01%20-%20FCN%20-%2020151028%20-%20Coupe%20de%20la%20Ligue%20-%20Koffi%20Djidji.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6433468"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kostakis%20Artymatas%202019.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6577868"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Thitipan%20Puangchan.JPG"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6639946"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sarach%20Yooyen%20in%202024.jpeg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6640423"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sumanya%20Purisai%2020191102.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6737627"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/UAE%26AUS%2020190125%20Asian%20Cup%206%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6937199"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Murad%20Naji%2C%20Esteghlal-Duhail%20press%20conference%2020190505.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7086216"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Oleksandr%20Andriyevskyi%202015.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7160429"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Peerapat%20Notchaiya%202014-12-28.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7282192"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rafael%20Lopes%202021.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7710144"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Thanasit%20siriphala%201.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55238113"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/191202%20K%EB%A6%AC%EA%B7%B8%20%EC%8B%9C%EC%83%81%EC%8B%9D%2C%20%EB%8C%80%EA%B5%ACFC%20%EC%A0%95%ED%83%9C%EC%9A%B1%202.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55357101"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Anastasios%20Douvikas%202%20%2806-09-2022%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55977534"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Verratti%2C%20Dagba%20%26%20Paredes%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56308043"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Marko%20Nikoli%C4%87%201998%20in%202020.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56368376"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%B0%D1%82%D1%87%20%C2%AB%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%BE%C2%BB%20-%20%C2%AB%D0%A7%D0%B5%D0%BB%D1%81%D0%B8%C2%BB%200-5.%2014%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202019%20%D0%B3%D0%BE%D0%B4%D0%B0%20%E2%80%94%20959208.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56424813"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/GAE%20-%20FC%20Dordrecht%20-%20Luca%20Plogmann.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56461652"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Patiwat%20Khammai.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56516670"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Red%20Bull%20Salzburg%20gegen%20FK%20Jablonec%2020.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56600209"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Korawich%20Tasa%20Chon%20VS%20Rayong%20Sept13%202026%20MD2%20TL%20ChonburiStadium.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56810109"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mattia%20Del%20Favero.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q57585193"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Saranon%20Anuin%2020191401.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q58323200"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Javi%20Montero%2020230713%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q59560311"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/5.%20Islamic%20Solidarity%20Games%202021%20Konya%20Athletics%204x400m%20Relay%20Medal%20ceremony%2020220812%201%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60050418"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/5.%20Islamic%20Solidarity%20Games%202021%20Konya%208%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60250253"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jorge%20Fellipe%20Chonburi%20VS%20BG%20Nov2.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60522285"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Muhsen%20Al-Ghassani.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q60842106"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Moises%20Ramirez%20Cote%20D%27Ivoire%20v%20Ecuador%2014%20June%202026-3.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62092968"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lebanon%20v%20United%20Arab%20Emirates%2C%2016%20November%202021%2005%20%28Abdullah%20Ramadan%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62462300"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Francia-usa-13.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q63346849"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/JJ%20Williams%20-%20Columbus%20Crew%20SC%20-%202019.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64593906"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mohamed%20Ali%20Ben%20Romdhane.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64747464"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/CMFCSTawanKhotrsupho10AprilHomeVSnavyNo11.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65212800"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Evgeniy-serdyuk.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65230266"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Maurits%20Kj%C3%A6rgaard%2C%20FC%20Liefering%20gegen%20SV%20Gr%C3%B6dig%20%28Testspiel%2016.%20Juli%202019%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65953178"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Agudelo%20Spezia%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66363735"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Congratulations-beto-v0-nf932l4otgqg1.webp"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66433164"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Florian%20Kastenmeier%202019.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q66466832"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Antonis%20Siatounis%2C%20Monza%20v%20Alessandria%20%282021%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q67604024"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kellian%20van%20der%20Kaap.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q67604024"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kellian%20van%20der%20Kaap%20Cambuur.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q70874411"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Marcelino%20Carreazo.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q72050615"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/NavySantipapYaemsaenJan9AwTrat.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q74683680"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Musa-Qurbanli%20%28crop%29.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q75107816"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/MuangkanUtdGuntaponKeereeleang23AprilHOMEvsNavyNo9.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q75107890"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/NavyChayathornTapsuvanavonJan9AwTratNo6.jpg"
+      }
+    }, {
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q76787625"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86%20%D8%B5%D8%A7%D9%84%D8%AD%20%D9%84%D8%A7%D8%B9%D8%A8%20%D8%A7%D9%84%D9%88%D8%B5%D9%84.jpg"
+      }
+    } ]
+  }
+}

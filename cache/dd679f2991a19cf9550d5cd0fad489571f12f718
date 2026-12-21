@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "334198"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111031078"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Salzburg%20gegen%20Pafos%20FC%20%282026-08-06%20UEFA%20Euro%20League%20Qualifikation%20Dritte%20Runde%29%2073.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "334103"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q118964215"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Beckham%20David%20Castro.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "334065"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123406992"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Inter%20Miami%20CF%202-2%20Club%20Necaxa%20%282%20August%202025%29%2022%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

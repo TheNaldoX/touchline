@@ -1,0 +1,60 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "400718"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q132862635"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nico%20Cavallo%20NYCFC%20v%20Columbus%2010%20May%202026-60%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "401048"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135654933"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Giorgi%20Kavlashvili%20Union%20Sint-Gillis%202026.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "400876"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138543838"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nadson%20Juan%202026-09-01.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "400990"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138808975"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Geronimo%20Govea%20Scotland%20v%20Bolivia%206%20June%202026-22%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

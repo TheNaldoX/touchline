@@ -1,0 +1,2756 @@
+{
+  "head" : {
+    "vars" : [ "c", "v", "vl", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123017"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Carrow Road"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18721"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/NCFC%20Geoffrey%20Watling%20City%20Stand%20Apr07.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127372"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Allianz Riviera"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q185163"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Allianzcoupdenvoi.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q155174"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Maracanã Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17479"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Maracana%202022.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q83457"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Old Trafford"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18656"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Old%20Traford.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q94625"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadio Dino Manuzzi"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16848949"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Orogel%20Stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1684271"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jawaharlal Nehru International Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16842784"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kaloor.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1711746"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jules Ottenstadion"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18232"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gentbruggeottenstadion%2016072009.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1862372"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "stade Marie-Marvingt"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q210864"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2093647"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Saputo Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q167615"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Saputo%20Stadium%20Interior.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2200744"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sportpark De Toekomst"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1770361"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stadion%20De%20Toekomst%20-%20Bob%20Haarmstribune.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2299298"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade des Alpes"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q209509"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Grenoble-Clermont.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q33003"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Parken Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q188430"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Denmark%20copenhagen%20parken%20stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1410402"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pierre Mauroy Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19516"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lille%20vs%20PSG%202019%20-%20Stade%20Pierre%20Mauroy.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q318125"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Abe Lenstra Stadion"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q200321"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Abe%20Lenstra%20Stadion%2008c.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q338602"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "National Arena"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179658"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Arena-bukareszt.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q194479"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadion Wankdorf"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q190526"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stadedesuiss2.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31678"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Hawthorns"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18744"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/West%20brom%20stadium.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q31969"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadium of Light"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18739"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sunderland%20stadium%20of%20light.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4950854"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bower Fold"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1849964"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bower%20Field%20-%20geograph-1622372.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6024947"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sarusajai Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16840338"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Main%20Stand%20of%20the%20Indira%20Gandhi%20Athletic%20Stadium%2C%20Guwahati.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6165990"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jawaharlal Nehru Stadium Chennai"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17594408"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nehru%20Stadium%20Chennai.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6352873"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kalinga Sports Complex, Bhubaneswar"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16838244"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20view%20of%20Kalinga%20Stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6499360"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Arena Fonte Nova"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q198032"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Salvador%20aerea%20arenafontenova.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q200684"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Dignity Health Sports Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q204357"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/LA%20Galaxy%20vs%20Houston%20Dynamo-%20Western%20Conference%20Finals%20panorama.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q201612"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pride Park Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19470"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Derby%20pride%20park%20stadium%20derby%20county.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q207623"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Letzigrund"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q206692"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Letzigrund%202024%202.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q207623"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Letzigrund"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q201360"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Letzigrund%202024%202.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7007552"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mercedes-Benz Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16836317"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mercedes%20Benz%20Stadium%20time%20lapse%20capture%202017-08-13.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7012155"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Papara Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q192641"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Akyaz%C4%B1%20Stad%C4%B1%20side.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7244177"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Nayef bin Abdulaziz Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2027718"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7244241"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Prince Salman Bin Abdulaziz Sport City Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20081435"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Prince%20Salman%20Bin%20Abdulaziz%20Sport%20City%20Stadium%202010.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7585638"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sree Kanteerava Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16243716"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kanteerava%20Outdoor%2011.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q375365"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Giants Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q204220"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Giants%20Stadium%20aerial.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q380823"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Molineux Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19500"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Molineux%20Ground%2C%20Wolverhampton.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q242772"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Toughsheet Community Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19451"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Reebokstadium%20inside.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q245085"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ewood Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19446"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ewood%20Park%202011.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q165944"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gamla Ullevi"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q201567"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20photo%20of%20Gamla%20Ullevi%20Gothenburg%202013-10-27.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q172190"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "London Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18747"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/London%20Olympic%20Stadium%20West%20Ham.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7596242"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade de la Fontenette"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q166496"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%C3%89toile%20Carouge%20FC%20vs%20FC%20Azzurri%2090%20Lausanne%20-%2002.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9341111"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Central Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2036903"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Zhytomyr%20Central%20Stadium%201.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9341241"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadion RKS Radomiak"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2000763"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stadion%20Radomiaka.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12808383"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Alanya Oba Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1636019"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bah%C3%A7e%C5%9Fehir%20Okullar%C4%B1%20Stadyumu%20%E2%80%93%20D%C4%B1%C5%9F%20manzara.png"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14914703"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Beşiktaş Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q172567"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/T%C3%BCpra%C5%9F%20Stadyumu%2020231011%202.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16564746"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Estadio Campeón del Siglo"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16320"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Estadio%20Campe%C3%B3n%20del%20Siglo%20setiembre%202021.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q780526"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadio Atleti Azzurri d'Italia"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1886"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/The%20outside%20of%20the%20Gewiss%20Stadium%20in%202020.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q815833"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade de la Mosson"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19513"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Australie-Fidji.4.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q819179"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "St Andrew's"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19444"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/TiltonRoadEnd01.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q417367"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Aker Stadion"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q208552"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Moldestadion.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q479619"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Audi-Sportpark"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q170117"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2020-11-21%20Audi%20Sportpark%20Ingolstadt%20by%20Sandro%20Halank%E2%80%937.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q485061"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pohang Steel Yard"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q169985"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pohang080413%201.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q494758"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gwangju World Cup Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168364"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gwangju%20World%20Cup%20Stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2325881"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade Marcel Tribut"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1815297"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stade%20Tribut.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2459367"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tallaght Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q203976"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tallaght%20Stadium%201.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2470765"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Białystok City Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189170"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stadion%20Miejski%20-%20Bia%C5%82ystok1.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3495665"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Joseph Marien Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q196160"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stade%20Joseph%20Marien.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4347293"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Estádio Antônio Accioly"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q198034"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Atl%C3%A9tico%20Goianiense%20-%20Antonio%20Accioly.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4778217"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Anyang Sports Complex"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1833814"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Anyang%20Stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q271568"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadio Luigi Ferraris"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2074"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Autumn%20Nations%20Series%20%2722-%20Italia%20vs%20Sudafrica-954%20%2852519137176%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q271568"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadio Luigi Ferraris"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2074"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stadio%20Luigi%20Ferraris%20villa%20Piantelli.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q291590"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "AFAS Stadion"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q191264"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Vooraanzicht%20AFAS%20Stadion%20april2022.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q318043"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Craven Cottage"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18708"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Craven%20Cottage%20%28Fulham%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q494769"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kashima Soccer Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16932"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kashima%20Soccer%20Stadium%201.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q495324"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadion Schützenwiese"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q201969"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Schuetzenwiese.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q500922"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Britannia Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18736"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Aerial%20view%20of%20Bet%20365%20Stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q854122"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade Bollaert-Delelis"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q191843"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stade%20Bollaert%20Delelis.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q861000"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade Geoffroy-Guichard"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19521"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/AS%20Saint-%C3%89tienne%20v%20Olympique%20Lyonnais%2C%2010%20November%202013.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q530735"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade Auguste Delaune"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q208228"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stade%20Auguste-Delaune%202%20Trib%C3%BCnen.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q548138"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Voith-Arena"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q162251"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Voith-Arena.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q567339"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "St Mary's Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18732"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Saint%20Mary%27s%20Stadium%20-%20geograph.org.uk%20-%205049881.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q262326"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lotto Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q187528"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Constant%20Vanden%20Stockstadion%2C%20Anderlecht.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q270474"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadio Artemio Franchi"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2052"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Firenze%2C%20stadio%20artemio%20franchi%2C%20campo%20da%20gioco%2C%2010%2C0.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16945786"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stelios Chari Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17444660"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%CE%A3%CF%84%CE%AC%CE%B4%CE%B9%CE%BF%20%CE%A3%CF%84%CE%AD%CE%BB%CE%B9%CE%BF%CF%82%20%CE%A7%CE%B1%CF%81%CE%AE%202.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22096111"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "BMO Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18380286"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/BMO%20Stadium%20%28Los%20Angeles%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22096631"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Allianz Field"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19828435"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Allianz%20Field%20-%20MNUFC%20Minnesota%20United%20st.%20Paul%20Minnesota%20MLS%20%2840636734693%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24969855"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Anghel Iordănescu Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18129096"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Anghel%20Iordanescu%20Stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25204592"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadionul Municipal"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20429561"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stadionul%20Municipal%20Sfantul%20Gheorghe.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q26253987"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Kolos Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20077871"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kolos%20Kovalivka%20Stadium.png"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28154049"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mumbai Football Arena"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16845355"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Wug0reym7cv91.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28451127"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eryaman Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20473364"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ankara%20Eryaman%20Stadyumu2.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q864849"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jawaharlal Nehru Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16838244"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jawaharlal%20Nehru%20Stadium1.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q867234"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Eleda Stadion"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q204881"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sweden%20malm%C3%B6%20eleda%20stadion%20nya%20stadion.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q867902"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Cardiff City Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18662"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cardiff%20City%20Stadium%20Pitch.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q822886"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Riverside Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18661"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Middlesbrough%20riverside%20stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q842077"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Coventry Building Society Arena"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19580"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ricoh%20Arena%20-%20geograph.org.uk%20-%20901396.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1141958"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Deepdale"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19612"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Deepdalecomplete.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1147565"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade du Pays de Charleroi"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19585"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Charleroi%20Stade%20du%20Pays%20de%20Charleroi%201.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1156264"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "DY Patil Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16845355"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dypatil%20std.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1165409"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Hitachi Energy Arena"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1680249"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hitachi%20Energy%20Arena%20norra.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1194137"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Juan Carmelo Zerillo Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18640"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Museo%20Tripero%20-%20Estadio%20Juan%20Carmelo%20Zerillo.%2014.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q580480"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Liberty Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18659"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/New%20Morfa%20Stadium%20-%20geograph.org.uk%20-%2032243.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q593446"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "City Ground"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19490"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nottingham%20the%20city%20ground%20stadium%20forest.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q619076"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Marston Road"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18304"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/MarstonRoadStafford.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q619105"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sincil Bank"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18519"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lincoln%20v%20Boston%20002.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q897533"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bramall Lane"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19607"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sheffield%20united%20bramall%20lane%20stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q898746"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brann Stadion"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q205685"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Brann%20stadion%20fra%20Ulriken.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1202579"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Racecourse Ground"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18529"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Racecourse%20Ground%2C%20Wrexham%20%2849329447362%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1253767"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadionul Dr. Constantin Rădulescu"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q205998"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cluj-Napoca%20Stadionul%20Dr.%20Constantin%20R%C4%83dulescu%201.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1278116"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Easter Road"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q192597"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Easter%20Road%20-%20Edinburgh%20Derby.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1326446"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tynecastle Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q202093"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tynecastle%20before%20Sky%20Sports%20Cup%20Final.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1326446"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tynecastle Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q202093"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tynecastle%20before%20the%20Sky%20Sports%20Cup%20Final%20-%2053607560077.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65240568"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Inter Miami CF Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16844931"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/DRV%20PNK%20Stadium%20%2851704895544%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q85088309"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Gwangju Football Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q168364"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q100977301"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Estadio Municipal Reina Sofía"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20278773"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109452443"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Çorum City Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19613395"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q111376899"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Chengdu Phoenix Hill Football Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19840468"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%E6%88%90%E9%83%BD%E5%87%A4%E5%87%B0%E5%B1%B1%E4%BD%93%E8%82%B2%E5%85%AC%E5%9B%AD%E4%B8%93%E4%B8%9A%E8%B6%B3%E7%90%83%E5%9C%BA%20Chengdu%20Fenghuangshan%20Sports%20Park-football%20stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q958319"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Valley"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19462"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/The%20Valley%20North%20and%20West%20Stands.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q959934"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade Maurice Dufrasne"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q190561"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Standard%20liege%20kaerjeng02.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q908481"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "The Den"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19487"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/The%20New%20Den%20-%20geograph.org.uk%20-%201143517.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q910370"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Mineirão"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q188277"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mineir%C3%A3o%20A%C3%A9rea.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q958185"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Castelão"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q188841"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fortaleza%20Arena.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q619409"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Brighton Community Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19453"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Falmer%20Stadium%20-%20night.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q619531"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fratton Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19604"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fratton%20Park%20entrance.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q620473"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Apostolos Nikolaidis Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16245443"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Leoforos1.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30880646"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Unipol Domus"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1900"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Unipol%20Domus%20from%20Distinti%202026.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54465634"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "TQL Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20855983"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Cincinnati%20vs.%20D.C.%20United%20at%20TQL%20Stadium%20%2820210801140432%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55074091"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tottenham Hotspur Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18741"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/London%20Tottenham%20Hotspur%20Stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1341607"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade Marcel Picot"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19523"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mpicotnancy.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1341629"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade Auguste Bonal"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19512"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stade%20Sochaux%20Bonale%202.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1347183"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade de l'Abbé-Deschamps"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q182876"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/HonneurTennis%20-%20Stade%20de%20l%27Abb%C3%A9-Deschamps.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1369426"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Estadio Monumental U"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19066"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Estadio%20Monumental%202021.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1474452"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Skonto Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19963391"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Skonto%20stadium%20%2820.10.2025.%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1546623"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Griffin Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19571"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Griffin%20Park%20aerial%202011.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1637255"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Rugby Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q210961"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rugby%20Park%2C%20Kilmarnock.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1369435"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Estadio Monumental (Chile)"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q207373"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Estadio%20Monumental%202009.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1369529"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Estadio Olímpico Benito Juárez"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20051399"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1397226"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Right to Dream Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q210025"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Farum%20Farum%20Park%201.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1398213"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Fatorda Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16839398"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fatorda%20stadium%20exterior%201.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1409157"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadionul Ion Oblemenco"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16838020"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/OblemencoNewStadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1053455"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stade de la Beaujoire"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q192071"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stade%20de%20la%20Beaujoire.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1066373"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Selhurst Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19467"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/London%20Selhurst%20Park%20crystal%20palace%20stadium%20aerialview.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q175339"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Villa Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18711"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Birmingham%20aston%20villa%20park%20stadium.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q630160"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "MKM Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19477"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/KC%20South%20Stand.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q656948"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Carl-Benz-Stadion"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q170134"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Carl-Benz-Stadion.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q668094"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sparta Stadion Het Kasteel"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q209895"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SpartaKasteel.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q683112"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Turf Moor"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19458"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Turf%20Moor%20panorama.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q726370"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Ashton Gate Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19456"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ashton%20Gate%20Stadium%20%28daytime%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q727389"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "De Grolsch Veste"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19603"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Grolsch%20Veste%20wedstrijd.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1070150"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Jan Breydel Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q190916"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Panoramio%20-%20V%26A%20Dudush%20-%20Jan%20Breydel%20Stadion.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1121760"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Roazhon Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19509"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Staderennais-routelorient.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q727590"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Henryk Reyman Municipal Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q190943"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stadion%20przed%20meczem%20z%20APOELEM.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q738044"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadium Municipal"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19518"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/StadiumToulouse3.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q747644"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Estadio Olímpico Patria"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2018250"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Estadioolimpicopatria.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q757182"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadio Renato Dall'Ara"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1893"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stadio%20Dall%27Ara%2001-02-2020.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q761682"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Sports Illustrated Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q204220"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Red%20Bull%20Arena%20Harrison%20behind%20goal.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q769462"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Stadio Angelo Massimino"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2018"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stadio%20Angelo%20Massimino%20202302%20CurvaNordPartita.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q777672"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Tannadice Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q192873"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/East%20Stand%20Tannadice.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1132011"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Lerkendal Stadion"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q186785"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Lerkendal%20stadion%2C%202021%20%282%29.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1132478"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pafiako Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17442894"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pafos%20FC%20-%20Aris%20Limassol%20FC%2025.02.2022.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1139227"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Bolt Arena"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q208584"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Finnair%20Stadium%20Helsinki.JPG"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1141259"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Pittodrie Stadium"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q187326"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Drone%20-%20Aberdeen%20FC.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q180479"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Donbass Arena"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q172969"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Donetsk%20Donbass%20Arena%2040.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q183529"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Olimpiyskiy National Sports Complex"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q179075"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kyiv%20NSC%20Olimpiyskyi%205.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q190010"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "St. Jakob-Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q189671"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/St.%20Jakob%20Park%20Panorama%20Switzerland%20vs%20Slovenia.jpg"
+      }
+    }, {
+      "v" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q191774"
+      },
+      "vl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "St James’ Park"
+      },
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18716"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Newcastle%20st-james-park%20stadium.jpg"
+      }
+    } ]
+  }
+}

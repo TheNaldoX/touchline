@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "399179"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131910304"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Santos%200x0%20Cear%C3%A1%20-%2012-05-2025%20-%20Gabriel%20Bontempo%20%282%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "399200"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q134513932"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hamza%20Abdelkarim%20Argentina%20v%20Egypt%207%20July%202026-005.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "399213"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136294994"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ruud%20Nijstad%202025.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "399213"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q136294994"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ruud%20Nijstad.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "399297"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138003952"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Equality%20Cup%202024%2C%20Zenit%20-%20Santos%2012%20-%20Gustavo%20Henrique.jpg"
+      }
+    } ]
+  }
+}

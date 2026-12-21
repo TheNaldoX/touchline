@@ -1,0 +1,60 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "303858"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99292168"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20RB%20Salzburg%20gegen%20SK%20Rapid%20Wien%20%282022-04-03%29%2059%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "3038"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q62064989"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Brasileir%C3%A3o%20S%C3%A9rie%20A-%20Bragantino%204%20x%202%20Coritiba%20-%20Adri%C3%A1n%20Mart%C3%ADnez.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "303850"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97154103"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Liefering%20gegen%20First%20Vienna%20FC%20%282024-05-10%29%2014.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "304054"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97160816"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2023.07.19%20Yokohama%20F.%20Marinos%20-%20Celtic%20Glasgow%20%286-4%29%20-%2053063133854%20%28Kenta%20Inoue%29.jpg"
+      }
+    } ]
+  }
+}

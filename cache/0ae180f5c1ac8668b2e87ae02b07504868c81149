@@ -1,0 +1,138 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "207921"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5742434"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Hernan%20Galindez%20Cote%20D%27Ivoire%20v%20Ecuador%2014%20June%202026-96.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "207932"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5932256"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Joaqu%C3%ADn%20Montecinos%2C%20futbolista.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "207932"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5932256"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Joaquin%20Montecinos.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "207932"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5932256"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Joaquin%20Montecinos%202024.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "208595"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15915530"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Asger%20S%C3%B8rensen%202014%20FC%20Liefering%20v%20First%20Vienna%20FC.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "208131"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16146062"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/F%C3%A1bio%20Abreu%2017%20July%202024%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "207630"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16860526"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Rivaldo%20Coetzee.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "208740"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20013089"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Branco%20Ampuero%20Universidad%20Cat%C3%B3lica%20v%20Coquimbo%20Unido%2020230723%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "207874"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q40466455"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stefano%20Moreo%20con%20in%20mano%20il%20premio%20Miglior%20Giocatore%20del%20match%2C%20in%20Serie%20A.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "207896"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q57605550"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kevin%20Minda-Liga%20Deportiva%20Universitaria%202018.jpg"
+      }
+    } ]
+  }
+}

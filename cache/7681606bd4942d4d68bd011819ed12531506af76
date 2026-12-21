@@ -1,0 +1,125 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "258894"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21114930"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/RB%20Salzburg%20vs.%20Kapfenberger%20SV%20%28Cup-Viertelfinale%29%205.4.2017%2029%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "259136"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30185287"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mauro%20junior-1772636704%20%28cropped%29.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "259038"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q40027995"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sanfrecce%20Hiroshima%20FC%20No.9%20Ryo%20GERMAIN.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "258808"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42229037"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Nicol%C3%A1s%20Guerra%20Universidad%20de%20Chile%20v%20O%27Higgins%2020230807%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "258926"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q68593365"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%22Qaraba%C4%9F%22%20futbol%20klubu%202024%20Luka%20Gugeshashvili.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "259439"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106253726"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Carlos%20Agust%C3%ADn%20Moreno.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "258608"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116235693"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Francisco%20Salinas%20Everton%20v%20Uni%C3%B3n%20La%20Calera%2020230716%2002.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "259436"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116440961"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Diego%20C%C3%A9spedes%20Everton%20v%20Cobresal%2020230828%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "258602"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137577488"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fabrizio%20Manzo%2C%20Deportes%20Limache%20v%20Lautaro%20de%20Buin%2020230827%2007.jpg"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "240203"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1559253"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Red%20Bull%20Salzburg%20gegen%20%C3%87aykur%20Rizespor%20%28Testspiel%29%2007.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "240041"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23656005"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/ZubczukPatrick17012018.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "239807"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27979053"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Univ-Zen16%20%283%29%202016-06-30%20Vladimir%20Screciu.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "239870"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28673482"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Darius%20Olaru%20-%20CFR%20Cluj%20vs%20FCSB%2C%2017%20April%202022%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "239592"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q42727824"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Uni%C3%B3n%20La%20Calera%20-%20Colo-Colo%2020190506%2024.jpg"
+      }
+    } ]
+  }
+}

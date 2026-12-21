@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "343733"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104488728"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/SK%20Slavia%20Praha%2020261019%20%2819%29%20%28Mojm%C3%ADr%20Chytil%29.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "342136"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110157458"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Salzburg%20gegen%20Club%20Br%C3%BCgge%20%282025-08-06%20Championsleague%20Qualifikation%20Dritte%20Runde%29%2099.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "342164"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113440635"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Emil%20Gazdov%20CF%20Montreal%20NYCFC%206.28.25-004%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "342763"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q121271905"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Albion%20Rrahmani%20celebrating%20-%2025%20September%202023.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "342523"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131447457"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gizo%20Mamageishvili%2015%20SK%20Sturm%20Graz%2020260805%20%281%29%20%28cropped%29.JPG"
+      }
+    } ]
+  }
+}

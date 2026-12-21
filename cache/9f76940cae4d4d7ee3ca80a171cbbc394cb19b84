@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "371431"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q115109863"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2026-01-30%20-%20Adrian%20Gill.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "371412"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123140685"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Wouter%20prins-1772799583.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "371482"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124470730"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jeevan%20Badwal%2C%20Vancouver%20Whitecaps%20FC%20v%20San%20Jose%20Earthquakes%202026-03-21%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

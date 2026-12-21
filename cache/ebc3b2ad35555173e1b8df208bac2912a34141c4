@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "407044"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110403816"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kaina%20Tanimura%202026.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "406918"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112201260"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fabiano%20Rust.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "406899"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q133857165"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Salzburg%20U19%20gegen%20Celtic%20FC%20U19%20%282025-02-12%20UEFA%20Youth%20League%20%29%2089.jpg"
+      }
+    } ]
+  }
+}

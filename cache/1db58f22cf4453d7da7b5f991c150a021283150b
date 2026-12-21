@@ -1,0 +1,86 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "155123"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q644235"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Wellington%20Silva.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "155033"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2641343"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Salvador%20Ichazo.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "155160"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5671645"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Didier%20Moreno.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "155179"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16234690"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Go%20Ahead%20Eagles%20-%20Mamelodi%20Sundowns%20FC%20-%2053066348125.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "153640"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20085270"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jhon%20Chancellor%202018.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "154853"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127179158"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gustavo%20Caballero%20France%20v%20Paraguay%204%20July%202026-154%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

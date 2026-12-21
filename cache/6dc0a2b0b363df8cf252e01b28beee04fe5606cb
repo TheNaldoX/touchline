@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "296059"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q73446224"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Stefan%20Colakovski.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "296461"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q82321826"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Eric%20Kahl%202020.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "295238"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q104594623"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Clemente%20Montes%20Universidad%20Cat%C3%B3lica%20v%20Coquimbo%20Unido%2020230723%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "296408"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108670806"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/U19%20Austria%20vs.%20Ireland%2819.%20November%202019%20%29%2053.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "296109"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q117829865"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Dynamo%20vs%20Real%20Salt%20Lake%20%28Mar%202025%29%2012%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

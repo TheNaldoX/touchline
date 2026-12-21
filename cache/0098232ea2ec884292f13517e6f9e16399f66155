@@ -1,0 +1,60 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "388441"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q128460374"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Santiago%20Lencina%20in%202025.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "388068"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129191264"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Liefering%20gegen%20Schwarz-Wei%C3%9F%20Bregenz%20%2816.%20August%202024%29%2034.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "388179"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129259269"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ismael%20Badjie.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "388065"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130343604"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Liefering%20gegen%20SC%20Austria%20Lustenau%20%282024-10-06%20Zweite.Liga%29%2014.jpg"
+      }
+    } ]
+  }
+}

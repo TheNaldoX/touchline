@@ -1,0 +1,21 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "346193"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116193752"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2023.07.19%20Yokohama%20F.%20Marinos%20-%20Celtic%20Glasgow%20%286-4%29%20-%2053063335930%20%28Takuto%20Kimura%29.jpg"
+      }
+    } ]
+  }
+}

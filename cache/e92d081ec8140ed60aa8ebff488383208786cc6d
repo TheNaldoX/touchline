@@ -1,0 +1,60 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "199796"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5274825"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Uni%C3%B3n%20Espa%C3%B1ola%20-%20Mushuc%20Runa%2020190320%2003.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "199142"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5574022"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/HoracioCalcaterra2013.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "199077"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5983422"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/INDEPENDIENTE%20DEL%20VALLE%20VENCE%20A%20BOCA%20JUNIORS%20%287%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "199035"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19857005"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Burbano%20EMELEC-INTERNACIONAL%20%2816651594477%29.jpg"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "290568"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28413145"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Barak%20Braunshtain.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "290660"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q56441186"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Red%20Bull%20Salzburg%20gegen%20SK%20Rapid%20Wien%20%282023-05-07%29%2053.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "290517"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q73149048"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Ramiz%20zerrouki-1672746224.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "290348"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q85707677"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2023%20Leagues%20Cup%20-%20Seattle%20vs.%20Monterrey%20-%20V%C3%ADctor%20Guzm%C3%A1n.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "290563"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97670907"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Luke%20Pruter%20NYCFC%20v%20Columbus%2010%20May%202026-15.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "290422"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110495914"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Huang%20Ruifeng%202024-08-10%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

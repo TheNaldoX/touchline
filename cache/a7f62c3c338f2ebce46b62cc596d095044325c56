@@ -1,0 +1,86 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "386896"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q109755081"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2026-09-08%20-%20FC%20St%20Pauli%20-%20Simon%20Spari.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "386434"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q110656024"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Charlton%20Athletic%20v%20Southampton%2022112025%20%281%29%20%28cropped%20Caspar%20Jander%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "386835"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129205272"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Liefering%20gegen%20SV%20Ried%20%282025-03-09%20Zweite%20Liga%29%2043.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "386841"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q132354531"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Don%20angelo%20konadu.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "386880"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q134470771"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Feyenoord%20Rotterdam%20U19%20vs.%20FC%20Salburg%20U19%20%28Uefa%20Youth%20League%202024-11-06%20Vierte%20Runde%29%2024%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "386893"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135107648"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Fan%20Shuangjie%202025-06-17%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

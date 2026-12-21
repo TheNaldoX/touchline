@@ -1,0 +1,125 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "173091"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8060479"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Maruyama%20Yuichi%20FC%20Tokyo.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "173570"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2701851"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Gonzalo%20Montes%20Uni%C3%B3n%20Espa%C3%B1ola%20v%20Huachipato%2020230812%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "173161"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3018748"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/2023.07.19%20Yokohama%20F.%20Marinos%20-%20Celtic%20Glasgow%20%286-4%29%20-%2053062367662%20%28Marcos%20J%C3%BAnior%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "174979"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6745577"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/MameBaba%20Thiam.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "174701"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7442686"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Universidad%20Cat%C3%B3lica%20-%20Curic%C3%B3%20Unido%2020190331%2006.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "174471"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16555736"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/InddelVal-Boca%20%285%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "173556"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16665941"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/N%27Golo%20Kante%20France%20v%20Senegal%2016%20June%202026-397.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "173556"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16665941"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/N%27Golo%20Kant%C3%A9%2091%20Fenerbah%C3%A7e%2020260805%20%282%29%20%28cropped%29.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "173386"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20056623"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Yaw%20yeboah-1478467597.jpg"
+      }
+    } ]
+  }
+}

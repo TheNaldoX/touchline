@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "301286"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q81878395"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Kidsgrove%20Athletic%20v%20Crewe%20Alexandra%20-%205%20July%202025%20-%20Josh%20March.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "301541"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q125761548"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sanseviero.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "301472"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q141713042"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Cooper%20Flax%20NYCFC%20v%20Nashville%204%20Sep%202026-021.jpg"
+      }
+    } ]
+  }
+}

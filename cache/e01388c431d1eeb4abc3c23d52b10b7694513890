@@ -1,0 +1,13 @@
+{
+  "head" : {
+    "vars" : [ "p" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "p" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/P2446"
+      }
+    } ]
+  }
+}

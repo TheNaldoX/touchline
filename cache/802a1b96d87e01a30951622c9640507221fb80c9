@@ -1,0 +1,224 @@
+{
+  "head" : {
+    "vars" : [ "cid", "q" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-ssc-bari"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6641"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-real-zaragoza"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10308"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-ad-alcorcon"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10383"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-hercules-cf"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11963"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-cd-mirandes"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11997"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-gimnastic-de-tarragona"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q257984"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-zamora-cf"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q544120"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-arenas-club-de-getxo"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q641649"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-algeciras-cf"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q646281"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-barakaldo-cf"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q790195"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-athletic-bilbao-b"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q794970"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-pontevedra-cf"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849271"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-ce-europa"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856024"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-cp-cacereno"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q856415"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-ud-logrones"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1067737"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-cosenza-calcio"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1136016"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-sorrento-calcio-1945"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1508747"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-cd-teruel"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2128712"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-potenza-calcio"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2457991"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-antequera-cf"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2852713"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-merida-ad"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5726133"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-unionistas-de-salamanca-cf"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20278773"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-esp-juventud-de-torremolinos-cf"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24185083"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-inter-milan-under-23"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135451504"
+      }
+    } ]
+  }
+}

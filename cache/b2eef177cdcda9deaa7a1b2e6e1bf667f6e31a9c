@@ -1,0 +1,116 @@
+{
+  "head" : {
+    "vars" : [ "cid", "q" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-catania-fc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2018"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-delfino-pescara-1936"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2710"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-us-livorno-1915"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6767"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-spezia-calcio"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q8615"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-calcio-foggia-1920"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q139399"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-calcio-lecco-1912"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q944876"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-cavese-1919"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1520422"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-latina-calcio-1932"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2118510"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-vis-pesaro-dal-1898"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2414604"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-campobasso-fc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3394275"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-az-picerno"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64876680"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ita-union-brescia"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135415841"
+      }
+    } ]
+  }
+}

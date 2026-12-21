@@ -1,0 +1,64 @@
+{
+  "head" : {
+    "vars" : [ "c", "cl", "ban", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q994452"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Commerce City"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Commerce%20City%20Civic%20Center%20%28Commerce%20City%2C%20Colorado%29.JPG"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q99976"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Santa Cruz de Tenerife Province"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/38400%20Puerto%20de%20la%20Cruz%2C%20Santa%20Cruz%20de%20Tenerife%2C%20Spain%20-%20panoramio%20%28210%29.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9917"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Edam-Volendam"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Volendam%2020040902%202231.jpg"
+      }
+    }, {
+      "c" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q9970"
+      },
+      "cl" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "Velsen"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Velserbroek-xndr.jpg"
+      }
+    } ]
+  }
+}

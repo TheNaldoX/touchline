@@ -1,0 +1,233 @@
+{
+  "head" : {
+    "vars" : [ "cid", "q" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cze-fc-slovan-liberec"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221671"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ukr-fc-karpaty-lviv"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q223360"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-hun-ujpest-fc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q244595"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-qat-al-ahli-sc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q284452"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cro-hnk-rijeka"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q318969"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cze-fc-banik-ostrava"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q329471"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cze-sk-sigma-olomouc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q385518"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-qat-al-gharafa-sc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q428211"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cze-fc-hradec-kralove"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q581423"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cze-fc-zbrojovka-brno"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q724832"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cro-nk-istra-1961"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q725916"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cro-nk-osijek"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q738876"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cze-fk-teplice"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q738886"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cze-1-fc-slovacko"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q847499"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cze-bohemians-1905"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q849221"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cro-hnk-gorica"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q918425"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cro-nk-lokomotiva"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q959086"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-hun-nyiregyhaza-spartacus-fc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1051340"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cro-nk-rudes"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6954589"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-cze-sk-artis-brno"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12050697"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-hun-kisvarda-fc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19861407"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ukr-fc-lnz-cherkasy"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q55189861"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ukr-fc-karpaty-lviv"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108197622"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-ukr-fc-kudrivka"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q120458868"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-gre-asteras-tripolis-f-c"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127798611"
+      }
+    } ]
+  }
+}

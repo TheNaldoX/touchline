@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "206264"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7121703"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Miguez%20Club%20Atletico%20Union%20de%20Santa%20Fe%2070.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "206601"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6125492"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jakub%20Brabec%2C%20Czech%20Rp.-Montenegro%20EURO%202020%20QR%2010-06-2019.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "206083"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q14538995"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alejandro%20Camargo%20Everton%20v%20Cobresal%2020230828%2001.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "207605"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41446941"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Jeff%20King%202026-04-18%202.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "206792"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116898507"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/FC%20Liefering%20vs.%20Young%20Violets%20Austria%20Wien%20%282023-06-04%29%2078%20%28Dejan%20Radonji%C4%87%29.jpg"
+      }
+    } ]
+  }
+}

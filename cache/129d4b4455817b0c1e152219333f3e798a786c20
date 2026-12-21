@@ -1,0 +1,112 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "175905"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q114386"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/AUT%20vs.%20SUI%202015-11-17%20%28173%29%20Silvan%20Widmer.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "176886"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1532263"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/18.LuisFelipeGallegos.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "177870"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5440960"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Federico%20barba.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "176855"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5906098"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Tito%20Villalba%20-%202017-09-10.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "177897"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q7403894"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Saleh%20Al-Shehri.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "177921"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16234740"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Mosa%20Lebusa.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "178422"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17305785"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/251104%20FC%20%EC%84%9C%EC%9A%B8%20vs%20%EC%B2%AD%EB%91%90%20%EB%A3%BD%EC%B2%AD%20%28Tim%20Chow%29%202.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "176048"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28924998"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Bryan%20O%C3%B1a%20en%20T%C3%A9cnico%202014.JPG"
+      }
+    } ]
+  }
+}

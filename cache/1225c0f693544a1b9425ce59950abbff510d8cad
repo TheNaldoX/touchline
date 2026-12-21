@@ -1,0 +1,99 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "181398"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4661896"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/230917%20FC%20%EC%84%9C%EC%9A%B8%20vs%20%EA%B4%91%EC%A3%BC%20FC%20%28Aaron%20Calver%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "182021"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22082699"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/ROMARIO%20IBARRA.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "183921"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q10853546"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Alejandro%20Duarte.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "181784"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q15707405"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Simone%20Scuffet%20-%20CFR%20Cluj%20-%20Lazio%200-0%20%2852708030789%29%20%28cropped%29.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "181525"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16236946"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Callum%20ODowda%20BCFC.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "184465"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17624699"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Paulo%20D%C3%ADaz.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "182090"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106957880"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Marcelo%20Morales%20Universidad%20de%20Chile%20v%20O%27Higgins%2020230807%2001.jpg"
+      }
+    } ]
+  }
+}

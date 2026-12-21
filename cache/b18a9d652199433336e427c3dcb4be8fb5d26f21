@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "204904"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q527076"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Andy%20polo%20en%20el%2011%20de%20Universitario%20vs%20Comerciantes%20Unidos%20en%20Cutervo%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "205122"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5950668"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Uni%C3%B3n%20La%20Calera%20-%20Colo-Colo%2020190506%2022.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "205396"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q54312356"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Universidad%20de%20Chile%20v%20Uni%C3%B3n%20La%20Calera%2020200227%2014.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "205395"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q64747236"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sebasti%C3%A1n%20Cabrera%20en%20Copa%20Sudamericana.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "205411"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q70873968"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Sebasti%C3%A1n%20Galani%20Universidad%20Cat%C3%B3lica%20v%20Coquimbo%20Unido%2020230723%2001.jpg"
+      }
+    } ]
+  }
+}

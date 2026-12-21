@@ -1,0 +1,188 @@
+{
+  "head" : {
+    "vars" : [ "cid", "q" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "cid" : {
+        "type" : "literal",
+        "value" : "4426"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1045811"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "3707"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1061627"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "3708"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11961"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "3731"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24689"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "155"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24699"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "149"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24719"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "3802"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48851"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "562"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q216773"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "144"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q221927"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "141"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q332642"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "3775"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q636315"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "2727"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q738060"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "271"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q875169"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "3730"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q876568"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "3732"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q876699"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "3728"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1149034"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "10597"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1770361"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "9983"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q13534332"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "18278"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q24068131"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "351"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q130377185"
+      }
+    } ]
+  }
+}

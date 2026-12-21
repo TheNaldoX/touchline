@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-274437"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q106253612"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/251018%20FC%20%EC%84%9C%EC%9A%B8%20vs%20%ED%8F%AC%ED%95%AD%20%28Jorge%20Luiz%29%202.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-274726"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113585017"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%9D%D0%B0%D0%B7%D0%B0%D1%80%20%D0%92%D0%BE%D0%BB%D0%BE%D1%88%D0%B8%D0%BD.%2027%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202021%20%D0%B3%D0%BE%D0%B4%D0%B0%20%E2%80%94%201211142%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-274727"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116952031"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D0%B5%D1%88%D0%B0%D1%82%20%D0%A0%D0%B0%D0%BC%D0%B0%D0%B4%D0%B0%D0%BD%D1%96.%2018%20%D0%B1%D0%B5%D1%80%D0%B5%D0%B7%D0%BD%D1%8F%202023%20%D1%80%D0%BE%D0%BA%D1%83%20%E2%80%94%201427540%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}

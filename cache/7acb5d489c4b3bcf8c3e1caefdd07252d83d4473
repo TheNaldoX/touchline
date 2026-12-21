@@ -1,0 +1,21 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "307471"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q105221986"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Pe%C3%B1arol%200-1%20Benfica%20-%20Final%20Intercontinental%20Sub%2020%20-%20220821-3156-jikatu-2%20%28M%C3%A1ximo%20Alonso%29.jpg"
+      }
+    } ]
+  }
+}

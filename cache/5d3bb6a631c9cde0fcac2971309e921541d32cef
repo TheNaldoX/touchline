@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "232639"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16123910"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/WAC%20vs.%20FUS%20%2827.09.14%29%20-%207.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "233666"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21057329"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Zhang%20Yuning%202026.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "232803"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22958979"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Aliou%20Dieng%20VS%20C.F.%20Monterrey%20in%202021%20FIFA%20Club%20World%20Cup.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "233392"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23011966"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Palestino%20-%20O%27Higgins%2020190405%2015.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "233725"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23668580"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Agust%C3%ADn%20Bouzat%20at%20Timbers%20v%20Dynamo%201%20November%202026%2005.jpg"
+      }
+    } ]
+  }
+}

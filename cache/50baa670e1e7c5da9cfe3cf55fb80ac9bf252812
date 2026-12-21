@@ -1,0 +1,107 @@
+{
+  "head" : {
+    "vars" : [ "cid", "q" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "cid" : {
+        "type" : "literal",
+        "value" : "9720"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q167615"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "7318"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q327238"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "8352"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q815890"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "130899"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12247491"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "8352"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108695937"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "8352"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q108749647"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "22344"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q123717355"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "130899"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q126489186"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "131655"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q131583124"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "7445"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q137324985"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "22344"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q138011372"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "head" : {
+    "vars" : [ "cid", "q" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-fra-football-bourg-en-bresse-peronnas-01"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q74030"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "ea-swe-orgryte-is"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q297906"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-fra-us-orleans"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q369349"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "ea-nor-kristiansund-bk"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q496190"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "ea-swe-halmstads-bk"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q584858"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-fra-fc-rouen"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q867320"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-sui-fc-stade-lausanne-ouchy"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q869907"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-uae-al-nasr-sc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2829388"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-fra-us-orleans"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3550498"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-fra-us-concarneau"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3550532"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-uae-kalba-fc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3804552"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-fra-fc-rouen"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5425130"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-uae-khor-fakkan-club"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6878716"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-uae-al-nasr-sc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16835748"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "ea-ven-academia-puerto-cabello"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q17619991"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "ea-ven-academia-puerto-cabello"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q29577662"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "19298"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q57048077"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-fra-paris-13-atletico"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q65129848"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "wp-uae-al-nasr-sc"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q112724260"
+      }
+    }, {
+      "cid" : {
+        "type" : "literal",
+        "value" : "ea-ind-inter-kashi"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q120664287"
+      }
+    } ]
+  }
+}

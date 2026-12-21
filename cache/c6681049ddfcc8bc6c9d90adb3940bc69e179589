@@ -1,0 +1,21 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "357532"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q113113706"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/AFC%20Elite%20League%20Western%2C%20Azadi%20Stadium%2C%20Persepolis%200-0%20Al%20Nassr%2C%2017%20February%202025%2C%20Majed%20Qasheesh.jpg"
+      }
+    } ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "237823"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16990830"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Robert%20Taylor%20%281994%29%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "236393"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21994761"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%EA%B5%AC%EB%8B%88%EB%AA%A8%ED%86%A0%20%EB%8B%A4%EC%B9%B4%ED%9E%88%EB%A1%9C.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "236617"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23770225"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D7%A0%D7%98%D7%A2%20%D7%9C%D7%91%D7%99%D7%90-%20%D7%9E%D7%9B%D7%91%D7%99%20%D7%97%D7%99%D7%A4%D7%94%208%20%D7%91%D7%99%D7%A0%D7%95%D7%90%D7%A8%202023%20%28cropped%29.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "236617"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23770225"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Neta%20Lavi%20-%2027%20January%202016.JPG"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "236381"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q28868458"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/RB%20Salzburg%20gegen%20Kapfenberger%20SV%20%28Cup-Viertelfinale%29%205.4.2017%2049.jpg"
+      }
+    } ]
+  }
+}

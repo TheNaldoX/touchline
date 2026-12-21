@@ -1,0 +1,47 @@
+{
+  "head" : {
+    "vars" : [ "pid", "q", "img" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-253113"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q30127219"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Williams%20Daniel%20Vel%C3%A1squez%20Reyes.jpg"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-253136"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q94730449"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/Giannis%20Michailidis%202020.png"
+      }
+    }, {
+      "pid" : {
+        "type" : "literal",
+        "value" : "ea-252789"
+      },
+      "q" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q100165433"
+      },
+      "img" : {
+        "type" : "uri",
+        "value" : "http://commons.wikimedia.org/wiki/Special:FilePath/%D0%A0%D1%83%D1%81%D0%BB%D0%B0%D0%BD%20%D0%9D%D0%B5%D1%89%D0%B5%D1%80%D0%B5%D1%82.%2016%20%D1%81%D0%B5%D1%80%D0%BF%D0%BD%D1%8F%202023%20%D1%80%D0%BE%D0%BA%D1%83%20%E2%80%94%201466753%20%28cropped%29.jpg"
+      }
+    } ]
+  }
+}
