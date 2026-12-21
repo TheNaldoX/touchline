@@ -291,7 +291,7 @@ static partial class P
         Console.Write(Touchline.Analysis.NaturalnessReport.Format(rows,ok.Length,title));
         {var pb=new Dictionary<string,int>();foreach(var x in o)foreach(var kv in x.pumpBy)pb[kv.Key]=pb.GetValueOrDefault(kv.Key)+kv.Value;Console.WriteLine("Pompage par intention : "+string.Join("; ",pb.OrderByDescending(k=>k.Value).Select(k=>k.Key+" "+(k.Value/(double)o.Length/20).ToString("0.0"))));}
         Console.WriteLine("Audit par critère et match : "+string.Join("; ",Enumerable.Range(0,na).Select(q=>(per[q]/ok.Length).ToString("0.00",System.Globalization.CultureInfo.InvariantCulture)+" "+Touchline.Analysis.DecisionAuditObserver.Labels[q])));
-        if(Touchline.Analysis.DecisionAuditObserver.Dbg!=null)foreach(var kv in Touchline.Analysis.DecisionAuditObserver.Dbg.OrderByDescending(x=>x.Value).Take(30))Console.WriteLine("  audit-dbg "+kv.Key+" "+kv.Value);
+        if(Touchline.Analysis.DecisionAuditObserver.Dbg!=null)foreach(var kv in Touchline.Analysis.DecisionAuditObserver.Dbg.OrderByDescending(x=>x.Value).Take(400))Console.WriteLine("  audit-dbg "+kv.Key+" "+kv.Value);
         Console.WriteLine($"Buts {ok.Average(i=>stats[i].goals):0.00}, tirs {ok.Average(i=>stats[i].shots):0.0}, passes {ok.Average(i=>stats[i].passes):0}, réussite {100.0*ok.Sum(i=>stats[i].completed)/Math.Max(1,ok.Sum(i=>stats[i].passes)):0.0} %");
     }
 }

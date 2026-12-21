@@ -90,3 +90,9 @@ Composite : **72,5 / 100 avant** (famille a trajectoires 59,4 ; b synchronisatio
 | Possession du favori % | 55,00 | 55,40 | 52 à 62 |
 
 Composite 72,5 -> 74,0 (famille g 71,2 -> 81,7, le reste dans le bruit).
+
+### Essais suivants, tous retirés (mesurés sur la même base, aucun code conservé)
+- Poids de la qualité de passe dans l'erreur de passe (écart à 70 multiplié par 1,6 puis par 3, fatigue 0,3 point par point de condition manquant), 150 matchs : écart de réussite haut/bas tiers -1,8 -> +0,9 puis +2,4 points (cible 6), mais passes 841 -> 805, réussite 77,3 % -> 75,6 % et buts 2,89 -> 2,47. La réussite d'une passe tient surtout à l'interception géométrique et à la course du receveur, pas à l'erreur d'exécution : le levier est ailleurs (lot technique à reprendre par la réception).
+- Zone morte du point de soutien (2,5 m) : pompage 356 -> 483 par joueur (pire).
+- Vitesse visée des déplacements de soutien et de forme à 80 % (400 matchs) : profil de vitesses 56 -> 69 sur 100, famille a 59,3 -> 61,6, mais variété 89,4 -> 80,0 (passes 843 -> 899, séquences plus courtes), composite 74,0 -> 73,0.
+- Constat sur les décisions peu logiques : « défenseur statique » (8,0 par match, surtout CD en intention de suivi de coureur à moins de 2 m/s) et « pressing désordonné » (6,4, surtout presseur + couvreur + marquage qui convergent sur un dribbleur qui fonce dans le bloc) sont des heuristiques de l'observateur ; une correction du comportement demande de revoir la vitesse de suivi du coureur (P-contrôleur sans anticipation) et la convergence des marquages, non traité.
