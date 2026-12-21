@@ -1,0 +1,14 @@
+# 4 tests en échec
+## Touchline.Tests.BodyControlCarryHandoffTests.RealBodyControlExitDoesNotInstantlyApplyMaximumDribbleContact(120)
+  msg: The first rendered locomotion frame must not jump directly into a full dribble foot-contact overlay. Expected: less than 0.0500000007f But was: 0.0537470244f
+  at: at Touchline.Tests.BodyControlCarryHandoffTests.RealBodyControlExitDoesNotInstantlyApplyMaximumDribbleContact (System.In @EditMode/BodyControlCarryHandoffTests.cs:25
+  out: 120fps firstCarryLeft=0.017564 firstCarryRight=0.053747 |
+## Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState(30,True)
+  msg: Expected: less than 0.00100000005f But was: 0.00124180317f
+  at: at Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState (System.In @EditMode/RequestBallAnimationTests.cs:38
+## Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState(60,True)
+  msg: Expected: less than 0.00100000005f But was: 0.00239032507f
+  at: at Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState (System.In @EditMode/RequestBallAnimationTests.cs:38
+## Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState(120,True)
+  msg: Expected: less than 0.00100000005f But was: 0.00171262026f
+  at: at Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState (System.In @EditMode/RequestBallAnimationTests.cs:38
