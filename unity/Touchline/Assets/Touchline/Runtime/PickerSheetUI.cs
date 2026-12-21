@@ -22,7 +22,7 @@ namespace Touchline
         void InterceptPicker(EventBase e,IEventHandler target)
         {
             var field=DropdownOf(target);if(field==null||!field.enabledInHierarchy)return;
-            e.StopImmediatePropagation();e.PreventDefault();
+            e.StopImmediatePropagation();
             if(e is PointerDownEvent||e is NavigationSubmitEvent)OpenPickerSheet(field);
         }
         void ClosePickerSheet(){pickerSheet?.RemoveFromHierarchy();pickerSheet=null;}

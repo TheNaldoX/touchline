@@ -20,11 +20,12 @@ namespace Touchline.Editor
     // constats graves et majeurs à docs/ui-audit-baseline.txt (liste d'exceptions qui ne peut que diminuer).
     public static partial class CiUiScreens
     {
-        // Résolutions réelles : déplié et plié relevés sur l'appareil (captures de Victor), téléphone standard 20:9.
+        // Résolutions réelles : le Fold déplié mesure 2448×1848 (captures d'origine de Victor, l'aperçu 2212×1670 est réduit) avec l'interface « petite » ; plié relevé sur l'appareil ; téléphone standard 20:9.
         // Aucune dimension n'est déduite de l'émulateur. L'écran de couverture exact du Fold 8 reste à confirmer.
-        static readonly (string tag,int width,int height,string label)[] AuditFormats={
-            ("deplie",2208,1670,"Fold déplié 2208×1670"),("plie",904,2316,"Fold plié portrait 904×2316"),("pliepaysage",2316,904,"Fold plié paysage 2316×904"),
-            ("telportrait",1080,2400,"Téléphone portrait 1080×2400"),("telpaysage",2400,1080,"Téléphone paysage 2400×1080")};
+        static readonly (string tag,int width,int height,string label,int size)[] AuditFormats={
+            ("deplie",2448,1848,"Fold déplié 2448×1848, interface normale",1),("depliepetit",2448,1848,"Fold déplié 2448×1848, interface petite (réglage de Victor)",0),
+            ("plie",904,2316,"Fold plié portrait 904×2316",1),("pliepaysage",2316,904,"Fold plié paysage 2316×904",1),
+            ("telportrait",1080,2400,"Téléphone portrait 1080×2400",1),("telpaysage",2400,1080,"Téléphone paysage 2400×1080",1)};
         // Seuils (voir docs/UI_REGLES.md).
         const float AuditChromeAlert=.35f,AuditChromeSevere=.5f,AuditMainAlert=.5f,AuditMainSevere=.35f,AuditScrollAlert=.25f,AuditScrollSevere=.15f;
         const string AuditBaselineFile="docs/ui-audit-baseline.txt";
@@ -40,7 +41,7 @@ namespace Touchline.Editor
         static void Safe(string label,Action action){try{action();}catch(Exception e){var inner=e is TargetInvocationException t&&t.InnerException!=null?t.InnerException:e;auditErrors.Add(label+" : "+inner.GetType().Name+" "+inner.Message);}}
         static void Submit(VisualElement button){using(var e=NavigationSubmitEvent.GetPooled()){e.target=button;button.SendEvent(e);}}
 
-        static List<(string tag,int width,int height,string label)> SelectedFormats()
+        static List<(string tag,int width,int height,string label,int size)> SelectedFormats()
         {
             var parts=Path.GetFileName(Output).Split('-');var chosen=AuditFormats.Where(f=>parts.Contains(f.tag)).ToList();
             return (chosen.Count>0?chosen:AuditFormats.ToList());
@@ -58,7 +59,7 @@ namespace Touchline.Editor
                 messageId=c.life.messages.Count>0?c.life.messages.Last().id:0;});});
             // Phase 1 : pages, onglets, fenêtres, menu de lancement, pour chaque format.
             foreach(var f in formats){var format=f;
-                list.Add(()=>Safe("redimensionner "+format.tag,()=>{auditFormatsRun.Add(format.tag);Resize(format.width,format.height);Call("Navigate","Club");}));
+                list.Add(()=>Safe("redimensionner "+format.tag,()=>{auditFormatsRun.Add(format.tag);PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Club");}));
                 list.Add(()=>{});
                 foreach(var page in MenuCatalog.AllPages){var id=page;if(id=="Tactique")continue; // exclu : traité par un autre chantier
                     AuditScene(list,format.tag,id=="Club"?"Accueil":id=="Match"?"Match (avant-match)":MenuCatalog.Label(id),()=>Call("Navigate",id),"page");}
@@ -84,12 +85,12 @@ namespace Touchline.Editor
             }
             // Phase 2 : démarrage d'un match de carrière (une fois), puis Phase 3 : écrans du match pour chaque format.
             var first=formats[0];
-            list.Add(()=>Safe("démarrage du match",()=>{Resize(first.width,first.height);App.Career.life.day=App.Career.life.nextFixture;Call("Navigate","Match");}));
+            list.Add(()=>Safe("démarrage du match",()=>{PlayerPrefs.SetInt("interface-size",first.size);Resize(first.width,first.height);App.Career.life.day=App.Career.life.nextFixture;Call("Navigate","Match");}));
             list.Add(()=>Safe("entrer sur le terrain",()=>Click("Entrer sur le terrain")));
             list.Add(()=>Safe("coup d'envoi",()=>{if(Root.Q<Button>("prematch-kickoff")!=null)Click("prematch-kickoff");}));
             list.Add(()=>{});list.Add(()=>{});list.Add(()=>{});
             foreach(var f in formats){var format=f;
-                list.Add(()=>Safe("redimensionner "+format.tag,()=>{Resize(format.width,format.height);Call("Navigate","Match");}));
+                list.Add(()=>Safe("redimensionner "+format.tag,()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Match");}));
                 list.Add(()=>Safe("pause",()=>{var arena=Arena;if(arena!=null)arena.Paused=true;}));
                 AuditScene(list,format.tag,"Match en direct (pause)",()=>{},"page",false);
                 AuditScene(list,format.tag,"Match > Consignes rapides",()=>Call("MatchInstructionPanel"),"modal",false);
@@ -104,7 +105,7 @@ namespace Touchline.Editor
             // Fin de match : analyse d'après-match (essai ; absent du rapport si la simulation ne peut pas être terminée).
             list.Add(()=>Safe("fin de match",()=>{var arena=Arena;if(arena!=null){arena.Simulation.PlayToEnd();}}));
             foreach(var f in formats){var format=f;
-                list.Add(()=>Safe("redimensionner "+format.tag,()=>{Resize(format.width,format.height);Call("Navigate","Match");}));
+                list.Add(()=>Safe("redimensionner "+format.tag,()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Match");}));
                 AuditScene(list,format.tag,"Match terminé (analyse)",()=>{},"page",true);
             }
             return list;
@@ -194,7 +195,7 @@ namespace Touchline.Editor
         }
 
         // ---- mesure d'un écran -----------------------------------------------------------------------------------
-        static void Flag(string format,string screen,string rule,string severity,string detail)=>auditFindings.Add(new AuditFinding{format=format,screen=screen,rule=rule,severity=severity,detail=detail});
+        static void AuditFlag(string format,string screen,string rule,string severity,string detail)=>auditFindings.Add(new AuditFinding{format=format,screen=screen,rule=rule,severity=severity,detail=detail});
         static string Slug(string s){var d=s.Normalize(NormalizationForm.FormD);var sb=new StringBuilder();foreach(var ch in d){var cat=CharUnicodeInfo.GetUnicodeCategory(ch);if(cat==UnicodeCategory.NonSpacingMark)continue;sb.Append(char.IsLetterOrDigit(ch)?char.ToLowerInvariant(ch):'-');}return Regex.Replace(sb.ToString(),"-+","-").Trim('-');}
         static void AuditShot(string format,string screen,string kind)
         {
@@ -211,25 +212,25 @@ namespace Touchline.Editor
             if(scrolls.Count>0){var main=scrolls.OrderByDescending(x=>x.r.height*x.r.width).First();mainShare=main.r.height/H;chrome=1f-mainShare;mainName=main.s.name??string.Join(".",main.s.GetClasses().Take(2));
                 overflow=main.s.contentContainer.layout.height>main.s.contentViewport.layout.height+2f;
                 if(overflow){
-                    if(chrome>AuditChromeAlert)Flag(format,screen,"chrome",chrome>AuditChromeSevere?"grave":"majeur","en-tête et barres fixes = "+(chrome*100).ToString("0",c)+" % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)");
-                    if(mainShare<AuditMainAlert)Flag(format,screen,"contenu",mainShare<AuditMainSevere?"grave":"majeur","zone de contenu principale = "+(mainShare*100).ToString("0",c)+" % de la hauteur ("+(main.r.height*dp).ToString("0",c)+" dp ; alerte < 50 %, règle ≥ 55 %)");}
+                    if(chrome>AuditChromeAlert)AuditFlag(format,screen,"chrome",chrome>AuditChromeSevere?"grave":"majeur","en-tête et barres fixes = "+(chrome*100).ToString("0",c)+" % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)");
+                    if(mainShare<AuditMainAlert)AuditFlag(format,screen,"contenu",mainShare<AuditMainSevere?"grave":"majeur","zone de contenu principale = "+(mainShare*100).ToString("0",c)+" % de la hauteur ("+(main.r.height*dp).ToString("0",c)+" dp ; alerte < 50 %, règle ≥ 55 %)");}
                 foreach(var x in scrolls){bool scrolls2=x.s.contentContainer.layout.height>x.s.contentViewport.layout.height+2f;float share=x.r.height/H;
-                    if(scrolls2&&share<AuditScrollAlert&&!(x.s==main.s))Flag(format,screen,"defilant",share<AuditScrollSevere?"grave":"majeur","zone défilante « "+(x.s.name??string.Join(".",x.s.GetClasses().Take(2)))+" » de "+(x.r.height*dp).ToString("0",c)+" dp = "+(share*100).ToString("0",c)+" % de la hauteur (minimum 25 %)");}}
+                    if(scrolls2&&share<AuditScrollAlert&&!(x.s==main.s))AuditFlag(format,screen,"defilant",share<AuditScrollSevere?"grave":"majeur","zone défilante « "+(x.s.name??string.Join(".",x.s.GetClasses().Take(2)))+" » de "+(x.r.height*dp).ToString("0",c)+" dp = "+(share*100).ToString("0",c)+" % de la hauteur (minimum 25 %)");}}
             // (iii) chevauchements de textes.
             var overlaps=new List<string>();
             for(int i=0;i<extents.Count;i++)for(int j=i+1;j<extents.Count;j++){var a=extents[i];var b=extents[j];if(a.t.Contains(b.t)||b.t.Contains(a.t))continue;
                 var inter=Inter(a.box,b.box);if(inter.width<3||inter.height<3)continue;if(Area(inter)<.25f*Mathf.Min(Area(a.box),Area(b.box)))continue;
                 overlaps.Add(ElementLabel(a.t)+" × "+ElementLabel(b.t));}
-            if(overlaps.Count>0)Flag(format,screen,"chevauchement",overlaps.Count>=5?"grave":"majeur",overlaps.Count+" paire(s) de textes qui se recouvrent, ex. "+string.Join(" ; ",overlaps.Take(3)));
+            if(overlaps.Count>0)AuditFlag(format,screen,"chevauchement",overlaps.Count>=5?"grave":"majeur",overlaps.Count+" paire(s) de textes qui se recouvrent, ex. "+string.Join(" ; ",overlaps.Take(3)));
             // (iv) textes tronqués.
-            if(truncatedCount>0)Flag(format,screen,"tronque",truncatedCount>=4?"majeur":"mineur",truncatedCount+" texte(s) tronqué(s) ou coupé(s), ex. "+string.Join(", ",truncatedExamples.Take(4)));
+            if(truncatedCount>0)AuditFlag(format,screen,"tronque",truncatedCount>=4?"majeur":"mineur",truncatedCount+" texte(s) tronqué(s) ou coupé(s), ex. "+string.Join(", ",truncatedExamples.Take(4)));
             // (v) cibles tactiles réelles.
             var targets=scope.Query<VisualElement>().ToList().Where(e=>(e is Button||e is Toggle||e is DropdownField)&&Visible(e)&&e.enabledInHierarchy).Select(e=>(e,r:Clipped(e))).Where(x=>x.r.width>2&&x.r.height>2&&Area(x.r)>=.5f*Area(x.e.worldBound)).ToList();
             var small=targets.Where(x=>x.e.worldBound.height*dp<MinTouchDp-.5f||x.e.worldBound.width*dp<MinTouchDp-.5f).ToList();
-            if(small.Count>0)Flag(format,screen,"tactile",small.Count>=6?"majeur":"mineur",small.Count+" cible(s) < "+MinTouchDp+" dp (réels), ex. "+string.Join(", ",small.Take(4).Select(x=>ElementLabel(x.e)+" "+(x.e.worldBound.width*dp).ToString("0",c)+"×"+(x.e.worldBound.height*dp).ToString("0",c))));
+            if(small.Count>0)AuditFlag(format,screen,"tactile",small.Count>=6?"majeur":"mineur",small.Count+" cible(s) < "+MinTouchDp+" dp (réels), ex. "+string.Join(", ",small.Take(4).Select(x=>ElementLabel(x.e)+" "+(x.e.worldBound.width*dp).ToString("0",c)+"×"+(x.e.worldBound.height*dp).ToString("0",c))));
             // (vi) chaînes en anglais.
             var english=new List<string>();foreach(var x in texts){var issue=EnglishIssue(x.t.text);if(issue!=null&&english.Count<20)english.Add("« "+Short(x.t.text)+" » ("+issue+")");}
-            if(english.Count>0)Flag(format,screen,"anglais","majeur",english.Count+" chaîne(s) en anglais, ex. "+string.Join(" ; ",english.Take(4)));
+            if(english.Count>0)AuditFlag(format,screen,"anglais","majeur",english.Count+" chaîne(s) en anglais, ex. "+string.Join(" ; ",english.Take(4)));
             // (vii) éléments coupés par le bord d'un conteneur ou de l'écran.
             var cut=new List<string>();
             foreach(var x in extents){var t=x.t;if(InHorizontalScroll(t))continue;var r=x.box;var wb=t.worldBound;
@@ -237,23 +238,29 @@ namespace Touchline.Editor
                 VisualElement host=null;for(var a=t.parent;a!=null&&a!=root;a=a.parent){if(a is ScrollView)break;var bg=a.resolvedStyle.backgroundColor;if(bg.a>.2f&&a.worldBound.width>8){host=a;break;}}
                 if(host!=null&&(r.xMax>host.worldBound.xMax+2||r.xMin<host.worldBound.xMin-2)&&!(t.Contains(host)))cut.Add(ElementLabel(t)+" déborde de son cadre");}
             foreach(var x in scope.Query<Image>().ToList().Where(Visible)){var wb=x.worldBound;if(wb.width>8&&(wb.xMax>W+2||wb.xMin<-2)&&Inter(wb,screenRect).width>0&&!InHorizontalScroll(x))cut.Add("image « "+(x.name??"")+" » coupée par l'écran");}
-            if(cut.Count>0)Flag(format,screen,"coupe",cut.Any(s=>s.Contains("écran"))?"grave":"majeur",cut.Count+" élément(s) coupé(s), ex. "+string.Join(" ; ",cut.Take(3)));
+            if(cut.Count>0)AuditFlag(format,screen,"coupe",cut.Any(s=>s.Contains("écran"))?"grave":"majeur",cut.Count+" élément(s) coupé(s), ex. "+string.Join(" ; ",cut.Take(3)));
             // (viii) boutons flottants qui masquent du contenu.
             var masks=new List<string>();
             foreach(var b in scope.Query<Button>().ToList().Where(b=>Visible(b)&&b.resolvedStyle.position==Position.Absolute&&b.worldBound.width>8)){var br=Inter(b.worldBound,screenRect);
                 foreach(var x in extents){if(b.Contains(x.t)||x.t.Contains(b))continue;var inter=Inter(br,x.box);if(inter.width>3&&inter.height>3&&Area(inter)>.2f*Area(x.box))masks.Add(ElementLabel(b)+" masque "+ElementLabel(x.t));}}
-            if(masks.Count>0)Flag(format,screen,"masque","grave",masks.Count+" bouton(s) flottant(s) masquent du contenu, ex. "+string.Join(" ; ",masks.Take(3)));
+            if(masks.Count>0)AuditFlag(format,screen,"masque","grave",masks.Count+" bouton(s) flottant(s) masquent du contenu, ex. "+string.Join(" ; ",masks.Take(3)));
+            // Adresses web, identifiants techniques et notes de source affichés dans le jeu (à déplacer vers Réglages > Sources).
+            var technical=new List<string>();foreach(var x in texts){var tx=x.t.text;if(Regex.IsMatch(tx,@"https?://|www\.|%[0-9A-F]{2}|\.(json|csv|cs)\b|\(consulté|consulte \d{4}|wikidata|wikipedia\.org",RegexOptions.IgnoreCase)&&technical.Count<10)technical.Add("« "+Short(tx)+" »");}
+            if(technical.Count>0)AuditFlag(format,screen,"technique","majeur",technical.Count+" texte(s) technique(s) (URL, source brute) visible(s), ex. "+string.Join(" ; ",technical.Take(2)));
+            // Champs numériques bruts (à migrer vers le composant de saisie commun).
+            int rawNumbers=scope.Query<VisualElement>().ToList().Count(e=>(e is IntegerField||e is LongField||e is FloatField||e is DoubleField)&&Visible(e));
+            if(rawNumbers>0)AuditFlag(format,screen,"champnum","mineur",rawNumbers+" champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)");
             // Menus natifs non remplacés (popup blanc du système) et défilements horizontaux involontaires.
             int natives=Root.panel.visualTree.Query(className:"unity-base-dropdown").ToList().Count(Visible);
-            if(natives>0)Flag(format,screen,"popup","grave","menu déroulant natif (blanc, libellés coupés) affiché : "+natives);
+            if(natives>0)AuditFlag(format,screen,"popup","grave","menu déroulant natif (blanc, libellés coupés) affiché : "+natives);
             var hscroll=scope.Query<ScrollView>().ToList().Where(sv=>Visible(sv)&&sv.mode!=ScrollViewMode.Horizontal&&!sv.ClassListContains("tl-tabs")&&sv.contentContainer.layout.width>sv.contentViewport.layout.width+3f).ToList();
-            if(hscroll.Count>0)Flag(format,screen,"defilementh",hscroll.Any(sv=>sv.ClassListContains("pick-list"))?"grave":"majeur","défilement horizontal involontaire dans : "+string.Join(", ",hscroll.Take(3).Select(sv=>sv.name??string.Join(".",sv.GetClasses().Take(2)))));
+            if(hscroll.Count>0)AuditFlag(format,screen,"defilementh",hscroll.Any(sv=>sv.ClassListContains("pick-list"))?"grave":"majeur","défilement horizontal involontaire dans : "+string.Join(", ",hscroll.Take(3).Select(sv=>sv.name??string.Join(".",sv.GetClasses().Take(2)))));
             // Onglets / puces coupés à droite sans indication : bandeau horizontal dont le dernier bouton dépasse la fenêtre.
             var tabCut=scope.Query<ScrollView>(className:"tl-tabs").ToList().Where(sv=>Visible(sv)&&sv.contentContainer.layout.width>sv.contentViewport.layout.width+3f).ToList();
-            if(tabCut.Count>0)Flag(format,screen,"onglets","mineur","bandeau d'onglets plus large que l'écran ("+tabCut.Count+") : dernier onglet coupé tant qu'on ne défile pas");
+            if(tabCut.Count>0)AuditFlag(format,screen,"onglets","mineur","bandeau d'onglets plus large que l'écran ("+tabCut.Count+") : dernier onglet coupé tant qu'on ne défile pas");
             // Titres en double (même texte affiché deux fois comme titre).
             var titles=texts.Where(x=>x.t.ClassListContains("tl-page-title")||x.t.ClassListContains("heading")||x.t.ClassListContains("section-title")).Select(x=>(x.t.text??"").Trim().ToLowerInvariant()).Where(s=>s.Length>2).GroupBy(s=>s).Where(g=>g.Count()>1).Select(g=>g.Key).ToList();
-            if(titles.Count>0)Flag(format,screen,"doublon","majeur","titre affiché en double : « "+titles[0]+" »");
+            if(titles.Count>0)AuditFlag(format,screen,"doublon","majeur","titre affiché en double : « "+titles[0]+" »");
             int g1=auditFindings.Skip(before).Count(f=>f.severity=="grave"),m1=auditFindings.Skip(before).Count(f=>f.severity=="majeur"),n1=auditFindings.Skip(before).Count(f=>f.severity=="mineur");
             string file=format+"--"+(++auditShotIndex).ToString("000")+"-"+Slug(screen)+".jpg";
             auditRows.Add("| "+format+" | "+screen+" | "+(chrome<0?"-":(chrome*100).ToString("0",c)+" %")+" | "+(mainShare<0?"-":(mainShare*100).ToString("0",c)+" %"+(overflow?"":" (tient)"))+" | "+g1+" / "+m1+" / "+n1+" | ![]("+file+") |");
