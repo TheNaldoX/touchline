@@ -152,12 +152,12 @@ namespace Touchline.Core
             if(SaleBuyerInterest(db,db.Find(offer.player),buyer,ClubWeeklyPayrolls(db)[buyer.id],out _) < 0)throw new InvalidOperationException("Le club acheteur n’a plus le besoin sportif ou la marge salariale nécessaires.");
             ValidateNpcPayment(db,offer.seller,offer.fee);
         }
-        public void ListForSale(Database db,string id)
+        public void ListForSale(Database db,string id,long askingFee=0)
         {
             OffPitch();var p=db.Find(id);if(p==null||PlayingCareerEnded(p)||p.team!=club||db.Squad(club).Count<=18||Contract(db,id).IsLoan)throw new InvalidOperationException("Le club doit conserver dix-huit joueurs et ne peut céder un joueur prêté ou indisponible.");
             if(world.offers.Any(o=>o.player==id&&(o.status=="sale"||o.status=="sale-pending")&&o.due>=life.day))throw new InvalidOperationException("Offre déjà disponible.");
             EnsureFinancialAccounts(db);var payrolls=ClubWeeklyPayrolls(db);ClubData buyer=null;string reason=null;float bestInterest=-1;
-            long maximumQuote=(long)(p.value*1.1); // Maximum of the existing 80–110% opening quote.
+            long maximumQuote=Math.Max((long)(p.value*1.1),askingFee); // Maximum of the existing 80–110% opening quote.
             foreach(var candidate in db.clubs.Where(t=>t.id!=club&&t.annualRevenue>p.value*5).OrderBy(t=>t.id,StringComparer.Ordinal)){
                 float interest=SaleBuyerInterest(db,p,candidate,payrolls[candidate.id],out var need);if(interest<=bestInterest)continue;
                 try{ValidateNpcPayment(db,candidate.id,maximumQuote);}catch(InvalidOperationException){continue;}
@@ -165,7 +165,7 @@ namespace Touchline.Core
             }
             if(buyer==null)throw new InvalidOperationException("Aucun club avec un besoin sportif et les moyens nécessaires pour le moment.");
             foreach(var expired in world.offers.Where(o=>o.player==id&&(o.status=="sale"||o.status=="sale-pending")&&o.due<life.day))expired.status="expired";
-            long fee=Math.Max((long)(p.value*(.8f+Roll()*.3f)),MinimumSaleFee(db,id,buyer.id));world.offers.Add(new TransferOffer{player=id,seller=buyer.id,destination=club,fee=fee,saleInitialFee=fee,saleReason=reason,status="sale",due=life.day+7});Person(id).morale=Math.Max(10,Person(id).morale-4);
+            long fee=askingFee>0?Math.Max(askingFee,MinimumSaleFee(db,id,buyer.id)):Math.Max((long)(p.value*(.8f+Roll()*.3f)),MinimumSaleFee(db,id,buyer.id));world.offers.Add(new TransferOffer{player=id,seller=buyer.id,destination=club,fee=fee,saleInitialFee=fee,saleReason=reason,status="sale",due=life.day+7});Person(id).morale=Math.Max(10,Person(id).morale-4);
             Mail(buyer.name,"Offre pour "+p.name,fee.ToString("N0")+" € proposés. Projet du club : "+reason+" Vous pouvez accepter, négocier ou refuser avant le "+Epoch.AddDays(life.day+7).ToString("dd/MM")+".",id,"transfer");
         }
         public void AcceptSale(Database db,string id)
@@ -312,6 +312,7 @@ namespace Touchline.Core
             ImportFreeAgents(db);
             ProcessAiEmployment(db);
             AiDepthDay(db);
+            TransferListDay(db);
             InternationalDay(db);
             NationalDay(db);
             RegistrationDay(db);DeadlineDay(db);MediaDay(db);
