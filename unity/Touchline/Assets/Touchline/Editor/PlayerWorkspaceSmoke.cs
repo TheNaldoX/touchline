@@ -56,7 +56,7 @@ namespace Touchline.Editor
                     case 4:if(!Root.Query<Button>().ToList().Any(b=>b.name=="recruit-open-"+player))throw new Exception("Immediate accent-insensitive recruitment search failed");Click("recruit-shortlist-"+player);if(!app.Career.shortlist.Contains(player))throw new Exception("Recruitment shortlist action failed");Root.Q<DropdownField>("recruit-market").value="Ma sélection";break;
                     case 5:if(Root.Q<ListView>("recruit-list").itemsSource.Count!=1)throw new Exception("Shortlist market filter failed");Capture("recruitment-wide");Click("recruit-open-"+player);break;
                     case 6:
-                        Capture("profile-recruitment");contractsBefore=app.Career.world.contracts.Count;Click("Sources");break;
+                        Capture("profile-recruitment");contractsBefore=app.Career.world.contracts.Count;Click("profile-sources-link");break;
                     case 7:
                         if(Root.Q("profile-provenance")==null)throw new Exception("Source dossier missing");
                         string evidence=string.Join(" ",Root.Q("profile-provenance").Query<Label>().ToList().Select(l=>l.text));
@@ -84,14 +84,14 @@ namespace Touchline.Editor
                     case 21:if(app.Career.world.scoutMissions.Count!=1)throw new Exception("Scouting mission was not created");app.Career.world.reports.RemoveAll(r=>r.player==player);app.Career.Scout(app.Database,player);Click("Rapports");break;
                     case 22:if(Root.Q("scout-report-"+player)==null)throw new Exception("Scout report browsing missing");Capture("scouting-reports-portrait");player=app.Career.lineup[0];app.Career.Person(player).restUntil=app.Career.life.day+3;app.Career.Person(player).discussionFocus="development";app.PlayerProfile(player);break;
                     case 23:
-                        if(!Root.Query<Label>().ToList().Any(l=>l.ClassListContains("profile-availability")&&l.text.StartsWith("Repos convenu")))throw new Exception("Player profile hides agreed rest behind generic injury text");Click("Relations");break;
+                        if(!Root.Query<Label>().ToList().Any(l=>l.ClassListContains("profile-availability")&&l.text.StartsWith("Repos convenu")))throw new Exception("Player profile hides agreed rest behind generic injury text");Click("Contrat");break;
                     case 24:
                         if(!Root.Query<Button>().ToList().Any(b=>b.text=="Parcours et travail"&&b.enabledSelf))throw new Exception("Development context is missing from player relations");
                         Capture("profile-relations-portrait");Click("Fermer");app.Career.match=MatchSimulation.Create(app.Database,app.Career,app.Database.clubs.First(c=>c.id!=app.Career.club&&app.Database.Squad(c.id).Count>=11).id,123,2700).State;app.PlayerProfile(player);break;
                     case 25:
-                        foreach(var name in new[]{"SMS / Appeler","Contrat / prolonger"}){var b=Root.Query<Button>().ToList().First(x=>x.text==name);if(b.enabledSelf||!b.tooltip.Contains("après le match"))throw new Exception("Live match profile allows off-pitch decision: "+name);}Click("Relations");break;
+                        foreach(var name in new[]{"SMS / Appeler","Contrat / prolonger"}){var b=Root.Query<Button>().ToList().First(x=>x.text==name);if(b.enabledSelf||!b.tooltip.Contains("après le match"))throw new Exception("Live match profile allows off-pitch decision: "+name);}Click("Contrat");break;
                     case 26:
-                        if(Root.Query<Button>().ToList().First(b=>b.text=="SMS / Appeler").enabledSelf)throw new Exception("Relations allows live-match discussion");Capture("profile-match-actions-disabled");Click("Fermer");app.Career.match=null;app.Career.world.managerStatus="dismissed";app.PlayerProfile(player);Click("Relations");break;
+                        if(Root.Query<Button>().ToList().First(b=>b.text=="SMS / Appeler").enabledSelf)throw new Exception("Relations allows live-match discussion");Capture("profile-match-actions-disabled");Click("Fermer");app.Career.match=null;app.Career.world.managerStatus="dismissed";app.PlayerProfile(player);Click("Contrat");break;
                     case 27:
                         if(Root.Query<Button>().ToList().First(b=>b.text=="SMS / Appeler").enabledSelf)throw new Exception("Dismissed manager retains player conversation action");
                         Click("Fermer");app.Career.world.managerStatus="employed";Click("Plus");Click("Recrutement");Click("Marché");Resize(1600,900);break;

@@ -1,0 +1,49 @@
+/* Lot B (Effectif, fiche joueur, contrats). Chargé à la demande par ces écrans, après les autres feuilles. */
+
+/* ---------- Effectif ---------- */
+.sq-header { flex-shrink: 0; }
+.sq-tools { flex-wrap: nowrap; align-items: center; flex-shrink: 0; margin: 0 0 4px 0; }
+.app .sq-search { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 48px; margin: 0 4px 0 0; }
+.app .sq-tools > Button { flex-grow: 0; flex-shrink: 0; min-height: 48px; margin: 0 0 0 4px; padding: 0 12px; font-size: 13px; }
+.sq-filters { flex-wrap: nowrap; align-items: center; flex-shrink: 0; margin: 0 0 4px 0; }
+.app .sq-filters > DropdownField { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 48px; margin: 0 4px 0 0; }
+.app .sq-filters .unity-base-popup-field__input { padding-left: 8px; padding-right: 4px; font-size: 13px; }
+.app .sq-direction { width: 48px; min-width: 48px; min-height: 48px; margin: 0; padding: 0; flex-shrink: 0; }
+.sq-summary-row { flex-wrap: nowrap; align-items: center; flex-shrink: 0; min-height: 24px; margin: 0 0 4px 0; }
+.app .sq-summary-row > .muted { flex-grow: 1; flex-shrink: 1; flex-basis: 0; white-space: normal; margin: 0 4px; font-size: 12px; }
+.app .sq-reset { min-height: 48px; margin: 0; padding: 0 12px; flex-shrink: 0; }
+/* Paysage bas : outils et filtres côte à côte pour rendre de la hauteur à la liste. */
+.short-wide .sq-header { flex-direction: row; flex-wrap: wrap; }
+.short-wide .sq-tools, .short-wide .sq-filters { flex-grow: 1; flex-shrink: 1; flex-basis: 45%; min-width: 0; margin-right: 6px; }
+.short-wide .sq-summary-row { width: 100%; }
+.app.narrow .squad-row-name { font-size: 16px; }
+
+/* ---------- Volet détail ---------- */
+.app .squad-detail.sq-detail { width: 290px; padding: 10px; }
+.sq-detail-head { flex-wrap: nowrap; align-items: center; }
+.app .sq-detail-head > .section-title { flex-grow: 1; flex-shrink: 1; flex-basis: 0; white-space: normal; margin: 0; }
+.app .squad-detail.sq-detail Label { white-space: normal; }
+.sq-facts { flex-wrap: wrap; margin: 4px 0; flex-shrink: 0; }
+.sq-fact { width: 50%; margin: 0 0 4px 0; }
+.app .sq-detail-actions { flex-wrap: wrap; justify-content: space-between; }
+.app .sq-detail-actions > Button { flex-grow: 1; flex-basis: 46%; min-width: 0; min-height: 48px; margin: 2px; padding: 0 6px; }
+
+/* ---------- Fiche joueur ---------- */
+.app .sq-tabs { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; height: 52px; margin-bottom: 6px; }
+.app .sq-tabs > Button { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 48px; margin: 0; padding: 0 2px; font-size: 13px; }
+.sq-pager { flex-direction: row; flex-shrink: 0; }
+.app .sq-pager > Button { width: 48px; min-width: 48px; min-height: 48px; margin: 0 4px 0 0; padding: 0; font-size: 22px; }
+.app .player-profile > .profile-top .heading { flex-shrink: 1; min-width: 0; white-space: normal; }
+.app .sq-link { min-height: 48px; margin: 8px 0; background-color: rgba(0,0,0,0); border-width: 0; color: var(--tl-muted); }
+.app.narrow .sq-actions { flex-wrap: wrap; }
+.app.narrow .sq-actions > Button { flex-grow: 1; flex-basis: 30%; min-width: 0; min-height: 48px; margin: 2px; padding: 0 4px; font-size: 12px; white-space: normal; }
+
+/* ---------- Fins de contrat ---------- */
+.sq-contract-tabs { flex-wrap: wrap; flex-shrink: 0; }
+.app .sq-contract-tabs > Button { flex-grow: 1; min-height: 48px; margin: 0 4px 4px 0; }
+.app .sq-contract { flex-direction: row; flex-wrap: nowrap; align-items: center; margin: 0 0 6px 0; padding: 8px 10px; flex-shrink: 0; }
+.sq-contract-copy { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; }
+.app .sq-contract-copy > Label { white-space: normal; margin: 1px 0; }
+.sq-contract-actions { flex-direction: row; flex-shrink: 0; }
+.app .sq-contract-actions > Button { min-height: 48px; min-width: 64px; margin: 0 0 0 4px; padding: 0 10px; }
+.app .sq-free-filter { min-height: 48px; flex-shrink: 0; margin: 0 0 6px 0; }

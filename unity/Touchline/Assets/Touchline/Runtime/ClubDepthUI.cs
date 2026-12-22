@@ -55,43 +55,57 @@ namespace Touchline
             Text(s,"Un professionnel placé en réserve reste disponible pour l’équipe première. Pour intégrer un jeune de l’académie au groupe professionnel, utilisez Formation.","footnote");
         }
 
+        static string GroupFilterLabel(string key)=>key=="GK"?"Gardiens":key=="DF"?"Défenseurs":key=="MF"?"Milieux":key=="FW"?"Attaquants":"Tous les postes";
+        // Fins de contrat : une ligne par joueur, triée par échéance, l'action sur la ligne. Onglets et filtre ne reconstruisent pas l'écran.
         void ContractsPage()
         {
-            var s=Scroll(content);s.name="contracts-workspace";var hero=Card(s,"academy-hero");Heading(hero,"Fins de contrat");
-            Text(hero,"Dans ses six derniers mois, un joueur peut signer un précontrat à l’étranger (règle Bosman). Vous pouvez de même approcher les joueurs des autres clubs, ou recruter ceux qui sont libres.","muted");
-            Tabs(s,ContractTabs,k=>k,contractsTab,k=>{contractsTab=k;Build();},"contracts-tab-");
-            switch(contractsTab){
-                case "Mes joueurs":
-                    var own=Career.ExpiringOwn(Database);if(own.Count==0)Text(s,"Aucun contrat n’expire dans les six prochains mois.","empty-state");
-                    foreach(var e in own){
-                        var card=Card(s,"academy-player");card.name="contracts-own-"+e.player.id;var head=Row(card,"academy-player-heading");Text(head,e.player.name,"section-title");Text(head,e.daysLeft+" j","pill");
-                        Text(card,e.player.age+" ans · "+FrenchFootballPositions.Label(e.player.position)+" · fin le "+Core.Career.Epoch.AddDays(e.contract.until).ToString("dd MMM yyyy",French)+" · "+Money(Core.Career.MonthlySalary(e.contract.wage))+" / mois","muted");
-                        if(e.approach!=null)Text(card,e.approach.status=="signed"?"Précontrat signé avec "+ClubName(e.approach.club)+" : il partira libre.":ClubName(e.approach.club)+" propose un précontrat ("+Money(Core.Career.MonthlySalary(e.approach.wage))+" / mois). Réponse du joueur le "+Core.Career.Epoch.AddDays(e.approach.deadline).ToString("dd MMM",French)+".","notice");
-                        var actions=Row(card,"academy-actions");if(e.approach?.status!="signed")Button(actions,"Prolonger",()=>TransferDialog(e.player.id)).name="contracts-renew-"+e.player.id;Button(actions,"Fiche",()=>PlayerProfile(e.player.id));
-                    }break;
-                case "À approcher":
-                    var others=Career.ApproachableExpiring(Database);if(others.Count==0)Text(s,"Aucun joueur approchable pour le moment.","empty-state");
-                    foreach(var e in others){
-                        var card=Card(s,"academy-player");card.name="contracts-target-"+e.player.id;var head=Row(card,"academy-player-heading");Text(head,e.player.name,"section-title");Text(head,e.daysLeft+" j","pill");
-                        Text(card,e.player.age+" ans · "+FrenchFootballPositions.Label(e.player.position)+" · "+ClubName(e.player.team)+" · valeur "+Money(e.player.value),"muted");
-                        var actions=Row(card,"academy-actions");Button(actions,"Proposer un précontrat",()=>TransferDialog(e.player.id)).name="contracts-pre-"+e.player.id;Button(actions,"Fiche",()=>PlayerProfile(e.player.id));
-                    }break;
-                case "Libres":
-                    var filter=new DropdownField("Poste",GroupFilters.ToList(),Math.Max(0,Array.IndexOf(GroupFilters,freeAgentGroup))){name="free-agent-group"};s.Add(filter);filter.RegisterValueChangedCallback(_=>{freeAgentGroup=GroupFilters[filter.index];Build();});
-                    var free=Career.FreeAgentMarket(Database,freeAgentGroup=="Tous"?null:freeAgentGroup);if(free.Count==0)Text(s,"Aucun joueur libre pour ce poste.","empty-state");
-                    foreach(var e in free){
-                        var card=Card(s,"academy-player");card.name="contracts-free-"+e.player.id;var head=Row(card,"academy-player-heading");Text(head,e.player.name,"section-title");Text(head,"Libre","pill");
-                        Text(card,e.player.age+" ans · "+FrenchFootballPositions.Label(e.player.position)+" · salaire demandé ~"+Money(Core.Career.MonthlySalary(e.askingWage))+" / mois","muted");
-                        var actions=Row(card,"academy-actions");Button(actions,"Négocier",()=>TransferDialog(e.player.id)).name="contracts-sign-"+e.player.id;Button(actions,"Fiche",()=>PlayerProfile(e.player.id));
-                    }break;
-                default:
-                    var second=Career.SecondCareerMarket();if(second.Count==0)Text(s,"Aucun ancien joueur n’est encore disponible pour une reconversion.","empty-state");
-                    foreach(var m in second){
-                        var card=Card(s,"academy-player");card.name="contracts-second-"+m.id;var head=Row(card,"academy-player-heading");Text(head,m.name,"section-title");Text(head,StaffRoles.Label(m.role),"pill");if(m.legend)Text(head,"Légende","pill");
-                        Text(card,m.biography,"muted");Text(card,StaffRoles.SkillLabel(m.role)+" "+StaffRoles.Skill(new StaffMember{role=m.role,wage=1,tactics=m.tactics,coaching=m.coaching,judging=m.judging,attacking=m.attacking,defending=m.defending,goalkeeping=m.goalkeeping,physio=m.physio})+" / 20 · "+Money(Core.Career.MonthlySalary(m.wage))+" / mois","academy-pathway");
-                        Button(Row(card,"academy-actions"),"Voir dans le staff",()=>Navigate("Staff et délégation"));
-                    }break;
+            UseSquadStyles();
+            var tabs=Row(content,"teams-tabs");tabs.AddToClassList("sq-contract-tabs");
+            var s=Scroll(content);s.name="contracts-workspace";
+            VisualElement Line(string name,string title,string details,string pill)
+            {
+                var card=Card(s,"sq-contract");card.name=name;var copy=new VisualElement();copy.AddToClassList("sq-contract-copy");card.Add(copy);
+                Text(copy,title,"section-title");Text(copy,pill+" · "+details,"muted");
+                var actions=new VisualElement();actions.AddToClassList("sq-contract-actions");card.Add(actions);return actions;
             }
+            void Profile(VisualElement actions,IEnumerable<string> ids,string id){var all=ids.ToArray();Button(actions,"Fiche",()=>ProfileFromList(all,id));}
+            void Fill()
+            {
+                s.Clear();
+                switch(contractsTab){
+                    case "Mes joueurs":
+                        var own=Career.ExpiringOwn(Database);if(own.Count==0)Text(s,"Aucun contrat n’expire dans les six prochains mois.","empty-state");
+                        foreach(var e in own){
+                            var actions=Line("contracts-own-"+e.player.id,e.player.name,e.player.age+" ans · "+FrenchFootballPositions.Label(e.player.position)+" · fin le "+Core.Career.Epoch.AddDays(e.contract.until).ToString("dd MMM yyyy",French)+" · "+Money(Core.Career.MonthlySalary(e.contract.wage))+" / mois",e.daysLeft+" j");
+                            if(e.approach!=null)Text(actions.parent.Q(className:"sq-contract-copy"),e.approach.status=="signed"?"Précontrat signé avec "+ClubName(e.approach.club)+" : il partira libre.":ClubName(e.approach.club)+" propose un précontrat ("+Money(Core.Career.MonthlySalary(e.approach.wage))+" / mois). Réponse du joueur le "+Core.Career.Epoch.AddDays(e.approach.deadline).ToString("dd MMM",French)+".","notice");
+                            Profile(actions,own.Select(x=>x.player.id),e.player.id);
+                            if(e.approach?.status!="signed"){var renew=Button(actions,"Prolonger",()=>TransferDialog(e.player.id));renew.name="contracts-renew-"+e.player.id;renew.AddToClassList("primary");}
+                        }break;
+                    case "À approcher":
+                        var others=Career.ApproachableExpiring(Database);if(others.Count==0)Text(s,"Aucun joueur approchable pour le moment.","empty-state");
+                        foreach(var e in others){
+                            var actions=Line("contracts-target-"+e.player.id,e.player.name,e.player.age+" ans · "+FrenchFootballPositions.Label(e.player.position)+" · "+ClubName(e.player.team)+" · valeur "+Money(e.player.value),e.daysLeft+" j");
+                            Profile(actions,others.Select(x=>x.player.id),e.player.id);Button(actions,"Précontrat",()=>TransferDialog(e.player.id)).name="contracts-pre-"+e.player.id;
+                        }break;
+                    case "Libres":
+                        var filter=new DropdownField(GroupFilters.ToList(),Math.Max(0,Array.IndexOf(GroupFilters,freeAgentGroup))){name="free-agent-group",tooltip="Filtrer les postes",formatListItemCallback=GroupFilterLabel,formatSelectedValueCallback=GroupFilterLabel};filter.AddToClassList("sq-free-filter");s.Add(filter);filter.RegisterValueChangedCallback(_=>{freeAgentGroup=GroupFilters[filter.index];s.scrollOffset=Vector2.zero;Fill();});
+                        var free=Career.FreeAgentMarket(Database,freeAgentGroup=="Tous"?null:freeAgentGroup);if(free.Count==0)Text(s,"Aucun joueur libre pour ce poste.","empty-state");
+                        foreach(var e in free){
+                            var actions=Line("contracts-free-"+e.player.id,e.player.name,e.player.age+" ans · "+FrenchFootballPositions.Label(e.player.position)+" · salaire demandé ~"+Money(Core.Career.MonthlySalary(e.askingWage))+" / mois","Libre");
+                            Profile(actions,free.Select(x=>x.player.id),e.player.id);Button(actions,"Négocier",()=>TransferDialog(e.player.id)).name="contracts-sign-"+e.player.id;
+                        }break;
+                    default:
+                        var second=Career.SecondCareerMarket();if(second.Count==0)Text(s,"Aucun ancien joueur n’est encore disponible pour une reconversion.","empty-state");
+                        foreach(var m in second){
+                            var card=Card(s,"academy-player");card.name="contracts-second-"+m.id;var head=Row(card,"academy-player-heading");Text(head,m.name,"section-title");Text(head,StaffRoles.Label(m.role),"pill");if(m.legend)Text(head,"Légende","pill");
+                            Text(card,m.biography,"muted");Text(card,StaffRoles.SkillLabel(m.role)+" "+StaffRoles.Skill(new StaffMember{role=m.role,wage=1,tactics=m.tactics,coaching=m.coaching,judging=m.judging,attacking=m.attacking,defending=m.defending,goalkeeping=m.goalkeeping,physio=m.physio})+" / 20 · "+Money(Core.Career.MonthlySalary(m.wage))+" / mois","academy-pathway");
+                            Button(Row(card,"academy-actions"),"Voir dans le staff",()=>Navigate("Staff et délégation"));
+                        }break;
+                }
+                Text(s,"Dans ses six derniers mois, un joueur peut signer un précontrat à l’étranger (règle Bosman).","footnote");
+            }
+            foreach(var key in ContractTabs){var k=key;var b=Button(tabs,k,null);b.name="contracts-tab-"+k;b.EnableInClassList("primary",k==contractsTab);b.clicked+=()=>{contractsTab=k;foreach(var other in tabs.Query<Button>().ToList())other.EnableInClassList("primary",other==b);s.scrollOffset=Vector2.zero;Fill();};}
+            Fill();
         }
 
         // ---- défi ----
