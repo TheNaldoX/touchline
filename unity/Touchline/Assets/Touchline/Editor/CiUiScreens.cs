@@ -85,6 +85,7 @@ namespace Touchline.Editor
 
         static List<Action> BuildSteps()
         {
+            if(IsAudit)return BuildAuditSteps();
             if(FocusedImmersionFilm)return BuildImmersionFilmSteps();
             if(Path.GetFileName(Output).StartsWith("ui-transferlist",StringComparison.Ordinal))return BuildTransferListSteps();
             if(FocusedTv)return BuildTvIntroSteps();
@@ -1228,8 +1229,8 @@ namespace Touchline.Editor
             float now=Time.realtimeSinceStartup;if(startedAt<0){startedAt=now;Application.logMessageReceived+=(m,st,t)=>{if(log.Length<200000)log.AppendLine(t+": "+m+(t==LogType.Exception?"\n"+st:""));};}
             SyncGpu();
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
-            if(now-startedAt>(RefonteFilm?RefonteTimeoutSeconds:RunTimeoutSeconds)){Finish("délai dépassé à l'étape "+stage);return;}
-            if(++frames<(RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedFold||FocusedMatchBugs?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
+            if(now-startedAt>(IsAudit?6900:RefonteFilm?RefonteTimeoutSeconds:RunTimeoutSeconds)){Finish("délai dépassé à l'étape "+stage);return;}
+            if(++frames<(IsAudit?FocusedStepFrames:RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedFold||FocusedMatchBugs?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
             steps??=BuildSteps();
             if(stage<0)stage=0;
             if(stage>=steps.Count){Finish(failures==0?null:failures+" étape(s) en échec");return;}
@@ -1244,6 +1245,7 @@ namespace Touchline.Editor
         static void Finish(string failure)
         {
             SessionState.SetBool(Flag,false);
+            if(IsAudit){try{var gate=AuditFinish();if(failure==null)failure=gate;}catch(Exception e){Debug.LogException(e);}}
             try{
                 File.WriteAllText(Path.Combine(Output,"audit.txt"),"Audit d'interface Touchline · 1 dp = "+DevicePixelsPerDp+" px physiques · seuils : cible tactile "+MinTouchDp+" dp, texte "+MinTextSp+" sp\n"+(failure!=null?"ÉCHEC : "+failure+"\n":"")+"\n"+audit);
                 File.WriteAllText(Path.Combine(Output,"unity-messages.txt"),log.ToString());

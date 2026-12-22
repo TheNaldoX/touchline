@@ -1,0 +1,23 @@
+/* Retouches d'ergonomie chargées en dernier (docs/UI_REGLES.md). Une règle par défaut audité ; ne pas empiler d'exceptions ailleurs. */
+/* Recrutement : liste à gauche, fiche à droite lisible et défilante, actions principales visibles. */
+.recruit-market-split > .tl-col-aside { flex-grow: 0; flex-basis: 330px; min-width: 300px; min-height: 0; }
+.recruit-market-split > .tl-col-main { flex-grow: 1; min-width: 0; }
+.recruit-detail .tl-detail-head { align-items: flex-start; }
+.tl-avatar.tl-avatar-photo { width: 64px; height: 76px; min-width: 64px; border-radius: 10px; overflow: hidden; margin-right: 12px; align-items: center; justify-content: center; }
+.tl-avatar-initials { font-size: 18px; color: #E8EDF7; -unity-text-align: middle-center; }
+.tl-avatar-image { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.recruit-detail .tl-row-title { white-space: normal; font-size: 16px; }
+.recruit-detail .tl-row-sub { white-space: normal; font-size: 13px; }
+.tl-badge-line { align-self: flex-start; margin: 6px 0 0 0; }
+.recruit-detail .tl-actions-top { border-top-width: 0; padding-top: 0; margin-top: 4px; }
+.recruit-detail .tl-actions > Button { flex-basis: 45%; min-width: 120px; min-height: 52px; margin: 0 6px 6px 0; font-size: 15px; }
+.recruit-search-tools > TextField { flex-grow: 1; min-width: 180px; }
+.recruit-search-tools .unity-base-text-field__input { min-width: 140px; }
+.narrow .squad-filters { flex-wrap: wrap; }
+.narrow .squad-filters > DropdownField { min-width: 0; flex-basis: 30%; flex-grow: 1; margin-bottom: 4px; }
+.narrow .squad-filters > Button { flex-grow: 1; margin-bottom: 0; }
+/* Listes de choix à l'écran plié : cibles d'au moins 48 dp réels. */
+.narrow .pick-item, .narrow .pick-cancel { min-height: 58px; }
+/* Messagerie : filtres et recherche dans la zone défilante, la liste domine. */
+.inbox-page .inbox-titlebar > .heading { display: none; }
+.inbox-page #inbox-workspace > * , .inbox-page #inbox-workspace .inbox-toolbar { flex-shrink: 0; }
