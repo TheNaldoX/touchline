@@ -1,0 +1,284 @@
+Parcours ciblé : composition 4-3-3 et 4-4-2 aux résolutions réelles du Fold (terrain, étiquettes, remplacement en deux touches).
+## reel-compo-4-3-3 · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 30 · < 48 dp : 8 · textes 72 · < 12 sp : 11 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Coups arrêtés » 132×47 dp
+   petit bouton ×1 « Plans » 69×47 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 10.1 sp] ex. « système »
+
+   AUDIT Composition reel 4-3-3 : tactical-pitch = 13.6 % de la hauteur (minimum 60 %)
+ERREUR étape 2 : Composition reel 4-3-3 : zone tactical-pitch trop basse (13.6 % < 60 %)
+## reel-compo-4-4-2 · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 30 · < 48 dp : 8 · textes 72 · < 12 sp : 11 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Coups arrêtés » 132×47 dp
+   petit bouton ×1 « Plans » 69×47 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 10.1 sp] ex. « système »
+
+   AUDIT Composition reel 4-4-2 : tactical-pitch = 13.6 % de la hauteur (minimum 60 %)
+ERREUR étape 4 : Composition reel 4-4-2 : zone tactical-pitch trop basse (13.6 % < 60 %)
+   AVERTISSEMENT : bouton Remplacer hors de l'écran (reel)
+## reel-compo-remplacement · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 30 · < 48 dp : 8 · textes 72 · < 12 sp : 11 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Coups arrêtés » 132×47 dp
+   petit bouton ×1 « Plans » 69×47 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 10.1 sp] ex. « système »
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
+## plie-reel-compo-4-3-3 · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 31 · < 48 dp : 26 · textes 64 · < 12 sp : 52 · plus petit texte 8.4 sp · coupés au bord : 1
+   petit bouton ×1 « Calendrier » 76×40 dp
+   petit bouton ×1 « Finances & partenaires » 76×40 dp
+   petit bouton ×1 « Statistiques » 76×40 dp
+   petit bouton ×1 « Direction » 76×40 dp
+   petit bouton ×1 « Système 4-3-3 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Annuler » 150×40 dp
+   petit bouton ×1 « Onze conseillé » 150×40 dp
+   petit bouton ×1 « Fiche » 47×40 dp
+   petit bouton ×1 « Rôle : Standard » 96×40 dp
+   petit bouton ×1 « Défense » 92×40 dp
+   petit bouton ×1 « Soutien » 88×40 dp
+   petit bouton ×1 « Attaque » 91×40 dp
+   petit bouton ×1 « Aucune » 53×40 dp
+   petit bouton ×1 « Rester large » 74×40 dp
+   petit bouton ×1 « Se projeter » 69×40 dp
+   petit bouton ×1 « Marquage serré » 94×40 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit texte ×7 [unity-text-element.unity-button 10.9 sp] ex. « Défense »
+   petit texte ×9 [unity-text-element.unity-button 11.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 10.0 sp] ex. « Familiarité 75 % »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « Mentalité · Équilibrée »
+   petit texte ×13 [unity-text-element.unity-label 11.7 sp] ex. « 1 »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 320–433
+
+   AUDIT Composition plie-reel 4-3-3 : tactical-pitch = 32.6 % de la hauteur (minimum 28 %)
+   AUDIT Composition plie-reel 4-3-3 : chevauchements d'étiquettes = 0
+## plie-reel-compo-4-4-2 · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 31 · < 48 dp : 26 · textes 64 · < 12 sp : 52 · plus petit texte 8.4 sp · coupés au bord : 1
+   petit bouton ×1 « Calendrier » 76×40 dp
+   petit bouton ×1 « Finances & partenaires » 76×40 dp
+   petit bouton ×1 « Statistiques » 76×40 dp
+   petit bouton ×1 « Direction » 76×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Annuler » 150×40 dp
+   petit bouton ×1 « Onze conseillé » 150×40 dp
+   petit bouton ×1 « Fiche » 47×40 dp
+   petit bouton ×1 « Rôle : Standard » 96×40 dp
+   petit bouton ×1 « Défense » 92×40 dp
+   petit bouton ×1 « Soutien » 88×40 dp
+   petit bouton ×1 « Attaque » 91×40 dp
+   petit bouton ×1 « Aucune » 53×40 dp
+   petit bouton ×1 « Rester large » 74×40 dp
+   petit bouton ×1 « Se projeter » 69×40 dp
+   petit bouton ×1 « Marquage serré » 94×40 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit texte ×7 [unity-text-element.unity-button 10.9 sp] ex. « Défense »
+   petit texte ×9 [unity-text-element.unity-button 11.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 10.0 sp] ex. « Familiarité 35 % »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « Mentalité · Équilibrée »
+   petit texte ×13 [unity-text-element.unity-label 11.7 sp] ex. « 1 »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 320–433
+
+   AUDIT Composition plie-reel 4-4-2 : tactical-pitch = 32.6 % de la hauteur (minimum 28 %)
+   AUDIT Composition plie-reel 4-4-2 : chevauchements d'étiquettes = 2 (nom 5 / nom 6, nom 6 / nom 7)
+ERREUR étape 10 : Composition plie-reel 4-4-2 : étiquettes qui se chevauchent : nom 5 / nom 6, nom 6 / nom 7
+   AVERTISSEMENT : bouton Remplacer hors de l'écran (plie-reel)
+## plie-reel-compo-remplacement · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 31 · < 48 dp : 26 · textes 64 · < 12 sp : 52 · plus petit texte 8.4 sp · coupés au bord : 1
+   petit bouton ×1 « Calendrier » 76×40 dp
+   petit bouton ×1 « Finances & partenaires » 76×40 dp
+   petit bouton ×1 « Statistiques » 76×40 dp
+   petit bouton ×1 « Direction » 76×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Annuler » 150×40 dp
+   petit bouton ×1 « Onze conseillé » 150×40 dp
+   petit bouton ×1 « Fiche » 47×40 dp
+   petit bouton ×1 « Rôle : Standard » 96×40 dp
+   petit bouton ×1 « Défense » 92×40 dp
+   petit bouton ×1 « Soutien » 88×40 dp
+   petit bouton ×1 « Attaque » 91×40 dp
+   petit bouton ×1 « Aucune » 53×40 dp
+   petit bouton ×1 « Rester large » 74×40 dp
+   petit bouton ×1 « Se projeter » 69×40 dp
+   petit bouton ×1 « Marquage serré » 94×40 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit texte ×7 [unity-text-element.unity-button 10.9 sp] ex. « Défense »
+   petit texte ×9 [unity-text-element.unity-button 11.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 10.0 sp] ex. « Familiarité 35 % »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « Mentalité · Équilibrée »
+   petit texte ×13 [unity-text-element.unity-label 11.7 sp] ex. « 1 »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 320–433
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
+## paysage-compo-4-3-3 · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 36 · < 48 dp : 35 · textes 78 · < 12 sp : 74 · plus petit texte 6.9 sp · coupés au bord : 1
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×1 « Calendrier » 213×33 dp
+   petit bouton ×1 « Finances & partenaires » 213×33 dp
+   petit bouton ×1 « Statistiques » 213×33 dp
+   petit bouton ×1 « Direction » 213×33 dp
+   petit bouton ×1 « Système 4-3-3 » 89×33 dp
+   petit bouton ×1 « Adjoint » 52×33 dp
+   petit bouton ×1 « Partager » 59×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Plans » 46×32 dp
+   petit bouton ×1 « Annuler » 53×33 dp
+   petit bouton ×1 « Onze conseillé » 87×33 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×1 « Rôle : Standard » 89×33 dp
+   petit bouton ×1 « Défense » 62×33 dp
+   petit bouton ×1 « Soutien » 59×33 dp
+   petit texte ×11 [unity-text-element.unity-button 10.3 sp] ex. « Composition »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×8 [unity-text-element.unity-button 9.0 sp] ex. « Défense »
+   petit texte ×9 [unity-text-element.unity-button 9.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-label 10.3 sp] ex. « 4-3-3 »
+   petit texte ×6 [unity-text-element.unity-label 6.9 sp] ex. « système »
+   petit texte ×11 [unity-text-element.unity-label 8.3 sp] ex. « Familiarité 75 % »
+   petit texte ×6 [unity-text-element.unity-label 9.0 sp] ex. « Familiarité : Naturel »
+   petit texte ×13 [unity-text-element.unity-label 9.7 sp] ex. « Mentalité · Équilibrée »
+   coupé « Marquage serré » x 1224–1341
+
+   AUDIT Composition paysage 4-3-3 : tactical-pitch = 96.1 % de la hauteur (minimum 45 %)
+   AUDIT Composition paysage 4-3-3 : chevauchements d'étiquettes = 0
+## paysage-compo-4-4-2 · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 36 · < 48 dp : 35 · textes 78 · < 12 sp : 74 · plus petit texte 6.9 sp · coupés au bord : 1
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×1 « Calendrier » 213×33 dp
+   petit bouton ×1 « Finances & partenaires » 213×33 dp
+   petit bouton ×1 « Statistiques » 213×33 dp
+   petit bouton ×1 « Direction » 213×33 dp
+   petit bouton ×1 « Système 4-4-2 » 89×33 dp
+   petit bouton ×1 « Adjoint » 52×33 dp
+   petit bouton ×1 « Partager » 59×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Plans » 46×32 dp
+   petit bouton ×1 « Annuler » 53×33 dp
+   petit bouton ×1 « Onze conseillé » 87×33 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×1 « Rôle : Standard » 89×33 dp
+   petit bouton ×1 « Défense » 62×33 dp
+   petit bouton ×1 « Soutien » 59×33 dp
+   petit texte ×11 [unity-text-element.unity-button 10.3 sp] ex. « Composition »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×8 [unity-text-element.unity-button 9.0 sp] ex. « Défense »
+   petit texte ×9 [unity-text-element.unity-button 9.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-label 10.3 sp] ex. « 4-4-2 »
+   petit texte ×6 [unity-text-element.unity-label 6.9 sp] ex. « système »
+   petit texte ×11 [unity-text-element.unity-label 8.3 sp] ex. « Familiarité 35 % »
+   petit texte ×6 [unity-text-element.unity-label 9.0 sp] ex. « Familiarité : Naturel »
+   petit texte ×13 [unity-text-element.unity-label 9.7 sp] ex. « Mentalité · Équilibrée »
+   coupé « Marquage serré » x 1224–1341
+
+   AUDIT Composition paysage 4-4-2 : tactical-pitch = 96.1 % de la hauteur (minimum 45 %)
+   AUDIT Composition paysage 4-4-2 : chevauchements d'étiquettes = 0
+   AVERTISSEMENT : bouton Remplacer hors de l'écran (paysage)
+## paysage-compo-remplacement · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 36 · < 48 dp : 35 · textes 79 · < 12 sp : 75 · plus petit texte 6.9 sp · coupés au bord : 1
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×1 « Calendrier » 213×33 dp
+   petit bouton ×1 « Finances & partenaires » 213×33 dp
+   petit bouton ×1 « Statistiques » 213×33 dp
+   petit bouton ×1 « Direction » 213×33 dp
+   petit bouton ×1 « Système 4-4-2 » 89×33 dp
+   petit bouton ×1 « Adjoint » 52×33 dp
+   petit bouton ×1 « Partager » 59×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Plans » 46×32 dp
+   petit bouton ×1 « Annuler » 53×33 dp
+   petit bouton ×1 « Onze conseillé » 87×33 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×1 « Rôle : Standard » 89×33 dp
+   petit bouton ×1 « Défense » 62×33 dp
+   petit bouton ×1 « Soutien » 59×33 dp
+   petit texte ×11 [unity-text-element.unity-button 10.3 sp] ex. « Composition »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×8 [unity-text-element.unity-button 9.0 sp] ex. « Défense »
+   petit texte ×9 [unity-text-element.unity-button 9.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-label 10.3 sp] ex. « 4-4-2 »
+   petit texte ×6 [unity-text-element.unity-label 6.9 sp] ex. « système »
+   petit texte ×11 [unity-text-element.unity-label 8.3 sp] ex. « Familiarité 35 % »
+   petit texte ×7 [unity-text-element.unity-label 9.0 sp] ex. « Familiarité : Naturel »
+   petit texte ×13 [unity-text-element.unity-label 9.7 sp] ex. « Mentalité · Équilibrée »
+   coupé « Marquage serré » x 1224–1341
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
