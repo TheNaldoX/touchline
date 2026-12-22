@@ -1,0 +1,17 @@
+total 4872
+drwxr-xr-x 2 root root    4096 Dec 22 11:40 .
+drwxr-xr-x 3 root root    4096 Dec 22 11:19 ..
+-rw-r--r-- 1 root root    2848 Dec 22 11:40 audit-progress.txt
+-rw-r--r-- 1 root root    2951 Dec 22 11:40 audit.txt
+-rw-r--r-- 1 root root 2264787 Dec 22 11:40 fold-direct.png
+-rw-r--r-- 1 root root  400210 Dec 22 11:31 fold-replay.png
+-rw-r--r-- 1 root root  406823 Dec 22 11:39 fold-vestiaire.png
+-rw-r--r-- 1 root root  268551 Dec 22 11:32 plie-celebration-2.0.png
+-rw-r--r-- 1 root root  268551 Dec 22 11:34 plie-celebration-4.0.png
+-rw-r--r-- 1 root root  268551 Dec 22 11:35 plie-celebration-6.5.png
+-rw-r--r-- 1 root root  264919 Dec 22 11:26 plie-direct.png
+-rw-r--r-- 1 root root  268591 Dec 22 11:28 plie-replay-1.png
+-rw-r--r-- 1 root root  268488 Dec 22 11:29 plie-replay-2.png
+-rw-r--r-- 1 root root  268551 Dec 22 11:37 plie-vestiaire.png
+-rw-r--r-- 1 root root    4093 Dec 22 11:40 progress.txt
+-rw-r--r-- 1 root root    1217 Dec 22 11:40 unity-messages.txt
