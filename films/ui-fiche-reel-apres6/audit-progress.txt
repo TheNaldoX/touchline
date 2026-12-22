@@ -1,0 +1,56 @@
+Parcours ciblé : fiche joueur (3 onglets) et fiche club aux résolutions réelles du Fold, avec contrôle de la hauteur de la zone de contenu.
+## reel-fiche-Vue-densemble · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 36 · < 48 dp : 8 · textes 85 · < 12 sp : 5 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 184×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 221×44 dp
+   petit bouton ×1 « Préparer le match » 134×44 dp
+   petit bouton ×1 « Préparer la tactique » 145×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 181×45 dp
+   petit bouton ×1 « Calendrier » 104×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit texte ×5 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Relations » x 798–899
+
+   AUDIT Fiche joueur reel Vue d’ensemble : profile-body = 64.0 % de la hauteur (minimum 55 %)
+## reel-fiche-Attributs · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 36 · < 48 dp : 8 · textes 75 · < 12 sp : 13 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 184×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 221×44 dp
+   petit bouton ×1 « Préparer le match » 134×44 dp
+   petit bouton ×1 « Préparer la tactique » 145×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 181×45 dp
+   petit bouton ×1 « Calendrier » 104×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit texte ×13 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Relations » x 798–899
+
+   AUDIT Fiche joueur reel Attributs : profile-body = 64.0 % de la hauteur (minimum 55 %)
+## reel-fiche-Statistiques · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 36 · < 48 dp : 8 · textes 123 · < 12 sp : 6 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 184×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 221×44 dp
+   petit bouton ×1 « Préparer le match » 134×44 dp
+   petit bouton ×1 « Préparer la tactique » 145×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 181×45 dp
+   petit bouton ×1 « Calendrier » 104×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit texte ×6 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Relations » x 798–899
+
+   AUDIT Fiche joueur reel Statistiques : profile-body = 64.0 % de la hauteur (minimum 55 %)
+## reel-fiche-club · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 24 · < 48 dp : 9 · textes 55 · < 12 sp : 7 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 184×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 221×44 dp
+   petit bouton ×1 « Préparer le match » 134×44 dp
+   petit bouton ×1 « Préparer la tactique » 145×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 181×45 dp
+   petit bouton ×1 « Calendrier » 104×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit bouton ×1 « Sources et finances publiées » 667×45 dp
+   petit texte ×7 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+
