@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- IA des transferts (`feat/ia-transferts-1`) : listes des transferts et des prêts des clubs IA (motifs, plafonds, prix, prêts au niveau adapté), marché des listés pendant les fenêtres, suggestions de l’adjoint, prêts entre clubs IA ; rapport dans `docs/IA_TRANSFERTS.md`.
 - Photos (`feat/photos-1`) : photos de joueurs (9 332), de stades (728) et de villes (760) de Wikimedia Commons (licences libres), embarquées dans `StreamingAssets/Photos/*.bin` (103 Mo, index `photos-index.txt`), fiche joueur, bandeau ville + stade de la fiche club, Paramètres > Crédits des photos ; `fetch_photos.py`, workflow `photos`, tests `PhotoIndexTests` ; voir `docs/PHOTOS.md`.
 - Animation pieds (`feat/anim-joueurs-1`) : pas de replacement à l entrée du contrôle du pied et du duel debout, pied qui balaie le sol dégagé à l arrêt ; sauts de pied >= 10 cm 34 -> 14, max 0,414 -> 0,188 m, glissement p95 2,17 -> 1,92 m/s, jerk et rotation identiques (film court-start1, graine 731).
 - Match naturel, lot 3 (`feat/match-naturel-3`, doc seule) : suivi du coureur par anticipation essayé 3 fois puis retiré (fautes ou victoire du favori hors fourchette), chiffres dans `docs/MATCH_NATUREL.md`.
