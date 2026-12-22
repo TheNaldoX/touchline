@@ -99,7 +99,7 @@ namespace Touchline
         void ContinueDay()
         {
             if(Time.unscaledTime<continueAllowedAt)return;continueAllowedAt=Time.unscaledTime+.4f;
-            try{CloseFinishedMatch();int before=Career.life.serial;Career.AdvanceDay(Database);newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();NotifyInForeground(before);page="Club";SaveSoon();Build();var go=root.Q<Button>("manager-continue");if(go!=null){go.SetEnabled(false);go.schedule.Execute(()=>go.SetEnabled(true)).StartingIn(400);}}
+            try{CloseFinishedMatch();int before=Career.life.serial;Career.AdvanceDay(Database);newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();NotifyInForeground(before);RecordNavigation("Club");page="Club";SaveSoon();Build();var go=root.Q<Button>("manager-continue");if(go!=null){go.SetEnabled(false);go.schedule.Execute(()=>go.SetEnabled(true)).StartingIn(400);}}
             catch(Exception e){Message(FriendlyError(e));if(Career.life.day>=Career.life.nextFixture)Button(modal.Q(className:"modal-panel"),"Préparer le match",()=>Navigate("Match"));else if(Career.PendingNationalFixture()!=null)Button(modal.Q(className:"modal-panel"),"Match de sélection",()=>{CloseModal();nationalTab="Calendrier";Navigate("Sélection");});}
         }
         void AdvanceToMatch()
@@ -109,7 +109,7 @@ namespace Touchline
             try{CloseFinishedMatch();int before=Career.life.serial;summary=Career.SimulateUntilImportant(Database,PhoneShortcuts.MaxAdvanceDays);
                 newMessageIds=Career.life.messages.Where(m=>m.id>before).Select(m=>m.id).ToArray();NotifyInForeground(before);}
             catch(Exception e){failure=FriendlyError(e);}
-            page="Club";SaveSoon();Build();
+            RecordNavigation("Club");page="Club";SaveSoon();Build();
             if(failure!=null){Message(failure);if(Career.PendingNationalFixture()!=null)Button(modal.Q(className:"modal-panel"),"Match de sélection",()=>{CloseModal();nationalTab="Calendrier";Navigate("Sélection");});}
             else if(summary!=null&&summary.days>0)SimulationSummaryModal(summary);
             else if(Career.life.day>=Career.life.nextFixture)Navigate("Match");

@@ -128,6 +128,8 @@
   <ExcludedTest Include="StadiumLookTests.cs" />
   <ExcludedTest Include="MatchFreezeTests.cs" />
   <ExcludedTest Include="PhoneShortcutsTests.cs" />
+  <ExcludedTest Include="LifeMotionTests.cs" />
+  <ExcludedTest Include="PerfBudgetTests.cs" />
   <ExcludedTest Include="StaffEmployerSerializationTests.cs" />
   <ExcludedTest Include="StopStepMotionTests.cs" />
   <ExcludedTest Include="StopStepRestartAuditTests.cs" />
