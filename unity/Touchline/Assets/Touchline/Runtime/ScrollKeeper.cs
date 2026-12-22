@@ -26,7 +26,7 @@ namespace Touchline
             if(content!=null){var seen=new Dictionary<string,int>();foreach(var s in content.Query<ScrollView>().ToList())yield return (s,pageKey,ScrollMemory.Identify(s.name,s.GetClasses(),seen));}
         }
         static string FoldKey(string pageKey,Foldout f)=>pageKey+"|"+(string.IsNullOrEmpty(f.name)?(f.text??"").Split('·')[0].Trim():f.name);
-        // Les volets du recrutement mémorisent déjà leur état (recruitFoldsOpen, recruitAdvanced).
+        // Les volets du recrutement mémorisent déjà leur état (recruitFoldsOpen).
         static bool FoldTracked(Foldout f)=>f.name==null||!f.name.StartsWith("recruit-",StringComparison.Ordinal);
         void RememberScrolls(string pageKey,string format)
         {

@@ -104,6 +104,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-scroll-memory-",StringComparison.Ordinal))return BuildScrollMemorySteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal))return BuildRefonteSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-mercato",StringComparison.Ordinal))return BuildMercatoSteps();
             if(Path.GetFileName(Output).StartsWith("ui-recruitment-cache-",StringComparison.Ordinal))return BuildRecruitmentCacheSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSnapshotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-dashboard-results-",StringComparison.Ordinal))return BuildDashboardResultsSteps();
@@ -191,8 +192,8 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.Item1+"-contrat-haut");ScrollIntoView(Root.Q("contract-release"));});
                 list.Add(()=>{Capture(screen.Item1+"-contrat-clauses");Call("CloseModal");SetField("financeTab","Billetterie");Call("Navigate","Finances");});
                 list.Add(()=>ScrollIntoView(Root.Q("finance-ticket-price")));
-                list.Add(()=>{Capture(screen.Item1+"-billetterie");SetField("recruitAdvanced",true);Call("Navigate","Recrutement");});
-                list.Add(()=>{Capture(screen.Item1+"-recrutement-filtres");SetField("recruitAdvanced",false);SetField("tacticalTab","Composition");Call("Navigate","Tactique");});
+                list.Add(()=>{Capture(screen.Item1+"-billetterie");SetField("recruitmentTab","Marché");Call("Navigate","Recrutement");Call("RecruitmentFilterSheet");});
+                list.Add(()=>{Capture(screen.Item1+"-recrutement-filtres");Call("CloseModal");SetField("tacticalTab","Composition");Call("Navigate","Tactique");});
                 list.Add(()=>Capture(screen.Item1+"-tactique-mentalite"));
             }
             audit.AppendLine("Saisie de nombres : raccourci « 1,2m », valeur invalide refusée et pas − / + vérifiés aux trois formats.");return list;
@@ -551,9 +552,9 @@ namespace Touchline.Editor
             ScrollView MarketScroll()=>Root.Q<ListView>("recruit-list").Q<ScrollView>();
             foreach(var s in Screens){var screen=s;
                 list.Add(()=>{Resize(screen.width,screen.height);SetField("recruitmentTab","Marché");Call("Navigate","Recrutement");});
-                list.Add(()=>{foreach(var id in new[]{"recruit-role","recruit-market","recruit-order"})if(Root.Q(id).worldBound.width<48)throw new Exception("Recruitment filter is collapsed: "+id);MarketScroll().scrollOffset=new Vector2(0,240);});
-                list.Add(()=>{saved=MarketScroll().scrollOffset.y;if(saved<100)throw new Exception("Market fixture must be scrollable");Capture(screen.tag+"-marche-position");Click("recruit-tab-Rapports");});
-                list.Add(()=>{Capture(screen.tag+"-rapports");Click("recruit-tab-Marché");});
+                list.Add(()=>{foreach(var id in new[]{"recruit-advanced-button","recruit-order"})if(Root.Q(id).worldBound.width<48)throw new Exception("Recruitment filter is collapsed: "+id);MarketScroll().scrollOffset=new Vector2(0,240);});
+                list.Add(()=>{saved=MarketScroll().scrollOffset.y;if(saved<100)throw new Exception("Market fixture must be scrollable");Capture(screen.tag+"-marche-position");Call("SwitchRecruitTab","Rapports");});
+                list.Add(()=>{Capture(screen.tag+"-rapports");Call("SwitchRecruitTab","Marché");});
                 list.Add(()=>{Capture(screen.tag+"-marche-retour");if(Math.Abs(MarketScroll().scrollOffset.y-saved)>1)throw new Exception("Market scroll position lost after visiting reports");foreach(var row in Root.Query(className:"recruit-player-row").ToList()){var copy=row.Q(className:"recruit-copy");if(copy.worldBound.yMin<row.worldBound.yMin||copy.worldBound.yMax>row.worldBound.yMax)throw new Exception("Recruitment identity exceeds its row");}});
             }
             audit.AppendLine("Marché défilé puis Rapports puis Marché : position conservée dans les deux formats.");return list;
@@ -959,7 +960,7 @@ namespace Touchline.Editor
                             if(tab.worldBound.xMin<Root.worldBound.xMin||tab.worldBound.xMax>Root.worldBound.xMax)throw new Exception("Onglet de recrutement hors écran : "+tab.text);
                         var candidate=Root.Q("recruit-hub-candidate-"+reportedPlayer);
                         if(candidate==null)throw new Exception("Le profil observé doit figurer dans les pistes connues");
-                        var scroll=Root.Q<ScrollView>("recruit-hub");
+                        var scroll=Root.Q<ScrollView>("recruit-observation");
                         var profile=Root.Q<Button>("recruit-hub-profile-"+reportedPlayer);
                         if(profile==null)throw new Exception("Bouton de fiche absent de la piste");
                         // Target the actual action, not the top of a potentially tall card.
@@ -967,14 +968,14 @@ namespace Touchline.Editor
                         scroll.schedule.Execute(()=>scroll.ScrollTo(profile)).StartingIn(100);
                     });
                     list.Add(()=>{
-                        var scroll=Root.Q<ScrollView>("recruit-hub");var profile=Root.Q<Button>("recruit-hub-profile-"+reportedPlayer);
+                        var scroll=Root.Q<ScrollView>("recruit-observation");var profile=Root.Q<Button>("recruit-hub-profile-"+reportedPlayer);
                         audit.AppendLine("Piste : offset="+scroll.scrollOffset.y+" / "+scroll.verticalScroller.highValue+" viewport="+scroll.contentViewport.worldBound+" contenu="+scroll.contentContainer.worldBound+" fiche="+profile?.worldBound);
                         Capture(screen.tag+"-recrutement-pistes");
                         if(profile==null||!profile.worldBound.Overlaps(scroll.contentViewport.worldBound))throw new Exception("La piste connue reste hors du défilement visible");
-                        Root.Q<ScrollView>("recruit-hub").scrollOffset=Vector2.zero;
+                        Root.Q<ScrollView>("recruit-observation").scrollOffset=Vector2.zero;
                     });
                     if(Path.GetFileName(Output).Contains("-context")){
-                        list.Add(()=>{var comparison=Root.Q("recruit-hub-comparison-"+reportedPlayer);if(comparison==null||comparison.resolvedStyle.whiteSpace!=WhiteSpace.Normal)throw new Exception("Comparaison absente ou texte non repliable");Root.Q<ScrollView>("recruit-hub").ScrollTo(comparison);});
+                        list.Add(()=>{var comparison=Root.Q("recruit-hub-comparison-"+reportedPlayer);if(comparison==null||comparison.resolvedStyle.whiteSpace!=WhiteSpace.Normal)throw new Exception("Comparaison absente ou texte non repliable");Root.Q<ScrollView>("recruit-observation").ScrollTo(comparison);});
                         list.Add(()=>Capture(screen.tag+"-comparaison-contextuelle"));
                         if(Path.GetFileName(Output).Contains("-budget")){
                             list.Add(()=>Call("Navigate","Finances"));
@@ -990,8 +991,8 @@ namespace Touchline.Editor
                         searchRole=role switch{"LM"=>"LW","RM"=>"RW","LWB"=>"LB","RWB"=>"RB","CF"=>"ST","SS"=>"ST",_=>role};Click(search.name);
                     });
                     list.Add(()=>{
-                        if(Root.Q<DropdownField>("recruit-role")?.value!=searchRole||Root.Q<ListView>("recruit-list")==null)throw new Exception("Le besoin ne filtre pas le marché au bon poste");
-                        Capture(screen.tag+"-recrutement-marche");Click("recruit-tab-Synthèse");
+                        if((string)Field("recruitRole")!=searchRole||Root.Q<ListView>("recruit-list")==null)throw new Exception("Le besoin ne filtre pas le marché au bon poste");
+                        Capture(screen.tag+"-recrutement-marche");Call("SwitchRecruitTab","Synthèse");
                     });
                     if(Path.GetFileName(Output).Contains("-polish")){
                         list.Add(()=>{Click("recruit-hub-mission-"+role);Root.Q<NumberField>("scout-mission-wage").value=0;});
@@ -1002,7 +1003,7 @@ namespace Touchline.Editor
                             if(!send.enabledSelf||notice.style.display.value!=DisplayStyle.None)throw new Exception("Le plafond positif doit réactiver la proposition sans envoyer la mission");
                             Call("CloseModal");
                         });
-                        list.Add(()=>Click("recruit-tab-Rapports"));
+                        list.Add(()=>Call("SwitchRecruitTab","Rapports"));
                         list.Add(()=>{Capture(screen.tag+"-recrutement-rapports");var action=Root.Query<Button>().ToList().First(b=>b.text=="Contacter l’agent");action.GetFirstAncestorOfType<ScrollView>().ScrollTo(action);});
                         list.Add(()=>Capture(screen.tag+"-recrutement-rapport-actions"));
                         continue;
@@ -1015,11 +1016,11 @@ namespace Touchline.Editor
                     });
                     list.Add(()=>{
                         var rows=Root.Q<ListView>("recruit-list")?.itemsSource;
-                        if(Root.Q<DropdownField>("recruit-market")?.value!="Libres"||rows==null||rows.Count==0||rows.Cast<Touchline.Core.PlayerData>().Any(p=>p.team!="free"))throw new Exception("Raccourci joueurs libres incohérent");
-                        Capture(screen.tag+"-recrutement-libres");Click("recruit-tab-Synthèse");
+                        if((string)Field("marketFilter")!="Libres"||rows==null||rows.Count==0||rows.Cast<Touchline.Core.PlayerData>().Any(p=>p.team!="free"))throw new Exception("Raccourci joueurs libres incohérent");
+                        Capture(screen.tag+"-recrutement-libres");Call("SwitchRecruitTab","Synthèse");
                     });
                     list.Add(()=>{
-                        Call("OpenRecruitmentMarket","Tous","Tous");Root.Q<Foldout>("recruit-advanced").value=true;
+                        Call("OpenRecruitmentMarket","Tous","Tous");Call("RecruitmentFilterSheet");
                         Root.Q<DropdownField>("recruit-country").value="Norvège";
                     });
                     list.Add(()=>{
@@ -1034,12 +1035,12 @@ namespace Touchline.Editor
                     list.Add(()=>{
                         if(Root.Q<DropdownField>("scout-mission-country")?.value!="Norvège"||App.Career.life.cash!=cash||App.Career.world.scoutMissions.Count!=missions)
                             throw new Exception("La mission doit conserver le territoire sans engagement préalable");
-                        Capture(screen.tag+"-recrutement-mission-norvege");Call("CloseModal");Click("recruit-tab-Synthèse");
+                        Capture(screen.tag+"-recrutement-mission-norvege");Call("CloseModal");Call("SwitchRecruitTab","Synthèse");
                         audit.AppendLine("Norvège : joueurs retrouvés, territoire conservé dans la mission sans dépense : "+screen.tag);
                     });
                     list.Add(()=>Click("recruit-hub-reports"));
                 }else{
-                    list.Add(()=>{Capture(screen.tag+"-recrutement-marche");Click("recruit-tab-Rapports");});
+                    list.Add(()=>{Capture(screen.tag+"-recrutement-marche");Call("SwitchRecruitTab","Rapports");});
                 }
                 list.Add(()=>{
                     if(Root.Q("scout-report-"+reportedPlayer)==null)throw new Exception("Rapport connu inaccessible");
@@ -1090,11 +1091,11 @@ namespace Touchline.Editor
                     var target=Root.Q("scout-report-"+generated);target.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(target);
                 });
                 list.Add(()=>{Capture(screen.tag+"-profondeur-carte-fictive");Root.Q<DropdownField>("scout-report-sort").value="Note";});
-                list.Add(()=>{Capture(screen.tag+"-profondeur-tri-note");Call("OpenRecruitmentMarket","Tous","Tous");Root.Q<Foldout>("recruit-advanced").value=true;Root.Q<DropdownField>("recruit-country").value="Suède";});
+                list.Add(()=>{Capture(screen.tag+"-profondeur-tri-note");Call("OpenRecruitmentMarket","Tous","Tous");Call("RecruitmentFilterSheet");Root.Q<DropdownField>("recruit-country").value="Suède";});
                 list.Add(()=>{
                     var rows=Root.Q<ListView>("recruit-list")?.itemsSource;
                     if(rows==null||!rows.Cast<PlayerData>().Any(p=>p.team.StartsWith("fic-swe1-",StringComparison.Ordinal)))throw new Exception("Le territoire Suède doit inclure la ligue générée");
-                    Root.Q<Foldout>("recruit-advanced").value=false;
+                    Call("CloseModal");
                     audit.AppendLine(screen.tag+" : Suède "+rows.Count+" profils, dont "+rows.Cast<PlayerData>().Count(p=>GeneratedWorld.IsGenerated(p.team))+" fictifs.");
                     Capture(screen.tag+"-profondeur-marche-suede");Call("ComparePlayer",generated);
                 });

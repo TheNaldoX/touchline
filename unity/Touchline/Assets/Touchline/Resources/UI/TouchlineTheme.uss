@@ -302,13 +302,7 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .tl-hint { font-size: 12px; color: var(--tl-muted); white-space: normal; margin: 4px 0 8px 0; }
 .tl-sticky-actions { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; margin-bottom: 8px; }
 .tl-sticky-actions > Button { min-height: 44px; margin: 0 8px 0 0; }
-.recruit-market-split { flex-grow: 1; min-height: 0; align-items: stretch; }
-.recruit-market-split > .tl-col-main { min-height: 0; }
-.recruit-market-split > .tl-col-main > .recruit-list { flex-grow: 1; }
-.recruit-market-split > .tl-col-main { flex-grow: 2; }
-.recruit-market-split > .tl-col-aside { flex-grow: 1; min-width: 250px; }
 /* Déplié : les actions de la ligne sont dans la fiche compacte à droite ; la ligne garde toute sa largeur pour l'identité. */
-.recruit-market-split .recruit-player-actions { display: none; }
 .tl-col-aside > .calendar-agenda, .tl-col-main > .calendar-month { flex-basis: auto; flex-grow: 0; flex-shrink: 0; margin-right: 0; }
 .tl-item-copy > .tl-form { justify-content: flex-start; flex-wrap: nowrap; }
 .tl-tabs { min-height: 48px; }
@@ -345,7 +339,6 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .history-button { min-width: 48px; width: 48px; min-height: 48px; }
 .tl-nav-search { min-height: 48px; }
 .tl-nav-search .unity-base-field__input { min-height: 44px; }
-.narrow .recruit-workspace .recruit-tabs > Button { min-height: 48px; height: 48px; }
 .search-result { min-height: 56px; }
 .report-link { min-height: 48px; margin: 2px 0 4px 0; background-color: rgba(0,0,0,0); border-width: 0; color: var(--tl-text-soft); font-size: 13px; -unity-text-align: middle-left; opacity: .85; }
 .first-steps { border-left-width: 3px; border-left-color: var(--tl-lime); }
