@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.MatchLogoTests.EveryClubWithAShippedFileLoadsAndNoneIsSilentlyDropped
+  msg: Expected: 855 But was: 845
+  at: at Touchline.Tests.MatchLogoTests.EveryClubWithAShippedFileLoadsAndNoneIsSilentlyDropped () [0x00095] @EditMode/MatchLogoTests.cs:32
