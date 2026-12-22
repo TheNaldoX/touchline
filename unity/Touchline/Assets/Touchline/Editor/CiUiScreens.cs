@@ -1212,10 +1212,20 @@ namespace Touchline.Editor
             audit.AppendLine("Consigne en deux touches validée : pressing "+expected.ToString(CultureInfo.InvariantCulture)+", pause "+paused+", vitesse "+speed.ToString(CultureInfo.InvariantCulture)+", retour au match.");
         }
 
+        // Attend la fin du rendu à chaque image. Sans cela, une étape sans changement d'écran soumet des dizaines d'images d'avance
+        // au rendu logiciel (4 à 6 s chacune) et l'étape suivante reste bloquée 5 à 25 minutes.
+        static Texture2D syncPixel;
+        static void SyncGpu()
+        {
+            if(target==null||!target.IsCreated())return;var previous=RenderTexture.active;RenderTexture.active=target;
+            if(syncPixel==null)syncPixel=new Texture2D(1,1,TextureFormat.RGB24,false);syncPixel.ReadPixels(new Rect(0,0,1,1),0,0);RenderTexture.active=previous;
+        }
+
         static void Tick()
         {
             if(!SessionState.GetBool(Flag,false)||!EditorApplication.isPlaying)return;
             float now=Time.realtimeSinceStartup;if(startedAt<0){startedAt=now;Application.logMessageReceived+=(m,st,t)=>{if(log.Length<200000)log.AppendLine(t+": "+m+(t==LogType.Exception?"\n"+st:""));};}
+            SyncGpu();
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
             if(now-startedAt>(IsAudit?6900:RunTimeoutSeconds)){Finish("délai dépassé à l'étape "+stage);return;}
             if(++frames<(FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedFold||FocusedMatchBugs||IsAudit?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
