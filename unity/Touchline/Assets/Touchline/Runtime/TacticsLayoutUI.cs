@@ -12,7 +12,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         // Largeur / hauteur du terrain affiché (les postes sont des pourcentages).
-        const float TacPitchAspect=.72f,TacPitchMaxAspect=.84f,TacPitchMaxAspectNarrow=1.02f,TacPitchMaxAspectLow=1.2f; // le terrain s'élargit jusque-là pour espacer les noms
+        const float TacPitchAspect=.72f,TacPitchMaxAspect=1f,TacPitchMaxAspectNarrow=1.02f,TacPitchMaxAspectLow=1.2f; // le terrain s'élargit jusque-là pour espacer les noms
         // Vrai sur l'onglet Sans ballon (hors placement) : le terrain montre le système défensif choisi.
         bool pitchDefensiveView;
         // Seuils de condition (0 à 100) pour la couleur de l'anneau des joueurs.
@@ -212,29 +212,37 @@ namespace Touchline
             ScaleTacticalChips(pw,ph);
         }
         // Ronds et noms suivent la taille du terrain : lisibles sur un grand écran, sans déborder sur un petit.
-        const float TacDotShare=.105f,TacDotMin=30f,TacDotMax=60f,TacNameShare=.036f,TacNameMin=12f,TacNameMax=17f,TacChipWidthFactor=2.8f; // part de la largeur du terrain ; bornes (unités UI) ; largeur du nom en diamètres de rond
+        const float TacDotHeightShare=.095f,TacFieldInsetYLow=26f,TacDotShare=.105f,TacDotMin=30f,TacDotMax=60f,TacNameShare=.036f,TacNameMin=12f,TacNameMax=17f,TacChipWidthFactor=2.8f; // part de la largeur du terrain ; bornes (unités UI) ; largeur du nom en diamètres de rond
         // La largeur d'un nom est bornée par la distance au voisin de la même ligne : calcul d'après les positions des postes,
         // sans attendre la mise en page, donc sans chevauchement dès la première image.
         const float TacGlyphWidth=.64f,TacLabelPadding=12f,TacLabelGap=3f,TacLabelMinWidth=28f,TacLabelLineHeight=1.5f,TacFieldInsetX=32f,TacFieldInsetXNarrow=24f,TacFieldInsetY=56f; // unités UI ; marges du terrain reprises de .tac-field
         Slot[] tacticalPitchSlots;
-        float TacticalLabelRoom(int index,float fieldWidth,float fieldHeight,float fontSize,float widest)
+        // Entre deux voisins d'une même ligne, le nom court garde sa largeur et le long prend le reste :
+        // les deux moitiés ne dépassent jamais l'écart entre les postes.
+        float TacticalLabelRoom(int index,float fieldWidth,float fieldHeight,float fontSize,float widest,float[] needs,float inset)
         {
             if(tacticalPitchSlots==null||index>=tacticalPitchSlots.Length)return widest;
             var own=tacticalPitchSlots[index];
             // Un nom ne sort pas du terrain : la place est aussi bornée par la distance au bord le plus proche.
-            float room=Mathf.Min(widest,2*(Mathf.Min(own.x,100-own.x)*fieldWidth/100f+(TacFieldInsetXNarrow/2)));
+            float room=Mathf.Min(widest,2*(Mathf.Min(own.x,100-own.x)*fieldWidth/100f+inset));
             for(int i=0;i<tacticalPitchSlots.Length;i++){var other=tacticalPitchSlots[i];if(i==index||Mathf.Abs(other.y-own.y)*fieldHeight/100f>=fontSize*TacLabelLineHeight)continue;
-                room=Mathf.Min(room,Mathf.Abs(other.x-own.x)*fieldWidth/100f-TacLabelGap);}
+                float gap=Mathf.Abs(other.x-own.x)*fieldWidth/100f-TacLabelGap;
+                room=Mathf.Min(room,needs[index]<=needs[i]?gap:2*gap-Mathf.Min(needs[i],gap));}
             return Mathf.Max(TacLabelMinWidth,room);
         }
         void ScaleTacticalChips(float pitchWidth,float pitchHeight)
         {
-            float fieldWidth=pitchWidth-(root.ClassListContains("narrow")?TacFieldInsetXNarrow:TacFieldInsetX),fieldHeight=pitchHeight-TacFieldInsetY;
-            float dot=Mathf.Clamp(pitchWidth*TacDotShare,TacDotMin,TacDotMax),font=Mathf.Clamp(pitchWidth*TacNameShare,TacNameMin,TacNameMax);
+            bool low=root.ClassListContains("short-wide");
+            float inset=(root.ClassListContains("narrow")?TacFieldInsetXNarrow:TacFieldInsetX)/2;
+            float fieldWidth=pitchWidth-2*inset,fieldHeight=pitchHeight-(low?TacFieldInsetYLow:TacFieldInsetY);
+            // Le rond suit aussi la hauteur : sur un terrain bas, deux lignes de postes ne se recouvrent pas.
+            float dot=Mathf.Clamp(Mathf.Min(pitchWidth*TacDotShare,pitchHeight*TacDotHeightShare),TacDotMin,TacDotMax),font=Mathf.Clamp(pitchWidth*TacNameShare,TacNameMin,low?TacNameMin:TacNameMax);
+            var labels=tacticalTokens.Select(c=>c?.Q<Label>(className:"tac-name")).ToArray();
+            var needs=labels.Select(l=>l==null?0:l.text.Length*font*TacGlyphWidth+TacLabelPadding).ToArray();
             for(int index=0;index<tacticalTokens.Length;index++){var chip=tacticalTokens[index];if(chip==null)continue;chip.style.width=dot*TacChipWidthFactor;
                 var d=chip.Q(className:"tac-dot");if(d!=null){d.style.width=dot;d.style.height=dot;d.style.borderTopLeftRadius=d.style.borderTopRightRadius=d.style.borderBottomLeftRadius=d.style.borderBottomRightRadius=dot/2;}
                 var n=chip.Q<Label>(className:"tac-number");if(n!=null)n.style.fontSize=dot*.42f;
-                var l=chip.Q<Label>(className:"tac-name");if(l!=null){float room=TacticalLabelRoom(index,fieldWidth,fieldHeight,font,dot*TacChipWidthFactor);
+                var l=labels[index];if(l!=null){float room=TacticalLabelRoom(index,fieldWidth,fieldHeight,font,dot*TacChipWidthFactor,needs,inset);
                     // Un nom long rétrécit (jamais sous la taille minimale) avant d'être abrégé.
                     l.style.fontSize=Mathf.Clamp((room-TacLabelPadding)/(Mathf.Max(1,l.text.Length)*TacGlyphWidth),TacNameMin,font);l.style.maxWidth=room;}}
         }

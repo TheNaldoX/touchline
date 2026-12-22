@@ -43,6 +43,7 @@
 /* ---------- Terrain : noms lisibles, repères d'indisponibilité et de condition ---------- */
 .app .tac-field { left: 16px; right: 16px; }
 .app.narrow .tac-field { left: 12px; right: 12px; }
+.app.short-wide .tac-field { top: 12px; bottom: 14px; }
 .app .tac-name { color: #FFFFFF; background-color: rgba(10,15,28,.86); -unity-font-style: bold; }
 .app .tac-chip.unavailable-player { opacity: 1; }
 .app .tac-chip.unavailable-player .tac-number { color: var(--tl-muted); }
