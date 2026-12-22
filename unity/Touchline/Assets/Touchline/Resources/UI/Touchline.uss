@@ -85,7 +85,6 @@ Button.primary:hover { background-color: #DDF98A; }
 .wide-card { width: 47%; min-width: 260px; flex-grow: 1; }
 .section-title { font-size: 21px; -unity-font-style: bold; white-space: normal; margin-bottom: 12px; color: #E8EDF7; }
 .agenda-date { font-size: 25px; color: #FFB020; margin-bottom: 15px; white-space: normal; }
-.inbox-preview { -unity-text-align: middle-left; white-space: normal; min-height: 62px; background-color: #151E36; border-width: 0; }
 .message-item { border-left-width: 3px; border-left-color: #1F2A47; }
 .message-item.unread-message { border-left-color: #C6F432; background-color: #151E36; }
 .sender { font-size: 15px; color: #C6F432; -unity-font-style: bold; margin-bottom: 10px; }
@@ -729,29 +728,9 @@ Button:disabled { opacity: .45; }
 .scout-mission-dialog { width: 92%; max-width: 820px; }
 .narrow .scout-form > .unity-base-field { flex-basis: 100%; width: 100%; margin-right: 0; }
 .narrow .scout-mission-dialog { width: 96%; }
-.inbox-toolbar, .inbox-filters, .inbox-thread-actions, .inbox-thread-heading { flex-wrap: wrap; align-items: center; }
-.inbox-toolbar > *, .inbox-filters > *, .inbox-thread-actions > * { margin-right: 8px; margin-bottom: 6px; }
-.inbox-summary { font-size: 12px; color: #C6F432; margin-bottom: 8px; white-space: normal; }
-.inbox-toolbar > Button { min-height: 48px; padding-left: 10px; padding-right: 10px; font-size: 13px; margin-top: 0; }
-.inbox-filters { flex-wrap: nowrap; margin-bottom: 8px; }
-.inbox-filters > .inbox-primary-filter { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 48px; font-size: 13px; padding: 4px; margin: 0 5px 0 0; }
-.inbox-search-row { flex-wrap: wrap; align-items: stretch; margin-bottom: 8px; }
-.inbox-search-field { flex-grow: 1; flex-basis: 240px; min-width: 0; margin-right: 8px; }
-.inbox-category { flex-grow: 1; flex-basis: 190px; min-width: 0; }
-.inbox-search-row > .unity-base-field, .narrow .inbox-search-row > .unity-base-field { flex-direction: row; align-items: center; height: 48px; min-height: 48px; flex-shrink: 0; margin: 0 8px 5px 0; }
-.inbox-search-row .unity-base-field__label, .narrow .inbox-search-row .unity-base-field__label { min-width: 72px; width: 72px; margin-bottom: 0; font-size: 12px; }
-.inbox-search-row .unity-base-field__input { height: 40px; min-height: 40px; min-width: 0; flex-grow: 1; flex-shrink: 1; }
-.narrow .inbox-search-row { flex-direction: column; }
-.narrow .inbox-search-row > .unity-base-field { flex-basis: auto; width: 100%; flex-grow: 0; margin-right: 0; }
-.inbox-thread { border-left-width: 3px; border-left-color: #1F2A47; padding: 10px 12px; margin-bottom: 6px; }
-.inbox-thread.inbox-unread { border-left-color: #C6F432; background-color: #151E36; }
-.inbox-thread-heading > .section-title { flex-grow: 1; font-size: 15px; margin-bottom: 0; }
-.inbox-date { font-size: 11px; color: #8C98B4; margin-left: 8px; }
-.inbox-subject { font-size: 14px; color: #E8EDF7; margin-top: 4px; margin-bottom: 4px; }
-.inbox-thread-preview { font-size: 12px; color: #C9D2E6; white-space: normal; min-height: 0; max-height: 32px; overflow: hidden; margin-bottom: 6px; padding: 0; }
-.inbox-status { font-size: 11px; color: #C6F432; flex-grow: 1; white-space: normal; }
+.inbox-thread-actions { flex-wrap: wrap; align-items: center; }
+.inbox-thread-actions > * { margin-right: 8px; margin-bottom: 6px; }
 .inbox-thread-actions > Button { min-height: 48px; padding: 6px 10px; font-size: 12px; margin-top: 0; margin-bottom: 0; }
-.compact .inbox-primary-filter { font-size: 12px; }
 .conversation-incoming { margin-right: 20px; }
 .conversation-outgoing { margin-left: 20px; background-color: #151E36; }
 .conversation-selected { border-left-width: 3px; border-left-color: #C6F432; }
@@ -1081,47 +1060,18 @@ Button.prematch-selected { background-color: #1D2848; border-width: 1px; border-
 /* Recruitment workspace: keep the shortlist visible on short landscape screens. */
 
 /* Inbox controls stay reachable while conversation history scrolls. */
-.inbox-page .inbox-titlebar { flex-shrink: 0; flex-wrap: nowrap; align-items: center; margin-bottom: 8px; }
-.inbox-page .inbox-titlebar > .heading { font-size: 22px; margin: 0; }
-.inbox-page .inbox-summary { margin: 0 0 0 16px; -unity-text-align: middle-right; }
-.inbox-page > .inbox-toolbar { flex-shrink: 0; flex-wrap: nowrap; margin-bottom: 6px; }
-.inbox-page .inbox-toolbar > Button { flex-shrink: 0; height: 48px; min-height: 48px; margin: 0 8px 0 0; padding: 4px 8px; }
-.inbox-page .inbox-filters { flex-grow: 1; margin: 0 8px 0 0; }
-.inbox-page .inbox-filters > Button { height: 48px; min-height: 48px; }
-.inbox-page .inbox-search-row { flex-shrink: 0; margin: 0 0 6px; }
-.inbox-page .inbox-search-row > .unity-base-field { margin-bottom: 0; }
-.inbox-page .inbox-thread-heading { flex-wrap: nowrap; }
-.inbox-page .inbox-thread-heading > .section-title { flex-shrink: 1; min-width: 0; }
-.inbox-page .inbox-date { flex-shrink: 0; }
-.narrow .inbox-page .inbox-titlebar { flex-direction: column; align-items: stretch; }
-.narrow .inbox-page .inbox-summary { margin: 5px 0 0; -unity-text-align: middle-left; }
-.narrow .inbox-page > .inbox-toolbar { flex-wrap: wrap; }
-.narrow .inbox-page .inbox-toolbar > Button { flex-grow: 1; margin-bottom: 5px; font-size: 12px; }
-.narrow .inbox-page .inbox-filters { flex-basis: 100%; margin: 0 0 6px; }
-.narrow .inbox-page .inbox-search-row > .unity-base-field { margin-bottom: 5px; }
 
 
 /* Short landscape: all advanced controls fit before the budget explanation. */
 
 
 /* Explicit groups avoid squeezing filters beside fixed-width actions on phones. */
-.inbox-page .inbox-direct-actions { flex-wrap: nowrap; flex-shrink: 0; margin: 0 8px 0 0; }
-.inbox-page .inbox-direct-actions > Button { min-height: 48px; height: 48px; padding: 4px 8px; margin: 0 8px 0 0; font-size: 13px; }
-.narrow .inbox-page .inbox-toolbar { flex-direction: column; align-items: stretch; }
-.narrow .inbox-page .inbox-direct-actions { width: 100%; margin: 0 0 6px; }
-.narrow .inbox-page .inbox-direct-actions > Button { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; font-size: 12px; }
-.narrow .inbox-page .inbox-filters { flex-basis: auto; flex-shrink: 0; width: 100%; margin: 0 0 6px; }
 
 
 /* A column must not wrap into an off-screen second column on the cover display. */
-.narrow .inbox-page .inbox-toolbar { flex-direction: column; flex-wrap: nowrap; height: 100px; min-height: 100px; max-height: 100px; }
-.narrow .inbox-page .inbox-direct-actions { height: 48px; min-height: 48px; max-height: 48px; flex-grow: 0; }
-.narrow .inbox-page .inbox-filters { height: 48px; min-height: 48px; max-height: 48px; flex-grow: 0; }
 
 
 /* Clip scrolled cards themselves, not only their unchanged layout bounds. */
-.inbox-page #inbox-workspace { overflow: hidden; }
-.inbox-page #inbox-workspace .unity-scroll-view__content-viewport { overflow: hidden; }
 
 
 
@@ -1761,22 +1711,13 @@ Button.active { border-width: 1px; border-bottom-width: 3px; border-bottom-color
 .squad-player-row:hover { background-color: #1F2B4E; }
 
 /* Messagerie à plat (correctifs UX) : puces défilantes, sections, actions directes, cibles de 48 px. */
-.inbox-chips { flex-shrink: 0; flex-grow: 0; height: 56px; margin-bottom: 6px; }
-.inbox-chips .unity-scroll-view__content-container { flex-direction: row; align-items: center; }
-.inbox-chips .inbox-chip { flex-shrink: 0; flex-grow: 0; height: 48px; min-height: 48px; min-width: 64px; margin: 0 8px 0 0; padding: 4px 16px; border-radius: 24px; font-size: 14px; }
-.inbox-chips .inbox-chip.active { background-color: #2F6BFF; color: #FFFFFF; -unity-font-style: bold; }
-.inbox-section { align-items: center; justify-content: space-between; margin: 12px 4px 4px 4px; }
-.inbox-thread-tap { padding: 2px 0; }
-.inbox-inline-actions, .inbox-thread .inbox-thread-actions { flex-wrap: wrap; align-items: center; margin-top: 6px; }
-.inbox-action-button, .inbox-thread Button { min-height: 48px; padding-left: 14px; padding-right: 14px; margin: 0 8px 6px 0; }
 
 /* Noms de joueurs et de clubs touchables (repérés par NameLinks.cs). */
 .name-link { color: #B7CDFF; }
 
 /* Cibles tactiles : minimum 48 px pour les champs, onglets, puces, curseurs et interrupteurs. */
 TextField .unity-base-field__input, DropdownField .unity-base-field__input, IntegerField .unity-base-field__input, FloatField .unity-base-field__input, .scout-form .unity-base-field__input, .recruit-advanced-row .unity-base-field__input,
-.inbox-search-row .unity-base-field__input, .conversation-development-dialog .unity-base-field__input { min-height: 48px; }
-.inbox-search-row .unity-base-field__input { height: 48px; }
+.conversation-development-dialog .unity-base-field__input { min-height: 48px; }
 .map-chip { min-height: 48px; }
 .narrow .tac-slider, .tac-slider { min-height: 48px; max-height: none; }
 .unity-toggle { min-height: 48px; align-items: center; }

@@ -106,6 +106,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-refonte-effectif",StringComparison.Ordinal))return BuildEffectifSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal))return BuildRefonteSteps();
             if(Path.GetFileName(Output).StartsWith("ui-mercato",StringComparison.Ordinal))return BuildMercatoSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-messages",StringComparison.Ordinal))return BuildMessagesSteps();
             if(Path.GetFileName(Output).StartsWith("ui-recruitment-cache-",StringComparison.Ordinal))return BuildRecruitmentCacheSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSnapshotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-dashboard-results-",StringComparison.Ordinal))return BuildDashboardResultsSteps();
@@ -442,7 +443,7 @@ namespace Touchline.Editor
                 list.Add(()=>Capture(screen.tag+"-ux-messagerie"));
                 list.Add(()=>{TryClick("inbox-chip-Transferts");});
                 list.Add(()=>Capture(screen.tag+"-ux-messagerie-transferts"));
-                list.Add(()=>{TryClick("inbox-chip-Non lus");TryClick("inbox-mark-all-read");});
+                list.Add(()=>{TryClick("inbox-chip-À traiter");TryClick("inbox-mark-all-read");});
                 list.Add(()=>{Capture(screen.tag+"-ux-messagerie-tout-lu");audit.AppendLine("Non lus après « Tout marquer comme lu » : "+App.Career.life.messages.Count(m=>!m.read));Call("Navigate","Effectif");});
                 list.Add(()=>Capture(screen.tag+"-ux-effectif"));
                 list.Add(()=>{Call("Navigate","Statistiques");});
