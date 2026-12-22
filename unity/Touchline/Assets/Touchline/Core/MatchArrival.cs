@@ -38,6 +38,20 @@ namespace Touchline.Core
             if(PaceAccel>0&&distance<PaceUrgent)speed=Math.Min(speed,previous+PaceAccel*Step);
             return heading*speed;
         }
+        // Pressing à deux : quand le presseur et le couvreur désignés sont déjà sur le porteur, un troisième défenseur ne fonce pas dessus.
+        public static float ThirdManClosing=0f;   // m/s : vitesse de rapprochement maximale du troisième (99 = illimitée)
+        public static float ThirdManRange=8f;      // m
+        Point HoldOffThird(Actor p,Actor carrier,Point desired)
+        {
+            if(carrier==null||p.side==carrier.side||p.slot==0||ThirdManClosing>=99)return desired;
+            if(p.intent!="shape"&&p.intent!="mark"&&p.intent!="recover"&&p.intent!="zone"&&p.intent!="track-runner")return desired;
+            var rel=carrier.position-p.position;float d=rel.Length;if(d>ThirdManRange||d<1.5f)return desired;
+            int near=0;foreach(var o in State.actors)if(o!=p&&!o.sentOff&&o.side==p.side&&o.slot>0&&(o.intent=="press"||o.intent=="delay"||o.intent=="cover")&&Point.Distance(o.position,carrier.position)<ThirdManRange)near++;
+            if(near<2)return desired;
+            var normal=rel.Normalized;float closing=Point.Dot(desired-carrier.velocity,normal);
+            if(closing>ThirdManClosing)desired-=normal*(closing-ThirdManClosing);
+            return desired;
+        }
         // Destination effectivement suivie par le joueur i (lissée pour le soutien).
         Point ArrivalGoal(int i,Actor p,Point raw)
         {

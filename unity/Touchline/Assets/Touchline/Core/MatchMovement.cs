@@ -230,6 +230,7 @@ namespace Touchline.Core
             var delta=target-p.position;float speed=Math.Min(delta.Length*2,maxSpeed);var desired=delta.Normalized*speed;var acceleration=3+Skill(p,"acceleration")*.055f;acceleration=StandingDuelAcceleration(p,acceleration);
             var carrier=Owner??CommittedKickerBody();
             desired=SteadyPace(p,carrier,delta,desired,maxSpeed);
+            desired=HoldOffThird(p,carrier,desired);
             if(carrier!=null&&p.side!=carrier.side&&p.slot>0&&TrackingCarrier(p)&&(p.action=="run"||p.action=="idle")&&Point.Distance(p.position,carrier.position)<6){
                 // The pressure waypoint moves with the carrier. Feed forward
                 // that motion, then correct the remaining distance; otherwise

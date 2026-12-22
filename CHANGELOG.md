@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Match : pressing à trois désordonné 4,4 -> 1,4 par match, coach IA plus réactif au score (docs/MATCH_TACTIQUE.md, lot 2).
 - Match : course en profondeur suivie dès son départ, allure de soutien tenue (variations de vitesse 236 -> 147 par joueur, défenseur statique 8,1 -> 5,6), outil `--shape` de cohérence tactique (docs/MATCH_TACTIQUE.md).
 - Mercato, lot A (`feat/ux-mercato`) : ouverture sur le Marché, une ligne d’outils et feuille « Filtres (n) », ligne de joueur allégée (étoile, « Offre »), 4 onglets (Synthèse et Analyse repliées dans Observation), négociation en trois étapes avec brouillon conservé, anciennes règles USS du marché retirées ; test `film/ui-mercato-*`.
 - Bugs de match 3 (`fix/match-bugs-3`, constats QA) : en plié, barre du direct sur une ligne pendant le replay et la célébration (libellé « Passer ») ; célébration : joueurs écartés les uns des autres et de la caméra.
