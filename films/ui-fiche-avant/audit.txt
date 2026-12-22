@@ -1,0 +1,69 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+ÉCHEC : délai dépassé à l'étape 15
+
+Parcours ciblé : fiche joueur (3 onglets) et fiche club aux résolutions réelles du Fold, avec contrôle de la hauteur de la zone de contenu.
+## reel-fiche-Vue-densemble · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 35 · < 48 dp : 8 · textes 79 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 1
+   petit bouton ×1 « Jusqu’au prochain événement » 204×45 dp
+   petit bouton ×1 « Préparer le match » 126×45 dp
+   petit bouton ×1 « Préparer la tactique » 137×45 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 160×45 dp
+   petit bouton ×1 « Calendrier » 84×45 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 764×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « 9 »
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+   coupé « Relations » x 791–891
+
+   AUDIT Fiche joueur reel Vue d’ensemble : profile-body = 12.7 % de la hauteur (minimum 55 %)
+ERREUR étape 3 : Fiche joueur reel Vue d’ensemble : zone profile-body trop basse (12.7 % < 55 %)
+## reel-fiche-Attributs · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 35 · < 48 dp : 8 · textes 75 · < 12 sp : 8 · plus petit texte 10.1 sp · coupés au bord : 1
+   petit bouton ×1 « Jusqu’au prochain événement » 204×45 dp
+   petit bouton ×1 « Préparer le match » 126×45 dp
+   petit bouton ×1 « Préparer la tactique » 137×45 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 160×45 dp
+   petit bouton ×1 « Calendrier » 84×45 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 764×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « 9 »
+   petit texte ×2 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+   coupé « Relations » x 791–891
+
+   AUDIT Fiche joueur reel Attributs : profile-body = 12.7 % de la hauteur (minimum 55 %)
+ERREUR étape 6 : Fiche joueur reel Attributs : zone profile-body trop basse (12.7 % < 55 %)
+## reel-fiche-Statistiques · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 35 · < 48 dp : 8 · textes 83 · < 12 sp : 8 · plus petit texte 10.1 sp · coupés au bord : 1
+   petit bouton ×1 « Jusqu’au prochain événement » 204×45 dp
+   petit bouton ×1 « Préparer le match » 126×45 dp
+   petit bouton ×1 « Préparer la tactique » 137×45 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 160×45 dp
+   petit bouton ×1 « Calendrier » 84×45 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 764×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « 9 »
+   petit texte ×2 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+   coupé « Relations » x 791–891
+
+   AUDIT Fiche joueur reel Statistiques : profile-body = 12.7 % de la hauteur (minimum 55 %)
+ERREUR étape 9 : Fiche joueur reel Statistiques : zone profile-body trop basse (12.7 % < 55 %)
+## reel-fiche-club · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 23 · < 48 dp : 8 · textes 49 · < 12 sp : 9 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 204×45 dp
+   petit bouton ×1 « Préparer le match » 126×45 dp
+   petit bouton ×1 « Préparer la tactique » 137×45 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 160×45 dp
+   petit bouton ×1 « Calendrier » 84×45 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit bouton ×1 « Sources et finances publiées » 742×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « 9 »
+   petit texte ×3 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+
