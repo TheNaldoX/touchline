@@ -413,3 +413,5 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .tac-head-more { flex-wrap: wrap; margin-top: 8px; }
 .tac-tight .tac-selected-head { flex-wrap: wrap; }
 .tac-tight .tac-selected-head > .tac-grow { flex-basis: 100%; }
+.tac-tight .bench-player .bench-copy { padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; }
+.tac-tight .bench-player .bench-rating { width: 36px; height: 36px; margin-right: 4px; font-size: 15px; }
