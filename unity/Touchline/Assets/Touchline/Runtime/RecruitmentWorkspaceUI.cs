@@ -123,7 +123,7 @@ namespace Touchline
             if(known)KeyValue(card,"Niveau",ClubRatingScale.Range(report.ability,ClubRatingBaseline()));
             if(report!=null&&report.potential.known)KeyValue(card,"Potentiel",ClubRatingScale.Range(report.potential,ClubRatingBaseline()));
             if(report!=null&&!string.IsNullOrEmpty(report.fit))KeyValue(card,"Adaptation",report.fit);
-            {var listingText=Career.ListingLabel(p.id);if(listingText!=null){KeyValue(card,"Liste",listingText,ToneOrange);KeyValue(card,"Motif",Career.ListingReasonLabel(p.id));}}
+            {var listingText=Career.ListingLabel(p.id);if(listingText!=null){var tag=Text(card,listingText+" · "+Career.ListingReasonLabel(p.id),"tl-text-orange");tag.name="recruit-detail-listing";tag.style.whiteSpace=WhiteSpace.Normal;}}
             var departure=Career.AnnouncedFreeAgentRelease(Database,p.id);if(departure!=null)KeyValue(card,"Marché",string.IsNullOrEmpty(departure.contractEndsOn)?"libération annoncée":"fin annoncée "+DateTime.Parse(departure.contractEndsOn).ToString("dd MMM",French),ToneOrange);
             var actions=Row(card,"tl-actions");Button(actions,"Fiche complète",()=>PlayerProfile(p.id)).name="recruit-detail-open";
             var offer=Button(actions,"Agent / offre",()=>TransferDialog(p.id));offer.name="recruit-detail-offer";offer.AddToClassList("primary");
