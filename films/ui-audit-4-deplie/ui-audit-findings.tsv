@@ -1,0 +1,74 @@
+deplie	Accueil	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Marseille », « 11e »
+deplie	Messages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 12 non lu(s) · 0 message(s) liés à une … »
+deplie	Calendrier	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « victoires », « nuls », « à jouer »
+deplie	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Calendrier > Préparation	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « victoires », « nuls », « à jouer »
+deplie	Effectif	chrome	majeur	en-tête et barres fixes = 50 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Effectif	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « condition », « salaires / mois », « SALAIRE / MOIS »
+deplie	Centre de formation	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Installations »
+deplie	Centre de formation > Aperçu	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Installations », « Arrivée prévue »
+deplie	Centre de formation > Équipes	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Installations »
+deplie	Centre de formation > Espoirs	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Installations », « Meilleurs espoirs (potentiel estimé par… »
+deplie	Centre de formation > Prêts	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Formés au club », « Installations »
+deplie	Centre de formation > Plans	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Installations », « Tuteurs »
+deplie	Centre de formation > Staff	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Installations », « Entraîneur des jeunes », « Clubs affiliés », « AJ Auxerre »
+deplie	Données	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Joueur	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Santé	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Frais », « Charge, fatigue et risque par joueur »
+deplie	Données > Santé	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Adversaire	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Forme »
+deplie	Données > Adversaire	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Après-match	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Recrutement	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Tendances	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Export	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Mercato	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+deplie	Mercato	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Mercato > liste déroulante	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Mercato > Marché	chrome	grave	en-tête et barres fixes = 56 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Mercato > Marché	contenu	majeur	zone de contenu principale = 44 % de la hauteur (313 dp ; alerte < 50 %, règle ≥ 55 %)
+deplie	Mercato > Marché	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « Réinitialiser » × « Lamine Yamal »
+deplie	Mercato > Marché	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « transferts », « Jude Bellingham · 22 ans · Milieu offen… », « Valeur estimée », « Salaire / mois »
+deplie	Mercato > Marché	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Mercato > Suivis	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+deplie	Mercato > Suivis	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Mercato > Missions	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+deplie	Mercato > Missions	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Mercato > Rapports	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+deplie	Mercato > Rapports	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Mercato > Détection	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+deplie	Mercato > Détection	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Mercato > Analyse	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « transferts », « 12 sur 20 »
+deplie	Mercato > Analyse	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Mercato > Dossiers	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+deplie	Mercato > Dossiers	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Finances & partenaires	tronque	majeur	9 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts », « Marge salariale / mois »
+deplie	Finances & partenaires > Billetterie	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts », « 22 € »
+deplie	Finances & partenaires > Partenaires	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts », « Par an »
+deplie	Finances & partenaires > Partenaires	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Finances & partenaires > Comptabilité	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts »
+deplie	Sélection	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes »
+deplie	Histoire du club > Records	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Meilleur buteur »
+deplie	Histoire du club > Légendes	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes »
+deplie	Histoire du club > Saisons	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Champions de votre division »
+deplie	Histoire du club > Cérémonies	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes »
+deplie	Histoire du club > Entraîneur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Saisons dirigées »
+deplie	Centre de gestion	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 43 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Stage d'été	chrome	majeur	en-tête et barres fixes = 35 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Crédits photos	anglais	majeur	3 chaîne(s) en anglais, ex. « "Smart Destinations", GoSeattleCard.com, and Go… » (and) ; « Kevin Wimmer (LASK Linz) - Austria U-21 (01).jpg » (Austria) ; « Michael Sollbauer (Wolfsberger AC) - Austria U-… » (Austria)
+deplie	Crédits photos	technique	majeur	1 texte(s) technique(s) (URL, source brute) visible(s), ex. « Photos de joueurs, de stades et de villes : Wik… »
+deplie	Lancement > Nouvelle carrière	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Défis	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Défis	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Défis »
+deplie	Lancement > Sauvegardes	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Réglages	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Réglages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Réglages »
+deplie	Match > Consignes rapides	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Match > Banc	chrome	grave	en-tête et barres fixes = 59 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Match > Banc	contenu	majeur	zone de contenu principale = 41 % de la hauteur (290 dp ; alerte < 50 %, règle ≥ 55 %)
+deplie	Match > Banc	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Le banc de touche »
+deplie	Match > Banc > liste déroulante	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Match > Régie	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Match > Fluidité	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Fluidité du match »

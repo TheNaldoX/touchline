@@ -1,0 +1,27 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+deplie|Calendrier > liste déroulante|chrome|1
+deplie|Centre de formation > Staff|tronque|1
+deplie|Centre de gestion|chrome|1
+deplie|Crédits photos|anglais|1
+deplie|Crédits photos|technique|1
+deplie|Effectif|chrome|1
+deplie|Finances & partenaires > Billetterie|tronque|1
+deplie|Finances & partenaires > Partenaires|tronque|1
+deplie|Finances & partenaires|tronque|1
+deplie|Lancement > Défis|chrome|1
+deplie|Lancement > Nouvelle carrière|chrome|1
+deplie|Lancement > Réglages|chrome|1
+deplie|Lancement > Sauvegardes|chrome|1
+deplie|Match > Banc > liste déroulante|chrome|1
+deplie|Match > Banc|chrome|1
+deplie|Match > Banc|contenu|1
+deplie|Match > Consignes rapides|chrome|1
+deplie|Match > Régie|chrome|1
+deplie|Mercato > Marché|chevauchement|1
+deplie|Mercato > Marché|chrome|1
+deplie|Mercato > Marché|contenu|1
+deplie|Mercato > Marché|tronque|1
+deplie|Mercato > liste déroulante|chrome|1
+deplie|Négociation de transfert|chrome|1
+deplie|Stage d'été|chrome|1
+deplie|Sélection|chrome|1
