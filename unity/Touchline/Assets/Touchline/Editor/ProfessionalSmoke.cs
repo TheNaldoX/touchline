@@ -38,6 +38,6 @@ namespace Touchline.Editor
                 }
             }catch(Exception e){SessionState.SetBool("ProfessionalSmoke",false);Debug.LogException(e);EditorApplication.Exit(1);}
         }
-        static void CheckNavigation(){var root=TouchlineApp.Instance.GetComponent<UIDocument>().rootVisualElement;foreach(var b in root.Q(className:"navigation").Query<Button>().ToList().Where(TouchlineApp.NavigationShown))if(b.worldBound.yMax>root.worldBound.yMax+1||b.worldBound.xMax>root.worldBound.xMax+1||b.worldBound.width<40)throw new Exception("Navigation hors écran");}
+        static void CheckNavigation(){var root=TouchlineApp.Instance.GetComponent<UIDocument>().rootVisualElement;foreach(var b in root.Q(className:"kit-nav").Query<Button>().ToList().Where(TouchlineApp.NavigationShown))if(b.worldBound.yMax>root.worldBound.yMax+1||b.worldBound.xMax>root.worldBound.xMax+1||b.worldBound.width<40)throw new Exception("Navigation hors écran");}
     }
 }

@@ -19,7 +19,7 @@ namespace Touchline.Editor
             if(name=="native-match.png"&&image.GetPixels().Count(c=>c.g>c.r*1.25f&&c.g>c.b*1.12f)<target.width*target.height/12)throw new Exception("Final UI does not show the pitch");
             File.WriteAllBytes(Path.Combine(output,name),image.EncodeToPNG());UnityEngine.Object.DestroyImmediate(image);RenderTexture.active=previous;}
         static void Resize(int width,int height){var old=target;target=new RenderTexture(width,height,24);target.Create();TouchlineApp.Instance.GetComponent<UIDocument>().panelSettings.targetTexture=target;if(old!=null){old.Release();UnityEngine.Object.DestroyImmediate(old);}}
-        static void CheckNavigation(){var root=TouchlineApp.Instance.GetComponent<UIDocument>().rootVisualElement;foreach(var button in root.Q(className:"navigation").Query<Button>().ToList().Where(TouchlineApp.NavigationShown)){var bounds=button.worldBound;if(bounds.width<40||bounds.height<30||bounds.xMin<0||bounds.yMin<0||bounds.xMax>root.worldBound.xMax+1||bounds.yMax>root.worldBound.yMax+1)throw new Exception("Navigation hors écran : "+button.text);}}
+        static void CheckNavigation(){var root=TouchlineApp.Instance.GetComponent<UIDocument>().rootVisualElement;foreach(var button in root.Q(className:"kit-nav").Query<Button>().ToList().Where(TouchlineApp.NavigationShown)){var bounds=button.worldBound;if(bounds.width<40||bounds.height<30||bounds.xMin<0||bounds.yMin<0||bounds.xMax>root.worldBound.xMax+1||bounds.yMax>root.worldBound.yMax+1)throw new Exception("Navigation hors écran : "+button.text);}}
         static void Tick()
         {
             if(!SessionState.GetBool("TouchlineSmoke",false)||!EditorApplication.isPlaying||TouchlineApp.Instance==null)return;
