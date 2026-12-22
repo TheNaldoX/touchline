@@ -1,0 +1,11 @@
+total 1380
+drwxr-xr-x 2 root root   4096 Dec 22 03:39 .
+drwxr-xr-x 3 root root   4096 Dec 22 03:07 ..
+-rw-r--r-- 1 root root  10080 Dec 22 03:39 audit-progress.txt
+-rw-r--r-- 1 root root  10183 Dec 22 03:39 audit.txt
+-rw-r--r-- 1 root root 174999 Dec 22 03:17 paysage-fiche-Attributs.png
+-rw-r--r-- 1 root root 184716 Dec 22 03:29 paysage-fiche-Statistiques.png
+-rw-r--r-- 1 root root 231858 Dec 22 03:08 paysage-fiche-Vue-densemble.png
+-rw-r--r-- 1 root root 771055 Dec 22 03:39 paysage-fiche-club.png
+-rw-r--r-- 1 root root   1111 Dec 22 03:39 progress.txt
+-rw-r--r-- 1 root root   1166 Dec 22 03:39 unity-messages.txt

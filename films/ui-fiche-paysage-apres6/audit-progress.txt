@@ -1,0 +1,157 @@
+Parcours ciblé : fiche joueur (3 onglets) et fiche club aux résolutions réelles du Fold, avec contrôle de la hauteur de la zone de contenu.
+## paysage-fiche-Vue-densemble · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 36 · < 48 dp : 34 · textes 73 · < 12 sp : 61 · plus petit texte 6.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×2 « Calendrier » 213×33 dp
+   petit bouton ×1 « Finances & partenaires » 213×33 dp
+   petit bouton ×2 « Statistiques » 213×33 dp
+   petit bouton ×1 « Direction » 213×33 dp
+   petit bouton ×1 « Menus » 42×33 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 243×30 dp
+   petit bouton ×1 « Préparer le match » 138×30 dp
+   petit bouton ×1 « Préparer la tactique » 145×30 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 162×30 dp
+   petit bouton ×1 « ‹ » 33×33 dp
+   petit bouton ×1 « › » 33×33 dp
+   petit bouton ×1 « ✉ » 33×33 dp
+   petit bouton ×1 « Continuer  → » 81×30 dp
+   petit bouton ×1 « Fermer » 58×30 dp
+   petit bouton ×1 « Vue d’ensemble » 88×35 dp
+   petit bouton ×1 « Attributs » 69×35 dp
+   petit bouton ×1 « Progression » 70×35 dp
+   petit bouton ×1 « Notes » 69×35 dp
+   petit bouton ×1 « Carrière » 69×35 dp
+   petit bouton ×1 « Contrat » 69×35 dp
+   petit texte ×8 [unity-text-element.unity-button 10.3 sp] ex. « ✉ »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-button 8.3 sp] ex. « Menus »
+   petit texte ×9 [unity-text-element.unity-button 9.0 sp] ex. « Vue d’ensemble »
+   petit texte ×4 [unity-text-element.unity-button 9.7 sp] ex. « Calendrier »
+   petit texte ×3 [unity-text-element.unity-label 10.3 sp] ex. « Marseille »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « ★★★☆☆  Niveau dans votre club »
+   petit texte ×1 [unity-text-element.unity-label 11.7 sp] ex. « Marseille »
+   petit texte ×1 [unity-text-element.unity-label 6.9 sp] ex. « 9 »
+   petit texte ×9 [unity-text-element.unity-label 8.3 sp] ex. « PROCHAIN MATCH · DANS 67 JOURS · VEN. 21 AOÛT »
+   petit texte ×13 [unity-text-element.unity-label 9.0 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+   petit texte ×1 [unity-text-element.unity-label 9.7 sp] ex. « 77 »
+
+   AUDIT Fiche joueur paysage Vue d’ensemble : profile-body = 55.4 % de la hauteur (minimum 50 %)
+## paysage-fiche-Attributs · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 36 · < 48 dp : 34 · textes 56 · < 12 sp : 50 · plus petit texte 6.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×2 « Calendrier » 213×33 dp
+   petit bouton ×1 « Finances & partenaires » 213×33 dp
+   petit bouton ×2 « Statistiques » 213×33 dp
+   petit bouton ×1 « Direction » 213×33 dp
+   petit bouton ×1 « Menus » 42×33 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 243×30 dp
+   petit bouton ×1 « Préparer le match » 138×30 dp
+   petit bouton ×1 « Préparer la tactique » 145×30 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 162×30 dp
+   petit bouton ×1 « ‹ » 33×33 dp
+   petit bouton ×1 « › » 33×33 dp
+   petit bouton ×1 « ✉ » 33×33 dp
+   petit bouton ×1 « Continuer  → » 81×30 dp
+   petit bouton ×1 « Fermer » 58×30 dp
+   petit bouton ×1 « Vue d’ensemble » 88×35 dp
+   petit bouton ×1 « Attributs » 69×35 dp
+   petit bouton ×1 « Progression » 70×35 dp
+   petit bouton ×1 « Notes » 69×35 dp
+   petit bouton ×1 « Carrière » 69×35 dp
+   petit bouton ×1 « Contrat » 69×35 dp
+   petit texte ×8 [unity-text-element.unity-button 10.3 sp] ex. « ✉ »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-button 8.3 sp] ex. « Menus »
+   petit texte ×9 [unity-text-element.unity-button 9.0 sp] ex. « Vue d’ensemble »
+   petit texte ×4 [unity-text-element.unity-button 9.7 sp] ex. « Calendrier »
+   petit texte ×3 [unity-text-element.unity-label 10.3 sp] ex. « Marseille »
+   petit texte ×1 [unity-text-element.unity-label 6.9 sp] ex. « 9 »
+   petit texte ×5 [unity-text-element.unity-label 7.6 sp] ex. « Vitesse / 16 »
+   petit texte ×3 [unity-text-element.unity-label 8.3 sp] ex. « PROCHAIN MATCH · DANS 67 JOURS · VEN. 21 AOÛT »
+   petit texte ×5 [unity-text-element.unity-label 9.0 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+   petit texte ×1 [unity-text-element.unity-label 9.7 sp] ex. « Attributs sur 20 · évaluation de simulation »
+
+   AUDIT Fiche joueur paysage Attributs : profile-body = 55.4 % de la hauteur (minimum 50 %)
+## paysage-fiche-Statistiques · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 36 · < 48 dp : 34 · textes 90 · < 12 sp : 84 · plus petit texte 6.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×2 « Calendrier » 213×33 dp
+   petit bouton ×1 « Finances & partenaires » 213×33 dp
+   petit bouton ×2 « Statistiques » 213×33 dp
+   petit bouton ×1 « Direction » 213×33 dp
+   petit bouton ×1 « Menus » 42×33 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 243×30 dp
+   petit bouton ×1 « Préparer le match » 138×30 dp
+   petit bouton ×1 « Préparer la tactique » 145×30 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 162×30 dp
+   petit bouton ×1 « ‹ » 33×33 dp
+   petit bouton ×1 « › » 33×33 dp
+   petit bouton ×1 « ✉ » 33×33 dp
+   petit bouton ×1 « Continuer  → » 81×30 dp
+   petit bouton ×1 « Fermer » 58×30 dp
+   petit bouton ×1 « Vue d’ensemble » 88×35 dp
+   petit bouton ×1 « Attributs » 69×35 dp
+   petit bouton ×1 « Progression » 70×35 dp
+   petit bouton ×1 « Notes » 69×35 dp
+   petit bouton ×1 « Carrière » 69×35 dp
+   petit bouton ×1 « Contrat » 69×35 dp
+   petit texte ×8 [unity-text-element.unity-button 10.3 sp] ex. « ✉ »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-button 8.3 sp] ex. « Menus »
+   petit texte ×9 [unity-text-element.unity-button 9.0 sp] ex. « Vue d’ensemble »
+   petit texte ×4 [unity-text-element.unity-button 9.7 sp] ex. « Calendrier »
+   petit texte ×3 [unity-text-element.unity-label 10.3 sp] ex. « Marseille »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Saisons réelles (réel) »
+   petit texte ×7 [unity-text-element.unity-label 11.7 sp] ex. « 14/15 · FC Nantes B (réel) »
+   petit texte ×1 [unity-text-element.unity-label 6.9 sp] ex. « 9 »
+   petit texte ×1 [unity-text-element.unity-label 7.6 sp] ex. « Saison »
+   petit texte ×2 [unity-text-element.unity-label 8.3 sp] ex. « PROCHAIN MATCH · DANS 67 JOURS · VEN. 21 AOÛT »
+   petit texte ×37 [unity-text-element.unity-label 9.0 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+
+   AUDIT Fiche joueur paysage Statistiques : profile-body = 55.4 % de la hauteur (minimum 50 %)
+## paysage-fiche-club · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 23 · < 48 dp : 21 · textes 45 · < 12 sp : 38 · plus petit texte 6.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×2 « Calendrier » 213×33 dp
+   petit bouton ×1 « Finances & partenaires » 213×33 dp
+   petit bouton ×1 « Statistiques » 213×33 dp
+   petit bouton ×1 « Direction » 213×33 dp
+   petit bouton ×1 « Menus » 42×33 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 243×30 dp
+   petit bouton ×1 « Préparer le match » 138×30 dp
+   petit bouton ×1 « Préparer la tactique » 145×30 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 162×30 dp
+   petit bouton ×1 « ‹ » 33×33 dp
+   petit bouton ×1 « › » 33×33 dp
+   petit bouton ×1 « ✉ » 33×33 dp
+   petit bouton ×1 « Continuer  → » 81×30 dp
+   petit bouton ×1 « Fermer » 58×30 dp
+   petit bouton ×1 « Sources et finances publiées » 513×30 dp
+   petit texte ×4 [unity-text-element.unity-button 10.3 sp] ex. « ✉ »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-button 8.3 sp] ex. « Menus »
+   petit texte ×4 [unity-text-element.unity-button 9.7 sp] ex. « Calendrier »
+   petit texte ×3 [unity-text-element.unity-label 10.3 sp] ex. « Marseille »
+   petit texte ×3 [unity-text-element.unity-label 11.0 sp] ex. « Auxerre »
+   petit texte ×1 [unity-text-element.unity-label 6.9 sp] ex. « 9 »
+   petit texte ×2 [unity-text-element.unity-label 7.6 sp] ex. « Photo : Pline Derivative work: WiDi, CC BY-SA 3… »
+   petit texte ×3 [unity-text-element.unity-label 8.3 sp] ex. « PROCHAIN MATCH · DANS 67 JOURS · VEN. 21 AOÛT »
+   petit texte ×5 [unity-text-element.unity-label 9.0 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+   petit texte ×2 [unity-text-element.unity-label 9.7 sp] ex. « Recettes prévisionnelles de jeu : 54,74 M€ »
+
