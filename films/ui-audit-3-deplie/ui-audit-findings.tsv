@@ -1,0 +1,110 @@
+deplie	Accueil	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Marseille », « Strasbourg », « 11e »
+deplie	Boîte de réception	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Boîte de réception », « 12 non lu(s) · 0 message(s) liés à une … »
+deplie	Calendrier	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « prochain match », « nuls », « défaites »
+deplie	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Calendrier > Préparation	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « prochain match », « nuls », « défaites »
+deplie	Match (avant-match)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Presse	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Réseaux	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Effectif	chrome	grave	en-tête et barres fixes = 53 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Effectif	contenu	majeur	zone de contenu principale = 47 % de la hauteur (334 dp ; alerte < 50 %, règle ≥ 55 %)
+deplie	Effectif	tronque	majeur	15 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « disponibles », « Tous les postes », « Jeffrey de Lange »
+deplie	Vestiaire	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Staff & délégation	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Staff & délégation »
+deplie	Centre de formation	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Centre de formation », « Le centre de formation », « Installations »
+deplie	Centre de formation	doublon	majeur	titre affiché en double : « le centre de formation »
+deplie	Centre de formation > Aperçu	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Centre de formation », « Le centre de formation », « Installations »
+deplie	Centre de formation > Équipes	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Centre de formation », « Le centre de formation », « Installations »
+deplie	Centre de formation > Espoirs	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Centre de formation », « Le centre de formation », « Installations »
+deplie	Centre de formation > Prêts	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Centre de formation », « Le centre de formation », « Formés au club »
+deplie	Centre de formation > Plans	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Centre de formation », « Le centre de formation », « Installations »
+deplie	Centre de formation > Staff	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Centre de formation », « Le centre de formation », « Installations »
+deplie	Santé	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Équipes	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Statistiques	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Données	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Données	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Joueur	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Données > Joueur	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Santé	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « À ménager », « Frais », « Condition moyenne »
+deplie	Données > Santé	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Adversaire	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Système probable », « 4-3-3 · bloc médian · pressing modéré ·… », « Suggestion tactique »
+deplie	Données > Adversaire	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Après-match	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Données > Après-match	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Recrutement	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Comparateur »
+deplie	Données > Recrutement	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Tendances	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Données > Tendances	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Données > Export	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Données > Export	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Recrutement	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Recrutement	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « transferts », « plafond salarial / mois », « dossiers ouverts »
+deplie	Recrutement	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Recrutement > liste déroulante	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Recrutement > Marché	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Recrutement > Marché	defilant	majeur	zone défilante «  » de 165 dp = 23 % de la hauteur (minimum 25 %)
+deplie	Recrutement > Marché	chevauchement	majeur	2 paire(s) de textes qui se recouvrent, ex. « Effacer » × « Lamine Yamal » ; « Réinitialiser » × « Lamine Yamal »
+deplie	Recrutement > Marché	tronque	majeur	9 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « transferts », « plafond salarial / mois », « dossiers ouverts »
+deplie	Recrutement > Marché	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Recrutement > Suivis	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « transferts », « plafond salarial / mois », « dossiers ouverts »
+deplie	Recrutement > Suivis	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Recrutement > Missions	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Recrutement > Missions	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « transferts », « plafond salarial / mois », « dossiers ouverts »
+deplie	Recrutement > Missions	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Recrutement > Rapports	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « transferts », « plafond salarial / mois », « dossiers ouverts »
+deplie	Recrutement > Rapports	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Recrutement > Détection	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Recrutement > Détection	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « transferts », « plafond salarial / mois », « dossiers ouverts »
+deplie	Recrutement > Détection	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Recrutement > Analyse	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Recrutement > Analyse	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « transferts », « plafond salarial / mois », « dossiers ouverts »
+deplie	Recrutement > Analyse	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Recrutement > Dossiers	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Recrutement > Dossiers	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « transferts », « plafond salarial / mois », « dossiers ouverts »
+deplie	Recrutement > Dossiers	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Fins de contrat	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Finances & partenaires	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Finances & partenaires	tronque	majeur	7 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Finances & partenaires », « trésorerie », « transferts »
+deplie	Finances & partenaires > Billetterie	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Finances & partenaires > Billetterie	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Finances & partenaires », « trésorerie », « transferts »
+deplie	Finances & partenaires > Partenaires	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Finances & partenaires > Partenaires	tronque	majeur	7 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Finances & partenaires », « trésorerie », « transferts »
+deplie	Finances & partenaires > Partenaires	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+deplie	Finances & partenaires > Comptabilité	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Finances & partenaires > Comptabilité	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Finances & partenaires », « trésorerie », « transferts »
+deplie	Direction	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Direction	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Infrastructures	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Vie du match	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Sélection	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Vos titres »
+deplie	Histoire du club > Records	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Vos titres », « Plus large victoire », « Pire défaite »
+deplie	Histoire du club > Légendes	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Vos titres »
+deplie	Histoire du club > Saisons	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Vos titres », « Archive des saisons »
+deplie	Histoire du club > Cérémonies	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Vos titres »
+deplie	Histoire du club > Entraîneur	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille », « Saisons », « Vos titres », « Saisons dirigées »
+deplie	Carrière	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Succès	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Zone grise	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Réglages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Changer de club	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lundi 15 juin 2026 · Marseille »
+deplie	Boîte de réception > message	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Direction financière »
+deplie	Centre de gestion	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 43 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Stage d'été	chrome	majeur	en-tête et barres fixes = 35 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Crédits photos	anglais	majeur	3 chaîne(s) en anglais, ex. « "Smart Destinations", GoSeattleCard.com, and Go… » (and) ; « Kevin Wimmer (LASK Linz) - Austria U-21 (01).jpg » (Austria) ; « Michael Sollbauer (Wolfsberger AC) - Austria U-… » (Austria)
+deplie	Crédits photos	technique	majeur	1 texte(s) technique(s) (URL, source brute) visible(s), ex. « Photos de joueurs, de stades et de villes : Wik… »
+deplie	Lancement > Nouvelle carrière	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Défis	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Défis	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Défis »
+deplie	Lancement > Sauvegardes	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Réglages	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Réglages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Réglages »
+deplie	Match en direct (pause)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Marseille »
+deplie	Match > Consignes rapides	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Match > Banc	chrome	grave	en-tête et barres fixes = 59 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Match > Banc	contenu	majeur	zone de contenu principale = 41 % de la hauteur (290 dp ; alerte < 50 %, règle ≥ 55 %)
+deplie	Match > Banc > liste déroulante	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Match > Régie	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Match terminé (analyse)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Marseille »
