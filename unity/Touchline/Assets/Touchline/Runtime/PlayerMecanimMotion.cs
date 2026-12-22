@@ -519,6 +519,17 @@ namespace Touchline
         bool turning;float turnFrom;int turnSlot=-1;
         // Clip du geste capturé en cours (null : déplacement seul) ; pour les films de contrôle.
         public string MecanimGestureClip=>mecanimActionKey;
+        // Films de controle : une entree par geste capture present dans le melangeur (vivant ou en fondu de sortie) :
+        // clip, duree du clip, instant de contact du clip, decalage clip-simulation, temps du geste, temps lu dans le clip, poids.
+        public string MecanimGestureTrace()
+        {
+            var text=new System.Text.StringBuilder();
+            for(int i=0;i<2;i++){
+                if(!actionPlayables[i].IsValid())continue;var clip=actionPlayables[i].GetAnimationClip();
+                text.Append(System.FormattableString.Invariant($"[{actionNames[i]}\t{clip.length:F3}\t{(ClipContact.TryGetValue(actionNames[i],out var c)?c:-1):F3}\t{(i==activeAction?mecanimActionContact:float.NaN):F3}\t{(i==activeAction?mecanimActionElapsed:float.NaN):F3}\t{actionPlayables[i].GetTime():F3}\t{actionWeights[i]:F2}\t{(actionLive[i]?"live":"out")}]"));
+            }
+            return text.ToString();
+        }
         public string MecanimIdleVariant=>IdleVariant(motionIdentity); // pour les films de contrôle
 
         // Diagnostic des tests de continuité (sortie TestContext) : état des couches qui déplacent les appuis.
