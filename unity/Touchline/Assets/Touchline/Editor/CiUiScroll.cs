@@ -14,11 +14,13 @@ namespace Touchline.Editor
     {
         // Fold déplié : les deux tailles de capture reçues (2448×1848 et 2212×1670), en interface normale et petite.
         static readonly (string tag,int width,int height,int size)[] UxFormats={("deplie",2448,1848,1),("deplie-petite",2448,1848,0),("deplie-2212",2212,1670,1),("deplie-2212-petite",2212,1670,0),("plie",1080,2520,1),("paysage",2520,1080,1)};
-        // Rendu logiciel lent : 5 images suffisent à la mise en page, StepSeconds laisse le temps au replacement des listes.
-        const int RefonteStepFrames=5;static bool RefonteFilm=>Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal)||Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal);
+        // Rendu logiciel lent (~6 s par image à 2448×1848) : 3 images suffisent à la mise en page, StepSeconds laisse le temps au replacement des listes.
+        const int RefonteStepFrames=3;const float RefonteTimeoutSeconds=6600;static bool RefonteFilm=>Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal)||Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal);
         const float ScrollTolerance=2f,ScrollWanted=360f;
         static ScrollView MainScroll()=>Root.Q(className:"content").Query<ScrollView>().ToList()
             .Where(s=>s.mode!=ScrollViewMode.Horizontal&&s.contentViewport.layout.height>40).OrderByDescending(s=>s.contentViewport.layout.height*s.contentViewport.layout.width).FirstOrDefault();
+        // Moitié des pixels en largeur et hauteur : même proportion, donc mêmes unités d’interface, quatre fois moins de rendu.
+        static void ResizeHalf(int width,int height)=>Resize(width/2,height/2);
         static float MaxOffset(ScrollView s)=>Mathf.Max(0,s.contentContainer.layout.height-s.contentViewport.layout.height);
 
         static List<Action> BuildScrollKeeperSteps()
@@ -28,7 +30,7 @@ namespace Touchline.Editor
                 ("Calendrier","Calendrier","calendarTab","Calendrier"),("Finances","Finances","financeTab","Budget"),("Partenaires","Finances","financeTab","Partenaires"),("Centre des données","Données",null,null)};
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);for(int i=0;i<30;i++)c.Mail("Contact "+i,"Sujet "+i,"Message de contrôle du défilement.",squad[i%squad.Count].id,"info");});
             foreach(var f in UxFormats.Where(x=>!x.tag.StartsWith("deplie-2212"))){var format=f;
-                list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Club");});list.Add(()=>{});
+                list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);ResizeHalf(format.width,format.height);Call("Navigate","Club");});list.Add(()=>{});
                 foreach(var p in pages){var target=p;float wanted=0;bool scrollable=false;string where=format.tag+" · "+target.label;
                     void Check(string moment){if(!scrollable)return;var s=MainScroll();if(s==null)throw new Exception(where+" : liste absente "+moment);checks++;
                         if(Mathf.Abs(s.scrollOffset.y-wanted)>ScrollTolerance)throw new Exception(where+" : position "+s.scrollOffset.y+" au lieu de "+wanted+" "+moment);}
@@ -38,7 +40,7 @@ namespace Touchline.Editor
                     list.Add(()=>{Check("après deux reconstructions");Call("Navigate","Club");});
                     list.Add(()=>Call("ContinueDay"));                      // un jour passe, de nouveaux messages arrivent
                     list.Add(()=>{Call("CloseModal");if(target.page=="Messages")wanted=-1;Call("HistoryStep",false);});
-                    list.Add(()=>{if(wanted>=0)Check("au retour après un jour");else if(scrollable&&MainScroll().scrollOffset.y<ScrollTolerance)throw new Exception(where+" : remontée en haut au retour");Capture(format.tag+"-"+Array.IndexOf(pages,target)+"-retour");});
+                    list.Add(()=>{if(wanted>=0)Check("au retour après un jour");else if(scrollable&&MainScroll().scrollOffset.y<ScrollTolerance)throw new Exception(where+" : remontée en haut au retour");});
                 }
                 // Continuer depuis une liste, puis Retour : même écran, même position.
                 float squadAt=0;bool squadScrolls=false;
@@ -59,9 +61,9 @@ namespace Touchline.Editor
                 list.Add(()=>{var menu=Root.Q<ScrollView>("directory-results");Capture(format.tag+"-menu");if(Mathf.Abs(menu.scrollOffset.y-menuAt)>90)throw new Exception(format.tag+" : menu remonté de "+menuAt+" à "+menu.scrollOffset.y);checks++;Call("CloseModal");}); // 90 : la ligne « accès récents » peut s'allonger
             }
             // Pli puis dépli : la proportion parcourue est gardée.
-            list.Add(()=>{PlayerPrefs.SetInt("interface-size",1);Resize(UxFormats[0].width,UxFormats[0].height);SetField("recruitmentTab","Marché");Call("Navigate","Recrutement");});
+            list.Add(()=>{PlayerPrefs.SetInt("interface-size",1);ResizeHalf(UxFormats[0].width,UxFormats[0].height);SetField("recruitmentTab","Marché");Call("Navigate","Recrutement");});
             list.Add(()=>MainScroll().scrollOffset=new Vector2(0,5000));
-            list.Add(()=>Resize(1080,2520));list.Add(()=>{});
+            list.Add(()=>ResizeHalf(1080,2520));list.Add(()=>{});
             list.Add(()=>{if(MainScroll().scrollOffset.y<1000)throw new Exception("Marché remonté au pli : "+MainScroll().scrollOffset.y);checks++;audit.AppendLine(checks+" contrôles de position effectués.");});
             return list;
         }
@@ -70,14 +72,16 @@ namespace Touchline.Editor
         const float MinContentShare=.70f;
         static List<Action> BuildRefonteSteps()
         {
-            var list=new List<Action>();
+            var list=BuildScrollKeeperSteps();
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);c.Mail("Agent","Offre de transfert","Un club propose un échange.",squad[2].id,"transfer");
                 c.life.medical.Add(new MedicalCase{id=c.life.serial+1,player=squad[1].id,diagnosis="Gêne à la cuisse",remaining=9,opened=c.life.day,closed=-1,treatment="pending"});});
             foreach(var f in UxFormats){var format=f;
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Club");});list.Add(()=>{});
-                foreach(var page in new[]{"Club","Recrutement","Effectif","Messages","Finances","Calendrier","Tactique","Données"}){var id=page;
+                bool second=format.tag.StartsWith("deplie-2212"); // mêmes unités que 2448×1848 : deux écrans suffisent
+                foreach(var page in second?new[]{"Club","Recrutement"}:new[]{"Club","Recrutement","Effectif","Messages","Finances","Calendrier","Tactique","Données"}){var id=page;
                     list.Add(()=>{if(id=="Recrutement")SetField("recruitmentTab","Marché");Call("Navigate",id);});
                     list.Add(()=>{Capture(format.tag+"-"+Array.IndexOf(MenuCatalog.AllPages.ToArray(),id).ToString("00")+"-"+id.Replace("é","e"));CheckShell(format.tag+" · "+id);});}
+                if(second)continue;
                 list.Add(()=>Call("GlobalSearch"));list.Add(()=>{Root.Q<TextField>("directory-search").value="ber";});
                 list.Add(()=>{Capture(format.tag+"-recherche");if(Root.Query(className:"search-result").ToList().Count==0)throw new Exception("Recherche globale sans résultat");Call("CloseModal");Call("KitGallery");});
                 list.Add(()=>{Capture(format.tag+"-composants");var bar=Root.Q("kit-gallery-actions");if(bar==null||bar.worldBound.yMax>Root.worldBound.yMax+1)throw new Exception(format.tag+" : barre d'actions coupée");Call("Navigate","Club");});
