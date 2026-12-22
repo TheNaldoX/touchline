@@ -1,0 +1,81 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+telpaysage|Accueil|tactile|1
+telpaysage|Accueil|tronque|1
+telpaysage|Calendrier > Préparation|tactile|1
+telpaysage|Calendrier > liste déroulante|chrome|1
+telpaysage|Calendrier > liste déroulante|tactile|1
+telpaysage|Calendrier|tactile|1
+telpaysage|Centre de formation > Aperçu|tactile|1
+telpaysage|Centre de formation > Espoirs|tactile|1
+telpaysage|Centre de formation > Plans|tactile|1
+telpaysage|Centre de formation > Prêts|tactile|1
+telpaysage|Centre de formation > Staff|tactile|1
+telpaysage|Centre de formation > liste déroulante|tactile|1
+telpaysage|Centre de formation > Équipes|tactile|1
+telpaysage|Centre de formation|tactile|1
+telpaysage|Centre de gestion|chrome|1
+telpaysage|Centre de gestion|tactile|1
+telpaysage|Changer de club|tactile|1
+telpaysage|Crédits photos|anglais|1
+telpaysage|Crédits photos|technique|1
+telpaysage|Direction|tactile|1
+telpaysage|Données > Adversaire|tactile|1
+telpaysage|Données > Après-match|tactile|1
+telpaysage|Données > Export|tactile|1
+telpaysage|Données > Joueur|tactile|1
+telpaysage|Données > Recrutement|tactile|1
+telpaysage|Données > Santé|tactile|1
+telpaysage|Données > Tendances|tactile|1
+telpaysage|Données|tactile|1
+telpaysage|Effectif > liste déroulante|tactile|1
+telpaysage|Effectif|chrome|1
+telpaysage|Effectif|tactile|1
+telpaysage|Fiche entraînement > liste déroulante|tactile|1
+telpaysage|Fiche entraînement|tactile|1
+telpaysage|Finances & partenaires > Billetterie|tactile|1
+telpaysage|Finances & partenaires > Comptabilité|tactile|1
+telpaysage|Finances & partenaires > Partenaires|tactile|1
+telpaysage|Finances & partenaires|tactile|1
+telpaysage|Finances & partenaires|tronque|1
+telpaysage|Fins de contrat|tactile|1
+telpaysage|Histoire du club > Cérémonies|tactile|1
+telpaysage|Histoire du club > Entraîneur|tactile|1
+telpaysage|Histoire du club > Légendes|tactile|1
+telpaysage|Histoire du club > Records|tactile|1
+telpaysage|Histoire du club > Saisons|tactile|1
+telpaysage|Histoire du club|tactile|1
+telpaysage|Infrastructures|tactile|1
+telpaysage|Lancement > Accueil|tactile|1
+telpaysage|Lancement > Défis > liste déroulante|tactile|1
+telpaysage|Lancement > Nouvelle carrière > liste déroulante|tactile|1
+telpaysage|Lancement > Réglages|tactile|1
+telpaysage|Match (avant-match)|tactile|1
+telpaysage|Match > Banc > liste déroulante|chrome|1
+telpaysage|Match > Banc > liste déroulante|tactile|1
+telpaysage|Match > Banc|chrome|1
+telpaysage|Match > Banc|tactile|1
+telpaysage|Match > Consignes rapides|tactile|1
+telpaysage|Match > Régie|tactile|1
+telpaysage|Match en direct (pause)|tactile|1
+telpaysage|Match terminé (analyse)|tactile|1
+telpaysage|Mercato > Analyse|tactile|1
+telpaysage|Mercato > Dossiers|tactile|1
+telpaysage|Mercato > Détection|tactile|1
+telpaysage|Mercato > Marché|tactile|1
+telpaysage|Mercato > Missions|tactile|1
+telpaysage|Mercato > Rapports|tactile|1
+telpaysage|Mercato > Suivis|tactile|1
+telpaysage|Mercato > liste déroulante|chrome|1
+telpaysage|Mercato > liste déroulante|tactile|1
+telpaysage|Mercato|tactile|1
+telpaysage|Messages|tactile|1
+telpaysage|Négociation de transfert > liste déroulante|tactile|1
+telpaysage|Réglages|tactile|1
+telpaysage|Staff & délégation|tactile|1
+telpaysage|Sélection|chrome|1
+telpaysage|Sélection|tactile|1
+telpaysage|Vestiaire > liste déroulante|chrome|1
+telpaysage|Vestiaire > liste déroulante|tactile|1
+telpaysage|Vestiaire|tactile|1
+telpaysage|Vie du match|tactile|1
+telpaysage|Équipes|tactile|1
