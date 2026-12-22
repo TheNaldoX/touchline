@@ -136,10 +136,14 @@ namespace Touchline
             var m=Simulation.State;float tau=Scene(t),step=MatchSimulation.Step;
             int tick=Mathf.Max(1,Mathf.CeilToInt(tau/step-1e-4f));float alpha=Mathf.Clamp01((tau-(tick-1)*step)/step);
             var look=MatchCamera.transform.position;
+            // Célébration : positions écartées (pas de joueurs traversés ni collés à la caméra).
+            Point[] spacedNow=null,spacedBefore=null,spacedCurrent=null;
+            if(ceremony==Ceremony.Goal){spacedNow=celebration.Positions(tick*step);spacedBefore=celebration.Positions((tick-1)*step);spacedCurrent=celebration.Positions(tau);}
             for(int i=0;i<22;i++){
                 var view=players[i];if(view==null)continue;
                 var now=PoseOf(i,tick*step);var before=PoseOf(i,(tick-1)*step);var current=PoseOf(i,tau);
                 bool visible=!m.actors[i].sentOff&&!current.hidden;if(view.gameObject.activeSelf!=visible)view.gameObject.SetActive(visible);if(!visible)continue;
+                if(spacedNow!=null){now.position=spacedNow[i];before.position=spacedBefore[i];current.position=spacedCurrent[i];}
                 var a=ceremonyActors[i];a.previous=before.position;a.position=now.position;a.velocity=(now.position-before.position)/step;a.angle=now.angle;
                 a.action=now.moving||before.moving?"run":"idle";
                 var context=new PlayerMotionContext();
@@ -207,7 +211,7 @@ namespace Touchline
                     MatchCamera.fieldOfView=34;var corner=new Vector3(celebration.Corner.x,0,celebration.Corner.z);float g=celebration.GoalSign;
                     var p=PoseOf(CelebrationScorer(),Mathf.Max(0,tau-.15f)).position;
                     float huddle=Mathf.SmoothStep(0,1,(tau-celebration.RunEnd)/1.2f);var look=Vector3.Lerp(new Vector3(p.x,1.15f,p.z),corner+Vector3.up*1.1f,huddle);
-                    var position=corner+new Vector3(-g*Mathf.Lerp(13,8.5f,huddle),1.6f,-Mathf.Lerp(8,5.5f,huddle));
+                    var ground=celebration.CameraGround(tau);var position=new Vector3(ground.x,1.6f,ground.z);
                     return (position,look);}
                 default:{
                     if(t<FinalWideShot){MatchCamera.fieldOfView=50;return (new Vector3(0,3.2f,35.6f),new Vector3(0,.5f,2));}
