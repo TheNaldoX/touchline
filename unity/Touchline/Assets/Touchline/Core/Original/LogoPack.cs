@@ -42,6 +42,15 @@ namespace Touchline.Core
             return null;
         }
         // Alias d'un club : nom de fichier de ClubData.logo sans dossier ni extension (« media/team-172.png » -> « team-172 »).
+        // Nom de ressource livrée (Resources/Logos) pour un club ou une ligue ; null si ce type n'en a pas.
+        public static string ResourceName(string kind,string id)
+        {
+            string stem=FileStem(id);if(stem.Length==0)return null;
+            // Les fichiers livrés portent l'identifiant brut (certains contiennent « ß ») : pas de FileStem ici.
+            if(kind==Clubs)return "Logos/club-"+id.Trim();
+            if(kind==Leagues)return "Logos/"+stem;
+            return null;
+        }
         public static string ClubAlias(string logo)
         {
             if(string.IsNullOrWhiteSpace(logo))return null;
