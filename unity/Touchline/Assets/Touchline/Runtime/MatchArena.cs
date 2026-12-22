@@ -72,7 +72,7 @@ namespace Touchline
             // sans ombre portée reçue) car elle dépasse la distance des ombres temps réel.
             var career=TouchlineApp.Instance!=null?TouchlineApp.Instance.Career:null;var fixture=career?.world?.fixtures?.Find(f=>f.id==career.world.activeFixture);
             bool floodlit=StadiumLighting.Floodlit(PlayerPrefs.GetInt(StadiumLighting.PreferenceKey,StadiumLighting.Auto),fixture);
-            bool roofShade=!floodlit&&!MatchWeatherView.HidesRoofShadow(weatherLook); // ciel couvert : pas de soleil franc, pas d'ombre du toit
+            bool roofShade=RoofShadeSimulated&&!floodlit&&!MatchWeatherView.HidesRoofShadow(weatherLook); // ciel couvert : pas de soleil franc, pas d'ombre du toit
             float shadeEdge=!roofShade?float.NegativeInfinity:StadiumLighting.RoofShadowEdge(),shadeEndX=!roofShade?float.NegativeInfinity:StadiumLighting.RoofShadowEndX();
             CreatePitchSurface(false,shadeEdge,shadeEndX);yield return null;
             Surface(StadiumGeometry.Surround(false,shadeEdge,shadeEndX),PlayerView.Material(MatchWeatherView.Turf(SurroundGreen,weatherLook)),false);
@@ -224,6 +224,8 @@ namespace Touchline
             cameraAspect=MatchCamera.aspect;MatchCamera.transform.position=center-MatchCamera.transform.forward*cameraDistance;
             MatchCamera.farClipPlane=Mathf.Max(270,cameraDistance+150);RenderSettings.fogStartDistance=Mathf.Max(110,cameraDistance+60)*MatchWeatherView.FogStartScale(weatherLook);RenderSettings.fogEndDistance=Mathf.Max(240,cameraDistance+180)*MatchWeatherView.FogEndScale(weatherLook); // brume : brouillard plus proche
         }
+        // Désactivée : le polygone d'ombre du toit (arête dure, rectangle sombre sur le terrain) était pris pour un bug (capture Fold, vue Moments cles).
+        const bool RoofShadeSimulated=false;
         public void ToggleTacticalOverlay(){showTactics=!showTactics;foreach(var line in tacticalLines)line.enabled=showTactics;}
         public void Zoom(float delta){zoom=Mathf.Clamp(zoom+delta,.8f,1.35f);cameraReset=true;PlayerPrefs.SetFloat("match-camera-zoom",zoom);}
         public void ScaleZoom(float factor){if(float.IsNaN(factor)||float.IsInfinity(factor)||factor<=0)return;zoom=Mathf.Clamp(zoom*factor,.8f,1.35f);cameraReset=true;PlayerPrefs.SetFloat("match-camera-zoom",zoom);}

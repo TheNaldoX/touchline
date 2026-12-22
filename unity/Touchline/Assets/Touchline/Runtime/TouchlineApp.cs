@@ -141,7 +141,9 @@ namespace Touchline
             matchPending=Button(content,"",()=>Navigate("Tactique"));matchPending.name="match-pending-substitutions";matchPending.AddToClassList("pending-match-banner");UpdatePendingBanner();
             MatchMentalityShortcut();MatchPlanShortcut();
             var controls=Row(content,"match-controls");playback=Button(controls,"Reprendre",()=>{if(Career.match.finished){LeaveFinishedMatch();return;}if(Career.match.halfTime){arena.Simulation.ResumeHalf();arena.Paused=false;}else arena.Paused=!arena.Paused;});playback.name="match-playback";playback.AddToClassList("primary");Button(controls,"Consignes",MatchInstructionPanel).name="match-instructions-open";Button(controls,"Banc",MatchBench).name="match-bench-open";Button(controls,"Analyse",MatchAnalysis);Button(controls,"Options du match",MatchOptions);Button(controls,"Bureau",()=>Navigate("Club"));
-            if(Career.match.clock==0){var intro=Button(controls,"Avant-match",()=>{presentationPending=true;ShowPresentation();});intro.name="prematch-replay";Button(controls,"Générique",()=>{tvIntroPlayedFor=null;StartTvIntroForMatch();}).name="tv-intro-replay";}
+            if(Career.match.clock==0){var intro=Button(controls,"Avant-match",()=>{presentationPending=true;ShowPresentation();});intro.name="prematch-replay";var generic=Button(controls,"Générique",()=>{tvIntroPlayedFor=null;StartTvIntroForMatch();});generic.name="tv-intro-replay";
+                // Après le coup d'envoi ces deux boutons n'ont plus d'effet utile : retirés sans attendre une reconstruction de la page.
+                controls.schedule.Execute(()=>{if(Career.match!=null&&Career.match.clock>0){intro.style.display=generic.style.display=DisplayStyle.None;}}).Every(500);}
             // Générique TV animé d'abord (une fois par match), puis le programme d'avant-match s'il est rouvert.
             if(tvScene!=null){if(tvScene.panel==null)root.Add(tvScene);} // interview ou vestiaire en cours : reconstruit après pli/dépli
             else if(presentationPending){if(!StartTvIntroForMatch())ShowPresentation();}
