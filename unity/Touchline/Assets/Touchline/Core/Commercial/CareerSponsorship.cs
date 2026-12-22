@@ -126,7 +126,8 @@ namespace Touchline.Core
         public void SignSponsor(int index)
         {
             OffPitch();var d=world.sponsors[index];
-            if((d.status!="accepted"&&d.status!="counter")||SponsorSlotLocked(d.slot)||(d.offerUntil>0&&d.offerUntil<life.day))throw new InvalidOperationException("Signature indisponible.");
+            // « offer » : accepter telle quelle la proposition reçue (montant, durée et clauses de la marque).
+            if((d.status!="offer"&&d.status!="accepted"&&d.status!="counter")||d.asking<=0||SponsorSlotLocked(d.slot)||(d.offerUntil>0&&d.offerUntil<life.day))throw new InvalidOperationException("Signature indisponible.");
             if(d.exclusive&&SectorLocked(d.sector,d))throw new InvalidOperationException("Un partenaire a déjà l'exclusivité de ce secteur.");
             var current=world.sponsors.FirstOrDefault(x=>x!=d&&x.slot==d.slot&&x.status=="signed"&&x.until>life.day);
             d.status="signed";d.annual=d.asking;d.startDay=current?.until??life.day;d.until=d.startDay+365*d.years;d.terminationFee=d.ceiling>0?(long)(d.annual*SponsorMarket.TerminationShare):0;

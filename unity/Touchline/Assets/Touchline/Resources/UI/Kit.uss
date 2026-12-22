@@ -175,3 +175,14 @@
 .app .msg-decide Button { min-height: 48px; margin: 0 0 4px 6px; padding: 0 12px; white-space: normal; flex-grow: 1; flex-shrink: 1; }
 .app .modal-panel.msg-sheet { width: 96%; height: 94%; max-height: 94%; padding: 12px; }
 .app .msg-contact { min-height: 56px; flex-shrink: 0; margin: 0 0 6px 0; }
+
+/* Finances, partenaires, direction (lot E). */
+#finance-overview, #finance-tabs, #direction-tabs { flex-shrink: 0; }
+#sponsor-workspace .kit-pane-list { flex-grow: 1; min-height: 0; }
+#sponsor-workspace .kit-pane-detail { flex-grow: 1; min-height: 0; }
+.app .sp-slot { padding: 10px 12px; margin: 0 0 8px 0; flex-shrink: 0; }
+.app .sp-offer-row { min-height: 48px; margin: 6px 0 0 0; border-left-width: 3px; border-left-color: rgba(0,0,0,0); }
+.app .sp-offer-row.selected { border-left-color: var(--tl-lime); background-color: var(--tl-control); }
+.app .sp-terminate { min-height: 48px; align-self: flex-start; margin: 6px 0 0 0; white-space: normal; }
+.app #sponsor-workspace .kit-action-bar > Button, .app .sp-sheet .kit-action-bar > Button { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; white-space: normal; padding: 0 6px; margin: 0 2px; }
+#sponsor-clauses > Toggle, #sponsor-kits-fold > Toggle, #finance-budget-detail > Toggle, #finance-payroll-detail > Toggle, #facility-ledger > Toggle, .direction-body .unity-foldout > Toggle { min-height: 48px; margin-left: 0; }
