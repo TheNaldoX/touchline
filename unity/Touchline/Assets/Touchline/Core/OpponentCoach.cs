@@ -39,7 +39,7 @@ namespace Touchline.Core
             // opponent's next random decision or a hidden future ball path.
             tactic.defensiveWidth=Mathx.Clamp(m.awayBaseDefensiveWidth+(crosses>=4?.10f:0),.2f,.8f);
             int men=m.actors.Count(a=>a.side==1&&!a.sentOff)-m.actors.Count(a=>a.side==0&&!a.sentOff);
-            tactic.line=Mathx.Clamp(m.awayBaseLine+(margin<0?.12f:margin>0?-.08f:0)*urgency-(through>=3?.06f:0)+Math.Min(0,men)*AiManDownLineDrop,.15f,.85f);
+            tactic.line=Mathx.Clamp(m.awayBaseLine+(margin<0?.22f:margin>0?-.14f:0)*urgency-(through>=3?.06f:0)+Math.Min(0,men)*AiManDownLineDrop,.15f,.85f);
             tactic.tempo=Mathx.Clamp(m.awayBaseTempo+(margin<0?.22f:margin>0?-.10f:0)*urgency,.15f,.9f);
             tactic.mentality=Mathx.Clamp(m.awayBaseRisk+(margin<0?.25f:margin>0?-.17f:0)*urgency+Mathx.Clamp(men,-2,2)*AiManAdvantageMentality,.15f,.9f);
             float fitness=0;int countFit=0;foreach(var a in m.actors)if(a.side==1&&!a.sentOff&&a.slot>0){fitness+=a.fitness;countFit++;}
