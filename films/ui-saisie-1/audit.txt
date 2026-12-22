@@ -1,0 +1,182 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+ÉCHEC : délai dépassé à l'étape 29
+
+Saisie de nombres : raccourci « 1,2m », valeur invalide refusée et pas − / + vérifiés aux trois formats.
+## deplie-partenaires-montant · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 25 · < 48 dp : 0 · textes 60 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
+## deplie-partenaires-primes · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 28 · < 48 dp : 0 · textes 54 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
+## deplie-transfert-haut · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 34 · < 48 dp : 0 · textes 80 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
+## deplie-transfert-salaire · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 44 · < 48 dp : 0 · textes 109 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
+## deplie-transfert-duree · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 44 · < 48 dp : 0 · textes 105 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
+## deplie-transfert-saisie · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 47 · < 48 dp : 0 · textes 107 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
+## deplie-contrat-haut · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 39 · < 48 dp : 0 · textes 80 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
+## deplie-contrat-clauses · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 36 · < 48 dp : 0 · textes 84 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
+## deplie-billetterie · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 24 · < 48 dp : 0 · textes 53 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
+## deplie-recrutement-filtres · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 31 · < 48 dp : 0 · textes 56 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « transferts »
+   coupé « Analyse » x 773–860
+
+## deplie-tactique-mentalite · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 35 · < 48 dp : 0 · textes 82 · < 12 sp : 5 · plus petit texte 11.2 sp · coupés au bord : 1
+   petit texte ×5 [unity-text-element.unity-label 11.2 sp] ex. « système »
+   coupé « Coups arrêtés » x 729–859
+
+## plie-partenaires-montant · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 5 · textes 60 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « trésorerie »
+   coupé « Budget » x -13–67
+
+## plie-partenaires-primes · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 31 · < 48 dp : 5 · textes 61 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « trésorerie »
+   coupé « Budget » x -13–67
+
+## plie-transfert-haut · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 37 · < 48 dp : 6 · textes 89 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « trésorerie »
+   coupé « Budget » x -13–67
+
+## plie-transfert-salaire · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 47 · < 48 dp : 6 · textes 100 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « trésorerie »
+   coupé « Budget » x -13–67
+
+## plie-transfert-duree · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 47 · < 48 dp : 6 · textes 119 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « trésorerie »
+   coupé « Budget » x -13–67
+
+## plie-transfert-saisie · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 50 · < 48 dp : 6 · textes 121 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « trésorerie »
+   coupé « Budget » x -13–67
+
+## plie-contrat-haut · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 42 · < 48 dp : 7 · textes 91 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Envoyer à l’agent » 349×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « trésorerie »
+   coupé « Budget » x -13–67
+
+## plie-contrat-clauses · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 41 · < 48 dp : 7 · textes 100 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Envoyer à l’agent » 349×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « trésorerie »
+   coupé « Budget » x -13–67
+
+## plie-billetterie · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 6 · textes 49 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Appliquer ce tarif » 318×44 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « trésorerie »
+   coupé « Comptabilité » x 305–425
+
+## plie-recrutement-filtres · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 6 · textes 49 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Synthèse » 96×47 dp
+   petit bouton ×1 « Marché » 83×47 dp
+   petit bouton ×1 « Suivis » 72×47 dp
+   petit bouton ×1 « Missions » 93×47 dp
+   petit bouton ×1 « Rapports » 94×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « transferts »
+   coupé « Rapports » x 361–455
+
+## plie-tactique-mentalite · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 36 · < 48 dp : 5 · textes 68 · < 12 sp : 17 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 119×46 dp
+   petit bouton ×1 « Rôles » 68×46 dp
+   petit bouton ×1 « Avec ballon » 112×46 dp
+   petit bouton ×1 « Sans ballon » 112×46 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 11.0 sp] ex. « de Lange »
+   coupé « Sans ballon » x 317–429
+
