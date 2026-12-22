@@ -35,7 +35,7 @@ namespace Touchline
         const float TvWipeDuration=.6f;    // traversée d'un volet (s)
         const float TvMaxFrameStep=.1f;    // pas de temps maximal par image (s) : pas de saut après une image lente
         const float TvBackdropOpacity=.97f;
-        const float PitchsideBackdropOpacity=.45f; // fond quand le stade 3D est filmé bord terrain derrière le générique
+        const float PitchsideBackdropOpacity=.94f; // à .45 le bandeau et les boutons du direct restaient lisibles sous le générique (superposition) ; fond quand le stade 3D est filmé bord terrain derrière le générique
         float tvIntroBackdrop=TvBackdropOpacity;// fond du générique : laisse deviner le stade 3D derrière
         const float TvWipeAngle=14f;       // inclinaison des volets (degrés)
 
