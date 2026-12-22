@@ -25,7 +25,10 @@ run_pass() { # nom taille densité taille-enregistrement secondes-de-match déla
   local start=$SECONDS result=timeout relaunched=0
   while [ $((SECONDS-start)) -lt "$limit" ]; do
     if grep -q "TL_QA_DONE" "$OUT/logcat-$pass.txt"; then result=$(grep -m1 "TL_QA_DONE" "$OUT/logcat-$pass.txt" | sed 's/.*TL_QA_DONE //'); break; fi
-    if [ $((SECONDS-start)) -gt 40 ] && [ -z "$(adb shell pidof "$PKG" | tr -d '\r')" ]; then result=crashed; break; fi
+    # Mort avant TL_QA_START (démarrage de l'émulateur, changement de taille) : une relance avant de conclure au plantage.
+    if [ $((SECONDS-start)) -gt 40 ] && [ -z "$(adb shell pidof "$PKG" | tr -d '\r')" ]; then
+      if [ $relaunched = 0 ] && ! grep -q "TL_QA_START" "$OUT/logcat-$pass.txt"; then relaunched=1; echo "$pass : processus mort avant TL_QA_START, relance" | tee -a "$OUT/result.txt"; adb shell "am start -n $ACT -e unity '$args' -e qa '$args'" >> "$OUT/start-$pass.txt" 2>&1; sleep 40; continue; fi
+      result=crashed; break; fi
     if [ $relaunched = 0 ] && [ $((SECONDS-start)) -gt 150 ] && ! grep -q "TL_QA_START" "$OUT/logcat-$pass.txt"; then relaunched=1; echo "$pass : pas de TL_QA_START après 150 s, relance" | tee -a "$OUT/result.txt"; adb shell am force-stop "$PKG"; sleep 2; adb shell "am start -n $ACT -e unity '$args' -e qa '$args'" >> "$OUT/start-$pass.txt" 2>&1; fi
     sleep 5
   done

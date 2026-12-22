@@ -57,7 +57,7 @@ namespace Touchline
         IEnumerator QaMatchRoutine(QaMetrics metrics,string pass)
         {
             var started=Time.realtimeSinceStartup;int budget=QaProbe.IntValue("-qa-match-seconds",1500);bool compact=budget<300;
-            int interval=QaProbe.IntValue("-qa-interval",compact?30:10);int speed=QaProbe.IntValue("-qa-speed",compact?5:3);
+            int interval=QaProbe.IntValue("-qa-interval",compact?30:10);int speed=QaProbe.IntValue("-qa-speed",5);
             float limit=compact?420:1700;string failure=null;
             foreach(var screen in new[]{"Effectif","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}
             if(Career.life.nextFixture!=int.MaxValue)Career.life.day=Math.Max(Career.life.day,Career.life.nextFixture);

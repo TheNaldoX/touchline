@@ -37,3 +37,28 @@ Mesures (metrics.txt) : rotation max 357 deg/s (pas de saut de rotation de plus 
 
 ## Journal Unity et match complet
 A completer apres le run `qa/matchcomplet-1`.
+
+## Parcours emulateur `qa-matchcomplet-1` (run 50931026243)
+APK anterieur aux PR #367 (defilement), #369 (perf, contour) et #368 (logos, vestiaire, non fusionnee) : les constats correspondants sont des constats « avant ».
+
+- Deplie (720x616) : application morte avant `TL_QA_START` (45 s), sans trace de plantage Unity ; cause non etablie (demarrage de l'emulateur probable, non verifie). Aucune donnee de match depliee. Le script relance desormais une fois.
+- Plie (302x772) : parcours termine (`ok`, 524 s), mais budget epuise a la 15e minute de jeu : mi-temps, banc, remplacements, 2e mi-temps et fin de match jouee hors affichage. 48 captures de match. Score final 1-2 (simule).
+- Fluidite emulateur (rendu logiciel, non representative du Fold) : p50 1,8 i/s, p5 0,6, max 6,5 s ; pics a `match-start` (5,5 s) et `fulltime` (6,5 s, 225 Mo alloues).
+- Planches : branche `films`, `films/qa-matchcomplet-1/` (`folded-<nom>.png`, `folded-screens-sheet.jpg`, `folded.mp4`).
+
+## Top bugs du parcours plie (gravite x frequence)
+| id | minute / ecran | symptome | capture | cause probable | fichier suspect | gravite | attribue |
+|---|---|---|---|---|---|---|---|
+| M1 | 1', 5', 8', 12' | un tiers bas de la vue 3D est une dalle grise (hors stade ou toit de la tribune proche) | t-1-05-7-n019, ev-save-1-08-8-n031, t-1-12-47-n041, ph-corner-1-15-5-n047 | camera portrait placee derriere ou sous la tribune proche | BroadcastFraming.cs, MatchArena | haute | a780c875 |
+| M2 | tout le match | titre d'etat en colonne d'un mot par ligne (« SUIVI DU MATCH - CHRONO x60 » sur 6 lignes) | t-1-00-25 et suivantes | libelle compresse entre les boutons en plie | MatchBroadcastUI.cs | haute | a780c875 |
+| M3 | Bureau, Effectif, Tactique, Calendrier | titre d'en-tete tronque (« Cale... », « Effe... », « Tact... »), barre de raccourcis coupee (« nances & partena ») | Calendrier, Effectif, Tactique, bureau | largeur 302 px non prevue (l'emulateur est plus etroit qu'un Fold) | TouchlineApp (en-tete, barre) | moyenne, a verifier sur Fold | a780c875 |
+| M4 | interview, vestiaire, toute la partie | erreur Unity « Can't add component because class 'SphereCollider' doesn't exist » (console de developpement, invisible en release) | toutes les captures depuis l'interview | code moteur retire, `CreatePrimitive` | InterviewSet.cs, link.xml | basse | corrige (link.xml, a valider) |
+| M5 | fin de match | bandeau « FRAPPE 88:19 » encore affiche sur l'ecran de fin, chevauche l'etiquette « Weah » ; moitie basse de la vue vide | ft-1, ft-2 | bandeau non efface au coup de sifflet, cadrage fin | BroadcastPackageUI.cs | moyenne | a780c875 |
+| M6 | avant-match | pastilles « MAR », « STR » au lieu des ecussons dans le generique | tv-affiche, tv-compo | avant #368 | TvBadge | haute | a780c875 (#368) |
+| M7 | avant-match | noms tronques dans la compo TV (« LANGE » pour de Lange, « EGAN-RIL. ») | tv-compo | dernier mot seul, largeur fixe | TvIntro | basse | a780c875 |
+| M8 | avant-match | interview : personnage blanc brillant sans visage lisible, texte de sponsor geant derriere | interview, interview-reponse | qualite 0, materiaux, panneau | InterviewSet.cs | moyenne, a verifier | aebe7da1 |
+| M9 | causerie | tetes en aplats, buste de l'entraineur devant le banc | vestiaire | avant #368 | ImmersionScenes.cs | haute | a780c875 (#368) |
+| M10 | match | joueurs de 10 a 15 px en plie, ballon marque par un cercle seulement ; tribunes en bruit gris (qualite 0) | t-1-07-55, t-1-08-17 | cadrage portrait tres eloigne, qualite basse forcee par le test | BroadcastFraming.cs | moyenne | a780c875 |
+
+Journal Unity (extraits filtres) : aucune exception C# ni NullReference dans les passes ; l'erreur M4 n'apparait qu'a l'ecran. Limite : l'extrait publie est filtre, le journal complet est dans l'artefact du run.
+Non couvert : mi-temps, remplacement, 2e mi-temps, replay de but (aucun but avant la 15e), pause sur replay.
