@@ -318,7 +318,9 @@ namespace Touchline.Editor
         {
             var list=new List<Action>();string playerId=null,clubId=null;
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);playerId=App.Database.players.FirstOrDefault(p=>p.name=="Amine Harit")?.id??App.Database.Squad(c.club)[0].id;clubId=App.Database.clubs.First(x=>x.playable&&x.id!=c.club).id;});
-            foreach(var s in DeviceScreens){var screen=s;bool wide=screen.tag=="reel"||screen.tag=="victor";float minimum=wide?MinProfileBodyShareWide:MinProfileBodyShare;
+            // film/ui-fiche-<écran>… ne tourne que cet écran : chaque capture de fiche est lente sur la CI, les quatre ne tiennent pas dans un run.
+            var only=DeviceScreens.Where(x=>Path.GetFileName(Output).StartsWith("ui-fiche-"+x.tag,StringComparison.Ordinal)).ToArray();
+            foreach(var s in only.Length>0?only:DeviceScreens){var screen=s;bool wide=screen.tag=="reel"||screen.tag=="victor";float minimum=wide?MinProfileBodyShareWide:MinProfileBodyShare;
                 list.Add(()=>{DeviceResize(screen.tag,screen.width,screen.height);Call("Navigate","Club");});
                 foreach(var tab in new[]{"Vue d’ensemble","Attributs","Statistiques"}){var t=tab;
                     list.Add(()=>{SetField("profileStartTab",t);App.PlayerProfile(playerId);});
