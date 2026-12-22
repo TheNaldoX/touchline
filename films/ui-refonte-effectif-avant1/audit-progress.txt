@@ -1,0 +1,372 @@
+## deplie-petite-effectif · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 23 · textes 62 · < 12 sp : 62 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×2 « Comparer » 40×24 dp
+   petit bouton ×1 « Préparer le onze » 58×24 dp
+   petit bouton ×1 « ↑ » 24×24 dp
+   petit bouton ×1 « Effacer » 31×24 dp
+   petit bouton ×5 « ☆ » 24×24 dp
+   petit bouton ×1 « Fiche complète » 126×24 dp
+   petit bouton ×1 « ☆ Épingler » 64×24 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 8.6 sp] ex. « Tous les postes »
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « ☆ »
+   petit texte ×4 [unity-text-element.unity-button 6.1 sp] ex. « Comparer »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-label 10.1 sp] ex. « Effectif »
+   petit texte ×17 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-label 6.6 sp] ex. « Rechercher »
+   petit texte ×3 [unity-text-element.unity-label 7.1 sp] ex. « 24 / 24 joueurs · 24 disponibles · 0 à ménager »
+   petit texte ×5 [unity-text-element.unity-label 7.6 sp] ex. « 24/24 »
+   petit texte ×3 [unity-text-element.unity-label 8.1 sp] ex. « 2,00 M€ »
+   petit texte ×5 [unity-text-element.unity-label 9.1 sp] ex. « Jeffrey de Lange »
+
+## deplie-petite-effectif-filtre · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 15 · textes 31 · < 12 sp : 31 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Comparer » 40×24 dp
+   petit bouton ×1 « Préparer le onze » 58×24 dp
+   petit bouton ×1 « ↑ » 24×24 dp
+   petit bouton ×1 « Effacer » 31×24 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 8.6 sp] ex. « Tous les postes »
+   petit texte ×4 [unity-text-element.unity-button 6.1 sp] ex. « Comparer »
+   petit texte ×1 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Effectif »
+   petit texte ×14 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 6.6 sp] ex. « Rechercher »
+   petit texte ×1 [unity-text-element.unity-label 7.1 sp] ex. « 0 / 24 joueurs · 24 disponibles · 0 à ménager »
+   petit texte ×5 [unity-text-element.unity-label 7.6 sp] ex. « 24/24 »
+   petit texte ×1 [unity-text-element.unity-label 8.6 sp] ex. « Aucun joueur ne correspond à ces filtres. Touch… »
+
+## deplie-petite-fiche-apercu · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 39 · < 48 dp : 39 · textes 110 · < 12 sp : 109 · plus petit texte 6.1 sp · coupés au bord : 1
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×3 « Comparer » 40×24 dp
+   petit bouton ×1 « Préparer le onze » 58×24 dp
+   petit bouton ×1 « ↑ » 24×24 dp
+   petit bouton ×1 « Effacer » 31×24 dp
+   petit bouton ×5 « ☆ » 24×24 dp
+   petit bouton ×1 « Fiche complète » 126×24 dp
+   petit bouton ×2 « ☆ Épingler » 64×24 dp
+   petit bouton ×1 « Fermer » 43×22 dp
+   petit bouton ×1 « Vue d’ensemble » 62×26 dp
+   petit bouton ×1 « Attributs » 50×26 dp
+   petit bouton ×1 « Progression » 51×26 dp
+   petit bouton ×1 « Statistiques » 50×26 dp
+   petit bouton ×1 « Notes » 50×26 dp
+   petit bouton ×1 « Carrière » 51×26 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 8.6 sp] ex. « Tous les postes »
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « ☆ »
+   petit texte ×4 [unity-text-element.unity-button 6.1 sp] ex. « Comparer »
+   petit texte ×9 [unity-text-element.unity-button 6.6 sp] ex. « Vue d’ensemble »
+   petit texte ×11 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×6 [unity-text-element.unity-label 10.1 sp] ex. « Effectif »
+   petit texte ×26 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×19 [unity-text-element.unity-label 6.6 sp] ex. « Rechercher »
+   petit texte ×8 [unity-text-element.unity-label 7.1 sp] ex. « 24 / 24 joueurs · 24 disponibles · 0 à ménager »
+   petit texte ×5 [unity-text-element.unity-label 7.6 sp] ex. « 24/24 »
+   petit texte ×4 [unity-text-element.unity-label 8.1 sp] ex. « 2,00 M€ »
+   petit texte ×4 [unity-text-element.unity-label 8.6 sp] ex. « — »
+   petit texte ×5 [unity-text-element.unity-label 9.1 sp] ex. « CJ Egan-Riley »
+   coupé « Sources » x 899–998
+
+## deplie-petite-contrats · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 21 · < 48 dp : 21 · textes 31 · < 12 sp : 31 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Mes joueurs » 70×22 dp
+   petit bouton ×1 « À approcher » 61×22 dp
+   petit bouton ×1 « Libres » 39×22 dp
+   petit bouton ×1 « Reconversions » 70×22 dp
+   petit bouton ×3 « Prolonger » 50×24 dp
+   petit bouton ×3 « Fiche » 35×24 dp
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Prolonger »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Fins de contrat »
+   petit texte ×12 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 7.1 sp] ex. « Dans ses six derniers mois, un joueur peut sign… »
+   petit texte ×3 [unity-text-element.unity-label 8.1 sp] ex. « Neal Maupay »
+
+## plie-effectif · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 27 · textes 70 · < 12 sp : 70 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Comparer » 40×24 dp
+   petit bouton ×1 « Préparer le onze » 58×24 dp
+   petit bouton ×1 « ↑ » 91×24 dp
+   petit bouton ×1 « Effacer » 95×24 dp
+   petit bouton ×7 « ☆ » 24×24 dp
+   petit bouton ×7 « Fiche » 27×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 6.0 sp] ex. « Tous les postes »
+   petit texte ×7 [unity-text-element.unity-button 11.0 sp] ex. « ☆ »
+   petit texte ×4 [unity-text-element.unity-button 6.0 sp] ex. « Comparer »
+   petit texte ×7 [unity-text-element.unity-button 6.5 sp] ex. « Fiche »
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×19 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×22 [unity-text-element.unity-label 6.5 sp] ex. « Rechercher »
+   petit texte ×1 [unity-text-element.unity-label 7.0 sp] ex. « 24 / 24 joueurs · 24 disponibles · 0 à ménager »
+   petit texte ×5 [unity-text-element.unity-label 7.5 sp] ex. « 24/24 »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Effectif »
+
+## plie-effectif-filtre · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 13 · textes 29 · < 12 sp : 29 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Comparer » 40×24 dp
+   petit bouton ×1 « Préparer le onze » 58×24 dp
+   petit bouton ×1 « ↑ » 91×24 dp
+   petit bouton ×1 « Effacer » 95×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 6.0 sp] ex. « Tous les postes »
+   petit texte ×4 [unity-text-element.unity-button 6.0 sp] ex. « Comparer »
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×12 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×1 [unity-text-element.unity-label 6.5 sp] ex. « Rechercher »
+   petit texte ×1 [unity-text-element.unity-label 7.0 sp] ex. « 0 / 24 joueurs · 24 disponibles · 0 à ménager »
+   petit texte ×5 [unity-text-element.unity-label 7.5 sp] ex. « 24/24 »
+   petit texte ×1 [unity-text-element.unity-label 8.5 sp] ex. « Aucun joueur ne correspond à ces filtres. Touch… »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Effectif »
+
+## plie-fiche-apercu · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 38 · < 48 dp : 38 · textes 114 · < 12 sp : 113 · plus petit texte 6.0 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×2 « Comparer » 40×24 dp
+   petit bouton ×1 « Préparer le onze » 58×24 dp
+   petit bouton ×1 « ↑ » 91×24 dp
+   petit bouton ×1 « Effacer » 95×24 dp
+   petit bouton ×7 « ☆ » 24×24 dp
+   petit bouton ×7 « Fiche » 27×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit bouton ×1 « Fermer » 43×22 dp
+   petit bouton ×1 « Vue d’ensemble » 62×26 dp
+   petit bouton ×1 « Attributs » 50×26 dp
+   petit bouton ×1 « Progression » 50×26 dp
+   petit bouton ×1 « Statistiques » 50×26 dp
+   petit bouton ×1 « Partager » 54×24 dp
+   petit bouton ×1 « ☆ Épingler » 62×24 dp
+   petit bouton ×1 « Contrat / prolonger » 76×24 dp
+   petit bouton ×1 « SMS / Appeler » 62×24 dp
+   petit bouton ×1 « Lister » 37×24 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 6.0 sp] ex. « Tous les postes »
+   petit texte ×7 [unity-text-element.unity-button 11.0 sp] ex. « ☆ »
+   petit texte ×10 [unity-text-element.unity-button 6.0 sp] ex. « Comparer »
+   petit texte ×11 [unity-text-element.unity-button 6.5 sp] ex. « Fiche »
+   petit texte ×2 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×29 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×30 [unity-text-element.unity-label 6.5 sp] ex. « Rechercher »
+   petit texte ×6 [unity-text-element.unity-label 7.0 sp] ex. « 24 / 24 joueurs · 24 disponibles · 0 à ménager »
+   petit texte ×9 [unity-text-element.unity-label 7.5 sp] ex. « 24/24 »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « ★★★☆☆  Niveau dans votre club »
+   petit texte ×1 [unity-text-element.unity-label 8.5 sp] ex. « Marseille »
+   petit texte ×4 [unity-text-element.unity-label 9.0 sp] ex. « Effectif »
+   coupé « Statistiques » x 356–455
+
+## plie-contrats · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 19 · textes 31 · < 12 sp : 31 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Mes joueurs » 69×22 dp
+   petit bouton ×1 « À approcher » 61×22 dp
+   petit bouton ×1 « Libres » 39×22 dp
+   petit bouton ×1 « Reconversions » 70×22 dp
+   petit bouton ×3 « Prolonger » 48×24 dp
+   petit bouton ×3 « Fiche » 35×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 7.0 sp] ex. « Prolonger »
+   petit texte ×5 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×4 [unity-text-element.unity-label 7.0 sp] ex. « Dans ses six derniers mois, un joueur peut sign… »
+   petit texte ×4 [unity-text-element.unity-label 8.0 sp] ex. « Neal Maupay »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Fins de contrat »
+
+## paysage-effectif · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 23 · < 48 dp : 23 · textes 54 · < 12 sp : 54 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Comparer » 30×18 dp
+   petit bouton ×1 « Préparer le onze » 44×18 dp
+   petit bouton ×1 « ↑ » 18×18 dp
+   petit bouton ×1 « Effacer » 23×18 dp
+   petit bouton ×4 « ☆ » 18×18 dp
+   petit bouton ×4 « Fiche » 21×18 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 6.4 sp] ex. « Tous les postes »
+   petit texte ×4 [unity-text-element.unity-button 4.5 sp] ex. « Comparer »
+   petit texte ×4 [unity-text-element.unity-button 4.9 sp] ex. « Fiche »
+   petit texte ×1 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-button 8.3 sp] ex. « ☆ »
+   petit texte ×13 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×10 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « 24 / 24 joueurs · 24 disponibles · 0 à ménager »
+   petit texte ×5 [unity-text-element.unity-label 5.6 sp] ex. « 24/24 »
+   petit texte ×8 [unity-text-element.unity-label 6.8 sp] ex. « CJ Egan-Riley »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Effectif »
+
+## paysage-effectif-filtre · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 15 · < 48 dp : 15 · textes 31 · < 12 sp : 31 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Comparer » 30×18 dp
+   petit bouton ×1 « Préparer le onze » 44×18 dp
+   petit bouton ×1 « ↑ » 18×18 dp
+   petit bouton ×1 « Effacer » 23×18 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 6.4 sp] ex. « Tous les postes »
+   petit texte ×4 [unity-text-element.unity-button 4.5 sp] ex. « Comparer »
+   petit texte ×1 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×13 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « 0 / 24 joueurs · 24 disponibles · 0 à ménager »
+   petit texte ×5 [unity-text-element.unity-label 5.6 sp] ex. « 24/24 »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Aucun joueur ne correspond à ces filtres. Touch… »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Effectif »
+
+## paysage-fiche-apercu · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 39 · < 48 dp : 39 · textes 94 · < 12 sp : 94 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×2 « Comparer » 30×18 dp
+   petit bouton ×1 « Préparer le onze » 44×18 dp
+   petit bouton ×1 « ↑ » 18×18 dp
+   petit bouton ×1 « Effacer » 23×18 dp
+   petit bouton ×4 « ☆ » 18×18 dp
+   petit bouton ×4 « Fiche » 21×18 dp
+   petit bouton ×1 « Fermer » 32×17 dp
+   petit bouton ×1 « Vue d’ensemble » 48×19 dp
+   petit bouton ×1 « Attributs » 38×19 dp
+   petit bouton ×1 « Progression » 38×19 dp
+   petit bouton ×1 « Statistiques » 38×19 dp
+   petit bouton ×1 « Notes » 37×19 dp
+   petit bouton ×1 « Carrière » 37×19 dp
+   petit bouton ×1 « Contrat » 38×19 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 6.4 sp] ex. « Tous les postes »
+   petit texte ×4 [unity-text-element.unity-button 4.5 sp] ex. « Comparer »
+   petit texte ×13 [unity-text-element.unity-button 4.9 sp] ex. « Fiche »
+   petit texte ×8 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-button 8.3 sp] ex. « ☆ »
+   petit texte ×21 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×15 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×2 [unity-text-element.unity-label 5.3 sp] ex. « 24 / 24 joueurs · 24 disponibles · 0 à ménager »
+   petit texte ×5 [unity-text-element.unity-label 5.6 sp] ex. « 24/24 »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « ★★★☆☆  Niveau dans votre club »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Marseille »
+   petit texte ×11 [unity-text-element.unity-label 6.8 sp] ex. « CJ Egan-Riley »
+   petit texte ×5 [unity-text-element.unity-label 7.5 sp] ex. « Effectif »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Timothy Weah »
+
+## paysage-contrats · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 21 · < 48 dp : 21 · textes 31 · < 12 sp : 31 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Mes joueurs » 53×17 dp
+   petit bouton ×1 « À approcher » 46×17 dp
+   petit bouton ×1 « Libres » 30×17 dp
+   petit bouton ×1 « Reconversions » 53×17 dp
+   petit bouton ×3 « Prolonger » 35×18 dp
+   petit bouton ×3 « Fiche » 24×18 dp
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Prolonger »
+   petit texte ×5 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×14 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Dans ses six derniers mois, un joueur peut sign… »
+   petit texte ×3 [unity-text-element.unity-label 6.8 sp] ex. « Neal Maupay »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Fins de contrat »
+
