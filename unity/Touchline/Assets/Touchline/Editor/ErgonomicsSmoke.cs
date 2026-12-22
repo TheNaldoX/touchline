@@ -20,10 +20,10 @@ namespace Touchline.Editor
         static void Capture(string name){var old=RenderTexture.active;RenderTexture.active=target;var t=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);t.ReadPixels(new Rect(0,0,target.width,target.height),0,0);t.Apply();File.WriteAllBytes(Path.Combine(output,name+".png"),t.EncodeToPNG());UnityEngine.Object.DestroyImmediate(t);RenderTexture.active=old;}
         static void Check(string name)
         {
-            var doc=TouchlineApp.Instance.GetComponent<UIDocument>();var root=doc.rootVisualElement;var header=root.Q(className:"header");var content=root.Q(className:"content");
+            var doc=TouchlineApp.Instance.GetComponent<UIDocument>();var root=doc.rootVisualElement;var header=root.Q(className:"kit-header");var content=root.Q(className:"content");
             if(doc.panelSettings.scaleMode!=PanelScaleMode.ConstantPixelSize)throw new Exception("DPI scaling is still enabled");
             if(header.worldBound.height/root.worldBound.height>.24f||content.worldBound.height/root.worldBound.height<.60f)throw new Exception("Shell consumes too much screen: "+name);
-            foreach(var b in root.Q(className:"navigation").Query<Button>().ToList().Where(TouchlineApp.NavigationShown))if(b.worldBound.yMax>root.worldBound.yMax+1||b.worldBound.xMax>root.worldBound.xMax+1||b.worldBound.width<40||b.worldBound.height<43)throw new Exception("Navigation clipped or too small: "+name);
+            foreach(var b in root.Q(className:"kit-nav").Query<Button>().ToList().Where(TouchlineApp.NavigationShown))if(b.worldBound.yMax>root.worldBound.yMax+1||b.worldBound.xMax>root.worldBound.xMax+1||b.worldBound.width<40||b.worldBound.height<43)throw new Exception("Navigation clipped or too small: "+name);
             var next=root.Query<Button>().ToList().First(b=>b.text=="Continuer  →");if(next.worldBound.xMax>root.worldBound.xMax+1)throw new Exception("Continue clipped");
             results.Add("{\"viewport\":\""+name+"\",\"logicalWidth\":"+root.worldBound.width.ToString("0",System.Globalization.CultureInfo.InvariantCulture)+",\"contentPercent\":"+(content.worldBound.height/root.worldBound.height*100).ToString("0",System.Globalization.CultureInfo.InvariantCulture)+"}");
         }

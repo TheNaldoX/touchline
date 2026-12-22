@@ -117,7 +117,7 @@ namespace Touchline
         }
         // Plis légers du maillot (carte de normales dans l'espace UV du maillot, partagée par toutes les tenues) :
         // vagues horizontales à la taille, plis obliques sous les aisselles, anneaux aux manches.
-        const float FoldStrength=3.4f;        // force des normales de plis
+        const float FoldStrength=1.5f;        // force des normales de plis ; 3,4 donnait des bandes sombres en zigzag (periodes 3-5 cm) sur les maillots clairs, visibles sur Fold et en interview
         const float WaistFoldPeriod=.045f,WaistFoldTop=1.16f,WaistFoldBottom=1.0f; // m
         const float ArmpitFoldPeriod=.05f,SleeveFoldPeriod=.03f;                     // m
         static Texture2D folds;static HumanPart foldsFor;

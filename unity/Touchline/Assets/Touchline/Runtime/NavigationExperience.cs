@@ -52,9 +52,8 @@ namespace Touchline
         }
         void FinishPage()
         {
-            ErgoPostBuild();
             bool changed=builtPage!=page;builtPage=page;builtScrollKey=ScrollPageKey;builtScrollFormat=ScrollFormat;var current=content;
-            RestoreScrolls(builtScrollKey);
+            HideRepeatedTitle();RestoreScrolls(builtScrollKey);
             if(changed&&page!="Match")AnimateEntry(current);
         }
         void AnimateEntry(VisualElement element,bool drawer=false)
@@ -66,14 +65,9 @@ namespace Touchline
             IVisualElementScheduledItem animation=null;
             animation=element.schedule.Execute(()=>{float t=Mathf.Clamp01((Time.realtimeSinceStartup-started)/duration),ease=1-Mathf.Pow(1-t,3);element.style.opacity=Mathf.Lerp(.35f,1,ease);if(t>=1)animation?.Pause();}).Every(16);
         }
-        void NavigationButtons(VisualElement brand)
-        {
-            var back=Button(brand,"‹",()=>HistoryStep(false));back.name="history-back";back.tooltip="Écran précédent";back.AddToClassList("history-button");back.SetEnabled(backPages.Count>0);
-            var forward=Button(brand,"›",()=>HistoryStep(true));forward.name="history-forward";forward.tooltip="Écran suivant";forward.AddToClassList("history-button");forward.SetEnabled(forwardPages.Count>0);
-        }
         void ClubDirectory()
         {
-            var panel=Modal("Centre de gestion");panel.AddToClassList("club-directory");var search=new TextField("Rechercher un joueur, un club ou un menu"){name="directory-search"};panel.Add(search);
+            var panel=Modal("Tous les menus");panel.AddToClassList("club-directory");var search=new TextField("Rechercher un joueur, un club ou un menu"){name="directory-search"};panel.Add(search);
             var list=Scroll(panel);list.name="directory-results";
             var groups=Core.MenuCatalog.Groups.Select(g=>(title:g.title.ToUpper(French),g.items)).ToArray(); // mêmes groupes que le menu latéral
             void Entry(VisualElement parent,string id){var button=Button(parent,PageLabel(id),()=>Navigate(id));button.AddToClassList("directory-entry");button.tooltip=DirectoryHint(id);if(id==page)button.AddToClassList("active");}
@@ -82,7 +76,7 @@ namespace Touchline
                 foreach(var group in groups){var matches=group.items.Where(id=>DirectoryMatches(PageLabel(id),query)||DirectoryMatches(DirectoryHint(id),query)).ToArray();if(matches.Length==0)continue;Text(list,group.title,"directory-caption");var row=Row(list,"directory-grid");foreach(var id in matches){Entry(row,id);count++;}}
                 int before=list.childCount;AppendEntityResults(list,query,CloseModal);count+=list.childCount-before;
                 if(count==0)Text(list,"Aucun résultat. Essayez un nom de joueur ou de club, « contrat », « stade » ou « entraînement ».","empty-state");}
-            search.RegisterValueChangedCallback(_=>Populate());Populate();var bottom=Row(panel);Button(bottom,"Menu principal",()=>{CloseModal();ReturnToLaunchMenu();}).name="manager-main-menu";ReportButton(bottom);AnimateEntry(panel,true);
+            search.RegisterValueChangedCallback(_=>Populate());Populate();KeepMenuScroll(list,()=>search.value.Trim().Length>0);var bottom=Row(panel);Button(bottom,"Menu principal",()=>{CloseModal();ReturnToLaunchMenu();}).name="manager-main-menu";ReportButton(bottom);AnimateEntry(panel,true);
         }
         static string DirectoryHint(string id)=>id switch{
             "Histoire du club"=>"Salle des trophées, records, légendes, archive des saisons, cérémonies et palmarès de l’entraîneur",

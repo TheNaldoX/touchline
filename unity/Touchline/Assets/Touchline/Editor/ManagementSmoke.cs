@@ -69,7 +69,7 @@ namespace Touchline.Editor
             var indicator=Root.Q<ScrollView>("manager-dashboard").verticalScroller;
             var thumb=indicator.Q(className:"unity-base-slider__dragger");
             if(indicator.worldBound.width>12||thumb==null||thumb.worldBound.width>8)throw new Exception("Scroll indicator inherits oversized form styling");
-            foreach(var b in Root.Q(className:"navigation").Query<Button>().ToList().Where(TouchlineApp.NavigationShown))if(b.worldBound.width<40||b.worldBound.height<40||b.worldBound.xMin<0||b.worldBound.yMin<0||b.worldBound.xMax>rootBounds.xMax+1||b.worldBound.yMax>rootBounds.yMax+1)throw new Exception("Navigation out of bounds: "+b.text);
+            foreach(var b in Root.Q(className:"kit-nav").Query<Button>().ToList().Where(TouchlineApp.NavigationShown))if(b.worldBound.width<40||b.worldBound.height<40||b.worldBound.xMin<0||b.worldBound.yMin<0||b.worldBound.xMax>rootBounds.xMax+1||b.worldBound.yMax>rootBounds.yMax+1)throw new Exception("Navigation out of bounds: "+b.text);
             foreach(var name in new[]{"manager-next-fixture","manager-decisions"}){var card=Root.Q(name);if(card==null||card.worldBound.width<100||card.worldBound.xMin<0||card.worldBound.xMax>rootBounds.xMax+1)throw new Exception("Dashboard card overflows: "+name);}
             if(Root.Query<Button>(className:"manager-metric").ToList().Count!=4)throw new Exception("Four club indicators required");
         }
