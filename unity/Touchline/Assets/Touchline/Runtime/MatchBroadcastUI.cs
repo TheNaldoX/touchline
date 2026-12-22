@@ -117,7 +117,8 @@ namespace Touchline
                 var player=string.IsNullOrEmpty(e.player)?null:Database.Find(e.player);string name=player==null?"":arena.PlayerSurname(player.id);
                 matchSignalDetail.text=BroadcastClock(e.time,m.SecondsPerMinute)+" · "+(string.IsNullOrEmpty(name)||e.kind=="substitution"?e.text:name+" · "+ClubName(e.side==0?m.home:m.away));matchSignal.EnableInClassList("match-signal-goal",goal);DressMatchSignal(e.kind);
             }
-            bool shown=now<feedbackUntil&&!arena.QuietPresentation;matchSignal.style.display=shown?DisplayStyle.Flex:DisplayStyle.None;
+            bool shown=now<feedbackUntil&&!arena.QuietPresentation&&(!m.finished||feedbackGoal); // coup de sifflet final : plus de bandeau d'action
+            matchSignal.style.display=shown?DisplayStyle.Flex:DisplayStyle.None;
             if(quietSituation!=null&&arena.QuietPresentation)quietSituation.text=QuietSituationText();
             MaybeHalftimeLocker();
         }
