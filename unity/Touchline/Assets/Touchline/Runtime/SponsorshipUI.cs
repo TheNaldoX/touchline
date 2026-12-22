@@ -157,7 +157,7 @@ namespace Touchline
             void Refresh(){
                 draft.amount=amount.value;draft.years=years.intValue;draft.title=title.value;draft.europe=europe.value;draft.survival=survival.value;draft.exclusive=exclusive.value;
                 int count=(title.value>0?1:0)+(europe.value>0?1:0)+(survival.value>0?1:0);
-                clauses.text="Primes et exclusivité ("+count+" prime"+(count>1?"s":"")+(exclusive.value?", exclusivité":"")+")";
+                clauses.text="Primes et exclusivité ("+count+(count>1?" primes)":" prime)"); // libellé court : entier dans le volet droit
                 float r=SponsorMarket.PreviewRisk(d,amount.value,years.intValue,title.value,europe.value,survival.value,exclusive.value,level);
                 amount.SetHint(d.ceiling<=0?null:r<=0?"La marque devrait accepter ces conditions.":"Au-delà de son budget : contre-proposition probable, risque de retrait "+(r*100).ToString("0")+" %.",d.ceiling<=0?null:r<=0?"ok":"warn");}
             amount.RegisterValueChangedCallback(_=>Refresh());years.RegisterValueChangedCallback(_=>Refresh());title.RegisterValueChangedCallback(_=>Refresh());
