@@ -177,7 +177,7 @@ namespace Touchline
             Text(portrait,string.Concat(player.name.Split(' ').Where(s=>s.Length>0).Take(2).Select(s=>s.Substring(0,1))),"prematch-avatar-initials");Text(portrait,"Initiales","prematch-avatar-caption");
             var copy=new VisualElement{name="prematch-player-copy"};copy.AddToClassList("prematch-player-copy");identity.Add(copy);
             Text(copy,player.name,"section-title");
-            Text(copy,(player.age>0?player.age+" ans":"Âge non renseigné")+" · "+(string.IsNullOrEmpty(player.nationality)?"Nationalité non renseignée":player.nationality)+" · Pied : "+PrematchProgramme.PreferredFoot(player),"muted");
+            Text(copy,(player.age>0?player.age+" ans":"Âge non renseigné")+" · "+(string.IsNullOrEmpty(player.nationality)?"Nationalité non renseignée":Core.Career.NationLabel(player.nationality))+" · Pied : "+PrematchProgramme.PreferredFoot(player),"muted");
             Text(introPlayerDetails,(introWithBall?"Avec ballon":"Sans ballon")+" · "+FrenchFootballPositions.Label(slot?.role)+" · Mission "+PrematchProgramme.Duty(slot),"prematch-player-mission");
             Text(introPlayerDetails,"Position de départ et mission prévues. Les déplacements s’adaptent au ballon et aux consignes collectives.","muted");
             portraits??=gameObject.AddComponent<PortraitStore>();portraits.Load(player.id,texture=>{

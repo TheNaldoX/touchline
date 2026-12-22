@@ -41,21 +41,24 @@ namespace Touchline
                 var brandCopy=new VisualElement();brandCopy.AddToClassList("tl-team-copy");brandCopy.style.marginLeft=0;brand.Add(brandCopy);Text(brandCopy,"Touchline","tl-brand-name");Text(brandCopy,Own.name,"tl-brand-club");
                 var search=new TextField{name="nav-search",value=navigationQuery};search.AddToClassList("tl-nav-search");search.textEdition.placeholder="Joueur, contrat, menu…";search.tooltip="Rechercher un joueur, un club ou un menu";nav.Add(search);
                 var list=Scroll(nav);list.AddToClassList("tl-nav-scroll");list.name="nav-list";
-                void Populate(){list.Clear();string query=navigationQuery.Trim();int shown=0;
+                Button activeItem=null;
+                void Populate(){list.Clear();activeItem=null;string query=navigationQuery.Trim();int shown=0;
                     foreach(var group in Core.MenuCatalog.Groups){var matches=group.items.Where(id=>query.Length==0||DirectoryMatches(Core.MenuCatalog.Label(id),query)||DirectoryMatches(PageLabel(id),query)||DirectoryMatches(DirectoryHint(id),query)).ToArray();if(matches.Length==0)continue;
                         Text(list,group.title.ToUpper(French),"tl-nav-caption");
-                        foreach(var item in matches){var id=item;var b=Button(list,Core.MenuCatalog.Label(id),()=>Navigate(id));b.name="manager-nav-"+id;b.AddToClassList("tl-nav-item");b.tooltip=DirectoryHint(id);if(id==page)b.AddToClassList("active");shown++;
+                        foreach(var item in matches){var id=item;var b=Button(list,Core.MenuCatalog.Label(id),()=>Navigate(id));b.name="manager-nav-"+id;b.AddToClassList("tl-nav-item");b.tooltip=DirectoryHint(id);if(id==page){b.AddToClassList("active");activeItem=b;}shown++;
                             int count=NavigationBadge(id);if(count>0){var badge=Text(b,count>99?"99+":count.ToString(),"tl-nav-badge");badge.AddToClassList("manager-nav-badge");badge.pickingMode=PickingMode.Ignore;if(id!="Messages")badge.AddToClassList("tl-tone-orange");if(id=="Messages")b.AddToClassList("unread-nav");}}}
                     int before=list.childCount;AppendEntityResults(list,query);shown+=list.childCount-before;
                     if(shown==0)Text(list,"Aucun résultat. Essayez un nom de joueur ou de club, « contrat », « stade » ou « entraînement ».","tl-nav-empty");}
                 search.RegisterValueChangedCallback(e=>{navigationQuery=e.newValue??"";Populate();});Populate();
+                if(activeItem!=null){var current=activeItem;list.schedule.Execute(()=>{if(current.panel!=null)list.ScrollTo(current);}).StartingIn(NavScrollDelay);} // la page ouverte reste visible entière dans le menu (plus de pastille coupée)
                 var footer=new VisualElement();footer.AddToClassList("tl-nav-footer");nav.Add(footer);ReportButton(footer);Text(footer,"Carrière "+(Career.world?.year??2026)+" · hors connexion","tl-nav-caption");
                 var main=new VisualElement();main.AddToClassList("tl-main");shell.Add(main);
                 var header=Row(main,"header");ShellHeader(header);
                 content=new VisualElement();content.AddToClassList("content");main.Add(content);
             }
         }
-        string navigationQuery="";
+        string navigationQuery="";const long NavScrollDelay=60; // ms : après la mise en page du menu
+
         // En-tête commun : historique, titre de la page, boîte de réception, Continuer.
         void ShellHeader(VisualElement header)
         {
