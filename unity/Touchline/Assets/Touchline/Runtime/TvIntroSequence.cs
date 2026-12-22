@@ -32,7 +32,7 @@ namespace Touchline
         const float TvTitleIn=.45f,TvTitleOut=2.2f,TvBillIn=2.3f,TvBillOut=4.4f,TvHomeIn=4.5f,TvAwayIn=6.9f,TvTeamHold=2.4f,TvKeyIn=9.3f,TvOutro=11.3f;
         const float TvPlayerStagger=.11f;  // entre deux joueurs qui apparaissent sur le terrain (s)
         const float TvWipeStagger=.12f;    // entre deux volets (s)
-        const float TvWipeDuration=1f;     // traversée d'un volet (s)
+        const float TvWipeDuration=.6f;    // traversée d'un volet (s)
         const float TvMaxFrameStep=.1f;    // pas de temps maximal par image (s) : pas de saut après une image lente
         const float TvBackdropOpacity=.97f;
         const float PitchsideBackdropOpacity=.45f; // fond quand le stade 3D est filmé bord terrain derrière le générique
@@ -160,8 +160,8 @@ namespace Touchline
             var wipeColors=new[]{id.secondary,id.accent,id.primary};
             for(int i=0;i<wipeColors.Length;i++){
                 var wipe=new VisualElement{pickingMode=PickingMode.Ignore};wipe.AddToClassList("tv-intro-wipe");TvPaint(wipe,wipeColors[i]);wipe.style.rotate=new Rotate(new Angle(TvWipeAngle,AngleUnit.Degree));tvIntro.Add(wipe);
-                Tw(wipe,TvWipeStagger*i,TvWipeDuration,new Vector2(-260,0),new Vector2(260,0),1,1,1,1,EaseInOutCubic);
-                Tw(wipe,TvOutro+TvWipeStagger*i,TvWipeDuration*.7f,new Vector2(-260,0),new Vector2(260,0),1,1,1,1,EaseInOutCubic);
+                Tw(wipe,TvWipeStagger*i,TvWipeDuration,new Vector2(-560,0),new Vector2(560,0),1,1,1,1,EaseInOutCubic);
+                Tw(wipe,TvOutro+TvWipeStagger*i,TvWipeDuration*.7f,new Vector2(-560,0),new Vector2(560,0),1,1,1,1,EaseInOutCubic);
             }
             // Titre : code, compétition, diffuseur.
             var title=TvLayer("tv-intro-center");
@@ -199,7 +199,7 @@ namespace Touchline
                 TvIn(card,TvKeyIn+.15f+.15f*side,.5f,new Vector2(0,80));TvOut(card,TvOutro,.3f,new Vector2(0,40));
             }
             if(!string.IsNullOrEmpty(d.headToHead)){var h=Text(keys,d.headToHead,"tv-intro-h2h");TvInk(h,id.ink);TvIn(h,TvKeyIn+.6f,.4f,new Vector2(0,40));TvOut(h,TvOutro,.3f,Vector2.zero);}
-            var hint=Text(tvIntro,"Touchez pour passer","tv-intro-hint");TvInk(hint,id.ink);hint.pickingMode=PickingMode.Ignore;Tw(hint,.8f,.4f,Vector2.zero,Vector2.zero,0,.8f,1,1,EaseOutCubic);
+            var hintRow=new VisualElement{pickingMode=PickingMode.Ignore};hintRow.AddToClassList("tv-intro-hint-row");tvIntro.Add(hintRow);var hint=Text(hintRow,"Touchez pour passer","tv-intro-hint");TvInk(hint,id.ink);hint.pickingMode=PickingMode.Ignore;Tw(hint,.8f,.4f,Vector2.zero,Vector2.zero,0,.8f,1,1,EaseOutCubic);
         }
         VisualElement TvLayer(string cls)
         {

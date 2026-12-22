@@ -56,6 +56,7 @@ namespace Touchline.Editor
         static bool FocusedCell=>Path.GetFileName(Output).StartsWith("ui-recruitment-cell-",StringComparison.Ordinal);
         static bool FocusedImmersionFilm=>Path.GetFileName(Output).StartsWith("ui-imm",StringComparison.Ordinal);
         static bool FocusedCups=>Path.GetFileName(Output).StartsWith("ui-coupes",StringComparison.Ordinal);
+        static bool FocusedMatchBugs=>Path.GetFileName(Output).StartsWith("ui-matchbugs",StringComparison.Ordinal);
         static bool FocusedTv=>Path.GetFileName(Output).StartsWith("ui-tv",StringComparison.Ordinal);
         static bool FocusedImmersion=>Path.GetFileName(Output).StartsWith("ui-immersion-focus-",StringComparison.Ordinal);
         const int FocusedStepFrames=3;
@@ -85,6 +86,7 @@ namespace Touchline.Editor
         {
             if(FocusedImmersionFilm)return BuildImmersionFilmSteps();
             if(FocusedTv)return BuildTvIntroSteps();
+            if(FocusedMatchBugs)return BuildMatchBugsSteps();
             if(Path.GetFileName(Output).StartsWith("ui-existing-youth-",StringComparison.Ordinal))return BuildExistingYouthSteps();
             if(Path.GetFileName(Output).StartsWith("ui-transfer-form-",StringComparison.Ordinal))return BuildTransferFormSteps();
             if(Path.GetFileName(Output).StartsWith("ui-free-kick-wait-",StringComparison.Ordinal))return BuildFreeKickWaitSteps();
@@ -1112,13 +1114,23 @@ namespace Touchline.Editor
             audit.AppendLine("Consigne en deux touches validée : pressing "+expected.ToString(CultureInfo.InvariantCulture)+", pause "+paused+", vitesse "+speed.ToString(CultureInfo.InvariantCulture)+", retour au match.");
         }
 
+        // Attend la fin du rendu à chaque image. Sans cela, une étape sans changement d'écran soumet des dizaines d'images d'avance
+        // au rendu logiciel (4 à 6 s chacune) et l'étape suivante reste bloquée 5 à 25 minutes.
+        static Texture2D syncPixel;
+        static void SyncGpu()
+        {
+            if(target==null||!target.IsCreated())return;var previous=RenderTexture.active;RenderTexture.active=target;
+            if(syncPixel==null)syncPixel=new Texture2D(1,1,TextureFormat.RGB24,false);syncPixel.ReadPixels(new Rect(0,0,1,1),0,0);RenderTexture.active=previous;
+        }
+
         static void Tick()
         {
             if(!SessionState.GetBool(Flag,false)||!EditorApplication.isPlaying)return;
             float now=Time.realtimeSinceStartup;if(startedAt<0){startedAt=now;Application.logMessageReceived+=(m,st,t)=>{if(log.Length<200000)log.AppendLine(t+": "+m+(t==LogType.Exception?"\n"+st:""));};}
+            SyncGpu();
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
             if(now-startedAt>(RefonteFilm?RefonteTimeoutSeconds:RunTimeoutSeconds)){Finish("délai dépassé à l'étape "+stage);return;}
-            if(++frames<(RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
+            if(++frames<(RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedMatchBugs?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
             steps??=BuildSteps();
             if(stage<0)stage=0;
             if(stage>=steps.Count){Finish(failures==0?null:failures+" étape(s) en échec");return;}
@@ -1146,6 +1158,31 @@ namespace Touchline.Editor
         // puis quelques captures pliées/dépliées. Le workflow encode tv-*/frame-%04d.jpg en MP4.
         const int TvFilmFps=24; // 24 i/s : un clip tient dans le délai du tournage logiciel (~9 s par image)
         const float TvFilmSeconds=12f;const int TvFilmWidth=1092,TvFilmHeight=984; // moitié de l'écran déplié
+        // Bugs de match signalés (film/ui-matchbugs…) : générique, vestiaire et bandeau du direct aux tailles réelles du
+        // Galaxy Z Fold (déplié 2448×1848, plié 1080×2520, paysage plié 2520×1080).
+        static List<Action> BuildMatchBugsSteps()
+        {
+            var list=new List<Action>();int waited=0;
+            var sizes=new[]{("fold",2448,1848),("plie",1080,2520),("paysage",2520,1080)};
+            list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(2448,1848);Call("FilmStartMatch");});
+            list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;});
+            list.Add(()=>{});list.Add(()=>{});
+            foreach(var s in sizes){var screen=s;foreach(var t in new[]{.35f,1.2f,3.5f}){var time=t;
+                list.Add(()=>Resize(screen.Item2,screen.Item3));list.Add(()=>{});list.Add(()=>Call("TvIntroSeek",time));list.Add(()=>{});
+                list.Add(()=>Capture(screen.Item1+"-generique-"+time.ToString("0.00",CultureInfo.InvariantCulture)));}}
+            foreach(var s in sizes){var screen=s;
+                list.Add(()=>Resize(screen.Item2,screen.Item3));list.Add(()=>Call("FilmLocker"));list.Add(()=>{});list.Add(()=>Call("TvSceneSeek",4f));list.Add(()=>{});
+                list.Add(()=>{Capture(screen.Item1+"-vestiaire");Call("CloseScene",false);});}
+            foreach(var s in sizes){var screen=s;
+                list.Add(()=>{Resize(screen.Item2,screen.Item3);Call("Navigate","Match");});list.Add(()=>{});
+                list.Add(()=>{if(Arena!=null)Arena.Paused=false;});for(int i=0;i<4;i++)list.Add(()=>{});
+                list.Add(()=>{
+                    foreach(var side in new[]{"match-home-club-crest","match-away-club-crest"}){var crest=Root.Q(side);
+                        if(crest==null||crest.Q<Image>()==null)throw new Exception("Écusson réel absent du tableau de score : "+side);}
+                    Capture(screen.Item1+"-direct");});}
+            return list;
+        }
+
         static List<Action> BuildTvIntroSteps()
         {
             var list=new List<Action>();

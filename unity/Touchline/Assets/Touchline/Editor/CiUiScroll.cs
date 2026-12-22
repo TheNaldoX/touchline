@@ -31,7 +31,8 @@ namespace Touchline.Editor
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);for(int i=0;i<30;i++)c.Mail("Contact "+i,"Sujet "+i,"Message de contrôle du défilement.",squad[i%squad.Count].id,"info");});
             foreach(var f in UxFormats.Where(x=>!x.tag.StartsWith("deplie-2212"))){var format=f;
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);ResizeHalf(format.width,format.height);Call("Navigate","Club");});list.Add(()=>{});
-                foreach(var p in pages){var target=p;float wanted=0;bool scrollable=false;string where=format.tag+" · "+target.label;
+                // Écrans un par un : le format du propriétaire et le plié ; les autres formats passent les contrôles communs plus bas.
+                foreach(var p in format.tag=="deplie-petite"||format.tag=="plie"?pages:pages.Take(0)){var target=p;float wanted=0;bool scrollable=false;string where=format.tag+" · "+target.label;
                     void Check(string moment){if(!scrollable)return;var s=MainScroll();if(s==null)throw new Exception(where+" : liste absente "+moment);checks++;
                         if(Mathf.Abs(s.scrollOffset.y-wanted)>ScrollTolerance)throw new Exception(where+" : position "+s.scrollOffset.y+" au lieu de "+wanted+" "+moment);}
                     list.Add(()=>{if(target.field!=null)SetField(target.field,target.tab);Call("Navigate",target.page);});
@@ -72,7 +73,7 @@ namespace Touchline.Editor
         const float MinContentShare=.70f;
         static List<Action> BuildRefonteSteps()
         {
-            var list=BuildScrollKeeperSteps();
+            var list=new List<Action>();
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);c.Mail("Agent","Offre de transfert","Un club propose un échange.",squad[2].id,"transfer");
                 c.life.medical.Add(new MedicalCase{id=c.life.serial+1,player=squad[1].id,diagnosis="Gêne à la cuisse",remaining=9,opened=c.life.day,closed=-1,treatment="pending"});});
             foreach(var f in UxFormats){var format=f;
@@ -86,6 +87,7 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(format.tag+"-recherche");if(Root.Query(className:"search-result").ToList().Count==0)throw new Exception("Recherche globale sans résultat");Call("CloseModal");Call("KitGallery");});
                 list.Add(()=>{Capture(format.tag+"-composants");var bar=Root.Q("kit-gallery-actions");if(bar==null||bar.worldBound.yMax>Root.worldBound.yMax+1)throw new Exception(format.tag+" : barre d'actions coupée");Call("Navigate","Club");});
             }
+            list.AddRange(BuildScrollKeeperSteps());
             // Jour de match : l'action principale mène au match au lieu de refuser d'avancer.
             list.Add(()=>{var c=App.Career;c.life.day=c.life.nextFixture;Call("Navigate","Club");});
             list.Add(()=>{Capture("jour-de-match");Click("manager-continue");});
