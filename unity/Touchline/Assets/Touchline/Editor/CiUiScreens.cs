@@ -300,7 +300,9 @@ namespace Touchline.Editor
         // Pages de l'ergonomie : bureau avec fiche de match et raccourcis, effectif, Direction (7 onglets), Statistiques, fiche joueur (onglets).
         // Messagerie à plat, puces de filtre, effectif touchable et noms cliquables (correctifs UX).
         // Résolutions réelles du Galaxy Z Fold (capture de l'appareil : 2208x1670 déplié) : déplié, plié portrait, plié paysage.
-        static readonly (string tag,int width,int height)[] DeviceScreens={("reel",2208,1670),("plie-reel",904,2316),("paysage",2316,904)};
+        static readonly (string tag,int width,int height)[] DeviceScreens={("victor",2448,1848),("reel",2208,1670),("plie-reel",904,2316),("paysage",2316,904)};
+        // « victor » : fichier de capture réel de l’appareil (2448×1848) avec la taille d’interface « petite », qui garde le menu latéral.
+        static void DeviceResize(string tag,int width,int height){PlayerPrefs.SetInt("interface-size",tag=="victor"?0:1);Resize(width,height);}
         const float MinProfileBodyShare=.5f,MinProfileBodyShareWide=.55f; // part minimale de la hauteur d'écran pour la zone de contenu des onglets
         static float ShareOfScreen(string elementName){var e=Root.Q(elementName);if(e==null)throw new Exception("Zone absente : "+elementName);return e.worldBound.height/Root.worldBound.height;}
         static void RequireShare(string label,string elementName,float minimum)
@@ -312,8 +314,8 @@ namespace Touchline.Editor
         {
             var list=new List<Action>();string playerId=null,clubId=null;
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);playerId=App.Database.players.FirstOrDefault(p=>p.name=="Amine Harit")?.id??App.Database.Squad(c.club)[0].id;clubId=App.Database.clubs.First(x=>x.playable&&x.id!=c.club).id;});
-            foreach(var s in DeviceScreens){var screen=s;bool wide=screen.tag=="reel";float minimum=wide?MinProfileBodyShareWide:MinProfileBodyShare;
-                list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Club");});
+            foreach(var s in DeviceScreens){var screen=s;bool wide=screen.tag=="reel"||screen.tag=="victor";float minimum=wide?MinProfileBodyShareWide:MinProfileBodyShare;
+                list.Add(()=>{DeviceResize(screen.tag,screen.width,screen.height);Call("Navigate","Club");});
                 foreach(var tab in new[]{"Vue d’ensemble","Attributs","Statistiques"}){var t=tab;
                     list.Add(()=>{SetField("profileStartTab",t);App.PlayerProfile(playerId);});
                     list.Add(()=>{Capture(screen.tag+"-fiche-"+t.Replace(" ","-").Replace("’",""));RequireShare("Fiche joueur "+screen.tag+" "+t,"profile-body",minimum);});
@@ -339,14 +341,14 @@ namespace Touchline.Editor
         {
             var list=new List<Action>();string swapIn=null,swapOut=null;
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);});
-            foreach(var s in DeviceScreens){var screen=s;float minimum=screen.tag=="reel"?MinPitchShareWide:screen.tag=="plie-reel"?MinPitchShareNarrow:MinPitchShareLandscape;
+            foreach(var s in DeviceScreens){var screen=s;float minimum=screen.tag=="reel"||screen.tag=="victor"?MinPitchShareWide:screen.tag=="plie-reel"?MinPitchShareNarrow:MinPitchShareLandscape;
                 foreach(var formation in new[]{"4-3-3","4-4-2"}){var f=formation;
-                    list.Add(()=>{Resize(screen.width,screen.height);App.Career.tactic.SetFormation(f);SetField("tacticalTab","Composition");SetField("selectedSlot",9);Call("Navigate","Tactique");});
+                    list.Add(()=>{DeviceResize(screen.tag,screen.width,screen.height);App.Career.tactic.SetFormation(f);SetField("tacticalTab","Composition");SetField("selectedSlot",9);Call("Navigate","Tactique");});
                     list.Add(()=>{Capture(screen.tag+"-compo-"+f);RequireShare("Composition "+screen.tag+" "+f,"tactical-pitch",minimum);RequireNoLabelOverlap("Composition "+screen.tag+" "+f);});
                 }
                 // Flux de remplacement : le premier remplaçant proposé remplace le joueur sélectionné.
                 list.Add(()=>{var first=Root.Query<Button>().ToList().FirstOrDefault(b=>b.name!=null&&b.name.StartsWith("assign-")&&b.enabledSelf);if(first==null)throw new Exception("Aucun bouton Remplacer");swapIn=first.name.Substring("assign-".Length);swapOut=App.Career.lineup[9];
-                    if(first.worldBound.yMax>Root.worldBound.yMax)audit.AppendLine("   AVERTISSEMENT : bouton Remplacer hors de l'écran ("+screen.tag+")");Click(first.name);});
+                    var view=first.GetFirstAncestorOfType<ScrollView>().contentViewport.worldBound;if(first.worldBound.yMax>view.yMax+1||first.worldBound.yMin<view.yMin-1)throw new Exception("Premier bouton Remplacer non visible sans défiler ("+screen.tag+")");Click(first.name);});
                 list.Add(()=>{Capture(screen.tag+"-compo-remplacement");if(App.Career.lineup[9]!=swapIn)throw new Exception("Le remplacement n'a pas eu lieu ("+screen.tag+")");audit.AppendLine("   Remplacement "+swapOut+" -> "+swapIn+" en un toucher sur « Remplacer » : OK");Click("tactics-undo");});
             }
             audit.AppendLine("Parcours ciblé : composition 4-3-3 et 4-4-2 aux résolutions réelles du Fold (terrain, étiquettes, remplacement en deux touches).");return list;

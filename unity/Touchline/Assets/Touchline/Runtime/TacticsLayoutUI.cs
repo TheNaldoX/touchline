@@ -54,18 +54,30 @@ namespace Touchline
             if(tacticalTab=="Adjoint"){var advice=Scroll(content);Heading(advice,"Lecture de votre adjoint");TacticalAdvicePanel(advice);var fold=advice.Q<Foldout>();if(fold!=null)fold.value=true;TacticsInsight(advice);return;}
             if(tacticalTab=="Phases"){PhasesTab();return;}if(tacticalTab=="Rôles"){RolesTab();return;}if(tacticalTab=="Coups arrêtés"){SetPiecesTab();return;}if(tacticalTab=="Plans"){PlansTab();return;}
             if(tacticalTab!="Composition"){TacticalInstructions();return;}
-            var toolbar=Row(content,"tactics-tools");toolbar.AddToClassList("tac-tools");
-            Text(toolbar,CompositionSummary(),"muted").name="tactics-summary";
-            if(Career.match==null){var undo=Button(toolbar,"Annuler",()=>{if(lineupUndo==null)return;Career.lineup=lineupUndo;lineupUndo=null;SaveSoon();Build();});undo.name="tactics-undo";undo.SetEnabled(lineupUndo!=null);Button(toolbar,"Onze conseillé",()=>{lineupUndo=(string[])Career.lineup.Clone();Career.lineup=Core.Career.Select(Database,Career.club,Career.tactic);SaveSoon();Build();}).name="tactics-advised";}
             var side=TacticsWorkspace(true,false,false);
             // Flux de remplacement : 1) toucher un joueur sur le terrain (bandeau ci-dessous), 2) toucher « Remplacer » sur le remplaçant voulu.
             SelectionBanner(side);PendingChanges(side);
             var filterRow=Row(side,"tac-filter-row");
-            var filter=new TextField("Rechercher"){value=benchSearch,name="tactics-bench-search",tooltip="Rechercher un joueur, avec ou sans accents"};filterRow.Add(filter);filter.RegisterValueChangedCallback(e=>{benchSearch=e.newValue;PopulateTacticalBench();});
+            var filter=new TextField{value=benchSearch,name="tactics-bench-search",tooltip="Rechercher un joueur, avec ou sans accents"};filter.textEdition.placeholder="Rechercher un joueur";filterRow.Add(filter);filter.RegisterValueChangedCallback(e=>{benchSearch=e.newValue;PopulateTacticalBench();});
             var all=new Toggle("Avec les titulaires"){value=includeStarters,name="tactics-include-starters",tooltip="Inclure les titulaires pour permuter deux joueurs du onze"};filterRow.Add(all);all.RegisterValueChangedCallback(e=>{includeStarters=e.newValue;PopulateTacticalBench();});
             benchList=new VisualElement();benchList.AddToClassList("tac-bench-list");side.Add(benchList);PopulateTacticalBench();
+            var toolbar=Row(side,"tactics-tools");toolbar.AddToClassList("tac-tools");
+            Text(toolbar,CompositionSummary(),"muted").name="tactics-summary";
+            if(Career.match==null)Button(toolbar,"Onze conseillé",()=>{lineupUndo=(string[])Career.lineup.Clone();Career.lineup=Core.Career.Select(Database,Career.club,Career.tactic);SaveSoon();Build();}).name="tactics-advised";
             var detail=new Foldout{text="Rôle, mission et consigne du joueur",value=false,name="tactics-player-detail"};side.Add(detail);SelectedPlayerCard(detail);
             TacticsSystemCard(side);
+            CompositionFullHeight(side);
+        }
+
+        // Composition : le terrain prend toute la hauteur de la page ; titre, système, onglets passent en tête de la colonne de droite.
+        // La rangée d'accès rapide du bas est masquée : elle prenait la place du terrain.
+        void CompositionFullHeight(VisualElement side)
+        {
+            var quick=root.Q("quick-bar");if(quick!=null)quick.style.display=DisplayStyle.None;
+            if(root.ClassListContains("narrow"))return;
+            var workspace=content.Q(className:"tac-workspace");if(workspace==null)return;
+            workspace.AddToClassList("tac-composition");
+            int index=0;foreach(var above in content.Children().TakeWhile(c=>c!=workspace).ToList())((ScrollView)side).Insert(index++,above);
         }
 
         // Résumé d'une ligne du onze : remplace le bandeau de cinq statistiques sur la composition.
@@ -82,7 +94,8 @@ namespace Touchline
             var selected=Database.Find(Lineup[selectedSlot]);var slot=Career.tactic.withoutBall[selectedSlot];
             var card=Card(side,"tac-banner");card.name="tactics-selection";var head=Row(card,"tac-selected-head");var info=new VisualElement();info.AddToClassList("tac-grow");head.Add(info);
             Text(info,"Remplacer · "+FrenchFootballPositions.Short(slot.role)+" "+selected.name,"section-title").name="tactics-selected-name";
-            Text(info,"Note "+Mathf.RoundToInt(selected.rating)+" · "+PlayerFitness(selected).ToString("0")+" % de condition · touchez un autre joueur du terrain pour changer de poste","muted");
+            Text(info,"Note "+Mathf.RoundToInt(selected.rating)+" · "+PlayerFitness(selected).ToString("0")+" % · touchez le terrain pour changer","muted");
+            if(Career.match==null){var undo=Button(head,"Annuler",()=>{if(lineupUndo==null)return;Career.lineup=lineupUndo;lineupUndo=null;SaveSoon();Build();});undo.name="tactics-undo";undo.AddToClassList("tac-pill");undo.SetEnabled(lineupUndo!=null);}
             Button(head,"Fiche",()=>PlayerProfile(selected.id)).AddToClassList("tac-pill");
             if(!string.IsNullOrEmpty(tacticalFeedback)){var feedback=Text(card,tacticalFeedback,"tactics-feedback");feedback.name="tactics-assignment-feedback";}
         }
