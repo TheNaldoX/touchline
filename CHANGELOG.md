@@ -6,6 +6,7 @@ Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-a
 
 ## Récent
 - Refonte UI, lot B (`feat/ux-effectif`) : Effectif (outils sur une ligne, filtres entiers en plié, volet détail avec Fiche, Prolonger, Discuter, Comparer), fiche joueur en 5 onglets avec Précédent / Suivant et Sources en lien, fins de contrat en lignes triées avec « Prolonger » ; test `film/ui-refonte-effectif-*`.
+- Bugs de match 3 (`fix/match-bugs-3`, constats QA) : en plié, barre du direct sur une ligne pendant le replay et la célébration (libellé « Passer ») ; célébration : joueurs écartés les uns des autres et de la caméra.
 - Refonte UI, socle (`feat/ux-refonte-2`) : rail de navigation (déplié, paysage) ou barre du bas (plié), en-tête compact, loupe partout, accueil « À faire aujourd'hui », action « Au match » le jour J, composants `Runtime/UI/Kit`, styles `Resources/UI/Kit.uss`, `docs/UI_REFONTE.md` et `docs/UI_MIGRATION.md` ; test `film/ui-refonte-*`.
 - Animation match (`fix/perf-match-2`) : jambe de frappe qui ne reste plus tendue, plis des maillots atténués (bandes sombres), tenue claire de l'interview, une seule sauvegarde au coup de sifflet final.
 - Bugs de match 2 (`fix/match-bugs-2`, constats QA) : écran plié, plan de coupe proche pour écarter la dalle grise devant la caméra ; titre d'état sur sa propre ligne ; bandeau d'action masqué au coup de sifflet final ; fond du générique bord terrain opaque (plus de superposition avec le direct) ; écusson au-dessus du nom en plié ; `MatchLogoTests` exclu de tools/CoreTests.
