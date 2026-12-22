@@ -86,7 +86,7 @@ namespace Touchline
         {
             var row=Row(parent,"stat-row");if(header)row.AddToClassList("stat-head");Text(row,label,"stat-name");
             string[] cells=header?new[]{"M","Min","B","PD","Note"}:new[]{r.apps.ToString(),r.minutes>0?r.minutes.ToString():"-",r.goals.ToString(),r.assists.ToString(),r.apps>0?r.Rating.ToString("0.0",French):"-"};
-            foreach(var cell in cells)Text(row,cell,"stat-cell");
+            for(int i=0;i<cells.Length;i++){var cell=Text(row,cells[i],"stat-cell");if(i==1)cell.AddToClassList("stat-minutes");}
         }
     }
 }
