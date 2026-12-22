@@ -56,14 +56,14 @@ namespace Touchline
         string InboxSummary()=>Career.life.messages.Count(m=>!m.read)+" non lu(s) · "+Career.life.messages.Count(Career.MessageNeedsDecision)+" message(s) liés à une décision";
         void InboxWorkspace()
         {
-            content.AddToClassList("inbox-page");var title=Row(content,"inbox-titlebar");Heading(title,"Messagerie");
+            content.AddToClassList("inbox-page");var body=Scroll(content);body.name="inbox-workspace";var title=Row(body,"inbox-titlebar");Heading(title,"Messagerie");
             Text(title,InboxSummary(),"inbox-summary").name="inbox-summary";
-            var tools=Row(content,"inbox-toolbar");var directActions=Row(tools,"inbox-direct-actions");PlayerManagementButton(directActions,"Contacter un joueur",ContactPicker).AddToClassList("primary");
+            var tools=Row(body,"inbox-toolbar");var directActions=Row(tools,"inbox-direct-actions");PlayerManagementButton(directActions,"Contacter un joueur",ContactPicker).AddToClassList("primary");
             var markAll=Button(directActions,"Tout marquer comme lu",()=>{var unread=Career.life.messages.Where(m=>!m.read).ToArray();if(unread.Length==0)return;foreach(var m in unread)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();Toast(unread.Length+" message(s) marqué(s) lu(s)");});markAll.name="inbox-mark-all-read";markAll.AddToClassList("inbox-action-button");
             markAll.tooltip="Marque tous les messages lus. Une décision attendue reste à traiter jusqu’à votre choix.";
-            var chipScroll=new ScrollView(ScrollViewMode.Horizontal){name="inbox-primary-filters"};chipScroll.AddToClassList("inbox-chips");chipScroll.verticalScrollerVisibility=ScrollerVisibility.Hidden;chipScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;content.Add(chipScroll);
-            var searchRow=Row(content,"inbox-search-row");var search=new TextField("Recherche"){value=inboxSearch,name="inbox-search",tooltip="Contact, sujet ou texte du message"};search.AddToClassList("inbox-search-field");searchRow.Add(search);
-            var body=Scroll(content);body.name="inbox-workspace";var list=new VisualElement();list.name="inbox-thread-list";body.Add(list);
+            var chipScroll=new ScrollView(ScrollViewMode.Horizontal){name="inbox-primary-filters"};chipScroll.AddToClassList("inbox-chips");chipScroll.verticalScrollerVisibility=ScrollerVisibility.Hidden;chipScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;body.Add(chipScroll);
+            var searchRow=Row(body,"inbox-search-row");var search=new TextField("Recherche"){value=inboxSearch,name="inbox-search",tooltip="Contact, sujet ou texte du message"};search.AddToClassList("inbox-search-field");searchRow.Add(search);
+            var list=new VisualElement();list.name="inbox-thread-list";body.Add(list);
             if(!InboxChips.Contains(inboxFilter))inboxFilter="Tous";
             var chipButtons=new List<Button>();
             void Chips(){foreach(var b in chipButtons)b.EnableInClassList("active",(string)b.userData==inboxFilter);}

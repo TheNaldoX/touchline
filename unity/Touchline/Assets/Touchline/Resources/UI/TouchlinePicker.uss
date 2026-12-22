@@ -1,0 +1,10 @@
+/* Liste de choix commune (remplace le menu natif blanc des DropdownField), voir PickerSheetUI.cs. */
+.pick-backdrop { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(6,10,20,.74); align-items: center; justify-content: center; }
+.pick-backdrop.pick-bottom { justify-content: flex-end; }
+.pick-sheet { background-color: #151E36; border-width: 1px; border-color: #34426A; border-radius: 18px; padding: 10px 10px 8px 10px; width: 60%; min-width: 340px; max-width: 560px; max-height: 82%; flex-shrink: 1; }
+.pick-bottom .pick-sheet { width: 100%; max-width: none; min-width: 0; max-height: 72%; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.pick-title { font-size: 14px; color: #8C98B4; white-space: normal; margin: 4px 10px 8px 10px; }
+.pick-list { flex-grow: 0; flex-shrink: 1; min-height: 96px; }
+.pick-item { min-height: 52px; margin: 2px 0; padding: 8px 16px; -unity-text-align: middle-left; white-space: normal; font-size: 17px; background-color: rgba(0,0,0,0); border-width: 0; color: #E8EDF7; }
+.pick-item.active { background-color: #1D2848; color: #DDF98A; }
+.pick-cancel { min-height: 52px; margin: 6px 0 0 0; }

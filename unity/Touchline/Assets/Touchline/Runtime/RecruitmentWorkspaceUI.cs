@@ -34,7 +34,7 @@ namespace Touchline
             // Déplié : recherche et liste à gauche, fiche compacte du joueur touché à droite. Plié : une colonne, la fiche s'ouvre en fenêtre.
             VisualElement host=content,detail=null;
             if(!compact){var (main,aside)=SplitColumns(content,"recruit-market");main.parent.AddToClassList("recruit-market-split");host=main;detail=aside;detail.AddToClassList("recruit-detail");}
-            var toolbar=Row(host,"recruit-toolbar");var searchTools=Row(toolbar,"recruit-search-tools");var field=new TextField("Nom"){value=recruitSearch,name="recruit-search",tooltip="Rechercher un joueur par son nom"};searchTools.Add(field);
+            var toolbar=Row(host,"recruit-toolbar");var searchTools=Row(toolbar,"recruit-search-tools");var field=new TextField{value=recruitSearch,name="recruit-search",tooltip="Rechercher un joueur par son nom"};field.textEdition.placeholder="Rechercher un joueur par son nom";searchTools.Add(field);
             var clear=Button(searchTools,"Effacer",()=>{field.value="";});clear.name="recruit-clear";
             Button(searchTools,"Réinitialiser",ResetRecruitmentFilters).name="recruit-reset";
             var filters=Row(toolbar,"recruit-filters");
@@ -117,7 +117,9 @@ namespace Touchline
             int knowledge=Career.Knowledge(p.id);var report=knowledge>=40?Career.ScoutReportCard(Database,p.id,CachedRecruitmentOverview()):null;bool followed=Career.shortlist.Contains(p.id);bool known=report!=null&&report.ability.known;
             // Les informations défilent, les actions restent visibles : sur peu de hauteur, la carte écrasait ses lignes les unes sur les autres.
             card.AddToClassList("kit-detail-card");var actionsHost=card;card=Scroll(actionsHost);card.name="recruit-detail-scroll";card.AddToClassList("kit-detail-body");
-            var head=Row(card,"tl-detail-head");Text(head,string.Concat(p.name.Split(' ').Where(x=>x.Length>0).Take(2).Select(x=>x.Substring(0,1))),"tl-avatar");
+            var head=Row(card,"tl-detail-head");var avatar=new VisualElement();avatar.AddToClassList("tl-avatar");avatar.AddToClassList("tl-avatar-photo");head.Add(avatar);Text(avatar,string.Concat(p.name.Split(' ').Where(x=>x.Length>0).Take(2).Select(x=>x.Substring(0,1))),"tl-avatar-initials");
+            var avatarPhoto=new Image{scaleMode=ScaleMode.ScaleAndCrop};avatarPhoto.AddToClassList("tl-avatar-image");avatarPhoto.style.display=DisplayStyle.None;avatar.Add(avatarPhoto);
+            portraits??=gameObject.AddComponent<PortraitStore>();portraits.Load(p.id,texture=>{if(texture==null||avatar.panel==null)return;avatarPhoto.image=texture;avatarPhoto.style.display=DisplayStyle.Flex;avatar.Q<Label>().style.display=DisplayStyle.None;});
             var who=new VisualElement();who.AddToClassList("tl-item-copy");head.Add(who);Text(who,p.age+" ans · "+FrenchFootballPositions.PlayerLabel(p),"tl-row-title");Text(who,ClubName(p.team)+(GeneratedWorld.IsGenerated(p.team)?" (fictif)":"")+" · "+Core.Career.NationLabel(p.nationality),"tl-row-sub");
             Badge(actionsHost.Q(className:"tl-section-head"),known?"Note "+report.grade:knowledge>=40?"Partiel":"À observer",known?ToneLime:knowledge>=40?ToneBlue:ToneNeutral);
             Meter(card,"Connaissance",knowledge/100f,knowledge+" %",knowledge>=90?ToneLime:knowledge>=40?ToneBlue:ToneOrange);

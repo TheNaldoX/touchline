@@ -50,7 +50,7 @@ namespace Touchline
                 var socks=new VisualElement();socks.style.width=56;socks.style.height=12;socks.style.marginTop=3;socks.style.backgroundColor=Hex(k.socks);col.Add(socks);
                 var l=new Label(label);l.AddToClassList("muted");col.Add(l);}
             One("Domicile",kits.home);One("Extérieur",kits.away);One("Third",kits.third);One("Gardien",kits.goalkeeper);
-            Text(card,string.IsNullOrEmpty(kits.source)?"":"Source : "+kits.source,"footnote");
+            Text(card,string.IsNullOrEmpty(kits.source)?"":"Source : "+PublicSource(kits.source),"footnote");
         }
         // Motif dessiné par bandes de couleur secondaire (rendu indicatif, pas une reproduction du maillot officiel).
         static void KitPattern(VisualElement shirt,KitSpec k)
