@@ -1,0 +1,715 @@
+## deplie-calendrier · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 19 · < 48 dp : 19 · textes 40 · < 12 sp : 37 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Au match  → » 69×27 dp
+   petit bouton ×1 « Organiser un stage » 81×27 dp
+   petit bouton ×1 « Proposer un amical » 82×27 dp
+   petit bouton ×1 « Revoir le tirage · Coupe de France · Tour 1 » 365×25 dp
+   petit bouton ×1 « Calendrier » 59×27 dp
+   petit bouton ×1 « Préparation » 63×27 dp
+   petit bouton ×1 « ‹ » 27×27 dp
+   petit bouton ×1 « › » 27×27 dp
+   petit bouton ×1 « Aujourd’hui » 47×27 dp
+   petit texte ×2 [unity-text-element.unity-base-popup-field__text 7.3 sp] ex. « Marseille »
+   petit texte ×3 [unity-text-element.unity-button 6.7 sp] ex. « Organiser un stage »
+   petit texte ×4 [unity-text-element.unity-button 8.4 sp] ex. « Au match  → »
+   petit texte ×1 [unity-text-element.unity-label 10.6 sp] ex. « septembre 2026 »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Calendrier »
+   petit texte ×18 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.8 sp] ex. « Aujourd’hui · vendredi 11 septembre »
+   petit texte ×6 [unity-text-element.unity-label 8.4 sp] ex. « aujourd’hui »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Tirages au sort »
+
+## deplie-preparation · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 16 · < 48 dp : 16 · textes 33 · < 12 sp : 31 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Au match  → » 69×27 dp
+   petit bouton ×1 « Organiser un stage » 81×27 dp
+   petit bouton ×1 « Proposer un amical » 82×27 dp
+   petit bouton ×1 « Revoir le tirage · Coupe de France · Tour 1 » 365×25 dp
+   petit bouton ×1 « Calendrier » 59×27 dp
+   petit bouton ×1 « Préparation » 63×27 dp
+   petit texte ×2 [unity-text-element.unity-button 6.7 sp] ex. « Organiser un stage »
+   petit texte ×4 [unity-text-element.unity-button 8.4 sp] ex. « Au match  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Calendrier »
+   petit texte ×17 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.8 sp] ex. « Aujourd’hui · vendredi 11 septembre »
+   petit texte ×5 [unity-text-element.unity-label 8.4 sp] ex. « aujourd’hui »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Tirages au sort »
+
+## deplie-avant-match · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 16 · < 48 dp : 16 · textes 22 · < 12 sp : 20 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Composition » 69×25 dp
+   petit bouton ×1 « Conférence » 66×25 dp
+   petit bouton ×1 « Entrer sur le terrain » 105×25 dp
+   petit bouton ×1 « Déléguer à l’adjoint » 95×25 dp
+   petit bouton ×1 « Match rapide » 71×25 dp
+   petit texte ×6 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Match »
+   petit texte ×11 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.0 sp] ex. « 11 sept. 2026 · Roazhon Park »
+
+## deplie-petite-calendrier · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 26 · < 48 dp : 26 · textes 57 · < 12 sp : 55 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Au match  → » 62×24 dp
+   petit bouton ×1 « Organiser un stage » 72×24 dp
+   petit bouton ×1 « Proposer un amical » 72×24 dp
+   petit bouton ×1 « Revoir le tirage · Coupe de France · Tour 1 » 376×22 dp
+   petit bouton ×1 « Calendrier » 53×24 dp
+   petit bouton ×1 « Préparation » 58×24 dp
+   petit bouton ×1 « ‹ » 24×24 dp
+   petit bouton ×1 « › » 24×24 dp
+   petit bouton ×1 « Aujourd’hui » 42×24 dp
+   petit bouton ×1 « 1 /  » 31×26 dp
+   petit bouton ×1 « 2 /  » 31×26 dp
+   petit bouton ×1 « 3 /  » 31×26 dp
+   petit bouton ×1 « 4 /  » 31×26 dp
+   petit bouton ×1 « 5 /  » 31×26 dp
+   petit bouton ×1 « 6 / Match » 31×26 dp
+   petit texte ×2 [unity-text-element.unity-base-popup-field__text 6.6 sp] ex. « Marseille »
+   petit texte ×9 [unity-text-element.unity-button 6.1 sp] ex. « Organiser un stage »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Au match  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Calendrier »
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Le calendrier du football »
+   petit texte ×27 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 7.1 sp] ex. « Aujourd’hui · vendredi 11 septembre »
+   petit texte ×6 [unity-text-element.unity-label 7.6 sp] ex. « aujourd’hui »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Tirages au sort »
+   petit texte ×1 [unity-text-element.unity-label 9.1 sp] ex. « › »
+   petit texte ×1 [unity-text-element.unity-label 9.6 sp] ex. « septembre 2026 »
+
+## deplie-petite-preparation · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 16 · < 48 dp : 16 · textes 39 · < 12 sp : 37 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Au match  → » 62×24 dp
+   petit bouton ×1 « Organiser un stage » 72×24 dp
+   petit bouton ×1 « Proposer un amical » 72×24 dp
+   petit bouton ×1 « Revoir le tirage · Coupe de France · Tour 1 » 376×22 dp
+   petit bouton ×1 « Calendrier » 53×24 dp
+   petit bouton ×1 « Préparation » 58×24 dp
+   petit texte ×2 [unity-text-element.unity-button 6.1 sp] ex. « Organiser un stage »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Au match  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Calendrier »
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Le calendrier du football »
+   petit texte ×19 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 7.1 sp] ex. « Aujourd’hui · vendredi 11 septembre »
+   petit texte ×5 [unity-text-element.unity-label 7.6 sp] ex. « aujourd’hui »
+   petit texte ×2 [unity-text-element.unity-label 8.1 sp] ex. « Tirages au sort »
+
+## deplie-petite-avant-match · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 16 · < 48 dp : 16 · textes 22 · < 12 sp : 20 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Composition » 62×22 dp
+   petit bouton ×1 « Conférence » 59×22 dp
+   petit bouton ×1 « Entrer sur le terrain » 95×22 dp
+   petit bouton ×1 « Déléguer à l’adjoint » 86×22 dp
+   petit bouton ×1 « Match rapide » 64×22 dp
+   petit texte ×6 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Match »
+   petit texte ×11 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 8.1 sp] ex. « 11 sept. 2026 · Roazhon Park »
+
+## plie-calendrier · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 16 · textes 47 · < 12 sp : 47 · plus petit texte 5.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Au match  → » 59×24 dp
+   petit bouton ×1 « Organiser un stage » 85×24 dp
+   petit bouton ×1 « Proposer un amical » 86×24 dp
+   petit bouton ×1 « Revoir le tirage · Coupe de France · Tour 1 » 158×22 dp
+   petit bouton ×1 « Calendrier » 53×24 dp
+   petit bouton ×1 « Préparation » 57×24 dp
+   petit bouton ×1 « #calendar-next-w2026-28 » 162×37 dp
+   petit bouton ×1 « #calendar-next-w2026-12126 » 162×45 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×2 [unity-text-element.unity-base-popup-field__text 6.5 sp] ex. « Marseille »
+   petit texte ×2 [unity-text-element.unity-button 6.0 sp] ex. « Organiser un stage »
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Au match  → »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Le calendrier du football »
+   petit texte ×3 [unity-text-element.unity-label 5.0 sp] ex. « V »
+   petit texte ×20 [unity-text-element.unity-label 6.0 sp] ex. « ven. 11 sept. »
+   petit texte ×1 [unity-text-element.unity-label 6.5 sp] ex. « Notre forme »
+   petit texte ×4 [unity-text-element.unity-label 7.0 sp] ex. « Aujourd’hui · vendredi 11 septembre »
+   petit texte ×6 [unity-text-element.unity-label 7.5 sp] ex. « aujourd’hui »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « Tirages au sort »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « Calendrier »
+
+## plie-preparation · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 14 · < 48 dp : 14 · textes 37 · < 12 sp : 35 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Au match  → » 59×24 dp
+   petit bouton ×1 « Organiser un stage » 85×24 dp
+   petit bouton ×1 « Proposer un amical » 86×24 dp
+   petit bouton ×1 « Revoir le tirage · Coupe de France · Tour 1 » 158×22 dp
+   petit bouton ×1 « Calendrier » 53×24 dp
+   petit bouton ×1 « Préparation » 57×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×2 [unity-text-element.unity-button 6.0 sp] ex. « Organiser un stage »
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Au match  → »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Le calendrier du football »
+   petit texte ×17 [unity-text-element.unity-label 6.0 sp] ex. « ven. 11 sept. »
+   petit texte ×3 [unity-text-element.unity-label 7.0 sp] ex. « Aujourd’hui · vendredi 11 septembre »
+   petit texte ×5 [unity-text-element.unity-label 7.5 sp] ex. « aujourd’hui »
+   petit texte ×2 [unity-text-element.unity-label 8.0 sp] ex. « Tirages au sort »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Calendrier »
+
+## plie-avant-match · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 14 · < 48 dp : 14 · textes 20 · < 12 sp : 19 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Composition » 62×22 dp
+   petit bouton ×1 « Conférence » 59×22 dp
+   petit bouton ×1 « Entrer sur le terrain » 94×22 dp
+   petit bouton ×1 « Déléguer à l’adjoint » 86×22 dp
+   petit bouton ×1 « Match rapide » 64×22 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.5 sp] ex. « Stade Rennais / contre Marseille »
+   petit texte ×9 [unity-text-element.unity-label 6.0 sp] ex. « ven. 11 sept. »
+   petit texte ×2 [unity-text-element.unity-label 8.0 sp] ex. « 11 sept. 2026 · Roazhon Park »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Match »
+
+## paysage-calendrier · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 16 · < 48 dp : 16 · textes 26 · < 12 sp : 26 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Au match  → » 47×18 dp
+   petit bouton ×1 « Organiser un stage » 54×18 dp
+   petit bouton ×1 « Proposer un amical » 55×18 dp
+   petit bouton ×1 « Revoir le tirage · Coupe de France · Tour 1 » 412×17 dp
+   petit bouton ×1 « Calendrier » 40×18 dp
+   petit bouton ×1 « Préparation » 43×18 dp
+   petit texte ×2 [unity-text-element.unity-base-popup-field__text 4.9 sp] ex. « Marseille »
+   petit texte ×2 [unity-text-element.unity-button 4.5 sp] ex. « Organiser un stage »
+   petit texte ×4 [unity-text-element.unity-button 5.6 sp] ex. « Au match  → »
+   petit texte ×12 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « vendredi 11 septembre 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Aujourd’hui · vendredi 11 septembre »
+   petit texte ×1 [unity-text-element.unity-label 5.6 sp] ex. « Forme et prochains matchs »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Tirages au sort »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Calendrier »
+   petit texte ×1 [unity-text-element.unity-label 8.3 sp] ex. « Le calendrier du football »
+
+## paysage-preparation · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 16 · < 48 dp : 16 · textes 23 · < 12 sp : 23 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Au match  → » 47×18 dp
+   petit bouton ×1 « Organiser un stage » 54×18 dp
+   petit bouton ×1 « Proposer un amical » 55×18 dp
+   petit bouton ×1 « Revoir le tirage · Coupe de France · Tour 1 » 412×17 dp
+   petit bouton ×1 « Calendrier » 40×18 dp
+   petit bouton ×1 « Préparation » 43×18 dp
+   petit texte ×2 [unity-text-element.unity-button 4.5 sp] ex. « Organiser un stage »
+   petit texte ×4 [unity-text-element.unity-button 5.6 sp] ex. « Au match  → »
+   petit texte ×11 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « vendredi 11 septembre 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Aujourd’hui · vendredi 11 septembre »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Tirages au sort »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Calendrier »
+   petit texte ×1 [unity-text-element.unity-label 8.3 sp] ex. « Le calendrier du football »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Préparer le groupe »
+
+## paysage-avant-match · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 16 · < 48 dp : 16 · textes 22 · < 12 sp : 22 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Composition » 47×17 dp
+   petit bouton ×1 « Conférence » 45×17 dp
+   petit bouton ×1 « Entrer sur le terrain » 72×17 dp
+   petit bouton ×1 « Déléguer à l’adjoint » 65×17 dp
+   petit bouton ×1 « Match rapide » 49×17 dp
+   petit texte ×6 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « vendredi 11 septembre 2026 · Marseille »
+   petit texte ×2 [unity-text-element.unity-label 6.0 sp] ex. « 11 sept. 2026 · Roazhon Park »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Match »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Stade Rennais / contre Marseille »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Le rendez-vous »
+
+## deplie-direct · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 12 · < 48 dp : 12 · textes 22 · < 12 sp : 21 · plus petit texte 6.2 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 86×27 dp
+   petit bouton ×1 « ×1 » 28×27 dp
+   petit bouton ×1 « Noms : ballon » 71×27 dp
+   petit bouton ×1 « Prudente » 136×27 dp
+   petit bouton ×1 « Équilibrée » 136×27 dp
+   petit bouton ×1 « Offensive » 136×27 dp
+   petit bouton ×1 « Reprendre » 76×27 dp
+   petit bouton ×1 « Consignes » 77×27 dp
+   petit bouton ×1 « Banc » 55×27 dp
+   petit bouton ×1 « Analyse » 66×27 dp
+   petit bouton ×1 « Options du match » 104×27 dp
+   petit bouton ×1 « Bureau » 63×27 dp
+   petit texte ×6 [unity-text-element.unity-button 7.8 sp] ex. « Vue : Temps forts »
+   petit texte ×6 [unity-text-element.unity-button 8.4 sp] ex. « Reprendre »
+   petit texte ×2 [unity-text-element.unity-label 6.2 sp] ex. « L1 »
+   petit texte ×3 [unity-text-element.unity-label 6.7 sp] ex. « EN PAUSE · Frappe »
+   petit texte ×1 [unity-text-element.unity-label 7.3 sp] ex. « Mentalité »
+   petit texte ×1 [unity-text-element.unity-label 7.8 sp] ex. « Remise en touche. »
+   petit texte ×2 [unity-text-element.unity-label 9.0 sp] ex. « Stade Rennais »
+
+## deplie-consignes · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 23 · < 48 dp : 23 · textes 40 · < 12 sp : 38 · plus petit texte 6.2 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 86×27 dp
+   petit bouton ×1 « ×1 » 28×27 dp
+   petit bouton ×1 « Noms : ballon » 71×27 dp
+   petit bouton ×1 « Prudente » 136×27 dp
+   petit bouton ×1 « Équilibrée » 136×27 dp
+   petit bouton ×1 « Offensive » 136×27 dp
+   petit bouton ×1 « Reprendre » 76×27 dp
+   petit bouton ×1 « Consignes » 77×27 dp
+   petit bouton ×1 « Banc » 55×27 dp
+   petit bouton ×1 « Analyse » 66×27 dp
+   petit bouton ×1 « Options du match » 104×27 dp
+   petit bouton ×1 « Bureau » 63×27 dp
+   petit bouton ×1 « Fermer » 47×28 dp
+   petit bouton ×1 « Composition et rôles » 379×28 dp
+   petit bouton ×1 « Mesuré » 117×28 dp
+   petit bouton ×1 « Normal » 117×28 dp
+   petit bouton ×1 « Intense » 117×28 dp
+   petit bouton ×1 « Basse » 115×28 dp
+   petit bouton ×1 « Médiane » 120×28 dp
+   petit bouton ×1 « Haute » 115×28 dp
+   petit bouton ×1 « Étroite » 116×28 dp
+   petit bouton ×1 « Normale » 119×28 dp
+   petit bouton ×1 « Large » 115×28 dp
+   petit texte ×9 [unity-text-element.unity-button 7.3 sp] ex. « Mesuré »
+   petit texte ×6 [unity-text-element.unity-button 7.8 sp] ex. « Vue : Temps forts »
+   petit texte ×8 [unity-text-element.unity-button 8.4 sp] ex. « Reprendre »
+   petit texte ×2 [unity-text-element.unity-label 6.2 sp] ex. « L1 »
+   petit texte ×3 [unity-text-element.unity-label 6.7 sp] ex. « EN PAUSE · Frappe »
+   petit texte ×1 [unity-text-element.unity-label 7.3 sp] ex. « Mentalité »
+   petit texte ×4 [unity-text-element.unity-label 7.8 sp] ex. « Remise en touche. »
+   petit texte ×2 [unity-text-element.unity-label 9.0 sp] ex. « Stade Rennais »
+   petit texte ×3 [unity-text-element.unity-label 9.5 sp] ex. « Pressing »
+
+## deplie-banc · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 20 · < 48 dp : 20 · textes 45 · < 12 sp : 43 · plus petit texte 6.2 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 86×27 dp
+   petit bouton ×1 « ×1 » 28×27 dp
+   petit bouton ×1 « Noms : ballon » 71×27 dp
+   petit bouton ×1 « Prudente » 136×27 dp
+   petit bouton ×1 « Équilibrée » 136×27 dp
+   petit bouton ×1 « Offensive » 136×27 dp
+   petit bouton ×1 « Reprendre » 76×27 dp
+   petit bouton ×1 « Consignes » 77×27 dp
+   petit bouton ×1 « Banc » 55×27 dp
+   petit bouton ×1 « Analyse » 66×27 dp
+   petit bouton ×1 « Options du match » 104×27 dp
+   petit bouton ×1 « Bureau » 63×27 dp
+   petit bouton ×1 « Fermer » 47×25 dp
+   petit bouton ×5 « Faire entrer » 62×27 dp
+   petit bouton ×1 « Revoir la tactique » 88×25 dp
+   petit bouton ×1 « Reprendre le match » 106×25 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 9.5 sp] ex. « Angel Gomes · 98 % de condition »
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Faire entrer »
+   petit texte ×6 [unity-text-element.unity-button 7.8 sp] ex. « Vue : Temps forts »
+   petit texte ×9 [unity-text-element.unity-button 8.4 sp] ex. « Reprendre »
+   petit texte ×2 [unity-text-element.unity-label 6.2 sp] ex. « L1 »
+   petit texte ×8 [unity-text-element.unity-label 6.7 sp] ex. « EN PAUSE · Frappe »
+   petit texte ×2 [unity-text-element.unity-label 7.3 sp] ex. « Mentalité »
+   petit texte ×3 [unity-text-element.unity-label 7.8 sp] ex. « Remise en touche. »
+   petit texte ×5 [unity-text-element.unity-label 8.4 sp] ex. « Amine Harit »
+   petit texte ×2 [unity-text-element.unity-label 9.0 sp] ex. « Stade Rennais »
+
+## deplie-petite-direct · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 12 · < 48 dp : 12 · textes 22 · < 12 sp : 21 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 77×24 dp
+   petit bouton ×1 « ×1 » 25×24 dp
+   petit bouton ×1 « Noms : ballon » 64×24 dp
+   petit bouton ×1 « Prudente » 137×24 dp
+   petit bouton ×1 « Équilibrée » 137×24 dp
+   petit bouton ×1 « Offensive » 137×24 dp
+   petit bouton ×1 « Reprendre » 76×24 dp
+   petit bouton ×1 « Consignes » 77×24 dp
+   petit bouton ×1 « Banc » 57×24 dp
+   petit bouton ×1 « Analyse » 67×24 dp
+   petit bouton ×1 « Options du match » 102×24 dp
+   petit bouton ×1 « Bureau » 64×24 dp
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Vue : Temps forts »
+   petit texte ×6 [unity-text-element.unity-button 7.6 sp] ex. « Reprendre »
+   petit texte ×2 [unity-text-element.unity-label 5.5 sp] ex. « L1 »
+   petit texte ×3 [unity-text-element.unity-label 6.1 sp] ex. « EN PAUSE · Frappe »
+   petit texte ×1 [unity-text-element.unity-label 6.6 sp] ex. « Mentalité »
+   petit texte ×1 [unity-text-element.unity-label 7.1 sp] ex. « Remise en touche. »
+   petit texte ×2 [unity-text-element.unity-label 8.1 sp] ex. « Stade Rennais »
+
+## deplie-petite-consignes · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 23 · textes 41 · < 12 sp : 39 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 77×24 dp
+   petit bouton ×1 « ×1 » 25×24 dp
+   petit bouton ×1 « Noms : ballon » 64×24 dp
+   petit bouton ×1 « Prudente » 137×24 dp
+   petit bouton ×1 « Équilibrée » 137×24 dp
+   petit bouton ×1 « Offensive » 137×24 dp
+   petit bouton ×1 « Reprendre » 76×24 dp
+   petit bouton ×1 « Consignes » 77×24 dp
+   petit bouton ×1 « Banc » 57×24 dp
+   petit bouton ×1 « Analyse » 67×24 dp
+   petit bouton ×1 « Options du match » 102×24 dp
+   petit bouton ×1 « Bureau » 64×24 dp
+   petit bouton ×1 « Fermer » 43×25 dp
+   petit bouton ×1 « Composition et rôles » 375×26 dp
+   petit bouton ×1 « Mesuré » 117×25 dp
+   petit bouton ×1 « Normal » 116×25 dp
+   petit bouton ×1 « Intense » 116×25 dp
+   petit bouton ×1 « Basse » 115×25 dp
+   petit bouton ×1 « Médiane » 119×25 dp
+   petit bouton ×1 « Haute » 115×25 dp
+   petit bouton ×1 « Étroite » 115×25 dp
+   petit bouton ×1 « Normale » 118×25 dp
+   petit bouton ×1 « Large » 115×25 dp
+   petit texte ×9 [unity-text-element.unity-button 6.6 sp] ex. « Mesuré »
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Vue : Temps forts »
+   petit texte ×8 [unity-text-element.unity-button 7.6 sp] ex. « Reprendre »
+   petit texte ×2 [unity-text-element.unity-label 5.5 sp] ex. « L1 »
+   petit texte ×3 [unity-text-element.unity-label 6.1 sp] ex. « EN PAUSE · Frappe »
+   petit texte ×1 [unity-text-element.unity-label 6.6 sp] ex. « Mentalité »
+   petit texte ×5 [unity-text-element.unity-label 7.1 sp] ex. « Remise en touche. »
+   petit texte ×2 [unity-text-element.unity-label 8.1 sp] ex. « Stade Rennais »
+   petit texte ×3 [unity-text-element.unity-label 8.6 sp] ex. « Pressing »
+
+## deplie-petite-banc · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 21 · < 48 dp : 21 · textes 47 · < 12 sp : 45 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 77×24 dp
+   petit bouton ×1 « ×1 » 25×24 dp
+   petit bouton ×1 « Noms : ballon » 64×24 dp
+   petit bouton ×1 « Prudente » 137×24 dp
+   petit bouton ×1 « Équilibrée » 137×24 dp
+   petit bouton ×1 « Offensive » 137×24 dp
+   petit bouton ×1 « Reprendre » 76×24 dp
+   petit bouton ×1 « Consignes » 77×24 dp
+   petit bouton ×1 « Banc » 57×24 dp
+   petit bouton ×1 « Analyse » 67×24 dp
+   petit bouton ×1 « Options du match » 102×24 dp
+   petit bouton ×1 « Bureau » 64×24 dp
+   petit bouton ×1 « Fermer » 43×22 dp
+   petit bouton ×6 « Faire entrer » 56×24 dp
+   petit bouton ×1 « Revoir la tactique » 79×22 dp
+   petit bouton ×1 « Reprendre le match » 96×22 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 8.6 sp] ex. « Angel Gomes · 98 % de condition »
+   petit texte ×6 [unity-text-element.unity-button 6.1 sp] ex. « Faire entrer »
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Vue : Temps forts »
+   petit texte ×9 [unity-text-element.unity-button 7.6 sp] ex. « Reprendre »
+   petit texte ×2 [unity-text-element.unity-label 5.5 sp] ex. « L1 »
+   petit texte ×8 [unity-text-element.unity-label 6.1 sp] ex. « EN PAUSE · Frappe »
+   petit texte ×2 [unity-text-element.unity-label 6.6 sp] ex. « Mentalité »
+   petit texte ×3 [unity-text-element.unity-label 7.1 sp] ex. « Remise en touche. »
+   petit texte ×6 [unity-text-element.unity-label 7.6 sp] ex. « Amine Harit »
+   petit texte ×2 [unity-text-element.unity-label 8.1 sp] ex. « Stade Rennais »
+
+## plie-direct · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 12 · < 48 dp : 12 · textes 22 · < 12 sp : 22 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 61×24 dp
+   petit bouton ×1 « ×1 » 24×24 dp
+   petit bouton ×1 « Noms : ballon » 49×24 dp
+   petit bouton ×1 « Prudente » 51×24 dp
+   petit bouton ×1 « Équilibrée » 51×24 dp
+   petit bouton ×1 « Offensive » 51×24 dp
+   petit bouton ×1 « Reprendre » 63×24 dp
+   petit bouton ×1 « Consignes » 63×24 dp
+   petit bouton ×1 « Banc » 63×24 dp
+   petit bouton ×1 « Analyse » 63×24 dp
+   petit bouton ×1 « Options du match » 63×24 dp
+   petit bouton ×1 « Bureau » 63×24 dp
+   petit texte ×3 [unity-text-element.unity-button 6.5 sp] ex. « Vue : Temps forts »
+   petit texte ×9 [unity-text-element.unity-button 7.0 sp] ex. « Prudente »
+   petit texte ×2 [unity-text-element.unity-label 5.5 sp] ex. « L1 »
+   petit texte ×5 [unity-text-element.unity-label 6.0 sp] ex. « Stade Rennais »
+   petit texte ×1 [unity-text-element.unity-label 6.5 sp] ex. « Mentalité »
+   petit texte ×1 [unity-text-element.unity-label 7.0 sp] ex. « Remise en touche. »
+   petit texte ×1 [unity-text-element.unity-label 8.5 sp] ex. « 0 – 0 / 20:00 »
+
+## plie-consignes · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 26 · textes 46 · < 12 sp : 45 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 61×24 dp
+   petit bouton ×1 « ×1 » 24×24 dp
+   petit bouton ×1 « Noms : ballon » 49×24 dp
+   petit bouton ×1 « Prudente » 51×24 dp
+   petit bouton ×1 « Équilibrée » 51×24 dp
+   petit bouton ×1 « Offensive » 51×24 dp
+   petit bouton ×1 « Reprendre » 63×24 dp
+   petit bouton ×1 « Consignes » 63×24 dp
+   petit bouton ×1 « Banc » 63×24 dp
+   petit bouton ×1 « Analyse » 63×24 dp
+   petit bouton ×1 « Options du match » 63×24 dp
+   petit bouton ×1 « Bureau » 63×24 dp
+   petit bouton ×1 « Fermer » 43×25 dp
+   petit bouton ×1 « Composition et rôles » 175×25 dp
+   petit bouton ×1 « Mesuré » 50×25 dp
+   petit bouton ×2 « Normal » 50×25 dp
+   petit bouton ×1 « Intense » 50×25 dp
+   petit bouton ×1 « Basse » 48×25 dp
+   petit bouton ×1 « Médiane » 52×25 dp
+   petit bouton ×1 « Haute » 48×25 dp
+   petit bouton ×1 « Étroite » 48×25 dp
+   petit bouton ×1 « Normale » 52×25 dp
+   petit bouton ×1 « Large » 48×25 dp
+   petit bouton ×1 « Patient » 50×25 dp
+   petit bouton ×1 « Rapide » 50×25 dp
+   petit texte ×15 [unity-text-element.unity-button 6.5 sp] ex. « Vue : Temps forts »
+   petit texte ×9 [unity-text-element.unity-button 7.0 sp] ex. « Prudente »
+   petit texte ×2 [unity-text-element.unity-button 7.5 sp] ex. « Fermer »
+   petit texte ×2 [unity-text-element.unity-label 5.5 sp] ex. « L1 »
+   petit texte ×5 [unity-text-element.unity-label 6.0 sp] ex. « Stade Rennais »
+   petit texte ×1 [unity-text-element.unity-label 6.5 sp] ex. « Mentalité »
+   petit texte ×6 [unity-text-element.unity-label 7.0 sp] ex. « Remise en touche. »
+   petit texte ×5 [unity-text-element.unity-label 8.5 sp] ex. « 0 – 0 / 20:00 »
+
+## plie-banc · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 24 · textes 56 · < 12 sp : 55 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 61×24 dp
+   petit bouton ×1 « ×1 » 24×24 dp
+   petit bouton ×1 « Noms : ballon » 49×24 dp
+   petit bouton ×1 « Prudente » 51×24 dp
+   petit bouton ×1 « Équilibrée » 51×24 dp
+   petit bouton ×1 « Offensive » 51×24 dp
+   petit bouton ×1 « Reprendre » 63×24 dp
+   petit bouton ×1 « Consignes » 63×24 dp
+   petit bouton ×1 « Banc » 63×24 dp
+   petit bouton ×1 « Analyse » 63×24 dp
+   petit bouton ×1 « Options du match » 63×24 dp
+   petit bouton ×1 « Bureau » 63×24 dp
+   petit bouton ×1 « Fermer » 43×22 dp
+   petit bouton ×9 « Faire entrer » 55×24 dp
+   petit bouton ×1 « Revoir la tactique » 79×22 dp
+   petit bouton ×1 « Reprendre le match » 95×22 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 8.5 sp] ex. « Angel Gomes · 98 % de condition »
+   petit texte ×9 [unity-text-element.unity-button 6.0 sp] ex. « Faire entrer »
+   petit texte ×3 [unity-text-element.unity-button 6.5 sp] ex. « Vue : Temps forts »
+   petit texte ×9 [unity-text-element.unity-button 7.0 sp] ex. « Prudente »
+   petit texte ×3 [unity-text-element.unity-button 7.5 sp] ex. « Fermer »
+   petit texte ×2 [unity-text-element.unity-label 5.5 sp] ex. « L1 »
+   petit texte ×13 [unity-text-element.unity-label 6.0 sp] ex. « Stade Rennais »
+   petit texte ×2 [unity-text-element.unity-label 6.5 sp] ex. « Mentalité »
+   petit texte ×3 [unity-text-element.unity-label 7.0 sp] ex. « Remise en touche. »
+   petit texte ×9 [unity-text-element.unity-label 7.5 sp] ex. « Amine Harit »
+   petit texte ×1 [unity-text-element.unity-label 8.5 sp] ex. « 0 – 0 / 20:00 »
+
+## paysage-direct · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 12 · < 48 dp : 12 · textes 22 · < 12 sp : 22 · plus petit texte 4.1 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 58×18 dp
+   petit bouton ×1 « ×1 » 19×18 dp
+   petit bouton ×1 « Noms : ballon » 48×18 dp
+   petit bouton ×1 « Prudente » 147×18 dp
+   petit bouton ×1 « Équilibrée » 146×18 dp
+   petit bouton ×1 « Offensive » 147×18 dp
+   petit bouton ×1 « Reprendre » 79×18 dp
+   petit bouton ×1 « Consignes » 79×18 dp
+   petit bouton ×1 « Banc » 64×18 dp
+   petit bouton ×1 « Analyse » 72×18 dp
+   petit bouton ×1 « Options du match » 98×18 dp
+   petit bouton ×1 « Bureau » 70×18 dp
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Vue : Temps forts »
+   petit texte ×6 [unity-text-element.unity-button 5.6 sp] ex. « Reprendre »
+   petit texte ×2 [unity-text-element.unity-label 4.1 sp] ex. « L1 »
+   petit texte ×3 [unity-text-element.unity-label 4.5 sp] ex. « EN PAUSE · Frappe »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « Mentalité »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Remise en touche. »
+   petit texte ×2 [unity-text-element.unity-label 6.0 sp] ex. « Stade Rennais »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « 0 – 0     20:00 · PAUSE »
+
+## paysage-consignes · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 20 · < 48 dp : 20 · textes 37 · < 12 sp : 37 · plus petit texte 4.1 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 58×18 dp
+   petit bouton ×1 « ×1 » 19×18 dp
+   petit bouton ×1 « Noms : ballon » 48×18 dp
+   petit bouton ×1 « Prudente » 147×18 dp
+   petit bouton ×1 « Équilibrée » 146×18 dp
+   petit bouton ×1 « Offensive » 147×18 dp
+   petit bouton ×1 « Reprendre » 79×18 dp
+   petit bouton ×1 « Consignes » 79×18 dp
+   petit bouton ×1 « Banc » 64×18 dp
+   petit bouton ×1 « Analyse » 72×18 dp
+   petit bouton ×1 « Options du match » 98×18 dp
+   petit bouton ×1 « Bureau » 70×18 dp
+   petit bouton ×1 « Fermer » 32×19 dp
+   petit bouton ×1 « Composition et rôles » 284×19 dp
+   petit bouton ×1 « Mesuré » 89×19 dp
+   petit bouton ×1 « Normal » 88×19 dp
+   petit bouton ×1 « Intense » 88×19 dp
+   petit bouton ×1 « Basse » 87×19 dp
+   petit bouton ×1 « Médiane » 91×19 dp
+   petit bouton ×1 « Haute » 87×19 dp
+   petit texte ×6 [unity-text-element.unity-button 4.9 sp] ex. « Mesuré »
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Vue : Temps forts »
+   petit texte ×8 [unity-text-element.unity-button 5.6 sp] ex. « Reprendre »
+   petit texte ×2 [unity-text-element.unity-label 4.1 sp] ex. « L1 »
+   petit texte ×3 [unity-text-element.unity-label 4.5 sp] ex. « EN PAUSE · Frappe »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « Mentalité »
+   petit texte ×4 [unity-text-element.unity-label 5.3 sp] ex. « Remise en touche. »
+   petit texte ×2 [unity-text-element.unity-label 6.0 sp] ex. « Stade Rennais »
+   petit texte ×3 [unity-text-element.unity-label 6.4 sp] ex. « Pressing »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « 0 – 0     20:00 · PAUSE »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Consignes »
+
+## paysage-banc · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 20 · < 48 dp : 20 · textes 44 · < 12 sp : 44 · plus petit texte 4.1 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 58×18 dp
+   petit bouton ×1 « ×1 » 19×18 dp
+   petit bouton ×1 « Noms : ballon » 48×18 dp
+   petit bouton ×1 « Prudente » 147×18 dp
+   petit bouton ×1 « Équilibrée » 146×18 dp
+   petit bouton ×1 « Offensive » 147×18 dp
+   petit bouton ×1 « Reprendre » 79×18 dp
+   petit bouton ×1 « Consignes » 79×18 dp
+   petit bouton ×1 « Banc » 64×18 dp
+   petit bouton ×1 « Analyse » 72×18 dp
+   petit bouton ×1 « Options du match » 98×18 dp
+   petit bouton ×1 « Bureau » 70×18 dp
+   petit bouton ×1 « Fermer » 32×17 dp
+   petit bouton ×5 « Faire entrer » 42×18 dp
+   petit bouton ×1 « Revoir la tactique » 60×17 dp
+   petit bouton ×1 « Reprendre le match » 72×17 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 6.4 sp] ex. « Angel Gomes · 98 % de condition »
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Faire entrer »
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Vue : Temps forts »
+   petit texte ×9 [unity-text-element.unity-button 5.6 sp] ex. « Reprendre »
+   petit texte ×2 [unity-text-element.unity-label 4.1 sp] ex. « L1 »
+   petit texte ×8 [unity-text-element.unity-label 4.5 sp] ex. « EN PAUSE · Frappe »
+   petit texte ×2 [unity-text-element.unity-label 4.9 sp] ex. « Mentalité »
+   petit texte ×2 [unity-text-element.unity-label 5.3 sp] ex. « Remise en touche. »
+   petit texte ×5 [unity-text-element.unity-label 5.6 sp] ex. « Amine Harit »
+   petit texte ×2 [unity-text-element.unity-label 6.0 sp] ex. « Stade Rennais »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Le banc de touche »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « 0 – 0     20:00 · PAUSE »
+
+## deplie-resume · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 28 · < 48 dp : 28 · textes 46 · < 12 sp : 43 · plus petit texte 6.2 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 86×27 dp
+   petit bouton ×1 « ×1 » 28×27 dp
+   petit bouton ×1 « Noms : ballon » 71×27 dp
+   petit bouton ×1 « Passer » 45×27 dp
+   petit bouton ×1 « Prudente » 136×27 dp
+   petit bouton ×1 « Équilibrée » 136×27 dp
+   petit bouton ×1 « Offensive » 136×27 dp
+   petit bouton ×2 « Retour au club » 90×27 dp
+   petit bouton ×1 « Consignes » 74×27 dp
+   petit bouton ×1 « Banc » 52×27 dp
+   petit bouton ×1 « Analyse » 63×27 dp
+   petit bouton ×1 « Options du match » 102×27 dp
+   petit bouton ×1 « Bureau » 60×27 dp
+   petit bouton ×1 « Fermer » 47×25 dp
+   petit bouton ×1 « Statistiques » 73×25 dp
+   petit bouton ×1 « Commentaire » 79×25 dp
+   petit bouton ×1 « Cartes » 54×25 dp
+   petit bouton ×1 « Temps forts » 73×25 dp
+   petit bouton ×1 « Adjoint » 57×25 dp
+   petit bouton ×1 « Vestiaire » 62×25 dp
+   petit bouton ×1 « Rassurer » 191×28 dp
+   petit bouton ×1 « Encourager » 191×28 dp
+   petit bouton ×1 « Exiger plus » 191×28 dp
+   petit bouton ×1 « Féliciter » 191×28 dp
+   petit bouton ×1 « Secouer le groupe » 191×28 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 9.5 sp] ex. « Tout le groupe »
+   petit texte ×6 [unity-text-element.unity-button 7.3 sp] ex. « Statistiques »
+   petit texte ×7 [unity-text-element.unity-button 7.8 sp] ex. « Vue : Temps forts »
+   petit texte ×15 [unity-text-element.unity-button 8.4 sp] ex. « Retour au club »
+   petit texte ×2 [unity-text-element.unity-label 6.2 sp] ex. « L1 »
+   petit texte ×3 [unity-text-element.unity-label 6.7 sp] ex. « RENCONTRE TERMINÉE »
+   petit texte ×2 [unity-text-element.unity-label 7.3 sp] ex. « Mentalité »
+   petit texte ×3 [unity-text-element.unity-label 7.8 sp] ex. « Défaite 0-2 pour Marseille, il faudra rebondir. »
+   petit texte ×2 [unity-text-element.unity-label 8.4 sp] ex. « Stade Rennais »
+   petit texte ×2 [unity-text-element.unity-label 9.0 sp] ex. « Stade Rennais »
+
