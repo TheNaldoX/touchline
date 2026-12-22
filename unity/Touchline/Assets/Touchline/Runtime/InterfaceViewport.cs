@@ -16,7 +16,7 @@ namespace Touchline
         // Largeur logique minimale de la mise en page « bureau » (menu latéral). En dessous,
         // l'interface passe en mode compact (onglets en bas). Doit rester sous SquareLogicalWidth
         // pour que l'écran déplié garde le menu latéral.
-        public const float WideLayoutMinWidth=820,WideLayoutMinHeight=680;
+        public const float WideLayoutMinWidth=820,WideLayoutMinHeight=600; // Fold déplié réel (2448×1848) : 832×628 unités ; téléphone en paysage (20:9) : 576
         public static float Scale(int width,int height,int size=1)
         {
             float aspect=width/(float)Mathf.Max(1,height);
