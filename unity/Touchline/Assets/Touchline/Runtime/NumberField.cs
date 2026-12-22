@@ -199,9 +199,12 @@ namespace Touchline
             editing=true;
             editor.SetValueWithoutNotify(percentMode?PercentOfValue(value).ToString():spec.unit==NumberUnit.Euro?NumberFormatFr.Group(value):value.ToString());
             valueLabel.style.display=DisplayStyle.None;subLabel.style.display=DisplayStyle.None;editRow.style.display=DisplayStyle.Flex;
+            // Plié : le champ de saisie prend toute la ligne, les boutons − / + reviennent après validation.
+            minus.style.display=plus.style.display=DisplayStyle.None;
             schedule.Execute(()=>editor.Focus());
         }
         void CancelEdit(){if(!editing)return;editing=false;editRow.style.display=DisplayStyle.None;Refresh();}
+        void ShowSteppers(){if(minus!=null)minus.style.display=plus.style.display=DisplayStyle.Flex;}
         void CommitEdit()
         {
             if(!editing)return;
@@ -307,6 +310,7 @@ namespace Touchline
                 segmentRow.EnableInClassList("tl-num-out",out_);return;
             }
             if(valueLabel==null)return;
+            if(!editing)ShowSteppers();
             var active=Active;long av=ActiveValue;
             string main=percentMode?NumberFormatFr.Format(av,active)+" "+percentBaseName:NumberFormatFr.Format(value,spec);
             valueLabel.text=main;valueLabel.EnableInClassList("tl-num-out",out_);

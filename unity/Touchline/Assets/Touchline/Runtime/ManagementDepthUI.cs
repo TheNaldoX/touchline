@@ -174,7 +174,9 @@ namespace Touchline
             var quote=Text(form,"","footnote");
             void Refresh(){long weekly=Core.Career.WeeklySalary(wage.value);quote.text="Commission de l’agent : "+Money(Career.AgentFeeQuote(Database,id,weekly,Math.Max(1,years.intValue)))+" ; prime de signature : "+Money(signing.value)+". Payées à la signature.";
                 long payroll=Career.Payroll(Database)-contract.wage+weekly,ceiling=Career.WageBudget;string ending=" Masse salariale après ce contrat : "+Money(Core.Career.MonthlySalary(payroll))+" / mois pour un plafond de "+Money(Core.Career.MonthlySalary(ceiling))+".";
-                wage.SetHint((wage.value<demanded?"Sous le souhait du joueur ("+Money(demanded)+" / mois).":wage.value>demanded?"Au-dessus du souhait du joueur ("+Money(demanded)+" / mois).":"Conforme au souhait du joueur.")+ending,payroll>ceiling?"bad":wage.value<demanded?"warn":"ok");
+                string wish=wage.value<demanded?"Sous le souhait du joueur ("+Money(demanded)+" / mois).":wage.value>demanded?"Au-dessus du souhait du joueur ("+Money(demanded)+" / mois).":"Conforme au souhait du joueur.";
+                // Dépassement du plafond en tête : c'est lui qui justifie la couleur rouge.
+                wage.SetHint(payroll>ceiling?"Plafond salarial dépassé."+ending+" "+wish:wish+ending,payroll>ceiling?"bad":wage.value<demanded?"warn":"ok");
                 release.SetHint(release.value>0&&release.value<p.value?"La clause doit être au moins égale à sa valeur ("+Money(p.value)+").":null,"warn");}
             foreach(var f in new INotifyValueChanged<long>[]{wage,appearance,goal,clean,signing,release,minFee,years,rise})f.RegisterValueChangedCallback(_=>Refresh());Refresh();
             Button(panel,"Envoyer à l’agent",()=>{CloseModal();RunDecision(()=>Career.ProposeTransfer(Database,id,0,Core.Career.WeeklySalary(wage.value),years.intValue,roles[role.index],bonus:appearance.value,clause:release.value,
