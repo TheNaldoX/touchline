@@ -1,0 +1,168 @@
+pliepaysage	Accueil	chrome	majeur	en-tête et barres fixes = 48 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Accueil	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Strasbourg »
+pliepaysage	Accueil	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Accueil > liste déroulante	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Récupération » 370×36, « Équilibré » 370×36, « Intensif » 370×36, « Annuler » 370×36
+pliepaysage	Boîte de réception	chrome	grave	en-tête et barres fixes = 89 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Boîte de réception	contenu	grave	zone de contenu principale = 11 % de la hauteur (39 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Boîte de réception	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Messagerie », « 12 non lu(s) · 0 message(s) liés à une … », « TRANSFERTS · 2 »
+pliepaysage	Boîte de réception	tactile	majeur	22 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Calendrier	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Calendrier	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « victoires », « à jouer »
+pliepaysage	Calendrier	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 41 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Calendrier > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Mon club » 360×36, « fra.1 » 360×36, « eng.1 » 360×36, « esp.1 » 360×36
+pliepaysage	Calendrier > Préparation	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Calendrier > Préparation	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « victoires », « à jouer »
+pliepaysage	Calendrier > Préparation	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Match (avant-match)	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Presse	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Presse	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Réseaux	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Réseaux	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Effectif	chrome	grave	en-tête et barres fixes = 76 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Effectif	contenu	grave	zone de contenu principale = 24 % de la hauteur (82 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Effectif	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « Plus » × « ☆ »
+pliepaysage	Effectif	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Effectif > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous postes » 370×36, « GB » 370×36, « DEF » 370×36, « MIL » 370×36
+pliepaysage	Vestiaire	chrome	grave	en-tête et barres fixes = 63 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Vestiaire	contenu	majeur	zone de contenu principale = 37 % de la hauteur (127 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Vestiaire	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Vestiaire > liste déroulante	chrome	majeur	en-tête et barres fixes = 41 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Vestiaire > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Technique » 360×36, « Physique » 360×36, « Tactique » 360×36, « Coups arrêtés » 360×36
+pliepaysage	Staff & délégation	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Staff & délégation	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Staff & délégation	champnum	mineur	1 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+pliepaysage	Staff & délégation > liste déroulante	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Tous » 370×36, « Libres » 370×36, « Sous contrat » 370×37, « Réels » 370×36
+pliepaysage	Centre de formation	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de formation	tactile	majeur	23 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Centre de formation	doublon	majeur	titre affiché en double : « le centre de formation »
+pliepaysage	Centre de formation > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous » 370×36, « U19 » 370×36, « Réserve » 370×36, « Professionnels » 370×36
+pliepaysage	Centre de formation > Aperçu	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de formation > Aperçu	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Centre de formation > Équipes	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de formation > Équipes	tactile	majeur	23 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Centre de formation > Espoirs	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de formation > Espoirs	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Centre de formation > Prêts	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de formation > Prêts	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Centre de formation > Plans	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de formation > Plans	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Centre de formation > Staff	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de formation > Staff	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Encadrement »
+pliepaysage	Centre de formation > Staff	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Santé	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Santé	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Équipes	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Équipes	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Statistiques	chrome	grave	en-tête et barres fixes = 63 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Statistiques	contenu	majeur	zone de contenu principale = 37 % de la hauteur (128 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Statistiques	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Données	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Données	tactile	majeur	27 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Données > Joueur	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Données > Joueur	tactile	majeur	27 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Données > Santé	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Données > Santé	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « À ménager », « Bilan entraînement », « Charge, fatigue et risque par joueur »
+pliepaysage	Données > Santé	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Données > Adversaire	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Données > Adversaire	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Style »
+pliepaysage	Données > Adversaire	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Données > Après-match	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Données > Recrutement	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Données > Recrutement	tactile	majeur	31 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Données > Tendances	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Données > Tendances	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Données > Export	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Données > Export	tactile	majeur	27 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Recrutement	chrome	grave	en-tête et barres fixes = 77 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Recrutement	contenu	grave	zone de contenu principale = 23 % de la hauteur (81 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Recrutement	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « plafond salarial / mois », « suivis »
+pliepaysage	Recrutement	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Recrutement > liste déroulante	chrome	majeur	en-tête et barres fixes = 41 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Recrutement > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous » 360×36, « GB » 360×36, « DEF » 360×36, « MIL » 360×36
+pliepaysage	Recrutement > Marché	chrome	grave	en-tête et barres fixes = 82 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Recrutement > Marché	contenu	grave	zone de contenu principale = 18 % de la hauteur (62 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Recrutement > Marché	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « Statistiques » × « Barcelona · 200,00 M€ · 4,40 M€ / mois … »
+pliepaysage	Recrutement > Marché	tactile	majeur	30 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Recrutement > Marché	champnum	mineur	4 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+pliepaysage	Recrutement > Suivis	chrome	grave	en-tête et barres fixes = 77 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Recrutement > Suivis	contenu	grave	zone de contenu principale = 23 % de la hauteur (81 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Recrutement > Suivis	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « plafond salarial / mois », « suivis »
+pliepaysage	Recrutement > Suivis	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Recrutement > Missions	chrome	grave	en-tête et barres fixes = 77 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Recrutement > Missions	contenu	grave	zone de contenu principale = 23 % de la hauteur (81 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Recrutement > Missions	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « plafond salarial / mois », « suivis »
+pliepaysage	Recrutement > Missions	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Recrutement > Rapports	chrome	grave	en-tête et barres fixes = 77 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Recrutement > Rapports	contenu	grave	zone de contenu principale = 23 % de la hauteur (81 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Recrutement > Rapports	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « plafond salarial / mois », « suivis »
+pliepaysage	Recrutement > Rapports	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Recrutement > Détection	chrome	grave	en-tête et barres fixes = 77 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Recrutement > Détection	contenu	grave	zone de contenu principale = 23 % de la hauteur (81 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Recrutement > Détection	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « plafond salarial / mois », « suivis »
+pliepaysage	Recrutement > Détection	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Recrutement > Analyse	chrome	grave	en-tête et barres fixes = 77 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Recrutement > Analyse	contenu	grave	zone de contenu principale = 23 % de la hauteur (81 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Recrutement > Analyse	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « plafond salarial / mois », « suivis »
+pliepaysage	Recrutement > Analyse	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Recrutement > Dossiers	chrome	grave	en-tête et barres fixes = 77 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Recrutement > Dossiers	contenu	grave	zone de contenu principale = 23 % de la hauteur (81 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Recrutement > Dossiers	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « plafond salarial / mois », « suivis »
+pliepaysage	Recrutement > Dossiers	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Fins de contrat	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Finances & partenaires	chrome	grave	en-tête et barres fixes = 75 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Finances & partenaires	contenu	grave	zone de contenu principale = 25 % de la hauteur (86 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Finances & partenaires	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « dette », « 8,22 M€ »
+pliepaysage	Finances & partenaires	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Finances & partenaires > Billetterie	chrome	grave	en-tête et barres fixes = 75 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Finances & partenaires > Billetterie	contenu	grave	zone de contenu principale = 25 % de la hauteur (86 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Finances & partenaires > Billetterie	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « dette »
+pliepaysage	Finances & partenaires > Billetterie	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Finances & partenaires > Billetterie	champnum	mineur	1 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+pliepaysage	Finances & partenaires > Partenaires	chrome	grave	en-tête et barres fixes = 75 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Finances & partenaires > Partenaires	contenu	grave	zone de contenu principale = 25 % de la hauteur (86 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Finances & partenaires > Partenaires	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « dette »
+pliepaysage	Finances & partenaires > Partenaires	tactile	majeur	23 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Finances & partenaires > Partenaires	champnum	mineur	24 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+pliepaysage	Finances & partenaires > Comptabilité	chrome	grave	en-tête et barres fixes = 75 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Finances & partenaires > Comptabilité	contenu	grave	zone de contenu principale = 25 % de la hauteur (86 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Finances & partenaires > Comptabilité	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « dette », « Encaissé »
+pliepaysage	Finances & partenaires > Comptabilité	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Direction	chrome	grave	en-tête et barres fixes = 61 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Direction	contenu	majeur	zone de contenu principale = 39 % de la hauteur (133 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Direction	tactile	majeur	19 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Infrastructures	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Infrastructures	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Vie du match	chrome	grave	en-tête et barres fixes = 63 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Vie du match	contenu	majeur	zone de contenu principale = 37 % de la hauteur (127 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Vie du match	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Sélection	chrome	grave	en-tête et barres fixes = 63 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Sélection	contenu	majeur	zone de contenu principale = 37 % de la hauteur (127 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Sélection	tactile	majeur	19 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Histoire du club	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+pliepaysage	Histoire du club	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Histoire du club > Records	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Histoire du club > Records	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+pliepaysage	Histoire du club > Records	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Histoire du club > Légendes	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Histoire du club > Légendes	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+pliepaysage	Histoire du club > Légendes	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Histoire du club > Saisons	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Histoire du club > Saisons	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+pliepaysage	Histoire du club > Saisons	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Histoire du club > Cérémonies	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Histoire du club > Cérémonies	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+pliepaysage	Histoire du club > Cérémonies	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Histoire du club > Entraîneur	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Histoire du club > Entraîneur	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+pliepaysage	Histoire du club > Entraîneur	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Carrière	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Carrière	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Succès	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Succès	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Zone grise	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Zone grise	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Réglages	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Réglages	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Accueil » 171×39, « Effectif » 171×39, « Match » 172×39, « Mercato » 171×39
+pliepaysage	Réglages > liste déroulante	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Auto · s'adapte à l'appareil » 370×36, « Performance · 30 images/s » 370×36, « Équilibré · 60 images/s » 370×37, « Qualité · 60 images/s » 370×36

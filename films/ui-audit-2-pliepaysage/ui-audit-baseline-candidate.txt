@@ -1,0 +1,138 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+pliepaysage|Accueil|chrome|1
+pliepaysage|Accueil|tactile|1
+pliepaysage|Boîte de réception|chrome|1
+pliepaysage|Boîte de réception|contenu|1
+pliepaysage|Boîte de réception|tactile|1
+pliepaysage|Calendrier > Préparation|chrome|1
+pliepaysage|Calendrier > Préparation|tactile|1
+pliepaysage|Calendrier > liste déroulante|chrome|1
+pliepaysage|Calendrier > liste déroulante|tactile|1
+pliepaysage|Calendrier|chrome|1
+pliepaysage|Calendrier|tactile|1
+pliepaysage|Carrière|chrome|1
+pliepaysage|Carrière|tactile|1
+pliepaysage|Centre de formation > Aperçu|chrome|1
+pliepaysage|Centre de formation > Aperçu|tactile|1
+pliepaysage|Centre de formation > Espoirs|chrome|1
+pliepaysage|Centre de formation > Espoirs|tactile|1
+pliepaysage|Centre de formation > Plans|chrome|1
+pliepaysage|Centre de formation > Plans|tactile|1
+pliepaysage|Centre de formation > Prêts|chrome|1
+pliepaysage|Centre de formation > Prêts|tactile|1
+pliepaysage|Centre de formation > Staff|chrome|1
+pliepaysage|Centre de formation > Staff|tactile|1
+pliepaysage|Centre de formation > liste déroulante|tactile|1
+pliepaysage|Centre de formation > Équipes|chrome|1
+pliepaysage|Centre de formation > Équipes|tactile|1
+pliepaysage|Centre de formation|chrome|1
+pliepaysage|Centre de formation|doublon|1
+pliepaysage|Centre de formation|tactile|1
+pliepaysage|Direction|chrome|1
+pliepaysage|Direction|contenu|1
+pliepaysage|Direction|tactile|1
+pliepaysage|Données > Adversaire|chrome|1
+pliepaysage|Données > Adversaire|tactile|1
+pliepaysage|Données > Après-match|tactile|1
+pliepaysage|Données > Export|chrome|1
+pliepaysage|Données > Export|tactile|1
+pliepaysage|Données > Joueur|chrome|1
+pliepaysage|Données > Joueur|tactile|1
+pliepaysage|Données > Recrutement|chrome|1
+pliepaysage|Données > Recrutement|tactile|1
+pliepaysage|Données > Santé|chrome|1
+pliepaysage|Données > Santé|tactile|1
+pliepaysage|Données > Tendances|chrome|1
+pliepaysage|Données > Tendances|tactile|1
+pliepaysage|Données|chrome|1
+pliepaysage|Données|tactile|1
+pliepaysage|Effectif > liste déroulante|tactile|1
+pliepaysage|Effectif|chevauchement|1
+pliepaysage|Effectif|chrome|1
+pliepaysage|Effectif|contenu|1
+pliepaysage|Effectif|tactile|1
+pliepaysage|Finances & partenaires > Billetterie|chrome|1
+pliepaysage|Finances & partenaires > Billetterie|contenu|1
+pliepaysage|Finances & partenaires > Billetterie|tactile|1
+pliepaysage|Finances & partenaires > Comptabilité|chrome|1
+pliepaysage|Finances & partenaires > Comptabilité|contenu|1
+pliepaysage|Finances & partenaires > Comptabilité|tactile|1
+pliepaysage|Finances & partenaires > Partenaires|chrome|1
+pliepaysage|Finances & partenaires > Partenaires|contenu|1
+pliepaysage|Finances & partenaires > Partenaires|tactile|1
+pliepaysage|Finances & partenaires|chrome|1
+pliepaysage|Finances & partenaires|contenu|1
+pliepaysage|Finances & partenaires|tactile|1
+pliepaysage|Fins de contrat|tactile|1
+pliepaysage|Histoire du club > Cérémonies|chrome|1
+pliepaysage|Histoire du club > Cérémonies|tactile|1
+pliepaysage|Histoire du club > Entraîneur|chrome|1
+pliepaysage|Histoire du club > Entraîneur|tactile|1
+pliepaysage|Histoire du club > Légendes|chrome|1
+pliepaysage|Histoire du club > Légendes|tactile|1
+pliepaysage|Histoire du club > Records|chrome|1
+pliepaysage|Histoire du club > Records|tactile|1
+pliepaysage|Histoire du club > Saisons|chrome|1
+pliepaysage|Histoire du club > Saisons|tactile|1
+pliepaysage|Histoire du club|chrome|1
+pliepaysage|Histoire du club|tactile|1
+pliepaysage|Infrastructures|chrome|1
+pliepaysage|Infrastructures|tactile|1
+pliepaysage|Match (avant-match)|tactile|1
+pliepaysage|Presse|chrome|1
+pliepaysage|Presse|tactile|1
+pliepaysage|Recrutement > Analyse|chrome|1
+pliepaysage|Recrutement > Analyse|contenu|1
+pliepaysage|Recrutement > Analyse|tactile|1
+pliepaysage|Recrutement > Dossiers|chrome|1
+pliepaysage|Recrutement > Dossiers|contenu|1
+pliepaysage|Recrutement > Dossiers|tactile|1
+pliepaysage|Recrutement > Détection|chrome|1
+pliepaysage|Recrutement > Détection|contenu|1
+pliepaysage|Recrutement > Détection|tactile|1
+pliepaysage|Recrutement > Marché|chevauchement|1
+pliepaysage|Recrutement > Marché|chrome|1
+pliepaysage|Recrutement > Marché|contenu|1
+pliepaysage|Recrutement > Marché|tactile|1
+pliepaysage|Recrutement > Missions|chrome|1
+pliepaysage|Recrutement > Missions|contenu|1
+pliepaysage|Recrutement > Missions|tactile|1
+pliepaysage|Recrutement > Rapports|chrome|1
+pliepaysage|Recrutement > Rapports|contenu|1
+pliepaysage|Recrutement > Rapports|tactile|1
+pliepaysage|Recrutement > Suivis|chrome|1
+pliepaysage|Recrutement > Suivis|contenu|1
+pliepaysage|Recrutement > Suivis|tactile|1
+pliepaysage|Recrutement > liste déroulante|chrome|1
+pliepaysage|Recrutement > liste déroulante|tactile|1
+pliepaysage|Recrutement|chrome|1
+pliepaysage|Recrutement|contenu|1
+pliepaysage|Recrutement|tactile|1
+pliepaysage|Réglages|chrome|1
+pliepaysage|Réglages|tactile|1
+pliepaysage|Réseaux|chrome|1
+pliepaysage|Réseaux|tactile|1
+pliepaysage|Santé|chrome|1
+pliepaysage|Santé|tactile|1
+pliepaysage|Staff & délégation|chrome|1
+pliepaysage|Staff & délégation|tactile|1
+pliepaysage|Statistiques|chrome|1
+pliepaysage|Statistiques|contenu|1
+pliepaysage|Statistiques|tactile|1
+pliepaysage|Succès|chrome|1
+pliepaysage|Succès|tactile|1
+pliepaysage|Sélection|chrome|1
+pliepaysage|Sélection|contenu|1
+pliepaysage|Sélection|tactile|1
+pliepaysage|Vestiaire > liste déroulante|chrome|1
+pliepaysage|Vestiaire > liste déroulante|tactile|1
+pliepaysage|Vestiaire|chrome|1
+pliepaysage|Vestiaire|contenu|1
+pliepaysage|Vestiaire|tactile|1
+pliepaysage|Vie du match|chrome|1
+pliepaysage|Vie du match|contenu|1
+pliepaysage|Vie du match|tactile|1
+pliepaysage|Zone grise|chrome|1
+pliepaysage|Zone grise|tactile|1
+pliepaysage|Équipes|chrome|1
+pliepaysage|Équipes|tactile|1
