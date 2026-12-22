@@ -79,7 +79,7 @@ namespace Touchline
             UseLockerStyles();
             var s=Scroll(content);s.name="medical-workspace";
             var active=stableOrder.Apply("medical",Career.life.medical.Where(c=>c.closed<0&&string.IsNullOrEmpty(c.responsibilityEndedReason)&&Career.PlayerMedicalResponsibility(c.player)&&Database.Find(c.player)?.team==Career.club).OrderBy(c=>c.remaining),c=>c.id.ToString());
-            StatStrip(s,"medical-stats",(active.Count.ToString(),"dossier(s) actif(s)",null),(active.Count(c=>c.treatment=="pending").ToString(),"à décider",null),(Career.Level("medical")+" / 5","pôle médical",null));
+            StatStrip(s,"medical-stats",("dossiers actifs",active.Count.ToString(),null),("à décider",active.Count(c=>c.treatment=="pending").ToString(),null),("pôle médical",Career.Level("medical")+" / 5",null));
             var grid=new VisualElement{name="medical-grid"};grid.AddToClassList("lk-grid");grid.EnableInClassList("lk-two",shellPlan.twoPane);s.Add(grid);
             foreach(var c in active){
                 var card=Card(grid);card.name="medical-"+c.player;var id=c.player;

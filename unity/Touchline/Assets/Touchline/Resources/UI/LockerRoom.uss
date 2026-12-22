@@ -49,3 +49,12 @@
 .app .lk-option > Button { min-height: 48px; margin: 0; white-space: normal; }
 .lk-option > Label { margin: 2px 0 0 0; font-size: 12px; white-space: normal; color: var(--tl-muted); }
 .app .modal-panel.lk-sheet > .scroll { max-height: 100%; flex-grow: 1; flex-basis: 0; min-height: 0; }
+
+/* Plié : « .narrow .unity-base-field » empile les champs et vide la liste ; ici elle reste sur une ligne. */
+.app .lk-day > DropdownField, .app .lk-tools > DropdownField { flex-direction: row; align-items: center; height: 48px; }
+.app .lk-day > DropdownField > .unity-base-field__input, .app .lk-tools > DropdownField > .unity-base-field__input { flex-grow: 1; flex-shrink: 1; min-width: 0; height: 46px; min-height: 46px; margin: 0; }
+.app .lk-body .tl-stat { min-width: 0; flex-shrink: 1; }
+.app .lk-body .tl-stat-value, .app .lk-body .tl-stat-label, .app #medical-workspace .tl-stat-value, .app #medical-workspace .tl-stat-label { white-space: normal; }
+.app .lk-body .tl-badge { align-self: flex-start; }
+.app .lk-scroll Button, .app .lk-grid Button, .app #medical-workspace Button { min-height: 48px; }
+.app .lk-body .unity-foldout__text { flex-shrink: 1; min-width: 0; white-space: normal; }

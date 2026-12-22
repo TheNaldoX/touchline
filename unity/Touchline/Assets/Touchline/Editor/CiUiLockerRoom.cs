@@ -19,6 +19,10 @@ namespace Touchline.Editor
             if(!NewLocker)return;
             CheckShell(where);
             var screen=Root.worldBound;
+            var crushed=content.Query<DropdownField>().ToList().FirstOrDefault(d=>{var t=d.Q<TextElement>(className:"unity-base-popup-field__text");return Visible(d)&&d.worldBound.width>1&&t!=null&&(t.contentRect.height<12||t.contentRect.width<30);});
+            if(crushed!=null)throw new Exception(where+" : liste vide à l'écran "+crushed.name);
+            var wide=content.Query<Label>().ToList().FirstOrDefault(l=>Visible(l)&&l.parent!=null&&l.parent.ClassListContains("tl-stat")&&l.contentRect.width>1&&l.resolvedStyle.whiteSpace==WhiteSpace.NoWrap&&l.MeasureTextSize(l.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x>l.contentRect.width+1);
+            if(wide!=null)throw new Exception(where+" : chiffres superposés « "+wide.text+" »");
             var outside=content.Query<Button>().ToList().FirstOrDefault(b=>Visible(b)&&b.worldBound.width>1&&(b.worldBound.xMin<screen.xMin-1||b.worldBound.xMax>screen.xMax+1));
             if(outside!=null)throw new Exception(where+" : bouton coupé sur le côté "+(outside.name??outside.text));
         }
@@ -37,9 +41,9 @@ namespace Touchline.Editor
                 foreach(var tab in new[]{"Entraînement","Humeur","Groupe","Bureau","Contrats","Presse"}){var t=tab;
                     list.Add(()=>{SetField("lockerTab",t);Call("Navigate","Club");Call("Navigate","Vestiaire");});Shot("vestiaire-"+t.Replace("î","i"));
                     if(t=="Entraînement"){list.Add(()=>ScrollIntoView(Root.Q("training-day-6")));Shot("vestiaire-semaine");}}
-                list.Add(()=>Call("Navigate","Staff et délégation"));list.Add(()=>{});Shot("staff");
+                list.Add(()=>{if(NewLocker||Root.Q("manager-training-open")!=null||Root.Q("locker-tabs")!=null){SetField("staffTab","Postes");}Call("Navigate","Staff et délégation");});list.Add(()=>{});Shot("staff");
                 list.Add(()=>{if(Root.Q("staff-workspace")==null){ScrollIntoView(Root.Query<Label>().ToList().FirstOrDefault(l=>l.text=="Marché du staff"));return;}Click("staff-post-scout");});Shot("staff-recruteur");
-                list.Add(()=>{if(Root.Q("staff-workspace")!=null){Call("CloseModal");TryClick("staff-tab-Délégation");}});Shot("staff-delegation");
+                list.Add(()=>{Call("CloseModal");if(Root.Q("staff-tabs")!=null)Click("staff-tab-Délégation");});Shot("staff-delegation");
                 list.Add(()=>{if(Root.Q("staff-delegations")!=null&&Root.Q("staff-tab-Suivi")!=null)Click("staff-tab-Suivi");});Shot("staff-suivi");
                 list.Add(()=>{SetField("page","Club");Call("Navigate","Santé");});Shot("sante");
                 list.Add(()=>Click("Consulter / décider"));list.Add(()=>{});list.Add(()=>Capture(tag+"-sante-dossier"));list.Add(()=>Call("CloseModal"));
@@ -56,8 +60,8 @@ namespace Touchline.Editor
             list.Add(()=>{SetField("page","Club");Call("Navigate","Santé");});
             list.Add(()=>{if(Root.Q("medical-workspace")==null)return;var medical=App.Career.Injury(hurt);var button=Root.Q<Button>("medical-conservative-"+medical.id);InsideScreen("santé",button);Click(button.name);
                 if(App.Career.Injury(hurt).treatment!="conservative")throw new Exception("Soins non engagés en une touche");audit.AppendLine("Décision médicale en 1 touche.");});
-            list.Add(()=>{Call("Navigate","Staff et délégation");});list.Add(()=>{if(Root.Q("staff-workspace")!=null)Click("staff-post-scout");});list.Add(()=>{});
-            list.Add(()=>{var view=Root.Q<ListView>("staff-candidates");if(view==null)return;var s=view.Q<ScrollView>();if(MaxOffset(s)<60){audit.AppendLine("Candidats : tiennent sans défiler.");return;}s.scrollOffset=new Vector2(0,Mathf.Min(300,MaxOffset(s)*.6f));at=s.scrollOffset.y;Call("Build");});
+            list.Add(()=>{if(NewLocker||Root.Q("medical-workspace")!=null)SetField("staffTab","Postes");Call("Navigate","Staff et délégation");});list.Add(()=>{if(Root.Q("staff-tabs")!=null)Click("staff-post-scout");});list.Add(()=>{});
+            list.Add(()=>{var view=Root.Q<ListView>("staff-candidates");if(view==null){if(Root.Q("staff-tabs")!=null)throw new Exception("Liste des candidats absente");return;}var s=view.Q<ScrollView>();if(MaxOffset(s)<60){audit.AppendLine("Candidats : tiennent sans défiler.");return;}s.scrollOffset=new Vector2(0,Mathf.Min(300,MaxOffset(s)*.6f));at=s.scrollOffset.y;Call("Build");});
             list.Add(()=>{});
             list.Add(()=>{var view=Root.Q<ListView>("staff-candidates");if(view==null||at<=0)return;var y=view.Q<ScrollView>().scrollOffset.y;if(Mathf.Abs(y-at)>ScrollTolerance)throw new Exception("Candidats remontés : "+y+" au lieu de "+at);audit.AppendLine("Candidats : position conservée.");});
             return list;

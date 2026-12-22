@@ -14,7 +14,7 @@ namespace Touchline
         static readonly string[] LockerTabs={"Bureau","Entraînement","Humeur","Groupe","Presse","Contrats"};
         static readonly string[] WeekdayNames={"Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"};
         static readonly string[] ProgressCategories={"physical","technical","mental","defending"};
-        static string CategoryLabel(string c)=>c switch{"physical"=>"Physique","technical"=>"Technique","mental"=>"Mental","defending"=>"Défense","goalkeeping"=>"Gardien","rating"=>"Note",_=>c};
+        static string CategoryLabel(string c)=>c switch{"physical"=>"Physique","technical"=>"Technique","mental"=>"Mental","defending"=>"Défense","goalkeeping"=>"Gardien","setpieces"=>"Coups de pied arrêtés","rating"=>"Note",_=>c};
 
         VisualElement lockerHost;
         bool TrainingDelegationRequested=>Career.life.staff?.training==true;
@@ -83,15 +83,15 @@ namespace Touchline
             var m=Career.management;
             TrainingLoadCard(s);
             StatStrip(s,"training-stats",
-                (Career.WeekFitnessBalance().ToString("+0.0;-0.0;0.0"),"condition sur la semaine",null),
-                ("x"+Career.WeekInjuryFactor().ToString("0.00"),"risque de blessure",null),
-                (Mathf.RoundToInt(Career.TacticalFamiliarity())+" %","familiarité "+Career.tactic.formation,null));
+                ("condition sur la semaine",Career.WeekFitnessBalance().ToString("+0.0;-0.0;0.0"),null),
+                ("risque de blessure","x"+Career.WeekInjuryFactor().ToString("0.00"),null),
+                ("familiarité "+Career.tactic.formation,Mathf.RoundToInt(Career.TacticalFamiliarity())+" %",null));
             var toggle=Button(s,m.scheduleOn?"Désactiver le planning (revenir au thème collectif)":"Activer le planning hebdomadaire",()=>RunDecision(()=>Career.SetTrainingSchedule(!m.scheduleOn)));toggle.name="training-schedule-toggle";
             Text(s,m.scheduleOn?"Planning actif : la progression suit les séances ci-dessous. Le jour de match, la séance est remplacée par le match.":"Planning inactif : la progression suit le thème collectif. Les séances ci-dessous s’appliqueront à l’activation.","muted");
             int today=Core.Career.WeekdayOf(Career.life.day);
             for(int d=0;d<7;d++){
                 int day=d;var slot=Career.TrainingSlotOfWeekday(d);var card=Card(s,"lk-day");card.name="training-day-"+d;
-                Text(card,WeekdayNames[d]+(d==today?" · aujourd’hui":""),"lk-day-name");
+                Text(card,WeekdayNames[d]+(d==today?"\naujourd’hui":""),"lk-day-name");
                 var session=new DropdownField(TrainingSessions.Labels.ToList(),Math.Max(0,Array.IndexOf(TrainingSessions.All,slot.session))){name="training-day-"+d+"-session",tooltip="Séance du "+WeekdayNames[d].ToLowerInvariant()};card.Add(session);
                 session.RegisterValueChangedCallback(_=>RunDecision(()=>Career.SetTrainingSlot(day,TrainingSessions.All[session.index],Career.TrainingSlotOfWeekday(day).intensity)));
                 Segments(card,"training-day-"+d+"-intensity",TrainingSessions.IntensityLabels,slot.intensity,i=>RunDecision(()=>Career.SetTrainingSlot(day,Career.TrainingSlotOfWeekday(day).session,i)),i=>"training-day-"+day+"-intensity-"+i);
@@ -132,9 +132,9 @@ namespace Touchline
             var squad=Career.life.players.Select(p=>(person:p,data:Database.Find(p.id))).Where(x=>x.data!=null&&x.data.team==Career.club).OrderBy(x=>Career.Happiness(Database,x.person.id)).ToList();
             squad=stableOrder.Apply("mood",squad,x=>x.person.id);
             StatStrip(s,"mood-stats",
-                (squad.Count==0?"-":Mathf.RoundToInt(squad.Average(x=>Career.Happiness(Database,x.person.id)))+" / 100","humeur moyenne",null),
-                (squad.Count(x=>Career.Happiness(Database,x.person.id)<45).ToString(),"mécontents (sous 45)",null),
-                (Career.OpenPromises().Count().ToString(),"promesses en cours",null));
+                ("humeur moyenne",squad.Count==0?"-":Mathf.RoundToInt(squad.Average(x=>Career.Happiness(Database,x.person.id)))+" / 100",null),
+                ("mécontents (sous 45)",squad.Count(x=>Career.Happiness(Database,x.person.id)<45).ToString(),null),
+                ("promesses en cours",Career.OpenPromises().Count().ToString(),null));
             Text(s,"Le moral dérive chaque jour vers l’humeur : temps de jeu par rapport au rôle, contrat, résultats de l’équipe et promesses. La personnalité change le poids de chaque raison.","muted");
             var open=Career.Promises().OrderByDescending(r=>r.made).Take(8).ToList();
             if(open.Count>0){Heading(s,"Registre des promesses");foreach(var r in open){var d=Database.Find(r.player);var card=Card(s);Text(card,(d?.name??r.player)+" · "+PromiseKinds.Label(r.kind),"section-title");Text(card,r.detail+" Échéance : "+Core.Career.Epoch.AddDays(r.due).ToString("dd/MM/yyyy"));Text(card,Career.PromiseProgress(Database,r),r.status=="broken"?"status-warning":r.status=="kept"?"positive":"muted");}}
@@ -160,7 +160,7 @@ namespace Touchline
         }
         void LockerPress(VisualElement s)
         {
-            StatStrip(s,"press-stats",(Career.life.boardTrust.ToString("0")+" / 100","confiance du conseil",null),(Career.world.supporterTrust.ToString("0")+" / 100","confiance des tribunes",null));
+            StatStrip(s,"press-stats",("confiance du conseil",Career.life.boardTrust.ToString("0")+" / 100",null),("confiance des tribunes",Career.world.supporterTrust.ToString("0")+" / 100",null));
             Text(s,"Cinq réponses sont possibles à chaque question : mesuré, ambitieux, protecteur, féliciter l’adversaire ou critiquer l’arbitrage. Chaque réponse touche l’équipe, le conseil et les supporteurs différemment ; une conférence compte une fois par rencontre et par phase.","muted");
             Button(s,"Ouvrir la salle de presse",()=>Navigate("Presse")).name="locker-open-press";
             Heading(s,"Dernières conférences");
@@ -170,9 +170,9 @@ namespace Touchline
         {
             var life=Career.life;var rows=Career.world.contracts.Where(c=>c.club==Career.club&&!c.IsLoan&&Database.Find(c.player)?.team==Career.club).OrderBy(c=>c.until).ToList();
             StatStrip(s,"contract-stats",
-                (Money(Core.Career.MonthlySalary(Career.Payroll(Database))),"salaires / mois",null),
-                (Money(Core.Career.MonthlySalary(Career.WageBudget)),"plafond du conseil",null),
-                (rows.Count(c=>c.until-life.day<=365).ToString(),"fins de contrat < 12 mois",null));
+                ("salaires / mois",Money(Core.Career.MonthlySalary(Career.Payroll(Database))),null),
+                ("plafond du conseil",Money(Core.Career.MonthlySalary(Career.WageBudget)),null),
+                ("fins de contrat < 12 mois",rows.Count(c=>c.until-life.day<=365).ToString(),null));
             Text(s,"Un renouvellement peut comporter : salaire, durée, statut, prime de présence, de but et de clean sheet, prime de signature, hausse annuelle, clause libératoire et indemnité minimale pour une division supérieure. L’agent réclame une commission selon le niveau du joueur ; le joueur évalue l’ensemble des avantages.","muted");
             foreach(var c in rows.Take(30)){
                 var p=Database.Find(c.player);var card=Card(s);card.name="contract-"+c.player;

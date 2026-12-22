@@ -26,9 +26,9 @@ namespace Touchline
         {
             Career.EnsureStories();var cohesion=Career.DressingCohesion;
             StatStrip(s,"group-stats",
-                (Mathf.RoundToInt(cohesion)+" / 100","cohésion · "+Core.Career.CohesionLabel(cohesion),null),
-                ((Career.DressingRoomModifier()*100).ToString("+0.0;-0.0;0.0")+" %","effet sur la forme",null),
-                (Mathf.RoundToInt(Career.life.reputation).ToString(),"réputation · "+Core.Career.ReputationTier(Career.life.reputation),null));
+                ("cohésion · "+Core.Career.CohesionLabel(cohesion),Mathf.RoundToInt(cohesion)+" / 100",null),
+                ("effet sur la forme",(Career.DressingRoomModifier()*100).ToString("+0.0;-0.0;0.0")+" %",null),
+                ("réputation · "+Core.Career.ReputationTier(Career.life.reputation),Mathf.RoundToInt(Career.life.reputation).ToString(),null));
             Text(s,"Cohésion au-dessus de 50 : bonus sur la forme, en dessous : malus.","muted");
             Heading(s,"Leaders");
             foreach(var id in Career.DressingLeaders(Database)){var d=Database.Find(id);var card=Card(s);Text(card,d.name+" · "+Career.PlayerArchetype(Database,id),"section-title");Text(card,"Moral "+Mathf.RoundToInt(Career.Person(id).morale)+" · confiance "+Mathf.RoundToInt(Career.Person(id).trust),"footnote");}
