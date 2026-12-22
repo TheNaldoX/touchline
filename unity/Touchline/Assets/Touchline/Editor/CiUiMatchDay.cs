@@ -40,6 +40,13 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(format.tag+"-avant-match");if(!check)return;
                     OnScreen(format.tag+" · coup d'envoi",Root.Q("match-kickoff"));OnScreen(format.tag+" · match rapide",Root.Q("match-quick"));ReportCut(format.tag+" · avant-match",Root.Q(className:"content"));});
             }
+            // En plié, les titres longs de l'en-tête restent entiers.
+            foreach(var longPage in new[]{"Finances","Infrastructures"}){var id=longPage;
+                list.Add(()=>{Size(formats.First(x=>x.tag=="plie"));Call("Navigate",id);});list.Add(()=>{});
+                list.Add(()=>{Capture("plie-titre-"+id);if(!check)return;var title=Root.Q<Label>("page-title");var room=title.contentRect;
+                    var longest=title.text.Split(' ').Max(word=>title.MeasureTextSize(word,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x);
+                    if(longest>room.width+1||title.worldBound.yMax>Root.Q(className:"kit-header").worldBound.yMax+1)throw new Exception("Titre coupé : "+title.text);});
+            }
             // Match du jour en deux touches depuis l'accueil : « Au match » puis « Coup d'envoi ».
             list.Add(()=>{Size(formats[0]);Call("Navigate","Club");});list.Add(()=>{});
             list.Add(()=>Click("manager-continue"));list.Add(()=>{});
