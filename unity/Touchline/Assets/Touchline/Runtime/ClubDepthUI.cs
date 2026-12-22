@@ -59,7 +59,7 @@ namespace Touchline
         // Fins de contrat : une ligne par joueur, triée par échéance, l'action sur la ligne. Onglets et filtre ne reconstruisent pas l'écran.
         void ContractsPage()
         {
-            UseSquadStyles();
+            UseSquadStyles();root.Q<Label>("page-title")?.AddToClassList("sq-title-wrap");
             var tabs=Row(content,"teams-tabs");tabs.AddToClassList("sq-contract-tabs");
             var s=Scroll(content);s.name="contracts-workspace";
             VisualElement Line(string name,string title,string details,string pill)

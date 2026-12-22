@@ -47,3 +47,26 @@
 .sq-contract-actions { flex-direction: row; flex-shrink: 0; }
 .app .sq-contract-actions > Button { min-height: 48px; min-width: 64px; margin: 0 0 0 4px; padding: 0 10px; }
 .app .sq-free-filter { min-height: 48px; flex-shrink: 0; margin: 0 0 6px 0; }
+
+/* ---------- Plié : rien de coupé (captures film/ui-refonte-effectif) ---------- */
+.app.narrow .sq-filters .unity-base-popup-field__input { min-width: 0; padding-left: 6px; padding-right: 2px; }
+.app.narrow .sq-filters .unity-base-popup-field__text { flex-grow: 1; flex-shrink: 1; min-width: 0; margin: 0; padding: 0; }
+.app.narrow .sq-filters .unity-base-popup-field__arrow { display: none; }
+.app.narrow .squad-row-portrait { width: 44px; height: 44px; margin-right: 6px; }
+.app.narrow .squad-row-fitness { width: 42px; margin: 0 2px; }
+.app.narrow .squad-row-condition { font-size: 13px; margin: 0; padding: 0; }
+.app.narrow .squad-row-name { font-size: 15px; }
+.app.narrow .squad-row-copy { margin-right: 2px; }
+.app.narrow .squad-player-row .squad-fav { margin: 0; }
+/* Tableaux de la fiche : la colonne du libellé garde sa place, plus de texte à la verticale. */
+.app.narrow .player-profile .stat-cell { width: 27px; margin: 0; padding: 0; font-size: 12px; }
+.app.narrow .player-profile .stat-name { min-width: 72px; margin: 0; padding: 0; font-size: 12px; }
+.app.narrow .player-profile .unity-foldout__content { margin-left: 0; }
+.app.narrow .player-profile .unity-foldout__input { flex-shrink: 1; min-width: 0; }
+.app.narrow .player-profile .unity-foldout__text { flex-shrink: 1; min-width: 0; white-space: normal; }
+.app.narrow .player-profile .tl-card { padding-left: 8px; padding-right: 8px; }
+/* Fins de contrat : titre entier, quatre onglets sur une ligne, pas de soulignement sous les noms. */
+.app.narrow .sq-title-wrap { white-space: normal; font-size: 15px; }
+.app.narrow .sq-contract-tabs { flex-wrap: nowrap; }
+.app.narrow .sq-contract-tabs > Button { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 12px; padding: 0 4px; }
+.app .sq-contract .section-title { border-bottom-width: 0; margin: 0; padding: 0; }

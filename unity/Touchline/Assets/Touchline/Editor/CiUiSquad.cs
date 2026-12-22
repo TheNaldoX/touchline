@@ -24,7 +24,7 @@ namespace Touchline.Editor
                     var share=Root.Q("squad-list").worldBound.height/Root.worldBound.height;audit.AppendLine(format.tag+" : liste "+(share*100).ToString("0")+" % de la hauteur");
                     if(share<(format.tag=="paysage"?.4f:.55f))throw new Exception(format.tag+" : liste de l'effectif trop basse");
                     if(Root.Q("squad-detail")!=null)Inside(format.tag+" · volet détail",Root.Q("squad-detail-screen-actions"));
-                    ReportCut(format.tag+" · Effectif",Root.Q(className:"content"));});
+                    ReportCut(format.tag+" · Effectif",Root.Q(className:"content"));FiltersReadable(format.tag);});
                 list.Add(()=>{Root.Q<DropdownField>("squad-group").value="Indisponibles";});
                 list.Add(()=>{Capture(format.tag+"-effectif-filtre");if(check)Inside(format.tag+" · Effectif filtré",Root.Q(className:"content"));Root.Q<DropdownField>("squad-group").value="Tous";});
                 list.Add(()=>{var s=MainScroll();s.scrollOffset=new Vector2(0,Mathf.Min(300,MaxOffset(s)));at=s.scrollOffset.y;});
@@ -33,7 +33,7 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(format.tag+"-fiche-apercu");if(!check)return;CheckFiche(format.tag+" · Aperçu");});
                 if(check){
                     foreach(var tab in new[]{"attributes","season","career","contract"}){var t=tab;
-                        list.Add(()=>Click("profile-tab-"+t));list.Add(()=>{Capture(format.tag+"-fiche-"+t);CheckFiche(format.tag+" · "+t);});}
+                        list.Add(()=>Click("profile-tab-"+t));list.Add(()=>{Capture(format.tag+"-fiche-"+t);CheckFiche(format.tag+" · "+t);TablesReadable(format.tag+" · "+t);});}
                     string before=null;
                     list.Add(()=>{before=Root.Q("player-profile").Q<Label>(className:"heading").text;var next=Root.Q<Button>("profile-next");if(!next.enabledSelf)next=Root.Q<Button>("profile-previous");Submit(next);});
                     list.Add(()=>{Capture(format.tag+"-fiche-suivant");if(Root.Q("player-profile").Q<Label>(className:"heading").text==before)throw new Exception("Précédent / Suivant ne change pas de joueur");
@@ -48,6 +48,19 @@ namespace Touchline.Editor
                     list.Add(()=>Click("contracts-tab-Mes joueurs"));}
             }
             return list;
+        }
+        // Le libellé choisi de chaque filtre tient dans son bouton.
+        static void FiltersReadable(string where)
+        {
+            foreach(var field in Root.Q(className:"sq-filters").Query<DropdownField>().ToList()){var text=field.Q<TextElement>(className:"unity-base-popup-field__text");
+                var needed=text.MeasureTextSize(text.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x;
+                if(needed>text.contentRect.width+1)throw new Exception(where+" : filtre coupé « "+text.text+" » "+needed.ToString("0")+" > "+text.contentRect.width.ToString("0"));}
+        }
+        // Une colonne de libellé écrasée écrit le texte à la verticale.
+        static void TablesReadable(string where)
+        {
+            var thin=Root.Q("player-profile").Query<Label>(className:"stat-name").ToList().Where(l=>Visible(l)&&l.worldBound.height>0&&l.worldBound.width<60).Select(l=>l.text).ToList();
+            if(thin.Count>0)throw new Exception(where+" : colonne écrasée "+string.Join(" | ",thin.Take(4)));
         }
         static void CheckFiche(string where)
         {
