@@ -1,0 +1,19 @@
+total 4076
+drwxr-xr-x 2 root root   4096 Dec 22 03:14 .
+drwxr-xr-x 3 root root   4096 Dec 22 02:46 ..
+-rw-r--r-- 1 root root  15842 Dec 22 03:14 audit-progress.txt
+-rw-r--r-- 1 root root  15976 Dec 22 03:14 audit.txt
+-rw-r--r-- 1 root root 224609 Dec 22 03:13 paysage-compo-4-3-3.png
+-rw-r--r-- 1 root root 217576 Dec 22 03:14 paysage-compo-4-4-2.png
+-rw-r--r-- 1 root root 215988 Dec 22 03:14 paysage-compo-remplacement.png
+-rw-r--r-- 1 root root 277203 Dec 22 03:12 plie-reel-compo-4-3-3.png
+-rw-r--r-- 1 root root 273647 Dec 22 03:12 plie-reel-compo-4-4-2.png
+-rw-r--r-- 1 root root 277831 Dec 22 03:13 plie-reel-compo-remplacement.png
+-rw-r--r-- 1 root root   2017 Dec 22 03:14 progress.txt
+-rw-r--r-- 1 root root 433642 Dec 22 02:50 reel-compo-4-3-3.png
+-rw-r--r-- 1 root root 391602 Dec 22 02:51 reel-compo-4-4-2.png
+-rw-r--r-- 1 root root 391602 Dec 22 03:11 reel-compo-remplacement.png
+-rw-r--r-- 1 root root   3018 Dec 22 03:14 unity-messages.txt
+-rw-r--r-- 1 root root 466113 Dec 22 02:47 victor-compo-4-3-3.png
+-rw-r--r-- 1 root root 465181 Dec 22 02:48 victor-compo-4-4-2.png
+-rw-r--r-- 1 root root 472323 Dec 22 02:49 victor-compo-remplacement.png
