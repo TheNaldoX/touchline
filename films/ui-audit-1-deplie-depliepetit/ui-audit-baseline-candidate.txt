@@ -1,0 +1,13 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+deplie|Accueil|chrome|1
+deplie|Boîte de réception|chrome|1
+deplie|Boîte de réception|contenu|1
+deplie|Calendrier > Préparation|chrome|1
+deplie|Calendrier > liste déroulante|chrome|1
+deplie|Calendrier|chrome|1
+deplie|Effectif|chrome|1
+deplie|Effectif|contenu|1
+deplie|Effectif|tronque|1
+deplie|Presse|chrome|1
+deplie|Réseaux|chrome|1
+deplie|Réseaux|doublon|1

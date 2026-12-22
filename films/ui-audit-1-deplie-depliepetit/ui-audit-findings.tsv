@@ -1,0 +1,14 @@
+deplie	Accueil	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Boîte de réception	chrome	grave	en-tête et barres fixes = 70 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Boîte de réception	contenu	grave	zone de contenu principale = 30 % de la hauteur (208 dp ; alerte < 50 %, règle ≥ 55 %)
+deplie	Calendrier	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Calendrier	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « prochain match », « nuls », « à jouer »
+deplie	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Calendrier > Préparation	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Calendrier > Préparation	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « prochain match », « nuls », « à jouer »
+deplie	Presse	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Réseaux	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Réseaux	doublon	majeur	titre affiché en double : « réseaux »
+deplie	Effectif	chrome	grave	en-tête et barres fixes = 81 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Effectif	contenu	grave	zone de contenu principale = 19 % de la hauteur (134 dp ; alerte < 50 %, règle ≥ 55 %)
+deplie	Effectif	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Votre effectif », « disponibles », « condition », « salaires / mois »
