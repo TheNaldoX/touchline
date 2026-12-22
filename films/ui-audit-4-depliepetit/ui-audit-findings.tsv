@@ -1,0 +1,83 @@
+depliepetit	Accueil	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « 9e », « Strasbourg », « 11e »
+depliepetit	Accueil	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Jusqu’au prochain événement » 216×44, « Préparer le match » 132×44, « Préparer la tactique » 162×44, « Rapport sur l’adversaire » 186×44
+depliepetit	Calendrier	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « défaites »
+depliepetit	Calendrier	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Revoir le tirage · Coupe de France · To… » 752×45, « Calendrier » 107×47, « Préparation » 115×47
+depliepetit	Calendrier > Préparation	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « défaites »
+depliepetit	Calendrier > Préparation	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Revoir le tirage · Coupe de France · To… » 752×45, « Calendrier » 107×47, « Préparation » 115×47
+depliepetit	Match (avant-match)	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Composition » 124×45, « Conférence » 118×45, « Entrer sur le terrain » 190×45, « Déléguer à l’adjoint » 171×45
+depliepetit	Effectif	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Effectif	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « condition », « âge moyen »
+depliepetit	Vestiaire	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Bureau » 85×45, « Entraînement » 133×45, « Humeur » 91×45, « Groupe » 87×45
+depliepetit	Centre de formation	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Jeunes suivis »
+depliepetit	Centre de formation > Aperçu	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Jeunes suivis »
+depliepetit	Centre de formation > Équipes	tronque	majeur	8 texte(s) tronqué(s) ou coupé(s), ex. « Jeunes suivis », « Championnat U19 · Ligue 1 », « 0 j · 0 pts · +0 », « 0 j · 0 pts · +0 »
+depliepetit	Centre de formation > Équipes	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « U19 » 76×44, « Réserve U21 » 123×44, « Équipes » 62×44, « Appliquer » 235×44
+depliepetit	Centre de formation > Espoirs	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Jeunes suivis »
+depliepetit	Centre de formation > Prêts	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Réputation »
+depliepetit	Centre de formation > Plans	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Jeunes suivis »
+depliepetit	Centre de formation > Staff	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Réputation », « Entraîneur des jeunes », « Recruteur », « AJ Auxerre »
+depliepetit	Centre de formation > Staff	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Staff et délégation » 436×44, « Proposer l’affiliation » 277×44, « Journée de détection » 277×44
+depliepetit	Équipes	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Première » 115×45, « Réserve U21 » 123×45, « U19 » 61×45
+depliepetit	Données > Santé	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Blessés », « À ménager », « Condition moyenne », « Bilan entraînement »
+depliepetit	Données > Adversaire	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Strasbourg · 21/08/2026 », « Style », « Vitesse »
+depliepetit	Données > Export	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Exporter vos données »
+depliepetit	Mercato	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « suivis », « dossiers ouverts »
+depliepetit	Mercato > Marché	chrome	majeur	en-tête et barres fixes = 48 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Mercato > Marché	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « suivis », « dossiers ouverts », « Valeur estimée », « Salaire / mois »
+depliepetit	Mercato > Suivis	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « suivis », « dossiers ouverts »
+depliepetit	Mercato > Missions	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « suivis », « dossiers ouverts »
+depliepetit	Mercato > Rapports	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « suivis », « dossiers ouverts »
+depliepetit	Mercato > Détection	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « suivis », « dossiers ouverts »
+depliepetit	Mercato > Analyse	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « suivis », « dossiers ouverts », « 12 sur 20 »
+depliepetit	Mercato > Dossiers	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « suivis », « dossiers ouverts »
+depliepetit	Fins de contrat	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Mes joueurs » 139×45, « À approcher » 123×45, « Libres » 78×45, « Reconversions » 139×45
+depliepetit	Finances & partenaires	tronque	majeur	8 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « 8,22 M€ », « 0 € »
+depliepetit	Finances & partenaires > Billetterie	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « 22 € »
+depliepetit	Finances & partenaires > Partenaires	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « Par an », « 11,05 M€ »
+depliepetit	Finances & partenaires > Partenaires	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Résilier (2,77 M€) » 424×44
+depliepetit	Finances & partenaires > Partenaires	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Finances & partenaires > Comptabilité	tronque	majeur	9 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « Encaissé », « 212 491 € »
+depliepetit	Direction	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Conseil » 111×45, « Stade » 110×45, « Supporteurs » 123×45, « Revenus » 111×45
+depliepetit	Infrastructures	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Demander au propriétaire » 352×44, « Financer avec le club » 352×45, « Demander au propriétaire » 353×44, « Financer avec le club » 353×45
+depliepetit	Vie du match	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Adversaire » 114×45, « Inscriptions » 117×45, « Clôture » 86×45, « Médias » 86×45
+depliepetit	Sélection	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Poste » 75×45, « Liste » 68×45, « Calendrier » 109×45, « Classements » 126×45
+depliepetit	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Salle des trophées »
+depliepetit	Histoire du club > Records	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+depliepetit	Histoire du club > Légendes	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+depliepetit	Histoire du club > Saisons	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+depliepetit	Histoire du club > Cérémonies	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+depliepetit	Histoire du club > Entraîneur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Palmarès de l'entraîneur »
+depliepetit	Carrière	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Démissionner » 786×45
+depliepetit	Zone grise	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Financer un contrôle indépendant · 8 43… » 749×45
+depliepetit	Réglages	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Pack de logos (habillage TV) » 786×45, « Crédits des photos (joueurs, stades, vi… » 786×44, « Éditeur de données (joueurs, clubs, mai… » 786×44
+depliepetit	Changer de club	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Préparer le onze » 152×45, « Préparer une rencontre » 201×45, « Choisir » 85×45
+depliepetit	Boîte de réception > message	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Centre de gestion	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Centre de gestion	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Tous les menus »
+depliepetit	Centre de gestion	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Menu principal » 141×44
+depliepetit	Fiche club (autre club)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « AJ Auxerre »
+depliepetit	Fiche club (autre club)	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Sources et finances publiées » 735×44
+depliepetit	Fiche entraînement	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Tadjidine Mmadi · 19 ans · marge 5 », « Keyliane Abdallah · 20 ans · marge 4 », « Jelle Van Neck · 22 ans · progression t… », « CJ Egan-Riley · 23 ans · marge 7 »
+depliepetit	Fiche entraînement	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Négociation de transfert	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 370 000 € »
+depliepetit	Négociation de transfert	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Stage d'été	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Réserver le stage » 709×44
+depliepetit	Crédits photos	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Crédits photos	anglais	majeur	3 chaîne(s) en anglais, ex. « "Smart Destinations", GoSeattleCard.com, and Go… » (and) ; « Kevin Wimmer (LASK Linz) - Austria U-21 (01).jpg » (Austria) ; « Michael Sollbauer (Wolfsberger AC) - Austria U-… » (Austria)
+depliepetit	Crédits photos	technique	majeur	1 texte(s) technique(s) (URL, source brute) visible(s), ex. « Photos de joueurs, de stades et de villes : Wik… »
+depliepetit	Lancement > Accueil	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Choisir un club et votre expérience de … », « Sauvegardes »
+depliepetit	Lancement > Accueil	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Quitter » 83×44
+depliepetit	Lancement > Nouvelle carrière	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Nouvelle carrière »
+depliepetit	Lancement > Nouvelle carrière	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Démarrer la carrière  → » 815×44, « Quitter » 83×44
+depliepetit	Lancement > Défis	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Quitter » 83×44
+depliepetit	Lancement > Sauvegardes	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Quitter » 83×44
+depliepetit	Lancement > Réglages	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Pack de logos (habillage TV) » 846×44, « Crédits des photos (joueurs, stades, vi… » 846×44, « Quitter » 83×44
+depliepetit	Match en direct (pause)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Marseille »
+depliepetit	Match > Banc	chrome	grave	en-tête et barres fixes = 54 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Match > Banc	contenu	majeur	zone de contenu principale = 46 % de la hauteur (327 dp ; alerte < 50 %, règle ≥ 55 %)
+depliepetit	Match > Banc	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Revoir la tactique » 158×44, « Reprendre le match » 192×44
+depliepetit	Match > Régie	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Match > Régie	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Éloigner » 92×45, « Rapprocher » 118×45, « Signaler un problème » 750×45
+depliepetit	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×45, « Copier le diagnostic » 178×45, « Reprendre » 126×45
+depliepetit	Match terminé (analyse)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Marseille »
