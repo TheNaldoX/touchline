@@ -23,15 +23,6 @@ namespace Touchline
             var fill=new VisualElement();fill.AddToClassList("tac-gauge-fill");fill.AddToClassList(value>=GaugeGood?"tac-gauge-good":value>=GaugeMid?"tac-gauge-mid":"tac-gauge-low");fill.style.width=Length.Percent(Mathf.Clamp(value,0,100));track.Add(fill);return track;
         }
 
-        void TacticsFormationControl(VisualElement parent)
-        {
-            Career.TrackPreparation();float familiarity=Career.FormationFamiliarityValue(Career.tactic.formation);
-            var group=new VisualElement();group.AddToClassList("tac-formation");parent.Add(group);
-            string label="Système "+Career.tactic.formation+(string.IsNullOrEmpty(Career.tactic.defensiveFormation)?"":" / "+Career.tactic.defensiveFormation);
-            var button=Button(group,label,OpenFormationSheet);button.name="tactics-formation";button.AddToClassList("tac-pill");button.tooltip="Changer de système";
-            var gauge=new VisualElement();gauge.AddToClassList("tac-gauge-box");group.Add(gauge);Text(gauge,"Familiarité "+Mathf.RoundToInt(familiarity)+" %","tac-gauge-label");Gauge(gauge,familiarity,"Familiarité avec "+Career.tactic.formation);
-        }
-
         void TacticsMentality(VisualElement parent)
         {
             var box=new VisualElement();box.AddToClassList("tac-mentality");parent.Add(box);
@@ -62,7 +53,7 @@ namespace Touchline
             Career.TrackPreparation();var rows=new List<(string,string,float,bool,Action)>();
             foreach(var shape in Formations.All){string value=shape;var r=Career.RecordOfFormation(value);float fam=Career.FormationFamiliarityValue(value);
                 string record=r==null||r.matches==0?"Jamais utilisé":r.matches+" match(s) · "+r.wins+"V "+r.draws+"N "+r.losses+"D · "+r.goalsFor+"-"+r.goalsAgainst;
-                rows.Add((value,"Familiarité "+Mathf.RoundToInt(fam)+" % · "+record,fam,value==Career.tactic.formation,()=>{if(value==Career.tactic.formation)return;try{Career.ChangeTacticalFormation(Database,value);lineupUndo=null;SaveSoon();Build();}catch(Exception error){Message(error.Message);}}));}
+                rows.Add((value,"Familiarité "+Mathf.RoundToInt(fam)+" % · "+record,fam,value==Career.tactic.formation,()=>{if(value==Career.tactic.formation)return;try{Career.ChangeTacticalFormation(Database,value);lineupUndo=null;SaveSoon();RefreshTactics();}catch(Exception error){Message(error.Message);}}));}
             OpenRichSheet("Système de jeu",rows,"tactics-formation-sheet");
         }
 
@@ -72,7 +63,7 @@ namespace Touchline
             var card=Card(parent,"instruction-card");Text(card,"Forme sans ballon","section-title");
             var codes=new List<string>{""};codes.AddRange(Formations.All.Where(s=>s!=Career.tactic.formation));
             var names=codes.Select(c=>c==""?"Identique ("+Career.tactic.formation+")":c).ToList();
-            Choice(card,"Système",names,Math.Max(0,codes.IndexOf(Career.tactic.defensiveFormation??"")),i=>{try{Career.SetDefensiveFormation(codes[i]);SaveSoon();Build();}catch(Exception error){Message(error.Message);}},"tactics-defensive-shape");
+            Choice(card,"Système",names,Math.Max(0,codes.IndexOf(Career.tactic.defensiveFormation??"")),i=>{try{Career.SetDefensiveFormation(codes[i]);SaveSoon();RefreshTactics();}catch(Exception error){Message(error.Message);}},"tactics-defensive-shape");
             Text(card,string.IsNullOrEmpty(Career.tactic.defensiveFormation)?"L’équipe défend dans le même système qu’elle attaque.":"En défense, l’équipe se replace en "+Career.tactic.defensiveFormation+" ; les postes se déplacent vers le plus proche (le terrain montre cette forme).","muted");
         }
 
@@ -81,7 +72,7 @@ namespace Touchline
         // Onglet Phases : transitions, relance du gardien, pressing, ligne défensive.
         void PhasesTab()
         {
-            var scroll=Scroll(content);tacticsOuter=scroll;
+            var scroll=Scroll(tacticsBody);tacticsOuter=scroll;
             TacticalGroup(scroll,"Transitions");var transitions=Grid(scroll);
             InstructionToggle(transitions,"Après la perte","Contre-pressing",Career.tactic.counterPress,v=>Career.tactic.counterPress=v,"Presser immédiatement pour récupérer ; demande plus d’efforts et peut ouvrir des espaces.");
             InstructionToggle(transitions,"À la récupération","Contre-attaque",Career.tactic.counterAttack,v=>Career.tactic.counterAttack=v,"Accélérer vers l’avant lorsque l’adversaire est désorganisé.");
@@ -100,7 +91,7 @@ namespace Touchline
             var card=Card(parent,"instruction-card");card.name="tactic-presets";Text(card,"Styles prédéfinis","section-title");var active=Career.ActivePreset();
             var hint=Text(card,active?.summary??"Appliquez un style, puis ajustez les curseurs : le système et les rôles ne changent pas.","muted");
             var row=Row(card,"instruction-options");row.AddToClassList("tac-choice");
-            foreach(var preset in TacticPreset.All){var p=preset;var b=Button(row,p.label,()=>RunDecision(()=>{Career.ApplyTacticPreset(p.code);SaveSoon();Build();}));b.name="tactic-preset-"+p.code;b.EnableInClassList("active",active==p);}
+            foreach(var preset in TacticPreset.All){var p=preset;var b=Button(row,p.label,()=>TacticDecision(()=>Career.ApplyTacticPreset(p.code)));b.name="tactic-preset-"+p.code;b.EnableInClassList("active",active==p);}
             card.Remove(hint);card.Add(hint);
         }
 

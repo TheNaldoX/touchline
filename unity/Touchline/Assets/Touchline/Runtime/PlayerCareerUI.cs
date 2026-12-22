@@ -37,12 +37,12 @@ namespace Touchline
             Text(origin,"Lieu de naissance : "+(birth.Length>0?birth:"non documenté"),"stat-row");
             Text(origin,"Club de formation : "+(!string.IsNullOrEmpty(real?.formationClub)?real.formationClub:"non documenté"),"stat-row");
             if(blocks.Count==0){Text(body,"Aucun historique de saisons disponible pour ce joueur.","empty-state").name="career-empty";return;}
-            var summary=Card(body);summary.name="career-total";Text(summary,"Carrière totale","section-title");
+            var summary=Card(body);summary.name="career-total";summary.AddToClassList("career-table");Text(summary,"Carrière totale","section-title");
             StatRow(summary,"Total",CareerColumns,true);StatRow(summary,blocks.Count+" club"+(blocks.Count>1?"s":""),CareerCells(total));
             for(int i=blocks.Count-1;i>=0;i--){
                 var b=blocks[i];string key="career-"+p.id+"-"+b.club;
                 var fold=new Foldout{text=b.club+" · "+b.firstYear+(b.lastYear!=b.firstYear?"–"+(b.lastYear+1):"–"+(b.lastYear+1))+" · "+b.total.apps+" M · "+b.total.goals+" B · "+b.total.assists+" PD",value=careerFoldsOpen.Contains(key)||i==blocks.Count-1&&careerFoldsOpen.Count==0,name="career-club-"+i};
-                fold.AddToClassList("tl-card");fold.AddToClassList("recruit-fold");body.Add(fold);
+                fold.AddToClassList("tl-card");fold.AddToClassList("recruit-fold");fold.AddToClassList("career-table");body.Add(fold);
                 fold.RegisterValueChangedCallback(e=>{if(e.target!=fold)return;if(e.newValue)careerFoldsOpen.Add(key);else careerFoldsOpen.Remove(key);});
                 StatRow(fold,"Saison",CareerColumns,true);
                 foreach(var r in b.rows)StatRow(fold,r.season+(r.real?" (réel)":r.estimated?" (est.)":""),CareerCells(r));

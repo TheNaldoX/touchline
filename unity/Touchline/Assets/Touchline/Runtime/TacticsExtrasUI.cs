@@ -18,13 +18,15 @@ namespace Touchline
             for(int i=0;i<labels.Length;i++){int index=i;buttons[i]=Button(row,labels[i],()=>{apply(index);for(int j=0;j<buttons.Length;j++)buttons[j].EnableInClassList("active",j==index);});buttons[i].EnableInClassList("active",i==selected);if(name!=null)buttons[i].name=name+"-"+i;}
             return buttons;
         }
+        // Comme RunDecision, sans reconstruire l'écran.
+        void TacticDecision(Action action){try{action();Career.ApplyLife(Database);SaveSoon();RefreshTactics();}catch(Exception e){Message(FriendlyError(e));}}
         void TacticChanged(){Career.BindMatchTactic();SaveSoon();}
 
         void RolesTab()
         {
-            var scroll=Scroll(content);tacticsOuter=scroll;var chips=Row(scroll,"instruction-options");chips.name="role-slots";chips.AddToClassList("tac-role-slots");
+            var scroll=Scroll(tacticsBody);tacticsOuter=scroll;var chips=Row(scroll,"instruction-options");chips.name="role-slots";chips.AddToClassList("tac-role-slots");
             for(int i=0;i<11;i++){int index=i;var p=Database.Find(Lineup[i]);var slot=Career.tactic.withoutBall[i];
-                var b=Button(chips,FrenchFootballPositions.Short(Career.tactic.withoutBall[i].role)+" "+MatchPlayerLabels.Surname(p.name,p.nationality)+(string.IsNullOrEmpty(slot.playerRole)?"":" ·"),()=>{selectedSlot=index;Build();});b.name="role-slot-"+i;b.EnableInClassList("active",i==selectedSlot);}
+                var b=Button(chips,FrenchFootballPositions.Short(Career.tactic.withoutBall[i].role)+" "+MatchPlayerLabels.Surname(p.name,p.nationality)+(string.IsNullOrEmpty(slot.playerRole)?"":" ·"),()=>{selectedSlot=index;RefreshTactics();});b.name="role-slot-"+i;b.EnableInClassList("active",i==selectedSlot);}
             var s=Career.tactic.withoutBall[selectedSlot];var withBall=Career.tactic.withBall[selectedSlot];string position=Career.tactic.withoutBall[selectedSlot].role;var player=Database.Find(Lineup[selectedSlot]);
             var grid=Grid(scroll);var roleCard=Card(grid,"instruction-card");Text(roleCard,"Rôle · "+FrenchFootballPositions.Label(position)+" · "+player.name,"section-title");
             var roles=TacticalRoles.For(position).ToArray();var summary=new Label(TacticalRoles.Find(s.playerRole).summary);summary.AddToClassList("muted");
@@ -42,7 +44,7 @@ namespace Touchline
 
         void SetPiecesTab()
         {
-            var scroll=Scroll(content);tacticsOuter=scroll;var grid=Grid(scroll);var routine=Career.tactic.setPieces??=new SetPieceRoutine();
+            var scroll=Scroll(tacticsBody);tacticsOuter=scroll;var grid=Grid(scroll);var routine=Career.tactic.setPieces??=new SetPieceRoutine();
             var corner=Card(grid,"instruction-card");Text(corner,"Corners","section-title");var cornerHint=new Label(SetPieceRoutine.CornerTradeOffs[Math.Max(0,Array.IndexOf(SetPieceRoutine.CornerCodes,routine.corner))]);cornerHint.AddToClassList("muted");
             Segmented(corner,SetPieceRoutine.CornerLabels,Math.Max(0,Array.IndexOf(SetPieceRoutine.CornerCodes,routine.corner)),i=>{routine.corner=SetPieceRoutine.CornerCodes[i];cornerHint.text=SetPieceRoutine.CornerTradeOffs[i];TacticChanged();},"corner-routine");corner.Add(cornerHint);
             var back=Card(grid,"instruction-card");Text(back,"Restent derrière sur corner","section-title");var counts=new[]{0,2,3,4};
@@ -61,14 +63,14 @@ namespace Touchline
 
         void PlansTab()
         {
-            var scroll=Scroll(content);tacticsOuter=scroll;var plans=Career.TacticPlans();
+            var scroll=Scroll(tacticsBody);tacticsOuter=scroll;var plans=Career.TacticPlans();
             Text(scroll,"Enregistrez jusqu'à trois tactiques complètes (système, consignes, rôles, coups de pied arrêtés). En match, une touche sur A, B ou C sous la mentalité.","muted");var grid=Grid(scroll);PresetsSection(grid);
             for(int i=0;i<plans.Length;i++){int index=i;var plan=plans[i];var card=Card(grid,"instruction-card");char letter=(char)('A'+i);
                 Text(card,"Plan "+letter+(plan.used?" · "+plan.name:" · vide"),"section-title");
                 if(plan.used&&plan.tactic!=null)Text(card,plan.tactic.formation+" · mentalité "+PhoneShortcuts.MentalityLabels[PhoneShortcuts.NearestMentality(plan.tactic.mentality)].ToLowerInvariant()+" · "+plan.tactic.withoutBall.Count(x=>!string.IsNullOrEmpty(x.playerRole))+" rôle(s) défini(s)","muted");
                 var name=new TextField("Nom"){value=plan.used?plan.name:"",name="plan-name-"+i};card.Add(name);var actions=Row(card,"instruction-options");
-                Button(actions,"Enregistrer l'actuelle",()=>RunDecision(()=>{Career.SaveTacticPlan(index,name.value);SaveSoon();Build();})).name="plan-save-"+i;
-                var apply=Button(actions,"Appliquer",()=>RunDecision(()=>{Career.ApplyTacticPlan(Database,index);SaveSoon();Build();}));apply.name="plan-apply-"+i;apply.SetEnabled(plan.used);}
+                Button(actions,"Enregistrer l'actuelle",()=>TacticDecision(()=>Career.SaveTacticPlan(index,name.value))).name="plan-save-"+i;
+                var apply=Button(actions,"Appliquer",()=>TacticDecision(()=>Career.ApplyTacticPlan(Database,index)));apply.name="plan-apply-"+i;apply.SetEnabled(plan.used);}
         }
 
         // Plans en une touche pendant le match (affiché seulement si un plan existe).

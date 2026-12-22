@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Refonte UI, lot T (`feat/ux-tactique`) : Tactique en une rangée système + onglets (passe à la ligne), volet du poste touché (joueur à remplacer, recherche, remplaçants compacts avec note et écart), « Annuler » après chaque changement, raccourci vers un titulaire blessé, noms du terrain agrandis avec repères blessé / condition, onglets mis à jour sans reconstruire l'écran ; en plié, « R » et « Note » séparés dans la Carrière ; test `film/ui-compo-*`.
 - Refonte UI, lot B (`feat/ux-effectif`) : Effectif (outils sur une ligne, filtres entiers en plié, volet détail avec Fiche, Prolonger, Discuter, Comparer), fiche joueur en 5 onglets avec Précédent / Suivant et Sources en lien, fins de contrat en lignes triées avec « Prolonger » ; test `film/ui-refonte-effectif-*`.
 - Mercato, lot A (`feat/ux-mercato`) : ouverture sur le Marché, une ligne d’outils et feuille « Filtres (n) », ligne de joueur allégée (étoile, « Offre »), 4 onglets (Synthèse et Analyse repliées dans Observation), négociation en trois étapes avec brouillon conservé, anciennes règles USS du marché retirées ; test `film/ui-mercato-*`.
 - Bugs de match 3 (`fix/match-bugs-3`, constats QA) : en plié, barre du direct sur une ligne pendant le replay et la célébration (libellé « Passer ») ; célébration : joueurs écartés les uns des autres et de la caméra.
