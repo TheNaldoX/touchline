@@ -48,10 +48,14 @@ namespace Touchline
         }
         void LateUpdate()
         {
+            long perfStart=PerfSections.Begin();try{ViewportUpdate();}finally{PerfSections.End(PerfSections.Labels,perfStart);}
+        }
+        void ViewportUpdate()
+        {
             if(!Bound||arena==null||arena.QuietPresentation){names?.Hide();locator?.Hide();restartCut?.Hide();return;}var size=surface.contentRect.size;
             if(size.x<8||size.y<8||float.IsNaN(size.x)||float.IsNaN(size.y)){names.Hide();locator?.Hide();restartCut?.Hide();return;}
             float density=TouchlineApp.Instance.GetComponent<UIDocument>().panelSettings.scale;
-            int quality=PlayerPrefs.GetInt("render-quality",1),samples=RenderBudget.MsaaSamples(quality);
+            int quality=PlayerPrefs.GetInt("render-quality",1),samples=RenderBudget.EffectiveMsaa(quality);
             var resolution=RenderBudget.ViewportSize(quality,size.x,size.y,density);int width=resolution.x,height=resolution.y;
             if(texture==null||texture.width!=width||texture.height!=height||requestedMsaa!=samples){Release();requestedMsaa=samples;texture=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32){name="Touchline match viewport",filterMode=FilterMode.Bilinear};var descriptor=texture.descriptor;descriptor.msaaSamples=samples;texture.antiAliasing=Mathf.Max(1,SystemInfo.GetRenderTextureSupportedMSAASampleCount(descriptor));texture.Create();surface.image=texture;}
             else if(!texture.IsCreated()){texture.Create();surface.MarkDirtyRepaint();}

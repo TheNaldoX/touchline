@@ -18,7 +18,7 @@ namespace Touchline.Editor
     // fréquents (bureau, effectif, tactique, menus, match, banc, régie) et écrit
     // dans build/film/<nom>/ : <écran>.png et audit.txt (cibles tactiles et tailles
     // de texte converties en dp, éléments qui débordent de l'écran).
-    [InitializeOnLoad] public static class CiUiScreens
+    [InitializeOnLoad] public static partial class CiUiScreens
     {
         const string Flag="CiUiScreens",OutputKey="CiUiScreensOutput";
         // Densité Android du Fold (≈ 420 dpi) : pixels physiques par dp, pour les deux écrans.
@@ -97,6 +97,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-departure-followup-",StringComparison.Ordinal))return BuildDepartureFollowupSteps();
             if(Path.GetFileName(Output).StartsWith("ui-chance-review-",StringComparison.Ordinal))return BuildChanceReviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-memory-",StringComparison.Ordinal))return BuildScrollMemorySteps();
+            if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
             if(Path.GetFileName(Output).StartsWith("ui-recruitment-cache-",StringComparison.Ordinal))return BuildRecruitmentCacheSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSnapshotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-dashboard-results-",StringComparison.Ordinal))return BuildDashboardResultsSteps();
