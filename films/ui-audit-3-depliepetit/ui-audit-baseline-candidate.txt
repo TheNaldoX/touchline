@@ -1,0 +1,44 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+depliepetit|Accueil|tactile|1
+depliepetit|Centre de formation > Aperçu|tronque|1
+depliepetit|Centre de formation > Espoirs|tronque|1
+depliepetit|Centre de formation > Plans|tronque|1
+depliepetit|Centre de formation > Prêts|tronque|1
+depliepetit|Centre de formation > Staff|tronque|1
+depliepetit|Centre de formation > Équipes|tronque|1
+depliepetit|Centre de formation|doublon|1
+depliepetit|Centre de formation|tronque|1
+depliepetit|Centre de gestion|chrome|1
+depliepetit|Crédits photos|anglais|1
+depliepetit|Crédits photos|technique|1
+depliepetit|Direction|tactile|1
+depliepetit|Données > Santé|tronque|1
+depliepetit|Effectif|chrome|1
+depliepetit|Effectif|tronque|1
+depliepetit|Fiche entraînement|tronque|1
+depliepetit|Finances & partenaires > Billetterie|chrome|1
+depliepetit|Finances & partenaires > Comptabilité|chrome|1
+depliepetit|Finances & partenaires > Comptabilité|tronque|1
+depliepetit|Finances & partenaires > Partenaires|chrome|1
+depliepetit|Finances & partenaires > Partenaires|tactile|1
+depliepetit|Finances & partenaires > Partenaires|tronque|1
+depliepetit|Finances & partenaires|chrome|1
+depliepetit|Fins de contrat|tactile|1
+depliepetit|Histoire du club > Entraîneur|tronque|1
+depliepetit|Infrastructures|tactile|1
+depliepetit|Match (avant-match)|tactile|1
+depliepetit|Match > Banc|chrome|1
+depliepetit|Match > Banc|contenu|1
+depliepetit|Match > Régie|chrome|1
+depliepetit|Négociation de transfert|chrome|1
+depliepetit|Recrutement > Analyse|chrome|1
+depliepetit|Recrutement > Dossiers|chrome|1
+depliepetit|Recrutement > Détection|chrome|1
+depliepetit|Recrutement > Marché|chevauchement|1
+depliepetit|Recrutement > Marché|chrome|1
+depliepetit|Recrutement > Marché|tronque|1
+depliepetit|Recrutement > Missions|chrome|1
+depliepetit|Recrutement|chrome|1
+depliepetit|Sélection|tactile|1
+depliepetit|Vestiaire|tactile|1
+depliepetit|Vie du match|tactile|1

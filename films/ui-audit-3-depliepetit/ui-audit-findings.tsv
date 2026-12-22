@@ -1,0 +1,160 @@
+depliepetit	Accueil	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « 11e »
+depliepetit	Accueil	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Jusqu’au prochain événement » 267×44, « Préparer le match » 157×44
+depliepetit	Boîte de réception	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « TRANSFERTS · 2 »
+depliepetit	Boîte de réception	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Calendrier	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « victoires », « défaites »
+depliepetit	Calendrier	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Revoir le tirage · Coupe de France · To… » 613×44
+depliepetit	Calendrier > Préparation	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « victoires », « défaites »
+depliepetit	Calendrier > Préparation	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Revoir le tirage · Coupe de France · To… » 613×44
+depliepetit	Match (avant-match)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Match (avant-match)	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Composition » 124×44, « Conférence » 118×44
+depliepetit	Presse	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Presse	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Réseaux	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Réseaux	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Effectif	chrome	majeur	en-tête et barres fixes = 47 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Effectif	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « disponibles », « condition », « Tous les postes »
+depliepetit	Effectif	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Vestiaire	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Vestiaire	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Bureau » 85×44, « Entraînement » 133×44
+depliepetit	Staff & délégation	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Staff & délégation	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Centre de formation	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Le centre de formation », « Réputation », « Jeunes suivis »
+depliepetit	Centre de formation	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Centre de formation	doublon	majeur	titre affiché en double : « le centre de formation »
+depliepetit	Centre de formation > Aperçu	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Le centre de formation », « Réputation », « Jeunes suivis »
+depliepetit	Centre de formation > Aperçu	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Centre de formation > Équipes	tronque	majeur	8 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Le centre de formation », « Réputation », « Jeunes suivis »
+depliepetit	Centre de formation > Équipes	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « U19 » 76×44, « Réserve U21 » 123×44
+depliepetit	Centre de formation > Espoirs	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Le centre de formation », « Réputation », « Jeunes suivis »
+depliepetit	Centre de formation > Espoirs	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Centre de formation > Prêts	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Le centre de formation », « Jeunes suivis », « Installations »
+depliepetit	Centre de formation > Prêts	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Centre de formation > Plans	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Le centre de formation », « Réputation », « Jeunes suivis »
+depliepetit	Centre de formation > Plans	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Centre de formation > Staff	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Le centre de formation », « Réputation », « Jeunes suivis »
+depliepetit	Centre de formation > Staff	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Staff et délégation » 344×44, « Proposer l’affiliation » 216×44
+depliepetit	Santé	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Santé	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Équipes	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Équipes	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Première » 115×44, « Réserve U21 » 123×44
+depliepetit	Statistiques	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Statistiques	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Données	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Données	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Données	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Données > Joueur	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Données > Joueur	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Données > Joueur	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Données > Santé	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Blessés », « Bilan entraînement », « Conseils de rotation »
+depliepetit	Données > Santé	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Données > Santé	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Données > Adversaire	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « 4-3-3 · bloc médian · pressing modéré ·… », « Appliquer · Rythme moyen »
+depliepetit	Données > Adversaire	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Données > Adversaire	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Données > Après-match	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Données > Après-match	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Données > Après-match	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Données > Recrutement	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Comparateur »
+depliepetit	Données > Recrutement	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Données > Recrutement	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Données > Tendances	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Données > Tendances	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Données > Tendances	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Données > Export	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Données > Export	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Données > Export	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Recrutement	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Recrutement	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « suivis »
+depliepetit	Recrutement	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Recrutement > Marché	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Recrutement > Marché	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « Réinitialiser » × « Lamine Yamal »
+depliepetit	Recrutement > Marché	tronque	majeur	9 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « suivis », « Lamine Yamal · 18 ans · Ailier droit », « Erling Haaland · 25 ans · Buteur »
+depliepetit	Recrutement > Marché	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Recrutement > Suivis	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « suivis »
+depliepetit	Recrutement > Suivis	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Recrutement > Missions	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Recrutement > Missions	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « suivis »
+depliepetit	Recrutement > Missions	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Recrutement > Rapports	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « suivis »
+depliepetit	Recrutement > Rapports	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Recrutement > Détection	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Recrutement > Détection	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « suivis »
+depliepetit	Recrutement > Détection	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Recrutement > Analyse	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Recrutement > Analyse	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « suivis »
+depliepetit	Recrutement > Analyse	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Recrutement > Dossiers	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Recrutement > Dossiers	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « suivis »
+depliepetit	Recrutement > Dossiers	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Fins de contrat	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Fins de contrat	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Mes joueurs » 139×44, « À approcher » 123×44
+depliepetit	Finances & partenaires	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Finances & partenaires	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « salaires / mois », « 0 € »
+depliepetit	Finances & partenaires	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Finances & partenaires > Billetterie	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Finances & partenaires > Billetterie	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « salaires / mois »
+depliepetit	Finances & partenaires > Billetterie	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Finances & partenaires > Partenaires	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Finances & partenaires > Partenaires	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « salaires / mois », « Offres », « à étudier »
+depliepetit	Finances & partenaires > Partenaires	tactile	majeur	9 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Tous » 54×47, « Face du maillot » 126×47
+depliepetit	Finances & partenaires > Partenaires	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+depliepetit	Finances & partenaires > Comptabilité	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Finances & partenaires > Comptabilité	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « salaires / mois », « Décaissé », « 0 € »
+depliepetit	Finances & partenaires > Comptabilité	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Direction	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Direction	tactile	majeur	9 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Conseil » 107×44, « Stade » 107×44
+depliepetit	Infrastructures	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Infrastructures	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Demander au propriétaire » 283×44, « Financer avec le club » 283×44
+depliepetit	Vie du match	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Vie du match	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Adversaire » 114×44, « Inscriptions » 117×44
+depliepetit	Sélection	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Sélection	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Poste » 75×44, « Liste » 68×44
+depliepetit	Histoire du club	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Légendes », « Vos titres »
+depliepetit	Histoire du club	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Histoire du club > Records	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Légendes », « Vos titres »
+depliepetit	Histoire du club > Records	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Histoire du club > Légendes	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Légendes », « Vos titres »
+depliepetit	Histoire du club > Légendes	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Histoire du club > Saisons	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Légendes », « Vos titres »
+depliepetit	Histoire du club > Saisons	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Histoire du club > Cérémonies	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Légendes », « Vos titres »
+depliepetit	Histoire du club > Cérémonies	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Histoire du club > Entraîneur	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion », « Saisons », « Légendes », « Vos titres »
+depliepetit	Histoire du club > Entraîneur	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Carrière	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Carrière	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Démissionner » 647×44
+depliepetit	Succès	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Succès	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45
+depliepetit	Zone grise	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Zone grise	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Financer un contrôle indépendant · 8 43… » 610×44
+depliepetit	Réglages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Réglages	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Pack de logos (habillage TV) » 647×44, « Crédits des photos (joueurs, stades, vi… » 647×44
+depliepetit	Changer de club	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Carrière 2026 · hors connexion »
+depliepetit	Changer de club	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Messages · 12 » 133×45, « Continuer  → » 132×45, « Préparer le onze » 152×44, « Préparer une rencontre » 201×44
+depliepetit	Boîte de réception > message	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Centre de gestion	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Centre de gestion	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Menu principal » 141×44
+depliepetit	Fiche club (autre club)	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Sources et finances publiées » 735×44
+depliepetit	Fiche entraînement	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Tadjidine Mmadi · 19 ans · marge 5 », « Keyliane Abdallah · 20 ans · marge 4 », « Jelle Van Neck · 22 ans · progression t… », « CJ Egan-Riley · 23 ans · marge 7 »
+depliepetit	Fiche entraînement	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Négociation de transfert	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 370 000 € »
+depliepetit	Négociation de transfert	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Stage d'été	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Réserver le stage » 709×44
+depliepetit	Crédits photos	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Crédits photos	anglais	majeur	3 chaîne(s) en anglais, ex. « "Smart Destinations", GoSeattleCard.com, and Go… » (and) ; « Kevin Wimmer (LASK Linz) - Austria U-21 (01).jpg » (Austria) ; « Michael Sollbauer (Wolfsberger AC) - Austria U-… » (Austria)
+depliepetit	Crédits photos	technique	majeur	1 texte(s) technique(s) (URL, source brute) visible(s), ex. « Photos de joueurs, de stades et de villes : Wik… »
+depliepetit	Lancement > Accueil	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Choisir un club et votre expérience de … », « Sauvegardes »
+depliepetit	Lancement > Accueil	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Quitter » 83×44
+depliepetit	Lancement > Nouvelle carrière	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Nouvelle carrière »
+depliepetit	Lancement > Nouvelle carrière	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Démarrer la carrière  → » 815×44, « Quitter » 83×44
+depliepetit	Lancement > Défis	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Quitter » 83×44
+depliepetit	Lancement > Sauvegardes	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Quitter » 83×44
+depliepetit	Lancement > Réglages	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Pack de logos (habillage TV) » 846×44, « Crédits des photos (joueurs, stades, vi… » 846×44, « Quitter » 83×44
+depliepetit	Match > Banc	chrome	grave	en-tête et barres fixes = 54 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Match > Banc	contenu	majeur	zone de contenu principale = 46 % de la hauteur (327 dp ; alerte < 50 %, règle ≥ 55 %)
+depliepetit	Match > Banc	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Revoir la tactique » 158×44, « Reprendre le match » 192×44
+depliepetit	Match > Régie	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Match > Régie	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Éloigner » 92×45, « Rapprocher » 118×45, « Signaler un problème » 750×45
+depliepetit	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×45, « Copier le diagnostic » 178×45, « Reprendre » 126×45
