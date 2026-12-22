@@ -19,6 +19,25 @@ namespace Touchline.Core
         static uint ArrivalHash(string id){uint h=2166136261;foreach(char c in id){h^=c;h*=16777619;}h^=h>>13;h*=0x85ebca6b;h^=h>>16;return h;}
         public static float CruiseFactor(string id)=>1+CruiseSpread*((ArrivalHash(id)%2001)/1000f-1f);
         public static float JogCeiling(float distance)=>JogBase+JogPerMeter*distance;
+        // Allure tenue : un coureur sans ballon ne passe pas de la course au pas puis à la course parce que son point de destination bouge.
+        public static float PaceDecel=1.5f;     // m/s2 : freinage maximal d'une allure de placement (0 = illimité)
+        public static float PaceAccel=1.5f;     // m/s2 : montée en allure maximale près de la destination (0 = illimitée)
+        public static float PaceUrgent=25f;   // m : au-delà, la montée en allure n'est pas limitée
+        public static float PaceStop=.6f;     // m : sous cette distance le joueur s'arrête librement
+        Point SteadyPace(Actor p,Actor carrier,Point delta,Point desired,float maxSpeed)
+        {
+            if(p.slot==0||p==carrier||State.restart>0||p.action!="run"||carrier!=null&&Point.Distance(p.position,carrier.position)<6)return desired;
+            // Soutien et forme seulement : la même retenue en marquage et en repli retardait les défenseurs (3,29 buts par match, hors plage).
+            if(p.intent!="support"&&p.intent!="shape")return desired;
+            float distance=delta.Length,previous=p.velocity.Length,want=desired.Length;
+            if(distance<PaceStop||previous<.5f)return desired;
+            var heading=distance>.01f?delta.Normalized:p.velocity.Normalized;
+            if(Point.Dot(heading,p.velocity.Normalized)<.5f)return desired; // demi-tour ou virage franc : le freinage reste libre
+            float speed=want;
+            if(PaceDecel>0)speed=Math.Max(speed,Math.Min(maxSpeed,previous-PaceDecel*Step));
+            if(PaceAccel>0&&distance<PaceUrgent)speed=Math.Min(speed,previous+PaceAccel*Step);
+            return heading*speed;
+        }
         // Destination effectivement suivie par le joueur i (lissée pour le soutien).
         Point ArrivalGoal(int i,Actor p,Point raw)
         {

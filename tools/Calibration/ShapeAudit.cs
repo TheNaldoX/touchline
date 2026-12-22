@@ -29,6 +29,8 @@ namespace Touchline.Analysis
         public int wallKicks,corners,cornerAtt,cornerDef,freeKicks,wallPlayers,throwIns,throwOptions,throwFree;public int cornerAttBox,cornerDefBox;
         // adaptation au score (après 60 min) : [0] mène, [1] à égalité, [2] mené ; ligne défensive, ligne haute, position du ballon
         public readonly double[] adaptLine=new double[3],adaptBall=new double[3],adaptMentality=new double[3];public readonly long[] adaptTicks=new long[3];
+        // même équipe avant 60 min (référence) et après, par état du score : neutralise l'écart de niveau entre meneurs et menés
+        public readonly double[,] preSum=new double[2,2];public readonly long[] preN=new long[2];public readonly double[,,] postSum=new double[2,3,2];public readonly long[,] postN=new long[2,3];
         // choix
         public int shots,longShots,passes,backPasses,lossOwnThird,lossesTotal,lossFinalThird;
         readonly Func<int,int> direction;readonly MatchSimulation sim;int seen;int lastOwnerSide=-1;Point lastOwnerBall;
@@ -72,6 +74,8 @@ namespace Touchline.Analysis
                 ticks[st]++;for(int l=0;l<3;l++)lineSum[st][l]+=sumL[l]/cnt[l];
                 depthSum[st]+=maxX-minX;depthSq[st]+=(maxX-minX)*(maxX-minX);widthSum[st]+=maxZ-minZ;gapDM[st]+=sumL[1]/cnt[1]-sumL[0]/cnt[0];gapMA[st]+=sumL[2]/cnt[2]-sumL[1]/cnt[1];
                 fidelity[st]+=fid;fidelityN[st]+=fn;outPos[st]+=oop;
+                double line0=sumL[0]/cnt[0],ballX=bx+52.5f;
+                if(m.Minute<60){preSum[sd,0]+=line0;preSum[sd,1]+=ballX;preN[sd]++;}else{int q=m.score[sd]>m.score[1-sd]?0:m.score[sd]==m.score[1-sd]?1:2;postSum[sd,q,0]+=line0;postSum[sd,q,1]+=ballX;postN[sd,q]++;}
                 if(m.Minute>=60){int sc=m.score[sd]>m.score[1-sd]?0:m.score[sd]==m.score[1-sd]?1:2;adaptTicks[sc]++;adaptLine[sc]+=sumL[0]/cnt[0];adaptBall[sc]+=bx+52.5f;adaptMentality[sc]+=t.mentality;}
             }
             // pressing : adversaires du porteur
@@ -120,6 +124,9 @@ namespace Touchline.Analysis
             sb.AppendLine($"Corners ({f(C/n)} par match) : attaquants dans la surface {f2(o.Sum(x=>x.cornerAttBox)/C)}, défenseurs {f2(o.Sum(x=>x.cornerDefBox)/C)}. Coups francs ({f(FK/n)}) : coups francs avec mur {f(100*o.Sum(x=>x.wallKicks)/FK)} %, mur moyen {f2(o.Sum(x=>x.wallPlayers)/Math.Max(1.0,o.Sum(x=>x.wallKicks)))} joueurs. Touches ({f(TI/n)}) : partenaires à moins de 25 m {f2(o.Sum(x=>x.throwOptions)/TI)}, dont démarqués {f2(o.Sum(x=>x.throwFree)/TI)}.");
             sb.AppendLine("Après 60 min, selon le score (ligne défensive, position moyenne du ballon, mentalité) :");
             string[] st={"mène","égalité","mené"};for(int s=0;s<3;s++){double tk=Math.Max(1,o.Sum(x=>x.adaptTicks[s]));sb.AppendLine($"  {st[s]} : ligne {f(o.Sum(x=>x.adaptLine[s])/tk)} m, ballon {f(o.Sum(x=>x.adaptBall[s])/tk)} m, mentalité {f2(o.Sum(x=>x.adaptMentality[s])/tk)} ({f(o.Sum(x=>x.adaptTicks[s])/10.0/n)} s par match)");}
+            sb.AppendLine("Même équipe, écart après 60 min par rapport à ses 60 premières minutes :");
+            for(int q=0;q<3;q++){double dl=0,db=0,w=0;foreach(var x in o)for(int sd=0;sd<2;sd++){if(x.preN[sd]==0||x.postN[sd,q]==0)continue;double k=x.postN[sd,q];dl+=k*(x.postSum[sd,q,0]/k-x.preSum[sd,0]/x.preN[sd]);db+=k*(x.postSum[sd,q,1]/k-x.preSum[sd,1]/x.preN[sd]);w+=k;}
+                sb.AppendLine($"  {st[q]} : ligne défensive {f(dl/Math.Max(1,w))} m, ballon {f(db/Math.Max(1,w))} m");}
             double sh=Math.Max(1,o.Sum(x=>x.shots)),ps=Math.Max(1,o.Sum(x=>x.passes));
             sb.AppendLine($"Choix : tirs de plus de 25 m {f(100*o.Sum(x=>x.longShots)/sh)} % des tirs ; passes vers l'arrière (plus de 3 m) {f(100*o.Sum(x=>x.backPasses)/ps)} % des passes.");
             return sb.ToString();

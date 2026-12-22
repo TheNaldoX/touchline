@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Match : course en profondeur suivie dès son départ, allure de soutien tenue (variations de vitesse 236 -> 147 par joueur, défenseur statique 8,1 -> 5,6), outil `--shape` de cohérence tactique (docs/MATCH_TACTIQUE.md).
 - Bugs de match 3 (`fix/match-bugs-3`, constats QA) : en plié, barre du direct sur une ligne pendant le replay et la célébration (libellé « Passer ») ; célébration : joueurs écartés les uns des autres et de la caméra.
 - Refonte UI, socle (`feat/ux-refonte-2`) : rail de navigation (déplié, paysage) ou barre du bas (plié), en-tête compact, loupe partout, accueil « À faire aujourd'hui », action « Au match » le jour J, composants `Runtime/UI/Kit`, styles `Resources/UI/Kit.uss`, `docs/UI_REFONTE.md` et `docs/UI_MIGRATION.md` ; test `film/ui-refonte-*`.
 - Animation match (`fix/perf-match-2`) : jambe de frappe qui ne reste plus tendue, plis des maillots atténués (bandes sombres), tenue claire de l'interview, une seule sauvegarde au coup de sifflet final.
