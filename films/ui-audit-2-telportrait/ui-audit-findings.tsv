@@ -1,0 +1,228 @@
+telportrait	Accueil	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Accueil	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin », « Accueil »
+telportrait	Accueil	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47, « Direction » 91×47
+telportrait	Boîte de réception	chrome	grave	en-tête et barres fixes = 57 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Boîte de réception	contenu	majeur	zone de contenu principale = 43 % de la hauteur (391 dp ; alerte < 50 %, règle ≥ 55 %)
+telportrait	Boîte de réception	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Boîte de réception	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Boîte de réception »
+telportrait	Boîte de réception	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47, « Direction » 91×47
+telportrait	Calendrier	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Calendrier	tronque	majeur	9 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Centre de formation », « victoires », « nuls »
+telportrait	Calendrier	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Finances & partenaires » 91×47, « Statistiques » 91×47, « Direction » 91×47, « Centre de formation » 91×47
+telportrait	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Calendrier > Préparation	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Calendrier > Préparation	tronque	majeur	9 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Centre de formation », « victoires », « nuls »
+telportrait	Calendrier > Préparation	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Finances & partenaires » 91×47, « Statistiques » 91×47, « Direction » 91×47, « Centre de formation » 91×47
+telportrait	Match (avant-match)	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Match (avant-match)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lun. 15 juin · Marseille »
+telportrait	Match (avant-match)	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Composition » 124×44, « Conférence » 118×44, « Entrer sur le terrain » 189×43, « Déléguer à l’adjoint » 171×43
+telportrait	Presse	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Presse	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille »
+telportrait	Presse	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47, « Direction » 91×47
+telportrait	Réseaux	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Réseaux	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Réseaux »
+telportrait	Réseaux	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Presse » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Effectif	chrome	grave	en-tête et barres fixes = 68 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Effectif	contenu	grave	zone de contenu principale = 32 % de la hauteur (296 dp ; alerte < 50 %, règle ≥ 55 %)
+telportrait	Effectif	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Effectif	tronque	majeur	11 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « blessés », « condition », « Tous les postes »
+telportrait	Effectif	tactile	majeur	9 cible(s) < 48 dp (réels), ex. « Presse » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Effectif	coupe	grave	1 élément(s) coupé(s), ex. « ↑ » au bord de l'écran
+telportrait	Vestiaire	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Vestiaire	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Vestiaire »
+telportrait	Vestiaire	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Presse » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Staff & délégation	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Staff & délégation	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Staff & délégation »
+telportrait	Staff & délégation	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Vestiaire » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Staff & délégation	champnum	mineur	1 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+telportrait	Centre de formation	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Centre de formation	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « Réputation », « Installations »
+telportrait	Centre de formation	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Staff & délégation » 91×47, « Vestiaire » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Centre de formation	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Centre de formation	doublon	majeur	titre affiché en double : « le centre de formation »
+telportrait	Centre de formation > Aperçu	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Centre de formation > Aperçu	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « Réputation », « Installations »
+telportrait	Centre de formation > Aperçu	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Staff & délégation » 91×47, « Vestiaire » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Centre de formation > Aperçu	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Centre de formation > Équipes	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Centre de formation > Équipes	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « Réputation », « Installations »
+telportrait	Centre de formation > Équipes	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Staff & délégation » 91×47, « Vestiaire » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Centre de formation > Équipes	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Centre de formation > Espoirs	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Centre de formation > Espoirs	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « Réputation », « Installations »
+telportrait	Centre de formation > Espoirs	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Staff & délégation » 91×47, « Vestiaire » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Centre de formation > Espoirs	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Centre de formation > Prêts	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Centre de formation > Prêts	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « Installations », « lun. 15 juin · Marseille »
+telportrait	Centre de formation > Prêts	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Staff & délégation » 91×47, « Vestiaire » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Centre de formation > Prêts	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Centre de formation > Plans	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Centre de formation > Plans	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « Réputation », « Installations »
+telportrait	Centre de formation > Plans	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Staff & délégation » 91×47, « Vestiaire » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Centre de formation > Plans	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Centre de formation > Staff	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Centre de formation > Staff	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « Réputation », « Installations »
+telportrait	Centre de formation > Staff	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Staff & délégation » 91×47, « Vestiaire » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Centre de formation > Staff	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Santé	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Santé	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « Staff & délégation », « lun. 15 juin · Marseille »
+telportrait	Santé	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Centre de formation » 91×47, « Staff & délégation » 91×47, « Vestiaire » 91×47, « Calendrier » 91×47
+telportrait	Équipes	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Équipes	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « Staff & délégation », « lun. 15 juin · Marseille », « Équipes »
+telportrait	Équipes	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Santé » 91×47, « Centre de formation » 91×47, « Staff & délégation » 91×47, « Calendrier » 91×47
+telportrait	Statistiques	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Statistiques	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « Finances & partenaires », « lun. 15 juin · Marseille », « Statistiques »
+telportrait	Statistiques	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Santé » 91×47, « Centre de formation » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Données	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Données	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+telportrait	Données	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Santé » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Données	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Données > Joueur	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Données > Joueur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+telportrait	Données > Joueur	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Santé » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Données > Joueur	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Données > Santé	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Données > Santé	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Frais », « lun. 15 juin · Marseille », « Données »
+telportrait	Données > Santé	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Santé » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Données > Santé	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Données > Adversaire	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Données > Adversaire	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « 4-3-3 · bloc médian · pressing modéré ·… », « lun. 15 juin · Marseille », « Données »
+telportrait	Données > Adversaire	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Santé » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Données > Adversaire	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Données > Après-match	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Données > Après-match	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+telportrait	Données > Après-match	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Santé » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Données > Après-match	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Données > Recrutement	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Données > Recrutement	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+telportrait	Données > Recrutement	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Santé » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Données > Recrutement	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Données > Tendances	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Données > Tendances	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+telportrait	Données > Tendances	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Santé » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Données > Tendances	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Données > Export	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Données > Export	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+telportrait	Données > Export	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Santé » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Données > Export	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Recrutement	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Recrutement	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Recrutement	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « lun. 15 juin · Marseille », « Recrutement »
+telportrait	Recrutement	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Direction » 91×47
+telportrait	Recrutement	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Recrutement > liste déroulante	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Recrutement > Marché	chrome	grave	en-tête et barres fixes = 59 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Recrutement > Marché	contenu	majeur	zone de contenu principale = 41 % de la hauteur (371 dp ; alerte < 50 %, règle ≥ 55 %)
+telportrait	Recrutement > Marché	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Recrutement > Marché	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « lun. 15 juin · Marseille », « Recrutement »
+telportrait	Recrutement > Marché	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Direction » 91×47
+telportrait	Recrutement > Marché	coupe	grave	1 élément(s) coupé(s), ex. « Réinitialiser » au bord de l'écran
+telportrait	Recrutement > Marché	champnum	mineur	4 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+telportrait	Recrutement > Marché	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Recrutement > Suivis	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Recrutement > Suivis	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « lun. 15 juin · Marseille », « Recrutement »
+telportrait	Recrutement > Suivis	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Direction » 91×47
+telportrait	Recrutement > Suivis	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Recrutement > Missions	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Recrutement > Missions	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Recrutement > Missions	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « lun. 15 juin · Marseille », « Recrutement »
+telportrait	Recrutement > Missions	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Direction » 91×47
+telportrait	Recrutement > Missions	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Recrutement > Rapports	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Recrutement > Rapports	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « lun. 15 juin · Marseille », « Recrutement »
+telportrait	Recrutement > Rapports	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Direction » 91×47
+telportrait	Recrutement > Rapports	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Recrutement > Détection	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Recrutement > Détection	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Recrutement > Détection	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « lun. 15 juin · Marseille », « Recrutement »
+telportrait	Recrutement > Détection	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Direction » 91×47
+telportrait	Recrutement > Détection	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Recrutement > Analyse	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Recrutement > Analyse	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Recrutement > Analyse	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « lun. 15 juin · Marseille », « Recrutement »
+telportrait	Recrutement > Analyse	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Direction » 91×47
+telportrait	Recrutement > Analyse	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Recrutement > Dossiers	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Recrutement > Dossiers	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Recrutement > Dossiers	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « lun. 15 juin · Marseille », « Recrutement »
+telportrait	Recrutement > Dossiers	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Direction » 91×47
+telportrait	Recrutement > Dossiers	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Fins de contrat	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Fins de contrat	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Fins de contrat »
+telportrait	Fins de contrat	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Statistiques » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Direction » 91×47
+telportrait	Finances & partenaires	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Finances & partenaires	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Finances & partenaires	tronque	majeur	11 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « trésorerie », « dette », « salaires / mois »
+telportrait	Finances & partenaires	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Calendrier » 91×47, « Statistiques » 91×47, « Direction » 91×47, « Centre de formation » 91×47
+telportrait	Finances & partenaires > Billetterie	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Finances & partenaires > Billetterie	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Finances & partenaires > Billetterie	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « trésorerie », « dette », « salaires / mois »
+telportrait	Finances & partenaires > Billetterie	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Calendrier » 91×47, « Statistiques » 91×47, « Direction » 91×47, « Centre de formation » 91×47
+telportrait	Finances & partenaires > Billetterie	champnum	mineur	1 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+telportrait	Finances & partenaires > Partenaires	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Finances & partenaires > Partenaires	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Finances & partenaires > Partenaires	tronque	majeur	10 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « trésorerie », « dette », « salaires / mois »
+telportrait	Finances & partenaires > Partenaires	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Calendrier » 91×47, « Statistiques » 91×47, « Direction » 91×47, « Centre de formation » 91×47
+telportrait	Finances & partenaires > Partenaires	champnum	mineur	24 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+telportrait	Finances & partenaires > Partenaires	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Finances & partenaires > Comptabilité	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Finances & partenaires > Comptabilité	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Finances & partenaires > Comptabilité	tronque	majeur	8 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « trésorerie », « dette », « salaires / mois »
+telportrait	Finances & partenaires > Comptabilité	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Calendrier » 91×47, « Statistiques » 91×47, « Direction » 91×47, « Centre de formation » 91×47
+telportrait	Direction	chrome	majeur	en-tête et barres fixes = 43 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Direction	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Direction	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Centre de formation », « lun. 15 juin · Marseille », « Direction »
+telportrait	Direction	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Finances & partenaires » 91×47, « Calendrier » 91×47, « Statistiques » 91×47, « Centre de formation » 91×47
+telportrait	Infrastructures	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Infrastructures	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Infrastructures »
+telportrait	Infrastructures	tactile	majeur	9 cible(s) < 48 dp (réels), ex. « Direction » 91×47, « Finances & partenaires » 91×47, « Calendrier » 91×47, « Statistiques » 91×47
+telportrait	Vie du match	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Vie du match	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « lun. 15 juin · Marseille », « Vie du match »
+telportrait	Vie du match	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Infrastructures » 91×47, « Direction » 91×47, « Finances & partenaires » 91×47, « Calendrier » 91×47
+telportrait	Sélection	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Sélection	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « lun. 15 juin · Marseille », « Sélection »
+telportrait	Sélection	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 91×47, « Direction » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47
+telportrait	Histoire du club	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Histoire du club	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Trophées », « lun. 15 juin · Marseille »
+telportrait	Histoire du club	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Histoire du club	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Histoire du club > Records	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Histoire du club > Records	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Trophées », « lun. 15 juin · Marseille »
+telportrait	Histoire du club > Records	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Histoire du club > Records	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Histoire du club > Légendes	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Histoire du club > Légendes	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Trophées », « lun. 15 juin · Marseille »
+telportrait	Histoire du club > Légendes	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Histoire du club > Légendes	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Histoire du club > Saisons	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Histoire du club > Saisons	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Trophées », « lun. 15 juin · Marseille »
+telportrait	Histoire du club > Saisons	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Histoire du club > Saisons	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Histoire du club > Cérémonies	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Histoire du club > Cérémonies	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Trophées », « lun. 15 juin · Marseille »
+telportrait	Histoire du club > Cérémonies	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Histoire du club > Cérémonies	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Histoire du club > Entraîneur	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Histoire du club > Entraîneur	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Saisons », « Légendes »
+telportrait	Histoire du club > Entraîneur	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Histoire du club > Entraîneur	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+telportrait	Carrière	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Carrière	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Carrière »
+telportrait	Carrière	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47, « Direction » 91×47
+telportrait	Succès	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Succès	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Succès »
+telportrait	Succès	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Carrière » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Zone grise	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Zone grise	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Financer un contrôle indépendant · 8 43… », « lun. 15 juin · Marseille », « Zone grise »
+telportrait	Zone grise	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Carrière » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Réglages	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Réglages	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Afficher les mesures de fluidité (FPS, … », « Immersion d’avant-match (caméra bord te… », « lun. 15 juin · Marseille »
+telportrait	Réglages	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Carrière » 91×47, « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47
+telportrait	Changer de club	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Changer de club	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Marseille », « Saison 2026–2027 · laboratoire de match… », « lun. 15 juin · Marseille »
+telportrait	Changer de club	tactile	majeur	9 cible(s) < 48 dp (réels), ex. « Calendrier » 91×47, « Finances & partenaires » 91×47, « Statistiques » 91×47, « Direction » 91×47
+telportrait	Changer de club	coupe	grave	1 élément(s) coupé(s), ex. « Saison 2026–2027 · laboratoire de match… » au bord de l'écran
+telportrait	Boîte de réception > message	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Ouvrir · Finances & partenaires » 200×47
+telportrait	Centre de gestion	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Centre de gestion	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×43, « Menu principal » 141×43
+telportrait	Fiche club (autre club)	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Sources et finances publiées » 335×43
