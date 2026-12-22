@@ -16,3 +16,22 @@
 .recruit-detail .tl-actions > Button { flex-basis: 45%; min-width: 120px; min-height: 52px; margin: 0 6px 6px 0; font-size: 15px; }
 .recruit-search-tools > TextField { flex-grow: 1; min-width: 180px; }
 .recruit-search-tools .unity-base-text-field__input { min-width: 140px; }
+/* Écran plié (classe narrow sur la racine) : en-tête sur une ligne sans recouvrement, titre lisible sur deux lignes au besoin. */
+.tl-shell.narrow .header .brand-group { width: auto; flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.tl-shell.narrow .header .header-actions { width: auto; flex-grow: 0; flex-shrink: 0; }
+.tl-shell.narrow #history-forward { display: none; }
+.tl-shell.narrow .header Button.primary { min-width: 0; padding: 6px 10px; }
+.tl-shell.narrow .tl-page-title { font-size: 17px; white-space: normal; }
+.tl-shell.narrow .tl-page-meta { white-space: normal; font-size: 11px; }
+/* Barre du bas : le repère d'onglet actif sous le libellé, jamais en travers. */
+.tl-tab-indicator { position: absolute; bottom: 3px; left: 50%; margin-left: -12px; margin-bottom: 0; }
+/* Accès rapides : libellés courts, jamais superposés. */
+.tl-shell .quick-chip { white-space: normal; overflow: hidden; font-size: 12px; padding: 2px 4px; }
+/* Effectif plié ou bas : la liste domine (titre, résumé et bandeau déjà donnés par l'en-tête et les lignes). */
+.narrow .squad-title > .heading, .narrow #squad-summary, .narrow #squad-overview, .short-wide #squad-summary { display: none; }
+.narrow .squad-search > .unity-base-field__label { display: none; }
+.narrow .squad-filters { flex-wrap: wrap; }
+.narrow .squad-filters > DropdownField { min-width: 0; flex-basis: 30%; flex-grow: 1; margin-bottom: 4px; }
+.narrow .squad-filters > Button { flex-grow: 1; margin-bottom: 0; }
+/* Listes de choix à l'écran plié : cibles d'au moins 48 dp réels. */
+.narrow .pick-item, .narrow .pick-cancel { min-height: 58px; }

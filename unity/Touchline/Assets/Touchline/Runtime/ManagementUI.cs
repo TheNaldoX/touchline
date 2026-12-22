@@ -14,6 +14,7 @@ namespace Touchline
         static string Money(long value)=>Math.Abs(value)>=1000000?(value/1000000f).ToString("0.00",French)+" M€":value.ToString("N0",French)+" €";
         static Label Text(VisualElement parent,string text,string cls="body-text"){var l=new Label(text);l.AddToClassList(cls);parent.Add(l);return l;}
         static VisualElement Card(VisualElement parent,string cls=""){var c=new VisualElement();c.AddToClassList("card");if(cls!="")c.AddToClassList(cls);parent.Add(c);return c;}
+        static string QuickLabel(string id)=>id switch{"Finances"=>"Finances","Formation"=>"Formation","Messages"=>"Messages","Staff et délégation"=>"Staff",_=>Core.MenuCatalog.Label(id)};
         void BuildShell()
         {
             root.Clear();modal=null;root.EnableInClassList("reduce-motion",!MotionEnabled);root.EnableInClassList("live-match",page=="Match"&&Career.match!=null);root.EnableInClassList("manager-shell",page!="Match"||Career.match==null);root.EnableInClassList("compact",compact);root.EnableInClassList("short-wide",root.resolvedStyle.width>=InterfaceViewport.WideLayoutMinWidth&&root.resolvedStyle.height<InterfaceViewport.WideLayoutMinHeight);
@@ -27,7 +28,7 @@ namespace Touchline
                     var indicator=new VisualElement{pickingMode=PickingMode.Ignore};indicator.AddToClassList("tl-tab-indicator");b.Insert(0,indicator);
                     int count=NavigationBadge(id);if(count>0)Text(b,count>99?"99+":count.ToString(),"tl-tab-badge").pickingMode=PickingMode.Ignore;}
                 if(page!="Match"){var strip=new VisualElement{name="quick-bar"};strip.AddToClassList("quick-bar");
-                    foreach(var id in QuickAccess.Pick(recentPages,Core.MenuCatalog.BottomTabs,page,QuickBarChips)){var target=id;var chip=Button(strip,Core.MenuCatalog.Label(id),()=>Navigate(target));chip.AddToClassList("quick-chip");chip.name="quick-chip-"+id;chip.tooltip=DirectoryHint(id);}
+                    foreach(var id in QuickAccess.Pick(recentPages,Core.MenuCatalog.BottomTabs,page,QuickBarChips)){var target=id;var chip=Button(strip,QuickLabel(id),()=>Navigate(target));chip.AddToClassList("quick-chip");chip.name="quick-chip-"+id;chip.tooltip=DirectoryHint(id);}
                     shell.Add(strip);}
                 content=new VisualElement();content.AddToClassList("content");shell.Add(content);
                 var header=new VisualElement();header.AddToClassList("row");header.AddToClassList("header");shell.Add(header);

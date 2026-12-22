@@ -33,10 +33,10 @@ namespace Touchline
             var back=new VisualElement{name="pick-backdrop"};back.AddToClassList("pick-backdrop");
             bool bottom=root.worldBound.width<600||root.worldBound.height>root.worldBound.width;back.EnableInClassList("pick-bottom",bottom);
             var panel=new VisualElement{name="pick-sheet"};panel.AddToClassList("pick-sheet");back.Add(panel);
-            var title=string.IsNullOrWhiteSpace(field.label)?"Choisir":field.label.Trim();Text(panel,title,"pick-title");
+            var title=!string.IsNullOrWhiteSpace(field.label)?field.label.Trim():!string.IsNullOrWhiteSpace(field.tooltip)?field.tooltip:"Choisir";Text(panel,title,"pick-title");
             var list=Scroll(panel);list.name="pick-list";list.AddToClassList("pick-list");list.mode=ScrollViewMode.Vertical;
             var items=field.choices.ToList();Button selected=null;
-            for(int i=0;i<items.Count;i++){int index=i;var b=new Button(()=>{ClosePickerSheet();field.index=index;}){text=items[i]};b.AddToClassList("pick-item");b.name="pick-item-"+i;
+            for(int i=0;i<items.Count;i++){int index=i;var b=new Button(()=>{ClosePickerSheet();field.index=index;}){text=field.formatListItemCallback!=null?field.formatListItemCallback(items[i]):items[i]};b.AddToClassList("pick-item");b.name="pick-item-"+i;
                 bool current=i==field.index;b.EnableInClassList("active",current);if(current)selected=b;list.Add(b);}
             var cancel=new Button(ClosePickerSheet){text="Annuler",name="pick-cancel"};cancel.AddToClassList("pick-cancel");panel.Add(cancel);
             back.RegisterCallback<PointerDownEvent>(ev=>{if(ev.target==back)ClosePickerSheet();});
