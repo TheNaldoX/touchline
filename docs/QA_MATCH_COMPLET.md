@@ -1,6 +1,6 @@
 # QA match complet
 
-Etat : passe animation partielle (images consecutives, 30 i/s). Le match complet (parcours `-qa-scenario=match`, branche `qa/matchcomplet-N@pack`) reste a tourner et a lire.
+Etat : deux parcours emulateur lus (`qa-matchcomplet-1` et `-2`, passe pliee seulement) et une passe animation sur films. Aucun match complet n'a encore ete regarde de bout en bout : mi-temps, remplacements et 2e mi-temps sont joues hors affichage (budget de temps).
 
 ## Sources et limites
 - Films existants de la branche `films` (`CiMatchFilm`, pas de temps fixe 1/30 s, vitesse x1, camera `follow` rapprochee et `broadcast` 960x540). Ce ne sont pas des captures du Galaxy Fold.
@@ -62,3 +62,37 @@ APK anterieur aux PR #367 (defilement), #369 (perf, contour) et #368 (logos, ves
 
 Journal Unity (extraits filtres) : aucune exception C# ni NullReference dans les passes ; l'erreur M4 n'apparait qu'a l'ecran. Limite : l'extrait publie est filtre, le journal complet est dans l'artefact du run.
 Non couvert : mi-temps, remplacement, 2e mi-temps, replay de but (aucun but avant la 15e), pause sur replay.
+
+## Parcours emulateur `qa-matchcomplet-2` (run 50943562902)
+APK posterieur aux PR #367 et #369, anterieur a #368, #370, #376 et #378.
+
+- Deplie (720x616) : ANR a 77 s, a l'ouverture du match. Cause relevee dans `anr-unfolded.txt` : « Buffer processing hung up due to stuck fence. Indicates GPU hang » (SwiftShader, charge 22). Aucune exception Unity. La relance ajoutee au script ne couvre que la mort avant `TL_QA_START`. Aucune donnee de match depliee ; non attribuable au jeu sans essai sur appareil.
+- Plie (302x772) : parcours `ok` (532 s), 30 captures de match, budget epuise au replay du 1er but (08:59). Score final simule 3-1.
+- Journal Unity (extrait filtre) : aucune exception ; l'erreur « SphereCollider » (M4) n'apparait plus sur les captures (link.xml corrige).
+
+### Comparaison passe 1 / passe 2 (rendu logiciel, a titre indicatif)
+| mesure | passe 1 | passe 2 |
+|---|---|---|
+| fps p50 / p5 | 1,8 / 0,6 | 1,3 / 0,6 |
+| pire a-coup | 6 467 ms (fin de match) | 6 767 ms (fin de match, 230 Mo alloues) |
+| lancement du match, pire image | 5 467 ms | 4 133 ms |
+| erreur a l'ecran | SphereCollider | aucune |
+
+Matchs, scores et charge de la machine different : ces chiffres ne prouvent ni gain ni regression de #369.
+
+### Etat des bugs M1 a M10 sur la passe 2
+- Toujours visibles : M1 (dalle grise en bas de vue, t-1-05-50-n018), M2 (titre d'etat en colonne), M3 (titres d'en-tete tronques, ecrans anterieurs a #370), M5 (bandeau « FRAPPE 89:59 » sur l'ecran de fin, ft-1), M6, M9 (avant #368).
+- Corrige : M4.
+
+### Nouveaux constats (video `folded.mp4`, captures)
+| id | moment | symptome | cause probable | fichier suspect | gravite |
+|---|---|---|---|---|---|
+| R1 | replay du but, 08:59 | titre « REPLAY DU BUT » en colonne d'une ou trois lettres, bouton « Options » renvoye sur une 2e ligne : la vue 3D saute vers le bas | barre trop etroite en plie (voir M2) | MatchBroadcastUI.cs | haute |
+| R2 | replay, 2e plan (video) | plan presque entierement derriere un mur ou un panneau a gauche | camera de replay dans le decor | GoalReplayCamera.cs | moyenne |
+| R3 | celebration (video) | un joueur passe devant la camera et remplit la vue (flocage « HOJBJERG ») | pas d'evitement des joueurs | MatchArenaCeremony | moyenne |
+| R4 | celebration (video) | joueurs qui s'interpenetrent dans le regroupement | pas de separation pendant la ceremonie | MatchArenaCeremony | moyenne |
+| R5 | replay et celebration | grands trous noirs dans les angles de tribune, gradins gris sans public (qualite 0 imposee par le test) | decor entre les tribunes, qualite basse | stade | a verifier en qualite moyenne |
+| R6 | apres avance rapide | bandeaux de buts et de frappes anciens rejoues un a un sur la celebration apres le coup de sifflet | file de bandeaux non videe ; provoque ici par l'avance rapide du harnais | BroadcastPackageUI.cs | basse, a confirmer en jeu |
+
+### Non evaluable sur l'emulateur
+Gardien (aucun plongeon filme de pres), teleportation et reprise apres pause : a 1,3 i/s et en x5, les joueurs sautent forcement d'une image a l'autre. La capture de reprise (`reprise-1-08-28`) montre le tableau de bord, sans anomalie lisible. Pour ces points, seuls les films a pas fixe (`CiMatchFilm`) valent.
