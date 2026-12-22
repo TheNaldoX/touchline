@@ -46,7 +46,8 @@ namespace Touchline.Core
         public static string ResourceName(string kind,string id)
         {
             string stem=FileStem(id);if(stem.Length==0)return null;
-            if(kind==Clubs)return "Logos/club-"+stem;
+            // Les fichiers livrés portent l'identifiant brut (certains contiennent « ß ») : pas de FileStem ici.
+            if(kind==Clubs)return "Logos/club-"+id.Trim();
             if(kind==Leagues)return "Logos/"+stem;
             return null;
         }
