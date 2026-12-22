@@ -39,7 +39,7 @@ namespace Touchline
             AnimateEntry(banner,false);
         }
         // Messagerie : fils à gauche, conversation à droite ; en plié la conversation s'ouvre en fenêtre.
-        const float InboxRowHeight=84;
+        const float InboxRowHeight=84,InboxShortRowHeight=72; // écran bas (paysage) : lignes resserrées pour garder 5 fils
         int inboxSelected,inboxPending; // conversation affichée ; message dont la décision est attendue à l'écran
         VisualElement inboxDetail;Action inboxRefresh;
         sealed class InboxRow:VisualElement
@@ -85,7 +85,7 @@ namespace Touchline
             var chips=Row(page,"msg-chips");chips.name="inbox-primary-filters";var chipButtons=new List<Button>();
             var (host,detail)=KitMasterDetail(page,"inbox-panes");inboxDetail=detail;
             var threads=new List<InboxThread>();
-            var list=new ListView{name="inbox-thread-list",fixedItemHeight=InboxRowHeight,selectionType=SelectionType.None,virtualizationMethod=CollectionVirtualizationMethod.FixedHeight};list.AddToClassList("msg-list");host.Add(list);
+            var list=new ListView{name="inbox-thread-list",fixedItemHeight=shellPlan.shortHeight?InboxShortRowHeight:InboxRowHeight,selectionType=SelectionType.None,virtualizationMethod=CollectionVirtualizationMethod.FixedHeight};list.AddToClassList("msg-list");host.Add(list);
             list.makeItem=()=>new InboxRow(this);
             list.bindItem=(element,index)=>BindInboxRow((InboxRow)element,threads[index]);
             list.unbindItem=(element,index)=>((InboxRow)element).Release();
@@ -149,7 +149,7 @@ namespace Touchline
             if(header)Text(box,InboxContact(selected),"msg-title").name="inbox-thread-title";
             var extra=Row(box,"msg-extra");
             var pin=Button(extra,selected.pinned?"Désépingler":"Épingler",()=>{selected.pinned=!selected.pinned;SaveSoon();RefreshInboxReadState();OpenMessageThread(selected.id);});pin.name="inbox-pin";
-            if(thread.Any(m=>!m.read))Button(extra,"Tout lu",()=>{foreach(var m in thread)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();OpenMessageThread(selected.id);}).name="inbox-mark-thread-read";
+            if(thread.Any(m=>!m.read))Button(extra,"Marquer lu",()=>{foreach(var m in thread)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();OpenMessageThread(selected.id);}).name="inbox-mark-thread-read";
             var (body,bar)=KitScreen(box,"inbox-thread");body.name="inbox-thread-scroll";bar.AddToClassList("msg-bar");
             var shown=thread.TakeLast(30).ToList();if(!shown.Contains(selected)){shown.RemoveAt(0);shown.Add(selected);shown=shown.OrderBy(m=>m.id).ToList();}
             if(thread.Length>30)Text(body,"Les 30 derniers échanges sont affichés, ainsi que le message sélectionné.","footnote");
