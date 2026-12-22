@@ -13,7 +13,7 @@ namespace Touchline
         public const float Height=.03f;             // m au-dessus du gazon (au-dessus des lignes à 0,025 m)
         public const float PlayerRadius=.7f;        // m, demi-largeur de la tache sous un joueur
         public const float BallRadius=.2f;          // m, sous le ballon posé
-        public const float Darkness=.55f;           // assombrissement au centre de la tache (0–1)
+        public const float Darkness=.42f;           // assombrissement au centre de la tache (0–1)
         public const float Core=.3f;                // part du rayon pleinement sombre (tache lisible de loin)
         public const float FadeHeight=1.6f;         // m : au-delà, plus de tache sous un objet en l'air
         const float BallSpread=1.5f;                // élargissement de la tache par mètre de hauteur du ballon
@@ -36,9 +36,11 @@ namespace Touchline
         }
         // Tache radiale : 1 (aucun effet en multiplication) au bord, 1 − Darkness dans le cœur.
         public static float Shade(float distanceFromCentre)=>1-Darkness*Mathf.SmoothStep(1,0,Mathf.InverseLerp(Core,1,distanceFromCentre));
+        // Texture LINEAIRE (dernier argument) : en espace colorimetrique lineaire, une texture sRGB de valeur .45 serait lue a .17 et la
+        // multiplication noircirait le sol (disque noir autour des pieds, constate sur Fold). Valeur lue = valeur voulue.
         public static Texture2D Texture()
         {
-            var texture=new Texture2D(TextureSize,TextureSize,TextureFormat.RGB24,true){name="Contact shadow",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
+            var texture=new Texture2D(TextureSize,TextureSize,TextureFormat.RGB24,true,true){name="Contact shadow",wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Bilinear};
             var pixels=new Color32[TextureSize*TextureSize];
             for(int y=0;y<TextureSize;y++)for(int x=0;x<TextureSize;x++){
                 float dx=(x+.5f)/TextureSize*2-1,dy=(y+.5f)/TextureSize*2-1;float s=Shade(Mathf.Sqrt(dx*dx+dy*dy));pixels[y*TextureSize+x]=new Color(s,s,s,1);
