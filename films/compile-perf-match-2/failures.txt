@@ -1,0 +1,81 @@
+# 26 tests en échec
+## Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface(False,"pass")
+  msg: Expected: less than 0.0549999997f But was: 0.099043943f
+  at: at Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface (System.Boolean left, System.String kind @EditMode/ActionCoverageTests.cs:75
+## Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface(True,"pass")
+  msg: Expected: less than 0.0549999997f But was: 0.0990556479f
+  at: at Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface (System.Boolean left, System.String kind @EditMode/ActionCoverageTests.cs:75
+## Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface(False,"through")
+  msg: Expected: less than 0.0549999997f But was: 0.099043943f
+  at: at Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface (System.Boolean left, System.String kind @EditMode/ActionCoverageTests.cs:75
+## Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface(True,"cutback")
+  msg: Expected: less than 0.0549999997f But was: 0.0990556479f
+  at: at Touchline.Tests.ActionCoverageTests.InsidePassMeetsBallWithMedialBootSurface (System.Boolean left, System.String kind @EditMode/ActionCoverageTests.cs:75
+## Touchline.Tests.AnimationContactTests.BootGeometryDoesNotPenetrateBallAtStrike(160)
+  msg: The shoe cuts into the ball by 0.01984753 metres Expected: True But was: False
+  at: at Touchline.Tests.AnimationContactTests.BootGeometryDoesNotPenetrateBallAtStrike (System.Int32 height) [0x0016c] @EditMode/AnimationContactTests.cs:19
+## Touchline.Tests.AnimationContactTests.BootGeometryDoesNotPenetrateBallAtStrike(205)
+  msg: The shoe cuts into the ball by 0.07248335 metres Expected: True But was: False
+  at: at Touchline.Tests.AnimationContactTests.BootGeometryDoesNotPenetrateBallAtStrike (System.Int32 height) [0x0016c] @EditMode/AnimationContactTests.cs:19
+## Touchline.Tests.FullBodyMotionTests.KickBootMeetsAuthoritativeReleasePoint(False)
+  msg: variant 0 gap 0.1021989 Expected: less than 0.0599999987f But was: 0.102198906f
+  at: at Touchline.Tests.FullBodyMotionTests.KickBootMeetsAuthoritativeReleasePoint (System.Boolean left) [0x001dc] @EditMode/FullBodyMotionTests.cs:42
+## Touchline.Tests.FullBodyMotionTests.KickBootMeetsAuthoritativeReleasePoint(True)
+  msg: variant 0 gap 0.1022102 Expected: less than 0.0599999987f But was: 0.102210172f
+  at: at Touchline.Tests.FullBodyMotionTests.KickBootMeetsAuthoritativeReleasePoint (System.Boolean left) [0x001dc] @EditMode/FullBodyMotionTests.cs:42
+## Touchline.Tests.FullBodyMotionTests.RunningIntoKickPreservesContactAndSmoothFirstFrame(False)
+  msg: Transition delayed the strike contact Expected: less than 0.0599999987f But was: 0.102195419f
+  at: at Touchline.Tests.FullBodyMotionTests.RunningIntoKickPreservesContactAndSmoothFirstFrame (System.Boolean left) [0x00216 @EditMode/FullBodyMotionTests.cs:69
+## Touchline.Tests.FullBodyMotionTests.RunningIntoKickPreservesContactAndSmoothFirstFrame(True)
+  msg: Transition delayed the strike contact Expected: less than 0.0599999987f But was: 0.1022067f
+  at: at Touchline.Tests.FullBodyMotionTests.RunningIntoKickPreservesContactAndSmoothFirstFrame (System.Boolean left) [0x00216 @EditMode/FullBodyMotionTests.cs:69
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(160,False,30)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.0814599544f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:69
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(160,True,120)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.0814780965f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:69
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(182,False,60)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.10219875f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:69
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(182,True,30)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.10221003f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:69
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(200,False,120)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.139668599f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:69
+## Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact(200,True,60)
+  msg: Medial boot surface must meet the recorded ball at impact Expected: less than 0.0549999997f But was: 0.139668465f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedPassReachesRecordedBallAtImpact (System.Int32 height, System.Boolean le @EditMode/LocomotionFacingTests.cs:69
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(False,"pass")
+  msg: The preferred foot must follow through in front of the support foot Expected: greater than 0.459655255f But was: 0.0974670574f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:87
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(True,"pass")
+  msg: The preferred foot must follow through in front of the support foot Expected: greater than 0.459655136f But was: 0.0974667147f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:87
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(False,"through")
+  msg: The preferred foot must follow through in front of the support foot Expected: greater than 0.459655255f But was: 0.0974670574f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:87
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(True,"through")
+  msg: The preferred foot must follow through in front of the support foot Expected: greater than 0.459655136f But was: 0.0974667147f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:87
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(False,"cutback")
+  msg: The preferred foot must follow through in front of the support foot Expected: greater than 0.459655255f But was: 0.0974670574f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:87
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(True,"cutback")
+  msg: The preferred foot must follow through in front of the support foot Expected: greater than 0.459655136f But was: 0.0974667147f
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:87
+## Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup(False)
+  msg: Support continuity must preserve the actual passing contact Expected: less than 0.0700000003f But was: 0.102195531f
+  at: at Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup (System.Boolean le @EditMode/MotionContinuityRegressionTests.cs:71
+  out: entry support=(-0.047, 0.353, 2.597) kick=(0.053, 0.190, 2.583) root=(0.000, 0.000, 2.736) ball=(0.000, 0.110, 3.337) | f=0 support=(-0.051, 0.335, 2.661) kick=(0.072, 0.185, 2.598) a0=Soccer Pass@0.320w0.10L a1=- turn=0/-1 mv=0.22 step=0.00/0.00 lock=00.00/00.00 stand=0.00 stop=0 rel=0.00 pin=-1:0.00 body=0.000,0.000,0.009 yaw=0.0 | f=2 support=(-0.061, 0.288, 2.781) kick=(0.102, 0.221, 2.602)  | f=4 support=(-0.069, 0.230, 2.861) kick=(0.122, 0.264, 2.578)  | f=6 support=(-0.070, 0.168, 2.914) kick=(0.129, 0.284, 2.591)  | f=8 support=(-0.061, 0.106, 2.953) kick=(0.107, 0.264, 2.687)  | f=10 support=(-0.061, 0.076, 2.953) kick=(0.054, 0.206, 2.875)  | f=12 support=(-0.061, 0.075, 2.953) kick=(0.013, 0.148, 3.038)  | f=14 support=(-0.061, 0.075, 2.953) kick=(-0.008, 0.103, 3.110)  | f=16 support=(-0.061, 0.075, 2.953) kick=(-0.012, 0.095, 3.125)  | f=18 support=(-0.061, 0.075, 2.953) kick=(0.019, 0.106, 3.161) a0=Soccer Pass@0.500w1.00L a1=- turn=0/-1 mv=0.05 step=0.00/0.00 lock=00.00/11.00 stand=0.00 stop=0 rel=0.00 pin=-1:0.00 body=0.000,0.000,0.000 yaw=0.0 | plantFrame=9 step=0.356 plantedSlide=0.000 |
+## Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup(True)
+  msg: Support continuity must preserve the actual passing contact Expected: less than 0.0700000003f But was: 0.102206707f
+  at: at Touchline.Tests.MotionContinuityRegressionTests.PlantFromApproachRemainsStableThroughoutKickWindup (System.Boolean le @EditMode/MotionContinuityRegressionTests.cs:71
+  out: entry support=(0.053, 0.190, 2.583) kick=(-0.047, 0.353, 2.597) root=(0.000, 0.000, 2.736) ball=(0.000, 0.110, 3.337) | f=0 support=(0.060, 0.162, 2.664) kick=(-0.066, 0.360, 2.594) a0=Soccer Pass (miroir)@0.320w0.10L a1=- turn=0/-1 mv=0.22 step=0.00/0.00 lock=00.00/00.00 stand=0.00 stop=0 rel=0.00 pin=-1:0.00 body=0.000,0.000,0.009 yaw=0.0 | f=2 support=(0.069, 0.134, 2.804) kick=(-0.103, 0.380, 2.575)  | f=4 support=(0.073, 0.110, 2.890) kick=(-0.130, 0.387, 2.541)  | f=6 support=(0.073, 0.093, 2.890) kick=(-0.134, 0.358, 2.557)  | f=8 support=(0.073, 0.081, 2.890) kick=(-0.107, 0.287, 2.673)  | f=10 support=(0.073, 0.076, 2.890) kick=(-0.054, 0.206, 2.875)  | f=12 support=(0.073, 0.075, 2.890) kick=(-0.013, 0.148, 3.038)  | f=14 support=(0.073, 0.075, 2.890) kick=(0.008, 0.103, 3.110)  | f=16 support=(0.073, 0.075, 2.890) kick=(0.012, 0.095, 3.125)  | f=18 support=(0.073, 0.075, 2.890) kick=(-0.019, 0.106, 3.161) a0=Soccer Pass (miroir)@0.500w1.00L a1=- turn=0/-1 mv=0.05 step=0.00/0.00 lock=11.00/00.00 stand=0.00 stop=0 rel=0.00 pin=-1:0.00 body=0.000,0.000,0.000 yaw=0.0 | plantFrame=6 step=0.307 plantedSlide=0.000 |
+## Touchline.Tests.MotionTests.DifferentHeightsKeepFeetGroundedAndKickContact(160)
+  msg: Expected: less than 0.0450000018f But was: 0.0814599544f
+  at: at Touchline.Tests.MotionTests.DifferentHeightsKeepFeetGroundedAndKickContact (System.Int32 height) [0x00139] @EditMode/MotionTests.cs:38
+## Touchline.Tests.MotionTests.DifferentHeightsKeepFeetGroundedAndKickContact(205)
+  msg: Expected: less than 0.0450000018f But was: 0.151027098f
+  at: at Touchline.Tests.MotionTests.DifferentHeightsKeepFeetGroundedAndKickContact (System.Int32 height) [0x00139] @EditMode/MotionTests.cs:38
