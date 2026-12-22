@@ -63,6 +63,13 @@
 .app .kit-main > .manager-notification .eyebrow, .app .kit-main > .manager-notification .muted { display: none; }
 .app .kit-main > .manager-notification > Button { min-height: 48px; min-width: 48px; }
 
+.app .recruit-market-split { align-items: stretch; }
+.app .recruit-market-split > .recruit-detail { min-height: 0; }
+.app .kit-detail-card { flex-grow: 1; flex-shrink: 1; min-height: 0; margin: 0; padding: 12px; }
+.app .kit-detail-card > .kit-detail-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.app .kit-detail-card > .tl-section-head, .app .kit-detail-card > .tl-actions { flex-shrink: 0; }
+.kit-detail-body .tl-detail-head { flex-shrink: 0; }
+.kit-detail-body .tl-row-title, .kit-detail-body .tl-row-sub { margin: 0; padding: 1px 0; }
 .app .squad-title { flex-wrap: nowrap; align-items: center; }
 .app .squad-title > .muted { flex-grow: 1; flex-shrink: 1; flex-basis: 0; white-space: normal; margin: 0 8px 0 4px; }
 .narrow .squad-title-actions { width: auto; margin-bottom: 0; }

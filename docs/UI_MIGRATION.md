@@ -18,7 +18,7 @@
 Fichiers : `RecruitmentWorkspaceUI`, `RecruitmentHubUI`, `RecruitmentTrackingUI`, `RecruitmentIntelligenceUI`, `ScoutingWorkspaceUI`, `ScoutingDepartmentUI`, `ProfessionalUI` (TransferDialog, SaleNegotiationDialog).
 - **Marché** : onglet d'ouverture à la place de Synthèse. Une seule ligne d'outils : recherche, « Filtres (n) », ordre. Postes, marché, pays, championnat, nationalité, âge, budgets dans une feuille « Filtres » avec `KitScreen` et barre « Réinitialiser / Voir N joueurs ». Budgets et suivis dans la ligne de résumé, plus de bandeau séparé.
 - **Ligne de joueur** : portrait, nom, poste et âge, club, valeur, connaissance. Étoile et « Offre » seulement ; toucher la ligne sélectionne (deux volets) ou ouvre la fiche.
-- **Détail** : `KitMasterDetail` ; actions « Faire une offre », « Observer », « Suivre », « Fiche » en barre fixe, le reste défile.
+- **Détail** : `KitMasterDetail` ; le socle a déjà mis les actions en barre fixe et fait défiler les informations ; reste à remplacer les initiales par le portrait et à renommer les actions « Faire une offre », « Observer », « Suivre », « Fiche » en barre fixe, le reste défile.
 - **8 onglets vers 4** : Marché, Suivis, Observation (Missions, Rapports, Détection), Dossiers ; Synthèse et Analyse deviennent des cartes repliables d'Observation.
 - **Négociation** : étapes visibles (Club, Joueur, Récapitulatif), champs de nombre du composant commun, coût total toujours affiché dans la barre d'actions, brouillon conservé si on ferme.
 - Mesures : offre en 3 touches depuis l'accueil, observation en 2 ; 5 lignes visibles au moins sur le Fold déplié normal.
@@ -57,14 +57,14 @@ Fichiers : `ProfessionalUI` (FinancePage), `SponsorshipUI`, `CommercialCareerRev
 - Quatre chiffres clés, puis « ce qui a changé ce mois-ci » ; comptabilité repliée.
 - **Partenaires** : une carte par emplacement (partenaire, montant, échéance) ; la proposition s'ouvre dans le volet droit, champs de nombre communs, « Accepter / Contre-proposer » en barre fixe. Retirer l'adresse Wikipédia affichée sous les maillots.
 - **Direction** : 7 onglets vers 4 (Conseil, Stade et revenus, Supporteurs, Club).
-- Mesures : aucun champ numérique brut ; aucune URL.
+- Mesures : aucune URL ; proposition signée ou refusée en 3 touches.
 
 ## F. Vestiaire, staff, santé
 Fichiers : `ManagementDepthUI`, `CoachOfficeUI`, `StaffUI`, `ManagementUI` (Medical), `CareerStoriesUI`.
 - Entraînement : semaine en grille lisible, charge et thème en choix segmentés ; déplacer ici la carte « charge du groupe » de l'accueil et n'y laisser qu'un résumé.
 - Staff : postes à gauche, candidats du poste à droite ; pagination remplacée par une `ListView`.
 - Santé : blessés triés par retour, décision médicale en une touche avec conséquences écrites.
-- Mesures : changer la charge en 2 touches ; 10 champs numériques remplacés.
+- Mesures : changer la charge en 2 touches.
 
 ## G. Formation, équipes
 Fichiers : `AcademyHubUI`, `AcademyWorkspaceUI`, `ClubDepthUI` (TeamsPage), `SeasonPlanningUI`.

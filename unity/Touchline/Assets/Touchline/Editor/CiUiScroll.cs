@@ -104,6 +104,8 @@ namespace Touchline.Editor
             // Une carte écrasée superpose ses lignes : chaque tâche et chaque ligne doit tenir dans sa carte.
             if(content.Q(className:"kit-home-top")!=null)foreach(var card in content.Query<VisualElement>(className:"tl-card").ToList().Where(Visible))foreach(var child in card.Children().Where(Visible))if(child.worldBound.yMax>card.worldBound.yMax+2||child.worldBound.height<8){problems.Add("carte écrasée "+card.name);break;}
             if(content.Q(className:"kit-home-top")!=null){var task=content.Query(className:"kit-task").ToList().FirstOrDefault();if(task!=null&&(task.worldBound.height<44||task.worldBound.yMax>content.worldBound.yMax+1))problems.Add("première tâche non visible");}
+            var offer=content.Q("recruit-detail-offer");if(offer!=null){var card=content.Q("recruit-detail");var top=card.Q(className:"tl-section-head").worldBound;var who=card.Q(className:"tl-detail-head").worldBound;
+                if(offer.worldBound.yMax>content.worldBound.yMax+1)problems.Add("offre coupée en bas de la fiche du marché");if(who.yMin<top.yMax-1)problems.Add("nom et identité superposés dans la fiche du marché");}
             audit.AppendLine(where+" : contenu "+(share*100).ToString("0")+" %"+(problems.Count==0?"":" · "+string.Join(" ; ",problems)));
             if(problems.Count>0)throw new Exception(where+" : "+string.Join(" ; ",problems));
         }

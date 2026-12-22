@@ -86,6 +86,7 @@ namespace Touchline.Editor
         static List<Action> BuildSteps()
         {
             if(FocusedImmersionFilm)return BuildImmersionFilmSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-transferlist",StringComparison.Ordinal))return BuildTransferListSteps();
             if(FocusedTv)return BuildTvIntroSteps();
             if(FocusedMatchBugs)return BuildMatchBugsSteps();
             if(Path.GetFileName(Output).StartsWith("ui-existing-youth-",StringComparison.Ordinal))return BuildExistingYouthSteps();
@@ -114,6 +115,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-tactics-redesign",StringComparison.Ordinal))return BuildTacticsRedesignSteps();
             if(Path.GetFileName(Output).StartsWith("ui-match-story",StringComparison.Ordinal))return BuildMatchStorySteps();
             if(Path.GetFileName(Output).StartsWith("ui-donnees",StringComparison.Ordinal))return BuildDataCenterSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-saisie",StringComparison.Ordinal))return BuildNumberEntrySteps();
             if(Path.GetFileName(Output).StartsWith("ui-fiche",StringComparison.Ordinal))return BuildFicheSteps();
             if(Path.GetFileName(Output).StartsWith("ui-compo",StringComparison.Ordinal))return BuildCompositionSteps();
             if(Path.GetFileName(Output).StartsWith("ui-ux",StringComparison.Ordinal))return BuildUxSteps();
@@ -170,6 +172,43 @@ namespace Touchline.Editor
             return list;
         }
 
+        // Saisie de nombres : Fold déplié réel (2448x1848), plié et paysage téléphone. Saisie directe, − / + et valeur invalide vérifiés.
+        static List<Action> BuildNumberEntrySteps()
+        {
+            var list=new List<Action>();string player=null,own=null;
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);player=App.Database.players.First(p=>p.team!=c.club&&p.team!="free"&&p.team!="retired"&&p.age>=24&&!c.HasActiveLoan(p.id)&&App.Database.clubs.Any(t=>t.id==p.team)).id;own=App.Database.Squad(c.club)[0].id;});
+            foreach(var s in new[]{("deplie",2448,1848),("plie",1080,2520),("paysage",2520,1080)}){var screen=s;
+                list.Add(()=>{Resize(screen.Item2,screen.Item3);SetField("financeTab","Partenaires");Call("Navigate","Finances");});
+                list.Add(()=>ScrollIntoView(Root.Query<NumberField>().ToList().FirstOrDefault(f=>(f.name??"").StartsWith("sponsor-amount-",StringComparison.Ordinal))));
+                list.Add(()=>{Capture(screen.Item1+"-partenaires-montant");var f=Root.Query<NumberField>().ToList().FirstOrDefault(x=>(x.name??"").StartsWith("sponsor-amount-",StringComparison.Ordinal));
+                    if(f==null){audit.AppendLine("(aucune offre de sponsor à l'écran)");return;}CheckNumberEntry(f);ScrollIntoView(Root.Query<NumberField>().ToList().FirstOrDefault(x=>(x.name??"").StartsWith("sponsor-bonus-survival-",StringComparison.Ordinal)));});
+                list.Add(()=>{Capture(screen.Item1+"-partenaires-primes");Call("TransferDialog",player);});
+                list.Add(()=>{Capture(screen.Item1+"-transfert-haut");ScrollIntoView(Root.Q("negotiation-monthly-wage"));});
+                list.Add(()=>{Capture(screen.Item1+"-transfert-salaire");ScrollIntoView(Root.Q("negotiation-years"));});
+                list.Add(()=>{Capture(screen.Item1+"-transfert-duree");typeof(NumberField).GetMethod("BeginEdit",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(Root.Q<NumberField>("negotiation-monthly-wage"),null);ScrollIntoView(Root.Q("negotiation-monthly-wage"));});
+                list.Add(()=>{Capture(screen.Item1+"-transfert-saisie");Call("CloseModal");Call("ContractDepthDialog",own);});
+                list.Add(()=>{Capture(screen.Item1+"-contrat-haut");ScrollIntoView(Root.Q("contract-release"));});
+                list.Add(()=>{Capture(screen.Item1+"-contrat-clauses");Call("CloseModal");SetField("financeTab","Billetterie");Call("Navigate","Finances");});
+                list.Add(()=>ScrollIntoView(Root.Q("finance-ticket-price")));
+                list.Add(()=>{Capture(screen.Item1+"-billetterie");SetField("recruitAdvanced",true);Call("Navigate","Recrutement");});
+                list.Add(()=>{Capture(screen.Item1+"-recrutement-filtres");SetField("recruitAdvanced",false);SetField("tacticalTab","Composition");Call("Navigate","Tactique");});
+                list.Add(()=>Capture(screen.Item1+"-tactique-mentalite"));
+            }
+            audit.AppendLine("Saisie de nombres : raccourci « 1,2m », valeur invalide refusée et pas − / + vérifiés aux trois formats.");return list;
+        }
+        static void ScrollIntoView(VisualElement e){if(e==null){audit.AppendLine("(élément absent)");return;}e.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(e);}
+        static void CheckNumberEntry(NumberField f)
+        {
+            const BindingFlags hidden=BindingFlags.Instance|BindingFlags.NonPublic;
+            void Type(string text){typeof(NumberField).GetMethod("BeginEdit",hidden).Invoke(f,null);f.Q<TextField>(className:"tl-num-input").value=text;typeof(NumberField).GetMethod("CommitEdit",hidden).Invoke(f,null);}
+            long start=f.value;
+            Type("abc");if(f.value!=start||string.IsNullOrEmpty(f.Message.text))throw new Exception("Saisie invalide non refusée");
+            Type("1,2m");if(f.value!=1200000&&f.Spec.InRange(1200000))throw new Exception("Raccourci 1,2m mal lu : "+f.value);
+            long typed=f.value;typeof(NumberField).GetMethod("StepOnce",hidden).Invoke(f,new object[]{true,1});
+            if(typed<f.Spec.max&&f.value<=typed)throw new Exception("Le bouton + n'augmente pas");
+            f.value=start;
+        }
+
         static List<Action> BuildFinancePreviewSteps()
         {
             var list=new List<Action>();list.Add(()=>App.Career.EnsureWorld(App.Database));
@@ -177,9 +216,9 @@ namespace Touchline.Editor
                 list.Add(()=>{Resize(screen.width,screen.height);SetField("financeTab","Budget");Call("Navigate","Finances");});
                 list.Add(()=>{Capture(screen.tag+"-budget");Click("finance-tab-Billetterie");});
                 list.Add(()=>{App.Career.world.ticket=20;App.Career.world.supporterTrust=70;App.Career.world.lastTicketDay=App.Career.life.day-7;Call("Build");});
-                list.Add(()=>{Root.Q<IntegerField>("finance-ticket-price").value=30;if(App.Career.world.ticket!=20)throw new Exception("Preview changed ticket price before confirmation");if(!Root.Q<Button>("finance-ticket-apply").enabledInHierarchy)throw new Exception("Valid ticket change disabled");});
+                list.Add(()=>{Root.Q<NumberField>("finance-ticket-price").value=30;if(App.Career.world.ticket!=20)throw new Exception("Preview changed ticket price before confirmation");if(!Root.Q<Button>("finance-ticket-apply").enabledInHierarchy)throw new Exception("Valid ticket change disabled");});
                 list.Add(()=>{Capture(screen.tag+"-billetterie-apercu");Click("finance-ticket-apply");});
-                list.Add(()=>{if(App.Career.world.ticket!=30||App.Career.world.supporterTrust!=65)throw new Exception("Ticket change not applied as previewed");Root.Q<IntegerField>("finance-ticket-price").value=35;if(Root.Q<Button>("finance-ticket-apply").enabledInHierarchy)throw new Exception("Weekly ticket limit ignored");Capture(screen.tag+"-billetterie-delai");Click("finance-tab-Partenaires");});
+                list.Add(()=>{if(App.Career.world.ticket!=30||App.Career.world.supporterTrust!=65)throw new Exception("Ticket change not applied as previewed");Root.Q<NumberField>("finance-ticket-price").value=35;if(Root.Q<Button>("finance-ticket-apply").enabledInHierarchy)throw new Exception("Weekly ticket limit ignored");Capture(screen.tag+"-billetterie-delai");Click("finance-tab-Partenaires");});
                 list.Add(()=>{Capture(screen.tag+"-partenaires");Click("finance-tab-Comptabilité");});
                 list.Add(()=>{Capture(screen.tag+"-comptabilite");App.Career.life.revenue=1000000;Call("Navigate","Club");});
                 list.Add(()=>{Click("manager-decision-payroll");if(Root.Q("finance-budget-explanation")==null)throw new Exception("Payroll alert did not open the Budget tab");});
@@ -237,9 +276,9 @@ namespace Touchline.Editor
             var list=new List<Action>();string player=null;long cash=0;int offers=0;
             foreach(var s in Screens){var screen=s;
                 list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);player=App.Database.players.First(p=>p.team!=c.club&&p.team!="free"&&p.age>=24&&!c.HasActiveLoan(p.id)&&App.Database.clubs.Any(t=>t.id==p.team)).id;cash=c.life.cash;offers=c.world.offers.Count;Resize(screen.width,screen.height);Call("TransferDialog",player);});
-                list.Add(()=>{var button=Root.Q<Button>("negotiation-send");if(button.GetFirstAncestorOfType<ScrollView>()!=null||!Root.worldBound.Contains(button.worldBound.center))throw new Exception("Submit must remain outside scrolling content and visible");if(Root.Q<Foldout>("negotiation-extra-clauses").value||Root.Q("negotiation-loan-terms").resolvedStyle.display!=DisplayStyle.None)throw new Exception("Unused terms clutter initial form");Capture(screen.tag+"-transfert-principal");Root.Q<LongField>("negotiation-monthly-wage").value=10000;Root.Q<LongField>("negotiation-bonus").value=321;Root.Q<Toggle>("negotiation-loan").value=true;});
+                list.Add(()=>{var button=Root.Q<Button>("negotiation-send");if(button.GetFirstAncestorOfType<ScrollView>()!=null||!Root.worldBound.Contains(button.worldBound.center))throw new Exception("Submit must remain outside scrolling content and visible");if(Root.Q<Foldout>("negotiation-extra-clauses").value||Root.Q("negotiation-loan-terms").resolvedStyle.display!=DisplayStyle.None)throw new Exception("Unused terms clutter initial form");Capture(screen.tag+"-transfert-principal");Root.Q<NumberField>("negotiation-monthly-wage").value=10000;Root.Q<NumberField>("negotiation-bonus").value=321;Root.Q<Toggle>("negotiation-loan").value=true;});
                 list.Add(()=>{if(Root.Q("negotiation-loan-terms").resolvedStyle.display==DisplayStyle.None)throw new Exception("Loan conditions hidden in loan mode");Root.Q("negotiation-loan-terms").GetFirstAncestorOfType<ScrollView>().ScrollTo(Root.Q("negotiation-loan-terms"));});
-                list.Add(()=>{Capture(screen.tag+"-pret-conditions");Root.Q<Toggle>("negotiation-loan").value=false;if(Root.Q<LongField>("negotiation-monthly-wage").value!=10000||Root.Q<LongField>("negotiation-bonus").value!=321||!Root.Q<Foldout>("negotiation-extra-clauses").value)throw new Exception("Permanent draft not restored with active clauses visible");if(App.Career.life.cash!=cash||App.Career.world.offers.Count!=offers)throw new Exception("Browsing submitted an offer");Call("CloseModal");});
+                list.Add(()=>{Capture(screen.tag+"-pret-conditions");Root.Q<Toggle>("negotiation-loan").value=false;if(Root.Q<NumberField>("negotiation-monthly-wage").value!=10000||Root.Q<NumberField>("negotiation-bonus").value!=321||!Root.Q<Foldout>("negotiation-extra-clauses").value)throw new Exception("Permanent draft not restored with active clauses visible");if(App.Career.life.cash!=cash||App.Career.world.offers.Count!=offers)throw new Exception("Browsing submitted an offer");Call("CloseModal");});
             }
             audit.AppendLine("Bouton hors défilement, conditions pertinentes seulement, brouillon salaire10000 et prime321 conservé achat/prêt/achat, aucune offre envoyée.");return list;
         }
@@ -679,12 +718,12 @@ namespace Touchline.Editor
             foreach(var s in Screens){var screen=s;
                 list.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Recrutement");Call("TransferDialog",player);});
                 list.Add(()=>{
-                    Root.Q<LongField>("negotiation-monthly-wage").value=12340;Root.Q<LongField>("negotiation-fee").value=432100;
+                    Root.Q<NumberField>("negotiation-monthly-wage").value=12340;Root.Q<NumberField>("negotiation-fee").value=432100;
                     Root.Q<DropdownField>("negotiation-role").value=PlayingTimeRoles.Label("starter");
                     if(!Root.Q<Label>("negotiation-interest").text.Contains(PlayingTimeRoles.Label("starter")))throw new Exception("Avis agent non actualisé pour le titulaire");
                 });
                 if(Path.GetFileName(Output).StartsWith("ui-transfer-cost-",StringComparison.Ordinal)){
-                    list.Add(()=>{Root.Q<IntegerField>("negotiation-upfront").value=25;Root.Q<IntegerField>("negotiation-instalments").value=3;
+                    list.Add(()=>{Root.Q<NumberField>("negotiation-upfront").value=25;Root.Q<NumberField>("negotiation-instalments").value=3;
                         long expected=432100/4+Career.WeeklySalary(12340)*2;
                         if(!Root.Q<Label>("negotiation-cost-now").text.Contains(expected.ToString("N0",System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))))throw new Exception("Coût immédiat incorrect");
                         Root.Q("negotiation-cost-preview").GetFirstAncestorOfType<ScrollView>().ScrollTo(Root.Q("negotiation-cost-preview"));});
@@ -693,21 +732,21 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-agent-titulaire");Root.Q<DropdownField>("negotiation-role").value=PlayingTimeRoles.Label("rotation");});
                 list.Add(()=>{
                     var text=Root.Q<Label>("negotiation-interest").text;
-                    if(!text.Contains(PlayingTimeRoles.Label("rotation"))||Root.Q<LongField>("negotiation-monthly-wage").value!=12340||Root.Q<LongField>("negotiation-fee").value!=432100)throw new Exception("Avis agent périmé ou proposition écrasée");
+                    if(!text.Contains(PlayingTimeRoles.Label("rotation"))||Root.Q<NumberField>("negotiation-monthly-wage").value!=12340||Root.Q<NumberField>("negotiation-fee").value!=432100)throw new Exception("Avis agent périmé ou proposition écrasée");
                     Capture(screen.tag+"-agent-rotation");Root.Q<Toggle>("negotiation-loan").value=true;
                 });
                 if(Path.GetFileName(Output).StartsWith("ui-transfer-cost-",StringComparison.Ordinal))list.Add(()=>{
-                    Root.Q<IntegerField>("negotiation-loan-share").value=50;
+                    Root.Q<NumberField>("negotiation-loan-share").value=50;
                     Root.Q("negotiation-cost-preview").GetFirstAncestorOfType<ScrollView>().ScrollTo(Root.Q("negotiation-cost-preview"));
                 });
                 list.Add(()=>{
-                    if(!Root.Q<Label>("negotiation-interest").text.StartsWith("Prêt :")||Root.Q<LongField>("negotiation-monthly-wage").value!=Career.MonthlySalary(App.Database.Find(player).wage))throw new Exception("Avis prêt incorrect");
+                    if(!Root.Q<Label>("negotiation-interest").text.StartsWith("Prêt :")||Root.Q<NumberField>("negotiation-monthly-wage").value!=Career.MonthlySalary(App.Database.Find(player).wage))throw new Exception("Avis prêt incorrect");
                     if(Path.GetFileName(Output).StartsWith("ui-transfer-cost-",StringComparison.Ordinal)){
                         long monthly=Career.MonthlySalary(App.Database.Find(player).wage*50/100);
                         if(!Root.Q<Label>("negotiation-cost-salary").text.Contains(monthly.ToString("N0",System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))))throw new Exception("Part salariale non actualisée");
                     }
                     Capture(screen.tag+"-agent-pret");Root.Q<Toggle>("negotiation-loan").value=false;
-                    if(Root.Q<LongField>("negotiation-monthly-wage").value!=12340||!Root.Q<Label>("negotiation-interest").text.Contains(PlayingTimeRoles.Label("rotation")))throw new Exception("Brouillon permanent perdu");
+                    if(Root.Q<NumberField>("negotiation-monthly-wage").value!=12340||!Root.Q<Label>("negotiation-interest").text.Contains(PlayingTimeRoles.Label("rotation")))throw new Exception("Brouillon permanent perdu");
                     if(App.Career.life.cash!=cash||App.Career.world.offers.Count!=offers||App.Career.life.messages.Count!=messages)throw new Exception("Consulter l’agent ne doit engager aucune décision");
                     audit.AppendLine(screen.tag+" : avis agent selon promesse, prêt au salaire parent, retour au brouillon conservé, aucune mutation financière/offre/message.");Call("CloseModal");
                 });
@@ -750,11 +789,11 @@ namespace Touchline.Editor
                 list.Add(()=>{
                     form=Root.Q("transfer-negotiation-form");if(form==null)throw new Exception("Formulaire de négociation absent");
                     Root.Q<Toggle>("negotiation-loan").value=true;
-                    Root.Q<IntegerField>("negotiation-loan-share").value=37;Root.Q<IntegerField>("negotiation-loan-days").value=60;
-                    Root.Q<LongField>("negotiation-loan-option").value=120000;Root.Q<LongField>("negotiation-fee").value=9000;Root.Q<LongField>("negotiation-bonus").value=111;
+                    Root.Q<NumberField>("negotiation-loan-share").value=37;Root.Q<NumberField>("negotiation-loan-days").value=60;
+                    Root.Q<NumberField>("negotiation-loan-option").value=120000;Root.Q<NumberField>("negotiation-fee").value=9000;Root.Q<NumberField>("negotiation-bonus").value=111;
                     Root.Q<Toggle>("negotiation-loan").value=false;
-                    Root.Q<LongField>("negotiation-monthly-wage").value=0;Root.Q<LongField>("negotiation-fee").value=50000;
-                    Root.Q<LongField>("negotiation-bonus").value=222;Root.Q<IntegerField>("negotiation-years").value=4;
+                    Root.Q<NumberField>("negotiation-monthly-wage").value=0;Root.Q<NumberField>("negotiation-fee").value=50000;
+                    Root.Q<NumberField>("negotiation-bonus").value=222;Root.Q<NumberField>("negotiation-years").value=4;
                     Root.Q<DropdownField>("negotiation-role").value=Touchline.Core.PlayingTimeRoles.Label("starter");
                     form.Q<ScrollView>().ScrollTo(Root.Q<Button>("negotiation-send"));
                     cash=App.Career.life.cash;offers=App.Career.world.offers.Count;ledger=App.Career.life.ledger.Count;
@@ -767,19 +806,19 @@ namespace Touchline.Editor
                 }
                 list.Add(()=>{
                     AssertError();
-                    if(Root.Q<LongField>("negotiation-monthly-wage").value!=0||Root.Q<LongField>("negotiation-bonus").value!=222||Root.Q<IntegerField>("negotiation-years").value!=4||Root.Q<DropdownField>("negotiation-role").value!=Touchline.Core.PlayingTimeRoles.Label("starter"))throw new Exception("Conditions permanentes perdues");
+                    if(Root.Q<NumberField>("negotiation-monthly-wage").value!=0||Root.Q<NumberField>("negotiation-bonus").value!=222||Root.Q<NumberField>("negotiation-years").value!=4||Root.Q<DropdownField>("negotiation-role").value!=Touchline.Core.PlayingTimeRoles.Label("starter"))throw new Exception("Conditions permanentes perdues");
                     Capture(screen.tag+"-negociation-erreur");
                     Root.Q<Toggle>("negotiation-loan").value=true;
-                    if(Root.Q<IntegerField>("negotiation-loan-share").value!=37||Root.Q<IntegerField>("negotiation-loan-days").value!=60||Root.Q<LongField>("negotiation-loan-option").value!=120000||Root.Q<LongField>("negotiation-bonus").value!=111||Root.Q<LongField>("negotiation-fee").value!=9000)throw new Exception("Brouillon de prêt perdu");
-                    Root.Q<LongField>("negotiation-fee").value=-1;form.Q<ScrollView>().ScrollTo(Root.Q<Button>("negotiation-send"));
+                    if(Root.Q<NumberField>("negotiation-loan-share").value!=37||Root.Q<NumberField>("negotiation-loan-days").value!=60||Root.Q<NumberField>("negotiation-loan-option").value!=120000||Root.Q<NumberField>("negotiation-bonus").value!=111||Root.Q<NumberField>("negotiation-fee").value!=9000)throw new Exception("Brouillon de prêt perdu");
+                    Root.Q<NumberField>("negotiation-fee").value=-1;form.Q<ScrollView>().ScrollTo(Root.Q<Button>("negotiation-send"));
                 });
                 list.Add(()=>{Click("negotiation-send");});
                 list.Add(()=>{
                     AssertError();Capture(screen.tag+"-negociation-pret-erreur");
-                    if(Root.Q<IntegerField>("negotiation-loan-share").value!=37||Root.Q<LongField>("negotiation-loan-option").value!=120000)throw new Exception("Conditions de prêt perdues après erreur");
-                    Root.Q<LongField>("negotiation-fee").value=9000;Root.Q<Toggle>("negotiation-loan").value=false;
-                    if(Root.Q<LongField>("negotiation-fee").value!=50000||Root.Q<LongField>("negotiation-bonus").value!=222||Root.Q<LongField>("negotiation-monthly-wage").value!=0)throw new Exception("Retour au brouillon permanent incorrect");
-                    Root.Q<LongField>("negotiation-monthly-wage").value=10000;Click("negotiation-send");
+                    if(Root.Q<NumberField>("negotiation-loan-share").value!=37||Root.Q<NumberField>("negotiation-loan-option").value!=120000)throw new Exception("Conditions de prêt perdues après erreur");
+                    Root.Q<NumberField>("negotiation-fee").value=9000;Root.Q<Toggle>("negotiation-loan").value=false;
+                    if(Root.Q<NumberField>("negotiation-fee").value!=50000||Root.Q<NumberField>("negotiation-bonus").value!=222||Root.Q<NumberField>("negotiation-monthly-wage").value!=0)throw new Exception("Retour au brouillon permanent incorrect");
+                    Root.Q<NumberField>("negotiation-monthly-wage").value=10000;Click("negotiation-send");
                 });
                 list.Add(()=>{
                     var offer=App.Career.world.offers.LastOrDefault(o=>o.player==player&&o.status=="pending");
@@ -954,11 +993,11 @@ namespace Touchline.Editor
                         Capture(screen.tag+"-recrutement-marche");Click("recruit-tab-Synthèse");
                     });
                     if(Path.GetFileName(Output).Contains("-polish")){
-                        list.Add(()=>{Click("recruit-hub-mission-"+role);Root.Q<LongField>("scout-mission-wage").value=0;});
+                        list.Add(()=>{Click("recruit-hub-mission-"+role);Root.Q<NumberField>("scout-mission-wage").value=0;});
                         list.Add(()=>{
                             var notice=Root.Q("scout-mission-blocked");var send=Root.Q<Button>("scout-mission-send");
                             if(notice==null||notice.resolvedStyle.display==DisplayStyle.None||!Root.worldBound.Contains(notice.worldBound.min)||!Root.worldBound.Contains(notice.worldBound.max)||send.enabledSelf)throw new Exception("Le refus de mission doit être expliqué près du bouton visible");
-                            Capture(screen.tag+"-recrutement-mission-plafond");Root.Q<LongField>("scout-mission-wage").value=1000;
+                            Capture(screen.tag+"-recrutement-mission-plafond");Root.Q<NumberField>("scout-mission-wage").value=1000;
                             if(!send.enabledSelf||notice.style.display.value!=DisplayStyle.None)throw new Exception("Le plafond positif doit réactiver la proposition sans envoyer la mission");
                             Call("CloseModal");
                         });

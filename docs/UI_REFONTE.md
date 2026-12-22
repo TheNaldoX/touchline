@@ -64,7 +64,7 @@ Jetons dans `Resources/UI/Kit.uss` : espacements `--kit-space-1..5` (4, 8, 12, 1
 | Carte, ligne, badge, onglets, jauge, paire libellé/valeur | `SectionCard`, `ListItem`, `Badge`, `TabStrip`, `Meter`, `KeyValue` | existants, à garder |
 | Défilement conservé | automatique dans `content` (`ScrollKeeper.cs`) ; nommer chaque `ScrollView`/`ListView` | livré |
 | Menu de sélection sombre | `PickerSheetUI` de l'agent AUDIT : remplace tout `DropdownField` sans changer les appels | branche feat/ui-audit-1 |
-| Champ de nombre | composant de l'agent SAISIE. Contrat attendu : libellé, valeur, min, max, pas, format (« 1,2 M€ »), boutons - et +, saisie directe facultative, évènement de changement | branche feat/saisie-nombres-1 |
+| Champ de nombre | `NumberField` (`docs/UI_SAISIE.md`) : tous les écrans à nombres l'utilisent | livré |
 
 Règles de code :
 - changer d'onglet ou de filtre : mettre à jour la zone concernée, pas `Build()` ; `Build()` reste correct (positions conservées) mais coûte une reconstruction ;
