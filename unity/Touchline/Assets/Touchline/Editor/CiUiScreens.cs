@@ -349,7 +349,8 @@ namespace Touchline.Editor
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);});
             foreach(var s in DeviceScreens){var screen=s;float minimum=screen.tag=="reel"||screen.tag=="victor"?MinPitchShareWide:screen.tag=="plie-reel"?MinPitchShareNarrow:MinPitchShareLandscape;
                 foreach(var formation in new[]{"4-3-3","4-4-2"}){var f=formation;
-                    list.Add(()=>{DeviceResize(screen.tag,screen.width,screen.height);App.Career.tactic.SetFormation(f);SetField("tacticalTab","Composition");SetField("selectedSlot",9);Call("Navigate","Tactique");});
+                    list.Add(()=>DeviceResize(screen.tag,screen.width,screen.height));
+                    list.Add(()=>{App.Career.tactic.SetFormation(f);SetField("tacticalTab","Composition");SetField("selectedSlot",9);Call("Navigate","Tactique");});
                     list.Add(()=>{Capture(screen.tag+"-compo-"+f);RequireShare("Composition "+screen.tag+" "+f,"tactical-pitch",minimum);RequireNoLabelOverlap("Composition "+screen.tag+" "+f);});
                 }
                 // Flux de remplacement : le premier remplaçant proposé remplace le joueur sélectionné.

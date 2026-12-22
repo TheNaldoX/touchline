@@ -58,8 +58,8 @@ namespace Touchline
             // Flux de remplacement : 1) toucher un joueur sur le terrain (bandeau ci-dessous), 2) toucher « Remplacer » sur le remplaçant voulu.
             SelectionBanner(side);PendingChanges(side);
             var filterRow=Row(side,"tac-filter-row");
-            var filter=new TextField{value=benchSearch,name="tactics-bench-search",tooltip="Rechercher un joueur, avec ou sans accents"};filter.textEdition.placeholder="Rechercher un joueur";filterRow.Add(filter);filter.RegisterValueChangedCallback(e=>{benchSearch=e.newValue;PopulateTacticalBench();});
-            var all=new Toggle("Avec les titulaires"){value=includeStarters,name="tactics-include-starters",tooltip="Inclure les titulaires pour permuter deux joueurs du onze"};filterRow.Add(all);all.RegisterValueChangedCallback(e=>{includeStarters=e.newValue;PopulateTacticalBench();});
+            var filter=new TextField{value=benchSearch,name="tactics-bench-search",tooltip="Rechercher un joueur, avec ou sans accents"};filter.textEdition.placeholder="Rechercher";filterRow.Add(filter);filter.RegisterValueChangedCallback(e=>{benchSearch=e.newValue;PopulateTacticalBench();});
+            var all=new Toggle("Titulaires"){value=includeStarters,name="tactics-include-starters",tooltip="Inclure les titulaires pour permuter deux joueurs du onze"};filterRow.Add(all);all.RegisterValueChangedCallback(e=>{includeStarters=e.newValue;PopulateTacticalBench();});
             benchList=new VisualElement();benchList.AddToClassList("tac-bench-list");side.Add(benchList);PopulateTacticalBench();
             var toolbar=Row(side,"tactics-tools");toolbar.AddToClassList("tac-tools");
             Text(toolbar,CompositionSummary(),"muted").name="tactics-summary";
@@ -72,15 +72,24 @@ namespace Touchline
         // Composition : le terrain prend toute la hauteur de la page ; titre, système, onglets passent en tête de la colonne de droite.
         // La rangée d'accès rapide du bas est masquée : elle prenait la place du terrain.
         const float TacTightWidth=880f; // unités UI : en dessous, la colonne de droite est trop étroite pour la poignée
+        const float TacCompactHeadHeight=800f; // unités UI : Fold déplié, l'en-tête se réduit au système
         const float TacShortSide=560f; // unités UI : en dessous, l'écran est un téléphone en paysage
         void CompositionFullHeight(VisualElement side)
         {
             var quick=root.Q("quick-bar");if(quick!=null)quick.style.display=DisplayStyle.None;
+            // Fold et téléphone plié : seuls le système et le retour au match restent en tête ; adjoint, partage et mentalité suivent les remplaçants.
+            var head=content.Q(className:"tac-head");
+            if(head!=null&&(root.ClassListContains("narrow")||root.resolvedStyle.height<TacCompactHeadHeight&&root.resolvedStyle.height>=TacShortSide)){
+                var more=new VisualElement();more.AddToClassList("tac-head");more.AddToClassList("tac-head-more");
+                foreach(var moved in new[]{head.Q("tactics-adjoint"),head.Q("tactics-share"),head.Q(className:"tac-mentality")})if(moved!=null)more.Add(moved);
+                side.Insert(side.IndexOf(benchList)+1,more);
+            }
             if(root.ClassListContains("narrow"))return;
             var workspace=content.Q(className:"tac-workspace");if(workspace==null)return;
             workspace.AddToClassList("tac-composition");
             // Colonne de commandes étroite (déplié avec menu latéral) : la poignée de glissement laisse sa place au nom et au bouton Remplacer.
             workspace.EnableInClassList("tac-tight",root.resolvedStyle.width<TacTightWidth);
+            workspace.RegisterCallback<GeometryChangedEvent>(_=>workspace.EnableInClassList("tac-tight",root.resolvedStyle.width<TacTightWidth));
             int index=0;foreach(var above in content.Children().TakeWhile(c=>c!=workspace).ToList()){
                 // Téléphone en paysage (très peu de hauteur) : le système et la mentalité passent après les remplaçants.
                 if(root.resolvedStyle.height<TacShortSide&&above.ClassListContains("tac-head"))((ScrollView)side).Add(above);else((ScrollView)side).Insert(index++,above);}
@@ -100,8 +109,8 @@ namespace Touchline
             var selected=Database.Find(Lineup[selectedSlot]);var slot=Career.tactic.withoutBall[selectedSlot];
             var card=Card(side,"tac-banner");card.name="tactics-selection";var head=Row(card,"tac-selected-head");var info=new VisualElement();info.AddToClassList("tac-grow");head.Add(info);
             Text(info,"Remplacer · "+FrenchFootballPositions.Short(slot.role)+" "+selected.name,"section-title").name="tactics-selected-name";
-            Text(info,"Note "+Mathf.RoundToInt(selected.rating)+" · "+PlayerFitness(selected).ToString("0")+" % · touchez le terrain pour changer","muted");
-            if(Career.match==null){var undo=Button(head,"Annuler",()=>{if(lineupUndo==null)return;Career.lineup=lineupUndo;lineupUndo=null;SaveSoon();Build();});undo.name="tactics-undo";undo.AddToClassList("tac-pill");undo.SetEnabled(lineupUndo!=null);}
+            Text(info,"Note "+Mathf.RoundToInt(selected.rating)+" · "+PlayerFitness(selected).ToString("0")+" % · touchez un autre joueur pour changer","muted");
+            if(Career.match==null){var undo=Button(head,"Annuler",()=>{if(lineupUndo==null)return;Career.lineup=lineupUndo;lineupUndo=null;SaveSoon();Build();});undo.name="tactics-undo";undo.AddToClassList("tac-pill");undo.SetEnabled(lineupUndo!=null);undo.style.display=lineupUndo!=null?DisplayStyle.Flex:DisplayStyle.None;}
             Button(head,"Fiche",()=>PlayerProfile(selected.id)).AddToClassList("tac-pill");
             if(!string.IsNullOrEmpty(tacticalFeedback)){var feedback=Text(card,tacticalFeedback,"tactics-feedback");feedback.name="tactics-assignment-feedback";}
         }
