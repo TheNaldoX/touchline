@@ -23,7 +23,7 @@ namespace Touchline
             float fitness=Career.life.players.Count==0?100:(float)Career.life.players.Average(p=>p.fitness);Text(condition,fitness.ToString("0",French)+" %","calendar-summary-value");Text(condition,Career.life.players.Count(p=>p.fitness<75)+" joueur(s) sous 75 %","muted");
             var load=Card(summary,"calendar-summary-card");Text(load,"CHARGE ACTUELLE","eyebrow");Text(load,Career.life.training=="rest"?"Récupération":Career.life.training=="heavy"?"Intensif":"Équilibré","section-title");
             bool delegated=Career.life.staff?.training==true&&Career.life.staff.members?.Any(s=>s.role=="fitness"&&s.wage>0)==true;
-            Text(load,delegated?"Le préparateur ajuste le programme chaque jour.":"Vous définissez le programme depuis le bureau.","muted");Button(load,"Régler la charge",()=>Navigate("Club"));Button(load,"Délégation",()=>Navigate("Staff et délégation"));
+            Text(load,delegated?"Le préparateur ajuste le programme chaque jour.":"Vous définissez le programme depuis le bureau.","muted");Button(load,"Régler la charge",OpenTraining);Button(load,"Délégation",()=>{staffTab="Délégation";Navigate("Staff et délégation");});
             Text(parent,"Les trois jours entre rencontres sont un minimum. Gardez davantage de marge si la fraîcheur du groupe baisse ; les matchs et les soins peuvent modifier le programme.","notice");
             var camps=Career.camps.Where(c=>(c.club==null||c.club==Career.club)&&Core.Career.CampYear(c)==Career.PreparationYear).OrderBy(c=>c.start).ToArray();
             var campCard=Card(parent,"calendar-preparation-card");Text(campCard,"Le stage collectif","section-title");

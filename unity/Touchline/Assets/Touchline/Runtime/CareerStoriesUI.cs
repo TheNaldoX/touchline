@@ -25,10 +25,11 @@ namespace Touchline
         void LockerGroup(VisualElement s)
         {
             Career.EnsureStories();var cohesion=Career.DressingCohesion;
-            var metrics=Row(s,"metric-grid");
-            Metric(metrics,"COHÉSION",Mathf.RoundToInt(cohesion)+" / 100",Core.Career.CohesionLabel(cohesion));
-            Metric(metrics,"EFFET SUR LA FORME",(Career.DressingRoomModifier()*100).ToString("+0.0;-0.0;0.0")+" %","Cohésion au-dessus de 50 : bonus, en dessous : malus");
-            Metric(metrics,"RÉPUTATION",Mathf.RoundToInt(Career.life.reputation).ToString(),Core.Career.ReputationTier(Career.life.reputation));
+            StatStrip(s,"group-stats",
+                (Mathf.RoundToInt(cohesion)+" / 100","cohésion · "+Core.Career.CohesionLabel(cohesion),null),
+                ((Career.DressingRoomModifier()*100).ToString("+0.0;-0.0;0.0")+" %","effet sur la forme",null),
+                (Mathf.RoundToInt(Career.life.reputation).ToString(),"réputation · "+Core.Career.ReputationTier(Career.life.reputation),null));
+            Text(s,"Cohésion au-dessus de 50 : bonus sur la forme, en dessous : malus.","muted");
             Heading(s,"Leaders");
             foreach(var id in Career.DressingLeaders(Database)){var d=Database.Find(id);var card=Card(s);Text(card,d.name+" · "+Career.PlayerArchetype(Database,id),"section-title");Text(card,"Moral "+Mathf.RoundToInt(Career.Person(id).morale)+" · confiance "+Mathf.RoundToInt(Career.Person(id).trust),"footnote");}
             Heading(s,"Clans");

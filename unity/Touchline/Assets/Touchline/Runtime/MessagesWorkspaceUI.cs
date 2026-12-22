@@ -215,7 +215,7 @@ namespace Touchline
         {
             var player=Database.Find(id);if(player?.team!=Career.club||!Career.life.players.Any(p=>p.id==id)){Message("Ce joueur n’appartient plus à votre effectif.");return;}
             var panel=Modal("Parcours · "+player.name);panel.name="conversation-development-plan";panel.AddToClassList("conversation-development-dialog");var body=Scroll(panel);var card=Card(body);Text(card,"Conseil du formateur","conversation-plan-title");Text(card,Career.PlayerDevelopmentAdvice(Database,id),"conversation-plan-advice");var coach=Career.Staff("youth");Text(card,coach.wage>0?coach.name+" · entraînement "+coach.coaching+" / 20 · avis de simulation, sans garantie de résultat.":"Responsable de formation : poste vacant. L’encadrement ne peut pas fournir d’avis individuel précis.","footnote");
-            var actions=Row(body,"inbox-thread-actions");Button(actions,"Entraînement",()=>Navigate("Club")).name="conversation-development-training";Button(actions,"Staff / délégation",()=>Navigate("Staff et délégation"));
+            var actions=Row(body,"inbox-thread-actions");Button(actions,"Entraînement",OpenTraining).name="conversation-development-training";Button(actions,"Staff / délégation",()=>Navigate("Staff et délégation"));
             if(player.age>=18&&player.age<24)Button(actions,"Proposer un prêt",()=>YouthLoanDialog(id)).name="conversation-development-loan";
             Button(actions,"Tactique",()=>Navigate("Tactique"));
             var path=Career.world?.youth.FirstOrDefault(y=>y.player==id);
