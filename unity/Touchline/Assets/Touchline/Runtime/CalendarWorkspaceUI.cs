@@ -21,7 +21,7 @@ namespace Touchline
             var own=Career.world.fixtures.Concat(Career.world.history).GroupBy(f=>f.id).Select(g=>g.First()).Where(CalendarOwn).ToList();
             var played=own.Where(f=>f.played).ToList();var next=own.Where(f=>!f.played&&f.day>=Career.life.day).OrderBy(f=>f.day).FirstOrDefault();
             int won=played.Count(f=>f.home==Career.club?f.hg>f.ag:f.ag>f.hg),lost=played.Count(f=>f.home==Career.club?f.hg<f.ag:f.ag<f.hg);
-            string nextText=next==null?"—":(next.day==Career.life.day?"aujourd’hui":"J-"+(next.day-Career.life.day));
+            string nextText=next==null?"—":(next.day==Career.life.day?"Jour J":"J-"+(next.day-Career.life.day));
             StatStrip(parent,"calendar-overview",("prochain match",nextText,next!=null&&next.day-Career.life.day<=1?ToneOrange:ToneLime),("victoires",won.ToString(),null),("nuls",(played.Count-won-lost).ToString(),null),("défaites",lost.ToString(),lost>won?ToneRed:null),("à jouer",own.Count(f=>!f.played).ToString(),null));
         }
         // Liste des rencontres centrée sur aujourd'hui ; mois, détail du jour et préparation à côté (ou en onglets sur écran étroit).
@@ -52,7 +52,7 @@ namespace Touchline
 
             var filters=Row(rencontres,"md-filters");var choices=new List<string>{"Mon club"};choices.AddRange(Career.world.divisions.Select(d=>d.id));choices.AddRange(Career.world.cups.Select(c=>c.id));choices=choices.Distinct().ToList();if(!choices.Contains(calendarCompetition))calendarCompetition="Mon club";
             var competition=new DropdownField(choices,choices.IndexOf(calendarCompetition)){name="calendar-competition",tooltip="Compétition affichée"};competition.formatSelectedValueCallback=id=>id=="Mon club"?ClubName(Career.club):Career.CompetitionName(Database,id);competition.formatListItemCallback=id=>id=="Mon club"?"Mon club":Career.CompetitionName(Database,id);filters.Add(competition);
-            var statuses=new List<string>{"Tous","À venir","Joués"};var status=new DropdownField(statuses,Math.Max(0,statuses.IndexOf(calendarStatus))){name="calendar-status",tooltip="Rencontres affichées"};status.formatSelectedValueCallback=v=>v=="Tous"?"Tous les matchs":v;filters.Add(status);
+            var statuses=new List<string>{"Tous","À venir","Joués"};var status=new DropdownField(statuses,Math.Max(0,statuses.IndexOf(calendarStatus))){name="calendar-status",tooltip="Rencontres affichées"};filters.Add(status);
             var formRow=Row(rencontres,"calendar-form");formRow.name="calendar-own-form";var ownForm=CalendarForm(Career.club);
             Text(formRow,"Notre forme","tl-kv-label");if(ownForm.Length==0)Text(formRow,"aucun match joué","muted");else{FormChips(formRow,ownForm);Text(formRow,FormGuide.Summary(ownForm),"muted");}
             var list=CalendarList(rencontres);

@@ -56,7 +56,7 @@ namespace Touchline
             var form=CalendarForm(club);if(form.Length>0){var row=Row(card,"calendar-form");FormChips(row,form);Text(row,FormGuide.Summary(form),"muted");}
             var report=Career.BuildOppositionReport(Database,f);
             if(report!=null){
-                Text(card,report.formation+" · "+report.style+" · rapport "+report.Reliability.ToLower(French),"muted");
+                Text(card,report.style+" · rapport "+report.Reliability.ToLower(French),"muted");
                 foreach(var p in report.keyPlayers.Take(3))Text(card,"Danger : "+p.name+" · "+p.note,"md-line");
                 foreach(var line in report.strengths)Text(card,"Point fort : "+line,"md-line");
                 foreach(var line in report.weaknesses)Text(card,"Point faible : "+line,"md-line");

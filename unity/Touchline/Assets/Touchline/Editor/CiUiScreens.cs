@@ -108,6 +108,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-mercato",StringComparison.Ordinal))return BuildMercatoSteps();
             if(Path.GetFileName(Output).StartsWith("ui-messages",StringComparison.Ordinal))return BuildMessagesSteps();
             if(Path.GetFileName(Output).StartsWith("ui-journee",StringComparison.Ordinal))return BuildMatchDaySteps();
+            if(Path.GetFileName(Output).StartsWith("ui-lotE",StringComparison.Ordinal))return BuildFinanceDirectionSteps();
             if(Path.GetFileName(Output).StartsWith("ui-recruitment-cache-",StringComparison.Ordinal))return BuildRecruitmentCacheSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSnapshotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-dashboard-results-",StringComparison.Ordinal))return BuildDashboardResultsSteps();
@@ -490,7 +491,7 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-ergo-resume");Call("Navigate","Effectif");});
                 list.Add(()=>Capture(screen.tag+"-ergo-effectif"));
                 list.Add(()=>Call("Navigate","Direction"));
-                foreach(var tab in new[]{"Conseil","Stade","Supporteurs","Revenus","Vie du club","Légendes","Réseau"}){var t=tab;list.Add(()=>{Click("direction-tab-"+t);});list.Add(()=>Capture(screen.tag+"-ergo-direction-"+t.Replace(' ','-')));}
+                foreach(var tab in new[]{"Conseil","Stade","Supporteurs","Club"}){var t=tab;list.Add(()=>{Click("direction-tab-"+t);});list.Add(()=>Capture(screen.tag+"-ergo-direction-"+t.Replace(' ','-')));}
                 list.Add(()=>Call("Navigate","Statistiques"));list.Add(()=>Capture(screen.tag+"-ergo-statistiques"));
                 list.Add(()=>Call("Navigate","Club"));
                 list.Add(()=>App.PlayerProfile(playerId));

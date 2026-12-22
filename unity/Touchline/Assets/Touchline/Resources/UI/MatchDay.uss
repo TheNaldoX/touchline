@@ -10,6 +10,11 @@
 .app .md-filters { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; margin: 0 0 4px 0; }
 .app .md-filters > DropdownField { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; height: 48px; min-height: 48px; margin: 0 3px 0 0; }
 .app .calendar-form { flex-shrink: 0; margin: 0 0 4px 0; }
+.app .calendar-form > .tl-form { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; width: auto; }
+/* Mois dans un demi-écran : « Aujourd'hui » reste entier. */
+.app .md-fill .calendar-month-nav > Button { flex-shrink: 0; margin: 0; }
+.app .md-fill .calendar-month-nav > #calendar-today { min-width: 0; padding: 0 6px; }
+.app .md-fill .calendar-month-title { flex-shrink: 1; flex-basis: 0; min-width: 0; font-size: 15px; white-space: normal; }
 .md-list { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
 .md-slot { height: 76px; padding: 2px 0; justify-content: center; }
 .app .md-row { flex-direction: row; flex-wrap: nowrap; align-items: center; height: 72px; margin: 0; padding: 0 8px; border-width: 0; border-radius: 10px; background-color: var(--tl-card); }
@@ -49,6 +54,8 @@
 .app.live-match .match-dock > .match-controls > Button { flex-grow: 1; flex-shrink: 1; flex-basis: 0; width: auto; min-width: 0; height: 48px; min-height: 48px; margin: 1px; padding: 0 2px; font-size: 12px; white-space: normal; -unity-text-align: middle-center; }
 .app.narrow.live-match .match-dock { flex-direction: column; align-items: stretch; }
 .app.narrow.live-match .match-dock > .match-mentality, .app.narrow.live-match .match-dock > .match-controls { flex-grow: 0; flex-basis: auto; }
+/* Plié : chaque bouton prend la largeur de son mot, aucun mot coupé. */
+.app.narrow.live-match .match-dock > .match-controls > Button { flex-basis: auto; margin: 1px 0; }
 
 /* Feuille latérale pendant le match */
 .app .md-side-backdrop { align-items: flex-end; justify-content: center; background-color: rgba(5,8,16,.25); }

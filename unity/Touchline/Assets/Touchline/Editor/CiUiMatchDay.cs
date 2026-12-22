@@ -15,10 +15,15 @@ namespace Touchline.Editor
         static List<Action> BuildMatchDaySteps()
         {
             var list=new List<Action>();bool check=!Path.GetFileName(Output).Contains("avant");int waited=0;string today=null;
-            var formats=UxFormats.Where(x=>x.tag=="deplie-petite"||x.tag=="plie"||x.tag=="deplie"||x.tag=="paysage").ToArray();
+            var formats=UxFormats.Where(x=>x.tag=="deplie-petite"||x.tag=="plie"||!Path.GetFileName(Output).Contains("court")&&(x.tag=="deplie"||x.tag=="paysage")).ToArray();
             void OnScreen(string where,VisualElement e){if(e==null)throw new Exception(where+" : élément absent");var r=e.worldBound;var s=Root.worldBound;
                 if(!Visible(e)||r.width<1||r.height<44||r.xMin<-1||r.yMin<-1||r.xMax>s.xMax+1||r.yMax>s.yMax+1)throw new Exception(where+" : hors écran "+r);}
             void Size((string tag,int width,int height,int size) f){PlayerPrefs.SetInt("interface-size",f.size);ResizeHalf(f.width,f.height);}
+            // Aucun mot d'un libellé plus large que sa place (sinon il est coupé au milieu).
+            void Whole(string where,TextElement t){if(t==null)throw new Exception(where+" : texte absent");var room=t.contentRect.width;
+                var word=t.text.Split(' ','\n').Max(w=>t.MeasureTextSize(w,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x);
+                if(word>room+1)throw new Exception(where+" : coupé « "+t.text+" » "+word.ToString("0")+" > "+room.ToString("0"));}
+            void WholeToday(string where){var today=Root.Q<Button>("calendar-today");if(today.worldBound.xMax>Root.Q(className:"calendar-month").worldBound.xMax+1)throw new Exception(where+" : « Aujourd’hui » dépasse du mois");Whole(where,today);}
             void WaitArena(){if(!(bool)Call("FilmMatchReady")&&++waited<400)stage--;}
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);
                 var own=c.world.fixtures.Where(f=>f.home==c.club||f.away==c.club).OrderBy(f=>f.day).ToList();
@@ -32,8 +37,11 @@ namespace Touchline.Editor
                     audit.AppendLine(format.tag+" : liste des rencontres "+(share*100).ToString("0")+" % de la hauteur");
                     if(share<.55f)throw new Exception(format.tag+" : liste trop basse "+share);
                     var row=rows.Q<Button>("calendar-next-"+today);if(row==null||row.worldBound.yMax>rows.worldBound.yMax+1||row.worldBound.yMin<rows.worldBound.yMin-1)throw new Exception(format.tag+" : match du jour non visible à l'ouverture");
-                    OnScreen(format.tag+" · amical",Root.Q("calendar-friendly"));ReportCut(format.tag+" · Calendrier",Root.Q(className:"content"));});
-                if(check&&format.tag=="plie"){list.Add(()=>Click("calendar-tab-grid"));list.Add(()=>{Capture(format.tag+"-calendrier-mois");OnScreen(format.tag+" · mois",Root.Q("calendar-next"));});}
+                    OnScreen(format.tag+" · amical",Root.Q("calendar-friendly"));
+                    var chips=Root.Q("calendar-own-form").Query<Label>(className:"tl-form-chip").ToList();if(chips.Count>1&&chips.Max(c=>c.worldBound.yMin)-chips.Min(c=>c.worldBound.yMin)>2)throw new Exception(format.tag+" : pastilles de forme empilées");
+                    var status=Root.Q<DropdownField>("calendar-status").Q<TextElement>(className:"unity-base-popup-field__text");Whole(format.tag+" · filtre",status);
+                    if(format.tag!="plie")WholeToday(format.tag);ReportCut(format.tag+" · Calendrier",Root.Q(className:"content"));});
+                if(check&&format.tag=="plie"){list.Add(()=>Click("calendar-tab-grid"));list.Add(()=>{Capture(format.tag+"-calendrier-mois");OnScreen(format.tag+" · mois",Root.Q("calendar-next"));WholeToday(format.tag);});}
                 list.Add(()=>{SetField("calendarTab","Préparation");Call("Navigate","Calendrier");});
                 list.Add(()=>Capture(format.tag+"-preparation"));
                 list.Add(()=>{SetField("calendarTab","Calendrier");Call("Navigate","Match");});list.Add(()=>{});
@@ -64,7 +72,7 @@ namespace Touchline.Editor
             foreach(var f in formats){var format=f;bool folded=format.tag=="plie";
                 list.Add(()=>{Size(format);Call("Navigate","Match");Arena.Paused=true;});list.Add(()=>{});list.Add(()=>{});
                 list.Add(()=>{Capture(format.tag+"-direct");if(!check)return;
-                    foreach(var b in Root.Q(className:"match-controls").Query<Button>().ToList())OnScreen(format.tag+" · "+b.name+b.text,b);
+                    foreach(var b in Root.Q(className:"match-controls").Query<Button>().ToList()){OnScreen(format.tag+" · "+b.name+b.text,b);Whole(format.tag+" · direct",b);}
                     var buttons=Root.Q(className:"match-controls").Query<Button>().ToList();if(buttons.Max(b=>b.worldBound.yMin)-buttons.Min(b=>b.worldBound.yMin)>4)throw new Exception(format.tag+" : commandes sur plusieurs lignes");
                     ReportCut(format.tag+" · direct",Root.Q("match-viewport").parent);});
                 list.Add(()=>Call("MatchInstructionPanel"));list.Add(()=>{});

@@ -9,25 +9,35 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string directionTab="Conseil";
-        static readonly string[] DirectionTabs={"Conseil","Stade","Supporteurs","Revenus","Vie du club","Légendes","Réseau"};
+        // Quatre onglets (clé, libellé) : revenus avec le stade ; vie du club, légendes et réseau sous « Club ».
+        static readonly (string key,string label)[] DirectionTabs={("Conseil","Conseil"),("Stade","Stade et revenus"),("Supporteurs","Supporteurs"),("Club","Club")};
 
         void DirectionPage()
         {
             Heading(content,"Direction");
-            var tabs=new VisualElement{name="direction-tab-scroll"};tabs.AddToClassList("direction-tabs");content.Add(tabs); // rangée qui passe à la ligne : les 7 onglets restent visibles (l'ancien défilement horizontal masquait Légendes et Réseau)
-            foreach(var tab in DirectionTabs){var captured=tab;var b=Button(tabs,tab,()=>{directionTab=captured;Build();});b.name="direction-tab-"+tab;b.EnableInClassList("active",directionTab==tab);}
-            var s=Scroll(content);s.name="direction-workspace";s.AddToClassList("direction-body");
             var fo=Career.EnsureFrontOffice(Database);
-            if(fo==null){Text(s,"Le Front Office s’ouvre avec une carrière en cours.","empty-state");return;}
-            switch(directionTab){
-                case "Stade":DirectionStadium(s,fo);break;
-                case "Supporteurs":DirectionFans(s,fo);break;
-                case "Revenus":DirectionRevenue(s,fo);break;
-                case "Vie du club":DirectionClubLife(s,fo);break;
-                case "Légendes":DirectionLegends(s,fo);break;
-                case "Réseau":DirectionNetwork(s,fo);break;
-                default:DirectionBoard(s,fo);break;
+            ScrollView s=null;VisualElement strip=null;
+            void Fill(){
+                s.Clear();
+                if(fo==null){Text(s,"Le Front Office s’ouvre avec une carrière en cours.","empty-state");return;}
+                switch(directionTab){
+                    case "Stade":DirectionRevenue(DirectionFold(s,"revenue","Revenus, réseaux et boutique"),fo);DirectionStadium(s,fo);break;
+                    case "Supporteurs":DirectionFans(s,fo);break;
+                    case "Club":DirectionLegends(DirectionFold(s,"legends","Légendes"),fo);DirectionNetwork(DirectionFold(s,"network","Clubs satellites et élections"),fo);DirectionClubLife(s,fo);break;
+                    default:DirectionBoard(s,fo);break;
+                }
             }
+            // Changer d'onglet ne reconstruit que la zone : positions et volets repris avec la même mémoire que Build().
+            var tabs=TabStrip(content,DirectionTabs.Select(t=>(t.key,t.label,"direction-tab-"+t.key)).ToArray(),directionTab,key=>{
+                if(key==directionTab)return;RememberPage();directionTab=key;
+                foreach(var b in strip.Query<Button>().ToList())b.EnableInClassList("active",b.name=="direction-tab-"+key);
+                Fill();builtScrollKey=ScrollPageKey;RestoreScrolls(builtScrollKey);});
+            tabs.name="direction-tabs";strip=tabs;
+            s=Scroll(content);s.name="direction-workspace";s.AddToClassList("direction-body");Fill();
+        }
+        static VisualElement DirectionFold(VisualElement parent,string name,string title)
+        {
+            var fold=new Foldout{text=title,value=false,name="direction-fold-"+name};parent.Add(fold);return fold;
         }
 
         static string VerdictText(StadiumOption o)=>FrontOfficeStadium.VerdictLabel(o.verdict)+" · "+o.reason;
@@ -57,7 +67,7 @@ namespace Touchline
             var row=Row(request,"inbox-thread-actions");
             foreach(int m in FrontOfficeBoard.BudgetMultiples){int mult=m;long amount=FrontOfficeBoard.BudgetRequestAmount(life.revenue,mult);
                 Button(row,Money(amount),()=>Confirm("Demander "+Money(amount)+" ?","Le conseil examine trésorerie, dette et investissements non réglés.",()=>{BoardVerdict verdict=null;RunDecision(()=>verdict=Career.RequestBudget(Database,mult));if(verdict!=null&&!verdict.approved)Message(verdict.Summary);})).name="direction-budget-"+mult;}
-            var last=fo.boardRequests.LastOrDefault();if(last!=null)Text(request,"Dernière demande : "+last.kind+" · "+(last.status=="approved"?"accordée":"refusée")+(string.IsNullOrEmpty(last.reason)?"":" — "+last.reason),"footnote");
+            var last=fo.boardRequests.LastOrDefault();if(last!=null)Text(request,"Dernière demande : "+last.kind+" · "+(last.status=="approved"?"accordée":"refusée")+(string.IsNullOrEmpty(last.reason)?"":" : "+last.reason),"footnote");
             var stake=Card(s);stake.name="direction-stake";Text(stake,"Prendre des parts du club","section-title");
             Text(stake,"Valeur du club : "+Money(FrontOfficeBoard.ClubValuation(life.revenue,w.debt))+". Votre fortune croît chaque mois d’une part de votre salaire. Majorité à "+FrontOfficeBoard.MajorityStake.ToString("0")+" %, au-delà de "+FrontOfficeBoard.MaxStakeWithoutSale.ToString("0")+" % le président doit vouloir vendre.","muted");
             var sr=Row(stake,"inbox-thread-actions");
