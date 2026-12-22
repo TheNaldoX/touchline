@@ -211,6 +211,7 @@ namespace Touchline
         public void ApplyCinematicShot(){var shot=CinematicShot();MatchCamera.transform.SetPositionAndRotation(shot.position,Quaternion.LookRotation(shot.look-shot.position,Vector3.up));}
         public void ReframeCamera(float delta=0)
         {
+            MatchCamera.nearClipPlane=DefaultNearClip;
             if(CinematicShot!=null){ApplyCinematicShot();return;}
             if(Simulation==null||ball==null||QuietPresentation)return; if(GoalReplayActive){ReframeGoalReplayCamera();return;}
             int direction=ball.position.x>=0?1:-1;var center=tactical?new Vector3(0,.6f,0):focus;
@@ -222,8 +223,12 @@ namespace Touchline
             else cameraDistance=BroadcastFraming.SmoothDistance(cameraDistance,required,ref cameraDistanceVelocity,delta);
             if(!tactical){center=BroadcastFraming.ConfineActionFocus(MatchCamera,center,ball.position,cameraDistance);focus=center;}
             cameraAspect=MatchCamera.aspect;MatchCamera.transform.position=center-MatchCamera.transform.forward*cameraDistance;
+            // Écran plié (portrait) : la caméra recule dans l'axe jusqu'au-dessus des tribunes de but ; tout ce qui la sépare
+            // de la pelouse (toit, gradins hauts) est écarté, sinon une dalle grise cache le tiers bas de la vue.
+            if(!tactical&&MatchCamera.aspect<.8f)MatchCamera.nearClipPlane=Mathf.Max(DefaultNearClip,MatchCamera.transform.position.y-PortraitClipBelowHeight);
             MatchCamera.farClipPlane=Mathf.Max(270,cameraDistance+150);RenderSettings.fogStartDistance=Mathf.Max(110,cameraDistance+60)*MatchWeatherView.FogStartScale(weatherLook);RenderSettings.fogEndDistance=Mathf.Max(240,cameraDistance+180)*MatchWeatherView.FogEndScale(weatherLook); // brume : brouillard plus proche
         }
+        const float DefaultNearClip=.15f,PortraitClipBelowHeight=8f; // m : joueurs et ballon restent loin au-delà
         // Désactivée : le polygone d'ombre du toit (arête dure, rectangle sombre sur le terrain) était pris pour un bug (capture Fold, vue Moments cles).
         const bool RoofShadeSimulated=false;
         public void ToggleTacticalOverlay(){showTactics=!showTactics;foreach(var line in tacticalLines)line.enabled=showTactics;}
