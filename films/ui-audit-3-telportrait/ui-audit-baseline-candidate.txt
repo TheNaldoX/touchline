@@ -1,0 +1,83 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+telportrait|Accueil|tactile|1
+telportrait|Boîte de réception|chevauchement|1
+telportrait|Boîte de réception|tactile|1
+telportrait|Calendrier > Préparation|tactile|1
+telportrait|Calendrier > Préparation|tronque|1
+telportrait|Calendrier > liste déroulante|chrome|1
+telportrait|Calendrier|tactile|1
+telportrait|Calendrier|tronque|1
+telportrait|Carrière|tactile|1
+telportrait|Centre de formation > Aperçu|tactile|1
+telportrait|Centre de formation > Espoirs|tactile|1
+telportrait|Centre de formation > Plans|tactile|1
+telportrait|Centre de formation > Prêts|tactile|1
+telportrait|Centre de formation > Staff|tactile|1
+telportrait|Centre de formation > Équipes|tactile|1
+telportrait|Centre de formation|doublon|1
+telportrait|Centre de formation|tactile|1
+telportrait|Centre de gestion|chrome|1
+telportrait|Changer de club|coupe|1
+telportrait|Changer de club|tactile|1
+telportrait|Crédits photos|anglais|1
+telportrait|Crédits photos|technique|1
+telportrait|Direction|chrome|1
+telportrait|Direction|tactile|1
+telportrait|Données > Adversaire|tactile|1
+telportrait|Données > Après-match|tactile|1
+telportrait|Données > Export|tactile|1
+telportrait|Données > Joueur|tactile|1
+telportrait|Données > Recrutement|tactile|1
+telportrait|Données > Santé|tactile|1
+telportrait|Données > Tendances|tactile|1
+telportrait|Données|tactile|1
+telportrait|Effectif|chrome|1
+telportrait|Effectif|tactile|1
+telportrait|Effectif|tronque|1
+telportrait|Finances & partenaires > Billetterie|chrome|1
+telportrait|Finances & partenaires > Billetterie|tactile|1
+telportrait|Finances & partenaires > Billetterie|tronque|1
+telportrait|Finances & partenaires > Comptabilité|chrome|1
+telportrait|Finances & partenaires > Comptabilité|tactile|1
+telportrait|Finances & partenaires > Comptabilité|tronque|1
+telportrait|Finances & partenaires > Partenaires|chrome|1
+telportrait|Finances & partenaires > Partenaires|tactile|1
+telportrait|Finances & partenaires > Partenaires|tronque|1
+telportrait|Finances & partenaires|chrome|1
+telportrait|Finances & partenaires|tactile|1
+telportrait|Finances & partenaires|tronque|1
+telportrait|Fins de contrat|tactile|1
+telportrait|Histoire du club > Cérémonies|tactile|1
+telportrait|Histoire du club > Entraîneur|tactile|1
+telportrait|Histoire du club > Légendes|tactile|1
+telportrait|Histoire du club > Records|tactile|1
+telportrait|Histoire du club > Saisons|tactile|1
+telportrait|Histoire du club|tactile|1
+telportrait|Infrastructures|tactile|1
+telportrait|Match (avant-match)|tactile|1
+telportrait|Match > Banc > liste déroulante|chrome|1
+telportrait|Match > Banc|chrome|1
+telportrait|Négociation de transfert|chrome|1
+telportrait|Presse|tactile|1
+telportrait|Recrutement > Analyse|tactile|1
+telportrait|Recrutement > Dossiers|tactile|1
+telportrait|Recrutement > Détection|tactile|1
+telportrait|Recrutement > Marché|chrome|1
+telportrait|Recrutement > Marché|contenu|1
+telportrait|Recrutement > Marché|tactile|1
+telportrait|Recrutement > Missions|tactile|1
+telportrait|Recrutement > Rapports|tactile|1
+telportrait|Recrutement > Suivis|tactile|1
+telportrait|Recrutement > liste déroulante|chrome|1
+telportrait|Recrutement|tactile|1
+telportrait|Réglages|tactile|1
+telportrait|Réseaux|tactile|1
+telportrait|Santé|tactile|1
+telportrait|Staff & délégation|tactile|1
+telportrait|Statistiques|tactile|1
+telportrait|Succès|tactile|1
+telportrait|Sélection|tactile|1
+telportrait|Vestiaire|tactile|1
+telportrait|Vie du match|tactile|1
+telportrait|Zone grise|tactile|1
+telportrait|Équipes|tactile|1
