@@ -1,0 +1,797 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+
+Parcours ciblé : composition 4-3-3 et 4-4-2 aux résolutions réelles du Fold (terrain, étiquettes, remplacement en deux touches).
+## victor-compo-4-3-3 · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 25 · < 48 dp : 4 · textes 66 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 824–937
+
+   AUDIT Composition victor 4-3-3 : tactical-pitch = 79.6 % de la hauteur (minimum 60 %)
+   AUDIT Composition victor 4-3-3 : chevauchements d'étiquettes = 0
+   MESURE victor 4-3-3 : noms abrégés = 0 · terrain 400 x 555 · remplaçants entiers visibles = 3
+## victor-compo-4-4-2 · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 25 · < 48 dp : 4 · textes 66 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 824–937
+
+   AUDIT Composition victor 4-4-2 : tactical-pitch = 79.6 % de la hauteur (minimum 60 %)
+   AUDIT Composition victor 4-4-2 : chevauchements d'étiquettes = 0
+   MESURE victor 4-4-2 : noms abrégés = 0 · terrain 400 x 555 · remplaçants entiers visibles = 3
+## victor-compo-remplacement · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 24 · < 48 dp : 4 · textes 63 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 824–937
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
+## victor-compo-blesse · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 27 · < 48 dp : 4 · textes 71 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 824–937
+
+(absent) tactics-absent
+## victor-compo-blesse-poste · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 27 · < 48 dp : 4 · textes 71 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 824–937
+
+   Onglet Rôles victor : coquille reconstruite
+## victor-onglet-Roles · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 53 · < 48 dp : 7 · textes 76 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 2
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Coups arrêtés » 132×47 dp
+   petit bouton ×1 « Plans » 69×47 dp
+   coupé « Offensive » x 872–956
+   coupé « Très offensive » x 609–956
+
+   Onglet Avec ballon victor : coquille reconstruite
+## victor-onglet-Avec-ballon · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 35 · < 48 dp : 7 · textes 79 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 2
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Coups arrêtés » 132×47 dp
+   petit bouton ×1 « Plans » 69×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Offensive » x 872–956
+   coupé « Très offensive » x 609–956
+
+   Onglet Sans ballon victor : coquille reconstruite
+## victor-onglet-Sans-ballon · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 34 · < 48 dp : 7 · textes 77 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 2
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Coups arrêtés » 132×47 dp
+   petit bouton ×1 « Plans » 69×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Offensive » x 872–956
+   coupé « Très offensive » x 609–956
+
+   Onglet Phases victor : coquille reconstruite
+## victor-onglet-Phases · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 31 · < 48 dp : 7 · textes 57 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 2
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Coups arrêtés » 132×47 dp
+   petit bouton ×1 « Plans » 69×47 dp
+   coupé « Offensive » x 872–956
+   coupé « Très offensive » x 609–956
+
+   Onglet Plans victor : coquille reconstruite
+## victor-onglet-Plans · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 40 · < 48 dp : 7 · textes 64 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 2
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Coups arrêtés » 132×47 dp
+   petit bouton ×1 « Plans » 69×47 dp
+   coupé « Offensive » x 872–956
+   coupé « Très offensive » x 609–956
+
+## reel-compo-4-3-3 · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 25 · < 48 dp : 4 · textes 62 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 798–910
+
+   AUDIT Composition reel 4-3-3 : tactical-pitch = 73.5 % de la hauteur (minimum 60 %)
+   AUDIT Composition reel 4-3-3 : chevauchements d'étiquettes = 0
+   MESURE reel 4-3-3 : noms abrégés = 0 · terrain 333 x 462 · remplaçants entiers visibles = 1
+## reel-compo-4-4-2 · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 25 · < 48 dp : 4 · textes 62 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 798–910
+
+   AUDIT Composition reel 4-4-2 : tactical-pitch = 73.5 % de la hauteur (minimum 60 %)
+   AUDIT Composition reel 4-4-2 : chevauchements d'étiquettes = 0
+   MESURE reel 4-4-2 : noms abrégés = 0 · terrain 333 x 462 · remplaçants entiers visibles = 1
+## reel-compo-remplacement · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 25 · < 48 dp : 4 · textes 61 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 798–910
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
+## reel-compo-blesse · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 25 · < 48 dp : 4 · textes 62 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 798–910
+
+(absent) tactics-absent
+## reel-compo-blesse-poste · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 25 · < 48 dp : 4 · textes 62 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Sans ballon » x 798–910
+
+   Onglet Avec ballon reel : coquille reconstruite
+## reel-onglet-Avec-ballon · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 32 · < 48 dp : 7 · textes 75 · < 12 sp : 11 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Coups arrêtés » 132×47 dp
+   petit bouton ×1 « Plans » 69×47 dp
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+
+## plie-reel-compo-4-3-3 · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 24 · < 48 dp : 20 · textes 65 · < 12 sp : 49 · plus petit texte 9.2 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-3-3 » 110×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Fiche » 56×40 dp
+   petit bouton ×3 « Remplacer » 78×40 dp
+   petit bouton ×1 « Lire / agir » 85×40 dp
+   petit bouton ×1 « × » 40×40 dp
+   petit bouton ×1 « #manager-nav-Club » 63×46 dp
+   petit bouton ×1 « #manager-nav-Effectif » 63×46 dp
+   petit bouton ×1 « #manager-nav-Match » 63×46 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 63×46 dp
+   petit bouton ×1 « #manager-nav-Plus » 63×46 dp
+   petit texte ×5 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-3-3 »
+   petit texte ×16 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 74 »
+   petit texte ×2 [unity-text-element.unity-label 10.9 sp] ex. « Titulaires »
+   petit texte ×4 [unity-text-element.unity-label 11.7 sp] ex. « Neal Maupay »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 322–435
+
+   AUDIT Composition plie-reel 4-3-3 : tactical-pitch = 32.7 % de la hauteur (minimum 28 %)
+   AUDIT Composition plie-reel 4-3-3 : chevauchements d'étiquettes = 0
+   MESURE plie-reel 4-3-3 : noms abrégés = 1 (Egan-Riley) · terrain 249 x 345 · remplaçants entiers visibles = 1
+## plie-reel-compo-4-4-2 · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 24 · < 48 dp : 20 · textes 65 · < 12 sp : 49 · plus petit texte 9.2 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Fiche » 56×40 dp
+   petit bouton ×3 « Remplacer » 78×40 dp
+   petit bouton ×1 « Lire / agir » 85×40 dp
+   petit bouton ×1 « × » 40×40 dp
+   petit bouton ×1 « #manager-nav-Club » 63×46 dp
+   petit bouton ×1 « #manager-nav-Effectif » 63×46 dp
+   petit bouton ×1 « #manager-nav-Match » 63×46 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 63×46 dp
+   petit bouton ×1 « #manager-nav-Plus » 63×46 dp
+   petit texte ×5 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×16 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 74 »
+   petit texte ×2 [unity-text-element.unity-label 10.9 sp] ex. « Titulaires »
+   petit texte ×4 [unity-text-element.unity-label 11.7 sp] ex. « Neal Maupay »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 322–435
+
+   AUDIT Composition plie-reel 4-4-2 : tactical-pitch = 32.7 % de la hauteur (minimum 28 %)
+   AUDIT Composition plie-reel 4-4-2 : chevauchements d'étiquettes = 0
+   MESURE plie-reel 4-4-2 : noms abrégés = 2 (Egan-Riley, Kondogbia) · terrain 249 x 345 · remplaçants entiers visibles = 1
+## plie-reel-compo-remplacement · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 37 · < 48 dp : 31 · textes 107 · < 12 sp : 82 · plus petit texte 9.2 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×6 « Remplacer » 78×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Très défensive » 59×37 dp
+   petit bouton ×1 « Défensive » 58×37 dp
+   petit bouton ×1 « Équilibrée » 58×37 dp
+   petit bouton ×1 « Offensive » 58×37 dp
+   petit bouton ×1 « Très offensive » 58×37 dp
+   petit bouton ×1 « Onze conseillé » 292×40 dp
+   petit bouton ×1 « Analyse complète » 106×37 dp
+   petit bouton ×1 « Lire / agir » 85×40 dp
+   petit bouton ×1 « × » 40×40 dp
+   petit bouton ×1 « #manager-nav-Club » 63×46 dp
+   petit bouton ×1 « #manager-nav-Effectif » 63×46 dp
+   petit bouton ×1 « #manager-nav-Match » 63×46 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 63×46 dp
+   petit texte ×5 [unity-text-element.unity-button 10.0 sp] ex. « Très défensive »
+   petit texte ×8 [unity-text-element.unity-button 10.9 sp] ex. « Défense »
+   petit texte ×11 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×23 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 74 »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « Familiarité : Naturel »
+   petit texte ×9 [unity-text-element.unity-label 11.7 sp] ex. « Tochukwu Nnadi »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 322–435
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
+## plie-reel-compo-blesse · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 37 · < 48 dp : 31 · textes 108 · < 12 sp : 83 · plus petit texte 9.2 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×6 « Remplacer » 78×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Très défensive » 59×37 dp
+   petit bouton ×1 « Défensive » 58×37 dp
+   petit bouton ×1 « Équilibrée » 58×37 dp
+   petit bouton ×1 « Offensive » 58×37 dp
+   petit bouton ×1 « Très offensive » 58×37 dp
+   petit bouton ×1 « Onze conseillé » 292×40 dp
+   petit bouton ×1 « Analyse complète » 106×37 dp
+   petit bouton ×1 « Lire / agir » 85×40 dp
+   petit bouton ×1 « × » 40×40 dp
+   petit bouton ×1 « #manager-nav-Club » 63×46 dp
+   petit bouton ×1 « #manager-nav-Effectif » 63×46 dp
+   petit bouton ×1 « #manager-nav-Match » 63×46 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 63×46 dp
+   petit texte ×5 [unity-text-element.unity-button 10.0 sp] ex. « Très défensive »
+   petit texte ×8 [unity-text-element.unity-button 10.9 sp] ex. « Défense »
+   petit texte ×11 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×25 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 74 »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « Familiarité : Naturel »
+   petit texte ×8 [unity-text-element.unity-label 11.7 sp] ex. « Kelyann Bezahaf »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 322–435
+
+(absent) tactics-absent
+## plie-reel-compo-blesse-poste · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 37 · < 48 dp : 31 · textes 108 · < 12 sp : 83 · plus petit texte 9.2 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×6 « Remplacer » 78×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Très défensive » 59×37 dp
+   petit bouton ×1 « Défensive » 58×37 dp
+   petit bouton ×1 « Équilibrée » 58×37 dp
+   petit bouton ×1 « Offensive » 58×37 dp
+   petit bouton ×1 « Très offensive » 58×37 dp
+   petit bouton ×1 « Onze conseillé » 292×40 dp
+   petit bouton ×1 « Analyse complète » 106×37 dp
+   petit bouton ×1 « Lire / agir » 85×40 dp
+   petit bouton ×1 « × » 40×40 dp
+   petit bouton ×1 « #manager-nav-Club » 63×46 dp
+   petit bouton ×1 « #manager-nav-Effectif » 63×46 dp
+   petit bouton ×1 « #manager-nav-Match » 63×46 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 63×46 dp
+   petit texte ×5 [unity-text-element.unity-button 10.0 sp] ex. « Très défensive »
+   petit texte ×8 [unity-text-element.unity-button 10.9 sp] ex. « Défense »
+   petit texte ×11 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×25 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 74 »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « Familiarité : Naturel »
+   petit texte ×8 [unity-text-element.unity-label 11.7 sp] ex. « Kelyann Bezahaf »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 322–435
+
+   Onglet Rôles plie-reel : coquille reconstruite
+## plie-reel-onglet-Roles · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 45 · < 48 dp : 45 · textes 64 · < 12 sp : 47 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Très défensive » 61×37 dp
+   petit bouton ×1 « Défensive » 61×37 dp
+   petit bouton ×1 « Équilibrée » 61×37 dp
+   petit bouton ×1 « Offensive » 61×37 dp
+   petit bouton ×1 « Très offensive » 61×37 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « GB de Lange » 100×40 dp
+   petit bouton ×1 « DG Emerson » 98×40 dp
+   petit bouton ×1 « DC Aguerd » 91×40 dp
+   petit bouton ×1 « DC Egan-Riley » 107×40 dp
+   petit bouton ×1 « DD Weah » 84×40 dp
+   petit bouton ×1 « MG Højbjerg » 99×40 dp
+   petit bouton ×1 « MC Kondogbia » 87×40 dp
+   petit bouton ×1 « MC Gomes » 70×40 dp
+   petit bouton ×1 « MD Paixão » 68×40 dp
+   petit texte ×27 [unity-text-element.unity-button 10.0 sp] ex. « Très défensive »
+   petit texte ×3 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×14 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×1 [unity-text-element.unity-label 10.9 sp] ex. « Sans choix, soins conservateurs à partir du 17/… »
+   petit texte ×2 [unity-text-element.unity-label 11.7 sp] ex. « Comportement habituel du poste. »
+   coupé « Sans ballon » x 322–435
+
+   Onglet Avec ballon plie-reel : coquille reconstruite
+## plie-reel-onglet-Avec-ballon · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 35 · < 48 dp : 35 · textes 58 · < 12 sp : 40 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Très défensive » 61×37 dp
+   petit bouton ×1 « Défensive » 61×37 dp
+   petit bouton ×1 « Équilibrée » 61×37 dp
+   petit bouton ×1 « Offensive » 61×37 dp
+   petit bouton ×1 « Très offensive » 61×37 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Voir le terrain » 187×40 dp
+   petit bouton ×1 « Tous les couloirs » 108×40 dp
+   petit bouton ×1 « Côté gauche » 84×40 dp
+   petit bouton ×1 « Dans l’axe » 71×40 dp
+   petit bouton ×1 « Côté droit » 270×40 dp
+   petit bouton ×1 « Variés » 86×40 dp
+   petit bouton ×1 « Rasants » 90×40 dp
+   petit bouton ×1 « Aériens » 88×40 dp
+   petit bouton ×1 « Étroite » 62×40 dp
+   petit texte ×9 [unity-text-element.unity-button 10.0 sp] ex. « Très défensive »
+   petit texte ×7 [unity-text-element.unity-button 10.9 sp] ex. « Tous les couloirs »
+   petit texte ×3 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×14 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « Déplacer les postes »
+   petit texte ×3 [unity-text-element.unity-label 11.7 sp] ex. « Activez Déplacer les postes pour ajuster la str… »
+   coupé « Sans ballon » x 322–435
+
+   Onglet Sans ballon plie-reel : coquille reconstruite
+## plie-reel-onglet-Sans-ballon · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 35 · < 48 dp : 35 · textes 57 · < 12 sp : 37 · plus petit texte 10.0 sp · coupés au bord : 2
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Très défensive » 61×37 dp
+   petit bouton ×1 « Défensive » 61×37 dp
+   petit bouton ×1 « Équilibrée » 61×37 dp
+   petit bouton ×1 « Offensive » 61×37 dp
+   petit bouton ×1 « Très offensive » 61×37 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Phases » 68×39 dp
+   petit bouton ×1 « Voir le terrain » 304×40 dp
+   petit bouton ×1 « Système : Identique (4-4-2) » 273×40 dp
+   petit bouton ×1 « Très basse » 74×40 dp
+   petit bouton ×1 « Basse » 61×40 dp
+   petit bouton ×1 « Normale » 64×40 dp
+   petit bouton ×1 « Haute » 61×40 dp
+   petit bouton ×1 « Très haute » 270×40 dp
+   petit bouton ×1 « Rare » 64×40 dp
+   petit texte ×14 [unity-text-element.unity-button 10.0 sp] ex. « Très défensive »
+   petit texte ×4 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×14 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×2 [unity-text-element.unity-label 10.9 sp] ex. « Déplacer les postes »
+   petit texte ×3 [unity-text-element.unity-label 11.7 sp] ex. « Activez Déplacer les postes pour ajuster la str… »
+   coupé « Composition » x -23–98
+   coupé « Phases » x 392–474
+
+   Onglet Phases plie-reel : coquille reconstruite
+## plie-reel-onglet-Phases · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 28 · < 48 dp : 28 · textes 53 · < 12 sp : 31 · plus petit texte 10.0 sp · coupés au bord : 2
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Très défensive » 61×37 dp
+   petit bouton ×1 « Défensive » 61×37 dp
+   petit bouton ×1 « Équilibrée » 61×37 dp
+   petit bouton ×1 « Offensive » 61×37 dp
+   petit bouton ×1 « Très offensive » 61×37 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Phases » 68×39 dp
+   petit bouton ×1 « Coups arrêtés » 109×39 dp
+   petit bouton ×1 « Courte » 89×40 dp
+   petit bouton ×1 « Mixte » 89×40 dp
+   petit bouton ×1 « Longue » 90×40 dp
+   petit bouton ×1 « Lire / agir » 85×40 dp
+   petit bouton ×1 « × » 40×40 dp
+   petit bouton ×1 « #manager-nav-Club » 63×46 dp
+   petit bouton ×1 « #manager-nav-Effectif » 63×46 dp
+   petit texte ×5 [unity-text-element.unity-button 10.0 sp] ex. « Très défensive »
+   petit texte ×3 [unity-text-element.unity-button 10.9 sp] ex. « Courte »
+   petit texte ×3 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×14 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×3 [unity-text-element.unity-label 10.9 sp] ex. « Contre-pressing »
+   petit texte ×3 [unity-text-element.unity-label 11.7 sp] ex. « Presser immédiatement pour récupérer ; demande … »
+   coupé « Composition » x -104–16
+   coupé « Coups arrêtés » x 392–523
+
+   Onglet Plans plie-reel : coquille reconstruite
+## plie-reel-onglet-Plans · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 33 · < 48 dp : 33 · textes 54 · < 12 sp : 37 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Très défensive » 61×37 dp
+   petit bouton ×1 « Défensive » 61×37 dp
+   petit bouton ×1 « Équilibrée » 61×37 dp
+   petit bouton ×1 « Offensive » 61×37 dp
+   petit bouton ×1 « Très offensive » 61×37 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Phases » 68×39 dp
+   petit bouton ×1 « Coups arrêtés » 109×39 dp
+   petit bouton ×1 « Plans » 57×39 dp
+   petit bouton ×1 « Contre-attaque » 99×40 dp
+   petit bouton ×1 « Possession » 78×40 dp
+   petit bouton ×1 « Pressing haut » 91×40 dp
+   petit bouton ×1 « Bloc bas » 74×40 dp
+   petit bouton ×1 « Jeu direct » 82×40 dp
+   petit bouton ×1 « Jeu sur les ailes » 113×40 dp
+   petit bouton ×2 « Enregistrer l'actuelle » 161×40 dp
+   petit bouton ×2 « Appliquer » 110×40 dp
+   petit bouton ×1 « Lire / agir » 85×40 dp
+   petit texte ×9 [unity-text-element.unity-button 10.0 sp] ex. « Très défensive »
+   petit texte ×6 [unity-text-element.unity-button 10.9 sp] ex. « Contre-attaque »
+   petit texte ×3 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×14 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×3 [unity-text-element.unity-label 10.9 sp] ex. « Nom »
+   petit texte ×2 [unity-text-element.unity-label 11.7 sp] ex. « Enregistrez jusqu'à trois tactiques complètes (… »
+   coupé « Sans ballon » x -1–111
+
+## plie-reel-fiche-carriere · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 43 · < 48 dp : 43 · textes 230 · < 12 sp : 207 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 40×40 dp
+   petit bouton ×1 « #header-search » 40×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×40 dp
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×2 « Partager » 73×40 dp
+   petit bouton ×1 « Très défensive » 61×37 dp
+   petit bouton ×1 « Défensive » 61×37 dp
+   petit bouton ×1 « Équilibrée » 61×37 dp
+   petit bouton ×1 « Offensive » 61×37 dp
+   petit bouton ×1 « Très offensive » 61×37 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Phases » 68×39 dp
+   petit bouton ×1 « Coups arrêtés » 109×39 dp
+   petit bouton ×1 « Plans » 57×39 dp
+   petit bouton ×1 « Contre-attaque » 99×40 dp
+   petit bouton ×1 « Possession » 78×40 dp
+   petit bouton ×1 « Pressing haut » 91×40 dp
+   petit bouton ×1 « Bloc bas » 74×40 dp
+   petit bouton ×1 « Jeu direct » 82×40 dp
+   petit bouton ×1 « Jeu sur les ailes » 113×40 dp
+   petit bouton ×2 « Enregistrer l'actuelle » 161×40 dp
+   petit bouton ×2 « Appliquer » 110×40 dp
+   petit bouton ×1 « #manager-nav-Club » 63×46 dp
+   petit texte ×15 [unity-text-element.unity-button 10.0 sp] ex. « Très défensive »
+   petit texte ×11 [unity-text-element.unity-button 10.9 sp] ex. « Contre-attaque »
+   petit texte ×3 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×174 [unity-text-element.unity-label 10.0 sp] ex. « lun. 15 juin »
+   petit texte ×2 [unity-text-element.unity-label 10.9 sp] ex. « Nom »
+   petit texte ×2 [unity-text-element.unity-label 11.7 sp] ex. « Enregistrez jusqu'à trois tactiques complètes (… »
+   coupé « Sans ballon » x -1–111
+
+## paysage-compo-4-3-3 · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 26 · < 48 dp : 23 · textes 65 · < 12 sp : 58 · plus petit texte 7.6 sp · coupés au bord : 1
+   petit bouton ×1 « #manager-nav-Club » 50×45 dp
+   petit bouton ×1 « #manager-nav-Messages » 50×45 dp
+   petit bouton ×1 « #manager-nav-Effectif » 50×45 dp
+   petit bouton ×1 « #manager-nav-Tactique » 50×45 dp
+   petit bouton ×1 « #manager-nav-Match » 50×45 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 50×45 dp
+   petit bouton ×1 « #manager-nav-Plus » 50×45 dp
+   petit bouton ×1 « #history-back » 33×33 dp
+   petit bouton ×1 « #history-forward » 33×33 dp
+   petit bouton ×1 « #header-search » 33×33 dp
+   petit bouton ×1 « Continuer  → » 86×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×3 « Remplacer » 72×33 dp
+   petit bouton ×1 « Lire / agir » 70×33 dp
+   petit bouton ×1 « × » 33×33 dp
+   petit texte ×9 [unity-text-element.unity-button 10.3 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-button 9.7 sp] ex. « Fiche »
+   petit texte ×1 [unity-text-element.unity-label 10.3 sp] ex. « Staff médical · Nayef Aguerd • blessure »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Remplacer · BT Amine Gouiri »
+   petit texte ×11 [unity-text-element.unity-label 7.6 sp] ex. « de Lange »
+   petit texte ×15 [unity-text-element.unity-label 8.3 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-label 8.7 sp] ex. « 74 »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×3 [unity-text-element.unity-label 9.7 sp] ex. « Neal Maupay »
+   coupé « Coups arrêtés » x 1194–1323
+
+   AUDIT Composition paysage 4-3-3 : tactical-pitch = 68.6 % de la hauteur (minimum 45 %)
+   AUDIT Composition paysage 4-3-3 : chevauchements d'étiquettes = 0
+   MESURE paysage 4-3-3 : noms abrégés = 3 (Emerson, Aguerd, Egan-Riley) · terrain 247 x 343 · remplaçants entiers visibles = 1
+## paysage-compo-4-4-2 · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 26 · < 48 dp : 23 · textes 65 · < 12 sp : 58 · plus petit texte 7.6 sp · coupés au bord : 1
+   petit bouton ×1 « #manager-nav-Club » 50×45 dp
+   petit bouton ×1 « #manager-nav-Messages » 50×45 dp
+   petit bouton ×1 « #manager-nav-Effectif » 50×45 dp
+   petit bouton ×1 « #manager-nav-Tactique » 50×45 dp
+   petit bouton ×1 « #manager-nav-Match » 50×45 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 50×45 dp
+   petit bouton ×1 « #manager-nav-Plus » 50×45 dp
+   petit bouton ×1 « #history-back » 33×33 dp
+   petit bouton ×1 « #history-forward » 33×33 dp
+   petit bouton ×1 « #header-search » 33×33 dp
+   petit bouton ×1 « Continuer  → » 86×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×3 « Remplacer » 72×33 dp
+   petit bouton ×1 « Lire / agir » 70×33 dp
+   petit bouton ×1 « × » 33×33 dp
+   petit texte ×9 [unity-text-element.unity-button 10.3 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-button 9.7 sp] ex. « Fiche »
+   petit texte ×1 [unity-text-element.unity-label 10.3 sp] ex. « Staff médical · Nayef Aguerd • blessure »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Remplacer · BT Amine Gouiri »
+   petit texte ×11 [unity-text-element.unity-label 7.6 sp] ex. « de Lange »
+   petit texte ×15 [unity-text-element.unity-label 8.3 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-label 8.7 sp] ex. « 74 »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×3 [unity-text-element.unity-label 9.7 sp] ex. « Neal Maupay »
+   coupé « Coups arrêtés » x 1194–1323
+
+   AUDIT Composition paysage 4-4-2 : tactical-pitch = 68.6 % de la hauteur (minimum 45 %)
+   AUDIT Composition paysage 4-4-2 : chevauchements d'étiquettes = 0
+   MESURE paysage 4-4-2 : noms abrégés = 5 (Emerson, Aguerd, Egan-Riley, Højbjerg, Kondogbia) · terrain 247 x 343 · remplaçants entiers visibles = 1
+## paysage-compo-remplacement · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 27 · < 48 dp : 24 · textes 67 · < 12 sp : 60 · plus petit texte 7.6 sp · coupés au bord : 1
+   petit bouton ×1 « #manager-nav-Club » 50×45 dp
+   petit bouton ×1 « #manager-nav-Messages » 50×45 dp
+   petit bouton ×1 « #manager-nav-Effectif » 50×45 dp
+   petit bouton ×1 « #manager-nav-Tactique » 50×45 dp
+   petit bouton ×1 « #manager-nav-Match » 50×45 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 50×45 dp
+   petit bouton ×1 « #manager-nav-Plus » 50×45 dp
+   petit bouton ×1 « #history-back » 33×33 dp
+   petit bouton ×1 « #history-forward » 33×33 dp
+   petit bouton ×1 « #header-search » 33×33 dp
+   petit bouton ×1 « Continuer  → » 86×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Annuler » 56×33 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×3 « Remplacer » 72×33 dp
+   petit bouton ×1 « Lire / agir » 70×33 dp
+   petit bouton ×1 « × » 33×33 dp
+   petit texte ×9 [unity-text-element.unity-button 10.3 sp] ex. « Continuer  → »
+   petit texte ×5 [unity-text-element.unity-button 9.7 sp] ex. « Annuler »
+   petit texte ×1 [unity-text-element.unity-label 10.3 sp] ex. « Staff médical · Nayef Aguerd • blessure »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Remplacer · BT Neal Maupay »
+   petit texte ×11 [unity-text-element.unity-label 7.6 sp] ex. « de Lange »
+   petit texte ×15 [unity-text-element.unity-label 8.3 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-label 8.7 sp] ex. « 74 »
+   petit texte ×4 [unity-text-element.unity-label 9.0 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×3 [unity-text-element.unity-label 9.7 sp] ex. « Amine Gouiri »
+   coupé « Coups arrêtés » x 1194–1323
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
+## paysage-compo-blesse · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 26 · < 48 dp : 23 · textes 65 · < 12 sp : 58 · plus petit texte 7.6 sp · coupés au bord : 1
+   petit bouton ×1 « #manager-nav-Club » 50×45 dp
+   petit bouton ×1 « #manager-nav-Messages » 50×45 dp
+   petit bouton ×1 « #manager-nav-Effectif » 50×45 dp
+   petit bouton ×1 « #manager-nav-Tactique » 50×45 dp
+   petit bouton ×1 « #manager-nav-Match » 50×45 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 50×45 dp
+   petit bouton ×1 « #manager-nav-Plus » 50×45 dp
+   petit bouton ×1 « #history-back » 33×33 dp
+   petit bouton ×1 « #history-forward » 33×33 dp
+   petit bouton ×1 « #header-search » 33×33 dp
+   petit bouton ×1 « Continuer  → » 86×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×3 « Remplacer » 72×33 dp
+   petit bouton ×1 « Lire / agir » 70×33 dp
+   petit bouton ×1 « × » 33×33 dp
+   petit texte ×9 [unity-text-element.unity-button 10.3 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-button 9.7 sp] ex. « Fiche »
+   petit texte ×1 [unity-text-element.unity-label 10.3 sp] ex. « Staff médical · Nayef Aguerd • blessure »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Remplacer · BT Amine Gouiri »
+   petit texte ×11 [unity-text-element.unity-label 7.6 sp] ex. « de Lange »
+   petit texte ×15 [unity-text-element.unity-label 8.3 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-label 8.7 sp] ex. « 74 »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×3 [unity-text-element.unity-label 9.7 sp] ex. « Neal Maupay »
+   coupé « Coups arrêtés » x 1194–1323
+
+(absent) tactics-absent
+## paysage-compo-blesse-poste · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 26 · < 48 dp : 23 · textes 65 · < 12 sp : 58 · plus petit texte 7.6 sp · coupés au bord : 1
+   petit bouton ×1 « #manager-nav-Club » 50×45 dp
+   petit bouton ×1 « #manager-nav-Messages » 50×45 dp
+   petit bouton ×1 « #manager-nav-Effectif » 50×45 dp
+   petit bouton ×1 « #manager-nav-Tactique » 50×45 dp
+   petit bouton ×1 « #manager-nav-Match » 50×45 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 50×45 dp
+   petit bouton ×1 « #manager-nav-Plus » 50×45 dp
+   petit bouton ×1 « #history-back » 33×33 dp
+   petit bouton ×1 « #history-forward » 33×33 dp
+   petit bouton ×1 « #header-search » 33×33 dp
+   petit bouton ×1 « Continuer  → » 86×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×3 « Remplacer » 72×33 dp
+   petit bouton ×1 « Lire / agir » 70×33 dp
+   petit bouton ×1 « × » 33×33 dp
+   petit texte ×9 [unity-text-element.unity-button 10.3 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-button 9.7 sp] ex. « Fiche »
+   petit texte ×1 [unity-text-element.unity-label 10.3 sp] ex. « Staff médical · Nayef Aguerd • blessure »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Remplacer · BT Amine Gouiri »
+   petit texte ×11 [unity-text-element.unity-label 7.6 sp] ex. « de Lange »
+   petit texte ×15 [unity-text-element.unity-label 8.3 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-label 8.7 sp] ex. « 74 »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×3 [unity-text-element.unity-label 9.7 sp] ex. « Neal Maupay »
+   coupé « Coups arrêtés » x 1194–1323
+
+   Onglet Avec ballon paysage : coquille reconstruite
+## paysage-onglet-Avec-ballon · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 32 · < 48 dp : 32 · textes 66 · < 12 sp : 65 · plus petit texte 7.6 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 50×45 dp
+   petit bouton ×1 « #manager-nav-Messages » 50×45 dp
+   petit bouton ×1 « #manager-nav-Effectif » 50×45 dp
+   petit bouton ×1 « #manager-nav-Tactique » 50×45 dp
+   petit bouton ×1 « #manager-nav-Match » 50×45 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 50×45 dp
+   petit bouton ×1 « #manager-nav-Plus » 50×45 dp
+   petit bouton ×1 « #history-back » 33×33 dp
+   petit bouton ×1 « #history-forward » 33×33 dp
+   petit bouton ×1 « #header-search » 33×33 dp
+   petit bouton ×1 « Continuer  → » 86×33 dp
+   petit bouton ×1 « Système 4-4-2 » 89×33 dp
+   petit bouton ×1 « Adjoint » 52×33 dp
+   petit bouton ×1 « Partager » 59×33 dp
+   petit bouton ×1 « Très défensive » 88×30 dp
+   petit bouton ×1 « Défensive » 88×30 dp
+   petit bouton ×1 « Équilibrée » 88×30 dp
+   petit bouton ×1 « Offensive » 88×30 dp
+   petit bouton ×1 « Très offensive » 88×30 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit texte ×10 [unity-text-element.unity-button 10.3 sp] ex. « Continuer  → »
+   petit texte ×5 [unity-text-element.unity-button 8.3 sp] ex. « Très défensive »
+   petit texte ×4 [unity-text-element.unity-button 9.0 sp] ex. « Tous les couloirs »
+   petit texte ×3 [unity-text-element.unity-button 9.7 sp] ex. « Système 4-4-2 »
+   petit texte ×1 [unity-text-element.unity-label 10.3 sp] ex. « Staff médical · Nayef Aguerd • blessure »
+   petit texte ×2 [unity-text-element.unity-label 11.7 sp] ex. « Organisation en possession »
+   petit texte ×11 [unity-text-element.unity-label 7.6 sp] ex. « de Lange »
+   petit texte ×10 [unity-text-element.unity-label 8.3 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-label 8.7 sp] ex. « 74 »
+   petit texte ×5 [unity-text-element.unity-label 9.0 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×3 [unity-text-element.unity-label 9.7 sp] ex. « Mentalité »
+
