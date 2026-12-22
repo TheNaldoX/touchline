@@ -9,15 +9,17 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         readonly List<string> backPages=new List<string>(),forwardPages=new List<string>(),recentPages=new List<string>();
-        readonly Dictionary<string,Vector2[]> pageScroll=new Dictionary<string,Vector2[]>();
-        string builtPage,builtScrollKey,historyClub;bool historyTravel;
-        string ScrollPageKey=>page+"/"+(page switch{"Tactique"=>tacticalTab,"Recrutement"=>recruitmentTab,"Calendrier"=>calendarTab,"Finances"=>financeTab,"Direction"=>directionTab,"Vestiaire"=>lockerTab,_=>""})+"/"+(root.ClassListContains("short-wide")?"short-wide":root.ClassListContains("narrow")?"narrow":"wide");
+        string builtPage,builtScrollKey,builtScrollFormat,historyClub;bool historyTravel;
+        string ScrollPageKey=>page+"/"+(page switch{"Tactique"=>tacticalTab,"Recrutement"=>recruitmentTab,"Calendrier"=>calendarTab,"Finances"=>financeTab,"Direction"=>directionTab,"Vestiaire"=>lockerTab,_=>""});
         static string PageLabel(string id)=>Core.MenuCatalog.Label(id);
         public static bool DirectoryMatches(string label,string query)=>French.CompareInfo.IndexOf(label??"",query??"",System.Globalization.CompareOptions.IgnoreCase|System.Globalization.CompareOptions.IgnoreNonSpace)>=0;
         bool MotionEnabled=>PlayerPrefs.GetInt("reduce-motion",0)==0;
+        const long ReflowRetryMs=60;
         public int InterfaceAnimationCount {get;private set;}
         void ReflowInterface()
         {
+            // Jamais de reconstruction sous le doigt : le pli, le dépli ou la rotation attendent la fin du geste.
+            if(Input.touchCount>0||Input.GetMouseButton(0)){root.schedule.Execute(ReflowInterface).StartingIn(ReflowRetryMs);return;}
             // Keep the actual controls: rebuilding a negotiation would discard its unsent offer.
             var retained=modal;
             var focused=root.focusController?.focusedElement as VisualElement;
@@ -33,8 +35,8 @@ namespace Touchline
         }
         void RememberPage()
         {
-            if(historyClub!=Career.club){lineupUndo=null;backPages.Clear();forwardPages.Clear();recentPages.Clear();pageScroll.Clear();builtPage=null;builtScrollKey=null;historyClub=Career.club;}
-            if(content!=null&&builtScrollKey!=null)pageScroll[builtScrollKey]=content.Query<ScrollView>().ToList().Select(s=>s.scrollOffset).ToArray();
+            if(historyClub!=Career.club){lineupUndo=null;backPages.Clear();forwardPages.Clear();recentPages.Clear();scrollMemory.Clear();foldMemory.Clear();scrollPending.Clear();builtPage=null;builtScrollKey=null;historyClub=Career.club;}
+            if(content!=null&&builtScrollKey!=null)RememberScrolls(builtScrollKey,builtScrollFormat);
         }
         void RecordNavigation(string destination)
         {
@@ -51,8 +53,8 @@ namespace Touchline
         void FinishPage()
         {
             ErgoPostBuild();
-            bool changed=builtPage!=page;builtPage=page;builtScrollKey=ScrollPageKey;var current=content;
-            if(pageScroll.TryGetValue(builtScrollKey,out var positions))current.schedule.Execute(()=>{var scrolls=current.Query<ScrollView>().ToList();for(int i=0;i<Math.Min(scrolls.Count,positions.Length);i++)scrolls[i].scrollOffset=positions[i];}).StartingIn(35);
+            bool changed=builtPage!=page;builtPage=page;builtScrollKey=ScrollPageKey;builtScrollFormat=ScrollFormat;var current=content;
+            RestoreScrolls(builtScrollKey);
             if(changed&&page!="Match")AnimateEntry(current);
         }
         void AnimateEntry(VisualElement element,bool drawer=false)
