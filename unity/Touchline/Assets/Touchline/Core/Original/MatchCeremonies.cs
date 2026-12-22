@@ -112,6 +112,35 @@ namespace Touchline.Core
             Length=Math.Min(end,RunEnd+MaxAfterRun);
         }
         public bool Joins(int i)=>joiner[i];
+        public const float MinSpacing=.75f;   // m : écart affiché entre deux joueurs (sous la corde du cercle, 0,8 m)
+        public const float CameraClear=4f;    // m : aucun joueur plus près de la caméra de célébration (il remplissait l'image)
+        const int SpacingPasses=4;
+        // Caméra à l'épaule (au sol) : recule de (13 ; 8) m du corner pendant la course à (8,5 ; 5,5) m sur le regroupement.
+        public Point CameraGround(float t)
+        {
+            float huddle=CeremonyPath.Smooth((t-RunEnd)/1.2f);
+            return Corner+new Point(-GoalSign*(13f-4.5f*huddle),-(8f-2.5f*huddle));
+        }
+        // Positions affichées à l'instant t : poses, écartées les unes des autres (le buteur ne bouge pas) et du champ proche
+        // de la caméra. Fonction pure du temps, comme Pose.
+        public Point[] Positions(float t)
+        {
+            var p=new Point[start.Length];for(int i=0;i<p.Length;i++)p[i]=Pose(i,t).position;
+            var camera=CameraGround(t);
+            for(int pass=0;pass<SpacingPasses;pass++){
+                for(int i=0;i<p.Length;i++){
+                    if(i==scorer)continue;
+                    var off=p[i]-camera;float d=off.Length;
+                    if(d<CameraClear)p[i]=camera+(d>1e-3f?off/d:new Point(GoalSign,0))*CameraClear;
+                }
+                for(int i=0;i<p.Length;i++)for(int j=i+1;j<p.Length;j++){
+                    var delta=p[i]-p[j];float d=delta.Length;if(d>=MinSpacing)continue;
+                    var normal=d>1e-3f?delta/d:new Point((i+j)%2==0?1:-1,0);float push=MinSpacing-d;
+                    if(i==scorer)p[j]-=normal*push;else if(j==scorer)p[i]+=normal*push;else{p[i]+=normal*(push*.5f);p[j]-=normal*(push*.5f);}
+                }
+            }
+            return p;
+        }
         public CeremonyPose Pose(int i,float t)
         {
             var from=start[i];var to=destination[i];var d=to-from;float l=d.Length;

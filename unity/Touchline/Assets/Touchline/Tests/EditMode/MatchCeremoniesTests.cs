@@ -56,6 +56,18 @@ namespace Touchline.Tests
             for(int i=11;i<22;i++)Assert.Less(Point.Distance(c.Pose(i,c.Length).position,m.p[i]),.01f,"adversaires immobiles");
             Assert.LessOrEqual(c.Length,c.RunEnd+GoalCelebration.MaxAfterRun+1e-4f);
         }
+        [Test] public void DisplayedCelebrationPlayersNeitherOverlapNorStandAgainstTheCamera()
+        {
+            var m=Match();var c=new GoalCelebration(m.p,m.a,m.s,m.k,10,1);
+            for(float t=0;t<=c.Length;t+=.1f){
+                var p=c.Positions(t);var camera=c.CameraGround(t);
+                for(int i=0;i<p.Length;i++){
+                    if(i!=10)Assert.GreaterOrEqual(Point.Distance(p[i],camera),GoalCelebration.CameraClear-.8f,"joueur "+i+" collé à la caméra à "+t);
+                    if(t<c.RunEnd+2)continue;
+                    for(int j=i+1;j<p.Length;j++)Assert.GreaterOrEqual(Point.Distance(p[i],p[j]),GoalCelebration.MinSpacing-.2f,i+"/"+j+" à "+t);
+                }
+            }
+        }
         [Test] public void EveryPlayerShakesAnOpponentsHandThenApplauds()
         {
             var m=Match();var present=Enumerable.Repeat(true,22).ToArray();var f=new FinalWhistle(m.p,m.a,m.s,present);

@@ -23,12 +23,16 @@ namespace Touchline
         const float MinSmoothingShare=.25f;         // part minimale de LookSmoothing tout près du but
         const float MaxLookSpeed=60f;               // m/s
 
-        int side=1;Vector3 look,lookVelocity;float elapsed;bool snap=true;
+        // Écran plié : le champ vertical très ouvert, depuis derrière la ligne, montrait surtout le dégagement et les
+        // panneaux (deux tiers de l'image). La caméra passe alors côté terrain, un peu plus haut.
+        public const float PortraitInside=6f,PortraitHeight=3.2f; // m
+        public const float PortraitAspect=.8f;
+        int side=1;Vector3 look,lookVelocity;float elapsed;bool snap=true,portrait;
         public int Side=>side;
         public Vector3 Look=>look;
         // goalX : abscisse du ballon au moment du but (côté du but marqué).
         public void Begin(float goalX,Vector3 ball){side=goalX>=0?1:-1;elapsed=0;snap=true;look=ball+Vector3.up*LookAbove;lookVelocity=Vector3.zero;}
-        public Vector3 Position=>new Vector3(side*(GoalLine+BehindLine-PushIn*Mathf.SmoothStep(0,1,elapsed/PushDuration)),Height,BesidePost);
+        public Vector3 Position=>new Vector3(side*(GoalLine+(portrait?-PortraitInside:BehindLine)-PushIn*Mathf.SmoothStep(0,1,elapsed/PushDuration)),portrait?PortraitHeight:Height,BesidePost);
         public void Advance(Vector3 ball,float dt)
         {
             var target=ball+Vector3.up*LookAbove;
@@ -47,6 +51,7 @@ namespace Touchline
         }
         public void Apply(Camera camera)
         {
+            portrait=camera.aspect<PortraitAspect;
             var position=Position;var direction=look-position;if(direction.sqrMagnitude<.01f)direction=new Vector3(-side,0,0);
             camera.transform.SetPositionAndRotation(position,Quaternion.LookRotation(direction,Vector3.up));
             camera.fieldOfView=FieldOfView(direction.magnitude,camera.aspect);
