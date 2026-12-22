@@ -153,7 +153,7 @@ namespace Touchline
             QaProbe.Dynamic=null;
             QaProbe.Context="match-options";using(QaProbe.Stage("options.all"))MatchOptions();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;QaShot("match-options");CloseModal();
             QaProbe.Context="match-pause";arena.Paused=true;
-            metrics.Report(pass);
+            metrics.Report(pass);PerfMonitor.Instance?.WriteBenchmark(pass);
             yield return ReportProblemRoutine(false); // bundle seul : TL_QA_REPORT
             QaProbe.Context="share";ReportProblem();QaProbe.Mark("DONE","ok"); // la feuille de partage met le jeu en pause : le script la capture après DONE
         }
