@@ -71,6 +71,7 @@ namespace Touchline
 
         // Composition : le terrain prend toute la hauteur de la page ; titre, système, onglets passent en tête de la colonne de droite.
         // La rangée d'accès rapide du bas est masquée : elle prenait la place du terrain.
+        const float TacTightWidth=880f; // unités UI : en dessous, la colonne de droite est trop étroite pour la poignée
         const float TacShortSide=560f; // unités UI : en dessous, l'écran est un téléphone en paysage
         void CompositionFullHeight(VisualElement side)
         {
@@ -78,6 +79,8 @@ namespace Touchline
             if(root.ClassListContains("narrow"))return;
             var workspace=content.Q(className:"tac-workspace");if(workspace==null)return;
             workspace.AddToClassList("tac-composition");
+            // Colonne de commandes étroite (déplié avec menu latéral) : la poignée de glissement laisse sa place au nom et au bouton Remplacer.
+            workspace.EnableInClassList("tac-tight",root.resolvedStyle.width<TacTightWidth);
             int index=0;foreach(var above in content.Children().TakeWhile(c=>c!=workspace).ToList()){
                 // Téléphone en paysage (très peu de hauteur) : le système et la mentalité passent après les remplaçants.
                 if(root.resolvedStyle.height<TacShortSide&&above.ClassListContains("tac-head"))((ScrollView)side).Add(above);else((ScrollView)side).Insert(index++,above);}
@@ -165,39 +168,37 @@ namespace Touchline
             var pitch=tacticalPitch;if(pitch==null||pitch.parent!=holder)return;float w=holder.contentRect.width,h=holder.contentRect.height;if(w<=1||h<=1)return;
             float pw=Mathf.Min(w,h*TacPitchAspect),ph=pw/TacPitchAspect;
             if(Mathf.Abs(pitch.resolvedStyle.width-pw)>.5f||Mathf.Abs(pitch.resolvedStyle.height-ph)>.5f){pitch.style.width=pw;pitch.style.height=ph;}
-            ScaleTacticalChips(pw);
-            holder.schedule.Execute(ResolveTacticalLabelOverlaps).StartingIn(TacLabelLayoutDelay);holder.schedule.Execute(ResolveTacticalLabelOverlaps).StartingIn(TacLabelLayoutDelay*5);
+            ScaleTacticalChips(pw,ph);
         }
         // Ronds et noms suivent la taille du terrain : lisibles sur un grand écran, sans déborder sur un petit.
         const float TacDotShare=.085f,TacDotMin=30f,TacDotMax=60f,TacNameShare=.026f,TacNameMin=11f,TacNameMax=17f,TacChipWidthFactor=2.6f; // part de la largeur du terrain ; bornes (unités UI) ; largeur du nom en diamètres de rond
-        const long TacLabelLayoutDelay=40; // ms : laisse la mise en page se terminer avant de mesurer les étiquettes
-        void ScaleTacticalChips(float pitchWidth)
+        // La largeur d'un nom est bornée par la distance au voisin de la même ligne : calcul d'après les positions des postes,
+        // sans attendre la mise en page, donc sans chevauchement dès la première image.
+        const float TacLabelGap=3f,TacLabelMinWidth=28f,TacLabelLineHeight=1.5f,TacFieldInsetX=48f,TacFieldInsetXNarrow=36f,TacFieldInsetY=56f; // unités UI ; marges du terrain reprises de .tac-field
+        Slot[] tacticalPitchSlots;
+        float TacticalLabelRoom(int index,float fieldWidth,float fieldHeight,float fontSize,float widest)
         {
+            if(tacticalPitchSlots==null||index>=tacticalPitchSlots.Length)return widest;
+            var own=tacticalPitchSlots[index];float room=widest;
+            for(int i=0;i<tacticalPitchSlots.Length;i++){var other=tacticalPitchSlots[i];if(i==index||Mathf.Abs(other.y-own.y)*fieldHeight/100f>=fontSize*TacLabelLineHeight)continue;
+                room=Mathf.Min(room,Mathf.Abs(other.x-own.x)*fieldWidth/100f-TacLabelGap);}
+            return Mathf.Max(TacLabelMinWidth,room);
+        }
+        void ScaleTacticalChips(float pitchWidth,float pitchHeight)
+        {
+            float fieldWidth=pitchWidth-(root.ClassListContains("narrow")?TacFieldInsetXNarrow:TacFieldInsetX),fieldHeight=pitchHeight-TacFieldInsetY;
             float dot=Mathf.Clamp(pitchWidth*TacDotShare,TacDotMin,TacDotMax),font=Mathf.Clamp(pitchWidth*TacNameShare,TacNameMin,TacNameMax);
-            foreach(var chip in tacticalTokens){if(chip==null)continue;chip.style.width=dot*TacChipWidthFactor;
+            for(int index=0;index<tacticalTokens.Length;index++){var chip=tacticalTokens[index];if(chip==null)continue;chip.style.width=dot*TacChipWidthFactor;
                 var d=chip.Q(className:"tac-dot");if(d!=null){d.style.width=dot;d.style.height=dot;d.style.borderTopLeftRadius=d.style.borderTopRightRadius=d.style.borderBottomLeftRadius=d.style.borderBottomRightRadius=dot/2;}
                 var n=chip.Q<Label>(className:"tac-number");if(n!=null)n.style.fontSize=dot*.42f;
-                var l=chip.Q<Label>(className:"tac-name");if(l!=null){l.style.fontSize=font;l.style.maxWidth=dot*TacChipWidthFactor;}}
+                var l=chip.Q<Label>(className:"tac-name");if(l!=null){l.style.fontSize=font;l.style.maxWidth=TacticalLabelRoom(index,fieldWidth,fieldHeight,font,dot*TacChipWidthFactor);}}
         }
         // Deux noms voisins ne se chevauchent jamais : chacun est raccourci (points de suspension) à la moitié de la distance qui les sépare.
         const float TacLabelGap=3f,TacLabelMinWidth=28f; // marge entre deux noms ; largeur minimale d'un nom raccourci (unités UI)
-        // La largeur de chaque nom est bornée par la distance au voisin de la même ligne (positions des ronds, indépendantes du texte).
-        void ResolveTacticalLabelOverlaps()
-        {
-            var chips=tacticalTokens.Where(t=>t!=null&&t.panel!=null&&t.worldBound.width>1).ToList();
-            foreach(var chip in chips){
-                var label=chip.Q<Label>(className:"tac-name");if(label==null)continue;
-                float room=chip.worldBound.width,rowHeight=chip.worldBound.height;
-                foreach(var other in chips){if(other==chip||Mathf.Abs(other.worldBound.center.y-chip.worldBound.center.y)>=rowHeight)continue;
-                    room=Mathf.Min(room,Mathf.Abs(other.worldBound.center.x-chip.worldBound.center.x)-TacLabelGap);}
-                label.style.maxWidth=Mathf.Max(TacLabelMinWidth,room);
-            }
-        }
-
         void CreateTacticalPitch(VisualElement parent,bool withBall,bool allowPlacement)
         {
             tacticalPitch=new VisualElement{name="tactical-pitch"};tacticalPitch.AddToClassList("pitch");tacticalPitch.AddToClassList("tactics-board");tacticalPitch.AddToClassList("tac-pitch");parent.Add(tacticalPitch);PitchLines(tacticalPitch);
-            tacticalField=new VisualElement{pickingMode=PickingMode.Ignore};tacticalField.AddToClassList("tac-field");tacticalPitch.Add(tacticalField);var slots=withBall?Career.tactic.withBall:pitchDefensiveView&&Career.tactic.defensiveSlots!=null&&Career.tactic.defensiveSlots.Length==11?Career.tactic.defensiveSlots:Career.tactic.withoutBall;
+            tacticalField=new VisualElement{pickingMode=PickingMode.Ignore};tacticalField.AddToClassList("tac-field");tacticalPitch.Add(tacticalField);var slots=withBall?Career.tactic.withBall:pitchDefensiveView&&Career.tactic.defensiveSlots!=null&&Career.tactic.defensiveSlots.Length==11?Career.tactic.defensiveSlots:Career.tactic.withoutBall;tacticalPitchSlots=slots;
             for(int i=0;i<11;i++){
                 int index=i;var p=Database.Find(Lineup[i]);float condition=PlayerFitness(p);
                 var chip=new VisualElement{name="tactical-slot-"+i,focusable=true,tooltip="N° "+p.number+" · "+p.name+" · "+FrenchFootballPositions.Short(slots[i].role)+" · note "+Mathf.RoundToInt(p.rating)+" · "+condition.ToString("0")+" %"};chip.AddToClassList("tac-chip");chip.EnableInClassList("selected-player",i==selectedSlot);tacticalField.Add(chip);tacticalTokens[i]=chip;Position(chip,slots[i]);

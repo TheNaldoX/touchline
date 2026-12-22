@@ -397,6 +397,9 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 
 /* Composition déplié et paysage : terrain à gauche sur toute la hauteur, commandes et remplaçants à droite. */
 .tactics-workspace.tac-composition > .tac-side { width: 49%; min-width: 340px; max-width: 49%; }
+.tactics-workspace.tac-composition.tac-tight > .tac-side { width: 46%; min-width: 270px; max-width: 46%; }
+.tac-tight .bench-handle { display: none; }
+.tac-tight .bench-player .tac-assign { min-width: 88px; padding: 4px 8px; }
 .tac-composition .tac-head { flex-wrap: wrap; }
 .tac-composition .tac-head .tac-mentality { flex-basis: 100%; margin-left: 0; }
 .tac-composition .tac-tools { flex-wrap: wrap; }
