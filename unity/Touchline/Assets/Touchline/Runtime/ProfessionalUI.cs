@@ -20,13 +20,6 @@ namespace Touchline
             Heading(s,"Palmarès de la carrière");var honours=Career.world.honours.Where(h=>h.club==id).Reverse();foreach(var h in honours)Text(s,h.year+" / "+(h.year+1)+" · "+Career.CompetitionName(Database,h.competition));if(!honours.Any())Text(s,"Aucun titre enregistré dans cette carrière.","muted");
             Heading(s,"Effectif");foreach(var p in Database.Squad(id)){var row=Row(s,"list-row");Text(row,p.name+" · "+p.age+" ans · "+FrenchFootballPositions.Label(p.position));Button(row,"Fiche",()=>PlayerProfile(p.id,()=>ClubProfile(id),"Retour au club"));}
         }
-        void ProfessionalMatchLobby()
-        {
-            var s=Scroll(content);var f=Career.NextFixture();Heading(s,"Le rendez-vous");if(f==null){Text(s,"Aucun match restant. Continuez jusqu’à la nouvelle saison.");return;}
-            var card=Card(s,"dashboard-hero");Text(card,Career.CompetitionName(Database,f.league).ToUpper(French),"eyebrow");Text(card,ClubName(f.home)+"\ncontre "+ClubName(f.away),"display-title");Text(card,FixtureDay(f)+" · "+(f.venue??"Stade de "+ClubName(f.home)));Text(card,f.published?"Calendrier publié · "+f.source:"Calendrier de votre carrière","footnote");
-            Text(s,Career.StaffAdvice(Database));var controls=Row(s);Button(controls,"Composition",()=>Navigate("Tactique"));Button(controls,"Conférence",()=>Navigate("Presse"));Button(controls,"Entrer sur le terrain",()=>RunDecision(()=>StartCareerMatch(false))).AddToClassList("primary");Button(controls,"Déléguer à l’adjoint",()=>RunDecision(()=>StartCareerMatch(true)));Button(controls,"Match rapide",()=>RunDecision(()=>StartCareerMatch(true,true))).name="match-quick";
-            var unavailable=Career.lineup.Where(id=>!Career.Available(id)).Select(id=>Database.Find(id).name).ToArray();if(unavailable.Length>0)Text(s,"À remplacer : "+string.Join(", ",unavailable)+". L’adjoint complétera le onze si vous lancez directement.","notice");
-        }
         void RecruitmentPage()=>RecruitmentWorkspace();
         sealed class TransferFormDraft
         {

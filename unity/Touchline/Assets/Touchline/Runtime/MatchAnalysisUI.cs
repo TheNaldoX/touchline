@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Touchline.Core;
@@ -11,18 +12,47 @@ namespace Touchline
         string matchAnalysisTab="Statistiques";bool allMatchEvents;
         void MatchAnalysis()
         {
-            arena.Paused=true;var m=Career.match;var panel=Modal("Lecture du match");panel.AddToClassList("match-analysis");panel.name="match-analysis";
+            UseMatchDayStyles();arena.Paused=true;var m=Career.match;var panel=Modal("Lecture du match");panel.AddToClassList("match-analysis");panel.name="match-analysis";
             var order=FixtureDisplayOrder(m);var clubs=Row(panel,"analysis-clubs");Text(clubs,ClubName(order.HomeClub));Text(clubs,order.Score(m)+" · "+m.Minute+"′","analysis-score");Text(clubs,ClubName(order.AwayClub));
             if(m.weather!=null)Text(panel,m.weather.Summary,"muted");
             var tabs=Row(panel,"profile-tabs");var body=Scroll(panel);body.name="match-analysis-body";
             string talkMoment=Career.TalkMoment();bool talkOpen=talkMoment!=null&&m.mindset!=null&&m.mindset.Length==2;
             // À la pause et au coup de sifflet final, le vestiaire s'ouvre d'abord tant que le groupe n'a pas été réuni.
-            if(talkOpen&&m.mindset[0]?.talks?.Any(t=>t.StartsWith(talkMoment+"|group|",StringComparison.Ordinal))!=true){matchAnalysisTab="Vestiaire";lastTalkReactions=null;lastTalkError=null;}
+            if(!m.finished&&matchAnalysisTab=="Résumé")matchAnalysisTab="Statistiques";
+            if(talkOpen&&!m.finished&&m.mindset[0]?.talks?.Any(t=>t.StartsWith(talkMoment+"|group|",StringComparison.Ordinal))!=true){matchAnalysisTab="Vestiaire";lastTalkReactions=null;lastTalkError=null;}
             if(!talkOpen&&matchAnalysisTab=="Vestiaire")matchAnalysisTab="Statistiques";
-            void Show(string tab){matchAnalysisTab=tab;foreach(var b in tabs.Query<Button>().ToList())b.EnableInClassList("active",b.text==tab);body.Clear();body.scrollOffset=Vector2.zero;if(tab=="Temps forts")MatchTimeline(body,m);else if(tab=="Commentaire")CommentaryTab(body,m);else if(tab=="Cartes")MapsTab(body,m);else if(tab=="Adjoint")MatchCoach(body,m);else if(tab=="Vestiaire")TeamTalkCard(body,()=>Show("Vestiaire"));else MatchStatistics(body,m);AnimateEntry(body);}
-            foreach(var tab in talkOpen?new[]{"Statistiques","Commentaire","Cartes","Temps forts","Adjoint","Vestiaire"}:new[]{"Statistiques","Commentaire","Cartes","Temps forts","Adjoint"})Button(tabs,tab,()=>Show(tab));Show(matchAnalysisTab);
-            var actions=Row(panel,"analysis-actions");Button(actions,"Modifier les consignes",()=>Navigate("Tactique")).SetEnabled(Career.life.managerBanUntil<=Career.life.day);
-            Button(actions,m.finished?FinishedMatchExit(m):m.halfTime?"Deuxième mi-temps":"Reprendre le match",()=>{CloseModal();if(m.finished){LeaveFinishedMatch();return;}if(m.halfTime)arena.Simulation.ResumeHalf();arena.Paused=false;}).AddToClassList("primary");
+            void Show(string tab){matchAnalysisTab=tab;foreach(var b in tabs.Query<Button>().ToList())b.EnableInClassList("active",b.text==tab);body.Clear();body.scrollOffset=Vector2.zero;if(tab=="Résumé")MatchRecap(body,m);else if(tab=="Temps forts")MatchTimeline(body,m);else if(tab=="Commentaire")CommentaryTab(body,m);else if(tab=="Cartes")MapsTab(body,m);else if(tab=="Adjoint")MatchCoach(body,m);else if(tab=="Vestiaire")TeamTalkCard(body,()=>Show("Vestiaire"));else MatchStatistics(body,m);AnimateEntry(body);}
+            var names=new List<string>{"Statistiques","Commentaire","Cartes","Temps forts","Adjoint"};if(talkOpen)names.Add("Vestiaire");if(m.finished)names.Insert(0,"Résumé");
+            foreach(var tab in names)Button(tabs,tab,()=>Show(tab));Show(matchAnalysisTab);
+            var actions=Row(panel,"analysis-actions");if(!m.finished)Button(actions,"Modifier les consignes",()=>Navigate("Tactique")).SetEnabled(Career.life.managerBanUntil<=Career.life.day);
+            var leave=Button(actions,m.finished?"Continuer":m.halfTime?"Deuxième mi-temps":"Reprendre le match",()=>{CloseModal();if(m.finished){LeaveFinishedMatch();return;}if(m.halfTime)arena.Simulation.ResumeHalf();arena.Paused=false;});leave.AddToClassList("primary");leave.name=m.finished?"match-continue":"match-analysis-resume";
+        }
+        MatchState matchRecapShown,matchRecapWaiting;float matchRecapSince;
+        const float MatchRecapDelay=1.5f; // secondes après la fin des célébrations
+        // Au coup de sifflet final, le résumé s'ouvre de lui-même (une fois), sans couper la célébration.
+        void MaybeMatchRecap()
+        {
+            var m=Career.match;if(m==null||!m.finished||matchRecapShown==m)return;
+            float now=Time.unscaledTime;
+            if(matchRecapWaiting!=m||arena.InMatchCeremony||arena.GoalReplayActive||tvScene!=null||modal!=null&&modal.panel!=null){matchRecapWaiting=m;matchRecapSince=now;return;}
+            if(now-matchRecapSince<MatchRecapDelay)return;
+            matchRecapShown=m;matchAnalysisTab="Résumé";MatchAnalysis();
+        }
+        // Résultat, notes, faits marquants ; « Continuer » reste dans la barre d'actions.
+        void MatchRecap(VisualElement parent,MatchState m)
+        {
+            matchRecapShown=m;
+            var goals=m.events.Where(e=>e.kind=="goal").ToList();
+            var result=Card(parent,"md-recap");result.name="match-recap-result";
+            var order=FixtureDisplayOrder(m);int ours=m.score[0],theirs=m.score[1];
+            Text(result,ours>theirs?"VICTOIRE":ours<theirs?"DÉFAITE":"MATCH NUL","eyebrow");
+            Text(result,ClubName(order.HomeClub)+"  "+order.Score(m)+"  "+ClubName(order.AwayClub),"md-recap-score");
+            foreach(var goal in goals)Text(result,m.MinuteAt(goal.time)+"′ · "+(Database.Find(goal.player)?.name??"Buteur non renseigné")+" ("+ClubName(goal.side==0?m.home:m.away)+")","muted");
+            ManOfTheMatchCard(parent,m);var notes=parent.Q<Foldout>("match-notes-team");if(notes!=null)notes.value=true;
+            var moments=m.events.Where(e=>e.kind=="goal"||e.kind=="red"||e.kind=="yellow"||e.kind=="injury"||e.kind=="penalty"||e.kind=="woodwork").ToList();
+            var facts=Card(parent,"md-recap");facts.name="match-recap-moments";Text(facts,"FAITS MARQUANTS","eyebrow");
+            foreach(var e in moments)Text(facts,m.MinuteAt(e.time)+"′ · "+MomentLabel(e.kind)+" · "+e.text,"md-recap-line");
+            if(moments.Count==0)Text(facts,"Aucun fait marquant enregistré.","muted");
         }
         void MatchStatistics(VisualElement parent,MatchState m)
         {
