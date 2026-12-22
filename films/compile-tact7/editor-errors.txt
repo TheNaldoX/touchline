@@ -1,0 +1,8 @@
+1899:Assets/Touchline/Runtime/TacticsLayoutUI.cs(197,21): error CS0102: The type 'TouchlineApp' already contains a definition for 'TacLabelGap'
+1900:Assets/Touchline/Runtime/TacticsLayoutUI.cs(197,36): error CS0102: The type 'TouchlineApp' already contains a definition for 'TacLabelMinWidth'
+1905:Assets/Touchline/Runtime/TacticsLayoutUI.cs(197,21): error CS0102: The type 'TouchlineApp' already contains a definition for 'TacLabelGap'
+1906:Assets/Touchline/Runtime/TacticsLayoutUI.cs(197,36): error CS0102: The type 'TouchlineApp' already contains a definition for 'TacLabelMinWidth'
+1927:Assets/Touchline/Runtime/TacticsLayoutUI.cs(197,21): error CS0102: The type 'TouchlineApp' already contains a definition for 'TacLabelGap'
+1928:Assets/Touchline/Runtime/TacticsLayoutUI.cs(197,36): error CS0102: The type 'TouchlineApp' already contains a definition for 'TacLabelMinWidth'
+1930:Scripts have compiler errors.
+1933:Scripts have compiler errors.
