@@ -87,6 +87,10 @@
 .mk-nav { flex-shrink: 0; }
 .mk-zone { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
 .mk-zone .kit-pane-list, .mk-zone .kit-pane-detail { min-height: 0; }
+.mk-zone .kit-pane-list { flex-grow: 3; }
+.mk-zone .kit-pane-detail { flex-grow: 2; }
+.app .mk-zone #recruit-observation .recruit-fold { padding: 0 8px; margin: 0 0 4px 0; flex-shrink: 0; }
+.app.narrow .mk-nav .tl-tabs Button { margin: 0; padding: 0 6px; min-width: 0; }
 .app .mk-nav .tl-tabs { flex-shrink: 0; margin: 0 0 4px 0; }
 .app .mk-nav .tl-tabs Button { min-height: 48px; height: 48px; }
 .mk-tools { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; align-items: center; }
@@ -94,8 +98,11 @@
 .mk-search > TextField { flex-grow: 1; flex-shrink: 1; min-width: 0; min-height: 48px; height: 48px; margin: 0; }
 .app .mk-tools Button { min-height: 48px; height: 48px; margin: 0 0 0 6px; padding: 0 10px; flex-shrink: 0; }
 .app .mk-tools .mk-clear { width: 48px; min-width: 48px; font-size: 20px; }
-.app .mk-tools Button.active { color: var(--tl-lime); }
-.mk-tools > DropdownField { width: 112px; flex-shrink: 0; min-height: 48px; height: 48px; margin: 0 0 0 6px; }
+.app .mk-tools Button.mk-on { color: var(--tl-lime); border-width: 1px; border-color: var(--tl-lime); }
+.mk-tools > DropdownField { width: 136px; flex-shrink: 0; min-height: 48px; height: 48px; margin: 0 0 0 6px; }
+.app .mk-tools .unity-base-popup-field__input { padding-left: 8px; padding-right: 4px; }
+.app .mk-tools .unity-base-popup-field__text { margin: 0; padding: 0; }
+.app .mk-tools .unity-base-popup-field__arrow { width: 12px; min-width: 12px; margin: 0 0 0 4px; flex-shrink: 0; }
 .mk-summary { flex-shrink: 0; font-size: 12px; color: var(--tl-muted); white-space: normal; margin: 4px 0; }
 .mk-list { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
 .mk-row { flex-direction: row; flex-wrap: nowrap; align-items: center; padding: 0 4px; border-bottom-width: 1px; border-bottom-color: var(--tl-border); }
@@ -121,3 +128,9 @@
 .app .negotiation-footer { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
 .app .negotiation-footer > Label { flex-grow: 1; flex-shrink: 1; flex-basis: 180px; margin: 0 8px 0 0; }
 .app .negotiation-footer > Button { min-width: 160px; }
+.app .mk-sheet .scout-form { align-items: flex-start; }
+.app.narrow .mk-sheet .scout-form { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.app.narrow .mk-sheet .scout-form > .unity-base-field, .app.narrow .mk-sheet .scout-form > NumberField { flex-grow: 0; flex-basis: auto; width: auto; margin-left: 0; margin-right: 0; }
+.app .mk-sheet .kit-action-bar { flex-wrap: wrap; }
+.app .mk-sheet .kit-action-bar > Button { white-space: normal; margin: 0 0 4px 8px; }
+.app.narrow .mk-sheet .kit-action-bar > Button { flex-grow: 1; flex-shrink: 1; flex-basis: 40%; min-width: 0; padding: 0 8px; margin: 0 2px 4px 2px; }

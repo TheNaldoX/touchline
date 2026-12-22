@@ -22,6 +22,9 @@ namespace Touchline.Editor
                 foreach(var candidate in App.Database.Squad(club).OrderBy(p=>p.value)){try{c.ListForSale(App.Database,candidate.id);sale=c.world.offers.Last();break;}catch(InvalidOperationException){}}});
             void Inside(string name,string where){var e=Root.Q(name);var screen=Root.worldBound;if(e==null)throw new Exception(where+" : "+name+" absent");var r=e.worldBound;
                 if(r.width<44||r.height<44||r.xMin<screen.xMin-1||r.xMax>screen.xMax+1||r.yMin<screen.yMin-1||r.yMax>screen.yMax+1)throw new Exception(where+" : "+name+" hors écran ou trop petit "+r);}
+            void OrderReadable(string tag){var text=Root.Q("recruit-order").Q<TextElement>(className:"unity-base-popup-field__text");
+                var needed=text.MeasureTextSize(text.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x;
+                if(needed>text.contentRect.width+1)throw new Exception(tag+" : ordre « "+text.text+" » coupé ("+needed+" > "+text.contentRect.width+")");}
             void CheckMarket(string tag){
                 var view=Root.Q<ListView>("recruit-list");var port=view.Q<ScrollView>().contentViewport.worldBound;var screen=Root.worldBound;
                 var rows=view.Query<VisualElement>(className:"mk-row").ToList().Where(Visible).ToList();
@@ -31,16 +34,16 @@ namespace Touchline.Editor
                     foreach(var b in row.Query<Button>().ToList())if(b.worldBound.height<44||b.worldBound.width<44||b.worldBound.xMax>port.xMax+1)throw new Exception(tag+" : bouton de ligne "+b.name+" "+b.worldBound);}
                 if(!tag.StartsWith("paysage")&&share<MinMarketListShare)throw new Exception(tag+" : liste du marché à "+(share*100).ToString("0")+" %");
                 if(tag.StartsWith("deplie")&&full<MinMarketRows)throw new Exception(tag+" : "+full+" lignes visibles au lieu de "+MinMarketRows);
-                Inside("recruit-advanced-button",tag);Inside("recruit-order",tag);
+                Inside("recruit-advanced-button",tag);Inside("recruit-order",tag);OrderReadable(tag);
                 if(Root.Q("recruit-detail-offer")!=null){Inside("recruit-detail-offer",tag);Inside("recruit-detail-observe",tag);Inside("recruit-detail-shortlist",tag);Inside("recruit-detail-open",tag);}
             }
             foreach(var f in UxFormats.Where(x=>!x.tag.StartsWith("deplie-2212"))){var format=f;string tag=format.tag;
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("ClearTransferDrafts");SetField("recruitmentTab","Marché");Call("Navigate","Recrutement");});
                 list.Add(()=>{});
                 list.Add(()=>{Capture(tag+"-marche");CheckMarket(tag);Call("RecruitmentFilterSheet");});
-                list.Add(()=>{Capture(tag+"-filtres");Inside("recruit-filters-apply",tag);Inside("recruit-reset",tag);Root.Q<DropdownField>("recruit-market").value="Liste des transferts";});
+                list.Add(()=>{Capture(tag+"-filtres");Inside("recruit-filters-apply",tag);Inside("recruit-reset",tag);Root.Q<DropdownField>("recruit-market").value="Liste des transferts";Root.Q<DropdownField>("recruit-order").value="Potentiel";});
                 list.Add(()=>{var apply=Root.Q<Button>("recruit-filters-apply");int count=Root.Q<ListView>("recruit-list").itemsSource.Count;if(!apply.text.Contains(count.ToString()))throw new Exception(tag+" : le bouton annonce « "+apply.text+" » pour "+count);Click("recruit-filters-apply");});
-                list.Add(()=>{Capture(tag+"-marche-filtre");if(Root.Q<Button>("recruit-advanced-button").text!="Filtres (1)")throw new Exception(tag+" : compte de filtres absent");Call("RecruitmentFilterSheet");});
+                list.Add(()=>{Capture(tag+"-marche-filtre");OrderReadable(tag);if(Root.Q<Button>("recruit-advanced-button").text!="Filtres (1)")throw new Exception(tag+" : compte de filtres absent");Call("RecruitmentFilterSheet");});
                 list.Add(()=>Click("recruit-reset"));
                 list.Add(()=>{Call("CloseModal");var rows=Root.Q<ListView>("recruit-list").Query<VisualElement>(className:"mk-row").ToList().Where(Visible).ToList();target=rows[1].name.Substring("recruit-row-".Length);Click("recruit-open-"+target);});
                 list.Add(()=>{Capture(tag+"-joueur");Inside("recruit-detail-offer",tag);Inside("recruit-detail-open",tag);Call("CloseModal");Call("TransferDialog",target);});
@@ -55,7 +58,7 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(tag+"-synthese");Root.Q<Foldout>("recruit-fold-synthese").value=false;Root.Q<Foldout>("recruit-fold-analyse").value=true;});
                 list.Add(()=>{Capture(tag+"-analyse");Root.Q<Foldout>("recruit-fold-analyse").value=false;Click("recruit-tab-Négociations et prêts");});
                 list.Add(()=>{Capture(tag+"-dossiers");if(sale!=null&&sale.status=="sale")Call("SaleNegotiationDialog",sale);});
-                list.Add(()=>{if(Root.Q("sale-negotiation")!=null){Capture(tag+"-vente");Inside("sale-counter",tag);Inside("sale-accept",tag);Inside("sale-reject",tag);Call("CloseModal");}});
+                list.Add(()=>{if(Root.Q("sale-negotiation")!=null){Capture(tag+"-vente");foreach(var b in Root.Q("sale-form-actions").Query<Button>().ToList())if(b.MeasureTextSize(b.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x>b.contentRect.width+1&&b.resolvedStyle.whiteSpace!=WhiteSpace.Normal)throw new Exception(tag+" : bouton coupé "+b.text);Inside("sale-counter",tag);Inside("sale-accept",tag);Inside("sale-reject",tag);Call("CloseModal");}});
             }
             return list;
         }
