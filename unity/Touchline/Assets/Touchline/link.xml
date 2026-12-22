@@ -2,4 +2,10 @@
      réflexion : on interdit au linker IL2CPP d'en retirer quoi que ce soit. -->
 <linker>
   <assembly fullname="Touchline.Core" preserve="all"/>
+  <!-- GameObject.CreatePrimitive (InterviewSet) ajoute ces colliders : sans eux, « Can't add component because
+       class 'SphereCollider' doesn't exist » dans le lecteur Android (code moteur retiré). -->
+  <assembly fullname="UnityEngine">
+    <type fullname="UnityEngine.SphereCollider" preserve="all"/>
+    <type fullname="UnityEngine.BoxCollider" preserve="all"/>
+  </assembly>
 </linker>

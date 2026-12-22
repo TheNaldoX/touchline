@@ -469,6 +469,12 @@ Button:disabled { opacity: .45; }
 .narrow .interlude-player { font-size: 12px; padding: 4px; }
 .narrow .broadcast-strip { padding: 2px 6px; }
 .narrow .broadcast-status { font-size: 12px; }
+/* Plié : le titre d'état prend sa propre ligne (sinon un mot par ligne entre les boutons). */
+.narrow .broadcast-strip > .broadcast-status { width: 100%; flex-basis: auto; flex-shrink: 0; margin: 2px 0; }
+/* Plié : écusson au-dessus du nom, pour que « Strasbourg » ne soit plus coupé. */
+.narrow .scoreboard-side { flex-direction: column; justify-content: center; }
+.narrow .scoreboard-side-away { flex-direction: column-reverse; }
+.narrow .scoreboard-side > Label { -unity-text-align: middle-center; }
 .squad-title { flex-shrink: 0; }
 .squad-search { margin: 4px 0; flex-shrink: 0; }
 .squad-search .unity-base-field__label { min-width: 95px; }

@@ -264,7 +264,7 @@ namespace Touchline.Editor
             var tabCut=scope.Query<ScrollView>(className:"tl-tabs").ToList().Where(sv=>Visible(sv)&&sv.contentContainer.layout.width>sv.contentViewport.layout.width+3f).ToList();
             if(tabCut.Count>0)AuditFlag(format,screen,"onglets","mineur","bandeau d'onglets plus large que l'écran ("+tabCut.Count+") : dernier onglet coupé tant qu'on ne défile pas");
             // Titres en double (même texte affiché deux fois comme titre).
-            var titles=texts.Where(x=>x.t.ClassListContains("tl-page-title")||x.t.ClassListContains("heading")||x.t.ClassListContains("section-title")).Select(x=>(x.t.text??"").Trim().ToLowerInvariant()).Where(s=>s.Length>2).GroupBy(s=>s).Where(g=>g.Count()>1).Select(g=>g.Key).ToList();
+            var titles=texts.Where(x=>x.t.ClassListContains("kit-title-text")||x.t.ClassListContains("heading")||x.t.ClassListContains("section-title")).Select(x=>(x.t.text??"").Trim().ToLowerInvariant()).Where(s=>s.Length>2).GroupBy(s=>s).Where(g=>g.Count()>1).Select(g=>g.Key).ToList();
             if(titles.Count>0)AuditFlag(format,screen,"doublon","majeur","titre affiché en double : « "+titles[0]+" »");
             int g1=auditFindings.Skip(before).Count(f=>f.severity=="grave"),m1=auditFindings.Skip(before).Count(f=>f.severity=="majeur"),n1=auditFindings.Skip(before).Count(f=>f.severity=="mineur");
             string file=format+"--"+(++auditShotIndex).ToString("000")+"-"+Slug(screen)+".jpg";
