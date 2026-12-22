@@ -1,30 +1,65 @@
 # Audit d'ergonomie (tailles réelles)
 
-Source : films `ui-audit-1-*` (branche `films`, dossiers `films/ui-audit-1-<format>/` : `ui-audit-report.md`, `ui-audit-findings.tsv`, vignettes JPG) et captures du Fold déplié fournies par Victor. Le premier passage a été interrompu par le délai après 11 écrans par film (Accueil, Boîte de réception, Calendrier, Match avant-match, Presse, Réseaux, Effectif) : les autres écrans restent à mesurer (films `ui-audit-2-*`). « Corrigé » signifie modifié dans le code ; à confirmer par le film suivant.
+Source : films `ui-audit-4-<format>` (branche `films` : `ui-audit-report.md`, `ui-audit-findings.tsv`, vignettes JPG), 90 écrans par format, aucune erreur de parcours.
+
+**Ces mesures et la liste d'exceptions précèdent la fusion de `feat/ux-mercato` et `feat/ux-effectif`** : les écrans Mercato et Effectif changeront. Après leur fusion, relancer les films et ne garder que les exceptions encore constatées (ne pas relever les plafonds).
+
+## Bilan par format
+
+| Format | Graves | Majeurs | Mineurs |
+|---|---|---|---|
+| deplie | 2 | 24 | 48 |
+| depliepetit | 1 | 19 | 63 |
+| plie | 0 | 86 | 75 |
+| pliepaysage | 1 | 92 | 33 |
+| telportrait | 2 | 24 | 124 |
+| telpaysage | 0 | 80 | 31 |
 
 ## Graves
-| Écran | Format | Défaut mesuré | État |
-|---|---|---|---|
-| Menus déroulants (tous) | tous | popup natif blanc, libellés coupés, défilement horizontal (capture Recrutement) | corrigé : liste sombre commune |
-| Effectif | déplié (ancien, compact) | en-tête 81 %, liste 19 % (134 dp) | corrigé : recherche et actions sur une ligne |
-| Effectif | plié, téléphone portrait | en-tête 60 à 68 %, liste 32 à 40 % ; bouton de tri coupé au bord | corrigé : titre, résumé, bandeau retirés ; filtres sur deux lignes |
-| Boîte de réception | déplié | en-tête 70 %, liste 30 % | corrigé : filtres dans la zone défilante |
-| Boîte de réception | plié, téléphone portrait | en-tête 50 à 57 % | corrigé (idem) |
-| Recrutement, marché | déplié | nom, âge et poste superposés, boutons coupés en bas, « Spain » en anglais (captures) | corrigé |
 
-## Majeurs
-| Écran | Format | Défaut | État |
+| Format | Écran | Règle | Mesure |
 |---|---|---|---|
-| En-tête commun | plié, téléphone portrait | retour caché sous la boîte de réception, titres « Acc… », « Cale… » | corrigé |
-| Accès rapides | plié | puces superposées, « Finances & partenaires » coupé | corrigé : libellés courts |
-| Barre du bas | tous (compact) | repère d'onglet actif en travers du libellé | corrigé |
-| Listes de choix (nouveau composant) | tous | « fra.1 », « eng.1 » au lieu des noms de compétition | corrigé |
-| Finances, partenaires | déplié | URL Wikipédia encodée affichée, titre « Finances & parten… » (capture) | corrigé |
-| Finances, partenaires | déplié | champs numériques bruts, curseur de durée minuscule (capture) | traité par le chantier de saisie (NumberField) |
-| Réseaux | tous | titre affiché deux fois | à vérifier |
-| Accueil | déplié (ancien) | en-tête 38 % | à vérifier avec le menu latéral |
-| Calendrier, Presse | compact | en-tête 36 % | à vérifier |
-| Plié : presque tous les boutons | plié | cibles de 37 à 44 dp (1 unité = 0,84 dp sur 904 px de large) | ouvert : densité réelle de l'écran de couverture à confirmer avant d'agrandir l'interface pliée |
+| deplie | Mercato > Marché | chrome | en-tête et barres fixes = 56 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête) |
+| deplie | Match > Banc | chrome | en-tête et barres fixes = 59 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête) |
+| depliepetit | Match > Banc | chrome | en-tête et barres fixes = 54 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête) |
+| pliepaysage | Effectif | chrome | en-tête et barres fixes = 51 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête) |
+| telportrait | Effectif | chrome | en-tête et barres fixes = 51 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête) |
+| telportrait | Changer de club | coupe | 1 élément(s) coupé(s), ex. « Saison 2026–2027 · laboratoire de match… » au bord de l'écran |
 
-## Non couverts
-Fiche joueur et Tactique (chantier séparé), générique et présentations 3D. Écran de couverture du Fold : 904×2316 repris des captures, non confirmé.
+## Graves et majeurs par règle
+
+| Règle | deplie | depliepetit | plie | pliepaysage | telportrait | telpaysage |
+|---|---|---|---|---|---|---|
+| anglais | 1 | 1 | 1 | 1 | 1 | 1 |
+| chevauchement | 1 | 0 | 0 | 0 | 1 | 0 |
+| chrome | 16 | 6 | 13 | 16 | 8 | 8 |
+| contenu | 2 | 1 | 0 | 1 | 1 | 0 |
+| coupe | 0 | 0 | 0 | 0 | 1 | 0 |
+| tactile | 0 | 3 | 65 | 74 | 5 | 68 |
+| technique | 1 | 1 | 1 | 1 | 1 | 1 |
+| tronque | 5 | 8 | 6 | 0 | 8 | 2 |
+
+## Écrans les plus touchés (graves et majeurs, tous formats)
+
+- Effectif : 13 (chrome 6, tactile 3, tronque 2, contenu 2)
+- Crédits photos : 13 (anglais 6, technique 6, chrome 1)
+- Mercato > Marché : 12 (chrome 5, tactile 3, tronque 2, contenu 1, chevauchement 1)
+- Match > Banc : 11 (chrome 6, tactile 3, contenu 2)
+- Centre de gestion : 9 (chrome 6, tactile 3)
+- Finances & partenaires : 8 (tronque 5, tactile 3)
+- Finances & partenaires > Partenaires : 8 (tronque 4, tactile 4)
+- Calendrier > liste déroulante : 7 (chrome 5, tactile 2)
+- Mercato > liste déroulante : 7 (chrome 5, tactile 2)
+- Sélection : 7 (tactile 4, chrome 3)
+- Match > Banc > liste déroulante : 7 (chrome 5, tactile 2)
+- Match > Régie : 7 (chrome 4, tactile 3)
+
+## Comparaison avec le premier passage
+
+Le paysage bas comptait 33 constats graves par format (films `ui-audit-2-*`, barres fixes jusqu'à 89 % de la hauteur) ; il en reste 0 ou 1. Depuis : liste de choix sombre à la place du menu natif, nouvelle coquille (#370), saisie de nombres (#373), corrections Recrutement, Effectif, Boîte de réception et fiche club.
+
+## Ouvert
+
+- Cibles tactiles sur le plié (904 px de large) : avec l'hypothèse de 2,625 px par dp, 1 unité d'interface vaut 0,84 dp. La densité réelle de l'écran de couverture n'est pas confirmée ; à vérifier sur l'appareil avant d'agrandir l'interface pliée.
+- Résolution de l'écran de couverture (904×2316) reprise des captures, non confirmée. Formats téléphone choisis par convention (1080×2400).
+- Non couverts : fiche joueur, Tactique, générique et présentations 3D (l'audit ne les ouvre pas).

@@ -11,7 +11,7 @@ namespace Touchline.Tests
     // son plafond est inscrit ici ; baisser ce nombre quand des exceptions sont corrigées, ne jamais le monter.
     public sealed class UiAuditBaselineTests
     {
-        const int MaxEntries=100000,MaxTotalCount=100000;
+        const int MaxEntries=331,MaxTotalCount=331;
         static readonly string[] Rules={"chrome","contenu","defilant","chevauchement","tronque","tactile","anglais","coupe","masque","doublon","technique","popup","defilementh","onglets","champnum"};
         static string Find()
         {
