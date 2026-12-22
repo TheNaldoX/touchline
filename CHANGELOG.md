@@ -5,7 +5,11 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+<<<<<<< HEAD
 - Mercato, lot A (`feat/ux-mercato`) : ouverture sur le Marché, une ligne d’outils et feuille « Filtres (n) », ligne de joueur allégée (étoile, « Offre »), 4 onglets (Synthèse et Analyse repliées dans Observation), négociation en trois étapes avec brouillon conservé, anciennes règles USS du marché retirées ; test `film/ui-mercato-*`.
+=======
+- Bugs de match 3 (`fix/match-bugs-3`, constats QA) : en plié, barre du direct sur une ligne pendant le replay et la célébration (libellé « Passer ») ; célébration : joueurs écartés les uns des autres et de la caméra.
+>>>>>>> origin/main
 - Refonte UI, socle (`feat/ux-refonte-2`) : rail de navigation (déplié, paysage) ou barre du bas (plié), en-tête compact, loupe partout, accueil « À faire aujourd'hui », action « Au match » le jour J, composants `Runtime/UI/Kit`, styles `Resources/UI/Kit.uss`, `docs/UI_REFONTE.md` et `docs/UI_MIGRATION.md` ; test `film/ui-refonte-*`.
 - Animation match (`fix/perf-match-2`) : jambe de frappe qui ne reste plus tendue, plis des maillots atténués (bandes sombres), tenue claire de l'interview, une seule sauvegarde au coup de sifflet final.
 - Bugs de match 2 (`fix/match-bugs-2`, constats QA) : écran plié, plan de coupe proche pour écarter la dalle grise devant la caméra ; titre d'état sur sa propre ligne ; bandeau d'action masqué au coup de sifflet final ; fond du générique bord terrain opaque (plus de superposition avec le direct) ; écusson au-dessus du nom en plié ; `MatchLogoTests` exclu de tools/CoreTests.

@@ -123,9 +123,10 @@ namespace Touchline
             var leagueChoices=Leagues();if(!leagueChoices.Contains(recruitLeague))recruitLeague="Tous";
             var league=new DropdownField("Championnat",leagueChoices,recruitLeague){name="recruit-league"};fields.Add(league);
             var nationality=new DropdownField("Nationalité",ScoutingNationalities(),recruitNationality){name="recruit-nationality",formatListItemCallback=Core.Career.NationLabel,formatSelectedValueCallback=Core.Career.NationLabel};fields.Add(nationality);
-            var minAge=new NumberField("Âge minimum",NumberSpec.Count(16,45,"ans")){value=recruitMinAge,name="recruit-min-age"};fields.Add(minAge);var maxAge=new NumberField("Âge maximum",NumberSpec.Count(16,45,"ans")){value=recruitMaxAge,name="recruit-max-age"};fields.Add(maxAge);
-            var fee=new NumberField("Valeur maximale du joueur",NumberSpec.Euro(0,200000000).Zero("Sans plafond").Preset("5 M€",5000000).Preset("20 M€",20000000).Preset("50 M€",50000000).NoRelative().NoMax()){value=recruitMaxFee,name="recruit-max-fee"};fields.Add(fee);
-            var salary=new NumberField("Salaire maximal par mois",NumberSpec.Euro(0,2000000).Zero("Sans plafond").Preset("50 k€",50000).Preset("200 k€",200000).Preset("500 k€",500000).NoRelative().NoMax()){value=recruitMaxMonthly,name="recruit-max-salary"};fields.Add(salary);
+            var numbers=Row(body,"scout-form");
+            var minAge=new NumberField("Âge minimum",NumberSpec.Count(16,45,"ans")){value=recruitMinAge,name="recruit-min-age"};numbers.Add(minAge);var maxAge=new NumberField("Âge maximum",NumberSpec.Count(16,45,"ans")){value=recruitMaxAge,name="recruit-max-age"};numbers.Add(maxAge);
+            var fee=new NumberField("Valeur maximale du joueur",NumberSpec.Euro(0,200000000).Zero("Sans plafond").Preset("5 M€",5000000).Preset("20 M€",20000000).Preset("50 M€",50000000).NoRelative().NoMax()){value=recruitMaxFee,name="recruit-max-fee"};numbers.Add(fee);
+            var salary=new NumberField("Salaire maximal par mois",NumberSpec.Euro(0,2000000).Zero("Sans plafond").Preset("50 k€",50000).Preset("200 k€",200000).Preset("500 k€",500000).NoRelative().NoMax()){value=recruitMaxMonthly,name="recruit-max-salary"};numbers.Add(salary);
             var hint=Text(body,"« Sans plafond » désactive le filtre. Pays et championnat filtrent le club actuel ; choisissez Tous pour les joueurs libres. Valeurs et salaires sont des estimations, à confirmer avec l’agent.","footnote");hint.name="recruit-criteria-hint";
             Button(actions,"Réinitialiser",()=>{ResetRecruitmentCriteria();RefreshMarketFromStart();RecruitmentFilterSheet();}).name="recruit-reset";
             var apply=Button(actions,"",CloseModal);apply.name="recruit-filters-apply";apply.AddToClassList("primary");
@@ -177,7 +178,7 @@ namespace Touchline
                 if(card!=null&&recruitOrder=="Note")extra=" · note "+card.grade;else if(card!=null&&card.potential.known)extra=" · potentiel "+ClubRatingScale.Range(card.potential,ClubRatingBaseline());}
             if(listing!=null)extra+=" · "+listing;
             else if(departure!=null)extra+=string.IsNullOrEmpty(departure.contractEndsOn)?" · libération annoncée":" · fin annoncée "+DateTime.Parse(departure.contractEndsOn).ToString("dd MMM",French);
-            row.market.text=Money(p.value)+" · connu "+knowledge+" %"+extra;
+            row.market.text=Money(p.value)+" · connu "+knowledge+" %"+extra.Replace(" k€","\u00a0k€").Replace(" M€","\u00a0M€");
             row.initials.text=string.Concat(p.name.Split(' ').Where(s=>s.Length>0).Take(2).Select(s=>s.Substring(0,1)));
             row.open.name="recruit-open-"+p.id;row.agent.name="recruit-agent-"+p.id;row.shortlist.name="recruit-shortlist-"+p.id;
             bool followed=Career.shortlist.Contains(p.id);row.shortlist.text=followed?"★":"☆";row.shortlist.tooltip=followed?"Retirer de ma sélection":"Ajouter à ma sélection";

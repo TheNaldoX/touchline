@@ -128,7 +128,6 @@
 .app .negotiation-footer { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
 .app .negotiation-footer > Label { flex-grow: 1; flex-shrink: 1; flex-basis: 180px; margin: 0 8px 0 0; }
 .app .negotiation-footer > Button { min-width: 160px; }
-.app .mk-sheet .scout-form { align-items: flex-start; }
 .app.narrow .mk-sheet .scout-form { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
 .app.narrow .mk-sheet .scout-form > .unity-base-field, .app.narrow .mk-sheet .scout-form > NumberField { flex-grow: 0; flex-basis: auto; width: auto; margin-left: 0; margin-right: 0; }
 .app .mk-sheet .kit-action-bar { flex-wrap: wrap; }
