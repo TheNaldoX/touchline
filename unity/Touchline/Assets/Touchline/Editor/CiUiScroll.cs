@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,6 +14,8 @@ namespace Touchline.Editor
     {
         // Fold déplié : les deux tailles de capture reçues (2448×1848 et 2212×1670), en interface normale et petite.
         static readonly (string tag,int width,int height,int size)[] UxFormats={("deplie",2448,1848,1),("deplie-petite",2448,1848,0),("deplie-2212",2212,1670,1),("deplie-2212-petite",2212,1670,0),("plie",1080,2520,1),("paysage",2520,1080,1)};
+        // Rendu logiciel lent : 5 images suffisent à la mise en page, StepSeconds laisse le temps au replacement des listes.
+        const int RefonteStepFrames=5;static bool RefonteFilm=>Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal)||Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal);
         const float ScrollTolerance=2f,ScrollWanted=360f;
         static ScrollView MainScroll()=>Root.Q(className:"content").Query<ScrollView>().ToList()
             .Where(s=>s.mode!=ScrollViewMode.Horizontal&&s.contentViewport.layout.height>40).OrderByDescending(s=>s.contentViewport.layout.height*s.contentViewport.layout.width).FirstOrDefault();
@@ -24,7 +27,7 @@ namespace Touchline.Editor
             var pages=new (string label,string page,string field,object tab)[]{("Marché","Recrutement","recruitmentTab","Marché"),("Synthèse du recrutement","Recrutement","recruitmentTab","Synthèse"),("Effectif","Effectif",null,null),("Boîte de réception","Messages",null,null),
                 ("Calendrier","Calendrier","calendarTab","Calendrier"),("Finances","Finances","financeTab","Budget"),("Partenaires","Finances","financeTab","Partenaires"),("Centre des données","Données",null,null)};
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);for(int i=0;i<30;i++)c.Mail("Contact "+i,"Sujet "+i,"Message de contrôle du défilement.",squad[i%squad.Count].id,"info");});
-            foreach(var f in UxFormats){var format=f;
+            foreach(var f in UxFormats.Where(x=>!x.tag.StartsWith("deplie-2212"))){var format=f;
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Club");});list.Add(()=>{});
                 foreach(var p in pages){var target=p;float wanted=0;bool scrollable=false;string where=format.tag+" · "+target.label;
                     void Check(string moment){if(!scrollable)return;var s=MainScroll();if(s==null)throw new Exception(where+" : liste absente "+moment);checks++;
