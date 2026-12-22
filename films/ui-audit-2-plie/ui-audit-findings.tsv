@@ -1,0 +1,220 @@
+plie	Accueil	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Accueil	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « 9e », « Accueil »
+plie	Accueil	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40
+plie	Accueil > liste déroulante	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Récupération » 326×43, « Équilibré » 326×43, « Intensif » 326×43, « Annuler » 326×43
+plie	Boîte de réception	chrome	majeur	en-tête et barres fixes = 49 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Boîte de réception	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Boîte de réception	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Consultez les dossiers, les échéances e… », « lun. 15 juin · Marseille », « Boîte de réception »
+plie	Boîte de réception	tactile	majeur	19 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40
+plie	Calendrier	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Calendrier	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Centre de formation », « nuls », « Revoir le tirage · Coupe de France · To… »
+plie	Calendrier	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40, « Centre de formation » 76×40
+plie	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Calendrier > liste déroulante	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Mon club » 315×43, « fra.1 » 315×43, « eng.1 » 315×43, « esp.1 » 315×43
+plie	Calendrier > Préparation	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Calendrier > Préparation	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Centre de formation », « nuls », « Revoir le tirage · Coupe de France · To… »
+plie	Calendrier > Préparation	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40, « Centre de formation » 76×40
+plie	Match (avant-match)	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Match (avant-match)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lun. 15 juin · Marseille »
+plie	Match (avant-match)	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Composition » 102×37, « Conférence » 97×37, « Entrer sur le terrain » 153×37, « Déléguer à l’adjoint » 139×37
+plie	Presse	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Presse	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille »
+plie	Presse	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40
+plie	Réseaux	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Réseaux	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Réseaux »
+plie	Réseaux	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Presse » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Effectif	chrome	grave	en-tête et barres fixes = 58 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Effectif	contenu	majeur	zone de contenu principale = 42 % de la hauteur (366 dp ; alerte < 50 %, règle ≥ 55 %)
+plie	Effectif	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Effectif	tronque	majeur	11 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « âge moyen », « Tous les postes », « 100 % »
+plie	Effectif	tactile	majeur	22 cible(s) < 48 dp (réels), ex. « Presse » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Effectif	coupe	grave	1 élément(s) coupé(s), ex. « ↑ » au bord de l'écran
+plie	Effectif > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous postes » 326×43, « GB » 326×43, « DEF » 326×43, « MIL » 326×43
+plie	Vestiaire	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Vestiaire	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Vestiaire »
+plie	Vestiaire	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Presse » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Vestiaire > liste déroulante	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Technique » 326×43, « Physique » 326×43, « Tactique » 326×43, « Coups arrêtés » 326×43
+plie	Staff & délégation	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Staff & délégation	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Staff & délégation »
+plie	Staff & délégation	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Vestiaire » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Staff & délégation	champnum	mineur	1 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+plie	Staff & délégation > liste déroulante	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Tous » 326×43, « Libres » 326×43, « Sous contrat » 326×43, « Réels » 326×43
+plie	Centre de formation	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Centre de formation	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « lun. 15 juin · Marseille », « Centre de formation »
+plie	Centre de formation	tactile	majeur	19 cible(s) < 48 dp (réels), ex. « Staff & délégation » 76×40, « Vestiaire » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Centre de formation	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Centre de formation	doublon	majeur	titre affiché en double : « le centre de formation »
+plie	Centre de formation > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous » 326×43, « U19 » 326×43, « Réserve » 326×43, « Professionnels » 326×43
+plie	Centre de formation > Aperçu	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Centre de formation > Aperçu	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « Jeunes attendus », « Potentiel probable »
+plie	Centre de formation > Aperçu	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Staff & délégation » 76×40, « Vestiaire » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Centre de formation > Aperçu	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Centre de formation > Équipes	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Centre de formation > Équipes	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « lun. 15 juin · Marseille », « Centre de formation »
+plie	Centre de formation > Équipes	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Staff & délégation » 76×40, « Vestiaire » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Centre de formation > Équipes	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Centre de formation > Espoirs	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Centre de formation > Espoirs	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « lun. 15 juin · Marseille », « Centre de formation »
+plie	Centre de formation > Espoirs	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Staff & délégation » 76×40, « Vestiaire » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Centre de formation > Espoirs	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Centre de formation > Prêts	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Centre de formation > Prêts	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « Formés au club », « lun. 15 juin · Marseille »
+plie	Centre de formation > Prêts	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Staff & délégation » 76×40, « Vestiaire » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Centre de formation > Prêts	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Centre de formation > Plans	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Centre de formation > Plans	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « lun. 15 juin · Marseille », « Centre de formation »
+plie	Centre de formation > Plans	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Staff & délégation » 76×40, « Vestiaire » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Centre de formation > Plans	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Centre de formation > Staff	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Centre de formation > Staff	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Staff & délégation », « Finances & partenaires », « lun. 15 juin · Marseille », « Centre de formation »
+plie	Centre de formation > Staff	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Staff & délégation » 76×40, « Vestiaire » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Centre de formation > Staff	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Santé	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Santé	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « Staff & délégation », « lun. 15 juin · Marseille »
+plie	Santé	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Centre de formation » 76×40, « Staff & délégation » 76×40, « Vestiaire » 76×40, « Calendrier » 76×40
+plie	Équipes	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Équipes	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « Staff & délégation », « lun. 15 juin · Marseille », « Équipes »
+plie	Équipes	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Santé » 76×40, « Centre de formation » 76×40, « Staff & délégation » 76×40, « Calendrier » 76×40
+plie	Statistiques	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Statistiques	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « Finances & partenaires », « lun. 15 juin · Marseille », « Statistiques »
+plie	Statistiques	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Santé » 76×40, « Centre de formation » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Données	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Données	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+plie	Données	tactile	majeur	19 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Santé » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Données	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Données > Joueur	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Données > Joueur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+plie	Données > Joueur	tactile	majeur	19 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Santé » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Données > Joueur	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Données > Santé	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Données > Santé	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « À ménager », « lun. 15 juin · Marseille », « Données »
+plie	Données > Santé	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Santé » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Données > Santé	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Données > Adversaire	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Données > Adversaire	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « 4-3-3 · bloc médian · pressing modéré ·… », « lun. 15 juin · Marseille », « Données »
+plie	Données > Adversaire	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Santé » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Données > Adversaire	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Données > Après-match	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Données > Après-match	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+plie	Données > Après-match	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Santé » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Données > Après-match	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Données > Recrutement	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Données > Recrutement	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+plie	Données > Recrutement	tactile	majeur	29 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Santé » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Données > Recrutement	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Données > Tendances	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Données > Tendances	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Données »
+plie	Données > Tendances	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Santé » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Données > Tendances	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Données > Export	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Données > Export	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Exporter vos données », « lun. 15 juin · Marseille », « Données »
+plie	Données > Export	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Santé » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Données > Export	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Recrutement	chrome	majeur	en-tête et barres fixes = 37 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Recrutement	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Recrutement	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « dossiers ouverts », « lun. 15 juin · Marseille »
+plie	Recrutement	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Direction » 76×40
+plie	Recrutement	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Recrutement > liste déroulante	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Recrutement > liste déroulante	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Tous » 315×43, « GB » 315×43, « DEF » 315×43, « MIL » 315×43
+plie	Recrutement > Marché	chrome	grave	en-tête et barres fixes = 51 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Recrutement > Marché	contenu	majeur	zone de contenu principale = 49 % de la hauteur (429 dp ; alerte < 50 %, règle ≥ 55 %)
+plie	Recrutement > Marché	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Recrutement > Marché	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « dossiers ouverts », « lun. 15 juin · Marseille »
+plie	Recrutement > Marché	tactile	majeur	29 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Direction » 76×40
+plie	Recrutement > Marché	coupe	grave	1 élément(s) coupé(s), ex. « Réinitialiser » au bord de l'écran
+plie	Recrutement > Marché	champnum	mineur	4 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+plie	Recrutement > Marché	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Recrutement > Suivis	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Recrutement > Suivis	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « dossiers ouverts », « lun. 15 juin · Marseille »
+plie	Recrutement > Suivis	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Direction » 76×40
+plie	Recrutement > Suivis	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Recrutement > Missions	chrome	majeur	en-tête et barres fixes = 37 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Recrutement > Missions	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Recrutement > Missions	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « dossiers ouverts », « lun. 15 juin · Marseille »
+plie	Recrutement > Missions	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Direction » 76×40
+plie	Recrutement > Missions	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Recrutement > Rapports	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Recrutement > Rapports	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « dossiers ouverts », « lun. 15 juin · Marseille »
+plie	Recrutement > Rapports	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Direction » 76×40
+plie	Recrutement > Rapports	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Recrutement > Détection	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Recrutement > Détection	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « dossiers ouverts », « lun. 15 juin · Marseille »
+plie	Recrutement > Détection	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Direction » 76×40
+plie	Recrutement > Détection	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Recrutement > Analyse	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Recrutement > Analyse	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « dossiers ouverts », « lun. 15 juin · Marseille »
+plie	Recrutement > Analyse	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Direction » 76×40
+plie	Recrutement > Analyse	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Recrutement > Dossiers	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Recrutement > Dossiers	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « transferts », « dossiers ouverts », « lun. 15 juin · Marseille »
+plie	Recrutement > Dossiers	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Direction » 76×40
+plie	Recrutement > Dossiers	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Fins de contrat	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Fins de contrat	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Fins de contrat »
+plie	Fins de contrat	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Statistiques » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Direction » 76×40
+plie	Finances & partenaires	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Finances & partenaires	tronque	majeur	8 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « trésorerie », « dette », « transferts »
+plie	Finances & partenaires	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Statistiques » 76×40, « Direction » 76×40, « Centre de formation » 76×40
+plie	Finances & partenaires > Billetterie	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Finances & partenaires > Billetterie	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « trésorerie », « dette », « transferts »
+plie	Finances & partenaires > Billetterie	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Statistiques » 76×40, « Direction » 76×40, « Centre de formation » 76×40
+plie	Finances & partenaires > Billetterie	champnum	mineur	1 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+plie	Finances & partenaires > Partenaires	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Finances & partenaires > Partenaires	tronque	majeur	10 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « trésorerie », « dette », « transferts »
+plie	Finances & partenaires > Partenaires	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Statistiques » 76×40, « Direction » 76×40, « Centre de formation » 76×40
+plie	Finances & partenaires > Partenaires	champnum	mineur	24 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+plie	Finances & partenaires > Partenaires	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Finances & partenaires > Comptabilité	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Finances & partenaires > Comptabilité	tronque	majeur	8 texte(s) tronqué(s) ou coupé(s), ex. « Centre de formation », « trésorerie », « dette », « transferts »
+plie	Finances & partenaires > Comptabilité	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Statistiques » 76×40, « Direction » 76×40, « Centre de formation » 76×40
+plie	Direction	chrome	majeur	en-tête et barres fixes = 37 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Direction	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Direction	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Centre de formation », « lun. 15 juin · Marseille », « Direction »
+plie	Direction	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Finances & partenaires » 76×40, « Calendrier » 76×40, « Statistiques » 76×40, « Centre de formation » 76×40
+plie	Infrastructures	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Infrastructures	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Infrastructures »
+plie	Infrastructures	tactile	majeur	9 cible(s) < 48 dp (réels), ex. « Direction » 76×40, « Finances & partenaires » 76×40, « Calendrier » 76×40, « Statistiques » 76×40
+plie	Vie du match	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Vie du match	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « lun. 15 juin · Marseille », « Vie du match »
+plie	Vie du match	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Infrastructures » 76×40, « Direction » 76×40, « Finances & partenaires » 76×40, « Calendrier » 76×40
+plie	Sélection	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Sélection	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « lun. 15 juin · Marseille », « Sélection »
+plie	Sélection	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Infrastructures » 76×40, « Direction » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40
+plie	Histoire du club	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Histoire du club	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Vos titres », « lun. 15 juin · Marseille »
+plie	Histoire du club	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Histoire du club	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Records	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Histoire du club > Records	tronque	majeur	7 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Vos titres », « Plus large victoire »
+plie	Histoire du club > Records	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Histoire du club > Records	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Légendes	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Histoire du club > Légendes	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Vos titres », « lun. 15 juin · Marseille »
+plie	Histoire du club > Légendes	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Histoire du club > Légendes	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Saisons	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Histoire du club > Saisons	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Vos titres », « Archive des saisons »
+plie	Histoire du club > Saisons	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Histoire du club > Saisons	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Cérémonies	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Histoire du club > Cérémonies	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Vos titres », « lun. 15 juin · Marseille »
+plie	Histoire du club > Cérémonies	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Histoire du club > Cérémonies	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Entraîneur	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Histoire du club > Entraîneur	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Infrastructures », « Finances & partenaires », « Vos titres », « Promotion 2026 du centre »
+plie	Histoire du club > Entraîneur	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Infrastructures » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Histoire du club > Entraîneur	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Carrière	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Carrière	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « 15 juin · Politique financière du propr… », « lun. 15 juin · Marseille », « Carrière »
+plie	Carrière	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40
+plie	Succès	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Succès	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Succès »
+plie	Succès	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Carrière » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Zone grise	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Zone grise	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Zone grise »
+plie	Zone grise	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Carrière » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Réglages	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Réglages	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Afficher les mesures de fluidité (FPS, … », « Immersion d’avant-match (caméra bord te… », « lun. 15 juin · Marseille »
+plie	Réglages	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Carrière » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Réglages > liste déroulante	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Auto · s'adapte à l'appareil » 326×43, « Performance · 30 images/s » 326×43, « Équilibré · 60 images/s » 326×43, « Qualité · 60 images/s » 326×43

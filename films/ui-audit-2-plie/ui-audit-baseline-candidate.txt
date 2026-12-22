@@ -1,0 +1,168 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+plie|Accueil|chevauchement|1
+plie|Accueil|tactile|1
+plie|Boîte de réception|chevauchement|1
+plie|Boîte de réception|chrome|1
+plie|Boîte de réception|tactile|1
+plie|Boîte de réception|tronque|1
+plie|Calendrier > Préparation|chevauchement|1
+plie|Calendrier > Préparation|tactile|1
+plie|Calendrier > Préparation|tronque|1
+plie|Calendrier > liste déroulante|chrome|1
+plie|Calendrier > liste déroulante|tactile|1
+plie|Calendrier|chevauchement|1
+plie|Calendrier|tactile|1
+plie|Calendrier|tronque|1
+plie|Carrière|chevauchement|1
+plie|Carrière|tactile|1
+plie|Carrière|tronque|1
+plie|Centre de formation > Aperçu|chevauchement|1
+plie|Centre de formation > Aperçu|tactile|1
+plie|Centre de formation > Aperçu|tronque|1
+plie|Centre de formation > Espoirs|chevauchement|1
+plie|Centre de formation > Espoirs|tactile|1
+plie|Centre de formation > Espoirs|tronque|1
+plie|Centre de formation > Plans|chevauchement|1
+plie|Centre de formation > Plans|tactile|1
+plie|Centre de formation > Plans|tronque|1
+plie|Centre de formation > Prêts|chevauchement|1
+plie|Centre de formation > Prêts|tactile|1
+plie|Centre de formation > Prêts|tronque|1
+plie|Centre de formation > Staff|chevauchement|1
+plie|Centre de formation > Staff|tactile|1
+plie|Centre de formation > Staff|tronque|1
+plie|Centre de formation > liste déroulante|tactile|1
+plie|Centre de formation > Équipes|chevauchement|1
+plie|Centre de formation > Équipes|tactile|1
+plie|Centre de formation > Équipes|tronque|1
+plie|Centre de formation|chevauchement|1
+plie|Centre de formation|doublon|1
+plie|Centre de formation|tactile|1
+plie|Centre de formation|tronque|1
+plie|Direction|chevauchement|1
+plie|Direction|chrome|1
+plie|Direction|tactile|1
+plie|Direction|tronque|1
+plie|Données > Adversaire|chevauchement|1
+plie|Données > Adversaire|tactile|1
+plie|Données > Adversaire|tronque|1
+plie|Données > Après-match|chevauchement|1
+plie|Données > Après-match|tactile|1
+plie|Données > Export|chevauchement|1
+plie|Données > Export|tactile|1
+plie|Données > Export|tronque|1
+plie|Données > Joueur|chevauchement|1
+plie|Données > Joueur|tactile|1
+plie|Données > Recrutement|chevauchement|1
+plie|Données > Recrutement|tactile|1
+plie|Données > Santé|chevauchement|1
+plie|Données > Santé|tactile|1
+plie|Données > Santé|tronque|1
+plie|Données > Tendances|chevauchement|1
+plie|Données > Tendances|tactile|1
+plie|Données|chevauchement|1
+plie|Données|tactile|1
+plie|Effectif > liste déroulante|tactile|1
+plie|Effectif|chevauchement|1
+plie|Effectif|chrome|1
+plie|Effectif|contenu|1
+plie|Effectif|coupe|1
+plie|Effectif|tactile|1
+plie|Effectif|tronque|1
+plie|Finances & partenaires > Billetterie|chevauchement|1
+plie|Finances & partenaires > Billetterie|tactile|1
+plie|Finances & partenaires > Billetterie|tronque|1
+plie|Finances & partenaires > Comptabilité|chevauchement|1
+plie|Finances & partenaires > Comptabilité|tactile|1
+plie|Finances & partenaires > Comptabilité|tronque|1
+plie|Finances & partenaires > Partenaires|chevauchement|1
+plie|Finances & partenaires > Partenaires|tactile|1
+plie|Finances & partenaires > Partenaires|tronque|1
+plie|Finances & partenaires|chevauchement|1
+plie|Finances & partenaires|tactile|1
+plie|Finances & partenaires|tronque|1
+plie|Fins de contrat|chevauchement|1
+plie|Fins de contrat|tactile|1
+plie|Histoire du club > Cérémonies|chevauchement|1
+plie|Histoire du club > Cérémonies|tactile|1
+plie|Histoire du club > Cérémonies|tronque|1
+plie|Histoire du club > Entraîneur|chevauchement|1
+plie|Histoire du club > Entraîneur|tactile|1
+plie|Histoire du club > Entraîneur|tronque|1
+plie|Histoire du club > Légendes|chevauchement|1
+plie|Histoire du club > Légendes|tactile|1
+plie|Histoire du club > Légendes|tronque|1
+plie|Histoire du club > Records|chevauchement|1
+plie|Histoire du club > Records|tactile|1
+plie|Histoire du club > Records|tronque|1
+plie|Histoire du club > Saisons|chevauchement|1
+plie|Histoire du club > Saisons|tactile|1
+plie|Histoire du club > Saisons|tronque|1
+plie|Histoire du club|chevauchement|1
+plie|Histoire du club|tactile|1
+plie|Histoire du club|tronque|1
+plie|Infrastructures|chevauchement|1
+plie|Infrastructures|tactile|1
+plie|Match (avant-match)|chevauchement|1
+plie|Match (avant-match)|tactile|1
+plie|Presse|chevauchement|1
+plie|Presse|tactile|1
+plie|Recrutement > Analyse|chevauchement|1
+plie|Recrutement > Analyse|tactile|1
+plie|Recrutement > Analyse|tronque|1
+plie|Recrutement > Dossiers|chevauchement|1
+plie|Recrutement > Dossiers|tactile|1
+plie|Recrutement > Dossiers|tronque|1
+plie|Recrutement > Détection|chevauchement|1
+plie|Recrutement > Détection|tactile|1
+plie|Recrutement > Détection|tronque|1
+plie|Recrutement > Marché|chevauchement|1
+plie|Recrutement > Marché|chrome|1
+plie|Recrutement > Marché|contenu|1
+plie|Recrutement > Marché|coupe|1
+plie|Recrutement > Marché|tactile|1
+plie|Recrutement > Marché|tronque|1
+plie|Recrutement > Missions|chevauchement|1
+plie|Recrutement > Missions|chrome|1
+plie|Recrutement > Missions|tactile|1
+plie|Recrutement > Missions|tronque|1
+plie|Recrutement > Rapports|chevauchement|1
+plie|Recrutement > Rapports|tactile|1
+plie|Recrutement > Rapports|tronque|1
+plie|Recrutement > Suivis|chevauchement|1
+plie|Recrutement > Suivis|tactile|1
+plie|Recrutement > Suivis|tronque|1
+plie|Recrutement > liste déroulante|chrome|1
+plie|Recrutement > liste déroulante|tactile|1
+plie|Recrutement|chevauchement|1
+plie|Recrutement|chrome|1
+plie|Recrutement|tactile|1
+plie|Recrutement|tronque|1
+plie|Réglages|chevauchement|1
+plie|Réglages|tactile|1
+plie|Réglages|tronque|1
+plie|Réseaux|chevauchement|1
+plie|Réseaux|tactile|1
+plie|Santé|chevauchement|1
+plie|Santé|tactile|1
+plie|Staff & délégation|chevauchement|1
+plie|Staff & délégation|tactile|1
+plie|Statistiques|chevauchement|1
+plie|Statistiques|tactile|1
+plie|Statistiques|tronque|1
+plie|Succès|chevauchement|1
+plie|Succès|tactile|1
+plie|Sélection|chevauchement|1
+plie|Sélection|tactile|1
+plie|Sélection|tronque|1
+plie|Vestiaire > liste déroulante|tactile|1
+plie|Vestiaire|chevauchement|1
+plie|Vestiaire|tactile|1
+plie|Vie du match|chevauchement|1
+plie|Vie du match|tactile|1
+plie|Vie du match|tronque|1
+plie|Zone grise|chevauchement|1
+plie|Zone grise|tactile|1
+plie|Équipes|chevauchement|1
+plie|Équipes|tactile|1
+plie|Équipes|tronque|1
