@@ -193,8 +193,6 @@ namespace Touchline
                 var n=chip.Q<Label>(className:"tac-number");if(n!=null)n.style.fontSize=dot*.42f;
                 var l=chip.Q<Label>(className:"tac-name");if(l!=null){l.style.fontSize=font;l.style.maxWidth=TacticalLabelRoom(index,fieldWidth,fieldHeight,font,dot*TacChipWidthFactor);}}
         }
-        // Deux noms voisins ne se chevauchent jamais : chacun est raccourci (points de suspension) à la moitié de la distance qui les sépare.
-        const float TacLabelGap=3f,TacLabelMinWidth=28f; // marge entre deux noms ; largeur minimale d'un nom raccourci (unités UI)
         void CreateTacticalPitch(VisualElement parent,bool withBall,bool allowPlacement)
         {
             tacticalPitch=new VisualElement{name="tactical-pitch"};tacticalPitch.AddToClassList("pitch");tacticalPitch.AddToClassList("tactics-board");tacticalPitch.AddToClassList("tac-pitch");parent.Add(tacticalPitch);PitchLines(tacticalPitch);
