@@ -351,6 +351,55 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .first-steps { border-left-width: 3px; border-left-color: var(--tl-lime); }
 .first-step { min-height: 56px; }
 
+/* ---------- Champ de nombre (NumberField, saisie-nombres) : valeur formatée, − / +, curseur, puces, saisie directe ---------- */
+.tl-num { flex-direction: column; align-items: stretch; margin-top: 10px; margin-bottom: 8px; flex-shrink: 0; }
+.tl-num > .tl-num-label, .tl-num > .unity-base-field__label { min-width: 0; width: auto; max-width: none; margin: 0 0 6px 0; padding: 0; font-size: 14px; color: var(--tl-text-soft); white-space: normal; -unity-text-align: upper-left; }
+.tl-num > .tl-num-body { flex-direction: column; align-items: stretch; flex-grow: 1; flex-shrink: 0; width: auto; min-height: 0; min-width: 0; padding: 0; margin: 0; background-color: rgba(0,0,0,0); border-width: 0; border-radius: 0; }
+.tl-num:disabled { opacity: 0.55; }
+.tl-num-row { flex-direction: row; align-items: center; }
+.tl-num-step { width: 56px; height: 56px; min-width: 56px; min-height: 56px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 14px; background-color: var(--tl-control-strong); border-color: var(--tl-border); border-width: 1px; }
+.tl-num-step.pressed { background-color: var(--tl-lime); }
+.tl-num-step.pressed .tl-num-step-glyph { color: var(--tl-on-accent); }
+.tl-num-step-off { opacity: 0.35; }
+.tl-num-step-glyph { font-size: 30px; color: var(--tl-text); -unity-text-align: middle-center; margin: 0; padding: 0; }
+.tl-num-valuebox { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 56px; margin: 0 8px; padding: 4px 8px; align-items: center; justify-content: center; border-radius: 14px; background-color: var(--tl-control); border-color: var(--tl-border); border-width: 1px; }
+.tl-num-value { -unity-font-definition: url("Fonts/SpaceGrotesk-Bold.ttf"); font-size: 24px; color: var(--tl-text); white-space: normal; -unity-text-align: middle-center; margin: 0; padding: 0; }
+.tl-num-sub { font-size: 12px; color: var(--tl-muted); white-space: normal; -unity-text-align: middle-center; margin: 0; padding: 0; }
+.tl-num-out { color: var(--tl-orange); }
+.tl-num-edit { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; align-items: center; align-self: stretch; }
+.tl-num-input { flex-grow: 1; flex-shrink: 1; flex-basis: 150px; min-width: 150px; margin: 0; }
+.tl-num-input .unity-base-text-field__input { font-size: 22px; min-height: 48px; color: var(--tl-text); -unity-text-align: middle-left; }
+.tl-num-quick, .tl-num-ok { min-width: 48px; min-height: 48px; margin: 0 0 0 6px; padding: 0 10px; flex-shrink: 0; font-size: 16px; }
+.tl-num-ok { background-color: var(--tl-lime); color: var(--tl-on-accent); border-width: 0; }
+.tl-num-slider { margin-top: 6px; }
+.tl-num-track { height: 48px; padding: 0 14px; justify-content: center; }
+.tl-num-rail { height: 8px; border-radius: 4px; background-color: var(--tl-track); }
+.tl-num-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 4px; background-color: var(--tl-lime); }
+.tl-num-thumb { position: absolute; top: -10px; left: 0; width: 28px; height: 28px; margin-left: -14px; border-radius: 14px; background-color: var(--tl-lime); border-color: var(--tl-bg); border-width: 3px; }
+.tl-num-track.pressed .tl-num-thumb { background-color: var(--tl-lime-hover); }
+.tl-num-mark { position: absolute; top: -9px; left: 0; width: 4px; height: 26px; margin-left: -2px; border-radius: 2px; background-color: var(--tl-blue); }
+.tl-num-bounds { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; margin: 0 6px; }
+.tl-num-bound { font-size: 12px; color: var(--tl-muted); white-space: normal; flex-shrink: 0; margin: 0 6px 0 0; }
+.tl-num-bound-mark { color: var(--tl-blue); flex-shrink: 1; flex-grow: 1; -unity-text-align: upper-center; }
+.tl-num-chips { flex-direction: row; flex-wrap: wrap; margin-top: 8px; }
+.tl-num-chip { min-height: 48px; padding: 0 16px; margin: 0 8px 8px 0; border-radius: 24px; font-size: 14px; white-space: normal; flex-shrink: 0; flex-grow: 0; }
+.tl-num-mode { flex-direction: row; flex-wrap: wrap; margin-bottom: 6px; }
+.tl-num-seg { min-height: 48px; padding: 0 14px; margin: 0 6px 6px 0; font-size: 14px; white-space: normal; flex-shrink: 0; }
+.tl-num-segments { flex-direction: row; flex-wrap: wrap; }
+.tl-num-seg-cell { min-width: 76px; min-height: 52px; margin: 0 8px 8px 0; font-size: 16px; flex-grow: 0; }
+.tl-num-message { margin-top: 6px; color: var(--tl-orange); font-size: 13px; white-space: normal; }
+.tl-num-hint { margin-top: 6px; padding: 8px 12px; border-radius: 10px; background-color: var(--tl-control); color: var(--tl-text-soft); font-size: 13px; white-space: normal; }
+.tl-num-hint-ok { color: var(--tl-lime); }
+.tl-num-hint-warn { color: var(--tl-orange); }
+.tl-num-hint-bad { color: var(--tl-red); }
+.tl-num-segments-fill { flex-wrap: nowrap; }
+.tl-num-seg-fill { flex-grow: 1; flex-basis: 0; min-width: 0; margin: 0 4px 0 0; padding: 4px; font-size: 12px; white-space: normal; }
+.tac-mentality > .tl-num { flex-direction: row; align-items: center; margin: 0; flex-grow: 1; }
+.tac-mentality .tl-num-label { margin: 0 10px 0 0; flex-shrink: 0; }
+.tac-mentality .tl-num-seg-cell { min-height: 44px; margin-bottom: 0; }
+/* Plié : cinq niveaux de mentalité sans couper les mots, le libellé cède la place. */
+.narrow .tac-mentality .tl-num-label { display: none; }
+.narrow .tac-mentality .tl-num-seg-fill { margin: 0 2px 0 0; padding: 2px 0; font-size: 12px; }
 /* Fiche joueur : en-tête compact (la zone des onglets garde plus de la moitié de la hauteur) ; kpis dans la barre de titre sur grand écran. */
 .player-profile { padding: 12px 16px; max-height: 98%; }
 .player-profile .profile-hero { margin: 4px 0 6px 0; padding: 8px 12px; }
@@ -415,3 +464,7 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .tac-tight .tac-selected-head > .tac-grow { flex-basis: 100%; }
 .tac-tight .bench-player .bench-copy { padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; }
 .tac-tight .bench-player .bench-rating { width: 36px; height: 36px; margin-right: 4px; font-size: 15px; }
+/* Colonne étroite (composition) : les segments passent sur deux rangées plutôt que de couper un mot. */
+.tac-composition .tac-mentality .tl-num-label { display: none; }
+.tac-mentality .tl-num-segments-fill { flex-wrap: wrap; }
+.tac-mentality .tl-num-seg-fill { min-width: 66px; }

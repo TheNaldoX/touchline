@@ -25,7 +25,7 @@
 8. Toute fenêtre a un bouton Fermer ou Annuler visible et le retour système la ferme ; l'annulation ne perd pas les saisies déjà faites si on revient.
 9. Un état vide dit pourquoi c'est vide et propose l'action suivante (bouton).
 10. Les choix se font par une liste sombre (`PickerSheetUI`, feuille du bas en écran étroit) : aucun menu natif blanc, aucune barre de défilement horizontale, libellés complets.
-11. Pas de saisie de chiffres bruts : le composant de saisie commun (montants formatés, boutons +/-, curseur, préréglages) est obligatoire pour les montants, âges et durées (le contrôle signale les champs non migrés).
+11. Jamais de champ numérique brut : voir la section « Saisie des nombres » ci-dessous et `docs/UI_SAISIE.md`.
 
 ## Lisibilité
 12. Cibles tactiles : 48 dp réels au moins (largeur et hauteur) ; texte : 12 sp au moins.
@@ -45,3 +45,15 @@
 
 ## Contrôle automatique
 `film/ui-audit-N` (ou `-deplie`, `-depliepetit`, `-plie`, `-pliepaysage`, `-telportrait`, `-telpaysage`) mesure : chrome, contenu, zones défilantes, chevauchements, textes tronqués, cibles tactiles, anglais, éléments coupés, boutons qui masquent, titres en double, URL, menus natifs, défilements horizontaux, champs numériques bruts. Les constats graves et majeurs sont comparés à `docs/ui-audit-baseline.txt` (format|écran|règle|nombre). Un constat hors liste, ou en plus grand nombre, fait échouer le film ; une exception devenue inutile fait aussi échouer (la liste ne peut que diminuer). Le test `UiAuditBaselineTests` plafonne la taille de la liste.
+
+## Saisie des nombres
+
+
+### Jamais de champ numérique brut
+- Tout nombre saisi par le joueur (montant, durée, pourcentage, âge, note, volume, capacité...) utilise `NumberField` (voir `docs/UI_SAISIE.md`).
+- Interdits dans `Runtime/` : `LongField`, `IntegerField`, `FloatField`, `DoubleField`, `Slider`, `SliderInt`, et un `TextField` dont le libellé annonce un nombre.
+  `NumberFieldAuditTests` fait échouer la CI sinon ; une liste d'exceptions existe dans le test, elle est vide et ne doit jamais grandir.
+- Un montant s'affiche toujours formaté en français (`1,01 M€`, `150 k€`), jamais en chiffres bruts à six ou sept chiffres sans séparateurs.
+- Cibles tactiles des boutons − / + : 56 px (jamais moins de 48 px).
+- Une saisie invalide ne plante jamais et ne change pas la valeur : message français en ligne, retour à la valeur précédente.
+- Une ligne de conséquence (`SetHint`) n'affiche que ce que le code existant calcule déjà ; ne pas inventer de règle de jeu.
