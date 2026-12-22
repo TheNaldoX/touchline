@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.CrowdLifeTests.ReplayCameraStaysLowBesideTheGoalAndKeepsTheBallInFrame(0.43f,1)
+  msg: Derrière la ligne, hors du filet Expected: greater than 54.2900009f But was: 46.4999084f
+  at: at Touchline.Tests.CrowdLifeTests.ReplayCameraStaysLowBesideTheGoalAndKeepsTheBallInFrame (System.Single aspect, System. @EditMode/CrowdLifeTests.cs:94
