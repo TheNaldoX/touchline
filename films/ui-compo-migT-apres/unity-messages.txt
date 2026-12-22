@@ -1,0 +1,56 @@
+Exception: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+System.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <1d26c8856bcb48938402e0be7f5cc174>:0)
+UnityEditor.Search.SearchDatabase+<EnumerateAll>d__83.MoveNext () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:453)
+System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <33953ffc026d46eb8cea4e584475e250>:0)
+System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <33953ffc026d46eb8cea4e584475e250>:0)
+UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:428)
+UnityEditor.Search.SearchInit.IndexationOnStartup () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/SearchInit.cs:109)
+UnityEditor.EditorApplication.Internal_CallDelayFunctions () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:407)
+
+Exception: Exception: Composition reel 4-3-3 : zone tactical-pitch trop basse (57.1 % < 60 %)
+Touchline.Editor.CiUiScreens.RequireShare (System.String label, System.String elementName, System.Single minimum) (at Assets/Touchline/Editor/CiUiScreens.cs:358)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass142_2.<BuildCompositionSteps>b__11 () (at Assets/Touchline/Editor/CiUiScreens.cs:406)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1263)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1264)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: Composition reel 4-4-2 : zone tactical-pitch trop basse (57.1 % < 60 %)
+Touchline.Editor.CiUiScreens.RequireShare (System.String label, System.String elementName, System.Single minimum) (at Assets/Touchline/Editor/CiUiScreens.cs:358)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass142_2.<BuildCompositionSteps>b__11 () (at Assets/Touchline/Editor/CiUiScreens.cs:406)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1263)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1264)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: Premier bouton Remplacer non visible sans défiler (plie-reel)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass142_1.<BuildCompositionSteps>b__1 () (at Assets/Touchline/Editor/CiUiScreens.cs:410)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1263)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1264)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: Le remplacement n'a pas eu lieu (plie-reel)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass142_1.<BuildCompositionSteps>b__2 () (at Assets/Touchline/Editor/CiUiScreens.cs:411)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1263)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1264)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: Composition paysage 4-3-3 : étiquettes qui se chevauchent : nom 2 / rond 0, nom 3 / rond 0, nom 6 / rond 2, nom 6 / rond 3
+Touchline.Editor.CiUiScreens.RequireNoLabelOverlap (System.String label) (at Assets/Touchline/Editor/CiUiScreens.cs:388)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass142_2.<BuildCompositionSteps>b__11 () (at Assets/Touchline/Editor/CiUiScreens.cs:406)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1263)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1264)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: Composition paysage 4-4-2 : étiquettes qui se chevauchent : nom 2 / rond 0, nom 3 / rond 0
+Touchline.Editor.CiUiScreens.RequireNoLabelOverlap (System.String label) (at Assets/Touchline/Editor/CiUiScreens.cs:388)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass142_2.<BuildCompositionSteps>b__11 () (at Assets/Touchline/Editor/CiUiScreens.cs:406)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1263)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1264)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
