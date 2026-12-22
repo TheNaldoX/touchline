@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Animation match (`fix/perf-match-2`) : jambe de frappe qui ne reste plus tendue, plis des maillots atténués (bandes sombres), tenue claire de l'interview, une seule sauvegarde au coup de sifflet final.
 - Bugs de match 2 (`fix/match-bugs-2`, constats QA) : écran plié, plan de coupe proche pour écarter la dalle grise devant la caméra ; titre d'état sur sa propre ligne ; bandeau d'action masqué au coup de sifflet final ; fond du générique bord terrain opaque (plus de superposition avec le direct) ; écusson au-dessus du nom en plié ; `MatchLogoTests` exclu de tools/CoreTests.
 - Saisie de nombres (`feat/saisie-nombres-1`) : composant unique `NumberField` (valeur formatée, − / +, curseur, puces, saisie « 1,2m » / « 800k ») sur tous les écrans à nombres ; audit `NumberFieldAuditTests` (aucun `LongField`, `IntegerField`, `Slider` dans Runtime). Agent audit : `docs/UI_REGLES.md` créé, garder les deux côtés.
 - Fiche joueur et composition sur Galaxy Z Fold : zone des onglets agrandie (12,7 % à 64 % de la hauteur sur la capture 2208x1670), terrain sur toute la hauteur à gauche, remplacement en deux touches avec note et écart, noms sans chevauchement, pays en français ; parcours de film `ui-fiche` et `ui-compo` qui échouent sous les hauteurs minimales (`fix/tactique-fold`).

@@ -148,7 +148,8 @@ namespace Touchline
             // seconde sur téléphone. On sauve aux arrêts (pause, mi-temps, fin de match), et en
             // jeu continu seulement toutes les LiveSaveInterval secondes (la mise en veille
             // de l'application sauve aussi, voir TouchlineApp.OnApplicationPause).
-            if(AutosaveDue(Paused,savedAtStop,Time.unscaledTime-saveAt)){saveAt=Time.unscaledTime;SaveRequested?.Invoke();savedAtStop=Paused;}
+            // Fin de match : l'application sauve elle-meme apres RecordMatch ; une sauvegarde ici doublait l'a-coup du coup de sifflet final.
+            if(!m.finished&&AutosaveDue(Paused,savedAtStop,Time.unscaledTime-saveAt)){saveAt=Time.unscaledTime;SaveRequested?.Invoke();savedAtStop=Paused;}
             if(!Paused)savedAtStop=false;
             MatchCamera.enabled=!QuietPresentation;
             if(QuietPresentation){wasQuiet=true;ClearUnseenGoalReplay();return;}
