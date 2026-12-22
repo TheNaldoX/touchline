@@ -396,11 +396,13 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .short-wide .tac-tools > .muted { display: none; }
 
 /* Composition déplié et paysage : terrain à gauche sur toute la hauteur, commandes et remplaçants à droite. */
-.tactics-workspace.tac-composition > .tac-side { width: 55%; min-width: 380px; max-width: 55%; }
+.tactics-workspace.tac-composition > .tac-side { width: 49%; min-width: 340px; max-width: 49%; }
 .tac-composition .tac-head { flex-wrap: wrap; }
-.tac-composition .tac-head .tac-mentality { flex-basis: 260px; margin-left: 0; }
+.tac-composition .tac-head .tac-mentality { flex-basis: 100%; margin-left: 0; }
 .tac-composition .tac-tools { flex-wrap: wrap; }
 .tac-banner { padding: 6px 10px; }
 .tac-banner .muted { font-size: 12px; margin: 0; }
 .tac-banner .tac-pill { margin: 0 0 0 6px; }
 .tac-filter-row .unity-base-field__label { min-width: 0; margin-right: 6px; }
+.bench-player .bench-copy > Label { -unity-text-align: middle-left; align-self: stretch; }
+.position-badge.position-more { background-color: var(--tl-control-strong); color: var(--tl-text); }
