@@ -1,0 +1,57 @@
+Parcours ciblé : fiche joueur (3 onglets) et fiche club aux résolutions réelles du Fold, avec contrôle de la hauteur de la zone de contenu.
+## victor-fiche-Vue-densemble · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 39 · < 48 dp : 8 · textes 90 · < 12 sp : 5 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 184×45 dp
+   petit bouton ×1 « Continuer  → » 132×45 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 267×44 dp
+   petit bouton ×1 « Préparer le match » 157×44 dp
+   petit bouton ×1 « Préparer la tactique » 168×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 213×45 dp
+   petit bouton ×1 « Calendrier » 137×45 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit texte ×5 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Sources » x 902–1002
+
+   AUDIT Fiche joueur victor Vue d’ensemble : profile-body = 67.3 % de la hauteur (minimum 55 %)
+## victor-fiche-Attributs · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 39 · < 48 dp : 8 · textes 84 · < 12 sp : 13 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 184×45 dp
+   petit bouton ×1 « Continuer  → » 132×45 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 267×44 dp
+   petit bouton ×1 « Préparer le match » 157×44 dp
+   petit bouton ×1 « Préparer la tactique » 168×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 213×45 dp
+   petit bouton ×1 « Calendrier » 137×45 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit texte ×13 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Sources » x 902–1002
+
+   AUDIT Fiche joueur victor Attributs : profile-body = 67.3 % de la hauteur (minimum 55 %)
+## victor-fiche-Statistiques · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 39 · < 48 dp : 8 · textes 127 · < 12 sp : 6 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 184×45 dp
+   petit bouton ×1 « Continuer  → » 132×45 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 267×44 dp
+   petit bouton ×1 « Préparer le match » 157×44 dp
+   petit bouton ×1 « Préparer la tactique » 168×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 213×45 dp
+   petit bouton ×1 « Calendrier » 137×45 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit texte ×6 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Sources » x 902–1002
+
+   AUDIT Fiche joueur victor Statistiques : profile-body = 67.3 % de la hauteur (minimum 55 %)
+## victor-fiche-club · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 27 · < 48 dp : 10 · textes 59 · < 12 sp : 7 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 9 » 184×45 dp
+   petit bouton ×1 « Continuer  → » 132×45 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 267×44 dp
+   petit bouton ×1 « Préparer le match » 157×44 dp
+   petit bouton ×1 « Préparer la tactique » 168×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 213×45 dp
+   petit bouton ×1 « Calendrier » 137×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit bouton ×1 « Sources et finances publiées » 733×45 dp
+   petit bouton ×1 « Fiche » 74×44 dp
+   petit texte ×7 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+
