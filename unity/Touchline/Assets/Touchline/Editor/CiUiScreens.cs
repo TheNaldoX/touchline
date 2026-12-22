@@ -417,7 +417,8 @@ namespace Touchline.Editor
                 foreach(var t in new[]{"Rôles","Avec ballon","Sans ballon","Phases","Plans"}){var tab=t;
                     if((screen.tag=="reel"||screen.tag=="paysage")&&tab!="Avec ballon")continue;
                     list.Add(()=>{var shell=Root.Q(className:"content");Click("tactics-tab-"+tab);audit.AppendLine("   Onglet "+tab+" "+screen.tag+" : coquille "+(shell==Root.Q(className:"content")?"conservée":"reconstruite"));});
-                    list.Add(()=>Capture(screen.tag+"-onglet-"+tab.Replace(" ","-").Replace("ô","o")));}
+                    list.Add(()=>{Capture(screen.tag+"-onglet-"+tab.Replace(" ","-").Replace("ô","o"));
+                        if(tab=="Avec ballon"){var mentality=Root.Q("tactics-mentality");if(mentality==null||mentality.worldBound.height>Root.worldBound.height*.5f)throw new Exception("Mentalité absente ou démesurée ("+screen.tag+")");}});}
                 if(screen.tag=="plie-reel"){
                     list.Add(()=>{SetField("tacticalTab","Composition");SetField("profileStartTab","Carrière");App.PlayerProfile(App.Career.lineup[9]);});
                     list.Add(()=>Capture(screen.tag+"-fiche-carriere"));
@@ -922,7 +923,7 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-phases");Click("Plans");});
                 list.Add(()=>{Capture(screen.tag+"-plans");Click("Adjoint");});
                 list.Add(()=>{Capture(screen.tag+"-adjoint");Click("Sans ballon");});
-                list.Add(()=>{Click("Système 4-3-3");});
+                list.Add(()=>{Click("tactics-formation");});
                 list.Add(()=>{Capture(screen.tag+"-systemes");Root.Q("tactics-formation-sheet")?.RemoveFromHierarchy();SetField("tacticalTab","Composition");});
             }
             return list;

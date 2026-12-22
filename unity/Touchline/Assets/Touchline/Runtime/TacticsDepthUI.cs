@@ -23,12 +23,11 @@ namespace Touchline
             var fill=new VisualElement();fill.AddToClassList("tac-gauge-fill");fill.AddToClassList(value>=GaugeGood?"tac-gauge-good":value>=GaugeMid?"tac-gauge-mid":"tac-gauge-low");fill.style.width=Length.Percent(Mathf.Clamp(value,0,100));track.Add(fill);return track;
         }
 
+        // Mentalité (prise de risque) : mêmes boutons que les autres consignes.
         void TacticsMentality(VisualElement parent)
         {
-            var box=new VisualElement();box.AddToClassList("tac-mentality");parent.Add(box);
-            int index=Mathf.Clamp(Mathf.RoundToInt(Career.tactic.mentality*4),0,4);
-            var slider=new NumberField("Mentalité",NumberSpec.Count(0,4).WithLabels(MentalityNames)).Segmented(true);slider.value=index;slider.name="tactics-mentality";slider.AddToClassList("tac-slider");box.Add(slider);
-            slider.RegisterValueChangedCallback(e=>{int level=(int)Math.Max(0,Math.Min(4,e.newValue));Career.tactic.mentality=level/4f;Career.BindMatchTactic();SaveSoon();});
+            InstructionChoice(parent,"Mentalité",MentalityNames,Mathf.Clamp(Mathf.RoundToInt(Career.tactic.mentality*4),0,4)/4f,v=>{Career.tactic.mentality=v;Career.BindMatchTactic();},"Fait avancer davantage de joueurs, avec moins de couverture derrière eux.");
+            parent[parent.childCount-1].name="tactics-mentality";
         }
 
         // Feuille de choix avec jauge : chaque ligne a un titre, un détail et une jauge facultative.

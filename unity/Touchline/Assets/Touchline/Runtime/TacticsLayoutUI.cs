@@ -12,7 +12,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         // Largeur / hauteur du terrain affiché (les postes sont des pourcentages).
-        const float TacPitchAspect=.72f,TacPitchMaxAspect=.84f,TacPitchMaxAspectNarrow=1.02f; // le terrain s'élargit jusque-là pour espacer les noms
+        const float TacPitchAspect=.72f,TacPitchMaxAspect=.84f,TacPitchMaxAspectNarrow=1.02f,TacPitchMaxAspectLow=1.2f; // le terrain s'élargit jusque-là pour espacer les noms
         // Vrai sur l'onglet Sans ballon (hors placement) : le terrain montre le système défensif choisi.
         bool pitchDefensiveView;
         // Seuils de condition (0 à 100) pour la couleur de l'anneau des joueurs.
@@ -50,7 +50,7 @@ namespace Touchline
             ("Avec ballon","Avec ballon","tactics-tab-Avec ballon"),("Sans ballon","Sans ballon","tactics-tab-Sans ballon"),("Phases","Transitions","tactics-tab-Phases"),
             ("Coups arrêtés","Coups arrêtés","tactics-tab-Coups arrêtés"),("Plans","Plans","tactics-tab-Plans"),("Adjoint","Adjoint","tactics-adjoint")};
         void UseTacticsStyles(){var sheet=Resources.Load<StyleSheet>("UI/Tactics");if(sheet!=null&&!root.styleSheets.Contains(sheet))root.styleSheets.Add(sheet);}
-        static string TacticsFormationLabel(Tactic t)=>"Système "+t.formation+(string.IsNullOrEmpty(t.defensiveFormation)?"":" / "+t.defensiveFormation);
+        static string TacticsFormationLabel(Tactic t)=>t.formation+(string.IsNullOrEmpty(t.defensiveFormation)?"":" / "+t.defensiveFormation);
 
         // Une rangée (système, onglets) puis le corps : changer d'onglet ou de choix ne reconstruit que le corps.
         void Tactics()
@@ -65,8 +65,16 @@ namespace Touchline
             FillTacticsBody();
         }
 
+        // Écran bas (paysage) : la rangée passe en tête du volet de droite pour laisser toute la hauteur au terrain.
+        void PlaceTacticsNav(VisualElement column)
+        {
+            var nav=content.Q("tactics-tabs");if(nav==null)return;
+            if(column!=null)column.Insert(0,nav);else if(nav.parent!=content)content.Insert(content.IndexOf(tacticsBody),nav);
+        }
+
         void FillTacticsBody()
         {
+            PlaceTacticsNav(null); // avant de vider le corps, qui peut la contenir
             ClearTacticalDrag();tacticsBody.Clear();tacticalPitch=null;tacticalField=null;benchList=null;tacticsOuter=null;pitchDefensiveView=false;
             if(tacticalTab=="Adjoint"){var advice=Scroll(tacticsBody);tacticsOuter=advice;Heading(advice,"Lecture de votre adjoint");TacticalAdvicePanel(advice);var fold=advice.Q<Foldout>();if(fold!=null)fold.value=true;TacticsInsight(advice);return;}
             if(tacticalTab=="Phases"){PhasesTab();return;}if(tacticalTab=="Rôles"){RolesTab();return;}if(tacticalTab=="Coups arrêtés"){SetPiecesTab();return;}if(tacticalTab=="Plans"){PlansTab();return;}
@@ -108,12 +116,15 @@ namespace Touchline
             if(narrow)holder.style.height=Mathf.Clamp(root.resolvedStyle.height*TacNarrowPitchShare,TacNarrowPitchMin,TacNarrowPitchMax);
             CreateTacticalPitch(holder,false,false);holder.RegisterCallback<GeometryChangedEvent>(_=>FitTacticalPitch(holder));
             var column=new VisualElement();column.AddToClassList("tac-column");ws.Add(column);
+            bool lowScreen=root.ClassListContains("short-wide");if(lowScreen)PlaceTacticsNav(column);
             SelectionHeader(column);
             var filterRow=new VisualElement();filterRow.AddToClassList("tac-filter-row");column.Add(filterRow);
             var filter=new TextField{value=benchSearch,name="tactics-bench-search",tooltip="Rechercher un joueur, avec ou sans accents"};filter.textEdition.placeholder="Rechercher";filterRow.Add(filter);filter.RegisterValueChangedCallback(e=>{benchSearch=e.newValue;PopulateTacticalBench();});
             var all=new Toggle("Titulaires"){value=includeStarters,name="tactics-include-starters",tooltip="Inclure les titulaires pour permuter deux joueurs du onze"};filterRow.Add(all);all.RegisterValueChangedCallback(e=>{includeStarters=e.newValue;PopulateTacticalBench();});
             if(Career.match==null)Button(filterRow,"Onze conseillé",()=>{var before=(string[])Career.lineup.Clone();Career.lineup=Core.Career.Select(Database,Career.club,Career.tactic);LineupChanged(before,"Onze conseillé aligné.");}).name="tactics-advised";
             var side=Scroll(column);side.name="tactics-side";side.AddToClassList("tactics-bench");side.AddToClassList("tac-side");tacticsOuter=side;
+            // Écran étroit ou bas : le raccourci vers un blessé défile avec la liste, pour ne pas la réduire.
+            if(narrow||lowScreen)UnavailableShortcut(side);else UnavailableShortcut(column,column.IndexOf(filterRow));
             PendingChanges(side);
             benchList=new VisualElement();benchList.AddToClassList("tac-bench-list");side.Add(benchList);PopulateTacticalBench();
             Text(side,CompositionSummary(),"muted").name="tactics-summary";
@@ -144,8 +155,11 @@ namespace Touchline
             if(!string.IsNullOrEmpty(tacticalFeedback))Text(info,tacticalFeedback,"tactics-feedback").name="tactics-assignment-feedback";
             Button(head,"Fiche",()=>PlayerProfile(selected.id)).AddToClassList("tac-pill");
             if(Career.match==null&&lineupUndo!=null){var undo=Button(head,"Annuler",UndoLineup);undo.name="tactics-undo";undo.AddToClassList("tac-pill");}
-            int out_=UnavailableSlot();
-            if(out_>=0&&out_!=selectedSlot){var warn=Button(column,"Indisponible dans le onze : "+Database.Find(Lineup[out_]).name,()=>SelectSlot(out_));warn.name="tactics-absent";warn.AddToClassList("tac-absent");}
+        }
+        void UnavailableShortcut(VisualElement parent,int at=-1)
+        {
+            int slot=UnavailableSlot();if(slot<0||slot==selectedSlot)return;
+            var warn=Button(parent,"Indisponible dans le onze : "+Database.Find(Lineup[slot]).name,()=>SelectSlot(slot));warn.name="tactics-absent";warn.AddToClassList("tac-absent");if(at>=0)parent.Insert(at,warn);
         }
         void UndoLineup(){if(lineupUndo==null||Career.match!=null)return;Career.lineup=lineupUndo;lineupUndo=null;tacticalFeedback=null;SaveSoon();RefreshTactics();}
         // Onze modifié avant match : annulable depuis le bandeau et depuis le volet.
@@ -187,21 +201,21 @@ namespace Touchline
         }
 
         // Plié : le terrain garde une hauteur proportionnelle à l'écran ; le terrain est fixe et le panneau dessous défile.
-        const float TacNarrowPitchShare=.42f,TacNarrowPitchMin=250f,TacNarrowPitchMax=430f; // part de la hauteur de l'écran, puis bornes (dp)
+        const float TacNarrowPitchShare=.36f,TacNarrowPitchMin=250f,TacNarrowPitchMax=430f; // part de la hauteur de l'écran, puis bornes (dp)
 
         // Le terrain remplit la zone disponible en gardant ses proportions : jamais coupé.
         void FitTacticalPitch(VisualElement holder)
         {
             var pitch=tacticalPitch;if(pitch==null||pitch.parent!=holder)return;float w=holder.contentRect.width,h=holder.contentRect.height;if(w<=1||h<=1)return;
-            float pw=Mathf.Min(w,h*(root.ClassListContains("narrow")?TacPitchMaxAspectNarrow:TacPitchMaxAspect)),ph=Mathf.Min(h,pw/TacPitchAspect);
+            float pw=Mathf.Min(w,h*(root.ClassListContains("narrow")?TacPitchMaxAspectNarrow:root.ClassListContains("short-wide")?TacPitchMaxAspectLow:TacPitchMaxAspect)),ph=Mathf.Min(h,pw/TacPitchAspect);
             if(Mathf.Abs(pitch.resolvedStyle.width-pw)>.5f||Mathf.Abs(pitch.resolvedStyle.height-ph)>.5f){pitch.style.width=pw;pitch.style.height=ph;}
             ScaleTacticalChips(pw,ph);
         }
         // Ronds et noms suivent la taille du terrain : lisibles sur un grand écran, sans déborder sur un petit.
-        const float TacDotShare=.105f,TacDotMin=34f,TacDotMax=60f,TacNameShare=.036f,TacNameMin=12f,TacNameMax=17f,TacChipWidthFactor=2.8f; // part de la largeur du terrain ; bornes (unités UI) ; largeur du nom en diamètres de rond
+        const float TacDotShare=.105f,TacDotMin=30f,TacDotMax=60f,TacNameShare=.036f,TacNameMin=12f,TacNameMax=17f,TacChipWidthFactor=2.8f; // part de la largeur du terrain ; bornes (unités UI) ; largeur du nom en diamètres de rond
         // La largeur d'un nom est bornée par la distance au voisin de la même ligne : calcul d'après les positions des postes,
         // sans attendre la mise en page, donc sans chevauchement dès la première image.
-        const float TacGlyphWidth=.58f,TacLabelPadding=10f,TacLabelGap=3f,TacLabelMinWidth=28f,TacLabelLineHeight=1.5f,TacFieldInsetX=32f,TacFieldInsetXNarrow=24f,TacFieldInsetY=56f; // unités UI ; marges du terrain reprises de .tac-field
+        const float TacGlyphWidth=.64f,TacLabelPadding=12f,TacLabelGap=3f,TacLabelMinWidth=28f,TacLabelLineHeight=1.5f,TacFieldInsetX=32f,TacFieldInsetXNarrow=24f,TacFieldInsetY=56f; // unités UI ; marges du terrain reprises de .tac-field
         Slot[] tacticalPitchSlots;
         float TacticalLabelRoom(int index,float fieldWidth,float fieldHeight,float fontSize,float widest)
         {

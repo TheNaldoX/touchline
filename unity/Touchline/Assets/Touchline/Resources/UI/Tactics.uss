@@ -2,15 +2,16 @@
 
 /* ---------- Rangée système + onglets : passe à la ligne, jamais de libellé coupé ---------- */
 .app .tac-nav { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; align-items: center; flex-shrink: 0; margin: 0 0 4px 0; border-bottom-width: 1px; border-bottom-color: var(--tl-border); }
-.app .tac-nav > .tac-nav-tab { min-height: 48px; min-width: 48px; margin: 0; padding: 0 8px; flex-grow: 0; font-size: 13px; border-width: 0; border-bottom-width: 3px; border-radius: 0; border-bottom-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); color: var(--tl-muted); -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.app .tac-nav > .tac-nav-tab { min-height: 48px; min-width: 48px; margin: 0; padding: 0 6px; flex-grow: 0; font-size: 13px; border-width: 0; border-bottom-width: 3px; border-radius: 0; border-bottom-color: rgba(0,0,0,0); background-color: rgba(0,0,0,0); color: var(--tl-muted); -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
 .app .tac-nav > .tac-nav-tab.active { color: var(--tl-lime); border-bottom-color: var(--tl-lime); }
-.app .tac-nav > .tac-nav-formation { min-height: 48px; margin: 0 6px 2px 0; padding: 0 12px; font-size: 13px; border-radius: 24px; border-width: 1px; border-color: var(--tl-lime); background-color: var(--tl-control); color: var(--tl-lime); }
+.app.narrow .tac-nav > .tac-nav-tab { padding: 0 4px; }
+.app .tac-nav > .tac-nav-formation { min-height: 48px; min-width: 60px; margin: 0 6px 2px 0; padding: 0 10px; font-size: 13px; border-radius: 24px; border-width: 1px; border-color: var(--tl-lime); background-color: var(--tl-control); color: var(--tl-lime); }
 .app .tac-nav > .tac-nav-return { min-height: 48px; margin: 0 0 2px 8px; padding: 0 12px; }
 .tac-body { flex-grow: 1; flex-shrink: 1; min-height: 0; }
 
 /* ---------- Composition : terrain | volet du poste ---------- */
 .tac-column { width: 50%; min-width: 340px; max-width: 470px; flex-grow: 0; flex-shrink: 0; min-height: 0; padding-left: 8px; }
-.app.short-wide .tac-column { max-width: 540px; }
+.app.short-wide .tac-column { width: 60%; max-width: 720px; }
 .tac-stacked > .tac-column { width: auto; min-width: 0; max-width: 100%; flex-grow: 1; flex-shrink: 1; flex-basis: 0; padding-left: 0; }
 .app .tac-composition > .tac-column > .tac-side { flex-grow: 1; flex-shrink: 1; flex-basis: 0; width: auto; min-width: 0; max-width: 100%; min-height: 0; padding: 0; }
 .app .tac-column > .tac-banner { flex-direction: row; flex-wrap: nowrap; align-items: center; flex-shrink: 0; margin: 0 0 4px 0; padding: 4px 8px; border-left-width: 3px; border-left-color: var(--tl-lime); background-color: var(--tl-panel); border-radius: 10px; }
@@ -21,7 +22,8 @@
 .app .tac-absent { flex-shrink: 0; min-height: 48px; margin: 0 0 4px 0; white-space: normal; font-size: 13px; border-width: 1px; border-color: var(--tl-red); color: var(--tl-orange); }
 .app .tac-column > .tac-filter-row { flex-direction: row; flex-wrap: nowrap; align-items: center; flex-shrink: 0; margin: 0 0 2px 0; }
 .app .tac-column > .tac-filter-row > TextField { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 80px; min-height: 48px; margin: 0 6px 0 0; }
-.app .tac-column > .tac-filter-row > Toggle { flex-shrink: 0; min-height: 48px; margin: 0; }
+.app .tac-column > .tac-filter-row > Toggle { flex-direction: row; align-items: center; flex-shrink: 0; min-height: 48px; margin: 0; }
+.app .tac-column > .tac-filter-row > Toggle > .unity-base-field__label { min-width: 0; margin: 0 4px 0 0; }
 .app .tac-column > .tac-filter-row > Button { flex-shrink: 0; min-height: 48px; margin: 0 0 0 6px; padding: 0 8px; font-size: 13px; }
 
 /* ---------- Lignes de remplaçant ---------- */
@@ -46,7 +48,3 @@
 .app .tac-chip.unavailable-player .tac-number { color: var(--tl-muted); }
 .app .tac-flag { position: absolute; left: 66%; top: -9px; margin: 0; padding: 0 3px; min-width: 16px; font-size: 12px; -unity-font-style: bold; -unity-text-align: middle-center; border-radius: 8px; background-color: #FFB020; color: #0A0F1C; }
 .app .tac-flag-out { background-color: #FF6B4A; }
-
-/* ---------- Consignes ---------- */
-.app .tac-side .tac-mentality > .tl-num { flex-direction: column; align-items: stretch; }
-.app .tac-side .tac-mentality { margin: 0 0 8px 0; }
