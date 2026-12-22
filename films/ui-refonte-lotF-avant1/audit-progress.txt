@@ -1,0 +1,510 @@
+## deplie-petite-accueil-charge · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 22 · < 48 dp : 3 · textes 51 · < 12 sp : 2 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Tout voir » 67×45 dp
+   petit bouton ×1 « Ouvrir le marché » 354×44 dp
+   petit bouton ×1 « Effectif complet » 112×45 dp
+   petit texte ×2 [unity-text-element.unity-label 11.1 sp] ex. « PERFORMANCE / PROCHAINE JOURNÉE »
+
+deplie-petite · accueil-charge : textes tronqués 0
+deplie-petite · accueil-charge : zone défilante 86 % de la hauteur
+## deplie-petite-vestiaire-Entrainement · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 20 · < 48 dp : 6 · textes 43 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Bureau » 86×44 dp
+   petit bouton ×1 « Entraînement » 133×44 dp
+   petit bouton ×1 « Humeur » 92×44 dp
+   petit bouton ×1 « Groupe » 88×44 dp
+   petit bouton ×1 « Presse » 83×44 dp
+   petit bouton ×1 « Contrats » 96×44 dp
+
+deplie-petite · vestiaire-Entrainement : textes tronqués 0
+deplie-petite · vestiaire-Entrainement : zone défilante 65 % de la hauteur
+## deplie-petite-vestiaire-semaine · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 19 · < 48 dp : 6 · textes 42 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Bureau » 86×44 dp
+   petit bouton ×1 « Entraînement » 133×44 dp
+   petit bouton ×1 « Humeur » 92×44 dp
+   petit bouton ×1 « Groupe » 88×44 dp
+   petit bouton ×1 « Presse » 83×44 dp
+   petit bouton ×1 « Contrats » 96×44 dp
+
+deplie-petite · vestiaire-semaine : textes tronqués 0
+deplie-petite · vestiaire-semaine : zone défilante 65 % de la hauteur
+## deplie-petite-vestiaire-Humeur · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 26 · < 48 dp : 6 · textes 43 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Bureau » 86×44 dp
+   petit bouton ×1 « Entraînement » 130×44 dp
+   petit bouton ×1 « Humeur » 93×44 dp
+   petit bouton ×1 « Groupe » 88×44 dp
+   petit bouton ×1 « Presse » 83×44 dp
+   petit bouton ×1 « Contrats » 96×44 dp
+
+deplie-petite · vestiaire-Humeur : textes tronqués 0
+deplie-petite · vestiaire-Humeur : zone défilante 65 % de la hauteur
+## deplie-petite-vestiaire-Groupe · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 19 · < 48 dp : 6 · textes 37 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Bureau » 86×44 dp
+   petit bouton ×1 « Entraînement » 130×44 dp
+   petit bouton ×1 « Humeur » 92×44 dp
+   petit bouton ×1 « Groupe » 89×44 dp
+   petit bouton ×1 « Presse » 83×44 dp
+   petit bouton ×1 « Contrats » 96×44 dp
+
+deplie-petite · vestiaire-Groupe : textes tronqués 0
+deplie-petite · vestiaire-Groupe : zone défilante 65 % de la hauteur
+## deplie-petite-vestiaire-Bureau · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 20 · < 48 dp : 6 · textes 31 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Bureau » 87×44 dp
+   petit bouton ×1 « Entraînement » 130×44 dp
+   petit bouton ×1 « Humeur » 92×44 dp
+   petit bouton ×1 « Groupe » 88×44 dp
+   petit bouton ×1 « Presse » 83×44 dp
+   petit bouton ×1 « Contrats » 96×44 dp
+
+deplie-petite · vestiaire-Bureau : textes tronqués 0
+deplie-petite · vestiaire-Bureau : zone défilante 65 % de la hauteur
+## deplie-petite-vestiaire-Contrats · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 20 · < 48 dp : 6 · textes 39 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Bureau » 86×44 dp
+   petit bouton ×1 « Entraînement » 130×44 dp
+   petit bouton ×1 « Humeur » 92×44 dp
+   petit bouton ×1 « Groupe » 88×44 dp
+   petit bouton ×1 « Presse » 83×44 dp
+   petit bouton ×1 « Contrats » 98×44 dp
+
+deplie-petite · vestiaire-Contrats : textes tronqués 0
+deplie-petite · vestiaire-Contrats : zone défilante 65 % de la hauteur
+## deplie-petite-vestiaire-Presse · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 20 · < 48 dp : 6 · textes 31 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Bureau » 86×44 dp
+   petit bouton ×1 « Entraînement » 130×44 dp
+   petit bouton ×1 « Humeur » 92×44 dp
+   petit bouton ×1 « Groupe » 88×44 dp
+   petit bouton ×1 « Presse » 85×44 dp
+   petit bouton ×1 « Contrats » 96×44 dp
+
+deplie-petite · vestiaire-Presse : textes tronqués 0
+deplie-petite · vestiaire-Presse : zone défilante 65 % de la hauteur
+## deplie-petite-staff · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 13 · < 48 dp : 0 · textes 29 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · staff : textes tronqués 0
+deplie-petite · staff : zone défilante 77 % de la hauteur
+## deplie-petite-staff-recruteur · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 14 · < 48 dp : 1 · textes 28 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Rechercher » 785×45 dp
+
+deplie-petite · staff-recruteur : textes tronqués 0
+deplie-petite · staff-recruteur : zone défilante 77 % de la hauteur
+## deplie-petite-staff-delegation · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 14 · < 48 dp : 1 · textes 28 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Rechercher » 785×45 dp
+
+deplie-petite · staff-delegation : textes tronqués 0
+deplie-petite · staff-delegation : zone défilante 77 % de la hauteur
+## deplie-petite-staff-suivi · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 14 · < 48 dp : 1 · textes 28 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Rechercher » 785×45 dp
+
+deplie-petite · staff-suivi : textes tronqués 0
+deplie-petite · staff-suivi : zone défilante 77 % de la hauteur
+## deplie-petite-sante · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 2 · textes 31 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×2 « Consulter / décider » 749×44 dp
+
+deplie-petite · sante : textes tronqués 0
+deplie-petite · sante : zone défilante 77 % de la hauteur
+## deplie-petite-sante-dossier · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 16 · < 48 dp : 5 · textes 37 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×2 « Consulter / décider » 749×44 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit bouton ×1 « Soins conservateurs » 747×45 dp
+   petit bouton ×1 « Demander la prise en charge antalgique » 747×45 dp
+
+## plie-accueil-charge · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 3 · textes 40 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Tout voir » 67×44 dp
+   petit bouton ×1 « Ouvrir le marché » 316×44 dp
+   petit bouton ×1 « Effectif complet » 112×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « PERFORMANCE / PROCHAINE JOURNÉE »
+
+plie · accueil-charge : textes tronqués 0
+plie · accueil-charge : zone défilante 84 % de la hauteur
+## plie-vestiaire-Entrainement · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 4 · textes 42 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Bureau » 84×44 dp
+   petit bouton ×1 « Entraînement » 130×44 dp
+   petit bouton ×1 « Humeur » 90×44 dp
+   petit bouton ×1 « Groupe » 86×44 dp
+   coupé « Groupe » x 352–438
+
+plie · vestiaire-Entrainement : textes tronqués 0
+plie · vestiaire-Entrainement : zone défilante 65 % de la hauteur
+## plie-vestiaire-semaine · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 4 · textes 40 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Bureau » 84×44 dp
+   petit bouton ×1 « Entraînement » 130×44 dp
+   petit bouton ×1 « Humeur » 90×44 dp
+   petit bouton ×1 « Groupe » 86×44 dp
+   coupé « Groupe » x 352–438
+
+plie · vestiaire-semaine : textes tronqués 0
+plie · vestiaire-semaine : zone défilante 65 % de la hauteur
+## plie-vestiaire-Humeur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 4 · textes 36 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Bureau » 84×44 dp
+   petit bouton ×1 « Entraînement » 127×44 dp
+   petit bouton ×1 « Humeur » 92×44 dp
+   petit bouton ×1 « Groupe » 86×44 dp
+   coupé « Groupe » x 350–437
+
+plie · vestiaire-Humeur : textes tronqués 0
+plie · vestiaire-Humeur : zone défilante 65 % de la hauteur
+## plie-vestiaire-Groupe · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 4 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Bureau » 84×44 dp
+   petit bouton ×1 « Entraînement » 127×44 dp
+   petit bouton ×1 « Humeur » 90×44 dp
+   petit bouton ×1 « Groupe » 87×44 dp
+   coupé « Groupe » x 349–436
+
+plie · vestiaire-Groupe : textes tronqués 0
+plie · vestiaire-Groupe : zone défilante 65 % de la hauteur
+## plie-vestiaire-Bureau · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 4 · textes 36 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit bouton ×1 « Bureau » 85×44 dp
+   petit bouton ×1 « Entraînement » 127×44 dp
+   petit bouton ×1 « Humeur » 90×44 dp
+   petit bouton ×1 « Groupe » 86×44 dp
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « Aucun changement en vue »
+   coupé « Groupe » x 350–436
+
+plie · vestiaire-Bureau : textes tronqués 0
+plie · vestiaire-Bureau : zone défilante 65 % de la hauteur
+## plie-vestiaire-Contrats · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 4 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Bureau » 84×44 dp
+   petit bouton ×1 « Entraînement » 127×44 dp
+   petit bouton ×1 « Humeur » 90×44 dp
+   petit bouton ×1 « Groupe » 86×44 dp
+   coupé « Groupe » x 349–435
+
+plie · vestiaire-Contrats : textes tronqués 0
+plie · vestiaire-Contrats : zone défilante 65 % de la hauteur
+## plie-vestiaire-Presse · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 4 · textes 27 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Bureau » 84×44 dp
+   petit bouton ×1 « Entraînement » 127×44 dp
+   petit bouton ×1 « Humeur » 90×44 dp
+   petit bouton ×1 « Groupe » 86×44 dp
+   coupé « Groupe » x 349–435
+
+plie · vestiaire-Presse : textes tronqués 0
+plie · vestiaire-Presse : zone défilante 65 % de la hauteur
+## plie-staff · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 12 · < 48 dp : 1 · textes 29 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Rechercher » 350×44 dp
+
+plie · staff : textes tronqués 1 (Réunion tactique · Marco Bernard · 41 · 13 / 20)
+plie · staff : zone défilante 74 % de la hauteur
+## plie-staff-recruteur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 12 · < 48 dp : 1 · textes 29 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Rechercher » 350×44 dp
+
+plie · staff-recruteur : textes tronqués 1 (Réunion tactique · Marco Bernard · 41 · 13 / 20)
+plie · staff-recruteur : zone défilante 74 % de la hauteur
+## plie-staff-delegation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 12 · < 48 dp : 1 · textes 29 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Rechercher » 350×44 dp
+
+plie · staff-delegation : textes tronqués 1 (Réunion tactique · Marco Bernard · 41 · 13 / 20)
+plie · staff-delegation : zone défilante 74 % de la hauteur
+## plie-staff-suivi · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 12 · < 48 dp : 1 · textes 29 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Rechercher » 350×44 dp
+
+plie · staff-suivi : textes tronqués 1 (Réunion tactique · Marco Bernard · 41 · 13 / 20)
+plie · staff-suivi : zone défilante 74 % de la hauteur
+## plie-sante · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 14 · < 48 dp : 3 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×3 « Consulter / décider » 314×44 dp
+
+plie · sante : textes tronqués 0
+plie · sante : zone défilante 74 % de la hauteur
+## plie-sante-dossier · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 6 · textes 39 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×3 « Consulter / décider » 314×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Soins conservateurs » 349×44 dp
+   petit bouton ×1 « Demander la prise en charge antalgique » 349×44 dp
+
+## paysage-accueil-charge · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 9 · textes 44 · < 12 sp : 38 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Tactique » 66×36 dp
+   petit bouton ×1 « Formation » 72×36 dp
+   petit bouton ×1 « Recrutement » 84×36 dp
+   petit bouton ×1 « Équipes » 63×36 dp
+   petit bouton ×1 « Fins de contrat » 93×36 dp
+   petit texte ×2 [unity-text-element.unity-base-popup-field__text 9.8 sp] ex. « Équilibré »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×5 [unity-text-element.unity-button 9.0 sp] ex. « Tactique »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Neal Maupay »
+   petit texte ×2 [unity-text-element.unity-label 8.3 sp] ex. « PERFORMANCE / PROCHAINE JOURNÉE »
+   petit texte ×20 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+
+paysage · accueil-charge : textes tronqués 0
+paysage · accueil-charge : zone défilante 84 % de la hauteur
+## paysage-vestiaire-Entrainement · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 12 · textes 36 · < 12 sp : 27 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Bureau » 64×33 dp
+   petit bouton ×1 « Entraînement » 100×33 dp
+   petit bouton ×1 « Humeur » 69×33 dp
+   petit bouton ×1 « Groupe » 66×33 dp
+   petit bouton ×1 « Presse » 63×33 dp
+   petit bouton ×1 « Contrats » 72×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×9 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · vestiaire-Entrainement : textes tronqués 0
+paysage · vestiaire-Entrainement : zone défilante 57 % de la hauteur
+## paysage-vestiaire-semaine · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 12 · textes 36 · < 12 sp : 27 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Bureau » 64×33 dp
+   petit bouton ×1 « Entraînement » 100×33 dp
+   petit bouton ×1 « Humeur » 69×33 dp
+   petit bouton ×1 « Groupe » 66×33 dp
+   petit bouton ×1 « Presse » 63×33 dp
+   petit bouton ×1 « Contrats » 72×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×9 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · vestiaire-semaine : textes tronqués 0
+paysage · vestiaire-semaine : zone défilante 57 % de la hauteur
+## paysage-vestiaire-Humeur · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 12 · textes 31 · < 12 sp : 27 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Bureau » 64×33 dp
+   petit bouton ×1 « Entraînement » 98×33 dp
+   petit bouton ×1 « Humeur » 70×33 dp
+   petit bouton ×1 « Groupe » 66×33 dp
+   petit bouton ×1 « Presse » 63×33 dp
+   petit bouton ×1 « Contrats » 72×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×9 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×15 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · vestiaire-Humeur : textes tronqués 0
+paysage · vestiaire-Humeur : zone défilante 57 % de la hauteur
+## paysage-vestiaire-Groupe · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 12 · textes 31 · < 12 sp : 27 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Bureau » 64×33 dp
+   petit bouton ×1 « Entraînement » 98×33 dp
+   petit bouton ×1 « Humeur » 69×33 dp
+   petit bouton ×1 « Groupe » 67×33 dp
+   petit bouton ×1 « Presse » 63×33 dp
+   petit bouton ×1 « Contrats » 72×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×9 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×15 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · vestiaire-Groupe : textes tronqués 0
+paysage · vestiaire-Groupe : zone défilante 57 % de la hauteur
+## paysage-vestiaire-Bureau · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 12 · textes 29 · < 12 sp : 26 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Bureau » 66×33 dp
+   petit bouton ×1 « Entraînement » 98×33 dp
+   petit bouton ×1 « Humeur » 69×33 dp
+   petit bouton ×1 « Groupe » 66×33 dp
+   petit bouton ×1 « Presse » 63×33 dp
+   petit bouton ×1 « Contrats » 72×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×9 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « Le staff médical travaille à flux tendu. »
+   petit texte ×4 [unity-text-element.unity-label 11.3 sp] ex. « Le Courrier du Stade »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · vestiaire-Bureau : textes tronqués 0
+paysage · vestiaire-Bureau : zone défilante 57 % de la hauteur
+## paysage-vestiaire-Contrats · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 12 · textes 31 · < 12 sp : 27 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Bureau » 64×33 dp
+   petit bouton ×1 « Entraînement » 98×33 dp
+   petit bouton ×1 « Humeur » 69×33 dp
+   petit bouton ×1 « Groupe » 66×33 dp
+   petit bouton ×1 « Presse » 63×33 dp
+   petit bouton ×1 « Contrats » 74×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×9 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×15 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · vestiaire-Contrats : textes tronqués 0
+paysage · vestiaire-Contrats : zone défilante 57 % de la hauteur
+## paysage-vestiaire-Presse · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 20 · < 48 dp : 13 · textes 31 · < 12 sp : 27 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Bureau » 64×33 dp
+   petit bouton ×1 « Entraînement » 98×33 dp
+   petit bouton ×1 « Humeur » 69×33 dp
+   petit bouton ×1 « Groupe » 66×33 dp
+   petit bouton ×1 « Presse » 64×33 dp
+   petit bouton ×1 « Contrats » 72×33 dp
+   petit bouton ×1 « Ouvrir la salle de presse » 850×36 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×10 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « Cinq réponses sont possibles à chaque question … »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×13 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · vestiaire-Presse : textes tronqués 0
+paysage · vestiaire-Presse : zone défilante 57 % de la hauteur
+## paysage-staff · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 13 · < 48 dp : 6 · textes 26 · < 12 sp : 19 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×3 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Poste vacant : embauchez un responsable pour ré… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · staff : textes tronqués 0
+paysage · staff : zone défilante 73 % de la hauteur
+## paysage-staff-recruteur · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 14 · < 48 dp : 7 · textes 26 · < 12 sp : 20 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Rechercher » 850×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Poste vacant : embauchez un responsable pour ré… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · staff-recruteur : textes tronqués 0
+paysage · staff-recruteur : zone défilante 73 % de la hauteur
+## paysage-staff-delegation · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 14 · < 48 dp : 7 · textes 26 · < 12 sp : 20 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Rechercher » 850×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Poste vacant : embauchez un responsable pour ré… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · staff-delegation : textes tronqués 0
+paysage · staff-delegation : zone défilante 73 % de la hauteur
+## paysage-staff-suivi · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 14 · < 48 dp : 7 · textes 26 · < 12 sp : 20 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Rechercher » 850×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Poste vacant : embauchez un responsable pour ré… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Staff médical · Jeffrey de Lange • blessure »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · staff-suivi : textes tronqués 0
+paysage · staff-suivi : zone défilante 73 % de la hauteur
+## paysage-sante · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 14 · < 48 dp : 7 · textes 28 · < 12 sp : 22 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Consulter / décider » 822×33 dp
+   petit bouton ×1 « Lire / agir » 77×36 dp
+   petit bouton ×1 « × » 36×36 dp
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « 3 dossier(s) actif(s) · Pôle médical niveau 2 »
+   petit texte ×3 [unity-text-element.unity-label 11.3 sp] ex. « 6 j estimés »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · sante : textes tronqués 0
+paysage · sante : zone défilante 73 % de la hauteur
+## paysage-sante-dossier · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 15 · < 48 dp : 8 · textes 34 · < 12 sp : 24 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Consulter / décider » 822×33 dp
+   petit bouton ×1 « Fermer » 64×33 dp
+   petit bouton ×1 « Soins conservateurs » 557×33 dp
+   petit bouton ×1 « Demander la prise en charge antalgique » 557×33 dp
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « 3 dossier(s) actif(s) · Pôle médical niveau 2 »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « 6 j estimés »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
