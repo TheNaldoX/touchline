@@ -161,7 +161,6 @@
   <ExcludedTest Include="KeeperShuffleTests.cs" />
   <ExcludedTest Include="KickDistanceLeanTests.cs" />
   <ExcludedTest Include="LocomotionSwingClearanceTests.cs" />
-  <ExcludedTest Include="MatchLogoTests.cs" />
   <ExcludedTest Include="PlayerExchangeTests.cs" />
   <ExcludedTest Include="PlayerVarietyTests.cs" />
   <ExcludedTest Include="RefereeMovementTests.cs" />
