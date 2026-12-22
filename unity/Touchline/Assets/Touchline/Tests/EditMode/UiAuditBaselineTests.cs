@@ -30,5 +30,10 @@ namespace Touchline.Tests
             Assert.LessOrEqual(entries,MaxEntries,"La baseline d'audit a grandi : corriger les écrans plutôt que d'ajouter des exceptions.");
             Assert.LessOrEqual(total,MaxTotalCount,"Le nombre de constats tolérés a augmenté.");
         }
+        [Test] public void RealFoldGetsSideMenuAtBothInterfaceSizes()
+        {
+            foreach(var size in new[]{0,1}){float scale=InterfaceViewport.Scale(2448,1848,size);
+                Assert.IsTrue(InterfaceViewport.WideLayout(2448/scale,1848/scale),"Fold déplié sans menu latéral à la taille d'interface "+size);}
+        }
     }
 }

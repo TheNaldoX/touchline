@@ -38,6 +38,11 @@ namespace Touchline.Editor
 
         static bool IsAudit=>Path.GetFileName(Output).StartsWith("ui-audit",StringComparison.Ordinal);
 
+        // Rendu à demi-résolution (rendu logiciel environ quatre fois plus rapide) : la mise en page en unités d'interface est
+        // identique, car InterfaceViewport met l'échelle à proportion de la largeur ; la conversion en dp en tient compte.
+        const float AuditRenderScale=.5f;
+        static void AuditResize(int width,int height)=>Resize(Mathf.RoundToInt(width*AuditRenderScale),Mathf.RoundToInt(height*AuditRenderScale));
+
         static void Safe(string label,Action action){try{action();}catch(Exception e){var inner=e is TargetInvocationException t&&t.InnerException!=null?t.InnerException:e;auditErrors.Add(label+" : "+inner.GetType().Name+" "+inner.Message);}}
         static void Submit(VisualElement button){using(var e=NavigationSubmitEvent.GetPooled()){e.target=button;button.SendEvent(e);}}
 
@@ -59,7 +64,7 @@ namespace Touchline.Editor
                 messageId=c.life.messages.Count>0?c.life.messages.Last().id:0;});});
             // Phase 1 : pages, onglets, fenêtres, menu de lancement, pour chaque format.
             foreach(var f in formats){var format=f;
-                list.Add(()=>Safe("redimensionner "+format.tag,()=>{auditFormatsRun.Add(format.tag);PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Club");}));
+                list.Add(()=>Safe("redimensionner "+format.tag,()=>{auditFormatsRun.Add(format.tag);PlayerPrefs.SetInt("interface-size",format.size);AuditResize(format.width,format.height);Call("Navigate","Club");}));
                 list.Add(()=>{});
                 foreach(var page in MenuCatalog.AllPages){var id=page;if(id=="Tactique")continue; // exclu : traité par un autre chantier
                     AuditScene(list,format.tag,id=="Club"?"Accueil":id=="Match"?"Match (avant-match)":MenuCatalog.Label(id),()=>Call("Navigate",id),"page");}
@@ -85,12 +90,12 @@ namespace Touchline.Editor
             }
             // Phase 2 : démarrage d'un match de carrière (une fois), puis Phase 3 : écrans du match pour chaque format.
             var first=formats[0];
-            list.Add(()=>Safe("démarrage du match",()=>{PlayerPrefs.SetInt("interface-size",first.size);Resize(first.width,first.height);App.Career.life.day=App.Career.life.nextFixture;Call("Navigate","Match");}));
+            list.Add(()=>Safe("démarrage du match",()=>{PlayerPrefs.SetInt("interface-size",first.size);AuditResize(first.width,first.height);App.Career.life.day=App.Career.life.nextFixture;Call("Navigate","Match");}));
             list.Add(()=>Safe("entrer sur le terrain",()=>Click("Entrer sur le terrain")));
             list.Add(()=>Safe("coup d'envoi",()=>{if(Root.Q<Button>("prematch-kickoff")!=null)Click("prematch-kickoff");}));
             list.Add(()=>{});list.Add(()=>{});list.Add(()=>{});
             foreach(var f in formats){var format=f;
-                list.Add(()=>Safe("redimensionner "+format.tag,()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Match");}));
+                list.Add(()=>Safe("redimensionner "+format.tag,()=>{PlayerPrefs.SetInt("interface-size",format.size);AuditResize(format.width,format.height);Call("Navigate","Match");}));
                 list.Add(()=>Safe("pause",()=>{var arena=Arena;if(arena!=null)arena.Paused=true;}));
                 AuditScene(list,format.tag,"Match en direct (pause)",()=>{},"page",false);
                 AuditScene(list,format.tag,"Match > Consignes rapides",()=>Call("MatchInstructionPanel"),"modal",false);
@@ -105,7 +110,7 @@ namespace Touchline.Editor
             // Fin de match : analyse d'après-match (essai ; absent du rapport si la simulation ne peut pas être terminée).
             list.Add(()=>Safe("fin de match",()=>{var arena=Arena;if(arena!=null){arena.Simulation.PlayToEnd();}}));
             foreach(var f in formats){var format=f;
-                list.Add(()=>Safe("redimensionner "+format.tag,()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Match");}));
+                list.Add(()=>Safe("redimensionner "+format.tag,()=>{PlayerPrefs.SetInt("interface-size",format.size);AuditResize(format.width,format.height);Call("Navigate","Match");}));
                 AuditScene(list,format.tag,"Match terminé (analyse)",()=>{},"page",true);
             }
             return list;
@@ -200,7 +205,7 @@ namespace Touchline.Editor
         static void AuditShot(string format,string screen,string kind)
         {
             var c=CultureInfo.InvariantCulture;var root=Root;var scope=AuditScope();var screenRect=root.worldBound;float H=screenRect.height,W=screenRect.width;
-            float dp=Document.panelSettings.scale/DevicePixelsPerDp;auditScreens.Add(format+"|"+screen);
+            float dp=Document.panelSettings.scale/(DevicePixelsPerDp*AuditRenderScale);auditScreens.Add(format+"|"+screen);
             var texts=scope.Query<TextElement>().ToList().Where(t=>Visible(t)&&!string.IsNullOrWhiteSpace(t.text)).Select(t=>(t,r:Clipped(t))).Where(x=>x.r.width>2&&x.r.height>2).ToList();
             var extents=new List<(TextElement t,Rect box)>();int truncatedCount=0;var truncatedExamples=new List<string>();
             foreach(var x in texts){var box=TextExtent(x.t,out bool trunc);box=Inter(box,x.r);if(box.width>1&&box.height>1)extents.Add((x.t,box));
@@ -269,7 +274,7 @@ namespace Touchline.Editor
         // Vignette JPG à demi-résolution (lisible, légère : un film complet compte environ 150 images).
         static void AuditJpg(string path)
         {
-            var half=RenderTexture.GetTemporary(Mathf.Max(8,target.width/2),Mathf.Max(8,target.height/2),0);Graphics.Blit(target,half);
+            var half=RenderTexture.GetTemporary(target.width,target.height,0);Graphics.Blit(target,half);
             var previous=RenderTexture.active;RenderTexture.active=half;var image=new Texture2D(half.width,half.height,TextureFormat.RGB24,false);
             image.ReadPixels(new Rect(0,0,half.width,half.height),0,0);image.Apply();File.WriteAllBytes(path,image.EncodeToJPG(72));
             UnityEngine.Object.Destroy(image);RenderTexture.active=previous;RenderTexture.ReleaseTemporary(half);
