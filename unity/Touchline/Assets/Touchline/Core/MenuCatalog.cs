@@ -26,7 +26,7 @@ namespace Touchline.Core
         // Libellé du menu (maquettes validées) ; l'identifiant de page reste inchangé.
         public static string Label(string id)=>id switch
         {
-            "Club"=>"Accueil","Messages"=>"Boîte de réception","Formation"=>"Centre de formation","Finances"=>"Finances & partenaires",
+            "Club"=>"Accueil","Messages"=>"Messages","Recrutement"=>"Mercato","Formation"=>"Centre de formation","Finances"=>"Finances & partenaires",
             "Coulisses"=>"Zone grise","Staff et délégation"=>"Staff & délégation",_=>id
         };
         // Libellé court de la barre du bas.

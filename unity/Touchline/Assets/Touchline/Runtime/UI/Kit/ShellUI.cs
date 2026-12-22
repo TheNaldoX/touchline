@@ -36,7 +36,7 @@ namespace Touchline
         void ShellNavigation(VisualElement nav)
         {
             if(shellPlan.rail&&!shellPlan.shortHeight){var logo=ClubLogo(Career.club);if(logo!=null){var crest=new Image{image=logo,scaleMode=ScaleMode.ScaleToFit,pickingMode=PickingMode.Ignore};crest.AddToClassList("kit-nav-crest");nav.Add(crest);}}
-            var tabs=shellPlan.rail?MenuCatalog.RailTabs:MenuCatalog.BottomTabs;string active=MenuCatalog.ActiveTab(page,tabs);
+            var tabs=shellPlan.rail?MenuCatalog.RailTabs:MenuCatalog.BottomTabs;string active=!shellPlan.rail&&page=="Messages"?null:MenuCatalog.ActiveTab(page,tabs); // plié : les messages sont dans l’en-tête
             foreach(var item in tabs){var id=item;var b=Button(nav,"",()=>{if(id==MenuCatalog.More)MoreMenu();else Navigate(id);});b.name="manager-nav-"+id;b.AddToClassList("kit-nav-item");b.EnableInClassList("active",id==active);b.tooltip=id==MenuCatalog.More?"Tous les menus et recherche":DirectoryHint(id);
                 b.Add(new KitIcon(id));Text(b,MenuCatalog.TabLabel(id),"kit-nav-label").pickingMode=PickingMode.Ignore;
                 int count=id==MenuCatalog.More?NavigationBadge("Santé"):NavigationBadge(id);if(id=="Messages")b.EnableInClassList("unread-nav",count>0);KitCount(b,count);}
@@ -47,7 +47,7 @@ namespace Touchline
             if(shellPlan.rail){var forward=KitIconButton(header,"forward",()=>HistoryStep(true),"history-forward","Écran suivant");forward.SetEnabled(forwardPages.Count>0);}
             var copy=new VisualElement();copy.AddToClassList("kit-title");header.Add(copy);
             Text(copy,MenuCatalog.Label(page),"kit-title-text").name="page-title";
-            Text(copy,page=="Club"?HomeDateLine(Career.NextFixture()):Career.Date.ToString(shellPlan.rail?"dddd d MMMM yyyy":"ddd d MMM",French)+" · "+Own.name,"kit-title-meta").AddToClassList("date-label");
+            Text(copy,!shellPlan.rail?Career.Date.ToString("ddd d MMM",French):page=="Club"?HomeDateLine(Career.NextFixture()):Career.Date.ToString("dddd d MMMM yyyy",French)+" · "+Own.name,"kit-title-meta").AddToClassList("date-label");
             KitIconButton(header,"search",GlobalSearch,"header-search","Chercher un joueur, un club ou un menu");
             if(!shellPlan.rail){int unread=Career.life.messages.Count(m=>!m.read);var inbox=KitIconButton(header,"Messages",()=>Navigate("Messages"),"manager-nav-Messages",unread+" message(s) non lu(s)");inbox.EnableInClassList("active",page=="Messages");inbox.EnableInClassList("unread-nav",unread>0);KitCount(inbox,unread);}
             // L'action principale dit ce qu'elle fait : un jour de match, « Continuer » ne pouvait que refuser d'avancer.

@@ -42,7 +42,7 @@ namespace Touchline
         void Squad()
         {
             var title=Row(content,"squad-title");Heading(title,"Votre effectif");var actions=Row(title,"squad-title-actions");Button(actions,"Comparer",()=>ComparePlayer(squadSelected??Lineup[0])).name="squad-compare";Button(actions,"Préparer le onze",()=>Navigate("Tactique")).AddToClassList("primary");
-            var squad=Database.Squad(Career.club);var summary=Text(content,"","muted");summary.name="squad-summary";SquadOverviewStrip(squad);
+            var squad=Database.Squad(Career.club);var summary=Text(title,"","muted");summary.name="squad-summary";summary.PlaceBehind(actions);SquadOverviewStrip(squad);
             var searchField=new TextField("Rechercher"){value=search,name="squad-search"};searchField.AddToClassList("squad-search");content.Add(searchField);
             var filters=Row(content,"squad-filters");
             var position=new DropdownField(new List<string>{"Tous postes","GB","DEF","MIL","ATT"},squadPosition){name="squad-position",tooltip="Filtrer les postes",formatListItemCallback=FrenchFootballPositions.Label,formatSelectedValueCallback=FrenchFootballPositions.Label};filters.Add(position);
@@ -78,15 +78,16 @@ namespace Touchline
             pane.Clear();var p=Database.Find(id);if(p==null)return;
             Text(pane,p.name,"section-title");Text(pane,"N° "+p.number+" · "+p.age+" ans","muted");var roles=Text(pane,"Postes : "+FrenchFootballPositions.CompactList(p.positions??new[]{p.position}),"muted");roles.name="squad-detail-positions";roles.style.whiteSpace=WhiteSpace.Normal;
             Text(pane,SquadStatus(p)+" · condition "+PlayerFitness(p).ToString("0")+" % · moral "+p.morale.ToString("0")+" %",SquadAvailable(p)?"squad-detail-status":"status-warning");
-            var facts=Row(pane,"squad-detail-facts");
-            void Fact(string label,string value){var c=new VisualElement();c.AddToClassList("squad-detail-fact");Text(c,label,"eyebrow");Text(c,value,"squad-detail-value");facts.Add(c);}
-            Fact("VALEUR",Money(p.value));Fact("SALAIRE / MOIS",Money(Core.Career.MonthlySalary(p.wage)));if(!string.IsNullOrEmpty(p.contractUntil))Fact("CONTRAT",p.contractUntil);
-            var line=Career.PlayerStatHistory(id).LastOrDefault();var noted=SquadNote(id);
-            Text(pane,line==null?"Aucun match officiel enregistré.":"Saison "+line.season+" : "+line.apps+" match(s) · "+line.goals+" but(s) · "+line.assists+" passe(s) décisive(s) · note "+line.Rating.ToString("0.0",French)+(noted==null?"":" · dernière note "+noted.Value.last.ToString("0.0",French)),"muted");
+            // Actions juste sous le nom : visibles sans défiler, quelle que soit la hauteur du volet.
             var buttons=Row(pane,"squad-detail-actions");
             Button(buttons,"Fiche complète",()=>PlayerProfile(id)).AddToClassList("primary");
             Button(buttons,"Comparer",()=>ComparePlayer(id));
             var star=Button(buttons,Career.IsFavourite(id)?"★ Favori":"☆ Épingler",null);star.clicked+=()=>{ToggleFavouriteUI(id);star.text=Career.IsFavourite(id)?"★ Favori":"☆ Épingler";};star.name="squad-detail-favourite";
+            var facts=Row(pane,"squad-detail-facts");
+            void Fact(string label,string value){var c=new VisualElement();c.AddToClassList("squad-detail-fact");Text(c,label,"eyebrow");Text(c,value,"squad-detail-value");facts.Add(c);}
+            Fact("VALEUR",Money(p.value));Fact("SALAIRE / MOIS",Money(Core.Career.MonthlySalary(p.wage)));if(!string.IsNullOrEmpty(p.contractUntil))Fact("CONTRAT",DateTime.TryParse(p.contractUntil,CultureInfo.InvariantCulture,DateTimeStyles.None,out var until)?until.ToString("d MMM yyyy",French):p.contractUntil);
+            var line=Career.PlayerStatHistory(id).LastOrDefault();var noted=SquadNote(id);
+            Text(pane,line==null?"Aucun match officiel enregistré.":"Saison "+line.season+" : "+line.apps+" match(s) · "+line.goals+" but(s) · "+line.assists+" passe(s) décisive(s) · note "+line.Rating.ToString("0.0",French)+(noted==null?"":" · dernière note "+noted.Value.last.ToString("0.0",French)),"muted");
         }
         // Épingle ou retire un joueur, enregistre et confirme par un toast ; ne reconstruit pas l'écran.
         void ToggleFavouriteUI(string id)

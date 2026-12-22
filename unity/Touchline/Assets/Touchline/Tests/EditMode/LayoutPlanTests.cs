@@ -16,7 +16,7 @@ namespace Touchline.Tests
         }
         [Test] public void TitleShownByTheShellIsNotRepeated()
         {
-            Assert.IsTrue(PageTitles.Repeats("Finances & partenaires","Finances"));Assert.IsTrue(PageTitles.Repeats("Effectif","Votre effectif"));Assert.IsTrue(PageTitles.Repeats("Boîte de réception","Messagerie"));
+            Assert.IsTrue(PageTitles.Repeats("Finances & partenaires","Finances"));Assert.IsTrue(PageTitles.Repeats("Effectif","Votre effectif"));Assert.IsTrue(PageTitles.Repeats(MenuCatalog.Label("Messages"),"Messagerie")&&PageTitles.Repeats(MenuCatalog.Label("Recrutement"),"Recrutement"));
             Assert.IsFalse(PageTitles.Repeats("Formation","La relève"));Assert.IsFalse(PageTitles.Repeats("Calendrier","Calendrier de la préparation d’été"));Assert.IsFalse(PageTitles.Repeats("Santé",""));
         }
         [Test] public void UrgentTasksAreAlwaysShownFirst()
@@ -31,6 +31,7 @@ namespace Touchline.Tests
         {
             Assert.IsTrue(MenuCatalog.RailTabs.Where(t=>t!=MenuCatalog.More).All(t=>MenuCatalog.AllPages.Contains(t)));
             Assert.AreEqual("Tactique",MenuCatalog.ActiveTab("Tactique",MenuCatalog.RailTabs));Assert.AreEqual(MenuCatalog.More,MenuCatalog.ActiveTab("Finances",MenuCatalog.RailTabs));
+            foreach(var id in MenuCatalog.RailTabs.Where(t=>t!=MenuCatalog.More))Assert.AreEqual(MenuCatalog.TabLabel(id),MenuCatalog.Label(id),"un même écran porte un seul nom");
         }
     }
 }

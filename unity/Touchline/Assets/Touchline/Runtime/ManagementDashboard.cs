@@ -183,7 +183,6 @@ namespace Touchline
             int unread=Career.life.messages.Count(m=>!m.read);
             var nav=root.Q<Button>("manager-nav-Messages");
             if(nav!=null){nav.EnableInClassList("unread-nav",unread>0);nav.tooltip=unread+" message(s) non lu(s)";var badge=nav.Q<Label>(className:"manager-nav-badge");if(badge!=null){badge.text=unread>99?"99+":unread.ToString();badge.style.display=unread>0?DisplayStyle.Flex:DisplayStyle.None;}}
-            var header=root.Q<Button>("header-inbox");if(header!=null){header.text="Boîte de réception · "+unread;header.EnableInClassList("tl-unread",unread>0);}
             var inbox=root.Q<Button>("manager-inbox-open");if(inbox!=null)inbox.text="Messagerie · "+unread+" non lu(s)";
             foreach(var msg in Career.life.messages.AsEnumerable().Reverse().Take(3)){var meta=root.Q<Label>("manager-message-meta-"+msg.id);if(meta!=null)meta.text=Touchline.Core.Career.Epoch.AddDays(msg.day).ToString("dd MMM",French)+" · "+msg.sender+(msg.read?"":" · NON LU");}
         }
@@ -259,7 +258,7 @@ namespace Touchline
             var promises=life.players.Where(p=>p.promiseUntil>=life.day&&!Career.PlayerPromiseFulfilled(p.id)).OrderBy(p=>p.promiseUntil).ToArray();if(promises.Length>0)Decision("Engagements de temps de jeu",promises.Length+" promesse(s) · première échéance "+AgreementDate(promises[0].promiseUntil),"Messages","promises",promises[0].promiseUntil<=life.day+7,()=>Conversation(promises[0].id));
             var stories=Career.OpenStories().OrderBy(e=>e.due).ToArray();if(stories.Length>0)Decision(stories[0].title+(stories.Length>1?" · +"+(stories.Length-1):""),"Réponse attendue avant le "+Touchline.Core.Career.Epoch.AddDays(stories[0].due).ToString("dd MMM",French),"Messages","story",stories[0].kind=="ultimatum"||stories[0].due-life.day<=1);
             int unread=life.messages.Count(m=>!m.read);
-            if(unread>0){var latest=life.messages.LastOrDefault(m=>!m.read);Decision("Boîte de réception · "+unread+" non lu(s)",latest==null?"Messages du staff et des joueurs":latest.sender+" · "+latest.subject,"Messages","inbox",false,null,ToneBlue);}
+            if(unread>0){var latest=life.messages.LastOrDefault(m=>!m.read);Decision(unread==1?"1 message non lu":unread+" messages non lus",latest==null?"Messages du staff et des joueurs":latest.sender+" · "+latest.subject,"Messages","inbox",false,null,ToneBlue);}
             var injured=life.players.Select(p=>Career.Injury(p.id)).Where(c=>c!=null&&Database.Find(c.player)?.team==Career.club).OrderBy(c=>c.remaining).ToArray();
             if(injured.Length>0)Decision(injured.Length+(injured.Length>1?" joueurs blessés":" joueur blessé"),"Retour estimé : "+string.Join(", ",injured.Take(3).Select(c=>c.remaining+" j"))+(injured.Length>3?"…":""),"Santé","injuries",false,null,ToneRed);
             var expiring=ExpiringContracts().OrderBy(c=>c.until).ToArray();

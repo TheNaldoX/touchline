@@ -34,7 +34,7 @@ namespace Touchline.Core
         public static bool Repeats(string page,string heading)
         {
             string a=(page??"").Trim().ToLowerInvariant(),b=(heading??"").Trim().ToLowerInvariant();if(a.Length==0||b.Length==0)return false;
-            if(a=="boîte de réception"&&b=="messagerie")return true;
+            if(a=="messages"&&b=="messagerie"||a=="mercato"&&b=="recrutement")return true;
             return a.Contains(b)||b.Contains(a)&&b.Length<=a.Length+ExtraLetters;
         }
     }

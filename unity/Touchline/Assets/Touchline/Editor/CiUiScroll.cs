@@ -29,10 +29,11 @@ namespace Touchline.Editor
             var pages=new (string label,string page,string field,object tab)[]{("Marché","Recrutement","recruitmentTab","Marché"),("Synthèse du recrutement","Recrutement","recruitmentTab","Synthèse"),("Effectif","Effectif",null,null),("Boîte de réception","Messages",null,null),
                 ("Calendrier","Calendrier","calendarTab","Calendrier"),("Finances","Finances","financeTab","Budget"),("Partenaires","Finances","financeTab","Partenaires"),("Centre des données","Données",null,null)};
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);for(int i=0;i<30;i++)c.Mail("Contact "+i,"Sujet "+i,"Message de contrôle du défilement.",squad[i%squad.Count].id,"info");});
-            foreach(var f in UxFormats.Where(x=>!x.tag.StartsWith("deplie-2212"))){var format=f;
+            bool views=Path.GetFileName(Output).Contains("-vues"); // film/ui-refonte-vues-N : captures et contrôles communs seulement, deux fois plus court
+            foreach(var f in UxFormats.Where(x=>!x.tag.StartsWith("deplie-2212")&&(!views||x.tag=="deplie-petite"||x.tag=="plie"))){var format=f;
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);ResizeHalf(format.width,format.height);Call("Navigate","Club");});list.Add(()=>{});
                 // Écrans un par un : le format du propriétaire et le plié ; les autres formats passent les contrôles communs plus bas.
-                foreach(var p in format.tag=="deplie-petite"||format.tag=="plie"?pages:pages.Take(0)){var target=p;float wanted=0;bool scrollable=false;string where=format.tag+" · "+target.label;
+                foreach(var p in !views&&(format.tag=="deplie-petite"||format.tag=="plie")?pages:pages.Take(0)){var target=p;float wanted=0;bool scrollable=false;string where=format.tag+" · "+target.label;
                     void Check(string moment){if(!scrollable)return;var s=MainScroll();if(s==null)throw new Exception(where+" : liste absente "+moment);checks++;
                         if(Mathf.Abs(s.scrollOffset.y-wanted)>ScrollTolerance)throw new Exception(where+" : position "+s.scrollOffset.y+" au lieu de "+wanted+" "+moment);}
                     list.Add(()=>{if(target.field!=null)SetField(target.field,target.tab);Call("Navigate",target.page);});
@@ -69,7 +70,7 @@ namespace Touchline.Editor
             return list;
         }
 
-        // film/ui-refonte-N : coquille, accueil et écrans existants dans la coquille, aux quatre formats réels.
+        // film/ui-refonte-N (ou ui-refonte-vues-N) : coquille, accueil et écrans existants dans la coquille, aux quatre formats réels.
         const float MinContentShare=.70f;
         static List<Action> BuildRefonteSteps()
         {
@@ -100,6 +101,9 @@ namespace Touchline.Editor
             if(share<MinContentShare)problems.Add("contenu "+(share*100).ToString("0")+" % de la hauteur");
             foreach(var b in Root.Q(className:"kit-nav").Query<Button>().ToList().Concat(Root.Q(className:"kit-header").Query<Button>().ToList())){var r=b.worldBound;if(r.width<44||r.height<44||r.xMin<-1||r.yMin<-1||r.xMax>screen.xMax+1||r.yMax>screen.yMax+1)problems.Add("bouton "+b.name+" "+r);}
             string title=Root.Q<Label>("page-title").text;if(content.Query<Label>(className:"heading").ToList().Any(h=>Visible(h)&&PageTitles.Repeats(title,h.text)))problems.Add("titre en double");
+            // Une carte écrasée superpose ses lignes : chaque tâche et chaque ligne doit tenir dans sa carte.
+            if(content.Q(className:"kit-home-top")!=null)foreach(var card in content.Query<VisualElement>(className:"tl-card").ToList().Where(Visible))foreach(var child in card.Children().Where(Visible))if(child.worldBound.yMax>card.worldBound.yMax+2||child.worldBound.height<8){problems.Add("carte écrasée "+card.name);break;}
+            if(content.Q(className:"kit-home-top")!=null){var task=content.Query(className:"kit-task").ToList().FirstOrDefault();if(task!=null&&(task.worldBound.height<44||task.worldBound.yMax>content.worldBound.yMax+1))problems.Add("première tâche non visible");}
             audit.AppendLine(where+" : contenu "+(share*100).ToString("0")+" %"+(problems.Count==0?"":" · "+string.Join(" ; ",problems)));
             if(problems.Count>0)throw new Exception(where+" : "+string.Join(" ; ",problems));
         }

@@ -63,10 +63,15 @@
 .app .kit-main > .manager-notification .eyebrow, .app .kit-main > .manager-notification .muted { display: none; }
 .app .kit-main > .manager-notification > Button { min-height: 48px; min-width: 48px; }
 
+.app .squad-title { flex-wrap: nowrap; align-items: center; }
+.app .squad-title > .muted { flex-grow: 1; flex-shrink: 1; flex-basis: 0; white-space: normal; margin: 0 8px 0 4px; }
+.narrow .squad-title-actions { width: auto; margin-bottom: 0; }
+.narrow .squad-title-actions > Button { flex-grow: 0; }
+
 /* ---------- Accueil ---------- */
 .kit-home-top { flex-direction: row; align-items: flex-start; }
 .kit-home-top > .kit-pane-list, .kit-home-top > .kit-pane-detail { flex-grow: 1; }
-.app .tl-home .kit-home-top .tl-card { width: 100%; min-width: 0; flex-grow: 0; padding: 12px; margin: 0 0 12px 0; }
+.app .tl-home .kit-home-top .tl-card { width: 100%; min-width: 0; flex-basis: auto; flex-grow: 0; flex-shrink: 0; padding: 12px; margin: 0 0 12px 0; }
 .kit-pane-detail .tl-team, .kit-pane-detail .tl-team-away { flex-direction: column; width: 40%; }
 .kit-pane-detail .tl-team-copy, .kit-pane-detail .tl-team-away .tl-team-copy { margin: 4px 0 0 0; align-items: center; }
 .kit-pane-detail .tl-team-name, .kit-pane-detail .tl-team-sub, .kit-pane-detail .tl-team-away .tl-team-name, .kit-pane-detail .tl-team-away .tl-team-sub { -unity-text-align: upper-center; }
