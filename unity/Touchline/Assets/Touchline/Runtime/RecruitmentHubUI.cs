@@ -55,14 +55,14 @@ namespace Touchline
                 HubAction(actions,"Chercher","recruit-hub-search-"+need.role,()=>OpenRecruitmentMarket(need.searchRole));
                 var mission=HubAction(actions,"Mission ciblée","recruit-hub-mission-"+need.role,()=>{ResetRecruitmentCriteria();recruitRole=need.searchRole;NewScoutingMission();});mission.SetEnabled(Career.Staff("scout").wage>0);
             }
-            if(overview.needs.Count>3)HubAction(needs,recruitmentAllNeeds?"Réduire la liste":"Tous les postes ("+overview.needs.Count+")","recruit-hub-all-needs",()=>{recruitmentAllNeeds=!recruitmentAllNeeds;Build();});
+            if(overview.needs.Count>3)HubAction(needs,recruitmentAllNeeds?"Réduire la liste":"Tous les postes ("+overview.needs.Count+")","recruit-hub-all-needs",()=>{recruitmentAllNeeds=!recruitmentAllNeeds;RefreshRecruitZone();});
             HubAction(needs,"Vérifier ma composition","recruit-hub-tactics",()=>Navigate("Tactique"));
 
             var decisions=Card(columns,"recruit-hub-section");decisions.AddToClassList("tl-card");decisions.name="recruit-hub-decisions";
             Text(decisions,"Candidats de votre cellule","section-title");
             Text(decisions,"Pistes issues de la connaissance du club. Une estimation de niveau n’est pas une garantie de réussite.","recruit-hub-note");
             var roles=ScoutingRoles();var filter=new DropdownField("Poste",roles,recruitmentRecommendationRole){name="recruit-hub-candidate-role",formatListItemCallback=FrenchFootballPositions.Label,formatSelectedValueCallback=FrenchFootballPositions.Label};decisions.Add(filter);
-            filter.RegisterValueChangedCallback(e=>{recruitmentRecommendationRole=e.newValue;Build();});
+            filter.RegisterValueChangedCallback(e=>{recruitmentRecommendationRole=e.newValue;RefreshRecruitZone();});
             var recommendations=Career.RecruitmentRecommendations(Database,recruitmentRecommendationRole,4);
             if(recommendations.Count==0)
             {
