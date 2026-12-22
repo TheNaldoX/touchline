@@ -71,13 +71,16 @@ namespace Touchline
 
         // Composition : le terrain prend toute la hauteur de la page ; titre, système, onglets passent en tête de la colonne de droite.
         // La rangée d'accès rapide du bas est masquée : elle prenait la place du terrain.
+        const float TacShortSide=560f; // unités UI : en dessous, l'écran est un téléphone en paysage
         void CompositionFullHeight(VisualElement side)
         {
             var quick=root.Q("quick-bar");if(quick!=null)quick.style.display=DisplayStyle.None;
             if(root.ClassListContains("narrow"))return;
             var workspace=content.Q(className:"tac-workspace");if(workspace==null)return;
             workspace.AddToClassList("tac-composition");
-            int index=0;foreach(var above in content.Children().TakeWhile(c=>c!=workspace).ToList())((ScrollView)side).Insert(index++,above);
+            int index=0;foreach(var above in content.Children().TakeWhile(c=>c!=workspace).ToList()){
+                // Téléphone en paysage (très peu de hauteur) : le système et la mentalité passent après les remplaçants.
+                if(root.resolvedStyle.height<TacShortSide&&above.ClassListContains("tac-head"))((ScrollView)side).Add(above);else((ScrollView)side).Insert(index++,above);}
         }
 
         // Résumé d'une ligne du onze : remplace le bandeau de cinq statistiques sur la composition.
@@ -163,7 +166,7 @@ namespace Touchline
             float pw=Mathf.Min(w,h*TacPitchAspect),ph=pw/TacPitchAspect;
             if(Mathf.Abs(pitch.resolvedStyle.width-pw)>.5f||Mathf.Abs(pitch.resolvedStyle.height-ph)>.5f){pitch.style.width=pw;pitch.style.height=ph;}
             ScaleTacticalChips(pw);
-            holder.schedule.Execute(ResolveTacticalLabelOverlaps).StartingIn(TacLabelLayoutDelay);
+            holder.schedule.Execute(ResolveTacticalLabelOverlaps).StartingIn(TacLabelLayoutDelay);holder.schedule.Execute(ResolveTacticalLabelOverlaps).StartingIn(TacLabelLayoutDelay*5);
         }
         // Ronds et noms suivent la taille du terrain : lisibles sur un grand écran, sans déborder sur un petit.
         const float TacDotShare=.085f,TacDotMin=30f,TacDotMax=60f,TacNameShare=.026f,TacNameMin=11f,TacNameMax=17f,TacChipWidthFactor=2.6f; // part de la largeur du terrain ; bornes (unités UI) ; largeur du nom en diamètres de rond
@@ -178,16 +181,16 @@ namespace Touchline
         }
         // Deux noms voisins ne se chevauchent jamais : chacun est raccourci (points de suspension) à la moitié de la distance qui les sépare.
         const float TacLabelGap=3f,TacLabelMinWidth=28f; // marge entre deux noms ; largeur minimale d'un nom raccourci (unités UI)
+        // La largeur de chaque nom est bornée par la distance au voisin de la même ligne (positions des ronds, indépendantes du texte).
         void ResolveTacticalLabelOverlaps()
         {
-            var labels=tacticalTokens.Where(t=>t!=null&&t.panel!=null).Select(t=>t.Q<Label>(className:"tac-name")).Where(l=>l!=null).ToList();
-            foreach(var l in labels)l.style.maxWidth=l.parent.resolvedStyle.width;
-            for(int pass=0;pass<2;pass++)
-            for(int a=0;a<labels.Count;a++)for(int b=a+1;b<labels.Count;b++){
-                var ra=labels[a].worldBound;var rb=labels[b].worldBound;if(!ra.Overlaps(rb))continue;
-                float dx=Mathf.Abs(ra.center.x-rb.center.x),room=Mathf.Max(TacLabelMinWidth,dx-TacLabelGap);
-                if(labels[a].resolvedStyle.maxWidth.value>room)labels[a].style.maxWidth=room;
-                if(labels[b].resolvedStyle.maxWidth.value>room)labels[b].style.maxWidth=room;
+            var chips=tacticalTokens.Where(t=>t!=null&&t.panel!=null&&t.worldBound.width>1).ToList();
+            foreach(var chip in chips){
+                var label=chip.Q<Label>(className:"tac-name");if(label==null)continue;
+                float room=chip.worldBound.width,rowHeight=chip.worldBound.height;
+                foreach(var other in chips){if(other==chip||Mathf.Abs(other.worldBound.center.y-chip.worldBound.center.y)>=rowHeight)continue;
+                    room=Mathf.Min(room,Mathf.Abs(other.worldBound.center.x-chip.worldBound.center.x)-TacLabelGap);}
+                label.style.maxWidth=Mathf.Max(TacLabelMinWidth,room);
             }
         }
 
