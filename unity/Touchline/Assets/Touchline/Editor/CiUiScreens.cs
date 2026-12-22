@@ -86,6 +86,7 @@ namespace Touchline.Editor
         static List<Action> BuildSteps()
         {
             if(FocusedImmersionFilm)return BuildImmersionFilmSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-transferlist",StringComparison.Ordinal))return BuildTransferListSteps();
             if(FocusedTv)return BuildTvIntroSteps();
             if(FocusedMatchBugs)return BuildMatchBugsSteps();
             if(Path.GetFileName(Output).StartsWith("ui-existing-youth-",StringComparison.Ordinal))return BuildExistingYouthSteps();
