@@ -44,7 +44,7 @@ static class P{
   Console.WriteLine($"Base : {db.leagues.Length} ligues, {db.clubs.Length} clubs, {db.players.Length} joueurs ({generatedPlayers} générés en {genWatch.ElapsedMilliseconds} ms)");
   // Comme le jeu : empreinte prise sur la base elle-même, avant que la carrière la modifie.
   SaveBaseline baseline=saveCheck?SaveBaseline.From(db):null;
-  var c=new Career{club=club,saveBaseline=baseline,youthGenerationFromYear=withGenerated?0:Career.ImportedRosterYear+1};c.lineup=Career.Select(db,club,c.tactic);c.EnsureLife(db);
+  var c=new Career{club=club,saveBaseline=baseline,youthGenerationFromYear=withGenerated?0:Career.ImportedRosterYear+1};c.lineup=Career.Select(db,club,c.tactic);if(a.Contains("--listings"))ListingReport.Attach(db,c);c.EnsureLife(db);
   int wsi=Array.IndexOf(a,"--worldseed");if(wsi>=0)c.life.seed=uint.Parse(a[wsi+1]);c.EnsureWorld(db);var startLeague=db.clubs.ToDictionary(x=>x.id,x=>x.league);
   bool national=a.Contains("--national");if(national)NationalReport.Appoint(db,c,club);
   // --world : personne ne dirige le club, l'IA gère tous les effectifs (observation du monde seul).
@@ -54,6 +54,7 @@ static class P{
   if(a.Contains("--savesize")){{var f0=Environment.GetEnvironmentVariable("CALIB_SAVEFILE");if(f0!=null)File.WriteAllText(f0+".start.json",UnityEngine.JsonUtility.ToJson(c));}Console.WriteLine($"Sauvegarde initiale (format Unity) : {UnityEngine.JsonUtility.ToJson(c).Length/1e6:0.0} Mo, rosterChanges : {c.world.rosterChanges.Count}");}
   int ri=Array.IndexOf(a,"--recruit");int recruit=ri>=0?int.Parse(a[ri+1]):-1;
   int injSeen=0;if(a.Contains("--injuries")&&Environment.GetEnvironmentVariable("SEASONSIM_NO_PRONENESS")=="1")foreach(var pl in db.players)pl.injuryProneness=0;
+  bool dayTimes=a.Contains("--daytimes");
   int lastReview=-2;var ledgerSums=new SortedDictionary<string,long>();AccountEntry lastEntry=null;
   var snapshots=new List<Snapshot>{Snap(db,c)};int startYear=c.world.year,matches=0;var sw=System.Diagnostics.Stopwatch.StartNew();
   for(int guard=0;guard<400*seasons+50&&c.world.year<startYear+seasons;guard++){
@@ -62,7 +63,7 @@ static class P{
    if(a.Contains("--depth"))DepthManager.Step(db,c);
    if(a.Contains("--trust")){var o=c.world.boardObjectives?.LastOrDefault(x=>x.club==club);if(o!=null&&o.lastReviewDay!=lastReview){lastReview=o.lastReviewDay;Console.WriteLine($"  Conseil {c.world.year} jour {c.life.day} : rang {o.lastRank}/{o.targetRank} (objectif), effet sportif {o.lastSportingChange:+0.0;-0.0;0}, confiance {c.life.boardTrust:0.0}, joués {o.played}");}}
    if(a.Contains("--ledger"))LedgerTally(c,ledgerSums,ref lastEntry);
-   try{c.AdvanceDay(db);if(national)NationalReport.Sample(db,c);}
+   try{bool win0=c.WindowOpen;long t0=System.Diagnostics.Stopwatch.GetTimestamp();c.AdvanceDay(db);if(dayTimes)DayTimer.Add(win0,(System.Diagnostics.Stopwatch.GetTimestamp()-t0)*1000.0/System.Diagnostics.Stopwatch.Frequency);if(national)NationalReport.Sample(db,c);}
    catch(InvalidOperationException e) when(e.Message.Contains("match de sélection")){c.PlayNationalMatch(db,a.Contains("--nationalengine"),seed++);NationalReport.Matches++;}
    catch(InvalidOperationException e) when(e.Message.Contains("rencontre est prévue")){
      var f=c.NextFixture();if(f==null)throw;c.world.activeFixture=f.id;string opp=f.home==club?f.away:f.home;
@@ -88,6 +89,8 @@ static class P{
   if(snapshots.Last().day!=c.life.day)snapshots.Add(Snap(db,c));
   Console.WriteLine($"{matches} matchs joués par le club, {sw.Elapsed.TotalSeconds:0} s\n");
   FoLine(c);Report(db,c,snapshots);
+  if(dayTimes)DayTimer.Print();
+  if(a.Contains("--listings"))ListingReport.Print();
   if(a.Contains("--report"))ClubAiReport(db,c,snapshots);
   if(a.Contains("--aidepth"))AiDepthReport.Print(db,c);
   if(a.Contains("--story"))StoryReport.Print(db,c);
