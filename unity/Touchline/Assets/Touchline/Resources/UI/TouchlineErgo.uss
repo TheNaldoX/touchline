@@ -47,3 +47,12 @@
 /* Messagerie : filtres et recherche dans la zone défilante, la liste domine. */
 .inbox-page .inbox-titlebar > .heading { display: none; }
 .inbox-page #inbox-workspace > * , .inbox-page #inbox-workspace .inbox-toolbar { flex-shrink: 0; }
+/* Écrans bas (plié paysage, téléphone paysage) : les bandeaux de chiffres et les accès rapides cèdent la place au contenu. */
+.short-wide .tl-stat-strip, .short-wide .quick-bar { display: none; }
+.short-wide.tl-shell .header { min-height: 52px; padding-top: 2px; padding-bottom: 2px; margin-bottom: 2px; }
+.short-wide .tl-tabs { margin-bottom: 2px; }
+/* Plié : le bandeau du recrutement et la recherche ne prennent plus la moitié de l'écran ; « Réinitialiser » n'est plus coupé. */
+.narrow #recruit-overview { display: none; }
+.narrow .recruit-workspace .recruit-search-tools { flex-wrap: wrap; }
+.narrow .recruit-workspace .recruit-search-tools > TextField { flex-basis: 100%; margin-bottom: 4px; }
+.narrow .recruit-workspace .recruit-search-tools > Button { flex-grow: 1; }
