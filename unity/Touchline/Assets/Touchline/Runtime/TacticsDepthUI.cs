@@ -36,9 +36,8 @@ namespace Touchline
         {
             var box=new VisualElement();box.AddToClassList("tac-mentality");parent.Add(box);
             int index=Mathf.Clamp(Mathf.RoundToInt(Career.tactic.mentality*4),0,4);
-            var value=Text(box,"Mentalité · "+MentalityNames[index],"tac-mentality-value");
-            var slider=new SliderInt(0,4){value=index,name="tactics-mentality"};slider.AddToClassList("tac-slider");box.Add(slider);
-            slider.RegisterValueChangedCallback(e=>{Career.tactic.mentality=e.newValue/4f;Career.BindMatchTactic();SaveSoon();value.text="Mentalité · "+MentalityNames[Mathf.Clamp(e.newValue,0,4)];});
+            var slider=new NumberField("Mentalité",NumberSpec.Count(0,4).WithLabels(MentalityNames)).Segmented(true);slider.value=index;slider.name="tactics-mentality";slider.AddToClassList("tac-slider");box.Add(slider);
+            slider.RegisterValueChangedCallback(e=>{int level=(int)Math.Max(0,Math.Min(4,e.newValue));Career.tactic.mentality=level/4f;Career.BindMatchTactic();SaveSoon();});
         }
 
         // Feuille de choix avec jauge : chaque ligne a un titre, un détail et une jauge facultative.

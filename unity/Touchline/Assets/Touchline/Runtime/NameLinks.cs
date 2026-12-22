@@ -28,7 +28,7 @@ namespace Touchline
         static bool InsideControl(VisualElement element,VisualElement stop)
         {
             for(var v=element;v!=null&&v!=stop;v=v.parent)
-                if(v is Button||v is TextField||v is DropdownField||v is Toggle||v is Slider||v is Foldout||v.ClassListContains("no-name-link"))return true;
+                if(v is Button||v is TextField||v is DropdownField||v is Toggle||v is Slider||v is NumberField||v is Foldout||v.ClassListContains("no-name-link"))return true;
             return false;
         }
         void IndexNames()

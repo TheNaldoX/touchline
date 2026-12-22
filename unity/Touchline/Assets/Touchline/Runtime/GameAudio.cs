@@ -63,7 +63,7 @@ namespace Touchline
         void AudioSettingsControls(VisualElement s)
         {
             var mute=new Toggle("Couper tous les sons du jeu"){value=AudioMuted,name="settings-audio-mute"};s.Add(mute);mute.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(AudioMuteKey,e.newValue?1:0);PlayerPrefs.Save();});
-            void Slide(string label,string key,float fallback,string id){var sl=new Slider(label,0,1){value=PlayerPrefs.GetFloat(key,fallback),name=id};s.Add(sl);sl.RegisterValueChangedCallback(e=>PlayerPrefs.SetFloat(key,e.newValue));}
+            void Slide(string label,string key,float fallback,string id){var sl=new NumberField(label,NumberSpec.Percent(0,100).WithStep(5).Zero("Muet")){value=Mathf.RoundToInt(PlayerPrefs.GetFloat(key,fallback)*100f),name=id};s.Add(sl);sl.RegisterValueChangedCallback(e=>PlayerPrefs.SetFloat(key,Mathf.Clamp01(e.newValue/100f)));}
             Slide("Volume de l’ambiance du stade",CrowdVolumeKey,DefaultCrowdVolume,"settings-audio-crowd");
             Slide("Volume des effets (sifflet, ballon)",EffectsVolumeKey,DefaultEffectsVolume,"settings-audio-effects");
             Slide("Volume de la musique des menus",MenuMusicKey,DefaultMenuMusicVolume,"settings-audio-music");
