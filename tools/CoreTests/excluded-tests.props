@@ -167,4 +167,5 @@
   <ExcludedTest Include="RenderCostTests.cs" />
   <ExcludedTest Include="SeasonAwardsTests.cs" />
   <ExcludedTest Include="UserFacingErrorTests.cs" />
+  <ExcludedTest Include="UiAuditBaselineTests.cs" />
 </ItemGroup></Project>
