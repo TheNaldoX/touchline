@@ -180,7 +180,7 @@ namespace Touchline
             else if(staff!=null)PlayerManagementButton(actions,"Vérifier et signer le contrat staff",()=>StaffAgreementReview(staff)).name="inbox-sign-staff";
             else if(p!=null&&!retired&&m.action=="transfer"&&!(m.reference?.StartsWith("outgoing-loan/",StringComparison.Ordinal)??false)&&m.subject!="Accord de prêt"&&m.subject!="Prêt proposé")PlayerManagementButton(actions,"Négociation / contrat",()=>TransferDialog(p.id));
             if(target!=null)Button(actions,"Ouvrir · "+(m.action=="scout"?"Rapports de recrutement":PageLabel(target)),()=>{
-                if(m.action=="scout"){recruitmentTab="Rapports";scoutReportFilter="Tous";Navigate("Recrutement");if(p!=null)root.schedule.Execute(()=>{var report=root.Q("scout-report-"+p.id);var scroll=content.Q<ScrollView>();if(report!=null&&scroll!=null){var viewport=scroll.contentViewport.worldBound;scroll.scrollOffset=new Vector2(0,Mathf.Max(0,scroll.scrollOffset.y+report.worldBound.yMin-viewport.yMin));}}).StartingIn(100);}
+                if(m.action=="scout"){recruitmentTab="Rapports";scoutReportFilter="Tous";Navigate("Recrutement");if(p!=null)root.schedule.Execute(()=>{var report=root.Q("scout-report-"+p.id);var scroll=content.Q<ScrollView>();if(report!=null&&scroll!=null){CancelScrollRestore();var viewport=scroll.contentViewport.worldBound;scroll.scrollOffset=new Vector2(0,Mathf.Max(0,scroll.scrollOffset.y+report.worldBound.yMin-viewport.yMin));}}).StartingIn(100);}
                 else if(target=="Recrutement")OpenRecruitmentAgreements();else Navigate(target);
             }).name="inbox-open-destination";
         }

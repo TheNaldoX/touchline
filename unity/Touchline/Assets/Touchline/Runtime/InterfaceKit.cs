@@ -64,7 +64,7 @@ namespace Touchline
         static VisualElement TabStrip(VisualElement parent,string[] labels,string active,Action<string> pick,string namePrefix=null)
         {
             var scroll=new ScrollView(ScrollViewMode.Horizontal);scroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;scroll.AddToClassList("tl-tabs");parent.Add(scroll);
-            foreach(var label in labels){var target=label;var b=Button(scroll.contentContainer,label,()=>pick(target));b.EnableInClassList("active",label==active);if(namePrefix!=null)b.name=namePrefix+label;}
+            foreach(var label in labels){var target=label;var b=Button(scroll.contentContainer,label,()=>pick(target));b.EnableInClassList("active",label==active);if(namePrefix!=null)b.name=namePrefix+label;if(label==active)scroll.schedule.Execute(()=>scroll.ScrollTo(b)).StartingIn(30);}
             return scroll;
         }
         // Bandeau de chiffres clés en tête d'écran (valeur, libellé, ton facultatif) : Effectif, Tactique, Mercato, Finances, Calendrier.
