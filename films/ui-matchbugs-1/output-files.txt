@@ -1,0 +1,11 @@
+total 4180
+drwxr-xr-x 2 root root    4096 Dec 22 03:25 .
+drwxr-xr-x 3 root root    4096 Dec 22 02:08 ..
+-rw-r--r-- 1 root root    1025 Dec 22 02:34 audit-progress.txt
+-rw-r--r-- 1 root root    1169 Dec 22 03:25 audit.txt
+-rw-r--r-- 1 root root 1042841 Dec 22 02:26 fold-generique-0.35.png
+-rw-r--r-- 1 root root 1246847 Dec 22 02:28 fold-generique-1.20.png
+-rw-r--r-- 1 root root 1329393 Dec 22 02:30 fold-generique-3.50.png
+-rw-r--r-- 1 root root  627916 Dec 22 02:34 plie-generique-0.35.png
+-rw-r--r-- 1 root root    2195 Dec 22 02:34 progress.txt
+-rw-r--r-- 1 root root    1217 Dec 22 03:25 unity-messages.txt
