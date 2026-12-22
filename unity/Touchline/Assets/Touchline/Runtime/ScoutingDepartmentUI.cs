@@ -56,7 +56,7 @@ namespace Touchline
             var focus = new DropdownField("Affectation", ScoutFocusLabels.ToList(), Math.Max(0, Array.IndexOf(Core.Career.ScoutFocuses, current?.focus ?? "needs"))) { name = "scout-assignment-focus" }; fields.Add(focus);
             var territories = ScoutingTerritories(); var country = new DropdownField("Territoire", territories, Math.Max(0, territories.IndexOf(current?.country ?? "Tous"))) { name = "scout-assignment-country" }; fields.Add(country);
             var role = new DropdownField("Poste", ScoutingRoles(), current?.role ?? "Tous") { name = "scout-assignment-role", formatListItemCallback = FrenchFootballPositions.Label, formatSelectedValueCallback = FrenchFootballPositions.Label }; fields.Add(role);
-            var age = new IntegerField("Âge maximal") { value = current?.maxAge ?? 30, name = "scout-assignment-age" }; fields.Add(age);
+            var age = new NumberField("Âge maximal", NumberSpec.Count(16, 45, "ans")) { value = current?.maxAge ?? 30, name = "scout-assignment-age" }; fields.Add(age);
             var hint = Text(body, "", "footnote"); hint.name = "scout-assignment-hint";
             void Hint()
             {
@@ -64,7 +64,7 @@ namespace Touchline
                 hint.text = c == "Tous" ? "Tous territoires : il commence par les marchés qu’il connaît le mieux dans ses choix." : "Connaissance de " + c + " : " + known + " %" + (known < 50 ? " · territoire mal connu, recherches plus lentes et rapports plus larges au début." : ".");
             }
             country.RegisterValueChangedCallback(_ => Hint()); Hint();
-            var confirm = Button(panel, "Confirmer l’affectation", () => RunDecision(() => { Career.AssignScout(Database, scout.key, Core.Career.ScoutFocuses[Math.Max(0, focus.index)], country.value, role.value, age.value); CloseModal(); }));
+            var confirm = Button(panel, "Confirmer l’affectation", () => RunDecision(() => { Career.AssignScout(Database, scout.key, Core.Career.ScoutFocuses[Math.Max(0, focus.index)], country.value, role.value, age.intValue); CloseModal(); }));
             confirm.name = "scout-assignment-confirm"; confirm.AddToClassList("primary");
         }
 
