@@ -43,7 +43,7 @@ namespace Touchline
         {
             var title=Row(content,"squad-title");Heading(title,"Votre effectif");var actions=Row(title,"squad-title-actions");Button(actions,"Comparer",()=>ComparePlayer(squadSelected??Lineup[0])).name="squad-compare";Button(actions,"Préparer le onze",()=>Navigate("Tactique")).AddToClassList("primary");
             var squad=Database.Squad(Career.club);var summary=Text(content,"","muted");summary.name="squad-summary";SquadOverviewStrip(squad);
-            var searchField=new TextField("Rechercher"){value=search,name="squad-search"};searchField.textEdition.placeholder="Rechercher un joueur";searchField.AddToClassList("squad-search");content.Add(searchField);
+            var searchField=new TextField("Rechercher"){value=search,name="squad-search"};searchField.textEdition.placeholder="Rechercher un joueur";searchField.AddToClassList("squad-search");var tools=Row(content,"squad-tools");tools.Add(searchField);tools.Add(actions);
             var filters=Row(content,"squad-filters");
             var position=new DropdownField(new List<string>{"Tous postes","GB","DEF","MIL","ATT"},squadPosition){name="squad-position",tooltip="Filtrer les postes",formatListItemCallback=FrenchFootballPositions.Label,formatSelectedValueCallback=FrenchFootballPositions.Label};filters.Add(position);
             var group=new DropdownField(new List<string>(SquadGroupLabels),squadGroup){name="squad-group",tooltip="Filtrer la disponibilité ou les favoris"};filters.Add(group);

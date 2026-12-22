@@ -28,10 +28,22 @@
 /* Accès rapides : libellés courts, jamais superposés. */
 .tl-shell .quick-chip { white-space: normal; overflow: hidden; font-size: 12px; padding: 2px 4px; }
 /* Effectif plié ou bas : la liste domine (titre, résumé et bandeau déjà donnés par l'en-tête et les lignes). */
-.narrow .squad-title > .heading, .narrow #squad-summary, .narrow #squad-overview, .short-wide #squad-summary { display: none; }
+.narrow #squad-overview { display: none; }
 .narrow .squad-search > .unity-base-field__label { display: none; }
 .narrow .squad-filters { flex-wrap: wrap; }
 .narrow .squad-filters > DropdownField { min-width: 0; flex-basis: 30%; flex-grow: 1; margin-bottom: 4px; }
 .narrow .squad-filters > Button { flex-grow: 1; margin-bottom: 0; }
 /* Listes de choix à l'écran plié : cibles d'au moins 48 dp réels. */
 .narrow .pick-item, .narrow .pick-cancel { min-height: 58px; }
+/* Effectif : une seule ligne recherche + actions ; titre et résumé déjà donnés par l'en-tête et le bandeau. */
+#squad-summary, .squad-title { display: none; }
+.squad-tools { flex-wrap: nowrap; flex-shrink: 0; align-items: center; margin-bottom: 6px; }
+.squad-tools > .squad-search { flex-grow: 1; flex-shrink: 1; min-width: 120px; margin: 0 8px 0 0; }
+.squad-tools .squad-search > .unity-base-field__label { display: none; }
+.squad-tools .squad-title-actions { flex-wrap: nowrap; flex-shrink: 0; }
+.narrow .squad-tools { flex-wrap: wrap; }
+.narrow .squad-tools > .squad-search { flex-basis: 100%; margin: 0 0 4px 0; }
+.narrow .squad-tools .squad-title-actions { flex-grow: 1; justify-content: space-between; }
+/* Messagerie : filtres et recherche dans la zone défilante, la liste domine. */
+.inbox-page .inbox-titlebar > .heading { display: none; }
+.inbox-page #inbox-workspace > * , .inbox-page #inbox-workspace .inbox-toolbar { flex-shrink: 0; }
