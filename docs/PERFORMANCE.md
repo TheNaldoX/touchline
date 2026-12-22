@@ -38,8 +38,8 @@ PR 369 (CI compile+tests : 3392 reussis, 0 echec). Film `perfcontour-court-start
 ## Lot 4 : animation (branche fix/perf-match-2)
 Mesure par `strike-trace.txt` (nouveau : clip, ClipContact, temps lu, distance pied-ballon par image).
 - Passe courte, ballon avant le pied : depart du ballon a l'image 38, pied a hauteur du ballon a l'image 39-40. Non corrige : avancer le clip de 0,067 s casse les tests de contact (26 echecs, run compile-perf-match-2), qui verifient que la chaussure touche le ballon a l'instant du moteur.
-- Jambe figee en l'air (images 42-50, 93-100) : accompagnement du clip `Soccer Pass` tenu jusqu'a la fin de l'action. Fondu vers la course entre 0,26 et 0,56 s.
-- Controle : le pied sautait de 0,65 m en une image (image 61) ; rampe commencee 0,10 s plus tot et ponderee par la distance du ballon.
+- Jambe figee en l'air : accompagnement du clip `Soccer Pass` tenu jusqu'a la fin de l'action. Fondu vers la course entre 0,26 et 0,56 s. Film `perfanim-court-start1-haute` contre `perfcontour` : hauteur du pied au plus haut 1,07 a 0,85 m (1re passe) et 1,11 a 0,89 m (2e) ; a la fin du geste 0,52 a 0,08 m et 0,54 a 0,29 m (images 49 et 100).
+- Controle : le pied saute de 0,65 m en une image (image 61). Non corrige : la rampe anticipee essayee supprimait le saut (0,20 m au plus) mais le pied n'atteignait plus le ballon sur un des deux controles du film (0,47 a 0,37 m d'ecart, images 62-64) ; retiree.
 - Tacle : non mesure (aucun tacle dans ce film), non modifie.
-- Rayures sombres des maillots et personnage blanc de l'interview : normales de plis trop fortes (3,4 a 1,5), survetement clair attenue dans l'interview. Les rayures horizontales d'un maillot peuvent aussi etre son motif reel.
+- Rayures sombres des maillots et personnage blanc de l'interview : normales de plis trop fortes (3,4 a 1,5), survetement clair attenue dans l'interview. Les rayures horizontales d'un maillot peuvent aussi etre son motif reel. Effet a l'image non verifie.
 - Coup de sifflet final : deux sauvegardes completes synchrones dans la meme demi-seconde (autosave d'arret + apres `RecordMatch`) ; il n'en reste qu'une, differee. Lancement du match : construction du stade, des textures et des 22 joueurs, deja etalee sur plusieurs images derriere l'ecran de preparation ; non modifiee.

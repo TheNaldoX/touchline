@@ -75,8 +75,9 @@ namespace Touchline
             var search=SectionCard(parent,"Recherche par attribut",null,null,"analysis-search");
             var attr=new DropdownField("Attribut",AnalysisAttributes.Select(a=>a.key).ToList(),analysisAttribute){name="analysis-attribute",formatListItemCallback=k=>AnalysisAttributes.First(a=>a.key==k).label,formatSelectedValueCallback=k=>AnalysisAttributes.First(a=>a.key==k).label};search.Add(attr);
             attr.RegisterValueChangedCallback(e=>{analysisAttribute=e.newValue;Build();});
-            var min=new SliderInt("Minimum (fourchette basse, sur 20)",5,19){value=analysisMinimum,name="analysis-minimum",showInputField=true};search.Add(min);
-            min.RegisterCallback<ChangeEvent<int>>(e=>{analysisMinimum=e.newValue;});min.RegisterCallback<PointerUpEvent>(_=>Build());
+            var min=new NumberField("Minimum (fourchette basse, sur 20)",NumberSpec.Count(5,19,"sur 20")){value=analysisMinimum,name="analysis-minimum"};search.Add(min);
+            IVisualElementScheduledItem rebuild=null;
+            min.RegisterValueChangedCallback(e=>{analysisMinimum=(int)e.newValue;rebuild?.Pause();rebuild=min.schedule.Execute(Build).StartingIn(500);});
             var found=Career.SearchByAttribute(Database,analysisAttribute,analysisMinimum,analysisRole,12);
             if(found.Count==0)Text(search,"Aucun joueur observé ne remplit ce critère.","recruit-hub-note");
             foreach(var p in found)

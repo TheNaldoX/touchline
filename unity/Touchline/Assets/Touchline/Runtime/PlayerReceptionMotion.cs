@@ -19,19 +19,14 @@ namespace Touchline
         {
             if(actor.slot==0||actor.action!="control"||actor.actionKind!="control-foot")return;
             const float Duration=.30f,Approach=.08f,ReleaseStart=.19f,MaximumCorrection=.85f; // seconds and metres; match the existing foot-cushioning envelope.
-            // Le pied part avec la course du ballon : avant, la correction (jusqu'a 0,85 m) s'appliquait en moins de 0,08 s et le pied
-            // sautait de 0,65 m en une image (strike-trace.txt, film perfcontour, image 61). La rampe commence Lead avant le debut du geste
-            // (temps d'affichage interpole) et le poids croit aussi avec la proximite du ballon.
-            const float Lead=.10f,ReachFar=1.3f,ReachNear=.6f;
+            var local=transform.InverseTransformPoint(renderedBall);
+            if(local.y>=.65f||new Vector2(local.x,local.z).magnitude>=MaximumCorrection)return;
             if(reset||poseAction!="control"||poseSequence!=actor.actionSequence){
                 float lateral=transform.InverseTransformPoint(renderedBall).x;
                 receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
             }
-            var local=transform.InverseTransformPoint(renderedBall);float away=new Vector2(local.x,local.z).magnitude;
-            if(local.y>=.65f||away>=ReachFar)return;
-            float elapsed=Mathf.Clamp(Duration-remaining,-Lead,Duration);
-            float weight=Mathf.SmoothStep(0,1,(elapsed+Lead)/(Approach+Lead))*(1-Mathf.SmoothStep(0,1,(elapsed-ReleaseStart)/(Duration-ReleaseStart)));
-            weight*=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(ReachNear,ReachFar,away))*(1-Mathf.SmoothStep(0,1,elapsed/Approach));
+            float elapsed=Mathf.Clamp(Duration-remaining,0,Duration);
+            float weight=Mathf.SmoothStep(0,1,elapsed/Approach)*(1-Mathf.SmoothStep(0,1,(elapsed-ReleaseStart)/(Duration-ReleaseStart)));
             if(weight<=0)return;
             var foot=Limb(receivingLeft?"L":"R").foot;
             foot.rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);

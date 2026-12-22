@@ -73,13 +73,13 @@ namespace Touchline
             form.Clear();var edit=editorData.players.FirstOrDefault(e=>e.id==p.id);EditorHeading(form,p.name);
             var name=EditorField(form,"Nom",edit?.name??p.name);var roles=DatabaseOverrides.Positions.ToList();string role=edit?.position??p.positions?.FirstOrDefault()??"CM";if(role=="DM")role="CDM";if(role=="AM")role="CAM";if(!roles.Contains(role))role="CM";
             var position=new DropdownField("Poste",roles,roles.IndexOf(role));form.Add(position);
-            var rating=new SliderInt("Note",DatabaseOverrides.MinRating,DatabaseOverrides.MaxRating){value=Mathf.RoundToInt(edit!=null&&edit.rating>=0?edit.rating:p.rating),showInputField=true};form.Add(rating);
-            var potential=new SliderInt("Potentiel",DatabaseOverrides.MinRating,DatabaseOverrides.MaxRating){value=Mathf.RoundToInt(edit!=null&&edit.potential>=0?edit.potential:p.potential),showInputField=true};form.Add(potential);
+            var rating=new NumberField("Note",NumberSpec.Count(DatabaseOverrides.MinRating,DatabaseOverrides.MaxRating).Recommend(Mathf.RoundToInt(p.rating),"Actuelle")){value=Mathf.RoundToInt(edit!=null&&edit.rating>=0?edit.rating:p.rating),name="editor-player-rating"};form.Add(rating);
+            var potential=new NumberField("Potentiel",NumberSpec.Count(DatabaseOverrides.MinRating,DatabaseOverrides.MaxRating).Recommend(Mathf.RoundToInt(p.potential),"Actuel")){value=Mathf.RoundToInt(edit!=null&&edit.potential>=0?edit.potential:p.potential),name="editor-player-potential"};form.Add(potential);
             var club=EditorField(form,"Club (nom exact ou début du nom)",ClubName(edit?.team??p.team));
             var add=new Button(()=>{
                 string team=null;var q=(club.value??"").Trim();if(q.Length>0&&q!=ClubName(p.team)){var matches=Database.clubs.Where(c=>string.Equals(c.name,q,StringComparison.OrdinalIgnoreCase)).ToList();if(matches.Count==0)matches=Database.clubs.Where(c=>c.name.StartsWith(q,StringComparison.OrdinalIgnoreCase)).ToList();
                     if(matches.Count!=1){EditorSay(matches.Count==0?"Aucun club ne porte ce nom.":"Plusieurs clubs correspondent : précisez le nom.",true);return;}team=matches[0].id;}
-                EditorCommit(c=>{c.players.RemoveAll(e=>e.id==p.id);c.players.Add(new PlayerEdit{id=p.id,name=name.value,position=position.value,rating=rating.value,potential=potential.value,team=team});},p.name+" : modification enregistrée.");
+                EditorCommit(c=>{c.players.RemoveAll(e=>e.id==p.id);c.players.Add(new PlayerEdit{id=p.id,name=name.value,position=position.value,rating=rating.intValue,potential=potential.intValue,team=team});},p.name+" : modification enregistrée.");
             });add.text="Enregistrer ce joueur";add.name="editor-player-save";add.AddToClassList("primary");add.style.minHeight=48;add.style.marginTop=10;form.Add(add);
         }
 
@@ -111,9 +111,9 @@ namespace Touchline
         {
             form.Clear();var edit=editorData.clubs.FirstOrDefault(e=>e.id==c.id);EditorHeading(form,c.name);
             var name=EditorField(form,"Nom",edit?.name??c.name);var color=EditorField(form,"Couleur du club (#RRGGBB)",edit?.color??c.color);var stadium=EditorField(form,"Stade",edit?.stadium??c.stadium);
-            var capacity=new IntegerField("Capacité du stade"){value=edit!=null&&edit.stadiumCapacity>=0?edit.stadiumCapacity:c.stadiumCapacity};form.Add(capacity);
+            var capacity=new NumberField("Capacité du stade",NumberSpec.Count(1000,120000,"places").Proportional().Recommend(c.stadiumCapacity,"Actuelle")){value=edit!=null&&edit.stadiumCapacity>=0?edit.stadiumCapacity:c.stadiumCapacity,name="editor-club-capacity"};form.Add(capacity);
             var kits=edit?.kits??ClubKitCatalogue.For(c.id,c.color);var home=EditorKitFields(form,"Maillot domicile",kits.home);var away=EditorKitFields(form,"Maillot extérieur",kits.away);var keeper=EditorKitFields(form,"Maillot gardien",kits.goalkeeper);
-            var save=new Button(()=>EditorCommit(cfg=>{cfg.clubs.RemoveAll(e=>e.id==c.id);cfg.clubs.Add(new ClubEdit{id=c.id,name=name.value,color=color.value,stadium=stadium.value,stadiumCapacity=capacity.value,
+            var save=new Button(()=>EditorCommit(cfg=>{cfg.clubs.RemoveAll(e=>e.id==c.id);cfg.clubs.Add(new ClubEdit{id=c.id,name=name.value,color=color.value,stadium=stadium.value,stadiumCapacity=capacity.intValue,
                 kits=new ClubKits{clubId=c.id,season=kits.season,source="Éditeur",home=home(),away=away(),third=kits.third,goalkeeper=keeper()}});},c.name+" : modification enregistrée."));
             save.text="Enregistrer ce club";save.name="editor-club-save";save.AddToClassList("primary");save.style.minHeight=48;save.style.marginTop=10;form.Add(save);
         }
@@ -123,10 +123,10 @@ namespace Touchline
             EditorHeading(body,"Nouveau club");var note=new Label("Le club reçoit 18 joueurs fictifs, à modifier ensuite dans l’onglet Joueurs. Il rejoint le championnat choisi à la prochaine carrière.");note.style.color=C32(152,162,184,255);note.style.fontSize=13;note.style.whiteSpace=WhiteSpace.Normal;body.Add(note);
             var name=EditorField(body,"Nom du club","");name.name="editor-new-name";
             var leagues=(Database.leagues??Array.Empty<LeagueData>()).Where(l=>!l.scoutingOnly).ToList();var league=new DropdownField("Championnat",leagues.Select(l=>l.name+" ("+l.id+")").ToList(),0);body.Add(league);
-            var color=EditorField(body,"Couleur du club (#RRGGBB)","#1E6FD9");var stadium=EditorField(body,"Stade","");var capacity=new IntegerField("Capacité du stade"){value=15000};body.Add(capacity);
+            var color=EditorField(body,"Couleur du club (#RRGGBB)","#1E6FD9");var stadium=EditorField(body,"Stade","");var capacity=new NumberField("Capacité du stade",NumberSpec.Count(1000,120000,"places").Proportional()){value=15000,name="editor-create-capacity"};body.Add(capacity);
             var create=new Button(()=>{
                 if(leagues.Count==0){EditorSay("Aucun championnat disponible.",true);return;}
-                var id=DatabaseOverrides.NewClubId(Database,editorData.created);var data=new ClubData{id=id,name=(name.value??"").Trim(),league=leagues[Math.Max(0,league.index)].id,color=color.value,stadium=string.IsNullOrWhiteSpace(stadium.value)?"Stade de "+(name.value??"").Trim():stadium.value.Trim(),stadiumCapacity=capacity.value,
+                var id=DatabaseOverrides.NewClubId(Database,editorData.created);var data=new ClubData{id=id,name=(name.value??"").Trim(),league=leagues[Math.Max(0,league.index)].id,color=color.value,stadium=string.IsNullOrWhiteSpace(stadium.value)?"Stade de "+(name.value??"").Trim():stadium.value.Trim(),stadiumCapacity=capacity.intValue,
                     playable=true,annualRevenue=40000000,financeSource="Club créé dans l’éditeur"};
                 if(EditorCommit(cfg=>cfg.created.Add(new NewClubEdit{club=data,kits=ClubKitCatalogue.Fallback(id,data.color)}),data.name+" créé ("+id+")."))EditorBody();
             });create.text="Créer le club";create.name="editor-create";create.AddToClassList("primary");create.style.minHeight=48;create.style.marginTop=10;body.Add(create);
