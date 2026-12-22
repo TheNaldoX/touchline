@@ -1,0 +1,14 @@
+total 2856
+drwxr-xr-x 2 root root   4096 Dec 22 04:39 .
+drwxr-xr-x 3 root root   4096 Dec 22 03:29 ..
+-rw-r--r-- 1 root root   5930 Dec 22 04:20 audit-progress.txt
+-rw-r--r-- 1 root root   6074 Dec 22 04:39 audit.txt
+-rw-r--r-- 1 root root 280338 Dec 22 04:20 plie-reel-compo-4-3-3.png
+-rw-r--r-- 1 root root   1759 Dec 22 04:20 progress.txt
+-rw-r--r-- 1 root root 412566 Dec 22 03:52 reel-compo-4-3-3.png
+-rw-r--r-- 1 root root 407617 Dec 22 04:17 reel-compo-4-4-2.png
+-rw-r--r-- 1 root root 380358 Dec 22 04:18 reel-compo-remplacement.png
+-rw-r--r-- 1 root root   1166 Dec 22 04:39 unity-messages.txt
+-rw-r--r-- 1 root root 463391 Dec 22 03:30 victor-compo-4-3-3.png
+-rw-r--r-- 1 root root 460598 Dec 22 03:51 victor-compo-4-4-2.png
+-rw-r--r-- 1 root root 471496 Dec 22 03:51 victor-compo-remplacement.png
