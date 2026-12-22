@@ -48,6 +48,7 @@ namespace Touchline
             var badge=new VisualElement{pickingMode=PickingMode.Ignore};badge.AddToClassList("tv-badge");if(cls!="tv-badge")badge.AddToClassList(cls);parent.Add(badge);
             var texture=LogoPackStore.Load(kind,id,alias);
             if(texture!=null){var image=new Image{image=texture,scaleMode=ScaleMode.ScaleToFit,pickingMode=PickingMode.Ignore};image.AddToClassList("tv-badge-image");badge.Add(image);badge.AddToClassList("tv-badge-pack");return badge;}
+            if(kind==LogoPack.Clubs)badge.AddToClassList("tv-badge-shield"); // club sans logo livré : écusson générique aux couleurs du club
             var fill=TvColor(LogoPack.BadgeColor(color,name),new Color(.2f,.28f,.36f));badge.style.backgroundColor=fill;
             var label=new Label(initials??LogoPack.Initials(name)){pickingMode=PickingMode.Ignore};label.AddToClassList("tv-badge-initials");label.style.color=TvContrast(fill);badge.Add(label);
             return badge;
