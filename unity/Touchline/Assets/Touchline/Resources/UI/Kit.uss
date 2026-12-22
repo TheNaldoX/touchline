@@ -178,6 +178,9 @@
 
 /* Finances, partenaires, direction (lot E). */
 #finance-overview, #finance-tabs, #direction-tabs { flex-shrink: 0; }
+/* Plié : les quatre onglets tiennent sur la largeur, sans libellé coupé. */
+.app.narrow #finance-tabs Button, .app.narrow #direction-tabs Button { padding-left: 6px; padding-right: 6px; margin-left: 0; margin-right: 0; min-width: 0; }
+.app.narrow #finance-tabs .unity-scroll-view__content-container, .app.narrow #direction-tabs .unity-scroll-view__content-container { justify-content: space-between; flex-grow: 1; }
 #sponsor-workspace .kit-pane-list { flex-grow: 1; min-height: 0; }
 #sponsor-workspace .kit-pane-detail { flex-grow: 1; min-height: 0; }
 .app .sp-slot { padding: 10px 12px; margin: 0 0 8px 0; flex-shrink: 0; }

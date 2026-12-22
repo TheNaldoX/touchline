@@ -54,9 +54,10 @@ namespace Touchline.Editor
                 list.Add(()=>{if(!NewFinance)return;var amount=Root.Q<NumberField>("sponsor-amount-"+first.Substring("sponsor-offer-row-".Length));
                     if(amount.value!=typed)throw new Exception(tag+" : saisie perdue en changeant d'offre ("+amount.value+" au lieu de "+typed+")");
                     Root.Q<Foldout>("sponsor-clauses").value=true;});
+                list.Add(()=>{if(NewFinance)ScrollIntoView(Root.Query<NumberField>().ToList().FirstOrDefault(x=>(x.name??"").StartsWith("sponsor-bonus-title-",StringComparison.Ordinal)));});
                 list.Add(()=>{if(!NewFinance)return;Capture(tag+"-partenaires-primes");Call("CloseModal");});
                 Shot("comptabilite-retour");
-                list.Add(()=>Call("Navigate","Direction"));list.Add(()=>{});Shot("direction-conseil");
+                list.Add(()=>Call("Navigate","Direction"));list.Add(()=>TryClick("direction-tab-Conseil"));Shot("direction-conseil");
                 list.Add(()=>TryClick("direction-tab-Stade"));Shot("direction-stade");
                 list.Add(()=>TryClick("direction-tab-Revenus"));
                 list.Add(()=>TryClick("direction-tab-Supporteurs"));Shot("direction-supporteurs");

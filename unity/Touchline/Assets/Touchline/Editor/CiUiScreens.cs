@@ -388,6 +388,15 @@ namespace Touchline.Editor
             audit.AppendLine("   AUDIT "+label+" : chevauchements d'étiquettes = "+problems.Count+(problems.Count>0?" ("+string.Join(", ",problems.Take(6))+")":""));
             if(problems.Count>0)throw new Exception(label+" : étiquettes qui se chevauchent : "+string.Join(", ",problems.Take(6)));
         }
+        // Mesures de la composition (rapport seulement, pour comparer avant / après) : noms abrégés, terrain dans l'écran, remplaçants visibles.
+        static void ReportComposition(string label)
+        {
+            var cut=Root.Query<Label>(className:"tac-name").ToList().Where(l=>l.MeasureTextSize(l.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x>l.contentRect.width+1).Select(l=>l.text).ToList();
+            var pitch=Root.Q("tactical-pitch").worldBound;int rows=0;
+            foreach(var row in Root.Query(className:"bench-player").ToList()){var scroll=row.GetFirstAncestorOfType<ScrollView>();if(scroll==null)continue;var view=scroll.contentViewport.worldBound;if(row.worldBound.yMin>=view.yMin-1&&row.worldBound.yMax<=Mathf.Min(view.yMax,Root.worldBound.yMax)+1)rows++;}
+            audit.AppendLine("   MESURE "+label+" : noms abrégés = "+cut.Count+(cut.Count>0?" ("+string.Join(", ",cut)+")":"")+" · terrain "+pitch.width.ToString("0")+" x "+pitch.height.ToString("0")+" · remplaçants entiers visibles = "+rows);
+            if(pitch.yMin<Root.worldBound.yMin-1||pitch.yMax>Root.worldBound.yMax+1||pitch.xMin<-1||pitch.xMax>Root.worldBound.xMax+1)throw new Exception(label+" : terrain coupé "+pitch);
+        }
         static List<Action> BuildCompositionSteps()
         {
             var list=new List<Action>();string swapIn=null,swapOut=null;
@@ -396,12 +405,26 @@ namespace Touchline.Editor
                 foreach(var formation in new[]{"4-3-3","4-4-2"}){var f=formation;
                     list.Add(()=>DeviceResize(screen.tag,screen.width,screen.height));
                     list.Add(()=>{App.Career.tactic.SetFormation(f);SetField("tacticalTab","Composition");SetField("selectedSlot",9);Call("Navigate","Tactique");});
-                    list.Add(()=>{Capture(screen.tag+"-compo-"+f);RequireShare("Composition "+screen.tag+" "+f,"tactical-pitch",minimum);RequireNoLabelOverlap("Composition "+screen.tag+" "+f);});
+                    list.Add(()=>{Capture(screen.tag+"-compo-"+f);RequireShare("Composition "+screen.tag+" "+f,"tactical-pitch",minimum);RequireNoLabelOverlap("Composition "+screen.tag+" "+f);ReportComposition(screen.tag+" "+f);});
                 }
                 // Flux de remplacement : le premier remplaçant proposé remplace le joueur sélectionné.
                 list.Add(()=>{var first=Root.Query<Button>().ToList().FirstOrDefault(b=>b.name!=null&&b.name.StartsWith("assign-")&&b.enabledSelf);if(first==null)throw new Exception("Aucun bouton Remplacer");swapIn=first.name.Substring("assign-".Length);swapOut=App.Career.lineup[9];
                     var view=first.GetFirstAncestorOfType<ScrollView>().contentViewport.worldBound;if(first.worldBound.yMax>view.yMax+1||first.worldBound.yMin<view.yMin-1)throw new Exception("Premier bouton Remplacer non visible sans défiler ("+screen.tag+")");Click(first.name);});
                 list.Add(()=>{Capture(screen.tag+"-compo-remplacement");if(App.Career.lineup[9]!=swapIn)throw new Exception("Le remplacement n'a pas eu lieu ("+screen.tag+")");audit.AppendLine("   Remplacement "+swapOut+" -> "+swapIn+" en un toucher sur « Remplacer » : OK");Click("tactics-undo");});
+                // Un titulaire blessé : repère sur le terrain et raccourci vers son poste.
+                list.Add(()=>{var c=App.Career;var hurt=c.lineup[2];if(c.Injury(hurt)==null)c.OpenInjury(App.Database,hurt,"bruise");Call("Navigate","Club");Call("Navigate","Tactique");});
+                list.Add(()=>{Capture(screen.tag+"-compo-blesse");TryClick("tactics-absent");});
+                list.Add(()=>{Capture(screen.tag+"-compo-blesse-poste");});
+                // Autres onglets : captures, le corps change sans reconstruire la coquille.
+                foreach(var t in new[]{"Rôles","Avec ballon","Sans ballon","Phases","Plans"}){var tab=t;
+                    if((screen.tag=="reel"||screen.tag=="paysage")&&tab!="Avec ballon")continue;
+                    list.Add(()=>{var shell=Root.Q(className:"content");Click("tactics-tab-"+tab);audit.AppendLine("   Onglet "+tab+" "+screen.tag+" : coquille "+(shell==Root.Q(className:"content")?"conservée":"reconstruite"));});
+                    list.Add(()=>{Capture(screen.tag+"-onglet-"+tab.Replace(" ","-").Replace("ô","o"));
+                        if(tab=="Avec ballon"){var mentality=Root.Q("tactics-mentality");if(mentality==null||mentality.worldBound.height>Root.worldBound.height*.5f)throw new Exception("Mentalité absente ou démesurée ("+screen.tag+")");}});}
+                if(screen.tag=="plie-reel"){
+                    list.Add(()=>{SetField("tacticalTab","Composition");SetField("profileStartTab","Carrière");App.PlayerProfile(App.Career.lineup[9]);});
+                    list.Add(()=>Capture(screen.tag+"-fiche-carriere"));
+                    list.Add(()=>Call("CloseModal"));}
             }
             audit.AppendLine("Parcours ciblé : composition 4-3-3 et 4-4-2 aux résolutions réelles du Fold (terrain, étiquettes, remplacement en deux touches).");return list;
         }
@@ -898,11 +921,11 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-roles");Click("Coups arrêtés");});
                 list.Add(()=>{Capture(screen.tag+"-cpa");Click("Avec ballon");});
                 list.Add(()=>{Capture(screen.tag+"-avec-ballon");Click("Sans ballon");});
-                list.Add(()=>{Capture(screen.tag+"-sans-ballon");Click("Phases");});
+                list.Add(()=>{Capture(screen.tag+"-sans-ballon");Click("tactics-tab-Phases");});
                 list.Add(()=>{Capture(screen.tag+"-phases");Click("Plans");});
                 list.Add(()=>{Capture(screen.tag+"-plans");Click("Adjoint");});
                 list.Add(()=>{Capture(screen.tag+"-adjoint");Click("Sans ballon");});
-                list.Add(()=>{Click("Système 4-3-3");});
+                list.Add(()=>{Click("tactics-formation");});
                 list.Add(()=>{Capture(screen.tag+"-systemes");Root.Q("tactics-formation-sheet")?.RemoveFromHierarchy();SetField("tacticalTab","Composition");});
             }
             return list;

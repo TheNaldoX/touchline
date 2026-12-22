@@ -130,7 +130,6 @@ namespace Touchline
             var w=Career.world;int index=w.sponsors.IndexOf(d);
             var (box,actions)=KitScreen(parent,"sponsor-offer-"+index);
             Text(box,Core.Career.SponsorBrandName(d)+" · "+SponsorSlots.Label(d.slot),"section-title");
-            if(!string.IsNullOrEmpty(d.sector))Text(box,d.sector+(string.IsNullOrEmpty(d.country)?"":", "+d.country),"muted");
             Text(box,OfferState(d)[0].ToString().ToUpper(French)+OfferState(d).Substring(1)+" : "+Money(OfferAmount(d))+" / an sur "+d.years+" ans"+(d.offerUntil>0?", jusqu’au "+Core.Career.Epoch.AddDays(d.offerUntil).ToString("dd MMM",French):""),"body-text").name="sponsor-terms-"+index;
             string terms=BonusLine(d);if(terms!="")Text(box,terms,"muted");
             if(Career.life.day<d.counterDay)Text(box,"Réponse reçue : nouvelle proposition possible dans "+(d.counterDay-Career.life.day)+" j.","footnote");
@@ -139,8 +138,9 @@ namespace Touchline
             int maxYears=d.slot==SponsorSlots.Naming?10:5;
             if(!sponsorDrafts.TryGetValue(d,out var draft))sponsorDrafts[d]=draft=new SponsorDraft{amount=proposal,years=Math.Max(1,Math.Min(maxYears,d.years)),title=d.bonusTitle,europe=d.bonusEurope,survival=d.bonusSurvival,exclusive=d.exclusive};
             long annualCap=NumberStepping.NiceCeiling(Math.Max(Math.Max(proposal*2,d.ceiling>0?d.ceiling*2:0),1000000L));
+            // Durée d'abord (une ligne) : elle reste visible avec le montant à l'ouverture.
+            var years=new NumberField("Durée du contrat",NumberSpec.Years(1,maxYears)).Segmented(maxYears<=5);years.value=draft.years;years.name="sponsor-years-"+index;box.Add(years);
             var amount=new NumberField("Montant annuel demandé",NumberSpec.Euro(1000,annualCap).Recommend(proposal,"Proposition")){value=draft.amount,name="sponsor-amount-"+index};box.Add(amount);
-            var years=new NumberField("Durée du contrat",NumberSpec.Years(1,maxYears)).Segmented();years.value=draft.years;years.name="sponsor-years-"+index;box.Add(years);
             var clauses=new Foldout{value=false,name="sponsor-clauses"};box.Add(clauses);
             int level=SponsorMarket.ClubLevel(Career.life.revenue,Career.life.reputation);
             NumberField Bonus(string label,long current,long offered,float chance,string occasion,string key)
