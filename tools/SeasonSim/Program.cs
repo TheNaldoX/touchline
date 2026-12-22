@@ -200,9 +200,10 @@ static class P{
   Console.WriteLine(diffs==0?"Rechargement identique : carrière et "+dbNew.players.Length+" joueurs, ancien format = format compact.":"Différences : "+diffs);
   if(diffs==0&&oldState.world.managerStatus=="unemployed"){
    oldState.BindMatchTactic();newState.BindMatchTactic();
-   var clubs=new HashSet<string>(dbNew.clubs.Select(x=>x.id).Concat(dbNew.clubs.Select(x=>"academy-"+x.id))){"free","retired"};
+   // Clubs relus à chaque contrôle : un tirage de coupe peut ajouter des amateurs pendant les sept journées.
+   PlayerData Orphan(Database d){var clubs=new HashSet<string>(d.clubs.Select(x=>x.id).Concat(d.clubs.Select(x=>"academy-"+x.id))){"free","retired"};return d.players.FirstOrDefault(p=>!clubs.Contains(p.team));}
    for(int day=0;day<7;day++){oldState.AdvanceDay(dbOld);newState.AdvanceDay(dbNew);
-    var invalid=dbOld.players.Concat(dbNew.players).FirstOrDefault(p=>!clubs.Contains(p.team));
+    var invalid=Orphan(dbOld)??Orphan(dbNew);
     if(invalid!=null)throw new Exception("Club joueur invalide après reprise de sauvegarde : "+invalid.id+" / "+invalid.team);}
    if(J(oldState)!=J(newState)||J(dbOld.players)!=J(dbNew.players)){Console.WriteLine("ÉCHEC : divergence après sept journées reprises");diffs++;}
    else Console.WriteLine("Reprise après sauvegarde : sept journées identiques, tous les clubs joueurs valides.");
