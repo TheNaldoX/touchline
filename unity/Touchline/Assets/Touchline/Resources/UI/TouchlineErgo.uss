@@ -1,7 +1,5 @@
 /* Retouches d'ergonomie chargées en dernier (docs/UI_REGLES.md). Une règle par défaut audité ; ne pas empiler d'exceptions ailleurs. */
 /* Recrutement : liste à gauche, fiche à droite lisible et défilante, actions principales visibles. */
-.recruit-market-split > .tl-col-aside { flex-grow: 0; flex-basis: 330px; min-width: 300px; min-height: 0; }
-.recruit-market-split > .tl-col-main { flex-grow: 1; min-width: 0; }
 .recruit-detail .tl-detail-head { align-items: flex-start; }
 .tl-avatar.tl-avatar-photo { width: 64px; height: 76px; min-width: 64px; border-radius: 10px; overflow: hidden; margin-right: 12px; align-items: center; justify-content: center; }
 .tl-avatar-initials { font-size: 18px; color: #E8EDF7; -unity-text-align: middle-center; }
@@ -11,8 +9,6 @@
 .tl-badge-line { align-self: flex-start; margin: 6px 0 0 0; }
 .recruit-detail .tl-actions-top { border-top-width: 0; padding-top: 0; margin-top: 4px; }
 .recruit-detail .tl-actions > Button { flex-basis: 45%; min-width: 120px; min-height: 52px; margin: 0 6px 6px 0; font-size: 15px; }
-.recruit-search-tools > TextField { flex-grow: 1; min-width: 180px; }
-.recruit-search-tools .unity-base-text-field__input { min-width: 140px; }
 .narrow .squad-filters { flex-wrap: wrap; }
 .narrow .squad-filters > DropdownField { min-width: 0; flex-basis: 30%; flex-grow: 1; margin-bottom: 4px; }
 .narrow .squad-filters > Button { flex-grow: 1; margin-bottom: 0; }
@@ -21,3 +17,19 @@
 /* Messagerie : filtres et recherche dans la zone défilante, la liste domine. */
 .inbox-page .inbox-titlebar > .heading { display: none; }
 .inbox-page #inbox-workspace > * , .inbox-page #inbox-workspace .inbox-toolbar { flex-shrink: 0; }
+/* Écrans bas (classe kit-short de la coquille) : les bandeaux de chiffres cèdent la place au contenu. */
+.kit-short .tl-stat-strip { display: none; }
+.kit-short .tl-tabs { margin-bottom: 2px; }
+/* Écran bas : marché sur une ligne d'outils, fenêtres plus denses (banc). */
+.kit-short .recruit-workspace .recruit-toolbar { flex-wrap: nowrap; }
+.kit-short .recruit-workspace .recruit-search-tools { flex-basis: 30%; flex-grow: 1; flex-wrap: nowrap; margin: 0 6px 0 0; }
+.kit-short .recruit-workspace .recruit-filters { flex-basis: 50%; flex-grow: 2; }
+.kit-short .recruit-workspace #recruit-summary { display: none; }
+.kit-short .modal-panel { max-height: 98%; padding: 10px 16px; }
+.kit-short .match-bench .heading { font-size: 20px; margin: 0 0 2px 0; }
+.kit-short .match-bench > .muted { display: none; }
+/* Plié : bandeau du recrutement masqué, recherche sur sa ligne, « Réinitialiser » entier. */
+.narrow #recruit-overview { display: none; }
+.narrow .recruit-workspace .recruit-search-tools { flex-wrap: wrap; }
+.narrow .recruit-workspace .recruit-search-tools > TextField { flex-basis: 100%; margin-bottom: 4px; }
+.narrow .recruit-workspace .recruit-search-tools > Button { flex-grow: 1; }
