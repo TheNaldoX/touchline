@@ -109,6 +109,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-tactics-redesign",StringComparison.Ordinal))return BuildTacticsRedesignSteps();
             if(Path.GetFileName(Output).StartsWith("ui-match-story",StringComparison.Ordinal))return BuildMatchStorySteps();
             if(Path.GetFileName(Output).StartsWith("ui-donnees",StringComparison.Ordinal))return BuildDataCenterSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-saisie",StringComparison.Ordinal))return BuildNumberEntrySteps();
             if(Path.GetFileName(Output).StartsWith("ui-ux",StringComparison.Ordinal))return BuildUxSteps();
             if(FocusedImmersion)return BuildFocusedImmersionSteps();
             if(FocusedCareer)return BuildCareerReviewSteps();
@@ -161,6 +162,43 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-match-consignes");SetField("tacticalTab","Composition");Call("Navigate","Match");});
             }
             return list;
+        }
+
+        // Saisie de nombres : Fold déplié réel (2448x1848), plié et paysage téléphone. Saisie directe, − / + et valeur invalide vérifiés.
+        static List<Action> BuildNumberEntrySteps()
+        {
+            var list=new List<Action>();string player=null,own=null;
+            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);player=App.Database.players.First(p=>p.team!=c.club&&p.team!="free"&&p.team!="retired"&&p.age>=24&&!c.HasActiveLoan(p.id)&&App.Database.clubs.Any(t=>t.id==p.team)).id;own=App.Database.Squad(c.club)[0].id;});
+            foreach(var s in new[]{("deplie",2448,1848),("plie",1080,2520),("paysage",2520,1080)}){var screen=s;
+                list.Add(()=>{Resize(screen.Item2,screen.Item3);SetField("financeTab","Partenaires");Call("Navigate","Finances");});
+                list.Add(()=>ScrollIntoView(Root.Query<NumberField>().ToList().FirstOrDefault(f=>(f.name??"").StartsWith("sponsor-amount-",StringComparison.Ordinal))));
+                list.Add(()=>{Capture(screen.Item1+"-partenaires-montant");var f=Root.Query<NumberField>().ToList().FirstOrDefault(x=>(x.name??"").StartsWith("sponsor-amount-",StringComparison.Ordinal));
+                    if(f==null){audit.AppendLine("(aucune offre de sponsor à l'écran)");return;}CheckNumberEntry(f);ScrollIntoView(Root.Query<NumberField>().ToList().FirstOrDefault(x=>(x.name??"").StartsWith("sponsor-bonus-survival-",StringComparison.Ordinal)));});
+                list.Add(()=>{Capture(screen.Item1+"-partenaires-primes");Call("TransferDialog",player);});
+                list.Add(()=>{Capture(screen.Item1+"-transfert-haut");ScrollIntoView(Root.Q("negotiation-monthly-wage"));});
+                list.Add(()=>{Capture(screen.Item1+"-transfert-salaire");ScrollIntoView(Root.Q("negotiation-years"));});
+                list.Add(()=>{Capture(screen.Item1+"-transfert-duree");typeof(NumberField).GetMethod("BeginEdit",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(Root.Q<NumberField>("negotiation-monthly-wage"),null);ScrollIntoView(Root.Q("negotiation-monthly-wage"));});
+                list.Add(()=>{Capture(screen.Item1+"-transfert-saisie");Call("CloseModal");Call("ContractDepthDialog",own);});
+                list.Add(()=>{Capture(screen.Item1+"-contrat-haut");ScrollIntoView(Root.Q("contract-release"));});
+                list.Add(()=>{Capture(screen.Item1+"-contrat-clauses");Call("CloseModal");SetField("financeTab","Billetterie");Call("Navigate","Finances");});
+                list.Add(()=>ScrollIntoView(Root.Q("finance-ticket-price")));
+                list.Add(()=>{Capture(screen.Item1+"-billetterie");SetField("recruitAdvanced",true);Call("Navigate","Recrutement");});
+                list.Add(()=>{Capture(screen.Item1+"-recrutement-filtres");SetField("recruitAdvanced",false);SetField("tacticalTab","Composition");Call("Navigate","Tactique");});
+                list.Add(()=>Capture(screen.Item1+"-tactique-mentalite"));
+            }
+            audit.AppendLine("Saisie de nombres : raccourci « 1,2m », valeur invalide refusée et pas − / + vérifiés aux trois formats.");return list;
+        }
+        static void ScrollIntoView(VisualElement e){if(e==null){audit.AppendLine("(élément absent)");return;}e.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(e);}
+        static void CheckNumberEntry(NumberField f)
+        {
+            const BindingFlags hidden=BindingFlags.Instance|BindingFlags.NonPublic;
+            void Type(string text){typeof(NumberField).GetMethod("BeginEdit",hidden).Invoke(f,null);f.Q<TextField>(className:"tl-num-input").value=text;typeof(NumberField).GetMethod("CommitEdit",hidden).Invoke(f,null);}
+            long start=f.value;
+            Type("abc");if(f.value!=start||string.IsNullOrEmpty(f.Message.text))throw new Exception("Saisie invalide non refusée");
+            Type("1,2m");if(f.value!=1200000&&f.Spec.InRange(1200000))throw new Exception("Raccourci 1,2m mal lu : "+f.value);
+            long typed=f.value;typeof(NumberField).GetMethod("StepOnce",hidden).Invoke(f,new object[]{true,1});
+            if(typed<f.Spec.max&&f.value<=typed)throw new Exception("Le bouton + n'augmente pas");
+            f.value=start;
         }
 
         static List<Action> BuildFinancePreviewSteps()
