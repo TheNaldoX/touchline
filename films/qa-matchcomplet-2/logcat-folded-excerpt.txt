@@ -1,0 +1,408 @@
+12-22 01:44:42.993   549   562 I am_proc_died: [0,1040,WebViewLoader-x86_64,-700,0]
+12-22 01:44:57.276   549   603 I am_kill : [0,3771,com.android.intentresolver,0,change com.android.intentresolver]
+12-22 01:44:57.620   549   603 I am_kill : [0,3801,com.android.nfc,905,change com.android.nfc]
+12-22 01:44:57.947   549   580 I am_wtf  : [0,549,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10147; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-22 01:44:58.849   549   603 I am_kill : [0,2386,com.google.android.gm,0,change com.google.android.gm]
+12-22 01:45:04.305   549   603 I am_kill : [0,4311,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-22 01:45:10.810   549   580 I am_wtf  : [0,549,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10131; uidState: CEM ; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-22 01:45:15.929   549  2165 I am_proc_died: [0,2771,com.android.externalstorage,975,19]
+12-22 01:46:06.186   549   580 I am_wtf  : [0,549,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10147; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-22 01:46:11.615   549   603 I am_kill : [0,4377,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-22 01:46:20.541   549  5989 I am_anr  : [0,4706,fr.personal.touchline.unity,816365126,App requested: Buffer processing hung up due to stuck fence. Indicates GPU hang]
+12-22 01:46:25.472   549   569 I am_kill : [0,4706,fr.personal.touchline.unity,0,user request after error]
+12-22 01:46:25.720   549  2328 I am_proc_died: [0,4706,fr.personal.touchline.unity,0,2]
+12-22 01:46:35.495   549  1500 I am_proc_died: [0,1585,com.google.android.gms,0,3]
+12-22 01:46:35.513   549  2324 I am_proc_died: [0,1503,com.google.android.gms.persistent,0,3]
+12-22 01:46:36.942   549  2335 I am_proc_died: [0,4598,com.google.android.gms.ui,0,10]
+12-22 01:46:44.581  3548  3592 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 01:46:44.582  3548  3592 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 01:46:47.677  6789  6871 I Unity   : TL_QA_STAGE catalogue.compact ms=291 alloc_kb=0
+12-22 01:46:47.820  6789  6871 I Unity   : TL_QA_STAGE catalogue.parse ms=142 alloc_kb=0
+12-22 01:46:48.032  6789  6871 I Unity   : TL_QA_START pass=folded screen=302x772 dpi=140 gpu=Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)) api=OpenGLES3 dev=True
+12-22 01:46:48.033  6789  6871 I Unity   : TL_QA_QUALITY render-quality=0
+12-22 01:46:51.187  6789  6871 I Unity   : TL_QA_SHOT folded-menu
+12-22 01:46:53.472  6789  6871 I Unity   : TL_QA_STAGE career.load ms=0 alloc_kb=0
+12-22 01:46:57.559  6789  7363 I Unity   : TL_QA_STAGE career.baseline ms=4044 alloc_kb=0
+12-22 01:46:58.374  6789  7364 I Unity   : TL_QA_STAGE career.select ms=6 alloc_kb=0
+12-22 01:46:58.520  6789  7364 I Unity   : TL_QA_STAGE career.ensureLife ms=144 alloc_kb=0
+12-22 01:47:06.961  6789  7364 I Unity   : TL_QA_STAGE career.ensureWorld ms=8441 alloc_kb=0
+12-22 01:47:08.024  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=170 alloc_kb=0
+12-22 01:47:08.829  6789  6871 I Unity   : TL_QA_STAGE save.write ms=805 alloc_kb=0
+12-22 01:47:08.830  6789  6871 I Unity   : TL_QA_STAGE career.save ms=976 alloc_kb=0
+12-22 01:47:09.063  6789  6871 I Unity   : TL_QA_STAGE career.build ms=231 alloc_kb=0
+12-22 01:47:13.277  6789  6871 I Unity   : TL_QA_SHOT folded-bureau
+12-22 01:47:13.306  6789  6871 I Unity   : TL_QA_STAGE screen.Effectif ms=26 alloc_kb=0
+12-22 01:47:13.678   549   579 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-22 01:47:14.720  1185  1185 I ContentCaptureHelper: Setting logging level to DEBUG
+12-22 01:47:16.832  6789  6871 I Unity   : TL_QA_SHOT folded-Effectif
+12-22 01:47:16.909  6789  6871 I Unity   : TL_QA_STAGE screen.Tactique ms=73 alloc_kb=0
+12-22 01:47:20.863  6789  6871 I Unity   : TL_QA_SHOT folded-Tactique
+12-22 01:47:21.074  6789  6871 I Unity   : TL_QA_STAGE screen.Calendrier ms=210 alloc_kb=0
+12-22 01:47:24.973  6789  6871 I Unity   : TL_QA_SHOT folded-Calendrier
+12-22 01:47:25.080  6789  6871 I Unity   : TL_QA_STAGE screen.lobby ms=105 alloc_kb=0
+12-22 01:47:28.704  6789  6871 I Unity   : TL_QA_SHOT folded-lobby
+12-22 01:47:28.731  6789  6871 I Unity   : TL_QA_STAGE match.prepareLineup ms=24 alloc_kb=0
+12-22 01:47:28.765  6789  6871 I Unity   : TL_QA_STAGE match.create ms=24 alloc_kb=0
+12-22 01:47:28.773  6789  6871 I Unity   : TL_QA_STAGE match.context ms=6 alloc_kb=0
+12-22 01:47:31.221  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=43 alloc_kb=0
+12-22 01:47:32.023  6789  7364 I Unity   : TL_QA_STAGE save.write.thread ms=801 alloc_kb=0
+12-22 01:47:32.063  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=38 alloc_kb=0
+12-22 01:47:32.841  6789  6871 I Unity   : TL_QA_STAGE save.write ms=778 alloc_kb=0
+12-22 01:47:34.268  6789  6871 I Unity   : TL_QA_CLIPS loaded=87 new=12/12
+12-22 01:47:34.631  6789  6871 I Unity   : TL_QA_PERF 01:47:34 match 2.9 0.4 2500.0 3009 2473.9 1.5 2.3 312.0 14 2260 4 79551.6 589 0.00 1464.07 0.03 11.50 22 22/0/0 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:34.984  6789  6871 I Unity   : TL_QA_PERF 01:47:34 match 2.7 0.3 3008.8 3800 3801.6 4.3 23.0 273.3 274 768875 66 62709.6 590 0.00 0.07 0.04 0.02 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:37.551  6789  6871 I Unity   : TL_QA_PERF 01:47:37 match 2.6 0.3 3008.8 3800 1358.3 3801.6 1.7 842.0 145 85423 41 18.8 591 0.00 0.03 0.03 0.03 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:39.851  6789  6871 I Unity   : TL_QA_PERF 01:47:39 match 2.5 0.3 3008.8 3800 1374.9 5.0 3.6 816.9 131 85543 41 2197.8 597 0.00 0.04 0.03 0.03 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:42.529  6789  6871 I Unity   : TL_QA_PERF 01:47:42 match 2.5 0.3 3008.8 3800 638.0 47.4 1.0 583.5 70 44091 23 4751.4 613 0.00 0.03 0.03 0.01 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.85 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:43.874  3548  8424 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 01:47:43.874  3548  8424 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 01:47:45.075  6789  6871 I Unity   : TL_QA_PERF 01:47:45 match 2.4 0.3 3008.8 3800 974.5 110.2 2.1 850.0 358 442114 102 71.6 573 0.00 0.04 0.03 0.03 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.80 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:48.073  6789  6871 I Unity   : TL_QA_PERF 01:47:48 match 2.3 0.3 3008.8 3800 1119.8 16.2 0.9 1029.4 242 410925 58 242.2 564 0.00 0.04 0.04 0.03 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.75 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:50.486  6789  6871 I Unity   : TL_QA_PERF 01:47:50 match 2.3 0.3 3008.8 3800 1288.6 37.2 1.1 1145.2 280 526003 66 77.6 566 0.00 0.04 0.04 0.03 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.70 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:53.197  6789  6871 I Unity   : TL_QA_PERF 01:47:53 match 2.2 0.3 3008.8 3800 1539.8 20.2 1.1 1439.6 298 580251 70 93.6 571 0.01 0.04 0.03 0.96 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.65 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:56.774  6789  6871 I Unity   : TL_QA_STAGE match.all ms=28068 alloc_kb=0
+12-22 01:47:56.809  6789  6871 I Unity   : TL_QA_PERF 01:47:56 match 2.1 0.3 3008.8 3800 1964.6 16.5 1.0 1881.6 0 0 0 146.6 573 0.00 0.04 0.03 0.03 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.60 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:47:58.508  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=46 alloc_kb=0
+12-22 01:47:59.518  6789  8310 I Unity   : TL_QA_STAGE save.write.thread ms=1008 alloc_kb=0
+12-22 01:47:59.573  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=55 alloc_kb=0
+12-22 01:48:00.291  6789  6871 I Unity   : TL_QA_STAGE save.write ms=716 alloc_kb=0
+12-22 01:48:00.574  6789  6871 I Unity   : TL_QA_PERF 01:48:00 match 2.0 0.3 3008.8 3800 2000.1 55.2 1.5 1884.1 827 1738331 160 54083.5 641 0.00 0.09 0.06 0.35 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:04.595  6789  6871 I Unity   : TL_QA_PERF 01:48:04 match 1.8 0.3 3800.0 4133 4128.7 28.1 0.9 4051.9 0 0 0 35.9 646 0.00 0.07 0.07 0.04 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:06.868  6789  6871 I Unity   : TL_QA_SHOT folded-prematch
+12-22 01:48:06.870  6789  6871 I Unity   : TL_QA_PERF 01:48:06 match 1.8 0.3 3800.0 4133 1017.2 1881.7 0.8 981.9 590 394252 126 16.4 645 0.00 0.09 0.06 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:08.961  6789  6871 I Unity   : TL_QA_PERF 01:48:08 match 1.8 0.3 3800.0 4133 1234.5 10.6 1.7 963.1 1169 788504 252 16.7 643 0.00 0.07 0.06 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:10.839  6789  6871 I Unity   : TL_QA_STAGE screen.tv-generique ms=0 alloc_kb=0
+12-22 01:48:11.999  6789  6871 I Unity   : TL_QA_PERF 01:48:11 match 1.7 0.3 3800.0 4133 1159.6 18.3 0.7 972.9 579 394252 126 23.5 640 0.00 0.06 0.06 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:14.284  6789  6871 I Unity   : TL_QA_PERF 01:48:14 match 1.7 0.3 3800.0 4133 1316.4 9.4 2.3 1284.1 583 393932 124 16.5 639 0.00 0.07 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:16.283  6789  6871 I Unity   : TL_QA_PERF 01:48:16 match 1.6 0.3 3800.0 4133 1071.9 13.1 2.5 1047.6 0 0 0 16.5 623 0.04 0.07 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:18.167  6789  6871 I Unity   : TL_QA_SHOT folded-tv-generique
+12-22 01:48:18.173  6789  6871 I Unity   : TL_QA_STAGE screen.tv-affiche ms=5 alloc_kb=0
+12-22 01:48:19.328  6789  6871 I Unity   : TL_QA_PERF 01:48:19 match 1.6 0.3 3800.0 4133 1152.5 13.3 1.6 1008.8 577 393932 124 26.7 622 0.00 0.34 0.17 0.13 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:22.339  6789  6871 I Unity   : TL_QA_PERF 01:48:22 match 1.5 0.3 3800.0 4133 1076.4 24.5 1.2 1037.4 600 399934 128 16.5 622 0.12 0.07 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:24.625  6789  6871 I Unity   : TL_QA_PERF 01:48:24 match 1.5 0.3 3800.0 4133 1159.1 9.1 0.9 1030.6 1183 799868 256 16.6 622 0.00 0.07 0.08 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:25.578  6789  6871 I Unity   : TL_QA_SHOT folded-tv-affiche
+12-22 01:48:25.579  6789  6871 I Unity   : TL_QA_STAGE screen.tv-compo ms=0 alloc_kb=0
+12-22 01:48:26.739  6789  6871 I Unity   : TL_QA_PERF 01:48:26 match 1.5 0.3 3800.0 4133 1156.1 13.1 1.0 1066.5 583 399934 128 120.8 621 0.00 0.26 0.14 0.07 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:29.737  6789  6871 I Unity   : TL_QA_PERF 01:48:29 match 1.4 0.3 3800.0 4133 1030.5 16.9 0.9 943.1 502 350272 106 10.7 621 0.00 0.07 0.06 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:32.100  6789  6871 I Unity   : TL_QA_PERF 01:48:32 match 1.4 0.3 3800.0 4133 1507.5 7.2 0.8 979.3 461 350272 106 16.6 621 0.00 0.18 0.13 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:32.624  6789  6871 I Unity   : TL_QA_SHOT folded-tv-compo
+12-22 01:48:32.627  6789  6871 I Unity   : TL_QA_STAGE screen.tv-chiffres ms=0 alloc_kb=0
+12-22 01:48:34.667  6789  6871 I Unity   : TL_QA_PERF 01:48:34 match 1.4 0.3 3800.0 4133 949.2 10.3 1.4 885.5 640 387450 115 16.8 622 0.00 0.07 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:36.930  6789  6871 I Unity   : TL_QA_PERF 01:48:36 match 1.4 0.3 3800.0 4133 1146.4 30.2 0.9 903.8 640 387450 115 16.7 622 0.00 0.07 0.10 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:39.410  6789  6871 I Unity   : TL_QA_SHOT folded-tv-chiffres
+12-22 01:48:39.435  6789  6871 I Unity   : TL_QA_STAGE screen.tv-pl-generique ms=0 alloc_kb=0
+12-22 01:48:39.457  6789  6871 I Unity   : TL_QA_PERF 01:48:39 match 1.4 0.3 3800.0 4133 561.1 6.2 0.8 931.1 557 387450 115 16.7 622 0.01 0.07 0.07 0.06 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:41.542  6789  6871 I Unity   : TL_QA_PERF 01:48:41 match 1.3 0.3 3800.0 4133 1003.0 9.7 1.6 962.1 478 337772 110 17.9 624 0.00 0.07 0.06 0.04 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:44.626  6789  6871 I Unity   : TL_QA_PERF 01:48:44 match 1.3 0.3 3800.0 4133 779.7 42.9 1.1 894.1 478 337772 110 11.7 624 0.00 0.15 0.09 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:47.129  6789  6871 I Unity   : TL_QA_SHOT folded-tv-pl-generique
+12-22 01:48:47.132  6789  6871 I Unity   : TL_QA_STAGE screen.tv-pl-affiche ms=2 alloc_kb=0
+12-22 01:48:47.139  6789  6871 I Unity   : TL_QA_PERF 01:48:47 match 1.3 0.3 3800.0 4133 1811.9 8.2 2.0 913.1 478 337772 110 11.8 624 0.00 0.07 0.08 0.41 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:49.518  6789  6871 I Unity   : TL_QA_PERF 01:48:49 match 1.3 0.3 3800.0 4133 1000.1 13.4 1.6 977.8 498 337772 110 17.8 624 0.00 0.07 0.06 0.06 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:52.152  6789  6871 I Unity   : TL_QA_PERF 01:48:52 match 1.2 0.3 3008.8 4133 983.9 14.4 1.3 922.9 976 675544 220 17.8 624 0.00 0.07 0.06 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:54.497  6789  6871 I Unity   : TL_QA_SHOT folded-tv-pl-affiche
+12-22 01:48:54.500  6789  6871 I Unity   : TL_QA_STAGE screen.tv-pl-compo ms=0 alloc_kb=0
+12-22 01:48:54.501  6789  6871 I Unity   : TL_QA_PERF 01:48:54 match 1.2 0.3 3008.8 4133 1395.3 9.0 0.9 909.9 0 0 0 17.8 625 0.00 0.07 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:57.131  6789  6871 I Unity   : TL_QA_PERF 01:48:57 match 1.2 0.3 3008.8 4133 1051.7 11.7 1.5 1012.3 519 337772 110 17.8 624 0.00 0.13 0.06 0.04 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:48:59.534  6789  6871 I Unity   : TL_QA_PERF 01:48:59 match 1.2 0.3 3008.8 4133 1295.0 42.3 0.9 952.7 1038 675544 220 18.2 624 0.00 0.07 0.07 2.27 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:01.196  6789  6871 I Unity   : TL_QA_SHOT folded-tv-pl-compo
+12-22 01:49:01.202  6789  6871 I Unity   : TL_QA_STAGE screen.tv-pl-chiffres ms=5 alloc_kb=0
+12-22 01:49:02.443  6789  6871 I Unity   : TL_QA_PERF 01:49:02 match 1.2 0.3 3008.8 4133 1232.8 17.5 2.1 1099.6 956 675544 220 58.9 624 0.02 0.28 0.21 0.11 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:05.040  6789  6871 I Unity   : TL_QA_PERF 01:49:05 match 1.1 0.3 3008.8 4133 1595.9 15.2 1.6 971.7 1108 675544 220 17.9 624 0.00 0.07 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:07.362  6789  6871 I Unity   : TL_QA_PERF 01:49:07 match 1.1 0.3 3008.8 4133 1039.0 10.2 1.3 956.7 1032 675544 220 18.0 624 0.00 0.10 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:08.098  6789  6871 I Unity   : TL_QA_SHOT folded-tv-pl-chiffres
+12-22 01:49:08.201  6789  6871 I Unity   : TL_QA_STAGE screen.interview ms=101 alloc_kb=0
+12-22 01:49:10.208  6789  6871 I Unity   : TL_QA_PERF 01:49:10 match 1.1 0.3 3008.8 4133 993.0 7.4 1.4 951.8 355 339804 87 16.0 652 0.00 0.07 0.08 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:12.440  6789  6871 I Unity   : TL_QA_PERF 01:49:12 match 1.1 0.3 3008.8 4133 994.1 207.3 0.7 951.8 355 339804 87 15.8 652 0.00 0.07 0.08 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:15.027  6789  6871 I Unity   : TL_QA_PERF 01:49:15 match 1.1 0.3 3008.8 4133 839.1 9.3 1.6 1193.5 355 339804 87 15.9 652 0.00 0.05 0.29 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:16.191  6789  6871 I Unity   : TL_QA_SHOT folded-interview
+12-22 01:49:16.192  6789  6871 I Unity   : TL_QA_STAGE screen.interview-reponse ms=0 alloc_kb=0
+12-22 01:49:17.564  6789  6871 I Unity   : TL_QA_PERF 01:49:17 match 1.0 0.3 3008.8 4133 1367.5 11.1 0.9 1212.3 0 0 0 26.0 652 0.00 0.20 0.20 0.06 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:17.688  3548  3895 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 01:49:17.690  3548  3895 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 01:49:18.889  1185  1185 I ContentCaptureHelper: Setting logging level to DEBUG
+12-22 01:49:20.234  6789  6871 I Unity   : TL_QA_PERF 01:49:20 match 1.0 0.3 3008.8 4133 983.0 9.2 1.5 1052.3 361 339114 87 15.9 652 0.00 0.07 0.08 0.04 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:23.560  6789  6871 I Unity   : TL_QA_PERF 01:49:23 match 1.0 0.3 3008.8 4133 2226.9 14.2 0.7 1069.3 361 339114 87 16.0 652 0.00 0.07 0.20 0.06 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:23.686  6789  6871 I Unity   : TL_QA_SHOT folded-interview-reponse
+12-22 01:49:23.697  6789  6871 I Unity   : TL_QA_STAGE screen.vestiaire ms=8 alloc_kb=0
+12-22 01:49:25.927  6789  6871 I Unity   : TL_QA_PERF 01:49:25 match 1.0 0.3 3008.8 4133 999.2 7.0 1.5 1070.6 0 0 0 19.2 605 0.00 0.07 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:28.041  6789  6871 I Unity   : TL_QA_PERF 01:49:28 match 1.0 0.3 3008.8 4133 897.9 33.3 1.0 1023.2 506 337016 110 18.0 604 0.00 0.07 0.06 0.08 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:30.115  6789  6871 I Unity   : TL_QA_PERF 01:49:30 match 1.0 0.3 3008.8 4133 1011.1 7.8 1.0 974.2 504 337016 110 18.1 604 0.00 0.07 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:31.050  6789  6871 I Unity   : TL_QA_SHOT folded-vestiaire
+12-22 01:49:31.095  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=39 alloc_kb=0
+12-22 01:49:31.101  6789  6871 I Unity   : TL_QA_STAGE screen.vestiaire-reactions ms=50 alloc_kb=0
+12-22 01:49:32.165  6789  9194 I Unity   : TL_QA_STAGE save.write.thread ms=1039 alloc_kb=0
+12-22 01:49:32.316  6789  6871 I Unity   : TL_QA_PERF 01:49:32 match 1.0 0.3 3008.8 4133 1260.8 10.4 1.4 1183.4 504 337016 110 27107.4 640 0.00 0.42 0.17 0.16 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:34.603  6789  6871 I Unity   : TL_QA_PERF 01:49:34 match 0.9 0.3 3008.8 4133 1171.7 21.4 3.4 1115.7 536 336742 110 18.6 640 0.00 0.90 0.49 0.43 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:37.860  6789  6871 I Unity   : TL_QA_PERF 01:49:37 match 0.9 0.3 3008.8 4133 1306.6 13.6 1.1 985.2 0 0 0 12.2 638 0.00 0.07 0.07 0.05 22 0/0/22 0 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 0x0
+12-22 01:49:38.762  6789  6871 I Unity   : TL_QA_SHOT folded-vestiaire-reactions
+12-22 01:49:38.764  6789  6871 I Unity   : TL_QA_MATCH kickoff home=176 away=180 speed=5 interval=30 compact=True
+12-22 01:49:38.764  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-00-0-n001
+12-22 01:49:39.895  6789  6871 I Unity   : TL_QA_PERF 01:49:39 match 0.9 0.3 3008.8 4133 1095.8 8.9 1.4 1080.1 525 336742 110 41.7 635 3.69 20.48 0.06 0.15 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 151x262
+12-22 01:49:42.656  6789  6871 I Unity   : TL_QA_PERF 01:49:42 match 0.9 0.3 3008.8 4133 933.6 29.3 1.1 877.1 540 360842 114 20.5 637 0.42 13.17 0.06 0.05 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 151x250
+12-22 01:49:45.165  6789  6871 I Unity   : TL_QA_PERF 01:49:45 match 0.9 0.3 3008.8 4133 905.2 20.2 0.9 862.2 550 364785 118 14.9 639 0.60 7.31 0.05 0.05 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 151x244
+12-22 01:49:47.916  6789  6871 I Unity   : TL_QA_PERF 01:49:47 match 0.9 0.3 3008.8 4133 664.8 32.2 1.1 882.1 544 364513 121 15.3 638 1.06 10.31 0.06 0.05 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 151x250
+12-22 01:49:52.431  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-00-31-n002
+12-22 01:49:54.394  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-01-3-n003
+12-22 01:49:58.136  6789  6871 I Unity   : TL_QA_PERF 01:49:58 match 1.1 0.3 3008.8 4133 630.9 51.9 1.1 928.5 427 362910 88 19.5 651 0.56 5.93 0.05 0.04 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x431
+12-22 01:50:00.378  6789  6871 I Unity   : TL_QA_SHOT folded-ph-corner-1-01-27-n004
+12-22 01:50:00.380  6789  6871 I Unity   : TL_QA_PERF 01:50:00 match 1.1 0.3 3008.8 4133 1095.9 20.0 1.1 1113.4 505 390990 90 79.3 656 0.64 10.77 0.06 0.05 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x409
+12-22 01:50:04.415  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-01-37-n005
+12-22 01:50:05.784  6789  6871 I Unity   : TL_QA_PERF 01:50:05 match 1.1 0.3 3008.8 4133 335.1 13.7 2.4 306.9 76 4254 2 1205.8 662 11.65 9.29 0.02 0.00 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 234x386
+12-22 01:50:08.886  6789  6871 I Unity   : TL_QA_PERF 01:50:08 match 1.1 0.3 3008.8 4133 1925.1 43.1 1.1 954.6 229 237204 68 116.7 666 0.50 18.54 0.05 0.08 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x452
+12-22 01:50:12.656  6789  6871 I Unity   : TL_QA_PERF 01:50:12 match 1.1 0.3 3008.8 4133 974.9 22.6 1.1 903.0 224 237236 68 78.9 662 0.42 16.94 0.06 0.02 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x428
+12-22 01:50:15.569  6789  6871 I Unity   : TL_QA_PERF 01:50:15 match 1.1 0.3 3008.8 4133 1279.2 16.5 1.1 923.4 223 237204 68 116.8 667 0.64 9.81 0.04 0.04 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.85 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 234x405
+12-22 01:50:19.072  6789  6871 I Unity   : TL_QA_SHOT folded-ph-goal-kick-1-02-3-n006
+12-22 01:50:19.075  6789  6871 I Unity   : TL_QA_PERF 01:50:19 match 1.1 0.3 3008.8 4133 869.6 30.9 0.9 867.7 238 243735 68 28.6 667 0.36 13.33 0.05 0.05 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.80 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 220x363
+12-22 01:50:21.812  6789  6871 I Unity   : TL_QA_PERF 01:50:21 match 1.1 0.3 2500.0 4133 751.7 36.7 1.4 1280.5 1179 766297 203 81.9 669 0.31 15.23 0.05 0.28 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.75 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 206x340
+12-22 01:50:24.548  6789  6871 I Unity   : TL_QA_PERF 01:50:24 match 1.1 0.3 2500.0 4133 1398.5 30.2 1.4 1352.7 913 569726 124 25.5 667 0.25 13.86 0.06 0.05 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.70 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 192x318
+12-22 01:50:26.190  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-02-11-n007
+12-22 01:50:31.912  6789  6871 I Unity   : TL_QA_PERF 01:50:31 match 1.1 0.3 2500.0 4133 718.4 42.4 4.8 623.0 288 188620 44 22.3 667 0.58 11.15 0.05 0.05 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x454
+12-22 01:50:33.286  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-02-41-n008
+12-22 01:50:34.316  6789  6871 I Unity   : TL_QA_PERF 01:50:34 match 1.1 0.3 2500.0 4133 1006.0 22.7 1.0 1356.4 487 383612 104 20.8 661 2.91 26.71 0.08 0.09 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x431
+12-22 01:50:36.672  6789  6871 I Unity   : TL_QA_PERF 01:50:36 match 1.1 0.3 2500.0 4133 1296.6 15.8 0.7 1270.7 514 397344 101 33.0 661 0.54 13.29 0.05 0.05 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x409
+12-22 01:50:39.164  6789  6871 I Unity   : TL_QA_PERF 01:50:39 match 1.1 0.3 2500.0 4133 1230.7 68.9 1.0 1159.4 0 0 0 19.7 666 0.48 11.31 0.06 0.05 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.85 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 234x386
+12-22 01:50:41.989  6789  6871 I Unity   : TL_QA_EVENT save side=1 at 1-02-44 : Filip Jørgensen repousse la frappe !
+12-22 01:50:41.993  6789  6871 I Unity   : TL_QA_SHOT folded-ev-save-1-02-44-n009
+12-22 01:50:42.002  6789  6871 I Unity   : TL_QA_PERF 01:50:42 match 1.1 0.3 2500.0 4133 1645.7 26.1 0.9 1178.3 533 398176 101 30.6 672 3.53 24.68 0.06 4.69 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.80 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 220x354
+12-22 01:50:44.700  6789  6871 I Unity   : TL_QA_PERF 01:50:44 match 1.1 0.3 2500.0 4133 905.0 47.9 1.4 931.0 513 385348 90 16.6 683 0.56 13.53 0.05 4.42 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.75 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 206x357
+12-22 01:50:47.418  6789  6871 I Unity   : TL_QA_PERF 01:50:47 match 1.1 0.3 2500.0 4133 1614.3 72.1 1.5 1065.9 502 384744 90 20.3 683 0.40 22.33 0.06 0.91 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.70 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 192x333
+12-22 01:50:50.389  6789  6871 I Unity   : TL_QA_PERF 01:50:50 match 1.1 0.3 2500.0 4133 1189.5 30.1 1.2 1049.2 0 0 0 10.1 676 0.51 19.12 0.06 0.97 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.65 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 179x309
+12-22 01:50:52.777  6789  6871 I Unity   : TL_QA_PERF 01:50:52 match 1.1 0.3 2500.0 4133 861.7 15.6 1.0 919.7 822 640452 174 16.8 667 7.00 29.23 0.06 0.88 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.60 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 165x286
+12-22 01:50:54.254  6789  6871 I Unity   : TL_QA_SHOT folded-ph-throw-in-1-02-51-n010
+12-22 01:50:55.566  6789  6871 I Unity   : TL_QA_PERF 01:50:55 match 1.1 0.3 2500.0 4133 1293.4 22.2 0.8 952.8 398 305464 99 33.8 665 0.21 13.71 0.08 4.16 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 151x262
+12-22 01:50:58.855  6789  6871 I Unity   : TL_QA_PERF 01:50:58 match 1.1 0.3 2500.0 4133 663.9 28.9 1.2 878.0 410 309683 101 14.7 658 0.24 12.81 0.13 1.80 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.55 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 151x262
+12-22 01:51:02.517  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-03-11-n011
+12-22 01:51:04.688  6789  6871 I Unity   : TL_QA_PERF 01:51:04 match 1.2 0.3 2500.0 4133 503.0 12.6 4.8 554.6 377 253022 70 38.6 655 0.51 13.22 0.07 3.82 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x454
+12-22 01:51:07.219  6789  6871 I Unity   : TL_QA_PERF 01:51:07 match 1.2 0.3 2500.0 4133 1269.4 43.8 1.7 1228.1 582 421807 98 20.2 655 0.54 10.77 0.06 0.75 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x431
+12-22 01:51:09.510  6789  6871 I Unity   : TL_QA_PERF 01:51:09 match 1.2 0.3 2500.0 4133 1027.2 34.0 1.2 1000.7 593 422523 98 20.4 658 0.55 13.47 0.05 0.90 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x409
+12-22 01:51:11.854  6789  6871 I Unity   : TL_QA_PERF 01:51:11 match 1.2 0.3 2500.0 4133 870.5 30.4 0.8 1122.4 592 422459 102 50.6 662 0.74 24.75 0.04 0.00 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 234x386
+12-22 01:51:13.355  6789  6871 I Unity   : TL_QA_EVENT save side=1 at 1-03-26 : Filip Jørgensen repousse la frappe !
+12-22 01:51:13.356  6789  6871 I Unity   : TL_QA_SHOT folded-ev-save-1-03-26-n012
+12-22 01:51:13.963  6789  6871 I Unity   : TL_QA_PERF 01:51:13 match 1.2 0.3 2500.0 4133 557.1 30.8 1.6 369.7 522 385980 92 57.0 660 1.10 32.08 0.08 13.87 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x465
+12-22 01:51:16.791  6789  6871 I Unity   : TL_QA_PERF 01:51:16 match 1.2 0.3 2500.0 4133 1886.7 39.2 1.0 1141.1 472 370972 84 18.2 666 0.65 12.55 0.05 0.78 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x452
+12-22 01:51:19.133  6789  6871 I Unity   : TL_QA_PERF 01:51:19 match 1.2 0.3 2500.0 4133 1177.1 104.9 1.6 1149.3 504 387635 95 34.0 669 0.51 7.91 0.05 1.19 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x428
+12-22 01:51:22.185  6789  6871 I Unity   : TL_QA_PERF 01:51:22 match 1.2 0.3 2500.0 4133 1420.3 22.6 1.1 1088.4 437 363596 82 17.4 669 0.44 7.15 0.05 0.93 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.85 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 234x405
+12-22 01:51:25.193  6789  6871 I Unity   : TL_QA_PERF 01:51:25 match 1.2 0.3 2500.0 4133 1089.4 17.5 1.0 1054.7 473 372532 90 16.7 670 0.40 3.21 0.03 0.46 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x476
+12-22 01:51:27.449  6789  6871 I Unity   : TL_QA_PERF 01:51:27 match 1.2 0.3 2500.0 4133 1093.0 16.4 1.4 759.0 279 196989 55 17.0 665 1.48 7.46 0.03 0.41 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x452
+12-22 01:51:29.493  6789  6871 I Unity   : TL_QA_PERF 01:51:29 match 1.2 0.3 2500.0 4133 735.3 13.5 1.1 694.1 319 202577 61 17.7 662 0.72 8.65 0.03 0.45 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x428
+12-22 01:51:31.889  6789  6871 I Unity   : TL_QA_PERF 01:51:31 match 1.2 0.3 2500.0 4133 419.8 26.5 217.4 762.6 310 195449 61 18.0 659 0.45 3.97 0.04 0.42 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.85 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 234x405
+12-22 01:51:33.979  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-03-46-n013
+12-22 01:51:35.941  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-04-18-n014
+12-22 01:51:37.485  6789  6871 I Unity   : TL_QA_SHOT folded-ph-free-kick-1-04-44-n015
+12-22 01:51:37.548  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-04-48-n016
+12-22 01:51:39.732  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-05-20-n017
+12-22 01:51:42.196  6789  6871 I Unity   : TL_QA_PERF 01:51:42 match 1.2 0.3 2233.3 4133 591.7 16.2 53.7 631.5 560 330230 99 24.6 657 0.72 10.90 0.06 1.44 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x454
+12-22 01:51:44.833  6789  6871 I Unity   : TL_QA_PERF 01:51:44 match 1.2 0.3 2233.3 4133 1365.3 29.2 1.3 1360.8 815 497156 149 21.5 657 0.55 14.37 0.06 0.83 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x431
+12-22 01:51:47.679  6789  6871 I Unity   : TL_QA_PERF 01:51:47 match 1.2 0.3 2233.3 4133 1399.7 35.6 1.3 1353.3 854 517270 158 21.1 663 2.20 20.61 0.06 0.82 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x409
+12-22 01:51:50.493  6789  6871 I Unity   : TL_QA_PERF 01:51:50 match 1.2 0.3 2233.3 4133 1396.6 31.4 1.4 1304.3 856 517396 158 79.9 667 4.84 20.77 0.05 0.00 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 234x386
+12-22 01:51:52.759  3548  5152 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 01:51:52.759  3548  5152 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 01:51:53.483  6789  6871 I Unity   : TL_QA_PERF 01:51:53 match 1.2 0.3 2233.3 4133 841.0 27.5 1.2 731.8 722 458573 142 34.9 668 1.11 32.93 0.54 8.03 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x454
+12-22 01:51:56.086  6789  6871 I Unity   : TL_QA_PERF 01:51:56 match 1.2 0.3 2233.3 4133 1324.0 56.0 1.4 1275.2 792 495792 153 20.4 664 0.56 12.22 0.05 1.82 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x431
+12-22 01:51:58.828  6789  6871 I Unity   : TL_QA_PERF 01:51:58 match 1.2 0.3 2233.3 4133 1145.7 103.9 1.3 1325.1 1574 985326 302 17.9 664 0.57 16.08 0.06 1.53 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x409
+12-22 01:52:01.582  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-05-50-n018
+12-22 01:52:01.591  6789  6871 I Unity   : TL_QA_PERF 01:52:01 match 1.2 0.3 2233.3 4133 1372.0 27.2 1.4 1301.2 808 508926 153 74.9 664 13.92 11.32 0.05 0.00 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 234x386
+12-22 01:52:04.144  6789  6871 I Unity   : TL_QA_PERF 01:52:04 match 1.1 0.3 2233.3 4133 1156.7 37.5 2.0 341.4 483 325351 104 59.6 665 0.50 16.84 0.05 4.22 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x454
+12-22 01:52:06.748  6789  6871 I Unity   : TL_QA_PERF 01:52:06 match 1.1 0.3 2233.3 4133 932.0 79.7 1.2 1088.8 768 558844 140 13.2 662 1.19 9.64 0.07 0.74 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x420
+12-22 01:52:09.544  6789  6871 I Unity   : TL_QA_PERF 01:52:09 match 1.1 0.3 2233.3 4133 1397.5 33.0 1.1 1355.6 0 0 0 19.7 668 0.50 11.01 0.05 0.95 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x398
+12-22 01:52:12.277  6789  6871 I Unity   : TL_QA_PERF 01:52:12 match 1.1 0.3 2233.3 4133 944.1 23.2 1.6 1316.0 743 534964 138 48.8 670 0.34 3.80 0.04 0.38 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x442
+12-22 01:52:14.962  6789  6871 I Unity   : TL_QA_PERF 01:52:14 match 1.1 0.3 2233.3 4133 883.5 26.3 1.7 842.2 442 262871 72 17.4 672 3.06 0.00 0.00 0.40 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x420
+12-22 01:52:17.619  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-06-22-n019
+12-22 01:52:19.506  6789  6871 I Unity   : TL_QA_PERF 01:52:19 match 1.1 0.3 2233.3 4133 757.8 11.2 2.8 682.7 276 195289 48 30.8 670 0.86 15.17 0.07 3.85 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x454
+12-22 01:52:21.867  6789  6871 I Unity   : TL_QA_PERF 01:52:21 match 1.1 0.3 2233.3 4133 1119.8 39.7 1.0 1221.9 527 392154 95 25.9 660 0.62 10.39 0.06 0.79 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.95 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 261x431
+12-22 01:52:23.985  6789  6871 I Unity   : TL_QA_PERF 01:52:23 match 1.1 0.3 2233.3 4133 1117.9 22.0 1.1 1056.7 524 392154 96 58.5 664 0.97 12.19 0.08 0.76 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x409
+12-22 01:52:27.435  6789  6871 I Unity   : TL_QA_SHOT folded-ph-goal-kick-1-06-38-n020
+12-22 01:52:28.701  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-06-56-n021
+12-22 01:52:30.282  6789  6871 I Unity   : TL_QA_SHOT folded-ph-play-1-07-24-n022
+12-22 01:52:30.359  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-07-28-n023
+12-22 01:52:32.576  6789  6871 I Unity   : TL_QA_SHOT folded-ph-play-1-08-2-n024
+12-22 01:52:32.577  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-08-2-n025
+12-22 01:52:33.376  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=156 alloc_kb=0
+12-22 01:52:33.989  6789  6871 I Unity   : TL_QA_STAGE save.write ms=612 alloc_kb=0
+12-22 01:52:36.569  6789  6871 I Unity   : TL_QA_SHOT folded-pause
+12-22 01:52:37.923  6789  6871 I Unity   : TL_QA_SHOT folded-reprise-1-08-28-n026
+12-22 01:52:38.277  6789  6871 I Unity   : TL_QA_SHOT folded-t-1-08-34-n027
+12-22 01:52:41.189  6789  6871 I Unity   : TL_QA_PERF 01:52:41 match 1.4 0.3 2233.3 4133 695.6 33.1 2.0 508.7 386 306321 80 39.0 580 0.57 11.20 0.06 0.44 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 1.00 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 275x454
+12-22 01:52:44.463  6789  6871 I Unity   : TL_QA_PERF 01:52:44 match 1.4 0.3 2233.3 4133 1902.1 39.5 1.0 1140.6 490 384068 88 51.0 586 0.55 6.28 0.05 1.01 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.90 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 248x409
+12-22 01:52:47.090  6789  6871 I Unity   : TL_QA_PERF 01:52:47 match 1.4 0.3 2233.3 4133 917.8 27.9 1.4 1131.7 1052 783622 188 60.3 596 0.50 32.25 3.09 0.87 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.85 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 234x395
+12-22 01:52:49.206  6789  6871 I Unity   : TL_QA_EVENT goal side=0 at 1-08-58 : BUT ! Le ballon a entièrement franchi la ligne.
+12-22 01:52:49.207  6789  6871 I Unity   : TL_QA_SHOT folded-ev-goal-1-08-58-n028
+12-22 01:52:49.210  6789  6871 I Unity   : TL_QA_PERF 01:52:49 match 1.4 0.3 2233.3 4133 1153.3 33.3 1.4 1142.2 492 378282 94 22.1 600 0.31 11.23 0.05 1.14 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.80 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 220x372
+12-22 01:52:51.566  6789  6871 I Unity   : TL_QA_MATCH goal replay #1 at 1-08-59
+12-22 01:52:51.568  6789  6871 I Unity   : TL_QA_PERF 01:52:51 match 1.4 0.3 2233.3 4133 791.6 56.5 1.7 1133.4 493 378454 99 62.4 599 0.12 12.92 0.05 1.72 22 0/0/22 22 Auto niveau 0 cran 0 | echelle 0.75 | MSAA 2 | ombres 1x512 40 m | post non | 30 i/s cible | 206x349
+12-22 01:52:52.983  6789  6871 I Unity   : TL_QA_SHOT folded-replay1-1-08-59-n029
+12-22 01:52:56.162  6789  6871 I Unity   : TL_QA_SHOT folded-replay1-1-08-59-n030
+12-22 01:54:13.450  6789  6871 I Unity   : TL_QA_MATCH time budget exhausted at 1-08-59, remaining played without display
+12-22 01:54:43.058  6789  6871 I Unity   : TL_QA_MATCH full-time 176 3-1 180 shots_taken=30 events=1234
+12-22 01:54:50.318  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=18 alloc_kb=0
+12-22 01:54:50.719  6789  6871 I Unity   : TL_QA_STAGE save.write ms=400 alloc_kb=0
+12-22 01:54:53.169  6789  6871 I Unity   : TL_QA_SHOT folded-ft-1
+12-22 01:54:59.803  6789  6871 I Unity   : TL_QA_SHOT folded-ft-2
+12-22 01:54:59.811  6789  6871 I Unity   : TL_QA_STAGE screen.ft-analyse ms=7 alloc_kb=0
+12-22 01:55:07.945  6789  6871 I Unity   : TL_QA_SHOT folded-ft-analyse
+12-22 01:55:08.156  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=109 alloc_kb=0
+12-22 01:55:08.156  6789  6871 I Unity   : TL_QA_STAGE match.leave ms=210 alloc_kb=0
+12-22 01:55:09.173  6789 10766 I Unity   : TL_QA_STAGE save.write.thread ms=1014 alloc_kb=0
+12-22 01:55:14.517   549   580 I ActivityManager: Killing 3212:com.google.android.apps.wallpaper/u0a161 (adj 985): empty #17
+12-22 01:55:14.518   549   580 I am_kill : [0,3212,com.google.android.apps.wallpaper,985,empty #17]
+12-22 01:55:14.518   549   580 I ActivityManager: Killing 3054:com.android.chrome/u0a150 (adj 985): empty #18
+12-22 01:55:14.518   549   580 I am_kill : [0,3054,com.android.chrome,985,empty #18]
+12-22 01:55:14.518   549   580 I ActivityManager: Killing 2048:android.process.media/u0a87 (adj 995): empty #19
+12-22 01:55:14.518   549   580 I am_kill : [0,2048,android.process.media,995,empty #19]
+12-22 01:55:14.518   549   580 I ActivityManager: Killing 3919:com.google.android.configupdater/u0a129 (adj 995): empty #20
+12-22 01:55:14.518   549   580 I am_kill : [0,3919,com.google.android.configupdater,995,empty #20]
+12-22 01:55:14.518   549   580 I ActivityManager: Killing 4623:com.google.android.marvin.talkback/u0a138 (adj 945): empty #21
+12-22 01:55:14.518   549   580 I am_kill : [0,4623,com.google.android.marvin.talkback,945,empty #21]
+12-22 01:55:14.518   549   580 I ActivityManager: Killing 2227:com.google.android.as.oss/u0a121 (adj 999): empty #22
+12-22 01:55:14.518   549   580 I am_kill : [0,2227,com.google.android.as.oss,999,empty #22]
+12-22 01:55:14.518   549   580 I ActivityManager: Killing 2762:com.google.android.tts/u0a149 (adj 945): empty #23
+12-22 01:55:14.518   549   580 I am_kill : [0,2762,com.google.android.tts,945,empty #23]
+12-22 01:55:14.519   549   580 I ActivityManager: Killing 5920:com.google.android.webview/u0a133 (adj 999): empty #24
+12-22 01:55:14.519   549   580 I am_kill : [0,5920,com.google.android.webview,999,empty #24]
+12-22 01:55:14.519   549   580 I ActivityManager: Killing 1137:com.android.settings/1000 (adj 999): empty #25
+12-22 01:55:14.519   549   580 I am_kill : [0,1137,com.android.settings,999,empty #25]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 2018:com.google.android.partnersetup/u0a124 (adj 955): empty #26
+12-22 01:55:14.520   549   580 I am_kill : [0,2018,com.google.android.partnersetup,955,empty #26]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 3966:com.google.android.packageinstaller/u0a94 (adj 999): empty #27
+12-22 01:55:14.520   549   580 I am_kill : [0,3966,com.google.android.packageinstaller,999,empty #27]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 5051:com.android.externalstorage/u0a85 (adj 999): empty #28
+12-22 01:55:14.520   549   580 I am_kill : [0,5051,com.android.externalstorage,999,empty #28]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 4614:com.google.android.healthconnect.controller/u0a179 (adj 999): empty #29
+12-22 01:55:14.520   549   580 I am_kill : [0,4614,com.google.android.healthconnect.controller,999,empty #29]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 4586:com.android.emergency/u0a165 (adj 999): empty #30
+12-22 01:55:14.520   549   580 I am_kill : [0,4586,com.android.emergency,999,empty #30]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 2686:com.android.providers.calendar/u0a89 (adj 999): empty #31
+12-22 01:55:14.520   549   580 I am_kill : [0,2686,com.android.providers.calendar,999,empty #31]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 3354:com.google.android.documentsui/u0a98 (adj 999): empty #32
+12-22 01:55:14.520   549   580 I am_kill : [0,3354,com.google.android.documentsui,999,empty #32]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 2625:com.google.android.devicelockcontroller/u0a182 (adj 999): empty #33
+12-22 01:55:14.520   549   580 I am_kill : [0,2625,com.google.android.devicelockcontroller,999,empty #33]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 3854:com.android.shell/2000 (adj 999): empty #34
+12-22 01:55:14.520   549   580 I am_kill : [0,3854,com.android.shell,999,empty #34]
+12-22 01:55:14.520   549   580 I ActivityManager: Killing 3739:com.android.dynsystem:dynsystem/1000 (adj 999): empty #35
+12-22 01:55:14.520   549   580 I am_kill : [0,3739,com.android.dynsystem:dynsystem,999,empty #35]
+12-22 01:55:14.532   549   580 I ActivityManager: Killing 1866:com.android.managedprovisioning/u0a99 (adj 999): empty #36
+12-22 01:55:14.532   549   580 I am_kill : [0,1866,com.android.managedprovisioning,999,empty #36]
+12-22 01:55:14.532   549   580 I ActivityManager: Killing 3113:com.android.imsserviceentitlement/u0a117 (adj 999): empty #37
+12-22 01:55:14.532   549   580 I am_kill : [0,3113,com.android.imsserviceentitlement,999,empty #37]
+12-22 01:55:14.532   549   580 I ActivityManager: Killing 1339:com.google.android.cellbroadcastreceiver/u0a173 (adj 999): empty #38
+12-22 01:55:14.532   549   580 I am_kill : [0,1339,com.google.android.cellbroadcastreceiver,999,empty #38]
+12-22 01:55:14.532   549   580 I ActivityManager: Killing 3710:com.android.dynsystem/1000 (adj 999): empty #39
+12-22 01:55:14.532   549   580 I am_kill : [0,3710,com.android.dynsystem,999,empty #39]
+12-22 01:55:14.532   549   580 I ActivityManager: Killing 3640:com.android.camera2/u0a145 (adj 999): empty #40
+12-22 01:55:14.532   549   580 I am_kill : [0,3640,com.android.camera2,999,empty #40]
+12-22 01:55:14.532   549   580 I ActivityManager: Killing 3596:com.google.android.onetimeinitializer/u0a125 (adj 999): empty #41
+12-22 01:55:14.532   549   580 I am_kill : [0,3596,com.google.android.onetimeinitializer,999,empty #41]
+12-22 01:55:14.533   549   580 I ActivityManager: Killing 3517:com.android.traceur/u0a116 (adj 999): empty #42
+12-22 01:55:14.533   549   580 I am_kill : [0,3517,com.android.traceur,999,empty #42]
+12-22 01:55:14.533   549   580 I ActivityManager: Killing 3266:com.google.android.webview:webview_service/u0a133 (adj 999): empty #43
+12-22 01:55:14.533   549   580 I am_kill : [0,3266,com.google.android.webview:webview_service,999,empty #43]
+12-22 01:55:14.533   549   580 I ActivityManager: Killing 2856:com.android.carrierdefaultapp/u0a107 (adj 999): empty #44
+12-22 01:55:14.533   549   580 I am_kill : [0,2856,com.android.carrierdefaultapp,999,empty #44]
+12-22 01:55:14.533   549   580 I ActivityManager: Killing 1938:com.android.printspooler/u0a104 (adj 999): empty #45
+12-22 01:55:14.533   549   580 I am_kill : [0,1938,com.android.printspooler,999,empty #45]
+12-22 01:55:14.533   549   580 I ActivityManager: Killing 1910:com.google.android.googlesdksetup/u0a158 (adj 999): empty #46
+12-22 01:55:14.533   549   580 I am_kill : [0,1910,com.google.android.googlesdksetup,999,empty #46]
+12-22 01:55:14.533   549   580 I ActivityManager: Killing 1535:com.android.carrierconfig/u0a163 (adj 999): empty #47
+12-22 01:55:14.533   549   580 I am_kill : [0,1535,com.android.carrierconfig,999,empty #47]
+12-22 01:55:14.533   549   580 I ActivityManager: Killing 1390:com.android.cellbroadcastreceiver/u0a91 (adj 999): empty #48
+12-22 01:55:14.533   549   580 I am_kill : [0,1390,com.android.cellbroadcastreceiver,999,empty #48]
+12-22 01:55:14.533   549   580 I ActivityManager: Killing 2509:com.android.localtransport/1000 (adj 999): empty #49
+12-22 01:55:14.533   549   580 I am_kill : [0,2509,com.android.localtransport,999,empty #49]
+12-22 01:55:14.534   549   580 I ActivityManager: Killing 2068:com.android.keychain/1000 (adj 999): empty #50
+12-22 01:55:14.534   549   580 I am_kill : [0,2068,com.android.keychain,999,empty #50]
+12-22 01:55:14.534   549   580 I ActivityManager: Killing 1251:com.android.bluetooth/1002 (adj 999): empty #51
+12-22 01:55:14.534   549   580 I am_kill : [0,1251,com.android.bluetooth,999,empty #51]
+12-22 01:55:14.665   549  2327 I am_proc_died: [0,4586,com.android.emergency,999,19]
+12-22 01:55:14.666   549  2327 I ActivityManager: Killing 5893:com.google.android.settings.intelligence/u0a118 (adj 985): empty #17
+12-22 01:55:14.666   549  2327 I am_kill : [0,5893,com.google.android.settings.intelligence,985,empty #17]
+12-22 01:55:14.666   549  2327 I ActivityManager: Killing 2995:com.google.android.deskclock/u0a152 (adj 985): empty #18
+12-22 01:55:14.666   549  2327 I am_kill : [0,2995,com.google.android.deskclock,985,empty #18]
+12-22 01:55:14.695   549  2086 I am_proc_died: [0,2686,com.android.providers.calendar,999,19]
+12-22 01:55:14.716   549  2196 I am_proc_died: [0,3212,com.google.android.apps.wallpaper,985,19]
+12-22 01:55:14.734   549  2273 I am_proc_died: [0,3919,com.google.android.configupdater,995,19]
+12-22 01:55:14.734   549  2165 I am_proc_died: [0,3054,com.android.chrome,985,19]
+12-22 01:55:14.736   549   996 I am_proc_died: [0,3966,com.google.android.packageinstaller,999,19]
+12-22 01:55:14.737   549   992 I am_proc_died: [0,3710,com.android.dynsystem,999,19]
+12-22 01:55:14.737   549  1715 I am_proc_died: [0,2048,android.process.media,995,19]
+12-22 01:55:14.740   549  2165 I am_proc_died: [0,3354,com.google.android.documentsui,999,19]
+12-22 01:55:14.742   549  2324 I am_proc_died: [0,2018,com.google.android.partnersetup,955,19]
+12-22 01:55:14.743   549  2086 I am_proc_died: [0,3517,com.android.traceur,999,19]
+12-22 01:55:14.773   549   992 I am_proc_died: [0,2995,com.google.android.deskclock,985,19]
+12-22 01:55:14.788   549  1998 I am_proc_died: [0,2068,com.android.keychain,999,19]
+12-22 01:55:14.793   549  2196 I am_proc_died: [0,1938,com.android.printspooler,999,19]
+12-22 01:55:14.794   549  2198 I am_proc_died: [0,2509,com.android.localtransport,999,19]
+12-22 01:55:14.820   549  2165 I am_proc_died: [0,2856,com.android.carrierdefaultapp,999,19]
+12-22 01:55:14.821   549  2332 I am_proc_died: [0,3739,com.android.dynsystem:dynsystem,999,19]
+12-22 01:55:14.822   549  1715 I am_proc_died: [0,1866,com.android.managedprovisioning,999,19]
+12-22 01:55:14.826   549  1898 I am_proc_died: [0,2227,com.google.android.as.oss,999,19]
+12-22 01:55:14.828   549   563 I am_proc_died: [0,2625,com.google.android.devicelockcontroller,999,19]
+12-22 01:55:14.829   549  1695 I am_proc_died: [0,3113,com.android.imsserviceentitlement,999,19]
+12-22 01:55:14.830   549  2328 I am_proc_died: [0,3596,com.google.android.onetimeinitializer,999,19]
+12-22 01:55:14.831   549  1999 I am_proc_died: [0,5051,com.android.externalstorage,999,19]
+12-22 01:55:14.832   549   992 I am_proc_died: [0,3266,com.google.android.webview:webview_service,999,19]
+12-22 01:55:14.835   549   625 I am_proc_died: [0,1390,com.android.cellbroadcastreceiver,999,19]
+12-22 01:55:14.848   549   562 I am_proc_died: [0,1137,com.android.settings,999,19]
+12-22 01:55:14.862   549  1003 I am_proc_died: [0,4614,com.google.android.healthconnect.controller,999,19]
+12-22 01:55:14.877   549  2327 I am_proc_died: [0,1535,com.android.carrierconfig,999,19]
+12-22 01:55:14.885   549  2329 I am_proc_died: [0,1910,com.google.android.googlesdksetup,999,19]
+12-22 01:55:14.886   549  2273 I am_proc_died: [0,3854,com.android.shell,999,19]
+12-22 01:55:14.886   549  1715 I am_proc_died: [0,5893,com.google.android.settings.intelligence,985,19]
+12-22 01:55:14.890   549  1473 I am_proc_died: [0,3640,com.android.camera2,999,19]
+12-22 01:55:14.897   549  2273 I am_proc_died: [0,5920,com.google.android.webview,999,19]
+12-22 01:55:14.898   549   625 I am_proc_died: [0,1251,com.android.bluetooth,999,19]
+12-22 01:55:14.941   549   624 I am_proc_died: [0,1339,com.google.android.cellbroadcastreceiver,999,19]
+12-22 01:55:14.950   549   563 I am_proc_died: [0,4623,com.google.android.marvin.talkback,945,19]
+12-22 01:55:14.951   549  2329 I am_proc_died: [0,2762,com.google.android.tts,945,19]
+12-22 01:55:15.901   549  2329 I ActivityManager: Killing 2118:com.google.process.gapps/u0a128 (adj 975): empty #17
+12-22 01:55:15.901   549  2329 I am_kill : [0,2118,com.google.process.gapps,975,empty #17]
+12-22 01:55:15.924   549  2329 I am_proc_died: [0,2118,com.google.process.gapps,975,19]
+12-22 01:55:19.308  6789  6871 I Unity   : TL_QA_SHOT folded-apres-match
+12-22 01:55:19.381  6789  6871 I Unity   : TL_QA_STAGE screen.apres-bureau ms=72 alloc_kb=0
+12-22 01:55:24.741  6789  6871 I Unity   : TL_QA_SHOT folded-apres-bureau
+12-22 01:55:24.831  6789  6871 I Unity   : TL_QA_STAGE screen.apres-calendrier ms=88 alloc_kb=0
+12-22 01:55:29.739  6789  6871 I Unity   : TL_QA_SHOT folded-apres-calendrier
+12-22 01:55:29.830  6789  6871 I Unity   : TL_QA_STAGE save.snapshot ms=91 alloc_kb=0
+12-22 01:55:30.480  6789  6871 I Unity   : TL_QA_STAGE save.write ms=648 alloc_kb=0
+12-22 01:55:35.398  6789  6871 I Unity   : TL_QA_SHOT folded-retour-menu
+12-22 01:55:35.402  6789  6871 I Unity   : TL_QA_SUMMARY pass=folded frames=676 fps_p50=1.3 fps_p5=0.6 p99_ms=1966.7 max_ms=6767 hitch50=657 hitch100=613 gc_frames=26 hitch50_with_gc=26 gc_frame_share=3.8% hitch_with_gc_share=4% alloc_kb_per_hitch=2212 alloc_kb_per_normal=36
+12-22 01:55:35.402  6789  6871 I Unity   : TL_QA_CTX name=match:min00 frames=315 s=264.1 fps_p50=1.2 fps_p5=0.6 max_ms=1900 hitch50=309 hitch100=282 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=76
+12-22 01:55:35.403  6789  6871 I Unity   : TL_QA_CTX name=create-career frames=53 s=17.4 fps_p50=3.3 fps_p5=1.6 max_ms=967 hitch50=53 hitch100=52 gc_frames=12 hitch_with_gc=12 alloc_kb_per_frame=10686
+12-22 01:55:35.403  6789  6871 I Unity   : TL_QA_CTX name=match-start frames=34 s=42.1 fps_p50=0.9 fps_p5=0.3 max_ms=4133 hitch50=33 hitch100=31 gc_frames=4 hitch_with_gc=4 alloc_kb_per_frame=6668
+12-22 01:55:35.403  6789  6871 I Unity   : TL_QA_CTX name=fast-forward frames=32 s=29.5 fps_p50=1.1 fps_p5=0.7 max_ms=1633 hitch50=32 hitch100=31 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=1186
+12-22 01:55:35.403  6789  6871 I Unity   : TL_QA_CTX name=boot frames=21 s=7.2 fps_p50=3.8 fps_p5=1.9 max_ms=1700 hitch50=20 hitch100=19 gc_frames=3 hitch_with_gc=3 alloc_kb_per_frame=8240
+12-22 01:55:35.404  6789  6871 I Unity   : TL_QA_CTX name=after frames=19 s=11.4 fps_p50=1.9 fps_p5=0.8 max_ms=1300 hitch50=18 hitch100=15 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=1913
+12-22 01:55:35.404  6789  6871 I Unity   : TL_QA_CTX name=screen:lobby frames=15 s=3.7 fps_p50=4.3 fps_p5=2.3 max_ms=433 hitch50=15 hitch100=14 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=87
+12-22 01:55:35.404  6789  6871 I Unity   : TL_QA_CTX name=screen:Calendrier frames=13 s=4.1 fps_p50=3.3 fps_p5=1.8 max_ms=567 hitch50=12 hitch100=11 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=954
+12-22 01:55:35.405  6789  6871 I Unity   : TL_QA_CTX name=fulltime frames=12 s=16.8 fps_p50=1.0 fps_p5=0.1 max_ms=6767 hitch50=12 hitch100=11 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=19297
+12-22 01:55:35.405  6789  6871 I Unity   : TL_QA_CTX name=screen:Tactique frames=12 s=4.0 fps_p50=3.3 fps_p5=1.3 max_ms=800 hitch50=11 hitch100=10 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=642
+12-22 01:55:35.405  6789  6871 I Unity   : TL_QA_CTX name=match-paused:min00 frames=11 s=3.6 fps_p50=3.3 fps_p5=1.3 max_ms=767 hitch50=10 hitch100=9 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=2495
+12-22 01:55:35.406  6789  6871 I Unity   : TL_QA_CTX name=screen:apres-calendrier frames=10 s=5.0 fps_p50=2.0 fps_p5=1.1 max_ms=900 hitch50=10 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=568
+12-22 01:55:35.406  6789  6871 I Unity   : TL_QA_CTX name=screen:Effectif frames=10 s=3.5 fps_p50=3.0 fps_p5=1.2 max_ms=833 hitch50=9 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=2658
+12-22 01:55:35.406  6789  6871 I Unity   : TL_QA_CTX name=menu-return frames=12 s=5.7 fps_p50=1.8 fps_p5=1.1 max_ms=900 hitch50=8 hitch100=8 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=2305
+12-22 01:55:35.406  6789  6871 I Unity   : TL_QA_CTX name=screen:tv-pl-affiche frames=8 s=7.4 fps_p50=1.1 fps_p5=0.7 max_ms=1400 hitch50=8 hitch100=8 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=31
+12-22 01:55:35.407  6789  6871 I Unity   : TL_QA_CTX name=screen:apres-bureau frames=10 s=5.4 fps_p50=1.8 fps_p5=1.0 max_ms=1000 hitch50=8 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=119
+12-22 01:55:35.407  6789  6871 I Unity   : TL_QA_CTX name=screen:tv-generique frames=7 s=7.3 fps_p50=1.0 fps_p5=0.8 max_ms=1333 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=28
+12-22 01:55:35.407  6789  6871 I Unity   : TL_QA_CTX name=screen:tv-affiche frames=7 s=7.4 fps_p50=0.9 fps_p5=0.9 max_ms=1167 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=24
+12-22 01:55:35.407  6789  6871 I Unity   : TL_QA_CTX name=screen:tv-compo frames=7 s=7.0 fps_p50=1.0 fps_p5=0.7 max_ms=1500 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=37
+12-22 01:55:35.408  6789  6871 I Unity   : TL_QA_CTX name=screen:tv-chiffres frames=7 s=6.8 fps_p50=0.9 fps_p5=0.9 max_ms=1133 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=33
+12-22 01:55:35.411  6789  6871 I Unity   : TL_QA_CTX name=screen:tv-pl-generique frames=7 s=7.7 fps_p50=0.9 fps_p5=0.6 max_ms=1800 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=366
+12-22 01:55:35.411  6789  6871 I Unity   : TL_QA_CTX name=screen:tv-pl-compo frames=7 s=6.7 fps_p50=1.0 fps_p5=0.8 max_ms=1300 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=29
+12-22 01:55:35.412  6789  6871 I Unity   : TL_QA_CTX name=screen:tv-pl-chiffres frames=7 s=6.9 fps_p50=1.0 fps_p5=0.6 max_ms=1600 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=28
+12-22 01:55:35.412  6789  6871 I Unity   : TL_QA_CTX name=screen:interview frames=7 s=8.1 fps_p50=0.9 fps_p5=0.6 max_ms=1767 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=2014
+12-22 01:55:35.412  6789  6871 I Unity   : TL_QA_CTX name=screen:vestiaire frames=7 s=7.4 fps_p50=1.0 fps_p5=0.8 max_ms=1233 hitch50=7 hitch100=7 gc_frames=1 hitch_with_gc=1 alloc_kb_per_frame=66
+12-22 01:55:35.412  6789  6871 I Unity   : TL_QA_CTX name=screen:vestiaire-reactions frames=7 s=7.7 fps_p50=0.9 fps_p5=0.7 max_ms=1467 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=3895
+12-22 01:55:35.413  6789  6871 I Unity   : TL_QA_CTX name=screen:ft-analyse frames=7 s=8.1 fps_p50=0.8 fps_p5=0.7 max_ms=1533 hitch50=7 hitch100=7 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=276
+12-22 01:55:35.413  6789  6871 I Unity   : TL_QA_CTX name=screen:interview-reponse frames=6 s=7.5 fps_p50=0.9 fps_p5=0.4 max_ms=2233 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=25
+12-22 01:55:35.413  6789  6871 I Unity   : TL_QA_CTX name=match-replay:min00 frames=6 s=7.0 fps_p50=1.0 fps_p5=0.7 max_ms=1433 hitch50=6 hitch100=6 gc_frames=0 hitch_with_gc=0 alloc_kb_per_frame=26
+12-22 01:55:35.414  6789  6871 I Unity   : TL_QA_TOP t=482.7 dt=6767ms ctx=fulltime gcd=0 alloc_kb=230231 main=6787.1ms
+12-22 01:55:35.414  6789  6871 I Unity   : TL_QA_TOP t=76.6 dt=4133ms ctx=match-start gcd=0 alloc_kb=35 main=4128.7ms
+12-22 01:55:35.415  6789  6871 I Unity   : TL_QA_TOP t=46.9 dt=3800ms ctx=match-start gcd=1 alloc_kb=62709 main=3801.6ms
+12-22 01:55:35.415  6789  6871 I Unity   : TL_QA_TOP t=43.2 dt=2500ms ctx=match-start gcd=1 alloc_kb=79551 main=2473.9ms
+12-22 01:55:35.415  6789  6871 I Unity   : TL_QA_TOP t=155.5 dt=2233ms ctx=screen:interview-reponse gcd=0 alloc_kb=15 main=2226.9ms
+12-22 01:55:35.415  6789  6871 I Unity   : TL_QA_TOP t=72.5 dt=2000ms ctx=match-start gcd=1 alloc_kb=54083 main=2000.1ms
+12-22 01:55:35.416  6789  6871 I Unity   : TL_QA_TOP t=68.7 dt=1967ms ctx=match-start gcd=0 alloc_kb=146 main=1964.6ms
+12-22 01:55:35.416  6789  6871 I Unity   : TL_QA_TOP t=200.8 dt=1900ms ctx=match:min00 gcd=0 alloc_kb=116 main=1925.1ms
+12-22 01:55:35.416  6789  6871 I Unity   : TL_QA_TOP t=204.6 dt=1900ms ctx=match:min00 gcd=0 alloc_kb=40 main=1909.5ms
+12-22 01:55:35.417  6789  6871 I Unity   : TL_QA_TOP t=268.7 dt=1900ms ctx=match:min00 gcd=0 alloc_kb=18 main=1886.7ms
+12-22 01:55:35.417  6789  6871 I Unity   : TL_QA_DONE ok
