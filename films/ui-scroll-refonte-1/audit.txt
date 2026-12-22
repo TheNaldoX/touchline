@@ -1,0 +1,53 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+ÉCHEC : délai dépassé à l'étape 47
+
+## deplie-0-retour · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 31 · < 48 dp : 0 · textes 82 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « transferts »
+   coupé « Analyse » x 773–860
+
+## deplie-1-retour · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 34 · < 48 dp : 0 · textes 66 · < 12 sp : 4 · plus petit texte 11.2 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.2 sp] ex. « transferts »
+   coupé « Analyse » x 773–860
+
+## deplie-2-retour · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 25 · < 48 dp : 0 · textes 66 · < 12 sp : 5 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×5 [unity-text-element.unity-label 11.2 sp] ex. « disponibles »
+
+## deplie-3-retour · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 28 · < 48 dp : 0 · textes 51 · < 12 sp : 0 · plus petit texte 12.3 sp · coupés au bord : 1
+   coupé « Conseil · 4 » x 755–859
+
+## deplie-4-retour · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 51 · < 48 dp : 30 · textes 79 · < 12 sp : 0 · plus petit texte 12.3 sp · coupés au bord : 0
+   petit bouton ×1 « 1 /  » 46×58 dp
+   petit bouton ×1 « 2 /  » 46×58 dp
+   petit bouton ×1 « 3 /  » 47×58 dp
+   petit bouton ×1 « 4 /  » 47×58 dp
+   petit bouton ×1 « 5 /  » 47×58 dp
+   petit bouton ×1 « 6 /  » 47×58 dp
+   petit bouton ×1 « 7 /  » 47×58 dp
+   petit bouton ×1 « 8 /  » 46×58 dp
+   petit bouton ×1 « 9 /  » 46×58 dp
+   petit bouton ×1 « 10 /  » 47×58 dp
+   petit bouton ×1 « 11 /  » 47×58 dp
+   petit bouton ×1 « 12 /  » 47×58 dp
+   petit bouton ×1 « 13 /  » 47×58 dp
+   petit bouton ×1 « 14 /  » 47×58 dp
+   petit bouton ×1 « 15 /  » 46×58 dp
+   petit bouton ×1 « 16 /  » 46×58 dp
+   petit bouton ×1 « 17 /  » 47×58 dp
+   petit bouton ×1 « 18 /  » 47×58 dp
+   petit bouton ×1 « 19 /  » 47×58 dp
+   petit bouton ×1 « 20 /  » 47×58 dp
+   petit bouton ×1 « 21 /  » 47×58 dp
+   petit bouton ×1 « 22 /  » 46×58 dp
+   petit bouton ×1 « 23 /  » 46×58 dp
+   petit bouton ×1 « 24 /  » 47×58 dp
+   petit bouton ×1 « 25 /  » 47×58 dp
+
+## deplie-5-retour · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 21 · < 48 dp : 0 · textes 79 · < 12 sp : 7 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×7 [unity-text-element.unity-label 11.2 sp] ex. « trésorerie »
+
