@@ -1,0 +1,31 @@
+telportrait	Accueil	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Accueil	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Statistiques », « Marseille », « 11e »
+telportrait	Accueil	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Jusqu’au prochain événement » 316×44, « Préparer le match » 149×44, « Préparer la tactique » 159×44, « Rapport sur l’adversaire » 191×44
+telportrait	Boîte de réception	chrome	grave	en-tête et barres fixes = 57 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Boîte de réception	contenu	majeur	zone de contenu principale = 43 % de la hauteur (392 dp ; alerte < 50 %, règle ≥ 55 %)
+telportrait	Boîte de réception	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Boîte de réception	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Statistiques », « lun. 15 juin · Marseille », « Boîte de réception »
+telportrait	Boîte de réception	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Continuer  → » 117×44
+telportrait	Calendrier	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Calendrier	tronque	majeur	7 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Statistiques », « Centre de formation », « défaites »
+telportrait	Calendrier	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Revoir le tirage · Coupe de France · To… » 320×44, « Calendrier » 104×47, « Préparation » 112×47, « Continuer  → » 117×44
+telportrait	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 41 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Calendrier > Préparation	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Calendrier > Préparation	tronque	majeur	7 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Statistiques », « Centre de formation », « défaites »
+telportrait	Calendrier > Préparation	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Revoir le tirage · Coupe de France · To… » 320×44, « Calendrier » 104×47, « Préparation » 112×47, « Continuer  → » 117×44
+telportrait	Match (avant-match)	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Match (avant-match)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lun. 15 juin · Marseille »
+telportrait	Match (avant-match)	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Composition » 123×44, « Conférence » 117×44, « Entrer sur le terrain » 186×44, « Déléguer à l’adjoint » 169×44
+telportrait	Presse	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Presse	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Statistiques », « lun. 15 juin · Marseille »
+telportrait	Presse	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Continuer  → » 117×44
+telportrait	Réseaux	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Réseaux	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Statistiques », « lun. 15 juin · Marseille », « Réseaux »
+telportrait	Réseaux	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Continuer  → » 117×44
+telportrait	Réseaux	doublon	majeur	titre affiché en double : « réseaux »
+telportrait	Effectif	chrome	grave	en-tête et barres fixes = 68 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Effectif	contenu	grave	zone de contenu principale = 32 % de la hauteur (295 dp ; alerte < 50 %, règle ≥ 55 %)
+telportrait	Effectif	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+telportrait	Effectif	tronque	majeur	12 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Statistiques », « condition », « âge moyen »
+telportrait	Effectif	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Continuer  → » 117×44
+telportrait	Effectif	coupe	grave	1 élément(s) coupé(s), ex. « ↑ » au bord de l'écran

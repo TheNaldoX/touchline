@@ -1,0 +1,21 @@
+total 600
+drwxr-xr-x 2 root root  4096 Dec 22 01:16 .
+drwxr-xr-x 3 root root  4096 Dec 22 00:05 ..
+-rw-r--r-- 1 root root     0 Dec 22 00:37 audit-progress.txt
+-rw-r--r-- 1 root root   144 Dec 22 01:16 audit.txt
+-rw-r--r-- 1 root root  2409 Dec 22 00:37 progress.txt
+-rw-r--r-- 1 root root 54387 Dec 22 00:13 telportrait--001-accueil.jpg
+-rw-r--r-- 1 root root 42906 Dec 22 00:13 telportrait--002-accueil-liste-deroulante.jpg
+-rw-r--r-- 1 root root 56004 Dec 22 00:20 telportrait--003-boite-de-reception.jpg
+-rw-r--r-- 1 root root 54690 Dec 22 00:21 telportrait--004-calendrier.jpg
+-rw-r--r-- 1 root root 33548 Dec 22 00:21 telportrait--005-calendrier-liste-deroulante.jpg
+-rw-r--r-- 1 root root 55699 Dec 22 00:34 telportrait--006-calendrier-preparation.jpg
+-rw-r--r-- 1 root root 48420 Dec 22 00:35 telportrait--007-match-avant-match.jpg
+-rw-r--r-- 1 root root 59091 Dec 22 00:35 telportrait--008-presse.jpg
+-rw-r--r-- 1 root root 47631 Dec 22 00:35 telportrait--009-reseaux.jpg
+-rw-r--r-- 1 root root 57580 Dec 22 00:36 telportrait--010-effectif.jpg
+-rw-r--r-- 1 root root 37614 Dec 22 00:37 telportrait--011-effectif-liste-deroulante.jpg
+-rw-r--r-- 1 root root  1005 Dec 22 01:16 ui-audit-baseline-candidate.txt
+-rw-r--r-- 1 root root  4359 Dec 22 01:16 ui-audit-findings.tsv
+-rw-r--r-- 1 root root  6339 Dec 22 01:16 ui-audit-report.md
+-rw-r--r-- 1 root root  1166 Dec 22 01:16 unity-messages.txt
