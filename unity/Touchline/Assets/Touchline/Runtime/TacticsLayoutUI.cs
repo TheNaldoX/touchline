@@ -50,20 +50,69 @@ namespace Touchline
             pitchDefensiveView=false;if(arena!=null)arena.Paused=true;selectedSlot=Mathf.Clamp(selectedSlot,0,10);if(tacticalFeedbackState!=TacticalSelectionState())tacticalFeedback=null;
             TacticsHeader();TacticContextRow();
             if(tacticalTab=="Transitions")tacticalTab="Phases";
-            if(!(root.ClassListContains("narrow")&&tacticalTab=="Composition"))TacticsOverviewStrip();
+            if(tacticalTab!="Composition")TacticsOverviewStrip(); // la composition garde la hauteur pour le terrain : son résumé tient dans la barre d'outils
             if(tacticalTab=="Adjoint"){var advice=Scroll(content);Heading(advice,"Lecture de votre adjoint");TacticalAdvicePanel(advice);var fold=advice.Q<Foldout>();if(fold!=null)fold.value=true;TacticsInsight(advice);return;}
             if(tacticalTab=="Phases"){PhasesTab();return;}if(tacticalTab=="Rôles"){RolesTab();return;}if(tacticalTab=="Coups arrêtés"){SetPiecesTab();return;}if(tacticalTab=="Plans"){PlansTab();return;}
             if(tacticalTab!="Composition"){TacticalInstructions();return;}
-            var toolbar=Row(content,"tactics-tools");toolbar.AddToClassList("tac-tools");
-            Text(toolbar,Career.match==null?"Glissez pour permuter. Touchez un poste, puis un remplaçant.":"Glissez pour permuter. Préparez les entrées du banc au prochain arrêt de jeu.","muted");
-            if(Career.match==null){var undo=Button(toolbar,"Annuler",()=>{if(lineupUndo==null)return;Career.lineup=lineupUndo;lineupUndo=null;SaveSoon();Build();});undo.name="tactics-undo";undo.SetEnabled(lineupUndo!=null);Button(toolbar,"Onze conseillé",()=>{lineupUndo=(string[])Career.lineup.Clone();Career.lineup=Core.Career.Select(Database,Career.club,Career.tactic);SaveSoon();Build();}).name="tactics-advised";}
-            else Text(toolbar,Career.match.substitutions[0]+" / 5 changements · "+Career.match.homeWindows.Count+" / 3 fenêtres utilisées","muted");
             var side=TacticsWorkspace(true,false,false);
-            SelectedPlayerCard(side);PendingChanges(side);
-            var filter=new TextField("Rechercher"){value=benchSearch,name="tactics-bench-search",tooltip="Rechercher un joueur, avec ou sans accents"};side.Add(filter);filter.RegisterValueChangedCallback(e=>{benchSearch=e.newValue;PopulateTacticalBench();});
-            var all=new Toggle("Inclure les titulaires pour permuter"){value=includeStarters,name="tactics-include-starters"};side.Add(all);all.RegisterValueChangedCallback(e=>{includeStarters=e.newValue;PopulateTacticalBench();});
+            // Flux de remplacement : 1) toucher un joueur sur le terrain (bandeau ci-dessous), 2) toucher « Remplacer » sur le remplaçant voulu.
+            SelectionBanner(side);PendingChanges(side);
+            var filterRow=Row(side,"tac-filter-row");
+            var filter=new TextField{value=benchSearch,name="tactics-bench-search",tooltip="Rechercher un joueur, avec ou sans accents"};filter.textEdition.placeholder="Rechercher";filterRow.Add(filter);filter.RegisterValueChangedCallback(e=>{benchSearch=e.newValue;PopulateTacticalBench();});
+            var all=new Toggle("Titulaires"){value=includeStarters,name="tactics-include-starters",tooltip="Inclure les titulaires pour permuter deux joueurs du onze"};filterRow.Add(all);all.RegisterValueChangedCallback(e=>{includeStarters=e.newValue;PopulateTacticalBench();});
             benchList=new VisualElement();benchList.AddToClassList("tac-bench-list");side.Add(benchList);PopulateTacticalBench();
+            var toolbar=Row(side,"tactics-tools");toolbar.AddToClassList("tac-tools");
+            Text(toolbar,CompositionSummary(),"muted").name="tactics-summary";
+            if(Career.match==null)Button(toolbar,"Onze conseillé",()=>{lineupUndo=(string[])Career.lineup.Clone();Career.lineup=Core.Career.Select(Database,Career.club,Career.tactic);SaveSoon();Build();}).name="tactics-advised";
+            var detail=new Foldout{text="Rôle, mission et consigne du joueur",value=false,name="tactics-player-detail"};side.Add(detail);SelectedPlayerCard(detail);
             TacticsSystemCard(side);
+            CompositionFullHeight(side);
+        }
+
+        // Composition : le terrain prend toute la hauteur de la page ; titre, système, onglets passent en tête de la colonne de droite.
+        // La rangée d'accès rapide du bas est masquée : elle prenait la place du terrain.
+        const float TacTightWidth=880f; // unités UI : en dessous, la colonne de droite est trop étroite pour la poignée
+        const float TacCompactHeadHeight=800f; // unités UI : Fold déplié, l'en-tête se réduit au système
+        const float TacShortSide=560f; // unités UI : en dessous, l'écran est un téléphone en paysage
+        void CompositionFullHeight(VisualElement side)
+        {
+            var quick=root.Q("quick-bar");if(quick!=null)quick.style.display=DisplayStyle.None;
+            // Fold et téléphone plié : seuls le système et le retour au match restent en tête ; adjoint, partage et mentalité suivent les remplaçants.
+            var head=content.Q(className:"tac-head");
+            if(head!=null&&(root.ClassListContains("narrow")||root.resolvedStyle.height<TacCompactHeadHeight&&root.resolvedStyle.height>=TacShortSide)){
+                var more=new VisualElement();more.AddToClassList("tac-head");more.AddToClassList("tac-head-more");
+                foreach(var moved in new[]{head.Q("tactics-adjoint"),head.Q("tactics-share"),head.Q(className:"tac-mentality")})if(moved!=null)more.Add(moved);
+                side.Insert(side.IndexOf(benchList)+1,more);
+            }
+            if(root.ClassListContains("narrow"))return;
+            var workspace=content.Q(className:"tac-workspace");if(workspace==null)return;
+            workspace.AddToClassList("tac-composition");
+            // Colonne de commandes étroite (déplié avec menu latéral) : la poignée de glissement laisse sa place au nom et au bouton Remplacer.
+            workspace.EnableInClassList("tac-tight",root.resolvedStyle.width<TacTightWidth);
+            workspace.RegisterCallback<GeometryChangedEvent>(_=>workspace.EnableInClassList("tac-tight",root.resolvedStyle.width<TacTightWidth));
+            int index=0;foreach(var above in content.Children().TakeWhile(c=>c!=workspace).ToList()){
+                // Téléphone en paysage (très peu de hauteur) : le système et la mentalité passent après les remplaçants.
+                if(root.resolvedStyle.height<TacShortSide&&above.ClassListContains("tac-head"))((ScrollView)side).Add(above);else((ScrollView)side).Insert(index++,above);}
+        }
+
+        // Résumé d'une ligne du onze : remplace le bandeau de cinq statistiques sur la composition.
+        string CompositionSummary()
+        {
+            var eleven=Career.lineup.Take(11).Where(id=>id!=null).Select(Database.Find).Where(p=>p!=null).ToList();if(eleven.Count==0)return "Composez votre onze.";
+            float fitness=eleven.Average(p=>PlayerFitness(p));int absent=eleven.Count(p=>!Career.Available(p.id));
+            string line="Note du onze "+eleven.Average(p=>p.rating).ToString("0")+" · condition "+fitness.ToString("0")+" % · "+(absent==0?"aucun absent":absent+(absent>1?" absents":" absent"));
+            return Career.match!=null?line+" · "+Career.match.substitutions[0]+" / 5 changements · "+Career.match.homeWindows.Count+" / 3 fenêtres":line;
+        }
+        // Bandeau du joueur sélectionné : qui sera remplacé, et le dernier changement fait.
+        void SelectionBanner(VisualElement side)
+        {
+            var selected=Database.Find(Lineup[selectedSlot]);var slot=Career.tactic.withoutBall[selectedSlot];
+            var card=Card(side,"tac-banner");card.name="tactics-selection";var head=Row(card,"tac-selected-head");var info=new VisualElement();info.AddToClassList("tac-grow");head.Add(info);
+            Text(info,"Remplacer · "+FrenchFootballPositions.Short(slot.role)+" "+selected.name,"section-title").name="tactics-selected-name";
+            Text(info,"Note "+Mathf.RoundToInt(selected.rating)+" · "+PlayerFitness(selected).ToString("0")+" % · touchez un autre joueur pour changer","muted");
+            if(Career.match==null){var undo=Button(head,"Annuler",()=>{if(lineupUndo==null)return;Career.lineup=lineupUndo;lineupUndo=null;SaveSoon();Build();});undo.name="tactics-undo";undo.AddToClassList("tac-pill");undo.SetEnabled(lineupUndo!=null);undo.style.display=lineupUndo!=null?DisplayStyle.Flex:DisplayStyle.None;}
+            Button(head,"Fiche",()=>PlayerProfile(selected.id)).AddToClassList("tac-pill");
+            if(!string.IsNullOrEmpty(tacticalFeedback)){var feedback=Text(card,tacticalFeedback,"tactics-feedback");feedback.name="tactics-assignment-feedback";}
         }
 
         // Carte « Le système » : familiarité, cohésion, bilan du système et principaux constats de l'adjoint.
@@ -94,7 +143,7 @@ namespace Touchline
 
         void TacticsHeader()
         {
-            var head=Row(content,"tactics-title");head.AddToClassList("tac-head");Heading(head,"Tactique");
+            var head=Row(content,"tactics-title");head.AddToClassList("tac-head"); // le titre « Tactique » est déjà dans la barre du haut
             TacticsFormationControl(head);
             var advice=Button(head,"Adjoint",()=>{tacticalTab="Adjoint";placement=false;Build();});advice.name="tactics-adjoint";advice.AddToClassList("tac-pill");advice.tooltip="Lecture tactique de votre adjoint";advice.EnableInClassList("active",tacticalTab=="Adjoint");
             var shareLineup=Button(head,"Partager",ShareLineup);shareLineup.name="tactics-share";shareLineup.AddToClassList("tac-pill");shareLineup.tooltip="Composition en image PNG";
@@ -128,16 +177,39 @@ namespace Touchline
             var pitch=tacticalPitch;if(pitch==null||pitch.parent!=holder)return;float w=holder.contentRect.width,h=holder.contentRect.height;if(w<=1||h<=1)return;
             float pw=Mathf.Min(w,h*TacPitchAspect),ph=pw/TacPitchAspect;
             if(Mathf.Abs(pitch.resolvedStyle.width-pw)>.5f||Mathf.Abs(pitch.resolvedStyle.height-ph)>.5f){pitch.style.width=pw;pitch.style.height=ph;}
+            ScaleTacticalChips(pw,ph);
         }
-
+        // Ronds et noms suivent la taille du terrain : lisibles sur un grand écran, sans déborder sur un petit.
+        const float TacDotShare=.085f,TacDotMin=30f,TacDotMax=60f,TacNameShare=.026f,TacNameMin=11f,TacNameMax=17f,TacChipWidthFactor=2.6f; // part de la largeur du terrain ; bornes (unités UI) ; largeur du nom en diamètres de rond
+        // La largeur d'un nom est bornée par la distance au voisin de la même ligne : calcul d'après les positions des postes,
+        // sans attendre la mise en page, donc sans chevauchement dès la première image.
+        const float TacLabelGap=3f,TacLabelMinWidth=28f,TacLabelLineHeight=1.5f,TacFieldInsetX=48f,TacFieldInsetXNarrow=36f,TacFieldInsetY=56f; // unités UI ; marges du terrain reprises de .tac-field
+        Slot[] tacticalPitchSlots;
+        float TacticalLabelRoom(int index,float fieldWidth,float fieldHeight,float fontSize,float widest)
+        {
+            if(tacticalPitchSlots==null||index>=tacticalPitchSlots.Length)return widest;
+            var own=tacticalPitchSlots[index];float room=widest;
+            for(int i=0;i<tacticalPitchSlots.Length;i++){var other=tacticalPitchSlots[i];if(i==index||Mathf.Abs(other.y-own.y)*fieldHeight/100f>=fontSize*TacLabelLineHeight)continue;
+                room=Mathf.Min(room,Mathf.Abs(other.x-own.x)*fieldWidth/100f-TacLabelGap);}
+            return Mathf.Max(TacLabelMinWidth,room);
+        }
+        void ScaleTacticalChips(float pitchWidth,float pitchHeight)
+        {
+            float fieldWidth=pitchWidth-(root.ClassListContains("narrow")?TacFieldInsetXNarrow:TacFieldInsetX),fieldHeight=pitchHeight-TacFieldInsetY;
+            float dot=Mathf.Clamp(pitchWidth*TacDotShare,TacDotMin,TacDotMax),font=Mathf.Clamp(pitchWidth*TacNameShare,TacNameMin,TacNameMax);
+            for(int index=0;index<tacticalTokens.Length;index++){var chip=tacticalTokens[index];if(chip==null)continue;chip.style.width=dot*TacChipWidthFactor;
+                var d=chip.Q(className:"tac-dot");if(d!=null){d.style.width=dot;d.style.height=dot;d.style.borderTopLeftRadius=d.style.borderTopRightRadius=d.style.borderBottomLeftRadius=d.style.borderBottomRightRadius=dot/2;}
+                var n=chip.Q<Label>(className:"tac-number");if(n!=null)n.style.fontSize=dot*.42f;
+                var l=chip.Q<Label>(className:"tac-name");if(l!=null){l.style.fontSize=font;l.style.maxWidth=TacticalLabelRoom(index,fieldWidth,fieldHeight,font,dot*TacChipWidthFactor);}}
+        }
         void CreateTacticalPitch(VisualElement parent,bool withBall,bool allowPlacement)
         {
             tacticalPitch=new VisualElement{name="tactical-pitch"};tacticalPitch.AddToClassList("pitch");tacticalPitch.AddToClassList("tactics-board");tacticalPitch.AddToClassList("tac-pitch");parent.Add(tacticalPitch);PitchLines(tacticalPitch);
-            tacticalField=new VisualElement{pickingMode=PickingMode.Ignore};tacticalField.AddToClassList("tac-field");tacticalPitch.Add(tacticalField);var slots=withBall?Career.tactic.withBall:pitchDefensiveView&&Career.tactic.defensiveSlots!=null&&Career.tactic.defensiveSlots.Length==11?Career.tactic.defensiveSlots:Career.tactic.withoutBall;
+            tacticalField=new VisualElement{pickingMode=PickingMode.Ignore};tacticalField.AddToClassList("tac-field");tacticalPitch.Add(tacticalField);var slots=withBall?Career.tactic.withBall:pitchDefensiveView&&Career.tactic.defensiveSlots!=null&&Career.tactic.defensiveSlots.Length==11?Career.tactic.defensiveSlots:Career.tactic.withoutBall;tacticalPitchSlots=slots;
             for(int i=0;i<11;i++){
                 int index=i;var p=Database.Find(Lineup[i]);float condition=PlayerFitness(p);
-                var chip=new VisualElement{name="tactical-slot-"+i,focusable=true,tooltip=p.name+" · "+FrenchFootballPositions.Short(slots[i].role)+" · "+condition.ToString("0")+" %"};chip.AddToClassList("tac-chip");chip.EnableInClassList("selected-player",i==selectedSlot);tacticalField.Add(chip);tacticalTokens[i]=chip;Position(chip,slots[i]);
-                var dot=new VisualElement();dot.AddToClassList("tac-dot");dot.AddToClassList(condition>=TacConditionGood?"tac-cond-good":condition>=TacConditionMid?"tac-cond-mid":"tac-cond-low");chip.Add(dot);Text(dot,p.number.ToString(),"tac-number");Text(chip,MatchPlayerLabels.Surname(p.name,p.nationality),"tac-name");
+                var chip=new VisualElement{name="tactical-slot-"+i,focusable=true,tooltip="N° "+p.number+" · "+p.name+" · "+FrenchFootballPositions.Short(slots[i].role)+" · note "+Mathf.RoundToInt(p.rating)+" · "+condition.ToString("0")+" %"};chip.AddToClassList("tac-chip");chip.EnableInClassList("selected-player",i==selectedSlot);tacticalField.Add(chip);tacticalTokens[i]=chip;Position(chip,slots[i]);
+                var dot=new VisualElement();dot.AddToClassList("tac-dot");dot.AddToClassList(condition>=TacConditionGood?"tac-cond-good":condition>=TacConditionMid?"tac-cond-mid":"tac-cond-low");chip.Add(dot);Text(dot,Mathf.RoundToInt(p.rating).ToString(),"tac-number");Text(chip,MatchPlayerLabels.Surname(p.name,p.nationality),"tac-name").name="tactical-label-"+i;
                 foreach(var part in chip.Query<VisualElement>().ToList())if(part!=chip)part.pickingMode=PickingMode.Ignore;
                 bool excluded=Career.match?.actors[i].sentOff==true;chip.EnableInClassList("unavailable-player",excluded||!Career.Available(p.id));
                 AttachTacticalDrag(chip,p.id,index,allowPlacement);chip.RegisterCallback<NavigationSubmitEvent>(e=>{if(selectedSlot!=index)tacticalFeedback=null;selectedSlot=index;Build();FocusTacticalSelection();e.StopPropagation();});
@@ -163,7 +235,6 @@ namespace Touchline
             Text(card,"Consigne individuelle","tac-label");string instruction=slot.instruction??"";
             var individual=Choice(card,"Consigne",PlayerInstructions.All.Select(PlayerInstructions.Label).ToList(),Mathf.Max(0,Array.IndexOf(PlayerInstructions.All,instruction)),i=>{PlayerInstructions.Set(Career.tactic,selectedSlot,PlayerInstructions.All[i]);SaveSoon();Build();},"tactics-player-instruction");individual.SetEnabled(selectedSlot!=0);
             if(selectedSlot!=0)Text(card,PlayerInstructions.Tradeoff(instruction),"muted");
-            if(!string.IsNullOrEmpty(tacticalFeedback)){var feedback=Text(card,tacticalFeedback,"tactics-feedback");feedback.name="tactics-assignment-feedback";}
         }
 
         void TacticalInstructions()

@@ -72,7 +72,7 @@ namespace Touchline
             // sans ombre portée reçue) car elle dépasse la distance des ombres temps réel.
             var career=TouchlineApp.Instance!=null?TouchlineApp.Instance.Career:null;var fixture=career?.world?.fixtures?.Find(f=>f.id==career.world.activeFixture);
             bool floodlit=StadiumLighting.Floodlit(PlayerPrefs.GetInt(StadiumLighting.PreferenceKey,StadiumLighting.Auto),fixture);
-            bool roofShade=!floodlit&&!MatchWeatherView.HidesRoofShadow(weatherLook); // ciel couvert : pas de soleil franc, pas d'ombre du toit
+            bool roofShade=RoofShadeSimulated&&!floodlit&&!MatchWeatherView.HidesRoofShadow(weatherLook); // ciel couvert : pas de soleil franc, pas d'ombre du toit
             float shadeEdge=!roofShade?float.NegativeInfinity:StadiumLighting.RoofShadowEdge(),shadeEndX=!roofShade?float.NegativeInfinity:StadiumLighting.RoofShadowEndX();
             CreatePitchSurface(false,shadeEdge,shadeEndX);yield return null;
             Surface(StadiumGeometry.Surround(false,shadeEdge,shadeEndX),PlayerView.Material(MatchWeatherView.Turf(SurroundGreen,weatherLook)),false);
@@ -148,7 +148,8 @@ namespace Touchline
             // seconde sur téléphone. On sauve aux arrêts (pause, mi-temps, fin de match), et en
             // jeu continu seulement toutes les LiveSaveInterval secondes (la mise en veille
             // de l'application sauve aussi, voir TouchlineApp.OnApplicationPause).
-            if(AutosaveDue(Paused,savedAtStop,Time.unscaledTime-saveAt)){saveAt=Time.unscaledTime;SaveRequested?.Invoke();savedAtStop=Paused;}
+            // Fin de match : l'application sauve elle-meme apres RecordMatch ; une sauvegarde ici doublait l'a-coup du coup de sifflet final.
+            if(!m.finished&&AutosaveDue(Paused,savedAtStop,Time.unscaledTime-saveAt)){saveAt=Time.unscaledTime;SaveRequested?.Invoke();savedAtStop=Paused;}
             if(!Paused)savedAtStop=false;
             MatchCamera.enabled=!QuietPresentation;
             if(QuietPresentation){wasQuiet=true;ClearUnseenGoalReplay();return;}
@@ -210,6 +211,7 @@ namespace Touchline
         public void ApplyCinematicShot(){var shot=CinematicShot();MatchCamera.transform.SetPositionAndRotation(shot.position,Quaternion.LookRotation(shot.look-shot.position,Vector3.up));}
         public void ReframeCamera(float delta=0)
         {
+            MatchCamera.nearClipPlane=DefaultNearClip;
             if(CinematicShot!=null){ApplyCinematicShot();return;}
             if(Simulation==null||ball==null||QuietPresentation)return; if(GoalReplayActive){ReframeGoalReplayCamera();return;}
             int direction=ball.position.x>=0?1:-1;var center=tactical?new Vector3(0,.6f,0):focus;
@@ -221,8 +223,14 @@ namespace Touchline
             else cameraDistance=BroadcastFraming.SmoothDistance(cameraDistance,required,ref cameraDistanceVelocity,delta);
             if(!tactical){center=BroadcastFraming.ConfineActionFocus(MatchCamera,center,ball.position,cameraDistance);focus=center;}
             cameraAspect=MatchCamera.aspect;MatchCamera.transform.position=center-MatchCamera.transform.forward*cameraDistance;
+            // Écran plié (portrait) : la caméra recule dans l'axe jusqu'au-dessus des tribunes de but ; tout ce qui la sépare
+            // de la pelouse (toit, gradins hauts) est écarté, sinon une dalle grise cache le tiers bas de la vue.
+            if(!tactical&&MatchCamera.aspect<.8f)MatchCamera.nearClipPlane=Mathf.Max(DefaultNearClip,MatchCamera.transform.position.y-PortraitClipBelowHeight);
             MatchCamera.farClipPlane=Mathf.Max(270,cameraDistance+150);RenderSettings.fogStartDistance=Mathf.Max(110,cameraDistance+60)*MatchWeatherView.FogStartScale(weatherLook);RenderSettings.fogEndDistance=Mathf.Max(240,cameraDistance+180)*MatchWeatherView.FogEndScale(weatherLook); // brume : brouillard plus proche
         }
+        const float DefaultNearClip=.15f,PortraitClipBelowHeight=8f; // m : joueurs et ballon restent loin au-delà
+        // Désactivée : le polygone d'ombre du toit (arête dure, rectangle sombre sur le terrain) était pris pour un bug (capture Fold, vue Moments cles).
+        const bool RoofShadeSimulated=false;
         public void ToggleTacticalOverlay(){showTactics=!showTactics;foreach(var line in tacticalLines)line.enabled=showTactics;}
         public void Zoom(float delta){zoom=Mathf.Clamp(zoom+delta,.8f,1.35f);cameraReset=true;PlayerPrefs.SetFloat("match-camera-zoom",zoom);}
         public void ScaleZoom(float factor){if(float.IsNaN(factor)||float.IsInfinity(factor)||factor<=0)return;zoom=Mathf.Clamp(zoom*factor,.8f,1.35f);cameraReset=true;PlayerPrefs.SetFloat("match-camera-zoom",zoom);}

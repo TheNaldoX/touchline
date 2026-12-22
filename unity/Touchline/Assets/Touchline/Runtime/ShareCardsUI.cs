@@ -90,7 +90,7 @@ namespace Touchline
             bool known=p.team==Career.club||Career.revealAttributes||Career.Knowledge(p.id)>=40;
             ShareCard("joueur-"+p.id,p.name+" · "+ClubName(p.team),root=>{
                 var frame=ShareFrame(root,FrenchFootballPositions.PlayerLabel(p)+" · "+p.age+" ans",p.name);
-                ShareText(frame,ClubName(p.team)+" · "+p.nationality,40,ShareImage.Muted).style.marginBottom=24;
+                ShareText(frame,ClubName(p.team)+" · "+Core.Career.NationLabel(p.nationality),40,ShareImage.Muted).style.marginBottom=24;
                 var level=SharePanel(frame);ShareText(level,known?"Niveau":"Niveau à observer",34,ShareImage.Muted);
                 ShareText(level,known?Mathf.RoundToInt(p.rating+p.development).ToString():"?",180,ShareImage.Accent,true);
                 if(known)ShareStat(level,"Potentiel",Mathf.RoundToInt(p.potential).ToString());ShareStat(level,"Valeur",Money(p.value));

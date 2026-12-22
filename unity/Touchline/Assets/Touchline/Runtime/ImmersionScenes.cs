@@ -62,6 +62,11 @@ namespace Touchline
             if(scenePending!=null&&tvSceneTime>=scenePendingAt){var next=scenePending;scenePending=null;next();}
             if(interviewSet!=null)InterviewApply(tvSceneTime);
             if(walkoutScreen!=null)WalkoutApply(tvSceneTime);
+            var skipButton=tvScene?.Q<Button>(className:"imm-skip");
+            if(skipButton!=null){ // « Passer » toujours au-dessus des décors et hors encoche / barre système
+                var h=skipButton.parent;if(h!=null&&h.IndexOf(skipButton)!=h.childCount-1)skipButton.BringToFront();
+                skipButton.style.top=Mathf.Max(12,root.resolvedStyle.paddingTop+8);skipButton.style.right=Mathf.Max(12,root.resolvedStyle.paddingRight+8);
+            }
             if(sceneHead!=null)sceneHead.style.translate=new Translate(0,Length.Percent(tvSceneTime<talkingUntil?-100*TalkBob*Mathf.Abs(Mathf.Sin(tvSceneTime*TalkBobSpeed)):0));
         }
         void TvSceneSeek(float t){tvSceneTime=Mathf.Max(0,t);if(tvScene==null)return;if(tvScene.panel==null)root.Add(tvScene);ApplyScene();} // films CI et QA
@@ -81,10 +86,11 @@ namespace Touchline
             return figure;
         }
         Color ClubShirt(string club)=>TvColor(LogoPack.BadgeColor(Database.clubs.FirstOrDefault(c=>c.id==club)?.color,ClubName(club)),new Color(.2f,.4f,.7f));
-        VisualElement LowerThird(VisualElement parent,BroadcastIdentity id,string title,string subtitle)
+        VisualElement LowerThird(VisualElement parent,BroadcastIdentity id,string title,string subtitle,string club=null)
         {
             var band=new VisualElement{pickingMode=PickingMode.Ignore};band.AddToClassList("imm-lower-third");band.AddToClassList(TvBandClass(id));parent.Add(band);TvPaint(band,id.primary);TvAccent(band,id.accent);
-            var code=Text(band,id.shortCode,"tv-intro-code");code.style.backgroundColor=TvColor(id.accent,Color.white);code.style.color=TvColor(id.primary,Color.black);
+            if(club!=null)TvClubBadge(band,club,"tv-badge-lower"); // écusson réel du club (initiales seulement si aucun logo)
+            else{var code=Text(band,id.shortCode,"tv-intro-code");code.style.backgroundColor=TvColor(id.accent,Color.white);code.style.color=TvColor(id.primary,Color.black);}
             var copy=new VisualElement();band.Add(copy);TvInk(Text(copy,title,"imm-lower-title"),id.ink);TvInk(Text(copy,subtitle,"imm-lower-subtitle"),id.accent);
             return band;
         }
@@ -108,7 +114,7 @@ namespace Touchline
             var flag=Text(mic,id.shortCode,"imm-mic-flag");flag.style.backgroundColor=TvColor(id.accent,Color.white);flag.style.color=TvColor(id.primary,Color.black);
             var stick=new VisualElement{pickingMode=PickingMode.Ignore};stick.AddToClassList("imm-mic-stick");mic.Add(stick);
             TvIn(coach,.2f,.6f,new Vector2(0,40));TvIn(mic,.7f,.5f,new Vector2(160,0));
-            var third=LowerThird(scene,id,Career.manager.ToUpper(French)+" · ENTRAÎNEUR DE "+ClubName(Career.club).ToUpper(French),"Interview d’avant-match · "+ClubName(context.fixture.home)+" – "+ClubName(context.fixture.away));
+            var third=LowerThird(scene,id,Career.manager.ToUpper(French)+" · ENTRAÎNEUR DE "+ClubName(Career.club).ToUpper(French),"Interview d’avant-match · "+ClubName(context.fixture.home)+" – "+ClubName(context.fixture.away),Career.club);
             TvIn(third,1f,.5f,new Vector2(-110,0));
             var card=new VisualElement();card.AddToClassList("imm-question");scene.Add(card);TvIn(card,1.6f,.5f,new Vector2(0,30));
             var replies=new string[3];int question=0;
@@ -148,7 +154,7 @@ namespace Touchline
             interviewScreen=screen;arena.BindViewport(screen);arena.CinematicShot=()=>set.Shot(tvSceneTime,arena.MatchCamera);
             sceneCleanup=()=>{if(arena!=null){arena.CinematicShot=null;var surface=root.Q<Image>("match-viewport");if(surface!=null)arena.BindViewport(surface);}if(set!=null)Destroy(set.gameObject);if(interviewSet==set)interviewSet=null;};
             var dock=new VisualElement{pickingMode=PickingMode.Ignore};dock.AddToClassList("imm-dock");scene.Add(dock);
-            var third=LowerThird(dock,id,Career.manager.ToUpper(French)+" · ENTRAÎNEUR DE "+ClubName(Career.club).ToUpper(French),"Interview d’avant-match · "+ClubName(fixture.home)+" – "+ClubName(fixture.away));
+            var third=LowerThird(dock,id,Career.manager.ToUpper(French)+" · ENTRAÎNEUR DE "+ClubName(Career.club).ToUpper(French),"Interview d’avant-match · "+ClubName(fixture.home)+" – "+ClubName(fixture.away),Career.club);
             TvIn(third,.6f,.5f,new Vector2(-110,0));
             var subtitle=new VisualElement{pickingMode=PickingMode.Ignore};subtitle.AddToClassList("imm-subtitle");dock.Add(subtitle);
             interviewSpeaker=Text(subtitle,"","imm-subtitle-speaker");TvInk(interviewSpeaker,id.accent);interviewSubtitle=Text(subtitle,"","imm-subtitle-text");
@@ -209,8 +215,8 @@ namespace Touchline
                 var tag=new Label(BroadcastFacts.Surname(p)){pickingMode=PickingMode.Ignore};tag.AddToClassList("imm-player-name");fig.Add(tag);
                 seated[p.id]=fig;TvIn(fig,.5f+.06f*i,.45f,new Vector2(0,30));
             }
-            var coach=Figure(scene,"imm-coach-locker",new Color(.12f,.14f,.18f),null,out var head);sceneHead=head;TvIn(coach,1.1f,.5f,new Vector2(0,40));
-            var third=LowerThird(scene,id,"CAUSERIE · "+TeamTalks.MomentLabel(moment).ToUpper(French),ClubName(Career.club)+(moment==TeamTalks.HalfTime?" · "+Career.match.score[0]+" – "+Career.match.score[1]:" · dans le vestiaire"));
+// L'entraîneur n'est plus dessiné (silhouette qui recouvrait le n°1) : il est nommé dans le bandeau.
+            var third=LowerThird(scene,id,"CAUSERIE · "+TeamTalks.MomentLabel(moment).ToUpper(French),ClubName(Career.club)+(moment==TeamTalks.HalfTime?" · "+Career.match.score[0]+" – "+Career.match.score[1]:" · dans le vestiaire"),Career.club);
             TvIn(third,1.3f,.5f,new Vector2(-110,0));
             var card=new VisualElement();card.AddToClassList("imm-question");scene.Add(card);TvIn(card,1.8f,.5f,new Vector2(0,30));
             TvInk(Text(card,"LE TON DE VOTRE DISCOURS","imm-question-eyebrow"),id.accent);

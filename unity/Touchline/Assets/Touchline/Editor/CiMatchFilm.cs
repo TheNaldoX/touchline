@@ -181,7 +181,7 @@ namespace Touchline.Editor
                 var rootTrace=new System.Text.StringBuilder("frame\tid\tkind\troot_x\troot_z\tprev_x\tprev_z\tsim_x\tsim_z\tspeed\n");
                 const float FootTraceThreshold=4f; // m/s: locate the most visible grounded-foot jumps in this editor diagnostic
                 var footTrace=new System.Text.StringBuilder("frame\tactor\tfoot\taction\tx\ty\tz\tactor_speed\tclip\tstate\n");var footEvents=new System.Text.StringBuilder("frame\tactor\tid\tfoot\taction\tspeed_m_s\tprevious_y\tcurrent_y\tscreen_x\tscreen_y_from_bottom\tactor_speed\tstate\n");
-                Vector3 previousCamera=Vector3.zero;float largestCameraStep=0;var clipUsage=new Dictionary<string,int>();var focusTrace=new System.Text.StringBuilder("frame\taction\tgesture_clip\tspeed_m_s\tyaw_deg\n");
+                Vector3 previousCamera=Vector3.zero;float largestCameraStep=0;var clipUsage=new Dictionary<string,int>();var strikeTrace=new System.Text.StringBuilder("image\tjoueur\taction\tgeste\tactionTime\tdist_pied_ballon\tpied_x\tpied_y\tpied_z\tballon_x\tballon_y\tballon_z\t[clip duree contactClip decalage ecoule tempsClip poids etat]\n");var focusTrace=new System.Text.StringBuilder("frame\taction\tgesture_clip\tspeed_m_s\tyaw_deg\n");
                 for(int i=0;i<count;i++){
                     if(cameraCrossing){
                         // Aller-retour devant l'ancien seuil x=28 m ; scène fixe pour isoler le recul caméra.
@@ -209,6 +209,9 @@ namespace Touchline.Editor
                          if(i>3&&ac.slot!=0&&(ac.action=="idle"||ac.action=="run")){var toBall=arena.BallDisplayPosition-rootPosition;toBall.y=0;if(toBall.magnitude>1&&toBall.magnitude<35){gazeErrors.Add(Mathf.Abs(Mathf.DeltaAngle(headYaw,Mathf.Atan2(toBall.x,toBall.z)*Mathf.Rad2Deg)));headRates.Add(Mathf.Abs(Mathf.DeltaAngle(lastHeadYaw[k]-lastYaw[k],headYaw-yaw))/dt);}}
                          lastHeadYaw[k]=headYaw;}
                         lastRoot[k]=rootPosition;lastVelocity[k]=velocity;lastAcceleration[k]=acceleration;lastYaw[k]=yaw;}
+                    for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);var a=sim.State.actors[k];if(v==null||a.sentOff||a.action!="kick"&&a.action!="control"&&a.action!="tackle")continue;
+                        var boot=v.BootContactPosition(v.KickingFootIsRigLeft);var shown=arena.BallDisplayPosition;
+                        strikeTrace.AppendLine(FormattableString.Invariant($"{i}\t{k}\t{a.action}\t{a.actionKind}\t{a.actionTime:F3}\t{Vector3.Distance(boot,shown):F3}\t{boot.x:F3}\t{boot.y:F3}\t{boot.z:F3}\t{shown.x:F3}\t{shown.y:F3}\t{shown.z:F3}\t{v.MecanimGestureTrace()}"));}
                     var desired=arena.BallDisplayPosition;desired.y=.9f;
                     var owner=sim.State.ball.owner==null?-1:Array.FindIndex(sim.State.actors,a=>a.id==sim.State.ball.owner);
                     if(owner>=0){var visual=arena.PlayerVisual(owner);if(visual!=null)desired=Vector3.Lerp(visual.transform.position+Vector3.up*.9f,desired,.3f);}
@@ -235,7 +238,7 @@ namespace Touchline.Editor
                 }
                 File.WriteAllText(Path.Combine(output,"clip-usage.txt"),"clips Mecanim d'action (image-joueur, 22 joueurs) :\n"+string.Join("\n",clipUsage.OrderByDescending(x=>x.Value).Select(x=>"  "+x.Key+" : "+x.Value))+"\n\ntrace du joueur suivi :\n"+focusTrace);
                 if(keyFrame>=0)File.WriteAllText(Path.Combine(output,"key-frame.txt"),keyFrame.ToString());
-                File.WriteAllText(Path.Combine(output,"foot-events.txt"),footEvents.ToString());File.WriteAllText(Path.Combine(output,"foot-trace.txt"),footTrace.ToString());
+                File.WriteAllText(Path.Combine(output,"strike-trace.txt"),strikeTrace.ToString());File.WriteAllText(Path.Combine(output,"foot-events.txt"),footEvents.ToString());File.WriteAllText(Path.Combine(output,"foot-trace.txt"),footTrace.ToString());
                 string Stats(List<float> values){if(values.Count==0)return "—";values.Sort();return $"moyenne {values.Average():0.00} · médiane {values[values.Count/2]:0.00} · p95 {values[(int)(values.Count*.95f)]:0.00} · max {values[values.Count-1]:0.00} (n={values.Count})";}
                 File.WriteAllText(Path.Combine(output,"jerk-spikes.txt"),jerkSpikes.ToString());
                 File.WriteAllText(Path.Combine(output,"gaze.txt"),"regard, écart tête-ballon (°, joueurs de champ à moins de 35 m) : "+Stats(gazeErrors)+"\nvitesse de la tête (°/s) : "+Stats(headRates)+"\n");
