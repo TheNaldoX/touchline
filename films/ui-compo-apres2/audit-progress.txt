@@ -1,0 +1,276 @@
+Parcours ciblé : composition 4-3-3 et 4-4-2 aux résolutions réelles du Fold (terrain, étiquettes, remplacement en deux touches).
+## victor-compo-4-3-3 · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 31 · < 48 dp : 6 · textes 77 · < 12 sp : 15 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 184×45 dp
+   petit bouton ×1 « Continuer  → » 132×45 dp
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×15 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Sans ballon » x 833–945
+
+   AUDIT Composition victor 4-3-3 : tactical-pitch = 54.7 % de la hauteur (minimum 60 %)
+ERREUR étape 2 : Composition victor 4-3-3 : zone tactical-pitch trop basse (54.7 % < 60 %)
+## victor-compo-4-4-2 · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 31 · < 48 dp : 6 · textes 77 · < 12 sp : 15 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 184×45 dp
+   petit bouton ×1 « Continuer  → » 132×45 dp
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×15 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Sans ballon » x 833–945
+
+   AUDIT Composition victor 4-4-2 : tactical-pitch = 54.7 % de la hauteur (minimum 60 %)
+ERREUR étape 4 : Composition victor 4-4-2 : zone tactical-pitch trop basse (54.7 % < 60 %)
+## victor-compo-remplacement · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 30 · < 48 dp : 6 · textes 74 · < 12 sp : 15 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 9 » 184×45 dp
+   petit bouton ×1 « Continuer  → » 132×45 dp
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit texte ×15 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Sans ballon » x 833–945
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
+## reel-compo-4-3-3 · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 24 · < 48 dp : 6 · textes 62 · < 12 sp : 17 · plus petit texte 10.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Phases » x 800–881
+
+   AUDIT Composition reel 4-3-3 : tactical-pitch = 71.7 % de la hauteur (minimum 60 %)
+   AUDIT Composition reel 4-3-3 : chevauchements d'étiquettes = 0
+## reel-compo-4-4-2 · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 24 · < 48 dp : 6 · textes 62 · < 12 sp : 17 · plus petit texte 10.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Phases » x 800–881
+
+   AUDIT Composition reel 4-4-2 : tactical-pitch = 71.7 % de la hauteur (minimum 60 %)
+   AUDIT Composition reel 4-4-2 : chevauchements d'étiquettes = 0
+## reel-compo-remplacement · 2208×1670 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 629
+   boutons visibles 23 · < 48 dp : 6 · textes 62 · < 12 sp : 17 · plus petit texte 10.1 sp · coupés au bord : 1
+   petit bouton ×1 « Composition » 122×47 dp
+   petit bouton ×1 « Rôles » 69×47 dp
+   petit bouton ×1 « Avec ballon » 114×47 dp
+   petit bouton ×1 « Sans ballon » 114×47 dp
+   petit bouton ×1 « Phases » 82×47 dp
+   petit bouton ×1 « Continuer  → » 120×45 dp
+   petit texte ×5 [unity-text-element.unity-button 11.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 11.1 sp] ex. « de Lange »
+   coupé « Phases » x 800–881
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
+## plie-reel-compo-4-3-3 · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 23 · < 48 dp : 15 · textes 60 · < 12 sp : 46 · plus petit texte 8.4 sp · coupés au bord : 1
+   petit bouton ×1 « Système 4-3-3 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Annuler » 69×40 dp
+   petit bouton ×1 « Fiche » 56×40 dp
+   petit bouton ×2 « Remplacer » 78×40 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×37 dp
+   petit texte ×7 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-3-3 »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 10.0 sp] ex. « Familiarité 75 % »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 74 »
+   petit texte ×2 [unity-text-element.unity-label 10.9 sp] ex. « Mentalité · Équilibrée »
+   petit texte ×2 [unity-text-element.unity-label 11.7 sp] ex. « Neal Maupay »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 320–433
+
+   AUDIT Composition plie-reel 4-3-3 : tactical-pitch = 32.7 % de la hauteur (minimum 28 %)
+   AUDIT Composition plie-reel 4-3-3 : chevauchements d'étiquettes = 0
+## plie-reel-compo-4-4-2 · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 23 · < 48 dp : 15 · textes 60 · < 12 sp : 46 · plus petit texte 8.4 sp · coupés au bord : 1
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×1 « Annuler » 69×40 dp
+   petit bouton ×1 « Fiche » 56×40 dp
+   petit bouton ×2 « Remplacer » 78×40 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×37 dp
+   petit texte ×7 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 10.0 sp] ex. « Familiarité 35 % »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 74 »
+   petit texte ×2 [unity-text-element.unity-label 10.9 sp] ex. « Mentalité · Équilibrée »
+   petit texte ×2 [unity-text-element.unity-label 11.7 sp] ex. « Neal Maupay »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 320–433
+
+   AUDIT Composition plie-reel 4-4-2 : tactical-pitch = 32.7 % de la hauteur (minimum 28 %)
+   AUDIT Composition plie-reel 4-4-2 : chevauchements d'étiquettes = 0
+## plie-reel-compo-remplacement · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 34 · < 48 dp : 20 · textes 110 · < 12 sp : 82 · plus petit texte 8.4 sp · coupés au bord : 1
+   petit bouton ×1 « Système 4-4-2 » 110×40 dp
+   petit bouton ×1 « Adjoint » 64×40 dp
+   petit bouton ×1 « Partager » 73×40 dp
+   petit bouton ×1 « Composition » 101×39 dp
+   petit bouton ×1 « Rôles » 57×39 dp
+   petit bouton ×1 « Avec ballon » 94×39 dp
+   petit bouton ×1 « Sans ballon » 94×39 dp
+   petit bouton ×8 « Remplacer » 78×40 dp
+   petit bouton ×1 « Onze conseillé » 295×40 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×37 dp
+   petit texte ×7 [unity-text-element.unity-button 10.9 sp] ex. « Défense »
+   petit texte ×13 [unity-text-element.unity-button 11.7 sp] ex. « Système 4-4-2 »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×19 [unity-text-element.unity-label 10.0 sp] ex. « Familiarité 35 % »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 74 »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « Mentalité · Équilibrée »
+   petit texte ×11 [unity-text-element.unity-label 11.7 sp] ex. « Amine Harit »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 9.2 sp] ex. « de Lange »
+   coupé « Sans ballon » x 320–433
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
+## paysage-compo-4-3-3 · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 25 · < 48 dp : 23 · textes 63 · < 12 sp : 56 · plus petit texte 6.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×1 « Système 4-3-3 » 89×33 dp
+   petit bouton ×1 « Adjoint » 52×33 dp
+   petit bouton ×1 « Partager » 59×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Plans » 46×32 dp
+   petit bouton ×1 « Annuler » 56×33 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×2 « Remplacer » 72×33 dp
+   petit bouton ×1 « ‹ » 33×33 dp
+   petit bouton ×1 « › » 33×33 dp
+   petit bouton ×1 « ✉ » 33×33 dp
+   petit bouton ×1 « Continuer  → » 81×30 dp
+   petit texte ×9 [unity-text-element.unity-button 10.3 sp] ex. « Composition »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-button 9.7 sp] ex. « Système 4-3-3 »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Remplacer · BT Amine Gouiri »
+   petit texte ×1 [unity-text-element.unity-label 6.9 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 7.6 sp] ex. « de Lange »
+   petit texte ×6 [unity-text-element.unity-label 8.3 sp] ex. « Familiarité 75 % »
+   petit texte ×11 [unity-text-element.unity-label 8.7 sp] ex. « 74 »
+   petit texte ×2 [unity-text-element.unity-label 9.0 sp] ex. « Avec les titulaires »
+   petit texte ×3 [unity-text-element.unity-label 9.7 sp] ex. « Mentalité · Équilibrée »
+
+   AUDIT Composition paysage 4-3-3 : tactical-pitch = 64.8 % de la hauteur (minimum 45 %)
+   AUDIT Composition paysage 4-3-3 : chevauchements d'étiquettes = 0
+## paysage-compo-4-4-2 · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 25 · < 48 dp : 23 · textes 63 · < 12 sp : 56 · plus petit texte 6.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×1 « Système 4-4-2 » 89×33 dp
+   petit bouton ×1 « Adjoint » 52×33 dp
+   petit bouton ×1 « Partager » 59×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Plans » 46×32 dp
+   petit bouton ×1 « Annuler » 56×33 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×2 « Remplacer » 72×33 dp
+   petit bouton ×1 « ‹ » 33×33 dp
+   petit bouton ×1 « › » 33×33 dp
+   petit bouton ×1 « ✉ » 33×33 dp
+   petit bouton ×1 « Continuer  → » 81×30 dp
+   petit texte ×9 [unity-text-element.unity-button 10.3 sp] ex. « Composition »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-button 9.7 sp] ex. « Système 4-4-2 »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Remplacer · BT Amine Gouiri »
+   petit texte ×1 [unity-text-element.unity-label 6.9 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 7.6 sp] ex. « de Lange »
+   petit texte ×6 [unity-text-element.unity-label 8.3 sp] ex. « Familiarité 35 % »
+   petit texte ×11 [unity-text-element.unity-label 8.7 sp] ex. « 74 »
+   petit texte ×2 [unity-text-element.unity-label 9.0 sp] ex. « Avec les titulaires »
+   petit texte ×3 [unity-text-element.unity-label 9.7 sp] ex. « Mentalité · Équilibrée »
+
+   AUDIT Composition paysage 4-4-2 : tactical-pitch = 64.8 % de la hauteur (minimum 45 %)
+   AUDIT Composition paysage 4-4-2 : chevauchements d'étiquettes = 0
+## paysage-compo-remplacement · 2316×904 px · échelle 1.81 · 1 unité UI = 0.69 dp · largeur logique 1280 · hauteur 500
+   boutons visibles 25 · < 48 dp : 23 · textes 63 · < 12 sp : 56 · plus petit texte 6.9 sp · coupés au bord : 0
+   petit bouton ×1 « Accueil » 172×39 dp
+   petit bouton ×1 « Effectif » 172×39 dp
+   petit bouton ×1 « Match » 171×39 dp
+   petit bouton ×1 « Mercato » 172×39 dp
+   petit bouton ×1 « Plus » 172×39 dp
+   petit bouton ×1 « Système 4-4-2 » 89×33 dp
+   petit bouton ×1 « Adjoint » 52×33 dp
+   petit bouton ×1 « Partager » 59×33 dp
+   petit bouton ×1 « Composition » 82×32 dp
+   petit bouton ×1 « Rôles » 46×32 dp
+   petit bouton ×1 « Avec ballon » 77×32 dp
+   petit bouton ×1 « Sans ballon » 77×32 dp
+   petit bouton ×1 « Phases » 56×32 dp
+   petit bouton ×1 « Coups arrêtés » 89×32 dp
+   petit bouton ×1 « Plans » 46×32 dp
+   petit bouton ×1 « Annuler » 56×33 dp
+   petit bouton ×1 « Fiche » 45×33 dp
+   petit bouton ×2 « Remplacer » 72×33 dp
+   petit bouton ×1 « ‹ » 33×33 dp
+   petit bouton ×1 « › » 33×33 dp
+   petit bouton ×1 « ✉ » 33×33 dp
+   petit bouton ×1 « Continuer  → » 81×30 dp
+   petit texte ×9 [unity-text-element.unity-button 10.3 sp] ex. « Composition »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-button 9.7 sp] ex. « Système 4-4-2 »
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Remplacer · BT Neal Maupay »
+   petit texte ×1 [unity-text-element.unity-label 6.9 sp] ex. « 9 »
+   petit texte ×11 [unity-text-element.unity-label 7.6 sp] ex. « de Lange »
+   petit texte ×5 [unity-text-element.unity-label 8.3 sp] ex. « Familiarité 35 % »
+   petit texte ×11 [unity-text-element.unity-label 8.7 sp] ex. « 74 »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « Neal Maupay remplace Amine Gouiri. »
+   petit texte ×3 [unity-text-element.unity-label 9.7 sp] ex. « Mentalité · Équilibrée »
+
+   Remplacement 259743 -> 178760 en un toucher sur « Remplacer » : OK
