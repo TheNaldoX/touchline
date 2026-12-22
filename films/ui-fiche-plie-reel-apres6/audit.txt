@@ -1,0 +1,134 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+
+Parcours ciblé : fiche joueur (3 onglets) et fiche club aux résolutions réelles du Fold, avec contrôle de la hauteur de la zone de contenu.
+## plie-reel-fiche-Vue-densemble · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 33 · < 48 dp : 23 · textes 88 · < 12 sp : 63 · plus petit texte 8.4 sp · coupés au bord : 1
+   petit bouton ×2 « Calendrier » 76×40 dp
+   petit bouton ×1 « Finances & partenaires » 76×40 dp
+   petit bouton ×2 « Statistiques » 76×40 dp
+   petit bouton ×1 « Direction » 76×40 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 264×37 dp
+   petit bouton ×1 « Préparer le match » 124×37 dp
+   petit bouton ×1 « Préparer la tactique » 133×37 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 160×37 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×37 dp
+   petit bouton ×1 « Fermer » 70×37 dp
+   petit bouton ×1 « Vue d’ensemble » 106×44 dp
+   petit bouton ×1 « Attributs » 83×44 dp
+   petit bouton ×1 « Progression » 84×44 dp
+   petit bouton ×1 « Partager » 54×40 dp
+   petit bouton ×1 « Comparer » 61×40 dp
+   petit bouton ×1 « ☆ Épingler » 66×40 dp
+   petit bouton ×1 « Contrat / prolonger » 104×40 dp
+   petit bouton ×1 « SMS / Appeler » 306×40 dp
+   petit texte ×10 [unity-text-element.unity-button 10.0 sp] ex. « Jusqu’au prochain événement »
+   petit texte ×4 [unity-text-element.unity-button 10.9 sp] ex. « Vue d’ensemble »
+   petit texte ×4 [unity-text-element.unity-button 11.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×16 [unity-text-element.unity-label 10.0 sp] ex. « PROCHAIN MATCH · DANS 67 JOURS · VEN. 21 AOÛT »
+   petit texte ×13 [unity-text-element.unity-label 10.9 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+   petit texte ×8 [unity-text-element.unity-label 11.7 sp] ex. « 1. Vérifier l’effectif »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×2 [unity-text-element.unity-label 9.2 sp] ex. « Dernier résultat : La préparation commence »
+   coupé « Statistiques » x 359–458
+
+   AUDIT Fiche joueur plie-reel Vue d’ensemble : profile-body = 61.6 % de la hauteur (minimum 50 %)
+## plie-reel-fiche-Attributs · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 33 · < 48 dp : 23 · textes 87 · < 12 sp : 70 · plus petit texte 8.4 sp · coupés au bord : 1
+   petit bouton ×2 « Calendrier » 76×40 dp
+   petit bouton ×1 « Finances & partenaires » 76×40 dp
+   petit bouton ×2 « Statistiques » 76×40 dp
+   petit bouton ×1 « Direction » 76×40 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 264×37 dp
+   petit bouton ×1 « Préparer le match » 124×37 dp
+   petit bouton ×1 « Préparer la tactique » 133×37 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 160×37 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×37 dp
+   petit bouton ×1 « Fermer » 70×37 dp
+   petit bouton ×1 « Vue d’ensemble » 106×44 dp
+   petit bouton ×1 « Attributs » 83×44 dp
+   petit bouton ×1 « Progression » 84×44 dp
+   petit bouton ×1 « Partager » 54×40 dp
+   petit bouton ×1 « Comparer » 61×40 dp
+   petit bouton ×1 « ☆ Épingler » 66×40 dp
+   petit bouton ×1 « Contrat / prolonger » 104×40 dp
+   petit bouton ×1 « SMS / Appeler » 306×40 dp
+   petit texte ×10 [unity-text-element.unity-button 10.0 sp] ex. « Jusqu’au prochain événement »
+   petit texte ×4 [unity-text-element.unity-button 10.9 sp] ex. « Vue d’ensemble »
+   petit texte ×4 [unity-text-element.unity-button 11.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 10.0 sp] ex. « PROCHAIN MATCH · DANS 67 JOURS · VEN. 21 AOÛT »
+   petit texte ×15 [unity-text-element.unity-label 10.9 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+   petit texte ×15 [unity-text-element.unity-label 11.7 sp] ex. « 1. Vérifier l’effectif »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×9 [unity-text-element.unity-label 9.2 sp] ex. « Dernier résultat : La préparation commence »
+   coupé « Statistiques » x 359–458
+
+   AUDIT Fiche joueur plie-reel Attributs : profile-body = 61.6 % de la hauteur (minimum 50 %)
+## plie-reel-fiche-Statistiques · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 33 · < 48 dp : 23 · textes 116 · < 12 sp : 88 · plus petit texte 8.4 sp · coupés au bord : 1
+   petit bouton ×2 « Calendrier » 76×40 dp
+   petit bouton ×1 « Finances & partenaires » 76×40 dp
+   petit bouton ×2 « Statistiques » 76×40 dp
+   petit bouton ×1 « Direction » 76×40 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 264×37 dp
+   petit bouton ×1 « Préparer le match » 124×37 dp
+   petit bouton ×1 « Préparer la tactique » 133×37 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 160×37 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×37 dp
+   petit bouton ×1 « Fermer » 70×37 dp
+   petit bouton ×1 « Vue d’ensemble » 106×44 dp
+   petit bouton ×1 « Attributs » 83×44 dp
+   petit bouton ×1 « Progression » 84×44 dp
+   petit bouton ×1 « Partager » 54×40 dp
+   petit bouton ×1 « Comparer » 61×40 dp
+   petit bouton ×1 « ☆ Épingler » 66×40 dp
+   petit bouton ×1 « Contrat / prolonger » 104×40 dp
+   petit bouton ×1 « SMS / Appeler » 306×40 dp
+   petit texte ×10 [unity-text-element.unity-button 10.0 sp] ex. « Jusqu’au prochain événement »
+   petit texte ×4 [unity-text-element.unity-button 10.9 sp] ex. « Vue d’ensemble »
+   petit texte ×4 [unity-text-element.unity-button 11.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×55 [unity-text-element.unity-label 10.0 sp] ex. « PROCHAIN MATCH · DANS 67 JOURS · VEN. 21 AOÛT »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+   petit texte ×3 [unity-text-element.unity-label 11.7 sp] ex. « 1. Vérifier l’effectif »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×2 [unity-text-element.unity-label 9.2 sp] ex. « Dernier résultat : La préparation commence »
+   coupé « Statistiques » x 359–458
+
+   AUDIT Fiche joueur plie-reel Statistiques : profile-body = 61.6 % de la hauteur (minimum 50 %)
+## plie-reel-fiche-club · 904×2316 px · échelle 2.19 · 1 unité UI = 0.84 dp · largeur logique 412 · hauteur 1056
+   boutons visibles 26 · < 48 dp : 16 · textes 60 · < 12 sp : 35 · plus petit texte 8.4 sp · coupés au bord : 0
+   petit bouton ×2 « Calendrier » 76×40 dp
+   petit bouton ×1 « Finances & partenaires » 76×40 dp
+   petit bouton ×1 « Statistiques » 76×40 dp
+   petit bouton ×1 « Direction » 76×40 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 264×37 dp
+   petit bouton ×1 « Préparer le match » 124×37 dp
+   petit bouton ×1 « Préparer la tactique » 133×37 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 160×37 dp
+   petit bouton ×1 « ‹ » 40×40 dp
+   petit bouton ×1 « › » 40×40 dp
+   petit bouton ×1 « ✉ » 40×40 dp
+   petit bouton ×1 « Continuer  → » 99×37 dp
+   petit bouton ×1 « Fermer » 70×37 dp
+   petit bouton ×1 « Sources et finances publiées » 280×37 dp
+   petit bouton ×1 « Fiche » 61×37 dp
+   petit texte ×5 [unity-text-element.unity-button 10.0 sp] ex. « Jusqu’au prochain événement »
+   petit texte ×4 [unity-text-element.unity-button 11.7 sp] ex. « Calendrier »
+   petit texte ×5 [unity-text-element.unity-button 9.2 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 10.0 sp] ex. « PROCHAIN MATCH · DANS 67 JOURS · VEN. 21 AOÛT »
+   petit texte ×4 [unity-text-element.unity-label 10.9 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+   petit texte ×6 [unity-text-element.unity-label 11.7 sp] ex. « 1. Vérifier l’effectif »
+   petit texte ×1 [unity-text-element.unity-label 8.4 sp] ex. « 9 »
+   petit texte ×3 [unity-text-element.unity-label 9.2 sp] ex. « Dernier résultat : La préparation commence »
+
