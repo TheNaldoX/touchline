@@ -14,65 +14,6 @@ namespace Touchline
         static string Money(long value)=>Math.Abs(value)>=1000000?(value/1000000f).ToString("0.00",French)+" M€":value.ToString("N0",French)+" €";
         static Label Text(VisualElement parent,string text,string cls="body-text"){var l=new Label(text);l.AddToClassList(cls);parent.Add(l);return l;}
         static VisualElement Card(VisualElement parent,string cls=""){var c=new VisualElement();c.AddToClassList("card");if(cls!="")c.AddToClassList(cls);parent.Add(c);return c;}
-        void BuildShell()
-        {
-            root.Clear();modal=null;root.EnableInClassList("reduce-motion",!MotionEnabled);root.EnableInClassList("live-match",page=="Match"&&Career.match!=null);root.EnableInClassList("manager-shell",page!="Match"||Career.match==null);root.EnableInClassList("compact",compact);root.EnableInClassList("short-wide",root.resolvedStyle.width>=InterfaceViewport.WideLayoutMinWidth&&root.resolvedStyle.height<InterfaceViewport.WideLayoutMinHeight);
-            root.AddToClassList("tl-shell");
-            var shell=new VisualElement();shell.AddToClassList("workspace");root.Add(shell);
-            if(compact){
-                // Plié : en-tête compact, contenu, puces d'accès rapide, barre du bas à 5 onglets (Plus = menu complet avec recherche).
-                var nav=new VisualElement();nav.AddToClassList("navigation");nav.AddToClassList("tl-tabbar");shell.Add(nav);
-                string activeTab=Core.MenuCatalog.ActiveTab(page);
-                foreach(var item in Core.MenuCatalog.BottomTabs){var id=item;var b=Button(nav,Core.MenuCatalog.TabLabel(id),()=>{if(id==Core.MenuCatalog.More)MoreMenu();else Navigate(id);});b.name="manager-nav-"+id;b.AddToClassList("tl-tab");b.EnableInClassList("active",id==activeTab);b.tooltip=id==Core.MenuCatalog.More?"Tous les menus et recherche":DirectoryHint(id);
-                    var indicator=new VisualElement{pickingMode=PickingMode.Ignore};indicator.AddToClassList("tl-tab-indicator");b.Insert(0,indicator);
-                    int count=NavigationBadge(id);if(count>0)Text(b,count>99?"99+":count.ToString(),"tl-tab-badge").pickingMode=PickingMode.Ignore;}
-                if(page!="Match"){var strip=new VisualElement{name="quick-bar"};strip.AddToClassList("quick-bar");
-                    foreach(var id in QuickAccess.Pick(recentPages,Core.MenuCatalog.BottomTabs,page,QuickBarChips)){var target=id;var chip=Button(strip,Core.MenuCatalog.Label(id),()=>Navigate(target));chip.AddToClassList("quick-chip");chip.name="quick-chip-"+id;chip.tooltip=DirectoryHint(id);}
-                    shell.Add(strip);}
-                content=new VisualElement();content.AddToClassList("content");shell.Add(content);
-                var header=new VisualElement();header.AddToClassList("row");header.AddToClassList("header");shell.Add(header);
-                ShellHeader(header);
-            }else{
-                // Déplié : menu latéral groupé (recherche, pastilles), en-tête et contenu à droite.
-                var nav=new VisualElement();nav.AddToClassList("navigation");nav.AddToClassList("tl-sidebar");shell.Add(nav);
-                var brand=Row(nav,"tl-brand");var crest=ClubLogo(Career.club);
-                if(crest!=null){var logo=new Image{image=crest,scaleMode=ScaleMode.ScaleToFit};logo.AddToClassList("tl-brand-crest");logo.AddToClassList("nav-crest");brand.Add(logo);}else Text(brand,"T","tl-brand-mark");
-                var brandCopy=new VisualElement();brandCopy.AddToClassList("tl-team-copy");brandCopy.style.marginLeft=0;brand.Add(brandCopy);Text(brandCopy,"Touchline","tl-brand-name");Text(brandCopy,Own.name,"tl-brand-club");
-                var search=new TextField{name="nav-search",value=navigationQuery};search.AddToClassList("tl-nav-search");search.textEdition.placeholder="Joueur, contrat, menu…";search.tooltip="Rechercher un joueur, un club ou un menu";nav.Add(search);
-                var list=Scroll(nav);list.AddToClassList("tl-nav-scroll");list.name="nav-list";
-                Button activeItem=null;
-                void Populate(){list.Clear();activeItem=null;string query=navigationQuery.Trim();int shown=0;
-                    foreach(var group in Core.MenuCatalog.Groups){var matches=group.items.Where(id=>query.Length==0||DirectoryMatches(Core.MenuCatalog.Label(id),query)||DirectoryMatches(PageLabel(id),query)||DirectoryMatches(DirectoryHint(id),query)).ToArray();if(matches.Length==0)continue;
-                        Text(list,group.title.ToUpper(French),"tl-nav-caption");
-                        foreach(var item in matches){var id=item;var b=Button(list,Core.MenuCatalog.Label(id),()=>Navigate(id));b.name="manager-nav-"+id;b.AddToClassList("tl-nav-item");b.tooltip=DirectoryHint(id);if(id==page){b.AddToClassList("active");activeItem=b;}shown++;
-                            int count=NavigationBadge(id);if(count>0){var badge=Text(b,count>99?"99+":count.ToString(),"tl-nav-badge");badge.AddToClassList("manager-nav-badge");badge.pickingMode=PickingMode.Ignore;if(id!="Messages")badge.AddToClassList("tl-tone-orange");if(id=="Messages")b.AddToClassList("unread-nav");}}}
-                    int before=list.childCount;AppendEntityResults(list,query);shown+=list.childCount-before;
-                    if(shown==0)Text(list,"Aucun résultat. Essayez un nom de joueur ou de club, « contrat », « stade » ou « entraînement ».","tl-nav-empty");}
-                search.RegisterValueChangedCallback(e=>{navigationQuery=e.newValue??"";Populate();});Populate();
-                if(activeItem!=null){var current=activeItem;list.schedule.Execute(()=>{if(current.panel!=null)list.ScrollTo(current);}).StartingIn(NavScrollDelay);} // la page ouverte reste visible entière dans le menu (plus de pastille coupée)
-                var footer=new VisualElement();footer.AddToClassList("tl-nav-footer");nav.Add(footer);ReportButton(footer);Text(footer,"Carrière "+(Career.world?.year??2026)+" · hors connexion","tl-nav-caption");
-                var main=new VisualElement();main.AddToClassList("tl-main");shell.Add(main);
-                var header=Row(main,"header");ShellHeader(header);
-                content=new VisualElement();content.AddToClassList("content");main.Add(content);
-            }
-        }
-        string navigationQuery="";const long NavScrollDelay=60; // ms : après la mise en page du menu
-
-        // En-tête commun : historique, titre de la page, boîte de réception, Continuer.
-        void ShellHeader(VisualElement header)
-        {
-            var brand=Row(header,"brand-group");NavigationButtons(brand);
-            var copy=new VisualElement();copy.AddToClassList("tl-page-copy");brand.Add(copy);
-            Text(copy,Career.Date.ToString(compact?"ddd dd MMM":"dddd dd MMMM yyyy",French)+(page=="Club"?"":" · "+Own.name),"tl-page-meta").AddToClassList("date-label");
-            Text(copy,Core.MenuCatalog.Label(page),"tl-page-title").name="page-title";
-            var actions=Row(header,"tl-header-actions");actions.AddToClassList("header-actions");
-            int unread=Career.life.messages.Count(m=>!m.read);
-            if(compact){
-                var inbox=Button(actions,"✉",()=>Navigate("Messages"));inbox.name="manager-nav-Messages";inbox.AddToClassList("tl-icon-button");inbox.tooltip=unread+" message(s) non lu(s)";inbox.EnableInClassList("active",page=="Messages");
-                if(unread>0){inbox.AddToClassList("unread-nav");var badge=Text(inbox,unread>99?"99+":unread.ToString(),"tl-icon-badge");badge.AddToClassList("manager-nav-badge");badge.pickingMode=PickingMode.Ignore;}}
-            else{var inbox=Button(actions,"Boîte de réception · "+unread,()=>Navigate("Messages"));inbox.name="header-inbox";inbox.AddToClassList("tl-inbox-button");inbox.EnableInClassList("tl-unread",unread>0);}
-            var go=Button(actions,"Continuer  →",ContinueDay);go.AddToClassList("primary");go.name="manager-continue";go.tooltip="Avancer d’un jour. Une rencontre à disputer doit être terminée avant de poursuivre.";
-        }
         // Pastilles du menu : messages non lus, blessés, contrats à moins de six mois.
         int NavigationBadge(string id)
         {
@@ -85,8 +26,6 @@ namespace Touchline
         }
         const int ExpiringContractDays=183; // « six derniers mois » de contrat
         System.Collections.Generic.IEnumerable<Employment> ExpiringContracts()=>Career.world?.contracts.Where(c=>c.club==Career.club&&c.until>=Career.life.day&&c.until-Career.life.day<=ExpiringContractDays&&Database.Find(c.player)?.team==Career.club)??Enumerable.Empty<Employment>();
-        // Puces de la rangée d'accès rapide (plié) : quatre tiennent côte à côte sans qu'aucune soit coupée ; le reste est dans « Plus ».
-        const int QuickBarChips=4;
         void MoreMenu()=>ClubDirectory();
         void RunDecision(Action action)=>RunDecision(action,Message);
         bool deferNextSave;

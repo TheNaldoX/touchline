@@ -115,9 +115,11 @@ namespace Touchline
         {
             var card=SectionCard(parent,p==null?"Fiche du joueur":p.name,name:"recruit-detail");if(p==null){Text(card,"Touchez un joueur de la liste pour afficher sa fiche.","muted");return;}
             int knowledge=Career.Knowledge(p.id);var report=knowledge>=40?Career.ScoutReportCard(Database,p.id,CachedRecruitmentOverview()):null;bool followed=Career.shortlist.Contains(p.id);bool known=report!=null&&report.ability.known;
+            // Les informations défilent, les actions restent visibles : sur peu de hauteur, la carte écrasait ses lignes les unes sur les autres.
+            card.AddToClassList("kit-detail-card");var actionsHost=card;card=Scroll(actionsHost);card.name="recruit-detail-scroll";card.AddToClassList("kit-detail-body");
             var head=Row(card,"tl-detail-head");Text(head,string.Concat(p.name.Split(' ').Where(x=>x.Length>0).Take(2).Select(x=>x.Substring(0,1))),"tl-avatar");
             var who=new VisualElement();who.AddToClassList("tl-item-copy");head.Add(who);Text(who,p.age+" ans · "+FrenchFootballPositions.PlayerLabel(p),"tl-row-title");Text(who,ClubName(p.team)+(GeneratedWorld.IsGenerated(p.team)?" (fictif)":"")+" · "+Core.Career.NationLabel(p.nationality),"tl-row-sub");
-            Badge(head,known?"Note "+report.grade:knowledge>=40?"Partiel":"À observer",known?ToneLime:knowledge>=40?ToneBlue:ToneNeutral);
+            Badge(actionsHost.Q(className:"tl-section-head"),known?"Note "+report.grade:knowledge>=40?"Partiel":"À observer",known?ToneLime:knowledge>=40?ToneBlue:ToneNeutral);
             Meter(card,"Connaissance",knowledge/100f,knowledge+" %",knowledge>=90?ToneLime:knowledge>=40?ToneBlue:ToneOrange);
             KeyValue(card,"Valeur estimée",Money(p.value));KeyValue(card,"Salaire / mois",Money(Core.Career.MonthlySalary(p.wage)));
             if(known)KeyValue(card,"Niveau",ClubRatingScale.Range(report.ability,ClubRatingBaseline()));
@@ -125,7 +127,7 @@ namespace Touchline
             if(report!=null&&!string.IsNullOrEmpty(report.fit))KeyValue(card,"Adaptation",report.fit);
             {var listingText=Career.ListingLabel(p.id);if(listingText!=null){var tag=Text(card,listingText+" · "+Career.ListingReasonLabel(p.id),"tl-text-orange");tag.name="recruit-detail-listing";tag.style.whiteSpace=WhiteSpace.Normal;}}
             var departure=Career.AnnouncedFreeAgentRelease(Database,p.id);if(departure!=null)KeyValue(card,"Marché",string.IsNullOrEmpty(departure.contractEndsOn)?"libération annoncée":"fin annoncée "+DateTime.Parse(departure.contractEndsOn).ToString("dd MMM",French),ToneOrange);
-            var actions=Row(card,"tl-actions");Button(actions,"Fiche complète",()=>PlayerProfile(p.id)).name="recruit-detail-open";
+            var actions=Row(actionsHost,"tl-actions");Button(actions,"Fiche complète",()=>PlayerProfile(p.id)).name="recruit-detail-open";
             var offer=Button(actions,"Agent / offre",()=>TransferDialog(p.id));offer.name="recruit-detail-offer";offer.AddToClassList("primary");
             bool pending=Career.ReportFor(p.id)?.confidence<90;var observe=Button(actions,pending?"En cours":knowledge>=90?"Observé":Career.ReportFor(p.id)!=null?"Actualiser":"Observer",()=>{try{Career.Scout(Database,p.id);SaveSoon();refresh();}catch(Exception e){Message(FriendlyError(e));}});observe.name="recruit-detail-observe";observe.SetEnabled(!pending&&knowledge<90);
             Button(actions,followed?"★ Suivi":"☆ Suivre",()=>{Career.ToggleShortlist(p.id);SaveSoon();refresh();}).name="recruit-detail-shortlist";

@@ -23,12 +23,12 @@ namespace Touchline
             if(launchMenuVisible||Career?.life==null){root?.Q("manager-notification")?.RemoveFromHierarchy();return;}
             if(!ReferenceEquals(notificationLife,Career.life)){notificationLife=Career.life;dismissedNotifications.Clear();newMessageIds=Array.Empty<int>();}
             root.Q("manager-notification")?.RemoveFromHierarchy();
-            if(modal!=null||page=="Messages"||page=="Match"&&Career.match!=null)return;
+            if(modal!=null||page=="Messages"||page=="Club"||page=="Match"&&Career.match!=null)return; // l’accueil liste déjà ce qui attend
             var candidates=Career.life.messages.Where(m=>!dismissedNotifications.Contains(m.id)&&(!m.read||Career.MessageNeedsDecision(m)));
             var message=Career.OrderedMessages(candidates).FirstOrDefault(m=>Career.MessagePriority(m)>=2||newMessageIds.Contains(m.id));
             if(message==null)return;
             bool decision=Career.MessageNeedsDecision(message);bool today=decision&&Career.MessageDecisionDeadline(message)==Career.life.day;
-            var banner=Row(root,"manager-notification");banner.name="manager-notification";banner.EnableInClassList("manager-notification-urgent",today);
+            var banner=Row(NotificationHost,"manager-notification");banner.name="manager-notification";banner.EnableInClassList("manager-notification-urgent",today);
             var copy=new VisualElement();copy.AddToClassList("manager-notification-copy");banner.Add(copy);
             Text(copy,today?"ÉCHÉANCE AUJOURD’HUI":decision?"DÉCISION ATTENDUE":"MESSAGE IMPORTANT","eyebrow");
             Text(copy,message.sender+" · "+message.subject,"section-title");

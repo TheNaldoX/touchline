@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Refonte UI, socle (`feat/ux-refonte-2`) : rail de navigation (déplié, paysage) ou barre du bas (plié), en-tête compact, loupe partout, accueil « À faire aujourd'hui », action « Au match » le jour J, composants `Runtime/UI/Kit`, styles `Resources/UI/Kit.uss`, `docs/UI_REFONTE.md` et `docs/UI_MIGRATION.md` ; test `film/ui-refonte-*`.
 - Animation match (`fix/perf-match-2`) : jambe de frappe qui ne reste plus tendue, plis des maillots atténués (bandes sombres), tenue claire de l'interview, une seule sauvegarde au coup de sifflet final.
 - Bugs de match 2 (`fix/match-bugs-2`, constats QA) : écran plié, plan de coupe proche pour écarter la dalle grise devant la caméra ; titre d'état sur sa propre ligne ; bandeau d'action masqué au coup de sifflet final ; fond du générique bord terrain opaque (plus de superposition avec le direct) ; écusson au-dessus du nom en plié ; `MatchLogoTests` exclu de tools/CoreTests.
 - Saisie de nombres (`feat/saisie-nombres-1`) : composant unique `NumberField` (valeur formatée, − / +, curseur, puces, saisie « 1,2m » / « 800k ») sur tous les écrans à nombres ; audit `NumberFieldAuditTests` (aucun `LongField`, `IntegerField`, `Slider` dans Runtime). Agent audit : `docs/UI_REGLES.md` créé, garder les deux côtés.
