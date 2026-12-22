@@ -6,6 +6,7 @@ Base : source `database.json`, dérivé `database-compact.bytes` (chargé par To
 Le jeu est un projet Unity 6 avec un cœur C# pur (`Core/`), compilé et testé par la CI (`docs/CI.md`). Les lots livrés couvrent : moteur de match et IA de décision calibrés, carrière et mercato, finances et Front Office, effectifs 2026-27 (Wikipédia, Wikidata, EA FC 27, Transfermarkt), sélections nationales, habillage TV, graphismes et animations, refonte des écrans. Les détails par lot (preuves, limites, pièges) sont dans `docs/archive/HANDOFF-archive.md`, un titre de section par lot ; l'historique des PR est dans `docs/archive/CHANGELOG-archive.md` et dans Git.
 
 Règles à retenir (extraites de l'archive) :
+- Fold : films `ui-fiche-<victor|reel|plie-reel|paysage>-N` (un écran par run, les fiches sont lentes) et `ui-compo-N` contrôlent la part de hauteur des onglets / du terrain et les chevauchements ; vérifier audit.txt après toute retouche de ces deux écrans.
 - Toute règle de jeu va dans `Core/` ; pas de copie de fichier (`*.bak.cs`, `candidate-*`) : Unity compile tous les `.cs`.
 - Après toute édition de `database.json` : `dotnet run -c Release --project tools/DbCompact`. Ne jamais afficher `database.json` (132 Mo).
 - Données joueurs : un joueur n'est retiré d'un club que si deux sources disent qu'il est parti ; aucune donnée inventée (dates, contrats, salaires inconnus restent vides).

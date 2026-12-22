@@ -38,7 +38,7 @@ namespace Touchline.Core
         public static string BirthLine(RealCareer c)
         {
             if(c==null)return "";string place=(c.birthPlace??"").Trim(),country=(c.birthCountry??"").Trim();
-            if(place.Length>0&&country.Length>0)return place+" ("+country+")";
+            country=Career.NationLabel(country);if(place.Length>0&&country.Length>0)return place+" ("+country+")";
             return place.Length>0?place:country;
         }
     }

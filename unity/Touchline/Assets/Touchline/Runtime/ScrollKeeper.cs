@@ -11,7 +11,7 @@ namespace Touchline
     // de mise en page reste la référence si une autre reconstruction arrive entre-temps (elle n'est plus lue à zéro).
     public sealed partial class TouchlineApp
     {
-        const string MenuScrollPage="@menu";const long ScrollRetryMs=16;const float ScrollRestoreSeconds=.5f;
+        const string MenuScrollPage="@menu";const long ScrollRetryMs=16,MenuActiveDelayMs=60;const float ScrollRestoreSeconds=.5f;
         readonly ScrollMemory scrollMemory=new ScrollMemory();
         readonly Dictionary<ScrollView,ScrollMemory.Place> scrollPending=new Dictionary<ScrollView,ScrollMemory.Place>();
         readonly Dictionary<string,bool> foldMemory=new Dictionary<string,bool>();
@@ -58,6 +58,8 @@ namespace Touchline
         void KeepMenuScroll(ScrollView list,Func<bool> searching)
         {
             if(scrollMemory.TryGet(MenuScrollPage,"list",out var place)&&place.y>0)RestoreScroll(list,place);
+            // Puis la page ouverte est amenée entière à l’écran, seulement si elle ne l’était pas.
+            var active=list.Q(className:"active");if(active!=null)list.schedule.Execute(()=>{if(active.panel!=null&&!searching()&&!scrollPending.ContainsKey(list))list.ScrollTo(active);}).StartingIn(MenuActiveDelayMs);
             list.verticalScroller.valueChanged+=y=>{if(!searching()&&!scrollPending.ContainsKey(list)&&ScrollReady(list))scrollMemory.Remember(MenuScrollPage,"list",ScrollFormat,0,y,ScrollMax(list));};
         }
         // Nouvelle recherche, nouveau filtre ou nouvel ordre : les résultats se lisent depuis le début.

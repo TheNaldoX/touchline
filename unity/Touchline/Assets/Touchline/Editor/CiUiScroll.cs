@@ -59,7 +59,7 @@ namespace Touchline.Editor
                 list.Add(()=>Call("MoreMenu"));
                 list.Add(()=>{var menu=Root.Q<ScrollView>("directory-results");menu.scrollOffset=new Vector2(0,MaxOffset(menu)*.7f);menuAt=menu.scrollOffset.y;Call("Navigate","Finances");});
                 list.Add(()=>Call("MoreMenu"));
-                list.Add(()=>{var menu=Root.Q<ScrollView>("directory-results");Capture(format.tag+"-menu");if(Mathf.Abs(menu.scrollOffset.y-menuAt)>90)throw new Exception(format.tag+" : menu remonté de "+menuAt+" à "+menu.scrollOffset.y);checks++;Call("CloseModal");}); // 90 : la ligne « accès récents » peut s'allonger
+                list.Add(()=>{var menu=Root.Q<ScrollView>("directory-results");Capture(format.tag+"-menu");var active=menu.Q(className:"active");var view=menu.contentViewport.worldBound;if(menuAt>60&&menu.scrollOffset.y<ScrollTolerance)throw new Exception(format.tag+" : menu remonté en haut");if(active==null||active.worldBound.yMin<view.yMin-2||active.worldBound.yMax>view.yMax+2)throw new Exception(format.tag+" : page ouverte hors du menu visible");checks++;Call("CloseModal");});
             }
             // Pli puis dépli : la proportion parcourue est gardée.
             list.Add(()=>{PlayerPrefs.SetInt("interface-size",1);ResizeHalf(UxFormats[0].width,UxFormats[0].height);SetField("recruitmentTab","Marché");Call("Navigate","Recrutement");});

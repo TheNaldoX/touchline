@@ -24,8 +24,8 @@ namespace Touchline
         {
             var career=RealCareerOf(p);if(career==null)return;
             string birth=PlayerCareerTable.BirthLine(career);
-            if(birth.Length>0)Text(identity,"Né à "+birth,"muted").name="profile-birthplace";
-            if(!string.IsNullOrEmpty(career.formationClub))Text(identity,"Formé à "+career.formationClub,"muted").name="profile-formation";
+            string line=(birth.Length>0?"Né à "+birth:"")+(birth.Length>0&&!string.IsNullOrEmpty(career.formationClub)?" · ":"")+(string.IsNullOrEmpty(career.formationClub)?"":"Formé à "+career.formationClub);
+            if(line.Length>0)Text(identity,line,"muted").name="profile-birthplace"; // une seule ligne : l'en-tête de la fiche reste bas
         }
 
         void ProfileCareer(VisualElement body,PlayerData p)
