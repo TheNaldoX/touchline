@@ -1,0 +1,33 @@
+plie	Accueil	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Accueil	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Accueil »
+plie	Accueil	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40
+plie	Accueil > liste déroulante	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Récupération » 326×43, « Équilibré » 326×43, « Intensif » 326×43, « Annuler » 326×43
+plie	Boîte de réception	chrome	majeur	en-tête et barres fixes = 50 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Boîte de réception	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Boîte de réception	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Consultez les dossiers, les échéances e… », « lun. 15 juin · Marseille », « Boîte de réception »
+plie	Boîte de réception	tactile	majeur	19 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40
+plie	Calendrier	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Calendrier	tronque	majeur	7 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Centre de formation », « nuls », « Revoir le tirage · Coupe de France · To… »
+plie	Calendrier	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40, « Centre de formation » 76×40
+plie	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Calendrier > liste déroulante	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Mon club » 314×44, « fra.1 » 314×43, « eng.1 » 314×43, « esp.1 » 314×43
+plie	Calendrier > Préparation	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Calendrier > Préparation	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « Centre de formation », « nuls », « Revoir le tirage · Coupe de France · To… »
+plie	Calendrier > Préparation	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40, « Centre de formation » 76×40
+plie	Match (avant-match)	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Match (avant-match)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « lun. 15 juin · Marseille »
+plie	Match (avant-match)	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Composition » 103×37, « Conférence » 98×37, « Entrer sur le terrain » 157×37, « Déléguer à l’adjoint » 142×37
+plie	Presse	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Presse	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille »
+plie	Presse	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40, « Direction » 76×40
+plie	Réseaux	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Réseaux	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « lun. 15 juin · Marseille », « Réseaux »
+plie	Réseaux	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Presse » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Réseaux	doublon	majeur	titre affiché en double : « réseaux »
+plie	Effectif	chrome	grave	en-tête et barres fixes = 60 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Effectif	contenu	majeur	zone de contenu principale = 40 % de la hauteur (356 dp ; alerte < 50 %, règle ≥ 55 %)
+plie	Effectif	chevauchement	majeur	1 paire(s) de textes qui se recouvrent, ex. « ‹ » × « ✉ »
+plie	Effectif	tronque	majeur	12 texte(s) tronqué(s) ou coupé(s), ex. « Finances & partenaires », « âge moyen », « Tous les postes », « Sélection »
+plie	Effectif	tactile	majeur	22 cible(s) < 48 dp (réels), ex. « Presse » 76×40, « Calendrier » 76×40, « Finances & partenaires » 76×40, « Statistiques » 76×40
+plie	Effectif	coupe	grave	1 élément(s) coupé(s), ex. « ↑ » au bord de l'écran
+plie	Effectif > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous postes » 326×44, « GB » 326×43, « DEF » 326×43, « MIL » 326×43

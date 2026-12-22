@@ -1,0 +1,29 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+plie|Accueil|chevauchement|1
+plie|Accueil|tactile|1
+plie|Boîte de réception|chevauchement|1
+plie|Boîte de réception|chrome|1
+plie|Boîte de réception|tactile|1
+plie|Boîte de réception|tronque|1
+plie|Calendrier > Préparation|chevauchement|1
+plie|Calendrier > Préparation|tactile|1
+plie|Calendrier > Préparation|tronque|1
+plie|Calendrier > liste déroulante|chrome|1
+plie|Calendrier > liste déroulante|tactile|1
+plie|Calendrier|chevauchement|1
+plie|Calendrier|tactile|1
+plie|Calendrier|tronque|1
+plie|Effectif > liste déroulante|tactile|1
+plie|Effectif|chevauchement|1
+plie|Effectif|chrome|1
+plie|Effectif|contenu|1
+plie|Effectif|coupe|1
+plie|Effectif|tactile|1
+plie|Effectif|tronque|1
+plie|Match (avant-match)|chevauchement|1
+plie|Match (avant-match)|tactile|1
+plie|Presse|chevauchement|1
+plie|Presse|tactile|1
+plie|Réseaux|chevauchement|1
+plie|Réseaux|doublon|1
+plie|Réseaux|tactile|1
