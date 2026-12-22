@@ -1259,28 +1259,36 @@ namespace Touchline.Editor
         // puis quelques captures pliées/dépliées. Le workflow encode tv-*/frame-%04d.jpg en MP4.
         const int TvFilmFps=24; // 24 i/s : un clip tient dans le délai du tournage logiciel (~9 s par image)
         const float TvFilmSeconds=12f;const int TvFilmWidth=1092,TvFilmHeight=984; // moitié de l'écran déplié
-        // Bugs de match signalés (film/ui-matchbugs…) : générique, vestiaire et bandeau du direct aux tailles réelles du
-        // Galaxy Z Fold (déplié 2448×1848, plié 1080×2520, paysage plié 2520×1080).
+        // Bugs de match signalés (film/ui-matchbugs…) : direct, replay de but, célébration et vestiaire, plié (1080×2520) et
+        // déplié (2448×1848). Le plié passe d'abord : le film garde au moins ces images s'il atteint le délai.
         static List<Action> BuildMatchBugsSteps()
         {
             var list=new List<Action>();int waited=0;
-            var sizes=new[]{("fold",2448,1848),("plie",1080,2520),("paysage",2520,1080)};
-            list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(2448,1848);Call("FilmStartMatch");});
+            list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(1080,2520);Call("FilmStartMatch");});
             list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;});
-            list.Add(()=>{});list.Add(()=>{});
-            foreach(var s in sizes){var screen=s;foreach(var t in new[]{.35f,1.2f,3.5f}){var time=t;
-                list.Add(()=>Resize(screen.Item2,screen.Item3));list.Add(()=>{});list.Add(()=>Call("TvIntroSeek",time));list.Add(()=>{});
-                list.Add(()=>Capture(screen.Item1+"-generique-"+time.ToString("0.00",CultureInfo.InvariantCulture)));}}
-            foreach(var s in sizes){var screen=s;
-                list.Add(()=>Resize(screen.Item2,screen.Item3));list.Add(()=>Call("FilmLocker"));list.Add(()=>{});list.Add(()=>Call("TvSceneSeek",4f));list.Add(()=>{});
+            list.Add(()=>{});list.Add(()=>{Call("FinishTvIntro",false);Call("CloseScene",false);Call("Navigate","Match");});list.Add(()=>{});
+            // La présentation d'avant-match recouvre tout : coup d'envoi, puis pause.
+            list.Add(()=>{if(Root.Q<Button>("prematch-kickoff")!=null)Click("prematch-kickoff");});list.Add(()=>{});
+            list.Add(()=>{Call("CloseScene",false);Arena.Paused=true;if(Root.Q("prematch-presentation")!=null)throw new Exception("Présentation d'avant-match encore affichée");});list.Add(()=>{});
+            list.Add(()=>Capture("plie-direct"));
+            // Historique d'une attaque puis but : le ralenti démarre comme en match (présentation seule).
+            list.Add(()=>{var m=Arena.Simulation.State;Arena.SetAutomaticGoalReplays(true);
+                void Frame(float x,float z){m.clock+=.1f;m.ball.owner=null;m.ball.position=m.ball.previous=new Point(x,z);Arena.RenderFrame(.1f);}
+                for(int i=0;i<30;i++)Frame(30+i*.75f,8-i*.25f);
+                m.score[0]++;for(int i=0;i<15&&!Arena.GoalReplayActive;i++)Frame(53,.5f);
+                if(!Arena.GoalReplayActive)throw new Exception("Replay non déclenché");Arena.RenderFrame(1.2f);});
+            list.Add(()=>{});list.Add(()=>Capture("plie-replay-1"));
+            list.Add(()=>Arena.RenderFrame(1.5f));list.Add(()=>{});list.Add(()=>Capture("plie-replay-2"));
+            list.Add(()=>{Resize(2448,1848);});list.Add(()=>{});list.Add(()=>Capture("fold-replay"));
+            list.Add(()=>{Arena.SkipGoalReplay();Resize(1080,2520);if(!Arena.FilmCeremony("but"))throw new Exception("Célébration non lancée");});
+            foreach(var t in new[]{2f,4f,6.5f}){var time=t;list.Add(()=>Arena.CeremonySeek(time-.2f));list.Add(()=>Arena.CeremonySeek(time));list.Add(()=>{});
+                list.Add(()=>Capture("plie-celebration-"+time.ToString("0.0",CultureInfo.InvariantCulture)));}
+            list.Add(()=>{Arena.SkipCeremony();});
+            foreach(var s in new[]{("plie",1080,2520),("fold",2448,1848)}){var screen=s;
+                list.Add(()=>{Resize(screen.Item2,screen.Item3);Call("FilmLocker");});list.Add(()=>{});list.Add(()=>Call("TvSceneSeek",4f));list.Add(()=>{});
                 list.Add(()=>{Capture(screen.Item1+"-vestiaire");Call("CloseScene",false);});}
-            foreach(var s in sizes){var screen=s;
-                list.Add(()=>{Resize(screen.Item2,screen.Item3);Call("Navigate","Match");});list.Add(()=>{});
-                list.Add(()=>{if(Arena!=null)Arena.Paused=false;});for(int i=0;i<4;i++)list.Add(()=>{});
-                list.Add(()=>{
-                    foreach(var side in new[]{"match-home-club-crest","match-away-club-crest"}){var crest=Root.Q(side);
-                        if(crest==null||crest.Q<Image>()==null)throw new Exception("Écusson réel absent du tableau de score : "+side);}
-                    Capture(screen.Item1+"-direct");});}
+            list.Add(()=>{Resize(2448,1848);Call("Navigate","Match");});list.Add(()=>{});
+            list.Add(()=>Capture("fold-direct"));
             return list;
         }
 
