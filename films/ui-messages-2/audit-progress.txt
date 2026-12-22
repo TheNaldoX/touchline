@@ -1,0 +1,1543 @@
+## deplie-messages · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 32 · < 48 dp : 32 · textes 56 · < 12 sp : 56 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter / 3 » 77×27 dp
+   petit bouton ×1 « Transferts / 8 » 77×27 dp
+   petit bouton ×1 « Joueurs / 19 » 77×27 dp
+   petit bouton ×1 « Club / 1 » 77×27 dp
+   petit bouton ×1 « #inbox-open-37 » 148×45 dp
+   petit bouton ×1 « #inbox-open-36 » 148×45 dp
+   petit bouton ×1 « #inbox-open-35 » 148×45 dp
+   petit bouton ×1 « #inbox-open-31 » 148×45 dp
+   petit bouton ×1 « #inbox-open-28 » 148×45 dp
+   petit bouton ×1 « #inbox-open-25 » 148×45 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×23 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 7.3 sp] ex. « Pierre-Emile Højbjerg • blessure »
+   petit texte ×7 [unity-text-element.unity-label 7.8 sp] ex. « Pierre-Emile Højbjerg »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « Pierre-Emile Højbjerg »
+
+deplie : 5 fils entièrement visibles
+deplie · Messages : textes tronqués 0
+## deplie-decision-1 · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 32 · < 48 dp : 32 · textes 56 · < 12 sp : 56 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter / 3 » 77×27 dp
+   petit bouton ×1 « Transferts / 8 » 77×27 dp
+   petit bouton ×1 « Joueurs / 19 » 77×27 dp
+   petit bouton ×1 « Club / 1 » 77×27 dp
+   petit bouton ×1 « #inbox-open-37 » 148×45 dp
+   petit bouton ×1 « #inbox-open-36 » 148×45 dp
+   petit bouton ×1 « #inbox-open-35 » 148×45 dp
+   petit bouton ×1 « #inbox-open-31 » 148×45 dp
+   petit bouton ×1 « #inbox-open-28 » 148×45 dp
+   petit bouton ×1 « #inbox-open-25 » 148×45 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×23 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 7.3 sp] ex. « Pierre-Emile Højbjerg • blessure »
+   petit texte ×7 [unity-text-element.unity-label 7.8 sp] ex. « Pierre-Emile Højbjerg »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « Pierre-Emile Højbjerg »
+
+deplie · conversation : textes tronqués 0
+## deplie-decision-2 · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 31 · < 48 dp : 31 · textes 54 · < 12 sp : 54 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter / 2 » 77×27 dp
+   petit bouton ×1 « Transferts / 8 » 77×27 dp
+   petit bouton ×1 « Joueurs / 19 » 77×27 dp
+   petit bouton ×1 « Club / 1 » 77×27 dp
+   petit bouton ×1 « #inbox-open-36 » 148×45 dp
+   petit bouton ×1 « #inbox-open-35 » 148×45 dp
+   petit bouton ×1 « #inbox-open-38 » 148×45 dp
+   petit bouton ×1 « #inbox-open-31 » 148×45 dp
+   petit bouton ×1 « #inbox-open-28 » 148×45 dp
+   petit bouton ×1 « #inbox-open-25 » 148×45 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×23 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 7.3 sp] ex. « Emerson • blessure »
+   petit texte ×6 [unity-text-element.unity-label 7.8 sp] ex. « Emerson »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « Emerson »
+
+deplie · conversation : textes tronqués 0
+## deplie-decision-3 · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 30 · < 48 dp : 30 · textes 53 · < 12 sp : 53 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter / 1 » 77×27 dp
+   petit bouton ×1 « Transferts / 8 » 77×27 dp
+   petit bouton ×1 « Joueurs / 19 » 77×27 dp
+   petit bouton ×1 « Club / 1 » 77×27 dp
+   petit bouton ×1 « #inbox-open-35 » 148×45 dp
+   petit bouton ×1 « #inbox-open-39 » 148×45 dp
+   petit bouton ×1 « #inbox-open-38 » 148×45 dp
+   petit bouton ×1 « #inbox-open-31 » 148×45 dp
+   petit bouton ×1 « #inbox-open-28 » 148×45 dp
+   petit bouton ×1 « #inbox-open-25 » 148×45 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×5 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×23 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 7.3 sp] ex. « Geoffrey Kondogbia • blessure »
+   petit texte ×6 [unity-text-element.unity-label 7.8 sp] ex. « Geoffrey Kondogbia »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « Geoffrey Kondogbia »
+
+deplie · conversation : textes tronqués 0
+## deplie-apres-decisions · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 30 · < 48 dp : 30 · textes 55 · < 12 sp : 55 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter » 77×27 dp
+   petit bouton ×1 « Transferts / 8 » 77×27 dp
+   petit bouton ×1 « Joueurs / 20 » 77×27 dp
+   petit bouton ×1 « Club / 1 » 77×27 dp
+   petit bouton ×1 « #inbox-open-40 » 148×45 dp
+   petit bouton ×1 « #inbox-open-39 » 148×45 dp
+   petit bouton ×1 « #inbox-open-38 » 148×45 dp
+   petit bouton ×1 « #inbox-open-31 » 148×45 dp
+   petit bouton ×1 « #inbox-open-28 » 148×45 dp
+   petit bouton ×1 « #inbox-open-25 » 148×45 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×23 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 7.3 sp] ex. « Décision prise »
+   petit texte ×6 [unity-text-element.unity-label 7.8 sp] ex. « Geoffrey Kondogbia »
+   petit texte ×5 [unity-text-element.unity-label 9.0 sp] ex. « Geoffrey Kondogbia »
+
+## deplie-conversation · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 29 · < 48 dp : 29 · textes 59 · < 12 sp : 59 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter » 77×27 dp
+   petit bouton ×1 « Transferts / 7 » 77×27 dp
+   petit bouton ×1 « Joueurs / 20 » 77×27 dp
+   petit bouton ×1 « Club / 1 » 77×27 dp
+   petit bouton ×1 « #inbox-open-31 » 148×45 dp
+   petit bouton ×1 « #inbox-open-28 » 148×45 dp
+   petit bouton ×1 « #inbox-open-25 » 148×45 dp
+   petit bouton ×1 « #inbox-open-22 » 148×45 dp
+   petit bouton ×1 « #inbox-open-34 » 148×45 dp
+   petit bouton ×1 « #inbox-open-33 » 148×45 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×3 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×3 [unity-text-element.unity-label 10.1 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×24 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 7.3 sp] ex. « Rapport de supervision 21 »
+   petit texte ×7 [unity-text-element.unity-label 7.8 sp] ex. « Igor Paixão »
+   petit texte ×5 [unity-text-element.unity-label 9.0 sp] ex. « Faris Moumbagna »
+
+## deplie-filtre-transferts · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 27 · < 48 dp : 27 · textes 50 · < 12 sp : 50 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter » 77×27 dp
+   petit bouton ×1 « Transferts / 7 » 77×27 dp
+   petit bouton ×1 « Joueurs / 20 » 77×27 dp
+   petit bouton ×1 « Club / 1 » 77×27 dp
+   petit bouton ×1 « #inbox-open-31 » 156×45 dp
+   petit bouton ×1 « #inbox-open-28 » 156×45 dp
+   petit bouton ×1 « #inbox-open-25 » 156×45 dp
+   petit bouton ×1 « #inbox-open-22 » 156×45 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit bouton ×1 « Marquer lu » 49×27 dp
+   petit bouton ×1 « Répondre » 45×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×3 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-label 10.1 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×20 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 7.3 sp] ex. « Rapport de supervision 21 »
+   petit texte ×5 [unity-text-element.unity-label 7.8 sp] ex. « Igor Paixão »
+   petit texte ×5 [unity-text-element.unity-label 9.0 sp] ex. « Faris Moumbagna »
+
+## deplie-rien-a-traiter · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 24 · < 48 dp : 24 · textes 35 · < 12 sp : 35 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter » 77×27 dp
+   petit bouton ×1 « Transferts / 7 » 77×27 dp
+   petit bouton ×1 « Joueurs / 20 » 77×27 dp
+   petit bouton ×1 « Club / 1 » 77×27 dp
+   petit bouton ×1 « Voir tous les messages » 120×24 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit bouton ×1 « Marquer lu » 49×27 dp
+   petit bouton ×1 « Répondre » 45×27 dp
+   petit bouton ×1 « Fiche » 31×27 dp
+   petit bouton ×1 « Rapports de recrutement » 98×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×12 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 7.8 sp] ex. « Aucune décision n’attend votre réponse. »
+   petit texte ×6 [unity-text-element.unity-label 9.0 sp] ex. « Rien à traiter »
+
+## deplie-contacts · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 36 · < 48 dp : 36 · textes 74 · < 12 sp : 73 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter » 77×27 dp
+   petit bouton ×1 « Transferts » 77×27 dp
+   petit bouton ×1 « Joueurs » 77×27 dp
+   petit bouton ×1 « Club » 77×27 dp
+   petit bouton ×1 « #inbox-open-40 » 148×45 dp
+   petit bouton ×1 « #inbox-open-39 » 148×45 dp
+   petit bouton ×1 « #inbox-open-38 » 148×45 dp
+   petit bouton ×1 « #inbox-open-31 » 148×45 dp
+   petit bouton ×1 « #inbox-open-28 » 148×45 dp
+   petit bouton ×1 « #inbox-open-25 » 148×45 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×7 [unity-text-element.unity-label 10.1 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×27 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 7.3 sp] ex. « Décision prise »
+   petit texte ×13 [unity-text-element.unity-label 7.8 sp] ex. « Geoffrey Kondogbia »
+   petit texte ×5 [unity-text-element.unity-label 9.0 sp] ex. « Faris Moumbagna »
+
+## deplie-discussion · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 34 · < 48 dp : 34 · textes 74 · < 12 sp : 74 · plus petit texte 6.2 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Tout marquer comme lu » 109×27 dp
+   petit bouton ×1 « Contacter un joueur » 93×27 dp
+   petit bouton ×1 « Tous » 77×27 dp
+   petit bouton ×1 « À traiter » 77×27 dp
+   petit bouton ×1 « Transferts » 77×27 dp
+   petit bouton ×1 « Joueurs » 77×27 dp
+   petit bouton ×1 « Club » 77×27 dp
+   petit bouton ×1 « #inbox-open-40 » 148×45 dp
+   petit bouton ×1 « #inbox-open-39 » 148×45 dp
+   petit bouton ×1 « #inbox-open-38 » 148×45 dp
+   petit bouton ×1 « #inbox-open-31 » 148×45 dp
+   petit bouton ×1 « #inbox-open-28 » 148×45 dp
+   petit bouton ×1 « #inbox-open-25 » 148×45 dp
+   petit bouton ×1 « Épingler » 40×27 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 9.5 sp] ex. « SMS »
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×9 [unity-text-element.unity-button 7.3 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « FM »
+   petit texte ×3 [unity-text-element.unity-label 11.2 sp] ex. « Messages »
+   petit texte ×1 [unity-text-element.unity-label 6.2 sp] ex. « Personnalité de carrière : Collectif. Trait sim… »
+   petit texte ×28 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 7.3 sp] ex. « Décision prise »
+   petit texte ×10 [unity-text-element.unity-label 7.8 sp] ex. « Geoffrey Kondogbia »
+   petit texte ×6 [unity-text-element.unity-label 9.0 sp] ex. « Faris Moumbagna »
+
+## deplie-presse · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 11 · < 48 dp : 11 · textes 24 · < 12 sp : 24 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit texte ×1 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Presse »
+   petit texte ×15 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 7.8 sp] ex. « Votre réponse agit sur le groupe et les support… »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « Marseille · Strasbourg »
+
+## deplie-petite-messages · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 33 · < 48 dp : 33 · textes 60 · < 12 sp : 60 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter / 3 » 78×24 dp
+   petit bouton ×1 « Transferts / 8 » 78×24 dp
+   petit bouton ×1 « Joueurs / 19 » 78×24 dp
+   petit bouton ×1 « Club / 1 » 78×24 dp
+   petit bouton ×1 « #inbox-open-68 » 152×40 dp
+   petit bouton ×1 « #inbox-open-67 » 152×40 dp
+   petit bouton ×1 « #inbox-open-66 » 152×40 dp
+   petit bouton ×1 « #inbox-open-62 » 152×40 dp
+   petit bouton ×1 « #inbox-open-59 » 152×40 dp
+   petit bouton ×1 « #inbox-open-56 » 152×40 dp
+   petit bouton ×1 « #inbox-open-53 » 152×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×25 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 6.6 sp] ex. « Jeffrey de Lange • blessure »
+   petit texte ×8 [unity-text-element.unity-label 7.1 sp] ex. « Jeffrey de Lange »
+   petit texte ×3 [unity-text-element.unity-label 8.1 sp] ex. « Jeffrey de Lange »
+   petit texte ×1 [unity-text-element.unity-label 9.1 sp] ex. « FM »
+
+deplie-petite : 6 fils entièrement visibles
+deplie-petite · Messages : textes tronqués 0
+## deplie-petite-decision-1 · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 33 · < 48 dp : 33 · textes 60 · < 12 sp : 60 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter / 3 » 78×24 dp
+   petit bouton ×1 « Transferts / 8 » 78×24 dp
+   petit bouton ×1 « Joueurs / 19 » 78×24 dp
+   petit bouton ×1 « Club / 1 » 78×24 dp
+   petit bouton ×1 « #inbox-open-68 » 152×40 dp
+   petit bouton ×1 « #inbox-open-67 » 152×40 dp
+   petit bouton ×1 « #inbox-open-66 » 152×40 dp
+   petit bouton ×1 « #inbox-open-62 » 152×40 dp
+   petit bouton ×1 « #inbox-open-59 » 152×40 dp
+   petit bouton ×1 « #inbox-open-56 » 152×40 dp
+   petit bouton ×1 « #inbox-open-53 » 152×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×25 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 6.6 sp] ex. « Jeffrey de Lange • blessure »
+   petit texte ×8 [unity-text-element.unity-label 7.1 sp] ex. « Jeffrey de Lange »
+   petit texte ×3 [unity-text-element.unity-label 8.1 sp] ex. « Jeffrey de Lange »
+   petit texte ×1 [unity-text-element.unity-label 9.1 sp] ex. « FM »
+
+deplie-petite · conversation : textes tronqués 0
+## deplie-petite-decision-2 · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 32 · < 48 dp : 32 · textes 58 · < 12 sp : 58 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter / 2 » 78×24 dp
+   petit bouton ×1 « Transferts / 8 » 78×24 dp
+   petit bouton ×1 « Joueurs / 19 » 78×24 dp
+   petit bouton ×1 « Club / 1 » 78×24 dp
+   petit bouton ×1 « #inbox-open-67 » 152×40 dp
+   petit bouton ×1 « #inbox-open-66 » 152×40 dp
+   petit bouton ×1 « #inbox-open-69 » 152×40 dp
+   petit bouton ×1 « #inbox-open-62 » 152×40 dp
+   petit bouton ×1 « #inbox-open-59 » 152×40 dp
+   petit bouton ×1 « #inbox-open-56 » 152×40 dp
+   petit bouton ×1 « #inbox-open-53 » 152×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×25 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 6.6 sp] ex. « Ulisses Garcia • blessure »
+   petit texte ×7 [unity-text-element.unity-label 7.1 sp] ex. « Ulisses Garcia »
+   petit texte ×3 [unity-text-element.unity-label 8.1 sp] ex. « Ulisses Garcia »
+   petit texte ×1 [unity-text-element.unity-label 9.1 sp] ex. « FM »
+
+deplie-petite · conversation : textes tronqués 0
+## deplie-petite-decision-3 · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 31 · < 48 dp : 31 · textes 57 · < 12 sp : 57 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter / 1 » 78×24 dp
+   petit bouton ×1 « Transferts / 8 » 78×24 dp
+   petit bouton ×1 « Joueurs / 19 » 78×24 dp
+   petit bouton ×1 « Club / 1 » 78×24 dp
+   petit bouton ×1 « #inbox-open-66 » 152×40 dp
+   petit bouton ×1 « #inbox-open-70 » 152×40 dp
+   petit bouton ×1 « #inbox-open-69 » 152×40 dp
+   petit bouton ×1 « #inbox-open-62 » 152×40 dp
+   petit bouton ×1 « #inbox-open-59 » 152×40 dp
+   petit bouton ×1 « #inbox-open-56 » 152×40 dp
+   petit bouton ×1 « #inbox-open-53 » 152×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×25 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 6.6 sp] ex. « Neal Maupay • blessure »
+   petit texte ×7 [unity-text-element.unity-label 7.1 sp] ex. « Neal Maupay »
+   petit texte ×3 [unity-text-element.unity-label 8.1 sp] ex. « Neal Maupay »
+   petit texte ×1 [unity-text-element.unity-label 9.1 sp] ex. « FM »
+
+deplie-petite · conversation : textes tronqués 0
+## deplie-petite-apres-decisions · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 31 · < 48 dp : 31 · textes 60 · < 12 sp : 60 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter » 78×24 dp
+   petit bouton ×1 « Transferts / 8 » 78×24 dp
+   petit bouton ×1 « Joueurs / 20 » 78×24 dp
+   petit bouton ×1 « Club / 1 » 78×24 dp
+   petit bouton ×1 « #inbox-open-71 » 152×40 dp
+   petit bouton ×1 « #inbox-open-70 » 152×40 dp
+   petit bouton ×1 « #inbox-open-69 » 152×40 dp
+   petit bouton ×1 « #inbox-open-62 » 152×40 dp
+   petit bouton ×1 « #inbox-open-59 » 152×40 dp
+   petit bouton ×1 « #inbox-open-56 » 152×40 dp
+   petit bouton ×1 « #inbox-open-53 » 152×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×25 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 6.6 sp] ex. « Décision prise »
+   petit texte ×8 [unity-text-element.unity-label 7.1 sp] ex. « Neal Maupay »
+   petit texte ×5 [unity-text-element.unity-label 8.1 sp] ex. « Neal Maupay »
+   petit texte ×1 [unity-text-element.unity-label 9.1 sp] ex. « FM »
+
+## deplie-petite-conversation · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 30 · < 48 dp : 30 · textes 63 · < 12 sp : 63 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter » 78×24 dp
+   petit bouton ×1 « Transferts / 7 » 78×24 dp
+   petit bouton ×1 « Joueurs / 20 » 78×24 dp
+   petit bouton ×1 « Club / 1 » 78×24 dp
+   petit bouton ×1 « #inbox-open-62 » 152×40 dp
+   petit bouton ×1 « #inbox-open-59 » 152×40 dp
+   petit bouton ×1 « #inbox-open-56 » 152×40 dp
+   petit bouton ×1 « #inbox-open-53 » 152×40 dp
+   petit bouton ×1 « #inbox-open-65 » 152×40 dp
+   petit bouton ×1 « #inbox-open-64 » 152×40 dp
+   petit bouton ×1 « #inbox-open-63 » 152×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×3 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×26 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 6.6 sp] ex. « Rapport de supervision 21 »
+   petit texte ×8 [unity-text-element.unity-label 7.1 sp] ex. « Igor Paixão »
+   petit texte ×5 [unity-text-element.unity-label 8.1 sp] ex. « Faris Moumbagna »
+   petit texte ×3 [unity-text-element.unity-label 9.1 sp] ex. « FM »
+
+## deplie-petite-filtre-transferts · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 27 · < 48 dp : 27 · textes 50 · < 12 sp : 50 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter » 78×24 dp
+   petit bouton ×1 « Transferts / 7 » 78×24 dp
+   petit bouton ×1 « Joueurs / 20 » 78×24 dp
+   petit bouton ×1 « Club / 1 » 78×24 dp
+   petit bouton ×1 « #inbox-open-62 » 159×40 dp
+   petit bouton ×1 « #inbox-open-59 » 159×40 dp
+   petit bouton ×1 « #inbox-open-56 » 159×40 dp
+   petit bouton ×1 « #inbox-open-53 » 159×40 dp
+   petit bouton ×1 « Épingler » 36×24 dp
+   petit bouton ×1 « Marquer lu » 44×24 dp
+   petit bouton ×1 « Répondre » 40×24 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×3 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×20 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 6.6 sp] ex. « Rapport de supervision 21 »
+   petit texte ×5 [unity-text-element.unity-label 7.1 sp] ex. « Igor Paixão »
+   petit texte ×5 [unity-text-element.unity-label 8.1 sp] ex. « Faris Moumbagna »
+   petit texte ×2 [unity-text-element.unity-label 9.1 sp] ex. « FM »
+
+## deplie-petite-rien-a-traiter · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 24 · < 48 dp : 24 · textes 35 · < 12 sp : 35 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter » 78×24 dp
+   petit bouton ×1 « Transferts / 7 » 78×24 dp
+   petit bouton ×1 « Joueurs / 20 » 78×24 dp
+   petit bouton ×1 « Club / 1 » 78×24 dp
+   petit bouton ×1 « Voir tous les messages » 109×22 dp
+   petit bouton ×1 « Épingler » 36×24 dp
+   petit bouton ×1 « Marquer lu » 44×24 dp
+   petit bouton ×1 « Répondre » 40×24 dp
+   petit bouton ×1 « Fiche » 27×24 dp
+   petit bouton ×1 « Rapports de recrutement » 87×24 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×12 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 7.1 sp] ex. « Aucune décision n’attend votre réponse. »
+   petit texte ×6 [unity-text-element.unity-label 8.1 sp] ex. « Rien à traiter »
+
+## deplie-petite-contacts · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 38 · < 48 dp : 38 · textes 80 · < 12 sp : 79 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter » 78×24 dp
+   petit bouton ×1 « Transferts » 78×24 dp
+   petit bouton ×1 « Joueurs » 78×24 dp
+   petit bouton ×1 « Club » 78×24 dp
+   petit bouton ×1 « #inbox-open-71 » 152×40 dp
+   petit bouton ×1 « #inbox-open-70 » 152×40 dp
+   petit bouton ×1 « #inbox-open-69 » 152×40 dp
+   petit bouton ×1 « #inbox-open-62 » 152×40 dp
+   petit bouton ×1 « #inbox-open-59 » 152×40 dp
+   petit bouton ×1 « #inbox-open-56 » 152×40 dp
+   petit bouton ×1 « #inbox-open-53 » 152×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×30 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 6.6 sp] ex. « Décision prise »
+   petit texte ×15 [unity-text-element.unity-label 7.1 sp] ex. « Neal Maupay »
+   petit texte ×5 [unity-text-element.unity-label 8.1 sp] ex. « Faris Moumbagna »
+   petit texte ×7 [unity-text-element.unity-label 9.1 sp] ex. « FM »
+
+## deplie-petite-discussion · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 35 · < 48 dp : 35 · textes 78 · < 12 sp : 78 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Tout marquer comme lu » 99×24 dp
+   petit bouton ×1 « Contacter un joueur » 85×24 dp
+   petit bouton ×1 « Tous » 78×24 dp
+   petit bouton ×1 « À traiter » 78×24 dp
+   petit bouton ×1 « Transferts » 78×24 dp
+   petit bouton ×1 « Joueurs » 78×24 dp
+   petit bouton ×1 « Club » 78×24 dp
+   petit bouton ×1 « #inbox-open-71 » 152×40 dp
+   petit bouton ×1 « #inbox-open-70 » 152×40 dp
+   petit bouton ×1 « #inbox-open-69 » 152×40 dp
+   petit bouton ×1 « #inbox-open-62 » 152×40 dp
+   petit bouton ×1 « #inbox-open-59 » 152×40 dp
+   petit bouton ×1 « #inbox-open-56 » 152×40 dp
+   petit bouton ×1 « #inbox-open-53 » 152×40 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 8.6 sp] ex. « SMS »
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×9 [unity-text-element.unity-button 6.6 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×3 [unity-text-element.unity-label 10.1 sp] ex. « Messages »
+   petit texte ×1 [unity-text-element.unity-label 5.5 sp] ex. « Personnalité de carrière : Collectif. Trait sim… »
+   petit texte ×30 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 6.6 sp] ex. « Décision prise »
+   petit texte ×11 [unity-text-element.unity-label 7.1 sp] ex. « Neal Maupay »
+   petit texte ×6 [unity-text-element.unity-label 8.1 sp] ex. « Faris Moumbagna »
+   petit texte ×1 [unity-text-element.unity-label 9.1 sp] ex. « FM »
+
+## deplie-petite-presse · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 11 · < 48 dp : 11 · textes 24 · < 12 sp : 24 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit texte ×1 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Presse »
+   petit texte ×15 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 7.1 sp] ex. « Votre réponse agit sur le groupe et les support… »
+   petit texte ×3 [unity-text-element.unity-label 8.1 sp] ex. « Marseille · Strasbourg »
+
+## plie-messages · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 26 · textes 58 · < 12 sp : 58 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter / 3 » 35×24 dp
+   petit bouton ×1 « Transferts / 8 » 35×24 dp
+   petit bouton ×1 « Joueurs / 19 » 35×24 dp
+   petit bouton ×1 « Club / 1 » 35×24 dp
+   petit bouton ×1 « #inbox-open-99 » 179×40 dp
+   petit bouton ×1 « #inbox-open-98 » 179×40 dp
+   petit bouton ×1 « #inbox-open-97 » 179×40 dp
+   petit bouton ×1 « #inbox-open-93 » 179×40 dp
+   petit bouton ×1 « #inbox-open-90 » 179×40 dp
+   petit bouton ×1 « #inbox-open-87 » 179×40 dp
+   petit bouton ×1 « #inbox-open-84 » 179×40 dp
+   petit bouton ×1 « #inbox-open-96 » 179×40 dp
+   petit bouton ×1 « #inbox-open-95 » 179×40 dp
+   petit bouton ×1 « #inbox-open-94 » 179×40 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×3 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×27 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×9 [unity-text-element.unity-label 6.5 sp] ex. « Nayef Aguerd • blessure »
+   petit texte ×10 [unity-text-element.unity-label 7.0 sp] ex. « Nayef Aguerd »
+   petit texte ×4 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+plie : 8 fils entièrement visibles
+plie · Messages : textes tronqués 0
+## plie-decision-1 · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 35 · < 48 dp : 35 · textes 80 · < 12 sp : 79 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter / 3 » 35×24 dp
+   petit bouton ×1 « Transferts / 8 » 35×24 dp
+   petit bouton ×1 « Joueurs / 18 » 35×24 dp
+   petit bouton ×1 « Club / 1 » 35×24 dp
+   petit bouton ×1 « #inbox-open-99 » 179×40 dp
+   petit bouton ×1 « #inbox-open-98 » 179×40 dp
+   petit bouton ×1 « #inbox-open-97 » 179×40 dp
+   petit bouton ×1 « #inbox-open-93 » 179×40 dp
+   petit bouton ×1 « #inbox-open-90 » 179×40 dp
+   petit bouton ×1 « #inbox-open-87 » 179×40 dp
+   petit bouton ×1 « #inbox-open-84 » 179×40 dp
+   petit bouton ×1 « #inbox-open-96 » 179×40 dp
+   petit bouton ×1 « #inbox-open-95 » 179×40 dp
+   petit bouton ×1 « #inbox-open-94 » 179×40 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.5 sp] ex. « Épingler »
+   petit texte ×7 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×31 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×9 [unity-text-element.unity-label 6.5 sp] ex. « Nayef Aguerd • blessure »
+   petit texte ×12 [unity-text-element.unity-label 7.0 sp] ex. « Nayef Aguerd »
+   petit texte ×6 [unity-text-element.unity-label 8.0 sp] ex. « Point sur la semaine 2 »
+   petit texte ×4 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+plie · conversation : textes tronqués 0
+## plie-decision-2 · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 35 · < 48 dp : 35 · textes 80 · < 12 sp : 79 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter / 2 » 35×24 dp
+   petit bouton ×1 « Transferts / 8 » 35×24 dp
+   petit bouton ×1 « Joueurs / 18 » 35×24 dp
+   petit bouton ×1 « Club / 1 » 35×24 dp
+   petit bouton ×1 « #inbox-open-98 » 179×40 dp
+   petit bouton ×1 « #inbox-open-97 » 179×40 dp
+   petit bouton ×1 « #inbox-open-100 » 179×40 dp
+   petit bouton ×1 « #inbox-open-93 » 179×40 dp
+   petit bouton ×1 « #inbox-open-90 » 179×40 dp
+   petit bouton ×1 « #inbox-open-87 » 179×40 dp
+   petit bouton ×1 « #inbox-open-84 » 179×40 dp
+   petit bouton ×1 « #inbox-open-96 » 179×40 dp
+   petit bouton ×1 « #inbox-open-95 » 179×40 dp
+   petit bouton ×1 « #inbox-open-94 » 179×40 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.5 sp] ex. « Épingler »
+   petit texte ×7 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×31 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×9 [unity-text-element.unity-label 6.5 sp] ex. « Amine Harit • blessure »
+   petit texte ×12 [unity-text-element.unity-label 7.0 sp] ex. « Amine Harit »
+   petit texte ×6 [unity-text-element.unity-label 8.0 sp] ex. « Point sur la semaine 1 »
+   petit texte ×4 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+plie · conversation : textes tronqués 0
+## plie-decision-3 · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 33 · < 48 dp : 33 · textes 70 · < 12 sp : 69 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter / 1 » 35×24 dp
+   petit bouton ×1 « Transferts / 8 » 35×24 dp
+   petit bouton ×1 « Joueurs / 18 » 35×24 dp
+   petit bouton ×1 « Club / 1 » 35×24 dp
+   petit bouton ×1 « #inbox-open-97 » 179×40 dp
+   petit bouton ×1 « #inbox-open-101 » 179×40 dp
+   petit bouton ×1 « #inbox-open-100 » 179×40 dp
+   petit bouton ×1 « #inbox-open-93 » 179×40 dp
+   petit bouton ×1 « #inbox-open-90 » 179×40 dp
+   petit bouton ×1 « #inbox-open-87 » 179×40 dp
+   petit bouton ×1 « #inbox-open-84 » 179×40 dp
+   petit bouton ×1 « #inbox-open-96 » 179×40 dp
+   petit bouton ×1 « #inbox-open-95 » 179×40 dp
+   petit bouton ×1 « #inbox-open-94 » 179×40 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 6.5 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×29 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×9 [unity-text-element.unity-label 6.5 sp] ex. « Derek Cornelius • blessure »
+   petit texte ×10 [unity-text-element.unity-label 7.0 sp] ex. « Derek Cornelius »
+   petit texte ×2 [unity-text-element.unity-label 8.0 sp] ex. « Derek Cornelius • blessure »
+   petit texte ×4 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+plie · conversation : textes tronqués 0
+## plie-apres-decisions · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 26 · textes 58 · < 12 sp : 58 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter » 35×24 dp
+   petit bouton ×1 « Transferts / 8 » 35×24 dp
+   petit bouton ×1 « Joueurs / 19 » 35×24 dp
+   petit bouton ×1 « Club / 1 » 35×24 dp
+   petit bouton ×1 « #inbox-open-102 » 179×40 dp
+   petit bouton ×1 « #inbox-open-101 » 179×40 dp
+   petit bouton ×1 « #inbox-open-100 » 179×40 dp
+   petit bouton ×1 « #inbox-open-93 » 179×40 dp
+   petit bouton ×1 « #inbox-open-90 » 179×40 dp
+   petit bouton ×1 « #inbox-open-87 » 179×40 dp
+   petit bouton ×1 « #inbox-open-84 » 179×40 dp
+   petit bouton ×1 « #inbox-open-96 » 179×40 dp
+   petit bouton ×1 « #inbox-open-95 » 179×40 dp
+   petit bouton ×1 « #inbox-open-94 » 179×40 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×3 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×27 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×9 [unity-text-element.unity-label 6.5 sp] ex. « Décision prise »
+   petit texte ×10 [unity-text-element.unity-label 7.0 sp] ex. « Derek Cornelius »
+   petit texte ×4 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+## plie-conversation · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 32 · < 48 dp : 32 · textes 75 · < 12 sp : 74 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter » 35×24 dp
+   petit bouton ×1 « Transferts / 7 » 35×24 dp
+   petit bouton ×1 « Joueurs / 19 » 35×24 dp
+   petit bouton ×1 « Club / 1 » 35×24 dp
+   petit bouton ×1 « #inbox-open-93 » 179×40 dp
+   petit bouton ×1 « #inbox-open-90 » 179×40 dp
+   petit bouton ×1 « #inbox-open-87 » 179×40 dp
+   petit bouton ×1 « #inbox-open-84 » 179×40 dp
+   petit bouton ×1 « #inbox-open-96 » 179×40 dp
+   petit bouton ×1 « #inbox-open-95 » 179×40 dp
+   petit bouton ×1 « #inbox-open-94 » 179×40 dp
+   petit bouton ×1 « #inbox-open-92 » 179×40 dp
+   petit bouton ×1 « #inbox-open-91 » 179×40 dp
+   petit bouton ×1 « #inbox-open-89 » 179×40 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 6.5 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×30 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×10 [unity-text-element.unity-label 6.5 sp] ex. « Rapport de supervision 21 »
+   petit texte ×11 [unity-text-element.unity-label 7.0 sp] ex. « Igor Paixão »
+   petit texte ×4 [unity-text-element.unity-label 8.0 sp] ex. « Rapport de supervision 6 »
+   petit texte ×5 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+## plie-filtre-transferts · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 20 · textes 35 · < 12 sp : 35 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter » 35×24 dp
+   petit bouton ×1 « Transferts / 7 » 35×24 dp
+   petit bouton ×1 « Joueurs / 19 » 35×24 dp
+   petit bouton ×1 « Club / 1 » 35×24 dp
+   petit bouton ×1 « #inbox-open-93 » 186×40 dp
+   petit bouton ×1 « #inbox-open-90 » 186×40 dp
+   petit bouton ×1 « #inbox-open-87 » 186×40 dp
+   petit bouton ×1 « #inbox-open-84 » 186×40 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×3 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×16 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×4 [unity-text-element.unity-label 6.5 sp] ex. « Rapport de supervision 21 »
+   petit texte ×4 [unity-text-element.unity-label 7.0 sp] ex. « Igor Paixão »
+   petit texte ×3 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+## plie-rien-a-traiter · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 17 · textes 20 · < 12 sp : 20 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter » 35×24 dp
+   petit bouton ×1 « Transferts / 7 » 35×24 dp
+   petit bouton ×1 « Joueurs / 19 » 35×24 dp
+   petit bouton ×1 « Club / 1 » 35×24 dp
+   petit bouton ×1 « Voir tous les messages » 109×22 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×1 [unity-text-element.unity-label 7.0 sp] ex. « Aucune décision n’attend votre réponse. »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « Rien à traiter »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+## plie-contacts · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 35 · < 48 dp : 35 · textes 84 · < 12 sp : 83 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter » 35×24 dp
+   petit bouton ×1 « Transferts » 35×24 dp
+   petit bouton ×1 « Joueurs » 35×24 dp
+   petit bouton ×1 « Club » 35×24 dp
+   petit bouton ×1 « #inbox-open-102 » 179×40 dp
+   petit bouton ×1 « #inbox-open-101 » 179×40 dp
+   petit bouton ×1 « #inbox-open-100 » 179×40 dp
+   petit bouton ×1 « #inbox-open-93 » 179×40 dp
+   petit bouton ×1 « #inbox-open-90 » 179×40 dp
+   petit bouton ×1 « #inbox-open-87 » 179×40 dp
+   petit bouton ×1 « #inbox-open-84 » 179×40 dp
+   petit bouton ×1 « #inbox-open-96 » 179×40 dp
+   petit bouton ×1 « #inbox-open-95 » 179×40 dp
+   petit bouton ×1 « #inbox-open-94 » 179×40 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×34 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×10 [unity-text-element.unity-label 6.5 sp] ex. « Décision prise »
+   petit texte ×18 [unity-text-element.unity-label 7.0 sp] ex. « Derek Cornelius »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+## plie-discussion · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 30 · < 48 dp : 30 · textes 75 · < 12 sp : 75 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Tout lu » 38×24 dp
+   petit bouton ×1 « Contacter » 49×24 dp
+   petit bouton ×1 « Tous » 35×24 dp
+   petit bouton ×1 « À traiter » 35×24 dp
+   petit bouton ×1 « Transferts » 35×24 dp
+   petit bouton ×1 « Joueurs » 35×24 dp
+   petit bouton ×1 « Club » 35×24 dp
+   petit bouton ×1 « #inbox-open-102 » 179×40 dp
+   petit bouton ×1 « #inbox-open-101 » 179×40 dp
+   petit bouton ×1 « #inbox-open-100 » 179×40 dp
+   petit bouton ×1 « #inbox-open-93 » 179×40 dp
+   petit bouton ×1 « #inbox-open-90 » 179×40 dp
+   petit bouton ×1 « #inbox-open-87 » 179×40 dp
+   petit bouton ×1 « #inbox-open-84 » 179×40 dp
+   petit bouton ×1 « #inbox-open-96 » 179×40 dp
+   petit bouton ×1 « #inbox-open-95 » 179×40 dp
+   petit bouton ×1 « #inbox-open-94 » 179×40 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit texte ×2 [unity-text-element.unity-base-popup-field__text 8.5 sp] ex. « Clarifier son rôle »
+   petit texte ×5 [unity-text-element.unity-button 6.0 sp] ex. « Tous »
+   petit texte ×3 [unity-text-element.unity-button 6.5 sp] ex. « Échanger »
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 5.5 sp] ex. « Personnalité de carrière : Collectif. Trait sim… »
+   petit texte ×31 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×9 [unity-text-element.unity-label 6.5 sp] ex. « Décision prise »
+   petit texte ×13 [unity-text-element.unity-label 7.0 sp] ex. « Derek Cornelius »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « « Je veux clarifier ton rôle et ce que j’attend… »
+   petit texte ×1 [unity-text-element.unity-label 8.5 sp] ex. « Amine Gouiri · échange privé »
+   petit texte ×5 [unity-text-element.unity-label 9.0 sp] ex. « Messages »
+
+## plie-presse · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 9 · < 48 dp : 9 · textes 22 · < 12 sp : 22 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×13 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×4 [unity-text-element.unity-label 7.0 sp] ex. « Votre réponse agit sur le groupe et les support… »
+   petit texte ×3 [unity-text-element.unity-label 8.0 sp] ex. « Marseille · Strasbourg »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Presse »
+
+## paysage-messages · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 32 · < 48 dp : 32 · textes 62 · < 12 sp : 62 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter / 3 » 85×18 dp
+   petit bouton ×1 « Transferts / 8 » 85×18 dp
+   petit bouton ×1 « Joueurs / 19 » 85×18 dp
+   petit bouton ×1 « Club / 1 » 85×18 dp
+   petit bouton ×1 « #inbox-open-130 » 166×26 dp
+   petit bouton ×1 « #inbox-open-129 » 166×26 dp
+   petit bouton ×1 « #inbox-open-128 » 166×26 dp
+   petit bouton ×1 « #inbox-open-124 » 166×26 dp
+   petit bouton ×1 « #inbox-open-121 » 166×26 dp
+   petit bouton ×1 « #inbox-open-115 » 166×26 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×23 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×9 [unity-text-element.unity-label 5.3 sp] ex. « Timothy Weah »
+   petit texte ×5 [unity-text-element.unity-label 6.0 sp] ex. « Timothy Weah »
+   petit texte ×2 [unity-text-element.unity-label 6.8 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+
+paysage : 5 fils entièrement visibles
+paysage · Messages : textes tronqués 0
+## paysage-decision-1 · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 32 · < 48 dp : 32 · textes 62 · < 12 sp : 62 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter / 3 » 85×18 dp
+   petit bouton ×1 « Transferts / 8 » 85×18 dp
+   petit bouton ×1 « Joueurs / 19 » 85×18 dp
+   petit bouton ×1 « Club / 1 » 85×18 dp
+   petit bouton ×1 « #inbox-open-130 » 166×26 dp
+   petit bouton ×1 « #inbox-open-129 » 166×26 dp
+   petit bouton ×1 « #inbox-open-128 » 166×26 dp
+   petit bouton ×1 « #inbox-open-124 » 166×26 dp
+   petit bouton ×1 « #inbox-open-121 » 166×26 dp
+   petit bouton ×1 « #inbox-open-115 » 166×26 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×23 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×9 [unity-text-element.unity-label 5.3 sp] ex. « Timothy Weah »
+   petit texte ×5 [unity-text-element.unity-label 6.0 sp] ex. « Timothy Weah »
+   petit texte ×2 [unity-text-element.unity-label 6.8 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+
+paysage · conversation : textes tronqués 0
+## paysage-decision-2 · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 31 · < 48 dp : 31 · textes 55 · < 12 sp : 55 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter / 2 » 85×18 dp
+   petit bouton ×1 « Transferts / 8 » 85×18 dp
+   petit bouton ×1 « Joueurs / 19 » 85×18 dp
+   petit bouton ×1 « Club / 1 » 85×18 dp
+   petit bouton ×1 « #inbox-open-129 » 166×26 dp
+   petit bouton ×1 « #inbox-open-128 » 166×26 dp
+   petit bouton ×1 « #inbox-open-131 » 166×26 dp
+   petit bouton ×1 « #inbox-open-124 » 166×26 dp
+   petit bouton ×1 « #inbox-open-121 » 166×26 dp
+   petit bouton ×1 « #inbox-open-115 » 166×26 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×22 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×6 [unity-text-element.unity-label 5.3 sp] ex. « Amine Gouiri »
+   petit texte ×3 [unity-text-element.unity-label 6.0 sp] ex. « Amine Gouiri »
+   petit texte ×2 [unity-text-element.unity-label 6.8 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+
+paysage · conversation : textes tronqués 0
+## paysage-decision-3 · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 31 · < 48 dp : 31 · textes 61 · < 12 sp : 61 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter / 1 » 85×18 dp
+   petit bouton ×1 « Transferts / 8 » 85×18 dp
+   petit bouton ×1 « Joueurs / 19 » 85×18 dp
+   petit bouton ×1 « Club / 1 » 85×18 dp
+   petit bouton ×1 « #inbox-open-128 » 166×26 dp
+   petit bouton ×1 « #inbox-open-132 » 166×26 dp
+   petit bouton ×1 « #inbox-open-131 » 166×26 dp
+   petit bouton ×1 « #inbox-open-124 » 166×26 dp
+   petit bouton ×1 « #inbox-open-121 » 166×26 dp
+   petit bouton ×1 « #inbox-open-115 » 166×26 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×5 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×23 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×8 [unity-text-element.unity-label 5.3 sp] ex. « Angel Gomes »
+   petit texte ×6 [unity-text-element.unity-label 6.0 sp] ex. « Angel Gomes »
+   petit texte ×2 [unity-text-element.unity-label 6.8 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+
+paysage · conversation : textes tronqués 0
+## paysage-apres-decisions · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 30 · < 48 dp : 30 · textes 61 · < 12 sp : 61 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter » 85×18 dp
+   petit bouton ×1 « Transferts / 8 » 85×18 dp
+   petit bouton ×1 « Joueurs / 20 » 85×18 dp
+   petit bouton ×1 « Club / 1 » 85×18 dp
+   petit bouton ×1 « #inbox-open-133 » 166×26 dp
+   petit bouton ×1 « #inbox-open-132 » 166×26 dp
+   petit bouton ×1 « #inbox-open-131 » 166×26 dp
+   petit bouton ×1 « #inbox-open-124 » 166×26 dp
+   petit bouton ×1 « #inbox-open-121 » 166×26 dp
+   petit bouton ×1 « #inbox-open-115 » 166×26 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×23 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×8 [unity-text-element.unity-label 5.3 sp] ex. « Angel Gomes »
+   petit texte ×7 [unity-text-element.unity-label 6.0 sp] ex. « Angel Gomes »
+   petit texte ×2 [unity-text-element.unity-label 6.8 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+
+## paysage-conversation · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 27 · < 48 dp : 27 · textes 57 · < 12 sp : 57 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter » 85×18 dp
+   petit bouton ×1 « Transferts / 7 » 85×18 dp
+   petit bouton ×1 « Joueurs / 20 » 85×18 dp
+   petit bouton ×1 « Club / 1 » 85×18 dp
+   petit bouton ×1 « #inbox-open-121 » 166×26 dp
+   petit bouton ×1 « #inbox-open-115 » 166×26 dp
+   petit bouton ×1 « #inbox-open-127 » 166×26 dp
+   petit bouton ×1 « #inbox-open-126 » 166×26 dp
+   petit bouton ×1 « #inbox-open-125 » 166×26 dp
+   petit bouton ×1 « #inbox-open-123 » 166×26 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×3 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×3 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×22 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×7 [unity-text-element.unity-label 5.3 sp] ex. « Faris Moumbagna »
+   petit texte ×5 [unity-text-element.unity-label 6.0 sp] ex. « Recrutement »
+   petit texte ×4 [unity-text-element.unity-label 6.8 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+
+## paysage-filtre-transferts · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 25 · < 48 dp : 25 · textes 48 · < 12 sp : 48 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter » 85×18 dp
+   petit bouton ×1 « Transferts / 7 » 85×18 dp
+   petit bouton ×1 « Joueurs / 20 » 85×18 dp
+   petit bouton ×1 « Club / 1 » 85×18 dp
+   petit bouton ×1 « #inbox-open-124 » 171×26 dp
+   petit bouton ×1 « #inbox-open-121 » 171×26 dp
+   petit bouton ×1 « #inbox-open-118 » 171×26 dp
+   petit bouton ×1 « #inbox-open-115 » 171×26 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit bouton ×1 « Marquer lu » 34×18 dp
+   petit bouton ×1 « Rapports de recrutement » 67×18 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×3 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×3 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×19 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×5 [unity-text-element.unity-label 5.3 sp] ex. « Igor Paixão »
+   petit texte ×5 [unity-text-element.unity-label 6.0 sp] ex. « Recrutement »
+   petit texte ×2 [unity-text-element.unity-label 6.8 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+
+## paysage-rien-a-traiter · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 22 · textes 33 · < 12 sp : 33 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter » 85×18 dp
+   petit bouton ×1 « Transferts / 7 » 85×18 dp
+   petit bouton ×1 « Joueurs / 20 » 85×18 dp
+   petit bouton ×1 « Club / 1 » 85×18 dp
+   petit bouton ×1 « Voir tous les messages » 82×16 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit bouton ×1 « Marquer lu » 34×18 dp
+   petit bouton ×1 « Rapports de recrutement » 67×18 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×3 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×2 [unity-text-element.unity-label 5.3 sp] ex. « Aucune décision n’attend votre réponse. »
+   petit texte ×6 [unity-text-element.unity-label 6.0 sp] ex. « Rien à traiter »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+
+## paysage-contacts · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 33 · < 48 dp : 33 · textes 71 · < 12 sp : 71 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter » 85×18 dp
+   petit bouton ×1 « Transferts » 85×18 dp
+   petit bouton ×1 « Joueurs » 85×18 dp
+   petit bouton ×1 « Club » 85×18 dp
+   petit bouton ×1 « #inbox-open-133 » 166×26 dp
+   petit bouton ×1 « #inbox-open-132 » 166×26 dp
+   petit bouton ×1 « #inbox-open-131 » 166×26 dp
+   petit bouton ×1 « #inbox-open-124 » 166×26 dp
+   petit bouton ×1 « #inbox-open-121 » 166×26 dp
+   petit bouton ×1 « #inbox-open-115 » 166×26 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×3 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×4 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×26 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×12 [unity-text-element.unity-label 5.3 sp] ex. « Angel Gomes »
+   petit texte ×5 [unity-text-element.unity-label 6.0 sp] ex. « Recrutement »
+   petit texte ×7 [unity-text-element.unity-label 6.8 sp] ex. « FM »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Contacter un joueur »
+
+## paysage-discussion · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 35 · < 48 dp : 35 · textes 75 · < 12 sp : 75 · plus petit texte 4.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Tout marquer comme lu » 74×18 dp
+   petit bouton ×1 « Contacter un joueur » 64×18 dp
+   petit bouton ×1 « Tous » 85×18 dp
+   petit bouton ×1 « À traiter » 85×18 dp
+   petit bouton ×1 « Transferts » 85×18 dp
+   petit bouton ×1 « Joueurs » 85×18 dp
+   petit bouton ×1 « Club » 85×18 dp
+   petit bouton ×1 « #inbox-open-133 » 166×26 dp
+   petit bouton ×1 « #inbox-open-132 » 166×26 dp
+   petit bouton ×1 « #inbox-open-131 » 166×26 dp
+   petit bouton ×1 « #inbox-open-124 » 166×26 dp
+   petit bouton ×1 « #inbox-open-121 » 166×26 dp
+   petit bouton ×1 « #inbox-open-115 » 166×26 dp
+   petit bouton ×1 « Épingler » 28×18 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 6.4 sp] ex. « SMS »
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×9 [unity-text-element.unity-button 4.9 sp] ex. « Épingler »
+   petit texte ×5 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 4.1 sp] ex. « Personnalité de carrière : Collectif. Trait sim… »
+   petit texte ×26 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×10 [unity-text-element.unity-label 5.3 sp] ex. « Angel Gomes »
+   petit texte ×6 [unity-text-element.unity-label 6.0 sp] ex. « Recrutement »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « Charge et récupération »
+   petit texte ×2 [unity-text-element.unity-label 6.8 sp] ex. « FM »
+   petit texte ×2 [unity-text-element.unity-label 7.5 sp] ex. « Messages »
+
+## paysage-presse · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 11 · < 48 dp : 11 · textes 23 · < 12 sp : 23 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit texte ×1 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×14 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×3 [unity-text-element.unity-label 5.3 sp] ex. « Votre réponse agit sur le groupe et les support… »
+   petit texte ×3 [unity-text-element.unity-label 6.0 sp] ex. « Marseille · Strasbourg »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Presse »
+
