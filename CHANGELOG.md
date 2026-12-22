@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Refonte UI, lot C (`feat/ux-messages`) : boîte de réception en lignes compactes (fils à gauche, conversation à droite, fenêtre en plié), puces Tous, À traiter, Transferts, Joueurs, Club, « Tout marquer comme lu » dans la ligne de recherche, décision en barre fixe (soins conservateurs et demande de départ en une touche), message à traiter suivant affiché après décision, liste des contacts compacte.
 - Refonte UI, lot B (`feat/ux-effectif`) : Effectif (outils sur une ligne, filtres entiers en plié, volet détail avec Fiche, Prolonger, Discuter, Comparer), fiche joueur en 5 onglets avec Précédent / Suivant et Sources en lien, fins de contrat en lignes triées avec « Prolonger » ; test `film/ui-refonte-effectif-*`.
 - Mercato, lot A (`feat/ux-mercato`) : ouverture sur le Marché, une ligne d’outils et feuille « Filtres (n) », ligne de joueur allégée (étoile, « Offre »), 4 onglets (Synthèse et Analyse repliées dans Observation), négociation en trois étapes avec brouillon conservé, anciennes règles USS du marché retirées ; test `film/ui-mercato-*`.
 - Bugs de match 3 (`fix/match-bugs-3`, constats QA) : en plié, barre du direct sur une ligne pendant le replay et la célébration (libellé « Passer ») ; célébration : joueurs écartés les uns des autres et de la caméra.
