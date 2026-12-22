@@ -96,7 +96,7 @@ namespace Touchline
                 validatedPrimary=true;primaryValidatedAt=File.GetLastWriteTimeUtc(SavePath);lastCareerSaveSucceeded=true;}
             catch(Exception error){Debug.LogWarning("Échec de sauvegarde : "+error.Message);}
         }
-        void Navigate(string destination){if(launchMenuVisible||!careerSelected||delegatingMatch)return;navigationSerial++;bool hadMatch=Career.match!=null;RecordNavigation(destination);if(arena!=null)arena.Paused=true;if(destination!="Match")CloseFinishedMatch();page=destination;Build();if(hadMatch||queuedPreferenceSave)SaveSoon();}
+        void Navigate(string destination){if(launchMenuVisible||!careerSelected||delegatingMatch)return;navigationSerial++;if(destination!="Messages")inboxPending=0;bool hadMatch=Career.match!=null;RecordNavigation(destination);if(arena!=null)arena.Paused=true;if(destination!="Match")CloseFinishedMatch();page=destination;Build();if(hadMatch||queuedPreferenceSave)SaveSoon();}
         void Build()
         {
             // Share needs within a screen, never across rebuilds after a manager decision.

@@ -31,7 +31,7 @@ namespace Touchline
         }
         void ContextualPressPage()
         {
-            var s=Scroll(content);Heading(s,"La salle de presse");
+            var s=Scroll(content);
             Text(s,"Votre réponse agit sur le groupe et les supporters selon le résultat et la confiance des joueurs.","muted");
             foreach(var phase in new[]{"before","after"}){
                 var context=Career.Conference(phase);var f=context.fixture;var card=Card(s,"press-stage");card.name="press-"+phase;
