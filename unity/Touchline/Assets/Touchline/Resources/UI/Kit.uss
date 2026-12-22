@@ -63,8 +63,6 @@
 .app .kit-main > .manager-notification .eyebrow, .app .kit-main > .manager-notification .muted { display: none; }
 .app .kit-main > .manager-notification > Button { min-height: 48px; min-width: 48px; }
 
-.app .recruit-market-split { align-items: stretch; }
-.app .recruit-market-split > .recruit-detail { min-height: 0; }
 .app .kit-detail-card { flex-grow: 1; flex-shrink: 1; min-height: 0; margin: 0; padding: 12px; }
 .app .kit-detail-card > .kit-detail-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
 .app .kit-detail-card > .tl-section-head, .app .kit-detail-card > .tl-actions { flex-shrink: 0; }
@@ -84,3 +82,42 @@
 .kit-pane-detail .tl-team-name, .kit-pane-detail .tl-team-sub, .kit-pane-detail .tl-team-away .tl-team-name, .kit-pane-detail .tl-team-away .tl-team-sub { -unity-text-align: upper-center; }
 .kit-pane-detail .tl-team-name { font-size: 16px; }
 .kit-pane-detail .tl-forecast { width: 100%; -unity-text-align: middle-left; }
+
+/* ---------- Mercato (lot A) ---------- */
+.mk-nav { flex-shrink: 0; }
+.mk-zone { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.mk-zone .kit-pane-list, .mk-zone .kit-pane-detail { min-height: 0; }
+.app .mk-nav .tl-tabs { flex-shrink: 0; margin: 0 0 4px 0; }
+.app .mk-nav .tl-tabs Button { min-height: 48px; height: 48px; }
+.mk-tools { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; align-items: center; }
+.mk-search { flex-direction: row; flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; align-items: center; }
+.mk-search > TextField { flex-grow: 1; flex-shrink: 1; min-width: 0; min-height: 48px; height: 48px; margin: 0; }
+.app .mk-tools Button { min-height: 48px; height: 48px; margin: 0 0 0 6px; padding: 0 10px; flex-shrink: 0; }
+.app .mk-tools .mk-clear { width: 48px; min-width: 48px; font-size: 20px; }
+.app .mk-tools Button.active { color: var(--tl-lime); }
+.mk-tools > DropdownField { width: 112px; flex-shrink: 0; min-height: 48px; height: 48px; margin: 0 0 0 6px; }
+.mk-summary { flex-shrink: 0; font-size: 12px; color: var(--tl-muted); white-space: normal; margin: 4px 0; }
+.mk-list { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.mk-row { flex-direction: row; flex-wrap: nowrap; align-items: center; padding: 0 4px; border-bottom-width: 1px; border-bottom-color: var(--tl-border); }
+.app .mk-row > .mk-open { flex-direction: row; flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; align-self: stretch; align-items: center; margin: 0; padding: 0; border-width: 0; background-color: rgba(0,0,0,0); }
+.mk-portrait { width: 40px; height: 52px; flex-shrink: 0; margin-right: 8px; border-radius: 6px; overflow: hidden; align-items: center; justify-content: center; background-color: var(--tl-control-strong); }
+.mk-photo { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.mk-copy { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; }
+.mk-name { font-size: 14px; margin: 0; padding: 0; color: var(--tl-text); white-space: normal; -unity-text-align: middle-left; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.mk-line { font-size: 12px; margin: 0; padding: 1px 0 0 0; color: var(--tl-muted); white-space: normal; -unity-text-align: middle-left; }
+.mk-value { color: var(--tl-text-soft); }
+.app .mk-row > .mk-star { width: 48px; min-width: 48px; height: 48px; min-height: 48px; flex-shrink: 0; margin: 0 4px; padding: 0; font-size: 20px; color: var(--tl-orange); }
+.app .mk-row > .mk-offer { min-width: 60px; height: 48px; min-height: 48px; flex-shrink: 0; margin: 0; padding: 0 8px; }
+.app .modal-panel.mk-sheet { height: 92%; max-height: 92%; width: 92%; max-width: 760px; }
+.mk-sheet-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.app .modal-panel.mk-sheet > .scroll { max-height: 100%; flex-grow: 1; flex-basis: 0; min-height: 0; }
+.mk-steps { flex-direction: row; flex-shrink: 0; margin: 0 0 4px 0; }
+.app .mk-steps > .mk-step-button { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 48px; margin: 0 2px; padding: 0 4px; border-width: 0; border-bottom-width: 2px; border-radius: 0; background-color: rgba(0,0,0,0); color: var(--tl-muted); white-space: normal; }
+.app .mk-steps > .mk-step-button.active { color: var(--tl-lime); border-bottom-color: var(--tl-lime); }
+.mk-step { flex-shrink: 0; }
+.mk-step-title { font-size: 16px; color: var(--tl-text); margin: 8px 0 4px 0; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.mk-draft { flex-shrink: 0; align-items: center; justify-content: space-between; }
+.app .mk-draft > Button { min-height: 48px; }
+.app .negotiation-footer { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+.app .negotiation-footer > Label { flex-grow: 1; flex-shrink: 1; flex-basis: 180px; margin: 0 8px 0 0; }
+.app .negotiation-footer > Button { min-width: 160px; }

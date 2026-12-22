@@ -74,8 +74,8 @@ namespace Touchline
         void ScoutingReports(VisualElement parent)
         {
             var tools=Row(parent,"scout-report-controls");var filters=new[]{"Tous","En cours","Terminés","À actualiser","Ma sélection","Notes A–B"};
-            var filter=new DropdownField("Afficher",filters.ToList(),Math.Max(0,Array.IndexOf(filters,scoutReportFilter))){name="scout-report-filter"};tools.Add(filter);filter.RegisterValueChangedCallback(e=>{scoutReportFilter=e.newValue;Build();});
-            var sort=new DropdownField("Trier",ReportSorts.ToList(),Math.Max(0,Array.IndexOf(ReportSorts,scoutReportSort))){name="scout-report-sort"};tools.Add(sort);sort.RegisterValueChangedCallback(e=>{scoutReportSort=e.newValue;Build();});
+            var filter=new DropdownField("Afficher",filters.ToList(),Math.Max(0,Array.IndexOf(filters,scoutReportFilter))){name="scout-report-filter"};tools.Add(filter);filter.RegisterValueChangedCallback(e=>{scoutReportFilter=e.newValue;RefreshRecruitZone();});
+            var sort=new DropdownField("Trier",ReportSorts.ToList(),Math.Max(0,Array.IndexOf(ReportSorts,scoutReportSort))){name="scout-report-sort"};tools.Add(sort);sort.RegisterValueChangedCallback(e=>{scoutReportSort=e.newValue;RefreshRecruitZone();});
             var reports=Career.world.reports.Where(r=>(string.IsNullOrEmpty(r.club)||r.club==Career.club)&&Database.Find(r.player)!=null).GroupBy(r=>r.player).Select(g=>g.OrderByDescending(r=>r.started).First());
             if(scoutReportFilter=="En cours")reports=reports.Where(r=>r.confidence<90);else if(scoutReportFilter=="Terminés")reports=reports.Where(r=>r.confidence>=90);else if(scoutReportFilter=="À actualiser")reports=reports.Where(Career.RecruitmentReportNeedsRefresh);else if(scoutReportFilter=="Ma sélection")reports=reports.Where(r=>Career.shortlist.Contains(r.player));
             var overview=CachedRecruitmentOverview();
