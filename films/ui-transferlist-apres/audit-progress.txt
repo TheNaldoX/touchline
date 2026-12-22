@@ -1,0 +1,144 @@
+Listés : 703 transferts, 220 prêts.
+## plie-marche-transferts · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 37 · < 48 dp : 6 · textes 78 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 2
+   petit bouton ×1 « Synthèse » 96×47 dp
+   petit bouton ×1 « Marché » 83×47 dp
+   petit bouton ×1 « Suivis » 72×47 dp
+   petit bouton ×1 « Missions » 93×47 dp
+   petit bouton ×1 « Rapports » 94×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « transferts »
+   coupé « Synthèse » x -11–85
+   coupé « Rapports » x 332–426
+
+## plie-marche-prets · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 37 · < 48 dp : 6 · textes 79 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 2
+   petit bouton ×1 « Synthèse » 96×47 dp
+   petit bouton ×1 « Marché » 83×47 dp
+   petit bouton ×1 « Suivis » 72×47 dp
+   petit bouton ×1 « Missions » 93×47 dp
+   petit bouton ×1 « Rapports » 94×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « transferts »
+   coupé « Synthèse » x -11–85
+   coupé « Rapports » x 332–426
+
+## plie-fiche-liste · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 48 · < 48 dp : 8 · textes 123 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 3
+   petit bouton ×1 « Synthèse » 96×47 dp
+   petit bouton ×1 « Marché » 83×47 dp
+   petit bouton ×1 « Suivis » 72×47 dp
+   petit bouton ×1 « Missions » 93×47 dp
+   petit bouton ×1 « Rapports » 94×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 366×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « transferts »
+   coupé « Synthèse » x -11–85
+   coupé « Rapports » x 332–426
+   coupé « Statistiques » x 355–455
+
+## plie-fiche-mon-joueur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 49 · < 48 dp : 8 · textes 123 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 3
+   petit bouton ×1 « Synthèse » 96×47 dp
+   petit bouton ×1 « Marché » 83×47 dp
+   petit bouton ×1 « Suivis » 72×47 dp
+   petit bouton ×1 « Missions » 93×47 dp
+   petit bouton ×1 « Rapports » 94×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 366×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « transferts »
+   coupé « Synthèse » x -11–85
+   coupé « Rapports » x 332–426
+   coupé « Statistiques » x 355–455
+
+## plie-fiche-mon-joueur-liste · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 48 · < 48 dp : 8 · textes 123 · < 12 sp : 10 · plus petit texte 10.0 sp · coupés au bord : 3
+   petit bouton ×1 « Synthèse » 96×47 dp
+   petit bouton ×1 « Marché » 83×47 dp
+   petit bouton ×1 « Suivis » 72×47 dp
+   petit bouton ×1 « Missions » 93×47 dp
+   petit bouton ×1 « Rapports » 94×47 dp
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Partager la fiche (image) » 366×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 10.0 sp] ex. « transferts »
+   coupé « Synthèse » x -11–85
+   coupé « Rapports » x 332–426
+   coupé « Statistiques » x 355–455
+
+## plie-messages · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 1 · textes 45 · < 12 sp : 11 · plus petit texte 10.0 sp · coupés au bord : 1
+   petit bouton ×1 « Continuer  → » 117×44 dp
+   petit texte ×5 [unity-text-element.unity-button 11.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « 12 »
+   petit texte ×5 [unity-text-element.unity-label 11.0 sp] ex. « 4 non lu(s) »
+   coupé « Transferts · 4 » x 311–435
+
+## deplie-marche-transferts · 2212×1670 px · échelle 2.66 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 628
+   boutons visibles 29 · < 48 dp : 4 · textes 84 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 12 » 190×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit bouton ×1 « Fiche complète » 210×45 dp
+   petit bouton ×1 « Agent / offre » 210×45 dp
+   petit texte ×4 [unity-text-element.unity-label 10.1 sp] ex. « transferts »
+   petit texte ×3 [unity-text-element.unity-label 11.1 sp] ex. « MERCATO »
+
+## deplie-marche-prets · 2212×1670 px · échelle 2.66 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 628
+   boutons visibles 29 · < 48 dp : 4 · textes 84 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Boîte de réception · 12 » 190×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit bouton ×1 « Fiche complète » 210×45 dp
+   petit bouton ×1 « Agent / offre » 210×45 dp
+   petit texte ×4 [unity-text-element.unity-label 10.1 sp] ex. « transferts »
+   petit texte ×3 [unity-text-element.unity-label 11.1 sp] ex. « MERCATO »
+
+## deplie-fiche-liste · 2212×1670 px · échelle 2.66 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 628
+   boutons visibles 39 · < 48 dp : 6 · textes 122 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 12 » 190×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit bouton ×1 « Fiche complète » 210×45 dp
+   petit bouton ×1 « Agent / offre » 210×45 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit bouton ×1 « Partager la fiche (image) » 745×45 dp
+   petit texte ×4 [unity-text-element.unity-label 10.1 sp] ex. « transferts »
+   petit texte ×3 [unity-text-element.unity-label 11.1 sp] ex. « MERCATO »
+   coupé « Relations » x 800–900
+
+## deplie-fiche-mon-joueur · 2212×1670 px · échelle 2.66 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 628
+   boutons visibles 45 · < 48 dp : 6 · textes 127 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 12 » 190×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit bouton ×1 « Fiche complète » 210×45 dp
+   petit bouton ×1 « Agent / offre » 210×45 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit bouton ×1 « Partager la fiche (image) » 745×45 dp
+   petit texte ×4 [unity-text-element.unity-label 10.1 sp] ex. « transferts »
+   petit texte ×3 [unity-text-element.unity-label 11.1 sp] ex. « MERCATO »
+   coupé « Relations » x 800–900
+
+## deplie-fiche-mon-joueur-liste · 2212×1670 px · échelle 2.66 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 628
+   boutons visibles 44 · < 48 dp : 6 · textes 126 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 12 » 190×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit bouton ×1 « Fiche complète » 210×45 dp
+   petit bouton ×1 « Agent / offre » 210×45 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit bouton ×1 « Partager la fiche (image) » 745×45 dp
+   petit texte ×4 [unity-text-element.unity-label 10.1 sp] ex. « transferts »
+   petit texte ×3 [unity-text-element.unity-label 11.1 sp] ex. « MERCATO »
+   coupé « Relations » x 800–900
+
+## deplie-messages · 2212×1670 px · échelle 2.66 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 628
+   boutons visibles 29 · < 48 dp : 2 · textes 47 · < 12 sp : 7 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Boîte de réception · 13 » 190×44 dp
+   petit bouton ×1 « Continuer  → » 132×44 dp
+   petit texte ×7 [unity-text-element.unity-label 11.1 sp] ex. « AUJOURD’HUI »
+   coupé « Conseil · 4 » x 756–861
+
