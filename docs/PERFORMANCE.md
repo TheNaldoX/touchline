@@ -37,7 +37,7 @@ PR 369 (CI compile+tests : 3392 reussis, 0 echec). Film `perfcontour-court-start
 
 ## Lot 4 : animation (branche fix/perf-match-2)
 Mesure par `strike-trace.txt` (nouveau : clip, ClipContact, temps lu, distance pied-ballon par image).
-- Passe courte, ballon avant le pied : depart du ballon a l'image 38, pied a hauteur du ballon a l'image 39-40. Clip avance de 0,067 s.
+- Passe courte, ballon avant le pied : depart du ballon a l'image 38, pied a hauteur du ballon a l'image 39-40. Non corrige : avancer le clip de 0,067 s casse les tests de contact (26 echecs, run compile-perf-match-2), qui verifient que la chaussure touche le ballon a l'instant du moteur.
 - Jambe figee en l'air (images 42-50, 93-100) : accompagnement du clip `Soccer Pass` tenu jusqu'a la fin de l'action. Fondu vers la course entre 0,26 et 0,56 s.
 - Controle : le pied sautait de 0,65 m en une image (image 61) ; rampe commencee 0,10 s plus tot et ponderee par la distance du ballon.
 - Tacle : non mesure (aucun tacle dans ce film), non modifie.

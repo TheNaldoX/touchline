@@ -67,7 +67,6 @@ namespace Touchline
         // Passe courte (clip Soccer Pass), mesure strike-trace.txt du film perfcontour (30 i/s) : le pied n'atteignait le ballon qu'environ 2 images
         // apres son depart (le pic de vitesse du pied, ClipContact, precede l'arrivee sur le ballon), puis la jambe restait tendue en l'air
         // environ 0,3 s (accompagnement du clip, coupe par la fin de l'action). Avance du clip et retour a la course plus tot.
-        const float PassClipLead=.067f;                         // s
         const float PassFollowStart=.26f,PassFollowEnd=.56f;    // s apres le debut du geste
         static bool ShortPassClip(string clip)=>clip=="Soccer Pass"||clip=="Soccer Pass (miroir)";
         const float FallFadeIn=.55f; // s: a full-body drop needs longer than a foot delivery, including tall players at 30Hz.
@@ -277,7 +276,6 @@ namespace Touchline
                 mecanimGraph.Connect(actionPlayables[slot],0,mecanimMixer,ActionInput+slot);actionLive[slot]=true;if(activeAction>=0)actionLive[activeAction]=false;
                 actionNames[slot]=clipName;activeAction=slot;mecanimActionKey=key;mecanimActionSequence=actor.actionSequence;mecanimActionElapsed=0;
                 mecanimActionContact=(ClipContact.TryGetValue(clipName,out var c)?c:clip.length*.4f)-simContact;
-                if(actor.action=="kick"&&ShortPassClip(clipName))mecanimActionContact+=PassClipLead;
                 if(celebrating){mecanimActionContact=0;celebrationEntryTime=reset?0:context.reactionTime;armsOutPhase=0;}
                 if(PersonalFacing(clipName))ClipYawCurve(clipName);
                 if(turnGesture)mecanimActionContact=TurnClipStart(clipName);
