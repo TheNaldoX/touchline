@@ -1267,7 +1267,9 @@ namespace Touchline.Editor
             list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(1080,2520);Call("FilmStartMatch");});
             list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;});
             list.Add(()=>{});list.Add(()=>{Call("FinishTvIntro",false);Call("CloseScene",false);Call("Navigate","Match");});list.Add(()=>{});
-            list.Add(()=>{Arena.Paused=true;});list.Add(()=>{});
+            // La présentation d'avant-match recouvre tout : coup d'envoi, puis pause.
+            list.Add(()=>{if(Root.Q<Button>("prematch-kickoff")!=null)Click("prematch-kickoff");});list.Add(()=>{});
+            list.Add(()=>{Call("CloseScene",false);Arena.Paused=true;if(Root.Q("prematch-presentation")!=null)throw new Exception("Présentation d'avant-match encore affichée");});list.Add(()=>{});
             list.Add(()=>Capture("plie-direct"));
             // Historique d'une attaque puis but : le ralenti démarre comme en match (présentation seule).
             list.Add(()=>{var m=Arena.Simulation.State;Arena.SetAutomaticGoalReplays(true);
