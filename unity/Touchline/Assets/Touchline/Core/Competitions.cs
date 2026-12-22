@@ -64,7 +64,7 @@ namespace Touchline.Core
             db.players=db.players.Select(p=>changed.TryGetValue(p.id,out var saved)?saved:p)
                 .Concat(changed.Values.Where(p=>!originalIds.Contains(p.id))).ToArray();
             foreach(var d in world.divisions)foreach(var id in d.clubs){var c=db.clubs.FirstOrDefault(x=>x.id==id);if(c!=null)c.league=d.id;}
-            AmateurClubs.Materialize(db,world.cups.SelectMany(c=>c.entrants).Concat(world.fixtures.SelectMany(f=>new[]{f.home,f.away})).Concat((world.history??new List<Fixture>()).SelectMany(f=>new[]{f.home,f.away})).Concat(world.honours.Select(h=>h.club)));
+            AmateurClubs.Materialize(db,world.cups.SelectMany(c=>c.entrants).Concat(world.fixtures.SelectMany(f=>new[]{f.home,f.away})).Concat((world.history??new List<Fixture>()).SelectMany(f=>new[]{f.home,f.away})).Concat(world.honours.Select(h=>h.club)).Concat(changed.Values.Select(p=>p.team)));
             foreach(var r in changedRevenues??new List<RevenueChange>()){var c=db.clubs.FirstOrDefault(x=>x.id==r.club);if(c!=null){c.annualRevenue=r.revenue;c.financeSource=r.baseRevenue>0?"Projection de carrière par division, ancrée aux recettes initiales":"Projection de carrière après changement de division";}}
         }
         public void EnsureWorld(Database db)

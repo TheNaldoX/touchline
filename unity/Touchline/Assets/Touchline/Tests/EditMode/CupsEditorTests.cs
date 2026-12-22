@@ -40,6 +40,16 @@ namespace Touchline.Tests
             int pros=36;Assert.AreEqual(56,AmateurClubs.TargetAmateurs(pros,0,out var bracket));Assert.AreEqual(64,bracket);
             Assert.AreEqual(168,AmateurClubs.TargetAmateurs(44,48,out bracket));Assert.AreEqual(128,bracket);
         }
+        // Apres une saison, les amateurs sont dans rosterChanges alors que leur club n'est plus forcement cite par une coupe.
+        [Test] public void ReloadKeepsTheClubOfAChangedAmateurNoLongerInAnyCup()
+        {
+            var db=WorldDb();var c=Start(db);var drawn=new HashSet<string>(c.world.cups.SelectMany(x=>x.entrants));
+            string id=Enumerable.Range(0,AmateurClubs.PoolPerCountry).Select(k=>AmateurClubs.Id("fra",k)).First(x=>!drawn.Contains(x));
+            var changed=AmateurClubs.Squad(id)[0];changed.age++;c.world.rosterChanges.Add(changed);
+            Assert.IsTrue(CareerSaveRestore.TryRestore(WorldDb(),c,out var restored));
+            Assert.AreEqual(1,restored.clubs.Count(x=>x.id==id));Assert.AreEqual(AmateurClubs.SquadSize,restored.Squad(id).Count);
+            Assert.AreEqual(changed.age,restored.Find(changed.id).age);
+        }
         [Test] public void EuropeanPotPairingAvoidsSameCountry()
         {
             var db=WorldDb(1,16);var c=Start(db);
