@@ -1,0 +1,141 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+telpaysage|Accueil|chrome|1
+telpaysage|Accueil|tactile|1
+telpaysage|Boîte de réception|chrome|1
+telpaysage|Boîte de réception|contenu|1
+telpaysage|Boîte de réception|tactile|1
+telpaysage|Calendrier > Préparation|chrome|1
+telpaysage|Calendrier > Préparation|tactile|1
+telpaysage|Calendrier > liste déroulante|chrome|1
+telpaysage|Calendrier > liste déroulante|tactile|1
+telpaysage|Calendrier|chrome|1
+telpaysage|Calendrier|tactile|1
+telpaysage|Carrière|chrome|1
+telpaysage|Carrière|tactile|1
+telpaysage|Centre de formation > Aperçu|chrome|1
+telpaysage|Centre de formation > Aperçu|tactile|1
+telpaysage|Centre de formation > Aperçu|tronque|1
+telpaysage|Centre de formation > Espoirs|chrome|1
+telpaysage|Centre de formation > Espoirs|tactile|1
+telpaysage|Centre de formation > Espoirs|tronque|1
+telpaysage|Centre de formation > Plans|chrome|1
+telpaysage|Centre de formation > Plans|tactile|1
+telpaysage|Centre de formation > Plans|tronque|1
+telpaysage|Centre de formation > Prêts|chrome|1
+telpaysage|Centre de formation > Prêts|tactile|1
+telpaysage|Centre de formation > Prêts|tronque|1
+telpaysage|Centre de formation > Staff|chrome|1
+telpaysage|Centre de formation > Staff|tactile|1
+telpaysage|Centre de formation > Staff|tronque|1
+telpaysage|Centre de formation > liste déroulante|tactile|1
+telpaysage|Centre de formation > Équipes|chrome|1
+telpaysage|Centre de formation > Équipes|tactile|1
+telpaysage|Centre de formation > Équipes|tronque|1
+telpaysage|Centre de formation|chrome|1
+telpaysage|Centre de formation|doublon|1
+telpaysage|Centre de formation|tactile|1
+telpaysage|Centre de formation|tronque|1
+telpaysage|Direction|chrome|1
+telpaysage|Direction|contenu|1
+telpaysage|Direction|tactile|1
+telpaysage|Données > Adversaire|chrome|1
+telpaysage|Données > Adversaire|tactile|1
+telpaysage|Données > Après-match|tactile|1
+telpaysage|Données > Export|chrome|1
+telpaysage|Données > Export|tactile|1
+telpaysage|Données > Joueur|tactile|1
+telpaysage|Données > Recrutement|chrome|1
+telpaysage|Données > Recrutement|tactile|1
+telpaysage|Données > Santé|chrome|1
+telpaysage|Données > Santé|tactile|1
+telpaysage|Données > Tendances|chrome|1
+telpaysage|Données > Tendances|tactile|1
+telpaysage|Données|tactile|1
+telpaysage|Effectif > liste déroulante|tactile|1
+telpaysage|Effectif|chrome|1
+telpaysage|Effectif|contenu|1
+telpaysage|Effectif|tactile|1
+telpaysage|Finances & partenaires > Billetterie|chrome|1
+telpaysage|Finances & partenaires > Billetterie|contenu|1
+telpaysage|Finances & partenaires > Billetterie|tactile|1
+telpaysage|Finances & partenaires > Comptabilité|chrome|1
+telpaysage|Finances & partenaires > Comptabilité|contenu|1
+telpaysage|Finances & partenaires > Comptabilité|tactile|1
+telpaysage|Finances & partenaires > Partenaires|chrome|1
+telpaysage|Finances & partenaires > Partenaires|contenu|1
+telpaysage|Finances & partenaires > Partenaires|tactile|1
+telpaysage|Finances & partenaires|chrome|1
+telpaysage|Finances & partenaires|contenu|1
+telpaysage|Finances & partenaires|tactile|1
+telpaysage|Finances & partenaires|tronque|1
+telpaysage|Fins de contrat|tactile|1
+telpaysage|Histoire du club > Cérémonies|tactile|1
+telpaysage|Histoire du club > Entraîneur|chrome|1
+telpaysage|Histoire du club > Entraîneur|tactile|1
+telpaysage|Histoire du club > Légendes|chrome|1
+telpaysage|Histoire du club > Légendes|tactile|1
+telpaysage|Histoire du club > Records|chrome|1
+telpaysage|Histoire du club > Records|tactile|1
+telpaysage|Histoire du club > Saisons|chrome|1
+telpaysage|Histoire du club > Saisons|tactile|1
+telpaysage|Histoire du club|chrome|1
+telpaysage|Histoire du club|tactile|1
+telpaysage|Infrastructures|chrome|1
+telpaysage|Infrastructures|tactile|1
+telpaysage|Match (avant-match)|tactile|1
+telpaysage|Presse|chrome|1
+telpaysage|Presse|tactile|1
+telpaysage|Recrutement > Analyse|chrome|1
+telpaysage|Recrutement > Analyse|contenu|1
+telpaysage|Recrutement > Analyse|tactile|1
+telpaysage|Recrutement > Dossiers|chrome|1
+telpaysage|Recrutement > Dossiers|contenu|1
+telpaysage|Recrutement > Dossiers|tactile|1
+telpaysage|Recrutement > Détection|chrome|1
+telpaysage|Recrutement > Détection|contenu|1
+telpaysage|Recrutement > Détection|tactile|1
+telpaysage|Recrutement > Marché|chrome|1
+telpaysage|Recrutement > Marché|contenu|1
+telpaysage|Recrutement > Marché|tactile|1
+telpaysage|Recrutement > Marché|tronque|1
+telpaysage|Recrutement > Missions|chrome|1
+telpaysage|Recrutement > Missions|contenu|1
+telpaysage|Recrutement > Missions|tactile|1
+telpaysage|Recrutement > Rapports|chrome|1
+telpaysage|Recrutement > Rapports|contenu|1
+telpaysage|Recrutement > Rapports|tactile|1
+telpaysage|Recrutement > Suivis|chrome|1
+telpaysage|Recrutement > Suivis|contenu|1
+telpaysage|Recrutement > Suivis|tactile|1
+telpaysage|Recrutement > liste déroulante|chrome|1
+telpaysage|Recrutement > liste déroulante|tactile|1
+telpaysage|Recrutement|chrome|1
+telpaysage|Recrutement|contenu|1
+telpaysage|Recrutement|tactile|1
+telpaysage|Réglages|chrome|1
+telpaysage|Réglages|tactile|1
+telpaysage|Réseaux|chrome|1
+telpaysage|Réseaux|tactile|1
+telpaysage|Santé|tactile|1
+telpaysage|Staff & délégation|chrome|1
+telpaysage|Staff & délégation|tactile|1
+telpaysage|Statistiques|chrome|1
+telpaysage|Statistiques|contenu|1
+telpaysage|Statistiques|tactile|1
+telpaysage|Succès|chrome|1
+telpaysage|Succès|tactile|1
+telpaysage|Sélection|chrome|1
+telpaysage|Sélection|contenu|1
+telpaysage|Sélection|tactile|1
+telpaysage|Vestiaire > liste déroulante|chrome|1
+telpaysage|Vestiaire > liste déroulante|tactile|1
+telpaysage|Vestiaire|chrome|1
+telpaysage|Vestiaire|contenu|1
+telpaysage|Vestiaire|tactile|1
+telpaysage|Vie du match|chrome|1
+telpaysage|Vie du match|contenu|1
+telpaysage|Vie du match|tactile|1
+telpaysage|Zone grise|chrome|1
+telpaysage|Zone grise|tactile|1
+telpaysage|Équipes|chrome|1
+telpaysage|Équipes|tactile|1

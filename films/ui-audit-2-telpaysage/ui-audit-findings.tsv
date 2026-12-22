@@ -1,0 +1,169 @@
+telpaysage	Accueil	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Accueil	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « 9e », « Strasbourg »
+telpaysage	Accueil	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Accueil > liste déroulante	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Récupération » 385×37, « Équilibré » 385×37, « Intensif » 385×37, « Annuler » 385×37
+telpaysage	Boîte de réception	chrome	grave	en-tête et barres fixes = 78 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Boîte de réception	contenu	grave	zone de contenu principale = 22 % de la hauteur (90 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Boîte de réception	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 12 non lu(s) · 0 message(s) liés à une … »
+telpaysage	Boîte de réception	tactile	majeur	22 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Calendrier	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Calendrier	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « nuls », « défaites »
+telpaysage	Calendrier	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Calendrier > liste déroulante	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Mon club » 374×37, « fra.1 » 374×37, « eng.1 » 374×37, « esp.1 » 374×37
+telpaysage	Calendrier > Préparation	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Calendrier > Préparation	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « nuls », « défaites »
+telpaysage	Calendrier > Préparation	tactile	majeur	15 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Match (avant-match)	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Presse	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Presse	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Réseaux	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Réseaux	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Effectif	chrome	grave	en-tête et barres fixes = 79 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Effectif	contenu	grave	zone de contenu principale = 21 % de la hauteur (86 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Effectif	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Effectif > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous postes » 385×37, « GB » 385×37, « DEF » 385×37, « MIL » 385×37
+telpaysage	Vestiaire	chrome	grave	en-tête et barres fixes = 55 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Vestiaire	contenu	majeur	zone de contenu principale = 45 % de la hauteur (184 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Vestiaire	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Vestiaire > liste déroulante	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Vestiaire > liste déroulante	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Technique » 374×37, « Physique » 374×37, « Tactique » 374×37, « Coups arrêtés » 374×37
+telpaysage	Staff & délégation	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Staff & délégation	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Staff & délégation	champnum	mineur	1 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+telpaysage	Staff & délégation > liste déroulante	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Tous » 385×37, « Libres » 385×37, « Sous contrat » 385×37, « Réels » 385×37
+telpaysage	Centre de formation	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Centre de formation	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Le centre de formation », « Réputation », « Formés au club », « Installations »
+telpaysage	Centre de formation	tactile	majeur	24 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Centre de formation	doublon	majeur	titre affiché en double : « le centre de formation »
+telpaysage	Centre de formation > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous » 385×37, « U19 » 385×37, « Réserve » 385×37, « Professionnels » 385×37
+telpaysage	Centre de formation > Aperçu	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Centre de formation > Aperçu	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Le centre de formation », « Réputation », « Formés au club », « Installations »
+telpaysage	Centre de formation > Aperçu	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Centre de formation > Équipes	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Centre de formation > Équipes	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Le centre de formation », « Réputation », « Formés au club », « Installations »
+telpaysage	Centre de formation > Équipes	tactile	majeur	24 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Centre de formation > Espoirs	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Centre de formation > Espoirs	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Le centre de formation », « Réputation », « Formés au club », « Installations »
+telpaysage	Centre de formation > Espoirs	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Centre de formation > Prêts	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Centre de formation > Prêts	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Le centre de formation », « Réputation », « Formés au club », « Installations »
+telpaysage	Centre de formation > Prêts	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Centre de formation > Plans	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Centre de formation > Plans	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Le centre de formation », « Réputation », « Formés au club », « Installations »
+telpaysage	Centre de formation > Plans	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Centre de formation > Staff	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Centre de formation > Staff	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Le centre de formation », « Réputation », « Formés au club », « Installations »
+telpaysage	Centre de formation > Staff	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Santé	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Équipes	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Équipes	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Statistiques	chrome	grave	en-tête et barres fixes = 55 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Statistiques	contenu	majeur	zone de contenu principale = 45 % de la hauteur (184 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Statistiques	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Données	tactile	majeur	27 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Données > Joueur	tactile	majeur	27 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Données > Santé	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Données > Santé	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « À ménager », « Bilan entraînement », « Charge, fatigue et risque par joueur »
+telpaysage	Données > Santé	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Données > Adversaire	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Données > Adversaire	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Strasbourg · 21/08/2026 »
+telpaysage	Données > Adversaire	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Données > Après-match	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Données > Recrutement	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Données > Recrutement	tactile	majeur	36 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Données > Tendances	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Données > Tendances	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Données > Export	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Données > Export	tactile	majeur	27 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Recrutement	chrome	grave	en-tête et barres fixes = 67 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Recrutement	contenu	grave	zone de contenu principale = 33 % de la hauteur (135 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Recrutement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+telpaysage	Recrutement	tactile	majeur	23 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Recrutement > liste déroulante	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Recrutement > liste déroulante	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Tous » 374×37, « GB » 374×37, « DEF » 374×37, « MIL » 374×37
+telpaysage	Recrutement > Marché	chrome	grave	en-tête et barres fixes = 84 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Recrutement > Marché	contenu	grave	zone de contenu principale = 16 % de la hauteur (64 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Recrutement > Marché	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « transferts », « plafond salarial / mois », « suivis », « dossiers ouverts »
+telpaysage	Recrutement > Marché	tactile	majeur	30 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Recrutement > Marché	champnum	mineur	4 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+telpaysage	Recrutement > Suivis	chrome	grave	en-tête et barres fixes = 67 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Recrutement > Suivis	contenu	grave	zone de contenu principale = 33 % de la hauteur (135 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Recrutement > Suivis	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+telpaysage	Recrutement > Suivis	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Recrutement > Missions	chrome	grave	en-tête et barres fixes = 67 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Recrutement > Missions	contenu	grave	zone de contenu principale = 33 % de la hauteur (135 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Recrutement > Missions	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+telpaysage	Recrutement > Missions	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Recrutement > Rapports	chrome	grave	en-tête et barres fixes = 67 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Recrutement > Rapports	contenu	grave	zone de contenu principale = 33 % de la hauteur (135 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Recrutement > Rapports	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+telpaysage	Recrutement > Rapports	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Recrutement > Détection	chrome	grave	en-tête et barres fixes = 67 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Recrutement > Détection	contenu	grave	zone de contenu principale = 33 % de la hauteur (135 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Recrutement > Détection	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+telpaysage	Recrutement > Détection	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Recrutement > Analyse	chrome	grave	en-tête et barres fixes = 67 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Recrutement > Analyse	contenu	grave	zone de contenu principale = 33 % de la hauteur (135 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Recrutement > Analyse	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+telpaysage	Recrutement > Analyse	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Recrutement > Dossiers	chrome	grave	en-tête et barres fixes = 67 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Recrutement > Dossiers	contenu	grave	zone de contenu principale = 33 % de la hauteur (135 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Recrutement > Dossiers	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « transferts »
+telpaysage	Recrutement > Dossiers	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Fins de contrat	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Finances & partenaires	chrome	grave	en-tête et barres fixes = 66 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Finances & partenaires	contenu	grave	zone de contenu principale = 34 % de la hauteur (141 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Finances & partenaires	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « dette », « salaires / mois », « Ce que vous pouvez engager »
+telpaysage	Finances & partenaires	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Finances & partenaires > Billetterie	chrome	grave	en-tête et barres fixes = 66 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Finances & partenaires > Billetterie	contenu	grave	zone de contenu principale = 34 % de la hauteur (141 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Finances & partenaires > Billetterie	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « dette », « salaires / mois »
+telpaysage	Finances & partenaires > Billetterie	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Finances & partenaires > Billetterie	champnum	mineur	1 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+telpaysage	Finances & partenaires > Partenaires	chrome	grave	en-tête et barres fixes = 66 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Finances & partenaires > Partenaires	contenu	grave	zone de contenu principale = 34 % de la hauteur (141 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Finances & partenaires > Partenaires	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « dette », « salaires / mois »
+telpaysage	Finances & partenaires > Partenaires	tactile	majeur	23 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Finances & partenaires > Partenaires	champnum	mineur	24 champ(s) numérique(s) brut(s) (saisie au clavier de chiffres sans format ni curseur)
+telpaysage	Finances & partenaires > Comptabilité	chrome	grave	en-tête et barres fixes = 66 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Finances & partenaires > Comptabilité	contenu	grave	zone de contenu principale = 34 % de la hauteur (141 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Finances & partenaires > Comptabilité	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « dette », « salaires / mois »
+telpaysage	Finances & partenaires > Comptabilité	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Direction	chrome	grave	en-tête et barres fixes = 54 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Direction	contenu	majeur	zone de contenu principale = 46 % de la hauteur (190 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Direction	tactile	majeur	19 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Infrastructures	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Infrastructures	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Vie du match	chrome	grave	en-tête et barres fixes = 55 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Vie du match	contenu	majeur	zone de contenu principale = 45 % de la hauteur (184 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Vie du match	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Sélection	chrome	grave	en-tête et barres fixes = 55 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Sélection	contenu	majeur	zone de contenu principale = 45 % de la hauteur (184 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Sélection	tactile	majeur	20 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Histoire du club	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Histoire du club	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Trophées », « Légendes », « Dernières saisons »
+telpaysage	Histoire du club	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Histoire du club > Records	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Histoire du club > Records	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Trophées », « Légendes »
+telpaysage	Histoire du club > Records	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Histoire du club > Légendes	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Histoire du club > Légendes	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Trophées », « Légendes »
+telpaysage	Histoire du club > Légendes	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Histoire du club > Saisons	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Histoire du club > Saisons	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Trophées », « Légendes »
+telpaysage	Histoire du club > Saisons	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Histoire du club > Cérémonies	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Trophées », « Saisons », « Légendes »
+telpaysage	Histoire du club > Cérémonies	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Histoire du club > Entraîneur	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Histoire du club > Entraîneur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Trophées », « Légendes », « Palmarès de l'entraîneur »
+telpaysage	Histoire du club > Entraîneur	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Carrière	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Carrière	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Succès	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Succès	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Zone grise	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Zone grise	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Réglages	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Réglages	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Accueil » 178×40, « Effectif » 178×40, « Match » 178×40, « Mercato » 178×40
+telpaysage	Réglages > liste déroulante	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Auto · s'adapte à l'appareil » 385×37, « Performance · 30 images/s » 385×37, « Équilibré · 60 images/s » 385×37, « Qualité · 60 images/s » 385×37
