@@ -7,7 +7,6 @@ namespace Touchline
 {
     public sealed partial class TouchlineApp
     {
-        string benchOutgoing;
         // Feuille latérale : toucher le joueur à sortir (déjà proposé), puis « Faire entrer ».
         void MatchBench()
         {
