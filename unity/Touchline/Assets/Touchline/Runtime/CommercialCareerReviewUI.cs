@@ -12,7 +12,7 @@ namespace Touchline {
    Text(body,"Partenaire fictif de la carrière. La signature engage les conditions présentées et les versements hebdomadaires ; elle ne remplace pas un autre contrat encore actif. Cette proposition n’a pas de date limite imposée.","notice");
    var actions=Row(panel,"inbox-thread-actions");actions.AddToClassList("agreement-actions");
    PlayerManagementButton(actions,"Signer le partenariat",()=>RunDecision(()=>{if(!ReferenceEquals(Career.PendingCommercialAgreement(message),deal))throw new InvalidOperationException("Les conditions ou l’emplacement ont changé : relisez la proposition actuelle.");Career.SignSponsor(Career.world.sponsors.IndexOf(deal));})).name="agreement-sign-commercial";
-   Button(actions,"Finances",()=>Navigate("Finances"));Button(actions,"Retour au message",()=>OpenMessageThread(message.id));
+   Button(actions,"Finances",()=>{financeTab="Partenaires";sponsorSlotTab=deal.slot;sponsorSelected=deal;Navigate("Finances");});Button(actions,"Retour au message",()=>OpenMessageThread(message.id));
   }
   bool CareerApproachActionsAvailable=>(Career.match==null||Career.match.finished)&&Career.life.managerBanUntil<=Career.life.day;
   void JobApproachReview(ClubMessage message){

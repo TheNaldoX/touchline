@@ -255,11 +255,13 @@ namespace Touchline
             StatStrip(content,"finance-overview",("trésorerie",Money(Career.life.cash),Career.life.cash<0?ToneRed:ToneLime),("dette",Money(w0.debt),w0.debt>0?ToneOrange:null),
                 ("salaires / mois",Money(Core.Career.MonthlySalary(Career.Payroll(Database))),null),("transferts",Money(Career.TransferBudget),null));
             TabStrip(content,new[]{"Budget","Billetterie","Partenaires","Comptabilité"}.Select(t=>(t,t,"finance-tab-"+t)).ToArray(),financeTab,tab=>{financeTab=tab;Build();}).name="finance-tabs";
+            if(financeTab=="Partenaires"){SponsorshipWorkspace(content);return;} // liste et proposition ont chacune leur défilement
             var s=Scroll(content);s.name="finance-workspace";var w=Career.world;
             if(financeTab=="Billetterie"){FinanceTicketControls(s);return;}
             if(financeTab=="Budget"){
             // Déplié : enveloppes à gauche, évolution de la trésorerie et coût du personnel à droite.
             var (main,aside)=SplitColumns(s,"finance-budget-columns");
+            FinanceMonthCard(main);
             var budget=Career.BudgetSummary(Database);var limits=SectionCard(main,"Ce que vous pouvez engager",name:"finance-budget-explanation");
             var tiles=Row(limits,"tl-tile-grid");
             Tile(tiles,"Disponible pour les transferts",Money(budget.transferAvailable),"limite : "+budget.limitingFactor,warning:budget.transferAvailable<=0);
@@ -268,19 +270,22 @@ namespace Touchline
             Tile(tiles,"Enveloppe de la direction",Money(budget.policyRemaining),"restante");
             long cap=Core.Career.MonthlySalary(Career.WageBudget),used=budget.monthlyPayroll+budget.monthlyReservedWages;
             Meter(limits,"Salaires engagés / plafond",cap>0?(float)used/cap:1f,Money(used)+" / "+Money(cap),cap>0&&used>cap?ToneRed:used>cap*FinanceWageAlert?ToneOrange:ToneLime).name="finance-wage-meter";
-            KeyValue(limits,"Trésorerie",Money(budget.cash));KeyValue(limits,"Réserve de fonctionnement",Money(budget.reserve));KeyValue(limits,"Achats déjà engagés",Money(budget.committedPurchases));
-            KeyValue(limits,"Obligations d’achat de prêts",Money(budget.loanObligations));KeyValue(limits,"Salaires actuels / mois",Money(budget.monthlyPayroll));KeyValue(limits,"Réservés aux arrivées signées / mois",Money(budget.monthlyReservedWages));
-            Text(limits,"Obligations d’achat de prêts déjà incluses dans les limites ci-dessus ; ne pas les déduire à nouveau.","footnote");
-            Text(limits,"La trésorerie n’est pas une autorisation de tout dépenser. Les deux plafonds s’appliquent ensemble ; ce bilan n’est pas une prévision complète de trésorerie.","footnote");
+            // Comptabilité détaillée repliée : l'état ouvert est mémorisé avec le défilement.
+            var detail=new Foldout{text="Détail des engagements",value=false,name="finance-budget-detail"};limits.Add(detail);
+            KeyValue(detail,"Trésorerie",Money(budget.cash));KeyValue(detail,"Réserve de fonctionnement",Money(budget.reserve));KeyValue(detail,"Achats déjà engagés",Money(budget.committedPurchases));
+            KeyValue(detail,"Obligations d’achat de prêts",Money(budget.loanObligations));KeyValue(detail,"Salaires actuels / mois",Money(budget.monthlyPayroll));KeyValue(detail,"Réservés aux arrivées signées / mois",Money(budget.monthlyReservedWages));
+            Text(detail,"Obligations d’achat de prêts déjà incluses dans les limites ci-dessus ; ne pas les déduire à nouveau.","footnote");
+            Text(detail,"La trésorerie n’est pas une autorisation de tout dépenser. Les deux plafonds s’appliquent ensemble ; ce bilan n’est pas une prévision complète de trésorerie.","footnote");
             FinanceTrendCard(aside);
             var employment=Career.AnnualEmploymentCosts(Database);var payroll=SectionCard(aside,"Le coût du personnel",name:"finance-payroll");
-            KeyValue(payroll,"Joueurs · brut / mois",Money(employment.playersGross/12));KeyValue(payroll,"Joueurs · cotisations projetées / mois",Money(employment.playerContributions/12));
-            KeyValue(payroll,"Staff sous contrat · brut / mois",Money(employment.staffGross/12));KeyValue(payroll,"Staff · cotisations projetées / mois",Money(employment.staffContributions/12));
-            KeyValue(payroll,"Autres personnels / mois",Money(employment.otherPersonnel/12));KeyValue(payroll,"Total personnel / mois",Money(employment.Total/12),ToneViolet);
-            Text(payroll,"Plafond des salaires bruts joueurs : "+Money(Core.Career.MonthlySalary(Career.WageBudget))+" / mois. Il tient compte des coûts employeur.","muted");
-            Text(payroll,Career.OperatingCostSource(Database),"footnote");
+            KeyValue(payroll,"Total personnel / mois",Money(employment.Total/12),ToneViolet);
+            var staffDetail=new Foldout{text="Détail du coût",value=false,name="finance-payroll-detail"};payroll.Add(staffDetail);
+            KeyValue(staffDetail,"Joueurs · brut / mois",Money(employment.playersGross/12));KeyValue(staffDetail,"Joueurs · cotisations projetées / mois",Money(employment.playerContributions/12));
+            KeyValue(staffDetail,"Staff sous contrat · brut / mois",Money(employment.staffGross/12));KeyValue(staffDetail,"Staff · cotisations projetées / mois",Money(employment.staffContributions/12));
+            KeyValue(staffDetail,"Autres personnels / mois",Money(employment.otherPersonnel/12));
+            Text(staffDetail,"Plafond des salaires bruts joueurs : "+Money(Core.Career.MonthlySalary(Career.WageBudget))+" / mois. Il tient compte des coûts employeur.","muted");
+            Text(staffDetail,Career.OperatingCostSource(Database),"footnote");
             return;}
-            if(financeTab=="Partenaires"){SponsorshipWorkspace(s);return;}
             // Comptabilité : flux et dette à droite (en haut en plié), journal des mouvements à gauche.
             var (journal,side)=SplitColumns(s,"finance-ledger-columns");if(compact)side.SendToBack();
             var recent=Career.life.ledger.Where(i=>i.day>Career.life.day-30&&i.day<=Career.life.day).ToArray();
@@ -297,6 +302,16 @@ namespace Touchline
             if(Career.life.ledger.Count==0)Text(ledger,"Aucun mouvement enregistré pour le moment. Les paiements et recettes apparaîtront ici au fil de la carrière.","empty-state");
             foreach(var item in Career.life.ledger.TakeLast(35).Reverse()){var row=Row(ledger,"tl-table-row");Text(row,Touchline.Core.Career.Epoch.AddDays(item.day).ToString("dd MMM",French),"tl-cell-date");Text(row,item.label,"tl-cell-grow");var amount=Text(row,Money(item.amount),"tl-kv-value");amount.AddToClassList(item.amount<0?"tl-text-red":"tl-text-lime");}
             Text(ledger,Career.life.financeSource,"footnote");
+        }
+        // Ce qui a changé ce mois-ci : flux des trente derniers jours, regroupés par nature (Core/FinanceMonth).
+        void FinanceMonthCard(VisualElement parent)
+        {
+            var month=FinanceMonth.Summarize(Career.life.ledger,Career.life.day);
+            var card=SectionCard(parent,"Ce qui a changé ce mois-ci",name:"finance-month");
+            if(month.moves.Count==0){Text(card,"Aucun mouvement sur les "+FinanceMonth.WindowDays+" derniers jours.","muted");return;}
+            KeyValue(card,"Solde des "+FinanceMonth.WindowDays+" derniers jours",(month.Net>0?"+":"")+Money(month.Net),month.Net<0?ToneRed:ToneLime,"finance-month-net");
+            KeyValue(card,"Encaissé / décaissé",Money(month.income)+" / "+Money(month.spent));
+            foreach(var move in month.moves)KeyValue(card,move.label+(move.count>1?" ("+move.count+")":""),(move.amount>0?"+":"")+Money(move.amount),move.amount<0?ToneRed:ToneLime).AddToClassList("finance-month-move");
         }
         const float FinanceFullHouse=.9f;   // part de remplissage considérée comme un stade plein (jauge citron)
         const float FinanceWageAlert=.9f;   // part du plafond salarial au-delà de laquelle la jauge passe à l'orange
