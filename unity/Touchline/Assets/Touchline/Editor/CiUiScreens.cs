@@ -103,6 +103,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-chance-review-",StringComparison.Ordinal))return BuildChanceReviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-memory-",StringComparison.Ordinal))return BuildScrollMemorySteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-effectif",StringComparison.Ordinal))return BuildEffectifSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal))return BuildRefonteSteps();
             if(Path.GetFileName(Output).StartsWith("ui-mercato",StringComparison.Ordinal))return BuildMercatoSteps();
             if(Path.GetFileName(Output).StartsWith("ui-recruitment-cache-",StringComparison.Ordinal))return BuildRecruitmentCacheSteps();
@@ -468,7 +469,7 @@ namespace Touchline.Editor
                 list.Add(()=>Call("Navigate","Statistiques"));list.Add(()=>Capture(screen.tag+"-ergo-statistiques"));
                 list.Add(()=>Call("Navigate","Club"));
                 list.Add(()=>App.PlayerProfile(playerId));
-                foreach(var tab in new[]{"Vue d’ensemble","Statistiques","Contrat","Sources"}){var t=tab;list.Add(()=>Click(t));list.Add(()=>Capture(screen.tag+"-ergo-profil-"+t.Replace(' ','-').Replace('’','-')));}
+                foreach(var tab in new[]{"overview","season","contract","sources"}){var t=tab;list.Add(()=>Click(t=="sources"?"profile-sources-link":"profile-tab-"+t));list.Add(()=>Capture(screen.tag+"-ergo-profil-"+t.Replace(' ','-').Replace('’','-')));}
             }
             return list;
         }
@@ -483,7 +484,7 @@ namespace Touchline.Editor
                 foreach(var tab in new[]{"Entraînement","Humeur","Presse","Contrats"}){var t=tab;list.Add(()=>Click("locker-tab-"+t));list.Add(()=>Capture(screen.tag+"-vestiaire-"+t));}
                 list.Add(()=>{Call("Navigate","Staff et délégation");});list.Add(()=>Capture(screen.tag+"-staff"));
                 list.Add(()=>{Call("Navigate","Club");App.PlayerProfile(playerId);});
-                list.Add(()=>Click("Progression"));list.Add(()=>Capture(screen.tag+"-profil-progression"));
+                list.Add(()=>Root.Q<ScrollView>("profile-body").ScrollTo(Root.Q("profile-progress")));list.Add(()=>Capture(screen.tag+"-profil-progression"));
             }
             audit.AppendLine("Vestiaire : quatre onglets, staff spécialisé, progression du profil, deux formats.");return list;
         }
