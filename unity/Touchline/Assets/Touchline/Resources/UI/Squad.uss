@@ -59,7 +59,8 @@
 .app.narrow .squad-row-copy { margin-right: 2px; }
 .app.narrow .squad-player-row .squad-fav { margin: 0; }
 /* Tableaux de la fiche : la colonne du libellé garde sa place, plus de texte à la verticale. */
-.app.narrow .player-profile .stat-cell { width: 27px; margin: 0; padding: 0; font-size: 12px; }
+.app.narrow .player-profile .stat-cell { width: 28px; margin: 0; padding: 0; font-size: 12px; white-space: nowrap; }
+.app.narrow .player-profile .stat-minutes { width: 38px; }
 .app.narrow .player-profile .stat-name { min-width: 72px; margin: 0; padding: 0; font-size: 12px; }
 .app.narrow .player-profile .unity-foldout__content { margin-left: 0; }
 .app.narrow .player-profile .unity-foldout__input { flex-shrink: 1; min-width: 0; }

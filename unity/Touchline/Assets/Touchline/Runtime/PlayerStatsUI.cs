@@ -16,7 +16,7 @@ namespace Touchline
         void StatRow(VisualElement table,string label,string[] cells,bool header=false)
         {
             var row=Row(table,"stat-row");if(header)row.AddToClassList("stat-head");
-            Text(row,label,"stat-name");foreach(var c in cells)Text(row,c,"stat-cell");
+            Text(row,label,"stat-name");for(int i=0;i<cells.Length;i++){var cell=Text(row,cells[i],"stat-cell");if(i==1)cell.AddToClassList("stat-minutes");}
         }
         // Colonnes : matchs, minutes, buts, passes décisives, passes clés, note, clean sheets (gardiens et défenseurs), jaunes/rouges.
         static readonly string[] StatColumns={"M","Min","B","PD","PC","Note","CS","J/R"};

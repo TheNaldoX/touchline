@@ -61,6 +61,9 @@ namespace Touchline.Editor
         {
             var thin=Root.Q("player-profile").Query<Label>(className:"stat-name").ToList().Where(l=>Visible(l)&&l.worldBound.height>0&&l.worldBound.width<60).Select(l=>l.text).ToList();
             if(thin.Count>0)throw new Exception(where+" : colonne écrasée "+string.Join(" | ",thin.Take(4)));
+            // En-têtes et chiffres tiennent sur une ligne.
+            var cut=Root.Q("player-profile").Query<Label>(className:"stat-cell").ToList().Where(l=>Visible(l)&&l.contentRect.width>1&&l.MeasureTextSize(l.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x>l.contentRect.width+1).Select(l=>l.text).Distinct().ToList();
+            if(cut.Count>0)throw new Exception(where+" : cellule trop étroite "+string.Join(" | ",cut.Take(6)));
         }
         static void CheckFiche(string where)
         {
