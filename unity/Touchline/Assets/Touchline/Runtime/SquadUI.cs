@@ -67,9 +67,10 @@ namespace Touchline
                 if(squadTwoPane&&visible.Count>0&&(squadSelected==null||!visible.Any(p=>p.id==squadSelected)))squadSelected=visible[0].id;
                 list.itemsSource=visible;list.Rebuild();if(detail!=null&&visible.Count>0)SquadDetail(detail,squadSelected);
             }
-            var reset=Button(filters,"Effacer",()=>{search="";squadPosition="Tous postes";squadGroup="Tous";squadSort="Sélection";squadDescending=false;desc.text="↑";searchField.SetValueWithoutNotify(search);position.SetValueWithoutNotify(squadPosition);group.SetValueWithoutNotify(squadGroup);sort.SetValueWithoutNotify(squadSort);Populate();});reset.name="squad-reset";reset.AddToClassList("squad-reset");
-            desc.clicked+=()=>{squadDescending=!squadDescending;desc.text=squadDescending?"↓":"↑";Populate();};
-            searchField.RegisterValueChangedCallback(e=>{search=e.newValue;Populate();});position.RegisterValueChangedCallback(e=>{squadPosition=e.newValue;Populate();});group.RegisterValueChangedCallback(e=>{squadGroup=e.newValue;Populate();});sort.RegisterValueChangedCallback(e=>{squadSort=e.newValue;Populate();});Populate();
+            void Requery(){ListToTop(list);Populate();}
+            var reset=Button(filters,"Effacer",()=>{search="";squadPosition="Tous postes";squadGroup="Tous";squadSort="Sélection";squadDescending=false;desc.text="↑";searchField.SetValueWithoutNotify(search);position.SetValueWithoutNotify(squadPosition);group.SetValueWithoutNotify(squadGroup);sort.SetValueWithoutNotify(squadSort);Requery();});reset.name="squad-reset";reset.AddToClassList("squad-reset");
+            desc.clicked+=()=>{squadDescending=!squadDescending;desc.text=squadDescending?"↓":"↑";Requery();};
+            searchField.RegisterValueChangedCallback(e=>{search=e.newValue;Requery();});position.RegisterValueChangedCallback(e=>{squadPosition=e.newValue;Requery();});group.RegisterValueChangedCallback(e=>{squadGroup=e.newValue;Requery();});sort.RegisterValueChangedCallback(e=>{squadSort=e.newValue;Requery();});Populate();
         }
         // Fiche résumée du panneau de droite (écran déplié) : l'essentiel et les actions fréquentes en une touche.
         void SquadDetail(VisualElement pane,string id)
