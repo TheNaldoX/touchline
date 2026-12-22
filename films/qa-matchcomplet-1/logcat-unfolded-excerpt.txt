@@ -1,0 +1,71 @@
+12-22 00:25:02.288   545   987 I am_proc_died: [0,1042,WebViewLoader-x86_64,-700,0]
+12-22 00:25:17.142   545   599 I am_kill : [0,3725,com.android.intentresolver,945,change com.android.intentresolver]
+12-22 00:25:17.166   545   599 I am_kill : [0,3797,com.android.nfc,925,change com.android.nfc]
+12-22 00:25:18.588   545   599 I am_kill : [0,2885,com.google.android.gm,0,change com.google.android.gm]
+12-22 00:25:21.251  2892  3474 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:21.251  2892  3474 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:25:21.868   545   573 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-22 00:25:22.213   545  2952 I ActivityManager: Process fr.personal.touchline.unity (pid 4210) has died: fg  TOP 
+12-22 00:25:22.214   545  2952 I am_proc_died: [0,4210,fr.personal.touchline.unity,0,2]
+12-22 00:25:23.827   545   599 I ActivityManager: Killing 4444:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-22 00:25:23.827   545   599 I am_kill : [0,4444,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-22 00:25:25.243  2892  3474 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:25.244  2892  3474 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:25:25.402   545  2894 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10132; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<d969880 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-22 00:25:25.419   545   574 I am_wtf  : [0,545,system_server,-1,ActivityManager,Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10132; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<d969880 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]]
+12-22 00:25:25.819  1140  1176 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:27.111  1140  1176 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:27.199  1140  1176 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:27.288  1140  1176 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:27.299  1140  1176 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:27.308  1140  1176 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:27.549  1178  1238 D ModelWriter: removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=2 removedPackages=[com.android.nfc] removedComponents=[]]
+12-22 00:25:28.018  1140  1176 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:28.865  2892  3690 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:28.865  2892  3690 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:25:30.962  4844  4985 I BugleDataModel: ForwardSyncBatchExecutor: Starting batch for messages. lowerBoundTimeMillis: -1, upperBoundTimeMillis: 1797899129787, maxMessagesToUpdate: 80, maxMessagesToScan: 4000, batchId: 6814f99a-b5c4-4bb9-b5d1-b73b40068a9e, syncId: 85396d19-dbb1-4588-9c5b-a01f27b2706d, bugle_conversation_matching: false, firstFullSyncStartTimestamp: 1797899129787, syncReason: 7
+12-22 00:25:30.987   545   994 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10130; uidState: CEM ; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-22 00:25:32.202  2892  3474 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:32.202  2892  3474 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:25:33.885  2892  3474 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:33.885  2892  3474 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:25:34.606  1583  4090 W libc    : Access denied finding property "ro.hardware.chipname"
+12-22 00:25:34.891  2892  3474 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:34.891  2892  3474 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:25:35.318   545   621 I ActivityManager: Process com.android.externalstorage (pid 2921) has died: cch+55 CEM 
+12-22 00:25:35.318   545   621 I am_proc_died: [0,2921,com.android.externalstorage,955,19]
+12-22 00:25:37.202  2892  3474 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:37.202  2892  3474 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:25:40.127  1140  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:40.161  1140  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:40.189  1140  1181 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:47.456  2892  3474 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:47.456  2892  3474 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:25:47.965   545   988 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10147; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-22 00:25:48.696  2892  2912 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:48.697  2892  2912 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:25:51.490   545   599 I ActivityManager: Killing 4558:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-22 00:25:51.490   545   599 I am_kill : [0,4558,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence]
+12-22 00:25:51.549  1140  1182 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:51.827   545   573 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-22 00:25:51.847  1140  1182 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:51.927  1140  1182 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:52.018  1140  1182 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:52.113  1140  1182 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:52.116  1140  1182 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-22 00:25:57.563  2892  2912 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:25:57.563  2892  2912 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:26:04.331   545   573 D AmbientContextManagerPerUserService: Trying to cancel the remote request. Reason: Service destroyed.
+12-22 00:26:06.586  2892  2912 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:26:06.586  2892  2912 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:26:07.122   545   622 I ActivityManager: Process com.google.android.gms (pid 1583) has died: fg  BTOP
+12-22 00:26:07.122   545   622 I am_proc_died: [0,1583,com.google.android.gms,0,3]
+12-22 00:26:07.165   545  1203 I ActivityManager: Process com.google.android.gms.persistent (pid 1519) has died: fg  BTOP
+12-22 00:26:07.165   545  1203 I am_proc_died: [0,1519,com.google.android.gms.persistent,0,3]
+12-22 00:26:09.796  2892  6000 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:26:09.796  2892  6000 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:26:14.969  2892  3690 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:26:14.969  2892  3690 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 00:26:15.234  6105  6208 W libc    : Access denied finding property "ro.hardware.chipname"
+12-22 00:26:16.748  2892  6000 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 00:26:16.748  2892  6000 W libc    : Access denied finding property "service.adb.tls.port"
