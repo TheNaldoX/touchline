@@ -1,0 +1,448 @@
+## deplie-budget · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 4 · textes 58 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit texte ×3 [unity-text-element.unity-label 10.1 sp] ex. « 20/04 »
+   petit texte ×4 [unity-text-element.unity-label 11.1 sp] ex. « limite : Trésorerie après engagements »
+
+## deplie-billetterie · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 19 · < 48 dp : 5 · textes 42 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Appliquer ce tarif » 749×45 dp
+
+## deplie-comptabilite · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 4 · textes 69 · < 12 sp : 3 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit texte ×3 [unity-text-element.unity-label 11.1 sp] ex. « 30 derniers jours »
+
+## deplie-partenaires · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 12 · textes 49 · < 12 sp : 2 · plus petit texte 11.1 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Tous » 64×47 dp
+   petit bouton ×1 « Face du maillot » 139×47 dp
+   petit bouton ×1 « Équipementier » 136×47 dp
+   petit bouton ×1 « Manche » 88×47 dp
+   petit bouton ×1 « Naming du stade » 153×47 dp
+   petit bouton ×1 « Panneaux LED et bannières » 229×47 dp
+   petit bouton ×1 « Short » 69×47 dp
+   petit bouton ×1 « Résilier (2,77 M€) » 424×45 dp
+   petit texte ×2 [unity-text-element.unity-label 11.1 sp] ex. « 2 emplacements sur 6 »
+   coupé « Short » x 906–974
+
+## deplie-partenaires-offre · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 27 · < 48 dp : 4 · textes 49 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+
+## deplie-comptabilite-retour · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 27 · < 48 dp : 4 · textes 49 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+
+## deplie-direction-conseil · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 21 · < 48 dp : 7 · textes 37 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 112×44 dp
+   petit bouton ×1 « Stade » 112×44 dp
+   petit bouton ×1 « Supporteurs » 123×44 dp
+   petit bouton ×1 « Revenus » 112×44 dp
+   petit bouton ×1 « Vie du club » 114×44 dp
+   petit bouton ×1 « Légendes » 111×44 dp
+   petit bouton ×1 « Réseau » 112×44 dp
+
+## deplie-direction-stade · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 20 · < 48 dp : 7 · textes 36 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 112×44 dp
+   petit bouton ×1 « Stade » 112×44 dp
+   petit bouton ×1 « Supporteurs » 123×44 dp
+   petit bouton ×1 « Revenus » 112×44 dp
+   petit bouton ×1 « Vie du club » 114×44 dp
+   petit bouton ×1 « Légendes » 111×44 dp
+   petit bouton ×1 « Réseau » 112×44 dp
+
+## deplie-direction-supporteurs · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 18 · < 48 dp : 7 · textes 35 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 112×44 dp
+   petit bouton ×1 « Stade » 112×44 dp
+   petit bouton ×1 « Supporteurs » 123×44 dp
+   petit bouton ×1 « Revenus » 112×44 dp
+   petit bouton ×1 « Vie du club » 114×44 dp
+   petit bouton ×1 « Légendes » 111×44 dp
+   petit bouton ×1 « Réseau » 112×44 dp
+
+## deplie-direction-club · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 21 · < 48 dp : 7 · textes 28 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 112×44 dp
+   petit bouton ×1 « Stade » 112×44 dp
+   petit bouton ×1 « Supporteurs » 123×44 dp
+   petit bouton ×1 « Revenus » 112×44 dp
+   petit bouton ×1 « Vie du club » 114×44 dp
+   petit bouton ×1 « Légendes » 111×44 dp
+   petit bouton ×1 « Réseau » 112×44 dp
+
+## deplie-direction-reseau · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 20 · < 48 dp : 7 · textes 29 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 112×44 dp
+   petit bouton ×1 « Stade » 112×44 dp
+   petit bouton ×1 « Supporteurs » 123×44 dp
+   petit bouton ×1 « Revenus » 112×44 dp
+   petit bouton ×1 « Vie du club » 114×44 dp
+   petit bouton ×1 « Légendes » 111×44 dp
+   petit bouton ×1 « Réseau » 112×44 dp
+
+## deplie-infrastructures · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 4 · textes 33 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×2 « Demander au propriétaire » 352×45 dp
+   petit bouton ×2 « Financer avec le club » 352×44 dp
+
+## plie-budget · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 4 · textes 50 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « limite : Trésorerie après engagements »
+   coupé « Comptabilité » x 307–427
+
+## plie-billetterie · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 5 · textes 41 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit bouton ×1 « Appliquer ce tarif » 314×44 dp
+   coupé « Comptabilité » x 307–427
+
+## plie-comptabilite · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 4 · textes 45 · < 12 sp : 3 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   petit texte ×3 [unity-text-element.unity-label 11.0 sp] ex. « 30 derniers jours »
+   coupé « Budget » x -15–65
+
+## plie-partenaires · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 30 · < 48 dp : 4 · textes 54 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   coupé « Comptabilité » x 307–427
+
+## plie-partenaires-offre · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 4 · textes 54 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   coupé « Comptabilité » x 307–427
+
+## plie-comptabilite-retour · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 4 · textes 54 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   petit bouton ×1 « Budget » 80×47 dp
+   petit bouton ×1 « Billetterie » 96×47 dp
+   petit bouton ×1 « Partenaires » 110×47 dp
+   petit bouton ×1 « Comptabilité » 120×47 dp
+   coupé « Comptabilité » x 307–427
+
+## plie-direction-conseil · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 7 · textes 30 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 122×44 dp
+   petit bouton ×1 « Stade » 122×44 dp
+   petit bouton ×1 « Supporteurs » 122×44 dp
+   petit bouton ×1 « Revenus » 122×44 dp
+   petit bouton ×1 « Vie du club » 122×44 dp
+   petit bouton ×1 « Légendes » 122×44 dp
+   petit bouton ×1 « Réseau » 370×44 dp
+
+## plie-direction-stade · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 7 · textes 31 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 122×44 dp
+   petit bouton ×1 « Stade » 122×44 dp
+   petit bouton ×1 « Supporteurs » 122×44 dp
+   petit bouton ×1 « Revenus » 122×44 dp
+   petit bouton ×1 « Vie du club » 122×44 dp
+   petit bouton ×1 « Légendes » 122×44 dp
+   petit bouton ×1 « Réseau » 370×44 dp
+
+## plie-direction-supporteurs · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 7 · textes 31 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 122×44 dp
+   petit bouton ×1 « Stade » 122×44 dp
+   petit bouton ×1 « Supporteurs » 122×44 dp
+   petit bouton ×1 « Revenus » 122×44 dp
+   petit bouton ×1 « Vie du club » 122×44 dp
+   petit bouton ×1 « Légendes » 122×44 dp
+   petit bouton ×1 « Réseau » 370×44 dp
+
+## plie-direction-club · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 7 · textes 29 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 122×44 dp
+   petit bouton ×1 « Stade » 122×44 dp
+   petit bouton ×1 « Supporteurs » 122×44 dp
+   petit bouton ×1 « Revenus » 122×44 dp
+   petit bouton ×1 « Vie du club » 122×44 dp
+   petit bouton ×1 « Légendes » 122×44 dp
+   petit bouton ×1 « Réseau » 370×44 dp
+
+## plie-direction-reseau · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 7 · textes 30 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 122×44 dp
+   petit bouton ×1 « Stade » 122×44 dp
+   petit bouton ×1 « Supporteurs » 122×44 dp
+   petit bouton ×1 « Revenus » 122×44 dp
+   petit bouton ×1 « Vie du club » 122×44 dp
+   petit bouton ×1 « Légendes » 122×44 dp
+   petit bouton ×1 « Réseau » 370×44 dp
+
+## plie-infrastructures · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 12 · < 48 dp : 3 · textes 26 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×2 « Demander au propriétaire » 314×44 dp
+   petit bouton ×1 « Financer avec le club » 314×44 dp
+
+## paysage-budget · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 15 · < 48 dp : 8 · textes 34 · < 12 sp : 29 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Budget » 61×35 dp
+   petit bouton ×1 « Billetterie » 74×35 dp
+   petit bouton ×1 « Partenaires » 85×35 dp
+   petit bouton ×1 « Comptabilité » 92×35 dp
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « 10,33 M€ »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Ce que vous pouvez engager »
+   petit texte ×4 [unity-text-element.unity-label 8.3 sp] ex. « limite : Trésorerie après engagements »
+   petit texte ×14 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-billetterie · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 18 · < 48 dp : 11 · textes 31 · < 12 sp : 25 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Budget » 61×35 dp
+   petit bouton ×1 « Billetterie » 74×35 dp
+   petit bouton ×1 « Partenaires » 85×35 dp
+   petit bouton ×1 « Comptabilité » 92×35 dp
+   petit bouton ×1 « Tarif actuel » 84×36 dp
+   petit bouton ×1 « -10 % » 56×36 dp
+   petit bouton ×1 « +10 % » 58×36 dp
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « Tarif actuel »
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Tarif actuel : 22 € · affluence estimée : 94 % … »
+   petit texte ×14 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-comptabilite · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 15 · < 48 dp : 8 · textes 28 · < 12 sp : 24 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Budget » 61×35 dp
+   petit bouton ×1 « Billetterie » 74×35 dp
+   petit bouton ×1 « Partenaires » 85×35 dp
+   petit bouton ×1 « Comptabilité » 92×35 dp
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « 2,50 M€ »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Flux des 30 derniers jours »
+   petit texte ×3 [unity-text-element.unity-label 8.3 sp] ex. « 30 derniers jours »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-partenaires · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 22 · textes 43 · < 12 sp : 31 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Budget » 61×35 dp
+   petit bouton ×1 « Billetterie » 74×35 dp
+   petit bouton ×1 « Partenaires » 85×35 dp
+   petit bouton ×1 « Comptabilité » 92×35 dp
+   petit bouton ×1 « 1 an » 57×39 dp
+   petit bouton ×1 « 2 ans » 57×39 dp
+   petit bouton ×1 « 3 ans » 57×39 dp
+   petit bouton ×1 « 4 ans » 57×39 dp
+   petit bouton ×1 « 5 ans » 57×39 dp
+   petit bouton ×2 « En euros » 68×36 dp
+   petit bouton ×2 « En % du montant annuel » 146×36 dp
+   petit bouton ×1 « Proposition » 85×36 dp
+   petit bouton ×1 « -10 % » 56×36 dp
+   petit bouton ×1 « +10 % » 58×36 dp
+   petit bouton ×1 « Aucun » 58×36 dp
+   petit bouton ×1 « Max » 48×36 dp
+   petit texte ×9 [unity-text-element.unity-button 10.5 sp] ex. « En euros »
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Durée du contrat »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-partenaires-offre · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 27 · < 48 dp : 20 · textes 43 · < 12 sp : 37 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Budget » 61×35 dp
+   petit bouton ×1 « Billetterie » 74×35 dp
+   petit bouton ×1 « Partenaires » 85×35 dp
+   petit bouton ×1 « Comptabilité » 92×35 dp
+   petit bouton ×2 « Proposition » 85×36 dp
+   petit bouton ×2 « -10 % » 56×36 dp
+   petit bouton ×2 « +10 % » 58×36 dp
+   petit bouton ×2 « Aucun » 58×36 dp
+   petit bouton ×2 « Max » 48×36 dp
+   petit bouton ×1 « En euros » 68×36 dp
+   petit bouton ×1 « En % du montant annuel » 146×36 dp
+   petit texte ×12 [unity-text-element.unity-button 10.5 sp] ex. « Proposition »
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « Bonus qualification européenne »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-comptabilite-retour · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 27 · < 48 dp : 20 · textes 43 · < 12 sp : 37 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Budget » 61×35 dp
+   petit bouton ×1 « Billetterie » 74×35 dp
+   petit bouton ×1 « Partenaires » 85×35 dp
+   petit bouton ×1 « Comptabilité » 92×35 dp
+   petit bouton ×2 « Proposition » 85×36 dp
+   petit bouton ×2 « -10 % » 56×36 dp
+   petit bouton ×2 « +10 % » 58×36 dp
+   petit bouton ×2 « Aucun » 58×36 dp
+   petit bouton ×2 « Max » 48×36 dp
+   petit bouton ×1 « En euros » 68×36 dp
+   petit bouton ×1 « En % du montant annuel » 146×36 dp
+   petit texte ×12 [unity-text-element.unity-button 10.5 sp] ex. « Proposition »
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « Bonus qualification européenne »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-direction-conseil · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 20 · < 48 dp : 13 · textes 27 · < 12 sp : 24 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Conseil » 121×33 dp
+   petit bouton ×1 « Stade » 121×33 dp
+   petit bouton ×1 « Supporteurs » 130×33 dp
+   petit bouton ×1 « Revenus » 121×33 dp
+   petit bouton ×1 « Vie du club » 123×33 dp
+   petit bouton ×1 « Légendes » 120×33 dp
+   petit bouton ×1 « Réseau » 121×33 dp
+   petit bouton ×2 « Devenir satellite » 830×36 dp
+   petit texte ×10 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Un satellite accueille vos jeunes en prêt. Vous… »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-direction-stade · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 18 · < 48 dp : 11 · textes 27 · < 12 sp : 23 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Conseil » 121×33 dp
+   petit bouton ×1 « Stade » 121×33 dp
+   petit bouton ×1 « Supporteurs » 130×33 dp
+   petit bouton ×1 « Revenus » 121×33 dp
+   petit bouton ×1 « Vie du club » 123×33 dp
+   petit bouton ×1 « Légendes » 120×33 dp
+   petit bouton ×1 « Réseau » 121×33 dp
+   petit texte ×8 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×14 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-direction-supporteurs · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 18 · < 48 dp : 11 · textes 27 · < 12 sp : 23 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Conseil » 121×33 dp
+   petit bouton ×1 « Stade » 121×33 dp
+   petit bouton ×1 « Supporteurs » 130×33 dp
+   petit bouton ×1 « Revenus » 121×33 dp
+   petit bouton ×1 « Vie du club » 123×33 dp
+   petit bouton ×1 « Légendes » 120×33 dp
+   petit bouton ×1 « Réseau » 121×33 dp
+   petit texte ×8 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×14 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-direction-club · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 20 · < 48 dp : 13 · textes 26 · < 12 sp : 22 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Conseil » 121×33 dp
+   petit bouton ×1 « Stade » 121×33 dp
+   petit bouton ×1 « Supporteurs » 130×33 dp
+   petit bouton ×1 « Revenus » 121×33 dp
+   petit bouton ×1 « Vie du club » 123×33 dp
+   petit bouton ×1 « Légendes » 120×33 dp
+   petit bouton ×1 « Réseau » 121×33 dp
+   petit bouton ×2 « Réserver » 830×36 dp
+   petit texte ×10 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « 3 matchs, 74,066 € par match joué, frais de 445… »
+   petit texte ×9 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-direction-reseau · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 20 · < 48 dp : 13 · textes 27 · < 12 sp : 24 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Conseil » 121×33 dp
+   petit bouton ×1 « Stade » 121×33 dp
+   petit bouton ×1 « Supporteurs » 130×33 dp
+   petit bouton ×1 « Revenus » 121×33 dp
+   petit bouton ×1 « Vie du club » 123×33 dp
+   petit bouton ×1 « Légendes » 120×33 dp
+   petit bouton ×1 « Réseau » 121×33 dp
+   petit bouton ×2 « Devenir satellite » 830×36 dp
+   petit texte ×10 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Un satellite accueille vos jeunes en prêt. Vous… »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-infrastructures · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 15 · < 48 dp : 8 · textes 29 · < 12 sp : 22 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×2 « Demander au propriétaire » 395×33 dp
+   petit bouton ×2 « Financer avec le club » 395×33 dp
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Trésorerie 10,33 M€ · Deux projets simultanés m… »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
