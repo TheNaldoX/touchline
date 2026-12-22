@@ -20,7 +20,7 @@ namespace Touchline
         void Awake()
         {
             Core.Career.YouthEngine=true;   // matchs U19 du club géré joués avec le vrai moteur
-            Instance=this;LogRing.Install();Application.targetFrameRate=60;Screen.sleepTimeout=SleepTimeout.NeverSleep;BatterySaver.Apply();gameObject.AddComponent<RenderBudget>();
+            Instance=this;LogRing.Install();Application.targetFrameRate=60;Screen.sleepTimeout=SleepTimeout.NeverSleep;BatterySaver.Apply();gameObject.AddComponent<RenderBudget>();gameObject.AddComponent<PerfMonitor>();
             Database=TouchlineCatalogue.Load();bootOverrides=OverridesStore.Json();OverridesStore.Apply(Database,bootOverrides);   // clubs créés visibles dans le choix du club
             Career=new Career();
             document=GetComponent<UIDocument>()??gameObject.AddComponent<UIDocument>();document.panelSettings=Instantiate(Resources.Load<PanelSettings>("TouchlinePanel"));ApplyViewport();root=document.rootVisualElement;

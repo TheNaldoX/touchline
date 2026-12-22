@@ -128,6 +128,7 @@ namespace Touchline
             tacticalMaterial=PlayerView.Material(new Color(.75f,.9f,.25f));tacticalLines=new LineRenderer[11];for(int i=0;i<11;i++){var marker=new GameObject("Tactical intention "+i);marker.transform.SetParent(world);var line=marker.AddComponent<LineRenderer>();line.sharedMaterial=tacticalMaterial;line.positionCount=2;line.widthMultiplier=.075f;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.enabled=false;tacticalLines[i]=line;}
             yield return null;BuildContactShadows();BuildGoalReplay();RenderBowlReflections();MatchCamera.enabled=true;Ready=true;
         }
+        int perfFrame;readonly float[] farDelta=new float[22];
         void Update()=>RenderFrame(Time.unscaledDeltaTime);
         // Explicit elapsed time also permits deterministic footage and replay
         // validation. Production calls this once per rendered frame.
@@ -135,13 +136,13 @@ namespace Touchline
         {
             if(Simulation==null||!Ready)return;
             if(float.IsNaN(frameDelta)||float.IsInfinity(frameDelta)||frameDelta<=0)return;
-            AdvanceAtmosphere(Mathf.Min(.1f,frameDelta));UpdateBowlProbes(frameDelta);
-            weatherView?.Advance(Mathf.Min(.1f,frameDelta));
+            long perfAtmosphere=PerfSections.Begin();AdvanceAtmosphere(Mathf.Min(.1f,frameDelta));UpdateBowlProbes(frameDelta);
+            weatherView?.Advance(Mathf.Min(.1f,frameDelta));PerfSections.End(PerfSections.Atmosphere,perfAtmosphere);
             if(GoalReplayActive){if(!Paused)AdvanceGoalReplay(frameDelta);else ReframeGoalReplayCamera();return;}
             if(CeremonyFrame(frameDelta))return; // sortie du tunnel, célébration, fin de match (MatchArenaCeremony)
             if(!Paused&&!QuietPresentation)renderBudget?.RecordMatchFrame(frameDelta,MatchCamera.targetTexture,Speed);
             frameDelta=Mathf.Min(.1f,frameDelta);
-            if(!Paused){Broadcast.Advance(frameDelta,Speed);if(Broadcast.PauseRequested)Paused=true;}else Broadcast.Refresh();
+            long perfSim=PerfSections.Begin();if(!Paused){Broadcast.Advance(frameDelta,Speed);if(Broadcast.PauseRequested)Paused=true;}else Broadcast.Refresh();PerfSections.End(PerfSections.Sim,perfSim);
             var m=Simulation.State;if(m.halfTime||m.finished)Paused=true;
             // Sauvegarde : sérialiser la carrière (plusieurs Mo) bloque le jeu une fraction de
             // seconde sur téléphone. On sauve aux arrêts (pause, mi-temps, fin de match), et en
@@ -163,7 +164,15 @@ namespace Touchline
             var exitPosition=showingExit?new Vector3(exitSample.pose.position.x,exitSample.pose.height,exitSample.pose.position.z):Vector3.zero;
             var goalPosition=showingGoal?new Vector3(goalPose.position.x,goalPose.height,goalPose.position.z):Vector3.zero;
             var lookAtBall=showingGoal?goalPosition:showingExit?exitPosition:KeeperBallPresentation.Position(Simulation.KeeperContact,m,alpha,release:Simulation.ReleaseContact,block:Simulation.ImpactContact);
-            for(int i=0;i<22;i++){bool visible=!m.actors[i].sentOff;if(players[i].gameObject.activeSelf!=visible)players[i].gameObject.SetActive(visible);if(!visible)continue;if(players[i].PlayerId!=m.actors[i].id)players[i].ChangeIdentity(database.Find(m.actors[i].id));var motion=PlayerMotionContext.From(m,m.actors[i],alpha,players[i].MotionStature);bool changed=poseCache.NeedsUpdate(i,m.actors[i],lookAtBall,motion);if(!Paused||changed){players[i].Render(m.actors[i],alpha,Paused||returning?1:frameDelta*Speed,lookAtBall,motion);PoseEvaluations++;}}
+            long perfPoses=PerfSections.Begin();perfFrame++;int perfVisible=0,perfLod0=0,perfLod1=0,perfLod2=0,perfPoseCount=0;
+            for(int i=0;i<22;i++){bool visible=!m.actors[i].sentOff;if(players[i].gameObject.activeSelf!=visible)players[i].gameObject.SetActive(visible);if(!visible)continue;if(players[i].PlayerId!=m.actors[i].id)players[i].ChangeIdentity(database.Find(m.actors[i].id));
+                perfVisible++;int lod=players[i].LodLevel;if(lod==0)perfLod0++;else if(lod==1)perfLod1++;else perfLod2++;
+                var motion=PlayerMotionContext.From(m,m.actors[i],alpha,players[i].MotionStature);bool changed=poseCache.NeedsUpdate(i,m.actors[i],lookAtBall,motion);
+                float step=Paused||returning?1:frameDelta*Speed;
+                // Cran de qualite 1+ : joueurs lointains (niveau de detail le plus bas, quelques pixels) animes une image sur deux ; le temps sauté est rattrape a l'image suivante.
+                if(!Paused&&!returning&&PlayerView.FarStride>1&&lod==PlayerView.LodLevels-1&&(perfFrame+i)%PlayerView.FarStride!=0){farDelta[i]+=step;continue;}
+                if(!Paused||changed){players[i].Render(m.actors[i],alpha,step+farDelta[i],lookAtBall,motion);farDelta[i]=0;PoseEvaluations++;perfPoseCount++;}}
+            PerfSections.PlayersVisible=perfVisible;PerfSections.Lod0=perfLod0;PerfSections.Lod1=perfLod1;PerfSections.Lod2=perfLod2;PerfSections.PoseUpdates=perfPoseCount;PerfSections.End(PerfSections.Poses,perfPoses);
             UpdateReferee(m,frameDelta*Speed,Paused||returning,lookAtBall);UpdateWarmup(frameDelta*Speed,Paused||returning,lookAtBall);
             if(showTactics)for(int i=0;i<11;i++){var aim=Simulation.MovementTarget(i);tacticalLines[i].SetPosition(0,players[i].transform.position+Vector3.up*.05f);tacticalLines[i].SetPosition(1,new Vector3(aim.x,.05f,aim.z));}
             Vector3? heldPosition=null;
@@ -186,7 +195,7 @@ namespace Touchline
             // Fast passes move the action window instead of pulling the camera
             // hundreds of metres away to retain its previous focus.
             if(!tactical){focus.x=Mathf.Clamp(focus.x,ball.position.x-20,ball.position.x+20);focus.z=Mathf.Clamp(focus.z,ball.position.z-13,ball.position.z+13);}
-            ReframeCamera(frameDelta);UpdateContactShadows();
+            long perfCamera=PerfSections.Begin();ReframeCamera(frameDelta);UpdateContactShadows();PerfSections.End(PerfSections.Camera,perfCamera);
             CaptureGoalReplay(m,alpha);
             if((Viewport==null||!Viewport.Bound)&&Input.GetMouseButtonDown(0))pointerStart=Input.mousePosition;
             if((Viewport==null||!Viewport.Bound)&&Input.GetMouseButtonUp(0)&&Vector2.Distance(pointerStart,Input.mousePosition)<8&&!TouchlineApp.Instance.PointerOverInterface(Input.mousePosition)){var ray=MatchCamera.ScreenPointToRay(Input.mousePosition);if(Physics.Raycast(ray,out var hit,250)){var view=hit.collider.GetComponentInParent<PlayerView>();if(view!=null){Paused=true;PlayerSelected?.Invoke(view.PlayerId);}}}
