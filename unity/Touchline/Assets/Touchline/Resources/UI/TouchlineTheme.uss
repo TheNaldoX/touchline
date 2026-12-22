@@ -411,8 +411,5 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .position-badge.position-more { background-color: var(--tl-control-strong); color: var(--tl-text); }
 
 .tac-head-more { flex-wrap: wrap; margin-top: 8px; }
-.tac-filter-row { flex-wrap: nowrap; flex-shrink: 0; align-items: center; }
-.tac-filter-row > .unity-text-field { flex-grow: 1; flex-shrink: 1; min-width: 0; }
-.tac-filter-row > .unity-toggle { flex-shrink: 0; }
 .tac-tight .tac-selected-head { flex-wrap: wrap; }
 .tac-tight .tac-selected-head > .tac-grow { flex-basis: 100%; }
