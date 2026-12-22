@@ -232,6 +232,7 @@ namespace Touchline.Core
             var targets=(world.developmentReferences??new List<ClubDevelopmentReference>()).GroupBy(r=>r.club).ToDictionary(g=>g.Key,g=>g.First().squadSize);
             var starters=new HashSet<string>(squads.Values.SelectMany(q=>q.OrderByDescending(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).Take(AiStarters)).Select(p=>p.id));
             var listed=new HashSet<string>();
+            foreach(var l in world.transferListings??new List<TransferListing>())if(l.Active&&!l.loan&&!l.human)listed.Add(l.player);   // liste des transferts persistante : cibles privilégiées
             // Announced departures (contract ending this summer, not renewed) no
             // longer count in a squad's size, for buyers as for sellers.
             var leaving=new HashSet<string>(world.contracts.Where(e=>e.aiRelease&&!e.IsLoan&&e.until<=life.day+21).Select(e=>e.player));
@@ -267,12 +268,12 @@ namespace Touchline.Core
                     if(candidate!=null)break;
                     }
                     if(candidate==null)break;
-                    string sellerId=candidate.team;long fee=(long)(candidate.value*(listed.Remove(candidate.id)?AiListedFeeShare:1.05)),wage=AiTransferWage(candidate,team,squad.Count==0?candidate.rating:(float)squad.Average(x=>x.rating),squad.Count(x=>x.rating>candidate.rating)),agentFee=ContractModel.AgentFee(wage,AiContractYears(candidate.age),candidate.rating,false);
+                    string sellerId=candidate.team;var listing=listed.Contains(candidate.id)?ListingFor(candidate.id):null;long fee=listing!=null?listing.asking:(long)(candidate.value*(listed.Remove(candidate.id)?AiListedFeeShare:1.05)),wage=AiTransferWage(candidate,team,squad.Count==0?candidate.rating:(float)squad.Average(x=>x.rating),squad.Count(x=>x.rating>candidate.rating)),agentFee=ContractModel.AgentFee(wage,AiContractYears(candidate.age),candidate.rating,false);
                     AiEntry(account,-fee,"Recrutement IA · "+candidate.name);AiEntry(accounts[sellerId],fee,"Vente IA · "+candidate.name);AiEntry(account,-agentFee,"Honoraires agent IA · "+candidate.name);
                     budget-=fee+agentFee;squads[sellerId].Remove(candidate);squad.Add(candidate);candidate.team=team.id;candidate.wage=wage;candidate.salarySource="Salaire négocié dans la simulation IA";
                     var contract=Contract(db,candidate.id);contract.club=team.id;contract.wage=wage;contract.until=life.day+365*3;contract.joined=life.day;contract.estimated=true;contract.parent=null;contract.aiRelease=false;contract.nextWage=0;contract.wageChangeDay=0;
                     {var extras=AiExtras(PlayerStats.Group(candidate.position),wage);contract.goalBonus=extras.goalBonus;contract.cleanSheetBonus=extras.cleanSheetBonus;contract.releaseClause=AiReleaseClauseFor(candidate,(float)squad.Average(x=>x.rating),MixedIdentity("clause/"+candidate.id+"/"+world.year));AiDepth().agentFeesPaid+=agentFee;}
-                    SavePlayer(candidate);protectedPlayers.Add(candidate.id);world.aiTransfers.Add(new AiTransferRecord{player=candidate.id,buyer=team.id,seller=sellerId,year=world.year,fee=fee,agentFee=agentFee,wage=wage});
+                    SavePlayer(candidate);protectedPlayers.Add(candidate.id);if(listing!=null){listed.Remove(candidate.id);listing.status=1;listing.buyer=team.id;listingVersion++;StatsFor(listing.window).sold++;listingEvent?.Invoke("sold",listing);}world.aiTransfers.Add(new AiTransferRecord{player=candidate.id,buyer=team.id,seller=sellerId,year=world.year,fee=fee,agentFee=agentFee,wage=wage});
                     // No hoarding: above its size, the buyer lists its weakest senior
                     // player of the same kind; a club processed later may buy him.
                     if(Active(squad)>target){var spare=squad.Where(p=>p!=candidate&&p.Goalkeeper==candidate.Goalkeeper&&p.age>AiListedMinAge&&!protectedPlayers.Contains(p.id)&&!listed.Contains(p.id)&&!leaving.Contains(p.id)).OrderBy(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).FirstOrDefault();if(spare!=null)listed.Add(spare.id);}

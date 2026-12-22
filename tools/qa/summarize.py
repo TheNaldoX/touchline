@@ -27,7 +27,7 @@ for pass_ in ('unfolded', 'folded'):
     res.append('Pires à-coups :')
     for l in [l for l in lines if 'TL_QA_TOP' in l]:
         d = kv(l); res.append(f"  t={d['t']}s {d['dt']} ctx={d['ctx']} gc={d['gcd']} alloc={d['alloc_kb']} Ko main={d['main']}")
-    for l in [l for l in lines if 'TL_QA_START' in l or 'TL_QA_ERROR' in l or 'TL_QA_REPORT' in l or 'TL_QA_PROFILER' in l]:
+    for l in [l for l in lines if 'TL_QA_START' in l or 'TL_QA_ERROR' in l or 'TL_QA_REPORT' in l or 'TL_QA_PROFILER' in l or 'TL_QA_BENCH' in l]:
         res.append('  ' + l.split('TL_QA_', 1)[1].strip())
     res.append('')
 if os.path.exists(os.path.join(out, 'result.txt')):

@@ -25,7 +25,10 @@ run_pass() { # nom taille densité taille-enregistrement secondes-de-match déla
   local start=$SECONDS result=timeout relaunched=0
   while [ $((SECONDS-start)) -lt "$limit" ]; do
     if grep -q "TL_QA_DONE" "$OUT/logcat-$pass.txt"; then result=$(grep -m1 "TL_QA_DONE" "$OUT/logcat-$pass.txt" | sed 's/.*TL_QA_DONE //'); break; fi
-    if [ $((SECONDS-start)) -gt 40 ] && [ -z "$(adb shell pidof "$PKG" | tr -d '\r')" ]; then result=crashed; break; fi
+    # Mort avant TL_QA_START (démarrage de l'émulateur, changement de taille) : une relance avant de conclure au plantage.
+    if [ $((SECONDS-start)) -gt 40 ] && [ -z "$(adb shell pidof "$PKG" | tr -d '\r')" ]; then
+      if [ $relaunched = 0 ] && ! grep -q "TL_QA_START" "$OUT/logcat-$pass.txt"; then relaunched=1; echo "$pass : processus mort avant TL_QA_START, relance" | tee -a "$OUT/result.txt"; adb shell "am start -n $ACT -e unity '$args' -e qa '$args'" >> "$OUT/start-$pass.txt" 2>&1; sleep 40; continue; fi
+      result=crashed; break; fi
     if [ $relaunched = 0 ] && [ $((SECONDS-start)) -gt 150 ] && ! grep -q "TL_QA_START" "$OUT/logcat-$pass.txt"; then relaunched=1; echo "$pass : pas de TL_QA_START après 150 s, relance" | tee -a "$OUT/result.txt"; adb shell am force-stop "$PKG"; sleep 2; adb shell "am start -n $ACT -e unity '$args' -e qa '$args'" >> "$OUT/start-$pass.txt" 2>&1; fi
     sleep 5
   done
@@ -39,7 +42,12 @@ run_pass() { # nom taille densité taille-enregistrement secondes-de-match déla
   sleep 2; kill "$watch" 2>/dev/null; kill "$logpid" 2>/dev/null
   adb shell am force-stop "$PKG"
 }
+if [ "$SCENARIO" = match ]; then # match complet (QaMatchScenario.cs) : deux mi-temps jouees en direct, beaucoup plus long
+  run_pass unfolded 720x616 140 720x616 "${QA_MATCH_SECONDS_FULL:-1500}" 2300
+  run_pass folded 302x772 140 302x772 120 1000
+else
 run_pass unfolded 720x616 140 720x616 "$SECS" 900
 run_pass folded 302x772 140 302x772 "$SECS_FOLDED" 600
+fi
 adb shell wm size reset; adb shell wm density reset
 kill $(jobs -p) 2>/dev/null; pkill -f "tail -n +1 -F" 2>/dev/null; pkill -f screenrecord 2>/dev/null; exit 0

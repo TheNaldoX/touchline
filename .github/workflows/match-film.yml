@@ -116,7 +116,7 @@ jobs:
           src="unity/Touchline/build/film/${{ steps.name.outputs.film }}"
           out="$RUNNER_TEMP/film/${{ steps.name.outputs.film }}"; mkdir -p "$out"
           ls -la "$src" | head -5
-          cp "$src"/*.png "$src"/*.txt "$out/" 2>/dev/null || true # captures d'interface (film/ui…)
+          cp "$src"/*.png "$src"/*.txt "$src"/*.jpg "$src"/*.md "$src"/*.tsv "$out/" 2>/dev/null || true # captures d'interface (film/ui…)
           # Générique TV (film/ui-tv…) : séquences d'images tv-*/frame-%04d.jpg -> MP4 30 i/s + planche.
           for d in "$src"/tv-*/; do [ -f "$d/frame-0000.jpg" ] || continue; c=$(basename "$d"); r=$(cat "$d/fps.txt" 2>/dev/null || echo 24)
             ffmpeg -v error -y -framerate "$r" -i "$d/frame-%04d.jpg" -c:v libx264 -pix_fmt yuv420p -crf 22 -preset veryfast "$out/$c.mp4"

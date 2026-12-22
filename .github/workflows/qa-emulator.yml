@@ -186,7 +186,7 @@ jobs:
           QA_MATCH_SECONDS: ${{ needs.meta.outputs.match_seconds }}
           QA_PROFILER: ${{ needs.meta.outputs.profiler == 'true' && '1' || '0' }}
           # Branche qa/selection… : parcours « match de sélection » (QaNationalScenario.cs) au lieu du parcours club.
-          QA_SCENARIO: ${{ contains(needs.meta.outputs.name, 'selection') && 'national' || contains(needs.meta.outputs.name, 'sponsor') && 'sponsors' || contains(needs.meta.outputs.name, 'refonte') && 'ui' || contains(needs.meta.outputs.name, 'saison') && 'saison' || '' }}
+          QA_SCENARIO: ${{ contains(needs.meta.outputs.name, 'selection') && 'national' || contains(needs.meta.outputs.name, 'sponsor') && 'sponsors' || contains(needs.meta.outputs.name, 'refonte') && 'ui' || contains(needs.meta.outputs.name, 'saison') && 'saison' || contains(needs.meta.outputs.name, 'matchcomplet') && 'match' || '' }}
         with:
           api-level: 34
           arch: x86_64
@@ -215,9 +215,19 @@ jobs:
           done
           for pass in unfolded folded; do
             ls shots/$pass-*.png >/dev/null 2>&1 || continue
-            montage -label '%t' $(ls shots/$pass-*.png | sort -V) -tile 5x -geometry 420x420+6+6 -pointsize 14 -background '#111' -fill white ../pub/$pass-screens-sheet.jpg || true
+            montage -label '%t' $(ls shots/$pass-*.png | sort -V | head -60) -tile 5x -geometry 420x420+6+6 -pointsize 14 -background '#111' -fill white ../pub/$pass-screens-sheet.jpg || true
           done
-          cp shots/*.png ../pub/ 2>/dev/null || true
+          # Parcours « match complet » : beaucoup de captures, donc planches par lots de 30 et images en JPEG (poids du depot).
+          if ls shots/*.png 2>/dev/null | head -80 | tail -1 | grep -q . && [ "$(ls shots/*.png | wc -l)" -gt 80 ]; then
+            for pass in unfolded folded; do
+              ls shots/$pass-*.png >/dev/null 2>&1 || continue
+              ls shots/$pass-*.png | sort -V > list-shots-$pass.txt; split -l 30 -d -a 2 list-shots-$pass.txt batch-$pass-
+              for b in batch-$pass-*; do montage -label '%t' $(cat $b) -tile 6x -geometry 330x330+4+4 -pointsize 12 -background '#111' -fill white ../pub/$pass-lot-${b##*-}.jpg || true; done
+            done
+            mkdir -p ../pub/jpg; for f in shots/*.png; do convert "$f" -quality 80 ../pub/jpg/$(basename "${f%.png}").jpg || true; done
+          else
+            cp shots/*.png ../pub/ 2>/dev/null || true
+          fi
           python3 ../tools/qa/summarize.py . > /dev/null || true
           cp metrics.txt device.txt result.txt install.txt ../pub/ 2>/dev/null || true
           for pass in unfolded folded; do
@@ -249,6 +259,6 @@ jobs:
           if git ls-remote --exit-code "$url" films >/dev/null 2>&1; then git clone -q --depth 1 --branch films "$url" "$pub"
           else git init -q "$pub" && git -C "$pub" checkout -q --orphan films && git -C "$pub" remote add origin "$url"; fi
           cd "$pub"; git config user.name "touchline-film-bot"; git config user.email "actions@users.noreply.github.com"
-          rm -rf "films/$name"; mkdir -p "films/$name"; cp "$GITHUB_WORKSPACE"/pub/* "films/$name/" 2>/dev/null || true
+          rm -rf "films/$name"; mkdir -p "films/$name"; cp -r "$GITHUB_WORKSPACE"/pub/* "films/$name/" 2>/dev/null || true
           git add -f "films/$name"; git commit -q -m "qa: $name (${GITHUB_SHA::7}, run ${GITHUB_RUN_ID})"
           for attempt in 1 2 3 4 5 6; do git push -q origin films && break; sleep $((attempt*5)); git pull -q --rebase origin films; done

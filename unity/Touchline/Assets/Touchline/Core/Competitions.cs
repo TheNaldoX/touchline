@@ -31,7 +31,7 @@ namespace Touchline.Core
         public List<PromotionPair> promotionPairs=new List<PromotionPair>();public List<SplitGroup> splits=new List<SplitGroup>();
         public List<PlayerData> rosterChanges=new List<PlayerData>();
         public List<ClubDevelopmentReference> developmentReferences=new List<ClubDevelopmentReference>();
-        public MatchLifeState matchLife=new MatchLifeState();public AiDepthState aiDepth=new AiDepthState();public List<AiClubAccount> aiAccounts=new List<AiClubAccount>();public List<AiTransferRecord> aiTransfers=new List<AiTransferRecord>();public bool initialAiEmployment;
+        public MatchLifeState matchLife=new MatchLifeState();public AiDepthState aiDepth=new AiDepthState();public List<AiClubAccount> aiAccounts=new List<AiClubAccount>();public List<AiTransferRecord> aiTransfers=new List<AiTransferRecord>();public List<TransferListing> transferListings=new List<TransferListing>();public List<ListingWindowStats> listingStats=new List<ListingWindowStats>();public List<string> listingDone=new List<string>();public bool initialAiEmployment;
         public List<Employment> contracts=new List<Employment>();public List<ScoutReport> reports=new List<ScoutReport>();
         public List<ScoutMission> scoutMissions=new List<ScoutMission>();
         public List<TransferOffer> offers=new List<TransferOffer>();public List<YouthPath> youth=new List<YouthPath>();
@@ -64,7 +64,7 @@ namespace Touchline.Core
             db.players=db.players.Select(p=>changed.TryGetValue(p.id,out var saved)?saved:p)
                 .Concat(changed.Values.Where(p=>!originalIds.Contains(p.id))).ToArray();
             foreach(var d in world.divisions)foreach(var id in d.clubs){var c=db.clubs.FirstOrDefault(x=>x.id==id);if(c!=null)c.league=d.id;}
-            AmateurClubs.Materialize(db,world.cups.SelectMany(c=>c.entrants).Concat(world.fixtures.SelectMany(f=>new[]{f.home,f.away})).Concat((world.history??new List<Fixture>()).SelectMany(f=>new[]{f.home,f.away})).Concat(world.honours.Select(h=>h.club)));
+            AmateurClubs.Materialize(db,world.cups.SelectMany(c=>c.entrants).Concat(world.fixtures.SelectMany(f=>new[]{f.home,f.away})).Concat((world.history??new List<Fixture>()).SelectMany(f=>new[]{f.home,f.away})).Concat(world.honours.Select(h=>h.club)).Concat(changed.Values.Select(p=>p.team)));
             foreach(var r in changedRevenues??new List<RevenueChange>()){var c=db.clubs.FirstOrDefault(x=>x.id==r.club);if(c!=null){c.annualRevenue=r.revenue;c.financeSource=r.baseRevenue>0?"Projection de carrière par division, ancrée aux recettes initiales":"Projection de carrière après changement de division";}}
         }
         public void EnsureWorld(Database db)

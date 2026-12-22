@@ -106,7 +106,7 @@ namespace Touchline
                 var row=new VisualElement();row.AddToClassList("recruit-hub-candidate");row.name="trialist-"+y.id;card.Add(row);
                 var title=Row(row,"recruit-hub-need-title");Text(title,y.name,"recruit-hub-player-name");
                 Text(title,y.status=="signed"?"Signé":y.status=="released"?"Remercié":"À l’essai","watch-badge").EnableInClassList("watch-badge-gem",y.status=="signed");
-                Text(row,y.age+" ans · "+FrenchFootballPositions.Label(y.role)+" · "+y.nationality+" · pied "+(y.foot=="Left"?"gauche":"droit"),"recruit-hub-detail");
+                Text(row,y.age+" ans · "+FrenchFootballPositions.Label(y.role)+" · "+Core.Career.NationLabel(y.nationality)+" · pied "+(y.foot=="Left"?"gauche":"droit"),"recruit-hub-detail");
                 Text(row,"Potentiel "+ClubRatingScale.Range(new ScoutRange{known=true,low=y.potentialLow,high=y.potentialHigh},baseline)+" · niveau actuel "+y.abilityLow+"–"+y.abilityHigh+" / 99","recruit-hub-assessment");
                 if(y.status!="trial")continue;
                 var actions=Row(row,"recruit-hub-actions");

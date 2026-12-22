@@ -64,6 +64,11 @@ namespace Touchline
         const float MoveBlendFrom=.25f,MoveBlendTo=1.3f;     // m/s : de l'arrêt à la course
         const float StrikeFadeOut=.40f;                        // s : le suivi du geste de frappe (jambe qui passe devant) finit avant le retour a la course
         const float ActionFadeIn=.10f,ActionFadeOut=.28f;     // s ; sortie plus longue (.22 : retour sec à la course après passe ou frappe)
+        // Passe courte (clip Soccer Pass), mesure strike-trace.txt du film perfcontour (30 i/s) : le pied n'atteignait le ballon qu'environ 2 images
+        // apres son depart (le pic de vitesse du pied, ClipContact, precede l'arrivee sur le ballon), puis la jambe restait tendue en l'air
+        // environ 0,3 s (accompagnement du clip, coupe par la fin de l'action). Avance du clip et retour a la course plus tot.
+        const float PassFollowStart=.26f,PassFollowEnd=.56f;    // s apres le debut du geste
+        static bool ShortPassClip(string clip)=>clip=="Soccer Pass"||clip=="Soccer Pass (miroir)";
         const float FallFadeIn=.55f; // s: a full-body drop needs longer than a foot delivery, including tall players at 30Hz.
         const float FallGroundFade=.30f,FallRecoveryFade=.35f; // s: matched outgoing/incoming fades; finish trip before the recovery slot is reused.
         const float LocomotionBlendRate=8f;                  // 1/s : lissage arrêt/course/conduite
@@ -326,6 +331,8 @@ namespace Touchline
                     if(actor.tackleWithdrawFrom>0){float withdrawal=Mathf.Min(actor.tackleWithdrawFrom,MatchSimulation.TackleRecovery*.35f);envelope*=Mathf.SmoothStep(0,1,remaining/Mathf.Max(.001f,withdrawal));}
                     actionWeights[i]=Mathf.Min(actionWeights[i],envelope);
                 }
+                if(i==activeAction&&actor.action=="kick"&&ShortPassClip(actionClip))
+                    actionWeights[i]=Mathf.Min(actionWeights[i],1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(PassFollowStart,PassFollowEnd,mecanimActionElapsed)));
                 if(i==activeAction&&actor.action=="slide"){
                     // Finish the captured grounded gesture before the physical
                     // recovery releases the player back into locomotion.
@@ -519,6 +526,17 @@ namespace Touchline
         bool turning;float turnFrom;int turnSlot=-1;
         // Clip du geste capturé en cours (null : déplacement seul) ; pour les films de contrôle.
         public string MecanimGestureClip=>mecanimActionKey;
+        // Films de controle : une entree par geste capture present dans le melangeur (vivant ou en fondu de sortie) :
+        // clip, duree du clip, instant de contact du clip, decalage clip-simulation, temps du geste, temps lu dans le clip, poids.
+        public string MecanimGestureTrace()
+        {
+            var text=new System.Text.StringBuilder();
+            for(int i=0;i<2;i++){
+                if(!actionPlayables[i].IsValid())continue;var clip=actionPlayables[i].GetAnimationClip();
+                text.Append(System.FormattableString.Invariant($"[{actionNames[i]}\t{clip.length:F3}\t{(ClipContact.TryGetValue(actionNames[i],out var c)?c:-1):F3}\t{(i==activeAction?mecanimActionContact:float.NaN):F3}\t{(i==activeAction?mecanimActionElapsed:float.NaN):F3}\t{actionPlayables[i].GetTime():F3}\t{actionWeights[i]:F2}\t{(actionLive[i]?"live":"out")}]"));
+            }
+            return text.ToString();
+        }
         public string MecanimIdleVariant=>IdleVariant(motionIdentity); // pour les films de contrôle
 
         // Diagnostic des tests de continuité (sortie TestContext) : état des couches qui déplacent les appuis.

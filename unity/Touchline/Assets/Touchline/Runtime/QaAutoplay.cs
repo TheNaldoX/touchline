@@ -104,6 +104,7 @@ namespace Touchline
             if(QaProbe.TextValue("-qa-scenario","")=="national"){yield return QaNationalRoutine(metrics,pass);yield break;} // parcours « sélection » (QaNationalScenario.cs)
             if(QaProbe.TextValue("-qa-scenario","")=="saison"){yield return QaSeasonRoutine(metrics,pass);yield break;} // parcours « histoire du club » (QaSeasonScenario.cs)
             if(QaProbe.TextValue("-qa-scenario","")=="sponsors"){yield return QaSponsorRoutine(metrics,pass);yield break;} // parcours « partenariats » (QaSponsorScenario.cs)
+            if(QaProbe.TextValue("-qa-scenario","")=="match"){yield return QaMatchRoutine(metrics,pass);yield break;} // parcours « match complet » (QaMatchScenario.cs)
             if(QaProbe.TextValue("-qa-scenario","")=="ui"){yield return QaInterfaceRoutine(metrics,pass);yield break;} // parcours « refonte » (QaInterfaceScenario.cs)
             foreach(var screen in new[]{"Effectif","Direction","Statistiques","Tactique","Calendrier"}){var target=screen;yield return QaScreen(target,()=>Navigate(target));}
             yield return QaScreen("Tactique-roles",()=>{tacticalTab="Rôles";Navigate("Tactique");});tacticalTab="Composition";
@@ -152,7 +153,7 @@ namespace Touchline
             QaProbe.Dynamic=null;
             QaProbe.Context="match-options";using(QaProbe.Stage("options.all"))MatchOptions();yield return new WaitForSecondsRealtime(QaSettle);for(int i=0;i<4;i++)yield return null;QaShot("match-options");CloseModal();
             QaProbe.Context="match-pause";arena.Paused=true;
-            metrics.Report(pass);
+            metrics.Report(pass);PerfMonitor.Instance?.WriteBenchmark(pass);
             yield return ReportProblemRoutine(false); // bundle seul : TL_QA_REPORT
             QaProbe.Context="share";ReportProblem();QaProbe.Mark("DONE","ok"); // la feuille de partage met le jeu en pause : le script la capture après DONE
         }

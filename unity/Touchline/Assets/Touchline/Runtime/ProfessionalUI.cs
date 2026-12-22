@@ -15,9 +15,9 @@ namespace Touchline
         void CalendarPage()=>CalendarWorkspace();
         void ClubProfile(string id)
         {
-            var panel=Modal(ClubName(id));var s=Scroll(panel);var data=Database.clubs.First(c=>c.id==id);ClubPhotoBanner(s,data);Text(s,"Recettes prévisionnelles de jeu : "+Money(data.annualRevenue),"muted");if(!string.IsNullOrEmpty(data.stadium))Text(s,"Stade : "+data.stadium+(data.stadiumCapacity>0?" · "+data.stadiumCapacity.ToString("N0",French)+" places annoncées":""));if(data.referenceRevenue>0){Text(s,"Revenus publiés "+data.referenceSeason+" : "+Money(data.referenceRevenue)+". Ce montant ne représente pas le budget de transferts.","muted");Text(s,data.referenceFinanceSource,"footnote");}if(!string.IsNullOrEmpty(data.sourceSeason))Text(s,"Effectif : "+data.sourceSeason,"muted");Text(s,data.financeSource??"Estimation de simulation","footnote");
+            var panel=Modal(ClubName(id));var s=Scroll(panel);var data=Database.clubs.First(c=>c.id==id);ClubPhotoBanner(s,data);Text(s,"Recettes prévisionnelles de jeu : "+Money(data.annualRevenue),"muted");if(!string.IsNullOrEmpty(data.stadium))Text(s,"Stade : "+data.stadium+(data.stadiumCapacity>0?" · "+data.stadiumCapacity.ToString("N0",French)+" places annoncées":""));if(data.referenceRevenue>0){Text(s,"Revenus publiés "+PublicSeason(data.referenceSeason)+" : "+Money(data.referenceRevenue)+". Ce montant ne représente pas le budget de transferts.","muted");Text(s,data.referenceFinanceSource,"footnote");}if(!string.IsNullOrEmpty(data.sourceSeason))Text(s,"Effectif : "+PublicSeason(data.sourceSeason),"muted");Text(s,data.financeSource??"Estimation de simulation","footnote");
             Button(s,"Sources et finances publiées",()=>ClubProvenancePanel(id)).name="club-sources";
-            Heading(s,"Palmarès de la carrière");var honours=Career.world.honours.Where(h=>h.club==id).Reverse();foreach(var h in honours)Text(s,h.year+" / "+(h.year+1)+" · "+Career.CompetitionName(Database,h.competition));if(!honours.Any())Text(s,"Aucun titre enregistré dans cette carrière. L’historique réel antérieur reste disponible dans l’ancienne version.","muted");
+            Heading(s,"Palmarès de la carrière");var honours=Career.world.honours.Where(h=>h.club==id).Reverse();foreach(var h in honours)Text(s,h.year+" / "+(h.year+1)+" · "+Career.CompetitionName(Database,h.competition));if(!honours.Any())Text(s,"Aucun titre enregistré dans cette carrière.","muted");
             Heading(s,"Effectif");foreach(var p in Database.Squad(id)){var row=Row(s,"list-row");Text(row,p.name+" · "+p.age+" ans · "+FrenchFootballPositions.Label(p.position));Button(row,"Fiche",()=>PlayerProfile(p.id,()=>ClubProfile(id),"Retour au club"));}
         }
         void ProfessionalMatchLobby()
@@ -37,6 +37,22 @@ namespace Touchline
         int LoanMaximumDays(Employment parent)=>Math.Min(365,Math.Max(0,parent.until-Career.life.day));
         int LoanDefaultDays(Employment parent)=>Math.Min(LoanMaximumDays(parent),Math.Max(28,Career.world.seasonEnd-Career.life.day));
         bool LoanDurationValid(Employment parent,int days)=>days>=28&&days<=LoanMaximumDays(parent);
+        // Durée d'un prêt : de 28 jours à l'échéance du contrat parent (365 au plus) ; puces 3 mois, 6 mois, 1 an quand elles tiennent.
+        NumberSpec LoanDaysSpec(Employment parent)
+        {
+            int max=LoanMaximumDays(parent);int top=max>=28?max:365;
+            var spec=NumberSpec.Days(28,top).Recommend(LoanDefaultDays(parent),"Par défaut");
+            foreach(var (label,days) in new[]{("3 mois",91),("6 mois",182),("1 an",365)})if(days<=top)spec.Preset(label,days);
+            return spec;
+        }
+        // Compare un montant saisi à la fourchette indicative de l'agent ; null sans fourchette.
+        string AgentRangeHint(long value,long low,long high,out string tone)
+        {
+            tone=null;if(high<=0)return null;string range=" ("+Money(low)+" à "+Money(high)+")";
+            if(value<low){tone="warn";return "Sous la fourchette indicative de l’agent"+range+".";}
+            if(value>high){tone="warn";return "Au-dessus de la fourchette indicative de l’agent"+range+".";}
+            tone="ok";return "Dans la fourchette indicative de l’agent"+range+".";
+        }
         string LoanDurationText(Employment parent,int days)
         {
             int maximum=LoanMaximumDays(parent);
@@ -60,45 +76,56 @@ namespace Touchline
             var contract=Career.Contract(Database,id);Text(s,"Échéance actuelle : "+Core.Career.Epoch.AddDays(contract.until).ToString("dd MMM yyyy",French)+(contract.estimated?" · estimation de jeu":""),"muted");
             var permanent=new TransferFormDraft{fee=own||p.team=="free"?0:normalPrevious?.fee??p.value,monthly=Core.Career.MonthlySalary(normalPrevious?.wage??(long)(p.wage*1.12f)),years=normalPrevious?.years??3,role=Array.IndexOf(PlayingTimeRoles.All,PlayingTimeRoles.Normalize(normalPrevious?.role??(own?contract.role:"rotation"))),bonus=normalPrevious?.bonus??0,clause=normalPrevious?.clause??0,precontract=normalPrevious?.precontract==true,upfront=normalPrevious?.terms?.upfrontPercent??100,instalments=normalPrevious?.terms?.instalments??0};
             var borrowed=new TransferFormDraft{fee=loanPrevious?.fee??loanRange.feeHigh,monthly=Core.Career.MonthlySalary(p.wage),years=loanPrevious?.years??3,role=Array.IndexOf(PlayingTimeRoles.All,PlayingTimeRoles.Normalize(loanPrevious?.role??"rotation")),bonus=loanPrevious?.bonus??0,clause=loanPrevious?.clause??0,share=loanPrevious?.terms?.loanWagePercent??100,days=loanPrevious?.terms!=null?loanPrevious.terms.loanEndDay-Career.life.day:LoanDefaultDays(contract),option=loanPrevious?.terms?.optionFee??0,obligation=loanPrevious?.terms?.obligationFee??0,appearances=loanPrevious?.terms?.obligationAppearances??0,recall=loanPrevious?.terms?.recall==true};
-            var fee=new LongField("Indemnité proposée (€)");fee.name="negotiation-fee";s.Add(fee);fee.SetEnabled(!own&&p.team!="free");
-            var wage=new LongField("Salaire mensuel proposé (€)");wage.name="negotiation-monthly-wage";s.Add(wage);var years=new IntegerField("Durée (années)");years.name="negotiation-years";s.Add(years);
+            // Champs de nombre (NumberField) : plafonds ronds autour de la valeur du joueur, repères de l'agent en puces.
+            long feeCap=NumberStepping.NiceCeiling(Math.Max(1000000L,Math.Max(p.value*3,Math.Max(permanent.fee,borrowed.fee)*2)));
+            long wageCap=NumberStepping.NiceCeiling(Math.Max(100000L,Math.Max(Core.Career.MonthlySalary(p.wage)*4,Math.Max(permanent.monthly,Core.Career.MonthlySalary(p.wage))*3)));
+            var feeSpec=NumberSpec.Euro(0,feeCap).Recommend(permanent.fee>0?permanent.fee:p.value,normalPrevious!=null?"Contre-offre":"Valeur estimée");if(Career.TransferBudget>0&&Career.TransferBudget<=feeCap)feeSpec.Preset("Mon budget",Career.TransferBudget);
+            var fee=new NumberField("Indemnité de transfert",feeSpec);fee.name="negotiation-fee";s.Add(fee);fee.SetEnabled(!own&&p.team!="free");
+            var wageSpec=NumberSpec.Euro(0,wageCap).Recommend(permanent.monthly>0?permanent.monthly:Core.Career.MonthlySalary(p.wage),normalPrevious!=null?"Contre-offre":"Proposition").Preset("Agent : bas",range.monthlyLow).Preset("Agent : haut",range.monthlyHigh).NoMax();
+            var wage=new NumberField("Salaire mensuel proposé",wageSpec);wage.name="negotiation-monthly-wage";s.Add(wage);
+            var years=new NumberField("Durée du contrat",NumberSpec.Years(1,5)).Segmented();years.name="negotiation-years";s.Add(years);
             var roleCard=new VisualElement();roleCard.AddToClassList("negotiation-role-card");agent.Add(roleCard);
             var role=new DropdownField("Temps de jeu promis",PlayingTimeRoles.All.Select(PlayingTimeRoles.Label).ToList(),2);role.name="negotiation-role";roleCard.Add(role);
             var roleDescription=Text(roleCard,"","notice");roleDescription.name="negotiation-role-description";
             var roleDetails=new Foldout{text="Avis détaillé de l’agent",value=false,name="negotiation-agent-details"};agent.Add(roleDetails);roleDetails.Add(agentMessage);roleDetails.Add(roleDescription);
-            Action refreshAgent=null;
+            Action refreshAgent=null,refreshCost=null;AgentEstimate lastEstimate=range;
             Action refreshRole=()=>{string promised=PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)];roleDescription.text=PlayingTimeRoles.Description(promised)+(promised=="youth"&&p.age>=24?" Ce statut est réservé aux joueurs de moins de 24 ans. Choisissez un autre engagement.":"");if(promised=="youth"&&p.age>=24)roleDetails.value=true;refreshAgent?.Invoke();};
             role.RegisterValueChangedCallback(_=>refreshRole());
             if(own)Text(roleCard,"Engagement actuel : "+PlayingTimeRoles.Label(contract.role),"muted").name="negotiation-current-role";
             Text(roleDetails,"Promesse suivie après signature : son utilisation et ses indisponibilités médicales comptent dans sa satisfaction.","footnote");
             var clauses=new Foldout{text="Primes et clauses",value=false,name="negotiation-extra-clauses"};s.Add(clauses);
-            var bonus=new LongField("Prime de présence (€)");bonus.name="negotiation-bonus";clauses.Add(bonus);var clause=new LongField("Clause libératoire (€), 0 = aucune");clause.name="negotiation-clause";clauses.Add(clause);
+            var bonus=new NumberField("Prime de présence (par apparition)",NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(100000L,Core.Career.MonthlySalary(p.wage)))).Zero("Aucune").NoMax());bonus.name="negotiation-bonus";clauses.Add(bonus);
+            var clause=new NumberField("Clause libératoire",NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(1000000L,p.value*5))).Zero("Aucune").Preset("Valeur du joueur",p.value).Preset("2 x sa valeur",p.value*2).NoRelative());clause.name="negotiation-clause";clauses.Add(clause);
             var pre=new Toggle("Précontrat : arrivée après le contrat actuel");pre.name="negotiation-precontract";s.Add(pre);pre.SetEnabled(Career.CanPrecontract(Database,id));
             var loan=new Toggle("Négocier un prêt");loan.name="negotiation-loan";s.Add(loan);loan.SetEnabled(!own&&p.team!="free"&&!contract.IsLoan&&LoanMaximumDays(contract)>=28);if(!own&&p.team!="free"&&!contract.IsLoan&&LoanMaximumDays(contract)<28)Text(s,LoanDurationText(contract,0),"notice").name="negotiation-loan-unavailable";
             var terms=new Foldout{text="Prêt : salaire, durée et achat",value=false};terms.name="negotiation-loan-terms";s.Add(terms);
-            var share=new IntegerField("Salaire pris en charge (%)");share.name="negotiation-loan-share";terms.Add(share);var days=new IntegerField("Durée du prêt (jours)");days.name="negotiation-loan-days";terms.Add(days);
-            var option=new LongField("Option d’achat (€), 0 = aucune");option.name="negotiation-loan-option";terms.Add(option);var obligation=new LongField("Obligation d’achat (€), 0 = aucune");obligation.name="negotiation-loan-obligation";terms.Add(obligation);var appearances=new IntegerField("Déclenchement après apparitions (0 = automatique)");appearances.name="negotiation-loan-appearances";terms.Add(appearances);var recall=new Toggle("Rappel possible pendant le mercato");recall.name="negotiation-loan-recall";terms.Add(recall);
-            var payments=new Foldout{text="Échelonnement de l’indemnité",value=false};s.Add(payments);var upfront=new IntegerField("Part payée immédiatement (%)");upfront.name="negotiation-upfront";payments.Add(upfront);var instalments=new IntegerField("Échéances trimestrielles (0 à 4)");instalments.name="negotiation-instalments";payments.Add(instalments);
+            var share=new NumberField("Part du salaire que vous payez",NumberSpec.Percent(0,100).Preset("Moitié",50).Preset("Tout",100));share.name="negotiation-loan-share";terms.Add(share);
+            var days=new NumberField("Durée du prêt",LoanDaysSpec(contract));days.name="negotiation-loan-days";terms.Add(days);
+            var option=new NumberField("Option d’achat",NumberSpec.Euro(0,feeCap).Zero("Aucune").Preset("Valeur du joueur",p.value).NoRelative());option.name="negotiation-loan-option";terms.Add(option);
+            var obligation=new NumberField("Obligation d’achat",NumberSpec.Euro(0,feeCap).Zero("Aucune").Preset("Valeur du joueur",p.value).NoRelative());obligation.name="negotiation-loan-obligation";terms.Add(obligation);
+            var appearances=new NumberField("Apparitions qui déclenchent l’obligation",NumberSpec.Count(0,50,"matchs").Zero("Automatique").NoMax());appearances.name="negotiation-loan-appearances";terms.Add(appearances);var recall=new Toggle("Rappel possible pendant le mercato");recall.name="negotiation-loan-recall";terms.Add(recall);
+            var payments=new Foldout{text="Échelonnement de l’indemnité",value=false};s.Add(payments);var upfront=new NumberField("Part payée à la signature",NumberSpec.Percent(0,100).Preset("Tout",100).Preset("Moitié",50));upfront.name="negotiation-upfront";payments.Add(upfront);var instalments=new NumberField("Échéances trimestrielles",NumberSpec.Count(0,4)).Segmented();instalments.name="negotiation-instalments";payments.Add(instalments);
             var endDate=Text(terms,"","muted");endDate.name="negotiation-loan-end-date";var contribution=Text(terms,"","notice");contribution.name="loan-monthly-contributions";bool loading=false;Button submit=null;
             Action refreshContribution=()=>{
                 contribution.style.display=loan.value?DisplayStyle.Flex:DisplayStyle.None;
-                endDate.text=LoanDurationText(contract,days.value);endDate.EnableInClassList("notice",!LoanDurationValid(contract,days.value));
-                bool valid=share.value>=0&&share.value<=100;submit?.SetEnabled(PlayerManagementAvailable&&(PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)]!="youth"||p.age<24)&&(!loan.value||(valid&&loan.enabledSelf&&LoanDurationValid(contract,days.value))));
+                endDate.text=LoanDurationText(contract,days.intValue);endDate.EnableInClassList("notice",!LoanDurationValid(contract,days.intValue));
+                bool valid=share.value>=0&&share.value<=100;submit?.SetEnabled(PlayerManagementAvailable&&(PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)]!="youth"||p.age<24)&&(!loan.value||(valid&&loan.enabledSelf&&LoanDurationValid(contract,days.intValue))));
                 if(!valid){contribution.text="Pourcentage invalide : indiquez une prise en charge entre 0 et 100 %. Aucun accord ne sera envoyé avec cette valeur.";return;}
                 long borrower=p.wage*share.value/100,owner=p.wage-borrower;contribution.text="Votre club : "+Money(Core.Career.MonthlySalary(borrower))+" / mois · "+ClubName(p.team)+" : "+Money(Core.Career.MonthlySalary(owner))+" / mois. Répartition du contrat parent, sans augmentation salariale.";
             };
             refreshAgent=()=>{
                 string promised=PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)];
-                var estimate=loan.value?loanRange:Career.PlayerAgent(Database,id,role:promised);agentMessage.text=estimate.message;
+                var estimate=loan.value?loanRange:Career.PlayerAgent(Database,id,role:promised);lastEstimate=estimate;agentMessage.text=estimate.message;
                 agentConditions.text="Indemnité indicative : "+Money(pre.value?0:estimate.feeLow)+" à "+Money(pre.value?0:estimate.feeHigh)+(loan.value?" · Contrat parent : "+Money(estimate.monthlyLow)+" / mois. Votre part se règle en pourcentage.":" · Salaire : "+Money(estimate.monthlyLow)+" à "+Money(estimate.monthlyHigh)+" / mois");
+                refreshCost?.Invoke();
                 if(agentInterest==null)return;
                 if(loan.value){agentInterest.text="Prêt : accord du club propriétaire et du joueur encore à obtenir. Salaire du contrat parent conservé.";return;}
                 var interest=Career.PlayerTransferInterest(Database,id,promised);agentInterest.text="Projet : "+PlayingTimeRoles.Label(promised)+" · "+interest.label+(interest.reasons.Count>0?" · "+string.Join(" ",interest.reasons):"");
             };
-            Action<TransferFormDraft> capture=d=>{d.fee=fee.value;d.monthly=wage.value;d.years=years.value;d.role=role.index;d.bonus=bonus.value;d.clause=clause.value;d.precontract=pre.value;d.share=share.value;d.days=days.value;d.option=option.value;d.obligation=obligation.value;d.appearances=appearances.value;d.recall=recall.value;d.upfront=upfront.value;d.instalments=instalments.value;};
+            Action<TransferFormDraft> capture=d=>{d.fee=fee.value;d.monthly=wage.value;d.years=years.intValue;d.role=role.index;d.bonus=bonus.value;d.clause=clause.value;d.precontract=pre.value;d.share=share.intValue;d.days=days.intValue;d.option=option.value;d.obligation=obligation.value;d.appearances=appearances.intValue;d.recall=recall.value;d.upfront=upfront.intValue;d.instalments=instalments.intValue;};
             Action<bool> restore=isLoan=>{
                 loading=true;var d=isLoan?borrowed:permanent;loan.SetValueWithoutNotify(isLoan);pre.SetValueWithoutNotify(!isLoan&&d.precontract);fee.SetValueWithoutNotify(d.fee);wage.SetValueWithoutNotify(isLoan?Core.Career.MonthlySalary(p.wage):d.monthly);years.SetValueWithoutNotify(d.years);role.SetValueWithoutNotify(role.choices[Mathf.Clamp(d.role,0,role.choices.Count-1)]);bonus.SetValueWithoutNotify(d.bonus);clause.SetValueWithoutNotify(d.clause);share.SetValueWithoutNotify(d.share);days.SetValueWithoutNotify(d.days);option.SetValueWithoutNotify(d.option);obligation.SetValueWithoutNotify(d.obligation);appearances.SetValueWithoutNotify(d.appearances);recall.SetValueWithoutNotify(d.recall);upfront.SetValueWithoutNotify(d.upfront);instalments.SetValueWithoutNotify(d.instalments);
-                wage.SetEnabled(!isLoan);wage.label=isLoan?"Salaire mensuel du contrat parent (€)":"Salaire mensuel proposé (€)";terms.SetEnabled(isLoan);terms.value=isLoan;terms.style.display=isLoan?DisplayStyle.Flex:DisplayStyle.None;payments.SetEnabled(!isLoan&&!pre.value);payments.style.display=!isLoan&&!own&&p.team!="free"?DisplayStyle.Flex:DisplayStyle.None;years.SetEnabled(!isLoan);clauses.value=d.bonus>0||d.clause>0;
+                wage.SetEnabled(!isLoan);wage.label=isLoan?"Salaire mensuel du contrat parent":"Salaire mensuel proposé";terms.SetEnabled(isLoan);terms.value=isLoan;terms.style.display=isLoan?DisplayStyle.Flex:DisplayStyle.None;payments.SetEnabled(!isLoan&&!pre.value);payments.style.display=!isLoan&&!own&&p.team!="free"?DisplayStyle.Flex:DisplayStyle.None;years.SetEnabled(!isLoan);clauses.value=d.bonus>0||d.clause>0;
                 loading=false;refreshContribution();refreshRole();
             };
             loan.RegisterValueChangedCallback(e=>{if(loading)return;capture(e.previousValue?borrowed:permanent);restore(e.newValue);});
@@ -113,11 +140,18 @@ namespace Touchline
             var footer=new VisualElement{name="negotiation-footer"};footer.AddToClassList("negotiation-footer");panel.Add(footer);var summary=Text(footer,"","muted");summary.name="negotiation-sticky-cost";
             costCard.style.paddingTop=costCard.style.paddingBottom=12;
             foreach(var label in new[]{costNow,costLater,costSalary,costClauses,costWarning}){label.style.marginTop=4;label.style.marginBottom=4;}
-            Action refreshCost=()=>{
+            refreshCost=()=>{
                 if(loading)return;
+                {
+                    string feeTone=null,wageTone=null;
+                    string feeHint=!pre.value&&fee.enabledSelf?AgentRangeHint(fee.value,lastEstimate.feeLow,lastEstimate.feeHigh,out feeTone):null;
+                    fee.SetHint(feeHint,feeTone);
+                    string wageHint=!loan.value?AgentRangeHint(wage.value,lastEstimate.monthlyLow,lastEstimate.monthlyHigh,out wageTone):"Salaire du contrat parent conservé : seule votre part se règle ci-dessous.";
+                    wage.SetHint(wageHint,wageTone);
+                }
                 try{
                     var quote=Career.PreviewTransferCost(Database,id,fee.value,loan.value?p.wage:Core.Career.WeeklySalary(wage.value),loan.value,pre.value,
-                        new MarketTerms{loanWagePercent=loan.value?share.value:100,loanEndDay=Career.life.day+days.value,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.value:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.value,instalments=loan.value||pre.value?0:instalments.value});
+                        new MarketTerms{loanWagePercent=loan.value?share.intValue:100,loanEndDay=Career.life.day+days.intValue,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.intValue:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.intValue,instalments=loan.value||pre.value?0:instalments.intValue});
                     costNow.text="À la signature : "+Money(quote.cashAtSignature)+" · dont agent "+Money(quote.agentFee);
                     summary.text=Money(quote.cashAtSignature)+" à signer · "+Money(quote.monthlyWage)+" / mois";
                     costLater.text="Indemnité totale : "+Money(quote.fee)+(quote.deferredFee>0?" · reste "+Money(quote.deferredFee)+" en "+quote.instalments+" échéances trimestrielles.":" · aucun paiement différé.");
@@ -131,7 +165,7 @@ namespace Touchline
             foreach(var field in new[]{share,days,appearances,upfront,instalments})field.RegisterValueChangedCallback(_=>refreshCost());
             foreach(var field in new[]{loan,pre,recall})field.RegisterValueChangedCallback(_=>refreshCost());
             void ShowError(string message){error.text=message+" Vos conditions sont conservées : corrigez-les puis renvoyez l’offre.";error.style.display=DisplayStyle.Flex;error.schedule.Execute(()=>{s.ScrollTo(error);error.Focus();});}
-            submit=Button(footer,"Envoyer à l’agent",()=>{error.style.display=DisplayStyle.None;RunDecision(()=>Career.ProposeTransfer(Database,id,fee.value,loan.value?p.wage:Core.Career.WeeklySalary(wage.value),years.value,PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)],loan.value,bonus.value,clause.value,new MarketTerms{loanWagePercent=loan.value?share.value:100,loanEndDay=Career.life.day+days.value,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.value:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.value,instalments=loan.value||pre.value?0:instalments.value},pre.value),ShowError);});submit.name="negotiation-send";submit.AddToClassList("primary");
+            submit=Button(footer,"Envoyer à l’agent",()=>{error.style.display=DisplayStyle.None;RunDecision(()=>Career.ProposeTransfer(Database,id,fee.value,loan.value?p.wage:Core.Career.WeeklySalary(wage.value),years.intValue,PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)],loan.value,bonus.value,clause.value,new MarketTerms{loanWagePercent=loan.value?share.intValue:100,loanEndDay=Career.life.day+days.intValue,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.intValue:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.intValue,instalments=loan.value||pre.value?0:instalments.intValue},pre.value),ShowError);});submit.name="negotiation-send";submit.AddToClassList("primary");
             restore(loanPrevious!=null);
             refreshCost();
         }
@@ -146,20 +180,21 @@ namespace Touchline
             var search=new TextField("Rechercher un club, pays ou ligue");search.name="outgoing-loan-search";s.Add(search);
             var opponent=new DropdownField("Club emprunteur",new List<string>{"Aucun club"},0);opponent.name="outgoing-loan-club";s.Add(opponent);
             var selection=Text(s,"","muted");selection.name="outgoing-loan-selection";var advice=Text(s,"","notice");advice.name="outgoing-loan-advice";
-            var wage=new IntegerField("Part salariale du club d’accueil (%)"){value=50};wage.name="outgoing-loan-share";s.Add(wage);
-            var fee=new LongField("Indemnité demandée (€)");fee.name="outgoing-loan-fee";s.Add(fee);var days=new IntegerField("Durée (jours)"){value=LoanDefaultDays(parent)};days.name="outgoing-loan-days";s.Add(days);
-            var option=new LongField("Option d’achat (€), 0 = aucune");option.name="outgoing-loan-option";s.Add(option);var obligation=new LongField("Obligation d’achat (€), 0 = aucune");obligation.name="outgoing-loan-obligation";s.Add(obligation);var count=new IntegerField("Apparitions déclenchant l’obligation (0 = automatique)");count.name="outgoing-loan-appearances";s.Add(count);var recall=new Toggle("Clause de rappel, incompatible avec obligation");recall.name="outgoing-loan-recall";s.Add(recall);
+            long loanValue=Database.Find(id).value;long loanCap=NumberStepping.NiceCeiling(Math.Max(1000000L,loanValue*3));
+            var wage=new NumberField("Part du salaire payée par le club d’accueil",NumberSpec.Percent(0,100).Preset("Moitié",50).Preset("Tout",100)){value=50};wage.name="outgoing-loan-share";s.Add(wage);
+            var fee=new NumberField("Indemnité demandée",NumberSpec.Euro(0,loanCap).Zero("Aucune").NoRelative());fee.name="outgoing-loan-fee";s.Add(fee);var days=new NumberField("Durée du prêt",LoanDaysSpec(parent)){value=LoanDefaultDays(parent)};days.name="outgoing-loan-days";s.Add(days);
+            var option=new NumberField("Option d’achat",NumberSpec.Euro(0,loanCap).Zero("Aucune").Preset("Valeur du joueur",loanValue).NoRelative());option.name="outgoing-loan-option";s.Add(option);var obligation=new NumberField("Obligation d’achat",NumberSpec.Euro(0,loanCap).Zero("Aucune").Preset("Valeur du joueur",loanValue).NoRelative());obligation.name="outgoing-loan-obligation";s.Add(obligation);var count=new NumberField("Apparitions qui déclenchent l’obligation",NumberSpec.Count(0,50,"matchs").Zero("Automatique").NoMax());count.name="outgoing-loan-appearances";s.Add(count);var recall=new Toggle("Clause de rappel, incompatible avec obligation");recall.name="outgoing-loan-recall";s.Add(recall);
             var duration=Text(s,"","muted");duration.name="outgoing-loan-end-date";var shareError=Text(s,"","notice");shareError.name="outgoing-loan-share-error";
             Text(s,"Recommandations selon ce joueur, ses postes, la concurrence et les moyens simulés du club. Les minutes sont une estimation par rencontre jouée, jamais une garantie de titularisation ou une révélation du potentiel.","footnote");
             string selected=null;bool loading=false;var reports=new List<LoanProspect>();var pickerIds=new List<string>();
-            MarketTerms Terms()=>new MarketTerms{loanWagePercent=wage.value,loanEndDay=Career.life.day+days.value,optionFee=option.value,obligationFee=obligation.value,obligationAppearances=count.value,recall=recall.value};
+            MarketTerms Terms()=>new MarketTerms{loanWagePercent=wage.intValue,loanEndDay=Career.life.day+days.intValue,optionFee=option.value,obligationFee=obligation.value,obligationAppearances=count.intValue,recall=recall.value};
             var submit=Button(s,"Soumettre le prêt",()=>RunDecision(()=>Career.ProposeOutgoingLoan(Database,id,selected,fee.value,Terms())));submit.name="outgoing-loan-send";
             var leagues=Database.leagues.ToDictionary(l=>l.id);
             string ClubLabel(LoanProspect report){leagues.TryGetValue(report.club.league??"",out var league);return report.club.name+" · "+(league?.country??"")+" · "+(league?.name??report.club.league);}
             Action updateAdvice=()=>{
                 var report=reports.FirstOrDefault(r=>r.club.id==selected);bool validShare=wage.value>=0&&wage.value<=100;
-                duration.text=LoanDurationText(parent,days.value);duration.EnableInClassList("notice",!LoanDurationValid(parent,days.value));shareError.style.display=validShare?DisplayStyle.None:DisplayStyle.Flex;shareError.text="Pourcentage invalide : indiquez une prise en charge entre 0 et 100 %.";
-                submit.SetEnabled(PlayerManagementAvailable&&!parent.IsLoan&&LoanDurationValid(parent,days.value)&&validShare&&report!=null);
+                duration.text=LoanDurationText(parent,days.intValue);duration.EnableInClassList("notice",!LoanDurationValid(parent,days.intValue));shareError.style.display=validShare?DisplayStyle.None:DisplayStyle.Flex;shareError.text="Pourcentage invalide : indiquez une prise en charge entre 0 et 100 %.";
+                submit.SetEnabled(PlayerManagementAvailable&&!parent.IsLoan&&LoanDurationValid(parent,days.intValue)&&validShare&&report!=null);
                 if(report==null){advice.text="Aucun club admissible avec au moins onze joueurs. Élargissez votre base de données.";return;}
                 advice.text="Poste envisagé : "+FrenchFootballPositions.Label(report.role)+" · "+report.competition+" joueur(s) déjà capables d’y évoluer. "+(report.levelCompatible?"Niveau compatible avec les critères du club.":"Écart de niveau : le club ou le joueur devrait refuser.")+"\n"+(report.affordable?"Coût proposé compatible avec l’enveloppe simulée.":"Coût ou obligation au-dessus des moyens estimés ; réduisez les conditions.")+"\n"+(report.calendarLoaded?"Temps de jeu projeté : environ "+report.estimatedMinutesPerMatch+" minutes par rencontre réellement jouée, sous réserve de disponibilité et de concurrence.":"Pas de rencontre programmée dans la durée proposée : aucune minute de match ne sera inventée pour la progression.");
             };
@@ -212,7 +247,11 @@ namespace Touchline
             var flows=SectionCard(side,"Flux des 30 derniers jours",name:"finance-flows");var flow=Row(flows,"tl-tile-grid");flow.AddToClassList("metric-grid");
             Tile(flow,"Encaissé",Money(recent.Where(i=>i.amount>0).Sum(i=>i.amount)),"30 derniers jours");Tile(flow,"Décaissé",Money(-recent.Where(i=>i.amount<0).Sum(i=>i.amount)),"30 derniers jours");
             long net=recent.Sum(i=>i.amount);Tile(flow,"Solde des flux",Money(net),"Hors solde de départ",warning:net<0);
-            if(w.debt>0){var repay=SectionCard(side,"Dette",name:"finance-debt");KeyValue(repay,"Dette restante",Money(w.debt),ToneOrange);var debt=new LongField("Rembourser (€)"){value=Math.Min(w.debt,Math.Max(0,Career.life.cash/10))};repay.Add(debt);Button(repay,"Rembourser la dette",()=>RunDecision(()=>Career.RepayDebt(debt.value))).AddToClassList("primary");}
+            if(w.debt>0){var repay=SectionCard(side,"Dette",name:"finance-debt");KeyValue(repay,"Dette restante",Money(w.debt),ToneOrange);long payable=Math.Min(w.debt,Math.Max(0,Career.life.cash));long suggested=Math.Min(w.debt,Math.Max(0,Career.life.cash/10));
+                var debt=new NumberField("Montant à rembourser",NumberSpec.Euro(0,Math.Max(1,w.debt)).Recommend(suggested,"10 % de la trésorerie").Preset("Tout ce qui est possible",payable).NoRelative()){value=suggested,name="finance-debt-amount"};repay.Add(debt);
+                void DebtHint(){long left=Career.life.cash-debt.value;debt.SetHint("Trésorerie après remboursement : "+Money(left)+" · dette restante : "+Money(Math.Max(0,w.debt-debt.value))+".",left<0?"bad":left<Career.life.cash/10?"warn":null);}
+                debt.RegisterValueChangedCallback(_=>DebtHint());DebtHint();
+                Button(repay,"Rembourser la dette",()=>RunDecision(()=>Career.RepayDebt(debt.value))).AddToClassList("primary");}
             FinanceTrendCard(side);
             var ledger=SectionCard(journal,"Mouvements comptables",name:"finance-ledger");
             if(Career.life.ledger.Count==0)Text(ledger,"Aucun mouvement enregistré pour le moment. Les paiements et recettes apparaîtront ici au fil de la carrière.","empty-state");
@@ -241,12 +280,12 @@ namespace Touchline
             var card=Card(s);Text(card,"Le stade et ses supporters","section-title");
             Text(card,"Tarif actuel : "+Career.world.ticket+" € · affluence estimée : "+(Career.Occupancy*100).ToString("0")+" % · recette nette : "+Money(Career.GateIncome()),"muted");
             Meter(card,"Affluence estimée",Career.Occupancy,(Career.Occupancy*100).ToString("0")+" %",Career.Occupancy>=FinanceFullHouse?ToneLime:ToneBlue).name="finance-occupancy";
-            var price=new IntegerField("Nouveau prix moyen (€)"){value=Career.world.ticket,name="finance-ticket-price"};card.Add(price);
+            var price=new NumberField("Nouveau prix moyen du billet",NumberSpec.Euro(5,250).WithStep(1).Recommend(Career.world.ticket,"Tarif actuel").NoMax()){value=Career.world.ticket,name="finance-ticket-price"};card.Add(price);
             var preview=Text(card,"","section-title");preview.name="finance-ticket-preview";var effect=Text(card,"","muted");effect.name="finance-ticket-effect";
-            var timing=Text(card,"","muted");var apply=PlayerManagementButton(card,"Appliquer ce tarif",()=>RunDecision(()=>Career.SetTicketPrice(price.value)));apply.name="finance-ticket-apply";apply.AddToClassList("primary");
+            var timing=Text(card,"","muted");var apply=PlayerManagementButton(card,"Appliquer ce tarif",()=>RunDecision(()=>Career.SetTicketPrice(price.intValue)));apply.name="finance-ticket-apply";apply.AddToClassList("primary");
             void Refresh(){
                 if(price.value<5||price.value>250){preview.text="Choisissez un prix de 5 à 250 €.";effect.text="";timing.text="";apply.SetEnabled(false);return;}
-                var f=Career.PreviewTicketPrice(price.value);preview.text="Aperçu : "+(f.occupancy*100).ToString("0")+" % de remplissage · "+Money(f.netIncome)+" nets / rencontre";
+                var f=Career.PreviewTicketPrice(price.intValue);preview.text="Aperçu : "+(f.occupancy*100).ToString("0")+" % de remplissage · "+Money(f.netIncome)+" nets / rencontre";
                 effect.text=f.supporterTrustChange<0?"Hausse supérieure à 25 % : confiance des supporters "+f.supporterTrustChange.ToString("0")+" points. Cet effet est inclus dans l’aperçu.":"Pas de baisse immédiate de confiance liée à ce changement.";
                 bool ready=f.availableDay<=Career.life.day;timing.text=ready?"Tarif modifiable aujourd’hui. Aucun changement avant confirmation.":"Prochain changement possible le "+Core.Career.Epoch.AddDays(f.availableDay).ToString("dd MMM yyyy",French)+".";
                 apply.SetEnabled(PlayerManagementAvailable&&ready&&price.value!=Career.world.ticket);
@@ -266,7 +305,9 @@ namespace Touchline
         void SettingsPage()=>SettingsControls(Scroll(content),false);
         void SettingsControls(VisualElement s,bool fromLaunch)
         {
-            Heading(s,"Votre expérience");var budget=GetComponent<RenderBudget>();var quality=new DropdownField("Rendu 3D",new List<string>{"Économie · 30 images/s","Équilibré · 60 images/s","Qualité · 60 images/s"},PlayerPrefs.GetInt("render-quality",1));s.Add(quality);quality.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("render-quality",quality.index);budget.SetQuality(quality.index);var label=s.Q<Label>("match-performance-summary");if(label!=null)label.text=MatchPerformanceText();});
+            Heading(s,"Votre expérience");var budget=GetComponent<RenderBudget>();var quality=new DropdownField("Rendu 3D",new List<string>{"Auto · s'adapte à l'appareil","Performance · 30 images/s","Équilibré · 60 images/s","Qualité · 60 images/s"},RenderBudget.ProfileIndex);quality.name="settings-render-profile";s.Add(quality);quality.RegisterValueChangedCallback(e=>{budget.SetProfile(quality.index);var label=s.Q<Label>("match-performance-summary");if(label!=null)label.text=MatchPerformanceText();});
+            Text(s,"Auto choisit le niveau selon l'appareil et baisse seul les ombres, l'antialiasing et le post-traitement si le match n'est pas fluide.","muted");
+            var perfOverlay=new Toggle("Afficher les mesures de fluidité (FPS, ms CPU/GPU, appels de rendu)"){value=PlayerPrefs.GetInt(PerfMonitor.PreferenceKey,0)==1};perfOverlay.name="settings-perf-overlay";s.Add(perfOverlay);perfOverlay.RegisterValueChangedCallback(e=>PerfMonitor.SetPreference(e.newValue));
             var weatherEffects=new Toggle("Météo visible dans le match (pluie, ciel couvert)"){value=MatchWeatherView.Enabled};weatherEffects.name="settings-weather-effects";s.Add(weatherEffects);weatherEffects.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,e.newValue?1:0);PlayerPrefs.Save();}); // pris en compte au prochain match
             var immersion=new Toggle("Immersion d’avant-match (caméra bord terrain, interview, vestiaire)"){value=ImmersionEnabled};immersion.name="settings-immersion";s.Add(immersion);immersion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(ImmersionPreferenceKey,e.newValue?1:0);PlayerPrefs.Save();});
             Button(s,"Pack de logos (habillage TV)",LogoPackScreen).name="settings-logo-pack";
@@ -276,10 +317,10 @@ namespace Touchline
             interfaceScale.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("interface-size",interfaceScale.index);PlayerPrefs.Save();});
             Text(s,"L’interface s’adapte à l’écran ouvert ou fermé. Ce réglage change les textes et les commandes, indépendamment de la qualité 3D.","muted");
             var motion=new Toggle("Réduire les animations de l’interface"){value=!MotionEnabled};s.Add(motion);motion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("reduce-motion",e.newValue?1:0);PlayerPrefs.Save();root.EnableInClassList("reduce-motion",e.newValue);});
-            var volume=new Slider("Volume des hymnes",0,1){value=PlayerPrefs.GetFloat("music-volume",.55f)};s.Add(volume);volume.RegisterValueChangedCallback(e=>{PlayerPrefs.SetFloat("music-volume",e.newValue);if(anthem!=null)anthem.volume=e.newValue;});
+            var volume=new NumberField("Volume des hymnes",NumberSpec.Percent(0,100).WithStep(5).Zero("Muet")){value=Mathf.RoundToInt(PlayerPrefs.GetFloat("music-volume",.55f)*100f),name="settings-music-volume"};s.Add(volume);volume.RegisterValueChangedCallback(e=>{float level=Mathf.Clamp01(e.newValue/100f);PlayerPrefs.SetFloat("music-volume",level);if(anthem!=null)anthem.volume=level;});
             AudioSettingsControls(s);
             NotificationSettings(s);
-            Heading(s,"Dernières images en match");Text(s,MatchPerformanceText()).name="match-performance-summary";Text(s,"Les pauses et les menus ne remplacent pas cette mesure. Changer de qualité ou lancer un nouveau match réinitialise l’échantillon.","muted");Button(s,"Copier le diagnostic",()=>{GUIUtility.systemCopyBuffer=MatchDiagnostic;Message("Diagnostic copié.");});Button(s,"Exporter le diagnostic",()=>{var path=System.IO.Path.Combine(Application.persistentDataPath,"performance.txt");System.IO.File.WriteAllText(path,MatchDiagnostic);Message("Diagnostic enregistré : "+path);});Button(s,"Signaler un problème",ReportProblem).name="report-problem";
+            Heading(s,"Dernières images en match");Text(s,MatchPerformanceText()).name="match-performance-summary";Text(s,"Les pauses et les menus ne remplacent pas cette mesure. Changer de qualité ou lancer un nouveau match réinitialise l’échantillon.","muted");Button(s,"Copier le diagnostic",()=>{GUIUtility.systemCopyBuffer=MatchDiagnostic;Message("Diagnostic copié.");});Button(s,"Exporter le diagnostic",()=>{var path=System.IO.Path.Combine(Application.persistentDataPath,"performance.txt");System.IO.File.WriteAllText(path,MatchDiagnostic);Message("Diagnostic enregistré : "+path);});Button(s,"Copier le journal de mesures",()=>{GUIUtility.systemCopyBuffer=PerfMonitor.ReadJournal();Message("Journal copié ("+PerfMonitor.JournalPath+"). Activez d’abord l’affichage des mesures puis jouez un match.");}).name="perf-journal-copy";Button(s,"Signaler un problème",ReportProblem).name="report-problem";
             if(!fromLaunch){
                 Heading(s,"Votre carrière");var actions=Row(s);
                 Button(actions,"Sauvegarder maintenant",()=>{Save();Message(lastCareerSaveSucceeded?"Votre carrière est enregistrée.":"La sauvegarde a échoué. Votre partie reste ouverte.");}).name="manager-save-now";

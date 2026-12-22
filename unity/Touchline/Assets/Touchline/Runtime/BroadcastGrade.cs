@@ -55,6 +55,7 @@ namespace Touchline
             grade.profile=Profile(night);grade.volume=go.AddComponent<Volume>();grade.volume.isGlobal=true;grade.volume.sharedProfile=grade.profile;
             grade.Apply();return grade;
         }
+        public static bool ForceOff; // gouverneur de qualite (RenderBudget) : plus de post-traitement
         public static bool Enabled(int quality)=>quality>LowQuality;
         // Résumé du profil (tests sans référence à URP) : tonemapping ACES, profondeur de champ active, bloom actif hors qualité haute (soir seulement).
         public static (bool aces,bool depthOfField,bool bloom) Describe(bool night)
@@ -99,7 +100,7 @@ namespace Touchline
         public void ReplayFocus()=>Focus(ReplayFocusStart,ReplayFocusEnd);
         void Apply()
         {
-            int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality);
+            int quality=PlayerPrefs.GetInt(QualityKey,1);bool on=Enabled(quality)&&!ForceOff;
             RendererFeatureSwitch.SetSsao(RendererFeatureSwitch.SsaoWanted(quality)&&Enabled(quality));
             if(!loggedSsao){loggedSsao=true;Debug.Log("TL_SSAO quality="+quality+" available="+RendererFeatureSwitch.Available+" active="+RendererFeatureSwitch.SsaoActive);}
             if(profile!=null&&profile.TryGet<MotionBlur>(out var motion)){float want=MotionBlurWanted(quality)&&cutFrames<=0?MotionBlurIntensity:0;if(motion.intensity.value!=want)motion.intensity.Override(want);}

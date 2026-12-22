@@ -75,13 +75,18 @@ namespace Touchline.Core
         void ResolveLoans(Database db)
         {
             ReviewOutgoingLoanAppearances(db);
-            foreach(var c in world.contracts.Where(c=>c.IsLoan&&c.loanUntil<=life.day).ToArray()){
-                var p=db.Find(c.player);if(p==null){ForgetLoanPlayerHistory(c.parent,c.player);CloseRetiredLoan(c);continue;}if(p.team=="retired"||c.retirement>=0&&c.retirement<=life.day){RetireEmployment(db,p,c,true);continue;}var terms=c.terms??new MarketTerms();string owner=c.parent,borrower=c.club;BeforeFinancialTermsChange(db,owner,borrower);bool owned=c.parent==club,borrowed=c.club==club;int appearances=borrowed?(life.players.FirstOrDefault(x=>x.id==p.id)?.appearances??0)-c.appearancesAtSigning:c.loanAppearanceTracking?Math.Max(0,(world.youth.FirstOrDefault(y=>y.player==p.id)?.loanAppearances??0)-c.appearancesAtSigning):0;
+            var due=world.contracts.Where(c=>c.IsLoan&&c.loanUntil<=life.day).ToArray();if(due.Length==0)return;
+            // Les comptes des clubs concernés sont figés puis recalculés une seule fois (des centaines de prêts IA rentrent le même jour).
+            // Un prêt d'un joueur disparu ou retraité se clôt sans toucher les comptes.
+            var affected=due.Where(c=>{var x=db.Find(c.player);return x!=null&&x.team!="retired"&&!(c.retirement>=0&&c.retirement<=life.day)&&(c.club==club||c.parent==club||!IsListingLoan(c));}).SelectMany(c=>new[]{c.parent,c.club}).Where(id=>id!=null).Distinct().ToArray();BeforeFinancialTermsChange(db,affected);
+            foreach(var c in due){
+                var p=db.Find(c.player);if(p==null){ForgetLoanPlayerHistory(c.parent,c.player);CloseRetiredLoan(c);continue;}if(p.team=="retired"||c.retirement>=0&&c.retirement<=life.day){RetireEmployment(db,p,c,true);continue;}var terms=c.terms??new MarketTerms();string owner=c.parent,borrower=c.club;bool owned=c.parent==club,borrowed=c.club==club;int appearances=borrowed?(life.players.FirstOrDefault(x=>x.id==p.id)?.appearances??0)-c.appearancesAtSigning:c.loanAppearanceTracking?Math.Max(0,(world.youth.FirstOrDefault(y=>y.player==p.id)?.loanAppearances??0)-c.appearancesAtSigning):0;
                 bool purchase=terms.obligationFee>0&&(terms.obligationAppearances==0||appearances>=terms.obligationAppearances);
-                if(purchase){SettleSignedPrincipal(db,borrower,owner,terms.obligationFee,"Obligation d’achat • "+p.name);if(borrowed)world.transferSpent+=terms.obligationFee;ConvertLoanPurchase(c,p);Mail("Secrétariat","Obligation d’achat déclenchée",p.name+" est transféré définitivement selon les conditions signées.",p.id,"transfer");}
-                else{RestoreLoanParent(c,p,owner);RestoreLoanPlayerHistory(p,owner,borrower);if(p.team==club){var path=world.youth.FirstOrDefault(y=>y.player==p.id);if(path!=null)path.group="senior";}Mail("Secrétariat","Fin de prêt",p.name+" retourne dans son club. Les options non levées sont caduques.",p.id,"transfer");}
-                AfterFinancialTermsChange(db,owner,borrower);SavePlayer(p);if(db.Squad(club).Count>=11)lineup=Select(db,club,tactic);
+                if(purchase){SettleSignedPrincipal(db,borrower,owner,terms.obligationFee,"Obligation d’achat • "+p.name);if(borrowed)world.transferSpent+=terms.obligationFee;ConvertLoanPurchase(c,p);if(owned||borrowed)Mail("Secrétariat","Obligation d’achat déclenchée",p.name+" est transféré définitivement selon les conditions signées.",p.id,"transfer");}
+                else{RestoreLoanParent(c,p,owner);RestoreLoanPlayerHistory(p,owner,borrower);if(p.team==club){var path=world.youth.FirstOrDefault(y=>y.player==p.id);if(path!=null)path.group="senior";}if(owned||borrowed)Mail("Secrétariat","Fin de prêt",p.name+" retourne dans son club. Les options non levées sont caduques.",p.id,"transfer");}
+                SavePlayer(p);if((owned||borrowed)&&db.Squad(club).Count>=11)lineup=Select(db,club,tactic);
             }
+            AfterFinancialTermsChange(db,affected);
         }
         void MarketDay(Database db)
         {

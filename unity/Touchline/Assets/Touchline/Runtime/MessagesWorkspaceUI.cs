@@ -23,12 +23,12 @@ namespace Touchline
             if(launchMenuVisible||Career?.life==null){root?.Q("manager-notification")?.RemoveFromHierarchy();return;}
             if(!ReferenceEquals(notificationLife,Career.life)){notificationLife=Career.life;dismissedNotifications.Clear();newMessageIds=Array.Empty<int>();}
             root.Q("manager-notification")?.RemoveFromHierarchy();
-            if(modal!=null||page=="Messages"||page=="Match"&&Career.match!=null)return;
+            if(modal!=null||page=="Messages"||page=="Club"||page=="Match"&&Career.match!=null)return; // l’accueil liste déjà ce qui attend
             var candidates=Career.life.messages.Where(m=>!dismissedNotifications.Contains(m.id)&&(!m.read||Career.MessageNeedsDecision(m)));
             var message=Career.OrderedMessages(candidates).FirstOrDefault(m=>Career.MessagePriority(m)>=2||newMessageIds.Contains(m.id));
             if(message==null)return;
             bool decision=Career.MessageNeedsDecision(message);bool today=decision&&Career.MessageDecisionDeadline(message)==Career.life.day;
-            var banner=Row(root,"manager-notification");banner.name="manager-notification";banner.EnableInClassList("manager-notification-urgent",today);
+            var banner=Row(NotificationHost,"manager-notification");banner.name="manager-notification";banner.EnableInClassList("manager-notification-urgent",today);
             var copy=new VisualElement();copy.AddToClassList("manager-notification-copy");banner.Add(copy);
             Text(copy,today?"ÉCHÉANCE AUJOURD’HUI":decision?"DÉCISION ATTENDUE":"MESSAGE IMPORTANT","eyebrow");
             Text(copy,message.sender+" · "+message.subject,"section-title");
@@ -56,14 +56,14 @@ namespace Touchline
         string InboxSummary()=>Career.life.messages.Count(m=>!m.read)+" non lu(s) · "+Career.life.messages.Count(Career.MessageNeedsDecision)+" message(s) liés à une décision";
         void InboxWorkspace()
         {
-            content.AddToClassList("inbox-page");var title=Row(content,"inbox-titlebar");Heading(title,"Messagerie");
+            content.AddToClassList("inbox-page");var body=Scroll(content);body.name="inbox-workspace";var title=Row(body,"inbox-titlebar");Heading(title,"Messagerie");
             Text(title,InboxSummary(),"inbox-summary").name="inbox-summary";
-            var tools=Row(content,"inbox-toolbar");var directActions=Row(tools,"inbox-direct-actions");PlayerManagementButton(directActions,"Contacter un joueur",ContactPicker).AddToClassList("primary");
+            var tools=Row(body,"inbox-toolbar");var directActions=Row(tools,"inbox-direct-actions");PlayerManagementButton(directActions,"Contacter un joueur",ContactPicker).AddToClassList("primary");
             var markAll=Button(directActions,"Tout marquer comme lu",()=>{var unread=Career.life.messages.Where(m=>!m.read).ToArray();if(unread.Length==0)return;foreach(var m in unread)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();Toast(unread.Length+" message(s) marqué(s) lu(s)");});markAll.name="inbox-mark-all-read";markAll.AddToClassList("inbox-action-button");
             markAll.tooltip="Marque tous les messages lus. Une décision attendue reste à traiter jusqu’à votre choix.";
-            var chipScroll=new ScrollView(ScrollViewMode.Horizontal){name="inbox-primary-filters"};chipScroll.AddToClassList("inbox-chips");chipScroll.verticalScrollerVisibility=ScrollerVisibility.Hidden;chipScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;content.Add(chipScroll);
-            var searchRow=Row(content,"inbox-search-row");var search=new TextField("Recherche"){value=inboxSearch,name="inbox-search",tooltip="Contact, sujet ou texte du message"};search.AddToClassList("inbox-search-field");searchRow.Add(search);
-            var body=Scroll(content);body.name="inbox-workspace";var list=new VisualElement();list.name="inbox-thread-list";body.Add(list);
+            var chipScroll=new ScrollView(ScrollViewMode.Horizontal){name="inbox-primary-filters"};chipScroll.AddToClassList("inbox-chips");chipScroll.verticalScrollerVisibility=ScrollerVisibility.Hidden;chipScroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;body.Add(chipScroll);
+            var searchRow=Row(body,"inbox-search-row");var search=new TextField("Recherche"){value=inboxSearch,name="inbox-search",tooltip="Contact, sujet ou texte du message"};search.AddToClassList("inbox-search-field");searchRow.Add(search);
+            var list=new VisualElement();list.name="inbox-thread-list";body.Add(list);
             if(!InboxChips.Contains(inboxFilter))inboxFilter="Tous";
             var chipButtons=new List<Button>();
             void Chips(){foreach(var b in chipButtons)b.EnableInClassList("active",(string)b.userData==inboxFilter);}
@@ -180,7 +180,7 @@ namespace Touchline
             else if(staff!=null)PlayerManagementButton(actions,"Vérifier et signer le contrat staff",()=>StaffAgreementReview(staff)).name="inbox-sign-staff";
             else if(p!=null&&!retired&&m.action=="transfer"&&!(m.reference?.StartsWith("outgoing-loan/",StringComparison.Ordinal)??false)&&m.subject!="Accord de prêt"&&m.subject!="Prêt proposé")PlayerManagementButton(actions,"Négociation / contrat",()=>TransferDialog(p.id));
             if(target!=null)Button(actions,"Ouvrir · "+(m.action=="scout"?"Rapports de recrutement":PageLabel(target)),()=>{
-                if(m.action=="scout"){recruitmentTab="Rapports";scoutReportFilter="Tous";Navigate("Recrutement");if(p!=null)root.schedule.Execute(()=>{var report=root.Q("scout-report-"+p.id);var scroll=content.Q<ScrollView>();if(report!=null&&scroll!=null){var viewport=scroll.contentViewport.worldBound;scroll.scrollOffset=new Vector2(0,Mathf.Max(0,scroll.scrollOffset.y+report.worldBound.yMin-viewport.yMin));}}).StartingIn(100);}
+                if(m.action=="scout"){recruitmentTab="Rapports";scoutReportFilter="Tous";Navigate("Recrutement");if(p!=null)root.schedule.Execute(()=>{var report=root.Q("scout-report-"+p.id);var scroll=content.Q<ScrollView>();if(report!=null&&scroll!=null){CancelScrollRestore();var viewport=scroll.contentViewport.worldBound;scroll.scrollOffset=new Vector2(0,Mathf.Max(0,scroll.scrollOffset.y+report.worldBound.yMin-viewport.yMin));}}).StartingIn(100);}
                 else if(target=="Recrutement")OpenRecruitmentAgreements();else Navigate(target);
             }).name="inbox-open-destination";
         }

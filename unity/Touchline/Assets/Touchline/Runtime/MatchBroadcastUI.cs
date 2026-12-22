@@ -22,11 +22,11 @@ namespace Touchline
             broadcastMode=Button(strip,"",MatchViewingOptions);broadcastMode.name="match-broadcast-mode";broadcastMode.tooltip="Choisir les moments clés, temps forts, temps forts étendus ou le match complet";
             broadcastSpeed=Button(strip,"×"+arena.Speed,()=>{int index=Array.IndexOf(MatchArena.LiveSpeeds,arena.Speed);arena.SetLiveSpeed(MatchArena.LiveSpeeds[(index+1)%MatchArena.LiveSpeeds.Length]);});broadcastSpeed.name="match-speed-cycle";broadcastSpeed.tooltip="Vitesse des temps forts : ×1, ×2, ×3, ×5, ×10";
             Button namesToggle=null;string NamesText()=>arena.NameDisplay==MatchNameDisplay.Off?"Noms : non":arena.NameDisplay==MatchNameDisplay.NearBall?"Noms : ballon":"Noms : tous";
-            namesToggle=Button(strip,NamesText(),()=>{arena.SetNameDisplay((MatchNameDisplay)(((int)arena.NameDisplay+1)%3));namesToggle.text=NamesText();});namesToggle.name="match-names-toggle";var shownNames=arena.NameDisplay;strip.schedule.Execute(()=>{if(arena!=null&&arena.NameDisplay!=shownNames){shownNames=arena.NameDisplay;namesToggle.text=NamesText();}}).Every(200); /* le mode peut changer ailleurs (Régie, QA) */namesToggle.tooltip="Noms des joueurs sur le terrain : désactivés, autour du ballon, tous (mémorisé, aussi dans les réglages)";namesToggle.style.minHeight=TouchTarget;namesToggle.style.minWidth=TouchTarget;namesToggle.style.flexShrink=0;
+            namesToggle=Button(strip,NamesText(),()=>{arena.SetNameDisplay((MatchNameDisplay)(((int)arena.NameDisplay+1)%3));namesToggle.text=NamesText();});namesToggle.name="match-names-toggle";var shownNames=arena.NameDisplay;strip.schedule.Execute(()=>{if(arena!=null&&arena.NameDisplay!=shownNames){shownNames=arena.NameDisplay;namesToggle.text=NamesText();}}).Every(200); /* le mode peut changer ailleurs (Régie, QA) */namesToggle.tooltip="Noms des joueurs sur le terrain : désactivés, autour du ballon, tous (mémorisé, aussi dans les réglages)";namesToggle.style.minHeight=TouchTarget;namesToggle.style.minWidth=TouchTarget;
             goalReplaySkip=Button(strip,"Passer le replay",()=>{arena.SkipGoalReplay();arena.SkipCeremony();RefreshBroadcastVisibility();});goalReplaySkip.name="match-replay-skip";goalReplaySkip.tooltip="Revenir au direct sans modifier le score ni avancer la rencontre";goalReplaySkip.style.minHeight=TouchTarget;goalReplaySkip.style.display=DisplayStyle.None;goalReplaySkip.SetEnabled(false);
             goalReplaySpeed=Button(strip,"Replay ×1",()=>{arena.SetGoalReplaySpeed(arena.GoalReplaySpeed<1?1:.5f);RefreshBroadcastVisibility();});goalReplaySpeed.name="match-replay-speed";goalReplaySpeed.tooltip="Vitesse du replay uniquement : ×0,5 ou ×1";
             goalReplayOptions=Button(strip,"Options",MatchViewingOptions);goalReplayOptions.name="match-replay-options";goalReplayOptions.tooltip="Activer ou désactiver les replays automatiques";
-            goalReplayControls=new[]{goalReplaySkip,goalReplaySpeed,goalReplayOptions};foreach(var replayControl in goalReplayControls){replayControl.style.minHeight=TouchTarget;replayControl.style.minWidth=TouchTarget;replayControl.style.flexShrink=0;replayControl.style.display=DisplayStyle.None;replayControl.SetEnabled(false);}
+            goalReplayControls=new[]{goalReplaySkip,goalReplaySpeed,goalReplayOptions};foreach(var replayControl in goalReplayControls){replayControl.style.minHeight=TouchTarget;replayControl.style.minWidth=TouchTarget;replayControl.style.display=DisplayStyle.None;replayControl.SetEnabled(false);}
             matchSignal=new VisualElement{name="match-action-signal",pickingMode=PickingMode.Ignore};matchSignal.AddToClassList("match-action-signal");surface.Add(matchSignal);
             matchSignalTitle=Text(matchSignal,"","match-signal-title");matchSignalTitle.pickingMode=PickingMode.Ignore;matchSignalDetail=Text(matchSignal,"","match-signal-detail");matchSignalDetail.pickingMode=PickingMode.Ignore;
             matchSignal.style.display=DisplayStyle.None;feedbackSeen=arena.Simulation.State.events.Count;feedbackUntil=0;feedbackGoal=false;
@@ -90,9 +90,10 @@ namespace Touchline
             var viewMode=arena.Broadcast.Mode;if(viewMode!=shownViewMode||shownViewModeText==null){shownViewMode=viewMode;shownViewModeText="Vue : "+(viewMode==MatchViewingMode.Extended?"Étendus":MatchBroadcast.ModeName(viewMode));}broadcastMode.text=shownViewModeText; // texte en cache : pas de concaténation à chaque image
             foreach(var control in goalReplayControls)if(control!=null){control.style.display=replaying?DisplayStyle.Flex:DisplayStyle.None;control.SetEnabled(replaying);}
             if(goalReplaySkip!=null&&!replaying&&arena.InMatchCeremony){goalReplaySkip.style.display=DisplayStyle.Flex;goalReplaySkip.SetEnabled(true);} // célébration, fin de match : passables d'un tap
-            if(goalReplaySkip!=null)goalReplaySkip.text=replaying?"Passer le replay":"Passer";
+            if(goalReplaySkip!=null)goalReplaySkip.text=replaying&&!root.ClassListContains("narrow")?"Passer le replay":"Passer"; // plié : libellé court, la barre reste sur une ligne
             if(goalReplaySpeed!=null)goalReplaySpeed.text=arena.GoalReplaySpeed<1?"Replay ×0,5":"Replay ×1";
-            broadcastMode.style.display=replaying?DisplayStyle.None:DisplayStyle.Flex;broadcastSpeed.style.display=replaying?DisplayStyle.None:DisplayStyle.Flex;
+            // Plié : pendant une cérémonie, « Passer » prend la place du bouton Vue (quatre boutons passaient à la ligne et la vue 3D sautait).
+            broadcastMode.style.display=replaying||arena.InMatchCeremony&&root.ClassListContains("narrow")?DisplayStyle.None:DisplayStyle.Flex;broadcastSpeed.style.display=replaying?DisplayStyle.None:DisplayStyle.Flex;
             var state=arena.Simulation.State;
             int speedNow=arena.Speed,quietSpeedNow=arena.Broadcast.QuietSpeed;string reasonNow=arena.Broadcast.Reason;bool pausedNow=arena.Paused,enabledNow=arena.Broadcast.Enabled,budgetNow=arena.Broadcast.BudgetLimited;
             // Le texte d'état change rarement : on ne le reconstruit (concaténations) que si une de ses entrées change.
@@ -117,7 +118,8 @@ namespace Touchline
                 var player=string.IsNullOrEmpty(e.player)?null:Database.Find(e.player);string name=player==null?"":arena.PlayerSurname(player.id);
                 matchSignalDetail.text=BroadcastClock(e.time,m.SecondsPerMinute)+" · "+(string.IsNullOrEmpty(name)||e.kind=="substitution"?e.text:name+" · "+ClubName(e.side==0?m.home:m.away));matchSignal.EnableInClassList("match-signal-goal",goal);DressMatchSignal(e.kind);
             }
-            bool shown=now<feedbackUntil&&!arena.QuietPresentation;matchSignal.style.display=shown?DisplayStyle.Flex:DisplayStyle.None;
+            bool shown=now<feedbackUntil&&!arena.QuietPresentation&&(!m.finished||feedbackGoal); // coup de sifflet final : plus de bandeau d'action
+            matchSignal.style.display=shown?DisplayStyle.Flex:DisplayStyle.None;
             if(quietSituation!=null&&arena.QuietPresentation)quietSituation.text=QuietSituationText();
             MaybeHalftimeLocker();
         }
