@@ -56,3 +56,12 @@
 .narrow .recruit-workspace .recruit-search-tools { flex-wrap: wrap; }
 .narrow .recruit-workspace .recruit-search-tools > TextField { flex-basis: 100%; margin-bottom: 4px; }
 .narrow .recruit-workspace .recruit-search-tools > Button { flex-grow: 1; }
+/* Écran bas : effectif et marché sur une ligne d'outils, fenêtres plus denses (banc). */
+.short-wide .squad-filters > .squad-search { flex-grow: 2; flex-basis: 0; min-width: 160px; margin: 0 6px 0 0; }
+.short-wide .recruit-workspace .recruit-toolbar { flex-wrap: nowrap; }
+.short-wide .recruit-workspace .recruit-search-tools { flex-basis: 30%; flex-grow: 1; flex-wrap: nowrap; margin: 0 6px 0 0; }
+.short-wide .recruit-workspace .recruit-filters { flex-basis: 50%; flex-grow: 2; }
+.short-wide .recruit-workspace #recruit-clear, .short-wide .recruit-workspace #recruit-summary { display: none; }
+.short-wide .modal-panel { max-height: 98%; padding: 10px 16px; }
+.short-wide .match-bench .heading { font-size: 20px; margin: 0 0 2px 0; }
+.short-wide .match-bench > .muted { display: none; }

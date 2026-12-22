@@ -22,6 +22,8 @@ namespace Touchline
         void ErgoPostBuild()
         {
             if(content==null||root==null)return;
+            // Écran bas : la recherche rejoint la ligne des filtres (une ligne de moins au-dessus de la liste).
+            if(root.ClassListContains("short-wide")){var squadSearch=content.Q("squad-search");var squadFilters=content.Q(className:"squad-filters");if(squadSearch!=null&&squadFilters!=null&&squadSearch.parent!=squadFilters)squadFilters.Insert(0,squadSearch);}
             var title=root.Q<Label>("page-title");
             if(title!=null){string t=NormTitle(title.text);
                 foreach(var h in content.Query<Label>(className:"heading").ToList().Take(2)){string x=NormTitle(h.text);if(x.Length>2&&(t==x||t.StartsWith(x)||x.StartsWith(t))){h.style.display=DisplayStyle.None;break;}}}
