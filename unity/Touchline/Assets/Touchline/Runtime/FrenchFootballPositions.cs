@@ -13,7 +13,7 @@ namespace Touchline
         // more precise repertoire for presentation without rewriting simulation ids.
         static readonly HashSet<string> SpecificRoles=new HashSet<string>(new[]{"GK","CB","LB","RB","LWB","RWB","DM","CM","AM","LM","RM","LW","RW","ST","CF","SS"},StringComparer.Ordinal);
         static bool Specific(string role)=>SpecificRoles.Contains(Core.FootballPositions.Canonical(role));
-        static string[] PlayerRoles(Core.PlayerData player)
+        public static string[] PlayerRoles(Core.PlayerData player)
         {
             if(player==null)return Array.Empty<string>();
             var precise=new[]{player.position}.Concat(player.positions??Array.Empty<string>()).Where(Specific).Select(Core.FootballPositions.Canonical).Distinct().ToArray();
