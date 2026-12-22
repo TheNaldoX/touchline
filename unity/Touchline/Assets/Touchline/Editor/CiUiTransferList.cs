@@ -23,7 +23,8 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(tag+"-marche-transferts");SetField("marketFilter","Disponibles au prêt");Call("Navigate","Recrutement");});
                 list.Add(()=>{Capture(tag+"-marche-prets");SetField("marketFilter","Tous");Call("PlayerProfile",listed);});
                 list.Add(()=>{Capture(tag+"-fiche-liste");Call("CloseModal");Call("PlayerProfile",own);});
-                list.Add(()=>{Capture(tag+"-fiche-mon-joueur");TryClick("profile-list-sale");});
+                list.Add(()=>{Capture(tag+"-fiche-mon-joueur");TryClick("profile-list");});
+                list.Add(()=>{Capture(tag+"-choix-liste");TryClick("profile-list-sale");});
                 list.Add(()=>{Capture(tag+"-fiche-mon-joueur-liste");TryClick("profile-unlist");});
                 list.Add(()=>{Call("CloseModal");Call("Navigate","Messages");});
                 list.Add(()=>Capture(tag+"-messages"));
