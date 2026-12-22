@@ -1,0 +1,120 @@
+			LogAssemblyErrors (0ms)
+			InitializePlatformSupportModulesInManaged (27ms)
+			SetLoadedEditorAssemblies (6ms)
+			BeforeProcessingInitializeOnLoad (128ms)
+			ProcessInitializeOnLoadAttributes (171ms)
+			ProcessInitializeOnLoadMethodAttributes (79ms)
+			AfterProcessingInitializeOnLoad (4ms)
+			EditorAssembliesLoaded (0ms)
+		ExecutionOrderSort2 (0ms)
+		AwakeInstancesAfterBackupRestoration (47ms)
+Asset Pipeline Refresh (id=54b500afbf906c6bf8ba554b416c5dc4): Total: 1.596 seconds - Initiated by StopAssetImportingV2(ForceSynchronousImport | ForceDomainReload)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=878 ms
+		Asset DB Callback time: managed=22 ms, native=0 ms
+		Scripting: domain reloads=1, domain reload time=694 ms, compile time=1 ms, other=0 ms
+		Project Asset Count: scripts=738, non-scripts=2876
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokeCustomDependenciesCallbacks: 0.001ms
+	InvokePackagesCallback: 0.504ms
+	ApplyChangesToAssetFolders: 0.173ms
+	Scan: 0.001ms
+	OnSourceAssetsModified: 0.001ms
+	CategorizeAssetsWithTransientArtifact: 0.003ms
+	ProcessAssetsWithTransientArtifactChanges: 2.797ms
+	CategorizeAssets: 44.081ms
+	ImportOutOfDateAssets: 805.695ms (801.277ms without children)
+		CompileScripts: 1.209ms
+		CollectScriptTypesHashes: 1.388ms
+		ReloadNativeAssets: 0.934ms
+		UnloadImportedAssets: 0.080ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.412ms
+		InitializingProgressBar: 0.000ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.000ms
+		OnDemandSchedulerStart: 0.395ms
+	PostProcessAllAssets: 22.009ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.394ms
+	UnloadStreamsBegin: 0.242ms
+	PersistCurrentRevisions: 0.134ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 4.006ms
+	Untracked: 720.118ms
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.794 ms
+	Integration:            936.328 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.021 ms
+	Total Operation Time:   937.144 ms
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+[Licensing::Client] Successfully resolved entitlement details
+Start Indexing on Editor startup
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+  at System.Collections.Generic.List`1[T].get_Item (System.Int32 index) [0x00009] in <1d26c8856bcb48938402e0be7f5cc174>:0 
+  at UnityEditor.Search.SearchDatabase+<EnumerateAll>d__83.MoveNext () [0x00106] in /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:453 
+  at System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) [0x00045] in <33953ffc026d46eb8cea4e584475e250>:0 
+  at System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) [0x00000] in <33953ffc026d46eb8cea4e584475e250>:0 
+  at UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () [0x00001] in /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:428 
+  at UnityEditor.Search.SearchInit.IndexationOnStartup () [0x0000c] in /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/SearchInit.cs:109 
+  at UnityEditor.EditorApplication.Internal_CallDelayFunctions () [0x0002c] in /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:407 
+
+(Filename: /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs Line: 453)
+
+Created GICache directory at /root/.cache/unity3d/GiCache. Took: 0.036s, timestamps: [94.349 - 94.385]
+Exception: Fiche joueur victor Vue d’ensemble : zone profile-body trop basse (45.1 % < 55 %)
+  at Touchline.Editor.CiUiScreens.RequireShare (System.String label, System.String elementName, System.Single minimum) [0x0008a] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:312 
+  at Touchline.Editor.CiUiScreens+<>c__DisplayClass80_3.<BuildFicheSteps>b__8 () [0x00043] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:322 
+  at Touchline.Editor.CiUiScreens.Tick () [0x001bb] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:1182 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1183)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+(Filename: Assets/Touchline/Editor/CiUiScreens.cs Line: 1183)
+
+TrimDiskCacheJob: Current cache size 0mb
+Exception: Fiche joueur victor Attributs : zone profile-body trop basse (45.1 % < 55 %)
+  at Touchline.Editor.CiUiScreens.RequireShare (System.String label, System.String elementName, System.Single minimum) [0x0008a] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:312 
+  at Touchline.Editor.CiUiScreens+<>c__DisplayClass80_3.<BuildFicheSteps>b__8 () [0x00043] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:322 
+  at Touchline.Editor.CiUiScreens.Tick () [0x001bb] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:1182 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1183)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+(Filename: Assets/Touchline/Editor/CiUiScreens.cs Line: 1183)
+
+Exception: Fiche joueur victor Statistiques : zone profile-body trop basse (45.1 % < 55 %)
+  at Touchline.Editor.CiUiScreens.RequireShare (System.String label, System.String elementName, System.Single minimum) [0x0008a] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:312 
+  at Touchline.Editor.CiUiScreens+<>c__DisplayClass80_3.<BuildFicheSteps>b__8 () [0x00043] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:322 
+  at Touchline.Editor.CiUiScreens.Tick () [0x001bb] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:1182 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1183)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+(Filename: Assets/Touchline/Editor/CiUiScreens.cs Line: 1183)
+
