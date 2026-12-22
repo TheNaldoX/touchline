@@ -82,6 +82,8 @@ namespace Touchline
         {
             var set=this;
             set.BuildBackdrop(broadcaster,broadcasterInk,broadcasterAccent,marks,logos);
+            // Survetement clair : sous la lumiere cle et l'exposition de retransmission, un blanc pur brule (personnage blanc sans relief).
+            if(tracksuit.grayscale>.72f){float a=tracksuit.a;tracksuit*=.78f;tracksuit.a=a;}
             var coachKit=MatchKit.Plain(tracksuit);coachKit.trim=tracksuit; // haut de survêtement uni : pas de liseré de manche courte par-dessus les manches longues
             coachKit.shorts=coachKit.socks=Color.Lerp(tracksuit,Color.black,TrouserShade); // bas de survêtement plus sombre que le haut
             coachKit.printFill=coachKit.printOutline=tracksuit;coachKit.key="interview-coach-"+ColorUtility.ToHtmlStringRGB(tracksuit);

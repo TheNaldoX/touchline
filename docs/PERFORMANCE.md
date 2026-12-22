@@ -26,8 +26,20 @@ Constat de Victor (APK 0.96, Fold) : environ 10 images/s en match, contour sombr
 - Tests : `PerfBudgetTests` (triangles et appels du decor <= 95 000 / 60 ; allocation par image <= 48 Ko ; triangles par LOD), `QualityGovernorTests` (7 tests purs, executes aussi par `tools/CoreTests`).
 
 ## Lot 3 : contour noir
-Cause trouvee dans le code : `ContactShadows.Texture()` creait la texture de tache **sRGB** alors que le projet est en espace **lineaire**. La tache est composee en multiplication ; la valeur voulue .45 etait lue .17 : disque presque noir sous chaque joueur (visible sur la capture a 03:41, taches noires sous les pieds). Correctif : texture lineaire et `Darkness` .55 a .42. Le contour que l'on voit sur les joueurs de pres vient en partie du meme disque (et du jeu d'ombres reelles + de contact superposees). Les rayures sombres des maillots blancs de pres sont le motif du maillot (`KitTexture`, rayures de 5,5 cm sous-echantillonnees), pas un contour.
+Cause trouvee dans le code : `ContactShadows.Texture()` creait la texture de tache **sRGB** alors que le projet est en espace **lineaire**. La tache est composee en multiplication ; la valeur voulue .45 etait lue .17 : disque presque noir sous chaque joueur (visible sur la capture a 03:41, taches noires sous les pieds). Correctif : texture lineaire et `Darkness` .55 a .42. Le contour que l'on voit sur les joueurs de pres vient en partie du meme disque (et du jeu d'ombres reelles + de contact superposees). Les bandes sombres des maillots de pres venaient surtout des normales de plis (voir lot 4), pas d'un contour.
 Verification : film avant/apres, voir section Resultats ; sur appareil a confirmer.
 
 ## Resultats
-(voir bas de fichier, rempli apres les films CI)
+PR 369 (CI compile+tests : 3392 reussis, 0 echec). Film `perfcontour-court-start1-haute` (rendu logiciel llvmpipe, graine 731) contre `an3-apres-court-start1` :
+- **Contour** (image 34, camera rapprochee) : disque presque noir sous le joueur avant, tache douce apres. A confirmer sur le Fold.
+- **Glissement** (`metrics.txt`, pied pose) : moyenne 0,36 a 0,30 m/s, max 12,4 a 5,5 ; controle 1,59 a 0,99. Ces deux films n'ont pas que la PR 369 comme difference : ne pas attribuer l'ecart a un seul changement.
+- **FPS, ms CPU/GPU** : non mesures (aucun appareil). L'emulateur QA (`qa-matchcomplet-1`, APK anterieur) donne 1,8 i/s en rendu logiciel, sans valeur pour le Fold.
+
+## Lot 4 : animation (branche fix/perf-match-2)
+Mesure par `strike-trace.txt` (nouveau : clip, ClipContact, temps lu, distance pied-ballon par image).
+- Passe courte, ballon avant le pied : depart du ballon a l'image 38, pied a hauteur du ballon a l'image 39-40. Clip avance de 0,067 s.
+- Jambe figee en l'air (images 42-50, 93-100) : accompagnement du clip `Soccer Pass` tenu jusqu'a la fin de l'action. Fondu vers la course entre 0,26 et 0,56 s.
+- Controle : le pied sautait de 0,65 m en une image (image 61) ; rampe commencee 0,10 s plus tot et ponderee par la distance du ballon.
+- Tacle : non mesure (aucun tacle dans ce film), non modifie.
+- Rayures sombres des maillots et personnage blanc de l'interview : normales de plis trop fortes (3,4 a 1,5), survetement clair attenue dans l'interview. Les rayures horizontales d'un maillot peuvent aussi etre son motif reel.
+- Coup de sifflet final : deux sauvegardes completes synchrones dans la meme demi-seconde (autosave d'arret + apres `RecordMatch`) ; il n'en reste qu'une, differee. Lancement du match : construction du stade, des textures et des 22 joueurs, deja etalee sur plusieurs images derriere l'ecran de preparation ; non modifiee.
