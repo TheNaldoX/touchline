@@ -10,7 +10,7 @@ namespace Touchline
         void MatchInstructionPanel()
         {
             if(arena==null||Career.match==null)return;
-            var panel=Modal("Consignes");panel.name="match-instructions";
+            UseMatchDayStyles();var panel=Modal("Consignes");panel.name="match-instructions";MatchSideSheet(panel);
             Button(panel,"Composition et rôles",()=>{CloseModal();Navigate("Tactique");}).name="quick-tactic-full-board";
             var body=Scroll(panel);Text(body,"Choisissez un niveau : il s’applique immédiatement, puis vous revenez au match.","muted");
             QuickInstruction(body,MatchInstruction.Pressing,"Pressing",new[]{"Mesuré","Normal","Intense"},"Plus de pression sur le porteur, mais davantage d’efforts et d’espaces à couvrir.");

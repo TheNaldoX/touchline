@@ -27,7 +27,7 @@
 .app .kit-icon-button.active { color: var(--tl-lime); background-color: rgba(0,0,0,0); }
 .kit-icon-button:disabled { opacity: .3; }
 .kit-title { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; margin: 0 4px; justify-content: center; }
-.kit-title-text { font-size: 20px; margin: 0; padding: 0; color: var(--tl-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -unity-font-definition: url("Fonts/SpaceGrotesk-Bold.ttf"); }
+.kit-title-text { font-size: 20px; margin: 0; padding: 0; color: var(--tl-text); white-space: normal; -unity-font-definition: url("Fonts/SpaceGrotesk-Bold.ttf"); }
 .kit-title-meta { font-size: 12px; margin: 0; padding: 0; color: var(--tl-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kit-bottom .kit-title-text { font-size: 18px; }
 .app .kit-continue { height: 48px; min-height: 48px; margin: 0 0 0 6px; padding: 0 16px; flex-shrink: 0; }
