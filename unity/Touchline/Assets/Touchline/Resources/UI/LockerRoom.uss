@@ -1,0 +1,61 @@
+/* Lot F : vestiaire, staff, santé (docs/UI_MIGRATION.md). Jetons et couleurs de Kit.uss et TouchlineTheme.uss. */
+.lk-tabs { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; margin: 0 0 4px 0; }
+.app .lk-tabs > Button { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; height: 48px; min-height: 48px; margin: 0; padding: 0 2px; border-width: 0; border-bottom-width: 2px; border-radius: 0; background-color: rgba(0,0,0,0); color: var(--tl-muted); white-space: normal; -unity-text-align: middle-center; }
+.app.narrow .lk-tabs > Button { flex-basis: 30%; font-size: 13px; }
+.app .lk-tabs > Button.active { color: var(--tl-lime); border-bottom-color: var(--tl-lime); }
+.lk-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.lk-scroll { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.lk-segments { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; margin: 2px 0; }
+.app .lk-segments > Button { flex-grow: 1; flex-shrink: 0; flex-basis: auto; min-width: 72px; min-height: 48px; margin: 0 4px 4px 0; padding: 0 8px; white-space: normal; -unity-text-align: middle-center; }
+.app .lk-segments > Button.active { color: var(--tl-lime); border-color: var(--tl-lime); border-width: 1px; background-color: var(--tl-control-strong); }
+.lk-caption { font-size: 12px; color: var(--tl-muted); margin: 6px 0 0 0; }
+
+/* Semaine d'entraînement : une ligne par jour (jour, séance, intensité, effet). */
+.app .lk-day { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 6px 8px; margin: 0 0 4px 0; flex-shrink: 0; }
+.lk-day-name { width: 100px; flex-shrink: 0; margin: 0; white-space: normal; color: var(--tl-text); -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.lk-day > DropdownField { flex-grow: 1; flex-shrink: 1; flex-basis: 160px; min-height: 48px; margin: 0 8px 0 0; }
+.lk-day > .lk-segments { flex-shrink: 0; flex-grow: 0; }
+.app .lk-day > .lk-segments > Button { min-width: 76px; margin: 0 4px 0 0; }
+.app.narrow .lk-day > .lk-segments { flex-grow: 1; flex-basis: 100%; margin-top: 4px; }
+.app.narrow .lk-day > DropdownField { margin-right: 0; }
+.lk-day-effect { width: 100%; margin: 2px 0 0 0; white-space: normal; }
+
+/* Staff : postes à gauche, poste choisi à droite. */
+#staff-workspace .kit-pane-list { flex-grow: 2; min-height: 0; }
+#staff-workspace .kit-pane-detail { flex-grow: 3; min-height: 0; }
+.app #staff-posts .tl-item { min-height: 56px; flex-shrink: 0; margin: 0 0 4px 0; }
+.app #staff-posts .tl-item.selected { border-left-width: 3px; border-left-color: var(--tl-lime); background-color: var(--tl-control-strong); }
+.lk-post { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.app .lk-holder { flex-shrink: 0; padding: 8px 10px; margin: 0 0 4px 0; }
+.lk-holder Label { margin: 0; padding: 1px 0; white-space: normal; }
+.lk-actions { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; }
+.app .lk-actions > Button { min-height: 48px; margin: 4px 6px 0 0; padding: 0 10px; white-space: normal; }
+.lk-tools { flex-direction: row; flex-shrink: 0; align-items: center; margin: 0 0 4px 0; }
+.lk-tools > TextField { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; min-height: 48px; margin: 0 6px 0 0; }
+.lk-tools > DropdownField { width: 150px; flex-shrink: 0; min-height: 48px; margin: 0; }
+.lk-list { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.lk-candidate { flex-direction: row; align-items: center; height: 96px; padding: 0 4px; border-bottom-width: 1px; border-bottom-color: var(--tl-border); }
+.lk-candidate-copy { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; }
+.lk-candidate-copy > Label { margin: 0; padding: 1px 0; white-space: normal; -unity-text-align: middle-left; }
+.lk-candidate-name { font-size: 14px; color: var(--tl-text); -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.lk-candidate-line { font-size: 12px; color: var(--tl-muted); }
+.app .lk-candidate > Button { min-width: 96px; height: 48px; min-height: 48px; flex-shrink: 0; margin: 0 0 0 6px; padding: 0 8px; }
+.app .modal-panel.lk-sheet { height: 92%; max-height: 92%; width: 94%; max-width: 760px; }
+
+/* Santé : une carte par blessé, deux par ligne quand la place le permet. */
+.lk-grid { flex-direction: row; flex-wrap: wrap; align-items: flex-start; flex-shrink: 0; }
+.lk-grid > .card { width: 100%; flex-shrink: 0; margin: 0 0 8px 0; }
+.lk-grid.lk-two > .card { width: 49%; margin-right: 1%; }
+.lk-option { flex-shrink: 0; margin-top: 4px; }
+.app .lk-option > Button { min-height: 48px; margin: 0; white-space: normal; }
+.lk-option > Label { margin: 2px 0 0 0; font-size: 12px; white-space: normal; color: var(--tl-muted); }
+.app .modal-panel.lk-sheet > .scroll { max-height: 100%; flex-grow: 1; flex-basis: 0; min-height: 0; }
+
+/* Plié : « .narrow .unity-base-field » empile les champs et vide la liste ; ici elle reste sur une ligne. */
+.app .lk-day > DropdownField, .app .lk-tools > DropdownField { flex-direction: row; align-items: center; height: 48px; }
+.app .lk-day > DropdownField > .unity-base-field__input, .app .lk-tools > DropdownField > .unity-base-field__input { flex-grow: 1; flex-shrink: 1; min-width: 0; height: 46px; min-height: 46px; margin: 0; }
+.app .lk-body .tl-stat { min-width: 0; flex-shrink: 1; }
+.app .lk-body .tl-stat-value, .app .lk-body .tl-stat-label, .app #medical-workspace .tl-stat-value, .app #medical-workspace .tl-stat-label { white-space: normal; }
+.app .lk-body .tl-badge { align-self: flex-start; }
+.app .lk-scroll Button, .app .lk-grid Button, .app #medical-workspace Button { min-height: 48px; }
+.app .lk-body .unity-foldout__text { flex-shrink: 1; min-width: 0; white-space: normal; }

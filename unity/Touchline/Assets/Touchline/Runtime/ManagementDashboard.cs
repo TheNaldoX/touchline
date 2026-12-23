@@ -29,21 +29,13 @@ namespace Touchline
             if(Career.favouritePlayers?.Count>0)ManagerFavourites(s);
             var work=Row(s,"manager-work-grid");var training=Card(work,"manager-work-card");
             Text(training,"PERFORMANCE / PROCHAINE JOURNÉE","eyebrow");Text(training,"La charge du groupe","section-title");
-            bool delegationRequested=life.staff?.training==true;
-            bool delegated=delegationRequested&&Career.Staff("fitness").wage>0;
-            Text(training,delegated?"Entraînement délégué au préparateur":delegationRequested?"Délégation inactive · poste de préparateur vacant":"Vous définissez la charge d’entraînement","manager-context");
+            bool requested=TrainingDelegationRequested,delegated=TrainingDelegated;
+            Text(training,delegated?"Entraînement délégué au préparateur":requested?"Délégation inactive · poste de préparateur vacant":"Vous définissez la charge d’entraînement","manager-context");
             float fitness=life.players.Count==0?100:(float)life.players.Average(p=>p.fitness);
+            Text(training,"Charge : "+TrainingLoadLabels[TrainingLoadIndex]+" · thème : "+Core.Career.TrainingFocusLabel(Career.TrainingFocus),"body-text").name="manager-training-summary";
             Text(training,"Condition moyenne : "+fitness.ToString("0")+" % · "+life.players.Count(p=>p.fitness<75)+" joueur(s) sous 75 %","muted");
-            var choices=new System.Collections.Generic.List<string>{"Récupération","Équilibré","Intensif"};
-            var plan=new DropdownField("Charge",choices,life.training=="rest"?0:life.training=="heavy"?2:1){name="manager-training-load"};training.Add(plan);
-            plan.SetEnabled(employed&&!delegated&&!(Career.match!=null&&!Career.match.finished)&&life.managerBanUntil<=life.day);
-            plan.RegisterValueChangedCallback(_=>RunDecision(()=>{if(Career.match!=null&&!Career.match.finished)throw new InvalidOperationException("Terminez la rencontre.");if(life.managerBanUntil>life.day)throw new InvalidOperationException("L’adjoint gère la charge pendant votre suspension.");life.training=plan.index==0?"rest":plan.index==2?"heavy":"balanced";}));
-            var focuses=Core.Career.TrainingFocuses.Select(Core.Career.TrainingFocusLabel).ToList();var focus=new DropdownField("Thème",focuses,Mathf.Max(0,Array.IndexOf(Core.Career.TrainingFocuses,Career.TrainingFocus))){name="manager-training-focus"};training.Add(focus);
-            focus.SetEnabled(employed&&!delegated&&!(Career.match!=null&&!Career.match.finished)&&life.managerBanUntil<=life.day);
-            focus.RegisterValueChangedCallback(_=>RunDecision(()=>Career.SetTrainingFocus(Core.Career.TrainingFocuses[focus.index])));
-            Career.TrackPreparation();Text(training,"Familiarité "+Career.tactic.formation+" : "+Mathf.RoundToInt(Career.TacticalFamiliarity())+" % · cohésion du onze : "+Mathf.RoundToInt(Career.Cohesion(Career.lineup))+" % · "+Core.Career.TrainingFocusHint(Career.TrainingFocus),"muted").name="manager-preparation";
-            Text(training,delegated?"Le staff ajuste la charge selon la condition et le prochain match. Reprenez cette responsabilité dans la délégation.":delegationRequested?"Aucun préparateur ne peut appliquer cette délégation. Vous pouvez régler la charge ici en attendant de recruter un préparateur.":"Récupération : retrouver de la fraîcheur. Intensif : davantage de travail, avec un risque de blessure accru.","muted");
-            var trainingActions=Row(training,"manager-card-actions");Button(trainingActions,"Travail individuel",TrainingSheet).name="manager-individual-training";Button(trainingActions,"Staff et délégation",()=>Navigate("Staff et délégation"));Button(trainingActions,"Santé",()=>Navigate("Santé"));
+            var trainingActions=Row(training,"manager-card-actions");var adjust=Button(trainingActions,"Régler la charge",OpenTraining);adjust.name="manager-training-open";adjust.AddToClassList("primary");
+            Button(trainingActions,"Santé",()=>Navigate("Santé"));
 
             var staff=Card(work,"manager-work-card");Text(staff,"DANS LE BUREAU DE L’ADJOINT","eyebrow");Text(staff,"Le point sportif","section-title");
             Text(staff,Career.StaffAdvice(Database),"manager-advice");
@@ -252,7 +244,7 @@ namespace Touchline
             var staffOffers=Career.staffOffers.Where(o=>o.club==Career.club&&o.status=="accepted"&&o.due+7>=life.day).ToArray();
             if(staffOffers.Length>0)Decision("Contrats staff à signer",staffOffers.Length+" accord(s) · première échéance "+AgreementDate(staffOffers.Min(o=>o.due+7)),"Staff et délégation","staff",staffOffers.Min(o=>o.due+7)<=life.day+1);
             int integrity=life.investigations.Count(i=>i.status=="pending"&&i.alerted&&string.IsNullOrEmpty(i.response));if(integrity>0)Decision("Alertes internes",integrity+" dossier(s) attendent votre réponse","Coulisses","integrity",true);
-            int commercial=Career.world?.sponsors.Count(Career.CanSignCommercialQuote)??0;if(commercial>0)Decision("Partenariats à confirmer",commercial+" proposition(s) · aucun délai imposé","Finances","commercial",false,null,ToneLime);
+            int commercial=Career.world?.sponsors.Count(Career.CanSignCommercialQuote)??0;if(commercial>0)Decision("Partenariats à confirmer",commercial+" proposition(s) · aucun délai imposé","Finances","commercial",false,()=>{financeTab="Partenaires";sponsorSlotTab="Tous";Navigate("Finances");},ToneLime);
             var approaches=Career.approaches.Where(o=>o.status=="open"&&o.club!=Career.club&&o.until>=life.day).ToArray();if(approaches.Length>0)Decision("Approches de clubs",approaches.Length+" offre(s) · première échéance "+AgreementDate(approaches.Min(o=>o.until)),"Carrière","approaches",approaches.Min(o=>o.until)<=life.day+1);
             if(Career.PendingNationalFixture()!=null)Decision("Match de sélection","Un match de sélection vous attend aujourd’hui","Sélection","national",true,()=>{nationalTab="Calendrier";Navigate("Sélection");});
             var promises=life.players.Where(p=>p.promiseUntil>=life.day&&!Career.PlayerPromiseFulfilled(p.id)).OrderBy(p=>p.promiseUntil).ToArray();if(promises.Length>0)Decision("Engagements de temps de jeu",promises.Length+" promesse(s) · première échéance "+AgreementDate(promises[0].promiseUntil),"Messages","promises",promises[0].promiseUntil<=life.day+7,()=>Conversation(promises[0].id));

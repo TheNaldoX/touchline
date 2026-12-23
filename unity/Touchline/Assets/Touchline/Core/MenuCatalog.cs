@@ -36,6 +36,12 @@ namespace Touchline.Core
         public static string ActiveTab(string page,string[] tabs)=>page=="Fins de contrat"?"Recrutement":Array.IndexOf(tabs,page)>=0?page:More;
     }
 
+    // Situation du manager : la sauvegarde garde un identifiant anglais, l'écran le dit en français.
+    public static class ManagerStatusText
+    {
+        public static string French(string status)=>status switch{"employed"=>"En poste","dismissed"=>"Démis de ses fonctions",_=>"Sans club"};
+    }
+
     // Pronostic d'avant-match affiché à l'accueil (présentation seulement : le moteur ne le lit pas).
     // Modèle de type Elo : l'écart de niveau moyen des onze les plus forts devient une espérance de
     // points, la probabilité du nul diminue quand l'écart grandit.

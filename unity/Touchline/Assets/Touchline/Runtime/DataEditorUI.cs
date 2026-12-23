@@ -17,7 +17,7 @@ namespace Touchline
         void ShowDataEditor()
         {
             CloseModal();editorOverlay?.RemoveFromHierarchy();editorData=OverridesStore.Read();editorTab="Joueurs";
-            editorOverlay=new VisualElement{name="data-editor"};var o=editorOverlay;o.style.position=UnityEngine.UIElements.Position.Absolute;o.style.left=o.style.right=o.style.top=o.style.bottom=0;o.style.backgroundColor=C32(10,15,28,252);o.style.alignItems=Align.Center;root.Add(o);
+            editorOverlay=new VisualElement{name="data-editor"};var o=editorOverlay;o.AddToClassList("cr-editor");o.style.position=UnityEngine.UIElements.Position.Absolute;o.style.left=o.style.right=o.style.top=o.style.bottom=0;o.style.backgroundColor=C32(10,15,28,255);o.style.alignItems=Align.Center;root.Add(o);
             var column=new VisualElement();column.style.width=Length.Percent(100);column.style.maxWidth=760;column.style.flexGrow=1;column.style.paddingLeft=column.style.paddingRight=16;column.style.paddingTop=20;column.style.paddingBottom=12;o.Add(column);
             var eyebrow=new Label("ÉDITEUR");eyebrow.style.color=C32(198,244,50,255);eyebrow.style.fontSize=14;eyebrow.style.unityFontStyleAndWeight=FontStyle.Bold;column.Add(eyebrow);
             var title=new Label("Données du jeu");title.style.color=Color.white;title.style.fontSize=28;title.style.unityFontStyleAndWeight=FontStyle.Bold;column.Add(title);
@@ -28,7 +28,7 @@ namespace Touchline
             var scroll=new ScrollView(ScrollViewMode.Vertical);scroll.style.flexGrow=1;scroll.style.flexShrink=1;column.Add(scroll);editorBody=scroll;
             editorStatus=new Label("");editorStatus.name="editor-status";editorStatus.style.whiteSpace=WhiteSpace.Normal;editorStatus.style.fontSize=14;editorStatus.style.marginTop=6;column.Add(editorStatus);
             var actions=new VisualElement();actions.style.flexDirection=FlexDirection.Row;actions.style.justifyContent=Justify.SpaceBetween;actions.style.marginTop=8;column.Add(actions);
-            var reset=new Button(EditorReset){text="Tout réinitialiser",name="editor-reset"};reset.style.minHeight=48;actions.Add(reset);
+            var reset=new Button(()=>Confirm("Tout réinitialiser ?","Toutes vos modifications de joueurs et de clubs, et les clubs créés, seront supprimés définitivement.",EditorReset)){text="Tout réinitialiser",name="editor-reset"};reset.style.minHeight=48;actions.Add(reset);
             var close=new Button(()=>{editorOverlay.RemoveFromHierarchy();editorOverlay=null;});close.text="Fermer";close.name="editor-close";close.AddToClassList("primary");close.style.minHeight=48;actions.Add(close);
             EditorBody();
         }
@@ -62,7 +62,7 @@ namespace Touchline
             {
                 results.Clear();var q=(search.value??"").Trim();if(q.Length<EditorMinSearch)return;
                 foreach(var p in Database.players.Where(x=>x.name!=null&&x.name.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0).Take(EditorMaxResults)){
-                    var player=p;var b=new Button(()=>EditorPlayerForm(form,player));b.text=player.name+" · "+ClubName(player.team)+" · "+Core.FootballPositions.Short(player.positions?.FirstOrDefault()??player.position)+" · "+Mathf.RoundToInt(player.rating);b.style.unityTextAlign=TextAnchor.MiddleLeft;b.style.minHeight=44;results.Add(b);
+                    var player=p;var b=new Button(()=>EditorPlayerForm(form,player));b.text=player.name+" · "+ClubName(player.team)+" · "+Core.FootballPositions.Short(player.positions?.FirstOrDefault()??player.position)+" · "+Mathf.RoundToInt(player.rating);b.style.unityTextAlign=TextAnchor.MiddleLeft;b.style.minHeight=48;results.Add(b);
                 }
             }
             search.RegisterValueChangedCallback(e=>{editorQuery=e.newValue;Fill();});Fill();
@@ -90,7 +90,7 @@ namespace Touchline
             {
                 results.Clear();var q=(search.value??"").Trim();if(q.Length<EditorMinSearch)return;
                 foreach(var c in Database.clubs.Where(x=>!x.reserve&&x.name!=null&&x.name.IndexOf(q,StringComparison.OrdinalIgnoreCase)>=0).Take(EditorMaxResults)){
-                    var club=c;var b=new Button(()=>EditorClubForm(form,club));b.text=club.name+" · "+(Database.leagues?.FirstOrDefault(l=>l.id==club.league)?.name??club.league);b.style.unityTextAlign=TextAnchor.MiddleLeft;b.style.minHeight=44;results.Add(b);
+                    var club=c;var b=new Button(()=>EditorClubForm(form,club));b.text=club.name+" · "+(Database.leagues?.FirstOrDefault(l=>l.id==club.league)?.name??club.league);b.style.unityTextAlign=TextAnchor.MiddleLeft;b.style.minHeight=48;results.Add(b);
                 }
             }
             search.RegisterValueChangedCallback(e=>{editorClubQuery=e.newValue;Fill();});Fill();
@@ -122,15 +122,15 @@ namespace Touchline
         {
             EditorHeading(body,"Nouveau club");var note=new Label("Le club reçoit 18 joueurs fictifs, à modifier ensuite dans l’onglet Joueurs. Il rejoint le championnat choisi à la prochaine carrière.");note.style.color=C32(152,162,184,255);note.style.fontSize=13;note.style.whiteSpace=WhiteSpace.Normal;body.Add(note);
             var name=EditorField(body,"Nom du club","");name.name="editor-new-name";
-            var leagues=(Database.leagues??Array.Empty<LeagueData>()).Where(l=>!l.scoutingOnly).ToList();var league=new DropdownField("Championnat",leagues.Select(l=>l.name+" ("+l.id+")").ToList(),0);body.Add(league);
+            var leagues=(Database.leagues??Array.Empty<LeagueData>()).Where(l=>!l.scoutingOnly).ToList();var league=new DropdownField("Championnat",leagues.Select(l=>l.name).ToList(),0);body.Add(league);
             var color=EditorField(body,"Couleur du club (#RRGGBB)","#1E6FD9");var stadium=EditorField(body,"Stade","");var capacity=new NumberField("Capacité du stade",NumberSpec.Count(1000,120000,"places").Proportional()){value=15000,name="editor-create-capacity"};body.Add(capacity);
             var create=new Button(()=>{
                 if(leagues.Count==0){EditorSay("Aucun championnat disponible.",true);return;}
                 var id=DatabaseOverrides.NewClubId(Database,editorData.created);var data=new ClubData{id=id,name=(name.value??"").Trim(),league=leagues[Math.Max(0,league.index)].id,color=color.value,stadium=string.IsNullOrWhiteSpace(stadium.value)?"Stade de "+(name.value??"").Trim():stadium.value.Trim(),stadiumCapacity=capacity.intValue,
                     playable=true,annualRevenue=40000000,financeSource="Club créé dans l’éditeur"};
-                if(EditorCommit(cfg=>cfg.created.Add(new NewClubEdit{club=data,kits=ClubKitCatalogue.Fallback(id,data.color)}),data.name+" créé ("+id+")."))EditorBody();
+                if(EditorCommit(cfg=>cfg.created.Add(new NewClubEdit{club=data,kits=ClubKitCatalogue.Fallback(id,data.color)}),data.name+" créé."))EditorBody();
             });create.text="Créer le club";create.name="editor-create";create.AddToClassList("primary");create.style.minHeight=48;create.style.marginTop=10;body.Add(create);
-            foreach(var n in editorData.created){var l=new Label("• "+n.club.name+" · "+n.club.league);l.style.color=Color.white;l.style.fontSize=14;body.Add(l);}
+            foreach(var n in editorData.created){var l=new Label("• "+n.club.name+" · "+(Database.leagues?.FirstOrDefault(x=>x.id==n.club.league)?.name??""));l.style.color=Color.white;l.style.fontSize=14;body.Add(l);}
         }
     }
 }

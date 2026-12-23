@@ -30,7 +30,6 @@ namespace Touchline
         }
         void NotificationSettings(VisualElement s)
         {
-            Heading(s,"Notifications");
             Text(s,"Notifications locales Android, sans connexion. Elles rappellent ce qui vous attend quand vous quittez l’application.","muted");
             foreach(var kind in MobileNotifications.All){var k=kind;var toggle=new Toggle(MobileNotifications.Label(k)){value=MobileNotifier.Enabled(k),name="notify-"+k};s.Add(toggle);toggle.RegisterValueChangedCallback(e=>{MobileNotifier.SetEnabled(k,e.newValue);if(e.newValue)MobileNotifier.RequestPermission();});}
             var foreground=new Toggle("Aussi quand l’application est ouverte"){value=MobileNotifier.ForegroundToo,name="notify-foreground"};s.Add(foreground);foreground.RegisterValueChangedCallback(e=>MobileNotifier.ForegroundToo=e.newValue);

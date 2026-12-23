@@ -9,7 +9,9 @@ namespace Touchline.Core
     public readonly struct LayoutPlan : IEquatable<LayoutPlan>
     {
         public const float RailMinWidth=720,ShortHeight=600,TwoPaneMinContent=620,MaxHeaderShare=.25f;
-        public const float RailWidth=84,HeaderHeight=60,ShortHeaderHeight=52,BottomBarHeight=62;
+        public const float RailWidth=84,HeaderHeight=60,ShortHeaderHeight=72,BottomBarHeight=62;
+        // Écrans bas (paysage) : une unité y vaut moins d'un dp, les boutons de la coquille font donc 70 unités pour 48 dp (Kit.uss).
+        public const float ShortTouch=70;
         public readonly bool rail,twoPane,shortHeight;
         LayoutPlan(bool rail,bool twoPane,bool shortHeight){this.rail=rail;this.twoPane=twoPane;this.shortHeight=shortHeight;}
         public static LayoutPlan For(float width,float height)

@@ -102,10 +102,18 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-departure-followup-",StringComparison.Ordinal))return BuildDepartureFollowupSteps();
             if(Path.GetFileName(Output).StartsWith("ui-chance-review-",StringComparison.Ordinal))return BuildChanceReviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-memory-",StringComparison.Ordinal))return BuildScrollMemorySteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-lotI",StringComparison.Ordinal))return BuildNationalLotSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-lotG",StringComparison.Ordinal))return BuildFormationSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-lotF",StringComparison.Ordinal))return BuildLockerSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-lotH",StringComparison.Ordinal))return BuildDataLotSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-lotJ",StringComparison.Ordinal))return BuildCareerLotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-effectif",StringComparison.Ordinal))return BuildEffectifSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal))return BuildRefonteSteps();
             if(Path.GetFileName(Output).StartsWith("ui-mercato",StringComparison.Ordinal))return BuildMercatoSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-messages",StringComparison.Ordinal))return BuildMessagesSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-journee",StringComparison.Ordinal))return BuildMatchDaySteps();
+            if(Path.GetFileName(Output).StartsWith("ui-lotE",StringComparison.Ordinal))return BuildFinanceDirectionSteps();
             if(Path.GetFileName(Output).StartsWith("ui-recruitment-cache-",StringComparison.Ordinal))return BuildRecruitmentCacheSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSnapshotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-dashboard-results-",StringComparison.Ordinal))return BuildDashboardResultsSteps();
@@ -268,8 +276,8 @@ namespace Touchline.Editor
                 audit.AppendLine("Real catalogue youth: "+string.Join(", ",paths.Select(p=>db.Find(p.player).name))+"; no generated youth.");
             });
             foreach(var screen in Screens){
-                steps.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Formation");});
-                steps.Add(()=>{if(Root.Query<VisualElement>(className:"academy-player").ToList().Count!=count)throw new Exception("Youth cards missing");Capture(screen.tag+"-real-youth");Click("academy-plan-"+player);});
+                steps.Add(()=>{Resize(screen.width,screen.height);SetField("academyTab","Joueurs");Call("Navigate","Formation");});
+                steps.Add(()=>{if(Root.Q<ListView>("academy-players")?.itemsSource.Count!=count)throw new Exception("Youth rows missing");Capture(screen.tag+"-real-youth");Call("AcademyPlayerPlan",player);});
                 steps.Add(()=>{if(Root.Q("academy-plan")==null)throw new Exception("Professional pathway inaccessible");Capture(screen.tag+"-real-youth-plan");Call("CloseModal");});
             }
             return steps;
@@ -386,6 +394,15 @@ namespace Touchline.Editor
             audit.AppendLine("   AUDIT "+label+" : chevauchements d'étiquettes = "+problems.Count+(problems.Count>0?" ("+string.Join(", ",problems.Take(6))+")":""));
             if(problems.Count>0)throw new Exception(label+" : étiquettes qui se chevauchent : "+string.Join(", ",problems.Take(6)));
         }
+        // Mesures de la composition (rapport seulement, pour comparer avant / après) : noms abrégés, terrain dans l'écran, remplaçants visibles.
+        static void ReportComposition(string label)
+        {
+            var cut=Root.Query<Label>(className:"tac-name").ToList().Where(l=>l.MeasureTextSize(l.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x>l.contentRect.width+1).Select(l=>l.text).ToList();
+            var pitch=Root.Q("tactical-pitch").worldBound;int rows=0;
+            foreach(var row in Root.Query(className:"bench-player").ToList()){var scroll=row.GetFirstAncestorOfType<ScrollView>();if(scroll==null)continue;var view=scroll.contentViewport.worldBound;if(row.worldBound.yMin>=view.yMin-1&&row.worldBound.yMax<=Mathf.Min(view.yMax,Root.worldBound.yMax)+1)rows++;}
+            audit.AppendLine("   MESURE "+label+" : noms abrégés = "+cut.Count+(cut.Count>0?" ("+string.Join(", ",cut)+")":"")+" · terrain "+pitch.width.ToString("0")+" x "+pitch.height.ToString("0")+" · remplaçants entiers visibles = "+rows);
+            if(pitch.yMin<Root.worldBound.yMin-1||pitch.yMax>Root.worldBound.yMax+1||pitch.xMin<-1||pitch.xMax>Root.worldBound.xMax+1)throw new Exception(label+" : terrain coupé "+pitch);
+        }
         static List<Action> BuildCompositionSteps()
         {
             var list=new List<Action>();string swapIn=null,swapOut=null;
@@ -394,12 +411,26 @@ namespace Touchline.Editor
                 foreach(var formation in new[]{"4-3-3","4-4-2"}){var f=formation;
                     list.Add(()=>DeviceResize(screen.tag,screen.width,screen.height));
                     list.Add(()=>{App.Career.tactic.SetFormation(f);SetField("tacticalTab","Composition");SetField("selectedSlot",9);Call("Navigate","Tactique");});
-                    list.Add(()=>{Capture(screen.tag+"-compo-"+f);RequireShare("Composition "+screen.tag+" "+f,"tactical-pitch",minimum);RequireNoLabelOverlap("Composition "+screen.tag+" "+f);});
+                    list.Add(()=>{Capture(screen.tag+"-compo-"+f);RequireShare("Composition "+screen.tag+" "+f,"tactical-pitch",minimum);RequireNoLabelOverlap("Composition "+screen.tag+" "+f);ReportComposition(screen.tag+" "+f);});
                 }
                 // Flux de remplacement : le premier remplaçant proposé remplace le joueur sélectionné.
                 list.Add(()=>{var first=Root.Query<Button>().ToList().FirstOrDefault(b=>b.name!=null&&b.name.StartsWith("assign-")&&b.enabledSelf);if(first==null)throw new Exception("Aucun bouton Remplacer");swapIn=first.name.Substring("assign-".Length);swapOut=App.Career.lineup[9];
                     var view=first.GetFirstAncestorOfType<ScrollView>().contentViewport.worldBound;if(first.worldBound.yMax>view.yMax+1||first.worldBound.yMin<view.yMin-1)throw new Exception("Premier bouton Remplacer non visible sans défiler ("+screen.tag+")");Click(first.name);});
                 list.Add(()=>{Capture(screen.tag+"-compo-remplacement");if(App.Career.lineup[9]!=swapIn)throw new Exception("Le remplacement n'a pas eu lieu ("+screen.tag+")");audit.AppendLine("   Remplacement "+swapOut+" -> "+swapIn+" en un toucher sur « Remplacer » : OK");Click("tactics-undo");});
+                // Un titulaire blessé : repère sur le terrain et raccourci vers son poste.
+                list.Add(()=>{var c=App.Career;var hurt=c.lineup[2];if(c.Injury(hurt)==null)c.OpenInjury(App.Database,hurt,"bruise");Call("Navigate","Club");Call("Navigate","Tactique");});
+                list.Add(()=>{Capture(screen.tag+"-compo-blesse");TryClick("tactics-absent");});
+                list.Add(()=>{Capture(screen.tag+"-compo-blesse-poste");});
+                // Autres onglets : captures, le corps change sans reconstruire la coquille.
+                foreach(var t in new[]{"Rôles","Avec ballon","Sans ballon","Phases","Plans"}){var tab=t;
+                    if((screen.tag=="reel"||screen.tag=="paysage")&&tab!="Avec ballon")continue;
+                    list.Add(()=>{var shell=Root.Q(className:"content");Click("tactics-tab-"+tab);audit.AppendLine("   Onglet "+tab+" "+screen.tag+" : coquille "+(shell==Root.Q(className:"content")?"conservée":"reconstruite"));});
+                    list.Add(()=>{Capture(screen.tag+"-onglet-"+tab.Replace(" ","-").Replace("ô","o"));
+                        if(tab=="Avec ballon"){var mentality=Root.Q("tactics-mentality");if(mentality==null||mentality.worldBound.height>Root.worldBound.height*.5f)throw new Exception("Mentalité absente ou démesurée ("+screen.tag+")");}});}
+                if(screen.tag=="plie-reel"){
+                    list.Add(()=>{SetField("tacticalTab","Composition");SetField("profileStartTab","Carrière");App.PlayerProfile(App.Career.lineup[9]);});
+                    list.Add(()=>Capture(screen.tag+"-fiche-carriere"));
+                    list.Add(()=>Call("CloseModal"));}
             }
             audit.AppendLine("Parcours ciblé : composition 4-3-3 et 4-4-2 aux résolutions réelles du Fold (terrain, étiquettes, remplacement en deux touches).");return list;
         }
@@ -419,7 +450,7 @@ namespace Touchline.Editor
                 list.Add(()=>Capture(screen.tag+"-ux-messagerie"));
                 list.Add(()=>{TryClick("inbox-chip-Transferts");});
                 list.Add(()=>Capture(screen.tag+"-ux-messagerie-transferts"));
-                list.Add(()=>{TryClick("inbox-chip-Non lus");TryClick("inbox-mark-all-read");});
+                list.Add(()=>{TryClick("inbox-chip-À traiter");TryClick("inbox-mark-all-read");});
                 list.Add(()=>{Capture(screen.tag+"-ux-messagerie-tout-lu");audit.AppendLine("Non lus après « Tout marquer comme lu » : "+App.Career.life.messages.Count(m=>!m.read));Call("Navigate","Effectif");});
                 list.Add(()=>Capture(screen.tag+"-ux-effectif"));
                 list.Add(()=>{Call("Navigate","Statistiques");});
@@ -465,7 +496,7 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-ergo-resume");Call("Navigate","Effectif");});
                 list.Add(()=>Capture(screen.tag+"-ergo-effectif"));
                 list.Add(()=>Call("Navigate","Direction"));
-                foreach(var tab in new[]{"Conseil","Stade","Supporteurs","Revenus","Vie du club","Légendes","Réseau"}){var t=tab;list.Add(()=>{Click("direction-tab-"+t);});list.Add(()=>Capture(screen.tag+"-ergo-direction-"+t.Replace(' ','-')));}
+                foreach(var tab in new[]{"Conseil","Stade","Supporteurs","Club"}){var t=tab;list.Add(()=>{Click("direction-tab-"+t);});list.Add(()=>Capture(screen.tag+"-ergo-direction-"+t.Replace(' ','-')));}
                 list.Add(()=>Call("Navigate","Statistiques"));list.Add(()=>Capture(screen.tag+"-ergo-statistiques"));
                 list.Add(()=>Call("Navigate","Club"));
                 list.Add(()=>App.PlayerProfile(playerId));
@@ -600,7 +631,7 @@ namespace Touchline.Editor
             var list=new List<Action>();var first=Screens[0];
             void Both(string tag,Action prepare){foreach(var s in Screens){var screen=s;list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>prepare?.Invoke());list.Add(()=>Capture(screen.tag+"-"+tag));}}
             list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(first.width,first.height);Call("Navigate","Club");});
-            if(!talksOnly)Both("preparation",()=>{Call("Navigate","Club");var focus=Root.Q("manager-training-focus");if(focus==null)throw new Exception("Thème d'entraînement absent");Root.Q<ScrollView>()?.ScrollTo(focus);});
+            if(!talksOnly)Both("preparation",()=>{Call("OpenTraining");var focus=Root.Q("manager-training-focus");if(focus==null)throw new Exception("Thème d'entraînement absent");Root.Q<ScrollView>()?.ScrollTo(focus);});
             list.Add(()=>{Resize(first.width,first.height);App.Career.life.day=App.Career.life.nextFixture;Call("Navigate","Match");});
             list.Add(()=>Click("Entrer sur le terrain"));
             list.Add(()=>{if(App.Career.match?.mindset==null||App.Career.match.mindset.Length!=2)throw new Exception("État mental absent du match de carrière");SetField("introAutomatic",false);Call("IntroGo",1);});
@@ -855,29 +886,33 @@ namespace Touchline.Editor
             return list;
         }
         // Centre des données : six matchs réels du moteur enregistrés comme en jeu, puis l'écran Données plié et déplié (haut, tirs, chaleur et réseau).
-        static List<Action> BuildDataCenterSteps()
+        static void SeedDataCenter()
         {
-            audit.AppendLine("Parcours ciblé : Centre des données, section Équipe, deux résolutions natives.");
-            var list=new List<Action>();
-            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var state=c.DataState();
+            var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var state=c.DataState();
                 var opponents=App.Database.clubs.Where(x=>x.playable&&x.id!=c.club).Take(3).Select(x=>x.id).ToList();
                 for(int i=0;i<6;i++){var opponent=opponents[i%opponents.Count];var sim=MatchSimulation.Create(App.Database,c,opponent,(uint)(731+i),360);sim.PlayToEnd();
                     state.matches.Add(DataCenter.Build(sim.State,c.world.year,c.life.day+i,i%3==2?"cup":c.world.divisions.First(d=>d.clubs.Contains(c.club)).id,opponent,i%2==0));DataCenter.AddPlayers(state,sim.State.data,c.world.year);
                     foreach(var l in PlayerStats.FromMatch(sim.State.used,sim.State.events,0,sim.State.HalfDuration*2f,sim.State.score[0],sim.State.score[1],id=>PlayerStats.Group(App.Database.Find(id)?.position))){var pl=App.Database.Find(l.id);if(pl!=null&&pl.team==c.club)PlayerStats.Add(c.playerStats,l,pl.name,c.club,PlayerStats.Group(pl.position),c.world.year);}}
-                audit.AppendLine("Matchs enregistrés : "+state.matches.Count+", cumuls joueurs : "+state.players.Count);});
+                audit.AppendLine("Matchs enregistrés : "+state.matches.Count+", cumuls joueurs : "+state.players.Count);
+        }
+        static List<Action> BuildDataCenterSteps()
+        {
+            audit.AppendLine("Parcours ciblé : Centre des données, section Équipe, deux résolutions natives.");
+            var list=new List<Action>();
+            list.Add(SeedDataCenter);
             foreach(var s in Screens){var screen=s;
                 list.Add(()=>{Resize(screen.width,screen.height);SetField("dataSection","Équipe");Call("Navigate","Données");});
-                list.Add(()=>{if(Root.Q("data-team-stats")==null)throw new Exception("Section Équipe absente");Capture(screen.tag+"-donnees-haut");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-shots"));});
-                list.Add(()=>{Capture(screen.tag+"-donnees-tirs");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-heat"));});
-                list.Add(()=>{Capture(screen.tag+"-donnees-chaleur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-network"));});
+                list.Add(()=>{if(Root.Q("data-team-stats")==null)throw new Exception("Section Équipe absente");Capture(screen.tag+"-donnees-haut");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-shots"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-tirs");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-heat"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-chaleur");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-network"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-reseau");Click("data-last-5");});
                 list.Add(()=>{Capture(screen.tag+"-donnees-5-derniers");Click("data-section-Joueur");});
-                list.Add(()=>{if(Root.Q("data-player-rates")==null)throw new Exception("Section Joueur absente");Capture(screen.tag+"-donnees-joueur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-value"));});
-                list.Add(()=>{Capture(screen.tag+"-donnees-joueur-valeur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-heat"));});
+                list.Add(()=>{if(Root.Q("data-player-rates")==null)throw new Exception("Section Joueur absente");Capture(screen.tag+"-donnees-joueur");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-player-value"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-joueur-valeur");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-player-heat"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-joueur-chaleur");Click("data-section-Santé");});
                 list.Add(()=>{if(Root.Q("data-health-list")==null)throw new Exception("Section Santé absente");Capture(screen.tag+"-donnees-sante");Click("data-section-Adversaire");});
                 list.Add(()=>{if(Root.Q("data-opp-head")==null)throw new Exception("Section Adversaire absente");Capture(screen.tag+"-donnees-adversaire");Click("data-section-Après-match");});
-                list.Add(()=>{if(Root.Q("data-post-head")==null)throw new Exception("Section Après-match absente");Capture(screen.tag+"-donnees-apres-match");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-post-compare"));});
+                list.Add(()=>{if(Root.Q("data-post-head")==null)throw new Exception("Section Après-match absente");Capture(screen.tag+"-donnees-apres-match");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-post-compare"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-apres-match-bas");Click("data-section-Recrutement");});
                 list.Add(()=>{if(Root.Q("data-scout-list")==null)throw new Exception("Section Recrutement absente");Capture(screen.tag+"-donnees-recrutement");Click("data-section-Tendances");});
                 list.Add(()=>{if(Root.Q("data-projection")==null)throw new Exception("Section Tendances absente");Capture(screen.tag+"-donnees-tendances");Click("data-section-Export");});
@@ -896,11 +931,11 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.tag+"-roles");Click("Coups arrêtés");});
                 list.Add(()=>{Capture(screen.tag+"-cpa");Click("Avec ballon");});
                 list.Add(()=>{Capture(screen.tag+"-avec-ballon");Click("Sans ballon");});
-                list.Add(()=>{Capture(screen.tag+"-sans-ballon");Click("Phases");});
+                list.Add(()=>{Capture(screen.tag+"-sans-ballon");Click("tactics-tab-Phases");});
                 list.Add(()=>{Capture(screen.tag+"-phases");Click("Plans");});
                 list.Add(()=>{Capture(screen.tag+"-plans");Click("Adjoint");});
                 list.Add(()=>{Capture(screen.tag+"-adjoint");Click("Sans ballon");});
-                list.Add(()=>{Click("Système 4-3-3");});
+                list.Add(()=>{Click("tactics-formation");});
                 list.Add(()=>{Capture(screen.tag+"-systemes");Root.Q("tactics-formation-sheet")?.RemoveFromHierarchy();SetField("tacticalTab","Composition");});
             }
             return list;

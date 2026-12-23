@@ -15,8 +15,6 @@
 /* Listes de choix à l'écran plié : cibles d'au moins 48 dp réels. */
 .narrow .pick-item, .narrow .pick-cancel { min-height: 58px; }
 /* Messagerie : filtres et recherche dans la zone défilante, la liste domine. */
-.inbox-page .inbox-titlebar > .heading { display: none; }
-.inbox-page #inbox-workspace > * , .inbox-page #inbox-workspace .inbox-toolbar { flex-shrink: 0; }
 /* Écrans bas (classe kit-short de la coquille) : les bandeaux de chiffres cèdent la place au contenu. */
 .kit-short .tl-stat-strip { display: none; }
 .kit-short .tl-tabs { margin-bottom: 2px; }

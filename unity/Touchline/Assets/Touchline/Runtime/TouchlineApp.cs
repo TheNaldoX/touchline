@@ -96,7 +96,7 @@ namespace Touchline
                 validatedPrimary=true;primaryValidatedAt=File.GetLastWriteTimeUtc(SavePath);lastCareerSaveSucceeded=true;}
             catch(Exception error){Debug.LogWarning("Échec de sauvegarde : "+error.Message);}
         }
-        void Navigate(string destination){if(launchMenuVisible||!careerSelected||delegatingMatch)return;navigationSerial++;bool hadMatch=Career.match!=null;RecordNavigation(destination);if(arena!=null)arena.Paused=true;if(destination!="Match")CloseFinishedMatch();page=destination;Build();if(hadMatch||queuedPreferenceSave)SaveSoon();}
+        void Navigate(string destination){if(launchMenuVisible||!careerSelected||delegatingMatch)return;navigationSerial++;if(destination!="Messages")inboxPending=0;bool hadMatch=Career.match!=null;RecordNavigation(destination);if(arena!=null)arena.Paused=true;if(destination!="Match")CloseFinishedMatch();page=destination;Build();if(hadMatch||queuedPreferenceSave)SaveSoon();}
         void Build()
         {
             // Share needs within a screen, never across rebuilds after a manager decision.
@@ -115,13 +115,15 @@ namespace Touchline
         static Label Heading(VisualElement parent,string title){var label=new Label(title);label.AddToClassList("heading");parent.Add(label);return label;}
         static ScrollView Scroll(VisualElement parent){var scroll=new ScrollView(ScrollViewMode.Vertical);scroll.horizontalScrollerVisibility=ScrollerVisibility.Hidden;scroll.contentContainer.style.width=Length.Percent(100);scroll.contentContainer.style.minWidth=0;scroll.AddToClassList("scroll");parent.Add(scroll);return scroll;}
         ClubData Own=>Array.Find(Database.clubs,c=>c.id==Career.club);
+        // Changer de club efface la carrière en cours : le titre le dit, et chaque choix se confirme.
         void Club()
         {
-            var body=Scroll(content);var hero=Row(body,"hero");var logo=ClubLogo(Career.club);if(logo!=null){var image=new Image{image=logo,scaleMode=ScaleMode.ScaleToFit};image.AddToClassList("club-logo");hero.Add(image);}else TvClubBadge(hero,Career.club);var copy=Row(hero,"column");Heading(copy,Own.name);copy.Add(new Label("Bienvenue, "+Career.manager+"."));copy.Add(new Label("Saison 2026–2027 · laboratoire de match natif"));
-            var actions=Row(body);Button(actions,"Préparer le onze",()=>Navigate("Tactique"));Button(actions,Career.match==null?"Préparer une rencontre":"Revenir au match",()=>Navigate("Match"));
-            var info=new Label("Changer de club démarre une nouvelle préparation Unity. Le bureau quotidien, le suivi médical, les relations et les infrastructures sont disponibles. Le calendrier importé, le recrutement, les finances et la progression des saisons sont disponibles.");info.AddToClassList("notice");body.Add(info);
-            Heading(body,"Créer une nouvelle carrière");EnsureNewCareerDraft();var scouting=new Toggle("Afficher tous les attributs sans observation"){value=newCareerRevealDraft,name="new-career-reveal-attributes"};body.Add(scouting);scouting.RegisterValueChangedCallback(e=>newCareerRevealDraft=e.newValue);var field=new TextField("Recherche"){value=clubFilter};body.Add(field);var list=Row(body,"column");
-            Action populate=()=>{list.Clear();foreach(var club in Database.clubs.Where(c=>c.playable&&c.name.IndexOf(clubFilter,StringComparison.OrdinalIgnoreCase)>=0).Take(35)){var row=Row(list,"list-row");row.Add(new Label(club.name+"  ·  "+club.league));Button(row,"Choisir",()=>Confirm("Prendre les commandes de "+club.name+" ?","Une nouvelle carrière sera créée. Votre progression actuelle sera remplacée. Pour poursuivre votre carrière dans un autre club, utilisez les offres de l’onglet Carrière.",()=>{if(arena!=null)Destroy(arena.gameObject);arena=null;Database=TouchlineCatalogue.Load();Career=new Career{club=club.id,manager=Career.manager,revealAttributes=newCareerRevealDraft,youthGenerationFromYear=Core.Career.ImportedRosterYear+1};Career.lineup=Core.Career.Select(Database,club.id,Career.tactic);Career.EnsureWorld(Database);opponent=Database.clubs.First(c=>c.league==club.league&&c.id!=club.id&&c.playable).id;Save();Build();}));}};
+            var body=Scroll(content);body.name="new-club";body.AddToClassList("cr-page");
+            Heading(body,"Changer de club : efface la carrière actuelle").name="new-club-title";
+            Text(body,"Carrière en cours : "+Career.manager+" · "+Own.name+". Pour changer de club sans la perdre, utilisez les offres de l’écran Carrière.","status-warning");
+            var actions=Row(body,"cr-actions");Button(actions,"Préparer le onze",()=>Navigate("Tactique"));Button(actions,Career.match==null?"Préparer une rencontre":"Revenir au match",()=>Navigate("Match"));
+            EnsureNewCareerDraft();var scouting=new Toggle("Afficher tous les attributs sans observation"){value=newCareerRevealDraft,name="new-career-reveal-attributes"};body.Add(scouting);scouting.RegisterValueChangedCallback(e=>newCareerRevealDraft=e.newValue);var field=new TextField("Rechercher un club"){value=clubFilter,name="new-club-search"};body.Add(field);var list=new VisualElement{name="new-club-list"};list.AddToClassList("cr-list");body.Add(list); // pas de Row : sa classe passe à la ligne et mélange les clubs
+            Action populate=()=>{list.Clear();foreach(var club in Database.clubs.Where(c=>c.playable&&c.name.IndexOf(clubFilter,StringComparison.OrdinalIgnoreCase)>=0).Take(35)){var row=Row(list,"cr-club");Text(row,club.name+"\n"+(Database.leagues.FirstOrDefault(l=>l.id==club.league)?.name??""),"cr-club-name");Button(row,"Choisir",()=>Confirm("Effacer la carrière et diriger "+club.name+" ?","Une nouvelle carrière sera créée. Votre progression actuelle sera effacée et remplacée. Pour poursuivre votre carrière dans un autre club, utilisez les offres de l’écran Carrière.",()=>{if(arena!=null)Destroy(arena.gameObject);arena=null;Database=TouchlineCatalogue.Load();Career=new Career{club=club.id,manager=Career.manager,revealAttributes=newCareerRevealDraft,youthGenerationFromYear=Core.Career.ImportedRosterYear+1};Career.lineup=Core.Career.Select(Database,club.id,Career.tactic);Career.EnsureWorld(Database);opponent=Database.clubs.First(c=>c.league==club.league&&c.id!=club.id&&c.playable).id;Save();Build();})).name="new-club-"+club.id;}};
             field.RegisterValueChangedCallback(e=>{clubFilter=e.newValue;populate();});populate();
         }
         string[] Lineup=>Career.match==null?Career.lineup:Career.match.actors.Where(a=>a.side==0).OrderBy(a=>a.slot).Select(a=>a.id).ToArray();
@@ -133,26 +135,29 @@ namespace Touchline
         void Match()
         {
             if(Career.world!=null&&Career.match==null){ProfessionalMatchLobby();return;}
+            UseMatchDayStyles();
+            // Le stade se construit sur plusieurs images : ne pas créer une seconde arène pendant ce temps.
+            if(matchLoading){Text(Modal("Préparation du match"),"Mise en place du stade, des joueurs et des tribunes…","muted");return;}
             if(Career.match==null){Heading(content,"Rencontre de préparation");content.Add(new Label("Rendez-vous le "+Touchline.Core.Career.Epoch.AddDays(Career.life.nextFixture).ToString("dd MMMM",French)+". Programme de matchs amicaux."));var candidates=Database.clubs.Where(c=>c.id!=Career.club&&c.playable&&c.league==Own.league).ToList();if(candidates.Count==0)candidates=Database.clubs.Where(c=>c.id!=Career.club&&c.playable).Take(30).ToList();if(!candidates.Any(c=>c.id==opponent))opponent=candidates[0].id;
                 var picker=new DropdownField("Adversaire",candidates.Select(c=>c.name).ToList(),candidates.FindIndex(c=>c.id==opponent));content.Add(picker);picker.RegisterValueChangedCallback(e=>opponent=candidates.First(c=>c.name==e.newValue).id);Button(content,"Entrer sur le terrain",()=>RunDecision(()=>StartCareerMatch(false)));Button(content,"Déléguer à l’adjoint",()=>RunDecision(()=>StartCareerMatch(true)));Button(content,"Match rapide",()=>RunDecision(()=>StartCareerMatch(true,true)));return;}
             if(arena==null)CreateArena(new MatchSimulation(Database,Career.match));arena.gameObject.SetActive(true);content.AddToClassList("match-overlay");content.pickingMode=PickingMode.Ignore;
             BuildMatchScoreboard();
             var space=new Image{name="match-viewport",scaleMode=ScaleMode.StretchToFill};space.AddToClassList("match-viewport");content.Add(space);arena.BindViewport(space);BuildBroadcastUI(space);DressScoreboard(space);comment=new Label();comment.AddToClassList("commentary");content.Add(comment);
             matchPending=Button(content,"",()=>Navigate("Tactique"));matchPending.name="match-pending-substitutions";matchPending.AddToClassList("pending-match-banner");UpdatePendingBanner();
-            MatchMentalityShortcut();MatchPlanShortcut();
-            var controls=Row(content,"match-controls");playback=Button(controls,"Reprendre",()=>{if(Career.match.finished){LeaveFinishedMatch();return;}if(Career.match.halfTime){arena.Simulation.ResumeHalf();arena.Paused=false;}else arena.Paused=!arena.Paused;});playback.name="match-playback";playback.AddToClassList("primary");Button(controls,"Consignes",MatchInstructionPanel).name="match-instructions-open";Button(controls,"Banc",MatchBench).name="match-bench-open";Button(controls,"Analyse",MatchAnalysis);Button(controls,"Options du match",MatchOptions);Button(controls,"Bureau",()=>Navigate("Club"));
-            if(Career.match.clock==0){var intro=Button(controls,"Avant-match",()=>{presentationPending=true;ShowPresentation();});intro.name="prematch-replay";var generic=Button(controls,"Générique",()=>{tvIntroPlayedFor=null;StartTvIntroForMatch();});generic.name="tv-intro-replay";
+            MatchPlanShortcut();
+            var dock=Row(content,"match-dock");MatchMentalityShortcut(dock);var controls=Row(dock,"match-controls");playback=Button(controls,"Reprendre",()=>{if(Career.match.finished){LeaveFinishedMatch();return;}if(Career.match.halfTime){arena.Simulation.ResumeHalf();arena.Paused=false;}else arena.Paused=!arena.Paused;});playback.name="match-playback";playback.AddToClassList("primary");Button(controls,"Consignes",MatchInstructionPanel).name="match-instructions-open";Button(controls,"Banc",MatchBench).name="match-bench-open";Button(controls,"Analyse",MatchAnalysis);Button(controls,"Options du match",MatchOptions);Button(controls,"Bureau",()=>Navigate("Club"));
+            if(Career.match.clock==0){var strip=content.Q("match-broadcast-strip");var intro=Button(strip,"Avant-match",()=>{presentationPending=true;ShowPresentation();});intro.name="prematch-replay";var generic=Button(strip,"Générique",()=>{tvIntroPlayedFor=null;StartTvIntroForMatch();});generic.name="tv-intro-replay";
                 // Après le coup d'envoi ces deux boutons n'ont plus d'effet utile : retirés sans attendre une reconstruction de la page.
-                controls.schedule.Execute(()=>{if(Career.match!=null&&Career.match.clock>0){intro.style.display=generic.style.display=DisplayStyle.None;}}).Every(500);}
+                strip.schedule.Execute(()=>{if(Career.match!=null&&Career.match.clock>0){intro.style.display=generic.style.display=DisplayStyle.None;}}).Every(500);}
             // Générique TV animé d'abord (une fois par match), puis le programme d'avant-match s'il est rouvert.
             if(tvScene!=null){if(tvScene.panel==null)root.Add(tvScene);} // interview ou vestiaire en cours : reconstruit après pli/dépli
             else if(presentationPending){if(!StartTvIntroForMatch())ShowPresentation();}
             else if(Career.match.homeSquad.Count>0)StartTvIntroForMatch(); // match de sélection : générique sans programme
         }
         // Mentalité en une touche, sans quitter le direct ni mettre la rencontre en pause.
-        void MatchMentalityShortcut()
+        void MatchMentalityShortcut(VisualElement parent)
         {
-            var row=Row(content,"match-mentality");row.name="match-mentality";Text(row,"Mentalité","match-mentality-label");var buttons=new Button[PhoneShortcuts.MentalityLabels.Length];
+            var row=Row(parent,"match-mentality");row.name="match-mentality";Text(row,"Mentalité","match-mentality-label");var buttons=new Button[PhoneShortcuts.MentalityLabels.Length];
             void Mark(){int current=PhoneShortcuts.NearestMentality(Career.tactic.mentality);for(int i=0;i<buttons.Length;i++)buttons[i].EnableInClassList("active",i==current);}
             for(int i=0;i<buttons.Length;i++){int level=i;buttons[i]=Button(row,PhoneShortcuts.MentalityLabels[i],()=>{Career.tactic.mentality=PhoneShortcuts.MentalityLevels[level];QueuePreferenceSave();Mark();});buttons[i].name="match-mentality-"+i;}
             Mark();

@@ -20,13 +20,6 @@ namespace Touchline
             Heading(s,"Palmarès de la carrière");var honours=Career.world.honours.Where(h=>h.club==id).Reverse();foreach(var h in honours)Text(s,h.year+" / "+(h.year+1)+" · "+Career.CompetitionName(Database,h.competition));if(!honours.Any())Text(s,"Aucun titre enregistré dans cette carrière.","muted");
             Heading(s,"Effectif");foreach(var p in Database.Squad(id)){var row=Row(s,"list-row");Text(row,p.name+" · "+p.age+" ans · "+FrenchFootballPositions.Label(p.position));Button(row,"Fiche",()=>PlayerProfile(p.id,()=>ClubProfile(id),"Retour au club"));}
         }
-        void ProfessionalMatchLobby()
-        {
-            var s=Scroll(content);var f=Career.NextFixture();Heading(s,"Le rendez-vous");if(f==null){Text(s,"Aucun match restant. Continuez jusqu’à la nouvelle saison.");return;}
-            var card=Card(s,"dashboard-hero");Text(card,Career.CompetitionName(Database,f.league).ToUpper(French),"eyebrow");Text(card,ClubName(f.home)+"\ncontre "+ClubName(f.away),"display-title");Text(card,FixtureDay(f)+" · "+(f.venue??"Stade de "+ClubName(f.home)));Text(card,f.published?"Calendrier publié · "+f.source:"Calendrier de votre carrière","footnote");
-            Text(s,Career.StaffAdvice(Database));var controls=Row(s);Button(controls,"Composition",()=>Navigate("Tactique"));Button(controls,"Conférence",()=>Navigate("Presse"));Button(controls,"Entrer sur le terrain",()=>RunDecision(()=>StartCareerMatch(false))).AddToClassList("primary");Button(controls,"Déléguer à l’adjoint",()=>RunDecision(()=>StartCareerMatch(true)));Button(controls,"Match rapide",()=>RunDecision(()=>StartCareerMatch(true,true))).name="match-quick";
-            var unavailable=Career.lineup.Where(id=>!Career.Available(id)).Select(id=>Database.Find(id).name).ToArray();if(unavailable.Length>0)Text(s,"À remplacer : "+string.Join(", ",unavailable)+". L’adjoint complétera le onze si vous lancez directement.","notice");
-        }
         void RecruitmentPage()=>RecruitmentWorkspace();
         sealed class TransferFormDraft
         {
@@ -255,11 +248,13 @@ namespace Touchline
             StatStrip(content,"finance-overview",("trésorerie",Money(Career.life.cash),Career.life.cash<0?ToneRed:ToneLime),("dette",Money(w0.debt),w0.debt>0?ToneOrange:null),
                 ("salaires / mois",Money(Core.Career.MonthlySalary(Career.Payroll(Database))),null),("transferts",Money(Career.TransferBudget),null));
             TabStrip(content,new[]{"Budget","Billetterie","Partenaires","Comptabilité"}.Select(t=>(t,t,"finance-tab-"+t)).ToArray(),financeTab,tab=>{financeTab=tab;Build();}).name="finance-tabs";
+            if(financeTab=="Partenaires"){SponsorshipWorkspace(content);return;} // liste et proposition ont chacune leur défilement
             var s=Scroll(content);s.name="finance-workspace";var w=Career.world;
             if(financeTab=="Billetterie"){FinanceTicketControls(s);return;}
             if(financeTab=="Budget"){
             // Déplié : enveloppes à gauche, évolution de la trésorerie et coût du personnel à droite.
             var (main,aside)=SplitColumns(s,"finance-budget-columns");
+            FinanceMonthCard(main);
             var budget=Career.BudgetSummary(Database);var limits=SectionCard(main,"Ce que vous pouvez engager",name:"finance-budget-explanation");
             var tiles=Row(limits,"tl-tile-grid");
             Tile(tiles,"Disponible pour les transferts",Money(budget.transferAvailable),"limite : "+budget.limitingFactor,warning:budget.transferAvailable<=0);
@@ -268,19 +263,22 @@ namespace Touchline
             Tile(tiles,"Enveloppe de la direction",Money(budget.policyRemaining),"restante");
             long cap=Core.Career.MonthlySalary(Career.WageBudget),used=budget.monthlyPayroll+budget.monthlyReservedWages;
             Meter(limits,"Salaires engagés / plafond",cap>0?(float)used/cap:1f,Money(used)+" / "+Money(cap),cap>0&&used>cap?ToneRed:used>cap*FinanceWageAlert?ToneOrange:ToneLime).name="finance-wage-meter";
-            KeyValue(limits,"Trésorerie",Money(budget.cash));KeyValue(limits,"Réserve de fonctionnement",Money(budget.reserve));KeyValue(limits,"Achats déjà engagés",Money(budget.committedPurchases));
-            KeyValue(limits,"Obligations d’achat de prêts",Money(budget.loanObligations));KeyValue(limits,"Salaires actuels / mois",Money(budget.monthlyPayroll));KeyValue(limits,"Réservés aux arrivées signées / mois",Money(budget.monthlyReservedWages));
-            Text(limits,"Obligations d’achat de prêts déjà incluses dans les limites ci-dessus ; ne pas les déduire à nouveau.","footnote");
-            Text(limits,"La trésorerie n’est pas une autorisation de tout dépenser. Les deux plafonds s’appliquent ensemble ; ce bilan n’est pas une prévision complète de trésorerie.","footnote");
+            // Comptabilité détaillée repliée : l'état ouvert est mémorisé avec le défilement.
+            var detail=new Foldout{text="Détail des engagements",value=false,name="finance-budget-detail"};limits.Add(detail);
+            KeyValue(detail,"Trésorerie",Money(budget.cash));KeyValue(detail,"Réserve de fonctionnement",Money(budget.reserve));KeyValue(detail,"Achats déjà engagés",Money(budget.committedPurchases));
+            KeyValue(detail,"Obligations d’achat de prêts",Money(budget.loanObligations));KeyValue(detail,"Salaires actuels / mois",Money(budget.monthlyPayroll));KeyValue(detail,"Réservés aux arrivées signées / mois",Money(budget.monthlyReservedWages));
+            Text(detail,"Obligations d’achat de prêts déjà incluses dans les limites ci-dessus ; ne pas les déduire à nouveau.","footnote");
+            Text(detail,"La trésorerie n’est pas une autorisation de tout dépenser. Les deux plafonds s’appliquent ensemble ; ce bilan n’est pas une prévision complète de trésorerie.","footnote");
             FinanceTrendCard(aside);
             var employment=Career.AnnualEmploymentCosts(Database);var payroll=SectionCard(aside,"Le coût du personnel",name:"finance-payroll");
-            KeyValue(payroll,"Joueurs · brut / mois",Money(employment.playersGross/12));KeyValue(payroll,"Joueurs · cotisations projetées / mois",Money(employment.playerContributions/12));
-            KeyValue(payroll,"Staff sous contrat · brut / mois",Money(employment.staffGross/12));KeyValue(payroll,"Staff · cotisations projetées / mois",Money(employment.staffContributions/12));
-            KeyValue(payroll,"Autres personnels / mois",Money(employment.otherPersonnel/12));KeyValue(payroll,"Total personnel / mois",Money(employment.Total/12),ToneViolet);
-            Text(payroll,"Plafond des salaires bruts joueurs : "+Money(Core.Career.MonthlySalary(Career.WageBudget))+" / mois. Il tient compte des coûts employeur.","muted");
-            Text(payroll,Career.OperatingCostSource(Database),"footnote");
+            KeyValue(payroll,"Total personnel / mois",Money(employment.Total/12),ToneViolet);
+            var staffDetail=new Foldout{text="Détail du coût",value=false,name="finance-payroll-detail"};payroll.Add(staffDetail);
+            KeyValue(staffDetail,"Joueurs · brut / mois",Money(employment.playersGross/12));KeyValue(staffDetail,"Joueurs · cotisations projetées / mois",Money(employment.playerContributions/12));
+            KeyValue(staffDetail,"Staff sous contrat · brut / mois",Money(employment.staffGross/12));KeyValue(staffDetail,"Staff · cotisations projetées / mois",Money(employment.staffContributions/12));
+            KeyValue(staffDetail,"Autres personnels / mois",Money(employment.otherPersonnel/12));
+            Text(staffDetail,"Plafond des salaires bruts joueurs : "+Money(Core.Career.MonthlySalary(Career.WageBudget))+" / mois. Il tient compte des coûts employeur.","muted");
+            Text(staffDetail,Career.OperatingCostSource(Database),"footnote");
             return;}
-            if(financeTab=="Partenaires"){SponsorshipWorkspace(s);return;}
             // Comptabilité : flux et dette à droite (en haut en plié), journal des mouvements à gauche.
             var (journal,side)=SplitColumns(s,"finance-ledger-columns");if(compact)side.SendToBack();
             var recent=Career.life.ledger.Where(i=>i.day>Career.life.day-30&&i.day<=Career.life.day).ToArray();
@@ -297,6 +295,16 @@ namespace Touchline
             if(Career.life.ledger.Count==0)Text(ledger,"Aucun mouvement enregistré pour le moment. Les paiements et recettes apparaîtront ici au fil de la carrière.","empty-state");
             foreach(var item in Career.life.ledger.TakeLast(35).Reverse()){var row=Row(ledger,"tl-table-row");Text(row,Touchline.Core.Career.Epoch.AddDays(item.day).ToString("dd MMM",French),"tl-cell-date");Text(row,item.label,"tl-cell-grow");var amount=Text(row,Money(item.amount),"tl-kv-value");amount.AddToClassList(item.amount<0?"tl-text-red":"tl-text-lime");}
             Text(ledger,Career.life.financeSource,"footnote");
+        }
+        // Ce qui a changé ce mois-ci : flux des trente derniers jours, regroupés par nature (Core/FinanceMonth).
+        void FinanceMonthCard(VisualElement parent)
+        {
+            var month=FinanceMonth.Summarize(Career.life.ledger,Career.life.day);
+            var card=SectionCard(parent,"Ce qui a changé ce mois-ci",name:"finance-month");
+            if(month.moves.Count==0){Text(card,"Aucun mouvement sur les "+FinanceMonth.WindowDays+" derniers jours.","muted");return;}
+            KeyValue(card,"Solde des "+FinanceMonth.WindowDays+" derniers jours",(month.Net>0?"+":"")+Money(month.Net),month.Net<0?ToneRed:ToneLime,"finance-month-net");
+            KeyValue(card,"Encaissé / décaissé",Money(month.income)+" / "+Money(month.spent));
+            foreach(var move in month.moves)KeyValue(card,move.label+(move.count>1?" ("+move.count+")":""),(move.amount>0?"+":"")+Money(move.amount),move.amount<0?ToneRed:ToneLime).AddToClassList("finance-month-move");
         }
         const float FinanceFullHouse=.9f;   // part de remplissage considérée comme un stade plein (jauge citron)
         const float FinanceWageAlert=.9f;   // part du plafond salarial au-delà de laquelle la jauge passe à l'orange
@@ -336,37 +344,56 @@ namespace Touchline
         void PressPage()=>ContextualPressPage();
         void ManagerPage()
         {
-            var s=Scroll(content);Heading(s,"Votre parcours");Text(s,Career.manager+" · "+Career.world.managerStatus,"display-title");Text(s,"Réputation : "+Career.life.reputation.ToString("0")+" · Confiance du conseil : "+Career.life.boardTrust.ToString("0")+" %");Text(s,"Propriétaire : "+Career.world.owner,"muted");
-            Text(s,Core.Career.ReputationTier(Career.life.reputation),"muted");ResignControl(s);
-            ShowBoardObjective(s);ShowJobOffers(s);ShowClubNews(s);
-            if(Career.world.managerStatus=="dismissed"){Text(s,"De nouveaux postes deviennent accessibles sept jours après votre départ.");foreach(var c in Database.clubs.Where(c=>c.id!=Career.club&&c.playable&&c.annualRevenue<=Career.life.revenue*1.5).Take(20))Button(s,"Postuler · "+c.name,()=>RunDecision(()=>Career.TakeJob(Database,c.id)));}
-            Heading(s,"Archives des saisons");foreach(var h in Career.world.honours.Where(h=>h.club==Career.club).Reverse())Text(s,h.year+" · "+Career.CompetitionName(Database,h.competition));ShowClubHistory(s);
+            var page=CareerPageRoot("career-page");
+            CareerTabs(page,new[]{("Poste","Poste","career-tab-poste"),("Vie","Vie du club","career-tab-vie"),("Archives","Archives","career-tab-archives")},managerTab,k=>managerTab=k,(zone,key)=>{
+                var s=Scroll(zone);s.name="career-"+key.ToLowerInvariant();
+                if(key=="Vie"){ShowClubNews(s);return;}
+                if(key=="Archives"){Heading(s,"Archives des saisons");foreach(var h in Career.world.honours.Where(h=>h.club==Career.club).Reverse())Text(s,h.year+" · "+Career.CompetitionName(Database,h.competition));ShowClubHistory(s);return;}
+                var (main,aside)=SplitColumns(s,"career-columns");
+                var card=Card(main);card.name="career-summary";Text(card,Career.manager+" · "+ManagerStatusText.French(Career.world.managerStatus),"section-title");Text(card,"Réputation : "+Career.life.reputation.ToString("0")+" · Confiance du conseil : "+Career.life.boardTrust.ToString("0")+" %");Text(card,"Propriétaire : "+Career.world.owner,"muted");
+                Text(card,Core.Career.ReputationTier(Career.life.reputation),"muted");
+                ShowJobOffers(main);
+                if(Career.world.managerStatus=="dismissed"){Text(main,"De nouveaux postes deviennent accessibles sept jours après votre départ.","muted");foreach(var c in Database.clubs.Where(c=>c.id!=Career.club&&c.playable&&c.annualRevenue<=Career.life.revenue*1.5).Take(20))Button(main,"Postuler · "+c.name,()=>RunDecision(()=>Career.TakeJob(Database,c.id)));}
+                ShowBoardObjective(aside);ResignControl(aside);
+            });
         }
-        void SettingsPage()=>SettingsControls(Scroll(content),false);
+        void SettingsPage()
+        {
+            var (body,actions)=KitScreen(content,"settings");body.parent.AddToClassList("cr-page");
+            SettingsControls(body,false);
+            Button(actions,"Menu principal",ReturnToLaunchMenu).name="settings-main-menu";
+            var save=Button(actions,"Sauvegarder maintenant",()=>{Save();Message(lastCareerSaveSucceeded?"Votre carrière est enregistrée.":"La sauvegarde a échoué. Votre partie reste ouverte.");});save.name="manager-save-now";save.AddToClassList("primary");
+        }
+        // Réglages par sections repliables, les mêmes dans la carrière et au menu principal ; les sources vont dans Crédits seulement.
         void SettingsControls(VisualElement s,bool fromLaunch)
         {
-            Heading(s,"Votre expérience");var budget=GetComponent<RenderBudget>();var quality=new DropdownField("Rendu 3D",new List<string>{"Auto · s'adapte à l'appareil","Performance · 30 images/s","Équilibré · 60 images/s","Qualité · 60 images/s"},RenderBudget.ProfileIndex);quality.name="settings-render-profile";s.Add(quality);quality.RegisterValueChangedCallback(e=>{budget.SetProfile(quality.index);var label=s.Q<Label>("match-performance-summary");if(label!=null)label.text=MatchPerformanceText();});
-            Text(s,"Auto choisit le niveau selon l'appareil et baisse seul les ombres, l'antialiasing et le post-traitement si le match n'est pas fluide.","muted");
-            var perfOverlay=new Toggle("Afficher les mesures de fluidité (FPS, ms CPU/GPU, appels de rendu)"){value=PlayerPrefs.GetInt(PerfMonitor.PreferenceKey,0)==1};perfOverlay.name="settings-perf-overlay";s.Add(perfOverlay);perfOverlay.RegisterValueChangedCallback(e=>PerfMonitor.SetPreference(e.newValue));
-            var weatherEffects=new Toggle("Météo visible dans le match (pluie, ciel couvert)"){value=MatchWeatherView.Enabled};weatherEffects.name="settings-weather-effects";s.Add(weatherEffects);weatherEffects.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,e.newValue?1:0);PlayerPrefs.Save();}); // pris en compte au prochain match
-            var immersion=new Toggle("Immersion d’avant-match (caméra bord terrain, interview, vestiaire)"){value=ImmersionEnabled};immersion.name="settings-immersion";s.Add(immersion);immersion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(ImmersionPreferenceKey,e.newValue?1:0);PlayerPrefs.Save();});
-            Button(s,"Pack de logos (habillage TV)",LogoPackScreen).name="settings-logo-pack";
-            Button(s,"Crédits des photos (joueurs, stades, villes)",PhotoCreditsScreen).name="settings-photo-credits";
-            Button(s,"Éditeur de données (joueurs, clubs, maillots)",ShowDataEditor).name="settings-data-editor";
-            var interfaceScale=new DropdownField("Taille de l’interface",new List<string>{"Compacte","Standard","Grande"},PlayerPrefs.GetInt("interface-size",1));s.Add(interfaceScale);
+            var display=SettingsSection(s,"affichage","Affichage");
+            var interfaceScale=new DropdownField("Taille de l’interface",new List<string>{"Compacte","Standard","Grande"},PlayerPrefs.GetInt("interface-size",1));display.Add(interfaceScale);
             interfaceScale.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("interface-size",interfaceScale.index);PlayerPrefs.Save();});
-            Text(s,"L’interface s’adapte à l’écran ouvert ou fermé. Ce réglage change les textes et les commandes, indépendamment de la qualité 3D.","muted");
-            var motion=new Toggle("Réduire les animations de l’interface"){value=!MotionEnabled};s.Add(motion);motion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("reduce-motion",e.newValue?1:0);PlayerPrefs.Save();root.EnableInClassList("reduce-motion",e.newValue);});
-            var volume=new NumberField("Volume des hymnes",NumberSpec.Percent(0,100).WithStep(5).Zero("Muet")){value=Mathf.RoundToInt(PlayerPrefs.GetFloat("music-volume",.55f)*100f),name="settings-music-volume"};s.Add(volume);volume.RegisterValueChangedCallback(e=>{float level=Mathf.Clamp01(e.newValue/100f);PlayerPrefs.SetFloat("music-volume",level);if(anthem!=null)anthem.volume=level;});
-            AudioSettingsControls(s);
-            NotificationSettings(s);
-            Heading(s,"Dernières images en match");Text(s,MatchPerformanceText()).name="match-performance-summary";Text(s,"Les pauses et les menus ne remplacent pas cette mesure. Changer de qualité ou lancer un nouveau match réinitialise l’échantillon.","muted");Button(s,"Copier le diagnostic",()=>{GUIUtility.systemCopyBuffer=MatchDiagnostic;Message("Diagnostic copié.");});Button(s,"Exporter le diagnostic",()=>{var path=System.IO.Path.Combine(Application.persistentDataPath,"performance.txt");System.IO.File.WriteAllText(path,MatchDiagnostic);Message("Diagnostic enregistré : "+path);});Button(s,"Copier le journal de mesures",()=>{GUIUtility.systemCopyBuffer=PerfMonitor.ReadJournal();Message("Journal copié ("+PerfMonitor.JournalPath+"). Activez d’abord l’affichage des mesures puis jouez un match.");}).name="perf-journal-copy";Button(s,"Signaler un problème",ReportProblem).name="report-problem";
-            if(!fromLaunch){
-                Heading(s,"Votre carrière");var actions=Row(s);
-                Button(actions,"Sauvegarder maintenant",()=>{Save();Message(lastCareerSaveSucceeded?"Votre carrière est enregistrée.":"La sauvegarde a échoué. Votre partie reste ouverte.");}).name="manager-save-now";
-                Button(actions,"Menu principal",ReturnToLaunchMenu).name="settings-main-menu";
-            }
-            var credits=new Foldout{text="Crédits des animations et modèles",value=false};s.Add(credits);
+            Text(display,"L’interface s’adapte à l’écran ouvert ou fermé. Ce réglage change les textes et les commandes, indépendamment de la qualité 3D.","muted");
+            var motion=new Toggle("Réduire les animations de l’interface"){value=!MotionEnabled};display.Add(motion);motion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("reduce-motion",e.newValue?1:0);PlayerPrefs.Save();root.EnableInClassList("reduce-motion",e.newValue);});
+
+            var match=SettingsSection(s,"match","Match");var budget=GetComponent<RenderBudget>();var quality=new DropdownField("Rendu 3D",new List<string>{"Auto · s'adapte à l'appareil","Performance · 30 images/s","Équilibré · 60 images/s","Qualité · 60 images/s"},RenderBudget.ProfileIndex);quality.name="settings-render-profile";match.Add(quality);quality.RegisterValueChangedCallback(e=>{budget.SetProfile(quality.index);var label=s.Q<Label>("match-performance-summary");if(label!=null)label.text=MatchPerformanceText();});
+            Text(match,"Auto choisit le niveau selon l'appareil et baisse seul les ombres, l'antialiasing et le post-traitement si le match n'est pas fluide.","muted");
+            var weatherEffects=new Toggle("Météo visible dans le match (pluie, ciel couvert)"){value=MatchWeatherView.Enabled};weatherEffects.name="settings-weather-effects";match.Add(weatherEffects);weatherEffects.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,e.newValue?1:0);PlayerPrefs.Save();}); // pris en compte au prochain match
+            var immersion=new Toggle("Immersion d’avant-match (caméra bord terrain, interview, vestiaire)"){value=ImmersionEnabled};immersion.name="settings-immersion";match.Add(immersion);immersion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(ImmersionPreferenceKey,e.newValue?1:0);PlayerPrefs.Save();});
+
+            var sound=SettingsSection(s,"son","Son");
+            AudioSettingsControls(sound);
+            var volume=new NumberField("Volume des hymnes",NumberSpec.Percent(0,100).WithStep(5).Zero("Muet")){value=Mathf.RoundToInt(PlayerPrefs.GetFloat("music-volume",.55f)*100f),name="settings-music-volume"};sound.Add(volume);volume.RegisterValueChangedCallback(e=>{float level=Mathf.Clamp01(e.newValue/100f);PlayerPrefs.SetFloat("music-volume",level);if(anthem!=null)anthem.volume=level;});
+
+            NotificationSettings(SettingsSection(s,"notifications","Notifications"));
+
+            var data=SettingsSection(s,"donnees","Données et diagnostic");
+            Button(data,"Éditeur de données (joueurs, clubs, maillots)",ShowDataEditor).name="settings-data-editor";
+            Button(data,"Pack de logos (habillage TV)",LogoPackScreen).name="settings-logo-pack";
+            var perfOverlay=new Toggle("Afficher les mesures de fluidité pendant le match"){value=PlayerPrefs.GetInt(PerfMonitor.PreferenceKey,0)==1};perfOverlay.name="settings-perf-overlay";data.Add(perfOverlay);perfOverlay.RegisterValueChangedCallback(e=>PerfMonitor.SetPreference(e.newValue));
+            Text(data,"Dernières images en match","section-title");Text(data,MatchPerformanceText()).name="match-performance-summary";Text(data,"Les pauses et les menus ne remplacent pas cette mesure. Changer de qualité ou lancer un nouveau match réinitialise l’échantillon.","muted");
+            Button(data,"Copier le diagnostic",()=>{GUIUtility.systemCopyBuffer=MatchDiagnostic;Message("Diagnostic copié.");});Button(data,"Exporter le diagnostic",()=>{System.IO.File.WriteAllText(System.IO.Path.Combine(Application.persistentDataPath,"performance.txt"),MatchDiagnostic);Message("Diagnostic enregistré dans le dossier du jeu.");});Button(data,"Copier le journal de mesures",()=>{GUIUtility.systemCopyBuffer=PerfMonitor.ReadJournal();Message("Journal copié. S’il est vide, activez l’affichage des mesures puis jouez un match.");}).name="perf-journal-copy";Button(data,"Signaler un problème",ReportProblem).name="report-problem";
+
+            var credits=SettingsSection(s,"credits","Crédits");
+            Button(credits,"Crédits des photos (joueurs, stades, villes)",PhotoCreditsScreen).name="settings-photo-credits";
+            Text(credits,"Parcours réels des joueurs : Transfermarkt, jeu de données salimt/football-datasets (instantané de septembre 2025).","muted");
             Text(credits,"Plongeons : DataDivingGoalkeepers — Rafael Monteiro et collaborateurs (2022), GPL-3.0. Coordonnées adaptées et recalées sur le contact du jeu. Sources : github.com/rafaellmmonteiro/DataDivingGoalkeepers ; conversion fournie dans le projet Touchline.","muted");
             Text(credits,"The 100STYLE Dataset — Ian Mason, Sebastian Starke, Taku Komura. Licence CC BY 4.0. Captures adaptées, mises à l’échelle et mélangées pour Touchline.","muted");
             Text(credits,"www.ianxmason.com/100style/ · creativecommons.org/licenses/by/4.0/","muted");

@@ -109,6 +109,7 @@ namespace Touchline
         void RefreshMatchFeedback()
         {
             if(arena==null||matchSignal?.panel==null||page!="Match")return;
+            MaybeMatchRecap();
             if(arena.GoalReplayActive){matchSignal.style.display=DisplayStyle.None;return;}
             var m=arena.Simulation.State;float now=Time.unscaledTime;
             if(feedbackSeen>m.events.Count)feedbackSeen=m.events.Count;

@@ -1,32 +1,19 @@
 # Exceptions connues de l'audit d'ergonomie : format|écran|règle|nombre de constats graves ou majeurs.
-# Mesurée par les films ui-audit-4 (main à 4135d987 et règles d'écran bas), avant la fusion de feat/ux-mercato et feat/ux-effectif.
+# Nettoyée d'après les films ui-audit-6 (fix/ui-audit-5, après le lot J).
 # Cette liste ne peut que diminuer (UiAuditBaselineTests).
-depliepetit|Centre de formation > Staff|tronque|1
-depliepetit|Centre de formation > Équipes|tronque|1
 depliepetit|Centre de gestion|chrome|1
 depliepetit|Crédits photos|anglais|1
 depliepetit|Crédits photos|technique|1
-depliepetit|Direction|tactile|1
-depliepetit|Données > Santé|tronque|1
-depliepetit|Effectif|chrome|1
 depliepetit|Fiche entraînement|tronque|1
 depliepetit|Finances & partenaires > Comptabilité|tronque|1
 depliepetit|Finances & partenaires > Partenaires|tronque|1
 depliepetit|Finances & partenaires|tronque|1
-depliepetit|Match > Banc|chrome|1
-depliepetit|Match > Banc|contenu|1
 depliepetit|Match > Régie|chrome|1
-depliepetit|Mercato > Marché|chrome|1
-depliepetit|Mercato > Marché|tronque|1
 depliepetit|Négociation de transfert|chrome|1
-depliepetit|Sélection|tactile|1
-depliepetit|Vestiaire|tactile|1
 deplie|Calendrier > liste déroulante|chrome|1
-deplie|Centre de formation > Staff|tronque|1
 deplie|Centre de gestion|chrome|1
 deplie|Crédits photos|anglais|1
 deplie|Crédits photos|technique|1
-deplie|Effectif|chrome|1
 deplie|Finances & partenaires > Billetterie|tronque|1
 deplie|Finances & partenaires > Partenaires|tronque|1
 deplie|Finances & partenaires|tronque|1
@@ -34,66 +21,34 @@ deplie|Lancement > Défis|chrome|1
 deplie|Lancement > Nouvelle carrière|chrome|1
 deplie|Lancement > Réglages|chrome|1
 deplie|Lancement > Sauvegardes|chrome|1
-deplie|Match > Banc > liste déroulante|chrome|1
-deplie|Match > Banc|chrome|1
-deplie|Match > Banc|contenu|1
-deplie|Match > Consignes rapides|chrome|1
 deplie|Match > Régie|chrome|1
-deplie|Mercato > Marché|chevauchement|1
-deplie|Mercato > Marché|chrome|1
-deplie|Mercato > Marché|contenu|1
-deplie|Mercato > Marché|tronque|1
-deplie|Mercato > liste déroulante|chrome|1
 deplie|Négociation de transfert|chrome|1
 deplie|Stage d'été|chrome|1
-deplie|Sélection|chrome|1
-pliepaysage|Accueil|tactile|1
 pliepaysage|Calendrier > Préparation|tactile|1
 pliepaysage|Calendrier > liste déroulante|chrome|1
 pliepaysage|Calendrier > liste déroulante|tactile|1
 pliepaysage|Calendrier|tactile|1
-pliepaysage|Carrière|tactile|1
 pliepaysage|Centre de formation > Aperçu|tactile|1
-pliepaysage|Centre de formation > Espoirs|tactile|1
-pliepaysage|Centre de formation > Plans|tactile|1
-pliepaysage|Centre de formation > Prêts|tactile|1
-pliepaysage|Centre de formation > Staff|tactile|1
 pliepaysage|Centre de formation > liste déroulante|tactile|1
-pliepaysage|Centre de formation > Équipes|tactile|1
 pliepaysage|Centre de formation|tactile|1
 pliepaysage|Centre de gestion|chrome|1
 pliepaysage|Centre de gestion|tactile|1
-pliepaysage|Changer de club|tactile|1
 pliepaysage|Crédits photos|anglais|1
 pliepaysage|Crédits photos|technique|1
-pliepaysage|Direction|tactile|1
-pliepaysage|Données > Adversaire|tactile|1
-pliepaysage|Données > Après-match|tactile|1
-pliepaysage|Données > Export|tactile|1
-pliepaysage|Données > Joueur|tactile|1
-pliepaysage|Données > Recrutement|tactile|1
-pliepaysage|Données > Santé|tactile|1
-pliepaysage|Données > Tendances|tactile|1
 pliepaysage|Données|tactile|1
 pliepaysage|Effectif > liste déroulante|tactile|1
 pliepaysage|Effectif|chrome|1
-pliepaysage|Effectif|contenu|1
 pliepaysage|Effectif|tactile|1
 pliepaysage|Fiche entraînement > liste déroulante|chrome|1
 pliepaysage|Fiche entraînement > liste déroulante|tactile|1
 pliepaysage|Fiche entraînement|tactile|1
-pliepaysage|Finances & partenaires > Billetterie|tactile|1
-pliepaysage|Finances & partenaires > Comptabilité|tactile|1
 pliepaysage|Finances & partenaires > Partenaires|tactile|1
-pliepaysage|Finances & partenaires|tactile|1
-pliepaysage|Fins de contrat|tactile|1
 pliepaysage|Histoire du club > Cérémonies|tactile|1
 pliepaysage|Histoire du club > Entraîneur|tactile|1
 pliepaysage|Histoire du club > Légendes|tactile|1
 pliepaysage|Histoire du club > Records|tactile|1
 pliepaysage|Histoire du club > Saisons|tactile|1
 pliepaysage|Histoire du club|tactile|1
-pliepaysage|Infrastructures|tactile|1
 pliepaysage|Lancement > Défis > liste déroulante|tactile|1
 pliepaysage|Lancement > Défis|chrome|1
 pliepaysage|Lancement > Nouvelle carrière > liste déroulante|tactile|1
@@ -102,56 +57,31 @@ pliepaysage|Lancement > Réglages|chrome|1
 pliepaysage|Lancement > Réglages|tactile|1
 pliepaysage|Lancement > Sauvegardes|chrome|1
 pliepaysage|Match (avant-match)|tactile|1
-pliepaysage|Match > Banc > liste déroulante|chrome|1
-pliepaysage|Match > Banc > liste déroulante|tactile|1
-pliepaysage|Match > Banc|chrome|1
 pliepaysage|Match > Banc|tactile|1
 pliepaysage|Match > Consignes rapides|tactile|1
 pliepaysage|Match > Régie|chrome|1
 pliepaysage|Match > Régie|tactile|1
-pliepaysage|Match en direct (pause)|tactile|1
 pliepaysage|Match terminé (analyse)|tactile|1
-pliepaysage|Mercato > Analyse|tactile|1
-pliepaysage|Mercato > Dossiers|tactile|1
-pliepaysage|Mercato > Détection|tactile|1
-pliepaysage|Mercato > Marché|chrome|1
-pliepaysage|Mercato > Marché|tactile|1
-pliepaysage|Mercato > Missions|tactile|1
-pliepaysage|Mercato > Rapports|tactile|1
-pliepaysage|Mercato > Suivis|tactile|1
 pliepaysage|Mercato > liste déroulante|chrome|1
 pliepaysage|Mercato > liste déroulante|tactile|1
 pliepaysage|Mercato|tactile|1
 pliepaysage|Messages|tactile|1
 pliepaysage|Négociation de transfert > liste déroulante|tactile|1
 pliepaysage|Négociation de transfert|chrome|1
-pliepaysage|Presse|tactile|1
 pliepaysage|Réglages|tactile|1
-pliepaysage|Réseaux|tactile|1
-pliepaysage|Santé|tactile|1
 pliepaysage|Staff & délégation|tactile|1
-pliepaysage|Statistiques|tactile|1
-pliepaysage|Succès|tactile|1
-pliepaysage|Sélection|chrome|1
 pliepaysage|Sélection|tactile|1
 pliepaysage|Vestiaire > liste déroulante|chrome|1
 pliepaysage|Vestiaire > liste déroulante|tactile|1
 pliepaysage|Vestiaire|tactile|1
-pliepaysage|Vie du match|tactile|1
-pliepaysage|Zone grise|tactile|1
 pliepaysage|Équipes|tactile|1
 plie|Accueil|tactile|1
 plie|Calendrier > Préparation|tactile|1
 plie|Calendrier > liste déroulante|chrome|1
 plie|Calendrier|tactile|1
-plie|Calendrier|tronque|1
 plie|Carrière|tactile|1
 plie|Centre de formation > Aperçu|tactile|1
-plie|Centre de formation > Espoirs|tactile|1
-plie|Centre de formation > Plans|tactile|1
 plie|Centre de formation > Prêts|tactile|1
-plie|Centre de formation > Staff|tactile|1
-plie|Centre de formation > Équipes|tactile|1
 plie|Centre de formation|tactile|1
 plie|Centre de gestion|chrome|1
 plie|Centre de gestion|tactile|1
@@ -160,17 +90,8 @@ plie|Crédits photos|anglais|1
 plie|Crédits photos|chrome|1
 plie|Crédits photos|technique|1
 plie|Direction|tactile|1
-plie|Données > Adversaire|tactile|1
-plie|Données > Après-match|tactile|1
-plie|Données > Export|tactile|1
-plie|Données > Joueur|tactile|1
-plie|Données > Recrutement|tactile|1
-plie|Données > Santé|tactile|1
-plie|Données > Tendances|tactile|1
 plie|Données|tactile|1
-plie|Effectif|chrome|1
 plie|Effectif|tactile|1
-plie|Effectif|tronque|1
 plie|Fiche club (autre club)|chrome|1
 plie|Fiche entraînement|chrome|1
 plie|Fiche entraînement|tactile|1
@@ -178,13 +99,11 @@ plie|Finances & partenaires > Billetterie|tactile|1
 plie|Finances & partenaires > Comptabilité|tactile|1
 plie|Finances & partenaires > Comptabilité|tronque|1
 plie|Finances & partenaires > Partenaires|tactile|1
-plie|Finances & partenaires > Partenaires|tronque|1
 plie|Finances & partenaires|tactile|1
 plie|Finances & partenaires|tronque|1
 plie|Fins de contrat|tactile|1
 plie|Histoire du club > Cérémonies|tactile|1
 plie|Histoire du club > Entraîneur|tactile|1
-plie|Histoire du club > Entraîneur|tronque|1
 plie|Histoire du club > Légendes|tactile|1
 plie|Histoire du club > Records|tactile|1
 plie|Histoire du club > Saisons|tactile|1
@@ -192,24 +111,14 @@ plie|Histoire du club|tactile|1
 plie|Infrastructures|tactile|1
 plie|Lancement > Sauvegardes|tactile|1
 plie|Match (avant-match)|tactile|1
-plie|Match > Banc > liste déroulante|chrome|1
-plie|Match > Banc|chrome|1
 plie|Match > Banc|tactile|1
 plie|Match > Consignes rapides|chrome|1
 plie|Match > Consignes rapides|tactile|1
 plie|Match > Régie|chrome|1
 plie|Match > Régie|tactile|1
-plie|Match en direct (pause)|tactile|1
 plie|Match terminé (analyse)|tactile|1
-plie|Mercato > Analyse|tactile|1
 plie|Mercato > Dossiers|tactile|1
-plie|Mercato > Détection|tactile|1
-plie|Mercato > Marché|chrome|1
-plie|Mercato > Marché|tactile|1
-plie|Mercato > Missions|tactile|1
-plie|Mercato > Rapports|tactile|1
 plie|Mercato > Suivis|tactile|1
-plie|Mercato > liste déroulante|chrome|1
 plie|Mercato|tactile|1
 plie|Messages|tactile|1
 plie|Négociation de transfert|chrome|1
@@ -226,109 +135,58 @@ plie|Vestiaire|tactile|1
 plie|Vie du match|tactile|1
 plie|Zone grise|tactile|1
 plie|Équipes|tactile|1
-telpaysage|Accueil|tactile|1
 telpaysage|Accueil|tronque|1
 telpaysage|Calendrier > Préparation|tactile|1
 telpaysage|Calendrier > liste déroulante|chrome|1
 telpaysage|Calendrier > liste déroulante|tactile|1
 telpaysage|Calendrier|tactile|1
 telpaysage|Centre de formation > Aperçu|tactile|1
-telpaysage|Centre de formation > Espoirs|tactile|1
-telpaysage|Centre de formation > Plans|tactile|1
-telpaysage|Centre de formation > Prêts|tactile|1
-telpaysage|Centre de formation > Staff|tactile|1
 telpaysage|Centre de formation > liste déroulante|tactile|1
-telpaysage|Centre de formation > Équipes|tactile|1
 telpaysage|Centre de formation|tactile|1
 telpaysage|Centre de gestion|chrome|1
 telpaysage|Centre de gestion|tactile|1
 telpaysage|Changer de club|tactile|1
 telpaysage|Crédits photos|anglais|1
 telpaysage|Crédits photos|technique|1
-telpaysage|Direction|tactile|1
-telpaysage|Données > Adversaire|tactile|1
-telpaysage|Données > Après-match|tactile|1
-telpaysage|Données > Export|tactile|1
-telpaysage|Données > Joueur|tactile|1
-telpaysage|Données > Recrutement|tactile|1
-telpaysage|Données > Santé|tactile|1
-telpaysage|Données > Tendances|tactile|1
 telpaysage|Données|tactile|1
 telpaysage|Effectif > liste déroulante|tactile|1
-telpaysage|Effectif|chrome|1
 telpaysage|Effectif|tactile|1
 telpaysage|Fiche entraînement > liste déroulante|tactile|1
 telpaysage|Fiche entraînement|tactile|1
 telpaysage|Finances & partenaires > Billetterie|tactile|1
-telpaysage|Finances & partenaires > Comptabilité|tactile|1
 telpaysage|Finances & partenaires > Partenaires|tactile|1
-telpaysage|Finances & partenaires|tactile|1
-telpaysage|Finances & partenaires|tronque|1
-telpaysage|Fins de contrat|tactile|1
 telpaysage|Histoire du club > Cérémonies|tactile|1
 telpaysage|Histoire du club > Entraîneur|tactile|1
 telpaysage|Histoire du club > Légendes|tactile|1
 telpaysage|Histoire du club > Records|tactile|1
 telpaysage|Histoire du club > Saisons|tactile|1
 telpaysage|Histoire du club|tactile|1
-telpaysage|Infrastructures|tactile|1
 telpaysage|Lancement > Accueil|tactile|1
 telpaysage|Lancement > Défis > liste déroulante|tactile|1
 telpaysage|Lancement > Nouvelle carrière > liste déroulante|tactile|1
 telpaysage|Lancement > Réglages|tactile|1
 telpaysage|Match (avant-match)|tactile|1
-telpaysage|Match > Banc > liste déroulante|chrome|1
-telpaysage|Match > Banc > liste déroulante|tactile|1
-telpaysage|Match > Banc|chrome|1
 telpaysage|Match > Banc|tactile|1
 telpaysage|Match > Consignes rapides|tactile|1
 telpaysage|Match > Régie|tactile|1
-telpaysage|Match en direct (pause)|tactile|1
 telpaysage|Match terminé (analyse)|tactile|1
-telpaysage|Mercato > Analyse|tactile|1
-telpaysage|Mercato > Dossiers|tactile|1
-telpaysage|Mercato > Détection|tactile|1
-telpaysage|Mercato > Marché|tactile|1
-telpaysage|Mercato > Missions|tactile|1
-telpaysage|Mercato > Rapports|tactile|1
-telpaysage|Mercato > Suivis|tactile|1
-telpaysage|Mercato > liste déroulante|chrome|1
 telpaysage|Mercato > liste déroulante|tactile|1
 telpaysage|Mercato|tactile|1
 telpaysage|Messages|tactile|1
 telpaysage|Négociation de transfert > liste déroulante|tactile|1
 telpaysage|Réglages|tactile|1
 telpaysage|Staff & délégation|tactile|1
-telpaysage|Sélection|chrome|1
 telpaysage|Sélection|tactile|1
 telpaysage|Vestiaire > liste déroulante|chrome|1
 telpaysage|Vestiaire > liste déroulante|tactile|1
 telpaysage|Vestiaire|tactile|1
-telpaysage|Vie du match|tactile|1
 telpaysage|Équipes|tactile|1
 telportrait|Calendrier > liste déroulante|chrome|1
-telportrait|Centre de formation > Staff|tactile|1
-telportrait|Centre de formation > Équipes|tactile|1
 telportrait|Centre de gestion|chrome|1
-telportrait|Changer de club|coupe|1
 telportrait|Crédits photos|anglais|1
 telportrait|Crédits photos|technique|1
-telportrait|Direction|tactile|1
-telportrait|Données > Recrutement|tactile|1
-telportrait|Effectif|chrome|1
-telportrait|Effectif|contenu|1
-telportrait|Effectif|tronque|1
 telportrait|Finances & partenaires > Billetterie|tronque|1
 telportrait|Finances & partenaires > Comptabilité|tronque|1
-telportrait|Finances & partenaires > Partenaires|tactile|1
-telportrait|Finances & partenaires > Partenaires|tronque|1
-telportrait|Finances & partenaires|tronque|1
-telportrait|Histoire du club > Cérémonies|tronque|1
-telportrait|Histoire du club > Légendes|tronque|1
 telportrait|Histoire du club > Records|tronque|1
-telportrait|Match > Banc > liste déroulante|chrome|1
 telportrait|Match > Banc|chrome|1
-telportrait|Mercato > Marché|chrome|1
-telportrait|Mercato > liste déroulante|chrome|1
-telportrait|Messages|chevauchement|1
 telportrait|Négociation de transfert|chrome|1

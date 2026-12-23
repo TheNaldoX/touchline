@@ -101,6 +101,13 @@ namespace Touchline.Tests
             var ex=Assert.Throws<InvalidOperationException>(()=>c.AdvanceDay(db));StringAssert.Contains("sélection",ex.Message);
             c.PlayNationalMatch(db,false);Assert.IsNull(c.PendingNationalFixture());Assert.IsTrue(next.played);Assert.IsFalse(next.viaEngine);
         }
+        [Test] public void SuggestedSquadDoesNotReplaceTheSavedOne()
+        {
+            c.NationalDayForTests(db);c.AppointNationalManager(db,"France");
+            var chosen=c.NationalSquadIds(db).Take(Career.NationalSquadSize-1).ToList();c.SetNationalSquad(db,chosen);
+            var suggestion=c.SuggestNationalSquad(db);
+            Assert.AreEqual(Career.NationalSquadSize,suggestion.Count);CollectionAssert.AreEqual(chosen,c.NationalSquadIds(db));
+        }
         [Test] public void SquadSelectionIsValidated()
         {
             c.NationalDayForTests(db);Assert.Throws<InvalidOperationException>(()=>c.SetNationalSquad(db,new[]{"n0"}));
