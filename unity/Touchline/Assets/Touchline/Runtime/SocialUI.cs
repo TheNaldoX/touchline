@@ -11,7 +11,7 @@ namespace Touchline
     {
         void SocialPage()
         {
-            var s=Scroll(content);s.name="social-workspace";var hero=Card(s,"academy-hero");Heading(hero,"Réseaux");
+            var s=Scroll(content);s.name="social-workspace";s.AddToClassList("cr-page");var hero=Card(s,"academy-hero");Heading(hero,"Réseaux");
             float mood=Career.TribuneMood;Text(hero,SocialFeed.MoodLabel(mood)+" · humeur "+mood.ToString("0")+" / 100","section-title").name="social-mood";
             var bar=new ProgressBar{value=mood,lowValue=0,highValue=100,name="social-mood-bar"};hero.Add(bar);
             Text(hero,"Comptes et personnes entièrement fictifs : supporters, journalistes et consultants réagissent aux matchs, transferts et conférences de presse.","muted");
@@ -26,11 +26,12 @@ namespace Touchline
         }
         void AchievementsPage()
         {
-            var s=Scroll(content);s.name="achievements-workspace";var hero=Card(s,"academy-hero");Heading(hero,"Succès");
+            var s=Scroll(content);s.name="achievements-workspace";s.AddToClassList("cr-page");var hero=Card(s,"academy-hero");Heading(hero,"Succès");
             Text(hero,Career.AchievementsUnlocked+" / "+Achievements.All.Length+" débloqués","section-title").name="achievements-count";
             Text(hero,"Les succès se débloquent en jouant ; une notification arrive dans la boîte de réception.","muted");
+            var grid=Row(s,"cr-grid");grid.EnableInClassList("cr-grid-two",shellPlan.twoPane);
             foreach(var def in Achievements.All.OrderByDescending(d=>Career.AchievementOf(d.id).Unlocked).ThenBy(d=>Array.IndexOf(Achievements.All,d))){
-                var item=Career.AchievementOf(def.id);var card=Card(s,"academy-player");card.name="achievement-"+def.id;var head=Row(card,"academy-player-heading");
+                var item=Career.AchievementOf(def.id);var card=Card(grid,"academy-player");card.name="achievement-"+def.id;var head=Row(card,"academy-player-heading");
                 Text(head,def.name,"section-title");Text(head,item.Unlocked?"Débloqué":item.value+" / "+def.target,"pill");
                 Text(card,def.description,"muted");
                 if(!item.Unlocked&&def.target>1){var bar=new ProgressBar{value=item.value,lowValue=0,highValue=def.target};card.Add(bar);}

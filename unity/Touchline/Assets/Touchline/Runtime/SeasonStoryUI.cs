@@ -16,19 +16,20 @@ namespace Touchline
 
         void ClubHistoryPage()
         {
-            var s=Scroll(content);s.name="story-workspace";var book=Career.RecordBook(Career.club);var room=Career.TrophyRoom(Career.club);var story=Career.Story;
-            Heading(s,"Histoire du club");Text(s,ClubName(Career.club)+" · "+Career.world.year+" / "+(Career.world.year+1),"muted");
-            StatStrip(s,"story-stats",("Trophées",room.Sum(t=>t.years.Count).ToString(),ToneLime),("Saisons",book.seasons.Count.ToString(),null),("Légendes",Career.ClubLegends(Career.club,99).Count.ToString(),ToneBlue),("Vos titres",story.managerHonours.Count.ToString(),ToneViolet));
-            TabStrip(s,StoryTabs,storyTab,k=>{storyTab=k;Build();});
-            var (main,aside)=SplitColumns(s,"story-columns");
-            switch(storyTab){
-                case "records":StoryRecords(main,aside,book);break;
-                case "legendes":StoryLegends(main,aside);break;
-                case "saisons":StorySeasons(main,aside,book);break;
-                case "ceremonies":StoryCeremonies(main,aside);break;
-                case "entraineur":StoryManager(main,aside,book);break;
-                default:StoryTrophies(main,aside,room);break;
-            }
+            var page=CareerPageRoot("story-workspace");var book=Career.RecordBook(Career.club);var room=Career.TrophyRoom(Career.club);var story=Career.Story;
+            Text(page,ClubName(Career.club)+" · "+Career.world.year+" / "+(Career.world.year+1),"muted");
+            StatStrip(page,"story-stats",("Trophées",room.Sum(t=>t.years.Count).ToString(),ToneLime),("Saisons",book.seasons.Count.ToString(),null),("Légendes",Career.ClubLegends(Career.club,99).Count.ToString(),ToneBlue),("Vos titres",story.managerHonours.Count.ToString(),ToneViolet));
+            CareerTabs(page,StoryTabs,storyTab,k=>storyTab=k,(zone,key)=>{
+                var s=Scroll(zone);s.name="story-"+key;var (main,aside)=SplitColumns(s,"story-columns");
+                switch(key){
+                    case "records":StoryRecords(main,aside,book);break;
+                    case "legendes":StoryLegends(main,aside);break;
+                    case "saisons":StorySeasons(main,aside,book);break;
+                    case "ceremonies":StoryCeremonies(main,aside);break;
+                    case "entraineur":StoryManager(main,aside,book);break;
+                    default:StoryTrophies(main,aside,room);break;
+                }
+            });
         }
         void StoryTrophies(VisualElement main,VisualElement aside,List<TrophyLine> room)
         {
