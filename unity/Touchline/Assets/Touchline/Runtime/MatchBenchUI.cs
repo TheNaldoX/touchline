@@ -20,7 +20,8 @@ namespace Touchline
             if(advice.Count>0){int pick=System.Array.FindIndex(available,a=>a.id==advice[0].outgoing);if(pick>=0)selection=pick;}
             // Grand écran : joueurs à sortir et remplaçants côte à côte, la liste garde toute la hauteur.
             var columns=new VisualElement();columns.AddToClassList("bench-columns");panel.Add(columns);
-            var outgoing=Scroll(columns);outgoing.name="bench-outgoing-scroll";outgoing.AddToClassList("bench-outgoing-scroll");
+            var side=new VisualElement();side.AddToClassList("bench-side");columns.Add(side);
+            var outgoing=Scroll(side);outgoing.name="bench-outgoing-scroll";outgoing.AddToClassList("bench-outgoing-scroll");
             var grid=Row(outgoing,"md-outgoing");grid.name="bench-outgoing";
             var list=Scroll(columns);list.name="bench-candidates";
             void Populate(){
@@ -46,7 +47,8 @@ namespace Touchline
                 var chip=Button(grid,MatchPlayerLabels.Surname(p.name,p.nationality)+"\n"+Mathf.RoundToInt(actor.fitness)+" %"+(actor.injured?" · blessé":replaced.Contains(actor.id)?" · prévu":""),()=>{selection=index;Populate();list.scrollOffset=Vector2.zero;});
                 chip.name="bench-out-"+actor.id;chip.tooltip=p.name;chip.EnableInClassList("md-alert",actor.injured||actor.fitness<65);}
             Populate();
-            var actions=Row(panel,"bench-actions");Button(actions,"Revoir la tactique",()=>Navigate("Tactique"));Button(actions,m.halfTime?"Deuxième mi-temps":"Reprendre le match",()=>{CloseModal();if(m.halfTime)arena.Simulation.ResumeHalf();arena.Paused=false;}).AddToClassList("primary");
+            // Grand écran : les actions restent sous les joueurs à sortir, la liste descend jusqu’en bas.
+            var actions=Row(root.ClassListContains("narrow")?panel:side,"bench-actions");Button(actions,"Revoir la tactique",()=>Navigate("Tactique"));Button(actions,m.halfTime?"Deuxième mi-temps":"Reprendre le match",()=>{CloseModal();if(m.halfTime)arena.Simulation.ResumeHalf();arena.Paused=false;}).AddToClassList("primary");
         }
     }
 }
