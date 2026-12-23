@@ -1,0 +1,36 @@
+/* Lot H : données et statistiques (docs/UI_MIGRATION.md). Jetons et couleurs de Kit.uss et TouchlineTheme.uss. */
+.dc-page, .dc-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.dc-scroll { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.dc-tabs { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; margin: 0 0 4px 0; }
+.app .dc-tabs > Button { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; height: 48px; min-height: 48px; margin: 0; padding: 0 2px; border-width: 0; border-bottom-width: 2px; border-radius: 0; background-color: rgba(0,0,0,0); color: var(--tl-muted); font-size: 13px; white-space: normal; -unity-text-align: middle-center; }
+.app.narrow .dc-tabs > Button { flex-basis: 25%; }
+.app .dc-tabs > Button.active { color: var(--tl-lime); border-bottom-color: var(--tl-lime); }
+.dc-line { flex-direction: row; flex-wrap: nowrap; align-items: center; flex-shrink: 0; margin: 0 0 4px 0; }
+.app .dc-line > Button { min-height: 48px; min-width: 48px; margin: 0 4px 0 0; padding: 0 10px; flex-shrink: 0; font-size: 14px; }
+.app .dc-line > Button.dc-wide { flex-grow: 1; flex-shrink: 1; min-width: 0; white-space: normal; }
+.app .dc-line > Button.active { color: var(--tl-lime); border-color: var(--tl-lime); border-width: 1px; }
+.dc-line > Label { flex-grow: 1; flex-shrink: 1; white-space: normal; color: var(--tl-text); font-size: 14px; }
+.app .dc-page .tl-card { margin: 0 0 8px 0; }
+.dc-reading { font-size: 14px; color: var(--tl-text); white-space: normal; margin: 4px 0 0 0; padding: 0; }
+.app .dc-page .tl-chart { margin: 4px 0; }
+.app .dc-page .tl-chart-label { font-size: 12px; }
+.app .dc-page .dc-line-chart { margin: 4px 0; }
+.dc-legend { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; }
+.dc-legend-item { flex-direction: row; align-items: center; margin: 0 12px 0 0; }
+.dc-legend-mark { width: 12px; height: 12px; border-radius: 3px; margin: 0 4px 0 0; }
+.dc-legend-item > Label { font-size: 12px; color: var(--tl-muted); margin: 0; padding: 0; }
+.dc-compare { margin: 4px 0; }
+.dc-compare-group { flex-grow: 1; flex-basis: 0; justify-content: center; }
+.dc-compare-title { font-size: 13px; color: var(--tl-text); margin: 0; padding: 0; }
+.dc-compare-row { flex-direction: row; flex-wrap: nowrap; align-items: center; }
+.dc-compare-row > Label { width: 72px; flex-shrink: 0; font-size: 12px; color: var(--tl-muted); margin: 0; padding: 0; }
+.dc-compare-row > .tl-meter-track { flex-grow: 1; }
+.app .modal-panel.dc-sheet { height: 92%; max-height: 92%; width: 92%; max-width: 760px; padding: 12px; }
+.app .modal-panel.dc-sheet > .scroll { max-height: 100%; flex-grow: 1; flex-basis: 0; min-height: 0; }
+.app .modal-panel.dc-sheet Button { min-height: 48px; min-width: 48px; }
+.app .modal-panel.dc-sheet .dc-filters { flex-shrink: 0; }
+.dc-panes { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.app .dc-stats .stat-name { min-height: 48px; }
+.app .dc-stats .stat-head { font-size: 12px; }
+.app .dc-stats .stat-head > .stat-cell { font-size: 12px; }
+.app .dc-page Button.tl-item.active { border-width: 1px; border-color: var(--tl-lime); }
