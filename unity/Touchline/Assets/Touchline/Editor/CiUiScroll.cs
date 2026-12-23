@@ -80,7 +80,7 @@ namespace Touchline.Editor
             foreach(var f in UxFormats){var format=f;
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Club");});list.Add(()=>{});
                 bool second=format.tag.StartsWith("deplie-2212"); // mêmes unités que 2448×1848 : deux écrans suffisent
-                foreach(var page in second?new[]{"Club","Recrutement"}:new[]{"Club","Recrutement","Effectif","Messages","Finances","Calendrier","Tactique","Données","Direction","Infrastructures","Vestiaire","Santé","Staff et délégation"}){var id=page;
+                foreach(var page in second?new[]{"Club","Recrutement"}:new[]{"Club","Recrutement","Effectif","Messages","Finances","Calendrier","Tactique","Données","Direction","Infrastructures","Vestiaire","Santé","Staff et délégation","Carrière","Réglages"}){var id=page;
                     list.Add(()=>{if(id=="Recrutement")SetField("recruitmentTab","Marché");Call("Navigate",id);});
                     list.Add(()=>{Capture(format.tag+"-"+Array.IndexOf(MenuCatalog.AllPages.ToArray(),id).ToString("00")+"-"+id.Replace("é","e"));CheckShell(format.tag+" · "+id);});}
                 if(second)continue;

@@ -43,7 +43,7 @@ Nombre de touches, depuis n'importe quel écran (lu dans le code, saisie de text
 |---|---|---|---|
 | Fold déplié 2448 x 1848 | 832 x 628 | rail 84 : Accueil, Messages, Effectif, Tactique, Match, Mercato, Plus | deux volets |
 | Fold plié 1080 x 2520 | 412 x 961 | barre du bas : Accueil, Effectif, Match, Mercato, Plus | un volet, détail en fenêtre |
-| Téléphone paysage 2520 x 1080 | 1280 x 548 | rail, en-tête de 52 | deux volets |
+| Téléphone paysage 2520 x 1080 | 1280 x 548 | rail, en-tête de 72 et boutons de 70 (48 dp) | deux volets |
 
 - En-tête unique : retour, titre et date, loupe, (messages en format plié), action principale.
 - « Plus » ouvre tous les menus, groupés, avec récents et recherche ; il se rouvre là où il a été laissé.

@@ -22,7 +22,12 @@
 .kit-count { position: absolute; top: 2px; right: 10px; min-width: 20px; height: 18px; margin: 0; padding: 0 5px; border-radius: 9px; font-size: 12px; background-color: var(--tl-red); color: #FFFFFF; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Inter-Bold.ttf"); }
 .kit-icon-button .kit-count { right: 0; }
 .kit-header { flex-shrink: 0; height: 60px; flex-direction: row; align-items: center; padding: 0 12px 0 4px; }
-.kit-short .kit-header { height: 52px; }
+.kit-short .kit-header { height: 72px; }
+/* Paysage : une unité vaut environ 0,7 dp ; 70 unités donnent 48 dp au doigt (LayoutPlan.ShortTouch). */
+.app.kit-short.kit-rail .kit-nav { padding: 2px 4px; }
+.app.kit-short.kit-rail .kit-nav-item { min-height: 70px; margin: 0; }
+.app.kit-short.kit-rail .kit-header .kit-icon-button { width: 70px; min-width: 70px; height: 70px; min-height: 70px; }
+.app.kit-short.kit-rail .kit-header .kit-continue { height: 70px; min-height: 70px; }
 .app .kit-icon-button { width: 48px; min-width: 48px; height: 48px; min-height: 48px; margin: 0; padding: 0; align-items: center; justify-content: center; border-width: 0; background-color: rgba(0,0,0,0); color: var(--tl-text-soft); flex-shrink: 0; }
 .app .kit-icon-button.active { color: var(--tl-lime); background-color: rgba(0,0,0,0); }
 .kit-icon-button:disabled { opacity: .3; }
