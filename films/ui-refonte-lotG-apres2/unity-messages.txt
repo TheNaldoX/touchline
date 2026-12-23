@@ -1,0 +1,58 @@
+Exception: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+System.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <1d26c8856bcb48938402e0be7f5cc174>:0)
+UnityEditor.Search.SearchDatabase+<EnumerateAll>d__83.MoveNext () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:453)
+System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <33953ffc026d46eb8cea4e584475e250>:0)
+System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <33953ffc026d46eb8cea4e584475e250>:0)
+UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:428)
+UnityEditor.Search.SearchInit.IndexationOnStartup () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/SearchInit.cs:109)
+UnityEditor.EditorApplication.Internal_CallDelayFunctions () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:407)
+
+Exception: Exception: paysage · Promouvoir : élément absent
+Touchline.Editor.CiUiScreens.<BuildFormationSteps>g__Whole|54_5 (System.String where, UnityEngine.UIElements.VisualElement e) (at Assets/Touchline/Editor/CiUiFormation.cs:40)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass54_2.<BuildFormationSteps>b__41 () (at Assets/Touchline/Editor/CiUiFormation.cs:71)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1268)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1269)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: paysage · Enregistrer : élément absent
+Touchline.Editor.CiUiScreens.<BuildFormationSteps>g__Whole|54_5 (System.String where, UnityEngine.UIElements.VisualElement e) (at Assets/Touchline/Editor/CiUiFormation.cs:40)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass54_2.<BuildFormationSteps>b__42 () (at Assets/Touchline/Editor/CiUiFormation.cs:72)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1268)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1269)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: NullReferenceException: Object reference not set to an instance of an object
+Touchline.Editor.CiUiScreens.Submit (UnityEngine.UIElements.VisualElement button) (at Assets/Touchline/Editor/CiUiAudit.cs:47)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass54_2.<BuildFormationSteps>b__44 () (at Assets/Touchline/Editor/CiUiFormation.cs:74)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1268)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1269)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: Bouton absent : Confirmer
+Touchline.Editor.CiUiScreens.Click (System.String nameOrText) (at Assets/Touchline/Editor/CiUiScreens.cs:78)
+Touchline.Editor.CiUiScreens+<>c.<BuildFormationSteps>b__54_45 () (at Assets/Touchline/Editor/CiUiFormation.cs:75)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1268)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1269)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: paysage : jeune non intégré
+Touchline.Editor.CiUiScreens+<>c__DisplayClass54_2.<BuildFormationSteps>b__47 () (at Assets/Touchline/Editor/CiUiFormation.cs:77)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1268)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1269)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: paysage · Déplacer : élément absent
+Touchline.Editor.CiUiScreens.<BuildFormationSteps>g__Whole|54_5 (System.String where, UnityEngine.UIElements.VisualElement e) (at Assets/Touchline/Editor/CiUiFormation.cs:40)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass54_2.<BuildFormationSteps>b__51 () (at Assets/Touchline/Editor/CiUiFormation.cs:84)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1268)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1269)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Log: TL_SSAO quality=0 available=True active=False
