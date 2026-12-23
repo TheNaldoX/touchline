@@ -68,6 +68,19 @@
 .app .md-outgoing { flex-shrink: 0; margin: 0 0 4px 0; }
 .app .md-outgoing > Button { width: 24%; min-height: 48px; margin: 0.5%; padding: 2px; font-size: 12px; white-space: normal; }
 .app .md-outgoing > Button.active { background-color: var(--tl-lime); color: var(--tl-on-accent); }
+.app .modal-panel.md-side.match-bench { width: 640px; max-width: 72%; max-height: 100%; }
+.app .bench-columns { flex-direction: row; flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.app .bench-columns > .bench-side { width: 44%; flex-grow: 0; flex-shrink: 0; min-height: 0; margin-right: 8px; }
+.app .bench-side > .bench-outgoing-scroll { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.app .bench-side > .bench-actions { flex-wrap: wrap; flex-shrink: 0; }
+.app .bench-side > .bench-actions > Button { flex-grow: 1; min-height: 48px; margin: 2px; }
+.app .bench-columns > #bench-candidates { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.app .bench-side .md-outgoing > Button { width: 32%; }
+.app.narrow .modal-panel.md-side.match-bench { width: 100%; max-width: 100%; height: 100%; max-height: 100%; }
+.app.narrow .bench-columns { flex-direction: column; }
+.app.narrow .bench-columns > .bench-side { width: 100%; flex-shrink: 0; margin-right: 0; }
+.app.narrow .bench-side > .bench-outgoing-scroll { flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
+.app.narrow .bench-side .md-outgoing > Button { width: 24%; }
 
 /* Résumé de fin de match */
 .app .md-recap { flex-shrink: 0; margin: 0 0 8px 0; padding: 12px; }
