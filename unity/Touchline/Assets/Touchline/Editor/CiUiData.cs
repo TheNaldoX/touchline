@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Touchline.Core;
 
 namespace Touchline.Editor
 {
@@ -24,7 +25,7 @@ namespace Touchline.Editor
             }
             foreach(var b in content.Query<Button>().ToList().Where(Visible)){var r=b.worldBound;if(r.width<1)continue;
                 if(r.height<47.5f||r.width<47.5f)problems.Add("cible "+(b.name??b.text)+" "+r.width.ToString("0")+"x"+r.height.ToString("0"));
-                if(r.xMin<screen.xMin-1||r.xMax>screen.xMax+1)problems.Add("bouton coupé "+(b.name??b.text));}
+                if(r.xMin<screen.xMin-1||r.xMax>screen.xMax+1)problems.Add("bouton coupé "+(string.IsNullOrEmpty(b.name)?b.text:b.name));}
             var page=Root.Q("data-page");
             if(page!=null){
                 var small=page.Query<Label>().ToList().FirstOrDefault(l=>Visible(l)&&!string.IsNullOrEmpty(l.text)&&!l.parent.ClassListContains("tl-stat")&&l.resolvedStyle.fontSize<11.9f);
@@ -34,9 +35,19 @@ namespace Touchline.Editor
             }
             if(problems.Count>0)throw new Exception(where+" : "+string.Join(" ; ",problems.Take(8)));
         }
+        // Notes de match des joueurs du club et lignes de saison d'autres clubs : la courbe des notes et le classement data ont de quoi s'afficher.
+        static void SeedDataLot()
+        {
+            var c=App.Career;string league=c.world.divisions.First(d=>d.clubs.Contains(c.club)).id;
+            foreach(var line in c.playerStats.Where(l=>l.club==c.club&&l.season==c.world.year))
+                for(int i=0;i<8;i++)c.world.aiDepth.matchNotes.Add(MatchNoteCodec.WriteLog(new MatchNote{id=line.id,season=c.world.year,day=c.life.day-8+i,comp=league,opponent="",minutes=90,rating=5.6f+(i*3%7)*.3f}));
+            int n=0;
+            foreach(var p in App.Database.players.Where(p=>p.team!=c.club&&App.Database.clubs.Any(t=>t.id==p.team&&t.playable)).Take(30)){n++;
+                c.playerStats.Add(new PlayerStatLine{id=p.id,name=p.name,club=p.team,group=PlayerStats.Group(p.position),season=c.world.year,apps=12,minutes=1000,goals=n%5,keyPasses=n%9,tackles=n%11,ratingSum=12*(6f+(n%10)*.15f),estimated=true});}
+        }
         static List<Action> BuildDataLotSteps()
         {
-            var list=new List<Action>{SeedDataCenter};
+            var list=new List<Action>{SeedDataCenter,SeedDataLot};
             foreach(var f in new[]{("deplie",2448,1848,1),("deplie-petite",2448,1848,0),("plie",1080,2520,1),("paysage",2520,1080,1)}){var (tag,width,height,size)=f;
                 void Shot(string name){list.Add(()=>{});list.Add(()=>{Capture(tag+"-"+name);if(Root.Q(className:"modal-backdrop")==null)DataChecks(tag+" · "+name);});}
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",size);Resize(width,height);SetField("dataSection","Équipe");SetField("dataLast",0);Call("Navigate","Club");});

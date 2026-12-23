@@ -73,7 +73,8 @@ namespace Touchline
         {
             float height=root.layout.height;if(float.IsNaN(height)||height<=0)return;
             float wanted=Mathf.Ceil(height*DataChartShare);
-            page.Query<VisualElement>(className:"dc-chart").ForEach(c=>{if(Mathf.Abs(c.resolvedStyle.height-wanted)>1)c.style.height=wanted;});
+            // Posé sans lire la hauteur actuelle : un graphique neuf n’en a pas encore.
+            page.Query<VisualElement>(className:"dc-chart").ForEach(c=>c.style.height=wanted);
         }
         // Carte d'un graphique : le dessin (grand si c'est le principal), sa phrase de lecture, puis sa légende.
         static VisualElement DataChartCard(VisualElement parent,string title,string name)=>SectionCard(parent,title,name:name);
@@ -218,8 +219,8 @@ namespace Touchline
             if(totals.Count==0){Text(card,"Le réseau de passes est conservé pour les "+DataCenter.ShotDetailSeasons+" dernières saisons.","muted");return;}
             foreach(var kv in totals.OrderByDescending(k=>k.Value).Take(8)){
                 string a=kv.Key.Item1,b=kv.Key.Item2;var pa=Database.Find(a);var pb=Database.Find(b);
-                var row=Row(card,"tl-kv");var from=Button(row,pa?.name??a,()=>PlayerProfile(a,()=>Navigate("Données"),"Retour aux données"));from.AddToClassList("dc-chip");
-                Text(row,"→","tl-kv-label");var to=Button(row,pb?.name??b,()=>PlayerProfile(b,()=>Navigate("Données"),"Retour aux données"));to.AddToClassList("dc-chip");Text(row,kv.Value.ToString(),"tl-kv-value");
+                var row=Row(card,"tl-kv");row.AddToClassList("dc-duo");var from=Button(row,pa?.name??a,()=>PlayerProfile(a,()=>Navigate("Données"),"Retour aux données"));from.AddToClassList("dc-chip");from.name="data-link-from-"+a+"-"+b;
+                Text(row,"→","tl-kv-label");var to=Button(row,pb?.name??b,()=>PlayerProfile(b,()=>Navigate("Données"),"Retour aux données"));to.AddToClassList("dc-chip");to.name="data-link-to-"+a+"-"+b;Text(row,kv.Value.ToString(),"tl-kv-value");
             }
             Text(card,"Les 8 duos qui s’échangent le plus de passes réussies (de → vers). Touchez un nom pour ouvrir la fiche.","dc-help");
         }
@@ -301,7 +302,7 @@ namespace Touchline
         void DataHealth(VisualElement s)
         {
             var h=Career.BuildHealth(Database);
-            StatStrip(s,"data-health-stats",("Blessés",h.injured.ToString(),h.injured>0?ToneOrange:null),("À ménager",h.toRest.ToString(),h.toRest>0?ToneOrange:null),("Frais",h.fresh.ToString(),ToneLime),("Condition moyenne",Mathf.RoundToInt(h.averageFitness)+" %",null),("Bilan entraînement",(h.weekBalance>=0?"+":"")+F1(h.weekBalance),h.weekBalance>=0?ToneLime:ToneOrange));
+            StatStrip(s,"data-health-stats",("Blessés",h.injured.ToString(),h.injured>0?ToneOrange:null),("À ménager",h.toRest.ToString(),h.toRest>0?ToneOrange:null),("Frais",h.fresh.ToString(),ToneLime),("Condition moyenne",Mathf.RoundToInt(h.averageFitness)+" %",null),("Bilan séances",(h.weekBalance>=0?"+":"")+F1(h.weekBalance),h.weekBalance>=0?ToneLime:ToneOrange));
             var (main,aside)=SplitColumns(s,"data-columns");
             var card=SectionCard(main,"Charge, fatigue et risque par joueur",name:"data-health-list");
             foreach(var r in h.rows){var id=r.id;
@@ -315,7 +316,7 @@ namespace Touchline
             var help=SectionCard(aside,"Comment lire ces chiffres",name:"data-health-help");
             Text(help,"Risque : probabilité estimée qu’un joueur se blesse après un match, d’après la règle du jeu (base 0,9 % pour un joueur frais, majorée par le manque de condition, la fragilité du joueur et une blessure récente). Ce n’est pas un diagnostic médical.","dc-help");
             Text(help,"Charge x1,0 : la semaine récente est à l’image des quatre dernières semaines ; au-dessus de 1,5 elle est brutale. Minutes comptées sur les matchs officiels ; les amicaux et l’entraînement ne sont pas dans ce compte.","dc-help");
-            Text(help,"Bilan entraînement : effet attendu sur la condition de la semaine de travail planifiée (Calendrier).","dc-help");
+            Text(help,"Bilan séances : effet attendu sur la condition de la semaine de travail planifiée (Calendrier).","dc-help");
         }
 
         // ---- Section Adversaire ----

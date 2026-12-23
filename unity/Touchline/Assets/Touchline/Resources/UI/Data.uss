@@ -8,7 +8,7 @@
 .dc-line { flex-direction: row; flex-wrap: nowrap; align-items: center; flex-shrink: 0; margin: 0 0 4px 0; }
 .app .dc-line > Button { min-height: 48px; min-width: 48px; margin: 0 4px 0 0; padding: 0 10px; flex-shrink: 0; font-size: 14px; }
 .app .dc-line > Button.dc-wide { flex-grow: 1; flex-shrink: 1; min-width: 0; white-space: normal; }
-.app .dc-line > Button.active { color: var(--tl-lime); border-color: var(--tl-lime); border-width: 1px; }
+.app .dc-line > Button.active { color: var(--tl-lime); background-color: var(--tl-control-strong); border-color: var(--tl-lime); border-width: 1px; }
 .dc-line > Label { flex-grow: 1; flex-shrink: 1; white-space: normal; color: var(--tl-text); font-size: 14px; }
 .app .dc-page .tl-card { margin: 0 0 8px 0; }
 .dc-reading { font-size: 14px; color: var(--tl-text); white-space: normal; margin: 4px 0 0 0; padding: 0; }
@@ -34,3 +34,10 @@
 .app .dc-stats .stat-head { font-size: 12px; }
 .app .dc-stats .stat-head > .stat-cell { font-size: 12px; }
 .app .dc-page Button.tl-item.active { border-width: 1px; border-color: var(--tl-lime); }
+.app .dc-page .tl-card > Button { min-height: 48px; flex-shrink: 0; }
+.app .dc-page .tl-form-chip { font-size: 12px; }
+.app .dc-page .tl-kv-label, .app .dc-sheet .tl-kv-label { flex-shrink: 1; min-width: 72px; }
+.app .dc-page .tl-kv-value, .app .dc-sheet .tl-kv-value { flex-shrink: 1; min-width: 0; max-width: 75%; white-space: normal; }
+.app .dc-page .dc-duo > Button { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 48px; padding: 0 4px; white-space: normal; }
+.app .dc-page .dc-duo > .tl-kv-label { min-width: 0; flex-shrink: 0; margin: 0 4px; }
+.app .dc-page .dc-duo > .tl-kv-value { flex-shrink: 0; margin-left: 4px; }
