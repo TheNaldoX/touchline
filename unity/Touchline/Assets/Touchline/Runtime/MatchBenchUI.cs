@@ -18,8 +18,11 @@ namespace Touchline
             // L'adjoint propose en premier un joueur blessé, averti, fatigué ou adapté au score.
             var advice=MatchAssistant.SubstitutionSuggestions(m,id=>Database.Find(id)?.name??id);
             if(advice.Count>0){int pick=System.Array.FindIndex(available,a=>a.id==advice[0].outgoing);if(pick>=0)selection=pick;}
-            var grid=Row(panel,"md-outgoing");grid.name="bench-outgoing";
-            var list=Scroll(panel);list.name="bench-candidates";
+            // Grand écran : joueurs à sortir et remplaçants côte à côte, la liste garde toute la hauteur.
+            var columns=new VisualElement();columns.AddToClassList("bench-columns");panel.Add(columns);
+            var outgoing=Scroll(columns);outgoing.name="bench-outgoing-scroll";outgoing.AddToClassList("bench-outgoing-scroll");
+            var grid=Row(outgoing,"md-outgoing");grid.name="bench-outgoing";
+            var list=Scroll(columns);list.name="bench-candidates";
             void Populate(){
                 list.Clear();var target=available[selection];var role=m.homeTactic.withoutBall[target.slot].role;
                 foreach(var chip in grid.Query<Button>().ToList())chip.EnableInClassList("active",chip.name=="bench-out-"+target.id);
