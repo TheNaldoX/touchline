@@ -1,0 +1,465 @@
+Matchs enregistrés : 6, cumuls joueurs : 11
+## deplie-equipe · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 23 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · equipe : contenu 88 %
+deplie · equipe : textes tronqués 0
+deplie · equipe : graphique 46 % de la hauteur
+## deplie-joueur · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 22 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · joueur : contenu 88 %
+deplie · joueur : textes tronqués 0
+deplie · joueur : graphique 46 % de la hauteur
+## deplie-joueur-choix · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 30 · < 48 dp : 0 · textes 66 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+## deplie-adversaire · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 19 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · adversaire : contenu 88 %
+deplie · adversaire : textes tronqués 0
+deplie · adversaire : graphique 46 % de la hauteur
+## deplie-apres-match · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 22 · < 48 dp : 0 · textes 27 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · apres-match : contenu 88 %
+deplie · apres-match : textes tronqués 0
+deplie · apres-match : graphique 46 % de la hauteur
+## deplie-tendances · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 19 · < 48 dp : 0 · textes 26 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · tendances : contenu 88 %
+deplie · tendances : textes tronqués 0
+deplie · tendances : graphique 46 % de la hauteur
+## deplie-recrutement · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 26 · < 48 dp : 0 · textes 45 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · recrutement : contenu 88 %
+deplie · recrutement : textes tronqués 0
+## deplie-recrutement-joueur · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 29 · < 48 dp : 0 · textes 58 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · recrutement-joueur : contenu 88 %
+deplie · recrutement-joueur : textes tronqués 0
+## deplie-sante · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 22 · < 48 dp : 0 · textes 54 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · sante : contenu 88 %
+deplie · sante : textes tronqués 0
+## deplie-export · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 26 · < 48 dp : 0 · textes 29 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · export : contenu 88 %
+deplie · export : textes tronqués 0
+## deplie-statistiques · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 19 · < 48 dp : 0 · textes 36 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · statistiques : contenu 88 %
+deplie · statistiques : textes tronqués 0
+## deplie-petite-equipe · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 0 · textes 45 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · equipe : contenu 90 %
+deplie-petite · equipe : textes tronqués 0
+deplie-petite · equipe : graphique 46 % de la hauteur
+## deplie-petite-joueur · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 22 · < 48 dp : 0 · textes 39 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · joueur : contenu 90 %
+deplie-petite · joueur : textes tronqués 0
+deplie-petite · joueur : graphique 46 % de la hauteur
+## deplie-petite-joueur-choix · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 31 · < 48 dp : 0 · textes 69 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+## deplie-petite-adversaire · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 19 · < 48 dp : 0 · textes 41 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · adversaire : contenu 90 %
+deplie-petite · adversaire : textes tronqués 0
+deplie-petite · adversaire : graphique 46 % de la hauteur
+## deplie-petite-apres-match · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 22 · < 48 dp : 0 · textes 29 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · apres-match : contenu 90 %
+deplie-petite · apres-match : textes tronqués 0
+deplie-petite · apres-match : graphique 46 % de la hauteur
+## deplie-petite-tendances · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 19 · < 48 dp : 0 · textes 27 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · tendances : contenu 90 %
+deplie-petite · tendances : textes tronqués 0
+deplie-petite · tendances : graphique 46 % de la hauteur
+## deplie-petite-recrutement · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 30 · < 48 dp : 0 · textes 63 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · recrutement : contenu 90 %
+deplie-petite · recrutement : textes tronqués 0
+## deplie-petite-recrutement-joueur · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 30 · < 48 dp : 0 · textes 63 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · recrutement-joueur : contenu 90 %
+deplie-petite · recrutement-joueur : textes tronqués 0
+## deplie-petite-sante · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 24 · < 48 dp : 0 · textes 61 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · sante : contenu 90 %
+deplie-petite · sante : textes tronqués 0
+## deplie-petite-export · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 26 · < 48 dp : 0 · textes 29 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · export : contenu 90 %
+deplie-petite · export : textes tronqués 0
+## deplie-petite-statistiques · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 19 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · statistiques : contenu 90 %
+deplie-petite · statistiques : textes tronqués 0
+## plie-equipe · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 0 · textes 42 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · equipe : contenu 86 %
+plie · equipe : textes tronqués 1 (8 (8,0 att.))
+plie · equipe : graphique 46 % de la hauteur
+## plie-joueur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · joueur : contenu 86 %
+plie · joueur : textes tronqués 0
+plie · joueur : graphique 46 % de la hauteur
+## plie-joueur-choix · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 32 · < 48 dp : 0 · textes 81 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-adversaire · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 0 · textes 39 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · adversaire : contenu 86 %
+plie · adversaire : textes tronqués 0
+plie · adversaire : graphique 46 % de la hauteur
+## plie-apres-match · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 0 · textes 28 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · apres-match : contenu 86 %
+plie · apres-match : textes tronqués 0
+plie · apres-match : graphique 46 % de la hauteur
+## plie-tendances · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 0 · textes 25 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · tendances : contenu 86 %
+plie · tendances : textes tronqués 0
+plie · tendances : graphique 46 % de la hauteur
+## plie-recrutement · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 50 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · recrutement : contenu 86 %
+plie · recrutement : textes tronqués 0
+## plie-recrutement-joueur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 31 · < 48 dp : 0 · textes 69 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-sante · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 23 · < 48 dp : 0 · textes 52 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · sante : contenu 86 %
+plie · sante : textes tronqués 0
+## plie-export · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 27 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · export : contenu 86 %
+plie · export : textes tronqués 0
+## plie-statistiques · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · statistiques : contenu 86 %
+plie · statistiques : textes tronqués 0
+## paysage-equipe · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 23 · < 48 dp : 16 · textes 33 · < 12 sp : 32 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit bouton ×1 « Saison » 52×36 dp
+   petit bouton ×1 « 10 derniers » 73×36 dp
+   petit bouton ×1 « 5 derniers » 68×36 dp
+   petit bouton ×1 « 2026–2027 · Toutes compétitions ▾ » 662×36 dp
+   petit texte ×4 [unity-text-element.unity-button 10.5 sp] ex. « Saison »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « Plus de danger créé que concédé dans 4 sur 6 ma… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « xG pour moins xG contre, match par match »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · equipe : contenu 88 %
+paysage · equipe : textes tronqués 0
+paysage · equipe : graphique 46 % de la hauteur
+## paysage-joueur · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 15 · textes 36 · < 12 sp : 35 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit bouton ×1 « ‹ » 36×36 dp
+   petit bouton ×1 « Jeffrey de Lange · GB ▾ » 786×36 dp
+   petit bouton ×1 « › » 36×36 dp
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Forme stable : 6,3 sur les 5 derniers matchs, 6… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Notes match par match »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · joueur : contenu 88 %
+paysage · joueur : textes tronqués 0
+paysage · joueur : graphique 46 % de la hauteur
+## paysage-joueur-choix · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 16 · textes 60 · < 12 sp : 52 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit bouton ×1 « ‹ » 36×36 dp
+   petit bouton ×1 « Jeffrey de Lange · GB ▾ » 786×36 dp
+   petit bouton ×1 « › » 36×36 dp
+   petit bouton ×1 « Fermer » 64×36 dp
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×2 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×8 [unity-text-element.unity-label 10.5 sp] ex. « Forme stable : 6,3 sur les 5 derniers matchs, 6… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Notes match par match »
+   petit texte ×28 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-adversaire · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 12 · textes 36 · < 12 sp : 35 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Prochain adversaire : Strasbourg · 21/08/2026 »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Qualités comparées »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · adversaire : contenu 88 %
+paysage · adversaire : textes tronqués 0
+paysage · adversaire : graphique 46 % de la hauteur
+## paysage-apres-match · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 15 · textes 27 · < 12 sp : 26 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit bouton ×1 « ‹ » 36×36 dp
+   petit bouton ×1 « V 1-0 · Angers ▾ » 786×36 dp
+   petit bouton ×1 « › » 36×36 dp
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « 0,3 xG contre 0,2 : les occasions se sont équil… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « xG cumulé au fil du match »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · apres-match : contenu 88 %
+paysage · apres-match : textes tronqués 0
+paysage · apres-match : graphique 46 % de la hauteur
+## paysage-tendances · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 12 · textes 26 · < 12 sp : 25 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « 4 points pour 5,7 attendus : moins de points qu… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Points cumulés et points attendus »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · tendances : contenu 88 %
+paysage · tendances : textes tronqués 0
+paysage · tendances : graphique 46 % de la hauteur
+## paysage-recrutement · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 28 · < 48 dp : 17 · textes 55 · < 12 sp : 50 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit bouton ×1 « Filtres ▾ » 56×36 dp
+   petit bouton ×1 « Ouvrir le mercato » 104×36 dp
+   petit bouton ×1 « Ouvrir la fiche » 99×36 dp
+   petit bouton ×1 « Suivre » 57×36 dp
+   petit bouton ×1 « Ajouter au comparateur » 150×36 dp
+   petit texte ×2 [unity-text-element.unity-button 10.5 sp] ex. « Filtres ▾ »
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 30 joueurs · Rendement / prix »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Classement data »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · recrutement : contenu 88 %
+paysage · recrutement : textes tronqués 0
+## paysage-recrutement-joueur · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 28 · < 48 dp : 17 · textes 55 · < 12 sp : 50 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit bouton ×1 « Filtres ▾ » 56×36 dp
+   petit bouton ×1 « Ouvrir le mercato » 104×36 dp
+   petit bouton ×1 « Ouvrir la fiche » 99×36 dp
+   petit bouton ×1 « Suivre » 57×36 dp
+   petit bouton ×1 « Ajouter au comparateur » 150×36 dp
+   petit texte ×2 [unity-text-element.unity-button 10.5 sp] ex. « Filtres ▾ »
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×11 [unity-text-element.unity-label 10.5 sp] ex. « 30 joueurs · Rendement / prix »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Classement data »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · recrutement-joueur : contenu 88 %
+paysage · recrutement-joueur : textes tronqués 0
+## paysage-sante · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 12 · textes 39 · < 12 sp : 33 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Geoffrey Kondogbia · MIL »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Charge, fatigue et risque par joueur »
+   petit texte ×17 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · sante : contenu 88 %
+paysage · sante : textes tronqués 0
+## paysage-export · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 26 · < 48 dp : 19 · textes 29 · < 12 sp : 28 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit bouton ×1 « Saison » 52×36 dp
+   petit bouton ×1 « 10 derniers » 73×36 dp
+   petit bouton ×1 « 5 derniers » 68×36 dp
+   petit bouton ×1 « 2026–2027 · Toutes compétitions ▾ » 662×36 dp
+   petit bouton ×1 « Partager le bilan en image » 835×36 dp
+   petit bouton ×1 « Copier le tableau (CSV) » 835×36 dp
+   petit bouton ×1 « Enregistrer le fichier CSV » 835×36 dp
+   petit texte ×4 [unity-text-element.unity-button 10.5 sp] ex. « Saison »
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Exporter vos données »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · export : contenu 88 %
+paysage · export : textes tronqués 0
+## paysage-statistiques · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 18 · < 48 dp : 11 · textes 33 · < 12 sp : 23 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 36×36 dp
+   petit bouton ×1 « #history-forward » 36×36 dp
+   petit bouton ×1 « #header-search » 36×36 dp
+   petit bouton ×1 « Continuer  → » 96×36 dp
+   petit bouton ×1 « 2026–2027 » 863×36 dp
+   petit bouton ×1 « Amine Gouiri » 307×36 dp
+   petit bouton ×1 « Igor Paixão » 298×36 dp
+   petit bouton ×1 « CJ Egan-Riley » 738×36 dp
+   petit bouton ×1 « Jeffrey de Lange » 738×36 dp
+   petit bouton ×1 « Nayef Aguerd » 738×36 dp
+   petit bouton ×1 « Emerson » 735×36 dp
+   petit texte ×7 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-button 9.8 sp] ex. « 2026–2027 »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · statistiques : contenu 88 %
+paysage · statistiques : textes tronqués 0
+Classement : position conservée après le choix d'un joueur.
+Classement : position retrouvée au retour sur la section.
