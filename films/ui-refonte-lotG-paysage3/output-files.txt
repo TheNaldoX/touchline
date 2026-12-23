@@ -1,0 +1,20 @@
+total 1672
+drwxr-xr-x 2 root root   4096 Dec 23 03:25 .
+drwxr-xr-x 3 root root   4096 Dec 23 03:15 ..
+-rw-r--r-- 1 root root  24560 Dec 23 03:25 audit-progress.txt
+-rw-r--r-- 1 root root  24663 Dec 23 03:25 audit.txt
+-rw-r--r-- 1 root root 117209 Dec 23 03:20 paysage-equipes-championnat.png
+-rw-r--r-- 1 root root 115704 Dec 23 03:20 paysage-equipes-premiere.png
+-rw-r--r-- 1 root root 103617 Dec 23 03:20 paysage-equipes-u19.png
+-rw-r--r-- 1 root root  70354 Dec 23 03:15 paysage-formation-apercu.png
+-rw-r--r-- 1 root root  77407 Dec 23 03:17 paysage-formation-encadrement.png
+-rw-r--r-- 1 root root  99778 Dec 23 03:16 paysage-formation-joueurs.png
+-rw-r--r-- 1 root root 123295 Dec 23 03:18 paysage-formation-plan.png
+-rw-r--r-- 1 root root  61852 Dec 23 03:17 paysage-formation-pret-fiche.png
+-rw-r--r-- 1 root root  56364 Dec 23 03:16 paysage-formation-prets.png
+-rw-r--r-- 1 root root  96573 Dec 23 03:19 paysage-formation-promu.png
+-rw-r--r-- 1 root root  96359 Dec 23 03:18 paysage-formation-volet.png
+-rw-r--r-- 1 root root 198526 Dec 23 03:25 plie-banc.png
+-rw-r--r-- 1 root root 396166 Dec 23 03:24 plie-direct.png
+-rw-r--r-- 1 root root   3879 Dec 23 03:25 progress.txt
+-rw-r--r-- 1 root root   1217 Dec 23 03:25 unity-messages.txt
