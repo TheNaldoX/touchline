@@ -17,7 +17,7 @@ namespace Touchline
         void ShowDataEditor()
         {
             CloseModal();editorOverlay?.RemoveFromHierarchy();editorData=OverridesStore.Read();editorTab="Joueurs";
-            editorOverlay=new VisualElement{name="data-editor"};var o=editorOverlay;o.AddToClassList("cr-editor");o.style.position=UnityEngine.UIElements.Position.Absolute;o.style.left=o.style.right=o.style.top=o.style.bottom=0;o.style.backgroundColor=C32(10,15,28,252);o.style.alignItems=Align.Center;root.Add(o);
+            editorOverlay=new VisualElement{name="data-editor"};var o=editorOverlay;o.AddToClassList("cr-editor");o.style.position=UnityEngine.UIElements.Position.Absolute;o.style.left=o.style.right=o.style.top=o.style.bottom=0;o.style.backgroundColor=C32(10,15,28,255);o.style.alignItems=Align.Center;root.Add(o);
             var column=new VisualElement();column.style.width=Length.Percent(100);column.style.maxWidth=760;column.style.flexGrow=1;column.style.paddingLeft=column.style.paddingRight=16;column.style.paddingTop=20;column.style.paddingBottom=12;o.Add(column);
             var eyebrow=new Label("ÉDITEUR");eyebrow.style.color=C32(198,244,50,255);eyebrow.style.fontSize=14;eyebrow.style.unityFontStyleAndWeight=FontStyle.Bold;column.Add(eyebrow);
             var title=new Label("Données du jeu");title.style.color=Color.white;title.style.fontSize=28;title.style.unityFontStyleAndWeight=FontStyle.Bold;column.Add(title);

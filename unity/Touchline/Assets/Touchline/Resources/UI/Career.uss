@@ -19,6 +19,7 @@
 .app .cr-grid-two > .academy-player { width: 49%; margin-left: 0; margin-right: 0; }
 .cr-actions { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; }
 .cr-actions > Button { flex-grow: 1; }
+.cr-list { flex-direction: column; flex-shrink: 0; }
 .cr-club { flex-direction: row; flex-wrap: nowrap; align-items: center; min-height: 56px; border-bottom-width: 1px; border-bottom-color: var(--tl-border); }
 .app .cr-club > .cr-club-name { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; -unity-text-align: middle-left; }
 .app .cr-club > Button { flex-shrink: 0; margin: 4px 0 4px 8px; padding: 0 14px; }

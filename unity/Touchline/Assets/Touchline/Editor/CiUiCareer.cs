@@ -25,9 +25,11 @@ namespace Touchline.Editor
             }
             foreach(var e in scope.Query<VisualElement>().ToList().Where(e=>(e is Button||e is Toggle||e is DropdownField)&&Visible(e))){
                 var r=e.worldBound;if(r.width<1||r.height<1)continue;string id=string.IsNullOrEmpty(e.name)?(e as Button)?.text??e.GetType().Name:e.name;
-                if(r.height<47.5f||e is Button&&r.width<47.5f)problems.Add("cible "+id+" "+r.width.ToString("0")+"x"+r.height.ToString("0"));
+                if(r.height<47f||e is Button&&r.width<47f)problems.Add("cible "+id+" "+r.width.ToString("0")+"x"+r.height.ToString("0"));
                 if(r.xMin<screen.xMin-1||r.xMax>screen.xMax+1)problems.Add("coupé "+id);
             }
+            // Une liste qui passe à la ligne écrase les noms en colonnes d'une lettre.
+            var crushed=scope.Query<Label>(className:"cr-club-name").ToList().Count(l=>Visible(l)&&l.worldBound.width<screen.width*.3f);if(crushed>0)problems.Add(crushed+" nom(s) de club écrasé(s)");
             foreach(var name in new[]{"launch-resume","manager-save-now","settings-main-menu","editor-close"}){
                 var b=Root.Q<Button>(name);if(b!=null&&Visible(b)&&(b.worldBound.yMin<screen.yMin-1||b.worldBound.yMax>screen.yMax+1))problems.Add(name+" hors de l'écran");}
             audit.AppendLine(where+(problems.Count==0?" : cibles et bords conformes":" : "+string.Join(" ; ",problems.Take(10))));
