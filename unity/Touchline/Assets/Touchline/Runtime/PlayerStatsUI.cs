@@ -78,9 +78,18 @@ namespace Touchline
             var seasons=(Career.playerStats??new List<PlayerStatLine>()).Where(l=>l.club==Career.club).Select(l=>l.season).Distinct().OrderByDescending(x=>x).Take(5).ToList();
             if(!seasons.Contains(Career.world.year))seasons.Insert(0,Career.world.year);
             if(!seasons.Contains(statsSeason))statsSeason=Career.world.year;
+            UseDataStyles();
             var tabs=Row(content,"finance-tabs");tabs.name="stats-seasons";
-            foreach(var y in seasons){var captured=y;var b=Button(tabs,y+"–"+(y+1),()=>{statsSeason=captured;Build();});b.name="stats-season-"+y;b.EnableInClassList("active",statsSeason==y);}
-            var s=Scroll(content);s.name="stats-workspace";s.AddToClassList("direction-body");
+            var zone=new VisualElement{name="stats-zone"};zone.AddToClassList("dc-body");content.Add(zone);
+            // Changer de saison ne refait que les classements.
+            foreach(var y in seasons){var captured=y;var b=Button(tabs,y+"–"+(y+1),()=>{
+                    statsSeason=captured;foreach(var other in tabs.Query<Button>().ToList())other.EnableInClassList("active",other.name=="stats-season-"+captured);
+                    CancelScrollRestore();zone.Clear();StatisticsBoards(zone);});b.name="stats-season-"+y;b.EnableInClassList("active",statsSeason==y);}
+            StatisticsBoards(zone);
+        }
+        void StatisticsBoards(VisualElement zone)
+        {
+            var s=Scroll(zone);s.name="stats-workspace";s.AddToClassList("direction-body");s.AddToClassList("dc-scroll");s.AddToClassList("dc-stats");
             var all=Career.playerStats;
             var boards=Row(s,"stats-boards");
             void Board(string title,List<PlayerStatLine> lines,System.Func<PlayerStatLine,string> value,string name)

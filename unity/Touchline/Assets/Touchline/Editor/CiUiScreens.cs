@@ -106,6 +106,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotG",StringComparison.Ordinal))return BuildFormationSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotF",StringComparison.Ordinal))return BuildLockerSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-lotH",StringComparison.Ordinal))return BuildDataLotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-effectif",StringComparison.Ordinal))return BuildEffectifSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal))return BuildRefonteSteps();
             if(Path.GetFileName(Output).StartsWith("ui-mercato",StringComparison.Ordinal))return BuildMercatoSteps();
@@ -884,29 +885,33 @@ namespace Touchline.Editor
             return list;
         }
         // Centre des données : six matchs réels du moteur enregistrés comme en jeu, puis l'écran Données plié et déplié (haut, tirs, chaleur et réseau).
-        static List<Action> BuildDataCenterSteps()
+        static void SeedDataCenter()
         {
-            audit.AppendLine("Parcours ciblé : Centre des données, section Équipe, deux résolutions natives.");
-            var list=new List<Action>();
-            list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var state=c.DataState();
+            var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var state=c.DataState();
                 var opponents=App.Database.clubs.Where(x=>x.playable&&x.id!=c.club).Take(3).Select(x=>x.id).ToList();
                 for(int i=0;i<6;i++){var opponent=opponents[i%opponents.Count];var sim=MatchSimulation.Create(App.Database,c,opponent,(uint)(731+i),360);sim.PlayToEnd();
                     state.matches.Add(DataCenter.Build(sim.State,c.world.year,c.life.day+i,i%3==2?"cup":c.world.divisions.First(d=>d.clubs.Contains(c.club)).id,opponent,i%2==0));DataCenter.AddPlayers(state,sim.State.data,c.world.year);
                     foreach(var l in PlayerStats.FromMatch(sim.State.used,sim.State.events,0,sim.State.HalfDuration*2f,sim.State.score[0],sim.State.score[1],id=>PlayerStats.Group(App.Database.Find(id)?.position))){var pl=App.Database.Find(l.id);if(pl!=null&&pl.team==c.club)PlayerStats.Add(c.playerStats,l,pl.name,c.club,PlayerStats.Group(pl.position),c.world.year);}}
-                audit.AppendLine("Matchs enregistrés : "+state.matches.Count+", cumuls joueurs : "+state.players.Count);});
+                audit.AppendLine("Matchs enregistrés : "+state.matches.Count+", cumuls joueurs : "+state.players.Count);
+        }
+        static List<Action> BuildDataCenterSteps()
+        {
+            audit.AppendLine("Parcours ciblé : Centre des données, section Équipe, deux résolutions natives.");
+            var list=new List<Action>();
+            list.Add(SeedDataCenter);
             foreach(var s in Screens){var screen=s;
                 list.Add(()=>{Resize(screen.width,screen.height);SetField("dataSection","Équipe");Call("Navigate","Données");});
-                list.Add(()=>{if(Root.Q("data-team-stats")==null)throw new Exception("Section Équipe absente");Capture(screen.tag+"-donnees-haut");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-shots"));});
-                list.Add(()=>{Capture(screen.tag+"-donnees-tirs");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-heat"));});
-                list.Add(()=>{Capture(screen.tag+"-donnees-chaleur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-network"));});
+                list.Add(()=>{if(Root.Q("data-team-stats")==null)throw new Exception("Section Équipe absente");Capture(screen.tag+"-donnees-haut");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-shots"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-tirs");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-heat"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-chaleur");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-network"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-reseau");Click("data-last-5");});
                 list.Add(()=>{Capture(screen.tag+"-donnees-5-derniers");Click("data-section-Joueur");});
-                list.Add(()=>{if(Root.Q("data-player-rates")==null)throw new Exception("Section Joueur absente");Capture(screen.tag+"-donnees-joueur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-value"));});
-                list.Add(()=>{Capture(screen.tag+"-donnees-joueur-valeur");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-player-heat"));});
+                list.Add(()=>{if(Root.Q("data-player-rates")==null)throw new Exception("Section Joueur absente");Capture(screen.tag+"-donnees-joueur");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-player-value"));});
+                list.Add(()=>{Capture(screen.tag+"-donnees-joueur-valeur");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-player-heat"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-joueur-chaleur");Click("data-section-Santé");});
                 list.Add(()=>{if(Root.Q("data-health-list")==null)throw new Exception("Section Santé absente");Capture(screen.tag+"-donnees-sante");Click("data-section-Adversaire");});
                 list.Add(()=>{if(Root.Q("data-opp-head")==null)throw new Exception("Section Adversaire absente");Capture(screen.tag+"-donnees-adversaire");Click("data-section-Après-match");});
-                list.Add(()=>{if(Root.Q("data-post-head")==null)throw new Exception("Section Après-match absente");Capture(screen.tag+"-donnees-apres-match");Root.Q<ScrollView>("data-workspace").ScrollTo(Root.Q("data-post-compare"));});
+                list.Add(()=>{if(Root.Q("data-post-head")==null)throw new Exception("Section Après-match absente");Capture(screen.tag+"-donnees-apres-match");Root.Q<ScrollView>("data-scroll").ScrollTo(Root.Q("data-post-compare"));});
                 list.Add(()=>{Capture(screen.tag+"-donnees-apres-match-bas");Click("data-section-Recrutement");});
                 list.Add(()=>{if(Root.Q("data-scout-list")==null)throw new Exception("Section Recrutement absente");Capture(screen.tag+"-donnees-recrutement");Click("data-section-Tendances");});
                 list.Add(()=>{if(Root.Q("data-projection")==null)throw new Exception("Section Tendances absente");Capture(screen.tag+"-donnees-tendances");Click("data-section-Export");});

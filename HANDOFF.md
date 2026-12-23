@@ -18,6 +18,7 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 ## Prochain travail
 Lot I de la refonte UI (feat/ux-selection) : `Runtime/NationalTeamUI.cs` + `Resources/UI/National.uss`, contrôles dans `Editor/CiUiNational.cs` (film `ui-refonte-lotI-*`). Rendu non vérifié sur le Fold réel.
 
+Lot H de la refonte UI (feat/ux-donnees) livré : compile-lotH 7057df8 (3496/3528, 0 échec), films ui-refonte-lotH-apres2 et apres3 lus. Harnais : Editor/CiUiData.cs. Reste : en plié, sous-titres de Santé étroits à côté du conseil ; bandeau de chiffres de Équipe sous le graphique.
 Lot G de la refonte UI (feat/ux-formation) : liste + volet communs dans `Runtime/PlayerRosterUI.cs`, contrôles dans `Editor/CiUiFormation.cs`. Restent : ajout à `BuildScrollKeeperSteps` (après la PR #390), smokes manuels `AcademyWorkspaceSmoke`, `AcademyDensitySmoke`, `StaffDelegationFeedbackSmoke`, `MessageDestinationSmoke` encore écrits pour l’ancienne Formation.
 Lot F de la refonte UI (feat/ux-vestiaire, PR #390) livré : compile-migF4 738a093 (3491/3523, 0 échec) et film ui-refonte-lotF-apres4 lus. Harnais : Editor/CiUiLockerRoom.cs. Reste : EditorStaffCatalogSmoke (manuel, hors CI) cherche encore biographie et source sur la carte du marché, désormais dans la fenêtre de l’agent.
 Lot E de la refonte UI (feat/ux-finances) livré : compile-migE d53f8e6 (3488/3520, 0 échec) et film ui-lotE-apres2 lus. Restent : titre d'en-tête tronqué en plié (coquille), exceptions « tronque » Finances de docs/ui-audit-baseline.txt à revoir au prochain film ui-audit.

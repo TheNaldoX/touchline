@@ -1551,7 +1551,7 @@ Button.prematch-selected { background-color: #1D2848; border-width: 1px; border-
 .narrow .watch-fact { flex-basis: 45%; min-width: 0; }
 .radar-card { padding: 10px; align-items: center; }
 .radar-chart { width: 100%; max-width: 360px; height: 300px; }
-.radar-label { font-size: 11px; color: #C9D2E6; -unity-text-align: middle-center; white-space: normal; }
+.radar-label { font-size: 12px; color: #C9D2E6; -unity-text-align: middle-center; white-space: normal; }
 .radar-legend { flex-direction: row; flex-wrap: wrap; justify-content: center; }
 .radar-legend-a { color: #4EA8FF; margin-right: 12px; }
 .radar-legend-b { color: #FFB020; }
