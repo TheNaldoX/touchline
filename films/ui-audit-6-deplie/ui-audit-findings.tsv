@@ -1,0 +1,39 @@
+deplie	Accueil	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Marseille », « 11e »
+deplie	Calendrier	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Notre forme »
+deplie	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Réseaux	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Supporter »
+deplie	Staff & délégation	chrome	majeur	en-tête et barres fixes = 48 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Centre de formation	chrome	majeur	en-tête et barres fixes = 43 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Centre de formation > Aperçu	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Formés au club », « Installations », « Arrivée prévue »
+deplie	Centre de formation > Prêts	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Aucun jeune prêté »
+deplie	Centre de formation > Encadrement	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Entraîneur des jeunes », « Délégation », « Clubs affiliés », « AJ Auxerre »
+deplie	Santé	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « 2 / 5 », « pôle médical »
+deplie	Finances & partenaires	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts », « Marge salariale / mois »
+deplie	Finances & partenaires > Billetterie	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts », « 22 € »
+deplie	Finances & partenaires > Partenaires	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts », « 1,01 M€ »
+deplie	Finances & partenaires > Comptabilité	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts »
+deplie	Direction > Club	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+deplie	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes »
+deplie	Histoire du club > Records	tronque	majeur	8 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Aucun », « Aucun »
+deplie	Histoire du club > Légendes	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes »
+deplie	Histoire du club > Saisons	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Champions de votre division »
+deplie	Histoire du club > Cérémonies	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes »
+deplie	Histoire du club > Entraîneur	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Histoire du club > Entraîneur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Saisons dirigées »
+deplie	Succès	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « 0 / 5 », « 0 / 10 »
+deplie	Réglages	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Affichage », « Match », « Son », « Notifications »
+deplie	Centre de gestion	chrome	majeur	en-tête et barres fixes = 46 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Stage d'été	chrome	majeur	en-tête et barres fixes = 35 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Crédits photos	anglais	majeur	3 chaîne(s) en anglais, ex. « "Smart Destinations", GoSeattleCard.com, and Go… » (and) ; « Kevin Wimmer (LASK Linz) - Austria U-21 (01).jpg » (Austria) ; « Michael Sollbauer (Wolfsberger AC) - Austria U-… » (Austria)
+deplie	Crédits photos	technique	majeur	1 texte(s) technique(s) (URL, source brute) visible(s), ex. « Photos de joueurs, de stades et de villes : Wik… »
+deplie	Lancement > Nouvelle carrière	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Défis	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Défis	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Défis »
+deplie	Lancement > Sauvegardes	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Réglages	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Lancement > Réglages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Réglages »
+deplie	Match en direct (pause)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Préparation du match »
+deplie	Match > Consignes rapides	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Consignes »
+deplie	Match > Régie	chrome	majeur	en-tête et barres fixes = 44 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Match > Fluidité	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Fluidité du match »
