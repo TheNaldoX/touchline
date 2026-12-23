@@ -1,0 +1,111 @@
+plie	Accueil	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 11e »
+plie	Accueil	tactile	majeur	12 cible(s) < 48 dp (réels), ex. #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40, « Jusqu’au prochain événement » 163×37
+plie	Messages	tactile	majeur	16 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Calendrier	tactile	majeur	16 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 39 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Calendrier > Mois	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « victoires », « nuls », « Revoir le tirage · Coupe de France · To… »
+plie	Calendrier > Mois	tactile	majeur	48 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Calendrier > Préparation	tactile	majeur	17 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Match (avant-match)	tactile	majeur	14 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Presse	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Réseaux	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Effectif	tactile	majeur	24 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Vestiaire	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 85 % »
+plie	Vestiaire	tactile	majeur	27 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Staff & délégation	tactile	majeur	12 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Centre de formation	tactile	majeur	23 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Centre de formation > Aperçu	tactile	majeur	16 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Centre de formation > Prêts	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Aucun jeune prêté »
+plie	Centre de formation > Prêts	tactile	majeur	14 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Centre de formation > Encadrement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Tuteurs »
+plie	Centre de formation > Encadrement	tactile	majeur	15 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Santé	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « à décider »
+plie	Santé	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Équipes	tactile	majeur	21 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Statistiques	tactile	majeur	10 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Données	tactile	majeur	21 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Mercato	tactile	majeur	29 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Mercato > Suivis	tactile	majeur	14 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Mercato > Observation	tactile	majeur	20 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Mercato > Dossiers	tactile	majeur	14 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Fins de contrat	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Finances & partenaires	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « dette », « 8,22 M€ », « 0 € », « 8,22 M€ »
+plie	Finances & partenaires	tactile	majeur	14 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Finances & partenaires > Billetterie	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « dette »
+plie	Finances & partenaires > Billetterie	tactile	majeur	16 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Finances & partenaires > Partenaires	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « dette », « Équipementier », « Résilier (7,34 M€) »
+plie	Finances & partenaires > Partenaires	tactile	majeur	15 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Finances & partenaires > Comptabilité	tronque	majeur	7 texte(s) tronqué(s) ou coupé(s), ex. « dette », « 212 491 € », « 30 derniers jours », « Décaissé »
+plie	Finances & partenaires > Comptabilité	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Direction	tactile	majeur	16 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Direction > Stade et revenus	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Revenus, réseaux et boutique »
+plie	Direction > Stade et revenus	tactile	majeur	15 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Direction > Supporteurs	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Direction > Club	tactile	majeur	18 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Infrastructures	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Vie du match	tactile	majeur	12 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Sélection	tactile	majeur	25 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Histoire du club	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Records	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club > Records	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Histoire du club > Records	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Légendes	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club > Légendes	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Histoire du club > Légendes	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Saisons	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club > Saisons	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Histoire du club > Saisons	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Cérémonies	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club > Cérémonies	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Histoire du club > Cérémonies	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Histoire du club > Entraîneur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres », « Parcours »
+plie	Histoire du club > Entraîneur	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Histoire du club > Entraîneur	onglets	mineur	bandeau d'onglets plus large que l'écran (1) : dernier onglet coupé tant qu'on ne défile pas
+plie	Carrière	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 15 juin · Politique financière du propr… »
+plie	Carrière	tactile	majeur	12 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Succès	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Zone grise	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Financer un contrôle indépendant · 8 43… »
+plie	Zone grise	tactile	majeur	10 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Réglages	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Afficher les mesures de fluidité (FPS, … », « Immersion d’avant-match (caméra bord te… »
+plie	Réglages	tactile	majeur	12 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Changer de club	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Saison 2026–2027 · laboratoire de match… »
+plie	Changer de club	tactile	majeur	15 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 40×40, #header-search.unity-text-element.unity-button 40×40, #manager-nav-Messages.unity-text-element.unity-button 40×40, « Continuer  → » 96×40
+plie	Boîte de réception > message	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Épingler » 60×40, « Finances & partenaires » 134×40
+plie	Centre de gestion	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Centre de gestion	tactile	majeur	21 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Accueil » 138×43, « Messages » 137×43, « Changer de club » 138×43
+plie	Fiche club (autre club)	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Fiche club (autre club)	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Sources et finances publiées » 281×37
+plie	Fiche entraînement	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Fiche entraînement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Jelle Van Neck · 22 ans · progression t… »
+plie	Fiche entraînement	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, #individual-411418.unity-base-field.unity-base-field--no-label 102×44, #individual-384005.unity-base-field.unity-base-field--no-label 102×44, #individual-421851.unity-base-field.unity-base-field--no-label 102×44
+plie	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Négociation de transfert	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « 1 · Club » 93×40, « 2 · Joueur » 93×40, « 3 · Récapitulatif » 93×40
+plie	Stage d'été	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Organiser un stage »
+plie	Stage d'été	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Réserver le stage » 296×37
+plie	Crédits photos	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Crédits photos	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 70×37
+plie	Crédits photos	anglais	majeur	3 chaîne(s) en anglais, ex. « "Smart Destinations", GoSeattleCard.com, and Go… » (and) ; « Kevin Wimmer (LASK Linz) - Austria U-21 (01).jpg » (Austria) ; « Michael Sollbauer (Wolfsberger AC) - Austria U-… » (Austria)
+plie	Crédits photos	technique	majeur	1 texte(s) technique(s) (URL, source brute) visible(s), ex. « Photos de joueurs, de stades et de villes : Wik… »
+plie	Lancement > Accueil	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Choisir un club et votre expérience de … », « 5 emplacements nommés · principale et s… », « HORS CONNEXION · ANDROID »
+plie	Lancement > Accueil	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Reprendre la carrière  → » 279×43, « Quitter » 69×37
+plie	Lancement > Nouvelle carrière	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « HORS CONNEXION · ANDROID »
+plie	Lancement > Nouvelle carrière	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « ‹  Menu principal » 126×40, « Démarrer la carrière  → » 269×37, « Quitter » 69×37
+plie	Lancement > Défis	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « HORS CONNEXION · ANDROID »
+plie	Lancement > Défis	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « ‹  Menu principal » 126×40, « Quitter » 69×37
+plie	Lancement > Sauvegardes	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Sauvegardes », « HORS CONNEXION · ANDROID »
+plie	Lancement > Sauvegardes	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « ‹  Menu principal » 126×40, « Charger » 73×40, « Nouvelle carrière ici » 137×40, « Nouvelle carrière » 122×40
+plie	Lancement > Réglages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « HORS CONNEXION · ANDROID »
+plie	Lancement > Réglages	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « ‹  Menu principal » 126×40, « Pack de logos (habillage TV) » 293×37, « Crédits des photos (joueurs, stades, vi… » 293×37, « Éditeur de données (joueurs, clubs, mai… » 293×37
+plie	Match en direct (pause)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Préparation du match »
+plie	Match en direct (pause)	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 70×37
+plie	Match > Consignes rapides	chrome	majeur	en-tête et barres fixes = 45 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Match > Consignes rapides	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Fermer » 70×41, « Composition et rôles » 320×42, « Mesuré » 93×42, « Normal » 93×42
+plie	Match > Banc	chrome	grave	en-tête et barres fixes = 63 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Match > Banc	contenu	majeur	zone de contenu principale = 37 % de la hauteur (328 dp ; alerte < 50 %, règle ≥ 55 %)
+plie	Match > Banc	tactile	majeur	19 cible(s) < 48 dp (réels), ex. « Fermer » 70×40, « de Lange / 100 % » 78×40, « Emerson / 100 % » 78×40, « Aguerd / 100 % » 78×40
+plie	Match > Régie	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Match > Régie	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Éloigner » 76×37, « Rapprocher » 97×37, #match-tactical-overlay.unity-base-field.unity-toggle 274×40
+plie	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Copier le diagnostic » 144×37, « Reprendre » 101×37
+plie	Match terminé (analyse)	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « ×1 » 40×40, « Noms : ballon » 82×40, « Passer » 47×40, « Prudente » 106×40
