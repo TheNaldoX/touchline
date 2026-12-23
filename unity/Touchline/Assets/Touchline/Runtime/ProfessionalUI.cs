@@ -344,37 +344,56 @@ namespace Touchline
         void PressPage()=>ContextualPressPage();
         void ManagerPage()
         {
-            var s=Scroll(content);Heading(s,"Votre parcours");Text(s,Career.manager+" · "+Career.world.managerStatus,"display-title");Text(s,"Réputation : "+Career.life.reputation.ToString("0")+" · Confiance du conseil : "+Career.life.boardTrust.ToString("0")+" %");Text(s,"Propriétaire : "+Career.world.owner,"muted");
-            Text(s,Core.Career.ReputationTier(Career.life.reputation),"muted");ResignControl(s);
-            ShowBoardObjective(s);ShowJobOffers(s);ShowClubNews(s);
-            if(Career.world.managerStatus=="dismissed"){Text(s,"De nouveaux postes deviennent accessibles sept jours après votre départ.");foreach(var c in Database.clubs.Where(c=>c.id!=Career.club&&c.playable&&c.annualRevenue<=Career.life.revenue*1.5).Take(20))Button(s,"Postuler · "+c.name,()=>RunDecision(()=>Career.TakeJob(Database,c.id)));}
-            Heading(s,"Archives des saisons");foreach(var h in Career.world.honours.Where(h=>h.club==Career.club).Reverse())Text(s,h.year+" · "+Career.CompetitionName(Database,h.competition));ShowClubHistory(s);
+            var page=CareerPageRoot("career-page");
+            CareerTabs(page,new[]{("Poste","Poste","career-tab-poste"),("Vie","Vie du club","career-tab-vie"),("Archives","Archives","career-tab-archives")},managerTab,k=>managerTab=k,(zone,key)=>{
+                var s=Scroll(zone);s.name="career-"+key.ToLowerInvariant();
+                if(key=="Vie"){ShowClubNews(s);return;}
+                if(key=="Archives"){Heading(s,"Archives des saisons");foreach(var h in Career.world.honours.Where(h=>h.club==Career.club).Reverse())Text(s,h.year+" · "+Career.CompetitionName(Database,h.competition));ShowClubHistory(s);return;}
+                var (main,aside)=SplitColumns(s,"career-columns");
+                var card=Card(main);card.name="career-summary";Text(card,Career.manager+" · "+ManagerStatusText.French(Career.world.managerStatus),"section-title");Text(card,"Réputation : "+Career.life.reputation.ToString("0")+" · Confiance du conseil : "+Career.life.boardTrust.ToString("0")+" %");Text(card,"Propriétaire : "+Career.world.owner,"muted");
+                Text(card,Core.Career.ReputationTier(Career.life.reputation),"muted");
+                ShowJobOffers(main);
+                if(Career.world.managerStatus=="dismissed"){Text(main,"De nouveaux postes deviennent accessibles sept jours après votre départ.","muted");foreach(var c in Database.clubs.Where(c=>c.id!=Career.club&&c.playable&&c.annualRevenue<=Career.life.revenue*1.5).Take(20))Button(main,"Postuler · "+c.name,()=>RunDecision(()=>Career.TakeJob(Database,c.id)));}
+                ShowBoardObjective(aside);ResignControl(aside);
+            });
         }
-        void SettingsPage()=>SettingsControls(Scroll(content),false);
+        void SettingsPage()
+        {
+            var (body,actions)=KitScreen(content,"settings");body.parent.AddToClassList("cr-page");
+            SettingsControls(body,false);
+            Button(actions,"Menu principal",ReturnToLaunchMenu).name="settings-main-menu";
+            var save=Button(actions,"Sauvegarder maintenant",()=>{Save();Message(lastCareerSaveSucceeded?"Votre carrière est enregistrée.":"La sauvegarde a échoué. Votre partie reste ouverte.");});save.name="manager-save-now";save.AddToClassList("primary");
+        }
+        // Réglages par sections repliables, les mêmes dans la carrière et au menu principal ; les sources vont dans Crédits seulement.
         void SettingsControls(VisualElement s,bool fromLaunch)
         {
-            Heading(s,"Votre expérience");var budget=GetComponent<RenderBudget>();var quality=new DropdownField("Rendu 3D",new List<string>{"Auto · s'adapte à l'appareil","Performance · 30 images/s","Équilibré · 60 images/s","Qualité · 60 images/s"},RenderBudget.ProfileIndex);quality.name="settings-render-profile";s.Add(quality);quality.RegisterValueChangedCallback(e=>{budget.SetProfile(quality.index);var label=s.Q<Label>("match-performance-summary");if(label!=null)label.text=MatchPerformanceText();});
-            Text(s,"Auto choisit le niveau selon l'appareil et baisse seul les ombres, l'antialiasing et le post-traitement si le match n'est pas fluide.","muted");
-            var perfOverlay=new Toggle("Afficher les mesures de fluidité (FPS, ms CPU/GPU, appels de rendu)"){value=PlayerPrefs.GetInt(PerfMonitor.PreferenceKey,0)==1};perfOverlay.name="settings-perf-overlay";s.Add(perfOverlay);perfOverlay.RegisterValueChangedCallback(e=>PerfMonitor.SetPreference(e.newValue));
-            var weatherEffects=new Toggle("Météo visible dans le match (pluie, ciel couvert)"){value=MatchWeatherView.Enabled};weatherEffects.name="settings-weather-effects";s.Add(weatherEffects);weatherEffects.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,e.newValue?1:0);PlayerPrefs.Save();}); // pris en compte au prochain match
-            var immersion=new Toggle("Immersion d’avant-match (caméra bord terrain, interview, vestiaire)"){value=ImmersionEnabled};immersion.name="settings-immersion";s.Add(immersion);immersion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(ImmersionPreferenceKey,e.newValue?1:0);PlayerPrefs.Save();});
-            Button(s,"Pack de logos (habillage TV)",LogoPackScreen).name="settings-logo-pack";
-            Button(s,"Crédits des photos (joueurs, stades, villes)",PhotoCreditsScreen).name="settings-photo-credits";
-            Button(s,"Éditeur de données (joueurs, clubs, maillots)",ShowDataEditor).name="settings-data-editor";
-            var interfaceScale=new DropdownField("Taille de l’interface",new List<string>{"Compacte","Standard","Grande"},PlayerPrefs.GetInt("interface-size",1));s.Add(interfaceScale);
+            var display=SettingsSection(s,"affichage","Affichage");
+            var interfaceScale=new DropdownField("Taille de l’interface",new List<string>{"Compacte","Standard","Grande"},PlayerPrefs.GetInt("interface-size",1));display.Add(interfaceScale);
             interfaceScale.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("interface-size",interfaceScale.index);PlayerPrefs.Save();});
-            Text(s,"L’interface s’adapte à l’écran ouvert ou fermé. Ce réglage change les textes et les commandes, indépendamment de la qualité 3D.","muted");
-            var motion=new Toggle("Réduire les animations de l’interface"){value=!MotionEnabled};s.Add(motion);motion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("reduce-motion",e.newValue?1:0);PlayerPrefs.Save();root.EnableInClassList("reduce-motion",e.newValue);});
-            var volume=new NumberField("Volume des hymnes",NumberSpec.Percent(0,100).WithStep(5).Zero("Muet")){value=Mathf.RoundToInt(PlayerPrefs.GetFloat("music-volume",.55f)*100f),name="settings-music-volume"};s.Add(volume);volume.RegisterValueChangedCallback(e=>{float level=Mathf.Clamp01(e.newValue/100f);PlayerPrefs.SetFloat("music-volume",level);if(anthem!=null)anthem.volume=level;});
-            AudioSettingsControls(s);
-            NotificationSettings(s);
-            Heading(s,"Dernières images en match");Text(s,MatchPerformanceText()).name="match-performance-summary";Text(s,"Les pauses et les menus ne remplacent pas cette mesure. Changer de qualité ou lancer un nouveau match réinitialise l’échantillon.","muted");Button(s,"Copier le diagnostic",()=>{GUIUtility.systemCopyBuffer=MatchDiagnostic;Message("Diagnostic copié.");});Button(s,"Exporter le diagnostic",()=>{var path=System.IO.Path.Combine(Application.persistentDataPath,"performance.txt");System.IO.File.WriteAllText(path,MatchDiagnostic);Message("Diagnostic enregistré : "+path);});Button(s,"Copier le journal de mesures",()=>{GUIUtility.systemCopyBuffer=PerfMonitor.ReadJournal();Message("Journal copié ("+PerfMonitor.JournalPath+"). Activez d’abord l’affichage des mesures puis jouez un match.");}).name="perf-journal-copy";Button(s,"Signaler un problème",ReportProblem).name="report-problem";
-            if(!fromLaunch){
-                Heading(s,"Votre carrière");var actions=Row(s);
-                Button(actions,"Sauvegarder maintenant",()=>{Save();Message(lastCareerSaveSucceeded?"Votre carrière est enregistrée.":"La sauvegarde a échoué. Votre partie reste ouverte.");}).name="manager-save-now";
-                Button(actions,"Menu principal",ReturnToLaunchMenu).name="settings-main-menu";
-            }
-            var credits=new Foldout{text="Crédits des animations et modèles",value=false};s.Add(credits);
+            Text(display,"L’interface s’adapte à l’écran ouvert ou fermé. Ce réglage change les textes et les commandes, indépendamment de la qualité 3D.","muted");
+            var motion=new Toggle("Réduire les animations de l’interface"){value=!MotionEnabled};display.Add(motion);motion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt("reduce-motion",e.newValue?1:0);PlayerPrefs.Save();root.EnableInClassList("reduce-motion",e.newValue);});
+
+            var match=SettingsSection(s,"match","Match");var budget=GetComponent<RenderBudget>();var quality=new DropdownField("Rendu 3D",new List<string>{"Auto · s'adapte à l'appareil","Performance · 30 images/s","Équilibré · 60 images/s","Qualité · 60 images/s"},RenderBudget.ProfileIndex);quality.name="settings-render-profile";match.Add(quality);quality.RegisterValueChangedCallback(e=>{budget.SetProfile(quality.index);var label=s.Q<Label>("match-performance-summary");if(label!=null)label.text=MatchPerformanceText();});
+            Text(match,"Auto choisit le niveau selon l'appareil et baisse seul les ombres, l'antialiasing et le post-traitement si le match n'est pas fluide.","muted");
+            var weatherEffects=new Toggle("Météo visible dans le match (pluie, ciel couvert)"){value=MatchWeatherView.Enabled};weatherEffects.name="settings-weather-effects";match.Add(weatherEffects);weatherEffects.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,e.newValue?1:0);PlayerPrefs.Save();}); // pris en compte au prochain match
+            var immersion=new Toggle("Immersion d’avant-match (caméra bord terrain, interview, vestiaire)"){value=ImmersionEnabled};immersion.name="settings-immersion";match.Add(immersion);immersion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(ImmersionPreferenceKey,e.newValue?1:0);PlayerPrefs.Save();});
+
+            var sound=SettingsSection(s,"son","Son");
+            AudioSettingsControls(sound);
+            var volume=new NumberField("Volume des hymnes",NumberSpec.Percent(0,100).WithStep(5).Zero("Muet")){value=Mathf.RoundToInt(PlayerPrefs.GetFloat("music-volume",.55f)*100f),name="settings-music-volume"};sound.Add(volume);volume.RegisterValueChangedCallback(e=>{float level=Mathf.Clamp01(e.newValue/100f);PlayerPrefs.SetFloat("music-volume",level);if(anthem!=null)anthem.volume=level;});
+
+            NotificationSettings(SettingsSection(s,"notifications","Notifications"));
+
+            var data=SettingsSection(s,"donnees","Données et diagnostic");
+            Button(data,"Éditeur de données (joueurs, clubs, maillots)",ShowDataEditor).name="settings-data-editor";
+            Button(data,"Pack de logos (habillage TV)",LogoPackScreen).name="settings-logo-pack";
+            var perfOverlay=new Toggle("Afficher les mesures de fluidité pendant le match"){value=PlayerPrefs.GetInt(PerfMonitor.PreferenceKey,0)==1};perfOverlay.name="settings-perf-overlay";data.Add(perfOverlay);perfOverlay.RegisterValueChangedCallback(e=>PerfMonitor.SetPreference(e.newValue));
+            Text(data,"Dernières images en match","section-title");Text(data,MatchPerformanceText()).name="match-performance-summary";Text(data,"Les pauses et les menus ne remplacent pas cette mesure. Changer de qualité ou lancer un nouveau match réinitialise l’échantillon.","muted");
+            Button(data,"Copier le diagnostic",()=>{GUIUtility.systemCopyBuffer=MatchDiagnostic;Message("Diagnostic copié.");});Button(data,"Exporter le diagnostic",()=>{System.IO.File.WriteAllText(System.IO.Path.Combine(Application.persistentDataPath,"performance.txt"),MatchDiagnostic);Message("Diagnostic enregistré dans le dossier du jeu.");});Button(data,"Copier le journal de mesures",()=>{GUIUtility.systemCopyBuffer=PerfMonitor.ReadJournal();Message("Journal copié. S’il est vide, activez l’affichage des mesures puis jouez un match.");}).name="perf-journal-copy";Button(data,"Signaler un problème",ReportProblem).name="report-problem";
+
+            var credits=SettingsSection(s,"credits","Crédits");
+            Button(credits,"Crédits des photos (joueurs, stades, villes)",PhotoCreditsScreen).name="settings-photo-credits";
+            Text(credits,"Parcours réels des joueurs : Transfermarkt, jeu de données salimt/football-datasets (instantané de septembre 2025).","muted");
             Text(credits,"Plongeons : DataDivingGoalkeepers — Rafael Monteiro et collaborateurs (2022), GPL-3.0. Coordonnées adaptées et recalées sur le contact du jeu. Sources : github.com/rafaellmmonteiro/DataDivingGoalkeepers ; conversion fournie dans le projet Touchline.","muted");
             Text(credits,"The 100STYLE Dataset — Ian Mason, Sebastian Starke, Taku Komura. Licence CC BY 4.0. Captures adaptées, mises à l’échelle et mélangées pour Touchline.","muted");
             Text(credits,"www.ianxmason.com/100style/ · creativecommons.org/licenses/by/4.0/","muted");

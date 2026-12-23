@@ -1,0 +1,34 @@
+/* Carrière, histoire, succès, réglages, changement de club et menu principal (refonte, lot J). */
+.cr-fill { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.app .cr-page Button { min-height: 48px; min-width: 48px; white-space: normal; }
+.app .cr-page .unity-toggle, .app .cr-page .unity-base-popup-field, .app .cr-page .unity-base-text-field { min-height: 48px; }
+.app .cr-page .unity-toggle__label, .app .cr-page .unity-toggle__text, .app .cr-page .unity-foldout__text { flex-shrink: 1; min-width: 0; white-space: normal; }
+.app .cr-page Label { white-space: normal; }
+.app .cr-tabs { flex-shrink: 0; margin: 0 0 4px 0; }
+/* Les onglets passent à la ligne plutôt que de sortir de l'écran. */
+.app .cr-tabs .unity-scroll-view__content-container { flex-direction: row; flex-wrap: wrap; width: 100%; }
+.app .cr-tabs Button { flex-grow: 1; min-height: 48px; margin: 0; }
+.app.narrow .cr-tabs Button { flex-basis: 30%; padding: 0 4px; }
+.app .cr-section { flex-shrink: 0; margin: 0 0 6px 0; border-bottom-width: 1px; border-bottom-color: var(--tl-border); }
+.app .cr-section > Toggle { min-height: 48px; margin: 0; }
+.app .cr-section > Toggle .unity-foldout__text { font-size: 16px; color: var(--tl-text); -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.app.narrow .cr-section > .unity-foldout__content { margin-left: 0; }
+.app.narrow .cr-section .unity-base-popup-field { flex-direction: column; align-items: stretch; }
+.cr-grid { flex-direction: row; flex-wrap: wrap; align-items: stretch; justify-content: space-between; }
+.cr-grid > * { width: 100%; }
+.app .cr-grid-two > .academy-player { width: 49%; margin-left: 0; margin-right: 0; }
+.cr-actions { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; }
+.cr-actions > Button { flex-grow: 1; }
+.cr-list { flex-direction: column; flex-shrink: 0; }
+.cr-club { flex-direction: row; flex-wrap: nowrap; align-items: center; min-height: 56px; border-bottom-width: 1px; border-bottom-color: var(--tl-border); }
+.app .cr-club > .cr-club-name { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; -unity-text-align: middle-left; }
+.app .cr-club > Button { flex-shrink: 0; margin: 4px 0 4px 8px; padding: 0 14px; }
+
+/* Menu principal */
+.app .launch-menu Button { min-height: 48px; min-width: 48px; }
+.app .launch-menu .unity-toggle, .app .launch-menu .unity-base-popup-field, .app .launch-menu .unity-base-text-field { min-height: 48px; }
+.app.short-wide .launch-actions { justify-content: flex-start; }
+
+/* Éditeur de données */
+.app .cr-editor Button { min-height: 48px; white-space: normal; }
+.app .cr-editor .unity-base-popup-field, .app .cr-editor .unity-base-text-field { min-height: 48px; }

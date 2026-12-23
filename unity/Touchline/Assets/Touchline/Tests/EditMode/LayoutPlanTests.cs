@@ -14,6 +14,18 @@ namespace Touchline.Tests
             var plan=LayoutPlan.For(width,height);Assert.AreEqual(rail,plan.rail);Assert.AreEqual(twoPane,plan.twoPane);
             Assert.LessOrEqual(plan.ChromeShare(height),LayoutPlan.MaxHeaderShare);
         }
+        [Test] public void LandscapeShellKeepsFortyEightDpTargets()
+        {
+            // Paysage : 1280 unités pour au plus 2520 px à 2,625 px par dp, soit 0,69 à 0,75 dp par unité.
+            var plan=LayoutPlan.For(1280,499);Assert.AreEqual(LayoutPlan.ShortHeaderHeight,plan.Header);
+            Assert.GreaterOrEqual(LayoutPlan.ShortTouch*(2316f/1280)/2.625f,48f);
+            Assert.LessOrEqual(MenuCatalog.RailTabs.Length*LayoutPlan.ShortTouch,499f,"le rail tient sans défiler");
+            Assert.LessOrEqual(plan.ChromeShare(499),LayoutPlan.MaxHeaderShare);
+        }
+        [Test] public void ManagerStatusIsShownInFrench()
+        {
+            Assert.AreEqual("En poste",ManagerStatusText.French("employed"));Assert.AreEqual("Démis de ses fonctions",ManagerStatusText.French("dismissed"));Assert.AreEqual("Sans club",ManagerStatusText.French("unemployed"));
+        }
         [Test] public void TitleShownByTheShellIsNotRepeated()
         {
             Assert.IsTrue(PageTitles.Repeats("Finances & partenaires","Finances"));Assert.IsTrue(PageTitles.Repeats("Effectif","Votre effectif"));Assert.IsTrue(PageTitles.Repeats(MenuCatalog.Label("Messages"),"Messagerie")&&PageTitles.Repeats(MenuCatalog.Label("Recrutement"),"Recrutement"));

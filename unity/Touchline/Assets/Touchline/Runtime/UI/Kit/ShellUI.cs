@@ -16,6 +16,7 @@ namespace Touchline
         void InstallShell()
         {
             var sheet=Resources.Load<StyleSheet>("UI/Kit");if(sheet!=null)root.styleSheets.Add(sheet);
+            var career=Resources.Load<StyleSheet>("UI/Career");if(career!=null)root.styleSheets.Add(career);
             // Pli, dépli, rotation, taille d'interface : la coquille ne se reconstruit que si son plan change réellement.
             root.RegisterCallback<GeometryChangedEvent>(_=>{if(!launchMenuVisible&&content!=null&&!CurrentPlan().Equals(shellPlan))root.schedule.Execute(()=>{if(!launchMenuVisible&&!CurrentPlan().Equals(shellPlan))ReflowInterface();});});
         }
