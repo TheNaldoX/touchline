@@ -1,0 +1,120 @@
+		Project Asset Count: scripts=741, non-scripts=2886
+		Asset File Changes: new=2, changed=655, moved=0, deleted=2
+		Scan Filter Count: 1
+	InvokeCustomDependenciesCallbacks: 0.007ms
+	InvokePackagesCallback: 13226.966ms
+	ApplyChangesToAssetFolders: 0.491ms
+	Scan: 883.953ms
+	OnSourceAssetsModified: 2.126ms
+	CategorizeAssetsWithTransientArtifact: 16.617ms
+	ProcessAssetsWithTransientArtifactChanges: 61.713ms
+	UnregisterDeletedAssets: 0.002ms
+	CategorizeAssets: 105.593ms
+	ImportOutOfDateAssets: 44251.759ms (-7647.578ms without children)
+		ImportManagerImport: 41476.382ms (386.991ms without children)
+			ImportInProcess: 41085.028ms
+			UpdateCategorizedAssets: 4.362ms
+		CompileScripts: 10413.377ms
+		ReloadNativeAssets: 4.607ms
+		UnloadImportedAssets: 1.081ms
+		ReloadImportedAssets: 0.301ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.720ms
+		InitializingProgressBar: 0.017ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.002ms
+		OnDemandSchedulerStart: 1.851ms
+	PostProcessAllAssets: 524.674ms
+	Hotreload: 2.960ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.918ms
+	UnloadStreamsBegin: 4.748ms
+	PersistCurrentRevisions: 0.867ms
+	UnloadStreamsEnd: 0.273ms
+	GenerateScriptTypeHashes: 6.799ms
+	Untracked: 11044.581ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 0.128ms
+Initializing Unity extensions:
+UpdateMenuTitleForLanguage: 10
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Touchline Unity
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4185 unused Assets / (4.9 MB). Loaded Objects now: 4922.
+Memory consumption went from 154.7 MB to 149.8 MB.
+Total: 12.822398 ms (FindLiveObjects: 0.495554 ms CreateObjectMapping: 0.172014 ms MarkObjects: 9.232296 ms  DeleteObjects: 2.921693 ms)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4922.
+Memory consumption went from 146.6 MB to 146.6 MB.
+Total: 7.386785 ms (FindLiveObjects: 0.239783 ms CreateObjectMapping: 0.083136 ms MarkObjects: 7.053430 ms  DeleteObjects: 0.009648 ms)
+
+TL_SSAO quality=1 available=True active=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Touchline.BroadcastGrade:Apply () (at Assets/Touchline/Runtime/BroadcastGrade.cs:105)
+Touchline.BroadcastGrade:Attach (UnityEngine.Transform,UnityEngine.Camera,bool) (at Assets/Touchline/Runtime/BroadcastGrade.cs:56)
+Touchline.MatchArena/<InitializeSteps>d__99:MoveNext () (at Assets/Touchline/Runtime/MatchArena.cs:118)
+Touchline.MatchArena:Initialize (Touchline.Core.Database,Touchline.Core.MatchSimulation) (at Assets/Touchline/Runtime/MatchArena.cs:54)
+Touchline.Editor.CiMatchFilm:Run () (at Assets/Touchline/Editor/CiMatchFilm.cs:149)
+
+(Filename: Assets/Touchline/Runtime/BroadcastGrade.cs Line: 105)
+
+TOUCHLINE_FILM_OK /github/workspace/unity/Touchline/build/film/mt2-avant-start300
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Touchline.Editor.CiMatchFilm:Run () (at Assets/Touchline/Editor/CiMatchFilm.cs:253)
+
+(Filename: Assets/Touchline/Editor/CiMatchFilm.cs Line: 253)
+
+[Licensing::Client] Successfully resolved entitlement details
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Curl error 23: Failure writing output to destination, passed 13 returned 0
+Killing ADB server in 0.233049 seconds.
+Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: '24b4b693ce382094a440504002921ecc') in 0.00224122 seconds
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application 'build-server' does not exist.
+  * You intended to execute a .NET SDK command:
+      No .NET SDKs were found.
+
+Download a .NET SDK:
+https://aka.ms/dotnet-download
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=9bf8c8e1b35612f0f8e12d37909d2d55): Total: 0.135 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-root-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-root channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+Cleanup mono
