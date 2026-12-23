@@ -143,7 +143,7 @@ namespace Touchline
             Text(body,Career.AcademyAdvice(Database,id),"academy-advice");
             if(academy){
                 Meter(body,"Progression vers le palier",y.progress,(y.progress*100).ToString("0")+" %",ToneBlue);
-                Text(body,"Plan : "+(Career.PlanPosition(y)==""?"poste libre":FrenchFootballPositions.Label(Career.PlanPosition(y)))+" · "+Core.Career.PlanAttributeLabel(Career.PlanAttribute(y))+(y.mentor!=null?" · tuteur "+YouthName(y.mentor):""),"muted");
+                Text(body,"Poste visé : "+(Career.PlanPosition(y)==""?"libre":FrenchFootballPositions.Label(Career.PlanPosition(y)))+" · attribut prioritaire : "+Core.Career.PlanAttributeLabel(Career.PlanAttribute(y)).ToLower(French)+(y.mentor!=null?" · tuteur "+YouthName(y.mentor):""),"muted");
                 var promote=Button(actions,"Promouvoir",()=>ConfirmPromotion(p));promote.name="academy-detail-promote";promote.AddToClassList("primary");promote.SetEnabled(issue==null);
                 Button(actions,"Plan",()=>AcademyPlayerPlan(id)).name="academy-plan-"+id;
                 DepthMoveButton(actions,p,Career.DepthTeamOf(Database,id)==DepthTeams.U19?DepthTeams.Reserve:DepthTeams.U19);
@@ -190,7 +190,7 @@ namespace Touchline
             var (main,aside)=SplitColumns(body,"academy-staff-tab");var staff=SectionCard(main,"Encadrement",null,null,"academy-staff-card");
             foreach(var role in new[]{"youth",StaffRoles.YouthCoach,"scout"}){var m=Career.Staff(role);
                 KeyValue(staff,StaffRoles.Label(role),m.wage>0?m.name+" · "+StaffRoles.SkillLabel(role)+" "+StaffRoles.Skill(m)+" / 20":"Poste vacant",m.wage>0?null:ToneOrange);}
-            Text(staff,coach.wage>0?coach.name+" · formation "+coach.coaching+" / 20 · évaluation "+coach.judging+" / 20":"Responsable de formation : poste vacant","academy-staff");
+            Text(staff,coach.wage>0?"Évaluation des jeunes par "+coach.name+" : "+coach.judging+" / 20":"Responsable de formation : poste vacant","academy-staff");
             Button(staff,"Staff et délégation",()=>Navigate("Staff et délégation"));
             var approach=SectionCard(main,"Délégation",null,null,"academy-staff-options");
             var delegation=new Toggle("Déléguer les axes et le mentorat au responsable"){value=Career.life.staff.youth,name="academy-delegation"};delegation.AddToClassList("academy-delegation");approach.Add(delegation);delegation.RegisterValueChangedCallback(e=>RunDecision(()=>Career.SetDelegation("youth",e.newValue)));
