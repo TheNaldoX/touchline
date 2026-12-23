@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace Touchline
 {
-    // Pages « Équipes » (première, réserve, U19) et « Fins de contrat » (Bosman, joueurs libres, reconversions), carte et écran de défi.
+    // Onglets d'équipes (« Équipes » : TeamsUI.cs) et page « Fins de contrat » (Bosman, joueurs libres, reconversions), carte et écran de défi.
     public sealed partial class TouchlineApp
     {
         string depthTab=DepthTeams.First,contractsTab="Mes joueurs",freeAgentGroup="Tous";
@@ -19,41 +19,6 @@ namespace Touchline
             foreach(var key in keys){var k=key;var b=Button(row,label(k),()=>choose(k));b.name=prefix+k;if(k==selected)b.AddToClassList("primary");}
         }
         string ClubShort(string id)=>ClubName(id);
-
-        void TeamsPage()
-        {
-            var s=Scroll(content);s.name="teams-workspace";var hero=Card(s,"academy-hero");Heading(hero,"Équipes du club");
-            Text(hero,"Première équipe, réserve et U19. Les championnats réserve et U19 sont simulés en bloc : résultats et statistiques sont estimés, pas joués par le moteur de match. Les minutes jouées font progresser les jeunes.","muted");
-            Tabs(s,DepthTeams.All,DepthTeams.Label,depthTab,k=>{depthTab=k;Build();},"teams-tab-");
-            var squad=Career.DepthSquad(Database,depthTab);int year=Career.world.year;
-            if(depthTab!=DepthTeams.First){
-                var d=Career.Depth();var table=Career.DepthTable(depthTab);var league=Card(s,"teams-league");
-                Text(league,"CHAMPIONNAT "+DepthTeams.Label(depthTab).ToUpper(French)+" · "+(Career.CompetitionName(Database,d.leagueId)??d.leagueId),"eyebrow");
-                if(table.Count==0||table.All(t=>t.played==0))Text(league,"Les rencontres commencent après la reprise du championnat. Résultats rapides, non rejoués par le moteur.","muted");
-                int ownRank=table.FindIndex(t=>t.club==Career.club)+1;
-                foreach(var t in table.Take(Math.Max(6,ownRank+1)).Select((x,i)=>new{x,i})){var row=Row(league,"teams-row");if(t.x.club==Career.club)row.AddToClassList("active");Text(row,(t.i+1)+". "+ClubShort(t.x.club),"body-text").style.flexGrow=1;Text(row,t.x.played+" j · "+t.x.points+" pts · "+(t.x.gf-t.x.ga>=0?"+":"")+(t.x.gf-t.x.ga),"muted");}
-                var matches=Career.DepthOwnMatches(depthTab);var last=matches.LastOrDefault(m=>m.played);var next=matches.FirstOrDefault(m=>!m.played);
-                if(last!=null)Text(league,"Dernier résultat : "+ClubShort(last.home)+" "+last.hg+"–"+last.ag+" "+ClubShort(last.away),"body-text");
-                if(next!=null)Text(league,"Prochain match : "+ClubShort(next.home)+" – "+ClubShort(next.away)+" le "+Core.Career.Epoch.AddDays(next.day).ToString("dd MMM",French),"muted");
-                var summaries=d.seasons.Where(x=>x.team==depthTab).OrderByDescending(x=>x.year).Take(3).ToList();
-                if(summaries.Count>0)Text(league,"Saisons passées : "+string.Join(" · ",summaries.Select(x=>x.year+"–"+(x.year+1)+" : "+x.rank+"e/"+x.teams)),"footnote");
-            }
-            Text(s,squad.Count+" joueur(s)"+(depthTab==DepthTeams.U19?" · limite d’âge "+Core.Career.U19MaxAge+" ans":"")+(depthTab==DepthTeams.First?" · minimum "+Core.Career.MinFirstTeamPlayers+" joueurs":""),"muted").name="teams-count";
-            if(squad.Count==0)Text(s,"Aucun joueur dans cette équipe. Déplacez des joueurs depuis les autres équipes.","empty-state");
-            var stats=Career.DepthStatsOf(depthTab,year).ToDictionary(x=>x.player);
-            foreach(var p in squad){
-                var card=Card(s,"academy-player");card.name="teams-player-"+p.id;var head=Row(card,"academy-player-heading");Text(head,p.name,"section-title");
-                Text(head,p.team.StartsWith("academy-")?"Académie":"Professionnel","pill");
-                Text(card,p.age+" ans · "+FrenchFootballPositions.Label(p.position)+" · condition "+p.fitness.ToString("0")+" %"+(p.unavailableDays>0?" · indisponible "+p.unavailableDays+" j":""),"muted");
-                float level=p.team.StartsWith("academy-")?Career.AcademyEstimate(Database,p.id):p.rating+p.development;
-                if(level>0)Text(card,Stars(level,ClubRatingBaseline())+"  Niveau","academy-stars");
-                if(depthTab!=DepthTeams.First){stats.TryGetValue(p.id,out var st);Text(card,st==null?"Aucun match cette saison (estimation)":st.apps+" matchs ("+st.starts+" titularisations) · "+st.minutes+" min · "+st.goals+" b · "+st.assists+" p.d. · note "+st.Rating.ToString("0.0",French)+" · estimé","academy-pathway");}
-                var actions=Row(card,"academy-actions");
-                foreach(var team in DepthTeams.All.Where(t=>t!=depthTab)){var target=team;var b=Button(actions,"→ "+DepthTeams.Label(target),()=>RunDecision(()=>Career.MoveToDepthTeam(Database,p.id,target)));b.name="teams-move-"+target+"-"+p.id;string issue=Career.DepthMoveIssue(Database,p.id,target);if(issue!=null){b.tooltip=issue;b.AddToClassList("disabled-look");}}
-                Button(actions,"Fiche",()=>PlayerProfile(p.id));
-            }
-            Text(s,"Un professionnel placé en réserve reste disponible pour l’équipe première. Pour intégrer un jeune de l’académie au groupe professionnel, utilisez Formation.","footnote");
-        }
 
         static string GroupFilterLabel(string key)=>key=="GK"?"Gardiens":key=="DF"?"Défenseurs":key=="MF"?"Milieux":key=="FW"?"Attaquants":"Tous les postes";
         // Fins de contrat : une ligne par joueur, triée par échéance, l'action sur la ligne. Onglets et filtre ne reconstruisent pas l'écran.

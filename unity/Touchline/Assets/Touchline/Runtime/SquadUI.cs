@@ -79,26 +79,34 @@ namespace Touchline
         // Volet de droite (écran déplié) : forme, contrat, moral ; les quatre actions restent fixes en bas.
         void SquadDetail(VisualElement pane,string id)
         {
-            pane.Clear();var p=Database.Find(id);if(p==null)return;
-            var (body,actions)=KitScreen(pane,"squad-detail-screen");
-            var head=Row(body,"sq-detail-head");Text(head,p.name,"section-title");
-            var star=Button(head,Career.IsFavourite(id)?"★":"☆",null);star.name="squad-detail-favourite";star.AddToClassList("squad-fav");star.EnableInClassList("squad-fav-on",Career.IsFavourite(id));star.tooltip="Épingler ou retirer des favoris";star.clicked+=()=>ToggleFavouriteUI(id);
-            var roles=Text(body,"N° "+p.number+" · "+p.age+" ans · "+FrenchFootballPositions.CompactList(p.positions??new[]{p.position}),"muted");roles.name="squad-detail-positions";
+            var p=Database.Find(id);if(p==null){pane.Clear();return;}
+            var (body,actions)=PlayerDetail(pane,p,"squad-detail");
             Text(body,SquadStatus(p),SquadAvailable(p)?"squad-detail-status":"status-warning");
-            var facts=Row(body,"sq-facts");
-            void Fact(string label,string value){var c=new VisualElement();c.AddToClassList("sq-fact");Text(c,label,"eyebrow");Text(c,value,"squad-detail-value");facts.Add(c);}
             var noted=SquadNote(id);
-            Fact("FORME",noted==null?"—":noted.Value.average.ToString("0.0",French));Fact("CONDITION",PlayerFitness(p).ToString("0")+" %");Fact("MORAL",p.morale.ToString("0")+" %");
             var contract=Career.world==null?null:Career.Contract(Database,id);
-            Fact("CONTRAT",contract!=null?Core.Career.Epoch.AddDays(contract.until).ToString("MMM yyyy",French):DateTime.TryParse(p.contractUntil,CultureInfo.InvariantCulture,DateTimeStyles.None,out var until)?until.ToString("MMM yyyy",French):"—");
-            Fact("VALEUR",Money(p.value));Fact("SALAIRE / MOIS",Money(Core.Career.MonthlySalary(p.wage)));
+            var end=contract!=null?Core.Career.Epoch.AddDays(contract.until).ToString("MMM yyyy",French):DateTime.TryParse(p.contractUntil,CultureInfo.InvariantCulture,DateTimeStyles.None,out var until)?until.ToString("MMM yyyy",French):"—";
+            PlayerFacts(body,("FORME",noted==null?"—":noted.Value.average.ToString("0.0",French)),("CONDITION",PlayerFitness(p).ToString("0")+" %"),("MORAL",p.morale.ToString("0")+" %"),
+                ("CONTRAT",end),("VALEUR",Money(p.value)),("SALAIRE / MOIS",Money(Core.Career.MonthlySalary(p.wage))));
             var line=Career.PlayerStatHistory(id).LastOrDefault();
             Text(body,line==null?"Aucun match officiel enregistré.":"Saison "+line.season+" : "+line.apps+" match(s) · "+line.goals+" but(s) · "+line.assists+" passe(s) décisive(s)","muted");
-            actions.AddToClassList("sq-detail-actions");
             var sheet=Button(actions,"Fiche",()=>ProfileFromList(squadVisible.Select(x=>x.id),id));sheet.name="squad-detail-profile";sheet.AddToClassList("primary");
             PlayerManagementButton(actions,Career.HasActiveLoan(id)?"Contrat de prêt":"Prolonger",()=>TransferDialog(id)).name="squad-detail-renew";
             PlayerManagementButton(actions,"Discuter",()=>Conversation(id)).name="squad-detail-talk";
             Button(actions,"Comparer",()=>ComparePlayer(id)).name="squad-detail-compare";
+        }
+        // En-tête du volet d'un joueur, commun à l'Effectif, à la Formation et aux Équipes : nom, favori, numéro, âge, postes.
+        (ScrollView body,VisualElement actions) PlayerDetail(VisualElement pane,PlayerData p,string prefix)
+        {
+            pane.Clear();var (body,actions)=KitScreen(pane,prefix+"-screen");var id=p.id;
+            var head=Row(body,"sq-detail-head");Text(head,p.name,"section-title");
+            var star=Button(head,Career.IsFavourite(id)?"★":"☆",null);star.name=prefix+"-favourite";star.AddToClassList("squad-fav");star.EnableInClassList("squad-fav-on",Career.IsFavourite(id));star.tooltip="Épingler ou retirer des favoris";star.clicked+=()=>ToggleFavouriteUI(id);
+            var roles=Text(body,(p.number>0?"N° "+p.number+" · ":"")+p.age+" ans · "+FrenchFootballPositions.CompactList(p.positions??new[]{p.position}),"muted");roles.name=prefix+"-positions";
+            actions.AddToClassList("sq-detail-actions");return (body,actions);
+        }
+        static void PlayerFacts(VisualElement body,params (string label,string value)[] list)
+        {
+            var facts=Row(body,"sq-facts");
+            foreach(var (label,value) in list){var c=new VisualElement();c.AddToClassList("sq-fact");Text(c,label,"eyebrow");Text(c,value,"squad-detail-value");facts.Add(c);}
         }
         // Épingle ou retire un joueur, enregistre et confirme par un toast ; ne reconstruit pas l'écran.
         void ToggleFavouriteUI(string id)
@@ -108,18 +116,18 @@ namespace Touchline
         }
         sealed class SquadPlayerRow:VisualElement
         {
-            public string player;public int version;public readonly Image photo;public readonly Label initials,identity,detail,status,condition;public readonly ProgressBar fitness;public readonly Button open,star;
+            public string player;public int version;public Action<string> tap;public readonly Image photo;public readonly Label initials,identity,detail,status,condition;public readonly ProgressBar fitness;public readonly Button open,star;
             public SquadPlayerRow(TouchlineApp app)
             {
                 AddToClassList("squad-player-row");AddToClassList("no-name-link");var portrait=new VisualElement();portrait.AddToClassList("squad-row-portrait");Add(portrait);initials=Text(portrait,"","squad-row-initials");photo=new Image{scaleMode=ScaleMode.ScaleToFit};photo.AddToClassList("squad-row-photo");portrait.Add(photo);
                 var copy=new VisualElement();copy.AddToClassList("squad-row-copy");Add(copy);identity=Text(copy,"","squad-row-name");detail=Text(copy,"","squad-row-detail");status=Text(copy,"","squad-row-status");
                 Vector2 down=Vector2.zero;bool pressed=false;// Toute la ligne (portrait, jauge, marges) est tactile, sauf les boutons étoile et fiche. En deux volets : un premier toucher sélectionne, un second sur la ligne déjà choisie ouvre la fiche.
                 bool OnButton(VisualElement t){for(var v=t;v!=null&&v!=this;v=v.parent)if(v is Button)return true;return false;}
-                RegisterCallback<PointerDownEvent>(e=>{if(OnButton(e.target as VisualElement))return;down=e.position;pressed=true;});RegisterCallback<PointerCancelEvent>(_=>pressed=false);RegisterCallback<PointerUpEvent>(e=>{if(pressed&&Vector2.Distance(down,e.position)<8&&player!=null){if(app.squadTwoPane&&app.squadSelect!=null&&app.squadSelected!=player)app.squadSelect(player);else app.ProfileFromList(app.squadVisible.Select(x=>x.id),player);}pressed=false;});
+                RegisterCallback<PointerDownEvent>(e=>{if(OnButton(e.target as VisualElement))return;down=e.position;pressed=true;});RegisterCallback<PointerCancelEvent>(_=>pressed=false);RegisterCallback<PointerUpEvent>(e=>{if(pressed&&Vector2.Distance(down,e.position)<8&&player!=null){if(tap!=null)tap(player);else if(app.squadTwoPane&&app.squadSelect!=null&&app.squadSelected!=player)app.squadSelect(player);else app.ProfileFromList(app.squadVisible.Select(x=>x.id),player);}pressed=false;});
                 var state=new VisualElement();state.AddToClassList("squad-row-fitness");Add(state);condition=Text(state,"","squad-row-condition");fitness=new ProgressBar{lowValue=0,highValue=100};state.Add(fitness);
                 star=Button(this,"☆",()=>{if(player!=null)app.ToggleFavouriteUI(player);});star.AddToClassList("squad-fav");open=Button(this,"Fiche",()=>{if(player!=null)app.ProfileFromList(app.squadVisible.Select(x=>x.id),player);});open.AddToClassList("squad-open");RegisterCallback<DetachFromPanelEvent>(_=>Release());
             }
-            public void Release(){version++;player=null;photo.image=null;photo.style.display=DisplayStyle.None;initials.style.display=DisplayStyle.Flex;}
+            public void Release(){version++;player=null;tap=null;photo.image=null;photo.style.display=DisplayStyle.None;initials.style.display=DisplayStyle.Flex;}
         }
         void BindSquadRow(SquadPlayerRow row,PlayerData p,int index)
         {
