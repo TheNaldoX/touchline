@@ -34,7 +34,6 @@ deplie|Lancement > Défis|chrome|1
 deplie|Lancement > Nouvelle carrière|chrome|1
 deplie|Lancement > Réglages|chrome|1
 deplie|Lancement > Sauvegardes|chrome|1
-deplie|Match > Banc > liste déroulante|chrome|1
 deplie|Match > Banc|chrome|1
 deplie|Match > Banc|contenu|1
 deplie|Match > Consignes rapides|chrome|1
@@ -102,8 +101,6 @@ pliepaysage|Lancement > Réglages|chrome|1
 pliepaysage|Lancement > Réglages|tactile|1
 pliepaysage|Lancement > Sauvegardes|chrome|1
 pliepaysage|Match (avant-match)|tactile|1
-pliepaysage|Match > Banc > liste déroulante|chrome|1
-pliepaysage|Match > Banc > liste déroulante|tactile|1
 pliepaysage|Match > Banc|chrome|1
 pliepaysage|Match > Banc|tactile|1
 pliepaysage|Match > Consignes rapides|tactile|1
@@ -192,7 +189,6 @@ plie|Histoire du club|tactile|1
 plie|Infrastructures|tactile|1
 plie|Lancement > Sauvegardes|tactile|1
 plie|Match (avant-match)|tactile|1
-plie|Match > Banc > liste déroulante|chrome|1
 plie|Match > Banc|chrome|1
 plie|Match > Banc|tactile|1
 plie|Match > Consignes rapides|chrome|1
@@ -277,8 +273,6 @@ telpaysage|Lancement > Défis > liste déroulante|tactile|1
 telpaysage|Lancement > Nouvelle carrière > liste déroulante|tactile|1
 telpaysage|Lancement > Réglages|tactile|1
 telpaysage|Match (avant-match)|tactile|1
-telpaysage|Match > Banc > liste déroulante|chrome|1
-telpaysage|Match > Banc > liste déroulante|tactile|1
 telpaysage|Match > Banc|chrome|1
 telpaysage|Match > Banc|tactile|1
 telpaysage|Match > Consignes rapides|tactile|1
@@ -326,7 +320,6 @@ telportrait|Finances & partenaires|tronque|1
 telportrait|Histoire du club > Cérémonies|tronque|1
 telportrait|Histoire du club > Légendes|tronque|1
 telportrait|Histoire du club > Records|tronque|1
-telportrait|Match > Banc > liste déroulante|chrome|1
 telportrait|Match > Banc|chrome|1
 telportrait|Mercato > Marché|chrome|1
 telportrait|Mercato > liste déroulante|chrome|1

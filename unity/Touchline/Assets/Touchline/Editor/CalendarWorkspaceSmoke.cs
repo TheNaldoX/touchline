@@ -43,7 +43,7 @@ namespace Touchline.Editor
                     case 6:
                         if(app.Career.camps.Count!=1||app.Career.camps[0].kind!="altitude")throw new Exception("Camp booking did not use chosen programme");
                         if(app.Career.life.cash!=cash-app.Career.camps[0].cost||app.Career.life.day!=day)throw new Exception("Camp charge/day mismatch");
-                        Bounds("calendar-grid");var copy=Root.Q(className:"calendar-heading-copy");if(copy.worldBound.width<Root.worldBound.width*.7f||copy.worldBound.height>180)throw new Exception("Calendar portrait heading collapsed");Capture("calendar-portrait");Click("calendar-tab-preparation");break;
+                        Click("calendar-tab-grid");var list=Root.Q("calendar-tabs");if(list.worldBound.width<Root.worldBound.width*.7f)throw new Exception("Calendar portrait tabs collapsed");Capture("calendar-portrait");Click("calendar-tab-preparation");break;
                     case 7:Capture("preparation-portrait");Click("calendar-friendly");break;
                     case 8:
                         var friendly=Root.Q<DropdownField>("calendar-friendly-date");friendly.index=9;friendDate=friendly.value;Root.Q<Toggle>("calendar-friendly-home").value=false;Resize(1600,700);break;

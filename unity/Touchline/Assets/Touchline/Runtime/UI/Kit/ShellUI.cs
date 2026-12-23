@@ -46,7 +46,7 @@ namespace Touchline
             var back=KitIconButton(header,"back",()=>HistoryStep(false),"history-back","Écran précédent");back.SetEnabled(backPages.Count>0);
             if(shellPlan.rail){var forward=KitIconButton(header,"forward",()=>HistoryStep(true),"history-forward","Écran suivant");forward.SetEnabled(forwardPages.Count>0);}
             var copy=new VisualElement();copy.AddToClassList("kit-title");header.Add(copy);
-            Text(copy,MenuCatalog.Label(page),"kit-title-text").name="page-title";
+            var title=Text(copy,MenuCatalog.Label(page),"kit-title-text");title.name="page-title";FitTitle(title);
             Text(copy,!shellPlan.rail?Career.Date.ToString("ddd d MMM",French):page=="Club"?HomeDateLine(Career.NextFixture()):Career.Date.ToString("dddd d MMMM yyyy",French)+" · "+Own.name,"kit-title-meta").AddToClassList("date-label");
             KitIconButton(header,"search",GlobalSearch,"header-search","Chercher un joueur, un club ou un menu");
             if(!shellPlan.rail){int unread=Career.life.messages.Count(m=>!m.read);var inbox=KitIconButton(header,"Messages",()=>Navigate("Messages"),"manager-nav-Messages",unread+" message(s) non lu(s)");inbox.EnableInClassList("active",page=="Messages");inbox.EnableInClassList("unread-nav",unread>0);KitCount(inbox,unread);}
@@ -54,6 +54,16 @@ namespace Touchline
             var (label,action)=NextStep();var go=Button(header,label,action);go.AddToClassList("primary");go.AddToClassList("kit-continue");go.name="manager-continue";go.tooltip="Avancer d’un jour, ou ouvrir la rencontre à disputer aujourd’hui.";
         }
         const string ContinueLabel="Continuer  →";
+        const float MinTitleSize=13f; // unités UI : au-dessus du texte minimal de 12
+        // Titre d'écran jamais coupé : il passe à la ligne entre les mots, et rétrécit si un mot seul dépasse la place.
+        static void FitTitle(Label title)
+        {
+            title.RegisterCallback<GeometryChangedEvent>(_=>{
+                float width=title.contentRect.width,size=title.resolvedStyle.fontSize;if(width<1||size<=MinTitleSize)return;
+                float longest=title.text.Split(' ').Max(word=>title.MeasureTextSize(word,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined).x);
+                if(longest>width)title.style.fontSize=Mathf.Max(MinTitleSize,Mathf.Floor(size*width/longest));
+            });
+        }
         (string label,Action action) NextStep()
         {
             bool employed=Career.world==null||Career.world.managerStatus=="employed";

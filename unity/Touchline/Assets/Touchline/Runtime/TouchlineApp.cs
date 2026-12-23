@@ -133,26 +133,29 @@ namespace Touchline
         void Match()
         {
             if(Career.world!=null&&Career.match==null){ProfessionalMatchLobby();return;}
+            UseMatchDayStyles();
+            // Le stade se construit sur plusieurs images : ne pas créer une seconde arène pendant ce temps.
+            if(matchLoading){Text(Modal("Préparation du match"),"Mise en place du stade, des joueurs et des tribunes…","muted");return;}
             if(Career.match==null){Heading(content,"Rencontre de préparation");content.Add(new Label("Rendez-vous le "+Touchline.Core.Career.Epoch.AddDays(Career.life.nextFixture).ToString("dd MMMM",French)+". Programme de matchs amicaux."));var candidates=Database.clubs.Where(c=>c.id!=Career.club&&c.playable&&c.league==Own.league).ToList();if(candidates.Count==0)candidates=Database.clubs.Where(c=>c.id!=Career.club&&c.playable).Take(30).ToList();if(!candidates.Any(c=>c.id==opponent))opponent=candidates[0].id;
                 var picker=new DropdownField("Adversaire",candidates.Select(c=>c.name).ToList(),candidates.FindIndex(c=>c.id==opponent));content.Add(picker);picker.RegisterValueChangedCallback(e=>opponent=candidates.First(c=>c.name==e.newValue).id);Button(content,"Entrer sur le terrain",()=>RunDecision(()=>StartCareerMatch(false)));Button(content,"Déléguer à l’adjoint",()=>RunDecision(()=>StartCareerMatch(true)));Button(content,"Match rapide",()=>RunDecision(()=>StartCareerMatch(true,true)));return;}
             if(arena==null)CreateArena(new MatchSimulation(Database,Career.match));arena.gameObject.SetActive(true);content.AddToClassList("match-overlay");content.pickingMode=PickingMode.Ignore;
             BuildMatchScoreboard();
             var space=new Image{name="match-viewport",scaleMode=ScaleMode.StretchToFill};space.AddToClassList("match-viewport");content.Add(space);arena.BindViewport(space);BuildBroadcastUI(space);DressScoreboard(space);comment=new Label();comment.AddToClassList("commentary");content.Add(comment);
             matchPending=Button(content,"",()=>Navigate("Tactique"));matchPending.name="match-pending-substitutions";matchPending.AddToClassList("pending-match-banner");UpdatePendingBanner();
-            MatchMentalityShortcut();MatchPlanShortcut();
-            var controls=Row(content,"match-controls");playback=Button(controls,"Reprendre",()=>{if(Career.match.finished){LeaveFinishedMatch();return;}if(Career.match.halfTime){arena.Simulation.ResumeHalf();arena.Paused=false;}else arena.Paused=!arena.Paused;});playback.name="match-playback";playback.AddToClassList("primary");Button(controls,"Consignes",MatchInstructionPanel).name="match-instructions-open";Button(controls,"Banc",MatchBench).name="match-bench-open";Button(controls,"Analyse",MatchAnalysis);Button(controls,"Options du match",MatchOptions);Button(controls,"Bureau",()=>Navigate("Club"));
-            if(Career.match.clock==0){var intro=Button(controls,"Avant-match",()=>{presentationPending=true;ShowPresentation();});intro.name="prematch-replay";var generic=Button(controls,"Générique",()=>{tvIntroPlayedFor=null;StartTvIntroForMatch();});generic.name="tv-intro-replay";
+            MatchPlanShortcut();
+            var dock=Row(content,"match-dock");MatchMentalityShortcut(dock);var controls=Row(dock,"match-controls");playback=Button(controls,"Reprendre",()=>{if(Career.match.finished){LeaveFinishedMatch();return;}if(Career.match.halfTime){arena.Simulation.ResumeHalf();arena.Paused=false;}else arena.Paused=!arena.Paused;});playback.name="match-playback";playback.AddToClassList("primary");Button(controls,"Consignes",MatchInstructionPanel).name="match-instructions-open";Button(controls,"Banc",MatchBench).name="match-bench-open";Button(controls,"Analyse",MatchAnalysis);Button(controls,"Options du match",MatchOptions);Button(controls,"Bureau",()=>Navigate("Club"));
+            if(Career.match.clock==0){var strip=content.Q("match-broadcast-strip");var intro=Button(strip,"Avant-match",()=>{presentationPending=true;ShowPresentation();});intro.name="prematch-replay";var generic=Button(strip,"Générique",()=>{tvIntroPlayedFor=null;StartTvIntroForMatch();});generic.name="tv-intro-replay";
                 // Après le coup d'envoi ces deux boutons n'ont plus d'effet utile : retirés sans attendre une reconstruction de la page.
-                controls.schedule.Execute(()=>{if(Career.match!=null&&Career.match.clock>0){intro.style.display=generic.style.display=DisplayStyle.None;}}).Every(500);}
+                strip.schedule.Execute(()=>{if(Career.match!=null&&Career.match.clock>0){intro.style.display=generic.style.display=DisplayStyle.None;}}).Every(500);}
             // Générique TV animé d'abord (une fois par match), puis le programme d'avant-match s'il est rouvert.
             if(tvScene!=null){if(tvScene.panel==null)root.Add(tvScene);} // interview ou vestiaire en cours : reconstruit après pli/dépli
             else if(presentationPending){if(!StartTvIntroForMatch())ShowPresentation();}
             else if(Career.match.homeSquad.Count>0)StartTvIntroForMatch(); // match de sélection : générique sans programme
         }
         // Mentalité en une touche, sans quitter le direct ni mettre la rencontre en pause.
-        void MatchMentalityShortcut()
+        void MatchMentalityShortcut(VisualElement parent)
         {
-            var row=Row(content,"match-mentality");row.name="match-mentality";Text(row,"Mentalité","match-mentality-label");var buttons=new Button[PhoneShortcuts.MentalityLabels.Length];
+            var row=Row(parent,"match-mentality");row.name="match-mentality";Text(row,"Mentalité","match-mentality-label");var buttons=new Button[PhoneShortcuts.MentalityLabels.Length];
             void Mark(){int current=PhoneShortcuts.NearestMentality(Career.tactic.mentality);for(int i=0;i<buttons.Length;i++)buttons[i].EnableInClassList("active",i==current);}
             for(int i=0;i<buttons.Length;i++){int level=i;buttons[i]=Button(row,PhoneShortcuts.MentalityLabels[i],()=>{Career.tactic.mentality=PhoneShortcuts.MentalityLevels[level];QueuePreferenceSave();Mark();});buttons[i].name="match-mentality-"+i;}
             Mark();
