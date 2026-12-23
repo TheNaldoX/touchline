@@ -1,0 +1,170 @@
+Exception: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+System.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <1d26c8856bcb48938402e0be7f5cc174>:0)
+UnityEditor.Search.SearchDatabase+<EnumerateAll>d__83.MoveNext () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:453)
+System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <33953ffc026d46eb8cea4e584475e250>:0)
+System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <33953ffc026d46eb8cea4e584475e250>:0)
+UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:428)
+UnityEditor.Search.SearchInit.IndexationOnStartup () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/SearchInit.cs:109)
+UnityEditor.EditorApplication.Internal_CallDelayFunctions () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:407)
+
+Exception: Exception: deplie · equipe : bouton coupé  ; bouton coupé  ; bouton coupé  ; texte sous 12 : N
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie · adversaire : graphique data-opp-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie · apres-match : graphique data-post-curve-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie · tendances : graphique data-trend-points-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie · export : cible data-export-image 666x44 ; cible data-export-copy 666x44 ; cible data-export-file 666x44
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie-petite · equipe : texte sous 12 : N
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie-petite · adversaire : graphique data-opp-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie-petite · apres-match : graphique data-post-curve-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie-petite · tendances : graphique data-trend-points-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie-petite · export : cible data-export-image 758x44 ; cible data-export-copy 758x44 ; cible data-export-file 758x44
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · equipe : texte sous 12 : N
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · adversaire : graphique data-opp-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · apres-match : graphique data-post-curve-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · tendances : graphique data-trend-points-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · export : cible data-export-image 330x44 ; cible data-export-copy 330x44 ; cible data-export-file 330x44
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: paysage · equipe : texte sous 12 : N
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: paysage · adversaire : graphique data-opp-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: paysage · apres-match : graphique data-post-curve-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: paysage · tendances : graphique data-trend-points-chart trop petit
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: paysage · export : cible data-export-image 1113x44 ; cible data-export-copy 1113x44 ; cible data-export-file 1113x44
+Touchline.Editor.CiUiScreens.DataChecks (System.String where) (at Assets/Touchline/Editor/CiUiData.cs:36)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildDataLotSteps>b__17 () (at Assets/Touchline/Editor/CiUiData.cs:41)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1273)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1274)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
