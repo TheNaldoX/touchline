@@ -27,7 +27,7 @@ namespace Touchline.Editor
         {
             var list=new List<Action>();int checks=0;
             var pages=new (string label,string page,string field,object tab)[]{("Marché","Recrutement","recruitmentTab","Marché"),("Synthèse du recrutement","Recrutement","recruitmentTab","Synthèse"),("Effectif","Effectif",null,null),("Boîte de réception","Messages",null,null),
-                ("Calendrier","Calendrier","calendarTab","Calendrier"),("Finances","Finances","financeTab","Budget"),("Partenaires","Finances","financeTab","Partenaires"),("Centre des données","Données",null,null)};
+                ("Calendrier","Calendrier","calendarTab","Calendrier"),("Finances","Finances","financeTab","Budget"),("Partenaires","Finances","financeTab","Partenaires"),("Centre des données","Données",null,null),("Entraînement","Vestiaire","lockerTab","Entraînement"),("Humeur","Vestiaire","lockerTab","Humeur"),("Santé","Santé",null,null),("Staff","Staff et délégation","staffTab","Postes")};
             list.Add(()=>{var c=App.Career;c.EnsureWorld(App.Database);var squad=App.Database.Squad(c.club);for(int i=0;i<30;i++)c.Mail("Contact "+i,"Sujet "+i,"Message de contrôle du défilement.",squad[i%squad.Count].id,"info");});
             bool views=Path.GetFileName(Output).Contains("-vues"); // film/ui-refonte-vues-N : captures et contrôles communs seulement, deux fois plus court
             foreach(var f in UxFormats.Where(x=>!x.tag.StartsWith("deplie-2212")&&(!views||x.tag=="deplie-petite"||x.tag=="plie"))){var format=f;
@@ -80,7 +80,7 @@ namespace Touchline.Editor
             foreach(var f in UxFormats){var format=f;
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",format.size);Resize(format.width,format.height);Call("Navigate","Club");});list.Add(()=>{});
                 bool second=format.tag.StartsWith("deplie-2212"); // mêmes unités que 2448×1848 : deux écrans suffisent
-                foreach(var page in second?new[]{"Club","Recrutement"}:new[]{"Club","Recrutement","Effectif","Messages","Finances","Calendrier","Tactique","Données","Direction","Infrastructures"}){var id=page;
+                foreach(var page in second?new[]{"Club","Recrutement"}:new[]{"Club","Recrutement","Effectif","Messages","Finances","Calendrier","Tactique","Données","Direction","Infrastructures","Vestiaire","Santé","Staff et délégation"}){var id=page;
                     list.Add(()=>{if(id=="Recrutement")SetField("recruitmentTab","Marché");Call("Navigate",id);});
                     list.Add(()=>{Capture(format.tag+"-"+Array.IndexOf(MenuCatalog.AllPages.ToArray(),id).ToString("00")+"-"+id.Replace("é","e"));CheckShell(format.tag+" · "+id);});}
                 if(second)continue;

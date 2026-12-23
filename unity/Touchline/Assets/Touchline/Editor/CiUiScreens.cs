@@ -103,6 +103,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-chance-review-",StringComparison.Ordinal))return BuildChanceReviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-memory-",StringComparison.Ordinal))return BuildScrollMemorySteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-lotF",StringComparison.Ordinal))return BuildLockerSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-effectif",StringComparison.Ordinal))return BuildEffectifSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal))return BuildRefonteSteps();
             if(Path.GetFileName(Output).StartsWith("ui-mercato",StringComparison.Ordinal))return BuildMercatoSteps();
@@ -626,7 +627,7 @@ namespace Touchline.Editor
             var list=new List<Action>();var first=Screens[0];
             void Both(string tag,Action prepare){foreach(var s in Screens){var screen=s;list.Add(()=>Resize(screen.width,screen.height));list.Add(()=>prepare?.Invoke());list.Add(()=>Capture(screen.tag+"-"+tag));}}
             list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(first.width,first.height);Call("Navigate","Club");});
-            if(!talksOnly)Both("preparation",()=>{Call("Navigate","Club");var focus=Root.Q("manager-training-focus");if(focus==null)throw new Exception("Thème d'entraînement absent");Root.Q<ScrollView>()?.ScrollTo(focus);});
+            if(!talksOnly)Both("preparation",()=>{Call("OpenTraining");var focus=Root.Q("manager-training-focus");if(focus==null)throw new Exception("Thème d'entraînement absent");Root.Q<ScrollView>()?.ScrollTo(focus);});
             list.Add(()=>{Resize(first.width,first.height);App.Career.life.day=App.Career.life.nextFixture;Call("Navigate","Match");});
             list.Add(()=>Click("Entrer sur le terrain"));
             list.Add(()=>{if(App.Career.match?.mindset==null||App.Career.match.mindset.Length!=2)throw new Exception("État mental absent du match de carrière");SetField("introAutomatic",false);Call("IntroGo",1);});

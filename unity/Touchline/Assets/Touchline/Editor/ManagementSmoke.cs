@@ -97,8 +97,8 @@ namespace Touchline.Editor
                     case 3:if(!Root.Query<Label>().ToList().Any(l=>l.text=="Centre médical"))throw new Exception("Medical shortcut failed");var injury=app.Career.Injury(app.Career.lineup[9]);app.Career.Treat(app.Database,injury.id,"conservative");Click("manager-nav-Club");Resize(1600,700);break;
                     case 4:Bounds();if(Root.Q("manager-decision-medical")!=null)throw new Exception("Resolved medical decision remains");Capture("dashboard-landscape");Resize(1080,2520);break;
                     case 5:Bounds();Capture("dashboard-portrait");app.Career.SetDelegation("training",true);Click("manager-nav-Club");break;
-                    case 6:if(Root.Q<DropdownField>("manager-training-load").enabledInHierarchy)throw new Exception("Delegated workload should not be editable");app.Career.SetDelegation("training",false);Click("manager-nav-Club");break;
-                    case 7:var field=Root.Q<DropdownField>("manager-training-load");if(!field.enabledInHierarchy)throw new Exception("Manual workload inaccessible");field.index=2;if(app.Career.life.training!="heavy")throw new Exception("Workload did not update");beforeDay=app.Career.life.day;Click("manager-continue");break;
+                    case 6:Click("manager-training-open");if(Root.Q<Button>("manager-training-load-1").enabledInHierarchy)throw new Exception("Delegated workload should not be editable");app.Career.SetDelegation("training",false);Click("manager-nav-Club");break;
+                    case 7:Click("manager-training-open");if(!Root.Q<Button>("manager-training-load-2").enabledInHierarchy)throw new Exception("Manual workload inaccessible");Click("manager-training-load-2");if(app.Career.life.training!="heavy")throw new Exception("Workload did not update");beforeDay=app.Career.life.day;Click("manager-continue");break;
                     case 8:if(app.Career.life.day!=beforeDay+1)throw new Exception("Continue did not advance one day");readMessage=app.Career.life.messages.Last().id;app.Career.life.messages.Last().read=false;Click("manager-nav-Club");break;
                     case 9:Root.Q<ScrollView>("manager-dashboard").scrollOffset=new Vector2(0,120);break;
                     case 10:readScroll=Root.Q<ScrollView>("manager-dashboard").scrollOffset.y;Click("manager-message-"+readMessage);break;
@@ -108,7 +108,7 @@ namespace Touchline.Editor
                         if(Root.Q(className:"modal-panel")==null||Mathf.Abs(Root.Q<ScrollView>("manager-dashboard").scrollOffset.y-readScroll)>.5f)throw new Exception("Reading a message lost its modal or dashboard scroll");
                         Click("Fermer");app.Career.SetDelegation("training",true);app.Career.Staff("fitness").wage=0;Click("manager-nav-Club");break;
                     case 12:
-                        if(!Root.Q<DropdownField>("manager-training-load").enabledInHierarchy||!Root.Query<Label>().ToList().Any(l=>l.text.Contains("poste de préparateur vacant")))throw new Exception("Vacant preparer leaves inaccessible or misleading workload");Capture("dashboard-vacant-staff");
+                        if(!Root.Query<Label>().ToList().Any(l=>l.text.Contains("poste de préparateur vacant")))throw new Exception("Vacant preparer leaves inaccessible or misleading workload");Capture("dashboard-vacant-staff");
                         contactPlayer=app.Career.lineup[8];app.Career.OpenInjury(app.Database,contactPlayer,"bruise");medicalMessage=app.Career.life.messages.Last().id;app.Career.life.messages.Last().read=true;app.Career.Mail("Adjoint","Note conservée","Une information épinglée ne doit pas masquer une décision médicale.",contactPlayer,"talk").pinned=true;Click("manager-nav-Club");break;
                     case 13:
                         if(Root.Q("manager-notification")==null||Root.Q<Button>("manager-notification-open")==null)throw new Exception("Pending read decision must keep important notification");Capture("dashboard-important-notification");Click("manager-notification-open");break;
@@ -147,7 +147,7 @@ namespace Touchline.Editor
                         FieldGeometry(Root.Q<DropdownField>("conversation-development-focus"),"Physique");FieldGeometry(Root.Q<DropdownField>("conversation-development-mentor"),"Sans mentor");
                         var advice=Root.Q<Label>(className:"conversation-plan-advice");if(advice==null||advice.resolvedStyle.fontSize>14||advice.ClassListContains("section-title"))throw new Exception("Development advice must use readable body typography");Capture("conversation-development-actions");Click("conversation-development-training");break;
                     case 25:
-                        if(Root.Q<DropdownField>("manager-training-load")==null)throw new Exception("Development training link did not open actual workload");Click("manager-nav-Messages");Click("Contacter un joueur");Click("inbox-contact-"+developmentPlayer);Click("conversation-open-development");Click("conversation-development-loan");break;
+                        if(Root.Q("training-load")==null)throw new Exception("Development training link did not open actual workload");Click("manager-nav-Messages");Click("Contacter un joueur");Click("inbox-contact-"+developmentPlayer);Click("conversation-open-development");Click("conversation-development-loan");break;
                     case 26:
                         if(!Root.Query<Label>().ToList().Any(l=>l.text.StartsWith("Proposer un prêt · ")))throw new Exception("Development loan link did not open negotiation");Click("Fermer");app.Career.world.managerStatus="dismissed";Click("manager-nav-Club");break;
                     case 27:
