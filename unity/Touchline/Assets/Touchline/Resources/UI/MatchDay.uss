@@ -55,13 +55,14 @@
 .app.narrow.live-match .match-dock { flex-direction: column; align-items: stretch; }
 .app.narrow.live-match .match-dock > .match-mentality, .app.narrow.live-match .match-dock > .match-controls { flex-grow: 0; flex-basis: auto; }
 /* Plié : chaque bouton prend la largeur de son mot, aucun mot coupé. */
-.app.narrow.live-match .match-dock > .match-controls > Button { flex-basis: auto; margin: 1px 0; }
+.app.narrow.live-match .match-dock > .match-controls > Button { flex-basis: auto; min-width: 48px; margin: 1px 0; }
 
 /* Feuille latérale pendant le match */
 .app .md-side-backdrop { align-items: flex-end; justify-content: center; background-color: rgba(5,8,16,.25); }
 .app .modal-panel.md-side { width: 380px; max-width: 48%; height: 100%; max-height: 100%; padding: 10px; border-radius: 0; }
 .app .modal-panel.md-side > .scroll { max-height: 100%; flex-grow: 1; flex-basis: 0; min-height: 0; }
 .app .md-side .heading { font-size: 18px; margin: 0; }
+.app .modal-panel.md-side > .row > Button { min-width: 48px; min-height: 48px; }
 .app.narrow .md-side-backdrop { align-items: stretch; justify-content: flex-end; }
 .app.narrow .modal-panel.md-side { width: 100%; max-width: 100%; height: 68%; max-height: 68%; }
 .app .md-outgoing { flex-shrink: 0; margin: 0 0 4px 0; }

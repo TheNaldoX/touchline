@@ -102,6 +102,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-departure-followup-",StringComparison.Ordinal))return BuildDepartureFollowupSteps();
             if(Path.GetFileName(Output).StartsWith("ui-chance-review-",StringComparison.Ordinal))return BuildChanceReviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-memory-",StringComparison.Ordinal))return BuildScrollMemorySteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-lotG",StringComparison.Ordinal))return BuildFormationSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotF",StringComparison.Ordinal))return BuildLockerSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotH",StringComparison.Ordinal))return BuildDataLotSteps();
@@ -273,8 +274,8 @@ namespace Touchline.Editor
                 audit.AppendLine("Real catalogue youth: "+string.Join(", ",paths.Select(p=>db.Find(p.player).name))+"; no generated youth.");
             });
             foreach(var screen in Screens){
-                steps.Add(()=>{Resize(screen.width,screen.height);Call("Navigate","Formation");});
-                steps.Add(()=>{if(Root.Query<VisualElement>(className:"academy-player").ToList().Count!=count)throw new Exception("Youth cards missing");Capture(screen.tag+"-real-youth");Click("academy-plan-"+player);});
+                steps.Add(()=>{Resize(screen.width,screen.height);SetField("academyTab","Joueurs");Call("Navigate","Formation");});
+                steps.Add(()=>{if(Root.Q<ListView>("academy-players")?.itemsSource.Count!=count)throw new Exception("Youth rows missing");Capture(screen.tag+"-real-youth");Call("AcademyPlayerPlan",player);});
                 steps.Add(()=>{if(Root.Q("academy-plan")==null)throw new Exception("Professional pathway inaccessible");Capture(screen.tag+"-real-youth-plan");Call("CloseModal");});
             }
             return steps;
