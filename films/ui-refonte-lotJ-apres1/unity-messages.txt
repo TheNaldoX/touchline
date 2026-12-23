@@ -1,0 +1,106 @@
+Exception: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+System.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <1d26c8856bcb48938402e0be7f5cc174>:0)
+UnityEditor.Search.SearchDatabase+<EnumerateAll>d__83.MoveNext () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:453)
+System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <33953ffc026d46eb8cea4e584475e250>:0)
+System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <33953ffc026d46eb8cea4e584475e250>:0)
+UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:428)
+UnityEditor.Search.SearchInit.IndexationOnStartup () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/SearchInit.cs:109)
+UnityEditor.EditorApplication.Internal_CallDelayFunctions () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:407)
+
+Exception: Exception: plie · lancement-sauvegardes : cible launch-slot-new-1 145x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · lancement-reglages : cible Muet 67x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · carriere : cible share-season 365x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · carriere-vie : cible 15 juin · Objectifs de la saison 330x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · carriere-archives : cible share-season 365x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · histoire : cible story-tab-saisons 124x47 ; cible story-tab-ceremonies 124x47 ; cible story-tab-entraineur 124x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · histoire-records : cible story-tab-saisons 124x47 ; cible story-tab-ceremonies 124x47 ; cible story-tab-entraineur 124x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · histoire-entraineur : cible story-tab-saisons 124x47 ; cible story-tab-ceremonies 124x47 ; cible story-tab-entraineur 124x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · reglages : cible Toggle 359x47 ; cible settings-photo-credits 351x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · reglages-ouverts : cible Toggle 359x47 ; cible settings-photo-credits 351x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · reglages-milieu : cible Toggle 359x47 ; cible settings-photo-credits 351x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · changer-de-club : cible Préparer une rencontre 351x47 ; cible new-club-6997 80x47 ; cible new-club-169 80x47 ; cible new-club-368 80x47
+Touchline.Editor.CiUiScreens.CareerChecks (System.String where) (at Assets/Touchline/Editor/CiUiCareer.cs:35)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass51_2.<BuildCareerLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiCareer.cs:42)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1275)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1276)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
