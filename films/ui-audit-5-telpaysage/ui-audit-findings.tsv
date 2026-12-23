@@ -1,0 +1,99 @@
+telpaysage	Accueil	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Marseille », « 9e », « Strasbourg », « 11e »
+telpaysage	Accueil	tactile	majeur	6 cible(s) < 48 dp (réels), ex. #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Jusqu’au prochain événement » 164×31, « Préparer le match » 98×31
+telpaysage	Messages	tactile	majeur	16 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Tout marquer comme lu » 139×34
+telpaysage	Calendrier	tactile	majeur	42 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Rencontres » 79×34
+telpaysage	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Calendrier > liste déroulante	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Mon club » 374×37, « Ligue 1 » 374×37, « Premier League » 374×37, « LaLiga » 374×37
+telpaysage	Calendrier > Préparation	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Rencontres » 79×34
+telpaysage	Match (avant-match)	tactile	majeur	11 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Rassurer » 110×34
+telpaysage	Presse	tactile	mineur	3 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34
+telpaysage	Réseaux	tactile	mineur	3 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34
+telpaysage	Effectif	tactile	majeur	19 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Comparer » 62×34
+telpaysage	Effectif > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous les postes » 385×37, « Gardien » 385×37, « Défenseur » 385×37, « Milieu » 385×37
+telpaysage	Vestiaire	tactile	majeur	20 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Bureau » 137×34
+telpaysage	Vestiaire > liste déroulante	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Vestiaire > liste déroulante	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Technique » 374×37, « Physique » 374×37, « Tactique » 374×37, « Coups arrêtés » 374×37
+telpaysage	Staff & délégation	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Postes » 275×34
+telpaysage	Staff & délégation > liste déroulante	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Tous » 385×37, « Libres » 385×37, « Sous contrat » 385×37, « Réels » 385×37
+telpaysage	Centre de formation	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Centre de formation	tactile	majeur	13 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Aperçu » 58×34
+telpaysage	Centre de formation > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Tous » 385×37, « U19 » 385×37, « Réserve » 385×37, « Professionnels » 385×37
+telpaysage	Centre de formation > Aperçu	tactile	majeur	10 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Aperçu » 58×34
+telpaysage	Centre de formation > Prêts	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Aucun jeune prêté », « Un prêt se prépare depuis un jeune inté… »
+telpaysage	Centre de formation > Prêts	tactile	majeur	8 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Aperçu » 58×34
+telpaysage	Centre de formation > Encadrement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Recruteur »
+telpaysage	Centre de formation > Encadrement	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Aperçu » 58×34
+telpaysage	Santé	tactile	mineur	3 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34
+telpaysage	Équipes	tactile	majeur	11 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Première » 60×34
+telpaysage	Statistiques	tactile	mineur	4 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « 2026–2027 » 821×34
+telpaysage	Données	tactile	majeur	15 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Équipe » 103×34
+telpaysage	Mercato	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Valeur estimée »
+telpaysage	Mercato	tactile	majeur	23 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Marché » 59×34
+telpaysage	Mercato > liste déroulante	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Valeur » 385×37, « Salaire » 385×37, « Âge » 385×37, « Nom » 385×37
+telpaysage	Mercato > Suivis	tactile	majeur	8 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Marché » 59×34
+telpaysage	Mercato > Observation	tactile	majeur	14 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Marché » 59×34
+telpaysage	Mercato > Dossiers	tactile	majeur	8 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Marché » 59×34
+telpaysage	Fins de contrat	tactile	majeur	7 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Mes joueurs » 217×34
+telpaysage	Finances & partenaires	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « limite : Trésorerie après engagements », « Marge salariale / mois », « 0 € »
+telpaysage	Finances & partenaires	tactile	majeur	7 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Budget » 57×34
+telpaysage	Finances & partenaires > Billetterie	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 5 € »
+telpaysage	Finances & partenaires > Billetterie	tactile	majeur	10 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Budget » 57×34
+telpaysage	Finances & partenaires > Partenaires	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 5 M€ »
+telpaysage	Finances & partenaires > Partenaires	tactile	majeur	16 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Budget » 57×34
+telpaysage	Finances & partenaires > Comptabilité	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Décaissé », « 0 € », « 30 derniers jours »
+telpaysage	Finances & partenaires > Comptabilité	tactile	majeur	7 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Budget » 57×34
+telpaysage	Direction	tactile	majeur	7 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Conseil » 59×34
+telpaysage	Direction > Stade et revenus	tactile	majeur	8 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Conseil » 59×34
+telpaysage	Direction > Supporteurs	tactile	majeur	7 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Conseil » 59×34
+telpaysage	Direction > Club	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Clubs satellites et élections »
+telpaysage	Direction > Club	tactile	majeur	10 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Conseil » 59×34
+telpaysage	Infrastructures	tactile	majeur	7 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Demander au propriétaire » 376×32
+telpaysage	Vie du match	tactile	majeur	7 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Adversaire » 81×31
+telpaysage	Sélection	tactile	majeur	16 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Poste » 124×34
+telpaysage	Histoire du club	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Trophées » 69×34
+telpaysage	Histoire du club > Records	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Trophées » 69×34
+telpaysage	Histoire du club > Légendes	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Trophées » 69×34
+telpaysage	Histoire du club > Saisons	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Trophées » 69×34
+telpaysage	Histoire du club > Cérémonies	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Trophées » 69×34
+telpaysage	Histoire du club > Entraîneur	tactile	majeur	9 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Trophées » 69×34
+telpaysage	Carrière	tactile	mineur	4 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Démissionner » 809×31
+telpaysage	Succès	tactile	mineur	3 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34
+telpaysage	Zone grise	tactile	mineur	5 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Financer un contrôle indépendant · 8 43… » 783×31
+telpaysage	Réglages	tactile	majeur	10 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, #settings-render-profile.unity-base-field.unity-base-popup-field 803×37
+telpaysage	Réglages > liste déroulante	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Auto · s'adapte à l'appareil » 385×37, « Performance · 30 images/s » 385×37, « Équilibré · 60 images/s » 385×37, « Qualité · 60 images/s » 385×37
+telpaysage	Changer de club	tactile	majeur	6 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Préparer le onze » 107×31
+telpaysage	Boîte de réception > message	tactile	majeur	12 cible(s) < 48 dp (réels), ex. #history-back.unity-text-element.unity-button 34×34, #header-search.unity-text-element.unity-button 34×34, « Continuer  → » 90×34, « Tout marquer comme lu » 139×34
+telpaysage	Centre de gestion	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Centre de gestion	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Tous les menus »
+telpaysage	Centre de gestion	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Fermer » 61×31, « Accueil » 197×37, « Messages » 197×37, « Changer de club » 197×37
+telpaysage	Fiche club (autre club)	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 61×31, « Sources et finances publiées » 531×32
+telpaysage	Fiche entraînement	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Nouhoum Kamissoko · 21 ans · marge 4 », « Jelle Van Neck · 22 ans · progression t… »
+telpaysage	Fiche entraînement	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Fermer » 61×31, #individual-411418.unity-base-field.unity-base-field--no-label 88×37, #individual-384005.unity-base-field.unity-base-field--no-label 88×38, #individual-421851.unity-base-field.unity-base-field--no-label 88×37
+telpaysage	Fiche entraînement > liste déroulante	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Aucun » 385×37, « Finition » 385×37, « Passes » 385×37, « Défense » 385×37
+telpaysage	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Négociation de transfert	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « 370 000 € », « 0 € », « 2 M€ »
+telpaysage	Négociation de transfert	tactile	majeur	9 cible(s) < 48 dp (réels), ex. « Fermer » 61×31, « 1 · Club » 170×34, « 2 · Joueur » 169×34, « 3 · Récapitulatif » 170×34
+telpaysage	Négociation de transfert > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Titulaire indiscutable » 385×37, « Titulaire » 385×37, « Remplaçant » 385×37, « Super sub » 385×37
+telpaysage	Stage d'été	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Fermer » 61×31, #calendar-camp-kind.unity-base-field.unity-base-popup-field 496×38, #calendar-camp-date.unity-base-field.unity-base-popup-field 496×38, « Réserver le stage » 512×32
+telpaysage	Stage d'été > liste déroulante	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Centre du club » 385×37, « Altitude » 385×37, « Tournée » 385×37, « Annuler » 385×37
+telpaysage	Crédits photos	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 61×31
+telpaysage	Crédits photos	anglais	majeur	3 chaîne(s) en anglais, ex. « "Smart Destinations", GoSeattleCard.com, and Go… » (and) ; « Kevin Wimmer (LASK Linz) - Austria U-21 (01).jpg » (Austria) ; « Michael Sollbauer (Wolfsberger AC) - Austria U-… » (Austria)
+telpaysage	Crédits photos	technique	majeur	1 texte(s) technique(s) (URL, source brute) visible(s), ex. « Photos de joueurs, de stades et de villes : Wik… »
+telpaysage	Lancement > Accueil	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Reprendre la carrière  → » 400×34, #launch-new.unity-text-element.unity-button 421×39, #launch-challenges.unity-text-element.unity-button 421×39, #launch-saves.unity-text-element.unity-button 421×38
+telpaysage	Lancement > Nouvelle carrière	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « ‹  Menu principal » 110×34, #launch-slot.unity-base-field.unity-base-popup-field 833×38, #launch-reveal-attributes.unity-base-field.unity-toggle 833×34, « Quitter » 59×31
+telpaysage	Lancement > Nouvelle carrière > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Partie 1 · occupé » 385×37, « Partie 2 · vide » 385×37, « Partie 3 · vide » 385×37, « Partie 4 · vide » 385×37
+telpaysage	Lancement > Défis	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « ‹  Menu principal » 110×34, #launch-slot.unity-base-field.unity-base-popup-field 854×38, #launch-challenge-league.unity-base-field.unity-base-popup-field 854×37, « Quitter » 59×31
+telpaysage	Lancement > Défis > liste déroulante	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Partie 1 · occupé » 385×37, « Partie 2 · vide » 385×37, « Partie 3 · vide » 385×37, « Partie 4 · vide » 385×37
+telpaysage	Lancement > Sauvegardes	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « ‹  Menu principal » 110×34, « Charger » 56×34, « Nouvelle carrière ici » 112×34, « Quitter » 59×31
+telpaysage	Lancement > Réglages	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « ‹  Menu principal » 110×34, #settings-render-profile.unity-base-field.unity-base-popup-field 854×38, #settings-perf-overlay.unity-base-field.unity-toggle 860×34, #settings-weather-effects.unity-base-field.unity-toggle 860×34
+telpaysage	Lancement > Réglages > liste déroulante	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Auto · s'adapte à l'appareil » 385×37, « Performance · 30 images/s » 385×37, « Équilibré · 60 images/s » 385×37, « Qualité · 60 images/s » 385×37
+telpaysage	Match en direct (pause)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Préparation du match »
+telpaysage	Match en direct (pause)	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 61×31
+telpaysage	Match > Consignes rapides	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Fermer » 61×36, « Composition et rôles » 250×36, « Mesuré » 72×36, « Normal » 72×36
+telpaysage	Match > Banc	chrome	grave	en-tête et barres fixes = 70 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telpaysage	Match > Banc	contenu	grave	zone de contenu principale = 30 % de la hauteur (122 dp ; alerte < 50 %, règle ≥ 55 %)
+telpaysage	Match > Banc	tactile	majeur	16 cible(s) < 48 dp (réels), ex. « Fermer » 61×34, « de Lange / 100 % » 61×34, « Emerson / 100 % » 62×34, « Aguerd / 100 % » 62×34
+telpaysage	Match > Régie	tactile	majeur	9 cible(s) < 48 dp (réels), ex. « Fermer » 61×31, #match-camera-choice.unity-base-field.unity-base-popup-field 525×38, « Éloigner » 66×31, « Rapprocher » 84×31
+telpaysage	Match > Régie > liste déroulante	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Vue TV » 385×37, « Vue tactique » 385×37, « Annuler » 385×37
+telpaysage	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 61×31, « Copier le diagnostic » 125×32, « Reprendre » 89×32
+telpaysage	Match terminé (analyse)	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Vue : Temps forts » 107×34, « ×1 » 35×34, « Noms : ballon » 89×34, « Passer » 56×34
