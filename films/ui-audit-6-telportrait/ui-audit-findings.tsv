@@ -1,0 +1,80 @@
+telportrait	Accueil	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Marseille »
+telportrait	Accueil	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Jusqu’au prochain événement » 325×43, « Préparer le match » 153×44, « Préparer la tactique » 164×44, « Rapport sur l’adversaire » 325×44
+telportrait	Messages	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Tous » 70×47, « À traiter » 69×47, « Transferts / 2 » 70×47, « Joueurs / 1 » 69×47
+telportrait	Calendrier	chrome	majeur	en-tête et barres fixes = 37 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Calendrier	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Rencontres » 112×47, « Mois » 63×47, « Préparation » 114×47, « Organiser un stage » 180×47
+telportrait	Calendrier > liste déroulante	chrome	majeur	en-tête et barres fixes = 41 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Calendrier > Mois	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « nuls », « défaites »
+telportrait	Calendrier > Mois	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Rencontres » 112×47, « Mois » 63×47, « Préparation » 114×47, « Organiser un stage » 180×47
+telportrait	Calendrier > Préparation	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Rencontres » 112×47, « Mois » 63×47, « Préparation » 114×47, « Organiser un stage » 180×47
+telportrait	Réseaux	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Supporter »
+telportrait	Effectif	tactile	mineur	4 cible(s) < 48 dp (réels), ex. #squad-position.unity-base-field.unity-base-field--no-label 104×47, #squad-group.unity-base-field.unity-base-field--no-label 104×47, #squad-sort.unity-base-field.unity-base-field--no-label 104×47, « ↑ » 48×47
+telportrait	Vestiaire	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « La charge du groupe »
+telportrait	Vestiaire	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Groupe » 124×47, « Presse » 123×47, « Contrats » 124×47, « Santé » 62×47
+telportrait	Centre de formation	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Centre de formation > Aperçu	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Jeunes suivis », « Arrivée prévue »
+telportrait	Centre de formation > Aperçu	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « U19 » 75×43, « Réserve U21 » 123×43, « Équipes » 62×44
+telportrait	Centre de formation > Prêts	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Voir les joueurs » 162×43
+telportrait	Centre de formation > Encadrement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Recruteur »
+telportrait	Centre de formation > Encadrement	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Staff et délégation » 317×43
+telportrait	Santé	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « dossiers actifs », « à décider », « 2 / 5 »
+telportrait	Données	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Adversaire » 124×47, « Après-match » 123×47, « Recrutement » 124×47
+telportrait	Mercato	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Filtres » 66×47, #recruit-order.unity-base-field.unity-base-field--no-label 136×47
+telportrait	Mercato > Observation	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Missions » 78×47, « Rapports » 79×47, « Détection » 84×47
+telportrait	Mercato > Dossiers	tactile	mineur	1 cible(s) < 48 dp (réels), ex. #.unity-base-field.unity-base-field--no-label 364×47
+telportrait	Finances & partenaires	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « Solde des 30 derniers jours »
+telportrait	Finances & partenaires	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Budget » 66×47, « Billetterie » 82×47, « Partenaires » 97×47, « Comptabilité » 106×47
+telportrait	Finances & partenaires > Billetterie	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « 22 € », « 5 € »
+telportrait	Finances & partenaires > Billetterie	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Budget » 66×47, « Billetterie » 82×47, « Partenaires » 97×47, « Comptabilité » 106×47
+telportrait	Finances & partenaires > Partenaires	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts »
+telportrait	Finances & partenaires > Partenaires	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Budget » 66×47, « Billetterie » 82×47, « Partenaires » 97×47, « Comptabilité » 106×47
+telportrait	Finances & partenaires > Comptabilité	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « Décaissé », « 30 derniers jours »
+telportrait	Finances & partenaires > Comptabilité	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Budget » 66×47, « Billetterie » 82×47, « Partenaires » 97×47, « Comptabilité » 106×47
+telportrait	Direction	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Conseil » 68×47, « Stade et revenus » 136×47, « Supporteurs » 104×47, « Club » 46×47
+telportrait	Direction > Stade et revenus	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Conseil » 68×47, « Stade et revenus » 136×47, « Supporteurs » 104×47, « Club » 46×47
+telportrait	Direction > Supporteurs	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Conseil » 68×47, « Stade et revenus » 136×47, « Supporteurs » 104×47, « Club » 46×47
+telportrait	Direction > Club	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Conseil » 68×47, « Stade et revenus » 136×47, « Supporteurs » 104×47, « Club » 46×47
+telportrait	Infrastructures	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Demander au propriétaire » 315×44, « Financer avec le club » 315×43
+telportrait	Vie du match	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Adversaire » 114×43, « Inscriptions » 117×43, « Clôture » 86×43
+telportrait	Sélection	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Belgique · 10e · exigence 85 » 372×47
+telportrait	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+telportrait	Histoire du club	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Saisons » 124×47, « Cérémonies » 123×47, « Entraîneur » 124×47
+telportrait	Histoire du club > Records	tronque	majeur	7 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres », « Plus large victoire », « Aucun »
+telportrait	Histoire du club > Records	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Saisons » 124×47, « Cérémonies » 123×47, « Entraîneur » 124×47
+telportrait	Histoire du club > Légendes	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres », « Comment on devient une légende »
+telportrait	Histoire du club > Légendes	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Saisons » 124×47, « Cérémonies » 123×47, « Entraîneur » 124×47
+telportrait	Histoire du club > Saisons	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+telportrait	Histoire du club > Saisons	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Saisons » 124×47, « Cérémonies » 123×47, « Entraîneur » 124×47
+telportrait	Histoire du club > Cérémonies	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres », « Ballon d'Or mondial »
+telportrait	Histoire du club > Cérémonies	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Saisons » 124×47, « Cérémonies » 123×47, « Entraîneur » 124×47
+telportrait	Histoire du club > Entraîneur	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Histoire du club > Entraîneur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres », « Meilleur classement »
+telportrait	Histoire du club > Entraîneur	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Saisons » 124×47, « Cérémonies » 123×47, « Entraîneur » 124×47
+telportrait	Carrière	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Démissionner » 364×47
+telportrait	Carrière > Vie du club	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « 15 juin · Objectifs de la saison » 329×47
+telportrait	Carrière > Archives	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Partager le bilan de saison (image) » 364×47
+telportrait	Succès	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « 0 / 10 », « 0 / 10 »
+telportrait	Réglages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Match »
+telportrait	Réglages	tactile	mineur	1 cible(s) < 48 dp (réels), ex. #.unity-base-field.unity-base-field--no-label 372×47
+telportrait	Changer de club	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Préparer une rencontre » 350×47, « Choisir » 80×47
+telportrait	Boîte de réception > message	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×43
+telportrait	Centre de gestion	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Centre de gestion	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×43, « Menu principal » 141×43
+telportrait	Fiche club (autre club)	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Sources et finances publiées » 335×43
+telportrait	Fiche entraînement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Jelle Van Neck · 22 ans · progression t… »
+telportrait	Fiche entraînement	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+telportrait	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Négociation de transfert	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 0 € »
+telportrait	Négociation de transfert	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+telportrait	Stage d'été	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Réserver le stage » 354×44
+telportrait	Crédits photos	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+telportrait	Crédits photos	anglais	majeur	3 chaîne(s) en anglais, ex. « "Smart Destinations", GoSeattleCard.com, and Go… » (and) ; « Kevin Wimmer (LASK Linz) - Austria U-21 (01).jpg » (Austria) ; « Michael Sollbauer (Wolfsberger AC) - Austria U-… » (Austria)
+telportrait	Crédits photos	technique	majeur	1 texte(s) technique(s) (URL, source brute) visible(s), ex. « Photos de joueurs, de stades et de villes : Wik… »
+telportrait	Lancement > Accueil	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Choisir un club et votre expérience de … »
+telportrait	Lancement > Sauvegardes	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Nouvelle carrière » 145×47
+telportrait	Match en direct (pause)	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+telportrait	Match > Consignes rapides	chrome	majeur	en-tête et barres fixes = 47 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Match > Banc	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Match > Régie	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « Fermer » 85×43, « Éloigner » 92×44, « Rapprocher » 118×44, « Signaler un problème » 350×43
+telportrait	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Copier le diagnostic » 178×43, « Reprendre » 124×43
+telportrait	Match terminé (analyse)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Strasbourg »

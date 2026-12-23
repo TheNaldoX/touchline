@@ -1,0 +1,15 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+telportrait|Calendrier > Préparation|tactile|1
+telportrait|Calendrier > liste déroulante|chrome|1
+telportrait|Calendrier|chrome|1
+telportrait|Centre de formation|chrome|1
+telportrait|Centre de gestion|chrome|1
+telportrait|Crédits photos|anglais|1
+telportrait|Crédits photos|technique|1
+telportrait|Finances & partenaires > Billetterie|tronque|1
+telportrait|Finances & partenaires > Comptabilité|tronque|1
+telportrait|Histoire du club > Entraîneur|chrome|1
+telportrait|Histoire du club > Records|tronque|1
+telportrait|Match > Banc|chrome|1
+telportrait|Match > Consignes rapides|chrome|1
+telportrait|Négociation de transfert|chrome|1
