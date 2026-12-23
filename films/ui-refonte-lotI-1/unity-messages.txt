@@ -1,0 +1,48 @@
+Exception: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+System.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <1d26c8856bcb48938402e0be7f5cc174>:0)
+UnityEditor.Search.SearchDatabase+<EnumerateAll>d__83.MoveNext () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:453)
+System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <33953ffc026d46eb8cea4e584475e250>:0)
+System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <33953ffc026d46eb8cea4e584475e250>:0)
+UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:428)
+UnityEditor.Search.SearchInit.IndexationOnStartup () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/SearchInit.cs:109)
+UnityEditor.EditorApplication.Internal_CallDelayFunctions () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:407)
+
+Exception: Exception: plie · postes : cible trop petite national-apply-Belgium (x:19.84, y:293.74, width:372.33, height:47.30)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass66_0.<BuildNationalLotSteps>g__Checks|2 (System.String where) (at Assets/Touchline/Editor/CiUiNational.cs:27)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass66_2.<BuildNationalLotSteps>b__15 () (at Assets/Touchline/Editor/CiUiNational.cs:35)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1270)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1271)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · selection-1-Liste : cible trop petite national-group-Tous (x:22.13, y:122.84, width:58.75, height:47.30)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass66_0.<BuildNationalLotSteps>g__Checks|2 (System.String where) (at Assets/Touchline/Editor/CiUiNational.cs:27)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass66_2.<BuildNationalLotSteps>b__15 () (at Assets/Touchline/Editor/CiUiNational.cs:35)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1270)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1271)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie · selection-2-Calendrier : cible trop petite national-xi-189026 (x:32.81, y:460.07, width:332.65, height:47.30)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass66_0.<BuildNationalLotSteps>g__Checks|2 (System.String where) (at Assets/Touchline/Editor/CiUiNational.cs:27)
+Touchline.Editor.CiUiScreens+<>c__DisplayClass66_2.<BuildNationalLotSteps>b__15 () (at Assets/Touchline/Editor/CiUiNational.cs:35)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1270)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1271)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie : « Retenir » de la fiche absent ou coupé
+Touchline.Editor.CiUiScreens+<>c__DisplayClass66_4.<BuildNationalLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiNational.cs:62)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1270)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1271)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: paysage : « Retenir » de la fiche absent ou coupé
+Touchline.Editor.CiUiScreens+<>c__DisplayClass66_4.<BuildNationalLotSteps>b__30 () (at Assets/Touchline/Editor/CiUiNational.cs:62)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1270)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1271)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+

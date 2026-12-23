@@ -1,0 +1,1649 @@
+## deplie-postes · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 25 · < 48 dp : 25 · textes 28 · < 12 sp : 28 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 62×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit bouton ×1 « Belgique · 10e · exigence 85 » 187×27 dp
+   petit bouton ×1 « Maroc · 11e · exigence 85 » 187×27 dp
+   petit bouton ×1 « Uruguay · 12e · exigence 84 » 187×27 dp
+   petit bouton ×1 « Croatie · 13e · exigence 83 » 187×27 dp
+   petit bouton ×1 « Turquie · 14e · exigence 83 » 187×27 dp
+   petit bouton ×1 « Norvège · 15e · exigence 82 » 187×27 dp
+   petit bouton ×1 « Suisse · 16e · exigence 82 » 187×27 dp
+   petit bouton ×1 « Sénégal · 17e · exigence 81 » 187×27 dp
+   petit texte ×14 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×10 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.8 sp] ex. « Aucune sélection dirigée. Vous pouvez cumuler c… »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Postuler »
+
+deplie · postes : contenu 89 %
+## deplie-petite-postes · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 26 · < 48 dp : 26 · textes 29 · < 12 sp : 29 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 58×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 64×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit bouton ×1 « Belgique · 10e · exigence 85 » 192×24 dp
+   petit bouton ×1 « Maroc · 11e · exigence 85 » 192×24 dp
+   petit bouton ×1 « Uruguay · 12e · exigence 84 » 192×24 dp
+   petit bouton ×1 « Croatie · 13e · exigence 83 » 192×24 dp
+   petit bouton ×1 « Turquie · 14e · exigence 83 » 192×24 dp
+   petit bouton ×1 « Norvège · 15e · exigence 82 » 192×24 dp
+   petit bouton ×1 « Suisse · 16e · exigence 82 » 192×24 dp
+   petit bouton ×1 « Sénégal · 17e · exigence 81 » 192×24 dp
+   petit texte ×15 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×10 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.1 sp] ex. « Aucune sélection dirigée. Vous pouvez cumuler c… »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Postuler »
+
+deplie-petite · postes : contenu 90 %
+## plie-postes · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 25 · < 48 dp : 25 · textes 28 · < 12 sp : 28 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « Belgique · 10e · exigence 85 » 186×24 dp
+   petit bouton ×1 « Maroc · 11e · exigence 85 » 186×24 dp
+   petit bouton ×1 « Uruguay · 12e · exigence 84 » 186×24 dp
+   petit bouton ×1 « Croatie · 13e · exigence 83 » 186×24 dp
+   petit bouton ×1 « Turquie · 14e · exigence 83 » 186×24 dp
+   petit bouton ×1 « Norvège · 15e · exigence 82 » 186×24 dp
+   petit bouton ×1 « Suisse · 16e · exigence 82 » 186×24 dp
+   petit bouton ×1 « Sénégal · 17e · exigence 81 » 186×24 dp
+   petit bouton ×1 « Colombie · 18e · exigence 81 » 186×24 dp
+   petit bouton ×1 « Danemark · 19e · exigence 80 » 186×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×10 [unity-text-element.unity-button 7.0 sp] ex. « Belgique · 10e · exigence 85 »
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×1 [unity-text-element.unity-label 7.0 sp] ex. « Aucune sélection dirigée. Vous pouvez cumuler c… »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « Postuler »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+plie · postes : contenu 86 %
+ERREUR étape 9 : plie · postes : cible trop petite national-apply-Belgium (x:19.84, y:293.74, width:372.33, height:47.30)
+## paysage-postes · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 24 · textes 27 · < 12 sp : 27 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 76×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 70×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit bouton ×1 « Belgique · 10e · exigence 85 » 209×18 dp
+   petit bouton ×1 « Maroc · 11e · exigence 85 » 209×18 dp
+   petit bouton ×1 « Uruguay · 12e · exigence 84 » 209×18 dp
+   petit bouton ×1 « Croatie · 13e · exigence 83 » 209×18 dp
+   petit bouton ×1 « Turquie · 14e · exigence 83 » 209×18 dp
+   petit bouton ×1 « Norvège · 15e · exigence 82 » 209×18 dp
+   petit bouton ×1 « Suisse · 16e · exigence 82 » 209×18 dp
+   petit texte ×13 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×9 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Aucune sélection dirigée. Vous pouvez cumuler c… »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Postuler »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+paysage · postes : contenu 88 %
+## deplie-selection-0-Poste · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 20 · < 48 dp : 20 · textes 25 · < 12 sp : 24 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×2 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 62×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit bouton ×1 « Liste de 23 » 102×27 dp
+   petit bouton ×1 « Démissionner de la sélection » 173×27 dp
+   petit texte ×6 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×10 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.8 sp] ex. « Qualification non exigée : progression et résul… »
+   petit texte ×2 [unity-text-element.unity-label 9.0 sp] ex. « 1e au classement mondial · Elo 2006 · en parall… »
+
+deplie · selection-0-Poste : contenu 89 %
+## deplie-selection-1-Liste · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 38 · < 48 dp : 38 · textes 64 · < 12 sp : 64 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 62×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit bouton ×1 « Tous » 71×27 dp
+   petit bouton ×1 « Gardiens » 76×27 dp
+   petit bouton ×1 « Défenseurs » 85×27 dp
+   petit bouton ×1 « Milieux » 71×27 dp
+   petit bouton ×1 « Attaquants » 82×27 dp
+   petit bouton ×1 « #national-open-231388 » 134×40 dp
+   petit bouton ×6 « Retirer » 49×27 dp
+   petit bouton ×1 « #national-open-229744 » 134×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×12 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×21 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 7.3 sp] ex. « Poste »
+   petit texte ×13 [unity-text-element.unity-label 7.8 sp] ex. « Kylian Mbappé »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Kylian Mbappé »
+
+deplie · selection-1-Liste : contenu 89 %
+## deplie-selection-2-Calendrier · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 28 · < 48 dp : 28 · textes 38 · < 12 sp : 38 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 74×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 61×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit bouton ×1 « Mike Maignan · Gardien · 87 » 172×27 dp
+   petit bouton ×1 « Theo Hernández · Défenseur · 82 » 172×27 dp
+   petit bouton ×1 « William Saliba · Défenseur · 88 » 172×27 dp
+   petit bouton ×1 « Dayot Upamecano · Défenseur · 87 » 172×27 dp
+   petit bouton ×1 « Jules Koundé · Défenseur · 85 » 172×27 dp
+   petit bouton ×1 « Adrien Rabiot · Milieu · 85 » 172×27 dp
+   petit bouton ×1 « Boubacar Kamara · Milieu · 84 » 172×27 dp
+   petit bouton ×1 « Warren Zaïre-Emery · Milieu · 83 » 172×27 dp
+   petit texte ×14 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×11 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Match du jour »
+
+deplie · selection-2-Calendrier : contenu 89 %
+## deplie-selection-3-Classements · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 17 · < 48 dp : 17 · textes 41 · < 12 sp : 41 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 83×27 dp
+   petit bouton ×1 « Tournoi » 61×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit texte ×6 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×12 [unity-text-element.unity-label 7.8 sp] ex. « Aucun groupe de qualification pour votre sélect… »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Classement mondial (Elo) »
+
+deplie · selection-3-Classements : contenu 89 %
+## deplie-selection-4-Tournoi · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 17 · < 48 dp : 17 · textes 19 · < 12 sp : 19 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 62×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit texte ×6 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.8 sp] ex. « Le tirage a lieu deux semaines avant le premier… »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Pas encore de tableau »
+
+deplie · selection-4-Tournoi : contenu 89 %
+## deplie-selection-5-Actualites · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 17 · < 48 dp : 17 · textes 19 · < 12 sp : 19 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 61×27 dp
+   petit bouton ×1 « Actualités » 72×27 dp
+   petit texte ×6 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Actualités des sélections »
+   petit texte ×1 [unity-text-element.unity-label 9.5 sp] ex. « 15 juin 2026 · Vous êtes nommé sélectionneur de… »
+
+deplie · selection-5-Actualites : contenu 89 %
+deplie : liste 56 % de la hauteur
+## deplie-selection-liste-retrait · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 38 · < 48 dp : 38 · textes 65 · < 12 sp : 65 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 62×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit bouton ×1 « Tous » 71×27 dp
+   petit bouton ×1 « Gardiens » 76×27 dp
+   petit bouton ×1 « Défenseurs » 85×27 dp
+   petit bouton ×1 « Milieux » 71×27 dp
+   petit bouton ×1 « Attaquants » 82×27 dp
+   petit bouton ×1 « #national-open-277385 » 134×40 dp
+   petit bouton ×5 « Retirer » 49×27 dp
+   petit bouton ×1 « #national-open-189026 » 134×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×12 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×22 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 7.3 sp] ex. « Poste »
+   petit texte ×13 [unity-text-element.unity-label 7.8 sp] ex. « William Saliba »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Kylian Mbappé »
+
+## deplie-selection-liste-fiche · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 38 · < 48 dp : 38 · textes 65 · < 12 sp : 65 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 62×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit bouton ×1 « Tous » 71×27 dp
+   petit bouton ×1 « Gardiens » 76×27 dp
+   petit bouton ×1 « Défenseurs » 85×27 dp
+   petit bouton ×1 « Milieux » 71×27 dp
+   petit bouton ×1 « Attaquants » 82×27 dp
+   petit bouton ×1 « #national-open-277385 » 134×40 dp
+   petit bouton ×6 « Retirer » 49×27 dp
+   petit bouton ×1 « #national-open-189026 » 134×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×12 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×22 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 7.3 sp] ex. « Poste »
+   petit texte ×13 [unity-text-element.unity-label 7.8 sp] ex. « William Saliba »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Mike Maignan »
+
+## deplie-selection-liste-gardiens · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 38 · < 48 dp : 38 · textes 64 · < 12 sp : 64 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 62×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit bouton ×1 « Tous » 70×27 dp
+   petit bouton ×1 « Gardiens » 77×27 dp
+   petit bouton ×1 « Défenseurs » 84×27 dp
+   petit bouton ×1 « Milieux » 71×27 dp
+   petit bouton ×1 « Attaquants » 82×27 dp
+   petit bouton ×1 « #national-open-189026 » 134×40 dp
+   petit bouton ×3 « Retirer » 49×27 dp
+   petit bouton ×1 « #national-open-164126 » 134×40 dp
+   petit texte ×5 [unity-text-element.unity-button 6.7 sp] ex. « Tous »
+   petit texte ×12 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×21 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 7.3 sp] ex. « Poste »
+   petit texte ×13 [unity-text-element.unity-label 7.8 sp] ex. « Mike Maignan »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Mike Maignan »
+
+## deplie-selection-onze-choisi · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 28 · < 48 dp : 28 · textes 38 · < 12 sp : 38 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 74×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 61×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit bouton ×1 « Mike Maignan · Gardien · 87 » 172×27 dp
+   petit bouton ×1 « Theo Hernández · Défenseur · 82 » 172×27 dp
+   petit bouton ×1 « William Saliba · Défenseur · 88 » 172×27 dp
+   petit bouton ×1 « Dayot Upamecano · Défenseur · 87 » 172×27 dp
+   petit bouton ×1 « Jules Koundé · Défenseur · 85 » 172×27 dp
+   petit bouton ×1 « Adrien Rabiot · Milieu · 85 » 172×27 dp
+   petit bouton ×1 « Boubacar Kamara · Milieu · 84 » 172×27 dp
+   petit bouton ×1 « Warren Zaïre-Emery · Milieu · 83 » 172×27 dp
+   petit texte ×14 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×11 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Match du jour »
+
+## deplie-petite-selection-0-Poste · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 20 · < 48 dp : 20 · textes 25 · < 12 sp : 24 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 58×24 dp
+   petit bouton ×2 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 64×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit bouton ×1 « Liste de 23 » 108×24 dp
+   petit bouton ×1 « Démissionner de la sélection » 171×24 dp
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×10 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.1 sp] ex. « Qualification non exigée : progression et résul… »
+   petit texte ×2 [unity-text-element.unity-label 8.1 sp] ex. « 1e au classement mondial · Elo 2006 · en parall… »
+
+deplie-petite · selection-0-Poste : contenu 90 %
+## deplie-petite-selection-1-Liste · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 40 · < 48 dp : 40 · textes 68 · < 12 sp : 68 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 58×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 64×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit bouton ×1 « Tous » 73×24 dp
+   petit bouton ×1 « Gardiens » 78×24 dp
+   petit bouton ×1 « Défenseurs » 85×24 dp
+   petit bouton ×1 « Milieux » 73×24 dp
+   petit bouton ×1 « Attaquants » 83×24 dp
+   petit bouton ×1 « #national-open-231388 » 144×36 dp
+   petit bouton ×7 « Retirer » 44×24 dp
+   petit bouton ×1 « #national-open-229744 » 144×37 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×13 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×23 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 6.6 sp] ex. « Poste »
+   petit texte ×14 [unity-text-element.unity-label 7.1 sp] ex. « Kylian Mbappé »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Mike Maignan »
+
+deplie-petite · selection-1-Liste : contenu 90 %
+## deplie-petite-selection-2-Calendrier · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 29 · < 48 dp : 29 · textes 43 · < 12 sp : 43 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 57×24 dp
+   petit bouton ×1 « Calendrier » 74×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 63×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit bouton ×1 « Mike Maignan · Gardien · 87 » 179×24 dp
+   petit bouton ×1 « Brice Samba · Gardien · 81 » 179×24 dp
+   petit bouton ×1 « William Saliba · Défenseur · 88 » 179×24 dp
+   petit bouton ×1 « Dayot Upamecano · Défenseur · 87 » 179×24 dp
+   petit bouton ×1 « Jules Koundé · Défenseur · 85 » 179×24 dp
+   petit bouton ×1 « Adrien Rabiot · Milieu · 85 » 179×24 dp
+   petit bouton ×1 « Boubacar Kamara · Milieu · 84 » 179×24 dp
+   petit bouton ×1 « Warren Zaïre-Emery · Milieu · 83 » 179×24 dp
+   petit texte ×15 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×11 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×12 [unity-text-element.unity-label 8.1 sp] ex. « Match du jour »
+
+deplie-petite · selection-2-Calendrier : contenu 90 %
+## deplie-petite-selection-3-Classements · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 17 · < 48 dp : 17 · textes 45 · < 12 sp : 45 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 57×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 82×24 dp
+   petit bouton ×1 « Tournoi » 63×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×14 [unity-text-element.unity-label 7.1 sp] ex. « Aucun groupe de qualification pour votre sélect… »
+   petit texte ×14 [unity-text-element.unity-label 8.1 sp] ex. « Classement mondial (Elo) »
+
+deplie-petite · selection-3-Classements : contenu 90 %
+## deplie-petite-selection-4-Tournoi · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 17 · < 48 dp : 17 · textes 19 · < 12 sp : 19 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 57×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 64×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.1 sp] ex. « Le tirage a lieu deux semaines avant le premier… »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Pas encore de tableau »
+
+deplie-petite · selection-4-Tournoi : contenu 90 %
+## deplie-petite-selection-5-Actualites · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 17 · < 48 dp : 17 · textes 19 · < 12 sp : 19 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 57×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 63×24 dp
+   petit bouton ×1 « Actualités » 72×24 dp
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Actualités des sélections »
+   petit texte ×1 [unity-text-element.unity-label 8.6 sp] ex. « 15 juin 2026 · Vous êtes nommé sélectionneur de… »
+
+deplie-petite · selection-5-Actualites : contenu 90 %
+deplie-petite : liste 60 % de la hauteur
+## deplie-petite-selection-liste-retrait · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 40 · < 48 dp : 40 · textes 69 · < 12 sp : 69 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 58×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 64×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit bouton ×1 « Tous » 73×24 dp
+   petit bouton ×1 « Gardiens » 78×24 dp
+   petit bouton ×1 « Défenseurs » 85×24 dp
+   petit bouton ×1 « Milieux » 73×24 dp
+   petit bouton ×1 « Attaquants » 83×24 dp
+   petit bouton ×1 « #national-open-277385 » 144×36 dp
+   petit bouton ×6 « Retirer » 44×24 dp
+   petit bouton ×1 « #national-open-189026 » 144×37 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×13 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×24 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 6.6 sp] ex. « Poste »
+   petit texte ×14 [unity-text-element.unity-label 7.1 sp] ex. « William Saliba »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Mike Maignan »
+
+## deplie-petite-selection-liste-fiche · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 40 · < 48 dp : 40 · textes 69 · < 12 sp : 69 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 58×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 64×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit bouton ×1 « Tous » 73×24 dp
+   petit bouton ×1 « Gardiens » 78×24 dp
+   petit bouton ×1 « Défenseurs » 85×24 dp
+   petit bouton ×1 « Milieux » 73×24 dp
+   petit bouton ×1 « Attaquants » 83×24 dp
+   petit bouton ×1 « #national-open-277385 » 144×36 dp
+   petit bouton ×7 « Retirer » 44×24 dp
+   petit bouton ×1 « #national-open-189026 » 144×37 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×13 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×24 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 6.6 sp] ex. « Poste »
+   petit texte ×14 [unity-text-element.unity-label 7.1 sp] ex. « William Saliba »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Mike Maignan »
+
+## deplie-petite-selection-liste-gardiens · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 40 · < 48 dp : 40 · textes 68 · < 12 sp : 68 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 58×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 64×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit bouton ×1 « Tous » 73×24 dp
+   petit bouton ×1 « Gardiens » 78×24 dp
+   petit bouton ×1 « Défenseurs » 85×24 dp
+   petit bouton ×1 « Milieux » 73×24 dp
+   petit bouton ×1 « Attaquants » 83×24 dp
+   petit bouton ×1 « #national-open-189026 » 144×36 dp
+   petit bouton ×3 « Retirer » 44×24 dp
+   petit bouton ×1 « #national-open-164126 » 144×37 dp
+   petit texte ×5 [unity-text-element.unity-button 6.1 sp] ex. « Tous »
+   petit texte ×13 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×23 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 6.6 sp] ex. « Poste »
+   petit texte ×14 [unity-text-element.unity-label 7.1 sp] ex. « Mike Maignan »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Mike Maignan »
+
+## deplie-petite-selection-onze-choisi · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 29 · < 48 dp : 29 · textes 43 · < 12 sp : 43 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 57×24 dp
+   petit bouton ×1 « Calendrier » 74×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 63×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit bouton ×1 « Mike Maignan · Gardien · 87 » 179×24 dp
+   petit bouton ×1 « Theo Hernández · Défenseur · 82 » 179×24 dp
+   petit bouton ×1 « William Saliba · Défenseur · 88 » 179×24 dp
+   petit bouton ×1 « Dayot Upamecano · Défenseur · 87 » 179×24 dp
+   petit bouton ×1 « Jules Koundé · Défenseur · 85 » 179×24 dp
+   petit bouton ×1 « Adrien Rabiot · Milieu · 85 » 179×24 dp
+   petit bouton ×1 « Boubacar Kamara · Milieu · 84 » 179×24 dp
+   petit bouton ×1 « Warren Zaïre-Emery · Milieu · 83 » 179×24 dp
+   petit texte ×15 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×11 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×12 [unity-text-element.unity-label 8.1 sp] ex. « Match du jour »
+
+## plie-selection-0-Poste · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 18 · < 48 dp : 18 · textes 23 · < 12 sp : 23 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×2 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « Liste de 23 » 86×24 dp
+   petit bouton ×1 « Démissionner de la sélection » 171×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.5 sp] ex. « France »
+   petit texte ×8 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×1 [unity-text-element.unity-label 7.0 sp] ex. « Qualification non exigée : progression et résul… »
+   petit texte ×2 [unity-text-element.unity-label 8.0 sp] ex. « 1e au classement mondial · Elo 2006 · en parall… »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+plie · selection-0-Poste : contenu 86 %
+## plie-selection-1-Liste · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 42 · < 48 dp : 42 · textes 64 · < 12 sp : 64 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « Tous » 29×24 dp
+   petit bouton ×1 « Gardiens » 34×24 dp
+   petit bouton ×1 « Défenseurs » 42×24 dp
+   petit bouton ×1 « Milieux » 29×24 dp
+   petit bouton ×1 « Attaquants » 40×24 dp
+   petit bouton ×1 « #national-open-231388 » 132×36 dp
+   petit bouton ×10 « Retirer » 44×24 dp
+   petit bouton ×1 « #national-open-229744 » 132×36 dp
+   petit bouton ×1 « #national-open-286831 » 132×36 dp
+   petit bouton ×1 « #national-open-277385 » 132×36 dp
+   petit bouton ×1 « #national-open-189026 » 132×36 dp
+   petit bouton ×1 « #national-open-222793 » 132×36 dp
+   petit bouton ×1 « #national-open-298008 » 132×36 dp
+   petit bouton ×1 « #national-open-336388 » 132×36 dp
+   petit bouton ×1 « #national-open-176203 » 132×36 dp
+   petit texte ×11 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×10 [unity-text-element.unity-button 7.0 sp] ex. « Retirer »
+   petit texte ×3 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×28 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×11 [unity-text-element.unity-label 7.0 sp] ex. « Kylian Mbappé »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+plie · selection-1-Liste : contenu 86 %
+ERREUR étape 102 : plie · selection-1-Liste : cible trop petite national-group-Tous (x:22.13, y:122.84, width:58.75, height:47.30)
+## plie-selection-2-Calendrier · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 28 · textes 33 · < 12 sp : 33 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 34×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « Mike Maignan · Gardien · 87 » 166×24 dp
+   petit bouton ×1 « Brice Samba · Gardien · 81 » 166×24 dp
+   petit bouton ×1 « William Saliba · Défenseur · 88 » 166×24 dp
+   petit bouton ×1 « Dayot Upamecano · Défenseur · 87 » 166×24 dp
+   petit bouton ×1 « Jules Koundé · Défenseur · 85 » 166×24 dp
+   petit bouton ×1 « Adrien Rabiot · Milieu · 85 » 166×24 dp
+   petit bouton ×1 « Boubacar Kamara · Milieu · 84 » 166×24 dp
+   petit bouton ×1 « Warren Zaïre-Emery · Milieu · 83 » 166×24 dp
+   petit bouton ×1 « Kylian Mbappé · Attaquant · 91 » 166×24 dp
+   petit bouton ×1 « Ousmane Dembélé · Attaquant · 90 » 166×24 dp
+   petit bouton ×1 « Simuler le match » 60×24 dp
+   petit bouton ×1 « Jouer sans arène » 61×24 dp
+   petit bouton ×1 « Jouer en 3D » 59×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×10 [unity-text-element.unity-button 7.0 sp] ex. « Mike Maignan · Gardien · 87 »
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×9 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×3 [unity-text-element.unity-label 8.0 sp] ex. « Match du jour »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+plie · selection-2-Calendrier : contenu 86 %
+ERREUR étape 105 : plie · selection-2-Calendrier : cible trop petite national-xi-189026 (x:32.81, y:460.07, width:332.65, height:47.30)
+## plie-selection-3-Classements · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 15 · textes 57 · < 12 sp : 57 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 41×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 31×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×7 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×21 [unity-text-element.unity-label 7.0 sp] ex. « Aucun groupe de qualification pour votre sélect… »
+   petit texte ×21 [unity-text-element.unity-label 8.0 sp] ex. « Classement mondial (Elo) »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+plie · selection-3-Classements : contenu 86 %
+## plie-selection-4-Tournoi · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 15 · textes 17 · < 12 sp : 17 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×7 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×1 [unity-text-element.unity-label 7.0 sp] ex. « Le tirage a lieu deux semaines avant le premier… »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « Pas encore de tableau »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+plie · selection-4-Tournoi : contenu 86 %
+## plie-selection-5-Actualites · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 15 · textes 17 · < 12 sp : 17 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×7 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « Actualités des sélections »
+   petit texte ×1 [unity-text-element.unity-label 8.5 sp] ex. « 15 juin 2026 · Vous êtes nommé sélectionneur de… »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+plie · selection-5-Actualites : contenu 86 %
+plie : liste 63 % de la hauteur
+## plie-selection-liste-retrait · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 42 · < 48 dp : 42 · textes 64 · < 12 sp : 64 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « Tous » 29×24 dp
+   petit bouton ×1 « Gardiens » 34×24 dp
+   petit bouton ×1 « Défenseurs » 42×24 dp
+   petit bouton ×1 « Milieux » 29×24 dp
+   petit bouton ×1 « Attaquants » 40×24 dp
+   petit bouton ×1 « #national-open-277385 » 132×36 dp
+   petit bouton ×7 « Retirer » 44×24 dp
+   petit bouton ×1 « #national-open-189026 » 132×36 dp
+   petit bouton ×3 « Retenir » 44×24 dp
+   petit bouton ×1 « #national-open-222793 » 132×36 dp
+   petit bouton ×1 « #national-open-298008 » 132×36 dp
+   petit bouton ×1 « #national-open-336388 » 132×36 dp
+   petit bouton ×1 « #national-open-176203 » 132×36 dp
+   petit bouton ×1 « #national-open-217331 » 132×36 dp
+   petit bouton ×1 « #national-open-231692 » 132×36 dp
+   petit texte ×11 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×10 [unity-text-element.unity-button 7.0 sp] ex. « Retirer »
+   petit texte ×3 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×28 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×11 [unity-text-element.unity-label 7.0 sp] ex. « William Saliba »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+## plie-selection-liste-fiche · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 45 · < 48 dp : 45 · textes 81 · < 12 sp : 80 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « Tous » 29×24 dp
+   petit bouton ×1 « Gardiens » 34×24 dp
+   petit bouton ×1 « Défenseurs » 42×24 dp
+   petit bouton ×1 « Milieux » 29×24 dp
+   petit bouton ×1 « Attaquants » 40×24 dp
+   petit bouton ×1 « #national-open-277385 » 132×36 dp
+   petit bouton ×8 « Retirer » 44×24 dp
+   petit bouton ×1 « #national-open-189026 » 132×36 dp
+   petit bouton ×1 « #national-open-222793 » 132×36 dp
+   petit bouton ×1 « #national-open-298008 » 132×36 dp
+   petit bouton ×1 « #national-open-336388 » 132×36 dp
+   petit bouton ×1 « #national-open-176203 » 132×36 dp
+   petit bouton ×1 « #national-open-217331 » 132×36 dp
+   petit bouton ×1 « #national-open-231692 » 132×36 dp
+   petit bouton ×1 « #national-open-304901 » 132×36 dp
+   petit texte ×11 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×10 [unity-text-element.unity-button 7.0 sp] ex. « Retirer »
+   petit texte ×6 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×28 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×6 [unity-text-element.unity-label 6.5 sp] ex. « Poste »
+   petit texte ×17 [unity-text-element.unity-label 7.0 sp] ex. « William Saliba »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « Mike Maignan »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+ERREUR étape 123 : plie : « Retenir » de la fiche absent ou coupé
+## plie-selection-liste-gardiens · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 42 · < 48 dp : 42 · textes 64 · < 12 sp : 64 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « Tous » 29×24 dp
+   petit bouton ×1 « Gardiens » 35×24 dp
+   petit bouton ×1 « Défenseurs » 41×24 dp
+   petit bouton ×1 « Milieux » 29×24 dp
+   petit bouton ×1 « Attaquants » 40×24 dp
+   petit bouton ×1 « #national-open-189026 » 132×36 dp
+   petit bouton ×3 « Retirer » 44×24 dp
+   petit bouton ×1 « #national-open-164126 » 132×36 dp
+   petit bouton ×1 « #national-open-344517 » 132×36 dp
+   petit bouton ×1 « #national-open-288925 » 132×36 dp
+   petit bouton ×7 « Retenir » 44×24 dp
+   petit bouton ×1 « #national-open-214740 » 132×36 dp
+   petit bouton ×1 « #national-open-324289 » 132×36 dp
+   petit bouton ×1 « #national-open-148987 » 132×36 dp
+   petit bouton ×1 « #national-open-222175 » 132×36 dp
+   petit texte ×11 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×10 [unity-text-element.unity-button 7.0 sp] ex. « Retirer »
+   petit texte ×3 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×28 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×11 [unity-text-element.unity-label 7.0 sp] ex. « Mike Maignan »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+## plie-selection-onze-choisi · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 28 · textes 33 · < 12 sp : 33 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 34×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « Mike Maignan · Gardien · 87 » 166×24 dp
+   petit bouton ×1 « Theo Hernández · Défenseur · 82 » 166×24 dp
+   petit bouton ×1 « William Saliba · Défenseur · 88 » 166×24 dp
+   petit bouton ×1 « Dayot Upamecano · Défenseur · 87 » 166×24 dp
+   petit bouton ×1 « Jules Koundé · Défenseur · 85 » 166×24 dp
+   petit bouton ×1 « Adrien Rabiot · Milieu · 85 » 166×24 dp
+   petit bouton ×1 « Boubacar Kamara · Milieu · 84 » 166×24 dp
+   petit bouton ×1 « Warren Zaïre-Emery · Milieu · 83 » 166×24 dp
+   petit bouton ×1 « Kylian Mbappé · Attaquant · 91 » 166×24 dp
+   petit bouton ×1 « Ousmane Dembélé · Attaquant · 90 » 166×24 dp
+   petit bouton ×1 « Simuler le match » 60×24 dp
+   petit bouton ×1 « Jouer sans arène » 61×24 dp
+   petit bouton ×1 « Jouer en 3D » 59×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×10 [unity-text-element.unity-button 7.0 sp] ex. « Mike Maignan · Gardien · 87 »
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×9 [unity-text-element.unity-label 6.0 sp] ex. « sam. 5 sept. »
+   petit texte ×3 [unity-text-element.unity-label 8.0 sp] ex. « Match du jour »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+## paysage-selection-0-Poste · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 20 · < 48 dp : 20 · textes 25 · < 12 sp : 25 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×2 « Calendrier » 76×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 70×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit bouton ×1 « Liste de 23 » 124×18 dp
+   petit bouton ×1 « Démissionner de la sélection » 172×18 dp
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×9 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Qualification non exigée : progression et résul… »
+   petit texte ×2 [unity-text-element.unity-label 6.0 sp] ex. « 1e au classement mondial · Elo 2006 · en parall… »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « France »
+
+paysage · selection-0-Poste : contenu 88 %
+## paysage-selection-1-Liste · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 36 · < 48 dp : 36 · textes 61 · < 12 sp : 61 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 76×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 70×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit bouton ×1 « Tous » 81×18 dp
+   petit bouton ×1 « Gardiens » 85×18 dp
+   petit bouton ×1 « Défenseurs » 90×18 dp
+   petit bouton ×1 « Milieux » 81×18 dp
+   petit bouton ×1 « Attaquants » 89×18 dp
+   petit bouton ×1 « #national-open-231388 » 174×27 dp
+   petit bouton ×5 « Retirer » 33×18 dp
+   petit bouton ×1 « #national-open-229744 » 174×27 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×11 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×19 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×12 [unity-text-element.unity-label 5.3 sp] ex. « Kylian Mbappé »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Mike Maignan »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+paysage · selection-1-Liste : contenu 88 %
+## paysage-selection-2-Calendrier · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 27 · < 48 dp : 27 · textes 38 · < 12 sp : 38 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 77×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 69×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit bouton ×1 « Mike Maignan · Gardien · 87 » 199×18 dp
+   petit bouton ×1 « Brice Samba · Gardien · 81 » 199×18 dp
+   petit bouton ×1 « William Saliba · Défenseur · 88 » 199×18 dp
+   petit bouton ×1 « Dayot Upamecano · Défenseur · 87 » 199×18 dp
+   petit bouton ×1 « Jules Koundé · Défenseur · 85 » 199×18 dp
+   petit bouton ×1 « Adrien Rabiot · Milieu · 85 » 199×18 dp
+   petit bouton ×1 « Boubacar Kamara · Milieu · 84 » 199×18 dp
+   petit bouton ×1 « Simuler le match » 58×18 dp
+   petit texte ×13 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×9 [unity-text-element.unity-label 6.0 sp] ex. « Match du jour »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+paysage · selection-2-Calendrier : contenu 88 %
+## paysage-selection-3-Classements · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 17 · < 48 dp : 17 · textes 37 · < 12 sp : 37 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 76×18 dp
+   petit bouton ×1 « Classements » 83×18 dp
+   petit bouton ×1 « Tournoi » 69×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×10 [unity-text-element.unity-label 5.3 sp] ex. « Aucun groupe de qualification pour votre sélect… »
+   petit texte ×10 [unity-text-element.unity-label 6.0 sp] ex. « Classement mondial (Elo) »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+paysage · selection-3-Classements : contenu 88 %
+## paysage-selection-4-Tournoi · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 17 · < 48 dp : 17 · textes 19 · < 12 sp : 19 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 77×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 70×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Le tirage a lieu deux semaines avant le premier… »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Pas encore de tableau »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+paysage · selection-4-Tournoi : contenu 88 %
+## paysage-selection-5-Actualites · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 17 · < 48 dp : 17 · textes 19 · < 12 sp : 19 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 76×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 69×18 dp
+   petit bouton ×1 « Actualités » 76×18 dp
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Actualités des sélections »
+   petit texte ×1 [unity-text-element.unity-label 6.4 sp] ex. « 15 juin 2026 · Vous êtes nommé sélectionneur de… »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+paysage · selection-5-Actualites : contenu 88 %
+paysage : liste 51 % de la hauteur
+## paysage-selection-liste-retrait · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 36 · < 48 dp : 36 · textes 61 · < 12 sp : 61 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 76×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 70×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit bouton ×1 « Tous » 81×18 dp
+   petit bouton ×1 « Gardiens » 85×18 dp
+   petit bouton ×1 « Défenseurs » 90×18 dp
+   petit bouton ×1 « Milieux » 81×18 dp
+   petit bouton ×1 « Attaquants » 89×18 dp
+   petit bouton ×1 « #national-open-277385 » 174×27 dp
+   petit bouton ×4 « Retirer » 33×18 dp
+   petit bouton ×1 « #national-open-189026 » 174×27 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×11 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×19 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×12 [unity-text-element.unity-label 5.3 sp] ex. « William Saliba »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Mike Maignan »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+## paysage-selection-liste-fiche · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 36 · < 48 dp : 36 · textes 61 · < 12 sp : 61 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 76×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 70×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit bouton ×1 « Tous » 81×18 dp
+   petit bouton ×1 « Gardiens » 85×18 dp
+   petit bouton ×1 « Défenseurs » 90×18 dp
+   petit bouton ×1 « Milieux » 81×18 dp
+   petit bouton ×1 « Attaquants » 89×18 dp
+   petit bouton ×1 « #national-open-277385 » 174×27 dp
+   petit bouton ×5 « Retirer » 33×18 dp
+   petit bouton ×1 « #national-open-189026 » 174×27 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×11 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×19 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×12 [unity-text-element.unity-label 5.3 sp] ex. « William Saliba »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Mike Maignan »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+ERREUR étape 164 : paysage : « Retenir » de la fiche absent ou coupé
+## paysage-selection-liste-gardiens · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 36 · < 48 dp : 36 · textes 61 · < 12 sp : 61 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 76×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 70×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit bouton ×1 « Tous » 81×18 dp
+   petit bouton ×1 « Gardiens » 85×18 dp
+   petit bouton ×1 « Défenseurs » 90×18 dp
+   petit bouton ×1 « Milieux » 81×18 dp
+   petit bouton ×1 « Attaquants » 89×18 dp
+   petit bouton ×1 « #national-open-189026 » 174×27 dp
+   petit bouton ×3 « Retirer » 33×18 dp
+   petit bouton ×1 « #national-open-164126 » 174×27 dp
+   petit texte ×5 [unity-text-element.unity-button 4.5 sp] ex. « Tous »
+   petit texte ×11 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×5 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×19 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×12 [unity-text-element.unity-label 5.3 sp] ex. « Mike Maignan »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Mike Maignan »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+## paysage-selection-onze-choisi · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 27 · < 48 dp : 27 · textes 38 · < 12 sp : 38 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 77×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 69×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit bouton ×1 « Mike Maignan · Gardien · 87 » 199×18 dp
+   petit bouton ×1 « Theo Hernández · Défenseur · 82 » 199×18 dp
+   petit bouton ×1 « William Saliba · Défenseur · 88 » 199×18 dp
+   petit bouton ×1 « Dayot Upamecano · Défenseur · 87 » 199×18 dp
+   petit bouton ×1 « Jules Koundé · Défenseur · 85 » 199×18 dp
+   petit bouton ×1 « Adrien Rabiot · Milieu · 85 » 199×18 dp
+   petit bouton ×1 « Boubacar Kamara · Milieu · 84 » 199×18 dp
+   petit bouton ×1 « Simuler le match » 58×18 dp
+   petit texte ×13 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×4 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « samedi 5 septembre 2026 · Marseille »
+   petit texte ×9 [unity-text-element.unity-label 6.0 sp] ex. « Match du jour »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+## deplie-tournoi-tire · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 17 · < 48 dp : 17 · textes 19 · < 12 sp : 19 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 82×27 dp
+   petit bouton ×1 « Tournoi » 62×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit texte ×6 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.8 sp] ex. « Le tirage a lieu deux semaines avant le premier… »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Pas encore de tableau »
+
+deplie · tournoi-tire : contenu 89 %
+## deplie-classements-ete · 1224×924 px · échelle 1.47 · 1 unité UI = 0.56 dp · largeur logique 832 · hauteur 628
+   boutons visibles 17 · < 48 dp : 17 · textes 41 · < 12 sp : 41 · plus petit texte 6.7 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 42×40 dp
+   petit bouton ×1 « #manager-nav-Messages » 42×40 dp
+   petit bouton ×1 « #manager-nav-Effectif » 42×40 dp
+   petit bouton ×1 « #manager-nav-Tactique » 42×40 dp
+   petit bouton ×1 « #manager-nav-Match » 42×40 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 42×40 dp
+   petit bouton ×1 « #manager-nav-Plus » 42×40 dp
+   petit bouton ×1 « #history-back » 27×27 dp
+   petit bouton ×1 « #history-forward » 27×27 dp
+   petit bouton ×1 « #header-search » 27×27 dp
+   petit bouton ×1 « Continuer  → » 71×27 dp
+   petit bouton ×1 « Poste » 55×27 dp
+   petit bouton ×1 « Liste » 55×27 dp
+   petit bouton ×1 « Calendrier » 72×27 dp
+   petit bouton ×1 « Classements » 83×27 dp
+   petit bouton ×1 « Tournoi » 61×27 dp
+   petit bouton ×1 « Actualités » 70×27 dp
+   petit texte ×6 [unity-text-element.unity-button 7.8 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 8.4 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 11.2 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.7 sp] ex. « Accueil »
+   petit texte ×12 [unity-text-element.unity-label 7.8 sp] ex. « Aucun groupe de qualification pour votre sélect… »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Classement mondial (Elo) »
+
+deplie · classements-ete : contenu 89 %
+## deplie-petite-tournoi-tire · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 17 · < 48 dp : 17 · textes 19 · < 12 sp : 19 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 57×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 81×24 dp
+   petit bouton ×1 « Tournoi » 64×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 7.1 sp] ex. « Le tirage a lieu deux semaines avant le premier… »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Pas encore de tableau »
+
+deplie-petite · tournoi-tire : contenu 90 %
+## deplie-petite-classements-ete · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 17 · < 48 dp : 17 · textes 45 · < 12 sp : 45 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Poste » 58×24 dp
+   petit bouton ×1 « Liste » 57×24 dp
+   petit bouton ×1 « Calendrier » 73×24 dp
+   petit bouton ×1 « Classements » 82×24 dp
+   petit bouton ×1 « Tournoi » 63×24 dp
+   petit bouton ×1 « Actualités » 71×24 dp
+   petit texte ×6 [unity-text-element.unity-button 7.1 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Sélection »
+   petit texte ×9 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×14 [unity-text-element.unity-label 7.1 sp] ex. « Aucun groupe de qualification pour votre sélect… »
+   petit texte ×14 [unity-text-element.unity-label 8.1 sp] ex. « Classement mondial (Elo) »
+
+deplie-petite · classements-ete : contenu 90 %
+## plie-tournoi-tire · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 15 · textes 17 · < 12 sp : 17 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 40×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 32×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×7 [unity-text-element.unity-label 6.0 sp] ex. « dim. 20 juin »
+   petit texte ×1 [unity-text-element.unity-label 7.0 sp] ex. « Le tirage a lieu deux semaines avant le premier… »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « Pas encore de tableau »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+plie · tournoi-tire : contenu 86 %
+## plie-classements-ete · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 15 · textes 57 · < 12 sp : 57 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Poste » 27×24 dp
+   petit bouton ×1 « Liste » 27×24 dp
+   petit bouton ×1 « Calendrier » 33×24 dp
+   petit bouton ×1 « Classements » 41×24 dp
+   petit bouton ×1 « Tournoi » 27×24 dp
+   petit bouton ×1 « Actualités » 31×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×7 [unity-text-element.unity-label 6.0 sp] ex. « dim. 20 juin »
+   petit texte ×21 [unity-text-element.unity-label 7.0 sp] ex. « Aucun groupe de qualification pour votre sélect… »
+   petit texte ×21 [unity-text-element.unity-label 8.0 sp] ex. « Classement mondial (Elo) »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Sélection »
+
+plie · classements-ete : contenu 86 %
+## paysage-tournoi-tire · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 17 · < 48 dp : 17 · textes 19 · < 12 sp : 19 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 77×18 dp
+   petit bouton ×1 « Classements » 82×18 dp
+   petit bouton ×1 « Tournoi » 70×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « dimanche 20 juin 2027 · Marseille »
+   petit texte ×1 [unity-text-element.unity-label 5.3 sp] ex. « Le tirage a lieu deux semaines avant le premier… »
+   petit texte ×1 [unity-text-element.unity-label 6.0 sp] ex. « Pas encore de tableau »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+paysage · tournoi-tire : contenu 88 %
+## paysage-classements-ete · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 17 · < 48 dp : 17 · textes 37 · < 12 sp : 37 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Poste » 65×18 dp
+   petit bouton ×1 « Liste » 65×18 dp
+   petit bouton ×1 « Calendrier » 76×18 dp
+   petit bouton ×1 « Classements » 83×18 dp
+   petit bouton ×1 « Tournoi » 69×18 dp
+   petit bouton ×1 « Actualités » 75×18 dp
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Poste »
+   petit texte ×1 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « dimanche 20 juin 2027 · Marseille »
+   petit texte ×10 [unity-text-element.unity-label 5.3 sp] ex. « Aucun groupe de qualification pour votre sélect… »
+   petit texte ×10 [unity-text-element.unity-label 6.0 sp] ex. « Classement mondial (Elo) »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Sélection »
+
+paysage · classements-ete : contenu 88 %
+Lot I : contrôles terminés.
