@@ -17,7 +17,7 @@ namespace Touchline.Editor
         static void Invoke(string name,params object[] args)=>typeof(TouchlineApp).GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic).Invoke(TouchlineApp.Instance,args);
         static void Click(string name){var b=Root.Query<Button>().ToList().Single(x=>x.name==name||x.text==name);Require(b.enabledInHierarchy,"Disabled control: "+name);using(var e=NavigationSubmitEvent.GetPooled()){e.target=b;b.SendEvent(e);}}
         static void Resize(int width,int height){var old=target;target=new RenderTexture(width,height,24);target.Create();TouchlineApp.Instance.GetComponent<UIDocument>().panelSettings.targetTexture=target;if(old!=null){old.Release();UnityEngine.Object.DestroyImmediate(old);}}
-        static void ScrollTo(string name){pendingTarget=name=="staff-training-progress"?"staff-training-status":name;Require(Root.Q(pendingTarget)!=null,"Missing element: "+pendingTarget);visibleFrames=0;pendingStarted=EditorApplication.timeSinceStartup;}
+        static void ScrollTo(string name){typeof(TouchlineApp).GetField("staffTab",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(TouchlineApp.Instance,name=="staff-training-progress"?"Suivi":"Postes");Invoke("Build");pendingTarget=name=="staff-training-progress"?"staff-training-status":name;Require(Root.Q(pendingTarget)!=null,"Missing element: "+pendingTarget);visibleFrames=0;pendingStarted=EditorApplication.timeSinceStartup;}
         static bool EnsurePendingVisible()
         {
             if(pendingTarget==null)return true;

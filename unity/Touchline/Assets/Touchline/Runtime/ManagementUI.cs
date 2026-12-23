@@ -73,14 +73,44 @@ namespace Touchline
         void OpenMessage(int id)=>OpenMessageThread(id);
         void ContactPicker()=>InboxContactPicker();
         void Conversation(string id)=>PlayerConversationWorkspace(id);
+        // Blessés triés par date de retour ; la décision se prend sur la carte, avec ses conséquences écrites.
         void Medical()
         {
-            var s=Scroll(content);Text(s,"PRENDRE SOIN DU GROUPE","eyebrow");Heading(s,"Centre médical");var active=Career.life.medical.Where(c=>c.closed<0&&string.IsNullOrEmpty(c.responsibilityEndedReason)&&Career.PlayerMedicalResponsibility(c.player)&&Database.Find(c.player)?.team==Career.club).ToArray();Text(s,active.Length+" dossier(s) actif(s) · Pôle médical niveau "+Career.Level("medical"),"muted");
-            foreach(var c in active){var card=Card(s);var row=Row(card);Text(row,Database.Find(c.player).name,"section-title");Text(row,c.remaining+" j estimés","status-warning");Text(card,c.diagnosis);Text(card,c.treatment=="pending"?"Le staff attend votre décision":"Protocole : "+Treatment(c.treatment),"muted");Button(card,"Consulter / décider",()=>MedicalDetail(c.player)).AddToClassList("primary");}
-            if(active.Length==0)Text(Card(s),"Aucune blessure en cours. Le staff vous écrira dès qu’un joueur a besoin d’un suivi.","empty-state");
+            UseLockerStyles();
+            var s=Scroll(content);s.name="medical-workspace";
+            var active=stableOrder.Apply("medical",Career.life.medical.Where(c=>c.closed<0&&string.IsNullOrEmpty(c.responsibilityEndedReason)&&Career.PlayerMedicalResponsibility(c.player)&&Database.Find(c.player)?.team==Career.club).OrderBy(c=>c.remaining),c=>c.id.ToString());
+            StatStrip(s,"medical-stats",("dossiers actifs",active.Count.ToString(),null),("à décider",active.Count(c=>c.treatment=="pending").ToString(),null),("pôle médical",Career.Level("medical")+" / 5",null));
+            var grid=new VisualElement{name="medical-grid"};grid.AddToClassList("lk-grid");grid.EnableInClassList("lk-two",shellPlan.twoPane);s.Add(grid);
+            foreach(var c in active){
+                var card=Card(grid);card.name="medical-"+c.player;var id=c.player;
+                Text(card,Database.Find(c.player).name,"section-title");
+                Text(card,"Retour estimé dans "+c.remaining+" j ("+Touchline.Core.Career.Epoch.AddDays(Career.life.day+c.remaining).ToString("dd MMM",French)+")","status-warning");
+                Text(card,c.diagnosis);Text(card,c.treatment=="pending"?"Le staff attend votre décision":"Protocole : "+Treatment(c.treatment),"muted");
+                MedicalOptions(card,c,true);
+                var detail=Button(card,"Consulter / décider",()=>MedicalDetail(id));detail.name="medical-detail-"+c.player;
+            }
+            if(active.Count==0)Text(Card(grid),"Aucune blessure en cours. Le staff vous écrira dès qu’un joueur a besoin d’un suivi.","empty-state");
             var external=Career.life.medical.Where(c=>c.closed<0&&(!string.IsNullOrEmpty(c.responsibilityEndedReason)||!Career.PlayerMedicalResponsibility(c.player)||Database.Find(c.player)?.team!=Career.club)).Reverse().ToArray();
             if(external.Length>0){Heading(s,"Dossiers conservés hors effectif");foreach(var c in external){var card=Card(s);Text(card,Database.Find(c.player)?.name??"Joueur non disponible","section-title");Text(card,c.diagnosis);Text(card,"Dossier historique : votre staff n’actualise plus ce suivi. Aucune guérison ni date de reprise n’est déduite.","muted");Button(card,"Consulter l’historique",()=>MedicalDetail(c.player));}}
-            Heading(s,"Retours récents");foreach(var c in Career.life.medical.Where(c=>c.closed>=0).Reverse().Take(8)){var r=Row(s,"list-row");Text(r,Database.Find(c.player).name+" · "+c.diagnosis);Text(r,"Reprise le "+Touchline.Core.Career.Epoch.AddDays(c.closed).ToString("dd MMM",French),"muted");}
+            Heading(s,"Retours récents");foreach(var c in Career.life.medical.Where(c=>c.closed>=0).Reverse().Take(8)){var r=Row(s,"list-row");Text(r,Database.Find(c.player)?.name+" · "+c.diagnosis);Text(r,"Reprise le "+Touchline.Core.Career.Epoch.AddDays(c.closed).ToString("dd MMM",French),"muted");}
+        }
+        // Décisions ouvertes pour une blessure : une touche, la conséquence sous le bouton. Confirmation seulement si de l'argent est engagé.
+        void MedicalOptions(VisualElement parent,MedicalCase c,bool named)
+        {
+            void Option(string key,string label,string consequence,Action action,bool enabled,bool primary)
+            {
+                var box=new VisualElement();box.AddToClassList("lk-option");parent.Add(box);
+                var b=PlayerManagementButton(box,label,action);b.name="medical-"+key+"-"+(named?c.id.ToString():"sheet-"+c.id);if(primary)b.AddToClassList("primary");b.SetEnabled(enabled&&PlayerManagementAvailable);Text(box,consequence);
+            }
+            if(c.treatment=="pending")Option("conservative","Soins conservateurs","La récupération commence aujourd’hui, sans coût (sans réponse, le staff les engage après deux jours). Confiance du joueur +1.",()=>RunDecision(()=>Career.Treat(Database,c.id,"conservative")),true,true);
+            if(c.surgery&&c.treatment!="surgery"&&Career.life.day-c.opened<=10){
+                var cost=Money(Math.Max(2500,Career.life.revenue/15000));
+                Option("surgery","Retenir l’intervention",(c.consent?"":"Le joueur refuse l’intervention. ")+"55 à 80 jours de rééducation (estimation actuelle : "+c.remaining+" j). Coût : "+cost+".",()=>Confirm("Intervention proposée","Engager l’intervention avec l’accord du joueur et le suivi du staff ? Coût : "+cost+".",()=>RunDecision(()=>Career.Treat(Database,c.id,"surgery"))),c.consent,false);
+            }
+            if(c.injection&&c.reliefUntil<0){
+                var cost=Money(Math.Max(200,Career.life.revenue/200000));
+                Option("injection","Demander la prise en charge antalgique",(c.remaining>7?"Possible à 7 jours du retour. ":c.consent?"":"Le joueur refuse. ")+"Disponible jusqu’au lendemain, guérison inchangée, 28 % d’aggravation s’il joue. Coût : "+cost+", confiance du joueur -2.",()=>Confirm("Disponibilité temporaire","Cette décision ne guérit pas la blessure. Confirmer l’option validée par le staff ? Coût : "+cost+".",()=>RunDecision(()=>Career.Treat(Database,c.id,"injection"))),c.consent&&c.remaining<=7,false);
+            }
         }
         static string Treatment(string t)=>t=="surgery"?"Intervention et rééducation":t=="injection"?"Antalgie temporaire":t=="conservative"?"Soins conservateurs":"À décider";
         void MedicalDetail(string id)
@@ -90,10 +120,8 @@ namespace Touchline
             if(c==null&&responsible){var previous=Career.life.medical.LastOrDefault(m=>m.player==id&&!string.IsNullOrEmpty(m.responsibilityEndedReason));if(previous!=null){c=previous;responsible=false;}}
             if(!responsible){var history=Scroll(panel);Text(history,"Dossier historique hors effectif","section-title");Text(history,"Votre staff n’actualise plus ce suivi. Aucune guérison ni date de reprise n’est déduite.","notice");if(c!=null){if(!string.IsNullOrEmpty(c.responsibilityEndedReason))Text(history,"Fin de responsabilité constatée le "+Touchline.Core.Career.Epoch.AddDays(c.responsibilityEndedDay).ToString("dd MMM yyyy",French)+" · "+(c.responsibilityEndedReason=="retirement"?"retraite effective":"sortie du suivi club"),"muted");Text(history,c.diagnosis);Text(history,"Dernière estimation conservée : "+c.remaining+" jours, non actualisée par votre club.","muted");Text(history,"Protocole enregistré : "+Treatment(c.treatment),"muted");}else Text(history,"Aucun dossier médical n’a été conservé pour ce joueur.");return;}
             if(c==null){Text(panel,"Le joueur est disponible. Le retour peut nécessiter une reprise progressive.");return;}
-            var s=Scroll(panel);Text(s,c.diagnosis,"section-title");Text(s,c.remaining+" jours d’absence estimés","medical-duration");Text(s,"Protocole : "+Treatment(c.treatment)+". Réévaluation possible selon l’évolution.");Text(s,c.consent?"Le joueur accepte les options validées par le staff.":"Le joueur ne consent pas à une intervention. Poursuite des soins conservateurs.","muted");
-            if(c.treatment=="pending")PlayerManagementButton(s,"Soins conservateurs",()=>RunDecision(()=>Career.Treat(Database,c.id,"conservative"))).AddToClassList("primary");
-            if(c.surgery&&c.treatment!="surgery"&&Career.life.day-c.opened<=10){Text(s,"Avis chirurgical : 55–80 jours de rééducation dans cette simulation. Le retour peut être plus tardif qu’avec les soins déjà commencés. Coût : "+Money(Math.Max(2500,Career.life.revenue/15000)),"notice");PlayerManagementButton(s,"Retenir l’intervention",()=>Confirm("Intervention proposée", "Engager l’intervention avec l’accord du joueur et le suivi du staff ?",()=>RunDecision(()=>Career.Treat(Database,c.id,"surgery")))).SetEnabled(c.consent&&PlayerManagementAvailable);}
-            if(c.injection&&c.reliefUntil<0){Text(s,"Option infiltration / antalgie : envisageable uniquement après accord médical, réglementaire et du joueur. Disponibilité temporaire jusqu’au lendemain ; aucune guérison accélérée. Jouer expose à une aggravation (28 % dans le modèle).", "notice");PlayerManagementButton(s,"Demander la prise en charge antalgique",()=>Confirm("Disponibilité temporaire", "Cette décision ne guérit pas la blessure. Confirmer l’option validée par le staff ?",()=>RunDecision(()=>Career.Treat(Database,c.id,"injection")))).SetEnabled(c.consent&&c.remaining<=7&&PlayerManagementAvailable);}
+            UseLockerStyles();panel.AddToClassList("lk-sheet");var s=Scroll(panel);s.AddToClassList("lk-scroll");Text(s,c.diagnosis,"section-title");Text(s,c.remaining+" jours d’absence estimés","medical-duration");Text(s,"Protocole : "+Treatment(c.treatment)+". Réévaluation possible selon l’évolution.");Text(s,c.consent?"Le joueur accepte les options validées par le staff.":"Le joueur ne consent pas à une intervention. Poursuite des soins conservateurs.","muted");
+            MedicalOptions(s,c,false);
             if(!c.injection)Text(s,"L’infiltration n’est pas proposée pour cette lésion.","muted");Text(s,"Les diagnostics, durées et risques sont des paramètres de simulation, pas des recommandations médicales.","footnote");
         }
         void Facilities()
