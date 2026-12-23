@@ -102,6 +102,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-departure-followup-",StringComparison.Ordinal))return BuildDepartureFollowupSteps();
             if(Path.GetFileName(Output).StartsWith("ui-chance-review-",StringComparison.Ordinal))return BuildChanceReviewSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-memory-",StringComparison.Ordinal))return BuildScrollMemorySteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-lotI",StringComparison.Ordinal))return BuildNationalLotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotG",StringComparison.Ordinal))return BuildFormationSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotF",StringComparison.Ordinal))return BuildLockerSteps();

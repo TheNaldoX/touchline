@@ -1,0 +1,37 @@
+/* Lot I : sélection nationale (docs/UI_MIGRATION.md). Jetons et couleurs de Kit.uss et TouchlineTheme.uss. */
+.nat-tabs { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; margin: 0 0 4px 0; border-bottom-width: 1px; border-bottom-color: var(--tl-border); }
+.app .nat-tabs > Button { flex-grow: 1; flex-shrink: 1; flex-basis: auto; min-width: 48px; height: 48px; min-height: 48px; margin: 0; padding: 0 4px; border-width: 0; border-bottom-width: 2px; border-radius: 0; background-color: rgba(0,0,0,0); color: var(--tl-muted); font-size: 14px; }
+.app.narrow .nat-tabs > Button { padding: 0; font-size: 12px; }
+.app .nat-tabs > Button.active { color: var(--tl-lime); border-bottom-color: var(--tl-lime); }
+.nat-body { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.nat-body .kit-pane-list, .nat-body .kit-pane-detail { flex-grow: 1; min-height: 0; }
+.nat-scroll { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.nat-body Label { white-space: normal; }
+.app .nat-card { padding: 10px 12px; margin: 0 0 8px 0; flex-shrink: 0; }
+.nat-actions { flex-direction: row; flex-wrap: wrap; }
+.app .nat-actions > Button { flex-grow: 1; min-height: 48px; margin: 4px 4px 0 0; padding: 0 12px; white-space: normal; }
+.app .nat-choice { min-height: 48px; flex-shrink: 0; margin: 0 0 4px 0; padding: 0 10px; white-space: normal; font-size: 14px; }
+.nat-chips { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; }
+.app .nat-chips > Button { flex-grow: 1; flex-shrink: 1; flex-basis: auto; min-width: 48px; height: 48px; min-height: 48px; margin: 0 2px; padding: 0 2px; font-size: 12px; }
+.app .nat-chips > Button.active { background-color: var(--tl-control-strong); color: var(--tl-lime); border-color: var(--tl-lime); }
+.nat-info { flex-shrink: 0; margin: 4px 0; font-size: 12px; color: var(--tl-muted); }
+.nat-list { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.nat-row { flex-direction: row; align-items: center; height: 76px; padding: 2px 0; }
+.app .nat-row > .nat-open { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; height: 72px; margin: 0; padding: 0 8px; justify-content: center; align-items: stretch; border-width: 0; border-left-width: 3px; border-left-color: rgba(0,0,0,0); border-radius: 10px; background-color: var(--tl-card); }
+.app .nat-row.nat-picked > .nat-open { border-left-color: var(--tl-lime); }
+.app .nat-row.nat-selected > .nat-open { background-color: var(--tl-control-strong); }
+.app .nat-row > .nat-pick { width: 88px; flex-shrink: 0; height: 48px; min-height: 48px; margin: 0 0 0 6px; padding: 0; font-size: 14px; }
+.app .nat-row.nat-picked > .nat-pick { color: var(--tl-lime); border-color: var(--tl-lime); }
+.nat-name, .nat-line { margin: 0; padding: 0; -unity-text-align: middle-left; }
+.nat-body .nat-name, .nat-body .nat-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nat-name { font-size: 14px; color: var(--tl-text); -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.nat-line { font-size: 12px; color: var(--tl-muted); }
+.nat-bar { align-items: center; }
+.nat-count { flex-grow: 1; flex-shrink: 0; margin: 0; padding: 0; font-size: 14px; color: var(--tl-text); -unity-text-align: middle-left; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.app .nat-bar > Button { white-space: normal; -unity-text-align: middle-center; }
+.app.narrow .nat-bar > Button { margin: 0 0 0 4px; padding: 0 6px; }
+.nat-line-row { flex-direction: row; align-items: center; flex-shrink: 0; margin: 0; }
+.nat-line-row > .nat-grow { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; margin: 2px 0; }
+.nat-picker { flex-shrink: 0; min-height: 48px; margin: 0 0 4px 0; }
+.nat-news { flex-shrink: 0; margin: 0 0 6px 0; }
+.app.narrow .nat-picker { flex-direction: column; align-items: stretch; }

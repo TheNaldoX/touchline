@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Refonte UI, lot I (`feat/ux-selection`) : Sélection avec onglets sans reconstruire l’écran, liste de 23 en liste et fiche (ListView, compteur et « Valider » fixes en bas, filtres en une touche, liste automatique annulable), match du jour en barre fixe, deux colonnes en déplié, démission confirmée ; film `film/ui-refonte-lotI-*`.
 - Refonte UI, lot H (`feat/ux-donnees`) : Données avec sections et sujet en une ligne, graphique principal en tête avec sa phrase de lecture et sa légende, filtres et choix longs en fenêtre, classement data qui ne bouge plus, plus aucune reconstruction d’écran ; saisons des Statistiques sans reconstruction.
 - Refonte UI, lot G (`feat/ux-formation`) : Formation en 4 onglets (Aperçu, Joueurs, Prêts, Encadrement) et page Équipes avec les mêmes lignes et le même volet que l’Effectif (fenêtre en plié), « Promouvoir » fixe en bas, changement d’équipe annulable, championnat en fenêtre ; en plié pendant le match, « Banc » et « Fermer » d’au moins 48 ; film `film/ui-refonte-lotG-*`.
 - Refonte UI, lot F (`feat/ux-vestiaire`) : charge et thème en choix segmentés dans Vestiaire, Entraînement (résumé seul sur l’accueil), staff en postes à gauche et candidats à droite (ListView), décision médicale sur la carte avec ses conséquences.
