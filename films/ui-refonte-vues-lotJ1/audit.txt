@@ -1,0 +1,698 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+
+## deplie-00-Club · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 22 · < 48 dp : 0 · textes 41 · < 12 sp : 0 · plus petit texte 12.3 sp · coupés au bord : 0
+
+deplie · Club : contenu 88 %
+## deplie-15-Recrutement · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 38 · < 48 dp : 0 · textes 62 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Recrutement : contenu 88 %
+## deplie-06-Effectif · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 24 · < 48 dp : 0 · textes 60 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Effectif : contenu 88 %
+## deplie-01-Messages · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 30 · < 48 dp : 0 · textes 58 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Messages : contenu 88 %
+## deplie-17-Finances · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 15 · < 48 dp : 0 · textes 62 · < 12 sp : 3 · plus petit texte 11.2 sp · coupés au bord : 0
+   petit texte ×3 [unity-text-element.unity-label 11.2 sp] ex. « 20/04 »
+
+deplie · Finances : contenu 88 %
+## deplie-02-Calendrier · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 53 · < 48 dp : 0 · textes 89 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Calendrier : contenu 88 %
+## deplie-07-Tactique · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 35 · < 48 dp : 0 · textes 80 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Tactique : contenu 88 %
+## deplie-14-Donnees · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 23 · < 48 dp : 0 · textes 25 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Données : contenu 88 %
+## deplie-18-Direction · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 18 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Direction : contenu 88 %
+## deplie-19-Infrastructures · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 15 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Infrastructures : contenu 88 %
+## deplie-08-Vestiaire · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 28 · < 48 dp : 0 · textes 42 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Vestiaire : contenu 88 %
+## deplie-11-Sante · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 13 · < 48 dp : 0 · textes 26 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Santé : contenu 88 %
+## deplie-09-Staff et delegation · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 28 · < 48 dp : 0 · textes 56 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Staff et délégation : contenu 88 %
+## deplie-23-Carrière · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 15 · < 48 dp : 0 · textes 27 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Carrière : contenu 88 %
+## deplie-26-Reglages · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 13 · < 48 dp : 0 · textes 85 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+deplie · Réglages : contenu 88 %
+## deplie-recherche · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 21 · < 48 dp : 0 · textes 112 · < 12 sp : 0 · plus petit texte 12.3 sp · coupés au bord : 0
+
+## deplie-composants · 2448×1848 px · échelle 2.94 · 1 unité UI = 1.12 dp · largeur logique 832 · hauteur 628
+   boutons visibles 26 · < 48 dp : 0 · textes 23 · < 12 sp : 0 · plus petit texte 13.5 sp · coupés au bord : 0
+
+## deplie-petite-00-Club · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 4 · textes 43 · < 12 sp : 1 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 216×45 dp
+   petit bouton ×1 « Préparer le match » 132×45 dp
+   petit bouton ×1 « Préparer la tactique » 162×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 186×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+
+deplie-petite · Club : contenu 90 %
+## deplie-petite-15-Recrutement · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 41 · < 48 dp : 0 · textes 67 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Recrutement : contenu 90 %
+## deplie-petite-06-Effectif · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 25 · < 48 dp : 0 · textes 63 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Effectif : contenu 90 %
+## deplie-petite-01-Messages · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 31 · < 48 dp : 0 · textes 61 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Messages : contenu 90 %
+## deplie-petite-17-Finances · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 4 · textes 67 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit texte ×3 [unity-text-element.unity-label 10.1 sp] ex. « 20/04 »
+   petit texte ×4 [unity-text-element.unity-label 11.1 sp] ex. « limite : Trésorerie après engagements »
+
+deplie-petite · Finances : contenu 90 %
+## deplie-petite-02-Calendrier · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 54 · < 48 dp : 2 · textes 94 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Rencontres » 112×47 dp
+   petit bouton ×1 « Préparation » 114×47 dp
+
+deplie-petite · Calendrier : contenu 90 %
+## deplie-petite-07-Tactique · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 37 · < 48 dp : 0 · textes 85 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Tactique : contenu 90 %
+## deplie-petite-14-Donnees · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 0 · textes 25 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Données : contenu 90 %
+## deplie-petite-18-Direction · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 18 · < 48 dp : 4 · textes 35 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 83×47 dp
+   petit bouton ×1 « Stade et revenus » 152×47 dp
+   petit bouton ×1 « Supporteurs » 120×47 dp
+   petit bouton ×1 « Club » 62×47 dp
+
+deplie-petite · Direction : contenu 90 %
+## deplie-petite-19-Infrastructures · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 4 · textes 35 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×2 « Demander au propriétaire » 352×45 dp
+   petit bouton ×2 « Financer avec le club » 352×44 dp
+
+deplie-petite · Infrastructures : contenu 90 %
+## deplie-petite-08-Vestiaire · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 29 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Vestiaire : contenu 90 %
+## deplie-petite-11-Sante · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 13 · < 48 dp : 0 · textes 26 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Santé : contenu 90 %
+## deplie-petite-09-Staff et delegation · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 29 · < 48 dp : 0 · textes 60 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Staff et délégation : contenu 90 %
+## deplie-petite-23-Carrière · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 0 · textes 27 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Carrière : contenu 90 %
+## deplie-petite-26-Reglages · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 13 · < 48 dp : 0 · textes 85 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie-petite · Réglages : contenu 90 %
+## deplie-petite-recherche · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 22 · < 48 dp : 2 · textes 116 · < 12 sp : 1 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit bouton ×1 « Menu principal » 141×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « JOUEURS »
+
+## deplie-petite-composants · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 26 · < 48 dp : 1 · textes 23 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Ouvrir le marché » 171×45 dp
+
+## deplie-2212-00-Club · 2212×1670 px · échelle 2.66 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 628
+   boutons visibles 22 · < 48 dp : 4 · textes 41 · < 12 sp : 1 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 310×45 dp
+   petit bouton ×1 « Préparer le match » 146×45 dp
+   petit bouton ×1 « Préparer la tactique » 157×45 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 310×45 dp
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+
+deplie-2212 · Club : contenu 89 %
+## deplie-2212-15-Recrutement · 2212×1670 px · échelle 2.66 · 1 unité UI = 1.01 dp · largeur logique 832 · hauteur 628
+   boutons visibles 38 · < 48 dp : 0 · textes 62 · < 12 sp : 0 · plus petit texte 12.2 sp · coupés au bord : 0
+
+deplie-2212 · Recrutement : contenu 89 %
+## deplie-2212-petite-00-Club · 2212×1670 px · échelle 2.39 · 1 unité UI = 0.91 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 8 · textes 43 · < 12 sp : 26 · plus petit texte 10.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 44×44 dp
+   petit bouton ×1 « #history-forward » 44×44 dp
+   petit bouton ×1 « #header-search » 44×44 dp
+   petit bouton ×1 « Continuer  → » 115×44 dp
+   petit bouton ×1 « Jusqu’au prochain événement » 195×40 dp
+   petit bouton ×1 « Préparer le match » 119×40 dp
+   petit bouton ×1 « Préparer la tactique » 147×40 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 168×40 dp
+   petit texte ×4 [unity-text-element.unity-button 10.9 sp] ex. « Jusqu’au prochain événement »
+   petit texte ×1 [unity-text-element.unity-label 10.0 sp] ex. « Dernier résultat : La préparation commence »
+   petit texte ×19 [unity-text-element.unity-label 10.9 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 11.9 sp] ex. « À domicile · Stade Vélodrome · pluie, 18 °C · L… »
+
+deplie-2212-petite · Club : contenu 90 %
+## deplie-2212-petite-15-Recrutement · 2212×1670 px · échelle 2.39 · 1 unité UI = 0.91 dp · largeur logique 924 · hauteur 698
+   boutons visibles 41 · < 48 dp : 25 · textes 67 · < 12 sp : 30 · plus petit texte 10.9 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 44×44 dp
+   petit bouton ×1 « #history-forward » 44×44 dp
+   petit bouton ×1 « #header-search » 44×44 dp
+   petit bouton ×1 « Continuer  → » 115×44 dp
+   petit bouton ×1 « Marché » 76×43 dp
+   petit bouton ×1 « Suivis » 66×43 dp
+   petit bouton ×1 « Observation » 107×43 dp
+   petit bouton ×1 « Dossiers » 84×43 dp
+   petit bouton ×1 « Filtres » 59×44 dp
+   petit bouton ×7 « ☆ » 44×44 dp
+   petit bouton ×7 « Offre » 55×44 dp
+   petit bouton ×1 « ☆ Suivre » 126×47 dp
+   petit bouton ×1 « Fiche » 126×47 dp
+   petit texte ×27 [unity-text-element.unity-label 10.9 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 11.9 sp] ex. « Barcelona · Espagne »
+
+deplie-2212-petite · Recrutement : contenu 90 %
+## plie-00-Club · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 4 · textes 36 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 195×44 dp
+   petit bouton ×1 « Préparer le match » 121×44 dp
+   petit bouton ×1 « Préparer la tactique » 147×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 170×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Dernier résultat : La préparation commence »
+
+plie · Club : contenu 86 %
+## plie-15-Recrutement · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 36 · < 48 dp : 0 · textes 52 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Recrutement : contenu 86 %
+## plie-06-Effectif · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 0 · textes 62 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Effectif : contenu 86 %
+## plie-01-Messages · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 25 · < 48 dp : 0 · textes 61 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Messages : contenu 86 %
+## plie-17-Finances · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 4 · textes 60 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 64×47 dp
+   petit bouton ×1 « Billetterie » 80×47 dp
+   petit bouton ×1 « Partenaires » 94×47 dp
+   petit bouton ×1 « Comptabilité » 104×47 dp
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « limite : Trésorerie après engagements »
+
+plie · Finances : contenu 86 %
+## plie-02-Calendrier · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 23 · < 48 dp : 3 · textes 60 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Rencontres » 110×47 dp
+   petit bouton ×1 « Mois » 63×47 dp
+   petit bouton ×1 « Préparation » 112×47 dp
+
+plie · Calendrier : contenu 86 %
+## plie-07-Tactique · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 31 · < 48 dp : 0 · textes 73 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Tactique : contenu 86 %
+## plie-14-Donnees · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 0 · textes 23 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Données : contenu 86 %
+## plie-18-Direction · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 4 · textes 31 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 66×47 dp
+   petit bouton ×1 « Stade et revenus » 133×47 dp
+   petit bouton ×1 « Supporteurs » 102×47 dp
+   petit bouton ×1 « Club » 46×47 dp
+
+plie · Direction : contenu 86 %
+## plie-19-Infrastructures · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 4 · textes 27 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×2 « Demander au propriétaire » 314×44 dp
+   petit bouton ×2 « Financer avec le club » 314×44 dp
+
+plie · Infrastructures : contenu 86 %
+## plie-08-Vestiaire · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 41 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Vestiaire : contenu 86 %
+## plie-11-Sante · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 11 · < 48 dp : 0 · textes 24 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Santé : contenu 86 %
+## plie-09-Staff et delegation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 22 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Staff et délégation : contenu 86 %
+## plie-23-Carrière · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 0 · textes 25 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Carrière : contenu 86 %
+## plie-26-Reglages · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 11 · < 48 dp : 0 · textes 83 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Réglages : contenu 86 %
+## plie-recherche · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 23 · < 48 dp : 2 · textes 124 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit bouton ×1 « Fermer » 85×44 dp
+   petit bouton ×1 « Menu principal » 139×44 dp
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « JOUEURS »
+
+## plie-composants · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 1 · textes 21 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+   petit bouton ×1 « Ouvrir le marché » 167×44 dp
+
+## paysage-00-Club · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 21 · < 48 dp : 4 · textes 39 · < 12 sp : 32 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 171×33 dp
+   petit bouton ×1 « Préparer le match » 103×33 dp
+   petit bouton ×1 « Préparer la tactique » 111×33 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 397×33 dp
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-button 9.0 sp] ex. « Jusqu’au prochain événement »
+   petit texte ×4 [unity-text-element.unity-label 10.5 sp] ex. « Avis médical attendu »
+   petit texte ×3 [unity-text-element.unity-label 11.3 sp] ex. « À faire aujourd’hui »
+   petit texte ×1 [unity-text-element.unity-label 8.3 sp] ex. « Dernier résultat : La préparation commence »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+
+paysage · Club : contenu 85 %
+## paysage-15-Recrutement · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 35 · < 48 dp : 19 · textes 57 · < 12 sp : 49 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Marché » 63×36 dp
+   petit bouton ×1 « Suivis » 55×36 dp
+   petit bouton ×1 « Observation » 90×36 dp
+   petit bouton ×1 « Dossiers » 70×36 dp
+   petit bouton ×1 « Filtres » 50×36 dp
+   petit bouton ×5 « ☆ » 36×36 dp
+   petit bouton ×5 « Offre » 45×36 dp
+   petit bouton ×1 « Faire une offre » 157×39 dp
+   petit bouton ×1 « Observer » 157×39 dp
+   petit bouton ×1 « ☆ Suivre » 157×39 dp
+   petit bouton ×1 « Fiche » 157×39 dp
+   petit texte ×15 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×7 [unity-text-element.unity-label 10.5 sp] ex. « Lamine Yamal »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Lamine Yamal »
+   petit texte ×22 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Recrutement : contenu 85 %
+## paysage-06-Effectif · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 13 · textes 48 · < 12 sp : 32 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Comparer » 67×36 dp
+   petit bouton ×1 « Préparer le onze » 97×36 dp
+   petit bouton ×1 « ↑ » 36×36 dp
+   petit bouton ×5 « ☆ » 36×36 dp
+   petit bouton ×5 « Fiche » 41×36 dp
+   petit texte ×3 [unity-text-element.unity-base-popup-field__text 9.8 sp] ex. « Tous les postes »
+   petit texte ×2 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×7 [unity-text-element.unity-button 9.8 sp] ex. « Comparer »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×10 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Effectif : contenu 85 %
+## paysage-01-Messages · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 30 · < 48 dp : 13 · textes 54 · < 12 sp : 46 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Tout marquer comme lu » 148×36 dp
+   petit bouton ×1 « Contacter un joueur » 127×36 dp
+   petit bouton ×1 « Tous » 170×36 dp
+   petit bouton ×1 « À traiter » 170×36 dp
+   petit bouton ×1 « Transferts / 2 » 170×36 dp
+   petit bouton ×1 « Joueurs » 170×36 dp
+   petit bouton ×1 « Club / 8 » 170×36 dp
+   petit bouton ×1 « Épingler » 55×36 dp
+   petit bouton ×1 « Marquer lu » 67×36 dp
+   petit bouton ×1 « Répondre » 62×36 dp
+   petit bouton ×1 « Fiche » 43×36 dp
+   petit bouton ×1 « Mercato » 56×36 dp
+   petit bouton ×1 « Négocier » 510×36 dp
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×5 [unity-text-element.unity-button 9.0 sp] ex. « Tous »
+   petit texte ×5 [unity-text-element.unity-button 9.8 sp] ex. « Épingler »
+   petit texte ×6 [unity-text-element.unity-label 10.5 sp] ex. « Pierre-Emile Højbjerg »
+   petit texte ×20 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Messages : contenu 85 %
+## paysage-17-Finances · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 15 · < 48 dp : 4 · textes 30 · < 12 sp : 27 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 61×35 dp
+   petit bouton ×1 « Billetterie » 74×35 dp
+   petit bouton ×1 « Partenaires » 85×35 dp
+   petit bouton ×1 « Comptabilité » 92×35 dp
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « +212 491 € »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Ce qui a changé ce mois-ci »
+   petit texte ×2 [unity-text-element.unity-label 8.3 sp] ex. « limite : Trésorerie après engagements »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Finances : contenu 85 %
+## paysage-02-Calendrier · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 52 · < 48 dp : 37 · textes 79 · < 12 sp : 74 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Rencontres » 85×35 dp
+   petit bouton ×1 « Préparation » 86×35 dp
+   petit bouton ×1 « Organiser un stage » 109×36 dp
+   petit bouton ×1 « Proposer un amical » 110×36 dp
+   petit bouton ×1 « ‹ » 36×36 dp
+   petit bouton ×1 « › » 36×36 dp
+   petit bouton ×1 « Aujourd’hui » 60×36 dp
+   petit bouton ×1 « 1 /  » 58×36 dp
+   petit bouton ×1 « 2 /  » 58×36 dp
+   petit bouton ×1 « 3 /  » 58×36 dp
+   petit bouton ×1 « 4 /  » 58×36 dp
+   petit bouton ×1 « 5 /  » 58×36 dp
+   petit bouton ×1 « 6 /  » 58×36 dp
+   petit bouton ×1 « 7 /  » 58×36 dp
+   petit bouton ×1 « 8 /  » 58×36 dp
+   petit bouton ×1 « 9 /  » 58×36 dp
+   petit bouton ×1 « 10 /  » 58×36 dp
+   petit bouton ×1 « 11 /  » 58×36 dp
+   petit bouton ×1 « 12 /  » 58×36 dp
+   petit bouton ×1 « 13 /  » 58×36 dp
+   petit bouton ×1 « 14 /  » 58×36 dp
+   petit bouton ×1 « 15 /  » 58×36 dp
+   petit bouton ×1 « 16 /  » 58×36 dp
+   petit bouton ×1 « 17 /  » 58×36 dp
+   petit bouton ×1 « 18 /  » 58×36 dp
+   petit texte ×3 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×31 [unity-text-element.unity-button 9.0 sp] ex. « Aujourd’hui »
+   petit texte ×2 [unity-text-element.unity-button 9.8 sp] ex. « Organiser un stage »
+   petit texte ×7 [unity-text-element.unity-label 10.5 sp] ex. « aucun match joué »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « juin 2026 »
+   petit texte ×26 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Calendrier : contenu 85 %
+## paysage-07-Tactique · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 33 · < 48 dp : 22 · textes 72 · < 12 sp : 56 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « 4-3-3 » 45×36 dp
+   petit bouton ×1 « Composition » 70×36 dp
+   petit bouton ×1 « Rôles » 36×36 dp
+   petit bouton ×1 « Avec ballon » 65×36 dp
+   petit bouton ×1 « Sans ballon » 65×36 dp
+   petit bouton ×1 « Transitions » 62×36 dp
+   petit bouton ×1 « Coups arrêtés » 77×36 dp
+   petit bouton ×1 « Plans » 36×36 dp
+   petit bouton ×1 « Adjoint » 43×36 dp
+   petit bouton ×1 « Fiche » 45×36 dp
+   petit bouton ×1 « Onze conseillé » 83×36 dp
+   petit bouton ×1 « Indisponible dans le onze : Emerson » 503×36 dp
+   petit bouton ×1 « #select-bench-178760 » 370×36 dp
+   petit bouton ×5 « Remplacer » 69×36 dp
+   petit bouton ×1 « #select-bench-276160 » 370×36 dp
+   petit bouton ×1 « #select-bench-277525 » 370×36 dp
+   petit bouton ×1 « #select-bench-324960 » 370×36 dp
+   petit bouton ×1 « #select-bench-238712 » 370×36 dp
+   petit texte ×1 [unity-text-element.unity-button 10.5 sp] ex. « Fiche »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×16 [unity-text-element.unity-button 9.8 sp] ex. « 4-3-3 »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Neal Maupay »
+   petit texte ×5 [unity-text-element.unity-label 11.3 sp] ex. « BT · Amine Gouiri »
+   petit texte ×26 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Tactique : contenu 85 %
+## paysage-14-Donnees · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 23 · < 48 dp : 12 · textes 25 · < 12 sp : 23 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Équipe » 109×36 dp
+   petit bouton ×1 « Joueur » 108×36 dp
+   petit bouton ×1 « Santé » 108×36 dp
+   petit bouton ×1 « Adversaire » 109×36 dp
+   petit bouton ×1 « Après-match » 108×36 dp
+   petit bouton ×1 « Recrutement » 108×36 dp
+   petit bouton ×1 « Tendances » 109×36 dp
+   petit bouton ×1 « Export » 108×36 dp
+   petit bouton ×1 « Saison » 52×36 dp
+   petit bouton ×1 « 10 derniers » 73×36 dp
+   petit bouton ×1 « 5 derniers » 68×36 dp
+   petit bouton ×1 « 2026–2027 · Toutes compétitions ▾ » 662×36 dp
+   petit texte ×4 [unity-text-element.unity-button 10.5 sp] ex. « Saison »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×9 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Données : contenu 85 %
+## paysage-18-Direction · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 15 · < 48 dp : 4 · textes 25 · < 12 sp : 21 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Conseil » 63×35 dp
+   petit bouton ×1 « Stade et revenus » 114×35 dp
+   petit bouton ×1 « Supporteurs » 90×35 dp
+   petit bouton ×1 « Club » 47×35 dp
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×15 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Direction : contenu 85 %
+## paysage-19-Infrastructures · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 15 · < 48 dp : 4 · textes 29 · < 12 sp : 22 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×2 « Demander au propriétaire » 395×33 dp
+   petit bouton ×2 « Financer avec le club » 395×33 dp
+   petit texte ×5 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Trésorerie 10,33 M€ · Deux projets simultanés m… »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Infrastructures : contenu 85 %
+## paysage-08-Vestiaire · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 28 · < 48 dp : 17 · textes 36 · < 12 sp : 34 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Bureau » 144×36 dp
+   petit bouton ×1 « Entraînement » 145×36 dp
+   petit bouton ×1 « Humeur » 144×36 dp
+   petit bouton ×1 « Groupe » 144×36 dp
+   petit bouton ×1 « Presse » 144×36 dp
+   petit bouton ×1 « Contrats » 144×36 dp
+   petit bouton ×1 « Récupération » 292×36 dp
+   petit bouton ×2 « Équilibré » 269×36 dp
+   petit bouton ×1 « Intensif » 260×36 dp
+   petit bouton ×1 « Tactique » 135×36 dp
+   petit bouton ×1 « Physique » 139×36 dp
+   petit bouton ×1 « Coups de pied arrêtés » 208×36 dp
+   petit bouton ×1 « Récupération active » 196×36 dp
+   petit bouton ×1 « Travail individuel » 107×36 dp
+   petit bouton ×1 « Staff et délégation » 116×36 dp
+   petit bouton ×1 « Santé » 48×36 dp
+   petit texte ×18 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Vous définissez la charge d’entraînement. »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « La charge du groupe »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Vestiaire : contenu 85 %
+## paysage-11-Sante · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 13 · < 48 dp : 2 · textes 20 · < 12 sp : 16 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Soins conservateurs » 402×36 dp
+   petit bouton ×1 « Consulter / décider » 396×36 dp
+   petit texte ×3 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « Le staff attend votre décision »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Retour estimé dans 9 j (24 juin) »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Santé : contenu 85 %
+## paysage-09-Staff et delegation · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 26 · < 48 dp : 9 · textes 47 · < 12 sp : 39 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Postes » 289×36 dp
+   petit bouton ×1 « Délégation » 289×36 dp
+   petit bouton ×1 « Suivi » 289×36 dp
+   petit bouton ×1 « Contrat / agent » 98×36 dp
+   petit bouton ×1 « Former · 16 865 € » 112×36 dp
+   petit bouton ×1 « Licencier » 66×36 dp
+   petit bouton ×3 « Agent » 72×36 dp
+   petit texte ×10 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 10.5 sp] ex. « Adjoint »
+   petit texte ×20 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Staff et délégation : contenu 85 %
+## paysage-23-Carrière · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 14 · < 48 dp : 3 · textes 24 · < 12 sp : 19 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Poste » 273×36 dp
+   petit bouton ×1 « Vie du club » 303×36 dp
+   petit bouton ×1 « Archives » 291×36 dp
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-label 10.5 sp] ex. « Propriétaire : Propriétaire actuel »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Carrière : contenu 85 %
+## paysage-26-Reglages · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 13 · < 48 dp : 2 · textes 85 · < 12 sp : 62 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Menu principal » 106×36 dp
+   petit bouton ×1 « Sauvegarder maintenant » 160×36 dp
+   petit texte ×4 [unity-text-element.unity-button 10.5 sp] ex. « Muet »
+   petit texte ×11 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×13 [unity-text-element.unity-label 10.5 sp] ex. « L’interface s’adapte à l’écran ouvert ou fermé.… »
+   petit texte ×21 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×13 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage · Réglages : contenu 85 %
+## paysage-recherche · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 21 · < 48 dp : 5 · textes 111 · < 12 sp : 81 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit bouton ×2 « Menu principal » 106×36 dp
+   petit bouton ×1 « Sauvegarder maintenant » 160×36 dp
+   petit bouton ×1 « Fermer » 64×33 dp
+   petit bouton ×1 « Signaler un problème » 124×36 dp
+   petit texte ×4 [unity-text-element.unity-button 10.5 sp] ex. « Muet »
+   petit texte ×13 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-button 9.8 sp] ex. « Signaler un problème »
+   petit texte ×18 [unity-text-element.unity-label 10.5 sp] ex. « L’interface s’adapte à l’écran ouvert ou fermé.… »
+   petit texte ×1 [unity-text-element.unity-label 8.3 sp] ex. « JOUEURS »
+   petit texte ×30 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×14 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-composants · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 26 · < 48 dp : 13 · textes 23 · < 12 sp : 19 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « #kit-gallery-Club » 36×36 dp
+   petit bouton ×1 « #kit-gallery-Messages » 36×36 dp
+   petit bouton ×1 « #kit-gallery-Effectif » 36×36 dp
+   petit bouton ×1 « #kit-gallery-Tactique » 36×36 dp
+   petit bouton ×1 « #kit-gallery-Match » 36×36 dp
+   petit bouton ×1 « #kit-gallery-Recrutement » 36×36 dp
+   petit bouton ×1 « #kit-gallery-Plus » 36×36 dp
+   petit bouton ×1 « #kit-gallery-search » 36×36 dp
+   petit bouton ×1 « #kit-gallery-back » 36×36 dp
+   petit bouton ×1 « #kit-gallery-forward » 36×36 dp
+   petit bouton ×1 « Ouvrir le marché » 128×33 dp
+   petit bouton ×1 « Annuler » 90×36 dp
+   petit bouton ×1 « Valider l’offre » 98×36 dp
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Avis médical attendu »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## deplie-petite-menu · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 37 · < 48 dp : 37 · textes 95 · < 12 sp : 94 · plus petit texte 5.0 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Budget » 41×24 dp
+   petit bouton ×1 « Billetterie » 50×24 dp
+   petit bouton ×1 « Partenaires » 57×24 dp
+   petit bouton ×1 « Comptabilité » 61×24 dp
+   petit bouton ×1 « Fermer » 43×22 dp
+   petit bouton ×1 « Finances & partenaires » 122×26 dp
+   petit bouton ×2 « Effectif » 122×26 dp
+   petit bouton ×2 « Accueil » 122×26 dp
+   petit bouton ×1 « Réglages » 374×26 dp
+   petit bouton ×1 « Messages » 122×26 dp
+   petit bouton ×1 « Calendrier » 122×26 dp
+   petit bouton ×1 « Match » 122×26 dp
+   petit bouton ×1 « Presse » 122×26 dp
+   petit bouton ×1 « Réseaux » 122×26 dp
+   petit texte ×1 [unity-text-element.unity-button 6.6 sp] ex. « Signaler un problème »
+   petit texte ×26 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×5 [unity-text-element.unity-label 10.1 sp] ex. « Finances & partenaires »
+   petit texte ×3 [unity-text-element.unity-label 5.0 sp] ex. « 21/04 »
+   petit texte ×4 [unity-text-element.unity-label 5.5 sp] ex. « limite : Trésorerie après engagements »
+   petit texte ×24 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×11 [unity-text-element.unity-label 6.6 sp] ex. « Solde des 30 derniers jours »
+   petit texte ×11 [unity-text-element.unity-label 7.1 sp] ex. « +212 491 € »
+   petit texte ×8 [unity-text-element.unity-label 7.6 sp] ex. « 10,33 M€ »
+   petit texte ×1 [unity-text-element.unity-label 8.6 sp] ex. « Détail du coût »
+
+## plie-menu · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 37 · < 48 dp : 37 · textes 90 · < 12 sp : 89 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Budget » 33×24 dp
+   petit bouton ×1 « Billetterie » 41×24 dp
+   petit bouton ×1 « Partenaires » 48×24 dp
+   petit bouton ×1 « Comptabilité » 53×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit bouton ×1 « Fermer » 43×22 dp
+   petit bouton ×1 « Finances & partenaires » 82×26 dp
+   petit bouton ×2 « Effectif » 82×26 dp
+   petit bouton ×2 « Accueil » 82×26 dp
+   petit bouton ×1 « Réglages » 82×26 dp
+   petit bouton ×1 « Messages » 82×26 dp
+   petit bouton ×1 « Calendrier » 82×26 dp
+   petit bouton ×1 « Match » 82×26 dp
+   petit bouton ×1 « Presse » 82×26 dp
+   petit bouton ×1 « Réseaux » 82×26 dp
+   petit bouton ×1 « Tactique » 82×26 dp
+   petit bouton ×1 « Vestiaire » 82×26 dp
+   petit texte ×22 [unity-text-element.unity-button 6.5 sp] ex. « Finances & partenaires »
+   petit texte ×7 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-label 10.0 sp] ex. « 8,22 M€ »
+   petit texte ×4 [unity-text-element.unity-label 5.5 sp] ex. « limite : Trésorerie après engagements »
+   petit texte ×24 [unity-text-element.unity-label 6.0 sp] ex. « mer. 17 juin »
+   petit texte ×10 [unity-text-element.unity-label 6.5 sp] ex. « Solde des 30 derniers jours »
+   petit texte ×9 [unity-text-element.unity-label 7.0 sp] ex. « +212 491 € »
+   petit texte ×7 [unity-text-element.unity-label 7.5 sp] ex. « 10,33 M€ »
+   petit texte ×1 [unity-text-element.unity-label 8.5 sp] ex. « Détail des engagements »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Finances & partenaires »
+
+9 contrôles de position effectués.
+## jour-de-match · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 16 · textes 37 · < 12 sp : 36 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Au match  → » 59×24 dp
+   petit bouton ×1 « #manager-decision-match » 166×37 dp
+   petit bouton ×1 « #manager-decision-inbox » 166×37 dp
+   petit bouton ×1 « #manager-decision-injuries » 166×37 dp
+   petit bouton ×1 « #manager-decision-press » 166×37 dp
+   petit bouton ×1 « Préparer le match » 82×22 dp
+   petit bouton ×1 « Préparer la tactique » 77×22 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 162×22 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×3 [unity-text-element.unity-button 6.0 sp] ex. « Préparer le match »
+   petit texte ×1 [unity-text-element.unity-button 7.5 sp] ex. « Au match  → »
+   petit texte ×15 [unity-text-element.unity-label 6.0 sp] ex. « ven. 21 août »
+   petit texte ×2 [unity-text-element.unity-label 6.5 sp] ex. « À domicile · Stade Vélodrome · temps dégagé, 20… »
+   petit texte ×5 [unity-text-element.unity-label 7.0 sp] ex. « Match aujourd’hui »
+   petit texte ×4 [unity-text-element.unity-label 7.5 sp] ex. « À faire aujourd’hui »
+   petit texte ×6 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
