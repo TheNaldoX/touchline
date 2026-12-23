@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Match : touches, trois partenaires se proposent et deux adversaires les marquent (1,2 -> 3,0 partenaires à moins de 25 m).
 - Match : pressing à trois désordonné 4,4 -> 1,4 par match, coach IA plus réactif au score (docs/MATCH_TACTIQUE.md, lot 2).
 - Match : course en profondeur suivie dès son départ, allure de soutien tenue (variations de vitesse 236 -> 147 par joueur, défenseur statique 8,1 -> 5,6), outil `--shape` de cohérence tactique (docs/MATCH_TACTIQUE.md).
 - Audit UI (`fix/ui-audit-5`) : banc de match en deux colonnes sur grand écran, feuille en pleine hauteur sur écran étroit, pour rendre la hauteur à la liste des remplaçants ; baseline d’audit ramenée de 324 à 189 exceptions ; films `film/ui-audit-6-*`.
