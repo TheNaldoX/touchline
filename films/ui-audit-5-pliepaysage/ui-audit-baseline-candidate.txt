@@ -1,0 +1,82 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+pliepaysage|Accueil|tactile|1
+pliepaysage|Boîte de réception > message|tactile|1
+pliepaysage|Calendrier > Préparation|tactile|1
+pliepaysage|Calendrier > liste déroulante|chrome|1
+pliepaysage|Calendrier > liste déroulante|tactile|1
+pliepaysage|Calendrier|tactile|1
+pliepaysage|Carrière|tactile|1
+pliepaysage|Centre de formation > Aperçu|tactile|1
+pliepaysage|Centre de formation > Encadrement|tactile|1
+pliepaysage|Centre de formation > Prêts|tactile|1
+pliepaysage|Centre de formation > liste déroulante|tactile|1
+pliepaysage|Centre de formation|chrome|1
+pliepaysage|Centre de formation|tactile|1
+pliepaysage|Centre de gestion|chrome|1
+pliepaysage|Centre de gestion|tactile|1
+pliepaysage|Changer de club|tactile|1
+pliepaysage|Crédits photos|anglais|1
+pliepaysage|Crédits photos|technique|1
+pliepaysage|Direction > Club|tactile|1
+pliepaysage|Direction > Stade et revenus|tactile|1
+pliepaysage|Direction > Supporteurs|tactile|1
+pliepaysage|Direction|tactile|1
+pliepaysage|Données|tactile|1
+pliepaysage|Effectif > liste déroulante|tactile|1
+pliepaysage|Effectif|tactile|1
+pliepaysage|Fiche entraînement > liste déroulante|chrome|1
+pliepaysage|Fiche entraînement > liste déroulante|tactile|1
+pliepaysage|Fiche entraînement|tactile|1
+pliepaysage|Finances & partenaires > Billetterie|tactile|1
+pliepaysage|Finances & partenaires > Comptabilité|tactile|1
+pliepaysage|Finances & partenaires > Partenaires|tactile|1
+pliepaysage|Finances & partenaires|tactile|1
+pliepaysage|Fins de contrat|tactile|1
+pliepaysage|Histoire du club > Cérémonies|tactile|1
+pliepaysage|Histoire du club > Entraîneur|tactile|1
+pliepaysage|Histoire du club > Légendes|tactile|1
+pliepaysage|Histoire du club > Records|tactile|1
+pliepaysage|Histoire du club > Saisons|tactile|1
+pliepaysage|Histoire du club|tactile|1
+pliepaysage|Infrastructures|tactile|1
+pliepaysage|Lancement > Défis > liste déroulante|tactile|1
+pliepaysage|Lancement > Défis|chrome|1
+pliepaysage|Lancement > Nouvelle carrière > liste déroulante|tactile|1
+pliepaysage|Lancement > Nouvelle carrière|chrome|1
+pliepaysage|Lancement > Réglages|chrome|1
+pliepaysage|Lancement > Réglages|tactile|1
+pliepaysage|Lancement > Sauvegardes|chrome|1
+pliepaysage|Match (avant-match)|tactile|1
+pliepaysage|Match > Banc|chrome|1
+pliepaysage|Match > Banc|contenu|1
+pliepaysage|Match > Banc|tactile|1
+pliepaysage|Match > Consignes rapides|tactile|1
+pliepaysage|Match > Régie|chrome|1
+pliepaysage|Match > Régie|tactile|1
+pliepaysage|Match terminé (analyse)|tactile|1
+pliepaysage|Mercato > Dossiers|tactile|1
+pliepaysage|Mercato > Observation|chrome|1
+pliepaysage|Mercato > Observation|tactile|1
+pliepaysage|Mercato > Suivis|tactile|1
+pliepaysage|Mercato > liste déroulante|chrome|1
+pliepaysage|Mercato > liste déroulante|tactile|1
+pliepaysage|Mercato|chrome|1
+pliepaysage|Mercato|tactile|1
+pliepaysage|Messages|chrome|1
+pliepaysage|Messages|tactile|1
+pliepaysage|Négociation de transfert > liste déroulante|tactile|1
+pliepaysage|Négociation de transfert|chrome|1
+pliepaysage|Presse|tactile|1
+pliepaysage|Réglages|tactile|1
+pliepaysage|Réseaux|tactile|1
+pliepaysage|Santé|tactile|1
+pliepaysage|Staff & délégation|tactile|1
+pliepaysage|Statistiques|tactile|1
+pliepaysage|Succès|tactile|1
+pliepaysage|Sélection|tactile|1
+pliepaysage|Vestiaire > liste déroulante|chrome|1
+pliepaysage|Vestiaire > liste déroulante|tactile|1
+pliepaysage|Vestiaire|tactile|1
+pliepaysage|Vie du match|tactile|1
+pliepaysage|Zone grise|tactile|1
+pliepaysage|Équipes|tactile|1
