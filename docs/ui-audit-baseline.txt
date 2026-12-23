@@ -24,53 +24,31 @@ deplie|Lancement > Sauvegardes|chrome|1
 deplie|Match > Régie|chrome|1
 deplie|Négociation de transfert|chrome|1
 deplie|Stage d'été|chrome|1
-pliepaysage|Accueil|tactile|1
 pliepaysage|Calendrier > Préparation|tactile|1
 pliepaysage|Calendrier > liste déroulante|chrome|1
 pliepaysage|Calendrier > liste déroulante|tactile|1
 pliepaysage|Calendrier|tactile|1
-pliepaysage|Carrière|tactile|1
 pliepaysage|Centre de formation > Aperçu|tactile|1
-pliepaysage|Centre de formation > Espoirs|tactile|1
-pliepaysage|Centre de formation > Plans|tactile|1
-pliepaysage|Centre de formation > Prêts|tactile|1
-pliepaysage|Centre de formation > Staff|tactile|1
 pliepaysage|Centre de formation > liste déroulante|tactile|1
-pliepaysage|Centre de formation > Équipes|tactile|1
 pliepaysage|Centre de formation|tactile|1
 pliepaysage|Centre de gestion|chrome|1
 pliepaysage|Centre de gestion|tactile|1
-pliepaysage|Changer de club|tactile|1
 pliepaysage|Crédits photos|anglais|1
 pliepaysage|Crédits photos|technique|1
-pliepaysage|Direction|tactile|1
-pliepaysage|Données > Adversaire|tactile|1
-pliepaysage|Données > Après-match|tactile|1
-pliepaysage|Données > Export|tactile|1
-pliepaysage|Données > Joueur|tactile|1
-pliepaysage|Données > Recrutement|tactile|1
-pliepaysage|Données > Santé|tactile|1
-pliepaysage|Données > Tendances|tactile|1
 pliepaysage|Données|tactile|1
 pliepaysage|Effectif > liste déroulante|tactile|1
 pliepaysage|Effectif|chrome|1
-pliepaysage|Effectif|contenu|1
 pliepaysage|Effectif|tactile|1
 pliepaysage|Fiche entraînement > liste déroulante|chrome|1
 pliepaysage|Fiche entraînement > liste déroulante|tactile|1
 pliepaysage|Fiche entraînement|tactile|1
-pliepaysage|Finances & partenaires > Billetterie|tactile|1
-pliepaysage|Finances & partenaires > Comptabilité|tactile|1
 pliepaysage|Finances & partenaires > Partenaires|tactile|1
-pliepaysage|Finances & partenaires|tactile|1
-pliepaysage|Fins de contrat|tactile|1
 pliepaysage|Histoire du club > Cérémonies|tactile|1
 pliepaysage|Histoire du club > Entraîneur|tactile|1
 pliepaysage|Histoire du club > Légendes|tactile|1
 pliepaysage|Histoire du club > Records|tactile|1
 pliepaysage|Histoire du club > Saisons|tactile|1
 pliepaysage|Histoire du club|tactile|1
-pliepaysage|Infrastructures|tactile|1
 pliepaysage|Lancement > Défis > liste déroulante|tactile|1
 pliepaysage|Lancement > Défis|chrome|1
 pliepaysage|Lancement > Nouvelle carrière > liste déroulante|tactile|1
@@ -79,41 +57,23 @@ pliepaysage|Lancement > Réglages|chrome|1
 pliepaysage|Lancement > Réglages|tactile|1
 pliepaysage|Lancement > Sauvegardes|chrome|1
 pliepaysage|Match (avant-match)|tactile|1
-pliepaysage|Match > Banc|chrome|1
 pliepaysage|Match > Banc|tactile|1
 pliepaysage|Match > Consignes rapides|tactile|1
 pliepaysage|Match > Régie|chrome|1
 pliepaysage|Match > Régie|tactile|1
-pliepaysage|Match en direct (pause)|tactile|1
 pliepaysage|Match terminé (analyse)|tactile|1
-pliepaysage|Mercato > Analyse|tactile|1
-pliepaysage|Mercato > Dossiers|tactile|1
-pliepaysage|Mercato > Détection|tactile|1
-pliepaysage|Mercato > Marché|chrome|1
-pliepaysage|Mercato > Marché|tactile|1
-pliepaysage|Mercato > Missions|tactile|1
-pliepaysage|Mercato > Rapports|tactile|1
-pliepaysage|Mercato > Suivis|tactile|1
 pliepaysage|Mercato > liste déroulante|chrome|1
 pliepaysage|Mercato > liste déroulante|tactile|1
 pliepaysage|Mercato|tactile|1
 pliepaysage|Messages|tactile|1
 pliepaysage|Négociation de transfert > liste déroulante|tactile|1
 pliepaysage|Négociation de transfert|chrome|1
-pliepaysage|Presse|tactile|1
 pliepaysage|Réglages|tactile|1
-pliepaysage|Réseaux|tactile|1
-pliepaysage|Santé|tactile|1
 pliepaysage|Staff & délégation|tactile|1
-pliepaysage|Statistiques|tactile|1
-pliepaysage|Succès|tactile|1
-pliepaysage|Sélection|chrome|1
 pliepaysage|Sélection|tactile|1
 pliepaysage|Vestiaire > liste déroulante|chrome|1
 pliepaysage|Vestiaire > liste déroulante|tactile|1
 pliepaysage|Vestiaire|tactile|1
-pliepaysage|Vie du match|tactile|1
-pliepaysage|Zone grise|tactile|1
 pliepaysage|Équipes|tactile|1
 plie|Accueil|tactile|1
 plie|Calendrier > Préparation|tactile|1
