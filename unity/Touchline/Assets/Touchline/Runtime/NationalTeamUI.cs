@@ -170,11 +170,12 @@ namespace Touchline
         void NationalPlayerCard(VisualElement parent,PlayerData p,HashSet<string> injured,Action<string> toggle)
         {
             var card=Card(parent,"nat-card");card.AddToClassList("no-name-link");Text(card,p.name,"section-title");
-            KeyValue(card,"Poste",NationalGroupName(p));KeyValue(card,"Note",Mathf.RoundToInt(p.rating+p.development).ToString());KeyValue(card,"Âge",p.age+" ans");
-            KeyValue(card,"Sélections",p.caps.ToString());KeyValue(card,"Club",ClubName(p.team));KeyValue(card,"État",injured.Contains(p.id)?"Blessé":"Disponible",injured.Contains(p.id)?ToneOrange:null);
+            // Actions sous le nom : visibles sans défiler, même en paysage.
             var actions=Row(card,"nat-actions");
             var pick=Button(actions,nationalSquadDraft.Contains(p.id)?"Retirer de la liste":"Retenir",()=>toggle(p.id));pick.name="national-detail-pick";
             Button(actions,"Fiche",()=>PlayerProfile(p.id)).name="national-detail-profile";
+            KeyValue(card,"Poste",NationalGroupName(p));KeyValue(card,"Note",Mathf.RoundToInt(p.rating+p.development).ToString());KeyValue(card,"Âge",p.age+" ans");
+            KeyValue(card,"Sélections",p.caps.ToString());KeyValue(card,"Club",ClubName(p.team));KeyValue(card,"État",injured.Contains(p.id)?"Blessé":"Disponible",injured.Contains(p.id)?ToneOrange:null);
         }
 
         string NationalFixtureLine(NationalFixture f)
@@ -196,7 +197,7 @@ namespace Touchline
                 var arenaButton=Button(bar,"Jouer en 3D",PlayNationalArena);arenaButton.AddToClassList("primary");arenaButton.name="national-play-3d";
             }
             Text(main,"À venir","section-title");
-            foreach(var f in n.fixtures.Where(f=>!f.played&&(f.home==nation||f.away==nation)).OrderBy(f=>f.day).Take(NationalFixturesShown))Text(main,NationalFixtureLine(f));
+            foreach(var f in n.fixtures.Where(f=>!f.played&&f!=today&&(f.home==nation||f.away==nation)).OrderBy(f=>f.day).Take(NationalFixturesShown))Text(main,NationalFixtureLine(f));
             var results=today!=null?main:side;Text(results,"Résultats","section-title");
             var played=n.fixtures.Where(f=>f.played&&(f.home==nation||f.away==nation)).OrderByDescending(f=>f.day).Take(NationalFixturesShown).ToList();
             foreach(var f in played)Text(results,NationalFixtureLine(f)+(f.viaEngine?" · moteur":""));

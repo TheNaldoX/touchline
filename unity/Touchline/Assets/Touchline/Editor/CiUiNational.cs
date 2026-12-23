@@ -18,12 +18,13 @@ namespace Touchline.Editor
             var formats=UxFormats.Where(x=>x.tag=="plie"||x.tag=="deplie"||x.tag=="deplie-petite"||x.tag=="paysage").ToArray();
             string[] tabs={"Poste","Liste","Calendrier","Classements","Tournoi","Actualités"};
             void Size((string tag,int width,int height,int size) f){PlayerPrefs.SetInt("interface-size",f.size);ResizeHalf(f.width,f.height);}
+            // 47,2 : à demi-résolution, 48 unités s'arrondissent au pixel (47,3).
             // Rien de coupé, cibles de 48, texte entier : contrôles bloquants propres à l'écran.
             void Checks(string where)
             {
                 if(!check)return;CheckShell(where);var content=Root.Q(className:"content");var screen=Root.worldBound;
                 var buttons=content.Query<Button>().ToList().Where(b=>Visible(b)&&b.worldBound.width>1&&b.GetFirstAncestorOfType<Scroller>()==null).ToList();
-                var small=buttons.FirstOrDefault(b=>b.worldBound.width<47.5f||b.worldBound.height<47.5f);
+                var small=buttons.FirstOrDefault(b=>b.worldBound.width<47.2f||b.worldBound.height<47.2f);
                 if(small!=null)throw new Exception(where+" : cible trop petite "+(small.name??small.text)+" "+small.worldBound);
                 var outside=buttons.FirstOrDefault(b=>b.worldBound.xMin<screen.xMin-1||b.worldBound.xMax>screen.xMax+1);
                 if(outside!=null)throw new Exception(where+" : bouton coupé "+(outside.name??outside.text));
@@ -59,7 +60,7 @@ namespace Touchline.Editor
                 // Plié et paysage bas : la fiche s'ouvre en fenêtre ; en deux volets elle est à droite.
                 list.Add(()=>{Still("en retenant un joueur");var row=Rows()[0];Submit(row.Q<Button>(className:"nat-open"));});
                 list.Add(()=>{});
-                list.Add(()=>{Capture(tag+"-selection-liste-fiche");var pick=Root.Q<Button>("national-detail-pick");if(pick==null||pick.worldBound.height<47.5f||pick.worldBound.yMax>Root.worldBound.yMax+1)throw new Exception(tag+" : « Retenir » de la fiche absent ou coupé");
+                list.Add(()=>{Capture(tag+"-selection-liste-fiche");var pick=Root.Q<Button>("national-detail-pick");if(pick==null||pick.worldBound.height<47.2f||pick.worldBound.yMax>Root.worldBound.yMax+1)throw new Exception(tag+" : « Retenir » de la fiche absent ou coupé");
                     Submit(pick);Submit(Root.Q<Button>("national-detail-pick"));Call("CloseModal");});
                 list.Add(()=>{Still("après la fiche");Submit(Root.Q<Button>("national-squad-save"));});list.Add(()=>{});
                 list.Add(()=>{Still("après validation");Click("national-tab-Classements");});list.Add(()=>{});
@@ -76,7 +77,9 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(tag+"-selection-onze-choisi");Click("national-bench-"+sub);if(!App.Career.NationalLineup(App.Database).Contains(sub))throw new Exception(tag+" : remplacement non fait");});
             }
             // Tableau d'un tournoi tiré (CAN 2027).
-            list.Add(()=>{var c=App.Career;c.life.day=(new DateTime(2027,6,20)-Career.Epoch).Days;c.life.nextFixture=int.MaxValue;c.NationalDayForTests(App.Database);});
+            list.Add(()=>{var c=App.Career;c.life.nextFixture=int.MaxValue;
+                foreach(var day in new[]{new DateTime(2027,5,28),new DateTime(2027,6,20)}){c.life.day=(day-Career.Epoch).Days;c.NationalDayForTests(App.Database);}
+                if(check&&!c.NationalStateView.comps.Any(x=>!x.qualifying))throw new Exception("Aucun tableau de tournoi tiré");});
             foreach(var f in formats){var format=f;
                 list.Add(()=>{Size(format);Open("Tournoi");});Shot(format.tag,"tournoi-tire");
                 list.Add(()=>Open("Classements"));Shot(format.tag,"classements-ete");
