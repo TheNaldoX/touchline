@@ -10,7 +10,7 @@ namespace Touchline
     {
         readonly List<string> backPages=new List<string>(),forwardPages=new List<string>(),recentPages=new List<string>();
         string builtPage,builtScrollKey,builtScrollFormat,historyClub;bool historyTravel;
-        string ScrollPageKey=>page+"/"+(page switch{"Tactique"=>tacticalTab,"Recrutement"=>recruitmentTab,"Calendrier"=>calendarTab,"Finances"=>financeTab,"Direction"=>directionTab,"Vestiaire"=>lockerTab,"Staff et délégation"=>staffTab,_=>""});
+        string ScrollPageKey=>page+"/"+(page switch{"Tactique"=>tacticalTab,"Recrutement"=>recruitmentTab,"Calendrier"=>calendarTab,"Finances"=>financeTab,"Direction"=>directionTab,"Vestiaire"=>lockerTab,"Staff et délégation"=>staffTab,"Sélection"=>nationalTab,_=>""});
         static string PageLabel(string id)=>Core.MenuCatalog.Label(id);
         public static bool DirectoryMatches(string label,string query)=>French.CompareInfo.IndexOf(label??"",query??"",System.Globalization.CompareOptions.IgnoreCase|System.Globalization.CompareOptions.IgnoreNonSpace)>=0;
         bool MotionEnabled=>PlayerPrefs.GetInt("reduce-motion",0)==0;

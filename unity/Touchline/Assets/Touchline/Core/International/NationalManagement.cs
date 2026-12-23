@@ -143,6 +143,8 @@ namespace Touchline.Core
             if(valid.Count<MinNationalSquad){valid=AutoPickNationalSquad(db,n.managed);n.squad=valid.ToList();}else if(valid.Count!=n.squad.Count)n.squad=valid.ToList();
             return valid;
         }
+        // Proposition de liste : rien n'est enregistré tant que le sélectionneur ne la valide pas.
+        public List<string> SuggestNationalSquad(Database db)=>Nat.managed==""?new List<string>():AutoPickNationalSquad(db,Nat.managed);
         public void SetNationalSquad(Database db,IEnumerable<string> ids)
         {
             var n=Nat;if(n.managed=="")throw new InvalidOperationException("Vous ne dirigez aucune sélection.");var list=ids.Distinct().ToList();
