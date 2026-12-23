@@ -1,0 +1,307 @@
+## deplie-petite-formation-apercu · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 20 · < 48 dp : 20 · textes 46 · < 12 sp : 46 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Infrastructures » 67×24 dp
+   petit bouton ×2 « Staff » 33×24 dp
+   petit bouton ×1 « Aperçu » 42×24 dp
+   petit bouton ×1 « Équipes » 44×24 dp
+   petit bouton ×1 « Espoirs » 42×24 dp
+   petit bouton ×1 « Prêts » 34×24 dp
+   petit bouton ×1 « Plans » 35×24 dp
+   petit bouton ×1 « Parcours » 48×24 dp
+   petit texte ×2 [unity-text-element.unity-button 7.1 sp] ex. « Infrastructures »
+   petit texte ×8 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Centre de formation »
+   petit texte ×19 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 6.6 sp] ex. « Arrivée prévue »
+   petit texte ×5 [unity-text-element.unity-label 7.1 sp] ex. « Elle monte avec le niveau des installations et … »
+   petit texte ×8 [unity-text-element.unity-label 7.6 sp] ex. « 30 / 100 »
+
+## deplie-petite-formation-joueurs · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 22 · < 48 dp : 22 · textes 45 · < 12 sp : 44 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Infrastructures » 67×24 dp
+   petit bouton ×3 « Staff » 33×24 dp
+   petit bouton ×1 « Aperçu » 42×24 dp
+   petit bouton ×1 « Équipes » 44×24 dp
+   petit bouton ×1 « Espoirs » 42×24 dp
+   petit bouton ×1 « Prêts » 34×24 dp
+   petit bouton ×1 « Plans » 35×24 dp
+   petit bouton ×1 « Parcours » 48×24 dp
+   petit bouton ×1 « Installations » 58×24 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 8.6 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 7.1 sp] ex. « Infrastructures »
+   petit texte ×8 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Centre de formation »
+   petit texte ×14 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 6.6 sp] ex. « Déléguer les axes et le mentorat au responsable »
+   petit texte ×8 [unity-text-element.unity-label 7.1 sp] ex. « 31 parcours suivis · installations niveau 2 · s… »
+   petit texte ×4 [unity-text-element.unity-label 7.6 sp] ex. « 30 / 100 »
+   petit texte ×1 [unity-text-element.unity-label 8.1 sp] ex. « Nouhoum Kamissoko »
+
+## deplie-petite-equipes · 1224×924 px · échelle 1.32 · 1 unité UI = 0.50 dp · largeur logique 924 · hauteur 698
+   boutons visibles 14 · < 48 dp : 14 · textes 37 · < 12 sp : 37 · plus petit texte 6.1 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 37×36 dp
+   petit bouton ×1 « #manager-nav-Messages » 37×37 dp
+   petit bouton ×1 « #manager-nav-Effectif » 37×36 dp
+   petit bouton ×1 « #manager-nav-Tactique » 37×36 dp
+   petit bouton ×1 « #manager-nav-Match » 37×37 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 37×36 dp
+   petit bouton ×1 « #manager-nav-Plus » 37×36 dp
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #history-forward » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « Continuer  → » 64×24 dp
+   petit bouton ×1 « Première » 49×22 dp
+   petit bouton ×1 « Réserve U21 » 62×22 dp
+   petit bouton ×1 « U19 » 38×22 dp
+   petit texte ×4 [unity-text-element.unity-button 7.6 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-label 10.1 sp] ex. « Équipes »
+   petit texte ×10 [unity-text-element.unity-label 6.1 sp] ex. « Accueil »
+   petit texte ×12 [unity-text-element.unity-label 7.1 sp] ex. « Première équipe, réserve et U19. Les championna… »
+   petit texte ×10 [unity-text-element.unity-label 8.1 sp] ex. « 1. Paris Saint-Germain »
+
+## plie-formation-apercu · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 17 · textes 41 · < 12 sp : 41 · plus petit texte 6.0 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Infrastructures » 65×24 dp
+   petit bouton ×2 « Staff » 32×24 dp
+   petit bouton ×1 « Aperçu » 41×23 dp
+   petit bouton ×1 « Équipes » 43×23 dp
+   petit bouton ×1 « Espoirs » 41×23 dp
+   petit bouton ×1 « Prêts » 33×23 dp
+   petit bouton ×1 « Plans » 34×23 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×2 [unity-text-element.unity-button 7.0 sp] ex. « Infrastructures »
+   petit texte ×7 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×15 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×3 [unity-text-element.unity-label 6.5 sp] ex. « Arrivée prévue »
+   petit texte ×5 [unity-text-element.unity-label 7.0 sp] ex. « Elle monte avec le niveau des installations et … »
+   petit texte ×7 [unity-text-element.unity-label 7.5 sp] ex. « 30 / 100 »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « Le directeur du centre parle d’une génération d… »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Centre de formation »
+   coupé « Staff » x 405–468
+
+## plie-formation-joueurs · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 19 · textes 44 · < 12 sp : 43 · plus petit texte 6.0 sp · coupés au bord : 1
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Infrastructures » 65×24 dp
+   petit bouton ×3 « Staff » 32×24 dp
+   petit bouton ×1 « Équipes » 43×23 dp
+   petit bouton ×1 « Espoirs » 41×23 dp
+   petit bouton ×1 « Prêts » 33×23 dp
+   petit bouton ×1 « Plans » 34×23 dp
+   petit bouton ×1 « Parcours » 47×23 dp
+   petit bouton ×1 « Installations » 56×24 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 8.5 sp] ex. « Tous »
+   petit texte ×4 [unity-text-element.unity-button 7.0 sp] ex. « Infrastructures »
+   petit texte ×7 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×13 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×3 [unity-text-element.unity-label 6.5 sp] ex. « Déléguer les axes et le mentorat au responsable »
+   petit texte ×8 [unity-text-element.unity-label 7.0 sp] ex. « 31 parcours suivis · installations niveau 2 · s… »
+   petit texte ×5 [unity-text-element.unity-label 7.5 sp] ex. « 30 / 100 »
+   petit texte ×1 [unity-text-element.unity-label 8.0 sp] ex. « Nouhoum Kamissoko »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Centre de formation »
+   coupé « Équipes » x -82–5
+
+## plie-equipes · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 12 · < 48 dp : 12 · textes 40 · < 12 sp : 40 · plus petit texte 6.0 sp · coupés au bord : 0
+   petit bouton ×1 « #history-back » 24×24 dp
+   petit bouton ×1 « #header-search » 24×24 dp
+   petit bouton ×1 « #manager-nav-Messages » 24×24 dp
+   petit bouton ×1 « Continuer  → » 60×24 dp
+   petit bouton ×1 « Première » 49×22 dp
+   petit bouton ×1 « Réserve U21 » 62×22 dp
+   petit bouton ×1 « U19 » 37×22 dp
+   petit bouton ×1 « #manager-nav-Club » 38×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 38×27 dp
+   petit bouton ×1 « #manager-nav-Match » 38×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 38×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 38×27 dp
+   petit texte ×4 [unity-text-element.unity-button 7.5 sp] ex. « Continuer  → »
+   petit texte ×9 [unity-text-element.unity-label 6.0 sp] ex. « lun. 15 juin »
+   petit texte ×15 [unity-text-element.unity-label 7.0 sp] ex. « Première équipe, réserve et U19. Les championna… »
+   petit texte ×11 [unity-text-element.unity-label 8.0 sp] ex. « 1. Paris Saint-Germain »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Équipes »
+
+## paysage-formation-apercu · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 20 · < 48 dp : 20 · textes 31 · < 12 sp : 31 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Infrastructures » 47×18 dp
+   petit bouton ×2 « Staff » 22×18 dp
+   petit bouton ×1 « Aperçu » 31×18 dp
+   petit bouton ×1 « Équipes » 33×18 dp
+   petit bouton ×1 « Espoirs » 31×18 dp
+   petit bouton ×1 « Prêts » 25×18 dp
+   petit bouton ×1 « Plans » 26×18 dp
+   petit bouton ×1 « Parcours » 36×18 dp
+   petit texte ×2 [unity-text-element.unity-button 5.3 sp] ex. « Infrastructures »
+   petit texte ×8 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×4 [unity-text-element.unity-label 5.3 sp] ex. « Elle monte avec le niveau des installations et … »
+   petit texte ×2 [unity-text-element.unity-label 5.6 sp] ex. « Réputation du centre »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Centre de formation »
+
+## paysage-formation-joueurs · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 24 · textes 41 · < 12 sp : 41 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Infrastructures » 47×18 dp
+   petit bouton ×3 « Staff » 22×18 dp
+   petit bouton ×1 « Aperçu » 31×18 dp
+   petit bouton ×1 « Équipes » 33×18 dp
+   petit bouton ×1 « Espoirs » 31×18 dp
+   petit bouton ×1 « Prêts » 25×18 dp
+   petit bouton ×1 « Plans » 26×18 dp
+   petit bouton ×1 « Parcours » 36×18 dp
+   petit bouton ×1 « Installations » 40×18 dp
+   petit bouton ×1 « Parcours et plan » 51×18 dp
+   petit bouton ×1 « Fiche » 24×18 dp
+   petit texte ×1 [unity-text-element.unity-base-popup-field__text 6.4 sp] ex. « Tous »
+   petit texte ×6 [unity-text-element.unity-button 5.3 sp] ex. « Infrastructures »
+   petit texte ×8 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×13 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×4 [unity-text-element.unity-label 5.3 sp] ex. « Encadrement et délégation »
+   petit texte ×1 [unity-text-element.unity-label 6.8 sp] ex. « Nouhoum Kamissoko »
+   petit texte ×2 [unity-text-element.unity-label 7.5 sp] ex. « Centre de formation »
+
+## paysage-equipes · 1260×540 px · échelle 0.98 · 1 unité UI = 0.38 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 14 · < 48 dp : 14 · textes 31 · < 12 sp : 31 · plus petit texte 4.5 sp · coupés au bord : 0
+   petit bouton ×1 « #manager-nav-Club » 27×27 dp
+   petit bouton ×1 « #manager-nav-Messages » 27×27 dp
+   petit bouton ×1 « #manager-nav-Effectif » 27×27 dp
+   petit bouton ×1 « #manager-nav-Tactique » 27×27 dp
+   petit bouton ×1 « #manager-nav-Match » 27×27 dp
+   petit bouton ×1 « #manager-nav-Recrutement » 27×27 dp
+   petit bouton ×1 « #manager-nav-Plus » 27×27 dp
+   petit bouton ×1 « #history-back » 18×18 dp
+   petit bouton ×1 « #history-forward » 18×18 dp
+   petit bouton ×1 « #header-search » 18×18 dp
+   petit bouton ×1 « Continuer  → » 48×18 dp
+   petit bouton ×1 « Première » 37×17 dp
+   petit bouton ×1 « Réserve U21 » 47×17 dp
+   petit bouton ×1 « U19 » 29×17 dp
+   petit texte ×4 [unity-text-element.unity-button 5.6 sp] ex. « Continuer  → »
+   petit texte ×9 [unity-text-element.unity-label 4.5 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 4.9 sp] ex. « lundi 15 juin 2026 · Marseille »
+   petit texte ×9 [unity-text-element.unity-label 5.3 sp] ex. « Première équipe, réserve et U19. Les championna… »
+   petit texte ×7 [unity-text-element.unity-label 6.0 sp] ex. « 1. Paris Saint-Germain »
+   petit texte ×1 [unity-text-element.unity-label 7.5 sp] ex. « Équipes »
+
+## plie-direct · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 12 · < 48 dp : 12 · textes 20 · < 12 sp : 20 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 61×24 dp
+   petit bouton ×1 « ×1 » 24×24 dp
+   petit bouton ×1 « Noms : ballon » 49×24 dp
+   petit bouton ×1 « Prudente » 63×24 dp
+   petit bouton ×1 « Équilibrée » 63×24 dp
+   petit bouton ×1 « Offensive » 63×24 dp
+   petit bouton ×1 « Reprendre » 34×24 dp
+   petit bouton ×1 « Consignes » 35×24 dp
+   petit bouton ×1 « Banc » 19×24 dp
+   petit bouton ×1 « Analyse » 27×24 dp
+   petit bouton ×1 « Options du match » 55×24 dp
+   petit bouton ×1 « Bureau » 25×24 dp
+   petit texte ×6 [unity-text-element.unity-button 6.0 sp] ex. « Reprendre »
+   petit texte ×3 [unity-text-element.unity-button 6.5 sp] ex. « Vue : Temps forts »
+   petit texte ×3 [unity-text-element.unity-button 7.0 sp] ex. « Prudente »
+   petit texte ×2 [unity-text-element.unity-label 5.5 sp] ex. « L1 »
+   petit texte ×4 [unity-text-element.unity-label 6.0 sp] ex. « Marseille »
+   petit texte ×1 [unity-text-element.unity-label 7.0 sp] ex. « Coup d'envoi. Les deux équipes entrent dans le … »
+   petit texte ×1 [unity-text-element.unity-label 8.5 sp] ex. « 0 – 0 / 00:03 »
+
+## plie-banc · 540×1260 px · échelle 1.31 · 1 unité UI = 0.50 dp · largeur logique 412 · hauteur 961
+   boutons visibles 31 · < 48 dp : 31 · textes 51 · < 12 sp : 51 · plus petit texte 5.5 sp · coupés au bord : 0
+   petit bouton ×1 « Vue : Temps forts » 61×24 dp
+   petit bouton ×1 « ×1 » 24×24 dp
+   petit bouton ×1 « Noms : ballon » 49×24 dp
+   petit bouton ×1 « Prudente » 63×24 dp
+   petit bouton ×1 « Équilibrée » 63×24 dp
+   petit bouton ×1 « Offensive » 63×24 dp
+   petit bouton ×1 « Reprendre » 34×24 dp
+   petit bouton ×1 « Consignes » 35×24 dp
+   petit bouton ×1 « Banc » 19×24 dp
+   petit bouton ×1 « Analyse » 27×24 dp
+   petit bouton ×1 « Options du match » 55×24 dp
+   petit bouton ×1 « Bureau » 25×24 dp
+   petit bouton ×1 « Fermer » 43×22 dp
+   petit bouton ×1 « de Lange / 100 % » 47×24 dp
+   petit bouton ×1 « Emerson / 100 % » 47×24 dp
+   petit bouton ×1 « Aguerd / 100 % » 47×24 dp
+   petit bouton ×1 « Egan-Riley / 100 % » 47×24 dp
+   petit bouton ×1 « Weah / 100 % » 47×24 dp
+   petit bouton ×1 « Højbjerg / 100 % » 47×24 dp
+   petit bouton ×1 « Kondogbia / 100 % » 47×24 dp
+   petit bouton ×1 « Gomes / 100 % » 47×24 dp
+   petit bouton ×1 « Paixão / 100 % » 47×24 dp
+   petit bouton ×1 « Gouiri / 100 % » 47×24 dp
+   petit bouton ×1 « Abdallah / 100 % » 47×24 dp
+   petit bouton ×5 « Faire entrer » 55×24 dp
+   petit texte ×22 [unity-text-element.unity-button 6.0 sp] ex. « Reprendre »
+   petit texte ×3 [unity-text-element.unity-button 6.5 sp] ex. « Vue : Temps forts »
+   petit texte ×3 [unity-text-element.unity-button 7.0 sp] ex. « Prudente »
+   petit texte ×3 [unity-text-element.unity-button 7.5 sp] ex. « Fermer »
+   petit texte ×2 [unity-text-element.unity-label 5.5 sp] ex. « L1 »
+   petit texte ×9 [unity-text-element.unity-label 6.0 sp] ex. « Marseille »
+   petit texte ×2 [unity-text-element.unity-label 7.0 sp] ex. « Coup d'envoi. Les deux équipes entrent dans le … »
+   petit texte ×5 [unity-text-element.unity-label 7.5 sp] ex. « Ulisses Garcia »
+   petit texte ×1 [unity-text-element.unity-label 8.5 sp] ex. « 0 – 0 / 00:03 »
+   petit texte ×1 [unity-text-element.unity-label 9.0 sp] ex. « Le banc de touche »
+
+Lot G : contrôles terminés.
