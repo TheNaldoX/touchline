@@ -1,0 +1,1 @@
+frame	actor	id	foot	action	speed_m_s	previous_y	current_y	screen_x	screen_y_from_bottom	actor_speed	state
