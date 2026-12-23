@@ -73,3 +73,15 @@
 .app.narrow .sq-contract-tabs { flex-wrap: nowrap; }
 .app.narrow .sq-contract-tabs > Button { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 12px; padding: 0 4px; }
 .app .sq-contract .section-title { border-bottom-width: 0; margin: 0; padding: 0; }
+
+/* ---------- Formation et Équipes (lot G) : mêmes lignes et même volet que l'Effectif ---------- */
+.ac-nav { flex-shrink: 0; }
+.app .ac-nav .tl-tabs { margin: 0 0 4px 0; }
+.app .ac-nav .tl-tabs Button { min-height: 48px; height: 48px; }
+.app.narrow .ac-nav .tl-tabs Button { padding: 0 8px; }
+.ac-zone, .ac-panel { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.ac-teams-bar { flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0; margin: 0 0 4px 0; }
+.app .ac-teams-bar > .teams-tabs { flex-grow: 1; margin: 0; }
+.app .ac-teams-bar Button { min-height: 48px; min-width: 48px; margin: 0 4px 0 0; padding: 0 10px; }
+.app .modal-panel.ac-sheet .sq-facts { margin: 8px 0; }
+

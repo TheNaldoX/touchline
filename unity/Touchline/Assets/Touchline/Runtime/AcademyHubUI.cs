@@ -11,45 +11,56 @@ namespace Touchline
     // espoirs, prêts suivis, plans et tuteurs, staff, affiliations. L'onglet « Parcours » garde la liste d'origine (AcademyWorkspaceUI.cs).
     public sealed partial class TouchlineApp
     {
-        string academyTab;string academyTeam=DepthTeams.U19;
-        static readonly string[] AcademyTabs={"Aperçu","Équipes","Espoirs","Prêts","Plans","Staff","Parcours"};
+        string academyTab,academyGroup="Tous",academySearch="",academySort="Potentiel";string academyTeam=DepthTeams.U19;
+        static readonly string[] AcademyTabs={"Aperçu","Joueurs","Prêts","Encadrement"};
+        static readonly string[] AcademyGroups={"Tous","U19","Réserve","Professionnels","En prêt"};
+        static readonly string[] AcademySorts={"Potentiel","Âge","Nom","Condition"};
         const float PepiteMargin=8;   // potentiel estimé au-dessus de la force de l'équipe première : « pépite »
-        const int HubTopProspects=12,HubProgressBars=12,HubResultsShown=6;   // espoirs listés, points de la courbe, derniers résultats
+        const int HubProgressBars=12,HubResultsShown=6;   // points de la courbe, derniers résultats
+
+        // Quatre onglets ; en changer ne reconstruit pas l'écran, et un onglet déjà ouvert garde son défilement.
         void AcademyHub()
         {
-            academyTab??=VisualValidation?"Parcours":"Aperçu";if(!AcademyTabs.Contains(academyTab))academyTab="Aperçu";
-            var scroll=Scroll(content);scroll.name="academy-workspace";var a=Career.Academy();float rep=Career.AcademyReputation(Database);
-            var paths=Career.AcademyPaths(Database).ToArray();int homegrown=Career.HomegrownInSquad(Database);
-            var head=Card(scroll,"academy-hero");var top=Row(head,"academy-heading");Heading(top,"Le centre de formation");
-            var go=Row(top,"academy-actions");Button(go,"Infrastructures",()=>Navigate("Infrastructures"));Button(go,"Staff",()=>Navigate("Staff et délégation"));
-            StatStrip(head,"academy-stats",("Réputation",rep.ToString("0")+" / 100",rep>=70?ToneLime:null),("Jeunes suivis",paths.Length.ToString(),null),("Formés au club",homegrown+" / "+Core.Career.HomegrownTarget,homegrown>=Core.Career.HomegrownTarget?ToneLime:ToneOrange),("Installations","Niv. "+Career.Level("academy"),null));
-            TabStrip(scroll,AcademyTabs.Select(t=>(t,t,"academy-tab-"+t)).ToArray(),academyTab,k=>{academyTab=k;Build();});
-            var body=new VisualElement{name="academy-body"};scroll.Add(body);
-            switch(academyTab){
-                case "Équipes":AcademyTeamsTab(body);break;case "Espoirs":AcademyProspectsTab(body);break;case "Prêts":AcademyLoansTab(body);break;
-                case "Plans":AcademyPlansTab(body);break;case "Staff":AcademyStaffTab(body,a);break;case "Parcours":AcademyWorkspace(body);break;default:AcademyOverviewTab(body,a,rep,homegrown);break;
+            UseSquadStyles();academyTab??=VisualValidation?"Joueurs":"Aperçu";if(!AcademyTabs.Contains(academyTab))academyTab="Aperçu";
+            var nav=new VisualElement();nav.AddToClassList("ac-nav");content.Add(nav);
+            var zone=new VisualElement{name="academy-workspace"};zone.AddToClassList("ac-zone");content.Add(zone);
+            var panels=new Dictionary<string,(VisualElement panel,Action refresh)>();
+            void Show(string key)
+            {
+                academyTab=key;nav.Clear();TabStrip(nav,AcademyTabs.Select(t=>(t,t,"academy-tab-"+t)).ToArray(),academyTab,Show);
+                foreach(var other in panels.Values)other.panel.style.display=DisplayStyle.None;
+                if(panels.TryGetValue(key,out var known)){known.panel.style.display=DisplayStyle.Flex;known.refresh?.Invoke();return;}
+                var panel=new VisualElement{name="academy-panel-"+AcademyTabs.ToList().IndexOf(key)};panel.AddToClassList("ac-panel");zone.Add(panel);Action refresh=null;
+                switch(key){
+                    case "Joueurs":refresh=AcademyPlayersTab(panel);break;case "Prêts":refresh=AcademyLoansTab(panel);break;
+                    case "Encadrement":AcademyStaffTab(panel);break;default:AcademyOverviewTab(panel);break;
+                }
+                panels[key]=(panel,refresh);
             }
+            Show(academyTab);
         }
         string YouthName(string id)=>Database.Find(id)?.name??id;
-        void YouthRow(VisualElement parent,PlayerData p,string sub,string tag=null,string tone=null)
-        {
-            ListItem(parent,p.name+" · "+p.age+" ans",sub,()=>AcademyPlayerPlan(p.id),null,string.Concat(p.name.Split(' ').Take(2).Select(x=>x.Length>0?x[0].ToString():"")),tag,tone,"academy-row-"+p.id);
-        }
-        string PotentialText(PlayerData p)
-        {
-            float lvl=Career.AcademyEstimate(Database,p.id),pot=Career.AcademyEstimate(Database,p.id,true);
-            return lvl>0?"Niveau ~"+lvl.ToString("0")+" · potentiel estimé ~"+pot.ToString("0")+" (±"+(Career.Staff("youth").wage>0?(4+(20-Career.Staff("youth").judging)*.35f).ToString("0"):"?")+")":"Avis indisponible : recrutez un directeur du centre.";
-        }
+        string AcademyGroupOf(PlayerData p,YouthPath y)=>y.group=="loan"?"En prêt":y.group=="senior"?"Professionnels":DepthTeams.Label(Career.DepthTeamOf(Database,p.id)??(p.age<19?DepthTeams.U19:DepthTeams.Reserve));
+        bool Pepite(PlayerData p)=>p.team=="academy-"+Career.club&&Career.AcademyEstimate(Database,p.id,true)>=Career.FirstTeamStrength(Database)+PepiteMargin;
 
-        void AcademyOverviewTab(VisualElement body,YouthAcademyState a,float rep,int homegrown)
+        void AcademyOverviewTab(VisualElement panel)
         {
+            var body=Scroll(panel);body.name="academy-overview-scroll";
+            var a=Career.Academy();float rep=Career.AcademyReputation(Database);int tracked=Career.AcademyPaths(Database).Count(),homegrown=Career.HomegrownInSquad(Database);
+            StatStrip(body,"academy-stats",("Réputation",rep.ToString("0")+" / 100",rep>=70?ToneLime:null),("Jeunes suivis",tracked.ToString(),null),("Formés au club",homegrown+" / "+Core.Career.HomegrownTarget,homegrown>=Core.Career.HomegrownTarget?ToneLime:ToneOrange),("Installations","Niv. "+Career.Level("academy"),null));
             var (main,aside)=SplitColumns(body,"academy-overview");
-            var card=SectionCard(main,"Réputation du centre");Meter(card,Core.Career.ReputationLabel(rep),rep/100f,rep.ToString("0")+" / 100",rep>=70?ToneLime:ToneBlue);
-            Text(card,"Elle monte avec le niveau des installations et les jeunes formés qui s’imposent en équipe première ; elle améliore l’effectif et le potentiel des prochaines promotions.","muted");
             var f=Career.IntakeForecastNow(Database);var next=SectionCard(main,"Prochaine promotion",null,null,"academy-forecast");
             KeyValue(next,"Arrivée prévue",Core.Career.Epoch.AddDays(f.day).ToString("d MMM yyyy",French));KeyValue(next,"Jeunes attendus","≈ "+f.count);KeyValue(next,"Potentiel probable","≈ "+f.potentialLow.ToString("0")+" – "+f.potentialHigh.ToString("0"));
             Text(next,"Estimation du directeur du centre, selon la réputation, les installations et les clubs affiliés ; non garantie.","footnote");
-            var last=a.cls.LastOrDefault();var cls=SectionCard(main,"Dernière promotion",null,null,"academy-last-class");
+            var teams=new VisualElement{name="academy-teams"};main.Add(teams);AcademyTeamCards(teams);
+            var card=SectionCard(main,"Réputation du centre");Meter(card,Core.Career.ReputationLabel(rep),rep/100f,rep.ToString("0")+" / 100",rep>=70?ToneLime:ToneBlue);
+            Text(card,"Elle monte avec le niveau des installations et les jeunes formés qui s’imposent en équipe première ; elle améliore l’effectif et le potentiel des prochaines promotions.","muted");
+            Button(card,"Infrastructures",()=>Navigate("Infrastructures"));
+
+            var sug=SectionCard(aside,"Montées et descentes",null,null,"academy-suggestions");var list=Career.DepthSuggestions(Database);
+            if(list.Count==0)Text(sug,"Aucun mouvement conseillé pour l’instant.","muted");
+            foreach(var s in list){var p=Database.Find(s.player);var row=Card(sug,"tl-subcard");Text(row,p.name+" : "+DepthTeams.Label(s.from)+" → "+DepthTeams.Label(s.to),"tl-row-title");Text(row,s.reason,"tl-row-sub");var item=s;Button(row,"Appliquer",()=>MoveDepthWithUndo(p,item.to)).name="academy-apply-"+s.player;}
+            var last=a.cls.LastOrDefault();var cls=SectionCard(aside,"Dernière promotion",null,null,"academy-last-class");
             if(last==null)Text(cls,"Aucune promotion enregistrée.","empty-state");
             else{
                 var row=Row(cls,"tl-row");Text(row,last.year+" · "+Career.ClassProspects(Database,last).Count+" jeunes","tl-row-title");if(last.golden)Badge(row,"Génération dorée",ToneLime);
@@ -63,69 +74,124 @@ namespace Touchline
             var jewel=a.log.FirstOrDefault(m=>m.kind==YouthMoments.Jewel);Badge(quota,jewel!=null?"Joyau de l’académie : "+YouthName(jewel.player):"Joyau de l’académie : à découvrir",jewel!=null?ToneLime:ToneNeutral);
         }
 
-        void AcademyTeamsTab(VisualElement body)
+        // Championnat U19 ou réserve : le choix ne remplit que cette zone.
+        void AcademyTeamCards(VisualElement zone)
         {
-            var d=Career.Depth();Tabs(body,new[]{DepthTeams.U19,DepthTeams.Reserve},DepthTeams.Label,academyTeam,k=>{academyTeam=k;Build();},"academy-team-");
-            var (main,aside)=SplitColumns(body,"academy-teams");var table=Career.DepthTable(academyTeam);
-            var league=SectionCard(main,"Championnat "+DepthTeams.Label(academyTeam)+" · "+(Career.CompetitionName(Database,d.leagueId)??d.leagueId),"Équipes",()=>Navigate("Équipes"),"academy-league");
+            zone.Clear();var d=Career.Depth();Tabs(zone,new[]{DepthTeams.U19,DepthTeams.Reserve},DepthTeams.Label,academyTeam,k=>{academyTeam=k;AcademyTeamCards(zone);},"academy-team-");
+            var table=Career.DepthTable(academyTeam);
+            var league=SectionCard(zone,"Championnat "+DepthTeams.Label(academyTeam)+" · "+(Career.CompetitionName(Database,d.leagueId)??d.leagueId),"Équipes",()=>Navigate("Équipes"),"academy-league");
             if(table.Count==0||table.All(t=>t.played==0))Text(league,"Le championnat commence après la reprise. Résultats simulés en bloc.","muted");
             int own=table.FindIndex(t=>t.club==Career.club)+1;
             foreach(var t in table.Select((x,i)=>new{x,i}).Where(r=>r.i<5||Math.Abs(r.i+1-own)<=1)){var row=Row(league,"teams-row");if(t.x.club==Career.club)row.AddToClassList("active");Text(row,(t.i+1)+". "+ClubName(t.x.club),"body-text").style.flexGrow=1;Text(row,t.x.played+" j · "+t.x.points+" pts · "+(t.x.gf-t.x.ga>=0?"+":"")+(t.x.gf-t.x.ga),"muted");}
-            var res=SectionCard(main,"Résultats et calendrier");var matches=Career.DepthOwnMatches(academyTeam);
+            var res=SectionCard(zone,"Résultats et calendrier");var matches=Career.DepthOwnMatches(academyTeam);
             foreach(var m in matches.Where(m=>m.played).Reverse().Take(HubResultsShown)){bool homeSide=m.home==Career.club;int gf=homeSide?m.hg:m.ag,ga=homeSide?m.ag:m.hg;var row=Row(res,"tl-row");Badge(row,gf>ga?"V":gf<ga?"D":"N",gf>ga?ToneLime:gf<ga?ToneRed:ToneNeutral);Text(row,ClubName(m.home)+" "+m.hg+"–"+m.ag+" "+ClubName(m.away),"tl-row-sub");}
             var nextMatch=matches.FirstOrDefault(m=>!m.played);if(nextMatch!=null)Text(res,"Prochain : "+ClubName(nextMatch.home)+" – "+ClubName(nextMatch.away)+" le "+Core.Career.Epoch.AddDays(nextMatch.day).ToString("d MMM",French),"muted");
-            var scorers=SectionCard(aside,"Meilleurs joueurs · "+DepthTeams.Label(academyTeam));var stats=Career.DepthStatsOf(academyTeam,Career.world.year);
+            var scorers=SectionCard(zone,"Meilleurs joueurs · "+DepthTeams.Label(academyTeam));var stats=Career.DepthStatsOf(academyTeam,Career.world.year);
             if(stats.Count==0)Text(scorers,"Aucun match cette saison.","muted");
             foreach(var s in stats.Take(5)){var p=Database.Find(s.player);if(p!=null)KeyValue(scorers,p.name,s.goals+" b · "+s.assists+" pd · note "+s.Rating.ToString("0.0",French));}
-            var sug=SectionCard(aside,"Montées et descentes",null,null,"academy-suggestions");var list=Career.DepthSuggestions(Database);
-            if(list.Count==0)Text(sug,"Aucun mouvement conseillé pour l’instant.","muted");
-            foreach(var s in list){var p=Database.Find(s.player);var row=Card(sug,"tl-subcard");Text(row,p.name+" : "+DepthTeams.Label(s.from)+" → "+DepthTeams.Label(s.to),"tl-row-title");Text(row,s.reason,"tl-row-sub");var item=s;Button(row,"Appliquer",()=>RunDecision(()=>Career.ApplyDepthSuggestion(Database,item))).name="academy-apply-"+s.player;}
             var seasons=d.seasons.Where(x=>x.team==academyTeam).OrderByDescending(x=>x.year).Take(4).ToList();
-            if(seasons.Count>0){var h=SectionCard(aside,"Saisons passées");foreach(var x in seasons)KeyValue(h,x.year+"–"+(x.year+1),x.rank+"e / "+x.teams+" · "+x.points+" pts");}
+            if(seasons.Count>0){var h=SectionCard(zone,"Saisons passées");foreach(var x in seasons)KeyValue(h,x.year+"–"+(x.year+1),x.rank+"e / "+x.teams+" · "+x.points+" pts");}
         }
 
-        void AcademyProspectsTab(VisualElement body)
+        Action AcademyPlayersTab(VisualElement panel)
         {
-            var list=SectionCard(body,"Meilleurs espoirs (potentiel estimé par le staff)",null,null,"academy-prospects");
-            foreach(var p in Career.TopProspects(Database,HubTopProspects)){
-                float pot=Career.AcademyEstimate(Database,p.id,true);var y=Career.world.youth.FirstOrDefault(x=>x.player==p.id);
-                YouthRow(list,p,FrenchFootballPositions.Label(p.position)+" · "+PotentialText(p),pot>=Career.FirstTeamStrength(Database)+PepiteMargin?"Pépite":null,ToneLime);
-                Meter(list,"Progression vers le palier",y?.progress??0,((y?.progress??0)*100).ToString("0")+" %",ToneBlue);
+            bool narrow=root.ClassListContains("narrow");
+            var header=new VisualElement();header.AddToClassList("sq-header");panel.Add(header);
+            var tools=Row(header,"sq-tools");
+            var searchField=new TextField{value=academySearch,name="academy-search",tooltip="Rechercher un joueur, avec ou sans accents"};searchField.textEdition.placeholder="Rechercher un joueur";searchField.AddToClassList("sq-search");tools.Add(searchField);
+            var filters=Row(header,"sq-filters");
+            var group=new DropdownField(AcademyGroups.ToList(),Math.Max(0,Array.IndexOf(AcademyGroups,academyGroup))){name="academy-group",tooltip="Filtrer le parcours"};filters.Add(group);
+            var sort=new DropdownField(AcademySorts.ToList(),Math.Max(0,Array.IndexOf(AcademySorts,academySort))){name="academy-sort",tooltip="Ordre de la liste"};filters.Add(sort);
+            var count=Text(Row(header,"sq-summary-row"),"","muted");count.name="academy-count";
+            var roster=PlayerRoster(panel,"academy-players","academy-row-",AcademyStatus,AcademyDetail,"Aucun joueur dans ce parcours avec cette recherche.");
+            void Fill(bool top)
+            {
+                var all=Career.AcademyPaths(Database).Select(y=>(y,p:Database.Find(y.player))).Where(x=>(academyGroup=="Tous"||AcademyGroupOf(x.p,x.y)==academyGroup)&&DirectoryMatches(x.p.name,academySearch)).Select(x=>x.p);
+                var ordered=academySort=="Âge"?all.OrderBy(p=>p.age):academySort=="Nom"?all.OrderBy(p=>p.name,StringComparer.Create(French,true)):academySort=="Condition"?all.OrderBy(PlayerFitness):all.OrderByDescending(p=>Career.AcademyEstimate(Database,p.id,true));
+                var shown=ordered.ThenBy(p=>p.name).ToList();
+                count.text=shown.Count+(narrow?" joueurs · potentiel estimé":" joueurs · évaluations du staff relatives à votre équipe première");
+                roster(shown,top);
             }
-            if(!Career.TopProspects(Database,1).Any())Text(list,"Aucun jeune au centre.","empty-state");
+            searchField.RegisterValueChangedCallback(e=>{academySearch=e.newValue;Fill(true);});group.RegisterValueChangedCallback(e=>{academyGroup=e.newValue;Fill(true);});sort.RegisterValueChangedCallback(e=>{academySort=e.newValue;Fill(true);});
+            Fill(false);return ()=>Fill(false);
         }
-
-        void AcademyLoansTab(VisualElement body)
+        string AcademyStatus(PlayerData p)
         {
-            var loaned=Career.LoanedYouth(Database);var card=SectionCard(body,"Prêts de développement suivis",null,null,"academy-loans");
-            if(loaned.Count==0)Text(card,"Aucun jeune prêté. Un prêt se prépare depuis la fiche d’un jeune intégré de 18 à 23 ans.","empty-state");
-            foreach(var p in loaned){
-                var reports=Career.LoanReportsOf(p.id);var last=reports.LastOrDefault();
-                YouthRow(card,p,ClubName(p.team)+" · "+(last==null?"premier rapport dans 4 semaines":last.minutes+" min · "+last.verdict),last==null?null:last.rating>=6.8f?"Réussi":last.minutes<270?"À surveiller":null,last==null||last.rating>=6.8f?ToneLime:ToneOrange);
-                if(reports.Count>1)BarChart(card,"academy-loan-chart-"+p.id,reports.Select(r=>r.rating).ToList(),reports.Select(r=>Core.Career.Epoch.AddDays(r.day).ToString("MM/yy")).ToList(),4f);
+            var y=Career.AcademyPaths(Database).FirstOrDefault(x=>x.player==p.id);if(y==null)return "";
+            float pot=Career.AcademyEstimate(Database,p.id,true);
+            return (Pepite(p)?"Pépite · ":"")+AcademyGroupOf(p,y)+(pot>0?" · potentiel ~"+pot.ToString("0"):"")+(p.unavailableDays>0?" · indisponible":"");
+        }
+        // Volet d'un jeune : même présentation que l'Effectif, avec les gestes de la formation fixes en bas.
+        void AcademyDetail(VisualElement pane,PlayerData p)
+        {
+            var y=Career.AcademyPaths(Database).FirstOrDefault(x=>x.player==p.id);if(y==null){pane.Clear();return;}
+            var (body,actions)=PlayerDetail(pane,p,"academy-detail");var id=p.id;bool academy=p.team=="academy-"+Career.club;
+            Text(body,AcademyGroupOf(p,y)+(y.group=="loan"?" · "+ClubName(p.team):"")+(p.unavailableDays>0?" · indisponible "+p.unavailableDays+" j":""),p.unavailableDays>0?"status-warning":"squad-detail-status");
+            float level=Career.AcademyEstimate(Database,id),pot=Career.AcademyEstimate(Database,id,true);
+            PlayerFacts(body,("NIVEAU",level>0?"~"+level.ToString("0"):"—"),("POTENTIEL",pot>0?"~"+pot.ToString("0"):"—"),("CONDITION",PlayerFitness(p).ToString("0")+" %"),("MORAL",p.morale.ToString("0")+" %"),
+                (academy?"SÉANCES":"MIN. CHEZ LES PROS",(academy?y.trainingSessions:y.seniorMinutes).ToString()),(academy?"SALAIRE PRO / MOIS":"SALAIRE / MOIS",Money(Core.Career.MonthlySalary(academy?Math.Max(250,p.wage):p.wage))));
+            if(level<=0)Text(body,"Avis indisponible : recrutez un responsable de formation.","muted");
+            else Text(body,Stars(level,ClubRatingBaseline())+" niveau · "+Stars(pot,ClubRatingBaseline())+" potentiel incertain","academy-stars");
+            string issue=academy?Career.YouthPromotionIssue(Database,id):null;if(issue!=null)Text(body,issue,"notice").name="academy-detail-promotion-issue";
+            Text(body,Career.AcademyAdvice(Database,id),"academy-advice");
+            if(academy){
+                Meter(body,"Progression vers le palier",y.progress,(y.progress*100).ToString("0")+" %",ToneBlue);
+                Text(body,"Plan : "+(Career.PlanPosition(y)==""?"poste libre":FrenchFootballPositions.Label(Career.PlanPosition(y)))+" · "+Core.Career.PlanAttributeLabel(Career.PlanAttribute(y))+(y.mentor!=null?" · tuteur "+YouthName(y.mentor):""),"muted");
+                var promote=Button(actions,"Promouvoir",()=>ConfirmPromotion(p));promote.name="academy-detail-promote";promote.AddToClassList("primary");promote.SetEnabled(issue==null);
+                Button(actions,"Plan",()=>AcademyPlayerPlan(id)).name="academy-plan-"+id;
+                DepthMoveButton(actions,p,Career.DepthTeamOf(Database,id)==DepthTeams.U19?DepthTeams.Reserve:DepthTeams.U19);
+            }else{
+                Button(actions,"Parcours",()=>AcademyPlayerPlan(id)).name="academy-plan-"+id;
+                if(p.team==Career.club){
+                    PlayerManagementButton(actions,"Discuter",()=>Conversation(id)).name="academy-detail-talk";
+                    if(p.age>=18&&p.age<=23)Button(actions,"Prêter",()=>YouthLoanDialog(id)).name="academy-detail-loan";
+                }else if(Career.HasActiveLoan(id))Button(actions,"Contrat de prêt",()=>ActiveLoanContractDialog(id)).name="academy-detail-contract";
             }
-            Text(body,"Les rapports sont mensuels ; minutes et notes sont estimées d’après le poste, la concurrence et les rencontres du club hôte.","footnote");
+            Button(actions,"Fiche",()=>PlayerProfile(id)).name="academy-detail-profile";
         }
+        void ConfirmPromotion(PlayerData p)=>Confirm("Intégrer "+p.name+" ?","Il quitte le centre pour le groupe professionnel. Son salaire et son contrat de jeu entrent dans la gestion de l’effectif. Aucune titularisation n’est garantie.",()=>RunDecision(()=>Career.PromoteYouth(Database,p.id)));
 
-        void AcademyPlansTab(VisualElement body)
+        Action AcademyLoansTab(VisualElement panel)
         {
-            var (main,aside)=SplitColumns(body,"academy-plans");var plans=SectionCard(main,"Plans de développement",null,null,"academy-plan-list");
-            foreach(var y in Career.AcademyPaths(Database).Where(y=>y.group=="academy").Take(30)){
-                var p=Database.Find(y.player);string plan=(Career.PlanPosition(y)==""?"poste libre":FrenchFootballPositions.Label(Career.PlanPosition(y)))+" · "+Core.Career.PlanAttributeLabel(Career.PlanAttribute(y))+" · "+(y.focus=="balanced"?"équilibré":y.focus);
-                YouthRow(plans,p,plan,y.mentor!=null?"Tuteur":null,ToneBlue);
+            if(Career.LoanedYouth(Database).Count==0){
+                KitEmpty(panel,"Aucun jeune prêté","Un prêt se prépare depuis un jeune intégré au groupe professionnel, de 18 à 23 ans.","Voir les joueurs",()=>{academyTab="Joueurs";Build();});return null;
             }
-            var tutors=SectionCard(aside,"Tuteurs");var any=false;
-            foreach(var m in Career.PotentialTutors(Database)){var kids=Career.TutoredYouth(Database,m.id);if(kids.Count==0)continue;any=true;KeyValue(tutors,m.name+" ("+m.age+" ans)",string.Join(", ",kids.Select(k=>k.name.Split(' ').Last()))+" · +"+(Career.TutorBonus(Database,kids[0].id)*100).ToString("0")+" %");}
-            if(!any)Text(tutors,"Aucun tuteur affecté. Choisissez un cadre de 26 ans ou plus dans le plan d’un jeune.","muted");
+            Text(panel,"Rapports mensuels ; minutes et notes estimées.","muted");
+            var roster=PlayerRoster(panel,"academy-loans","academy-loan-row-",LoanStatus,LoanDetail,"Aucun jeune prêté.");
+            void Fill()=>roster(Career.LoanedYouth(Database).ToList(),false);
+            Fill();return Fill;
+        }
+        string LoanStatus(PlayerData p){var last=Career.LoanReportsOf(p.id).LastOrDefault();return ClubName(p.team)+" · "+(last==null?"premier rapport dans 4 semaines":last.minutes+" min · "+last.verdict);}
+        void LoanDetail(VisualElement pane,PlayerData p)
+        {
+            var (body,actions)=PlayerDetail(pane,p,"academy-detail");var id=p.id;var reports=Career.LoanReportsOf(id);var last=reports.LastOrDefault();
+            Text(body,"En prêt · "+ClubName(p.team),"squad-detail-status");
+            if(last==null)Text(body,"Premier rapport dans 4 semaines.","muted");
+            else{
+                PlayerFacts(body,("MINUTES",last.minutes.ToString()),("NOTE",last.rating.ToString("0.0",French)),("CONDITION",PlayerFitness(p).ToString("0")+" %"),("MORAL",p.morale.ToString("0")+" %"));
+                Text(body,last.verdict,last.rating>=6.8f?"body-text":"status-warning");
+            }
+            if(reports.Count>1)BarChart(body,"academy-loan-chart-"+id,reports.Select(r=>r.rating).ToList(),reports.Select(r=>Core.Career.Epoch.AddDays(r.day).ToString("MM/yy")).ToList(),4f);
+            var sheet=Button(actions,"Fiche",()=>PlayerProfile(id));sheet.name="academy-detail-profile";sheet.AddToClassList("primary");
+            Button(actions,"Parcours",()=>AcademyPlayerPlan(id)).name="academy-plan-"+id;
+            if(Career.HasActiveLoan(id))Button(actions,"Contrat de prêt",()=>ActiveLoanContractDialog(id)).name="academy-detail-contract";
         }
 
-        void AcademyStaffTab(VisualElement body,YouthAcademyState a)
+        void AcademyStaffTab(VisualElement panel)
         {
+            var body=Scroll(panel);body.name="academy-staff-scroll";var a=Career.Academy();var coach=Career.Staff("youth");
             var (main,aside)=SplitColumns(body,"academy-staff-tab");var staff=SectionCard(main,"Encadrement",null,null,"academy-staff-card");
             foreach(var role in new[]{"youth",StaffRoles.YouthCoach,"scout"}){var m=Career.Staff(role);
                 KeyValue(staff,StaffRoles.Label(role),m.wage>0?m.name+" · "+StaffRoles.SkillLabel(role)+" "+StaffRoles.Skill(m)+" / 20":"Poste vacant",m.wage>0?null:ToneOrange);}
-            Text(staff,"Le directeur du centre estime les jeunes ; l’entraîneur des jeunes accélère leur progression. Recrutez-les depuis Staff et délégation.","muted");
+            Text(staff,coach.wage>0?coach.name+" · formation "+coach.coaching+" / 20 · évaluation "+coach.judging+" / 20":"Responsable de formation : poste vacant","academy-staff");
             Button(staff,"Staff et délégation",()=>Navigate("Staff et délégation"));
+            var approach=SectionCard(main,"Délégation",null,null,"academy-staff-options");
+            var delegation=new Toggle("Déléguer les axes et le mentorat au responsable"){value=Career.life.staff.youth,name="academy-delegation"};delegation.AddToClassList("academy-delegation");approach.Add(delegation);delegation.RegisterValueChangedCallback(e=>RunDecision(()=>Career.SetDelegation("youth",e.newValue)));
+            Text(approach,StaffDelegationStatus("youth",Career.life.staff.youth),"muted").name="academy-delegation-status";
+            Text(approach,"Quatre séances par semaine, avec récupération. Les infrastructures, l’encadrement, la charge, la condition et le mentorat influencent les progrès. Une promotion ne garantit pas de temps de jeu.","muted");
+            var tutors=SectionCard(main,"Tuteurs");var any=false;
+            foreach(var m in Career.PotentialTutors(Database)){var kids=Career.TutoredYouth(Database,m.id);if(kids.Count==0)continue;any=true;KeyValue(tutors,m.name+" ("+m.age+" ans)",string.Join(", ",kids.Select(k=>k.name.Split(' ').Last()))+" · +"+(Career.TutorBonus(Database,kids[0].id)*100).ToString("0")+" %");}
+            if(!any)Text(tutors,"Aucun tuteur affecté. Choisissez un cadre de 26 ans ou plus dans le plan d’un jeune.","muted");
             var aff=SectionCard(aside,"Clubs affiliés",null,null,"academy-affiliates");
             Text(aff,"Chaque club affilié envoie "+Core.Career.AffiliateIntakeBonus+" jeunes de plus à la promotion. Cotisation : "+Money(Core.Career.AffiliateAnnualFee)+" par an et par club ("+a.affil.Count+" / "+Core.Career.AffiliateMax+").","muted");
             foreach(var id in a.affil.ToArray()){var cid=id;var row=Row(aff,"tl-row");Text(row,ClubName(cid),"tl-row-title").style.flexGrow=1;Button(row,"Rompre",()=>RunDecision(()=>Career.RemoveAffiliate(cid)));}
@@ -135,6 +201,8 @@ namespace Touchline
                 Button(aff,"Proposer l’affiliation",()=>RunDecision(()=>Career.AddAffiliate(Database,candidates[Math.Max(0,pick.index)].id))).name="academy-affiliate-add";
             }
             Button(aff,"Journée de détection",()=>Navigate("Recrutement"));
+            var more=SectionCard(aside,"Installations");KeyValue(more,"Niveau",Career.Level("academy").ToString());Button(more,"Infrastructures",()=>Navigate("Infrastructures"));
+            Text(body,"Les promotions générées sont fictives. Les compteurs séparés démarrent avec cette mise à jour.","footnote");
         }
 
         // Sous-section du plan individuel : poste visé, attribut ciblé, bonus du tuteur et courbe de progression.
