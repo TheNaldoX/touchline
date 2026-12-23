@@ -9,7 +9,7 @@ using Touchline.Core;
 
 namespace Touchline.Editor
 {
-    // film/ui-lotG-N : Formation (quatre onglets), Équipes et banc en match (plié, déplié « petite », paysage).
+    // film/ui-refonte-lotG-N : Formation (quatre onglets), Équipes et banc en match (plié, déplié « petite », paysage).
     // Un nom contenant « avant » ne fait que capturer l'ancien écran, sans les contrôles.
     public static partial class CiUiScreens
     {
@@ -80,10 +80,11 @@ namespace Touchline.Editor
                 list.Add(()=>{SetField("depthTab",DepthTeams.First);Call("Navigate","Équipes");});
                 list.Add(()=>{Capture(tag+"-equipes-premiere");Inside(tag+" · Équipes",Root.Q(className:"content"));ListHeight(tag+" · Équipes","teams-players",tag);ReportCut(tag+" · Équipes",Root.Q(className:"content"));Click("teams-tab-"+DepthTeams.U19);});
                 list.Add(()=>{var row=Root.Q<ListView>("teams-players").Query(className:"squad-player-row").ToList().First();moved=row.name.Substring("teams-player-".Length);team=App.Career.DepthTeamOf(App.Database,moved);Select("teams-players",moved);if(folded)Tap(row);else Click("teams-tab-"+DepthTeams.U19);});
-                list.Add(()=>{Capture(tag+"-equipes-u19");var move=Root.Q<Button>("teams-move-"+DepthTeams.Reserve+"-"+moved);Whole(tag+" · Déplacer",move);Submit(move);});
-                list.Add(()=>{});
-                list.Add(()=>{Capture(tag+"-equipes-deplace");if(App.Career.DepthTeamOf(App.Database,moved)!=DepthTeams.Reserve)throw new Exception(tag+" : joueur non déplacé");Click("kit-undo-action");});
-                list.Add(()=>{if(App.Career.DepthTeamOf(App.Database,moved)!=team)throw new Exception(tag+" : annulation sans effet");Click("teams-league-open");});
+                // Le bandeau « Annuler » ne dure que six secondes : déplacement et annulation dans la même étape.
+                list.Add(()=>{Capture(tag+"-equipes-u19");var move=Root.Q<Button>("teams-move-"+DepthTeams.Reserve+"-"+moved);Whole(tag+" · Déplacer",move);Submit(move);
+                    if(App.Career.DepthTeamOf(App.Database,moved)!=DepthTeams.Reserve)throw new Exception(tag+" : joueur non déplacé");
+                    Click("kit-undo-action");if(App.Career.DepthTeamOf(App.Database,moved)!=team)throw new Exception(tag+" : annulation sans effet");});
+                list.Add(()=>Click("teams-league-open"));
                 list.Add(()=>{Capture(tag+"-equipes-championnat");Call("CloseModal");});
             }
             // Banc en match : « Banc » et « Fermer » d'au moins 48 unités en plié.

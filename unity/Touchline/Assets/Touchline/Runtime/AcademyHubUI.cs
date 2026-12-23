@@ -25,11 +25,17 @@ namespace Touchline
             var nav=new VisualElement();nav.AddToClassList("ac-nav");content.Add(nav);
             var zone=new VisualElement{name="academy-workspace"};zone.AddToClassList("ac-zone");content.Add(zone);
             var panels=new Dictionary<string,(VisualElement panel,Action refresh)>();
+            // Un onglet masqué perd sa position de défilement : elle est relue avant de le cacher et replacée au retour.
+            var places=new Dictionary<ScrollView,ScrollMemory.Place>();
             void Show(string key)
             {
+                if(key!=academyTab&&panels.TryGetValue(academyTab,out var leaving))foreach(var view in leaving.panel.Query<ScrollView>().ToList())
+                    places[view]=new ScrollMemory.Place{x=view.scrollOffset.x,y=view.scrollOffset.y,maxY=ScrollMax(view),format=ScrollFormat};
                 academyTab=key;nav.Clear();TabStrip(nav,AcademyTabs.Select(t=>(t,t,"academy-tab-"+t)).ToArray(),academyTab,Show);
                 foreach(var other in panels.Values)other.panel.style.display=DisplayStyle.None;
-                if(panels.TryGetValue(key,out var known)){known.panel.style.display=DisplayStyle.Flex;known.refresh?.Invoke();return;}
+                if(panels.TryGetValue(key,out var known)){known.panel.style.display=DisplayStyle.Flex;known.refresh?.Invoke();
+                    foreach(var view in known.panel.Query<ScrollView>().ToList())if(places.TryGetValue(view,out var place)&&place.y>0)RestoreScroll(view,place);
+                    return;}
                 var panel=new VisualElement{name="academy-panel-"+AcademyTabs.ToList().IndexOf(key)};panel.AddToClassList("ac-panel");zone.Add(panel);Action refresh=null;
                 switch(key){
                     case "Joueurs":refresh=AcademyPlayersTab(panel);break;case "Prêts":refresh=AcademyLoansTab(panel);break;
@@ -119,7 +125,8 @@ namespace Touchline
         {
             var y=Career.AcademyPaths(Database).FirstOrDefault(x=>x.player==p.id);if(y==null)return "";
             float pot=Career.AcademyEstimate(Database,p.id,true);
-            return (Pepite(p)?"Pépite · ":"")+AcademyGroupOf(p,y)+(pot>0?" · potentiel ~"+pot.ToString("0"):"")+(p.unavailableDays>0?" · indisponible":"");
+            var where=AcademyGroupOf(p,y);if(where=="Professionnels")where="Pro";
+            return (Pepite(p)?"Pépite · ":"")+where+(pot>0?" · potentiel ~"+pot.ToString("0"):"")+(p.unavailableDays>0?" · indisponible":"");
         }
         // Volet d'un jeune : même présentation que l'Effectif, avec les gestes de la formation fixes en bas.
         void AcademyDetail(VisualElement pane,PlayerData p)
@@ -161,7 +168,7 @@ namespace Touchline
             void Fill()=>roster(Career.LoanedYouth(Database).ToList(),false);
             Fill();return Fill;
         }
-        string LoanStatus(PlayerData p){var last=Career.LoanReportsOf(p.id).LastOrDefault();return ClubName(p.team)+" · "+(last==null?"premier rapport dans 4 semaines":last.minutes+" min · "+last.verdict);}
+        string LoanStatus(PlayerData p){var last=Career.LoanReportsOf(p.id).LastOrDefault();return ClubName(p.team)+" · "+(last==null?"rapport à venir":last.minutes+" min · "+last.verdict);}
         void LoanDetail(VisualElement pane,PlayerData p)
         {
             var (body,actions)=PlayerDetail(pane,p,"academy-detail");var id=p.id;var reports=Career.LoanReportsOf(id);var last=reports.LastOrDefault();

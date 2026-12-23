@@ -40,10 +40,12 @@ namespace Touchline
             list.unbindItem=(element,index)=>((SquadPlayerRow)element).Release();
             return (players,top)=>{
                 squadSelect=_=>{ShowDetail();list.RefreshItems();}; // étoile : ToggleFavouriteUI met à jour cette liste
+                bool same=list.itemsSource!=null&&visible.Select(p=>p.id).SequenceEqual(players.Select(p=>p.id));
                 visible=players;empty.style.display=players.Count==0?DisplayStyle.Flex:DisplayStyle.None;split.style.display=players.Count==0?DisplayStyle.None:DisplayStyle.Flex;
                 if(top)ListToTop(list);
                 if(players.Count>0&&!players.Any(p=>p.id==Selected()))rosterSelected[name]=players[0].id;
-                list.itemsSource=players;list.Rebuild();ShowDetail();
+                if(same)list.RefreshItems();else{list.itemsSource=players;list.Rebuild();} // même liste : la position reste
+                ShowDetail();
             };
         }
         // Fenêtre du volet en écran plié (même contenu et mêmes noms qu'en déplié).
