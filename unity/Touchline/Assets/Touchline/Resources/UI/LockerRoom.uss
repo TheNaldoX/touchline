@@ -12,7 +12,7 @@
 
 /* Semaine d'entraînement : une ligne par jour (jour, séance, intensité, effet). */
 .app .lk-day { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 6px 8px; margin: 0 0 4px 0; flex-shrink: 0; }
-.lk-day-name { width: 92px; flex-shrink: 0; margin: 0; white-space: normal; color: var(--tl-text); -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.lk-day-name { width: 112px; flex-shrink: 0; margin: 0; white-space: normal; color: var(--tl-text); -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
 .lk-day > DropdownField { flex-grow: 1; flex-shrink: 1; flex-basis: 160px; min-height: 48px; margin: 0 8px 0 0; }
 .lk-day > .lk-segments { flex-shrink: 0; flex-grow: 0; }
 .app .lk-day > .lk-segments > Button { min-width: 76px; margin: 0 4px 0 0; }
