@@ -1,0 +1,54 @@
+# Cohérence tactique et choix d'IA en match
+
+Mesure sans film : `dotnet run -c Release -- --shape 400 1 titre [formation]` (dans `tools/Calibration`), observateur passif `ShapeAudit.cs`. Positions en mètres depuis la ligne de but de l'équipe.
+
+## Diagnostic avant (main, 400 matchs, graine 1)
+
+Ce qui tient : bloc plus haut et plus large avec le ballon (ligne défensive 41,2 m, largeur 49,6 m) que sans (24,6 m, 41,2 m) ; 9,5 m d'écart moyen au poste de base ; 1,8 % de tirs de plus de 25 m ; à niveau égal (même équipe, après 60 min contre ses 60 premières minutes), l'équipe menée monte et celle qui mène recule.
+
+Incohérences classées par visibilité :
+
+1. Variations de vitesse : 236 demi-cycles de 3 m/s ou plus par joueur et match (cible 60).
+2. Défenseur à l'arrêt qui laisse partir son coureur : 8,1 par match.
+3. Pressing désordonné (3 presseurs ou plus) : 4,3 à 4,9 par match ; à l'inverse aucun presseur à moins de 12 m pendant 18 % du temps.
+4. Adaptation au score très faible : -0,5 m de ligne défensive quand l'équipe mène, +0,9 m quand elle est menée.
+5. Touches : 1,1 partenaire à moins de 25 m.
+6. Repli : 61 % des joueurs de champ derrière le ballon 3 s après la perte, et pas davantage à 6 s.
+
+Ne pas lire « ligne 33,8 m quand l'équipe mène contre 32,3 m quand elle est menée » comme une adaptation inversée : les meneurs sont en moyenne les équipes les plus fortes.
+
+## Lot 1 : course lue dès son départ, allure de soutien tenue
+
+- Un coureur en intention `run-behind` est suivi dès 0,8 m/s vers le but (au lieu de 3,5 m/s).
+- Soutien et forme : montée en allure et freinage limités à 1,5 m/s² sous 25 m de la destination.
+- Fautes compensées : faute tactique 0,6 -> 0,7 par seconde, part des duels de pression sifflés 0,18 -> 0,19.
+
+| Mesure | Avant | Après |
+|---|---:|---:|
+| Variations de vitesse par joueur et match | 236 | 147 |
+| Défenseur statique par match | 8,1 | 5,6 |
+| Pressing désordonné par match | 4,9 | 4,4 |
+| Score naturel composite (bruit ±1) | 73,9 | 75,4 |
+| Passes en arrière | 33,9 % | 32,3 % |
+| Tirs de plus de 25 m | 1,8 % | 1,3 % |
+
+Calibration 8x100 après : buts 2,91, tirs 25,2, cadrés 8,3, corners 9,8, fautes 20,2, jaunes 3,6, penalties 0,28, hors-jeu 3,7, touches 44, passes 878, réussite 78,8 %, victoire du favori 58,8 %, possession 56,0 %.
+
+Essais retirés :
+- Seuil de course abaissé à 1 m/s pour tous les attaquants : victoire du favori 66,5 %, fautes 19,25.
+- Allure tenue aussi en marquage et repli : variations 59 par joueur (cible atteinte) mais buts 3,29, corners 11,1, favori 63 %. La cible de 60 n'est pas atteignable ainsi sans sortir des plages.
+
+## Lot 2 : troisième homme au pressing, coach IA plus réactif au score
+
+- Quand deux partenaires (presseur, couvreur) sont à moins de 8 m du porteur, un troisième ne se rapproche plus de lui.
+- Coach IA : ligne +0,22 quand il est mené, -0,14 quand il mène (avant +0,12 / -0,08), à proportion du temps écoulé.
+
+| Mesure | Lot 1 | Lot 2 |
+|---|---:|---:|
+| Pressing désordonné par match | 4,4 | 1,4 |
+| Ligne défensive après 60 min, équipe menée (même équipe) | +0,8 m | +1,3 m |
+| Ligne défensive après 60 min, équipe qui mène | -0,4 m | -0,8 m |
+
+Calibration 8x100 après : buts 2,83, tirs 25,3, corners 9,8, fautes 20,1, hors-jeu 3,65, victoire du favori 60,1 %, possession 56,1 %, passes 880.
+
+Reste : variations de vitesse (147, cible 60), aucun presseur à moins de 12 m pendant 19 % du temps, touches (1,2 partenaire à moins de 25 m), glissement des pieds (couche d'animation).

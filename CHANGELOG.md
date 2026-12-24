@@ -5,6 +5,8 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Match : pressing à trois désordonné 4,4 -> 1,4 par match, coach IA plus réactif au score (docs/MATCH_TACTIQUE.md, lot 2).
+- Match : course en profondeur suivie dès son départ, allure de soutien tenue (variations de vitesse 236 -> 147 par joueur, défenseur statique 8,1 -> 5,6), outil `--shape` de cohérence tactique (docs/MATCH_TACTIQUE.md).
 - Audit UI (`fix/ui-audit-5`) : banc de match en deux colonnes sur grand écran, feuille en pleine hauteur sur écran étroit, pour rendre la hauteur à la liste des remplaçants ; baseline d’audit ramenée de 324 à 189 exceptions ; films `film/ui-audit-6-*`.
 - Refonte UI, lot J (`feat/ux-carriere-lancement`) : Réglages en sections repliables (sources dans Crédits, sauvegarde en barre fixe), « Reprendre » en tête du menu, Carrière et Histoire en onglets, titre explicite sur « Changer de club », confirmation de « Tout réinitialiser » dans l’éditeur, coquille à 48 dp en paysage.
 - Refonte UI, lot I (`feat/ux-selection`) : Sélection avec onglets sans reconstruire l’écran, liste de 23 en liste et fiche (ListView, compteur et « Valider » fixes en bas, filtres en une touche, liste automatique annulable), match du jour en barre fixe, deux colonnes en déplié, démission confirmée ; film `film/ui-refonte-lotI-*`.

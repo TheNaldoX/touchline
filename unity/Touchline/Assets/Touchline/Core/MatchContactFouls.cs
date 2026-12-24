@@ -12,7 +12,7 @@ namespace Touchline.Core
         // aggression / pressing factors on the rate.
         const float TacticalFoulZoneFrom=-25f,TacticalFoulZoneTo=28f,TacticalFoulAhead=.3f;
         const float TacticalFoulBaseTemper=.5f,TacticalFoulTemperPerPoint=.01f,TacticalFoulPressingThreshold=.5f,TacticalFoulPressingFactor=1.2f;
-        public const float TacticalFoulRatePerSecond=.6f,TacticalFoulWindow=6f,TacticalFoulMinSpeed=3.5f,TacticalFoulReach=1.4f,TacticalFoulCaution=.25f;
+        public static float TacticalFoulRatePerSecond=.7f;public const float TacticalFoulWindow=6f,TacticalFoulMinSpeed=3.5f,TacticalFoulReach=1.4f,TacticalFoulCaution=.25f;
         bool TacticalFoul(Actor carrier)
         {
             var m=State;if(!m.professionalRules||m.restart>0||m.ball.held||carrier.slot==0||m.clock-m.turnoverAt>TacticalFoulWindow)return false;

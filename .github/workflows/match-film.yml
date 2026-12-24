@@ -42,6 +42,10 @@ jobs:
           case "$n" in *arret*) extra="$extra -touchlineFilmSave=true";; esac
           # film/…banc… : caméra sur les remplaçants qui s'échauffent ; film/…arbitre… : caméra sur l'arbitre.
           case "$n" in *banc*) extra="$extra -touchlineFilmFocus=bench";; *arbitre*) extra="$extra -touchlineFilmFocus=referee";; esac
+          # film/…-seed<n>… : graine du match ; …-home<id>… et …-away<id>… : identifiants de clubs (valeurs par défaut de CiMatchFilm sinon).
+          case "$n" in *-seed[0-9]*) s="${n##*-seed}"; extra="$extra -touchlineFilmSeed=${s%%-*}";; esac
+          case "$n" in *-home[0-9]*) s="${n##*-home}"; extra="$extra -touchlineFilmHome=${s%%-*}";; esac
+          case "$n" in *-away[0-9]*) s="${n##*-away}"; extra="$extra -touchlineFilmAway=${s%%-*}";; esac
           echo "extra=$extra" >> "$GITHUB_OUTPUT"
 
       - name: Libérer de l'espace disque
