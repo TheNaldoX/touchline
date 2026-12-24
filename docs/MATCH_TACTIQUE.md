@@ -52,3 +52,11 @@ Essais retirés :
 Calibration 8x100 après : buts 2,83, tirs 25,3, corners 9,8, fautes 20,1, hors-jeu 3,65, victoire du favori 60,1 %, possession 56,1 %, passes 880.
 
 Reste : variations de vitesse (147, cible 60), aucun presseur à moins de 12 m pendant 19 % du temps, touches (1,2 partenaire à moins de 25 m), glissement des pieds (couche d'animation).
+
+## Lot 3 : soutien sur les touches
+
+- Trois partenaires se proposent (en retrait, le long de la ligne, à l'intérieur), deux adversaires marquent les deux premières solutions.
+
+Partenaires à moins de 25 m : 1,2 -> 3,0 (démarqués : 1,2 -> 1,0). Calibration 8x100 : buts 2,90, tirs 24,9, corners 9,1, fautes 20,5, hors-jeu 3,67, victoire du favori 61,6 %, possession 56,3 %, passes 882.
+
+Pressing : « aucun presseur à moins de 12 m » (18 à 19 % du temps) n'est pas corrigé à dessein. Dans le dernier tiers adverse ce n'est que 4,8 % : le reste est la relance adverse face à un bloc qui n'a pas déclenché son pressing (réglage tactique).

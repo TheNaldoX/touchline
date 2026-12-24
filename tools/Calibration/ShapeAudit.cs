@@ -21,7 +21,7 @@ namespace Touchline.Analysis
         public readonly double[] depthSum=new double[2],widthSum=new double[2],gapDM=new double[2],gapMA=new double[2],fidelity=new double[2];public readonly long[] fidelityN=new long[2],outPos=new long[2];
         public readonly double[] depthSq=new double[2];
         // pressing
-        public long pressTicks;public double pressers,coverers;public long pressZero,pressThree,pressFarTicks;
+        public long pressTicks,dangerTicks,dangerZero;public double pressers,coverers;public long pressZero,pressThree,pressFarTicks;
         // repli après perte (3 s et 6 s)
         public double goalside3,goalside6,depth3,depth6;public int losses;
         readonly List<(float clock,int side,Point ball)> pendingLoss=new List<(float,int,Point)>();
@@ -81,7 +81,7 @@ namespace Touchline.Analysis
             // pressing : adversaires du porteur
             var def=1-owner.side;int pr=0,cv=0;float nearest=99;
             foreach(var a in m.actors){if(a.sentOff||a.side!=def||a.slot==0)continue;float d=Point.Distance(a.position,owner.position);nearest=Math.Min(nearest,d);if(d>12)continue;if(a.intent=="press"||a.intent=="delay"||a.intent=="mark-carrier"||a.intent=="recover-chase")pr++;else if(a.intent=="cover")cv++;}
-            pressTicks++;pressers+=pr;coverers+=cv;if(pr==0)pressZero++;if(pr>=3)pressThree++;
+            pressTicks++;pressers+=pr;coverers+=cv;if(pr==0)pressZero++;if(owner.position.x*direction(owner.side)>17.5f){dangerTicks++;if(pr==0)dangerZero++;}if(pr>=3)pressThree++;
         }
         void Recovery(MatchState m,int side,bool at3)
         {
@@ -117,6 +117,7 @@ namespace Touchline.Analysis
             sb.AppendLine($"| Joueurs à plus de 20 m de leur poste (% des joueurs-ticks) | {f(100.0*o.Sum(x=>x.outPos[0])/Math.Max(1,o.Sum(x=>x.fidelityN[0])))} | {f(100.0*o.Sum(x=>x.outPos[1])/Math.Max(1,o.Sum(x=>x.fidelityN[1])))} |");
             double pt=o.Sum(x=>x.pressTicks);
             sb.AppendLine($"\nPressing (adversaires à moins de 12 m du porteur) : presseurs {f2(o.Sum(x=>x.pressers)/pt)}, couvreurs {f2(o.Sum(x=>x.coverers)/pt)}, aucun presseur {f(100*o.Sum(x=>x.pressZero)/pt)} % des ticks, trois presseurs ou plus {f2(100*o.Sum(x=>x.pressThree)/pt)} %.");
+            sb.AppendLine($"Porteur dans le dernier tiers adverse : aucun presseur {f(100.0*o.Sum(x=>x.dangerZero)/Math.Max(1,o.Sum(x=>x.dangerTicks)))} % des ticks.");
             double L=Math.Max(1,o.Sum(x=>x.losses));
             sb.AppendLine($"Repli après perte ({f(L/n)} pertes par match) : part des joueurs de champ derrière le ballon à 3 s {f(100*o.Sum(x=>x.goalside3)/L)} %, à 6 s {f(100*o.Sum(x=>x.goalside6)/L)} % ; profondeur de l'équipe à 3 s {f(o.Sum(x=>x.depth3)/L)} m, à 6 s {f(o.Sum(x=>x.depth6)/L)} m.");
             sb.AppendLine($"Pertes de balle par match : {f(o.Sum(x=>x.lossesTotal)/(double)n)} dont dans son propre tiers {f(o.Sum(x=>x.lossOwnThird)/(double)n)} et dans le dernier tiers adverse {f(o.Sum(x=>x.lossFinalThird)/(double)n)}.");

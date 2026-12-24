@@ -50,6 +50,7 @@ namespace Touchline.Core
         {
             var m=State;int attack=Direction(m.restartSide);var ball=m.ball.position;
             var q=p==taker?ball:Tactic(p.side).Position(p.slot,p.side==m.restartSide,ball.x*Direction(p.side))*Direction(p.side);
+            if(m.phase=="throw-in"&&p!=taker&&p.slot>0&&ThrowInPosition(p,taker,out var option))return option;
             if(p==taker&&m.phase!="throw-in")q-=new Point(attack*.42f,0);
             if(CornerPosition(p,taker,ref q)){}
             else if(m.phase=="corner"&&p!=taker&&p.slot>4)q=new Point(attack*(p.side==m.restartSide?41:44),((p.slot%5)-2)*4);
@@ -67,6 +68,27 @@ namespace Touchline.Core
                 for(int i=0;i<m.restartWall.Count;i++){var centre=WallPosition(i);if(Point.Distance(q,centre)<1.5f)q=centre+new Point(-attack*1.6f,0);}
             }
             return q;
+        }
+        // Touche : trois partenaires viennent proposer une solution (en retrait, le long de la ligne, à l'intérieur), deux adversaires les marquent.
+        public static bool ThrowSupportEnabled=true;
+        bool ThrowInPosition(Actor p,Actor taker,out Point q)
+        {
+            q=default;if(!ThrowSupportEnabled)return false;
+            var m=State;var ball=m.ball.position;int attack=Direction(m.restartSide);float inward=ball.z>0?-1:1;
+            // Les places découlent du schéma (et non des positions courantes) : le choix ne change pas d'un tick à l'autre.
+            var helpers=m.actors.Where(o=>o.side==m.restartSide&&o!=taker&&!o.sentOff&&o.slot>0).OrderBy(o=>Point.Distance(Tactic(o.side).Position(o.slot,true,ball.x*attack)*attack,ball)).ThenBy(o=>o.slot).Take(3).ToList();
+            Point Spot(int k)=>ThrowSpot(ball,attack,inward,k);
+            int index=helpers.IndexOf(p);
+            if(index>=0){q=Spot(index);return true;}
+            if(p.side==m.restartSide)return false;
+            var markers=m.actors.Where(o=>o.side!=m.restartSide&&!o.sentOff&&o.slot>0).OrderBy(o=>Point.Distance(Tactic(o.side).Position(o.slot,false,ball.x*Direction(o.side))*Direction(o.side),ball)).ThenBy(o=>o.slot).Take(2).ToList();
+            int mark=markers.IndexOf(p);if(mark<0)return false;
+            q=Spot(mark)+new Point(attack*1.6f,inward*1.6f);q.x=Mathx.Clamp(q.x,-52,52);return true;
+        }
+        static Point ThrowSpot(Point ball,int attack,float inward,int k)
+        {
+            var offset=k==0?new Point(-attack*4f,inward*7f):k==1?new Point(attack*10f,inward*3f):new Point(attack*2f,inward*15f);
+            var spot=ball+offset;return new Point(Mathx.Clamp(spot.x,-51,51),Mathx.Clamp(spot.z,-32.5f,32.5f));
         }
         void MoveRestart()
         {
