@@ -63,6 +63,22 @@ namespace Touchline.Core
                 }
             }
         }
+        // Deux joueurs qui se croisent pendant l'arrêt s'écartent en douceur. Un joueur arrivé à sa place (tireur et mur compris) n'est jamais poussé :
+        // la reprise ne peut pas être retardée.
+        const float RestartNudge=.12f,RestartPlaced=.35f; // m par pas ; m : distance à sa place en dessous de laquelle un joueur est installé
+        void SeparateDuringRestart(Actor taker)
+        {
+            if(!RestartPostureEnabled)return;var actors=State.actors;
+            for(int i=0;i<actors.Length;i++)for(int j=i+1;j<actors.Length;j++){
+                var a=actors[i];var b=actors[j];if(a.sentOff||b.sentOff)continue;
+                var delta=a.position-b.position;float distance=delta.Length;if(distance>=BodySeparation)continue;
+                bool fixedA=a==taker||GroundedAction(a)||Point.Distance(a.position,restartSpots[i])<RestartPlaced,fixedB=b==taker||GroundedAction(b)||Point.Distance(b.position,restartSpots[j])<RestartPlaced;
+                if(fixedA&&fixedB)continue;
+                var normal=distance>.05f?delta/distance:new Point(0,(i+j)%2==0?1:-1);float push=Math.Min(RestartNudge,BodySeparation-distance);
+                if(!fixedA)a.position=ContactBounds(a.position+normal*(fixedB?push:push*.5f));
+                if(!fixedB)b.position=ContactBounds(b.position-normal*(fixedA?push:push*.5f));
+            }
+        }
         void AssignKickoffSpots(Actor taker,int side)
         {
             for(int i=0;i<State.actors.Length;i++)if(!State.actors[i].sentOff)restartSpots[i]=KickoffPosition(State.actors[i],taker,side);

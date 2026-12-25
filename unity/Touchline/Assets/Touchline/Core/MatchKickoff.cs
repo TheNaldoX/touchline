@@ -29,7 +29,7 @@ namespace Touchline.Core
                 else if(p.position.x*Direction(p.side)>0)ready=false;
                 if(p.side!=m.restartSide&&p.position.Length<9.15f)ready=false;
             }
-            if(RestartPostureEnabled&&m.restart>0)ResolvePlayerContacts();
+            if(m.restart>0)SeparateDuringRestart(taker);
             if(m.phase=="kickoff"&&m.restart<.11f&&!ready)m.restart=.2f;
         }
         void Kickoff(int side)
