@@ -1,0 +1,4 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+100	9	259743	run	support	619	1.13
+100	20	229744	run	shape	614	3.22
+102	9	259743	idle	support	526	0.32
