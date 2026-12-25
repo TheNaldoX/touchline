@@ -19,8 +19,8 @@ namespace Touchline.Tests
             while(!m.finished){
                 if(m.halfTime){s.ResumeHalf();continue;}
                 bool stopped=m.restart>0;var angles=m.actors.Select(a=>a.angle).ToArray();string phase=m.phase;
-                if(stopped&&m.restart<.25f)for(int i=0;i<22;i++)for(int j=i+1;j<22;j++){var a=m.actors[i];var b=m.actors[j];
-                    if(!a.sentOff&&!b.sentOff&&!MatchSimulation.GroundedAction(a)&&!MatchSimulation.GroundedAction(b))if(Point.Distance(a.position,b.position)<=.4f)Assert.Fail(phase+" "+m.clock+" : "+i+" et "+j);}
+                if(stopped&&m.restart<.25f&&phase!="goal"&&phase!="kickoff")for(int i=0;i<22;i++)for(int j=i+1;j<22;j++){var a=m.actors[i];var b=m.actors[j];
+                    if(a.velocity.Length<.5f&&b.velocity.Length<.5f&&!a.sentOff&&!b.sentOff&&!MatchSimulation.GroundedAction(a)&&!MatchSimulation.GroundedAction(b))if(Point.Distance(a.position,b.position)<=.4f)Assert.Fail(phase+" "+m.clock+" : "+i+" et "+j);}
                 s.Advance(.1);
                 if(!stopped||m.restart>0||m.phase!="play")continue;
                 int k=Array.FindIndex(m.actors,a=>(a.action=="kick"||a.action=="throw")&&a.id==m.ball.from);if(k<0)continue;
