@@ -1,0 +1,40 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+pliepaysage|Centre de formation|chrome|1
+pliepaysage|Centre de gestion|chrome|1
+pliepaysage|Centre de gestion|contenu|1
+pliepaysage|Crédits photos|anglais|1
+pliepaysage|Effectif|chrome|1
+pliepaysage|Effectif|tactile|1
+pliepaysage|Histoire du club > Records|tronque|1
+pliepaysage|Match (avant-match)|chrome|1
+pliepaysage|Match > Banc|tactile|1
+pliepaysage|Match > Consignes rapides|tactile|1
+pliepaysage|Match > Régie|tactile|1
+pliepaysage|Match en direct (pause)|tactile|1
+pliepaysage|Match terminé (analyse)|tactile|1
+pliepaysage|Mercato|tactile|1
+pliepaysage|Négociation de transfert|chrome|1
+pliepaysage|Négociation de transfert|contenu|1
+pliepaysage|Réglages|chrome|1
+pliepaysage|Staff & délégation|chrome|1
+pliepaysage|Stage d'été|chrome|1
+pliepaysage|Statistiques|chrome|1
+pliepaysage|Vie du match|chrome|1
+pliepaysage|Équipes|chrome|1
+plie|Calendrier > Mois|tactile|1
+plie|Calendrier|chrome|1
+plie|Centre de formation|tactile|1
+plie|Crédits photos|anglais|1
+plie|Effectif|tactile|1
+plie|Finances & partenaires > Comptabilité|tronque|1
+plie|Finances & partenaires|tronque|1
+plie|Match > Banc|tactile|1
+plie|Match > Consignes rapides|chrome|1
+plie|Match > Consignes rapides|tactile|1
+plie|Match > Régie|tactile|1
+plie|Match terminé (analyse)|tactile|1
+plie|Mercato > Observation|tactile|1
+plie|Mercato|tactile|1
+plie|Négociation de transfert|chrome|1
+plie|Succès|tronque|1
+plie|Équipes|tactile|1

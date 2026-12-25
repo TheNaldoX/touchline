@@ -1,0 +1,100 @@
+plie	Accueil	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 11e »
+plie	Calendrier	chrome	majeur	en-tête et barres fixes = 35 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Calendrier > Mois	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « victoires », « nuls », « Revoir le tirage · Coupe de France · To… »
+plie	Calendrier > Mois	tactile	majeur	32 cible(s) < 48 dp (réels), ex. « ‹ » 40×49, « › » 40×49, « 1 /  » 40×48, « 2 /  » 41×48
+plie	Réseaux	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Supporter »
+plie	Effectif	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « ↑ » 40×49, « ☆ » 40×49, « ☆ » 40×49, « ☆ » 40×49
+plie	Vestiaire	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 85 % »
+plie	Centre de formation	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « Aperçu » 57×40, « Joueurs » 62×40, « Prêts » 45×40, « Encadrement » 92×40
+plie	Centre de formation > Aperçu	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Aperçu » 57×40, « Joueurs » 62×40, « Prêts » 45×40, « Encadrement » 92×40
+plie	Centre de formation > Prêts	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Aucun jeune prêté »
+plie	Centre de formation > Prêts	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Aperçu » 57×40, « Joueurs » 62×40, « Prêts » 45×40, « Encadrement » 92×40
+plie	Centre de formation > Encadrement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Tuteurs »
+plie	Centre de formation > Encadrement	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Aperçu » 57×40, « Joueurs » 62×40, « Prêts » 45×40, « Encadrement » 92×40
+plie	Santé	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « à décider »
+plie	Équipes	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « U19 » 40×48, « ☆ » 40×49, « ☆ » 40×49, « ☆ » 40×48
+plie	Mercato	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Marché » 56×40, « Suivis » 46×40, « Observation » 83×40, « Dossiers » 62×40
+plie	Mercato > Suivis	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Marché » 56×40, « Suivis » 46×40, « Observation » 83×40, « Dossiers » 62×40
+plie	Mercato > Observation	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « Marché » 56×40, « Suivis » 46×40, « Observation » 83×40, « Dossiers » 62×40
+plie	Mercato > Dossiers	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Marché » 56×40, « Suivis » 46×40, « Observation » 83×40, « Dossiers » 62×40
+plie	Finances & partenaires	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « dette », « 8,22 M€ », « 0 € », « 8,22 M€ »
+plie	Finances & partenaires	tactile	mineur	1 cible(s) < 48 dp (réels), ex. #.unity-base-field.unity-base-field--no-label 267×40
+plie	Finances & partenaires > Billetterie	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « dette »
+plie	Finances & partenaires > Partenaires	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « dette », « Équipementier »
+plie	Finances & partenaires > Comptabilité	tronque	majeur	7 texte(s) tronqué(s) ou coupé(s), ex. « dette », « 212 491 € », « 30 derniers jours », « Décaissé »
+plie	Direction	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 38×48
+plie	Direction > Stade et revenus	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Revenus, réseaux et boutique »
+plie	Direction > Stade et revenus	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 38×48
+plie	Direction > Supporteurs	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 38×48
+plie	Direction > Club	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 38×48
+plie	Sélection	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Poste » 46×48, « Liste » 46×48, « Tournoi » 46×48
+plie	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club > Records	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club > Légendes	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club > Saisons	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club > Cérémonies	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres »
+plie	Histoire du club > Entraîneur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Vos titres », « Parcours »
+plie	Succès	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « 0 / 1 », « 0 / 5 », « 0 / 10 », « 0 / 10 »
+plie	Réglages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Son »
+plie	Fiche entraînement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Jelle Van Neck · 22 ans · progression t… »
+plie	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Stage d'été	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Organiser un stage »
+plie	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+plie	Lancement > Accueil	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Choisir un club et votre expérience de … », « 5 emplacements nommés · principale et s… », « HORS CONNEXION · ANDROID »
+pliepaysage	Accueil	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 9e »
+pliepaysage	Calendrier > Rencontres	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « ‹ » 34×49, « › » 33×49
+pliepaysage	Match (avant-match)	chrome	majeur	en-tête et barres fixes = 37 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Effectif	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Effectif	tactile	majeur	7 cible(s) < 48 dp (réels), ex. « ↑ » 33×48, « ☆ » 33×48, « Fiche » 38×48, « ☆ » 33×49
+pliepaysage	Staff & délégation	chrome	majeur	en-tête et barres fixes = 49 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de formation	chrome	majeur	en-tête et barres fixes = 41 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de formation	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Prêts » 47×48, « ☆ » 33×48, « ☆ » 33×49, « ☆ » 33×48
+pliepaysage	Centre de formation > Aperçu	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Arrivée prévue »
+pliepaysage	Centre de formation > Aperçu	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Prêts » 47×48
+pliepaysage	Centre de formation > Prêts	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Un prêt se prépare depuis un jeune inté… »
+pliepaysage	Centre de formation > Prêts	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Prêts » 47×48
+pliepaysage	Centre de formation > Encadrement	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Encadrement », « Délégation »
+pliepaysage	Centre de formation > Encadrement	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Prêts » 47×48
+pliepaysage	Équipes	chrome	majeur	en-tête et barres fixes = 42 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Équipes	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « U19 » 34×48, « ☆ » 33×48, « ☆ » 33×49, « ☆ » 33×48
+pliepaysage	Statistiques	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Mercato	tactile	majeur	9 cible(s) < 48 dp (réels), ex. « Filtres » 46×48, « ☆ » 34×48, « Offre » 41×48, « ☆ » 34×49
+pliepaysage	Finances & partenaires	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Encaissé / décaissé », « Partenariat (2) », « Marge salariale / mois »
+pliepaysage	Finances & partenaires > Billetterie	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Toucher pour saisir »
+pliepaysage	Finances & partenaires > Partenaires	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 1 005 246 € »
+pliepaysage	Finances & partenaires > Comptabilité	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Décaissé », « 30 derniers jours »
+pliepaysage	Direction	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+pliepaysage	Direction	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 44×48
+pliepaysage	Direction > Conseil	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 44×48
+pliepaysage	Direction > Stade et revenus	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 44×48
+pliepaysage	Direction > Supporteurs	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 44×48
+pliepaysage	Vie du match	chrome	majeur	en-tête et barres fixes = 41 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Histoire du club > Records	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « Aucun », « Aucun », « Aucune », « Meilleur buteur »
+pliepaysage	Succès	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « 0 / 5 », « 0 / 10 », « 0 / 200 »
+pliepaysage	Réglages	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Réglages	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Affichage », « Match »
+pliepaysage	Centre de gestion	chrome	grave	en-tête et barres fixes = 57 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Centre de gestion	contenu	majeur	zone de contenu principale = 43 % de la hauteur (149 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Négociation de transfert	chrome	grave	en-tête et barres fixes = 62 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Négociation de transfert	contenu	majeur	zone de contenu principale = 38 % de la hauteur (133 dp ; alerte < 50 %, règle ≥ 55 %)
+pliepaysage	Stage d'été	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+pliepaysage	Lancement > Nouvelle carrière	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Nouvelle carrière »
+plie	Match en direct (pause)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Préparation du match »
+plie	Match en direct (pause)	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 70×37
+plie	Match > Consignes rapides	chrome	majeur	en-tête et barres fixes = 45 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Match > Consignes rapides	tactile	majeur	11 cible(s) < 48 dp (réels), ex. « Fermer » 70×41, « Composition et rôles » 320×42, « Mesuré » 93×42, « Normal » 93×42
+plie	Match > Banc	tactile	majeur	23 cible(s) < 48 dp (réels), ex. « Fermer » 70×40, « de Lange / 100 % » 78×40, « Emerson / 100 % » 78×40, « Aguerd / 100 % » 78×40
+plie	Match > Régie	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Signaler un problème », « Reprendre le match »
+plie	Match > Régie	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Éloigner » 76×37, « Rapprocher » 97×37, #match-tactical-overlay.unity-base-field.unity-toggle 274×40
+plie	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Copier le diagnostic » 144×37, « Reprendre » 101×37
+pliepaysage	Match en direct (pause)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Marseille »
+pliepaysage	Match en direct (pause)	tactile	majeur	14 cible(s) < 48 dp (réels), ex. « Vue : Temps forts » 106×33, « ×1 » 34×33, « Noms : ballon » 88×33, « Avant-match » 83×33
+pliepaysage	Match > Consignes rapides	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Fermer » 59×34, « Composition et rôles » 241×34, « Mesuré » 69×35, « Normal » 69×35
+pliepaysage	Match > Banc	tactile	majeur	18 cible(s) < 48 dp (réels), ex. « Fermer » 59×33, « de Lange / 100 % » 60×34, « Emerson / 100 % » 59×34, « Aguerd / 100 % » 60×34
+pliepaysage	Match > Régie	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Fermer » 59×30, #match-camera-choice.unity-base-field.unity-base-popup-field 508×37, « Éloigner » 64×30, « Rapprocher » 82×30
+pliepaysage	Match > Régie > liste déroulante	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Vue TV » 370×36, « Vue tactique » 370×37, « Annuler » 370×36
+pliepaysage	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 59×30, « Copier le diagnostic » 123×30, « Reprendre » 88×30
+plie	Match terminé (analyse)	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « ×1 » 40×40, « Noms : ballon » 82×40, « Passer » 47×40, « Prudente » 106×40
+pliepaysage	Match terminé (analyse)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Marseille »
+pliepaysage	Match terminé (analyse)	tactile	majeur	13 cible(s) < 48 dp (réels), ex. « Vue : Temps forts » 106×33, « ×1 » 34×33, « Noms : ballon » 88×33, « Passer » 55×33
