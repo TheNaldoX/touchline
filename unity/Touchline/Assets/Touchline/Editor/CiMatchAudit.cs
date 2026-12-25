@@ -21,7 +21,7 @@ namespace Touchline.Editor
         static readonly Dictionary<string,List<float>> values=new Dictionary<string,List<float>>();
         static readonly Dictionary<string,int> counts=new Dictionary<string,int>();static readonly Dictionary<string,List<string>> examples=new Dictionary<string,List<string>>();
         static void Value(string key,float v){if(!values.TryGetValue(key,out var l))values[key]=l=new List<float>();l.Add(v);}
-        static void Hit(string key,string detail){counts.TryGetValue(key,out int n);counts[key]=n+1;if(!examples.TryGetValue(key,out var l))examples[key]=l=new List<string>();if(l.Count<6)l.Add(detail);}
+        static void Hit(string key,string detail){counts.TryGetValue(key,out int n);counts[key]=n+1;if(!examples.TryGetValue(key,out var l))examples[key]=l=new List<string>();if(l.Count<8)l.Add(detail);}
         // Alternances de vitesse affichée de 3 m/s ou plus en moins de 2,5 s, à intention constante (définition de NaturalnessAudit).
         sealed class Pump{float ext,extAt,lastAt;bool up;string intent;
             public bool Sample(float s,float clock,string now){
@@ -61,6 +61,10 @@ namespace Touchline.Editor
                             if(open&&a.slot>0&&pump[k].Sample(speed,m.clock,a.intent))pumps++;
                             string gesture=a.action=="control"?"control "+a.actionKind:a.action;
                             int low=left.y<=right.y?0:1;
+                            // Contrôle du pied : l'appui est le pied le plus loin du ballon (l'autre accompagne le ballon).
+                            if(gesture=="control control-foot"&&open){int plant=Vector3.Distance(left,ball)>Vector3.Distance(right,ball)?0:1;var now=plant==0?left:right;var old=lastFeet[k*2+plant];string pace=a.velocity.Length<1.5f?"lent":"en course";
+                                if(now.y<GroundedFoot&&old.y<GroundedFoot)Value("contrôle "+pace+", pied opposé au ballon, glissement (m/s)",Vector3.ProjectOnPlane(now-old,Vector3.up).magnitude/Dt);
+                                var toe=plant==0?right:left;var toeOld=lastFeet[k*2+1-plant];Value("contrôle "+pace+", pied côté ballon, déplacement par image (m)",Vector3.Distance(toe,toeOld));}
                             for(int f=0;f<2;f++){var now=f==0?left:right;var old=lastFeet[k*2+f];if(now.y>=GroundedFoot||old.y>=GroundedFoot)continue;var d=now-old;float vertical=Mathf.Abs(d.y)/Dt;d.y=0;float slide=d.magnitude/Dt;
                                 Value("glissement, pied au sol (m/s) "+gesture,slide);if(f==low&&vertical<.3f)Value("glissement, pied d'appui (m/s) "+gesture,slide);}
                             if((a.action=="run"||a.action=="idle")&&speed<1&&Mathf.Min(left.y,right.y)>.22f)Hit("joueur lent, deux pieds en l'air",At(k)+FormattableString.Invariant($" {Mathf.Min(left.y,right.y):0.00} m"));
@@ -72,7 +76,7 @@ namespace Touchline.Editor
                         if(strike!=null){
                             bool rig=v.KickingFootIsRigLeft;var boot=v.BootContactPosition(rig);var foot=v.FootPosition(rig);float reach=Mathf.Min(Vector3.Distance(boot,ball),Vector3.Distance(v.InsideFootContactPosition(rig),ball));
                             if(strike.frames<0){
-                                if(Vector3.Distance(ball,strike.contact)>.15f&&strike.before>0){strike.frames=0;Value("frappe : pied-ballon à la dernière image avant le départ (m)",strike.before);if(strike.before>.25f)Hit("ballon frappé sans contact visible",At(k)+FormattableString.Invariant($" {strike.before:0.00} m {strike.kind}"));}
+                                if(Vector3.Distance(ball,strike.contact)>.15f&&strike.before>0){strike.frames=0;Value("frappe : pied-ballon à la dernière image avant le départ (m)",strike.before);if(strike.before>.25f)Hit("ballon frappé sans contact visible ("+strike.kind+")",At(k)+FormattableString.Invariant($" {strike.before:0.00} m {strike.kind}, ballon local {v.transform.InverseTransformPoint(strike.contact)}, pied local {v.transform.InverseTransformPoint(strike.footBefore)}, vitesse {a.velocity.Length:0.0}, clip {v.MecanimGestureClip}"));}
                                 else{strike.before=reach;strike.footBefore=foot;strike.ballBefore=ball;if(a.action!="kick")strikes[k]=null;}
                             }
                             if(strike.frames>=0){

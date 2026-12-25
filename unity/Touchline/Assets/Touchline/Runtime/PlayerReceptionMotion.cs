@@ -18,7 +18,10 @@ namespace Touchline
         void MecanimFootReceptionContact(Actor actor,float remaining,bool reset,Vector3 renderedBall)
         {
             if(actor.slot==0||actor.action!="control"||actor.actionKind!="control-foot")return;
-            const float Duration=.30f,Approach=.08f,ReleaseStart=.19f,MaximumCorrection=.85f; // seconds and metres; match the existing foot-cushioning envelope.
+            const float Duration=.30f,Lead=.10f,Arrival=.02f,ReleaseStart=.19f,MaximumCorrection=.85f; // seconds and metres; match the existing foot-cushioning envelope.
+            // Le geste est connu un pas avant l'arrivée affichée du ballon (interpolation) : le pied part pendant ce pas et attend le ballon au point de contact,
+            // au lieu de le rejoindre d'un coup après son arrivée (jusqu'à 0,65 m en une image).
+            float progress=Duration-remaining;if(progress<=0)renderedBall=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
             var local=transform.InverseTransformPoint(renderedBall);
             if(local.y>=.65f||new Vector2(local.x,local.z).magnitude>=MaximumCorrection)return;
             if(reset||poseAction!="control"||poseSequence!=actor.actionSequence){
@@ -26,14 +29,15 @@ namespace Touchline
                 receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
             }
             float elapsed=Mathf.Clamp(Duration-remaining,0,Duration);
-            float weight=Mathf.SmoothStep(0,1,elapsed/Approach)*(1-Mathf.SmoothStep(0,1,(elapsed-ReleaseStart)/(Duration-ReleaseStart)));
+            float approach=Mathf.Clamp01((progress+Lead)/(Lead+Arrival)),release=Mathf.Clamp01((elapsed-ReleaseStart)/(Duration-ReleaseStart));
+            float weight=Mathf.SmoothStep(0,1,approach)*(1-Mathf.SmoothStep(0,1,(elapsed-ReleaseStart)/(Duration-ReleaseStart)));
             if(weight<=0)return;
             var foot=Limb(receivingLeft?"L":"R").foot;
             foot.rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);
             var rotation=foot.rotation;
             var correction=Vector3.ClampMagnitude(renderedBall-BootContactPosition(receivingLeft),MaximumCorrection);
-            // Le pied se lève pour rejoindre le ballon au lieu de traîner sur la pelouse ; nul à l'instant où il le touche.
-            float lift=elapsed<Approach?Mathf.Sin(elapsed/Approach*Mathf.PI)*Mathf.Min(.08f,correction.magnitude*.3f):0;
+            // Le pied se lève pour rejoindre le ballon au lieu de traîner sur la pelouse ; nul tant qu'il le touche.
+            float lift=(Mathf.Sin(approach*Mathf.PI)+Mathf.Sin(release*Mathf.PI))*Mathf.Min(.08f,correction.magnitude*.3f);
             SolveLeg(receivingLeft?"L":"R",foot.position+correction*weight+Vector3.up*lift);
             foot.rotation=rotation;
             // The recording may lift the opposite leg. Retarget that leg as

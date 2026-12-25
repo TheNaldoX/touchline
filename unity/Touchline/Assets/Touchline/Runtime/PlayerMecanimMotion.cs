@@ -439,7 +439,7 @@ namespace Touchline
             // Les autres frappes (longues, enroulées) n'étaient jamais ramenées au point d'impact : le pied d'un joueur de 1,60 m restait à 0,2 m du ballon.
             bool general=!ShortPass(actor)&&!strike;
             const float duration=.64f,contact=.18f,blendWindow=.14f; // seconds: engine kick and smooth correction around impact
-            const float maxCorrection=.35f; // metres: never pull a foot to an unreachable distant ball
+            const float maxCorrection=.60f; // metres: .35 laissait le pied à 0,5 m et plus du ballon une fois sur vingt ; la jambe reste limitée par sa portée (SolveLeg)
             const float minBallOffset=.15f; // metres: ignore missing contact points directly under the pelvis
             float elapsed=duration-remaining;
             float weight=1-Mathf.SmoothStep(0,1,Mathf.Abs(elapsed-contact)/blendWindow);
@@ -459,7 +459,7 @@ namespace Touchline
                 var forward=Vector3.ProjectOnPlane(foot.forward,Vector3.up);
                 if(forward.sqrMagnitude>.001f)foot.rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(forward,Vector3.up),weight);
             }
-            const float personalReach=.55f; // metres: wider recorded swing; leg IK still enforces anatomical reach.
+            const float personalReach=.60f; // metres: wider recorded swing; leg IK still enforces anatomical reach.
             var correction=Vector3.ClampMagnitude(ball-(strike||general?BootContactPosition(rigLeft):InsideFootContactPosition(rigLeft)),personal||general?personalReach:maxCorrection);
             var rotation=foot.rotation;
             SolveLeg(rigLeft?"L":"R",foot.position+correction*weight);

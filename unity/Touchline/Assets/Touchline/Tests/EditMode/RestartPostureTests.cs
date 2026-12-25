@@ -6,7 +6,7 @@ using Touchline.Core;
 
 namespace Touchline.Tests
 {
-    // Tenue pendant les arrêts de jeu : tireur tourné vers sa cible, places distinctes ; allure affichée (DisplayPace).
+    // Tenue pendant les arrêts de jeu : tireur tourné vers sa cible, places distinctes.
     public class RestartPostureTests
     {
         Database db;
@@ -28,23 +28,6 @@ namespace Touchline.Tests
                 if(phase=="kickoff")Assert.Less(Gap(m.actors[k].angle,angles[k]),20,"engagement "+m.clock);
             }
             Assert.Greater(kicks,30);
-        }
-        [Test] public void DisplayPaceHasNoLagAtConstantSpeedAndReturnsToTheEngineNearTheBall()
-        {
-            var pace=new DisplayPace();const float dt=1f/30;var v=new Point(5,0);var p=new Point();pace.Advance(p,v,1,dt);
-            for(int i=0;i<90;i++){p+=v*dt;pace.Advance(p,v,1,dt);}
-            Assert.Less(pace.Offset.Length,.1f);
-            float peak=0;for(int i=0;i<30;i++){v=new Point(Math.Max(1,v.x-8*dt),0);p+=v*dt;peak=Math.Max(peak,pace.Advance(p,v,1,dt).Length);}
-            Assert.Greater(peak,.2f);Assert.Less(peak,3f);
-            for(int i=0;i<45;i++){p+=v*dt;pace.Advance(p,v,0,dt);}
-            Assert.AreEqual(0,pace.Offset.Length,.02f);
-        }
-        [Test] public void DisplayPaceIsExactDuringGesturesAndCarrying()
-        {
-            var far=new Point(40,0);
-            foreach(var action in new[]{"kick","tackle","control","header","slide","dive"})Assert.AreEqual(0,DisplayPace.Freedom(new Actor{slot=5,action=action},far));
-            Assert.AreEqual(0,DisplayPace.Freedom(new Actor{slot=5,action="run",intent="carry"},far));Assert.AreEqual(0,DisplayPace.Freedom(new Actor{slot=0,action="run"},far));
-            Assert.AreEqual(1,DisplayPace.Freedom(new Actor{slot=5,action="run",intent="support"},far));
         }
     }
 }

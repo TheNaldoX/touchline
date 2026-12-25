@@ -26,8 +26,8 @@ namespace Touchline.Analysis
         readonly MatchSimulation sim;readonly uint seed;readonly string fixture;
         readonly Point[] last=new Point[22],lastV=new Point[22];readonly float[] lastA=new float[22];readonly string[] lastAction=new string[22],lastId=new string[22];readonly float[,] overlap=new float[22,22];
         readonly float[] spin=new float[22],spinStart=new float[22];
-        readonly DisplayPace[] pace=new DisplayPace[22];readonly Pump[] raw=new Pump[22],shown=new Pump[22];readonly Point[] shownV=new Point[22];
-        public long rawPump,shownPump,shownNear;
+        readonly Pump[] raw=new Pump[22];
+        public long rawPump,nearPump;
         // Même définition que NaturalnessObserver : demi-cycles de 3 m/s ou plus en moins de 2,5 s, à intention constante, en jeu ouvert.
         sealed class Pump{float ext,extAt,lastAt;bool up;string intent;
             public bool Sample(float s,float clock,string now){
@@ -86,11 +86,7 @@ namespace Touchline.Analysis
                     if(b.held&&b.owner==k.id){keeperStill++;if(keeperStill==120)Hit("gardien garde le ballon plus de 12 s",k.action,m);}else if(b.held==false&&s==1)keeperStill=0;
                 }
             }
-            for(int i=0;i<22;i++){var a=m.actors[i];if(a.slot==0||a.sentOff)continue;pace[i]??=new DisplayPace();raw[i]??=new Pump();shown[i]??=new Pump();
-                if(!have)pace[i].Reset();float freedom=DisplayPace.Freedom(a,b.position);var gap=pace[i].Advance(a.position,(a.position-a.previous)/Dt,freedom,Dt);
-                if(have)Value("affichage : accélération (m/s²)",(pace[i].Velocity-shownV[i]).Length/Dt);shownV[i]=pace[i].Velocity;
-                Value("affichage : écart au moteur (m)",gap.Length);if(a.action!="run"&&a.action!="idle")Value("affichage : écart au moteur pendant un geste (m)",gap.Length);
-                if(!open)continue;if(raw[i].Sample(a.velocity.Length,m.clock,a.intent))rawPump++;if(shown[i].Sample(pace[i].Velocity.Length,m.clock,a.intent)){shownPump++;if(freedom<1)shownNear++;}}
+            if(open)for(int i=0;i<22;i++){var a=m.actors[i];if(a.slot==0||a.sentOff)continue;raw[i]??=new Pump();if(raw[i].Sample(a.velocity.Length,m.clock,a.intent)){rawPump++;if(Point.Distance(a.position,b.position)<14)nearPump++;}}
             for(int i=0;i<22;i++){var a=m.actors[i];last[i]=a.position;lastV[i]=a.velocity;lastA[i]=a.angle;lastAction[i]=a.action;lastId[i]=a.id;}
             lastBall=b.position;have=true;
         }
@@ -114,7 +110,7 @@ static partial class P
         Console.WriteLine($"# Trajectoires : {ok.Length} matchs\n\n| Anomalie | par match | exemples |\n|---|---:|---|");
         foreach(var k in ok.SelectMany(o=>o.count.Keys).Distinct().OrderByDescending(k=>ok.Sum(o=>o.count.GetValueOrDefault(k))))
             Console.WriteLine($"| {k} | {(ok.Sum(o=>o.count.GetValueOrDefault(k))/(double)ok.Length).ToString("0.00",fr)} | {string.Join(" ; ",ok.Where(o=>o.examples.ContainsKey(k)).Take(3).Select(o=>o.examples[k][0]))} |");
-        Console.WriteLine($"\nVariations de vitesse par joueur et match : moteur {(ok.Sum(o=>o.rawPump)/20.0/ok.Length).ToString("0",fr)}, affichage {(ok.Sum(o=>o.shownPump)/20.0/ok.Length).ToString("0",fr)} (dont ballon proche ou geste {(ok.Sum(o=>o.shownNear)/20.0/ok.Length).ToString("0",fr)})");
+        Console.WriteLine($"\nVariations de vitesse par joueur et match : {(ok.Sum(o=>o.rawPump)/20.0/ok.Length).ToString("0",fr)}, dont {(ok.Sum(o=>o.nearPump)/20.0/ok.Length).ToString("0",fr)} à moins de 14 m du ballon");
         Console.WriteLine("\n| Mesure | n | médiane | p95 | max |\n|---|---:|---:|---:|---:|");
         foreach(var k in ok.SelectMany(o=>o.values.Keys).Distinct().OrderBy(k=>k)){var v=ok.Where(o=>o.values.ContainsKey(k)).SelectMany(o=>o.values[k]).OrderBy(x=>x).ToArray();
             Console.WriteLine($"| {k} | {v.Length} | {v[v.Length/2].ToString("0.0",fr)} | {v[(int)(v.Length*.95)].ToString("0.0",fr)} | {v[^1].ToString("0.0",fr)} |");}
