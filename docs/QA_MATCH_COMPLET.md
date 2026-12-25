@@ -108,17 +108,17 @@ Deux audits, sans emulateur ni image :
 | Coup d'envoi apres un but : angle entre le tireur et sa passe, simulation (mediane) | 169 deg | 2 deg |
 | Coup d'envoi, a l'ecran (moyenne, un match) | 99 deg | 2 deg |
 | Tireur ou lanceur qui pivote d'un coup de plus de 60 deg a la reprise, par match | 73 | moins de 0,1 |
-| Joueurs l'un dans l'autre pendant un arret, par match | 53 | 1 |
-| Controle arrete : glissement du pied oppose au ballon (moyenne / mediane) | 1,32 / 0,70 m/s | 0,50 / 0,00 m/s |
-| Controle en course : meme mesure | 2,75 / 2,63 m/s | 1,07 / 0,00 m/s |
+| Joueurs l'un dans l'autre pendant un arret, par match | 53 | 53 (1 avec `RestartSpreadEnabled`, coupe) |
+| Controle arrete : glissement du pied oppose au ballon (moyenne / mediane) | 1,32 / 0,70 m/s | 0,45 / 0,00 m/s |
+| Controle en course : meme mesure | 2,75 / 2,63 m/s | 0,85 / 0,01 m/s |
 | Frappe : pied-ballon a la derniere image avant l'impact | 0,07 m | 0,03 m |
 | Frappe : avancee du pied avec le ballon, 2 images apres | 0,14 m | 0,25 m |
 
-Audit d'affichage : 176-160, graine 731 ; les deux matchs divergent apres la premiere reprise (0-5 et 0-3), seules les moyennes se comparent.
+Audit d'affichage : 176-160, graine 731 ; les deux matchs divergent apres la premiere reprise (0-5 et 0-1, places ecartees actives), seules les moyennes se comparent.
 
 Constats :
 - Teleportation : aucune en jeu, avant comme apres. Les seuls sauts de joueurs sont la coupe de la mi-temps.
-- Gardien : le ballon touche le corps a chaque arret (0,15 m au plus), ballon tenu a 0,13 m des mains, ecart median de 0,3 m a l'axe ballon-but. Echantillon affiche : 2 et 6 arrets. L'allure du plongeon n'a pas ete jugee a l'oeil.
+- Gardien : le ballon touche le corps a chaque arret (0,15 m au plus), ballon tenu a 0,13 m des mains, ecart median de 0,3 m a l'axe ballon-but. Echantillon affiche : 2 arrets avant, 3 apres. L'allure du plongeon n'a pas ete jugee a l'oeil.
 - Reprises : aucune bloquee (touche 18 s, coup franc 27 s, six metres 28 s, corner 35 s, penalty 45 s).
 - Apres un but, la camera balayait 54 m du filet au rond central juste avant l'engagement : coupe franche.
 - Ballon a la frappe : le contact etait deja exact a l'instant du moteur. Le pied restait ensuite sur le point d'impact pendant que le ballon filait ; il l'accompagne maintenant.

@@ -63,9 +63,13 @@ Pressing : « aucun presseur à moins de 12 m » (18 à 19 % du temps) n'est pas
 
 ## Lot 4 : reprises de jeu, et variations de vitesse (non atteint)
 
-Reprises : tireur tourne vers sa cible, places ecartees d'au moins 1,2 m (`MatchRestartPosture.cs`), mesures dans `QA_MATCH_COMPLET.md`.
+Reprises (`MatchRestartPosture.cs`, mesures dans `QA_MATCH_COMPLET.md`) :
+- Tireur tourne vers sa cible : affichage seulement, la simulation est identique.
+- Places ecartees d'au moins 1,2 m (`RestartSpreadEnabled`) : change la simulation, livre coupe.
 
-CALIB_PLACEHOLDER
+Calibration des places ecartees, 32 graines x 100 matchs (main entre parentheses) : buts 2,92 (2,90), tirs 24,8 (24,9), corners 9,2 (9,1), fautes 20,6 (20,5), hors-jeu 3,76 (3,7), penalties 0,25 (0,27), touches 44,4 (44,6), passes 885 (883), possession du favori 56,0 % (56,0). Victoire du favori : 62,8 % +- 2,3 (61,4 % +- 2,4), au-dessus de la plage de 52 a 62. L'ecart avec main n'est pas etabli statistiquement ; dans le doute le reglage reste coupe.
+
+A savoir : sur 8 x 100 matchs, la victoire du favori porte sur environ 400 matchs, soit +- 4,7 points. Ce protocole ne peut pas departager deux versions a 1 ou 2 points pres.
 
 Variations de vitesse (cible 60) : trois approches differentes, toutes retirees. Avec `--trajectory` la base est de 170 par joueur et match.
 1. Suivi a inertie cote affichage (acceleration bornee) : 270 a 360, le rattrapage cree plus de variations qu'il n'en retire. Un premier reglage semblait donner 87 a 113, mais il remettait le joueur a sa place par un saut de 4 m, vu par l'audit d'affichage.

@@ -9,10 +9,11 @@ namespace Touchline.Tests
     // Tenue pendant les arrêts de jeu : tireur tourné vers sa cible, places distinctes.
     public class RestartPostureTests
     {
-        Database db;
-        [SetUp] public void Setup(){db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);}
+        Database db;bool spread;
+        [SetUp] public void Setup(){spread=MatchSimulation.RestartSpreadEnabled;MatchSimulation.RestartSpreadEnabled=true;db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);}
         MatchSimulation Sim(){var career=new Career{club="176"};career.lineup=Career.Select(db,career.club,career.tactic);return MatchSimulation.Create(db,career,"160",731);}
         static float Gap(float a,float b){float d=(float)((a-b)*180/Math.PI);while(d>180)d-=360;while(d<-180)d+=360;return Math.Abs(d);}
+        [TearDown] public void Restore(){MatchSimulation.RestartSpreadEnabled=spread;}
         [Test] public void TakersFaceTheirTargetAndNobodySharesASpot()
         {
             var s=Sim();var m=s.State;int kicks=0,late=0;
