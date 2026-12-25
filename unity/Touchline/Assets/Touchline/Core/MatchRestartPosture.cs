@@ -7,7 +7,7 @@ namespace Touchline.Core
     // plusieurs joueurs recevaient la même place et restaient l'un dans l'autre pendant tout l'arrêt.
     public sealed partial class MatchSimulation
     {
-        public static bool RestartPostureEnabled=true,RestartIdleLook=true,RestartSpread=true;
+        public static bool RestartPostureEnabled=true;
         const float RestartTurnRange=2f;     // m : le tireur s'oriente vers sa cible en arrivant sur le ballon
         const float RestartIdleSpeed=1f;     // m/s : en dessous, un joueur en place regarde le ballon
         public const float RestartSpacing=1.2f; // m : écart minimal entre deux places d'un arrêt de jeu
@@ -40,7 +40,7 @@ namespace Touchline.Core
             bool kickoff=State.phase=="kickoff"||State.phase=="goal";
             bool taker=kickoff?p==KickoffTaker(State.restartSide):p.id==State.restartTaker;
             if(taker&&Point.Distance(p.position,State.ball.position)<RestartTurnRange)return RestartAim(p)-p.position;
-            return RestartIdleLook&&p.velocity.Length<RestartIdleSpeed?State.ball.position-p.position:look;
+            return p.velocity.Length<RestartIdleSpeed?State.ball.position-p.position:look;
         }
         // Places de l'arrêt de jeu, écartées d'au moins RestartSpacing le long de la largeur (la profondeur, donc le hors-jeu, ne change pas).
         // Tireur, mur et gardiens gardent leur place ; un adversaire repoussé trop près du ballon garde la sienne.
@@ -51,7 +51,7 @@ namespace Touchline.Core
         }
         void SpreadRestartSpots(Actor taker,int side,float minimum)
         {
-            var m=State;if(!RestartPostureEnabled||!RestartSpread)return;
+            var m=State;if(!RestartPostureEnabled)return;
             for(int i=0;i<m.actors.Length;i++){
                 var p=m.actors[i];if(p.sentOff||p==taker||p.slot==0||m.restartWall.Contains(p.id))continue;
                 var origin=restartSpots[i];float centre=origin.z>0?-1:1; // vers l'axe d'abord : jamais hors du terrain
@@ -68,7 +68,7 @@ namespace Touchline.Core
         const float RestartNudge=.12f,RestartPlaced=.35f; // m par pas ; m : distance à sa place en dessous de laquelle un joueur est installé
         void SeparateDuringRestart(Actor taker)
         {
-            if(!RestartPostureEnabled||!RestartSpread)return;var actors=State.actors;
+            if(!RestartPostureEnabled)return;var actors=State.actors;
             for(int i=0;i<actors.Length;i++)for(int j=i+1;j<actors.Length;j++){
                 var a=actors[i];var b=actors[j];if(a.sentOff||b.sentOff)continue;
                 var delta=a.position-b.position;float distance=delta.Length;if(distance>=BodySeparation)continue;
