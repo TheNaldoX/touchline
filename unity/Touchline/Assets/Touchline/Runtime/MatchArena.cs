@@ -40,7 +40,7 @@ namespace Touchline
         public string RestartCutCaption=>showingExit?exitSample.caption:"";
         public bool ExitBallIsOutgoing=>showingExit&&!exitSample.repositioned;
         RenderBudget renderBudget;
-        float zoom=1;Vector3 focus,velocity;float cameraDistance,cameraDistanceVelocity;float cameraAspect=-1;bool cameraReset=true,cameraHasFocus;
+        float zoom=1;Vector3 focus,velocity;float cameraDistance,cameraDistanceVelocity;float cameraAspect=-1;bool cameraReset=true,cameraHasFocus;bool goalWasShown;
         bool tactical;Vector2 pointerStart;float saveAt;bool savedAtStop;
         public const float LiveSaveInterval=300; // s de temps réel entre deux sauvegardes pendant le jeu
         // Vrai si la carrière doit être sauvée maintenant : une fois à chaque arrêt, sinon toutes les LiveSaveInterval s.
@@ -162,6 +162,8 @@ namespace Touchline
             showingExit=!showingGoal&&exitRestart.TrySample(Simulation,m,Simulation.ExitContact,alpha,out exitSample);
             bool cutCamera=showingExit&&exitSample.repositioned&&!exitWasRepositioned;
             exitWasRepositioned=showingExit&&exitSample.repositioned;
+            // Après un but, le ballon passe du filet au rond central : coupe franche plutôt qu'un balayage de 54 m juste avant l'engagement.
+            cutCamera|=goalWasShown&&!showingGoal;goalWasShown=showingGoal;
             var exitPosition=showingExit?new Vector3(exitSample.pose.position.x,exitSample.pose.height,exitSample.pose.position.z):Vector3.zero;
             var goalPosition=showingGoal?new Vector3(goalPose.position.x,goalPose.height,goalPose.position.z):Vector3.zero;
             var lookAtBall=showingGoal?goalPosition:showingExit?exitPosition:KeeperBallPresentation.Position(Simulation.KeeperContact,m,alpha,release:Simulation.ReleaseContact,block:Simulation.ImpactContact);

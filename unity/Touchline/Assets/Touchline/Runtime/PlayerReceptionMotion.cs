@@ -24,7 +24,9 @@ namespace Touchline
             float progress=Duration-remaining;if(progress<=0)renderedBall=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
             var local=transform.InverseTransformPoint(renderedBall);
             if(local.y>=.65f||new Vector2(local.x,local.z).magnitude>=MaximumCorrection)return;
-            if(reset||poseAction!="control"||poseSequence!=actor.actionSequence){
+            // Pied choisi à la première image où le ballon est à portée (et non à la première image du geste, où il ne l'est pas toujours).
+            if(reset||footReceptionSequence!=actor.actionSequence){
+                footReceptionSequence=actor.actionSequence;receptionPlantHeld=false;
                 float lateral=transform.InverseTransformPoint(renderedBall).x;
                 receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
             }
@@ -40,30 +42,30 @@ namespace Touchline
             float lift=(Mathf.Sin(approach*Mathf.PI)+Mathf.Sin(release*Mathf.PI))*Mathf.Min(.08f,correction.magnitude*.3f);
             SolveLeg(receivingLeft?"L":"R",foot.position+correction*weight+Vector3.up*lift);
             foot.rotation=rotation;
-            // The recording may lift the opposite leg. Retarget that leg as
-            // the support when the real ball arrives on the other side.
-            var support=Limb(receivingLeft?"R":"L").foot;
-            var supportRotation=Quaternion.Slerp(support.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);
-            var center=supportRotation*new Vector3(0,.02f,.075f);
-            float extent=Mathf.Abs((supportRotation*Vector3.right).y)*.057f+Mathf.Abs((supportRotation*Vector3.up).y)*.085f+Mathf.Abs((supportRotation*Vector3.forward).y)*.145f;
-            // Appui posé là où il se trouve (verrou des pieds) : il ne glisse pas vers une place idéale sous le bassin. Pied levé par la capture : posé à sa verticale.
-            var plant=ReceptionPlant(actor,support.position);
-            plant.y=.01f-(center.y-extent)*transform.localScale.y;
-            SolveLeg(receivingLeft?"R":"L",Vector3.Lerp(support.position,plant,weight));
-            support.rotation=supportRotation;
+            // En course, l'autre jambe garde sa foulée et son verrou au sol.
+            if(mecanimActionKey==ReceiveClip)HoldReceptionSupport(receivingLeft?1:0,Mathf.SmoothStep(0,1,approach),weight);
             KeepBootsAbovePitch(transform.forward,true);
         }
-        Vector3 receptionPlant;int receptionPlantSequence=-1;
+        int footReceptionSequence=-1;Vector3 receptionPlant;bool receptionPlantHeld,receptionPlantGrounded;
         const float ReceptionPlantReach=.45f; // m : écart maximal entre l'appui tenu et la capture
-        Vector3 ReceptionPlant(Actor actor,Vector3 captured)
+        // Pied d'appui d'un contrôle arrêté : il reste où il est affiché s'il touche déjà le sol, sinon il se pose à sa verticale. Le verrou des pieds
+        // reprend ce point à la fin du geste ; sans cela il se calait sur la pose capturée et l'appui sautait de 0,5 m en une image.
+        void HoldReceptionSupport(int index,float landing,float flat)
         {
-            int index=receivingLeft?1:0;
-            if(footLocked[index]||footStep[index]>0){receptionPlantSequence=-1;return captured;} // déjà tenu ou en train de se replacer
-            if(receptionPlantSequence!=actor.actionSequence){receptionPlantSequence=actor.actionSequence;receptionPlant=captured;}
-            var drift=Vector3.ProjectOnPlane(captured-receptionPlant,Vector3.up);
-            float reach=ReceptionPlantReach*transform.localScale.y;
-            if(drift.magnitude>reach)receptionPlant=captured-drift.normalized*reach;
-            return receptionPlant;
+            string side=Sides[index];var foot=Limb(side).foot;float scale=transform.localScale.y;
+            if(!receptionPlantHeld){
+                receptionPlantHeld=true;receptionPlantGrounded=previousFeet[index].y<FootContactHeight*scale&&initialized;
+                receptionPlant=receptionPlantGrounded?previousFeet[index]:foot.position;
+            }
+            var drift=Vector3.ProjectOnPlane(foot.position-receptionPlant,Vector3.up);
+            if(receptionPlantGrounded&&drift.magnitude>ReceptionPlantReach*scale)receptionPlant+=drift-drift.normalized*(ReceptionPlantReach*scale);
+            float hold=receptionPlantGrounded?1:landing;
+            var rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),flat);
+            var center=rotation*new Vector3(0,.02f,.075f);
+            float extent=Mathf.Abs((rotation*Vector3.right).y)*.057f+Mathf.Abs((rotation*Vector3.up).y)*.085f+Mathf.Abs((rotation*Vector3.forward).y)*.145f;
+            var plant=receptionPlant;plant.y=.01f-(center.y-extent)*scale;
+            SolveLeg(side,Vector3.Lerp(foot.position,plant,hold));foot.rotation=rotation;
+            if(hold>.999f){receptionPlantGrounded=true;footStep[index]=0;footLocked[index]=true;footLockWeight[index]=1;footLockPoint[index]=receptionPlant;}
         }
         void MecanimBodyReceptionContact(Actor actor,float remaining,bool reset)
         {

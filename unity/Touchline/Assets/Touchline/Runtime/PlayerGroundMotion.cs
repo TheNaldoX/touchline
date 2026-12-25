@@ -36,9 +36,22 @@ namespace Touchline
                 for(int i=0;i<skeleton.Length;i++){skeleton[i].localPosition=Vector3.Lerp(skeleton[i].localPosition,capturedSlideBasePositions[i],release);skeleton[i].localRotation=Quaternion.Slerp(skeleton[i].localRotation,capturedSlideBaseRotations[i],release);}
                 KeepBootsAbovePitch(transform.forward,true);
             }
+            SettleSlideImpact(actor,elapsed);
             if(!slideHasEntryPose||capturedSlidePositions==null||elapsed>=.15f)return;
             float blend=Mathf.SmoothStep(0,1,elapsed/.15f); // seconds: the existing slide entry, before accepted impact.
             for(int i=0;i<skeleton.Length;i++)skeleton[i].localPosition=Vector3.Lerp(capturedSlidePositions[i],skeleton[i].localPosition,blend);
+        }
+        // Dernier écart entre la chaussure engagée et l'impact enregistré (portée de jambe, bornes de la pose, semelle relevée au-dessus de la pelouse) :
+        // le bassin l'absorbe autour de l'impact, la jambe garde sa pose.
+        void SettleSlideImpact(Actor actor,float elapsed)
+        {
+            const float Before=.15f,After=.18f,MaximumShift=.20f; // s, s, m
+            float gap=elapsed-MatchSimulation.SlidingDuelContact;
+            float weight=1-Mathf.SmoothStep(0,1,gap<0?-gap/Before:gap/After);if(weight<=0)return;
+            var point=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
+            var residual=Vector3.ProjectOnPlane(point-BootContactPosition(actor.diveSide>=0),Vector3.up);
+            if(residual.magnitude>MaximumShift)return; // impact hors de portée : ne pas traîner le corps
+            body.position+=residual*weight;
         }
         // Called before PlayerView replaces the outgoing skeleton. Its existing
         // transitionPose/body snapshot remains valid through this slide action.
