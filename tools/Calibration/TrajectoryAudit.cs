@@ -24,7 +24,7 @@ namespace Touchline.Analysis
         public readonly Dictionary<string,int> count=new Dictionary<string,int>();public readonly Dictionary<string,List<string>> examples=new Dictionary<string,List<string>>();
         public readonly Dictionary<string,List<float>> values=new Dictionary<string,List<float>>();
         readonly MatchSimulation sim;readonly uint seed;readonly string fixture;
-        readonly Point[] last=new Point[22],lastV=new Point[22];readonly float[] lastA=new float[22];readonly string[] lastAction=new string[22],lastId=new string[22];readonly float[,] overlap=new float[22,22];
+        readonly Point[] last=new Point[22],lastV=new Point[22];readonly float[] lastA=new float[22],lastRaw=new float[22];readonly string[] lastAction=new string[22],lastId=new string[22];readonly float[,] overlap=new float[22,22];
         readonly float[] spin=new float[22],spinStart=new float[22];
         readonly Pump[] raw=new Pump[22];
         public long rawPump,nearPump;
@@ -61,7 +61,7 @@ namespace Touchline.Analysis
                     if(Point.Distance(a.previous,last[i])>.001f)Hit("position précédente discontinue","slot "+i+" phase "+m.phase,m);
                     var acc=(a.velocity-lastV[i]).Length/Dt;if(acc>MaxAcceleration)Hit("vitesse qui saute ("+a.action+(a.action=="run"?"/"+a.intent+(open?"":"/"+m.phase):"")+")",$"slot {i} {lastV[i].Length:0.0} -> {a.velocity.Length:0.0} m/s, avant {lastAction[i]}",m);
                     if(Math.Abs(d.Length/Dt-a.velocity.Length)>2.5f)Hit("déplacement sans vitesse ("+a.action+")",$"slot {i} déplacé à {speed:0.0} m/s, vitesse {a.velocity.Length:0.0}",m);
-                    float turn=Deg(a.angle-lastA[i]);if(Math.Abs(turn)>SnapTurn)Hit("pivot instantané ("+a.action+(m.clock-phaseStart<1&&lastPhase!="play"&&lastPhase!=""?", reprise "+lastPhase:", en jeu")+")",$"slot {i} {turn:0} ° avant {lastAction[i]}",m);
+                    float turn=Deg(a.angle-(a.action=="run"||a.action=="idle"?lastRaw[i]:lastA[i]));if(Math.Abs(turn)>SnapTurn)Hit("pivot instantané ("+a.action+(m.clock-phaseStart<1&&lastPhase!="play"&&lastPhase!=""?", reprise "+lastPhase:", en jeu")+")",$"slot {i} {turn:0} ° avant {lastAction[i]}",m);
                     if(open&&Math.Abs(a.position.x)>52.6f)Hit("joueur hors terrain","slot "+i,m);
                     // toupie : plus d'un tour complet dans le même sens sous 2 m/s
                     if(a.velocity.Length<2&&Math.Abs(turn)>2&&(spin[i]==0||Math.Sign(turn)==Math.Sign(spin[i]))){if(spin[i]==0)spinStart[i]=m.clock;spin[i]+=turn;if(Math.Abs(spin[i])>330){Hit("toupie ("+(open?"en jeu":m.phase)+", "+a.intent+")",$"slot {i} {spin[i]:0} ° en {m.clock-spinStart[i]:0.0} s, {a.action}/{a.intent}",m);spin[i]=0;}}else spin[i]=0;
@@ -87,7 +87,7 @@ namespace Touchline.Analysis
                 }
             }
             if(open)for(int i=0;i<22;i++){var a=m.actors[i];if(a.slot==0||a.sentOff)continue;raw[i]??=new Pump();if(raw[i].Sample(a.velocity.Length,m.clock,a.intent)){rawPump++;if(Point.Distance(a.position,b.position)<14)nearPump++;}}
-            for(int i=0;i<22;i++){var a=m.actors[i];last[i]=a.position;lastV[i]=a.velocity;lastA[i]=sim.RestartLookPoint(a,out var look)?(float)Math.Atan2(look.x-a.position.x,look.z-a.position.z):a.angle;lastAction[i]=a.action;lastId[i]=a.id;}
+            for(int i=0;i<22;i++){var a=m.actors[i];last[i]=a.position;lastV[i]=a.velocity;lastRaw[i]=a.angle;lastA[i]=sim.RestartLookPoint(a,out var look)?(float)Math.Atan2(look.x-a.position.x,look.z-a.position.z):a.angle;lastAction[i]=a.action;lastId[i]=a.id;}
             lastBall=b.position;have=true;
         }
     }
