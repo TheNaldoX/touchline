@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.SimulatedDuelContactTests.ActualMatchTacklesMeetTheirBallAtTheRecordedImpact(15838)
+  msg: Contact boot distance 0.1092222 m (slide/sliding-duel) seed 15838 Expected: less than 0.00999999978f But was: 0.109222166f
+  at: at Touchline.Tests.SimulatedDuelContactTests.ActualMatchTacklesMeetTheirBallAtTheRecordedImpact (System.UInt32 seed) [0x @EditMode/SimulatedDuelContactTests.cs:50
