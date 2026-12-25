@@ -54,6 +54,7 @@ namespace Touchline
             var (listPane,detailPane)=KitMasterDetail(page,"calendar-columns");listPane.parent.AddToClassList("md-panes");
             rencontres=new VisualElement();rencontres.AddToClassList("md-fill");listPane.Add(rencontres);
             var sideScroll=Scroll(detailPane??listPane);sideScroll.name="calendar-side";sideScroll.AddToClassList("md-fill");side=sideScroll;
+            if(root.ClassListContains("narrow"))sideScroll.verticalScrollerVisibility=ScrollerVisibility.Hidden; // la barre prendrait la largeur d'une case
             var prepScroll=Scroll(page);prepScroll.name="calendar-prep";prepScroll.AddToClassList("md-fill");prep=prepScroll;CalendarPreparation(prepScroll);
 
             filters=Row(rencontres,"md-filters");var choices=new List<string>{"Mon club"};choices.AddRange(Career.world.divisions.Select(d=>d.id));choices.AddRange(Career.world.cups.Select(c=>c.id));choices=choices.Distinct().ToList();if(!choices.Contains(calendarCompetition))calendarCompetition="Mon club";

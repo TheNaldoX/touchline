@@ -51,3 +51,9 @@ Le contrôle de non-régression des films d'audit reste en échec tant qu'ils ex
 - Baseline : 189 exceptions ramenées à 57 (132 devenues obsolètes), aucune ajoutée.
 - Faux positif de l'audit corrigé : un texte tenant sur une ligne à l'arrondi près (« Aucun », « Match ») était compté tronqué.
 - Correctifs à vérifier au prochain film : tous les bandeaux d'onglets remontent dans l'en-tête en paysage (un sous-niveau ne remplace plus le niveau principal) ; titre et outils sur une ligne pour « Tous les menus » et la négociation ; résumés de liste masqués sur écran bas ; cibles du direct à 70 en paysage ; calendrier plié (actions sur la ligne des filtres, cases de 58) ; onglets de l'histoire du club sur une ligne en plié.
+
+## ui-audit-7 (2d5c6f6a), second passage, non encore filmé
+
+- 9 régressions (4 en plié, 5 sur téléphone, 0 en déplié) et 21 exceptions obsolètes. Aucune exception ajoutée.
+- Correctifs à vérifier au prochain film : largeur minimale de 48 dp des boutons en écran bas ; dock et « Noms » du direct à 70 unités ; marges réduites en écran bas ; négociation sur toute la hauteur ; calendrier plié sur toute la largeur, sans barre de défilement ; recherche et filtres de la formation sur une ligne à l'écran étroit.
+- Baseline : 57 exceptions ramenées à 29. 21 étaient obsolètes au film ; 7 autres sont retirées par anticipation (Effectif, Mercato et Match terminé en paysage, négociation en Fold plié paysage) : le film doit le confirmer.
