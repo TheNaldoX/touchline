@@ -1,0 +1,6 @@
+compile=skipped
+tests=non lancés
+cache_exact_hit=true
+duree_s=61
+commit=9e9ab4b
+erreurs_cs=0
