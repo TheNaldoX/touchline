@@ -1,0 +1,33 @@
+plie	Calendrier	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Marseille », « Tous »
+plie	Effectif	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « ↑ » 40×49, « ☆ » 40×49, « ☆ » 40×49, « ☆ » 40×49
+plie	Centre de formation	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « Prêts » 45×48, « ☆ » 40×49, « ☆ » 40×48, « ☆ » 40×49
+plie	Centre de formation > Aperçu	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Prêts » 45×48
+plie	Centre de formation > Prêts	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Prêts » 45×48
+plie	Centre de formation > Encadrement	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Prêts » 45×48
+plie	Équipes	tactile	majeur	10 cible(s) < 48 dp (réels), ex. « U19 » 40×48, « ☆ » 40×49, « ☆ » 40×49, « ☆ » 40×48
+plie	Mercato	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Suivis » 46×48, « ☆ » 40×48, « ☆ » 40×49, « ☆ » 40×49
+plie	Mercato > Suivis	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Suivis » 46×48
+plie	Mercato > Observation	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Suivis » 46×48
+plie	Mercato > Dossiers	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Suivis » 46×48
+plie	Finances & partenaires	tactile	mineur	1 cible(s) < 48 dp (réels), ex. #.unity-base-field.unity-base-field--no-label 267×40
+plie	Direction	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 38×48
+plie	Direction > Stade et revenus	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 38×48
+plie	Direction > Supporteurs	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 38×48
+plie	Direction > Club	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 38×48
+plie	Sélection	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Poste » 46×48, « Liste » 46×48, « Tournoi » 46×48
+plie	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 38 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+plie	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+pliepaysage	Effectif	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Tous les postes »
+pliepaysage	Mercato > Observation	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Missions » 66×34, « Rapports » 67×34, « Détection » 70×34
+pliepaysage	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 47 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+pliepaysage	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+plie	Match en direct (pause)	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 70×37
+plie	Match > Consignes rapides	tactile	majeur	17 cible(s) < 48 dp (réels), ex. « Fermer » 70×42, « Composition et rôles » 309×42, « Mesuré » 93×42, « Normal » 93×42
+plie	Match > Banc	tactile	majeur	23 cible(s) < 48 dp (réels), ex. « Fermer » 70×40, « de Lange / 100 % » 78×40, « Emerson / 100 % » 78×40, « Aguerd / 100 % » 78×40
+plie	Match > Régie	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Signaler un problème », « Reprendre le match »
+plie	Match > Régie	tactile	majeur	6 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Éloigner » 76×37, « Rapprocher » 97×37, #match-tactical-overlay.unity-base-field.unity-toggle 274×40
+plie	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 70×37, « Copier le diagnostic » 144×37, « Reprendre » 101×37
+pliepaysage	Match > Consignes rapides	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Fermer » 59×34, « Composition et rôles » 231×34, « Mesuré » 69×35, « Normal » 69×35
+pliepaysage	Match > Banc	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 59×33, « Revoir la tactique » 184×34, « Reprendre le match » 184×33
+pliepaysage	Match > Régie	tactile	mineur	3 cible(s) < 48 dp (réels), ex. #match-camera-choice.unity-base-field.unity-base-popup-field 508×37, #match-live-speed.unity-base-field.unity-base-popup-field 508×37, #match-player-names.unity-base-field.unity-base-popup-field 508×37
+plie	Match terminé (analyse)	tactile	majeur	12 cible(s) < 48 dp (réels), ex. « ×1 » 40×40, « Noms : ballon » 82×40, « Passer » 47×40, « Prudente » 106×40
