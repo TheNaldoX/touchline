@@ -1,0 +1,31 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+telpaysage|Accueil|tronque|1
+telpaysage|Centre de formation|chrome|1
+telpaysage|Centre de gestion|chrome|1
+telpaysage|Crédits photos|anglais|1
+telpaysage|Effectif|tactile|1
+telpaysage|Finances & partenaires|tronque|1
+telpaysage|Histoire du club > Records|tronque|1
+telpaysage|Match > Banc|tactile|1
+telpaysage|Match > Consignes rapides|tactile|1
+telpaysage|Match > Régie|tactile|1
+telpaysage|Match en direct (pause)|tactile|1
+telpaysage|Match terminé (analyse)|tactile|1
+telpaysage|Mercato|tactile|1
+telpaysage|Négociation de transfert|chrome|1
+telpaysage|Négociation de transfert|contenu|1
+telpaysage|Staff & délégation|chrome|1
+telpaysage|Statistiques|chrome|1
+telpaysage|Succès|tronque|1
+telpaysage|Vie du match|chrome|1
+telpaysage|Équipes|chrome|1
+telportrait|Calendrier|chrome|1
+telportrait|Centre de formation|chrome|1
+telportrait|Crédits photos|anglais|1
+telportrait|Finances & partenaires > Billetterie|tronque|1
+telportrait|Finances & partenaires > Comptabilité|tronque|1
+telportrait|Histoire du club > Entraîneur|chrome|1
+telportrait|Histoire du club > Records|tronque|1
+telportrait|Match > Banc|chrome|1
+telportrait|Match > Consignes rapides|chrome|1
+telportrait|Négociation de transfert|chrome|1
