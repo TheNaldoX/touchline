@@ -1,0 +1,2 @@
+regard, écart tête-ballon (°, joueurs de champ à moins de 35 m) : moyenne 26.92 · médiane 12.62 · p95 94.33 · max 177.30 (n=2122)
+vitesse de la tête (°/s) : moyenne 64.09 · médiane 38.47 · p95 211.64 · max 431.27 (n=2122)
