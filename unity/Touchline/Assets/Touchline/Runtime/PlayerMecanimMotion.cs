@@ -381,8 +381,8 @@ namespace Touchline
             // neither pull on their legs nor survive into the recovery.
             // At exact zero progress a reception still owns the outgoing
             // standing anchors; release them only as cushioning actually starts.
-            bool contactSupports=actor.action=="slide"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel||actor.action=="control"&&actor.actionKind=="control-foot"&&remaining<.3f-.00001f||MatchSimulation.IsBodyControl(actor)&&remaining<MatchSimulation.BodyControlDuration(actor.actionKind)-.00001f;
-            footContactOwned=!reset&&(contactSupports||capturedContactSupports);footHandoffEntry=!reset&&contactSupports&&!capturedContactSupports&&(actor.action=="control"&&actor.actionKind=="control-foot"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel);
+            bool contactSupports=actor.action=="slide"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel||MatchSimulation.IsBodyControl(actor)&&remaining<MatchSimulation.BodyControlDuration(actor.actionKind)-.00001f;
+            footContactOwned=!reset&&(contactSupports||capturedContactSupports);footHandoffEntry=!reset&&contactSupports&&!capturedContactSupports&&actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel;
             MecanimFootLock(dt,reset||contactSupports||capturedContactSupports);
             capturedContactSupports=contactSupports;
             MecanimStandingSupport(actor,poseSpeed,dt,reset);
@@ -430,6 +430,7 @@ namespace Touchline
         }
         // Côté (étiquette du maillage) du pied de frappe du geste capturé en cours ; pour les tests de contact.
         public bool KickingFootIsRigLeft=>HumanSidesSwapped?!leftFootedNow:leftFootedNow;
+        const float PassFollowSpeed=6f,PassFollowReach=.45f; // m/s, m : accompagnement du ballon après l'impact
         void MecanimPassContact(Actor actor,float remaining)
         {
             // Older saved actions may have no contact metadata; leave their capture untouched.
@@ -449,6 +450,9 @@ namespace Touchline
             bool rigLeft=KickingFootIsRigLeft;
             var foot=Limb(rigLeft?"L":"R").foot;
             var ball=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
+            // Après l'impact le pied accompagne le ballon au lieu de rester sur le point de contact pendant que le ballon file (il semblait partir seul).
+            var departure=Vector3.ProjectOnPlane(lastBallPosition-ball,Vector3.up);
+            if(elapsed>contact&&departure.sqrMagnitude>.0025f)ball+=Vector3.ClampMagnitude(departure,Mathf.Min((elapsed-contact)*PassFollowSpeed,PassFollowReach));
             if(Vector3.ProjectOnPlane(ball-transform.position,Vector3.up).sqrMagnitude<minBallOffset*minBallOffset)return;
             bool personal=strike||mecanimActionKey==CapturedInsidePass;
             if(personal){

@@ -32,7 +32,9 @@ namespace Touchline
             foot.rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);
             var rotation=foot.rotation;
             var correction=Vector3.ClampMagnitude(renderedBall-BootContactPosition(receivingLeft),MaximumCorrection);
-            SolveLeg(receivingLeft?"L":"R",foot.position+correction*weight);
+            // Le pied se lève pour rejoindre le ballon au lieu de traîner sur la pelouse ; nul à l'instant où il le touche.
+            float lift=elapsed<Approach?Mathf.Sin(elapsed/Approach*Mathf.PI)*Mathf.Min(.08f,correction.magnitude*.3f):0;
+            SolveLeg(receivingLeft?"L":"R",foot.position+correction*weight+Vector3.up*lift);
             foot.rotation=rotation;
             // The recording may lift the opposite leg. Retarget that leg as
             // the support when the real ball arrives on the other side.
@@ -40,11 +42,24 @@ namespace Touchline
             var supportRotation=Quaternion.Slerp(support.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);
             var center=supportRotation*new Vector3(0,.02f,.075f);
             float extent=Mathf.Abs((supportRotation*Vector3.right).y)*.057f+Mathf.Abs((supportRotation*Vector3.up).y)*.085f+Mathf.Abs((supportRotation*Vector3.forward).y)*.145f;
-            var plant=transform.TransformPoint(new Vector3(receivingLeft?-.17f:.17f,0,0));
+            // Appui posé là où il se trouve (verrou des pieds) : il ne glisse pas vers une place idéale sous le bassin. Pied levé par la capture : posé à sa verticale.
+            var plant=ReceptionPlant(actor,support.position);
             plant.y=.01f-(center.y-extent)*transform.localScale.y;
             SolveLeg(receivingLeft?"R":"L",Vector3.Lerp(support.position,plant,weight));
             support.rotation=supportRotation;
             KeepBootsAbovePitch(transform.forward,true);
+        }
+        Vector3 receptionPlant;int receptionPlantSequence=-1;
+        const float ReceptionPlantReach=.45f; // m : écart maximal entre l'appui tenu et la capture
+        Vector3 ReceptionPlant(Actor actor,Vector3 captured)
+        {
+            int index=receivingLeft?1:0;
+            if(footLocked[index]||footStep[index]>0){receptionPlantSequence=-1;return captured;} // déjà tenu ou en train de se replacer
+            if(receptionPlantSequence!=actor.actionSequence){receptionPlantSequence=actor.actionSequence;receptionPlant=captured;}
+            var drift=Vector3.ProjectOnPlane(captured-receptionPlant,Vector3.up);
+            float reach=ReceptionPlantReach*transform.localScale.y;
+            if(drift.magnitude>reach)receptionPlant=captured-drift.normalized*reach;
+            return receptionPlant;
         }
         void MecanimBodyReceptionContact(Actor actor,float remaining,bool reset)
         {
