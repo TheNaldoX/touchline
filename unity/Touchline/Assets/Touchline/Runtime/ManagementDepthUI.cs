@@ -36,7 +36,7 @@ namespace Touchline
         {
             if(tab==lockerTab)return;
             RememberScrolls(ScrollPageKey,ScrollFormat);lockerTab=tab;stableOrder.Forget();
-            foreach(var b in content.Q("locker-tabs").Query<Button>().ToList())b.EnableInClassList("active",b.name=="locker-tab-"+tab);
+            foreach(var b in root.Q("locker-tabs").Query<Button>().ToList())b.EnableInClassList("active",b.name=="locker-tab-"+tab);
             FillLockerTab();builtScrollKey=ScrollPageKey;RestoreScrolls(builtScrollKey);
         }
         void FillLockerTab()

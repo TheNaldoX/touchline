@@ -102,7 +102,7 @@ namespace Touchline
         Action AcademyPlayersTab(VisualElement panel)
         {
             bool narrow=root.ClassListContains("narrow");
-            var header=new VisualElement();header.AddToClassList("sq-header");panel.Add(header);
+            var header=new VisualElement();header.AddToClassList("sq-header");header.AddToClassList("ac-header");panel.Add(header);
             var tools=Row(header,"sq-tools");
             var searchField=new TextField{value=academySearch,name="academy-search",tooltip="Rechercher un joueur, avec ou sans accents"};searchField.textEdition.placeholder="Rechercher un joueur";searchField.AddToClassList("sq-search");tools.Add(searchField);
             var filters=Row(header,"sq-filters");

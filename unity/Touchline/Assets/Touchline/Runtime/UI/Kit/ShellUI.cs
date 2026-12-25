@@ -31,6 +31,8 @@ namespace Touchline
             var nav=new VisualElement();nav.AddToClassList("kit-nav");
             if(shellPlan.rail){shell.Add(nav);shell.Add(shellMain);}else{shell.Add(shellMain);shell.Add(nav);}
             var header=new VisualElement();header.AddToClassList("kit-header");shellMain.Add(header);ShellHeader(header);
+            // Cibles de 48 dp en plié et en paysage (Kit.uss). La Tactique et le direct gardent leurs tailles propres.
+            root.EnableInClassList("big-touch",!live&&page!="Tactique");
             content=new VisualElement();content.AddToClassList("content");shellMain.Add(content);
             ShellNavigation(nav);
         }
@@ -49,10 +51,22 @@ namespace Touchline
             var copy=new VisualElement();copy.AddToClassList("kit-title");header.Add(copy);
             var title=Text(copy,MenuCatalog.Label(page),"kit-title-text");title.name="page-title";FitTitle(title);
             Text(copy,!shellPlan.rail?Career.Date.ToString("ddd d MMM",French):page=="Club"?HomeDateLine(Career.NextFixture()):Career.Date.ToString("dddd d MMMM yyyy",French)+" · "+Own.name,"kit-title-meta").AddToClassList("date-label");
+            if(shellPlan.rail&&shellPlan.shortHeight&&page!="Tactique"&&page!="Match"){
+                var slot=new VisualElement();slot.AddToClassList("kit-header-tabs");header.Add(slot);
+                header.schedule.Execute(()=>HoistTabs(slot,copy)).Every(50);
+            }
             KitIconButton(header,"search",GlobalSearch,"header-search","Chercher un joueur, un club ou un menu");
             if(!shellPlan.rail){int unread=Career.life.messages.Count(m=>!m.read);var inbox=KitIconButton(header,"Messages",()=>Navigate("Messages"),"manager-nav-Messages",unread+" message(s) non lu(s)");inbox.EnableInClassList("active",page=="Messages");inbox.EnableInClassList("unread-nav",unread>0);KitCount(inbox,unread);}
             // L'action principale dit ce qu'elle fait : un jour de match, « Continuer » ne pouvait que refuser d'avancer.
             var (label,action)=NextStep();var go=Button(header,label,action);go.AddToClassList("primary");go.AddToClassList("kit-continue");go.name="manager-continue";go.tooltip="Avancer d’un jour, ou ouvrir la rencontre à disputer aujourd’hui.";
+        }
+        // Écrans bas : le premier bandeau d'onglets de la page remplace le titre dans l'en-tête (le menu latéral dit déjà où l'on est).
+        // Une page qui reconstruit ses onglets dans le contenu les voit remonter à la place des anciens.
+        void HoistTabs(VisualElement slot,VisualElement title)
+        {
+            if(content==null||slot.panel==null)return;
+            var strip=content.Q<ScrollView>(className:"tl-tabs");if(strip==null)return;
+            slot.Clear();slot.Add(strip);title.style.display=DisplayStyle.None;
         }
         const string ContinueLabel="Continuer  →";
         const float MinTitleSize=13f; // unités UI : au-dessus du texte minimal de 12
@@ -78,6 +92,7 @@ namespace Touchline
         // Titre déjà affiché par la coquille : on libère la ligne en tête de contenu.
         void HideRepeatedTitle()
         {
+            var header=shellMain?.Q(className:"kit-header");var slot=header?.Q(className:"kit-header-tabs");if(slot!=null)HoistTabs(slot,header.Q(className:"kit-title"));
             var heading=content.Q<Label>(className:"heading");if(heading==null||page=="Match"||!PageTitles.Repeats(MenuCatalog.Label(page),heading.text))return;
             heading.style.display=DisplayStyle.None;var row=heading.parent;
             if(row!=null&&row!=content&&row.ClassListContains("row")&&row.childCount==1)row.style.display=DisplayStyle.None;

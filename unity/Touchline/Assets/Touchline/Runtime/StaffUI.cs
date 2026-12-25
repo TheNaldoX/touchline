@@ -25,7 +25,7 @@ namespace Touchline
         {
             if(tab==staffTab)return;
             RememberScrolls(ScrollPageKey,ScrollFormat);staffTab=tab;
-            foreach(var b in content.Q("staff-tabs").Query<Button>().ToList())b.EnableInClassList("active",b.name=="staff-tab-"+tab);
+            foreach(var b in root.Q("staff-tabs").Query<Button>().ToList())b.EnableInClassList("active",b.name=="staff-tab-"+tab);
             FillStaffTab();builtScrollKey=ScrollPageKey;RestoreScrolls(builtScrollKey);
         }
         void FillStaffTab()
@@ -50,18 +50,26 @@ namespace Touchline
                 var row=ListItem(s,StaffRole(role),vacant?"Poste vacant":member.name,()=>SelectStaffPost(target),vacant?ToneOrange:ToneLime,name:"staff-post-"+role);
                 row.EnableInClassList("selected",detail!=null&&role==staffRole);
             }
-            if(detail!=null)StaffPostPanel(detail,staffRole);
+            if(detail!=null){
+                // Deux volets : le poste choisi sous la liste des postes, les candidats sur toute la hauteur de droite.
+                var holder=new VisualElement{name="staff-holder-host"};holder.style.flexShrink=0;list.Add(holder);
+                StaffHolder(holder,staffRole);StaffCandidates(detail,staffRole);
+            }
         }
         void SelectStaffPost(string role)
         {
             staffRole=role;var detail=content.Q("staff-workspace-detail");
             if(detail==null){var panel=Modal(StaffRole(role));panel.name="staff-post-sheet";panel.AddToClassList("lk-sheet");StaffPostPanel(panel,role);return;}
             foreach(var row in content.Q("staff-posts").Query<Button>(className:"tl-item").ToList())row.EnableInClassList("selected",row.name=="staff-post-"+role);
-            detail.Clear();StaffPostPanel(detail,role);
+            var host=content.Q("staff-holder-host");host.Clear();StaffHolder(host,role);detail.Clear();StaffCandidates(detail,role);
         }
         void StaffPostPanel(VisualElement parent,string role)
         {
             var panel=new VisualElement{name="staff-post-detail"};panel.AddToClassList("lk-post");parent.Add(panel);
+            StaffHolder(panel,role);StaffCandidates(panel,role);
+        }
+        void StaffHolder(VisualElement panel,string role)
+        {
             var member=Career.Staff(role);var holder=Card(panel,"lk-holder");holder.name="staff-holder";
             if(member.wage>0){
                 Text(holder,member.name+" · "+Money(Core.Career.MonthlySalary(member.wage))+" / mois","section-title");Text(holder,StaffSkills(member),"footnote");
@@ -75,7 +83,6 @@ namespace Touchline
                 if(Career.StaffTrainingInProgress)Text(holder,Career.StaffTrainingStatus(),"footnote");
                 if(member.until>Career.life.day&&member.until<=Career.life.day+45)Text(holder,"Contrat jusqu’au "+Core.Career.Epoch.AddDays(member.until).ToString("dd/MM/yyyy")+" : renouvelez-le pour éviter l’interruption du programme.","notice");
             }else Text(holder,"Poste vacant : embauchez un responsable pour réactiver ses délégations.","notice");
-            StaffCandidates(panel,role);
         }
         List<StaffMember> CandidatesFor(string role)=>Career.staffMarket.Where(m=>m.role==role&&!Career.life.staff.members.Any(x=>x.id==m.id)&&m.name.IndexOf(staffSearch,StringComparison.OrdinalIgnoreCase)>=0&&(staffFilter=="Tous"||staffFilter=="Libres"&&m.club==null||staffFilter=="Sous contrat"&&m.club!=null||staffFilter=="Réels"&&!m.fictional)).OrderBy(m=>m.fictional).ThenByDescending(m=>m.tactics).ToList();
         void StaffCandidates(VisualElement panel,string role)

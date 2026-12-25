@@ -35,10 +35,10 @@ namespace Touchline
         void PhotoCreditsScreen()
         {
             var index=PhotoArchive.Index;var panel=Modal("Crédits des photos");panel.name="photo-credits";var s=Scroll(panel);
-            Text(s,"Photos de joueurs, de stades et de villes : Wikimedia Commons, licences libres (CC0, domaine public, CC BY, CC BY-SA). Données : Wikidata (CC0). Les images sont redimensionnées et recadrées.","muted");
+            Text(s,"Photos de joueurs, de stades et de villes : Wikimedia Commons, licences libres (CC0, domaine public, CC BY, CC BY-SA). Données dans le domaine public (CC0). Les images sont redimensionnées et recadrées.","muted");
             Text(s,index.Count==0?"Aucune photo dans cette version.":index.CountOf(PhotoEntry.PlayerKind)+" joueurs, "+index.CountOf(PhotoEntry.StadiumKind)+" stades, "+index.CountOf(PhotoEntry.CityKind)+" villes.","section-title").name="photo-credits-count";
             if(index.Count==0)return;
-            var search=new TextField("Rechercher un auteur, un fichier, un lieu ou une licence"){name="photo-credits-search"};s.Add(search);
+            var search=new TextField("Rechercher un auteur, un lieu ou une licence"){name="photo-credits-search"};s.Add(search);
             var list=new VisualElement{name="photo-credits-list"};s.Add(list);var pager=Row(s,"photo-credits-pager");
             int page=0;List<PhotoEntry> items=null;
             void Fill()
@@ -48,7 +48,8 @@ namespace Touchline
                 foreach(var e in items.Skip(page*PhotoCreditPage).Take(PhotoCreditPage))
                 {
                     var row=new VisualElement();row.AddToClassList("photo-credit-row");list.Add(row);
-                    Text(row,(e.label!=null?e.label+" · ":"")+e.title,"body-text");Text(row,e.author+" · "+e.license,"muted");
+                    // Attribution : sujet, auteur et licence ; le nom du fichier source et les adresses restent dans docs/PHOTO_CREDITS.md.
+                    Text(row,!string.IsNullOrEmpty(e.label)?e.label:e.kind==PhotoEntry.PlayerKind?Database.Find(e.key)?.name??"Joueur":"Photo","body-text");Text(row,"Auteur : "+System.Text.RegularExpressions.Regex.Replace(e.author??"",@"\s*\(?https?://\S+","").Trim()+" · Licence "+e.license,"muted");
                 }
                 if(items.Count==0)Text(list,"Aucune photo ne correspond.","muted");
                 Button(pager,"Précédent",()=>{page--;Fill();}).SetEnabled(page>0);Text(pager,(page+1)+" / "+pages,"body-text");Button(pager,"Suivant",()=>{page++;Fill();}).SetEnabled(page<pages-1);

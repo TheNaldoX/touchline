@@ -17,7 +17,7 @@ namespace Touchline
         void ClubHistoryPage()
         {
             var page=CareerPageRoot("story-workspace");var book=Career.RecordBook(Career.club);var room=Career.TrophyRoom(Career.club);var story=Career.Story;
-            Text(page,ClubName(Career.club)+" · "+Career.world.year+" / "+(Career.world.year+1),"muted");
+            if(!shellPlan.rail)Text(page,ClubName(Career.club)+" · "+Career.world.year+" / "+(Career.world.year+1),"muted");
             StatStrip(page,"story-stats",("Trophées",room.Sum(t=>t.years.Count).ToString(),ToneLime),("Saisons",book.seasons.Count.ToString(),null),("Légendes",Career.ClubLegends(Career.club,99).Count.ToString(),ToneBlue),("Vos titres",story.managerHonours.Count.ToString(),ToneViolet));
             CareerTabs(page,StoryTabs,storyTab,k=>storyTab=k,(zone,key)=>{
                 var s=Scroll(zone);s.name="story-"+key;var (main,aside)=SplitColumns(s,"story-columns");
