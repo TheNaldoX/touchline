@@ -48,7 +48,7 @@ namespace Touchline.Core
             point=default;var m=State;if(!RestartPostureEnabled||m.restart<=0||p.sentOff||p.action!="run"&&p.action!="idle")return false;
             bool kickoff=m.phase=="kickoff"||m.phase=="goal";
             bool taker=kickoff?p==KickoffTaker(m.restartSide):p.id==m.restartTaker;
-            if(!taker||Point.Distance(p.position,m.ball.position)>=RestartTurnRange)return false;
+            if(!taker||Point.Distance(p.position,kickoff?new Point():m.ball.position)>=RestartTurnRange)return false; // après un but le ballon est encore dans le filet
             point=RestartAim(p);return true;
         }
         // Places de l'arrêt de jeu, écartées d'au moins RestartSpacing le long de la largeur (la profondeur, donc le hors-jeu, ne change pas).
