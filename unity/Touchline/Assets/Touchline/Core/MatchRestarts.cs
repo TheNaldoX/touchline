@@ -108,7 +108,7 @@ namespace Touchline.Core
                 }
                 if(m.restartWall.Contains(p.id)&&Point.Distance(p.position,q)>.3f)ready=false;
             }
-            if(RestartPostureEnabled)ResolvePlayerContacts();
+            SeparateDuringRestart(taker);
             if(m.restart<.11f&&!ready)m.restart=.2f;
         }
         void RestartKick()
