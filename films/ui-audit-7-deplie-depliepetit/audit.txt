@@ -1,3 +1,3 @@
 Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
-ÉCHEC : audit d'ergonomie : 6 régression(s), 12 exception(s) obsolète(s) (voir ui-audit-report.md)
+ÉCHEC : audit d'ergonomie : 0 régression(s), 7 exception(s) obsolète(s) (voir ui-audit-report.md)
 
