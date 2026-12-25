@@ -1,0 +1,80 @@
+using System;
+
+namespace Touchline.Core
+{
+    // Tenue des joueurs pendant un arrêt de jeu (mesure : tools/Calibration --trajectory, voir docs/QA_MATCH_COMPLET.md). Aucun tirage du générateur.
+    // Avant : le tireur gardait l'orientation de sa course d'approche et pivotait d'un coup (jusqu'à 180 °) en frappant ou en lançant ;
+    // plusieurs joueurs recevaient la même place et restaient l'un dans l'autre pendant tout l'arrêt.
+    public sealed partial class MatchSimulation
+    {
+        public static bool RestartPostureEnabled=true;
+        const float RestartTurnRange=2f;     // m : le tireur s'oriente vers sa cible en arrivant sur le ballon
+        const float RestartIdleSpeed=1f;     // m/s : en dessous, un joueur en place regarde le ballon
+        public const float RestartSpacing=1.2f; // m : écart minimal entre deux places d'un arrêt de jeu
+        readonly Point[] restartSpots=new Point[22];
+
+        // Partenaire qui reçoit l'engagement : le plus proche du tireur, à plus de 2 m.
+        Actor KickoffSupport(Actor starter)
+        {
+            Actor support=null;float best=float.MaxValue;
+            foreach(var p in State.actors){if(p.sentOff||p.side!=starter.side||p==starter||p.slot==0)continue;float d=Point.Distance(p.position,starter.position);if(d>2&&d<best){support=p;best=d;}}
+            return support;
+        }
+        // Point que le tireur va viser, avec les mêmes critères que RestartKick (aperçu : le choix final reste celui du coup de pied).
+        Point RestartAim(Actor taker)
+        {
+            var m=State;int attack=Direction(taker.side);var goal=new Point(attack*52.5f,0);
+            if(m.phase=="kickoff"||m.phase=="goal")return KickoffSupport(taker)?.position??new Point();
+            if(m.phase=="penalty"||m.phase=="free-kick"&&!m.indirectRestart&&DirectFreeKick(taker))return goal;
+            if(m.phase=="corner"&&CornerPlan(taker.side)!="short")return CornerAim(taker);
+            if(m.phase=="free-kick"&&Routine(taker.side).freeKick=="cross"&&m.ball.position.x*attack>=20)return new Point(attack*43,0);
+            Actor target=null;float best=float.MinValue;float line=m.phase=="free-kick"?OffsideLine(taker.side)+.1f:float.MaxValue;
+            foreach(var a in m.actors){if(a.sentOff||GroundedAction(a)||a.side!=taker.side||a==taker||a.position.x*attack>line)continue;
+                float distance=Point.Distance(a.position,taker.position);if(distance<2)continue;
+                float score=(m.phase=="corner"?0:Space(a.position,1-taker.side)*.6f)-distance;if(score>best){best=score;target=a;}}
+            return target?.position??goal;
+        }
+        Point RestartLook(Actor p,Point look)
+        {
+            if(!RestartPostureEnabled||p.slot==0&&p.id!=State.restartTaker||p.action!="run"&&p.action!="idle")return look;
+            bool kickoff=State.phase=="kickoff"||State.phase=="goal";
+            bool taker=kickoff?p==KickoffTaker(State.restartSide):p.id==State.restartTaker;
+            if(taker&&Point.Distance(p.position,State.ball.position)<RestartTurnRange)return RestartAim(p)-p.position;
+            return p.velocity.Length<RestartIdleSpeed?State.ball.position-p.position:look;
+        }
+        // Places de l'arrêt de jeu, écartées d'au moins RestartSpacing le long de la largeur (la profondeur, donc le hors-jeu, ne change pas).
+        // Tireur, mur et gardiens gardent leur place ; un adversaire repoussé trop près du ballon garde la sienne.
+        void AssignRestartSpots(Actor taker)
+        {
+            var m=State;for(int i=0;i<m.actors.Length;i++)if(!m.actors[i].sentOff)restartSpots[i]=RestartPosition(m.actors[i],taker);
+            SpreadRestartSpots(taker,m.restartSide,m.phase=="throw-in"?2.2f:9.5f);
+        }
+        void SpreadRestartSpots(Actor taker,int side,float minimum)
+        {
+            var m=State;if(!RestartPostureEnabled)return;
+            for(int i=0;i<m.actors.Length;i++){
+                var p=m.actors[i];if(p.sentOff||p==taker||p.slot==0||m.restartWall.Contains(p.id))continue;
+                var origin=restartSpots[i];float centre=origin.z>0?-1:1; // vers l'axe d'abord : jamais hors du terrain
+                for(int attempt=0;attempt<=12;attempt++){
+                    var spot=new Point(origin.x,origin.z+(attempt+1)/2*RestartSpacing*(attempt%2==1?centre:-centre));
+                    if(Math.Abs(spot.z)>33||attempt>0&&p.side!=side&&Point.Distance(spot,m.ball.position)<minimum)continue;
+                    if(!RestartSpotFree(i,spot,taker))continue;
+                    restartSpots[i]=spot;break;
+                }
+            }
+        }
+        void AssignKickoffSpots(Actor taker,int side)
+        {
+            for(int i=0;i<State.actors.Length;i++)if(!State.actors[i].sentOff)restartSpots[i]=KickoffPosition(State.actors[i],taker,side);
+            SpreadRestartSpots(taker,side,9.2f);
+        }
+        // Libre par rapport aux places déjà fixées : numéros précédents, tireur, mur et gardiens.
+        bool RestartSpotFree(int index,Point spot,Actor taker)
+        {
+            var m=State;for(int j=0;j<m.actors.Length;j++){
+                var o=m.actors[j];if(j==index||o.sentOff||j>index&&o!=taker&&o.slot>0&&!m.restartWall.Contains(o.id))continue;
+                if(Point.Distance(restartSpots[j],spot)<RestartSpacing-.01f)return false;}
+            return true;
+        }
+    }
+}

@@ -94,7 +94,8 @@ namespace Touchline.Core
         {
             var m=State;if(m.phase=="kickoff"||m.phase=="goal"){MoveKickoffRestart();return;}
             var taker=RestartTaker();bool ready=taker!=null;int attack=Direction(m.restartSide);
-            foreach(var p in m.actors){if(p.sentOff)continue;var q=RestartPosition(p,taker);p.intent=m.restartWall.Contains(p.id)?"wall":"restart-shape";MoveActor(p,q,4.8f);
+            AssignRestartSpots(taker);
+            foreach(var p in m.actors){if(p.sentOff)continue;var q=restartSpots[p.side*11+p.slot];p.intent=m.restartWall.Contains(p.id)?"wall":"restart-shape";MoveActor(p,q,4.8f);
                 if(p==taker){if(Point.Distance(p.position,q)>.3f||p.velocity.Length>.7f)ready=false;continue;}
                 if(m.phase=="penalty"){
                     if(p.side!=m.restartSide&&p.slot==0){if(Math.Abs(p.position.x-attack*52.5f)>.01f||Math.Abs(p.position.z)>3.2f)ready=false;}
@@ -107,6 +108,7 @@ namespace Touchline.Core
                 }
                 if(m.restartWall.Contains(p.id)&&Point.Distance(p.position,q)>.3f)ready=false;
             }
+            if(RestartPostureEnabled)ResolvePlayerContacts();
             if(m.restart<.11f&&!ready)m.restart=.2f;
         }
         void RestartKick()

@@ -268,7 +268,7 @@ static partial class P
     static void ApplyTune()
     {
         // Réglages d'essai (outil de mesure seulement) : TUNE=Nom=valeur,Nom=valeur sur les champs statiques publics de MatchSimulation.
-        foreach(var kv in (Environment.GetEnvironmentVariable("TUNE")??"").Split(',',StringSplitOptions.RemoveEmptyEntries)){var parts=kv.Split('=');var f=typeof(MatchSimulation).GetField(parts[0]);if(f==null)throw new ArgumentException("TUNE inconnu : "+parts[0]);f.SetValue(null,f.FieldType==typeof(bool)?(object)(parts[1]=="1"):Convert.ChangeType(float.Parse(parts[1],CultureInfo.InvariantCulture),f.FieldType));}
+        foreach(var kv in (Environment.GetEnvironmentVariable("TUNE")??"").Split(',',StringSplitOptions.RemoveEmptyEntries)){var parts=kv.Split('=');var f=typeof(MatchSimulation).GetField(parts[0])??typeof(DisplayPace).GetField(parts[0]);if(f==null)throw new ArgumentException("TUNE inconnu : "+parts[0]);f.SetValue(null,f.FieldType==typeof(bool)?(object)(parts[1]=="1"):Convert.ChangeType(float.Parse(parts[1],CultureInfo.InvariantCulture),f.FieldType));}
     }
     static void AuditNatural(string[] a)
     {
