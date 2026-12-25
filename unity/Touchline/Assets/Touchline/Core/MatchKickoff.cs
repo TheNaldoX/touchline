@@ -19,7 +19,6 @@ namespace Touchline.Core
         {
             var taker=KickoffTaker(side);
             AssignKickoffSpots(taker,side);foreach(var p in State.actors){if(p.sentOff)continue;p.position=restartSpots[p.side*11+p.slot];p.previous=p.position;p.velocity=new Point();p.action="idle";p.actionTime=0;p.angle=(p==taker?-1:1)*Direction(p.side)*(float)Math.PI/2;}
-            var receiver=RestartPostureEnabled?KickoffSupport(taker):null;if(receiver!=null)taker.angle=(float)Math.Atan2(receiver.position.x-taker.position.x,receiver.position.z-taker.position.z);
         }
         void MoveKickoffRestart()
         {

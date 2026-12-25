@@ -10,7 +10,7 @@ using Touchline.Core;
 namespace Touchline.Analysis
 {
     // Anomalies de trajectoire sur des matchs entiers (observateur passif, 0,1 s, aucun tirage) : téléportations, pivots, gardien, reprises de jeu.
-    // Voir docs/QA_MATCH_COMPLET.md. Chaque anomalie est comptée par type et garde quelques exemples (graine, horloge, joueur) pour la filmer.
+    // Orientation : celle qui est affichée (RestartLookPoint pendant un arrêt). Voir docs/QA_MATCH_COMPLET.md. Chaque anomalie est comptée par type et garde quelques exemples (graine, horloge, joueur) pour la filmer.
     public sealed class TrajectoryObserver
     {
         const float Dt=.1f;
@@ -87,7 +87,7 @@ namespace Touchline.Analysis
                 }
             }
             if(open)for(int i=0;i<22;i++){var a=m.actors[i];if(a.slot==0||a.sentOff)continue;raw[i]??=new Pump();if(raw[i].Sample(a.velocity.Length,m.clock,a.intent)){rawPump++;if(Point.Distance(a.position,b.position)<14)nearPump++;}}
-            for(int i=0;i<22;i++){var a=m.actors[i];last[i]=a.position;lastV[i]=a.velocity;lastA[i]=a.angle;lastAction[i]=a.action;lastId[i]=a.id;}
+            for(int i=0;i<22;i++){var a=m.actors[i];last[i]=a.position;lastV[i]=a.velocity;lastA[i]=sim.RestartLookPoint(a,out var look)?(float)Math.Atan2(look.x-a.position.x,look.z-a.position.z):a.angle;lastAction[i]=a.action;lastId[i]=a.id;}
             lastBall=b.position;have=true;
         }
     }

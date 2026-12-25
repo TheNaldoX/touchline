@@ -9,7 +9,6 @@ namespace Touchline.Core
     {
         public static bool RestartPostureEnabled=true;
         const float RestartTurnRange=2f;     // m : le tireur s'oriente vers sa cible en arrivant sur le ballon
-        const float RestartIdleSpeed=1f;     // m/s : en dessous, un joueur en place regarde le ballon
         public const float RestartSpacing=1.2f; // m : écart minimal entre deux places d'un arrêt de jeu
         readonly Point[] restartSpots=new Point[22];
 
@@ -26,7 +25,12 @@ namespace Touchline.Core
             var m=State;int attack=Direction(taker.side);var goal=new Point(attack*52.5f,0);
             if(m.phase=="kickoff"||m.phase=="goal")return KickoffSupport(taker)?.position??new Point();
             if(m.phase=="penalty"||m.phase=="free-kick"&&!m.indirectRestart&&DirectFreeKick(taker))return goal;
-            if(m.phase=="corner"&&CornerPlan(taker.side)!="short")return CornerAim(taker);
+            if(m.phase=="corner"){
+                // La combinaison « mixte » est tirée par le moteur : la lire seulement si elle l'a déjà été, ne jamais la tirer d'ici.
+                bool drawn=Routine(taker.side).corner!="mixed"||!string.IsNullOrEmpty(m.cornerPlan)&&m.cornerPlanSide==taker.side;
+                if(!drawn)return new Point(attack*43,0);
+                if(CornerPlan(taker.side)!="short")return CornerAim(taker);
+            }
             if(m.phase=="free-kick"&&Routine(taker.side).freeKick=="cross"&&m.ball.position.x*attack>=20)return new Point(attack*43,0);
             Actor target=null;float best=float.MinValue;float line=m.phase=="free-kick"?OffsideLine(taker.side)+.1f:float.MaxValue;
             foreach(var a in m.actors){if(a.sentOff||GroundedAction(a)||a.side!=taker.side||a==taker||a.position.x*attack>line)continue;
@@ -34,13 +38,15 @@ namespace Touchline.Core
                 float score=(m.phase=="corner"?0:Space(a.position,1-taker.side)*.6f)-distance;if(score>best){best=score;target=a;}}
             return target?.position??goal;
         }
-        Point RestartLook(Actor p,Point look)
+        // Point regardé pendant l'arrêt, pour l'affichage seulement (PlayerView) : l'angle du moteur ne change pas, donc le match non plus.
+        // Tireur arrivé sur le ballon : sa cible. Faux (tous les autres) : orientation du moteur.
+        public bool RestartLookPoint(Actor p,out Point point)
         {
-            if(!RestartPostureEnabled||p.slot==0&&p.id!=State.restartTaker||p.action!="run"&&p.action!="idle")return look;
-            bool kickoff=State.phase=="kickoff"||State.phase=="goal";
-            bool taker=kickoff?p==KickoffTaker(State.restartSide):p.id==State.restartTaker;
-            if(taker&&Point.Distance(p.position,State.ball.position)<RestartTurnRange)return RestartAim(p)-p.position;
-            return p.velocity.Length<RestartIdleSpeed?State.ball.position-p.position:look;
+            point=default;var m=State;if(!RestartPostureEnabled||m.restart<=0||p.sentOff||p.action!="run"&&p.action!="idle")return false;
+            bool kickoff=m.phase=="kickoff"||m.phase=="goal";
+            bool taker=kickoff?p==KickoffTaker(m.restartSide):p.id==m.restartTaker;
+            if(!taker||Point.Distance(p.position,m.ball.position)>=RestartTurnRange)return false;
+            point=RestartAim(p);return true;
         }
         // Places de l'arrêt de jeu, écartées d'au moins RestartSpacing le long de la largeur (la profondeur, donc le hors-jeu, ne change pas).
         // Tireur, mur et gardiens gardent leur place ; un adversaire repoussé trop près du ballon garde la sienne.

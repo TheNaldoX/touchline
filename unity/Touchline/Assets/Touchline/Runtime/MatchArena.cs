@@ -170,7 +170,7 @@ namespace Touchline
             long perfPoses=PerfSections.Begin();perfFrame++;int perfVisible=0,perfLod0=0,perfLod1=0,perfLod2=0,perfPoseCount=0;
             for(int i=0;i<22;i++){bool visible=!m.actors[i].sentOff;if(players[i].gameObject.activeSelf!=visible)players[i].gameObject.SetActive(visible);if(!visible)continue;if(players[i].PlayerId!=m.actors[i].id)players[i].ChangeIdentity(database.Find(m.actors[i].id));
                 perfVisible++;int lod=players[i].LodLevel;if(lod==0)perfLod0++;else if(lod==1)perfLod1++;else perfLod2++;
-                var motion=PlayerMotionContext.From(m,m.actors[i],alpha,players[i].MotionStature);bool changed=poseCache.NeedsUpdate(i,m.actors[i],lookAtBall,motion);
+                var motion=PlayerMotionContext.From(m,m.actors[i],alpha,players[i].MotionStature);motion.restartLook=Simulation.RestartLookPoint(m.actors[i],out motion.restartPoint);bool changed=poseCache.NeedsUpdate(i,m.actors[i],lookAtBall,motion);
                 float step=Paused||returning?1:frameDelta*Speed;
                 // Cran de qualite 1+ : joueurs lointains (niveau de detail le plus bas, quelques pixels) animes une image sur deux ; le temps sauté est rattrape a l'image suivante.
                 if(!Paused&&!returning&&PlayerView.FarStride>1&&lod==PlayerView.LodLevels-1&&(perfFrame+i)%PlayerView.FarStride!=0){farDelta[i]+=step;continue;}

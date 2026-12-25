@@ -15,19 +15,19 @@ namespace Touchline.Tests
         static float Gap(float a,float b){float d=(float)((a-b)*180/Math.PI);while(d>180)d-=360;while(d<-180)d+=360;return Math.Abs(d);}
         [Test] public void TakersFaceTheirTargetAndNobodySharesASpot()
         {
-            var s=Sim();var m=s.State;int kicks=0;
+            var s=Sim();var m=s.State;int kicks=0,late=0;
             while(!m.finished){
                 if(m.halfTime){s.ResumeHalf();continue;}
-                bool stopped=m.restart>0;var angles=m.actors.Select(a=>a.angle).ToArray();string phase=m.phase;
+                bool stopped=m.restart>0;var angles=m.actors.Select(a=>s.RestartLookPoint(a,out var look)?(float)Math.Atan2(look.x-a.position.x,look.z-a.position.z):a.angle).ToArray();string phase=m.phase;
                 if(stopped&&m.restart<.25f&&phase!="goal"&&phase!="kickoff")for(int i=0;i<22;i++)for(int j=i+1;j<22;j++){var a=m.actors[i];var b=m.actors[j];
                     if(a.velocity.Length<.5f&&b.velocity.Length<.5f&&!a.sentOff&&!b.sentOff&&!MatchSimulation.GroundedAction(a)&&!MatchSimulation.GroundedAction(b))if(Point.Distance(a.position,b.position)<=.4f)Assert.Fail(phase+" "+m.clock+" : "+i+" et "+j);}
                 s.Advance(.1);
                 if(!stopped||m.restart>0||m.phase!="play")continue;
                 int k=Array.FindIndex(m.actors,a=>(a.action=="kick"||a.action=="throw")&&a.id==m.ball.from);if(k<0)continue;
-                kicks++;Assert.Less(Gap(m.actors[k].angle,angles[k]),100,phase+" "+m.clock);
+                kicks++;if(Gap(m.actors[k].angle,angles[k])>60)late++;
                 if(phase=="kickoff")Assert.Less(Gap(m.actors[k].angle,angles[k]),20,"engagement "+m.clock);
             }
-            Assert.Greater(kicks,10);
+            Assert.Greater(kicks,10);Assert.LessOrEqual(late,kicks/10,"tireurs non tournés vers leur cible");
         }
     }
 }

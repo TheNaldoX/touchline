@@ -12,8 +12,9 @@ namespace Touchline
         public float contactWeight;public Point contactDirection;
         public KeeperClaimAnticipationSample keeperClaim;
         public BodyReceptionAnticipationSample bodyReception;
+        public bool restartLook;public Point restartPoint; // regard pendant un arrêt de jeu (MatchSimulation.RestartLookPoint)
         public KeeperReadinessSample keeperReadiness;
-        public bool Same(PlayerMotionContext other)=>hasSimulationClock==other.hasSimulationClock&&simulationClock==other.simulationClock&&carrying==other.carrying&&defending==other.defending&&reaction==other.reaction&&reactionTime==other.reactionTime&&requestSide==other.requestSide&&requestWeight==other.requestWeight&&contactWeight==other.contactWeight&&contactDirection.x==other.contactDirection.x&&contactDirection.z==other.contactDirection.z&&keeperClaim.Same(other.keeperClaim)&&bodyReception.Same(other.bodyReception)&&keeperReadiness.Same(other.keeperReadiness);
+        public bool Same(PlayerMotionContext other)=>restartLook==other.restartLook&&restartPoint.x==other.restartPoint.x&&restartPoint.z==other.restartPoint.z&&hasSimulationClock==other.hasSimulationClock&&simulationClock==other.simulationClock&&carrying==other.carrying&&defending==other.defending&&reaction==other.reaction&&reactionTime==other.reactionTime&&requestSide==other.requestSide&&requestWeight==other.requestWeight&&contactWeight==other.contactWeight&&contactDirection.x==other.contactDirection.x&&contactDirection.z==other.contactDirection.z&&keeperClaim.Same(other.keeperClaim)&&bodyReception.Same(other.bodyReception)&&keeperReadiness.Same(other.keeperReadiness);
         public static PlayerMotionContext From(MatchState match,Actor actor,float alpha,float stature=1.8f)
         {
             var result=new PlayerMotionContext{hasSimulationClock=true,simulationClock=match.clock,carrying=match.ball.owner==actor.id&&!match.ball.held,defending=match.restart<=0&&MatchSimulation.PossessionSide(match)!=actor.side};

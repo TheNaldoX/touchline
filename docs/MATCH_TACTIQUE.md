@@ -60,3 +60,15 @@ Reste : variations de vitesse (147, cible 60), aucun presseur à moins de 12 m p
 Partenaires à moins de 25 m : 1,2 -> 3,0 (démarqués : 1,2 -> 1,0). Calibration 8x100 : buts 2,90, tirs 24,9, corners 9,1, fautes 20,5, hors-jeu 3,67, victoire du favori 61,6 %, possession 56,3 %, passes 882.
 
 Pressing : « aucun presseur à moins de 12 m » (18 à 19 % du temps) n'est pas corrigé à dessein. Dans le dernier tiers adverse ce n'est que 4,8 % : le reste est la relance adverse face à un bloc qui n'a pas déclenché son pressing (réglage tactique).
+
+## Lot 4 : reprises de jeu, et variations de vitesse (non atteint)
+
+Reprises : tireur tourne vers sa cible, places ecartees d'au moins 1,2 m (`MatchRestartPosture.cs`), mesures dans `QA_MATCH_COMPLET.md`.
+
+CALIB_PLACEHOLDER
+
+Variations de vitesse (cible 60) : trois approches differentes, toutes retirees. Avec `--trajectory` la base est de 170 par joueur et match.
+1. Suivi a inertie cote affichage (acceleration bornee) : 270 a 360, le rattrapage cree plus de variations qu'il n'en retire. Un premier reglage semblait donner 87 a 113, mais il remettait le joueur a sa place par un saut de 4 m, vu par l'audit d'affichage.
+2. Filtre a retard constant cote affichage : 140 avec 1,7 m d'ecart entre joueur affiche et joueur simule (p95), 111 avec 2,5 m.
+3. Freinage retenu pour toutes les intentions, sans limiter la montee en allure : 156.
+Impossible par l'affichage : lisser ces variations demande plus de 2 m d'ecart avec la simulation, et 54 sur 170 ont lieu a moins de 14 m du ballon, ou l'ecart doit etre nul.
