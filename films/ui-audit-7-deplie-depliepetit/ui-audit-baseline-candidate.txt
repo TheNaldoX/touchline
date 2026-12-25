@@ -1,0 +1,18 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+depliepetit|Centre de formation > Aperçu|tronque|1
+depliepetit|Crédits photos|anglais|1
+depliepetit|Fiche entraînement|tronque|1
+depliepetit|Finances & partenaires > Comptabilité|tronque|1
+depliepetit|Finances & partenaires > Partenaires|tronque|1
+depliepetit|Finances & partenaires|tronque|1
+depliepetit|Histoire du club > Records|tronque|1
+depliepetit|Négociation de transfert|chrome|1
+depliepetit|Réglages|tronque|1
+deplie|Centre de formation > Encadrement|tronque|1
+deplie|Crédits photos|anglais|1
+deplie|Finances & partenaires > Billetterie|tronque|1
+deplie|Finances & partenaires > Partenaires|tronque|1
+deplie|Finances & partenaires|tronque|1
+deplie|Histoire du club > Records|tronque|1
+deplie|Négociation de transfert|chrome|1
+deplie|Réglages|tronque|1

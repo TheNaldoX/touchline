@@ -1,0 +1,73 @@
+deplie	Accueil	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Marseille », « 11e »
+deplie	Calendrier	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Notre forme »
+deplie	Réseaux	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Supporter »
+deplie	Centre de formation > Aperçu	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Formés au club », « Installations », « Arrivée prévue »
+deplie	Centre de formation > Prêts	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Aucun jeune prêté »
+deplie	Centre de formation > Encadrement	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Entraîneur des jeunes », « Délégation », « Clubs affiliés », « AJ Auxerre »
+deplie	Santé	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « 2 / 5 », « pôle médical »
+deplie	Finances & partenaires	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts », « Marge salariale / mois »
+deplie	Finances & partenaires > Billetterie	tronque	majeur	6 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts », « 22 € »
+deplie	Finances & partenaires > Partenaires	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts », « 1,01 M€ »
+deplie	Finances & partenaires > Comptabilité	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « trésorerie », « salaires / mois », « transferts »
+deplie	Direction > Club	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+deplie	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes »
+deplie	Histoire du club > Records	tronque	majeur	8 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Aucun », « Aucun »
+deplie	Histoire du club > Légendes	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes »
+deplie	Histoire du club > Saisons	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Champions de votre division »
+deplie	Histoire du club > Cérémonies	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes »
+deplie	Histoire du club > Entraîneur	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Saisons », « Légendes », « Saisons dirigées »
+deplie	Succès	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « 0 / 5 », « 0 / 10 »
+deplie	Réglages	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Affichage », « Match », « Son », « Notifications »
+deplie	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+deplie	Lancement > Défis	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Défis »
+deplie	Lancement > Réglages	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Réglages »
+depliepetit	Accueil	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « 9e », « Strasbourg », « 11e »
+depliepetit	Accueil	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Jusqu’au prochain événement » 216×44, « Préparer le match » 132×44, « Préparer la tactique » 162×44, « Rapport sur l’adversaire » 186×44
+depliepetit	Calendrier	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Régler la charge » 349×44, « Délégation » 349×45
+depliepetit	Calendrier > Rencontres	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « aucun match joué »
+depliepetit	Réseaux	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Supporter »
+depliepetit	Vestiaire	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « La charge du groupe », « +2.8 », « familiarité 4-3-3 »
+depliepetit	Centre de formation > Aperçu	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Réputation », « Jeunes suivis », « Championnat U19 · Ligue 1 », « 0 j · 0 pts · +0 »
+depliepetit	Centre de formation > Aperçu	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « U19 » 76×44, « Réserve U21 » 123×44, « Équipes » 62×45, « Appliquer » 235×44
+depliepetit	Centre de formation > Prêts	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Voir les joueurs » 163×44
+depliepetit	Centre de formation > Encadrement	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Entraîneur des jeunes », « Recruteur », « AJ Auxerre »
+depliepetit	Centre de formation > Encadrement	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Staff et délégation » 427×44, « Proposer l’affiliation » 271×44, « Journée de détection » 271×45, « Infrastructures » 271×44
+depliepetit	Santé	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « à décider », « 2 / 5 »
+depliepetit	Mercato	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « Lamine Yamal », « Valeur estimée », « Faire une offre »
+depliepetit	Finances & partenaires	tronque	majeur	9 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « Partenariat (2) », « 8,22 M€ »
+depliepetit	Finances & partenaires > Billetterie	tronque	mineur	3 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « 22 € »
+depliepetit	Finances & partenaires > Partenaires	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « Résilier (2,77 M€) », « 1 k€ »
+depliepetit	Finances & partenaires > Comptabilité	tronque	majeur	9 texte(s) tronqué(s) ou coupé(s), ex. « dette », « transferts », « Encaissé », « 212 491 € »
+depliepetit	Infrastructures	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Demander au propriétaire » 352×44, « Financer avec le club » 352×45, « Demander au propriétaire » 353×44, « Financer avec le club » 353×45
+depliepetit	Vie du match	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Adversaire » 114×45, « Inscriptions » 117×45, « Clôture » 86×45, « Médias » 86×45
+depliepetit	Histoire du club	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Palmarès de l'entraîneur »
+depliepetit	Histoire du club > Trophées	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Salle des trophées »
+depliepetit	Histoire du club > Records	tronque	majeur	5 texte(s) tronqué(s) ou coupé(s), ex. « Légendes », « Aucun », « Aucun », « Aucun »
+depliepetit	Histoire du club > Légendes	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+depliepetit	Histoire du club > Saisons	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+depliepetit	Histoire du club > Cérémonies	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Légendes »
+depliepetit	Succès	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « 0 / 10 »
+depliepetit	Réglages	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Affichage », « Match », « Son », « Crédits »
+depliepetit	Centre de gestion	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Tous les menus »
+depliepetit	Centre de gestion	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Menu principal » 141×44
+depliepetit	Fiche club (autre club)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « AJ Auxerre »
+depliepetit	Fiche club (autre club)	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Sources et finances publiées » 735×44, « Fiche » 73×44
+depliepetit	Fiche entraînement	tronque	majeur	4 texte(s) tronqué(s) ou coupé(s), ex. « Tadjidine Mmadi · 19 ans · marge 5 », « Keyliane Abdallah · 20 ans · marge 4 », « Jelle Van Neck · 22 ans · progression t… », « CJ Egan-Riley · 23 ans · marge 7 »
+depliepetit	Fiche entraînement	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 37 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Négociation de transfert	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « 370 000 € », « 0 € »
+depliepetit	Négociation de transfert	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Stage d'été	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Réserver le stage » 709×44
+depliepetit	Crédits photos	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+depliepetit	Lancement > Accueil	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Choisir un club et votre expérience de … », « Sauvegardes »
+depliepetit	Lancement > Nouvelle carrière	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Nouvelle carrière »
+deplie	Match en direct (pause)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Préparation du match »
+deplie	Match > Consignes rapides	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Consignes »
+deplie	Match > Fluidité	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Fluidité du match »
+depliepetit	Match en direct (pause)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Marseille »
+depliepetit	Match > Consignes rapides	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Consignes »
+depliepetit	Match > Régie	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Éloigner » 92×44, « Rapprocher » 118×44
+depliepetit	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×45, « Copier le diagnostic » 178×45, « Reprendre » 126×45
+depliepetit	Match terminé (analyse)	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Marseille »
