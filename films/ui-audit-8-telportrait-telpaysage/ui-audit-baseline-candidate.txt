@@ -1,0 +1,6 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+telpaysage|Crédits photos|anglais|1
+telpaysage|Match > Consignes rapides|tactile|1
+telportrait|Crédits photos|anglais|1
+telportrait|Match > Banc|chrome|1
+telportrait|Négociation de transfert|chrome|1

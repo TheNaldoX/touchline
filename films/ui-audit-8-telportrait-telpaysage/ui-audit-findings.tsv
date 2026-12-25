@@ -1,0 +1,18 @@
+telportrait	Calendrier	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Marseille », « Tous »
+telportrait	Direction	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 46×58
+telportrait	Direction > Stade et revenus	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 46×58
+telportrait	Direction > Supporteurs	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 46×58
+telportrait	Direction > Club	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Club » 46×58
+telportrait	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 43 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+telpaysage	Effectif	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Tous les postes »
+telpaysage	Mercato > Observation	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Missions » 66×34, « Rapports » 67×34, « Détection » 70×34
+telpaysage	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+telportrait	Match en direct (pause)	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+telportrait	Match > Banc	chrome	majeur	en-tête et barres fixes = 36 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+telportrait	Match > Régie	tronque	mineur	2 texte(s) tronqué(s) ou coupé(s), ex. « Signaler un problème », « Reprendre le match »
+telportrait	Match > Régie	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×43, « Éloigner » 92×44, « Rapprocher » 118×44
+telportrait	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Copier le diagnostic » 178×43, « Reprendre » 124×43
+telpaysage	Match > Consignes rapides	tactile	majeur	8 cible(s) < 48 dp (réels), ex. « Fermer » 61×36, « Composition et rôles » 240×36, « Mesuré » 71×36, « Normal » 72×36
+telpaysage	Match > Banc	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 61×34, « Revoir la tactique » 191×34, « Reprendre le match » 191×34
+telpaysage	Match > Régie	tactile	mineur	4 cible(s) < 48 dp (réels), ex. #match-camera-choice.unity-base-field.unity-base-popup-field 525×37, #match-live-speed.unity-base-field.unity-base-popup-field 525×38, #match-player-names.unity-base-field.unity-base-popup-field 525×37, #match-ball-locator.unity-base-field.unity-base-popup-field 525×38
