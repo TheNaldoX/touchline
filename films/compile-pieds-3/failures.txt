@@ -1,0 +1,8 @@
+# 2 tests en échec
+## Touchline.Tests.RestartPostureTests.TakersFaceTheirTargetAndNobodySharesASpot
+  msg: throw-in 584.9 Expected: less than 100.0f But was: 105.089478f
+  at: at Touchline.Tests.RestartPostureTests.TakersFaceTheirTargetAndNobodySharesASpot () [0x0028b] @EditMode/RestartPostureTests.cs:27
+## Touchline.Tests.SlidingReachPresentationTests.ApproachDisplacementConvergesWhenFrameRateQuadruples
+  msg: A snapshot-boundary pose jump would persist at high framerate Expected: less than 0.0501674674f But was: 0.0938201919f
+  at: at Touchline.Tests.SlidingReachPresentationTests.ApproachDisplacementConvergesWhenFrameRateQuadruples () [0x00040] @EditMode/SlidingReachPresentationTests.cs:48
+  out: Approach rig maxstep30=0.1114833 120=0.09382019 |
