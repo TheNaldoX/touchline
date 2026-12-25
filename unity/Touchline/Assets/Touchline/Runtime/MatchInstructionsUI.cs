@@ -11,8 +11,7 @@ namespace Touchline
         {
             if(arena==null||Career.match==null)return;
             UseMatchDayStyles();var panel=Modal("Consignes");panel.name="match-instructions";MatchSideSheet(panel);
-            Button(panel,"Composition et rôles",()=>{CloseModal();Navigate("Tactique");}).name="quick-tactic-full-board";
-            var body=Scroll(panel);Text(body,"Choisissez un niveau : il s’applique immédiatement, puis vous revenez au match.","muted");
+            var body=Scroll(panel);Button(body,"Composition et rôles",()=>{CloseModal();Navigate("Tactique");}).name="quick-tactic-full-board";Text(body,"Choisissez un niveau : il s’applique immédiatement, puis vous revenez au match.","muted");
             QuickInstruction(body,MatchInstruction.Pressing,"Pressing",new[]{"Mesuré","Normal","Intense"},"Plus de pression sur le porteur, mais davantage d’efforts et d’espaces à couvrir.");
             QuickInstruction(body,MatchInstruction.Line,"Ligne défensive",new[]{"Basse","Médiane","Haute"},"Un bloc haut réduit les distances ; les appels dans son dos deviennent plus dangereux.");
             QuickInstruction(body,MatchInstruction.Width,"Largeur offensive",new[]{"Étroite","Normale","Large"},"Écarter le jeu ouvre les couloirs et éloigne les soutiens.");

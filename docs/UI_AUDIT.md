@@ -44,3 +44,10 @@ Le contrôle de non-régression des films d'audit reste en échec tant qu'ils ex
 - Résolution de l'écran de couverture (904×2316) reprise des captures, non confirmée. Formats téléphone choisis par convention (1080×2400).
 - La capture « Match en direct (pause) » peut montrer la fenêtre de préparation du match au lieu du terrain (vu en telpaysage).
 - Non couverts : fiche joueur, Tactique, générique et présentations 3D (l'audit ne les ouvre pas).
+
+## ui-audit-7 (20f5c40e), puis correctifs non encore filmés
+
+- Les trois films ont fini « failure » sans dépassement de temps : le contrôle de non-régression a échoué (37 constats hors baseline : 6 déplié, 16 plié, 15 téléphone). Captures et rapports publiés dans la branche `films`.
+- Baseline : 189 exceptions ramenées à 57 (132 devenues obsolètes), aucune ajoutée.
+- Faux positif de l'audit corrigé : un texte tenant sur une ligne à l'arrondi près (« Aucun », « Match ») était compté tronqué.
+- Correctifs à vérifier au prochain film : tous les bandeaux d'onglets remontent dans l'en-tête en paysage (un sous-niveau ne remplace plus le niveau principal) ; titre et outils sur une ligne pour « Tous les menus » et la négociation ; résumés de liste masqués sur écran bas ; cibles du direct à 70 en paysage ; calendrier plié (actions sur la ligne des filtres, cases de 58) ; onglets de l'histoire du club sur une ligne en plié.

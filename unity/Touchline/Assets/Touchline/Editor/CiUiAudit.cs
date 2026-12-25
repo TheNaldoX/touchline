@@ -167,7 +167,8 @@ namespace Touchline.Editor
             Vector2 size;bool wraps=rs.whiteSpace==WhiteSpace.Normal;
             try{
                 var natural=t.MeasureTextSize(t.text,0,VisualElement.MeasureMode.Undefined,0,VisualElement.MeasureMode.Undefined);
-                if(wraps){size=cw>1?t.MeasureTextSize(t.text,cw,VisualElement.MeasureMode.Exactly,0,VisualElement.MeasureMode.Undefined):natural;truncated=size.y>ch+2f&&ch>1;size.x=Mathf.Min(natural.x,cw);}
+                if(wraps){size=cw>1?t.MeasureTextSize(t.text,cw,VisualElement.MeasureMode.Exactly,0,VisualElement.MeasureMode.Undefined):natural;// Un texte qui tient sur une ligne (à l'arrondi près) n'est pas tronqué : sinon « Aucun » ou « Match » sont comptés à tort.
+                    truncated=size.y>ch+2f&&ch>1&&(natural.x>cw+1.5f||natural.y>ch+2f);size.x=Mathf.Min(natural.x,cw);}
                 else{size=natural;truncated=natural.x>cw+1.5f&&cw>1;}
             }catch(Exception){size=new Vector2(cw,ch);}
             float w=Mathf.Min(size.x,cw),h=Mathf.Min(size.y,ch);var align=rs.unityTextAlign.ToString();

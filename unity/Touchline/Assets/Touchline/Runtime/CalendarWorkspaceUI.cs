@@ -33,24 +33,30 @@ namespace Touchline
             bool two=shellPlan.twoPane;if(two&&calendarTab=="Mois"||calendarTab!="Mois"&&calendarTab!="Préparation")calendarTab="Calendrier";
             var page=new VisualElement{name="calendar-workspace"};page.AddToClassList("md-page");content.Add(page);
             var bar=Row(page,"md-bar");VisualElement rencontres=null,side=null,prep=null;VisualElement tabs=null;
+            Button campAction=null,friendlyAction=null;VisualElement filters=null,actions=null;
             void Show()
             {
                 foreach(var b in tabs.Query<Button>().ToList())b.EnableInClassList("active",b.name==(calendarTab=="Préparation"?"calendar-tab-preparation":calendarTab=="Mois"?"calendar-tab-grid":"calendar-tab-month"));
                 void Visible(VisualElement e,bool on){if(e!=null)e.style.display=on?DisplayStyle.Flex:DisplayStyle.None;}
                 bool preparation=calendarTab=="Préparation";Visible(prep,preparation);
                 if(two)Visible(page.Q("calendar-columns"),!preparation);else{Visible(rencontres,calendarTab=="Calendrier");Visible(side,calendarTab=="Mois");Visible(page.Q("calendar-columns"),!preparation);}
+                // Plié, onglet Rencontres : les deux actions rejoignent la ligne des filtres (une barre de moins).
+                if(!two&&root.ClassListContains("narrow")&&filters!=null){
+                    bool merged=calendarTab=="Calendrier";var host=merged?filters:actions;host.Add(campAction);host.Add(friendlyAction);Visible(actions,!merged);
+                    campAction.text=merged?"Stage":campAction.tooltip;friendlyAction.text=merged?"Amical":friendlyAction.tooltip;
+                }
             }
             var keys=two?new[]{("Calendrier","Rencontres","calendar-tab-month"),("Préparation","Préparation","calendar-tab-preparation")}:new[]{("Calendrier","Rencontres","calendar-tab-month"),("Mois","Mois","calendar-tab-grid"),("Préparation","Préparation","calendar-tab-preparation")};
             tabs=TabStrip(bar,keys,calendarTab,tab=>{calendarTab=tab;Show();});tabs.name="calendar-tabs";tabs.AddToClassList("md-tabs");
-            var actions=two?bar:Row(page,"md-bar");bool hasCamp=Career.camps.Any(c=>(c.club==null||c.club==Career.club)&&Core.Career.CampYear(c)==Career.PreparationYear&&c.status!="cancelled");
-            var campAction=Button(actions,hasCamp?"Suivre mon stage":"Organiser un stage",()=>{if(hasCamp){calendarTab="Préparation";Show();}else CalendarCampDialog();});campAction.name="calendar-camp";campAction.AddToClassList("md-action");campAction.SetEnabled(hasCamp||CalendarCanPlan);
-            var friendlyAction=Button(actions,"Proposer un amical",CalendarFriendlyDialog);friendlyAction.name="calendar-friendly";friendlyAction.AddToClassList("md-action");friendlyAction.SetEnabled(CalendarCanPlan);
+            actions=two?bar:Row(page,"md-bar");bool hasCamp=Career.camps.Any(c=>(c.club==null||c.club==Career.club)&&Core.Career.CampYear(c)==Career.PreparationYear&&c.status!="cancelled");
+            campAction=Button(actions,hasCamp?"Suivre mon stage":"Organiser un stage",()=>{if(hasCamp){calendarTab="Préparation";Show();}else CalendarCampDialog();});campAction.name="calendar-camp";campAction.tooltip=campAction.text;campAction.AddToClassList("md-action");campAction.SetEnabled(hasCamp||CalendarCanPlan);
+            friendlyAction=Button(actions,"Proposer un amical",CalendarFriendlyDialog);friendlyAction.name="calendar-friendly";friendlyAction.tooltip=friendlyAction.text;friendlyAction.AddToClassList("md-action");friendlyAction.SetEnabled(CalendarCanPlan);
             var (listPane,detailPane)=KitMasterDetail(page,"calendar-columns");listPane.parent.AddToClassList("md-panes");
             rencontres=new VisualElement();rencontres.AddToClassList("md-fill");listPane.Add(rencontres);
             var sideScroll=Scroll(detailPane??listPane);sideScroll.name="calendar-side";sideScroll.AddToClassList("md-fill");side=sideScroll;
             var prepScroll=Scroll(page);prepScroll.name="calendar-prep";prepScroll.AddToClassList("md-fill");prep=prepScroll;CalendarPreparation(prepScroll);
 
-            var filters=Row(rencontres,"md-filters");var choices=new List<string>{"Mon club"};choices.AddRange(Career.world.divisions.Select(d=>d.id));choices.AddRange(Career.world.cups.Select(c=>c.id));choices=choices.Distinct().ToList();if(!choices.Contains(calendarCompetition))calendarCompetition="Mon club";
+            filters=Row(rencontres,"md-filters");var choices=new List<string>{"Mon club"};choices.AddRange(Career.world.divisions.Select(d=>d.id));choices.AddRange(Career.world.cups.Select(c=>c.id));choices=choices.Distinct().ToList();if(!choices.Contains(calendarCompetition))calendarCompetition="Mon club";
             var competition=new DropdownField(choices,choices.IndexOf(calendarCompetition)){name="calendar-competition",tooltip="Compétition affichée"};competition.formatSelectedValueCallback=id=>id=="Mon club"?ClubName(Career.club):Career.CompetitionName(Database,id);competition.formatListItemCallback=id=>id=="Mon club"?"Mon club":Career.CompetitionName(Database,id);filters.Add(competition);
             var statuses=new List<string>{"Tous","À venir","Joués"};var status=new DropdownField(statuses,Math.Max(0,statuses.IndexOf(calendarStatus))){name="calendar-status",tooltip="Rencontres affichées"};filters.Add(status);
             var formRow=Row(rencontres,"calendar-form");formRow.name="calendar-own-form";var ownForm=CalendarForm(Career.club);

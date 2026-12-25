@@ -35,7 +35,7 @@ namespace Touchline
         {
             if(section==dataSection)return;
             RememberScrolls(ScrollPageKey,ScrollFormat);dataSection=section;
-            foreach(var b in dataPage.Q("data-tabs").Query<Button>().ToList())b.EnableInClassList("active",b.name=="data-section-"+section);
+            foreach(var b in root.Q("data-tabs").Query<Button>().ToList())b.EnableInClassList("active",b.name=="data-section-"+section);
             FillData();builtScrollKey=ScrollPageKey;builtScrollFormat=ScrollFormat;RestoreScrolls(builtScrollKey);
         }
         // Même sujet mis à jour (bascule, suivi, comparateur) : on reste où on lisait.

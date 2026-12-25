@@ -65,9 +65,12 @@ namespace Touchline
         void HoistTabs(VisualElement slot,VisualElement title)
         {
             if(content==null||slot.panel==null)return;
-            var strip=content.Q<ScrollView>(className:"tl-tabs");if(strip==null)return;
+            var strip=content.Query<VisualElement>().Where(IsTabStrip).First();if(strip==null)return;
+            // Un sous-niveau d'onglets ne remplace pas le niveau déjà remonté : seul le même bandeau reconstruit le fait.
+            if(slot.childCount>0&&slot[0].Q<Button>()?.text!=strip.Q<Button>()?.text)return;
             slot.Clear();slot.Add(strip);title.style.display=DisplayStyle.None;
         }
+        static bool IsTabStrip(VisualElement e)=>e.ClassListContains("tl-tabs")||e.ClassListContains("lk-tabs")||e.ClassListContains("nat-tabs")||e.ClassListContains("sq-contract-tabs")||e.ClassListContains("ac-teams-bar")||e.name=="data-tabs"||e.name=="matchlife-tab-scroll"||e.name=="stats-seasons";
         const string ContinueLabel="Continuer  →";
         const float MinTitleSize=13f; // unités UI : au-dessus du texte minimal de 12
         // Titre d'écran jamais coupé : il passe à la ligne entre les mots, et rétrécit si un mot seul dépasse la place.

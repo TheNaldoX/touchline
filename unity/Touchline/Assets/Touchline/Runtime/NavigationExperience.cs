@@ -68,6 +68,7 @@ namespace Touchline
         void ClubDirectory()
         {
             var panel=Modal("Tous les menus");panel.AddToClassList("club-directory");var search=new TextField("Rechercher un joueur, un club ou un menu"){name="directory-search"};panel.Add(search);
+            if(shellPlan.shortHeight){search.label="";search.textEdition.placeholder="Rechercher un joueur, un club ou un menu";search.AddToClassList("directory-search-inline");panel[0].Insert(1,search);}
             var list=Scroll(panel);list.name="directory-results";
             var groups=Core.MenuCatalog.Groups.Select(g=>(title:g.title.ToUpper(French),g.items)).ToArray(); // mêmes groupes que le menu latéral
             void Entry(VisualElement parent,string id){var button=Button(parent,PageLabel(id),()=>Navigate(id));button.AddToClassList("directory-entry");button.tooltip=DirectoryHint(id);if(id==page)button.AddToClassList("active");}
