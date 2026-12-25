@@ -57,3 +57,8 @@ Le contrôle de non-régression des films d'audit reste en échec tant qu'ils ex
 - 9 régressions (4 en plié, 5 sur téléphone, 0 en déplié) et 21 exceptions obsolètes. Aucune exception ajoutée.
 - Correctifs à vérifier au prochain film : largeur minimale de 48 dp des boutons en écran bas ; dock et « Noms » du direct à 70 unités ; marges réduites en écran bas ; négociation sur toute la hauteur ; calendrier plié sur toute la largeur, sans barre de défilement ; recherche et filtres de la formation sur une ligne à l'écran étroit.
 - Baseline : 57 exceptions ramenées à 29. 21 étaient obsolètes au film ; 7 autres sont retirées par anticipation (Effectif, Mercato et Match terminé en paysage, négociation en Fold plié paysage) : le film doit le confirmer.
+
+## ui-audit-8 (78b10cd7), puis correctif non encore filmé
+
+- Déplié et téléphone verts. Plié : 1 régression (chrome de la négociation en paysage, 47 %, étapes sur deux lignes) et listes du calendrier plié illisibles (mineur).
+- Correctifs à vérifier au prochain film : feuille élargie, étapes sur une ligne et barres sans marge en écran bas ; listes du calendrier plié élargies. Baseline inchangée (29).

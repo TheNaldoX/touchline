@@ -87,8 +87,12 @@
 /* Écran bas : moins de marge autour du contenu et de la barre d'actions. */
 .app.tl-shell.kit-short.big-touch .kit-main > .content { padding-top: 0; padding-bottom: 2px; }
 .app.big-touch.kit-short .kit-action-bar { padding-top: 2px; padding-bottom: 0; }
-.app.kit-short .modal-panel.mk-sheet { height: 100%; max-height: 100%; }
+.app.kit-short .modal-panel.mk-sheet { height: 100%; max-height: 100%; width: 98%; max-width: 1100px; }
+/* Négociation sur écran bas : feuille plus large, étapes sur une seule ligne, barres sans marge verticale. */
+.app .mk-steps.mk-steps-inline { flex-wrap: nowrap; }
+.app.kit-short .modal-panel.mk-sheet > .row > Button, .app.kit-short .negotiation-footer > Button { margin-top: 0; margin-bottom: 0; }
 .app.kit-short .negotiation-footer { padding-top: 2px; }
+.app.kit-short .negotiation-footer > Label { margin-bottom: 0; }
 /* Direct sur écran bas : le dock impose 48 unités avec un sélecteur plus précis que la règle générale. */
 .app.kit-short.live-match .match-dock > .match-controls > Button { height: 70px; min-height: 70px; }
 /* Plié : sept cases de 48 dp demandent presque toute la largeur. */
@@ -98,3 +102,7 @@
 .app.narrow .ac-header { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; }
 .app.narrow .ac-header > .sq-tools { flex-grow: 1; flex-shrink: 1; flex-basis: 42%; min-width: 0; margin-right: 4px; }
 .app.narrow .ac-header > .sq-filters { flex-grow: 1; flex-shrink: 1; flex-basis: 58%; min-width: 0; }
+
+/* Calendrier plié : les deux listes prennent deux parts et les actions une, pour que le nom du club reste lisible. */
+.app.narrow .md-filters > DropdownField { flex-grow: 2; }
+.app.narrow .md-filters > DropdownField .unity-base-popup-field__input { padding-left: 4px; padding-right: 2px; font-size: 14px; }
