@@ -1,0 +1,150 @@
+Audit d'affichage : 176-160 graine 731, horloge atteinte 5400 s, 162000 images, 9 min, score 0-5, mecanim True
+variations de vitesse affichées par joueur (90 min) : 170
+
+Anomalies
+  joueur lent, deux pieds en l'air : 696
+    t=7.5 joueur 16 run//cover 0.22 m
+    t=9.3 joueur 10 run/control-foot/delay 0.22 m
+    t=113.8 joueur 2 idle/pass/support 0.24 m
+    t=130.6 joueur 19 run/pass/shape 0.24 m
+    t=130.7 joueur 18 run/standing-duel/cover 0.23 m
+    t=130.7 joueur 18 run/standing-duel/cover 0.22 m
+    t=133.2 joueur 21 run/standing-duel/press 0.23 m
+    t=134.8 joueur 1 run/pass/support 0.22 m
+  ballon téléporté à l'écran sur throw-in : 19
+    t=39.6 3.0 m, type none, phase précédente throw-in
+    t=298.1 4.8 m, type none, phase précédente throw-in
+    t=350.5 3.0 m, type none, phase précédente throw-in
+    t=683.6 3.1 m, type none, phase précédente throw-in
+    t=1451.9 2.9 m, type none, phase précédente throw-in
+    t=1662.5 2.7 m, type none, phase précédente throw-in
+    t=1854.1 3.2 m, type none, phase précédente throw-in
+    t=1881.0 2.7 m, type none, phase précédente throw-in
+  ballon téléporté à l'écran sur goal-kick : 18
+    t=224.1 12.1 m, type none, phase précédente goal-kick
+    t=646.2 7.5 m, type none, phase précédente goal-kick
+    t=727.6 8.0 m, type none, phase précédente goal-kick
+    t=886.8 12.4 m, type none, phase précédente goal-kick
+    t=1097.6 12.0 m, type none, phase précédente goal-kick
+    t=1265.5 23.7 m, type none, phase précédente goal-kick
+    t=1612.8 12.4 m, type none, phase précédente goal-kick
+    t=1811.2 25.5 m, type none, phase précédente goal-kick
+  ballon téléporté à l'écran sur corner : 14
+    t=1021.4 27.0 m, type none, phase précédente corner
+    t=1059.9 23.9 m, type none, phase précédente corner
+    t=1183.6 27.0 m, type none, phase précédente corner
+    t=1509.0 25.5 m, type none, phase précédente corner
+    t=1775.6 20.4 m, type none, phase précédente corner
+    t=1930.7 29.3 m, type none, phase précédente corner
+    t=1978.3 11.0 m, type none, phase précédente corner
+    t=2390.6 23.7 m, type none, phase précédente corner
+  joueur téléporté à l'écran : 11
+    t=2700.0 joueur 4 run/pass/support 20 m/s phase play
+    t=2700.0 joueur 12 run/pass/shape 15 m/s phase play
+    t=2700.0 joueur 13 run/pass/mark 39 m/s phase play
+    t=2700.0 joueur 14 run/pass/mark 28 m/s phase play
+    t=2700.0 joueur 15 run/pass/mark 42 m/s phase play
+    t=2700.0 joueur 18 run/pass/mark 23 m/s phase play
+    t=2700.0 joueur 19 run/standing-duel/cover 37 m/s phase play
+    t=2700.0 joueur 20 run/pass/press 36 m/s phase play
+  rotation plus rapide que 620 °/s : 7
+    t=2700.0 joueur 1 run/pass/support 1449 °/s
+    t=2700.0 joueur 5 run//support 1357 °/s
+    t=2700.0 joueur 7 run//support 1412 °/s
+    t=2700.0 joueur 9 run/standing-duel/support 1414 °/s
+    t=2700.0 joueur 16 run/pass/mark 1461 °/s
+    t=2700.0 joueur 17 run/pass/mark 860 °/s
+    t=5400.0 joueur 9 kick/pass/restart-shape 4617 °/s
+  ballon téléporté à l'écran sur kickoff : 5
+    t=872.7 54.3 m, type none, phase précédente goal
+    t=2599.5 54.2 m, type none, phase précédente goal
+    t=2841.6 54.3 m, type none, phase précédente goal
+    t=3583.1 53.7 m, type none, phase précédente goal
+    t=4945.3 54.2 m, type none, phase précédente goal
+  pivot au coup d'envoi : 5
+    t=873.1 joueur 9 kick/pass/restart-shape 172 °
+    t=2599.9 joueur 9 kick/pass/restart-shape 100 °
+    t=2842.0 joueur 9 kick/pass/restart-shape 170 °
+    t=3583.5 joueur 9 kick/pass/restart-shape 178 °
+    t=4945.7 joueur 9 kick/pass/restart-shape 71 °
+  ballon frappé sans contact visible (clearance) : 1
+    t=4005.2 joueur 18 kick/clearance/support 0.38 m clearance, ballon local (0.27, 0.11, -0.18), pied local (-0.05, 0.40, -0.03), vitesse 0.0, clip Chip (miroir)
+  ballon frappé sans contact visible (shot) : 1
+    t=4132.4 joueur 20 kick/shot/run-behind 0.33 m shot, ballon local (-0.07, 0.11, -0.14), pied local (-0.20, 0.18, 0.23), vitesse 0.9, clip Strike Forward Jog (miroir)
+
+Mesures
+  arrêt : ballon au plus près du corps (m) : moyenne 0.12 · médiane 0.15 · p95 0.15 · max 0.15 (n=2)
+  ballon tenu : distance aux mains (m) : moyenne 0.14 · médiane 0.13 · p95 0.20 · max 0.20 (n=102)
+  contrôle en course, pied côté ballon, déplacement par image (m) : moyenne 0.15 · médiane 0.13 · p95 0.39 · max 0.94 (n=2898)
+  contrôle en course, pied opposé au ballon, glissement (m/s) : moyenne 2.75 · médiane 2.63 · p95 5.63 · max 14.41 (n=1094)
+  contrôle lent, pied côté ballon, déplacement par image (m) : moyenne 0.13 · médiane 0.09 · p95 0.47 · max 0.86 (n=8029)
+  contrôle lent, pied opposé au ballon, glissement (m/s) : moyenne 1.32 · médiane 0.70 · p95 4.96 · max 21.10 (n=3713)
+  coup d'envoi : pivot restant du tireur quand il frappe (°) : moyenne 98.98 · médiane 100.32 · p95 177.82 · max 177.82 (n=7)
+  frappe : avance du ballon sur le point d'impact, première image après (m) : moyenne 0.55 · médiane 0.40 · p95 1.11 · max 1.58 (n=959)
+  frappe : avancée du pied vers le ballon, image 1 après le départ (m) : moyenne 0.07 · médiane 0.06 · p95 0.15 · max 0.36 (n=959)
+  frappe : avancée du pied vers le ballon, image 2 après le départ (m) : moyenne 0.14 · médiane 0.12 · p95 0.28 · max 0.63 (n=959)
+  frappe : avancée du pied vers le ballon, image 3 après le départ (m) : moyenne 0.35 · médiane 0.34 · p95 0.60 · max 0.94 (n=959)
+  frappe : pied au point d'impact, première image après l'impact (m) : moyenne 0.19 · médiane 0.03 · p95 0.75 · max 1.08 (n=959)
+  frappe : pied-ballon à la dernière image avant le départ (m) : moyenne 0.07 · médiane 0.07 · p95 0.14 · max 0.38 (n=959)
+  glissement, pied au sol (m/s) block : moyenne 1.82 · médiane 0.71 · p95 8.06 · max 25.00 (n=203)
+  glissement, pied au sol (m/s) claim : moyenne 0.25 · médiane 0.06 · p95 1.09 · max 1.09 (n=6)
+  glissement, pied au sol (m/s) control control-chest : moyenne 0.95 · médiane 0.77 · p95 2.41 · max 5.08 (n=310)
+  glissement, pied au sol (m/s) control control-foot : moyenne 2.19 · médiane 1.57 · p95 6.26 · max 23.61 (n=9403)
+  glissement, pied au sol (m/s) control control-thigh : moyenne 0.85 · médiane 0.65 · p95 2.47 · max 5.25 (n=465)
+  glissement, pied au sol (m/s) dive : moyenne 0.88 · médiane 0.07 · p95 3.65 · max 5.44 (n=99)
+  glissement, pied au sol (m/s) fall : moyenne 0.29 · médiane 0.00 · p95 2.34 · max 11.44 (n=311)
+  glissement, pied au sol (m/s) header : moyenne 0.24 · médiane 0.00 · p95 1.30 · max 5.26 (n=252)
+  glissement, pied au sol (m/s) idle : moyenne 0.03 · médiane 0.00 · p95 0.05 · max 4.19 (n=2559301)
+  glissement, pied au sol (m/s) keeper-hold : moyenne 0.13 · médiane 0.00 · p95 0.65 · max 6.37 (n=142)
+  glissement, pied au sol (m/s) keeper-rise : moyenne 0.00 · médiane 0.00 · p95 0.01 · max 0.02 (n=30)
+  glissement, pied au sol (m/s) keeper-roll : moyenne 0.03 · médiane 0.00 · p95 0.26 · max 0.58 (n=29)
+  glissement, pied au sol (m/s) keeper-throw : moyenne 0.74 · médiane 0.00 · p95 3.77 · max 3.77 (n=14)
+  glissement, pied au sol (m/s) kick : moyenne 0.30 · médiane 0.00 · p95 2.50 · max 13.04 (n=12576)
+  glissement, pied au sol (m/s) miscontrol : moyenne 0.08 · médiane 0.00 · p95 0.29 · max 2.90 (n=244)
+  glissement, pied au sol (m/s) place-ball : moyenne 0.05 · médiane 0.00 · p95 0.02 · max 1.79 (n=42)
+  glissement, pied au sol (m/s) prepare-kick : moyenne 0.43 · médiane 0.00 · p95 2.42 · max 14.30 (n=8458)
+  glissement, pied au sol (m/s) run : moyenne 0.11 · médiane 0.00 · p95 0.70 · max 15.22 (n=644914)
+  glissement, pied au sol (m/s) slide : moyenne 0.77 · médiane 0.37 · p95 2.26 · max 19.59 (n=1684)
+  glissement, pied au sol (m/s) tackle : moyenne 1.13 · médiane 0.45 · p95 4.53 · max 21.20 (n=2205)
+  glissement, pied au sol (m/s) throw : moyenne 1.27 · médiane 0.70 · p95 4.20 · max 5.68 (n=521)
+  glissement, pied d'appui (m/s) block : moyenne 1.38 · médiane 0.67 · p95 5.81 · max 9.71 (n=128)
+  glissement, pied d'appui (m/s) claim : moyenne 0.55 · médiane 1.09 · p95 1.09 · max 1.09 (n=2)
+  glissement, pied d'appui (m/s) control control-chest : moyenne 0.91 · médiane 0.72 · p95 2.17 · max 3.35 (n=159)
+  glissement, pied d'appui (m/s) control control-foot : moyenne 1.28 · médiane 0.78 · p95 4.15 · max 11.12 (n=4944)
+  glissement, pied d'appui (m/s) control control-thigh : moyenne 0.73 · médiane 0.59 · p95 1.80 · max 3.78 (n=375)
+  glissement, pied d'appui (m/s) dive : moyenne 0.89 · médiane 0.03 · p95 3.49 · max 4.25 (n=61)
+  glissement, pied d'appui (m/s) fall : moyenne 0.25 · médiane 0.00 · p95 2.78 · max 5.46 (n=231)
+  glissement, pied d'appui (m/s) header : moyenne 0.07 · médiane 0.00 · p95 0.05 · max 3.88 (n=121)
+  glissement, pied d'appui (m/s) idle : moyenne 0.01 · médiane 0.00 · p95 0.01 · max 3.47 (n=1241319)
+  glissement, pied d'appui (m/s) keeper-hold : moyenne 0.10 · médiane 0.00 · p95 0.02 · max 5.63 (n=76)
+  glissement, pied d'appui (m/s) keeper-rise : moyenne 0.00 · médiane 0.00 · p95 0.01 · max 0.01 (n=15)
+  glissement, pied d'appui (m/s) keeper-roll : moyenne 0.01 · médiane 0.00 · p95 0.01 · max 0.26 (n=25)
+  glissement, pied d'appui (m/s) keeper-throw : moyenne 0.74 · médiane 0.00 · p95 3.77 · max 3.77 (n=9)
+  glissement, pied d'appui (m/s) kick : moyenne 0.08 · médiane 0.00 · p95 0.15 · max 8.80 (n=9255)
+  glissement, pied d'appui (m/s) miscontrol : moyenne 0.06 · médiane 0.00 · p95 0.21 · max 2.90 (n=180)
+  glissement, pied d'appui (m/s) place-ball : moyenne 0.02 · médiane 0.01 · p95 0.02 · max 0.18 (n=20)
+  glissement, pied d'appui (m/s) prepare-kick : moyenne 0.39 · médiane 0.00 · p95 2.33 · max 14.30 (n=6355)
+  glissement, pied d'appui (m/s) run : moyenne 0.07 · médiane 0.00 · p95 0.14 · max 14.84 (n=450788)
+  glissement, pied d'appui (m/s) slide : moyenne 0.85 · médiane 0.61 · p95 1.96 · max 11.87 (n=852)
+  glissement, pied d'appui (m/s) tackle : moyenne 0.88 · médiane 0.31 · p95 4.36 · max 11.00 (n=1591)
+  glissement, pied d'appui (m/s) throw : moyenne 1.24 · médiane 0.75 · p95 4.16 · max 4.92 (n=348)
+  plongeon sans arrêt : ballon au plus près (m) : moyenne 1.11 · médiane 0.37 · p95 2.82 · max 2.82 (n=3)
+  rotation (°/s) block : moyenne 113.77 · médiane 98.58 · p95 285.00 · max 300.00 (n=300)
+  rotation (°/s) claim : moyenne 11.46 · médiane 0.00 · p95 47.25 · max 68.78 (n=24)
+  rotation (°/s) control : moyenne 87.41 · médiane 75.00 · p95 248.54 · max 300.00 (n=11776)
+  rotation (°/s) dive : moyenne 1.46 · médiane 0.00 · p95 0.00 · max 70.03 (n=132)
+  rotation (°/s) fall : moyenne 14.68 · médiane 0.00 · p95 128.00 · max 293.96 (n=396)
+  rotation (°/s) header : moyenne 30.95 · médiane 0.00 · p95 217.37 · max 353.11 (n=357)
+  rotation (°/s) idle : moyenne 3.19 · médiane 0.00 · p95 1.08 · max 359.78 (n=1423958)
+  rotation (°/s) keeper-hold : moyenne 67.78 · médiane 0.00 · p95 297.54 · max 350.13 (n=78)
+  rotation (°/s) keeper-rise : moyenne 0.00 · médiane 0.00 · p95 0.01 · max 0.01 (n=15)
+  rotation (°/s) keeper-roll : moyenne 2.32 · médiane 0.00 · p95 15.00 · max 39.75 (n=30)
+  rotation (°/s) keeper-throw : moyenne 0.34 · médiane 0.00 · p95 0.00 · max 10.10 (n=30)
+  rotation (°/s) kick : moyenne 39.61 · médiane 0.00 · p95 186.94 · max 4617.45 (n=20080)
+  rotation (°/s) miscontrol : moyenne 99.66 · médiane 75.00 · p95 285.00 · max 300.00 (n=615)
+  rotation (°/s) place-ball : moyenne 0.00 · médiane 0.00 · p95 0.01 · max 0.01 (n=21)
+  rotation (°/s) prepare-kick : moyenne 128.22 · médiane 122.52 · p95 208.18 · max 360.00 (n=19224)
+  rotation (°/s) run : moyenne 54.12 · médiane 11.34 · p95 284.87 · max 1461.45 (n=2082699)
+  rotation (°/s) slide : moyenne 6.98 · médiane 0.00 · p95 70.54 · max 177.75 (n=1020)
+  rotation (°/s) tackle : moyenne 64.38 · médiane 71.45 · p95 120.00 · max 120.00 (n=2376)
+  rotation (°/s) throw : moyenne 136.02 · médiane 135.00 · p95 300.00 · max 300.00 (n=825)
