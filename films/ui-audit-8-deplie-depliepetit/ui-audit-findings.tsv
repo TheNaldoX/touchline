@@ -1,0 +1,22 @@
+deplie	Centre de formation > Encadrement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « AJ Auxerre »
+deplie	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 40 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+deplie	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+depliepetit	Accueil	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Jusqu’au prochain événement » 216×44, « Préparer le match » 132×44, « Préparer la tactique » 162×44, « Rapport sur l’adversaire » 186×44
+depliepetit	Calendrier	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Régler la charge » 349×44, « Délégation » 349×45
+depliepetit	Centre de formation > Aperçu	tactile	mineur	5 cible(s) < 48 dp (réels), ex. « U19 » 76×44, « Réserve U21 » 123×44, « Équipes » 62×45, « Appliquer » 235×44
+depliepetit	Centre de formation > Prêts	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Voir les joueurs » 163×44
+depliepetit	Centre de formation > Encadrement	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « AJ Auxerre »
+depliepetit	Centre de formation > Encadrement	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Staff et délégation » 427×44, « Proposer l’affiliation » 271×44, « Journée de détection » 271×45, « Infrastructures » 271×44
+depliepetit	Mercato	tronque	mineur	1 texte(s) tronqué(s) ou coupé(s), ex. « Faire une offre »
+depliepetit	Infrastructures	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Demander au propriétaire » 352×44, « Financer avec le club » 352×45, « Demander au propriétaire » 353×44, « Financer avec le club » 353×45
+depliepetit	Vie du match	tactile	mineur	4 cible(s) < 48 dp (réels), ex. « Adversaire » 114×45, « Inscriptions » 117×45, « Clôture » 86×45, « Médias » 86×45
+depliepetit	Centre de gestion	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Menu principal » 141×44
+depliepetit	Fiche club (autre club)	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Sources et finances publiées » 735×44, « Fiche » 73×44
+depliepetit	Fiche entraînement	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Négociation de transfert	chrome	majeur	en-tête et barres fixes = 37 % de la hauteur (alerte > 35 %, règle ≤ 25 % d'en-tête)
+depliepetit	Négociation de transfert	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Stage d'été	tactile	mineur	2 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Réserver le stage » 709×44
+depliepetit	Crédits photos	tactile	mineur	1 cible(s) < 48 dp (réels), ex. « Fermer » 85×44
+depliepetit	Crédits photos	anglais	majeur	1 chaîne(s) en anglais, ex. « Auteur : "Smart Destinations", GoSeattleCard.co… » (and)
+depliepetit	Match > Régie	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×44, « Éloigner » 92×44, « Rapprocher » 118×44
+depliepetit	Match > Fluidité	tactile	mineur	3 cible(s) < 48 dp (réels), ex. « Fermer » 85×45, « Copier le diagnostic » 178×45, « Reprendre » 126×45

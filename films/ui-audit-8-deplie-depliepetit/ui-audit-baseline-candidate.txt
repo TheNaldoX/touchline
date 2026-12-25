@@ -1,0 +1,5 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+depliepetit|Crédits photos|anglais|1
+depliepetit|Négociation de transfert|chrome|1
+deplie|Crédits photos|anglais|1
+deplie|Négociation de transfert|chrome|1
