@@ -381,8 +381,8 @@ namespace Touchline
             // neither pull on their legs nor survive into the recovery.
             // At exact zero progress a reception still owns the outgoing
             // standing anchors; release them only as cushioning actually starts.
-            bool contactSupports=actor.action=="slide"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel||actor.action=="control"&&actor.actionKind=="control-foot"&&remaining<.3f-.00001f||MatchSimulation.IsBodyControl(actor)&&remaining<MatchSimulation.BodyControlDuration(actor.actionKind)-.00001f;
-            footContactOwned=!reset&&(contactSupports||capturedContactSupports);footHandoffEntry=!reset&&contactSupports&&!capturedContactSupports&&(actor.action=="control"&&actor.actionKind=="control-foot"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel);
+            bool contactSupports=actor.action=="slide"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel||MatchSimulation.IsBodyControl(actor)&&remaining<MatchSimulation.BodyControlDuration(actor.actionKind)-.00001f;
+            footContactOwned=!reset&&(contactSupports||capturedContactSupports);footHandoffEntry=!reset&&contactSupports&&!capturedContactSupports&&actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel;
             MecanimFootLock(dt,reset||contactSupports||capturedContactSupports);
             capturedContactSupports=contactSupports;
             MecanimStandingSupport(actor,poseSpeed,dt,reset);
@@ -430,6 +430,7 @@ namespace Touchline
         }
         // Côté (étiquette du maillage) du pied de frappe du geste capturé en cours ; pour les tests de contact.
         public bool KickingFootIsRigLeft=>HumanSidesSwapped?!leftFootedNow:leftFootedNow;
+        const float PassFollowSpeed=6f,PassFollowReach=.45f; // m/s, m : accompagnement du ballon après l'impact
         void MecanimPassContact(Actor actor,float remaining)
         {
             // Older saved actions may have no contact metadata; leave their capture untouched.
@@ -438,7 +439,7 @@ namespace Touchline
             // Les autres frappes (longues, enroulées) n'étaient jamais ramenées au point d'impact : le pied d'un joueur de 1,60 m restait à 0,2 m du ballon.
             bool general=!ShortPass(actor)&&!strike;
             const float duration=.64f,contact=.18f,blendWindow=.14f; // seconds: engine kick and smooth correction around impact
-            const float maxCorrection=.35f; // metres: never pull a foot to an unreachable distant ball
+            const float maxCorrection=.60f; // metres: .35 laissait le pied à 0,5 m et plus du ballon une fois sur vingt ; la jambe reste limitée par sa portée (SolveLeg)
             const float minBallOffset=.15f; // metres: ignore missing contact points directly under the pelvis
             float elapsed=duration-remaining;
             float weight=1-Mathf.SmoothStep(0,1,Mathf.Abs(elapsed-contact)/blendWindow);
@@ -449,13 +450,16 @@ namespace Touchline
             bool rigLeft=KickingFootIsRigLeft;
             var foot=Limb(rigLeft?"L":"R").foot;
             var ball=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
+            // Après l'impact le pied accompagne le ballon au lieu de rester sur le point de contact pendant que le ballon file (il semblait partir seul).
+            var departure=Vector3.ProjectOnPlane(lastBallPosition-ball,Vector3.up);
+            if(elapsed>contact&&departure.sqrMagnitude>.0025f)ball+=Vector3.ClampMagnitude(departure,Mathf.Min((elapsed-contact)*PassFollowSpeed,PassFollowReach));
             if(Vector3.ProjectOnPlane(ball-transform.position,Vector3.up).sqrMagnitude<minBallOffset*minBallOffset)return;
             bool personal=strike||mecanimActionKey==CapturedInsidePass;
             if(personal){
                 var forward=Vector3.ProjectOnPlane(foot.forward,Vector3.up);
                 if(forward.sqrMagnitude>.001f)foot.rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(forward,Vector3.up),weight);
             }
-            const float personalReach=.55f; // metres: wider recorded swing; leg IK still enforces anatomical reach.
+            const float personalReach=.60f; // metres: wider recorded swing; leg IK still enforces anatomical reach.
             var correction=Vector3.ClampMagnitude(ball-(strike||general?BootContactPosition(rigLeft):InsideFootContactPosition(rigLeft)),personal||general?personalReach:maxCorrection);
             var rotation=foot.rotation;
             SolveLeg(rigLeft?"L":"R",foot.position+correction*weight);

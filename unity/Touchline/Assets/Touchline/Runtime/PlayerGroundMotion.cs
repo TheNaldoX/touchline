@@ -5,7 +5,7 @@ namespace Touchline
 {
     public sealed partial class PlayerView
     {
-        bool slideHasEntryPose;
+        bool slideHasEntryPose;Vector3 slideReachPoint; // point visé par la chaussure à cette image
         Vector3[] capturedSlidePositions;
         Vector3[] capturedSlideBasePositions;
         Quaternion[] capturedSlideBaseRotations;
@@ -36,9 +36,22 @@ namespace Touchline
                 for(int i=0;i<skeleton.Length;i++){skeleton[i].localPosition=Vector3.Lerp(skeleton[i].localPosition,capturedSlideBasePositions[i],release);skeleton[i].localRotation=Quaternion.Slerp(skeleton[i].localRotation,capturedSlideBaseRotations[i],release);}
                 KeepBootsAbovePitch(transform.forward,true);
             }
+            SettleSlideImpact(actor,elapsed);
             if(!slideHasEntryPose||capturedSlidePositions==null||elapsed>=.15f)return;
             float blend=Mathf.SmoothStep(0,1,elapsed/.15f); // seconds: the existing slide entry, before accepted impact.
             for(int i=0;i<skeleton.Length;i++)skeleton[i].localPosition=Vector3.Lerp(capturedSlidePositions[i],skeleton[i].localPosition,blend);
+        }
+        // Dernier écart entre la chaussure engagée et l'impact enregistré (portée de jambe, bornes de la pose, semelle relevée au-dessus de la pelouse) :
+        // le bassin l'absorbe autour de l'impact, la jambe garde sa pose.
+        void SettleSlideImpact(Actor actor,float elapsed)
+        {
+            const float Before=.15f,After=.18f,MaximumShift=.20f,Unreachable=.40f; // s, s, m, m
+            float gap=elapsed-MatchSimulation.SlidingDuelContact;
+            float weight=1-Mathf.SmoothStep(0,1,gap<0?-gap/Before:gap/After);if(weight<=0)return;
+            var residual=Vector3.ProjectOnPlane(slideReachPoint-BootContactPosition(actor.diveSide>=0),Vector3.up);
+            // Hors de portée : la correction s'efface progressivement, le corps n'est ni traîné ni déplacé d'un coup.
+            weight*=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(MaximumShift,Unreachable,residual.magnitude));
+            body.position+=Vector3.ClampMagnitude(residual,MaximumShift)*weight;
         }
         // Called before PlayerView replaces the outgoing skeleton. Its existing
         // transitionPose/body snapshot remains valid through this slide action.
@@ -100,7 +113,7 @@ namespace Touchline
                 float near=Mathf.InverseLerp(2.2f,1.5f,distance)*Mathf.InverseLerp(.7f,.4f,renderedBall.y);
                 point=Vector3.Lerp(point,renderedBall,near);
             }
-            var contact=BootTarget(point);var local=transform.InverseTransformPoint(contact);local.x=Mathf.Clamp(local.x,-.55f,.55f);local.z=Mathf.Clamp(local.z,-(.22f+.11f/transform.localScale.y),.76f);local.y=Mathf.Clamp(local.y,.08f,.22f);
+            slideReachPoint=point;var contact=BootTarget(point);var local=transform.InverseTransformPoint(contact);local.x=Mathf.Clamp(local.x,-.55f,.55f);local.z=Mathf.Clamp(local.z,-(.22f+.11f/transform.localScale.y),.76f);local.y=Mathf.Clamp(local.y,.08f,.22f);
             // The hips trail the reaching boot during the committed slide.
             // Root and accepted ball contact remain simulation-authoritative.
             float extend=launch*(1-Mathf.SmoothStep(0,1,(t-.48f)/.64f));

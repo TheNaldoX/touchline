@@ -18,33 +18,54 @@ namespace Touchline
         void MecanimFootReceptionContact(Actor actor,float remaining,bool reset,Vector3 renderedBall)
         {
             if(actor.slot==0||actor.action!="control"||actor.actionKind!="control-foot")return;
-            const float Duration=.30f,Approach=.08f,ReleaseStart=.19f,MaximumCorrection=.85f; // seconds and metres; match the existing foot-cushioning envelope.
+            const float Duration=.30f,Lead=.10f,Arrival=.02f,ReleaseStart=.19f,MaximumCorrection=.85f; // seconds and metres; match the existing foot-cushioning envelope.
+            // Le geste est connu un pas avant l'arrivée affichée du ballon (interpolation) : le pied part pendant ce pas et attend le ballon au point de contact,
+            // au lieu de le rejoindre d'un coup après son arrivée (jusqu'à 0,65 m en une image).
+            float progress=Duration-remaining;if(progress<=0)renderedBall=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
             var local=transform.InverseTransformPoint(renderedBall);
             if(local.y>=.65f||new Vector2(local.x,local.z).magnitude>=MaximumCorrection)return;
-            if(reset||poseAction!="control"||poseSequence!=actor.actionSequence){
+            // Pied choisi à la première image où le ballon est à portée (et non à la première image du geste, où il ne l'est pas toujours).
+            if(reset||footReceptionSequence!=actor.actionSequence){
+                footReceptionSequence=actor.actionSequence;receptionPlantHeld=false;
                 float lateral=transform.InverseTransformPoint(renderedBall).x;
                 receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
             }
             float elapsed=Mathf.Clamp(Duration-remaining,0,Duration);
-            float weight=Mathf.SmoothStep(0,1,elapsed/Approach)*(1-Mathf.SmoothStep(0,1,(elapsed-ReleaseStart)/(Duration-ReleaseStart)));
+            float approach=Mathf.Clamp01((progress+Lead)/(Lead+Arrival)),release=Mathf.Clamp01((elapsed-ReleaseStart)/(Duration-ReleaseStart));
+            float weight=Mathf.SmoothStep(0,1,approach)*(1-Mathf.SmoothStep(0,1,(elapsed-ReleaseStart)/(Duration-ReleaseStart)));
             if(weight<=0)return;
             var foot=Limb(receivingLeft?"L":"R").foot;
             foot.rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);
             var rotation=foot.rotation;
             var correction=Vector3.ClampMagnitude(renderedBall-BootContactPosition(receivingLeft),MaximumCorrection);
-            SolveLeg(receivingLeft?"L":"R",foot.position+correction*weight);
+            // Le pied se lève pour rejoindre le ballon au lieu de traîner sur la pelouse ; nul tant qu'il le touche.
+            float lift=(Mathf.Sin(approach*Mathf.PI)+Mathf.Sin(release*Mathf.PI))*Mathf.Min(.08f,correction.magnitude*.3f);
+            SolveLeg(receivingLeft?"L":"R",foot.position+correction*weight+Vector3.up*lift);
             foot.rotation=rotation;
-            // The recording may lift the opposite leg. Retarget that leg as
-            // the support when the real ball arrives on the other side.
-            var support=Limb(receivingLeft?"R":"L").foot;
-            var supportRotation=Quaternion.Slerp(support.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);
-            var center=supportRotation*new Vector3(0,.02f,.075f);
-            float extent=Mathf.Abs((supportRotation*Vector3.right).y)*.057f+Mathf.Abs((supportRotation*Vector3.up).y)*.085f+Mathf.Abs((supportRotation*Vector3.forward).y)*.145f;
-            var plant=transform.TransformPoint(new Vector3(receivingLeft?-.17f:.17f,0,0));
-            plant.y=.01f-(center.y-extent)*transform.localScale.y;
-            SolveLeg(receivingLeft?"R":"L",Vector3.Lerp(support.position,plant,weight));
-            support.rotation=supportRotation;
+            // En course, l'autre jambe garde sa foulée et son verrou au sol.
+            if(mecanimActionKey==ReceiveClip)HoldReceptionSupport(receivingLeft?1:0,Mathf.SmoothStep(0,1,approach),weight);
             KeepBootsAbovePitch(transform.forward,true);
+        }
+        int footReceptionSequence=-1;Vector3 receptionPlant;bool receptionPlantHeld,receptionPlantGrounded;
+        const float ReceptionPlantReach=.45f; // m : écart maximal entre l'appui tenu et la capture
+        // Pied d'appui d'un contrôle arrêté : il reste où il est affiché s'il touche déjà le sol, sinon il se pose à sa verticale. Le verrou des pieds
+        // reprend ce point à la fin du geste ; sans cela il se calait sur la pose capturée et l'appui sautait de 0,5 m en une image.
+        void HoldReceptionSupport(int index,float landing,float flat)
+        {
+            string side=Sides[index];var foot=Limb(side).foot;float scale=transform.localScale.y;
+            if(!receptionPlantHeld){
+                receptionPlantHeld=true;receptionPlantGrounded=previousFeet[index].y<FootContactHeight*scale&&initialized;
+                receptionPlant=receptionPlantGrounded?previousFeet[index]:foot.position;
+            }
+            var drift=Vector3.ProjectOnPlane(foot.position-receptionPlant,Vector3.up);
+            if(receptionPlantGrounded&&drift.magnitude>ReceptionPlantReach*scale)receptionPlant+=drift-drift.normalized*(ReceptionPlantReach*scale);
+            float hold=receptionPlantGrounded?1:landing;
+            var rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),flat);
+            var center=rotation*new Vector3(0,.02f,.075f);
+            float extent=Mathf.Abs((rotation*Vector3.right).y)*.057f+Mathf.Abs((rotation*Vector3.up).y)*.085f+Mathf.Abs((rotation*Vector3.forward).y)*.145f;
+            var plant=receptionPlant;plant.y=.01f-(center.y-extent)*scale;
+            SolveLeg(side,Vector3.Lerp(foot.position,plant,hold));foot.rotation=rotation;
+            if(hold>.999f){receptionPlantGrounded=true;footStep[index]=0;footLocked[index]=true;footLockWeight[index]=1;footLockPoint[index]=receptionPlant;}
         }
         void MecanimBodyReceptionContact(Actor actor,float remaining,bool reset)
         {

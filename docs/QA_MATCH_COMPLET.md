@@ -96,3 +96,30 @@ Matchs, scores et charge de la machine different : ces chiffres ne prouvent ni g
 
 ### Non evaluable sur l'emulateur
 Gardien (aucun plongeon filme de pres), teleportation et reprise apres pause : a 1,3 i/s et en x5, les joueurs sautent forcement d'une image a l'autre. La capture de reprise (`reprise-1-08-28`) montre le tableau de bord, sans anomalie lisible. Pour ces points, seuls les films a pas fixe (`CiMatchFilm`) valent.
+
+## Match entier verifie automatiquement (25 decembre)
+
+Deux audits, sans emulateur ni image :
+- Simulation : `cd tools/Calibration && dotnet run -c Release -- --trajectory 60 1` (teleportations, pivots, corps superposes, gardien, durees des reprises).
+- Affichage : branche `film/audit-<nom>` (`CiMatchAudit`, 5400 s a 30 i/s, 10 min de calcul), resultat `films/audit-<nom>/audit.txt`. Options `-seed`, `-home`, `-away` comme pour un film.
+
+| Mesure | Avant (main) | Apres |
+|---|---:|---:|
+| Coup d'envoi apres un but : angle entre le regard vise du tireur et sa passe (mediane, 60 matchs) | 169 deg | 2 deg |
+| Coup d'envoi, a l'ecran (moyenne, un match) | 99 deg | 1 deg |
+| Tireur ou lanceur qui pivote d'un coup de plus de 60 deg a la reprise, par match | 73 | moins de 0,1 |
+| Joueurs l'un dans l'autre pendant un arret, par match | 53 | 53 (1 avec `RestartSpreadEnabled`, coupe) |
+| Controle arrete : glissement du pied oppose au ballon (moyenne / mediane) | 1,32 / 0,70 m/s | 0,47 / 0,00 m/s |
+| Controle en course : meme mesure | 2,75 / 2,63 m/s | 0,85 / 0,00 m/s |
+| Frappe : pied-ballon a la derniere image avant l'impact | 0,07 m | 0,03 m |
+| Frappe : avancee du pied avec le ballon, 2 images apres | 0,14 m | 0,25 m |
+
+Audit d'affichage : 176-160, graine 731 ; meme match exactement avant et apres (0-5).
+
+Constats :
+- Teleportation : aucune en jeu, avant comme apres. Les seuls sauts de joueurs sont la coupe de la mi-temps.
+- Gardien : le ballon touche le corps a chaque arret (0,15 m au plus), ballon tenu a 0,13 m des mains, ecart median de 0,3 m a l'axe ballon-but. Echantillon affiche : 2 arrets. L'allure du plongeon n'a pas ete jugee a l'oeil.
+- Reprises : aucune bloquee (touche 18 s, coup franc 27 s, six metres 28 s, corner 35 s, penalty 45 s).
+- Apres un but, la camera balayait 54 m du filet au rond central juste avant l'engagement : coupe franche.
+- Ballon a la frappe : le contact etait deja exact a l'instant du moteur. Le pied restait ensuite sur le point d'impact pendant que le ballon filait ; il l'accompagne maintenant.
+- Reste : 2 tirs par match partent a plus de 45 m/s (tir court sur 0,28 s), 37 frappes en jeu par match tournent le corps de plus de 60 deg.
