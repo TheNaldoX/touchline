@@ -29,7 +29,8 @@ jobs:
           echo "film=$n" >> "$GITHUB_OUTPUT"
           # film/proto-… : prototype Mecanim ; sinon séquence de match.
           # film/ui… : captures d'écran de l'interface (mode Play, Unity quitte seul).
-          case "$n" in proto*) echo "method=Touchline.Editor.MecanimPrototypeFilm.Run" >> "$GITHUB_OUTPUT";; ui*) echo "method=Touchline.Editor.CiUiScreens.Run" >> "$GITHUB_OUTPUT"; echo "manual=true" >> "$GITHUB_OUTPUT";; *) echo "method=Touchline.Editor.CiMatchFilm.Run" >> "$GITHUB_OUTPUT";; esac
+          case "$n" in proto*) echo "method=Touchline.Editor.MecanimPrototypeFilm.Run" >> "$GITHUB_OUTPUT";; audit*) echo "method=Touchline.Editor.CiMatchAudit.Run" >> "$GITHUB_OUTPUT";; ui*) echo "method=Touchline.Editor.CiUiScreens.Run" >> "$GITHUB_OUTPUT"; echo "manual=true" >> "$GITHUB_OUTPUT";; *) echo "method=Touchline.Editor.CiMatchFilm.Run" >> "$GITHUB_OUTPUT";; esac
+          # film/audit-… : match entier affiché image par image sans rendu, anomalies d'animation dans audit.txt (CiMatchAudit).
           # film/…-night : séquence de match en éclairage de soirée.
           extra=""; case "$n" in *-night|look-night*) extra="-touchlineLighting=night";; esac
           # film/…meteo-<temps>… : météo imposée (clear, cloudy, rain, storm, wind, heat, cold).
@@ -121,7 +122,7 @@ jobs:
           for d in "$src"/tv-*/; do [ -f "$d/frame-0000.jpg" ] || continue; c=$(basename "$d"); r=$(cat "$d/fps.txt" 2>/dev/null || echo 24)
             ffmpeg -v error -y -framerate "$r" -i "$d/frame-%04d.jpg" -c:v libx264 -pix_fmt yuv420p -crf 22 -preset veryfast "$out/$c.mp4"
             ffmpeg -v error -y -framerate "$r" -i "$d/frame-%04d.jpg" -vf "fps=2,scale=360:-1,tile=6x4" -frames:v 1 "$out/$c-sheet.jpg" || true; done
-          case "${{ steps.name.outputs.film }}" in ui*) exit 0;; esac # captures d’interface uniquement
+          case "${{ steps.name.outputs.film }}" in ui*|audit*) exit 0;; esac # captures d’interface uniquement
           [ -f "$src/broadcast/frame-0000.jpg" ] || { echo "::error::Première image broadcast absente"; exit 1; }
           for cam in broadcast follow; do
             if [ "$cam" = follow ] && [ ! -f "$src/$cam/frame-0000.jpg" ]; then continue; fi # seconde vue facultative

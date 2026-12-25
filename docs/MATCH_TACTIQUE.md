@@ -60,3 +60,19 @@ Reste : variations de vitesse (147, cible 60), aucun presseur à moins de 12 m p
 Partenaires à moins de 25 m : 1,2 -> 3,0 (démarqués : 1,2 -> 1,0). Calibration 8x100 : buts 2,90, tirs 24,9, corners 9,1, fautes 20,5, hors-jeu 3,67, victoire du favori 61,6 %, possession 56,3 %, passes 882.
 
 Pressing : « aucun presseur à moins de 12 m » (18 à 19 % du temps) n'est pas corrigé à dessein. Dans le dernier tiers adverse ce n'est que 4,8 % : le reste est la relance adverse face à un bloc qui n'a pas déclenché son pressing (réglage tactique).
+
+## Lot 4 : reprises de jeu, et variations de vitesse (non atteint)
+
+Reprises (`MatchRestartPosture.cs`, mesures dans `QA_MATCH_COMPLET.md`) :
+- Tireur tourne vers sa cible : affichage seulement, la simulation est identique.
+- Places ecartees d'au moins 1,2 m (`RestartSpreadEnabled`) : change la simulation, livre coupe.
+
+Calibration des places ecartees, 32 graines x 100 matchs (main entre parentheses) : buts 2,92 (2,90), tirs 24,8 (24,9), corners 9,2 (9,1), fautes 20,6 (20,5), hors-jeu 3,76 (3,7), penalties 0,25 (0,27), touches 44,4 (44,6), passes 885 (883), possession du favori 56,0 % (56,0). Victoire du favori : 62,8 % +- 2,3 (61,4 % +- 2,4), au-dessus de la plage de 52 a 62. L'ecart avec main n'est pas etabli statistiquement ; dans le doute le reglage reste coupe.
+
+A savoir : sur 8 x 100 matchs, la victoire du favori porte sur environ 400 matchs, soit +- 4,7 points. Ce protocole ne peut pas departager deux versions a 1 ou 2 points pres.
+
+Variations de vitesse (cible 60) : trois approches differentes, toutes retirees. Avec `--trajectory` la base est de 170 par joueur et match.
+1. Suivi a inertie cote affichage (acceleration bornee) : 270 a 360, le rattrapage cree plus de variations qu'il n'en retire. Un premier reglage semblait donner 87 a 113, mais il remettait le joueur a sa place par un saut de 4 m, vu par l'audit d'affichage.
+2. Filtre a retard constant cote affichage : 140 avec 1,7 m d'ecart entre joueur affiche et joueur simule (p95), 111 avec 2,5 m.
+3. Freinage retenu pour toutes les intentions, sans limiter la montee en allure : 156.
+Impossible par l'affichage : lisser ces variations demande plus de 2 m d'ecart avec la simulation, et 54 sur 170 ont lieu a moins de 14 m du ballon, ou l'ecart doit etre nul.

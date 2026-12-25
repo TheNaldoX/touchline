@@ -144,6 +144,7 @@ namespace Touchline
             float travel=Vector3.Distance(transform.position,lastPosition);bool reset=!initialized||travel>2.5f;
             SmoothRoot(actor,context,dt,reset,ballPosition);travel=Vector3.Distance(transform.position,lastPosition);
             bool wall=actor.intent=="wall"&&actor.velocity.Length<.5f;float facing=wall?Mathf.Atan2(ballPosition.x-p.x,ballPosition.z-p.z):actor.angle;
+            if(context.restartLook&&!wall){var aim=new Vector2(context.restartPoint.x-p.x,context.restartPoint.z-p.z);if(aim.sqrMagnitude>.06f)facing=Mathf.Atan2(aim.x,aim.y);}
             bool defend=actor.slot>0&&context.defending&&!context.carrying&&(actor.action=="run"||actor.action=="idle")&&(actor.intent=="shape"||DefensiveReadinessIntent(actor.intent)||actor.intent=="recover"||actor.intent=="delay");
             var ballOffset=new Vector2(ballPosition.x-p.x,ballPosition.z-p.z);
             if(defend&&ballOffset.sqrMagnitude>.01f){

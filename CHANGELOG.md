@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Match : au contrôle le pied d'appui reste posé (glissement 1,32 -> environ 0,5 m/s), à la passe le pied accompagne le ballon, le tireur se tourne vers sa cible avant la reprise (pivot du coup d'envoi 99 -> 2 degrés), coupe de caméra après un but ; audits de match entier `--trajectory` et `film/audit-*`. Simulation inchangée.
 - Match : touches, trois partenaires se proposent et deux adversaires les marquent (1,2 -> 3,0 partenaires à moins de 25 m).
 - Match : pressing à trois désordonné 4,4 -> 1,4 par match, coach IA plus réactif au score (docs/MATCH_TACTIQUE.md, lot 2).
 - Match : course en profondeur suivie dès son départ, allure de soutien tenue (variations de vitesse 236 -> 147 par joueur, défenseur statique 8,1 -> 5,6), outil `--shape` de cohérence tactique (docs/MATCH_TACTIQUE.md).
