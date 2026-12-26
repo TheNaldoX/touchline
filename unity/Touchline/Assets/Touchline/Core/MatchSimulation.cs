@@ -137,6 +137,7 @@ namespace Touchline.Core
             State.cornerPlan=null;ClearCornerZones();
             foreach(var p in State.actors)if(!string.IsNullOrEmpty(p.tackleOpponent)){p.tackleOpponent=null;if(p.action=="tackle"){p.action="idle";p.actionTime=0;}}
             foreach(var actor in State.actors)if(PreparingFootDelivery(actor)){actor.action="idle";actor.actionTime=0;}
+            restartWaited=0;
             State.phase=kind;State.restartSide=side;State.restart=duration;State.restartTaker=null;State.restartWall=new List<string>();State.indirectRestart=false;State.ball=new BallState{position=position,previous=position,side=side,lastTouch=side};State.carryTime=0;State.turnoverAt=-100;
             if(kind=="kickoff")Emit("setup",side,null,"Les équipes se replacent pour l’engagement.");
             if(kind!="goal"&&kind!="kickoff")Emit(kind,side,null,kind=="corner"?"Corner.":kind=="throw-in"?"Remise en touche.":kind=="goal-kick"?"Sortie de but.":kind=="free-kick"?"Coup franc.":"Les équipes se replacent.");

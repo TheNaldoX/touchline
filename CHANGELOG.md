@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Match : une reprise ne reste plus bloquée jusqu'à la mi-temps (place du tireur ou bout du mur hors du terrain sur un coup franc près de la ligne de but : 1 match sur 240 sur main, 0 après) ; garde-fou, une reprise est jouée au plus 20 s après sa durée prévue.
 - Outil `--trajectory` : chocs entre joueurs comptés (saut de vitesse au contact, loin ou près du ballon, détail par intentions avec `TRAJ_SHOCKS=1`), pivots à la frappe détaillés par type de frappe, reprise bloquée signalée pendant l'arrêt, jeu figé. Moteur inchangé.
 - Match : au contrôle le pied d'appui reste posé (glissement 1,32 -> environ 0,5 m/s), à la passe le pied accompagne le ballon, le tireur se tourne vers sa cible avant la reprise (pivot du coup d'envoi 99 -> 2 degrés), coupe de caméra après un but ; audits de match entier `--trajectory` et `film/audit-*`. Simulation inchangée.
 - Match : touches, trois partenaires se proposent et deux adversaires les marquent (1,2 -> 3,0 partenaires à moins de 25 m).

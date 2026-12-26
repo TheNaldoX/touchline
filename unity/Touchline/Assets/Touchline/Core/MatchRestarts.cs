@@ -44,14 +44,17 @@ namespace Touchline.Core
         Point WallPosition(int index)
         {
             var direction=(new Point(Direction(State.restartSide)*52.5f,0)-State.ball.position).Normalized;
-            return State.ball.position+direction*9.6f+new Point(-direction.z,direction.x)*((index-(State.restartWall.Count-1)*.5f)*.8f);
+            // Sur le terrain : un coup franc près de la ligne de but place le bout du mur au-delà d'elle, et ce joueur n'y arrivait jamais.
+            return ContactBounds(State.ball.position+direction*9.6f+new Point(-direction.z,direction.x)*((index-(State.restartWall.Count-1)*.5f)*.8f));
         }
         Point RestartPosition(Actor p,Actor taker)
         {
             var m=State;int attack=Direction(m.restartSide);var ball=m.ball.position;
             var q=p==taker?ball:Tactic(p.side).Position(p.slot,p.side==m.restartSide,ball.x*Direction(p.side))*Direction(p.side);
             if(m.phase=="throw-in"&&p!=taker&&p.slot>0&&ThrowInPosition(p,taker,out var option))return option;
-            if(p==taker&&m.phase!="throw-in")q-=new Point(attack*.42f,0);
+            // Le tireur se place derrière le ballon, mais sur le terrain : sur un coup franc à moins de 0,12 m de sa propre ligne de but,
+            // sa place était hors des limites, il ne l'atteignait jamais et la reprise attendait jusqu'à la mi-temps.
+            if(p==taker&&m.phase!="throw-in")q=ContactBounds(q-new Point(attack*.42f,0));
             if(CornerPosition(p,taker,ref q)){}
             else if(m.phase=="corner"&&p!=taker&&p.slot>4)q=new Point(attack*(p.side==m.restartSide?41:44),((p.slot%5)-2)*4);
             if(m.phase=="penalty"&&p!=taker){
@@ -109,8 +112,12 @@ namespace Touchline.Core
                 if(m.restartWall.Contains(p.id)&&Point.Distance(p.position,q)>.3f)ready=false;
             }
             SeparateDuringRestart(taker);
-            if(m.restart<.11f&&!ready)m.restart=.2f;
+            if(m.restart<.11f&&!ready&&RestartMayWait())m.restart=.2f;
         }
+        // Garde-fou : une reprise attend que chacun soit en place, mais pas indéfiniment.
+        public const float RestartMaxWait=20f; // s d'attente au-delà de la durée prévue de l'arrêt ; ensuite la reprise est jouée en l'état
+        float restartWaited;
+        bool RestartMayWait(){restartWaited+=Step;return restartWaited<RestartMaxWait;}
         void RestartKick()
         {
             var m=State;var phase=m.phase;var p=RestartTaker();var spot=m.ball.position;Control(p);m.phase="play";m.decision=.6f;
