@@ -1,0 +1,20 @@
+total 584
+drwxr-xr-x 4 root root   4096 Dec 26 10:41 .
+drwxr-xr-x 3 root root   4096 Dec 26 10:12 ..
+drwxr-xr-x 2 root root   4096 Dec 26 10:41 broadcast
+-rw-r--r-- 1 root root    373 Dec 26 10:12 budget-decor.txt
+-rw-r--r-- 1 root root    368 Dec 26 10:41 budget-joueurs.txt
+-rw-r--r-- 1 root root    347 Dec 26 10:41 clip-usage.txt
+drwxr-xr-x 2 root root   4096 Dec 26 10:41 follow
+-rw-r--r-- 1 root root    297 Dec 26 10:41 foot-events.txt
+-rw-r--r-- 1 root root 507982 Dec 26 10:41 foot-trace.txt
+-rw-r--r-- 1 root root    236 Dec 26 10:41 gaze.txt
+-rw-r--r-- 1 root root    442 Dec 26 10:41 info.txt
+-rw-r--r-- 1 root root     44 Dec 26 10:41 jerk-spikes.txt
+-rw-r--r-- 1 root root   1473 Dec 26 10:41 metrics.txt
+-rw-r--r-- 1 root root   8790 Dec 26 10:12 probe-red.jpg
+-rw-r--r-- 1 root root     60 Dec 26 10:41 root-trace.txt
+-rw-r--r-- 1 root root   6190 Dec 26 10:41 strike-trace.txt
+-rw-r--r-- 1 root root    111 Dec 26 10:41 timing-partiel.txt
+-rw-r--r-- 1 root root    240 Dec 26 10:41 timing.txt
+-rw-r--r-- 1 root root    143 Dec 26 10:41 unity-messages.txt
