@@ -28,13 +28,16 @@ namespace Touchline
         const float PortraitGoalApproachStart=8f; // m : ouverture plus étalée pour le champ horizontal étroit du téléphone
         const float GoalApproachStart=18f,GoalApproachFull=28f; // m depuis le milieu : ouverture progressive avant le dernier tiers
         const float GoalFocusStart=39f,GoalFocusFull=29f;       // m entre le regard et la ligne de but
+        // Paysage, focale de 34° : memes distances de camera qu'a 40° si les fenetres gardees retrecissent de tan(17°)/tan(20°) = 0,84.
+        public const float LandscapeGoalFocusStart=34f,LandscapeGoalFocusFull=24f; // m entre le regard et la ligne de but (39 et 29 a 40°)
+        public const float LandscapeBallWindowX=17f,LandscapeBallWindowZ=11f;     // m : ecart maximal entre le regard et le ballon (20 et 13 a 40°)
         const float PortraitBallWide=24f,PortraitBallCentral=18f,PortraitFocusWide=18f,PortraitFocusCentral=12f; // m du centre en largeur
         // Portrait (Fold plié) : caméra inclinée dans l'axe du terrain (but +x en haut de l'écran), plus vue
         // du dessus. Les joueurs debout gagnent de la hauteur à l'écran ; les couloirs de passe dans la
         // longueur restent entiers, la largeur gardée autour du ballon est réduite (écran 2,3× plus haut que large).
         public const float PortraitTiltDegrees=45f;   // ° sous l'horizontale (90 = vue du dessus, ancienne vue)
         public const float PortraitLaneHalfWidth=5.5f;  // m : couloir proche lisible sur écran plié (paysage : 12)
-        public const float LaneHalfLength=15f,LaneHalfWidth=10f; // m : couloirs de passe gardés autour du regard (paysage ; plus serré = joueurs plus grands)
+        public const float LaneHalfLength=12.5f,LaneHalfWidth=10f; // m : couloirs de passe gardés autour du regard (paysage ; plus serré = joueurs plus grands)
         public const float PortraitLaneHalfLength=18f; // m : portrait inchangé (longueur du terrain lisible sur l'écran plié)
         const float PortraitMinimumDistance=38f,MinimumDistance=42f,WideDistance=70f; // m à zoom 1
         public const float PortraitFocusFollow=.8f,PortraitFocusLimit=27f; // part de l'écart latéral du ballon suivie, borne (m)
@@ -80,7 +83,7 @@ namespace Touchline
             // In portrait a corner and the whole goal cannot both fill a
             // readable frame. Follow the taker, then follow delivery centrally.
             if(goal&&!wide){
-                float blend=Ramp(portrait?PortraitGoalApproachStart:GoalApproachStart,GoalApproachFull,Mathf.Abs(ball.x))*Ramp(GoalFocusStart,GoalFocusFull,Mathf.Abs(direction*52.5f-focus.x));
+                float blend=Ramp(portrait?PortraitGoalApproachStart:GoalApproachStart,GoalApproachFull,Mathf.Abs(ball.x))*Ramp(portrait?GoalFocusStart:LandscapeGoalFocusStart,portrait?GoalFocusFull:LandscapeGoalFocusFull,Mathf.Abs(direction*52.5f-focus.x));
                 if(portrait)blend*=Ramp(PortraitBallWide,PortraitBallCentral,Mathf.Abs(ball.z))*Ramp(PortraitFocusWide,PortraitFocusCentral,Mathf.Abs(focus.z));
                 float actionDistance=distance;
                 // Fitting only the crossbar leaves the near post's ground
