@@ -9,6 +9,15 @@ namespace Touchline
     public static class StadiumAtmosphere
     {
         public const int MaterialCount=7;
+        // Sieges aux couleurs du club recevant, luminance plafonnee : un club clair (blanc, ciel) donnait des dossiers presque blancs,
+        // damier tres contraste entre les supporters dans la tribune d'en face. Les clubs sombres ou satures ne changent pas.
+        public static readonly Color SeatNeutral=new Color(.2f,.3f,.45f);
+        public const float SeatClubShare=.6f,SeatLumaMax=.30f;
+        public static float Luma(Color c)=>.3f*c.r+.59f*c.g+.11f*c.b;
+        public static Color SeatTone(Color club)
+        {
+            var c=Color.Lerp(SeatNeutral,club,SeatClubShare);float l=Luma(c);if(l>SeatLumaMax)c*=SeatLumaMax/l;c.a=1;return c;
+        }
         public static Color[] Palette(Color home,Color away)
         {
             home.a=away.a=1;

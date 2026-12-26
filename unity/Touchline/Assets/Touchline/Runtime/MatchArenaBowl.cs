@@ -9,7 +9,6 @@ namespace Touchline
     public sealed partial class MatchArena
     {
         static readonly Color RoofSheet=new Color(.62f,.64f,.66f),DarkInterior=new Color(.05f,.05f,.06f);
-        static readonly Color SeatNeutral=new Color(.2f,.3f,.45f);const float SeatClubShare=.6f; // sièges aux couleurs du club (comme les cartes de public)
         const float BowlProbeRefresh=.2f;                       // s entre deux mises à jour des sondes des joueurs
         const float ReflectionProbeHeight=4f;                    // m : centre de la sonde de reflets au-dessus du rond central
         static readonly Vector3 ReflectionProbeSize=new Vector3(240,80,180); // m : volume couvert (stade entier)
@@ -48,7 +47,7 @@ namespace Touchline
             var template=StadiumBowl.Template;var concrete=PhotoEnvironment.Load<Texture2D>("concrete_albedo");var metal=PhotoEnvironment.Load<Texture2D>("metal_albedo");
             Material Baked(Texture texture,Color color){var m=new Material(template);m.SetTexture("_BaseMap",texture!=null?texture:Texture2D.whiteTexture);m.SetColor("_BaseColor",color);m.SetTexture("_LightMap",lightmap);m.SetFloat("_LightRange",StadiumBowl.LightmapRange);m.SetFloat("_Exposure",exposure);return m;}
             Color Photo(Texture texture,Color baseColor,Color mean)=>texture!=null?PhotoEnvironment.Compensate(baseColor,mean,PhotoEnvironment.ProceduralConcreteMean):baseColor;
-            var all=new[]{Baked(concrete,Photo(concrete,ConcreteGrey,PhotoEnvironment.ConcreteMean)),Baked(StadiumBowl.SeatTexture,Color.Lerp(SeatNeutral,home,SeatClubShare)),
+            var all=new[]{Baked(concrete,Photo(concrete,ConcreteGrey,PhotoEnvironment.ConcreteMean)),Baked(StadiumBowl.SeatTexture,StadiumAtmosphere.SeatTone(home)),
                 Baked(metal,Photo(metal,MastSteel,PhotoEnvironment.MetalMean)),Baked(metal,Photo(metal,RoofSheet,PhotoEnvironment.MetalMean)),Baked(null,DarkInterior),
                 boards,StadiumLighting.LampMaterial(floodlit)};
             var used=new Material[count];for(int i=0;i<all.Length;i++){if(i<count)used[i]=all[i];else if(all[i]!=boards)DisposeArenaObject(all[i]);}

@@ -37,7 +37,7 @@ namespace Touchline
             var career=TouchlineApp.Instance!=null?TouchlineApp.Instance.Career:null;var fo=career?.frontOffice;
             float occupancy=career!=null&&career.club==Simulation.State.home&&fo!=null&&fo.statCapacity>0?Mathf.Clamp((float)fo.statAttendance/fo.statCapacity,MinimumOccupancy,1):StadiumAtmosphere.DefaultOccupancy;
             uint seed=2166136261;foreach(char c in Simulation.State.home+"|"+Simulation.State.away){seed^=c;seed*=16777619;}
-            var seat=Color.Lerp(new Color(.2f,.3f,.45f),home,.6f); // sièges aux couleurs du club recevant (comme StadiumModules)
+            var seat=StadiumAtmosphere.SeatTone(home); // sièges aux couleurs du club recevant (comme StadiumModules)
             crowdCardAtlas=CrowdCards.Atlas(home,away,seat,occupancy,seed);var material=CrowdCards.Material(crowdCardAtlas,far*CardDaylight);
             if(material==null){DisposeArenaObject(crowdCardAtlas);crowdCardAtlas=null;return;}
             crowdCards=new CrowdCards(seed);stadiumMeshes.Add(crowdCards.Mesh);

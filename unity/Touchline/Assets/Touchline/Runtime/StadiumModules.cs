@@ -32,7 +32,7 @@ namespace Touchline
         public static bool ReplacesMasts(int tier)=>Enabled&&Has("FloodlightMast")&&StadiumPlan.ReplacesFloodlightMasts(tier);
 
         // Cree les modules du palier sous parent ; retourne leur nombre. light : eclairage des tribunes ; seat : couleur des sieges.
-        static readonly Func<Color,Color>[] SlotColors={s=>new Color(.62f,.62f,.60f),s=>Color.Lerp(new Color(.2f,.3f,.45f),s,.6f),s=>new Color(.84f,.86f,.88f),s=>new Color(.34f,.36f,.40f),s=>new Color(.9f,.2f,.18f),s=>Color.white};
+        static readonly Func<Color,Color>[] SlotColors={s=>new Color(.62f,.62f,.60f),s=>StadiumAtmosphere.SeatTone(s),s=>new Color(.84f,.86f,.88f),s=>new Color(.34f,.36f,.40f),s=>new Color(.9f,.2f,.18f),s=>Color.white};
         public static int Build(Transform parent,int tier,Color light,Color seat,Material lamp)
         {
             if(!Enabled)return 0;Load();if(entries.Count==0)return 0;

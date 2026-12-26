@@ -6,6 +6,14 @@ namespace Touchline.Tests
 {
     public sealed class StadiumAtmosphereTests
     {
+        [Test] public void SeatsOfALightClubAreNotBrighterThanTheCap()
+        {
+            // Club blanc : dossiers plafonnes ; club sombre ou sature : melange inchange.
+            Assert.AreEqual(StadiumAtmosphere.SeatLumaMax,StadiumAtmosphere.Luma(StadiumAtmosphere.SeatTone(Color.white)),1e-4f);
+            var red=new Color(.5f,.05f,.1f);var mixed=Color.Lerp(StadiumAtmosphere.SeatNeutral,red,StadiumAtmosphere.SeatClubShare);var tone=StadiumAtmosphere.SeatTone(red);
+            Assert.AreEqual(mixed.r,tone.r,1e-4f);Assert.AreEqual(mixed.g,tone.g,1e-4f);Assert.AreEqual(mixed.b,tone.b,1e-4f);
+            Assert.AreEqual(StadiumAtmosphere.SeatNeutral.b,StadiumAtmosphere.SeatTone(StadiumAtmosphere.SeatNeutral).b,1e-4f);
+        }
         [Test] public void FullCrowdFitsSixteenBitMeshAndSevenOpaqueDraws()
         {
             var mesh=StadiumAtmosphere.Crowd("176","160",1);
