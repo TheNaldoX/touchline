@@ -123,3 +123,11 @@ Constats :
 - Apres un but, la camera balayait 54 m du filet au rond central juste avant l'engagement : coupe franche.
 - Ballon a la frappe : le contact etait deja exact a l'instant du moteur. Le pied restait ensuite sur le point d'impact pendant que le ballon filait ; il l'accompagne maintenant.
 - Reste : 2 tirs par match partent a plus de 45 m/s (tir court sur 0,28 s), 37 frappes en jeu par match tournent le corps de plus de 60 deg.
+
+## Reprise bloquee jusqu'a la mi-temps (26 decembre)
+
+Trouve par `--trajectory 240 3` (nouvelle ligne « reprise bloquee en cours ») : 1 match sur 240 sur main reste fige sur un coup franc de la 41e minute a la mi-temps. Deux causes de meme famille, une place imposee hors du terrain que le joueur ne peut pas atteindre alors que la reprise attend qu'il y soit :
+- place du tireur, 0,42 m derriere le ballon, sur un coup franc a moins de 0,12 m de sa propre ligne de but ;
+- bout du mur, a 9,6 m du ballon vers le but, sur un coup franc pres de la ligne de but adverse (releve : ballon a 51,0 / -20,6).
+
+Corrige : les deux places sont ramenees sur le terrain (`MatchRestarts.cs`). Garde-fou : une reprise est jouee au plus `RestartMaxWait` (20 s) apres sa duree prevue. Apres : 0 reprise bloquee sur les memes 240 matchs, duree maximale d'un coup franc 27,0 s. Calibration 8x100 inchangee (buts 2,90 / 2,90, tirs 24,90 / 24,98, fautes 20,52 / 20,54, victoire du favori 61,6 / 61,1 %).

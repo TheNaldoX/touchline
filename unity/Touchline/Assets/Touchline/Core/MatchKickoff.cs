@@ -29,7 +29,7 @@ namespace Touchline.Core
                 if(p.side!=m.restartSide&&p.position.Length<9.15f)ready=false;
             }
             if(m.restart>0)SeparateDuringRestart(taker);
-            if(m.phase=="kickoff"&&m.restart<.11f&&!ready)m.restart=.2f;
+            if(m.phase=="kickoff"&&m.restart<.11f&&!ready&&RestartMayWait())m.restart=.2f;
         }
         void Kickoff(int side)
         {
