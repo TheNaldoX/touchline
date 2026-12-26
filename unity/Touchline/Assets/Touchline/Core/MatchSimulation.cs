@@ -80,7 +80,7 @@ namespace Touchline.Core
         // shifts every attribute of a side by a few percent (about ±2.5 rating
         // points for one standard deviation at .045; .06 since the balance pass: more upsets in lopsided fixtures). Derived from the seed without
         // drawing from the match generator, so replays stay identical.
-        public const float MatchFormSpread=.06f;
+        public const float MatchFormSpread=.11f;
         // Playing at home (crowd, familiarity, no travel): attribute bonus.
         public const float HomeAdvantage=.02f;
         public static float MatchDayForm(uint seed,int side)

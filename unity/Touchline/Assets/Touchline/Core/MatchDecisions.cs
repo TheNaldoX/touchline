@@ -261,6 +261,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  public const float ClearanceFallbackSafety=.5f; // sécurité (0-1) en dessous de laquelle une passe ne vaut pas mieux qu'un dégagement (0,6 auparavant)
  // A clearance stays in play only through a clearly open long channel.
  public const float OpenClearanceSafety=.75f;
+ public const float ShotAccuracyBase=.275f; // part de tirs cadrés avant finition et distance (0,30 avant le recentrage : la forme du jour plus large donne des matchs plus déséquilibrés, donc plus de buts)
  public const float LongBallError=2.2f;
  // Valeur d'une passe vers l'avant dans le score de passe : base + directness (0-1) × pente. Plus la pente est forte, plus un jeu direct rapporte.
  public const float ForwardWeightBase=.17f,ForwardWeightPerDirectness=.14f;
@@ -302,7 +303,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  float approachFacing=p.angle;  
  int dir=Direction(p.side);float d=Point.Distance(p.position,new Point(dir*52.5f,0));float quality=penalty?.76f:CalibratedShotEstimate(ShotQuality(p,header));State.shotXg=quality;State.metrics[p.side].xg+=quality;
  float finishing=penalty?Skill(p,"penalties"):freeKick?FreeKickSkill(p):header?Skill(p,"headingAccuracy"):OpenPlayShotSkill(p,d);  
- float execution=penalty||freeKick?finishing:ShotExecutionSkill(finishing);float accuracy=penalty?.83f+finishing*.0012f:Mathx.Clamp(.30f+execution/ShotFinishingDivisor-d/110,.15f,.74f);if(header)accuracy*=HeaderContactQuality(crossDeliveryError,headerDuelMargin);accuracy+=Composure(p)*ComposureShotAccuracy;if(freeKick)accuracy=FreeKickAccuracy(accuracy,finishing);else if(!penalty)accuracy+=ShotComposureAccuracyBonus(Skill(p,"composure"),Space(p.position,1-p.side,true));bool onTarget=Random()<accuracy;  
+ float execution=penalty||freeKick?finishing:ShotExecutionSkill(finishing);float accuracy=penalty?.83f+finishing*.0012f:Mathx.Clamp(ShotAccuracyBase+execution/ShotFinishingDivisor-d/110,.15f,.74f);if(header)accuracy*=HeaderContactQuality(crossDeliveryError,headerDuelMargin);accuracy+=Composure(p)*ComposureShotAccuracy;if(freeKick)accuracy=FreeKickAccuracy(accuracy,finishing);else if(!penalty)accuracy+=ShotComposureAccuracyBonus(Skill(p,"composure"),Space(p.position,1-p.side,true));bool onTarget=Random()<accuracy;  
  var keeper=State.actors[(1-p.side)*11];float side=keeper.position.z>0?-1:1;  
  // Finishing and room to set the body govern how precisely a player  
  // can place the shot away from the keeper, including headers.  
