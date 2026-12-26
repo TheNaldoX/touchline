@@ -34,10 +34,18 @@ namespace Touchline.Analysis
                 if(s>ext&&up||s<ext&&!up){ext=s;extAt=clock;return false;}
                 if(up&&ext-s>=3f||!up&&s-ext>=3f){bool hit=clock-lastAt<2.5f&&now==intent;lastAt=extAt;up=!up;ext=s;extAt=clock;intent=now;return hit;}
                 return false;}}
+        public const float FrozenPlay=12f;         // s
+        Point frozenAt;float frozenSince;bool frozenHit,stuck;
         Point lastBall;bool have;int period=0,seen;string phase="",lastPhase="";float phaseStart,minutesLast;bool afterGoal;int keeperStill;
         public TrajectoryObserver(MatchSimulation sim,uint seed,string fixture){this.sim=sim;this.seed=seed;this.fixture=fixture;}
         void Hit(string kind,string detail,MatchState m){count[kind]=count.GetValueOrDefault(kind)+1;if(!examples.TryGetValue(kind,out var l))examples[kind]=l=new List<string>();if(l.Count<4)l.Add(FormattableString.Invariant($"{fixture} graine {seed} t={m.clock:0.0} : {detail}"));}
         void Value(string kind,float v){if(!values.TryGetValue(kind,out var l))values[kind]=l=new List<float>();l.Add(v);}
+        // Saut de vitesse au contact d'un autre corps : paire d'intentions, loin ou près du ballon (2 m).
+        public long shocks,shocksOffBall;public readonly Dictionary<string,int> shockPairs=new Dictionary<string,int>();
+        void Shock(MatchState m,int i){var a=m.actors[i];int best=-1;float d=ShockDistance;for(int j=0;j<22;j++){var o=m.actors[j];if(j==i||o.sentOff)continue;float x=Point.Distance(a.position,o.position);if(x<d){d=x;best=j;}}
+            if(best<0)return;var q=m.actors[best];shocks++;bool off=Point.Distance(a.position,m.ball.position)>2&&Point.Distance(q.position,m.ball.position)>2;if(off)shocksOffBall++;
+            string k=(off?"loin":"près")+" du ballon, "+(a.side==q.side?"coéquipiers":"adversaires")+", "+a.action+"/"+a.intent+" contre "+q.action+"/"+q.intent;shockPairs[k]=shockPairs.GetValueOrDefault(k)+1;}
+        public const float ShockDistance=.75f;     // m : un saut de vitesse à moins de cette distance d'un autre corps est un choc
         static float Deg(float a){a*=180/(float)Math.PI;while(a>180)a-=360;while(a<-180)a+=360;return a;}
         public void Sample(MatchState m)
         {
@@ -46,8 +54,10 @@ namespace Touchline.Analysis
             var b=m.ball;bool open=m.restart<=0;
             if(m.phase!=phase){
                 if(phase!=""&&phase!="play"&&m.phase=="play"){Value("durée reprise "+phase+" (s)",m.clock-phaseStart);if(m.clock-phaseStart>StuckRestart)Hit("reprise bloquée ("+phase+")",$"{m.clock-phaseStart:0.0} s",m);}
-                if(m.phase=="goal")afterGoal=true;lastPhase=phase;phase=m.phase;phaseStart=m.clock;
+                if(m.phase=="goal")afterGoal=true;lastPhase=phase;phase=m.phase;phaseStart=m.clock;stuck=false;
             }
+            // Reprise qui ne part jamais : signalée pendant l'arrêt, sans attendre un retour au jeu qui peut ne pas venir.
+            if(!stuck&&phase!="play"&&phase!=""&&m.clock-phaseStart>StuckRestart){stuck=true;Hit("reprise bloquée en cours ("+phase+")",$"depuis {phaseStart:0.0}, tireur {Array.FindIndex(m.actors,x=>x.id==m.restartTaker)}",m);}
             for(;seen<m.events.Count;seen++){
                 var e=m.events[seen];if(e.kind!="kickoff"||!have)continue;
                 int k=Array.FindIndex(m.actors,a=>a.id==e.player);if(k<0)continue;
@@ -59,9 +69,9 @@ namespace Touchline.Analysis
                     var d=a.position-last[i];float speed=d.Length/Dt;
                     if(speed>MaxPlayerSpeed)Hit("joueur téléporté","slot "+i+" "+a.action+"/"+a.intent+$" {speed:0.0} m/s, phase {m.phase}",m);
                     if(Point.Distance(a.previous,last[i])>.001f)Hit("position précédente discontinue","slot "+i+" phase "+m.phase,m);
-                    var acc=(a.velocity-lastV[i]).Length/Dt;if(acc>MaxAcceleration)Hit("vitesse qui saute ("+a.action+(a.action=="run"?"/"+a.intent+(open?"":"/"+m.phase):"")+")",$"slot {i} {lastV[i].Length:0.0} -> {a.velocity.Length:0.0} m/s, avant {lastAction[i]}",m);
+                    var acc=(a.velocity-lastV[i]).Length/Dt;if(acc>MaxAcceleration)Shock(m,i);if(acc>MaxAcceleration)Hit("vitesse qui saute ("+a.action+(a.action=="run"?"/"+a.intent+(open?"":"/"+m.phase):"")+")",$"slot {i} {lastV[i].Length:0.0} -> {a.velocity.Length:0.0} m/s, avant {lastAction[i]}",m);
                     if(Math.Abs(d.Length/Dt-a.velocity.Length)>2.5f)Hit("déplacement sans vitesse ("+a.action+")",$"slot {i} déplacé à {speed:0.0} m/s, vitesse {a.velocity.Length:0.0}",m);
-                    float turn=Deg(a.angle-(a.action=="run"||a.action=="idle"?lastRaw[i]:lastA[i]));if(Math.Abs(turn)>SnapTurn)Hit("pivot instantané ("+a.action+(m.clock-phaseStart<1&&lastPhase!="play"&&lastPhase!=""?", reprise "+lastPhase:", en jeu")+")",$"slot {i} {turn:0} ° avant {lastAction[i]}",m);
+                    float turn=Deg(a.angle-(a.action=="run"||a.action=="idle"?lastRaw[i]:lastA[i]));if(Math.Abs(turn)>SnapTurn)Hit("pivot instantané ("+(a.action=="kick"?"kick "+a.actionKind+(lastAction[i]=="control"?" en une touche":""):a.action)+(m.clock-phaseStart<1&&lastPhase!="play"&&lastPhase!=""?", reprise "+lastPhase:", en jeu")+")",$"slot {i} {turn:0} ° avant {lastAction[i]}",m);
                     if(open&&Math.Abs(a.position.x)>52.6f)Hit("joueur hors terrain","slot "+i,m);
                     // toupie : plus d'un tour complet dans le même sens sous 2 m/s
                     if(a.velocity.Length<2&&Math.Abs(turn)>2&&(spin[i]==0||Math.Sign(turn)==Math.Sign(spin[i]))){if(spin[i]==0)spinStart[i]=m.clock;spin[i]+=turn;if(Math.Abs(spin[i])>330){Hit("toupie ("+(open?"en jeu":m.phase)+", "+a.intent+")",$"slot {i} {spin[i]:0} ° en {m.clock-spinStart[i]:0.0} s, {a.action}/{a.intent}",m);spin[i]=0;}}else spin[i]=0;
@@ -86,6 +96,10 @@ namespace Touchline.Analysis
                     if(b.held&&b.owner==k.id){keeperStill++;if(keeperStill==120)Hit("gardien garde le ballon plus de 12 s",k.action,m);}else if(b.held==false&&s==1)keeperStill=0;
                 }
             }
+            // jeu figé : ballon en jeu qui ne quitte pas un cercle de 3 m pendant FrozenPlay secondes
+            if(!open||Point.Distance(b.position,frozenAt)>3){frozenAt=b.position;frozenSince=m.clock;frozenHit=false;}
+            else if(!frozenHit&&m.clock-frozenSince>FrozenPlay){frozenHit=true;var o=Array.Find(m.actors,x=>x.id==b.owner);var near=m.actors.Where(x=>!x.sentOff).OrderBy(x=>Point.Distance(x.position,b.position)).Take(3);
+                Hit("jeu figé",$"ballon {b.kind} tenu={b.held} porteur {(o==null?"aucun":o.action+"/"+o.intent+" slot "+o.slot)} décision {m.decision:0.0} ; proches : {string.Join(", ",near.Select(x=>x.action+"/"+x.intent+" "+Point.Distance(x.position,b.position).ToString("0.0")+" m v "+x.velocity.Length.ToString("0.0")))}",m);}
             if(open)for(int i=0;i<22;i++){var a=m.actors[i];if(a.slot==0||a.sentOff)continue;raw[i]??=new Pump();if(raw[i].Sample(a.velocity.Length,m.clock,a.intent)){rawPump++;if(Point.Distance(a.position,b.position)<14)nearPump++;}}
             for(int i=0;i<22;i++){var a=m.actors[i];last[i]=a.position;lastV[i]=a.velocity;lastRaw[i]=a.angle;lastA[i]=sim.RestartLookPoint(a,out var look)?(float)Math.Atan2(look.x-a.position.x,look.z-a.position.z):a.angle;lastAction[i]=a.action;lastId[i]=a.id;}
             lastBall=b.position;have=true;
@@ -111,6 +125,8 @@ static partial class P
         foreach(var k in ok.SelectMany(o=>o.count.Keys).Distinct().OrderByDescending(k=>ok.Sum(o=>o.count.GetValueOrDefault(k))))
             Console.WriteLine($"| {k} | {(ok.Sum(o=>o.count.GetValueOrDefault(k))/(double)ok.Length).ToString("0.00",fr)} | {string.Join(" ; ",ok.Where(o=>o.examples.ContainsKey(k)).Take(3).Select(o=>o.examples[k][0]))} |");
         Console.WriteLine($"\nVariations de vitesse par joueur et match : {(ok.Sum(o=>o.rawPump)/20.0/ok.Length).ToString("0",fr)}, dont {(ok.Sum(o=>o.nearPump)/20.0/ok.Length).ToString("0",fr)} à moins de 14 m du ballon");
+        Console.WriteLine($"Chocs entre joueurs (saut de vitesse au contact) par match : {(ok.Sum(o=>o.shocks)/(double)ok.Length).ToString("0",fr)}, dont {(ok.Sum(o=>o.shocksOffBall)/(double)ok.Length).ToString("0",fr)} à plus de 2 m du ballon");
+        if(Environment.GetEnvironmentVariable("TRAJ_SHOCKS")=="1")foreach(var g in ok.SelectMany(o=>o.shockPairs).GroupBy(x=>x.Key).OrderByDescending(g=>g.Sum(x=>x.Value)).Take(25))Console.WriteLine($"  {(g.Sum(x=>x.Value)/(double)ok.Length).ToString("0.0",fr)} : {g.Key}");
         Console.WriteLine("\n| Mesure | n | médiane | p95 | max |\n|---|---:|---:|---:|---:|");
         foreach(var k in ok.SelectMany(o=>o.values.Keys).Distinct().OrderBy(k=>k)){var v=ok.Where(o=>o.values.ContainsKey(k)).SelectMany(o=>o.values[k]).OrderBy(x=>x).ToArray();
             Console.WriteLine($"| {k} | {v.Length} | {v[v.Length/2].ToString("0.0",fr)} | {v[(int)(v.Length*.95)].ToString("0.0",fr)} | {v[^1].ToString("0.0",fr)} |");}
