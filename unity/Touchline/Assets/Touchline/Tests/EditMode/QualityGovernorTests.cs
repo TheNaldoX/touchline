@@ -13,11 +13,38 @@ namespace Touchline.Tests
             return changes;
         }
         [Test] public void FastFramesNeverDegrade(){var g=new QualityGovernor();Assert.AreEqual(0,Run(g,16.7f,60));Assert.AreEqual(0,g.Step);}
+        // Duree d'image qui depend du cran (rendu limitant) : perStep[cran] ms.
+        static int Run(QualityGovernor g,float[] perStep,float seconds,int baseFps=60)
+        {
+            int changes=0;
+            for(float t=0;t<seconds;){float ms=perStep[g.Step],dt=ms/1000f;t+=dt;var step=QualitySteps.At(g.Step,baseFps);if(g.Observe(ms,1000f/step.fps,dt))changes++;}
+            return changes;
+        }
         [Test] public void SlowFramesClimbOneStepAtATimeUntilThirtyFps()
         {
-            var g=new QualityGovernor();int changes=Run(g,40f,120);
-            Assert.AreEqual(QualitySteps.Max,g.Step);Assert.AreEqual(QualitySteps.Max,changes);
+            // Le rendu limite : chaque cran accelere, sans atteindre 60 i/s. Montee cran par cran, une comparaison a pleine qualite, puis 30 i/s.
+            var g=new QualityGovernor();int changes=Run(g,new[]{60f,56f,50f,44f,38f,36f},180);
+            Assert.AreEqual(QualitySteps.Max,g.Step);Assert.AreEqual(QualitySteps.Max+2,changes);Assert.IsFalse(g.Locked);
             Assert.AreEqual(30,QualitySteps.At(g.Step,60).fps);
+        }
+        [Test] public void UselessDegradationIsRolledBack()
+        {
+            // Le rendu ne limite pas (100 ms quel que soit le cran) : la qualite revient entiere et n'est plus degradee.
+            var g=new QualityGovernor();Run(g,100f,180);
+            Assert.AreEqual(0,g.Step);Assert.IsTrue(g.Locked);Assert.IsFalse(g.Probing);
+            int before=g.Changes;Run(g,100f,120);Assert.AreEqual(0,g.Step);Assert.AreEqual(before,g.Changes);
+            g.Reset();Assert.IsFalse(g.Locked);
+        }
+        [Test] public void SavedStepIsJudgedToo()
+        {
+            // Cran 3 garde d'une session precedente, images toujours a 10 i/s : meme verdict.
+            var g=new QualityGovernor();g.Reset(3);Run(g,100f,120);
+            Assert.AreEqual(0,g.Step);Assert.IsTrue(g.Locked);
+        }
+        [Test] public void GainJustUnderThresholdIsUseless()
+        {
+            var g=new QualityGovernor();Run(g,new[]{100f,98f,95f,92f,85f,85f},180); // 15 % gagnes : sous MinimumGain
+            Assert.AreEqual(0,g.Step);Assert.IsTrue(g.Locked);
         }
         [Test] public void ThirtyFpsStepHoldsWhenFramesAreStableAtThirty(){var g=new QualityGovernor();g.Reset(QualitySteps.Max);Assert.AreEqual(0,Run(g,33.3f,120));Assert.AreEqual(QualitySteps.Max,g.Step);}
         [Test] public void LongHeadroomRestoresQuality(){var g=new QualityGovernor();g.Reset(2);Assert.AreEqual(2,Run(g,8f,120));Assert.AreEqual(0,g.Step);}

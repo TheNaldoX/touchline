@@ -27,7 +27,7 @@ namespace Touchline
         public static int AutoTier(int systemMemoryMb,int cores)=>systemMemoryMb<3500||cores<6?0:1;
         public static int EffectiveMsaa(int mode)=>Mathf.Max(1,Mathf.Min(MsaaSamples(mode),MsaaCap));
         readonly QualityGovernor governor=new QualityGovernor();
-        float lastMatchFrameAt;int mode=1;QualityStep step=QualitySteps.At(0,60);
+        bool lockLogged;float lastMatchFrameAt;int mode=1;QualityStep step=QualitySteps.At(0,60);
         public int GovernorStep=>governor.Step;
         public void SetProfile(int index)
         {
@@ -38,7 +38,7 @@ namespace Touchline
         public void SetQuality(int mode)=>SetQuality(mode,0);
         void SetQuality(int mode,int startStep)
         {
-            this.mode=mode;governor.Reset(startStep);ApplyStep(true);PlayerView.EconomyLod=mode==0;next=0;ResetMatchSample();
+            this.mode=mode;governor.Reset(startStep);lockLogged=false;ApplyStep(true);PlayerView.EconomyLod=mode==0;next=0;ResetMatchSample();
         }
         // Applique le profil de base puis le cran du gouverneur. fromReset : cran change par le joueur, pas par la mesure.
         void ApplyStep(bool fromReset)
@@ -52,7 +52,7 @@ namespace Touchline
             pipeline.shadowCascadeCount=step.shadowCascades>0?Mathf.Min(baseCascades,step.shadowCascades):baseCascades;
             pipeline.shadowDistance=baseDistance*step.shadowDistanceFactor;
         }
-        public string Describe()=>(AutoEnabled?"Auto":"Manuel")+" niveau "+mode+" cran "+governor.Step+" | echelle "+Scale.ToString("0.00")+" | MSAA "+(pipeline==null?0:pipeline.msaaSampleCount)+" | ombres "+(pipeline==null?0:pipeline.shadowCascadeCount)+"x"+(pipeline==null?0:pipeline.mainLightShadowmapResolution)+" "+(pipeline==null?0:pipeline.shadowDistance).ToString("0")+" m | post "+(step.postProcessOff||!BroadcastGrade.Enabled(mode)?"non":"oui")+" | "+step.fps+" i/s cible | "+MatchWidth+"x"+MatchHeight;
+        public string Describe()=>(AutoEnabled?"Auto":"Manuel")+" niveau "+mode+" cran "+governor.Step+" | echelle "+Scale.ToString("0.00")+" | MSAA "+(pipeline==null?0:pipeline.msaaSampleCount)+" | ombres "+(pipeline==null?0:pipeline.shadowCascadeCount)+"x"+(pipeline==null?0:pipeline.mainLightShadowmapResolution)+" "+(pipeline==null?0:pipeline.shadowDistance).ToString("0")+" m | post "+(step.postProcessOff||!BroadcastGrade.Enabled(mode)?"non":"oui")+" | "+step.fps+" i/s cible | "+MatchWidth+"x"+MatchHeight+(governor.Locked?" | degradation inutile : qualite entiere":governor.Probing?" | comparaison":"");
         void Awake()
         {
             var original=GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;if(original==null)return;pipeline=Instantiate(original);GraphicsSettings.defaultRenderPipeline=pipeline;QualitySettings.renderPipeline=pipeline;
@@ -77,7 +77,10 @@ namespace Touchline
         float Cap(){var camera=Camera.main;var texture=camera==null?null:camera.targetTexture;return Mathf.Max(MinimumScale,ResolutionCap(PlayerPrefs.GetInt("render-quality",1),texture==null?Screen.width:texture.width,texture==null?Screen.height:texture.height)*step.scaleFactor);}
         void Update(){if(pipeline==null)return;var camera=Camera.main;var output=camera==null?null:camera.targetTexture;if(output!=lastTarget){lastTarget=output;pipeline.renderScale=Cap();next=Time.unscaledTime+2;}frame=Mathf.Lerp(frame,Mathf.Min(Time.unscaledDeltaTime,.1f),.04f);
             if(AutoEnabled&&Time.unscaledTime-lastMatchFrameAt<.25f&&governor.Observe(Time.unscaledDeltaTime*1000f,1000f/step.fps,Time.unscaledDeltaTime)){ApplyStep(false);PlayerPrefs.SetInt(StepKey,Mathf.Min(governor.Step,3));Debug.Log("TL_PERF step="+governor.Step+" "+Describe());}
+            if(governor.Locked&&!lockLogged){lockLogged=true;Debug.Log("TL_PERF verdict=degradation-inutile "+Describe());}
             if(Time.unscaledTime<next)return;next=Time.unscaledTime+2;var cap=Cap();float target=Application.targetFrameRate==30?1f/30:1f/60;
+            // Degradation jugee inutile (ou comparaison en cours) : la resolution reste au plafond, la baisser n'accelere rien.
+            if(AutoEnabled&&(governor.Locked||governor.Probing)){if(!Mathf.Approximately(cap,pipeline.renderScale))pipeline.renderScale=cap;return;}
             if(frame>=target*FastFrameRatio)fastSince=Time.unscaledTime;
             // Changer l'échelle réalloue les cibles de rendu (petit gel) : on ne la change que si c'est utile.
             float scale=NextScale(pipeline.renderScale,frame,target,cap,Time.unscaledTime-fastSince>=RaiseAfterSeconds);
