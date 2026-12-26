@@ -1,0 +1,13 @@
+# Candidat de baseline : format|écran|règle|nombre de constats graves ou majeurs. Copier dans docs/ui-audit-baseline.txt.
+pliepaysage|Crédits photos|anglais|1
+pliepaysage|Match > Consignes rapides|tactile|1
+plie|Centre de formation|tactile|1
+plie|Crédits photos|anglais|1
+plie|Effectif|tactile|1
+plie|Match > Banc|tactile|1
+plie|Match > Consignes rapides|tactile|1
+plie|Match > Régie|tactile|1
+plie|Match terminé (analyse)|tactile|1
+plie|Mercato|tactile|1
+plie|Négociation de transfert|chrome|1
+plie|Équipes|tactile|1
