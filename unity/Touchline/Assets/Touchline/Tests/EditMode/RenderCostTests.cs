@@ -15,6 +15,8 @@ namespace Touchline.Tests
             }
             Assert.IsFalse(RendererFeatureSwitch.SsaoWanted(2),"SSAO désactivée : aucun gain visible en diffusion");Assert.IsTrue(BroadcastGrade.MotionBlurWanted(2));Assert.IsTrue(NightLightShafts.Wanted(true,2));
             Assert.IsFalse(NightLightShafts.Wanted(false,2),"Rayons : le soir seulement");
+            // Rayons : halo sous les lampes, jamais dans le champ de la camera de diffusion (au-dessus de 15 m, hors de l'aplomb du terrain).
+            for(int x=-1;x<=1;x+=2)for(int z=-1;z<=1;z+=2){var end=NightLightShafts.ShaftEnd(x,z);Assert.Greater(end.y-NightLightShafts.EndRadius,15f);Assert.Greater(Mathf.Abs(end.x)-NightLightShafts.EndRadius,52.5f);}
         }
         [Test] public void SsaoFeatureExistsInTheRendererButStartsInactive()
         {
