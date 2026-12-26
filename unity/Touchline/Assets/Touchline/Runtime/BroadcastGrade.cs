@@ -19,15 +19,18 @@ namespace Touchline
         // Exposition (IL) qui compense l'assombrissement des tons moyens par ACES ; contraste et saturation en échelles URP (−100…100).
         // Réglé hors ligne sur une image de film (ACES appliqué à l'image d'avant) : même éclat des blancs et
         // des tribunes, ombre du toit non écrasée (contraste négatif = pied de courbe relevé).
-        const float DayExposure=1.7f,DayContrast=8,DaySaturation=8,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
-        const float NightExposure=1.75f,NightContrast=8,NightSaturation=6; // soir : contraste « projecteurs » (tribunes sombres, pelouse éclairée), verts moins vifs
+        const float DayExposure=1.7f,DayContrast=0,DaySaturation=8,DayTemperature=4; // pelouse vert franc et lumineuse, sans fluo
+        const float NightExposure=1.75f,NightContrast=2,NightSaturation=6; // soir : contraste « projecteurs » (tribunes sombres, pelouse éclairée), verts moins vifs
         const float BloomThreshold=.95f,BloomIntensity=.55f,BloomScatter=.65f;
         // Jour, qualité haute seulement : halo très léger des blancs au soleil (maillots, ballon, lignes), comme un objectif de diffusion.
         const float DayBloomThreshold=1.0f,DayBloomIntensity=.3f,DayBloomScatter=.6f;
         // Défauts d'objectif et de capteur (qualité haute seulement, très légers) : aberration chromatique sur les bords, grain fin.
         const float AberrationIntensity=.05f,GrainIntensity=.14f,GrainResponse=.8f;
-        const float NightVignetteIntensity=.32f; // soir : lumière des projecteurs concentrée au centre, bords sombres
-        const float VignetteIntensity=.3f,VignetteSmoothness=.5f; // bords de l'image légèrement assombris (objectif de caméra)
+        const float NightVignetteIntensity=.2f; // soir : lumière des projecteurs concentrée au centre, bords un peu plus sombres que de jour
+        const float VignetteIntensity=.16f,VignetteSmoothness=.5f; // bords de l'image légèrement assombris (objectif de caméra)
+        // Avant : vignette 0,30 (0,32 le soir) et contraste +8 par-dessus la courbe ACES, deja contrastee : coins de l'image sombres,
+        // bandes de tonte et ombres bouchees sur les films. Valeurs lisibles par les tests.
+        public static (float vignette,float contrast) Look(bool night)=>(night?NightVignetteIntensity:VignetteIntensity,night?NightContrast:DayContrast);
         // Profondeur de champ : net jusqu'à DofStart m de la caméra, flou maximal à DofEnd m (tribunes d'en face, ciel).
         const float DofStart=85f,DofEnd=190f,DofMaxRadius=.8f;
         // Ton partagé « cinéma » (virage colorimétrique, même LUT que le reste) : ombres fraîches, hautes lumières chaudes ;

@@ -15,6 +15,11 @@ namespace Touchline.Tests
             Assert.AreEqual(shader,m.shader.name);Assert.IsTrue(m.shader.isSupported,shader+" doit compiler (sinon rendu rose)");
             Assert.IsFalse(UnityEditor.ShaderUtil.ShaderHasError(m.shader),shader+" : erreur de compilation (variante de repli, pelouse terne)");
         }
+        [TestCase(false)] [TestCase(true)] public void GradeKeepsCornersAndShadowsReadable(bool night)
+        {
+            var look=BroadcastGrade.Look(night);
+            Assert.LessOrEqual(look.vignette,.2f,"Vignette legere : coins de l'image lisibles");Assert.LessOrEqual(look.contrast,4f,"ACES apporte deja le contraste");
+        }
         [Test] public void CameraIsLowerAndLongerThanBefore()
         {
             Assert.Less(Mathf.Atan(BroadcastFraming.BroadcastPitch)*Mathf.Rad2Deg,30f,"Caméra de tribune plus basse que 30°");
