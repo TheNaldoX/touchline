@@ -238,6 +238,7 @@ namespace Touchline.Core
                 desired+=carrier.velocity;if(desired.Length>maxSpeed)desired=desired.Normalized*maxSpeed;
             }
             if(carrier!=null&&p.side!=carrier.side&&p.slot>0&&(p.action=="run"||p.action=="idle"))desired=ControlledPressVelocity(p,carrier,desired,maxSpeed);
+            desired=AvoidBodies(p,carrier,target,desired,maxSpeed);
             if(p.velocity.Length>1&&Point.Dot(p.velocity.Normalized,desired.Normalized)<.2f)acceleration*=1.25f;
             var protectedKeeper=KeeperBodyInHands();
             if(protectedKeeper!=null&&p!=protectedKeeper&&(p.action=="run"||p.action=="idle"))desired=KeeperBodySafeVelocity(p,protectedKeeper,desired,maxSpeed);

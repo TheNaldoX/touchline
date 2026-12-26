@@ -76,3 +76,32 @@ Variations de vitesse (cible 60) : trois approches differentes, toutes retirees.
 2. Filtre a retard constant cote affichage : 140 avec 1,7 m d'ecart entre joueur affiche et joueur simule (p95), 111 avec 2,5 m.
 3. Freinage retenu pour toutes les intentions, sans limiter la montee en allure : 156.
 Impossible par l'affichage : lisser ces variations demande plus de 2 m d'ecart avec la simulation, et 54 sur 170 ont lieu a moins de 14 m du ballon, ou l'ecart doit etre nul.
+
+## Lot 5 : les joueurs ne se percutent plus loin du ballon
+
+Constat (`--trajectory 60 1`, main) : 980 sauts de vitesse par match (plus de 1,6 m/s en 0,1 s). 843 sont des chocs entre joueurs, dont 716 à plus de 2 m du ballon : marqueur lancé sur son attaquant, courses croisées, replis. La résolution des contacts annulait la vitesse de rapprochement en un pas, et un joueur arrêté était poussé sans vitesse.
+
+Règle (`MatchBodyAvoidance.cs`) : en jeu, un joueur de champ sans ballon regarde les corps à moins de 3,5 m sur sa route. Il freine à temps pour s'arrêter à 0,81 m du corps qui occupe sa destination, ou le contourne si sa destination est plus loin (75 % de la vitesse freinée passe sur le côté). Pas d'évitement pour les duels pour le ballon (porteur, réception, ballon libre, centre, tacle) ni pendant les arrêts de jeu.
+
+| Mesure (60 matchs, graine 1) | Avant | Après |
+|---|---:|---:|
+| Chocs entre joueurs par match | 843 | 274 |
+| dont à plus de 2 m du ballon | 716 | 165 |
+| Sauts de vitesse par match | 980 | 402 |
+| Variations de vitesse par joueur et match | 171 | 167 |
+
+Les sauts restants sont des gestes (tacle 75, tacle glissé 38, contrôle 31) et des duels pour le ballon.
+
+Calibration (main entre parenthèses) :
+- 8x100 : buts 2,97 (2,90), tirs 25,07 (24,90), cadrés 8,52 (8,36), corners 9,28 (9,13), fautes 20,39 (20,52), jaunes 3,65 (3,43), penalties 0,29 (0,29), hors-jeu 3,88 (3,67), touches 44,4 (44,5), passes 881 (882), réussite 78,5 % (78,6), possession du favori 56,3 % (56,2). Victoire du favori 62,2 % (61,6), plage 52 à 62.
+- 16x100 : buts 3,00 (2,90), victoire du favori 63,9 % (61,6).
+
+Non résolu : la victoire du favori sort de la plage. Trois réglages de la part reportée sur le côté, aucun dans toutes les plages :
+- 1 : buts 3,06 sur 8x100 (favori 58,5 %) ;
+- 0,5 : favori 62,5 % sur 8x100 et 65,4 % sur 16x100 (buts 2,93) ;
+- 0,75 (retenu dans le code) : ci-dessus.
+Lecture probable : sans les chocs, qui ralentissaient tout le monde au hasard, la vitesse et l'accélération des meilleurs joueurs pèsent davantage.
+
+Essais retirés :
+- Évitement pendant les arrêts de jeu : un tireur freiné devant un corps arrêté sur sa place bloquait la reprise (passes 806 par match, écart-type doublé).
+- Joueur immobile qui s'écarte d'un corps qui arrive : les joueurs du mur bougeaient après la frappe.
