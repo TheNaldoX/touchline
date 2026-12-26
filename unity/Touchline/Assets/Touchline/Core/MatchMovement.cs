@@ -238,6 +238,7 @@ namespace Touchline.Core
                 desired+=carrier.velocity;if(desired.Length>maxSpeed)desired=desired.Normalized*maxSpeed;
             }
             if(carrier!=null&&p.side!=carrier.side&&p.slot>0&&(p.action=="run"||p.action=="idle"))desired=ControlledPressVelocity(p,carrier,desired,maxSpeed);
+            desired=AvoidBodies(p,carrier,target,desired,maxSpeed);
             if(p.velocity.Length>1&&Point.Dot(p.velocity.Normalized,desired.Normalized)<.2f)acceleration*=1.25f;
             var protectedKeeper=KeeperBodyInHands();
             if(protectedKeeper!=null&&p!=protectedKeeper&&(p.action=="run"||p.action=="idle"))desired=KeeperBodySafeVelocity(p,protectedKeeper,desired,maxSpeed);
@@ -252,7 +253,8 @@ namespace Touchline.Core
             // legal poke visibly in front of him.
             if(carrier!=null&&p.side!=carrier.side&&p.slot>0&&(p.action=="run"||p.action=="idle")&&p.velocity.Length<3.2f&&Point.Distance(p.position,State.ball.position)<6)look=State.ball.position-p.position;
             if(FacesBall(p))look=State.ball.position-p.position;
-            if(look.Length>.25f&&p.action!="kick"&&p.action!="dive"&&p.action!="header"&&p.action!="throw"){float angle=(float)Math.Atan2(look.x,look.z);float turn=angle-p.angle;while(turn>Math.PI)turn-=(float)Math.PI*2;while(turn< -Math.PI)turn+=(float)Math.PI*2;float turnRate=PreparingFootDelivery(p)?PrepareTurnRate:5;p.angle+=Mathx.Clamp(turn,-Step*turnRate,Step*turnRate);}
+            if(look.Length>.25f&&p.action!="kick"&&p.action!="dive"&&p.action!="header"&&p.action!="throw"){float angle=(float)Math.Atan2(look.x,look.z);float turn=angle-p.angle;while(turn>Math.PI)turn-=(float)Math.PI*2;while(turn< -Math.PI)turn+=(float)Math.PI*2;float turnRate=PreparingFootDelivery(p)?PrepareTurnRate:5;float applied=Mathx.Clamp(turn,-Step*turnRate,Step*turnRate);p.angle+=applied;moveTurn[p.side*11+p.slot]=applied;}
+            else moveTurn[p.side*11+p.slot]=0;
             bool footPreparation=PreparingFootDelivery(p);
             p.actionTime=Math.Max(0,p.actionTime-Step);if(p.actionTime==0&&!FinishKeeperAction(p)){p.action=p.velocity.Length>.4f?"run":"idle";if(footPreparation)p.actionKind=PreparedFootDelivery;}
         }
