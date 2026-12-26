@@ -72,6 +72,10 @@ namespace Touchline.Tests
         [Test] public void ContactShadowsSitUnderCastersAndShrinkInTheAir()
         {
             Assert.AreEqual(1-ContactShadows.Darkness,ContactShadows.Shade(0),1e-5f);Assert.AreEqual(1,ContactShadows.Shade(1),1e-5f);
+            // Pres de la camera (ombre temps reel dessinee) : tache reduite ; au-dela de la distance d'ombre ou sans ombre reelle : tache entiere.
+            Assert.AreEqual(ContactShadows.NearPlayerRadius,ContactShadows.PlayerRadiusAt(20,65),1e-5f);Assert.AreEqual(ContactShadows.PlayerRadius,ContactShadows.PlayerRadiusAt(65,65),1e-5f);
+            Assert.AreEqual(ContactShadows.PlayerRadius,ContactShadows.PlayerRadiusAt(90,65),1e-5f);Assert.AreEqual(ContactShadows.PlayerRadius,ContactShadows.PlayerRadiusAt(5,0),1e-5f);
+            float mid=ContactShadows.PlayerRadiusAt(65*(1+ContactShadows.NearShare)/2,65);Assert.Greater(mid,ContactShadows.NearPlayerRadius);Assert.Less(mid,ContactShadows.PlayerRadius);
             var shadows=new ContactShadows(3);
             try{
                 shadows.Set(0,new Vector3(10,0,-5),ContactShadows.PlayerRadius,1);shadows.SetBall(1,new Vector3(0,.11f,0));shadows.SetBall(2,new Vector3(0,1.2f,0));
