@@ -68,6 +68,7 @@ namespace Touchline
         void ClubDirectory()
         {
             var panel=Modal("Tous les menus");panel.AddToClassList("club-directory");var search=new TextField("Rechercher un joueur, un club ou un menu"){name="directory-search"};panel.Add(search);
+            if(shellPlan.shortHeight){search.label="";search.textEdition.placeholder="Rechercher un joueur, un club ou un menu";search.AddToClassList("directory-search-inline");panel[0].Insert(1,search);}
             var list=Scroll(panel);list.name="directory-results";
             var groups=Core.MenuCatalog.Groups.Select(g=>(title:g.title.ToUpper(French),g.items)).ToArray(); // mêmes groupes que le menu latéral
             void Entry(VisualElement parent,string id){var button=Button(parent,PageLabel(id),()=>Navigate(id));button.AddToClassList("directory-entry");button.tooltip=DirectoryHint(id);if(id==page)button.AddToClassList("active");}
@@ -108,8 +109,8 @@ namespace Touchline
             Text(settings,"Chaque action reste simulée. Les moments dangereux reviennent automatiquement en 3D. Les fiches et la tactique mettent la rencontre en pause.","muted");
             Button(settings,"Fluidité du match",MatchPerformance);
             Button(settings,"Déléguer la fin",()=>Confirm("Confier la fin à l’adjoint ?","Le résultat sera enregistré dans votre carrière.",()=>DelegateMatch(arena.Simulation)));
-            Button(panel,"Signaler un problème",ReportProblem).name="match-report-problem"; // hors du défilement : toujours visible
-            var resume=Button(panel,"Reprendre le match",()=>{CloseModal();if(Career.match.halfTime)arena.Simulation.ResumeHalf();arena.Paused=Career.match.finished;});resume.name="match-options-resume";resume.AddToClassList("primary");
+            var footer=Row(panel,"match-options-footer");Button(footer,"Signaler un problème",ReportProblem).name="match-report-problem"; // hors du défilement : toujours visible
+            var resume=Button(footer,"Reprendre le match",()=>{CloseModal();if(Career.match.halfTime)arena.Simulation.ResumeHalf();arena.Paused=Career.match.finished;});resume.name="match-options-resume";resume.AddToClassList("primary");
         }
     }
 }

@@ -34,7 +34,7 @@ namespace Touchline
         {
             if(tab==nationalTab)return;
             RememberScrolls(ScrollPageKey,ScrollFormat);nationalTab=tab;xiPick=null;
-            foreach(var b in content.Q("national-tabs").Query<Button>().ToList())b.EnableInClassList("active",b.name=="national-tab-"+tab);
+            foreach(var b in root.Q("national-tabs").Query<Button>().ToList())b.EnableInClassList("active",b.name=="national-tab-"+tab);
             FillNationalTab();builtScrollKey=ScrollPageKey;RestoreScrolls(builtScrollKey);
         }
         // Même onglet, autre contenu de la zone : la position est gardée.

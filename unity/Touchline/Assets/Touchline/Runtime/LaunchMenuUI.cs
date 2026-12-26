@@ -73,6 +73,7 @@ namespace Touchline
             Text(header,"VOTRE HISTOIRE COMMENCE ICI","launch-kicker");
             if(launchBusy){var loading=Card(shell,"launch-loading");Heading(loading,"Préparer votre carrière");launchBusyLabel=Text(loading,"Initialisation du club, des effectifs et du calendrier…","muted");return;}
             if(launchTab!="Accueil"){
+                header.style.display=DisplayStyle.None; // sous-page : « Menu principal » suffit, la hauteur va au contenu
                 var top=Row(shell,"launch-page-heading");Button(top,"‹  Menu principal",()=>{launchTab="Accueil";BuildLaunchMenu();}).name="launch-back";
                 Text(top,launchTab,"section-title");content=new VisualElement{name="launch-page-content"};content.AddToClassList("launch-page-content");shell.Add(content);
                 if(launchTab=="Réglages")SettingsControls(Scroll(content),true);
@@ -101,7 +102,7 @@ namespace Touchline
                 LaunchAction(actions,"Sauvegardes",SaveSlots.Count+" emplacements nommés · principale et secours","launch-saves",()=>{RefreshLaunchSaves();launchTab="Sauvegardes";BuildLaunchMenu();});
                 LaunchAction(actions,"Réglages et accessibilité","Interface, graphismes, animations et son","launch-settings",()=>{launchTab="Réglages";BuildLaunchMenu();});
             }
-            var footer=Row(shell,"launch-footer");Text(footer,"HORS CONNEXION · ANDROID","eyebrow");Text(footer,"Touchline "+Application.version,"muted");Button(footer,"Quitter",ConfirmLaunchQuit).name="launch-quit";
+            var footer=Row(shell,"launch-footer");if(launchTab!="Accueil")footer.style.display=DisplayStyle.None;Text(footer,"HORS CONNEXION · ANDROID","eyebrow");Text(footer,"Touchline "+Application.version,"muted");Button(footer,"Quitter",ConfirmLaunchQuit).name="launch-quit";
             AnimateEntry(shell);
         }
         void LaunchAction(VisualElement parent,string title,string subtitle,string name,Action action)

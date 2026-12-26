@@ -82,7 +82,7 @@ namespace Touchline
             var markAll=Button(tools,wide?"Tout marquer comme lu":"Tout lu",()=>{var unread=Career.life.messages.Where(m=>!m.read).ToArray();if(unread.Length==0)return;foreach(var m in unread)m.read=true;SaveSoon();RefreshManagerReadState();RefreshInboxReadState();Toast(unread.Length+" message(s) marqué(s) lu(s)");});
             markAll.name="inbox-mark-all-read";markAll.tooltip="Marque tous les messages lus. Une décision attendue reste à traiter jusqu’à votre choix.";
             var contact=PlayerManagementButton(tools,wide?"Contacter un joueur":"Contacter",ContactPicker);contact.name="inbox-contact-open";
-            var chips=Row(page,"msg-chips");chips.name="inbox-primary-filters";var chipButtons=new List<Button>();
+            var chips=Row(shellPlan.shortHeight?tools:page,"msg-chips");chips.name="inbox-primary-filters";var chipButtons=new List<Button>();
             var (host,detail)=KitMasterDetail(page,"inbox-panes");inboxDetail=detail;
             var threads=new List<InboxThread>();
             var list=new ListView{name="inbox-thread-list",fixedItemHeight=shellPlan.shortHeight?InboxShortRowHeight:InboxRowHeight,selectionType=SelectionType.None,virtualizationMethod=CollectionVirtualizationMethod.FixedHeight};list.AddToClassList("msg-list");host.Add(list);

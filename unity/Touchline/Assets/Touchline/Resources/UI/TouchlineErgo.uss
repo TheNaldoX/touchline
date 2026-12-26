@@ -31,3 +31,81 @@
 .narrow .recruit-workspace .recruit-search-tools { flex-wrap: wrap; }
 .narrow .recruit-workspace .recruit-search-tools > TextField { flex-basis: 100%; margin-bottom: 4px; }
 .narrow .recruit-workspace .recruit-search-tools > Button { flex-grow: 1; }
+
+/* ---------- Audit 7 : hauteur utile ---------- */
+.app .modal-panel { max-height: 97%; padding-top: 12px; padding-bottom: 12px; }
+.app .modal-panel > .scroll { max-height: none; }
+.app .pick-sheet { max-height: 96%; }
+.app .pick-bottom .pick-sheet { max-height: 92%; }
+.match-options-footer { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; }
+.app .match-options-footer > Button { flex-grow: 1; flex-basis: 0; min-width: 0; min-height: 48px; }
+.app.kit-rail .ac-header { flex-direction: row; flex-wrap: wrap; flex-shrink: 0; }
+.app.kit-rail .ac-header > .sq-tools, .app.kit-rail .ac-header > .sq-filters { flex-grow: 1; flex-shrink: 1; flex-basis: 45%; min-width: 0; margin-right: 6px; }
+.app.kit-rail .ac-header > .sq-summary-row { width: 100%; }
+.kit-header-tabs { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; margin: 0 4px; }
+.kit-header-tabs:empty { display: none; }
+.app .kit-header-tabs > .tl-tabs { margin: 0; border-bottom-width: 0; }
+.app.kit-short .msg-tools > .msg-chips { flex-grow: 2; flex-shrink: 1; flex-basis: 0; margin: 0 0 0 6px; }
+
+/* Textes jamais écrasés : bandeaux de chiffres, titres repliables, lignes de tableau. */
+.tl-stat-strip, .tl-stat, .tl-stat-value, .tl-stat-label, .tl-kv, .unity-foldout, .unity-foldout > Toggle, .unity-foldout__text { flex-shrink: 0; }
+
+/* Cibles de 48 dp réels : plié (1 unité = 0,84 dp, 58 unités) et paysage (0,69 à 0,71 dp, 70 unités). */
+.app.big-touch.narrow Button, .app.big-touch.narrow DropdownField, .app.big-touch.narrow TextField, .app.big-touch.narrow Toggle { min-height: 58px; }
+.app.big-touch.narrow .kit-icon-button { width: 58px; min-width: 58px; }
+.app.big-touch.narrow .kit-header { padding-right: 6px; }
+.app.big-touch.narrow .kit-nav { height: 64px; padding: 2px 4px; }
+.app.big-touch.narrow .kit-nav-item { max-height: 60px; margin-top: 0; margin-bottom: 0; }
+.app.big-touch.kit-short Button, .app.big-touch.kit-short DropdownField, .app.big-touch.kit-short TextField, .app.big-touch.kit-short Toggle { min-height: 70px; }
+
+/* Bandeaux remontés dans l'en-tête, quel que soit leur écran d'origine. */
+.app .kit-header-tabs > * { margin: 0; border-bottom-width: 0; }
+.app.big-touch.narrow .mk-nav .tl-tabs Button, .app.big-touch.narrow .ac-nav .tl-tabs Button { height: 58px; min-height: 58px; }
+/* Écran bas : fenêtres sur toute la hauteur, titre et outils sur une ligne. */
+.app.kit-short .modal-panel { max-height: 100%; padding-top: 4px; padding-bottom: 4px; }
+.app .mk-steps.mk-steps-inline { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; margin: 0 8px; }
+.app .directory-search-inline { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; margin: 0 8px; }
+/* Résumés de liste : la liste passe avant sur écran bas et sur la formation pliée. */
+.app.kit-short .sq-summary-row, .app.narrow .ac-header > .sq-summary-row { display: none; }
+.app.kit-short .md-lobby-actions { margin-top: 0; margin-bottom: 0; }
+.app.kit-short .md-lobby-actions > Button { margin-bottom: 0; }
+/* Direct sur écran bas : cibles de 48 dp réels. */
+.app.kit-short.live-match Button { min-height: 70px; min-width: 70px; }
+/* Plié. */
+.app.narrow .md-filters > .md-action { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; margin: 0 2px; padding: 0 2px; }
+.app.narrow .md-fill .calendar-month { padding-left: 0; padding-right: 0; margin-left: -4px; margin-right: -4px; width: auto; }
+.app.narrow .md-fill .calendar-day, .app.narrow .md-fill .calendar-day-empty { height: 58px; min-width: 0; }
+.app.narrow .md-fill .calendar-month-nav > Button { min-width: 58px; }
+.app.narrow .cr-tabs .unity-scroll-view__content-container { flex-direction: row; flex-wrap: nowrap; }
+.app.narrow #match-instructions { height: 96%; max-height: 96%; }
+.app.narrow .cr-tabs Button { flex-basis: auto; flex-shrink: 0; }
+
+/* Audit 7, second passage. */
+/* Écran bas : boutons étroits (étoile, « Fiche », « Offre », onglets courts) d'au moins 48 dp de large ; les cases du calendrier restent à 7 par ligne. */
+.app.big-touch.kit-short Button { min-width: 70px; }
+.app.big-touch.kit-short .md-fill .calendar-day { min-width: 0; }
+/* Écran bas : moins de marge autour du contenu et de la barre d'actions. */
+.app.tl-shell.kit-short.big-touch .kit-main > .content { padding-top: 0; padding-bottom: 2px; }
+.app.big-touch.kit-short .kit-action-bar { padding-top: 2px; padding-bottom: 0; }
+.app.kit-short .modal-panel.mk-sheet { height: 100%; max-height: 100%; width: 98%; max-width: 1100px; }
+/* Négociation sur écran bas : feuille plus large, étapes sur une seule ligne, barres sans marge verticale. */
+.app .mk-steps.mk-steps-inline { flex-wrap: nowrap; }
+.app.kit-short .modal-panel.mk-sheet > .row > Button, .app.kit-short .negotiation-footer > Button { margin-top: 0; margin-bottom: 0; }
+.app.kit-short .negotiation-footer { padding-top: 2px; }
+.app.kit-short .negotiation-footer > Label { margin-bottom: 0; }
+/* Direct sur écran bas : le dock impose 48 unités avec un sélecteur plus précis que la règle générale. */
+.app.kit-short.live-match .match-dock > .match-controls > Button { height: 70px; min-height: 70px; }
+/* Plié : sept cases de 48 dp demandent presque toute la largeur. */
+.app.narrow #calendar-side { margin-left: -16px; margin-right: -16px; }
+.app.narrow .md-fill #calendar-side .calendar-month { margin-left: 0; margin-right: 0; }
+/* Formation à l'écran étroit : recherche et filtres sur une ligne. */
+.app.narrow .ac-header { flex-direction: row; flex-wrap: nowrap; flex-shrink: 0; }
+.app.narrow .ac-header > .sq-tools { flex-grow: 1; flex-shrink: 1; flex-basis: 42%; min-width: 0; margin-right: 4px; }
+.app.narrow .ac-header > .sq-filters { flex-grow: 1; flex-shrink: 1; flex-basis: 58%; min-width: 0; }
+
+/* Calendrier plié : les deux listes prennent deux parts et les actions une, pour que le nom du club reste lisible. */
+.app.narrow .md-filters > DropdownField { flex-grow: 2; }
+.app.narrow .md-filters > DropdownField .unity-base-popup-field__input { padding-left: 4px; padding-right: 2px; font-size: 14px; }
+/* La valeur entière (« Marseille ») doit tenir avant la flèche : le texte prend la place disponible, la flèche garde une marge fixe. */
+.app.narrow .md-filters > DropdownField .unity-base-popup-field__text { flex-grow: 1; flex-shrink: 1; min-width: 0; margin: 0; padding: 0; }
+.app.narrow .md-filters > DropdownField .unity-base-popup-field__arrow { width: 12px; min-width: 12px; margin: 0 0 0 2px; flex-shrink: 0; }

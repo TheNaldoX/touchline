@@ -65,7 +65,9 @@ namespace Touchline
             if(Career.HasActiveLoan(id)){ActiveLoanContractDialog(id);return;}
             var accepted=Career.world.offers.LastOrDefault(o=>o.player==id&&(o.destination==null||o.destination==Career.club)&&o.status=="accepted"&&o.due+7>=Career.life.day);if(accepted!=null){TransferAgreementReview(accepted);return;}var outgoing=Career.outgoingLoans.LastOrDefault(o=>o.player==id&&o.owner==Career.club&&o.status=="accepted"&&o.due+7>=Career.life.day);if(outgoing!=null){OutgoingLoanAgreementReview(outgoing);return;}
             var panel=Modal("Négociation · "+p.name);panel.name="transfer-negotiation-form";panel.AddToClassList("mk-sheet");
-            var steps=Row(panel,"mk-steps");steps.name="negotiation-steps";var s=Scroll(panel);s.name="negotiation-scroll";s.AddToClassList("mk-form");bool own=p.team==Career.club;
+            var steps=Row(panel,"mk-steps");steps.name="negotiation-steps";
+            if(shellPlan.shortHeight){steps.AddToClassList("mk-steps-inline");panel[0].Insert(1,steps);} // écran bas : étapes sur la ligne du titre
+            var s=Scroll(panel);s.name="negotiation-scroll";s.AddToClassList("mk-form");bool own=p.team==Career.club;
             var clubStep=NegotiationStep(s,"negotiation-section-club","1 · Club");var playerStep=NegotiationStep(s,"negotiation-section-joueur","2 · Joueur");var recapStep=NegotiationStep(s,"negotiation-section-recap","3 · Récapitulatif");
             NegotiationSteps(steps,s,("Club","negotiation-step-club",clubStep),("Joueur","negotiation-step-joueur",playerStep),("Récapitulatif","negotiation-step-recap",recapStep));
             var previous=Career.world.offers.LastOrDefault(o=>o.player==id&&o.status=="counter"&&(o.destination==null||o.destination==Career.club)&&o.seller==p.team);
