@@ -45,25 +45,42 @@ namespace Touchline.Core
     // Decide, depuis les durees d'image reelles, quand degrader (ou rendre) un cran de qualite pendant un match.
     // Fenetres de 3 s : deux fenetres lentes de suite font monter d'un cran ; dix fenetres tres rapides (30 s) font redescendre.
     // Au cran maximum (30 images/s) on ne remonte pas : la cadence plafonnee empeche de mesurer la marge.
+    // Une degradation qui n'accelere rien est annulee (voir JudgeStep).
     public sealed class QualityGovernor
     {
         public const float WindowSeconds=3f,WarmupSeconds=4f,SlowRatio=1.25f,FastRatio=.72f;
         public const int SlowWindowsToDegrade=2,FastWindowsToRecover=10;
-        float sum,time,warm;int count,slow,fast;
+        // Degradation inutile : si, au cran JudgeStep ou au-dela (resolution, MSAA, post-traitement et ombres deja reduits), les images
+        // restent lentes, on rend toute la qualite pendant une fenetre pour comparer. Si la degradation ne faisait pas gagner au moins
+        // MinimumGain de la duree d'image, le frein n'est pas le rendu des pixels (fil principal, animation) : la qualite reste entiere
+        // et le gouverneur ne degrade plus (Locked) jusqu'au prochain Reset. Sinon le cran degrade est repris, sans nouvel essai.
+        public const int JudgeStep=4;
+        public const float MinimumGain=.2f;      // part de la duree d'image que la degradation doit faire gagner (0-1)
+        const float JudgeFrameCapMs=1000f;       // ms : borne d'une image pour la comparaison (le plafond de 100 ms masquerait un gain reel)
+        float sum,rawSum,time,warm,degradedMs;int count,slow,fast,probeReturn;bool judged;
         public int Step{get;private set;}
         public int Changes{get;private set;}
-        public void Reset(int step=0){Step=Math.Max(0,Math.Min(QualitySteps.Max,step));sum=time=warm=0;count=slow=fast=0;}
+        public bool Probing{get;private set;}    // fenetre de comparaison en cours, a pleine qualite
+        public bool Locked{get;private set;}     // degradation jugee inutile : pleine qualite conservee
+        public void Reset(int step=0){Step=Math.Max(0,Math.Min(QualitySteps.Max,step));sum=rawSum=time=warm=degradedMs=0;count=slow=fast=probeReturn=0;judged=Probing=Locked=false;}
         // frameMs : duree de l'image ; targetMs : duree visee a la cadence du cran courant ; dt : secondes reelles de l'image.
         // Renvoie true si le cran a change.
         public bool Observe(float frameMs,float targetMs,float dt)
         {
             if(float.IsNaN(frameMs)||float.IsInfinity(frameMs)||frameMs<=0||targetMs<=0||dt<=0)return false;
+            if(Locked)return false;
             if(warm<WarmupSeconds){warm+=dt;return false;}
-            sum+=Math.Min(frameMs,100f);count++;time+=dt;
+            sum+=Math.Min(frameMs,100f);rawSum+=Math.Min(frameMs,JudgeFrameCapMs);count++;time+=dt;
             if(time<WindowSeconds)return false;
-            float average=sum/count;sum=0;count=0;time=0;
+            float average=sum/count,raw=rawSum/count;sum=0;rawSum=0;count=0;time=0;
+            if(Probing){
+                Probing=false;judged=true;slow=fast=0;
+                if(degradedMs>raw*(1f-MinimumGain)){Locked=true;return false;} // gain insuffisant : on garde la pleine qualite
+                Step=probeReturn;Changes++;warm=WarmupSeconds-1f;return true;     // la degradation servait : cran repris
+            }
             if(average>targetMs*SlowRatio){
                 fast=0;slow++;
+                if(!judged&&Step>=JudgeStep){degradedMs=raw;probeReturn=Step;Step=0;Probing=true;slow=0;Changes++;warm=WarmupSeconds-1f;return true;}
                 if((slow>=SlowWindowsToDegrade||average>targetMs*2f)&&Step<QualitySteps.Max){Step++;slow=0;Changes++;warm=WarmupSeconds-1f;return true;} // 1 s de repit apres un changement
                 return false;
             }
