@@ -156,8 +156,16 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // otherwise over the nearest touchline.
  string Clear(Actor p,int dir)
  {
- float flank=p.position.z>=0?1:-1;var upfield=new Point(Mathx.Clamp(p.position.x+dir*28,-48,48),flank*26);
- bool open=Safety(p,upfield,true)>OpenClearanceSafety;var target=open?upfield:new Point(Mathx.Clamp(p.position.x+dir*16,-48,48),flank*36);
+ float flank=p.position.z>=0?1:-1;
+ Point Upfield(float f)=>new Point(Mathx.Clamp(p.position.x+dir*28,-48,48),f*26);Point Touch(float f)=>new Point(Mathx.Clamp(p.position.x+dir*16,-48,48),f*36);
+ bool open=Safety(p,Upfield(flank),true)>OpenClearanceSafety;var target=open?Upfield(flank):Touch(flank);
+ // Corps tourné à plus de 60° de la cible (le dégagement partait dos au jeu, jusqu'à 169° en un pas) : dans l'axe, il dégage de l'autre côté si
+ // celui-ci est devant lui ; sinon il se retourne d'abord, ballon au pied et contestable, comme pour une passe.
+ if(FootDeliveryTurn(p,target)>Math.PI/3){
+ bool otherOpen=Safety(p,Upfield(-flank),true)>OpenClearanceSafety;var other=otherOpen?Upfield(-flank):Touch(-flank);
+ if(Math.Abs(p.position.z)<ClearanceCentralZ&&FootDeliveryTurn(p,other)<=Math.PI/3){target=other;open=otherOpen;}
+ else if(BeginFootDeliveryPreparation(p,target,"clearance"))return "prepare";
+ }
  Flight(p,null,"clearance",target,.11f,2.0f,3.5f);
  Emit("clearance",p.side,p.id,Data(p).name+(open?" allonge pour écarter le danger.":" dégage en touche."));
  return "clearance";
@@ -261,6 +269,8 @@ Actor best=null;float bestScore=-100;string kind="pass";
  public const float ClearanceFallbackSafety=.5f; // sécurité (0-1) en dessous de laquelle une passe ne vaut pas mieux qu'un dégagement (0,6 auparavant)
  // A clearance stays in play only through a clearly open long channel.
  public const float OpenClearanceSafety=.75f;
+ public const float ClearanceCentralZ=8f; // m de l'axe : au-delà, dégager vers l'autre côté ferait traverser sa propre surface au ballon
+ public const float MaxShotSpeed=40f;     // m/s : vitesse moyenne maximale d'un tir sur sa trajectoire réelle (les frappes les plus fortes mesurées sont vers 36 m/s)
  public const float LongBallError=2.2f;
  // Valeur d'une passe vers l'avant dans le score de passe : base + directness (0-1) × pente. Plus la pente est forte, plus un jeu direct rapporte.
  public const float ForwardWeightBase=.17f,ForwardWeightPerDirectness=.14f;
@@ -326,6 +336,9 @@ Actor best=null;float bestScore=-100;string kind="pass";
  if(header){p.angle=approachFacing;p.actionTarget=start;p.actionHeight=State.ball.startHeight;p.actionContactTime=State.ball.releaseDelay;}  
  bool lob=!header&&!penalty&&!freeKick&&d<24&&Math.Abs(keeper.position.x)<45&&Skill(p,"finishing")>65&&Random()<.45f;if(lob){State.ball.loft=2.5f;State.ball.duration*=1.3f;}  
  if(freeKick){State.ball.freeKickShot=true;State.metrics[p.side].freeKickShots++;State.ball.loft=1.5f+finishing*.006f;State.ball.duration*=1.12f;}  
+ // La durée vient de la distance au centre du but, mais le ballon va jusqu'à 0,9 m derrière la ligne et parfois loin du centre :
+ // un tir croisé de près parcourait jusqu'à 28 m à plus de 45 m/s.
+ State.ball.duration=Math.Max(State.ball.duration,Point.Distance(State.ball.start,State.ball.end)/MaxShotSpeed);
  State.ball.keeperScreenDelay=penalty||freeKick?0:KeeperScreenDelay(start,end,keeper.position,ScreeningPlayers(p))+DistantShotReadDelayFor(d);State.ball.goalAttempt=true;State.ball.shotOnTarget=onTarget;State.ball.shotSide=p.side;State.shots[p.side]++;Emit("shot",p.side,p.id,Data(p).name+(header?" reprend de la tête !":lob?" tente de lober le gardien !":d>23?" tente sa chance de loin !":" frappe !"));State.events[State.events.Count-1].keyPass=AssistFor(p.side,p.id);  
  }  
  }  
