@@ -106,3 +106,6 @@
 /* Calendrier plié : les deux listes prennent deux parts et les actions une, pour que le nom du club reste lisible. */
 .app.narrow .md-filters > DropdownField { flex-grow: 2; }
 .app.narrow .md-filters > DropdownField .unity-base-popup-field__input { padding-left: 4px; padding-right: 2px; font-size: 14px; }
+/* La valeur entière (« Marseille ») doit tenir avant la flèche : le texte prend la place disponible, la flèche garde une marge fixe. */
+.app.narrow .md-filters > DropdownField .unity-base-popup-field__text { flex-grow: 1; flex-shrink: 1; min-width: 0; margin: 0; padding: 0; }
+.app.narrow .md-filters > DropdownField .unity-base-popup-field__arrow { width: 12px; min-width: 12px; margin: 0 0 0 2px; flex-shrink: 0; }
