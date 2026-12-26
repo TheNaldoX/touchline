@@ -43,6 +43,32 @@ namespace Touchline.Tests
             var wall=m.restartWall.Select(id=>m.actors.First(a=>a.id==id)).ToArray();var positions=wall.Select(a=>a.position).ToArray();s.Advance(.1);
             for(int i=0;i<wall.Length;i++)Assert.Less(Point.Distance(wall[i].position,positions[i]),.02f,"Wall began running toward kickoff before the kick");
         }
+        // Coup franc à 5 cm de sa propre ligne de but : la place du tireur (0,42 m derrière le ballon) sortait du terrain et la reprise n'était jamais jouée.
+        [Test] public void FreeKickOnOwnGoalLineIsTaken()
+        {
+            var s=Sim("free-kick",new Point(0,22));var m=s.State;int dir=s.Direction(0);var spot=new Point(-dir*52.45f,22);m.ball=new BallState{position=spot,previous=spot,side=0,lastTouch=0};
+            float waited=0;while(m.phase!="play"&&waited<60){s.Advance(.1);waited+=.1f;}
+            Assert.AreEqual("play",m.phase,"reprise jamais jouée");Assert.Less(waited,MatchSimulation.RestartMaxWait-2,"jouée par le garde-fou seulement : "+waited);
+            var taker=m.actors.First(a=>a.id==m.ball.from);Assert.Less(Point.Distance(taker.position,spot),.6f,"le tireur n'est pas au ballon");
+            Assert.LessOrEqual(Math.Abs(taker.position.x),52.5f);
+        }
+        // Coup franc près de la ligne de but adverse : le bout du mur tombait hors du terrain (relevé : ballon à 51,0 / -20,6).
+        [Test] public void WallBesideTheGoalLineStaysOnThePitchAndTheKickIsTaken()
+        {
+            var s=Sim("free-kick",new Point(0,-20.57f));var m=s.State;int dir=s.Direction(0);var spot=new Point(dir*51f,-20.57f);m.ball=new BallState{position=spot,previous=spot,side=0,lastTouch=0};
+            float waited=0;while(m.phase!="play"&&waited<60){s.Advance(.1);waited+=.1f;}
+            Assert.AreEqual("play",m.phase);Assert.Less(waited,MatchSimulation.RestartMaxWait-2,"jouée par le garde-fou seulement : "+waited);
+            foreach(var id in m.restartWall){var p=m.actors.First(a=>a.id==id);Assert.LessOrEqual(Math.Abs(p.position.x),52.5f);}
+        }
+        // Garde-fou : une reprise dont un joueur ne peut pas rejoindre sa place est jouée après RestartMaxWait.
+        [Test] public void RestartNeverWaitsForever()
+        {
+            var s=Sim("free-kick",new Point(0,0));var m=s.State;
+            // Un adversaire au sol sur le ballon ne s'écarte pas : l'attente serait sans fin sans le garde-fou.
+            var blocker=m.actors.First(a=>a.side==1&&a.slot>0);float waited=0;
+            while(m.phase!="play"&&waited<MatchSimulation.RestartMaxWait+15){blocker.position=new Point(1,0);blocker.previous=blocker.position;blocker.velocity=new Point();s.Advance(.1);waited+=.1f;}
+            Assert.AreEqual("play",m.phase);Assert.Greater(waited,MatchSimulation.RestartMaxWait-1);
+        }
         [Test] public void IndirectFreeKickMustFindAnotherPlayer()
         {
             var s=Sim("free-kick",new Point(30,0));s.State.indirectRestart=true;WaitForKick(s);Assert.AreEqual("pass",s.State.ball.kind);Assert.IsNotNull(s.State.ball.to);Assert.IsFalse(s.State.ball.goalAttempt);
