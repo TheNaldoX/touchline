@@ -12,6 +12,8 @@ namespace Touchline
         public const int TextureSize=64;            // pixels
         public const float Height=.03f;             // m au-dessus du gazon (au-dessus des lignes à 0,025 m)
         public const float PlayerRadius=.7f;        // m, demi-largeur de la tache sous un joueur
+        public const float NearPlayerRadius=.38f;   // m, la ou l'ombre temps reel est dessinee : simple assise sous le corps (la tache de 0,7 m s'ajoutait a l'ombre reelle, halo sombre autour des pieds)
+        public const float NearShare=.7f;           // part de la distance d'ombre jusqu'a laquelle la tache reste petite ; elle grandit ensuite jusqu'a la fin des ombres reelles
         public const float BallRadius=.2f;          // m, sous le ballon posé
         public const float Darkness=.42f;           // assombrissement au centre de la tache (0–1)
         public const float Core=.3f;                // part du rayon pleinement sombre (tache lisible de loin)
@@ -50,6 +52,10 @@ namespace Touchline
         // Taille relative (0–1) de la tache d'un objet dont le bas est à height m du sol :
         // la matière en multiplication ne s'atténue pas, la tache rétrécit donc en l'air.
         public static float Strength(float height)=>Mathf.Clamp01(1-height/FadeHeight);
+        // Demi-largeur de la tache d'un joueur a cameraDistance m de la camera, les ombres temps reel portant a shadowDistance m
+        // (0 : aucune ombre reelle, tache entiere partout).
+        public static float PlayerRadiusAt(float cameraDistance,float shadowDistance)
+            =>shadowDistance<=0?PlayerRadius:Mathf.Lerp(NearPlayerRadius,PlayerRadius,Mathf.SmoothStep(0,1,Mathf.InverseLerp(shadowDistance*NearShare,shadowDistance,cameraDistance)));
         // Place la tache index sous position ; radius en m ; strength 0 la masque (quad réduit à un point).
         public void Set(int index,Vector3 position,float radius,float strength)
         {

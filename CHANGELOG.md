@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Rendu : tache de contact réduite (0,7 -> 0,38 m) sous les joueurs dont l'ombre temps réel est dessinée, entière au-delà de la distance d'ombre (plus de halo sombre autour des pieds en plus de l'ombre).
 - Match : un défenseur pressé ne dégage plus dos au jeu en un pas (il dégage de l'autre côté ou se retourne d'abord : dégagements à plus de 60 degrés du corps 10,3 -> 0,6 par match) ; tirs plafonnés à 40 m/s sur leur trajectoire réelle (ballon à plus de 45 m/s : 1,55 -> 0 par match).
 - Match : un joueur sans ballon freine ou contourne le corps qui est sur sa route au lieu de le percuter (chocs entre joueurs 843 -> 274 par match, sauts de vitesse 980 -> 402) ; docs/MATCH_TACTIQUE.md, lot 5.
 - Match : une reprise ne reste plus bloquée jusqu'à la mi-temps (place du tireur ou bout du mur hors du terrain sur un coup franc près de la ligne de but : 1 match sur 240 sur main, 0 après) ; garde-fou, une reprise est jouée au plus 20 s après sa durée prévue.
