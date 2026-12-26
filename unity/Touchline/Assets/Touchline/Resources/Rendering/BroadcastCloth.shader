@@ -64,6 +64,7 @@ Shader "Touchline/BroadcastCloth"
             #define RIM_WHITE 0.35      // le liseré tire vers le blanc (tissu satiné)
             #define GROUND_AO 0.62      // luminosité au ras du sol (ombre de contact sur chaussettes et jambes)
             #define GROUND_AO_HEIGHT 0.55 // m au-dessus de la pelouse où l'occlusion s'efface
+            #define FORM_SHADE 0.30     // assombrissement des faces tournees vers le sol (dessous des bras, bas du maillot et du short) : volume lisible a la distance de jeu, sans texture ni passe en plus
             #define GRASS_STAIN 0.16    // part de tache d'herbe sur le bas des chaussettes
             #define GRASS_STAIN_HEIGHT 0.30 // m
             #define GRASS_STAIN_COLOR half3(0.10, 0.17, 0.05)
@@ -83,6 +84,7 @@ Shader "Touchline/BroadcastCloth"
                 surfaceData.albedo = lerp(GRASS_STAIN_COLOR * 0.5h + surfaceData.albedo * 0.5h, surfaceData.albedo, saturate(1.0h - GRASS_STAIN * (1.0h - low) * 3.0h));
                 half4 color = UniversalFragmentPBR(inputData, surfaceData);
                 color.rgb *= lerp(GROUND_AO, 1.0h, saturate(inputData.positionWS.y / GROUND_AO_HEIGHT));
+                color.rgb *= 1.0h - FORM_SHADE * saturate(-inputData.normalWS.y);
 
                 Light mainLight = GetMainLight(inputData.shadowCoord, inputData.positionWS, inputData.shadowMask);
                 half rim = pow(1.0h - saturate(dot(inputData.normalWS, inputData.viewDirectionWS)), RIM_POWER);
