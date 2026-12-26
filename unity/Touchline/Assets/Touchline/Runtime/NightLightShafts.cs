@@ -12,7 +12,14 @@ namespace Touchline
         public const string MaterialPath=MatchWeatherView.RainMaterialPath; // matière transparente existante (shader inclus dans l'APK)
         public const int Sides=10;                    // facettes d'un cône
         public const float ApexRadius=.8f,BaseRadius=15f; // m : à la lampe, au sol
-        public const float PeakAlpha=.14f;           // opacité maximale du rayon (0–1), près de la lampe
+        public const float PeakAlpha=.10f;           // opacité maximale du rayon (0–1), près de la lampe
+        // Part de l'axe lampe-sol couverte par le rayon. A 1 (avant), les cones descendaient jusqu'a la pelouse et traversaient
+        // le champ de la camera de diffusion : voile blanc et traits verticaux sur l'image. A 0,3 ils restent un halo sous les lampes,
+        // au-dessus de 15 m et hors de l'aplomb du terrain.
+        public const float Reach=.3f;
+        public static Vector3 Ground(int x,int z){var head=StadiumGeometry.MastHead(x,z);return new Vector3(head.x*AimInward,0,head.z*AimInward);}
+        public static Vector3 ShaftEnd(int x,int z)=>Vector3.Lerp(StadiumGeometry.MastHead(x,z),Ground(x,z),Reach);
+        public static float EndRadius=>Mathf.Lerp(ApexRadius,BaseRadius,Reach);
         const float AimInward=.25f;                   // fraction de la position du mât visée au sol (vers le centre du terrain)
 
         // Visible seulement le soir et en qualité haute.
@@ -23,13 +30,13 @@ namespace Touchline
             var template=Resources.Load<Material>(MaterialPath);if(template==null)return null;
             var vertices=new System.Collections.Generic.List<Vector3>();var uv=new System.Collections.Generic.List<Vector2>();var triangles=new System.Collections.Generic.List<int>();
             for(int x=-1;x<=1;x+=2)for(int z=-1;z<=1;z+=2){
-                var head=StadiumGeometry.MastHead(x,z);var ground=new Vector3(head.x*AimInward,0,head.z*AimInward);
+                var head=StadiumGeometry.MastHead(x,z);var ground=Ground(x,z);var end=ShaftEnd(x,z);
                 var axis=(ground-head).normalized;var right=Vector3.Cross(axis,Vector3.up).normalized;var up=Vector3.Cross(right,axis);
                 int first=vertices.Count;
                 for(int i=0;i<=Sides;i++){
                     float a=i/(float)Sides*Mathf.PI*2;var ring=right*Mathf.Cos(a)+up*Mathf.Sin(a);
                     vertices.Add(head+axis*1.5f+ring*ApexRadius);uv.Add(new Vector2(i/(float)Sides,0));
-                    vertices.Add(ground+ring*BaseRadius);uv.Add(new Vector2(i/(float)Sides,1));
+                    vertices.Add(end+ring*EndRadius);uv.Add(new Vector2(i/(float)Sides,1));
                 }
                 for(int i=0;i<Sides;i++){int v=first+i*2;triangles.AddRange(new[]{v,v+1,v+2,v+1,v+3,v+2});}
             }
