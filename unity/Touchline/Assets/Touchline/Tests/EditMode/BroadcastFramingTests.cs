@@ -40,7 +40,7 @@ namespace Touchline.Tests
                     BroadcastFraming.Apply(c,focus,ball,false,true,end,.85f);Check(c,ball);
                     if(i>0)Assert.Less(Vector3.Distance(previous,c.transform.position),8*step,"Pas de coupe au seuil du dernier tiers : x="+x);
                     previous=c.transform.position;
-                    if(x>=28&&Mathf.Abs(end*52.5f-focus.x)<=29){Check(c,new Vector3(end*52.5f,0,-3.66f));Check(c,new Vector3(end*52.5f,2.44f,3.66f));}
+                    if(x>=28&&Mathf.Abs(end*52.5f-focus.x)<=(aspect<.8f?29:BroadcastFraming.LandscapeGoalFocusFull)){Check(c,new Vector3(end*52.5f,0,-3.66f));Check(c,new Vector3(end*52.5f,2.44f,3.66f));}
                 }
             }finally{Object.DestroyImmediate(go);}
         }

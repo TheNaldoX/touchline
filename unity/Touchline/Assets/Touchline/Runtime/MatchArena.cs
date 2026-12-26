@@ -197,7 +197,7 @@ namespace Touchline
             else focus=Vector3.SmoothDamp(focus,target,ref velocity,.5f/Mathf.Sqrt(Mathf.Max(1,Speed)),160,frameDelta);
             // Fast passes move the action window instead of pulling the camera
             // hundreds of metres away to retain its previous focus.
-            if(!tactical){focus.x=Mathf.Clamp(focus.x,ball.position.x-20,ball.position.x+20);focus.z=Mathf.Clamp(focus.z,ball.position.z-13,ball.position.z+13);}
+            if(!tactical){float aheadX=portrait?20:BroadcastFraming.LandscapeBallWindowX,aheadZ=portrait?13:BroadcastFraming.LandscapeBallWindowZ;focus.x=Mathf.Clamp(focus.x,ball.position.x-aheadX,ball.position.x+aheadX);focus.z=Mathf.Clamp(focus.z,ball.position.z-aheadZ,ball.position.z+aheadZ);}
             long perfCamera=PerfSections.Begin();ReframeCamera(frameDelta);UpdateContactShadows();PerfSections.End(PerfSections.Camera,perfCamera);
             CaptureGoalReplay(m,alpha);
             if((Viewport==null||!Viewport.Bound)&&Input.GetMouseButtonDown(0))pointerStart=Input.mousePosition;
@@ -217,6 +217,7 @@ namespace Touchline
             if(CinematicShot!=null){ApplyCinematicShot();return;}
             if(Simulation==null||ball==null||QuietPresentation)return; if(GoalReplayActive){ReframeGoalReplayCamera();return;}
             int direction=ball.position.x>=0?1:-1;var center=tactical?new Vector3(0,.6f,0):focus;
+            MatchCamera.fieldOfView=LiveFieldOfView(MatchCamera.aspect,tactical);
             BroadcastFraming.Apply(MatchCamera,center,ball.position,tactical,true,direction,zoom);
             float required=Vector3.Distance(MatchCamera.transform.position,center);
             // Both directions are gradual: an approaching goal must not cause a sudden pullback.
@@ -253,7 +254,9 @@ namespace Touchline
         // Gazon à l'ombre du toit (Unlit, sans lumière bleue du ciel) : moins saturé, sinon vert fluo une fois étalonné.
         const float ShadeTurfDesaturation=.35f; // part de gris de même luminance
         static Color ShadeTurf(Color c){float l=.3f*c.r+.59f*c.g+.11f*c.b;var r=Color.Lerp(c,new Color(l,l,l,c.a),ShadeTurfDesaturation);r.a=c.a;return r;}
-        public const float BroadcastFieldOfView=40f; // ° vertical : focale plus longue qu'avant (46°), perspective « téléobjectif » de diffusion
+        public const float BroadcastFieldOfView=34f; // ° vertical, paysage : focale plus longue (46 puis 40 avant) ; les fenetres gardees par BroadcastFraming sont resserrees d'autant, la camera ne recule pas : joueurs environ 19 % plus grands, perspective moins grand angle
+        public const float PortraitFieldOfView=40f;  // ° vertical, ecran plie et vue tactique : inchange
+        public static float LiveFieldOfView(float aspect,bool tactical)=>tactical||aspect<.8f?PortraitFieldOfView:BroadcastFieldOfView;
         const float DefaultZoom=.8f; // cadrage télé par défaut (minimum du pincement), serré (joueurs plus lisibles) ; réglable au pincement
         // Qualité moyenne et haute : brins en relief (PitchTurf.DetailMaterial) ; « économie » : matière Lit simple.
         Texture2D turfDetailAlbedo,turfDetailNormal;
