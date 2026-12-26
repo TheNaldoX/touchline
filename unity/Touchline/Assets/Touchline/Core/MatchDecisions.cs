@@ -161,10 +161,13 @@ Actor best=null;float bestScore=-100;string kind="pass";
  bool open=Safety(p,Upfield(flank),true)>OpenClearanceSafety;var target=open?Upfield(flank):Touch(flank);
  // Corps tourné à plus de 60° de la cible (le dégagement partait dos au jeu, jusqu'à 169° en un pas) : dans l'axe, il dégage de l'autre côté si
  // celui-ci est devant lui ; sinon il se retourne d'abord, ballon au pied et contestable, comme pour une passe.
- if(FootDeliveryTurn(p,target)>Math.PI/3){
+ // Le pivot du déplacement de ce pas compte aussi : ajouté à la frappe, il faisait partir le ballon à plus de 60° du corps.
+ if(Math.Max(FootDeliveryTurn(p,target),TurnFromStepStart(p,target))>Math.PI/3){
  bool otherOpen=Safety(p,Upfield(-flank),true)>OpenClearanceSafety;var other=otherOpen?Upfield(-flank):Touch(-flank);
- if(Math.Abs(p.position.z)<ClearanceCentralZ&&FootDeliveryTurn(p,other)<=Math.PI/3){target=other;open=otherOpen;}
+ if(Math.Abs(p.position.z)<ClearanceCentralZ&&Math.Max(FootDeliveryTurn(p,other),TurnFromStepStart(p,other))<=Math.PI/3){target=other;open=otherOpen;}
  else if(BeginFootDeliveryPreparation(p,target,"clearance"))return "prepare";
+ // Orienté, mais le corps vient de pivoter : il frappe au pas suivant.
+ else if(FootDeliveryTurn(p,target)<=Math.PI/3&&State.ball.owner==p.id&&!State.ball.held&&State.ball.height<=.65f){State.decision=Step;return "prepare";}
  }
  Flight(p,null,"clearance",target,.11f,2.0f,3.5f);
  Emit("clearance",p.side,p.id,Data(p).name+(open?" allonge pour écarter le danger.":" dégage en touche."));

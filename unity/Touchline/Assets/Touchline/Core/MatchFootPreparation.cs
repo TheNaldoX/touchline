@@ -37,6 +37,16 @@ namespace Touchline.Core
             return Math.Abs(turn);
         }
 
+        // Pivot appliqué par le déplacement du pas en cours (rad), par joueur ; recalculé à chaque pas avant les décisions.
+        readonly float[] moveTurn=new float[22];
+        float TurnFromStepStart(Actor player,Point destination)
+        {
+            float turn=(float)Math.Atan2(destination.x-player.position.x,destination.z-player.position.z)-(player.angle-moveTurn[player.side*11+player.slot]);
+            while(turn>Math.PI)turn-=(float)Math.PI*2;
+            while(turn< -Math.PI)turn+=(float)Math.PI*2;
+            return Math.Abs(turn);
+        }
+
         bool BeginFootDeliveryPreparation(Actor player,Point destination,string kind)
         {
             // Only open-play decisions use this phase. A turn happens while
