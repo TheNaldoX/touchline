@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Touchline.Core;
@@ -43,7 +44,7 @@ namespace Touchline
             Fade(menuMusic,inMatch||anthemOn?0:musicVol,dt);
             if(!inMatch){Fade(crowdLoop,0,dt);Fade(excitedLoop,0,dt);crowdMatch=null;return;}
             var m=Career.match;
-            if(crowdMatch!=m){crowdMatch=m;crowdModel=new CrowdAudioModel(m.seed);crowdModel.Sync(m);}
+            if(crowdMatch!=m){crowdMatch=m;crowdModel=new CrowdAudioModel(m.seed);crowdModel.Sync(m);CrowdContext(crowdModel,m);}
             var cues=crowdModel.Step(m,arena.Paused?0:dt);
             float calm=arena.Paused||m.halfTime?.35f:1f; // la foule baisse pendant la pause et la mi-temps
             Fade(crowdLoop,crowdModel.Level*CrowdLoopMax*crowdVol*calm,dt);Fade(excitedLoop,crowdModel.Excitement*ExcitedLoopMax*crowdVol*calm,dt);
@@ -51,7 +52,7 @@ namespace Touchline
             foreach(var c in cues){
                 if(cueLastPlayed.TryGetValue(c.cue,out var last)&&now-last<CueMinInterval)continue;cueLastPlayed[c.cue]=now;
                 switch(c.cue){
-                    case AudioCue.Goal:crowdFxSource.PlayOneShot(Clip("tl_crowd_goal"),crowdVol);break;
+                    case AudioCue.Goal:crowdFxSource.PlayOneShot(Clip("tl_crowd_goal"),crowdVol*c.strength);break;
                     case AudioCue.Chance:crowdFxSource.PlayOneShot(Clip("tl_crowd_swell"),crowdVol*c.strength);break;
                     case AudioCue.Boo:crowdFxSource.PlayOneShot(Clip("tl_crowd_boo"),crowdVol*c.strength);break;
                     case AudioCue.Chant:crowdFxSource.PlayOneShot(Clip("tl_chant"),crowdVol*c.strength);break;
@@ -59,6 +60,14 @@ namespace Touchline
                     case AudioCue.Kick:fxSource.PlayOneShot(Clip("tl_kick"),fxVol*c.strength);break;
                 }
             }
+        }
+        // Contexte du public, lu une fois au début du match : remplissage attendu du stade du club (à domicile) et enjeu de l'affiche.
+        void CrowdContext(CrowdAudioModel model,MatchState m)
+        {
+            if(Career.world==null||m.homeSquad.Count>0)return;   // match de sélection : valeurs neutres
+            var f=Career.world.fixtures.FirstOrDefault(x=>x.id==Career.world.activeFixture);if(f==null)return;
+            model.occupancy=f.home==Career.club&&!f.neutral?Mathf.Clamp01(Career.Occupancy):(float)BroadcastFacts.ExpectedOccupancy;
+            model.stakes=CrowdAudioModel.StakesOf(BigMatch.Reasons(Career,Database,f).Count);
         }
         void AudioSettingsControls(VisualElement s)
         {

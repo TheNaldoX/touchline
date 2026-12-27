@@ -82,9 +82,37 @@ namespace Touchline.Tests
             m.events.Add(new MatchEvent{kind="foul",side=1,time=m.clock});Assert.IsTrue(crowd.Step(m,.02f).Any(c=>c.cue==AudioCue.Whistle));
             m.events.Add(new MatchEvent{kind="yellow",side=0,time=m.clock});Assert.IsTrue(crowd.Step(m,.02f).Any(c=>c.cue==AudioCue.Boo));
         }
+        [Test] public void StadiumFallsSilentWhenTheVisitorsScore()
+        {
+            var sim=Sim(Db());var m=sim.State;m.venueSide=0;var crowd=new CrowdAudioModel(7);crowd.Sync(m);for(int i=0;i<200;i++)crowd.Step(m,.05f);float before=crowd.Level;
+            m.events.Add(new MatchEvent{kind="goal",side=1,time=m.clock});m.score[1]=1;var cues=crowd.Step(m,.02f);
+            Assert.AreEqual(CrowdAudioModel.AwayGoalCheer,cues.Single(c=>c.cue==AudioCue.Goal).strength,1e-4f,"seul le parcage se fait entendre");Assert.Less(crowd.Excitement,.3f);
+            for(int i=0;i<200;i++)crowd.Step(m,.05f);Assert.Less(crowd.Level,before*.8f,"stade sonné");
+            m.clock+=(CrowdAudioModel.StunMinutes+1)*m.SecondsPerMinute;for(int i=0;i<200;i++)crowd.Step(m,.05f);Assert.Greater(crowd.Level,before*.9f,"le public revient");
+            m.venueSide=-1;m.events.Add(new MatchEvent{kind="goal",side=1,time=m.clock});Assert.AreEqual(1f,crowd.Step(m,.02f).Single(c=>c.cue==AudioCue.Goal).strength,1e-4f,"terrain neutre : deux camps");
+        }
+        [Test] public void CrowdFollowsTheHostsTheScoreTheStakesAndTheGate()
+        {
+            var sim=Sim(Db());var m=sim.State;m.clock=0;m.venueSide=0;m.ball.position=new Point(50,0);float homeAttack=CrowdAudioModel.Target(m);
+            m.ball.position=new Point(-50,0);float awayAttack=CrowdAudioModel.Target(m);Assert.Greater(homeAttack,awayAttack+.05f);
+            m.venueSide=1;Assert.AreEqual(homeAttack,CrowdAudioModel.Target(m),1e-4f,"le public suit le club qui reçoit");
+            m.venueSide=0;m.clock=m.HalfDuration+1;m.ball.position=new Point(50,0);float second=CrowdAudioModel.Target(m);m.ball.position=new Point(-50,0);Assert.Greater(CrowdAudioModel.Target(m),second+.05f,"camps inversés en seconde période");
+            m.clock=0;m.ball.position=new Point(0,0);float level=CrowdAudioModel.Target(m);
+            m.score[0]=1;Assert.Greater(CrowdAudioModel.Target(m),level);m.score[0]=0;m.score[1]=2;Assert.Less(CrowdAudioModel.Target(m),level);m.score[1]=0;
+            Assert.Greater(CrowdAudioModel.Target(m,1,1),level);Assert.Less(CrowdAudioModel.Target(m,.4f,0),level);
+            Assert.AreEqual(0,CrowdAudioModel.StakesOf(0));Assert.AreEqual(1,CrowdAudioModel.StakesOf(3));
+        }
+        [Test] public void FinalWhistleIsCheeredOrBooedByTheHomeCrowd()
+        {
+            var sim=Sim(Db());var m=sim.State;m.venueSide=1;m.score[1]=2;var crowd=new CrowdAudioModel(3);crowd.Sync(m);
+            m.events.Add(new MatchEvent{kind="fulltime",time=m.clock});Assert.IsTrue(crowd.Step(m,.02f).Any(c=>c.cue==AudioCue.Goal&&c.strength==CrowdAudioModel.FullTimeCheer));
+            m.score[0]=3;m.events.Add(new MatchEvent{kind="fulltime",time=m.clock});Assert.IsTrue(crowd.Step(m,.02f).Any(c=>c.cue==AudioCue.Boo));
+            m.events.Add(new MatchEvent{kind="red",side=0,time=m.clock});var red=crowd.Step(m,.02f);Assert.IsFalse(red.Any(c=>c.cue==AudioCue.Boo),"expulsion d'un visiteur");Assert.IsTrue(red.Any(c=>c.cue==AudioCue.Chance));
+        }
         [Test] public void CrowdAudioIsReproducibleAndDoesNotReplayOldEvents()
         {
-            string Run(uint seed){var sim=Sim(Db());var m=sim.State;var crowd=new CrowdAudioModel(seed);crowd.Sync(m);var log=new System.Text.StringBuilder();
+            string Run(uint seed){var sim=Sim(Db());var m=sim.State;m.venueSide=-1;var crowd=new CrowdAudioModel(seed);   // terrain neutre : les tirs des deux camps comptent autant (le public partisan a ses propres tests)
+                crowd.Sync(m);var log=new System.Text.StringBuilder();
                 for(int i=0;i<4000;i++){m.clock=i*.5f;if(i%97==0)m.events.Add(new MatchEvent{kind="shot",side=i%2,time=m.clock,xg=.2f});
                     foreach(var c in crowd.Step(m,.5f))log.Append(i).Append(c.cue).Append(c.strength.ToString("0.00")).Append(';');}
                 return log.ToString();}
