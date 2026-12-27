@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Grands moments (`feat/immersion-gala`) : cérémonie du Ballon d'Or mise en scène en fin de saison (compte à rebours du 5e au lauréat avec matchs, buts, passes et note de la saison, photo embarquée ou initiales, trophées du championnat, équipe type, rappel d'un sacre répété), passable, rejouable depuis le message et Histoire du club ; lecteur commun `Runtime/ShowcaseUI.cs`, tableaux dans `Core/Original/Showcase.cs`, réglage « Mises en scène des grands moments ».
 - Rendu : soir, les rayons des projecteurs sont limités à un halo sous les lampes (plus de voiles ni de traits blancs devant la caméra) (#411).
 - Rendu : vignette 0,30 -> 0,16 (soir 0,20) et contraste +8 -> 0 (soir +2) : coins de l'image et bandes de tonte lisibles (#410).
 - Tribunes : luminance des sièges plafonnée, les spectateurs ressortent et un club blanc ne donne plus des dossiers presque blancs (#409).

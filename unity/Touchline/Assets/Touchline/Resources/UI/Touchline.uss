@@ -1741,3 +1741,40 @@ TextField .unity-base-field__input, DropdownField .unity-base-field__input, Inte
 .dc-line-chart { height: 180px; margin-top: 8px; margin-bottom: 8px; align-self: stretch; }
 .dc-filters { flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
 .narrow .profile-portrait .portrait-missing { display: none; }
+
+/* Mises en scène des grands moments (Runtime/ShowcaseUI.cs) : reprend le cadre de l'avant-match. */
+.show-heading { flex-grow: 1; flex-shrink: 1; margin: 0 10px 0 0; color: #C6F432; }
+.show-body { align-items: stretch; }
+.show-eyebrow { font-size: 14px; letter-spacing: 1.6px; color: #C6F432; -unity-font-style: bold; margin-bottom: 8px; white-space: normal; }
+.show-head { flex-wrap: nowrap; align-items: center; justify-content: flex-start; margin-bottom: 8px; }
+.show-copy { flex-grow: 1; flex-shrink: 1; min-width: 0; }
+.show-title { margin: 0 0 8px; white-space: normal; }
+.show-highlight .show-title { color: #DDF98A; font-size: 40px; }
+.show-portrait { width: 132px; height: 150px; flex-shrink: 0; margin-right: 18px; justify-content: center; align-items: center; overflow: hidden; background-color: #1D2848; border-radius: 12px; border-width: 1px; border-color: #34426A; }
+.show-highlight .show-portrait { border-width: 2px; border-color: #C6F432; }
+.show-crest { width: 84px; height: 84px; border-radius: 42px; flex-shrink: 0; margin-right: 16px; }
+.show-club { flex-wrap: nowrap; justify-content: flex-start; align-items: center; }
+.show-club-name { font-size: 17px; color: #C9D2E6; flex-shrink: 1; white-space: normal; }
+.show-bill { flex-wrap: nowrap; justify-content: flex-start; align-items: center; margin-bottom: 10px; }
+.show-bill > .show-crest { width: 64px; height: 64px; border-radius: 32px; margin: 0 10px 0 0; }
+.show-bill-name { font-size: 20px; -unity-font-style: bold; flex-shrink: 1; white-space: normal; margin-right: 10px; }
+.show-versus { font-size: 14px; color: #C6F432; margin-right: 10px; flex-shrink: 0; }
+.show-figures { flex-wrap: wrap; justify-content: flex-start; margin: 10px 0; }
+.show-figure { min-width: 108px; padding: 10px 14px; margin: 0 8px 8px 0; background-color: #151E36; border-radius: 10px; border-left-width: 3px; border-left-color: #C6F432; }
+.show-figure-value { font-size: 26px; -unity-font-style: bold; }
+.show-figure-label { font-size: 12px; color: #C9D2E6; }
+.show-lines { margin-top: 6px; }
+.show-line { font-size: 16px; padding: 7px 10px; border-bottom-width: 1px; border-bottom-color: #1F2A47; white-space: normal; }
+.show-credit { font-size: 12px; color: #8C98B4; margin-top: 10px; white-space: normal; }
+.narrow .show-portrait { width: 92px; height: 106px; margin-right: 12px; }
+.narrow .show-highlight .show-title { font-size: 28px; }
+.narrow .show-crest { width: 60px; height: 60px; border-radius: 30px; margin-right: 10px; }
+.narrow .show-bill { flex-wrap: wrap; }
+.narrow .show-figure { min-width: 84px; padding: 8px 10px; }
+.narrow .show-figure-value { font-size: 21px; }
+.short-wide .show-portrait { width: 84px; height: 96px; }
+.short-wide .show-highlight .show-title { font-size: 28px; }
+.short-wide .show-crest { width: 56px; height: 56px; border-radius: 28px; }
+.short-wide .show-figure { padding: 5px 12px; margin-bottom: 4px; }
+.short-wide .show-figure-value { font-size: 20px; }
+.short-wide .show-line { font-size: 14px; padding: 3px 10px; }

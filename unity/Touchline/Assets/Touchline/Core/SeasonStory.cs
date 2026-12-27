@@ -7,7 +7,11 @@ namespace Touchline.Core
     // Moments forts et histoire du club : cérémonies de fin de saison (meilleur joueur, buteur, jeune, équipe type, Ballon d'Or calculé sur les
     // statistiques simulées), bilan de mi-saison, présentation de la promotion du centre, archive des saisons, palmarès de l'entraîneur.
     // Aucun tirage dans le flux du moteur : les écarts viennent d'un hachage stable (année + joueur), la partie reste rejouable.
-    [Serializable] public class StoryPick { public string player,club;public float value; }
+    [Serializable] public class StoryPick
+    {
+        public string player,club;public float value;
+        public int apps,goals,assists;public float rating;   // chiffres de la saison au moment du vote (0 dans une ancienne sauvegarde)
+    }
     [Serializable] public class SeasonCeremony
     {
         public int year;public string league;
@@ -23,6 +27,7 @@ namespace Touchline.Core
         public List<SeasonCeremony> ceremonies=new List<SeasonCeremony>();public List<SeasonArchive> archive=new List<SeasonArchive>();
         public List<ManagerHonour> managerHonours=new List<ManagerHonour>();public List<IntakeRecord> intakes=new List<IntakeRecord>();
         public int midSeasonYear=-1;
+        public List<string> pendingShows=new List<string>();        // grands moments à mettre en scène (clé de Showcases), du plus ancien au plus récent
     }
     public sealed class TrophyLine { public string competition;public List<int> years=new List<int>(); }
     public sealed class ClubLegend { public string player,name;public int apps,goals,firstYear,lastYear;public float points; }
@@ -58,7 +63,7 @@ namespace Touchline.Core
         }
         public ClubScorer MostAppearances(string id)=>RecordBook(id).scorers.OrderByDescending(s=>s.apps).ThenBy(s=>s.name,StringComparer.Ordinal).FirstOrDefault();
 
-        static StoryPick Pick(PlayerStatLine l,float value)=>l==null?null:new StoryPick{player=l.id,club=l.club,value=value};
+        static StoryPick Pick(PlayerStatLine l,float value)=>l==null?null:new StoryPick{player=l.id,club=l.club,value=value,apps=l.apps,goals=l.goals,assists=l.assists,rating=l.Rating};
         float BallonScore(Database db,PlayerStatLine l,HashSet<string> champions,HashSet<string> cupWinners)
         {
             float score=AwardScore(l)+(champions.Contains(l.club)?BallonTitleBonus:0)+(cupWinners.Contains(l.club)?BallonCupBonus:0);
@@ -97,7 +102,7 @@ namespace Touchline.Core
                 cer.ballon=cer.ballonTop.FirstOrDefault();
             }
             story.ceremonies.Add(cer);story.ceremonies.RemoveAll(c=>c.year<=world.year-StoryCeremoniesKept);
-            if(world.managerStatus=="employed")MailCeremony(db,cer);
+            if(world.managerStatus=="employed"){MailCeremony(db,cer);if(cer.ballon!=null)QueueShow(Showcases.GalaKey(cer.year));}
         }
         void MailCeremony(Database db,SeasonCeremony c)
         {
@@ -110,7 +115,7 @@ namespace Touchline.Core
             int mine=c.xi.Count(id=>db.Find(id)?.team==club);
             if(c.xi.Count>0)text.Add("Équipe type : "+string.Join(", ",c.xi.Select(Name))+(mine>0?"\n"+mine+" joueur(s) de votre club y figurent.":""));
             if(text.Count==0)return;
-            Mail("Ligue","Cérémonie de fin de saison "+c.year+"–"+(c.year+1),string.Join("\n",text)+"\nLe classement du Ballon d’Or vient des statistiques simulées, pondérées par les titres et le niveau.",c.ballon?.player);
+            Mail("Ligue","Cérémonie de fin de saison "+c.year+"–"+(c.year+1),string.Join("\n",text)+"\nLe classement du Ballon d’Or vient des statistiques simulées, pondérées par les titres et le niveau.",c.ballon?.player,c.ballon!=null?"show":null,c.ballon!=null?Showcases.GalaKey(c.year):null);
         }
 
         // Quotidien : bilan de mi-saison de la direction.
