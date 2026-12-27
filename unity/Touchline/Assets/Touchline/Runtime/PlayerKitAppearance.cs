@@ -32,10 +32,12 @@ namespace Touchline
             shirt.SetTexture("_BumpMap",KitTexture.FoldNormals(ShirtPart));
             // La maille suit les UV transformés du maillot (bande v recadrée) : même pas apparent en hauteur.
             shirt.SetTextureScale("_DetailAlbedoMap",new Vector2(KnitTiling,KnitTiling/KitTexture.Scale.y));
-            shirt.mainTexture=KitTexture.For(textured?worn:MatchKit.WhiteShirt,ShirtPart);shirt.color=textured?Color.white:worn.shirt;
+            shirt.mainTexture=KitTexture.For(textured?worn:MatchKit.WhiteShirt,ShirtPart);shirt.color=textured?Color.white:KitTexture.Tone(worn.shirt);
             // Recadrage UV toujours appliqué : la carte de plis (normales) partage les UV de la texture de maillot.
             shirt.mainTextureScale=KitTexture.Scale;shirt.mainTextureOffset=KitTexture.Offset;
-            ownedMaterials[2].color=worn.shorts;ownedMaterials[3].color=worn.socks;
+            // Short et chaussettes : ombrage cuit (meme atlas que le maillot) a la place de la texture blanche par defaut, aucun echantillon en plus.
+            ownedMaterials[2].mainTexture=ownedMaterials[3].mainTexture=KitTexture.ShadeTexture;
+            ownedMaterials[2].color=KitTexture.Tone(worn.shorts);ownedMaterials[3].color=KitTexture.Tone(worn.socks);
             UpdatePrint();
         }
         void SetPrintIdentity(PlayerData data)
