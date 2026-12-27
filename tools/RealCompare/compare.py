@@ -129,7 +129,7 @@ def measure(m):
     a = acc[live][:, field]; a = a[~np.isnan(a)]
     r['acceleration p95 (m/s2)'] = pct(a, 95); r['acceleration p99 (m/s2)'] = pct(a, 99)
     r['freinage p95 (m/s2)'] = -pct(a, 5); r['freinage p99 (m/s2)'] = -pct(a, 1)
-    r['part du temps a |a| > 3 m/s2 (%)'] = (np.abs(a) > 3).mean() * 100
+    r['part du temps a plus de 3 m/s2, acceleration ou freinage (%)'] = (np.abs(a) > 3).mean() * 100
     # changements d'allure : demi-cycles d'au moins 3 m/s en moins de 2,5 s (meme definition que --natural)
     half = 0; mins = 0
     for p in np.where(field)[0]:
