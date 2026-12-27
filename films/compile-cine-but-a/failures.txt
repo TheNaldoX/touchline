@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.GoalCinematicTests.ShippedIndexMatchesShippedFiles
+  msg: Resources/Data/cine-index.txt absent Expected: not null But was: null
+  at: at Touchline.Tests.GoalCinematicTests.ShippedIndexMatchesShippedFiles () [0x0000c] @EditMode/GoalCinematicTests.cs:46
