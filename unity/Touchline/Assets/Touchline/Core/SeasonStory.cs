@@ -17,6 +17,7 @@ namespace Touchline.Core
         public int year;public string league;
         public StoryPick best,young,scorer,ballon;                 // dans le championnat du club géré ; ballon = tous championnats
         public List<string> xi=new List<string>();                  // équipe type (4-3-3) du championnat du club géré
+        public List<string> xiClubs=new List<string>();            // club de chaque joueur de l'équipe type au moment du vote (vide dans une ancienne sauvegarde)
         public List<StoryPick> ballonTop=new List<StoryPick>();     // les cinq premiers du Ballon d'Or
     }
     [Serializable] public class SeasonArchive { public int year;public string league,champion,second,third,scorer,scorerClub;public int scorerGoals; }
@@ -75,7 +76,7 @@ namespace Touchline.Core
         // Appelé à la fin de la saison, avant la remise à zéro des statistiques et la remise à plat des divisions.
         void RecordSeasonStory(Database db)
         {
-            if(world==null||db==null)return;FlushAiStats();var lines=SeasonStatLines(db).Where(l=>l.apps>0).ToList();var story=Story;
+            if(world==null||db==null)return;FlushAiStats();string pendingTitle=null;var lines=SeasonStatLines(db).Where(l=>l.apps>0).ToList();var story=Story;
             var champions=new HashSet<string>();var cupWinners=new HashSet<string>(world.honours.Where(h=>h.year==world.year&&h.competition.StartsWith("cup-",StringComparison.Ordinal)).Select(h=>h.club));
             string ownLeague=world.divisions.FirstOrDefault(d=>d.clubs.Contains(club))?.id;
             story.archive.RemoveAll(a=>a.year==world.year);
@@ -83,7 +84,7 @@ namespace Touchline.Core
                 var table=Table(d.id);if(table.Count==0)continue;champions.Add(table[0].club);var members=new HashSet<string>(d.clubs);
                 var top=Leaders(lines.Where(l=>members.Contains(l.club)),"goals").FirstOrDefault();
                 story.archive.Add(new SeasonArchive{year=world.year,league=d.id,champion=table[0].club,second=table.Count>1?table[1].club:null,third=table.Count>2?table[2].club:null,scorer=top?.id,scorerClub=top?.club,scorerGoals=top?.goals??0});
-                if(d.id==ownLeague&&table[0].club==club)RecordManagerHonour(d.id);
+                if(d.id==ownLeague&&table[0].club==club){RecordManagerHonour(d.id);if(world.managerStatus=="employed")pendingTitle=d.id;}
             }
             story.archive.RemoveAll(a=>a.year<=world.year-StoryArchiveKept);
             story.ceremonies.RemoveAll(c=>c.year==world.year);
@@ -94,7 +95,8 @@ namespace Touchline.Core
                 var best=regular.OrderByDescending(AwardScore).ThenBy(l=>l.id,StringComparer.Ordinal).FirstOrDefault();cer.best=Pick(best,best==null?0:AwardScore(best));
                 var young=regular.Where(l=>(db.Find(l.id)?.age??99)<=AwardYoungMaxAge).OrderByDescending(AwardScore).ThenBy(l=>l.id,StringComparer.Ordinal).FirstOrDefault();cer.young=Pick(young,young==null?0:AwardScore(young));
                 var scorer=Leaders(pool,"goals").FirstOrDefault();cer.scorer=Pick(scorer,scorer?.goals??0);
-                cer.xi.AddRange(BestOf(regular,"GK",XiGoalkeepers).Concat(BestOf(regular,"DF",XiDefenders)).Concat(BestOf(regular,"MF",XiMidfielders)).Concat(BestOf(regular,"FW",XiForwards)).Select(l=>l.id));
+                var eleven=BestOf(regular,"GK",XiGoalkeepers).Concat(BestOf(regular,"DF",XiDefenders)).Concat(BestOf(regular,"MF",XiMidfielders)).Concat(BestOf(regular,"FW",XiForwards)).ToList();
+                cer.xi.AddRange(eleven.Select(l=>l.id));cer.xiClubs.AddRange(eleven.Select(l=>l.club));
             }
             if(lines.Count>0){
                 int need=Math.Max(3,lines.Max(l=>l.apps)*BallonMinAppsShare/100);
@@ -102,7 +104,7 @@ namespace Touchline.Core
                 cer.ballon=cer.ballonTop.FirstOrDefault();
             }
             story.ceremonies.Add(cer);story.ceremonies.RemoveAll(c=>c.year<=world.year-StoryCeremoniesKept);
-            if(world.managerStatus=="employed"){MailCeremony(db,cer);if(cer.ballon!=null)QueueShow(Showcases.GalaKey(cer.year));}
+            if(world.managerStatus=="employed"){if(pendingTitle!=null)QueueTitle(pendingTitle,world.year);MailCeremony(db,cer);if(cer.ballon!=null)QueueShow(Showcases.GalaKey(cer.year));}
         }
         void MailCeremony(Database db,SeasonCeremony c)
         {

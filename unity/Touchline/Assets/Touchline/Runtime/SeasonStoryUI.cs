@@ -35,6 +35,8 @@ namespace Touchline
             var card=SectionCard(main,"Salle des trophées",name:"story-trophies");
             foreach(var t in room)ListItem(card,Career.CompetitionName(Database,t.competition),string.Join(" · ",t.years.Select(y=>y+"/"+(y+1))),null,ToneLime,tag:"× "+t.years.Count,tagTone:ToneLime);
             if(room.Count==0)Text(card,"Aucun titre pour l'instant. Les trophées gagnés avec le club s'affichent ici.","muted");
+            var lastTitle=(Career.world.honours??new List<Honour>()).LastOrDefault(h=>h.club==Career.club);
+            if(lastTitle!=null){string sacre=Showcases.TitleKey(lastTitle.competition,lastTitle.year);Button(card,"Revoir le dernier sacre · "+Career.CompetitionName(Database,lastTitle.competition)+" "+Showcases.Season(lastTitle.year),()=>ReplayShowcase(sacre)).name="story-title-replay";}
             var recent=SectionCard(aside,"Dernières saisons");foreach(var r in Career.RecordBook(Career.club).seasons.OrderByDescending(r=>r.year).Take(3))KeyValue(recent,r.year+" / "+(r.year+1),r.rank+"e sur "+r.teams+(r.cup!=null?" · "+r.cup:""),r.rank==1?ToneLime:null);
         }
         void StoryRecords(VisualElement main,VisualElement aside,ClubRecordBook b)
