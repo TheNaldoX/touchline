@@ -17,7 +17,7 @@ namespace Touchline
         Func<(Vector3,Vector3)> ceremonySavedShot;Actor[] ceremonyActors;int[] walkoutRank;int walkoutHome=1;
         GoalCelebration celebration;FinalWhistle finalWhistle;int celebratedGoals=-1;bool finalSeen;AudioSource whistleSource;static AudioClip whistleClip;
         public bool CeremonyActive=>ceremony!=Ceremony.None;
-        public bool InMatchCeremony=>ceremony==Ceremony.Goal||ceremony==Ceremony.Final;
+        public bool InMatchCeremony=>ceremony==Ceremony.Goal||ceremony==Ceremony.Final||GoalClipActive;
         public float CeremonyLength=>ceremonyLength;
         public string CeremonyName=>ceremony==Ceremony.Goal?"célébration":ceremony==Ceremony.Final?"fin du match":ceremony==Ceremony.Walkout?"entrée des joueurs":null;
         bool CeremoniesOn=>CeremoniesAllowed&&Application.isPlaying&&PlayerPrefs.GetInt("match-immersion",1)==1;
@@ -76,7 +76,7 @@ namespace Touchline
             celebration=new GoalCelebration(positions,m.actors.Select(a=>a.angle).ToArray(),m.actors.Select(a=>a.side).ToArray(),m.actors.Select(a=>a.slot==0||a.sentOff).ToArray(),home[0],g);
             BeginCeremony(Ceremony.Goal,celebration.Length,null);ceremonyManual=true;return true;
         }
-        public void SkipCeremony(){if(CeremonyActive)EndCeremony(true);}
+        public void SkipCeremony(){if(GoalClipActive){EndGoalClip(true);return;}if(CeremonyActive)EndCeremony(true);} // un tap passe la cinématique, le suivant la célébration
         void EndCeremony(bool proceed)
         {
             ceremony=Ceremony.None;CinematicShot=ceremonySavedShot;ceremonySavedShot=null;MatchCamera.fieldOfView=ceremonyFov;
@@ -91,12 +91,13 @@ namespace Touchline
         // Appelé par RenderFrame : vrai si la cérémonie a pris l'image (le match ne progresse pas).
         bool CeremonyFrame(float frameDelta)
         {
+            if(AdvanceGoalClip())return true; // cinématique pré-calculée (MatchArenaCinematic)
             if(!CeremonyActive){
                 var m=Simulation.State;int goals=0;MatchEvent last=null;foreach(var e in m.events)if(e.kind=="goal"){goals++;last=e;}
                 if(celebratedGoals<0){celebratedGoals=goals;finalSeen=m.finished;} // match repris : rien de rejoué
                 if(m.finished&&!finalSeen){finalSeen=true;if(CeremoniesOn&&!QuietPresentation)StartFinalWhistle();}
                 else if(goals>celebratedGoals&&last!=null&&m.clock-last.time>=GoalReplayDelay&&pendingGoalClock<0){
-                    celebratedGoals=goals;if(CeremoniesOn&&!QuietPresentation&&m.phase=="goal")StartGoalCelebration(last);}
+                    celebratedGoals=goals;if(!QuietPresentation&&m.phase=="goal"){if(StartGoalClip(last))return true;if(CeremoniesOn)StartGoalCelebration(last);}}
                 if(!CeremonyActive)return false;
             }
             float dt=Mathf.Clamp(frameDelta,0,.1f);

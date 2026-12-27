@@ -15,11 +15,21 @@ namespace Touchline
         public MatchBallLocator BallLocator=>locator;
         public RenderTexture Texture=>texture;
         public bool Bound=>surface!=null&&surface.panel!=null;
+        // Cinématique pré-calculée : une autre image prend la place de la vue 3D (null : retour à la vue).
+        Texture overrideTexture;
+        public void ShowOverride(Texture shown){overrideTexture=shown;if(surface!=null){surface.image=shown!=null?shown:texture;surface.MarkDirtyRepaint();}if(shown!=null){names?.Hide();locator?.Hide();restartCut?.Hide();}}
+        // Taille de la vue en pixels de l'écran (sans la réduction du budget de rendu 3D).
+        public Vector2Int NativeSize()
+        {
+            if(!Bound)return default;var size=surface.contentRect.size;if(float.IsNaN(size.x)||float.IsNaN(size.y)||size.x<8||size.y<8)return default;
+            float density=TouchlineApp.Instance!=null?TouchlineApp.Instance.GetComponent<UIDocument>().panelSettings.scale:1;if(density<=0||float.IsNaN(density))density=1;
+            return new Vector2Int(Mathf.RoundToInt(size.x*density),Mathf.RoundToInt(size.y*density));
+        }
         public bool BoundTo(Image image)=>surface==image; // l'interview 3D reprend la vue si la page du match se reconstruit
         public void Bind(MatchArena match,Image image)
         {
             if(surface!=null){surface.UnregisterCallback<PointerDownEvent>(Press);surface.UnregisterCallback<PointerMoveEvent>(Move);surface.UnregisterCallback<PointerUpEvent>(Lift);surface.UnregisterCallback<PointerCancelEvent>(Cancel);surface.UnregisterCallback<PointerCaptureOutEvent>(Lost);}
-            arena=match;surface=image;gesture.Reset();surface.image=texture;
+            arena=match;surface=image;gesture.Reset();surface.image=overrideTexture!=null?overrideTexture:texture;
             // UI Toolkit elements must be created on the Unity main thread,
             // after construction of the MonoBehaviour.
             names??=new MatchPlayerLabels();names.Bind(match,image);
@@ -57,10 +67,11 @@ namespace Touchline
             float density=TouchlineApp.Instance.GetComponent<UIDocument>().panelSettings.scale;
             int quality=PlayerPrefs.GetInt("render-quality",1),samples=RenderBudget.EffectiveMsaa(quality);
             var resolution=RenderBudget.ViewportSize(quality,size.x,size.y,density);int width=resolution.x,height=resolution.y;
-            if(texture==null||texture.width!=width||texture.height!=height||requestedMsaa!=samples){Release();requestedMsaa=samples;texture=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32){name="Touchline match viewport",filterMode=FilterMode.Bilinear};var descriptor=texture.descriptor;descriptor.msaaSamples=samples;texture.antiAliasing=Mathf.Max(1,SystemInfo.GetRenderTextureSupportedMSAASampleCount(descriptor));texture.Create();surface.image=texture;}
+            if(texture==null||texture.width!=width||texture.height!=height||requestedMsaa!=samples){Release();requestedMsaa=samples;texture=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32){name="Touchline match viewport",filterMode=FilterMode.Bilinear};var descriptor=texture.descriptor;descriptor.msaaSamples=samples;texture.antiAliasing=Mathf.Max(1,SystemInfo.GetRenderTextureSupportedMSAASampleCount(descriptor));texture.Create();surface.image=overrideTexture!=null?overrideTexture:texture;}
             else if(!texture.IsCreated()){texture.Create();surface.MarkDirtyRepaint();}
             arena.MatchCamera.targetTexture=texture;
             arena.MatchCamera.aspect=width/(float)height;arena.ReframeCamera();
+            if(overrideTexture!=null){names.Hide();locator?.Hide();restartCut?.Hide();return;}
             if(arena.CinematicShot!=null){arena.ApplyCinematicShot();names.Hide();locator?.Hide();restartCut?.Hide();return;} // plan d'avant-match bord terrain (PitchsideShots)
             names.Refresh();
             locator.Refresh();

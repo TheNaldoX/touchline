@@ -379,6 +379,7 @@ namespace Touchline
             Text(match,"Auto choisit le niveau selon l'appareil et baisse seul les ombres, l'antialiasing et le post-traitement si le match n'est pas fluide.","muted");
             var weatherEffects=new Toggle("Météo visible dans le match (pluie, ciel couvert)"){value=MatchWeatherView.Enabled};weatherEffects.name="settings-weather-effects";match.Add(weatherEffects);weatherEffects.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(MatchWeatherView.PreferenceKey,e.newValue?1:0);PlayerPrefs.Save();}); // pris en compte au prochain match
             var immersion=new Toggle("Immersion d’avant-match (caméra bord terrain, interview, vestiaire)"){value=ImmersionEnabled};immersion.name="settings-immersion";match.Add(immersion);immersion.RegisterValueChangedCallback(e=>{PlayerPrefs.SetInt(ImmersionPreferenceKey,e.newValue?1:0);PlayerPrefs.Save();});
+            var cinematics=new Toggle("Cinématiques de but (images pré-calculées après le ralenti)"){value=GoalCinematic.Enabled};cinematics.name="settings-cinematics";match.Add(cinematics);cinematics.RegisterValueChangedCallback(e=>GoalCinematic.SetEnabled(e.newValue));
 
             var sound=SettingsSection(s,"son","Son");
             AudioSettingsControls(sound);
