@@ -13,6 +13,20 @@ namespace Touchline
         string mapTeam="Nous",mapPlayer;
         int liveCommentCount=-1;string liveCommentText;
 
+        MatchState commentContextMatch;CommentaryContext commentContext;
+        // Contexte du commentaire, lu une fois par match : buts de la saison avant le coup d'envoi (statistiques de la carrière) et enjeu de l'affiche.
+        CommentaryContext CommentContext(MatchState m)
+        {
+            if(ReferenceEquals(commentContextMatch,m)&&commentContext!=null)return commentContext;
+            commentContextMatch=m;commentContext=new CommentaryContext();
+            if(Career.world==null||m.homeSquad.Count>0)return commentContext;   // sélection : pas de statistiques de club
+            var goals=new Dictionary<string,int>();foreach(var l in Career.SeasonStatLines(Database)){goals.TryGetValue(l.id,out int g);goals[l.id]=g+l.goals;}
+            var known=new HashSet<string>(m.actors.Select(a=>a.id));
+            commentContext.seasonGoals=id=>goals.TryGetValue(id,out int g)?g:known.Contains(id)?0:-1;   // titulaire sans ligne de statistiques : aucun but cette saison ; autre joueur : inconnu
+            var f=Career.world.fixtures.FirstOrDefault(x=>x.id==Career.world.activeFixture);var reasons=f==null?null:BigMatch.Reasons(Career,Database,f);
+            if(reasons!=null&&reasons.Count>0)commentContext.stake=reasons[0].StartsWith("Finale",StringComparison.Ordinal)?"la finale":reasons[0]=="Derby."?"le derby":reasons[0].StartsWith("Choc",StringComparison.Ordinal)?"le choc":"ce match à part";
+            return commentContext;
+        }
         string CommentName(string id){var p=Database.Find(id);return p==null?id:MatchPlayerLabels.Surname(p.name,p.nationality);}
 
         // Dernière phrase de commentaire pour le bandeau du direct (recalculée seulement quand un événement s'ajoute).
@@ -20,7 +34,7 @@ namespace Touchline
         {
             if(m.events.Count==liveCommentCount&&liveCommentText!=null)return liveCommentText;
             liveCommentCount=m.events.Count;
-            var feed=MatchCommentary.Feed(m,CommentName,ClubName(m.home),ClubName(m.away),true);
+            var feed=MatchCommentary.Feed(m,CommentName,ClubName(m.home),ClubName(m.away),true,CommentContext(m));
             liveCommentText=feed.Count>0?feed[feed.Count-1].text:"Les équipes se mettent en place.";
             return liveCommentText;
         }
@@ -40,7 +54,7 @@ namespace Touchline
             var chips=Row(parent,"map-chips");var filter=Button(chips,"Détails : fautes, duels, interceptions",null);filter.AddToClassList("map-chip");parent.Add(list);
             void Populate()
             {
-                list.Clear();var feed=MatchCommentary.Feed(m,CommentName,ClubName(m.home),ClubName(m.away),details);
+                list.Clear();var feed=MatchCommentary.Feed(m,CommentName,ClubName(m.home),ClubName(m.away),details,CommentContext(m));
                 foreach(var line in Enumerable.Reverse(feed).Take(80))
                 {
                     var card=Card(list,"map-line");card.EnableInClassList("map-line-big",line.weight>=2);card.EnableInClassList("map-line-ours",line.side==0);card.EnableInClassList("map-line-theirs",line.side==1);
