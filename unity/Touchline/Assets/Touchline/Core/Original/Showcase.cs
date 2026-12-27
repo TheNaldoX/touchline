@@ -29,6 +29,10 @@ namespace Touchline.Core
         public const float SlideSeconds=7f;                   // s : durée d'un tableau en défilement automatique
         public const string TitlePrefix="sacre/";
         public const int TitleBigWins=3;                      // plus larges victoires rappelées dans un sacre
+        public const string SigningPrefix="recrue/";
+        public const int MarqueeSquadRank=5;                  // une recrue au niveau des cinq meilleurs du groupe est présentée
+        public const int SigningSeasonsShown=3;               // dernières saisons rappelées
+        public static string SigningKey(string player)=>SigningPrefix+player;
         public static string GalaKey(int year)=>GalaPrefix+year;
         public static string TitleKey(string competition,int year)=>TitlePrefix+competition+"/"+year;
         public static string Season(int year)=>year+"/"+(year+1)%100;
@@ -43,6 +47,7 @@ namespace Touchline.Core
                 int cut=key.LastIndexOf('/');
                 if(cut>TitlePrefix.Length&&int.TryParse(key.Substring(cut+1),out int season))return Title(c,db,key.Substring(TitlePrefix.Length,cut-TitlePrefix.Length),season);
             }
+            if(key.StartsWith(SigningPrefix,StringComparison.Ordinal))return Signing(c,db,key.Substring(SigningPrefix.Length));
             return null;
         }
 
@@ -143,6 +148,49 @@ namespace Touchline.Core
                 var palmares=new ShowSlide{eyebrow="LE PALMARÈS",title=room.Sum(t=>t.years.Count)+(room.Sum(t=>t.years.Count)>1?" trophées depuis votre arrivée.":" trophée depuis votre arrivée."),club=c.club};
                 palmares.lines.AddRange(room.Select(t=>c.CompetitionName(db,t.competition)+" · "+string.Join(", ",t.years.OrderBy(y=>y).Select(Season))));show.slides.Add(palmares);
             }
+            return show;
+        }
+
+        static TransferOffer SignedOffer(Career c,string id)=>c.world.offers?.LastOrDefault(o=>o.player==id&&o.status=="signed"&&!o.renewal&&(o.destination==null||o.destination==c.club));
+        static bool RecordFee(Career c,TransferOffer o)=>o.fee>0&&!c.world.offers.Any(x=>x!=o&&x.status=="signed"&&!x.renewal&&(x.destination==null||x.destination==c.club)&&x.fee>=o.fee);
+        // Recrue marquante : indemnité record de la carrière, ou joueur au niveau des meilleurs du groupe. Une prolongation n'en est pas une.
+        public static bool IsMarqueeSigning(Career c,Database db,string id)
+        {
+            var p=db?.Find(id);var o=c?.world==null?null:SignedOffer(c,id);if(p==null||o==null)return false;
+            if(RecordFee(c,o))return true;
+            var others=db.Squad(c.club).Where(x=>x.id!=id).OrderByDescending(x=>x.rating).ToList();
+            return others.Count<MarqueeSquadRank||p.rating>=others[MarqueeSquadRank-1].rating;
+        }
+
+        // Présentation d'une recrue : l'accord signé (indemnité, durée, statut promis), ses saisons enregistrées, la concurrence à son poste.
+        public static Showcase Signing(Career c,Database db,string id)
+        {
+            var p=db.Find(id);var o=SignedOffer(c,id);if(p==null||o==null||p.team!=c.club)return null;
+            var contract=c.Contract(db,id);string club=Club(db,c.club);string position=FootballPositions.Label(p.positions?.FirstOrDefault()??p.position);
+            var show=new Showcase{key=SigningKey(id),title="Présentation · "+club};
+            string from=string.IsNullOrEmpty(o.seller)||o.seller=="free"?"Libre de tout contrat.":"En provenance de "+Club(db,o.seller)+".";
+            var hello=new ShowSlide{eyebrow=o.loan?"PRÊT OFFICIEL":"RECRUE OFFICIELLE",title=p.name,player=id,club=c.club,highlight=true,text=from+(RecordFee(c,o)?" Recrue la plus chère de votre carrière.":"")};
+            if(p.age>0)hello.Figure("Âge",p.age+" ans");
+            if(!string.IsNullOrEmpty(position))hello.Figure("Poste",position);
+            if(!string.IsNullOrEmpty(p.nationality))hello.Figure("Nationalité",Career.NationLabel(p.nationality));
+            hello.Figure("Indemnité",o.loan?"Prêt":o.fee>0?NumberFormatFr.Format(o.fee,NumberUnit.Euro):"Aucune");
+            if(o.loan&&contract.loanUntil>0)hello.Figure("Fin du prêt",Career.Epoch.AddDays(contract.loanUntil).ToString("dd/MM/yyyy"));
+            else if(contract.until>0)hello.Figure("Contrat",Career.Epoch.AddDays(contract.until).Year.ToString());
+            show.slides.Add(hello);
+            var seasons=c.AnyPlayerStatHistory(id).Where(l=>l.apps>0).GroupBy(l=>l.season).OrderByDescending(g=>g.Key).Take(SigningSeasonsShown).ToList();
+            if(seasons.Count>0){
+                var path=new ShowSlide{eyebrow="SON PARCOURS",title="Ses dernières saisons.",player=id,text="Statistiques enregistrées depuis le début de votre carrière."};
+                foreach(var g in seasons){
+                    int apps=g.Sum(l=>l.apps),goals=g.Sum(l=>l.goals),assists=g.Sum(l=>l.assists);float rating=g.Sum(l=>l.ratingSum)/apps;
+                    path.lines.Add(Season(g.Key)+" · "+string.Join(", ",g.Select(l=>l.club).Distinct().Select(x=>Club(db,x)))+" · "+apps+" match"+(apps>1?"s":"")+", "+goals+" but"+(goals>1?"s":"")+", "+assists+" passe"+(assists>1?"s":"")+" déc."+(rating>0?", note "+rating.ToString("0.00").Replace('.',','):""));
+                }
+                show.slides.Add(path);
+            }
+            string group=PlayerStats.Group(p.position);var rivals=db.Squad(c.club).Where(x=>x.id!=id&&PlayerStats.Group(x.position)==group).OrderByDescending(x=>x.rating).ToList();
+            var place=new ShowSlide{eyebrow="SA PLACE DANS LE GROUPE",title=string.IsNullOrEmpty(o.role)?"Un nouveau visage.":"Statut promis : "+PlayingTimeRoles.Label(o.role)+".",club=c.club,
+                text=rivals.Count==0?"Aucun autre joueur de sa ligne dans l’effectif.":rivals.Count+(rivals.Count>1?" autres joueurs":" autre joueur")+" de sa ligne dans l’effectif."};
+            place.lines.AddRange(rivals.Take(4).Select(x=>x.name+" · "+FootballPositions.Label(x.positions?.FirstOrDefault()??x.position)+(x.age>0?" · "+x.age+" ans":"")));
+            show.slides.Add(place);
             return show;
         }
     }

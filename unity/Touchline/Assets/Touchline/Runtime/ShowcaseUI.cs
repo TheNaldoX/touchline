@@ -19,7 +19,7 @@ namespace Touchline
         // Après une avancée du calendrier : joue la plus ancienne mise en scène en attente (une seule à la fois).
         bool PlayPendingShowcase()
         {
-            if(modal!=null||launchMenuVisible||Career?.world==null||VisualValidation)return false;
+            if(modal!=null||launchMenuVisible||Career?.world==null||VisualValidation||page=="Match"&&Career.match!=null)return false;
             if(!BigMomentsEnabled){while(Career.TakeShow()!=null){}return false;}   // réglage coupé : la file se vide, les messages gardent « Revoir »
             for(string key=Career.TakeShow();key!=null;key=Career.TakeShow()){var show=Showcases.Build(Career,Database,key);if(show!=null){ShowShowcase(show,null);return true;}}
             return false;
