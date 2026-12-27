@@ -1,0 +1,8 @@
+total 1088
+drwxr-xr-x 2 root root    4096 Dec 27 13:05 .
+drwxr-xr-x 3 root root    4096 Dec 27 12:10 ..
+-rw-r--r-- 1 root root     303 Dec 27 13:05 audit-progress.txt
+-rw-r--r-- 1 root root     447 Dec 27 13:05 audit.txt
+-rw-r--r-- 1 root root 1087201 Dec 27 12:46 plie-direct.png
+-rw-r--r-- 1 root root    1167 Dec 27 13:05 progress.txt
+-rw-r--r-- 1 root root    1217 Dec 27 13:05 unity-messages.txt
