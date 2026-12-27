@@ -1,0 +1,6 @@
+compile=success
+tests=success (total="3578" passed="3546" failed="0" )
+cache_exact_hit=true
+duree_s=2232
+commit=d4f12e8
+erreurs_cs=0
