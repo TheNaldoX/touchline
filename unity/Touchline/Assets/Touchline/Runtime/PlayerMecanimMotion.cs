@@ -366,7 +366,7 @@ namespace Touchline
             mecanimMixer.SetInputWeight(DribbleInput,moving*dribbleBlend);
             mecanimMixer.SetInputWeight(ActionInput,a0);mecanimMixer.SetInputWeight(ActionInput+1,a1);
             body.localPosition=Vector3.zero;body.localRotation=Quaternion.identity;
-            mecanimGraph.Evaluate(reset?0:Mathf.Max(0,dt));
+            long perfGraph=PerfSections.Begin();mecanimGraph.Evaluate(reset?0:Mathf.Max(0,dt));PerfSections.End(PerfSections.Graph,perfGraph);
             // Recorded run-ups do not necessarily face the actor's forward axis at impact.
             // Rotate the capture, not the actor or the authoritative ball trajectory.
             for(int slot=0;slot<2;slot++)if(PersonalFacing(actionNames[slot])&&actionPlayables[slot].IsValid()){

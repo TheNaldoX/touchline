@@ -50,3 +50,11 @@ Deduit du code, pas mesure : a 10 images/s le gouverneur est au cran 4 ou 5 et l
 - `RenderBudget` : pendant la comparaison et apres ce verdict, l'echelle de rendu reste au plafond. Journal : ligne `TL_PERF verdict=degradation-inutile`, colonne `reglages` du CSV (« degradation inutile : qualite entiere »).
 - Profil Auto seulement. En profil manuel l'echelle dynamique descend toujours jusqu'a 0,55.
 - A verifier sur le Fold : la ligne `TL_PERF` dit si le verdict tombe (frein hors rendu) ou si le cran est repris (rendu limitant). Dans le premier cas le journal CSV (postes simulation, poses, camera, noms+UI, ms CPU / GPU) designe le poste a traiter.
+
+## Lot 6 : lire la cause sur l'appareil (feat/anim-journal-perf)
+Le journal ne disait pas pourquoi une image est lente quand ni le CPU ni le GPU ne sont occupes. Ajouts, tous dans l'APK de release :
+- Ligne « diagnostic » dans l'affichage des mesures, dans le journal (colonne `diagnostic`) et dans logcat (`TL_PERF diagnostic=`) : `Core/PerfDiagnosis.cs` compare la duree d'image au fil principal, au fil de rendu, au GPU et aux postes du match, et nomme le frein (GPU, poste du fil principal, fil principal hors postes, fil de rendu, cadence imposee par le systeme).
+- Etat de l'appareil lu toutes les 2 s (`PowerManager`, Android 10+) : etat thermique (colonne `thermique`, 3 et plus = appareil bride) et economie d'energie du systeme (`eco_energie`) ; batterie, charge, cadence visee.
+- Colonnes `graphe_ms` (evaluation des graphes Mecanim, incluse dans `poses_ms` : le reste est le calque procedural, pieds, mains, regard), `hors_postes_ms` (fil principal moins les postes du match : interface, moteur), `images_plus_50ms`, `collectes_gc` par fenetre de 2 s.
+- CI : `film/audit-<nom>` ecrit en tete de `audit.txt` le cout CPU par image d'un match entier sans rendu, par poste.
+Pour Victor : Reglages, activer « Afficher les mesures de fluidite », jouer deux minutes de match, lire la ligne « diagnostic » a l'ecran (ou « Copier le journal de mesures »).
