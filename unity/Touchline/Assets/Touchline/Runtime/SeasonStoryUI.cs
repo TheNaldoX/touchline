@@ -70,6 +70,7 @@ namespace Touchline
             var ceremonies=Career.Story.ceremonies.OrderByDescending(c=>c.year).ToList();var card=SectionCard(main,"Ballon d'Or mondial",name:"story-ceremonies");
             foreach(var c in ceremonies.Where(c=>c.ballon!=null).Take(8))ListItem(card,c.year+" / "+(c.year+1)+" · "+PlayerLabel(c.ballon.player),ClubName(c.ballon.club)+(c.ballonTop.Count>2?" · devant "+PlayerLabel(c.ballonTop[1].player)+" et "+PlayerLabel(c.ballonTop[2].player):""),()=>PlayerProfile(c.ballon.player),ToneViolet);
             if(ceremonies.Count==0)Text(card,"La première cérémonie a lieu à la fin de la saison.","muted");
+            var latest=ceremonies.FirstOrDefault(c=>c.ballon!=null);if(latest!=null){string gala=Showcases.GalaKey(latest.year);Button(card,"Revoir la cérémonie "+Showcases.Season(latest.year),()=>ReplayShowcase(gala)).name="story-gala-replay";}
             var last=ceremonies.FirstOrDefault();if(last==null)return;var xi=SectionCard(aside,"Équipe type "+last.year+" / "+(last.year+1),name:"story-xi");
             foreach(var id in last.xi)ListItem(xi,PlayerLabel(id),ClubName(Database.Find(id)?.team??""),()=>PlayerProfile(id),null,PlayerLabel(id).Substring(0,1),Database.Find(id)?.team==Career.club?"Votre club":null,ToneLime);
             foreach(var (label,pick) in new[]{("Meilleur joueur",last.best),("Meilleur buteur",last.scorer),("Meilleur jeune",last.young)})if(pick!=null)KeyValue(xi,label,PlayerLabel(pick.player));
