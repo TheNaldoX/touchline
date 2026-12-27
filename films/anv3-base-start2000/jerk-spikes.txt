@@ -1,0 +1,16 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	1	159051	run	restart-shape	512	3.38
+379	17	355061	run	support	556	1.54
+379	20	229744	run	support	587	1.63
+381	17	355061	run	support	769	2.55
+381	20	229744	run	support	886	2.60
+382	17	355061	run	support	557	2.03
+382	20	229744	run	support	684	1.85
+414	21	336388	control	carry	537	1.83
+416	21	336388	control	carry	538	0.67
+417	21	336388	control	carry	530	0.91
+422	21	336388	run	carry	607	1.64
+437	21	336388	kick	support	550	3.47
+440	21	336388	kick	support	532	2.50
+443	21	336388	kick	support	532	1.54
+446	21	336388	kick	support	532	0.58
