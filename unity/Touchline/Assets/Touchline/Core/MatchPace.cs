@@ -12,8 +12,8 @@ namespace Touchline.Core
     // (buts 3,4, hors-jeu 5,4), anticipation de la vitesse de la destination (tirs 33), acceleration decroissante avec la vitesse (fautes 17,7).
     public sealed partial class MatchSimulation
     {
-        public static float CalmAcceleration=.4f;  // part de l'acceleration gardee par un joueur qui se replace loin du ballon (1 = historique)
-        public static bool RecoverSharpOwnHalf=true; // vrai : le repli garde l'acceleration entiere quand le ballon est dans le camp du joueur
+        public static float CalmAcceleration=.35f; // part de l'acceleration gardee par un joueur de l'equipe qui a le ballon et se replace loin de lui (1 = historique)
+        public static float CalmDefence=.55f;      // meme part pour l'equipe sans ballon : le bloc reagit plus vite que les soutiens
         public static float PaceCalmFrom=8f;       // m : distance au ballon ou la retenue commence
         public static float PaceCalmFull=16f;      // m : distance au ballon ou la retenue est entiere
         public static bool PaceSharpIntent(string intent)
@@ -27,11 +27,11 @@ namespace Touchline.Core
         }
         float PaceAcceleration(Actor p,Actor carrier,float acceleration)
         {
-            if(CalmAcceleration>=1||p.slot==0||p==carrier||p.action!="run"&&p.action!="idle"||PaceSharpIntent(p.intent))return acceleration;
+            if(p.slot==0||p==carrier||p.action!="run"&&p.action!="idle"||PaceSharpIntent(p.intent))return acceleration;
             if(carrier!=null&&carrier.side==p.side&&p.position.x*Direction(p.side)>OffsideLine(p.side)-1f)return acceleration; // hors-jeu : retour sans retenue
-            if(RecoverSharpOwnHalf&&p.intent=="recover"&&State.ball.position.x*Direction(p.side)<0)return acceleration; // repli avec le ballon dans son camp : sans retenue
             float calm=Mathx.Clamp((Point.Distance(p.position,State.ball.position)-PaceCalmFrom)/(PaceCalmFull-PaceCalmFrom),0,1);
-            return acceleration*(1+(CalmAcceleration-1)*calm);
+            float kept=carrier!=null&&carrier.side==p.side?CalmAcceleration:CalmDefence;
+            return acceleration*(1+(kept-1)*calm);
         }
     }
 }
