@@ -128,6 +128,7 @@ namespace Touchline.Core
             if(o.loan)PrepareLoanPurchase(c,o.years,false);
             p.team=club;p.wage=o.wage;AfterFinancialTermsChange(db,club,o.seller);SavePlayer(p);o.status="signed";CompleteExchange(db,o);ActivateAgentPromises(db,id);if(!life.players.Any(x=>x.id==id))life.players.Add(new PlayerLife{id=id,fitness=p.fitness,morale=p.morale});
             DeadlineBreaking("deal",p.id,o.seller,"OFFICIEL · "+p.name+" signe chez vous"+(o.renewal?" (prolongation)":"")+".");Mail("Secrétariat","Contrat signé",p.name+" rejoint votre projet. Statut promis : "+PlayingTimeRoles.Label(c.role)+". "+PlayingTimeRoles.Description(c.role)+" Les salaires et primes sont désormais dus.",id,"transfer");
+            if(!o.renewal&&Showcases.IsMarqueeSigning(this,db,id)){QueueShow(Showcases.SigningKey(id));Mail("Communication","Présentation de "+p.name,"La présentation officielle de la recrue est prête.",id,"show",Showcases.SigningKey(id));}
         }
         public void RejectOffer(string id){OffPitch();var o=world.offers.LastOrDefault(x=>x.player==id&&OfferForManagedClub(x)&&(x.status=="accepted"||x.status=="pending"));if(o==null)throw new InvalidOperationException("Aucune offre ouverte pour votre club.");o.status="withdrawn";}
         float SaleBuyerInterest(Database db,PlayerData player,ClubData buyer,long payroll,out string reason)

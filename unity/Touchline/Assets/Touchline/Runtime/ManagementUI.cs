@@ -29,7 +29,7 @@ namespace Touchline
         void MoreMenu()=>ClubDirectory();
         void RunDecision(Action action)=>RunDecision(action,Message);
         bool deferNextSave;
-        void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);if(deferNextSave){deferNextSave=false;QueuePreferenceSave();}else SaveSoon();if(!delegatingMatch)Build();}catch(Exception e){onError(FriendlyError(e));}}
+        void RunDecision(Action action,Action<string> onError){try{action();Career.ApplyLife(Database);if(deferNextSave){deferNextSave=false;QueuePreferenceSave();}else SaveSoon();if(!delegatingMatch){Build();PlayPendingShowcase();}}catch(Exception e){onError(FriendlyError(e));}}
         // Match de sélection : la sortie du match mène au calendrier de la sélection (résultat, Elo), pas au bureau du club.
         bool NationalMatchLive=>Career.match!=null&&!Career.match.finished&&Career.match.homeSquad.Count>0;
         static string FinishedMatchExit(MatchState m)=>m.homeSquad.Count>0?"Retour à la sélection":"Retour au club";

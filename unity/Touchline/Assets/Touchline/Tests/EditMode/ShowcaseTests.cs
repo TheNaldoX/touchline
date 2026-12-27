@@ -79,6 +79,38 @@ namespace Touchline.Tests
             Assert.AreEqual(Showcases.GalaKey(year),c.Story.pendingShows.Last());
             var cer=c.CeremonyOf(year);Assert.AreEqual(cer.xi.Count,cer.xiClubs.Count);
         }
+        PlayerData Sign(long fee,bool renewal=false,bool loan=false)
+        {
+            var p=db.players.First(x=>x.team!=c.club);string seller=p.team;p.team=c.club;
+            c.world.offers.Add(new TransferOffer{player=p.id,seller=seller,status="signed",fee=fee,years=3,role="starter",renewal=renewal,loan=loan});return p;
+        }
+        [Test] public void RecordSigningIsPresentedWithTheSignedTerms()
+        {
+            c.world.offers.Add(new TransferOffer{player="ancien",seller="c1",status="signed",fee=1000000});
+            var p=Sign(12500000);Assert.IsTrue(Showcases.IsMarqueeSigning(c,db,p.id));
+            var show=Showcases.Build(c,db,Showcases.SigningKey(p.id));Assert.IsNotNull(show);var hello=show.slides[0];
+            Assert.AreEqual(p.name,hello.title);Assert.AreEqual("RECRUE OFFICIELLE",hello.eyebrow);StringAssert.Contains("la plus chère",hello.text);
+            StringAssert.Contains("12,5",hello.figures.First(f=>f.label=="Indemnité").value);
+            StringAssert.Contains(PlayingTimeRoles.Label("starter"),show.slides.Last().title);
+        }
+        [Test] public void RenewalOrUnknownPlayerIsNeverPresented()
+        {
+            var p=Sign(50000000,renewal:true);Assert.IsFalse(Showcases.IsMarqueeSigning(c,db,p.id));Assert.IsNull(Showcases.Build(c,db,Showcases.SigningKey(p.id)));
+            Assert.IsNull(Showcases.Build(c,db,Showcases.SigningKey("inconnu")));
+        }
+        [Test] public void ModestFreeSigningIsNotMarquee()
+        {
+            var p=Sign(0);p.rating=db.Squad(c.club).Where(x=>x.id!=p.id).Min(x=>x.rating)-5;
+            Assert.IsFalse(Showcases.IsMarqueeSigning(c,db,p.id));
+            p.rating=db.Squad(c.club).Max(x=>x.rating)+1;Assert.IsTrue(Showcases.IsMarqueeSigning(c,db,p.id));
+            Assert.AreEqual("Aucune",Showcases.Build(c,db,Showcases.SigningKey(p.id)).slides[0].figures.First(f=>f.label=="Indemnité").value);
+        }
+        [Test] public void LoanSaysSoAndPastSeasonsComeFromRecordedLines()
+        {
+            var p=Sign(0,loan:true);p.rating=99;c.playerStats.Add(new PlayerStatLine{id=p.id,name=p.name,club="c1",group="FW",season=c.world.year-1,apps=20,goals=7,assists=3,ratingSum=140});
+            var show=Showcases.Build(c,db,Showcases.SigningKey(p.id));Assert.AreEqual("PRÊT OFFICIEL",show.slides[0].eyebrow);Assert.AreEqual("Prêt",show.slides[0].figures.First(f=>f.label=="Indemnité").value);
+            var path=show.slides.Single(s=>s.eyebrow=="SON PARCOURS");StringAssert.Contains("20 matchs, 7 buts, 3 passes déc., note 7,00",path.lines[0]);
+        }
         [Test] public void PendingShowsStayBounded()
         {
             for(int i=0;i<20;i++)c.QueueShow("gala/"+i);Assert.AreEqual(Career.PendingShowsKept,c.Story.pendingShows.Count);Assert.AreEqual("gala/19",c.Story.pendingShows.Last());
