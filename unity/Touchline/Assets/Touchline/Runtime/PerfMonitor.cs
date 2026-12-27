@@ -13,8 +13,8 @@ namespace Touchline
     // Aucun cout quand la mesure est coupee (Begin renvoie 0, End ne fait rien).
     public static class PerfSections
     {
-        public const int Sim=0,Poses=1,Camera=2,Atmosphere=3,Labels=4,Count=5;
-        public static readonly string[] Names={"simulation","poses","camera","atmosphere","noms+ui","?"};
+        public const int Sim=0,Poses=1,Camera=2,Atmosphere=3,Labels=4,Graph=5,Count=7; // Graph : evaluation des graphes Mecanim, deja comptee dans Poses
+        public static readonly string[] Names={"simulation","poses","camera","atmosphere","noms+ui","graphe","?"};
         public static bool Active;
         public static readonly long[] Ticks=new long[Count];
         public static int PlayersVisible,PoseUpdates,Lod0,Lod1,Lod2;
@@ -43,6 +43,8 @@ namespace Touchline
         double sumMain,sumDraws,sumTris,sumSetPass,sumGc;int sumFrames;
         readonly double[] sumSection=new double[PerfSections.Count];
         float refreshAt,journalAt,lastMatchFrame;int lastPlayersVisible;
+        int longFrames,gcBefore,thermal=-1;bool powerSave;string verdict="";
+        const float LongFrameMs=50f; // ms : image comptee comme a-coup
         string text="";GUIStyle style;Texture2D background;
         RenderBudget budget;
         // Resume du match pour le benchmark (fenetres en contexte match seulement).
@@ -88,7 +90,7 @@ namespace Touchline
         {
             if(!Running)return;
             float ms=Time.unscaledDeltaTime*1000f;
-            frames[next]=ms;next=(next+1)%Ring;count=Math.Min(count+1,Ring);
+            frames[next]=ms;next=(next+1)%Ring;count=Math.Min(count+1,Ring);if(ms>LongFrameMs)longFrames++;
             // Les valeurs des compteurs et de FrameTimingManager concernent l'image precedente (resultats retardes de quelques images).
             FrameTimingManager.CaptureFrameTimings();
             if(FrameTimingManager.GetLatestTimings(1,timing)>0){winMain+=timing[0].cpuMainThreadFrameTime;winRender+=timing[0].cpuRenderThreadFrameTime;winGpu+=timing[0].gpuFrameTime;winCpuTotal+=timing[0].cpuFrameTime;winTimings++;}
@@ -113,19 +115,26 @@ namespace Touchline
             sb.Append("image ").Append(shortStats.averageMs.ToString("0.0")).Append(" ms  p99 ").Append(longStats.p99Ms.ToString("0")).Append(" ms  max ").Append(longStats.worstMs.ToString("0")).Append("\n");
             sb.Append("CPU fil principal ").Append(winTimings>0?(winMain/t).ToString("0.0"):"n/d").Append(" ms  rendu ").Append(winTimings>0?(winRender/t).ToString("0.0"):"n/d").Append(" ms  GPU ").Append(winTimings>0&&winGpu>0?(winGpu/t).ToString("0.0"):"n/d").Append(" ms\n");
             sb.Append("appels ").Append((sumDraws/n).ToString("0")).Append("  triangles ").Append((sumTris/n/1000).ToString("0")).Append(" k  setpass ").Append((sumSetPass/n).ToString("0")).Append("  GC ").Append((sumGc/n/1024).ToString("0.0")).Append(" Ko/image\n");
-            double sections=0;for(int i=0;i<PerfSections.Count-1;i++)sections+=sumSection[i];
+            double sections=0;for(int i=0;i<PerfSections.Graph;i++)sections+=sumSection[i];
             if(InMatch){
                 sb.Append("poste ms : ");for(int i=0;i<PerfSections.Count-1;i++)sb.Append(PerfSections.Names[i]).Append(' ').Append((sumSection[i]/n).ToString("0.0")).Append("  ");
                 sb.Append("\njoueurs ").Append(lastPlayersVisible).Append(" (LOD ").Append(PerfSections.Lod0).Append('/').Append(PerfSections.Lod1).Append('/').Append(PerfSections.Lod2).Append(")  poses ").Append(PerfSections.PoseUpdates).Append("/image\n");
             }
             sb.Append("memoire ").Append((Math.Max(0,Value(usedMemory))/1048576).ToString("0")).Append(" Mo");
+            if(InMatch){
+                var parts=new float[PerfSections.Graph];for(int i=0;i<parts.Length;i++)parts[i]=(float)(sumSection[i]/n);
+                verdict=Core.PerfDiagnosis.Verdict(shortStats.averageMs,winTimings>0?(float)(winMain/t):(float)(sumMain/n),winTimings>0?(float)(winRender/t):0,winTimings>0?(float)(winGpu/t):0,parts,PerfSections.Names,Application.targetFrameRate>0?Application.targetFrameRate:60,thermal,powerSave);
+                sb.Append("\ndiagnostic : ").Append(verdict);
+            }
             if(budget!=null)sb.Append("\n").Append(budget.Describe());
             text=sb.ToString();
             bool match=InMatch;
             if(match){mSamples++;mDraws+=sumDraws/n;mTris+=sumTris/n;mGc+=sumGc/n;mMain+=sumMain/n;for(int i=0;i<PerfSections.Count;i++)mSection[i]+=sumSection[i]/n;for(int i=0;i<window&&matchFrames.Count<20000;i++)matchFrames.Add(recent[i]);}
             if(Time.unscaledTime>=journalAt){
                 journalAt=Time.unscaledTime+JournalSeconds;
-                string line=JournalLine(match,shortStats,longStats,n,t);Append(line);
+                ReadDeviceState();string line=JournalLine(match,shortStats,longStats,n,t);Append(line);
+                if(match&&verdict!="fluide"&&verdict!="")UnityEngine.Debug.Log("TL_PERF diagnostic="+verdict);
+                longFrames=0;gcBefore=GC.CollectionCount(0);
                 if(QaProbe.Requested&&match)QaProbe.Mark("PERF",line.Replace(',',' '));
             }
             ResetWindow();
@@ -138,7 +147,11 @@ namespace Touchline
             sb.Append((sumDraws/n).ToString("0",c)).Append(',').Append((sumTris/n).ToString("0",c)).Append(',').Append((sumSetPass/n).ToString("0",c)).Append(',').Append((sumGc/n/1024).ToString("0.0",c)).Append(',').Append((Math.Max(0,Value(usedMemory))/1048576).ToString("0",c)).Append(',');
             for(int i=0;i<PerfSections.Count-1;i++)sb.Append((sumSection[i]/n).ToString("0.00",c)).Append(',');
             sb.Append(PerfSections.PlayersVisible).Append(',').Append(PerfSections.Lod0).Append('/').Append(PerfSections.Lod1).Append('/').Append(PerfSections.Lod2).Append(',').Append(PerfSections.PoseUpdates).Append(',');
-            sb.Append(budget!=null?budget.Describe().Replace(',',' ').Replace('\n',' '):"");
+            sb.Append(budget!=null?budget.Describe().Replace(',',' ').Replace('\n',' '):"").Append(',');
+            // Ajouts : temps du fil principal hors des postes du match, a-coups, ramasse-miettes, etat de l'appareil, lecture en une phrase.
+            double posts=0;for(int i=0;i<PerfSections.Graph;i++)posts+=sumSection[i]/n;double main=winTimings>0?winMain/t:sumMain/n;
+            sb.Append(Math.Max(0,main-posts).ToString("0.0",c)).Append(',').Append(longFrames).Append(',').Append(GC.CollectionCount(0)-gcBefore).Append(',').Append(thermal).Append(',').Append(powerSave?1:0).Append(',');
+            sb.Append(SystemInfo.batteryLevel>=0?(SystemInfo.batteryLevel*100).ToString("0",c):"").Append(',').Append(SystemInfo.batteryStatus).Append(',').Append(Application.targetFrameRate).Append(',').Append(match?verdict.Replace(',',' '):"");
             return sb.ToString();
         }
         static readonly string[] Keywords={"Skin","Animat","Camera.Render","Shadow","UIR","UIElements","Culling","Draw"};
@@ -149,6 +162,7 @@ namespace Touchline
                 var sb=new StringBuilder();
                 if(fresh)File.WriteAllText(path,"");
                 sb.Append("# Touchline ").Append(Application.version).Append(' ').Append(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")).Append("\n# ").Append(SystemInfo.deviceModel).Append(" | ").Append(SystemInfo.operatingSystem).Append(" | ").Append(SystemInfo.graphicsDeviceName).Append(' ').Append(SystemInfo.graphicsDeviceType).Append(" | CPU ").Append(SystemInfo.processorCount).Append(" coeurs | RAM ").Append(SystemInfo.systemMemorySize).Append(" Mo | ecran ").Append(Screen.width).Append('x').Append(Screen.height).Append(" a ").Append(Screen.currentResolution.refreshRateRatio.value.ToString("0")).Append(" Hz | cible ").Append(Application.targetFrameRate).Append(" fps | skinning ").Append(SystemInfo.supportsComputeShaders?"compute possible":"sans compute").Append("\n");
+                sb.Append("# thermique : etat Android 0 (aucun) a 6 (arret), 3 et plus = appareil bride ; -1 = inconnu. hors_postes_ms : fil principal moins les postes du match. graphe_ms est inclus dans poses_ms.\n");
                 sb.Append("# FrameTimingManager : ").Append(FrameTimingManager.IsFeatureEnabled()?"actif":"inactif (ms CPU/GPU indisponibles)").Append("\n");
                 sb.Append("# Compteurs : appels de rendu, triangles, setpass, allocations par image, memoire : ProfilerRecorder (verifie valide : ").Append(draws.Valid?"oui":"non").Append(")\n");
                 try{
@@ -156,9 +170,19 @@ namespace Touchline
                     foreach(var h in handles){var d=ProfilerRecorderHandle.GetDescription(h);foreach(var k in Keywords)if(d.Name.IndexOf(k,StringComparison.Ordinal)>=0){if(found++<40)sb.Append(d.Name).Append(" ; ");break;}}
                     sb.Append("(").Append(found).Append(" au total)\n");
                 }catch(Exception){}
-                sb.Append("heure,contexte,fps,fps_1pct_bas,p99_ms,max_ms,cpu_fil_ms,cpu_fil_timing_ms,cpu_rendu_ms,gpu_ms,appels,triangles,setpass,gc_ko_image,memoire_mo,sim_ms,poses_ms,camera_ms,atmosphere_ms,ui_ms,joueurs,lod,poses_image,reglages\n");
+                sb.Append("heure,contexte,fps,fps_1pct_bas,p99_ms,max_ms,cpu_fil_ms,cpu_fil_timing_ms,cpu_rendu_ms,gpu_ms,appels,triangles,setpass,gc_ko_image,memoire_mo,sim_ms,poses_ms,camera_ms,atmosphere_ms,ui_ms,graphe_ms,joueurs,lod,poses_image,reglages,hors_postes_ms,images_plus_50ms,collectes_gc,thermique,eco_energie,batterie_pct,charge,cible_fps,diagnostic\n");
                 File.AppendAllText(path,sb.ToString());
             }catch(Exception e){UnityEngine.Debug.LogWarning("TL_PERF journal : "+e.Message);}
+        }
+        // Etat thermique et economie d'energie du systeme (Android 10+, PowerManager) : un appareil bride explique des images lentes sans CPU ni GPU occupes.
+        void ReadDeviceState()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try{
+                using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))using(var power=activity.Call<AndroidJavaObject>("getSystemService","power")){
+                    powerSave=power.Call<bool>("isPowerSaveMode");thermal=power.Call<int>("getCurrentThermalStatus");}
+            }catch(Exception){thermal=-1;}
+#endif
         }
         static void Append(string line){try{File.AppendAllText(JournalPath,line+"\n");}catch(Exception){}}
 
