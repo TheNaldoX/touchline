@@ -1,0 +1,16 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	5	159543	run	box-arrival	539	4.05
+4	10	384005	run	far-post	734	7.33
+4	12	290591	run	shape	627	5.20
+4	13	287005	run	mark	723	7.14
+4	14	159047	run	mark	568	6.04
+4	15	240233	run	mark	755	7.54
+4	16	288897	run	mark	559	4.92
+4	17	355061	run	mark	543	5.94
+4	21	336388	run	shape	549	5.48
+71	8	289114	control	carry	626	0.93
+72	8	289114	control	carry	503	1.30
+78	8	289114	kick	support	662	1.94
+80	8	289114	kick	support	583	1.22
+83	8	289114	kick	support	564	0.20
+95	8	289114	run	restart-shape	566	0.88

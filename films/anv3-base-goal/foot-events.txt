@@ -1,0 +1,4 @@
+frame	actor	id	foot	action	speed_m_s	previous_y	current_y	screen_x	screen_y_from_bottom	actor_speed	state
+72	8	289114	0	control	5.291	0.110	0.110	349.6	260.2	1.67	lock=0 w=0.00 step=0.56 stand=0.00 stop=0
+73	8	289114	0	control	5.134	0.110	0.110	345.5	260.2	1.67	lock=0 w=0.00 step=0.74 stand=0.00 stop=0
+86	8	289114	0	kick	4.618	0.100	0.072	377.5	268.8	0.00	lock=1 w=1.00 step=0.00 stand=0.00 stop=0
