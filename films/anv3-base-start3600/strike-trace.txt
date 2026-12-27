@@ -1,0 +1,1 @@
+image	joueur	action	geste	actionTime	dist_pied_ballon	pied_x	pied_y	pied_z	ballon_x	ballon_y	ballon_z	[clip duree contactClip decalage ecoule tempsClip poids etat]
