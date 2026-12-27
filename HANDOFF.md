@@ -35,6 +35,14 @@ Constat lu dans le code, pas mesure : a 10 images/s le Fold tourne au cran 4 ou 
 - Cause des 10 images/s : toujours inconnue. Lecture du code sans suspect a 100 ms par image (pelouse, foule, ombres, post : couts ordinaires). Il faut le journal du Fold : Reglages, « Copier le journal de mesures », et la ligne `TL_PERF` de logcat.
 - Piege : les films `-hd` sont encodes en 960x540 comme les autres ; les captures `ui-*-match-direct.png` sont a la resolution du Fold mais en rendu emulateur.
 
+## Cinématiques pré-calculées (2026-12-27, Claude, feat/cine-but)
+Demande : photoréalisme, d'abord par des cinématiques Blender, ensuite (phase non commencée) le rendu en direct. Détail : `docs/RENDU.md` (dernière section), `tools/Blender/cine/README.md`.
+- Essai d'un humain net : artificiel (`tools/Blender/Previews/cine-essai-humain.jpg`). Règle retenue : aucun personnage net ; plans sur ballon, filet, cage, pelouse, tribune floue.
+- Livré : `StreamingAssets/Cine/but-nuit.webm` (5,2 s, VP8, rendu | masque de teinte), `Runtime/GoalCinematic.cs`, `MatchArenaCinematic.cs`, `Rendering/CineTint.shader`, réglage « Cinématiques de but » (`match-cinematics`), module `com.unity.modules.video`. Jouée après le ralenti, avant la célébration, en soirée seulement.
+- Vérifié : compile + 3523 tests EditMode, 0 échec (run 52106773757, commit 66f652e, avant le clip final). Lecture dans l'éditeur : film `film/ui-cine-N` (`CiUiScreens.BuildCinematicSteps`), voir la PR pour son résultat. Non vérifié : lecture sur le Fold (VP8 depuis l'APK) ; en cas de refus du format, un seul arrêt de 1,5 s puis cinématiques coupées pour la session.
+- Reste : `but-jour` (même scène, `--day`, éclairage de jour non réglé), entrée des joueurs et ambiance de stade (sans humain net : tunnel vide, pelouse, tribunes floues), rendu en CI (aucun workflow ; le poste des agents met 2 h par cinématique et ne supporte qu'un rendu à la fois : 4 Go).
+- Piège : `packages-lock.json` n'a pas l'entrée du module vidéo (Unity la résout seule, la CI compile).
+
 ## Prochain travail
 Lot J de la refonte UI (feat/ux-carriere-lancement) : harnais Editor/CiUiCareer.cs, films ui-refonte-lotJ-*. L'audit paysage a maintenant des exceptions « tactile » périmées dans docs/ui-audit-baseline.txt : à retirer au prochain film ui-audit.
 Lot I de la refonte UI (feat/ux-selection) : `Runtime/NationalTeamUI.cs` + `Resources/UI/National.uss`, contrôles dans `Editor/CiUiNational.cs` (film `ui-refonte-lotI-*`). Rendu non vérifié sur le Fold réel.

@@ -29,10 +29,13 @@ Un seul rendu a la fois : la pelouse en brins prend environ 4 Go de memoire, deu
 ## Cout mesure (2 coeurs, sans carte graphique, 960 x 540, 40 echantillons, debruitage)
 | Plan | Par image |
 |---|---|
-| a : impact dans le filet, ralenti x5 (48 images) | 55 s |
-| b : derriere le but au ras de la pelouse (40 images) | voir `docs/RENDU.md` |
-| c : lucarne et tribune (36 images) | voir `docs/RENDU.md` |
-| masque de teinte | voir `docs/RENDU.md` |
+| a : impact dans le filet, ralenti x5 (48 images) | 46 s |
+| b : derriere le but au ras de la pelouse, avec brins (40 images) | 65 a 80 s |
+| c : lucarne et tribune (36 images) | 55 s |
+| masque de teinte, sans brins | 9 s |
+
+Total de la cinematique (124 images) : environ 2 h de rendu et 20 min de masques. Les brins de pelouse ne sont calcules que
+pour le plan qui les montre (`hair=True` dans `SHOTS`).
 
 ## Couleurs des equipes
 Les objets a teinter sont rendus en gris neutre et portent la propriete `tint` (1 = couleur principale, 2 = secondaire ;
