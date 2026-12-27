@@ -10,7 +10,7 @@ namespace Touchline
     {
         static readonly string[] IntroChapters={"L’affiche","L’enjeu","Onze à domicile","Onze à l’extérieur","Le coup d’envoi"};
         static readonly float[] IntroDurations={6,9,10,10,0};
-        string introFixture,introSelectedPlayer;
+        string introFixture,introSelectedPlayer,dossierShownFor;
         bool introWithBall;
         VisualElement introPlayerDetails;
         int introChapter;
@@ -27,8 +27,13 @@ namespace Touchline
             var f=Career.world?.fixtures.FirstOrDefault(x=>x.id==Career.world.activeFixture);
             if(f==null||Career.match==null||Career.match.clock>0){CancelPresentation();return;}
             arena.Paused=true;
+            if(modal?.name=="showcase"&&modal.panel!=null)return;   // l'affiche du grand match est à l'écran : l'avant-match suit sa fermeture
             introTimer?.Pause();
             bool fresh=introFixture!=f.id;
+            if(fresh&&dossierShownFor!=f.id&&BigMomentsEnabled&&!VisualValidation){
+                dossierShownFor=f.id;var dossier=BigMatch.Dossier(Career,Database,f);
+                if(dossier!=null){ShowShowcase(dossier,()=>{if(presentationPending&&page=="Match"&&Career.match!=null)ShowPresentation();});return;}
+            }
             if(fresh){introFixture=f.id;introSelectedPlayer=null;introWithBall=false;introChapter=0;introElapsed=0;introAutomatic=true;introMuted=false;introAudioSuspended=false;}
             introBriefing=PrematchBriefing.Create(Career,Database,f);
             modal=new VisualElement{name="prematch-presentation"};modal.AddToClassList("modal-backdrop");modal.AddToClassList("prematch-backdrop");root.Add(modal);
