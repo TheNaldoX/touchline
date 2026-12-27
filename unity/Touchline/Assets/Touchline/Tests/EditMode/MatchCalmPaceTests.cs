@@ -6,7 +6,7 @@ using Touchline.Core;
 
 namespace Touchline.Tests
 {
-    // Allure loin du ballon : un replacement ne se fait pas a l'acceleration maximale (docs/MATCH_REEL.md).
+    // Acceleration des joueurs : part selon le role, retenue loin du ballon (Core/MatchPace.cs, docs/MATCH_REEL.md).
     public class MatchCalmPaceTests
     {
         [Test] public void WhatDecidesAnActionKeepsFullAcceleration()
@@ -14,7 +14,7 @@ namespace Touchline.Tests
             foreach(var intent in new[]{"receive","loose-ball","press","delay","cover","mark","track-runner","carry","keeper","recover-chase"})Assert.IsTrue(MatchSimulation.PaceSharpIntent(intent),intent);
             foreach(var intent in new[]{"shape","support","recover","zone","counter","run-behind","show-for-pass"})Assert.IsFalse(MatchSimulation.PaceSharpIntent(intent),intent);
         }
-        [Test] public void FieldPlayersChangePaceHardLessThanATenthOfTheTime()
+        [Test] public void FieldPlayersSpendLessThanAFifthOfPlayAboveThreeMetresPerSecondSquared()
         {
             // Reel (Metrica, 2 matchs) : 1,6 % du temps de jeu a plus de 3 m/s2 ; moteur avant ce lot : 28 %.
             var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
@@ -29,6 +29,14 @@ namespace Touchline.Tests
             Assert.Greater(samples,50000);Assert.Less(hard/(double)samples,HardPaceShare,"part du temps de jeu a plus de 3 m/s2");
         }
         const double HardPaceShare=.20;
+        [Test] public void AShotTakenOnTheGoalLineKeepsAFiniteTarget()
+        {
+            // Trouve par ce lot (match 176-160, graine 731, 182 s) : tete reprise sur la ligne de but, cible du tir a l'infini, position du ballon NaN.
+            var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
+            var career=new Career{club="176"};career.lineup=Career.Select(db,career.club,career.tactic);var sim=MatchSimulation.Create(db,career,"160",731);var m=sim.State;
+            for(int tick=0;tick<2500&&!m.finished;tick++){if(m.halfTime){sim.ResumeHalf();continue;}sim.Advance(.1);
+                Assert.IsFalse(float.IsNaN(m.ball.position.x)||float.IsNaN(m.ball.position.z)||float.IsInfinity(m.ball.end.z),"ballon a l'infini a "+m.clock);}
+        }
         [Test] public void RepositioningFarFromTheBallChangesPaceGently()
         {
             var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
