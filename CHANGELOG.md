@@ -5,6 +5,7 @@ Une ligne par pull request, la plus récente en haut (juste sous « Récent »).
 Historique ancien : [docs/archive/CHANGELOG-archive.md](docs/archive/CHANGELOG-archive.md).
 
 ## Récent
+- Match : cinématique de but pré-calculée (images Cycles : ballon dans le filet, pelouse, tribune floue aux couleurs de l'équipe qui marque) jouée après le ralenti des matchs en soirée ; passable d'un tap, réglage « Cinématiques de but ».
 - Rendu : soir, les rayons des projecteurs sont limités à un halo sous les lampes (plus de voiles ni de traits blancs devant la caméra) (#411).
 - Rendu : vignette 0,30 -> 0,16 (soir 0,20) et contraste +8 -> 0 (soir +2) : coins de l'image et bandes de tonte lisibles (#410).
 - Tribunes : luminance des sièges plafonnée, les spectateurs ressortent et un club blanc ne donne plus des dossiers presque blancs (#409).

@@ -168,7 +168,7 @@ class Net:
             p[inside] = ball + d2[inside] / dist[inside, None] * (BALL_R + NET_TWINE * 1.5)
         self.apply(p)
 
-    hit = np.array([HIT[0], 0.0, HIT[2]])
+    hit = np.array([HIT[0], NET_GROUND_DEPTH + (NET_TOP_DEPTH - NET_GROUND_DEPTH) * HIT[2] / NET_BACK_TOP_Z, HIT[2]])   # point d'impact au repos
 
 
 # ---------------------------------------------------------------- ballon
@@ -276,7 +276,6 @@ def ball_state(tau):
         vz = 0.42 * (g * tf - vz); z = BALL_R
         if vz < 0.3:
             break
-    y = min(y, back_y(z) - BALL_R * 0.6)             # jamais derriere le filet
     return np.array([x, y, z]), spin * T * 0.5 + np.array([-2.5, 0.6, 0.4]) * min(t, 1.6)
 
 
