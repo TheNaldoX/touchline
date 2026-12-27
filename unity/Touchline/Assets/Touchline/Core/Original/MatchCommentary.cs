@@ -11,6 +11,21 @@ namespace Touchline.Core
         public string kind,text;
     }
 
+    // Ce que le commentateur sait en dehors du match : buts de la saison avant le coup d'envoi, enjeu de l'affiche.
+    // Tout est facultatif ; une valeur absente n'est jamais remplacée par une invention.
+    public sealed class CommentaryContext
+    {
+        public Func<string,int> seasonGoals;   // buts du joueur cette saison avant ce match ; -1 ou null : inconnu
+        public string stake;                   // « le derby », « la finale », « le choc » ; null : match ordinaire
+    }
+    // Mémoire du match au fil du commentaire (score, buteurs, expulsions, dernier but) : sert aux doublés, remontées, coups de massue.
+    public sealed class CommentaryMemory
+    {
+        public readonly int[] score=new int[2],shots=new int[2],reds=new int[2],worstDeficit=new int[2];
+        public readonly Dictionary<string,int> goals=new Dictionary<string,int>();
+        public int lastGoalMinute=-100,lastGoalSide=-1;public float lastShotXg;
+    }
+
     // Commentaire en français tiré des événements du moteur : variantes déterministes (graine, temps, type),
     // contexte du score, de la minute, de la zone et de la qualité de l'occasion. Aucun tirage dans le moteur.
     public static class MatchCommentary
@@ -35,6 +50,30 @@ namespace Touchline.Core
             if(depth>.45f)return Math.Abs(width)>.55f?"sur l'aile, dans le dernier tiers":"aux abords de la surface";
             if(depth>-.15f)return "dans l'entrejeu";
             return "dans son camp";
+        }
+
+        public const int QuickDoubleMinutes=5;     // deux buts du même camp en moins de cinq minutes : coup de massue
+        public const int DroughtShots=8;           // tirs sans marquer avant que le commentateur le relève (puis tous les quatre tirs)
+        public const float BigSaveXg=.3f;          // occasion à partir de laquelle l'arrêt est décisif
+
+        // Complément d'un but, tiré de la mémoire du match et du contexte : doublé, passeur, remontée, coup de massue, infériorité, total de la saison.
+        // À appeler après la mise à jour de la mémoire (score et buteur du but commenté compris).
+        public static string GoalExtras(MatchState m,MatchEvent e,Func<string,string> name,string club,string other,CommentaryMemory mem,CommentaryContext ctx,int previousGoalMinute,int previousGoalSide)
+        {
+            if(mem==null||string.IsNullOrEmpty(e.player)||e.side<0||e.side>1)return "";
+            string who=name(e.player);int side=e.side,minute=m.MinuteAt(e.time),diff=mem.score[side]-mem.score[1-side];var extra=new System.Text.StringBuilder();
+            mem.goals.TryGetValue(e.player,out int n);
+            if(n==2)extra.Append(Pick(m,e,21," Doublé pour "+who+" !"," Et de deux pour "+who+" !"));
+            else if(n==3)extra.Append(Pick(m,e,21," Triplé pour "+who+", quelle prestation !"," Le coup du chapeau pour "+who+" !"));
+            else if(n>3)extra.Append(" "+who+" inscrit son "+n+"e but du match !");
+            if(!string.IsNullOrEmpty(e.assist)&&e.assist!=e.player)extra.Append(Pick(m,e,22," Passe décisive de "+name(e.assist)+"."," "+name(e.assist)+" est à la dernière passe."," Bien servi par "+name(e.assist)+"."));
+            if(mem.worstDeficit[side]>=2&&diff==0)extra.Append(" Quelle remontée : "+club+" était mené de "+mem.worstDeficit[side]+" buts !");
+            else if(mem.worstDeficit[side]>=1&&diff==1)extra.Append(" Le match est renversé !");
+            if(previousGoalSide==side&&minute-previousGoalMinute<=QuickDoubleMinutes&&minute>=previousGoalMinute)extra.Append(" Deux buts en "+Math.Max(1,minute-previousGoalMinute)+" minute"+(minute-previousGoalMinute>1?"s":"")+", "+other+" est sonné.");
+            if(mem.reds[side]>mem.reds[1-side])extra.Append(" En infériorité numérique, en plus !");
+            int before=ctx?.seasonGoals==null?-1:ctx.seasonGoals(e.player);
+            if(before>=0){int total=before+n;extra.Append(total==1?" Son premier but de la saison.":" Son "+total+"e but de la saison.");}
+            return extra.ToString();
         }
 
         public static string Line(MatchState m,MatchEvent e,Func<string,string> name,string club,string other,int goalsFor,int goalsAgainst)
@@ -78,6 +117,7 @@ namespace Touchline.Core
             }
         }
 
+        static string Capital(string s)=>string.IsNullOrEmpty(s)?s:char.ToUpperInvariant(s[0])+s.Substring(1);
         static int Weight(string kind)=>kind switch{"goal"=>2,"red"=>2,"woodwork"=>2,"fulltime"=>2,"interval"=>1,"kickoff"=>1,"shot"=>1,"save"=>1,"yellow"=>1,"injury"=>1,"substitution"=>1,_=>0};
 
         // Ambiance du public à certains jalons, selon le score et la domination apparente jusque-là.
@@ -95,18 +135,38 @@ namespace Touchline.Core
         // Fil complet du match, du plus ancien au plus récent. side 0 = club dirigé.
         public static List<CommentaryLine> Feed(MatchState m,Func<string,string> name,string club,string other,bool includeMinor=false)
         {
-            var feed=new List<CommentaryLine>();var score=new int[2];var shots=new int[2];int nextMood=15;
+            return Feed(m,name,club,other,includeMinor,null);
+        }
+        public static List<CommentaryLine> Feed(MatchState m,Func<string,string> name,string club,string other,bool includeMinor,CommentaryContext ctx)
+        {
+            var feed=new List<CommentaryLine>();var mem=new CommentaryMemory();var score=mem.score;var shots=mem.shots;int nextMood=15;
             foreach(var e in m.events)
             {
                 int minute=m.MinuteAt(e.time);
                 while(minute>=nextMood&&nextMood<=75){feed.Add(new CommentaryLine{minute=nextMood,kind="mood",side=-1,weight=0,text=Mood(m,nextMood,score,shots,club,other)});nextMood+=15;}
-                if(e.kind=="goal"){score[e.side]++;}
-                if(e.kind=="shot"&&e.side>=0&&e.side<2)shots[e.side]++;
+                int previousGoalMinute=mem.lastGoalMinute,previousGoalSide=mem.lastGoalSide;bool sided=e.side>=0&&e.side<2;
+                if(e.kind=="goal"&&sided){
+                    score[e.side]++;mem.lastGoalMinute=minute;mem.lastGoalSide=e.side;
+                    bool own=e.text!=null&&e.text.Contains("propre but");
+                    if(!own&&!string.IsNullOrEmpty(e.player)){mem.goals.TryGetValue(e.player,out int n);mem.goals[e.player]=n+1;}
+                    int deficit=score[e.side]-score[1-e.side];if(deficit>mem.worstDeficit[1-e.side])mem.worstDeficit[1-e.side]=deficit;   // retard le plus lourd subi par l'autre camp
+                }
+                if(e.kind=="shot"&&sided){shots[e.side]++;mem.lastShotXg=e.xg;}
+                if(e.kind=="red"&&sided)mem.reds[e.side]++;
                 if(Silent.Contains(e.kind)||e.kind=="kickoff"&&minute>0)continue;   // les engagements après un but ne se commentent pas
                 int w=Weight(e.kind);if(w==0&&!includeMinor)continue;
                 // Score vu du côté de l'équipe dont on parle.
                 int side=Math.Max(0,Math.Min(1,e.side));
-                feed.Add(new CommentaryLine{minute=minute,kind=e.kind,side=e.side,weight=w,text=Line(m,e,name,side==0?club:other,side==0?other:club,score[side],score[1-side])});
+                string mine=side==0?club:other,theirs=side==0?other:club;string text=Line(m,e,name,mine,theirs,score[side],score[1-side]);
+                bool ownGoal=e.kind=="goal"&&e.text!=null&&e.text.Contains("propre but");
+                if(e.kind=="goal"&&!ownGoal)text+=GoalExtras(m,e,name,mine,theirs,mem,ctx,previousGoalMinute,previousGoalSide);
+                else if(e.kind=="save"&&mem.lastShotXg>=BigSaveXg&&!string.IsNullOrEmpty(e.player))text=Pick(m,e,23,"Parade décisive de "+name(e.player)+" !","Quel arrêt de "+name(e.player)+", le but était tout fait !",name(e.player)+" sauve les siens sur cette énorme occasion.");
+                else if(e.kind=="shot"&&sided&&score[e.side]==0&&shots[e.side]>=DroughtShots&&(shots[e.side]-DroughtShots)%4==0)text+=" Déjà "+shots[e.side]+" tirs pour "+mine+", toujours sans marquer.";
+                else if(e.kind=="red"&&sided&&mem.reds[e.side]>1)text+=" "+mine+" finira à "+(11-mem.reds[e.side])+".";
+                else if(e.kind=="kickoff"&&!string.IsNullOrEmpty(ctx?.stake))text=Pick(m,e,24,"C'est parti pour "+ctx.stake+" entre "+club+" et "+other+" !","Coup d'envoi : "+ctx.stake+" peut commencer.");
+                else if(e.kind=="fulltime"&&!string.IsNullOrEmpty(ctx?.stake)&&score[0]!=score[1])text+=" "+Capital(ctx.stake)+" est pour "+(score[0]>score[1]?club:other)+".";
+                if(e.kind=="save")mem.lastShotXg=0;
+                feed.Add(new CommentaryLine{minute=minute,kind=e.kind,side=e.side,weight=w,text=text});
             }
             return feed;
         }

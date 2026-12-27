@@ -34,6 +34,40 @@ namespace Touchline.Tests
             foreach(var l in a){Assert.IsFalse(string.IsNullOrWhiteSpace(l.text));Assert.IsFalse(l.text.Contains("—"),l.text);}
         }
 
+        static MatchState Script(params (string kind,int side,string player,float minute,float xg,string assist)[] events)
+        {
+            var m=Match();m.events.Clear();
+            foreach(var x in events)m.events.Add(new MatchEvent{kind=x.kind,side=x.side,player=x.player,time=x.minute*m.SecondsPerMinute,xg=x.xg,assist=x.assist,position=new Point(x.side==0?45:-45,0)});
+            return m;
+        }
+        [Test] public void CommentaryRemembersBracesAssistsAndComebacks()
+        {
+            var m=Script(("goal",1,"b9",10,0,null),("goal",1,"b9",13,0,"b7"),("goal",0,"a9",40,0,"a8"),("red",0,"a4",50,0,null),("goal",0,"a9",70,0,null),("goal",0,"a9",85,0,null),("fulltime",0,null,90,0,null));
+            var goals=MatchCommentary.Feed(m,Name,"Marseille","Lyon").Where(l=>l.kind=="goal").Select(l=>l.text).ToList();Assert.AreEqual(5,goals.Count);
+            Assert.IsFalse(goals[0].Contains("Passe")||goals[0].Contains("servi")||goals[0].Contains("dernière passe"),"pas de passeur inventé");
+            Assert.IsTrue(goals[1].Contains("Doublé")||goals[1].Contains("Et de deux"),goals[1]);StringAssert.Contains("Joueur b7",goals[1]);StringAssert.Contains("Deux buts en 3 minutes, Marseille est sonné",goals[1]);
+            StringAssert.Contains("Joueur a8",goals[2]);StringAssert.Contains("Quelle remontée : Marseille était mené de 2 buts",goals[3]);StringAssert.Contains("En infériorité numérique",goals[3]);
+            Assert.IsTrue(goals[4].Contains("Triplé")||goals[4].Contains("coup du chapeau"),goals[4]);StringAssert.Contains("Le match est renversé",goals[4]);
+            Assert.IsFalse(goals.Any(g=>g.Contains("de la saison")),"sans contexte, aucun total de saison");
+        }
+        [Test] public void CommentaryUsesSeasonTotalsAndStakesOnlyWhenKnown()
+        {
+            var m=Script(("kickoff",0,null,0,0,null),("goal",0,"a9",20,0,null),("goal",1,"b9",30,0,null),("goal",0,"a9",60,0,null),("fulltime",0,null,90,0,null));
+            var ctx=new CommentaryContext{stake="le derby",seasonGoals=id=>id=="a9"?11:-1};
+            var feed=MatchCommentary.Feed(m,Name,"Marseille","Lyon",false,ctx);var goals=feed.Where(l=>l.kind=="goal").Select(l=>l.text).ToList();
+            StringAssert.Contains("Son 12e but de la saison",goals[0]);Assert.IsFalse(goals[1].Contains("de la saison"),"total inconnu : rien");StringAssert.Contains("Son 13e but de la saison",goals[2]);
+            StringAssert.Contains("le derby",feed.First(l=>l.kind=="kickoff").text);StringAssert.Contains("Le derby est pour Marseille",feed.Last(l=>l.kind=="fulltime").text);
+            var first=new CommentaryContext{seasonGoals=id=>0};StringAssert.Contains("Son premier but de la saison",MatchCommentary.Feed(m,Name,"Marseille","Lyon",false,first).First(l=>l.kind=="goal").text);
+        }
+        [Test] public void CommentaryNotesBigSavesAndWastefulSides()
+        {
+            var list=new System.Collections.Generic.List<(string,int,string,float,float,string)>();for(int i=0;i<MatchCommentary.DroughtShots;i++)list.Add(("shot",0,"a9",5+i*3,.05f,null));
+            list.Add(("shot",1,"b9",60,.5f,null));list.Add(("save",0,"a1",60.1f,0,null));list.Add(("shot",1,"b9",70,.05f,null));list.Add(("save",0,"a1",70.1f,0,null));
+            var feed=MatchCommentary.Feed(Script(list.ToArray()),Name,"Marseille","Lyon");var shots=feed.Where(l=>l.kind=="shot"&&l.side==0).ToList();
+            StringAssert.Contains("Déjà "+MatchCommentary.DroughtShots+" tirs pour Marseille, toujours sans marquer",shots.Last().text);Assert.AreEqual(1,shots.Count(l=>l.text.Contains("toujours sans marquer")));
+            var saves=feed.Where(l=>l.kind=="save").ToList();Assert.IsTrue(saves[0].text.Contains("Parade décisive")||saves[0].text.Contains("Quel arrêt")||saves[0].text.Contains("sauve les siens"),saves[0].text);
+            Assert.IsFalse(saves[1].text.Contains("Parade décisive")||saves[1].text.Contains("Quel arrêt")||saves[1].text.Contains("sauve les siens"),"arrêt ordinaire");
+        }
         [Test] public void CommentaryVariesBetweenSeeds()
         {
             var texts=Enumerable.Range(1,40).Select(s=>{var m=Match();m.seed=(uint)s;return MatchCommentary.Feed(m,Name,"A","B").First(l=>l.kind=="goal").text;}).Distinct().Count();
