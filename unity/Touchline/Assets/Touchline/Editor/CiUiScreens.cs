@@ -56,6 +56,7 @@ namespace Touchline.Editor
         static bool FocusedCell=>Path.GetFileName(Output).StartsWith("ui-recruitment-cell-",StringComparison.Ordinal);
         static bool FocusedImmersionFilm=>Path.GetFileName(Output).StartsWith("ui-imm",StringComparison.Ordinal);
         static bool FocusedCups=>Path.GetFileName(Output).StartsWith("ui-coupes",StringComparison.Ordinal);
+        static bool FocusedCine=>Path.GetFileName(Output).StartsWith("ui-cine",StringComparison.Ordinal);
         static bool FocusedMatchBugs=>Path.GetFileName(Output).StartsWith("ui-matchbugs",StringComparison.Ordinal);
         static bool FocusedTv=>Path.GetFileName(Output).StartsWith("ui-tv",StringComparison.Ordinal);
         static bool FocusedFold=>Path.GetFileName(Output).StartsWith("ui-fiche",StringComparison.Ordinal)||Path.GetFileName(Output).StartsWith("ui-compo",StringComparison.Ordinal);
@@ -89,7 +90,7 @@ namespace Touchline.Editor
             if(FocusedImmersionFilm)return BuildImmersionFilmSteps();
             if(Path.GetFileName(Output).StartsWith("ui-transferlist",StringComparison.Ordinal))return BuildTransferListSteps();
             if(FocusedTv)return BuildTvIntroSteps();
-            if(Path.GetFileName(Output).StartsWith("ui-cine",StringComparison.Ordinal))return BuildCinematicSteps();
+            if(FocusedCine)return BuildCinematicSteps();
             if(FocusedMatchBugs)return BuildMatchBugsSteps();
             if(Path.GetFileName(Output).StartsWith("ui-existing-youth-",StringComparison.Ordinal))return BuildExistingYouthSteps();
             if(Path.GetFileName(Output).StartsWith("ui-transfer-form-",StringComparison.Ordinal))return BuildTransferFormSteps();
@@ -1268,7 +1269,7 @@ namespace Touchline.Editor
             SyncGpu();
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
             if(now-startedAt>(IsAudit?6900:RefonteFilm?RefonteTimeoutSeconds:RunTimeoutSeconds)){Finish("délai dépassé à l'étape "+stage);return;}
-            if(++frames<(IsAudit?FocusedStepFrames:RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedFold||FocusedMatchBugs?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
+            if(++frames<(IsAudit?FocusedStepFrames:RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedFold||FocusedMatchBugs||FocusedCine?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
             steps??=BuildSteps();
             if(stage<0)stage=0;
             if(stage>=steps.Count){Finish(failures==0?null:failures+" étape(s) en échec");return;}
