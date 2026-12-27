@@ -11,6 +11,9 @@ namespace Touchline
         GoalCinematic goalClip;MatchEvent goalClipEvent;bool goalClipShown,goalClipCameraWasOn;
         bool cineFloodlit;MatchKit[] cineKits;
         public bool GoalClipActive=>goalClip!=null&&goalClip.Active;
+        public bool GoalClipShown=>GoalClipActive&&goalClipShown;
+        // Films CI : cinématique de but de l'équipe `side`, depuis l'état courant, sans célébration ensuite.
+        public bool FilmGoalClip(int side){return Ready&&Simulation!=null&&StartGoalClip(new MatchEvent{kind="goal",side=side});}
 
         bool StartGoalClip(MatchEvent goal)
         {

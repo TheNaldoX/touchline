@@ -18,7 +18,7 @@ SHOTS = {
     "a": dict(frames=48, pos=(-3.55, -2.05, 1.23), target=(1.95, 1.4, 1.5), lens=135, fstop=2.0,
               tau=lambda f: -0.10 + f / FPS / 5.0),
     # derriere le but, au ras de la pelouse, vitesse reelle : le ballon retombe et s'arrete, le filet ondule
-    "b": dict(frames=40, pos=(3.3, 4.4, 0.16), target=(2.3, 1.2, 0.36), lens=85, fstop=2.0,
+    "b": dict(frames=40, hair=True, pos=(3.3, 4.4, 0.16), target=(2.3, 1.2, 0.36), lens=85, fstop=2.0,
               tau=lambda f: 0.42 + f / FPS),
     # lucarne nette, tribune qui exulte en flou derriere
     "c": dict(frames=36, pos=(1.2, -4.2, 1.1), target=(3.58, 0.08, 2.42), lens=135, fstop=2.0,
@@ -91,6 +91,9 @@ def main():
         sc.cycles.samples = a.samples
     print("scene construite en %.1f s" % (time.time() - t0), flush=True)
     if a.mode == "still":
+        brins = bpy.data.objects.get("Brins")
+        if brins is not None:
+            brins.modifiers["brins"].show_render = SHOTS[a.shot].get("hair", False)
         use(a.shot); S.pose(net, crowd, ball, a.tau)
         sc.render.filepath = a.out
         t1 = time.time(); bpy.ops.render.render(write_still=True)
@@ -103,6 +106,9 @@ def main():
         if os.path.exists(path):
             continue
         shot, local = shot_of(f)
+        brins = bpy.data.objects.get("Brins")     # brins de pelouse : seulement pour le plan au ras du sol (memoire, temps)
+        if brins is not None:
+            brins.modifiers["brins"].show_render = SHOTS[shot].get("hair", False)
         use(shot); S.pose(net, crowd, ball, SHOTS[shot]["tau"](local))
         sc.render.filepath = path
         t1 = time.time(); bpy.ops.render.render(write_still=True)

@@ -1,0 +1,2 @@
+# Cinematiques pre-calculees livrees dans StreamingAssets/Cine : nom duree(s) largeur hauteur (tools/Blender/cine/assemble.sh)
+but-nuit 4.000 1920 540

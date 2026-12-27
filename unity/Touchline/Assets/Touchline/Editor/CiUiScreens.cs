@@ -89,6 +89,7 @@ namespace Touchline.Editor
             if(FocusedImmersionFilm)return BuildImmersionFilmSteps();
             if(Path.GetFileName(Output).StartsWith("ui-transferlist",StringComparison.Ordinal))return BuildTransferListSteps();
             if(FocusedTv)return BuildTvIntroSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-cine",StringComparison.Ordinal))return BuildCinematicSteps();
             if(FocusedMatchBugs)return BuildMatchBugsSteps();
             if(Path.GetFileName(Output).StartsWith("ui-existing-youth-",StringComparison.Ordinal))return BuildExistingYouthSteps();
             if(Path.GetFileName(Output).StartsWith("ui-transfer-form-",StringComparison.Ordinal))return BuildTransferFormSteps();
@@ -1326,6 +1327,31 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(screen.Item1+"-vestiaire");Call("CloseScene",false);});}
             list.Add(()=>{Resize(2448,1848);Call("Navigate","Match");});list.Add(()=>{});
             list.Add(()=>Capture("fold-direct"));
+            return list;
+        }
+
+        // Cinématique de but pré-calculée (film/ui-cine…) : la vidéo teintée remplace la vue 3D, plié (1080×2520, but des
+        // recevants) puis déplié (2448×1848, but des visiteurs), et la vue 3D revient quand on la passe.
+        static List<Action> BuildCinematicSteps()
+        {
+            var list=new List<Action>();int waited=0;
+            list.Add(()=>{App.Career.EnsureWorld(App.Database);Resize(1080,2520);Call("FilmStartMatch");});
+            list.Add(()=>{if(!(bool)Call("FilmMatchReady")&&++waited<ImmersionWaitSteps)stage--;});
+            list.Add(()=>{});list.Add(()=>{Call("FinishTvIntro",false);Call("CloseScene",false);Call("Navigate","Match");});list.Add(()=>{});
+            list.Add(()=>{if(Root.Q<Button>("prematch-kickoff")!=null)Click("prematch-kickoff");});list.Add(()=>{});
+            list.Add(()=>{Call("CloseScene",false);Arena.Paused=true;});list.Add(()=>{});
+            list.Add(()=>Capture("plie-direct"));
+            foreach(var s in new[]{("plie",1080,2520,0),("fold",2448,1848,1)}){var screen=s;
+                list.Add(()=>Resize(screen.Item2,screen.Item3));list.Add(()=>{});list.Add(()=>{});
+                // Rendu logiciel : une image du film dure plusieurs secondes réelles, la vidéo est donc ralentie.
+                list.Add(()=>{GoalCinematic.StallTimeout=120;GoalCinematic.PlaybackSpeed=.02f;waited=0;if(!Arena.FilmGoalClip(screen.Item4))throw new Exception("Cinématique non lancée ("+screen.Item1+")");});
+                list.Add(()=>{if(Arena.GoalClipActive&&!Arena.GoalClipShown&&++waited<ImmersionWaitSteps)stage--;});
+                list.Add(()=>{if(!Arena.GoalClipShown)throw new Exception("Cinématique sans image ("+screen.Item1+")");});list.Add(()=>{});
+                list.Add(()=>Capture(screen.Item1+"-cinematique"));
+                list.Add(()=>{if(!Arena.InMatchCeremony)throw new Exception("Cinématique non passable");Arena.SkipCeremony();if(Arena.GoalClipActive)throw new Exception("Cinématique encore active après le tap");});
+                list.Add(()=>{});list.Add(()=>{});
+                list.Add(()=>Capture(screen.Item1+"-retour"));
+            }
             return list;
         }
 

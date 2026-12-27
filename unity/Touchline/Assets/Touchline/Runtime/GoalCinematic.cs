@@ -18,8 +18,11 @@ namespace Touchline
         public const string Folder="Cine";
         public const float ClipAspect=16f/9f;
         public const float MinimumShownWidth=.62f;  // part de la largeur toujours montrée (vue étroite : bandes noires plutôt que recadrage)
-        public const float PrepareTimeout=2.5f;     // s : au-delà, la cinématique est abandonnée
-        public const float EndMargin=.6f;           // s : garde-fou après la durée annoncée
+        // s sans nouvelle image (préparation comprise) : au-delà, la cinématique est abandonnée et coupée jusqu'à la fin
+        // de la session (un seul arrêt sur image possible si l'appareil refuse le format). Films CI : relevé.
+        public static float StallTimeout=1.5f;
+        public static float PlaybackSpeed=1;        // films CI : ralenti pour capturer une image (rendu logiciel lent)
+        public static bool Unavailable {get;private set;}
         const int MaximumSide=1920;                 // px : plus grand côté de l'image composée
         public static bool Enabled=>PlayerPrefs.GetInt(PreferenceKey,1)==1;
         public static void SetEnabled(bool on){PlayerPrefs.SetInt(PreferenceKey,on?1:0);PlayerPrefs.Save();}
@@ -59,7 +62,7 @@ namespace Touchline
         // Le noir pur éteindrait le public : plancher de luminosité.
         public static Color Visible(Color c)=>new Color(Mathf.Max(c.r,.07f),Mathf.Max(c.g,.07f),Mathf.Max(c.b,.07f),1);
 
-        VideoPlayer player;RenderTexture source,output;Material material;float started,playStart,length;bool failed,ended,playing;
+        VideoPlayer player;RenderTexture source,output;Material material;float progressAt,length;long lastFrame;bool failed,ended,playing;
         public bool Active {get;private set;}
         public bool HasFrame {get;private set;}
         public Texture Output=>output;
@@ -67,6 +70,7 @@ namespace Touchline
         public bool Play(string name,Color primary,Color secondary,int viewWidth,int viewHeight,float now)
         {
             Stop();
+            if(Unavailable)return false;
             length=Length(name,out int width,out int height);if(length<=0||viewWidth<16||viewHeight<16)return false;
             var shader=Resources.Load<Shader>("Rendering/CineTint");if(shader==null||!shader.isSupported)return false;
             if(player==null){
@@ -82,19 +86,21 @@ namespace Touchline
             source.Create();output.Create();
             material=new Material(shader);material.SetColor("_Primary",Visible(primary));material.SetColor("_Secondary",Visible(secondary));
             var crop=Crop(viewWidth/(float)viewHeight);material.SetVector("_Crop",new Vector4(crop.x,crop.y,0,0));
-            failed=ended=playing=false;HasFrame=false;started=now;
-            player.targetTexture=source;player.url=ClipUrl(name);player.Prepare();
+            failed=ended=playing=false;HasFrame=false;progressAt=now;lastFrame=-1;
+            player.targetTexture=source;player.url=ClipUrl(name);player.playbackSpeed=PlaybackSpeed;player.Prepare();
             Active=true;return true;
         }
         // À appeler une fois par image ; faux quand la cinématique est finie ou abandonnée.
         public bool Tick(float now)
         {
             if(!Active)return false;
-            if(failed){Stop();return false;}
-            if(!player.isPrepared){if(now-started>PrepareTimeout){Debug.LogWarning("Cinématique : préparation trop longue, abandon");Stop();return false;}return true;}
-            if(!playing){playing=true;playStart=now;player.Play();}
-            if(player.frame>=0){Graphics.Blit(source,output,material);HasFrame=true;}
-            if(ended||now-playStart>length+EndMargin||!HasFrame&&now-playStart>PrepareTimeout){Stop();return false;}
+            if(failed){Unavailable=true;Stop();return false;}
+            if(player.isPrepared&&!playing){playing=true;progressAt=now;player.Play();}
+            long frame=playing?player.frame:-1;
+            if(frame>=0){Graphics.Blit(source,output,material);HasFrame=true;}
+            if(frame!=lastFrame){lastFrame=frame;progressAt=now;}
+            if(ended){Stop();return false;}
+            if(now-progressAt>StallTimeout/Mathf.Clamp(PlaybackSpeed,.01f,1)){Unavailable=true;Debug.LogWarning("Cinématique : lecture bloquée, abandon");Stop();return false;}
             return true;
         }
         public void Stop()
