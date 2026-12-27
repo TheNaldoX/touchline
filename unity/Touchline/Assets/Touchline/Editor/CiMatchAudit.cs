@@ -43,12 +43,13 @@ namespace Touchline.Editor
                 var root=new GameObject("CI match audit");var arena=root.AddComponent<MatchArena>();arena.Initialize(db,sim);PlayerView.UseMecanim=true;arena.Speed=1;arena.Paused=false;arena.Broadcast.SetMode(MatchViewingMode.Full);arena.SetAutomaticGoalReplays(false);
                 PlayerView.LodCameras.Clear();
                 var m=sim.State;var watch=System.Diagnostics.Stopwatch.StartNew();int frames=0,pumps=0,period=m.period;
+                PerfSections.Active=true;Array.Clear(PerfSections.Ticks,0,PerfSections.Ticks.Length);double frameCpuMs=0; // cout CPU par image (sans rendu) : postes de PerfMonitor
                 var lastRoot=new Vector3[22];var lastYaw=new float[22];var lastFeet=new Vector3[44];var known=new bool[22];var lastAction=new string[22];var strikes=new Strike[22];var pump=new Pump[22];
                 var lastBall=Vector3.zero;bool ballKnown=false;string lastPhase=m.phase;float kickoffTurn=0,diveMin=99;int diver=-1,diveSequence=-1;string diveKind="";bool wasCeremony=false;
                 for(int i=0;i<22;i++)pump[i]=new Pump();
                 while(!m.finished&&watch.Elapsed.TotalMinutes<WallMinutes){
                     if(m.halfTime){sim.ResumeHalf();for(int k=0;k<22;k++)known[k]=false;ballKnown=false;}
-                    arena.Paused=false;arena.RenderFrame(Dt);frames++;
+                    arena.Paused=false;long cpuStart=System.Diagnostics.Stopwatch.GetTimestamp();arena.RenderFrame(Dt);frameCpuMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-cpuStart)*1000.0/System.Diagnostics.Stopwatch.Frequency;frames++;
                     if(frames%9000==0)Debug.Log(FormattableString.Invariant($"TOUCHLINE_AUDIT clock={m.clock:0} minutes={watch.Elapsed.TotalMinutes:0.0}"));
                     bool ceremony=arena.CeremonyActive;if(ceremony||wasCeremony){wasCeremony=ceremony;for(int k=0;k<22;k++){known[k]=false;strikes[k]=null;}ballKnown=false;continue;} // plans coupés : chorégraphie, pas le match
                     var ball=arena.BallDisplayPosition;bool open=m.restart<=0;string At(int k)=>FormattableString.Invariant($"t={m.clock:0.0} joueur {k} {m.actors[k].action}/{m.actors[k].actionKind}/{m.actors[k].intent}");
@@ -103,6 +104,7 @@ namespace Touchline.Editor
                     lastBall=ball;ballKnown=true;lastPhase=m.phase;for(int k=0;k<22;k++)lastAction[k]=m.actors[k].action;
                 }
                 var report=new System.Text.StringBuilder(FormattableString.Invariant($"Audit d'affichage : {home}-{away} graine {seed}, horloge atteinte {m.clock:0} s, {frames} images, {watch.Elapsed.TotalMinutes:0} min, score {m.score[0]}-{m.score[1]}, mecanim {PlayerView.MecanimReady}\nvariations de vitesse affichées par joueur (90 min) : {pumps/20f*5400/Mathf.Max(1,m.clock):0}\n\nAnomalies\n"));
+                report.Append(FormattableString.Invariant($"cout CPU par image, sans rendu ({SystemInfo.processorType}) : RenderFrame {frameCpuMs/Math.Max(1,frames):0.00} ms"));for(int perfPost=0;perfPost<PerfSections.Count-1;perfPost++)report.Append(FormattableString.Invariant($" · {PerfSections.Names[perfPost]} {PerfSections.Milliseconds(perfPost)/Math.Max(1,frames):0.00}"));report.Append(" (graphe inclus dans poses)\n");PerfSections.Active=false;
                 foreach(var kv in counts.OrderByDescending(x=>x.Value))report.AppendLine($"  {kv.Key} : {kv.Value}\n    "+string.Join("\n    ",examples[kv.Key]));
                 report.AppendLine("\nMesures");
                 foreach(var kv in values.OrderBy(x=>x.Key)){var l=kv.Value;l.Sort();report.AppendLine(FormattableString.Invariant($"  {kv.Key} : moyenne {l.Average():0.00} · médiane {l[l.Count/2]:0.00} · p95 {l[(int)(l.Count*.95f)]:0.00} · max {l[l.Count-1]:0.00} (n={l.Count})"));}
