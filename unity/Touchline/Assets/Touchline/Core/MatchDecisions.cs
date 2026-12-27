@@ -252,7 +252,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  var tactic=Tactic(from.side);if(tactic.crossing=="low")return true;if(tactic.crossing=="floated")return false;  
  return Point.Distance(from.position,to.position)<22&&Safety(from,to.position)>.65f;  
  }  
- float DeliverySpeed(Actor from,Actor to,string kind)=>kind=="throw"?ThrowSpeed:kind=="cross"?(LowCross(from,to)?22:Tactic(from.side).crossing=="floated"?16:18):PassSpeedBase+Tactic(from.side).tempo*PassSpeedPerTempo;  
+ float DeliverySpeed(Actor from,Actor to,string kind)=>kind=="throw"?ThrowSpeed:kind=="cross"?(LowCross(from,to)?22:Tactic(from.side).crossing=="floated"?16:18):(PassSpeedBase+Tactic(from.side).tempo*PassSpeedPerTempo)*PassSpeedScale;  
  Point PassTarget(Actor from,Actor to,string kind)  
  {  
  float distance=Point.Distance(from.position,to.position),duration=Math.Max(.3f,distance/DeliverySpeed(from,to,kind));var end=to.position+to.velocity*(duration*.4f);if(kind=="through")end+=new Point(Direction(from.side)*Math.Min(5,distance*.1f),0);return new Point(Mathx.Clamp(end.x,-50.8f,50.8f),Mathx.Clamp(end.z,-32.5f,32.5f));  
@@ -278,7 +278,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // Valeur d'une passe vers l'avant dans le score de passe : base + directness (0-1) × pente. Plus la pente est forte, plus un jeu direct rapporte.
  public const float ForwardWeightBase=.17f,ForwardWeightPerDirectness=.14f;
  // Vitesse d'une passe au sol (m/s) : base + tempo (0-1) × pente. Un rythme élevé accélère le jeu mais rend la réception plus difficile.
- public const float PassSpeedBase=17.75f,PassSpeedPerTempo=3.5f;
+ public const float PassSpeedBase=17.75f,PassSpeedPerTempo=3.5f;public static float PassSpeedScale=1f;
  public const float ThrowSpeed=11f; // m/s : une rentrée de touche à deux mains, bien moins rapide qu'une passe du pied
  // Metres before skill/random scaling; preserves execution noise at default tempo.
  public const float BasePassExecutionUncertainty=1f;

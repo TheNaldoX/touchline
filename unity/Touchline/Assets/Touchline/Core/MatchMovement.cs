@@ -227,7 +227,7 @@ namespace Touchline.Core
             if(AdvanceKeeperLaunch(p))return;
             if(AdvanceAerialAction(p))return;
             if(AdvanceGroundAction(p))return;
-            var delta=target-p.position;float speed=Math.Min(delta.Length*2,maxSpeed);var desired=delta.Normalized*speed;var acceleration=3+Skill(p,"acceleration")*.055f;acceleration=StandingDuelAcceleration(p,acceleration);
+            var delta=target-p.position;float speed=Math.Min(delta.Length*2,maxSpeed);var desired=delta.Normalized*speed;var acceleration=(3+Skill(p,"acceleration")*.055f)*BodyAcceleration(p);acceleration=StandingDuelAcceleration(p,acceleration);
             var carrier=Owner??CommittedKickerBody();
             desired=SteadyPace(p,carrier,delta,desired,maxSpeed);
             desired=HoldOffThird(p,carrier,desired);

@@ -14,6 +14,7 @@ namespace Touchline.Core
     {
         public static float CalmAcceleration=.35f; // part de l'acceleration gardee par un joueur de l'equipe qui a le ballon et se replace loin de lui (1 = historique)
         public static float CalmDefence=.55f;      // meme part pour l'equipe sans ballon : le bloc reagit plus vite que les soutiens
+        public static float AccelAll=1f;           // facteur sur l'acceleration de tous les joueurs de champ
         public static float PaceCalmFrom=8f;       // m : distance au ballon ou la retenue commence
         public static float PaceCalmFull=16f;      // m : distance au ballon ou la retenue est entiere
         public static bool PaceSharpIntent(string intent)
@@ -24,6 +25,20 @@ namespace Touchline.Core
                 case "duel":case "sweep":case "prepare-delivery":case "mark-carrier":case "cover":case "mark":case "track-runner":return true;
                 default:return false;
             }
+        }
+        public static float BallAccel=1f;
+        public static float LooseAccel=1f,BoxDepth=0f,BoxAccel=1f;
+        public static string BallIntents="receive";
+        public static float PressAccel=1f;
+        public static string PressIntents="press;delay;cover;mark-carrier;recover-chase";
+        float BodyAcceleration(Actor p)
+        {
+            if(p.slot==0)return 1;
+            if((";"+BallIntents+";").Contains(";"+p.intent+";"))return BallAccel;
+            if(p.intent=="loose-ball"||p.intent=="attack-cross")return LooseAccel;
+            if((";"+PressIntents+";").Contains(";"+p.intent+";"))return PressAccel;
+            if(BoxDepth>0){int dir=Direction(p.side);float line=-52.5f*dir;if(Math.Abs(State.ball.position.x-line)<BoxDepth&&Math.Abs(p.position.x-line)<BoxDepth)return BoxAccel;}
+            return AccelAll;
         }
         float PaceAcceleration(Actor p,Actor carrier,float acceleration)
         {
