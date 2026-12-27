@@ -46,6 +46,39 @@ namespace Touchline.Tests
             StringAssert.Contains("conserve",Showcases.Build(c,db,Showcases.GalaKey(2031)).slides.First(s=>s.highlight).text);
             StringAssert.DoesNotContain("conserve",Showcases.Build(c,db,Showcases.GalaKey(2030)).slides.First(s=>s.highlight).text);
         }
+        [Test] public void LeagueTitleTellsTheRecordedSeason()
+        {
+            int year=c.world.year;string second=db.clubs.First(x=>x.id!=c.club).id;
+            Assert.IsNull(Showcases.Build(c,db,Showcases.TitleKey("fra.1",year)),"pas de titre au palmarès : pas de sacre");
+            c.world.honours.Add(new Honour{year=year,club=c.club,competition="fra.1"});
+            c.RecordBook(c.club).seasons.Add(new ClubSeasonRecord{year=year,league="fra.1",rank=1,teams=4,points=80,won=25,draw=5,lost=4,gf=70,ga=30});
+            c.Story.archive.Add(new SeasonArchive{year=year,league="fra.1",champion=c.club,second=second});
+            c.world.history.Add(new Fixture{id="h1",league="fra.1",home=c.club,away=second,hg=4,ag=0,day=40,played=true});
+            c.world.history.Add(new Fixture{id="h2",league="fra.1",home=second,away=c.club,hg=1,ag=0,day=200,played=true});
+            c.world.history.Add(new Fixture{id="old",league="fra.1",home=c.club,away=second,hg=9,ag=0,day=40-365,played=true});
+            var show=Showcases.Build(c,db,Showcases.TitleKey("fra.1",year));Assert.IsNotNull(show);Assert.IsTrue(show.slides[0].highlight);StringAssert.Contains("Premier sacre",show.slides[0].text);
+            var figures=show.slides.Single(s=>s.eyebrow=="LA SAISON EN CHIFFRES");Assert.AreEqual("80 points.",figures.title);Assert.AreEqual("25",figures.figures[0].value);Assert.AreEqual("70 - 30",figures.figures[3].value);
+            var key=show.slides.Single(s=>s.eyebrow=="LES MATCHS QUI ONT COMPTÉ");Assert.IsTrue(key.lines.Any(l=>l.StartsWith("Large victoire : 4-0")));
+            Assert.AreEqual(2,key.lines.Count(l=>l.StartsWith("Face au dauphin")));Assert.IsFalse(key.lines.Any(l=>l.Contains("9-0")),"une autre saison ne compte pas");
+            StringAssert.Contains("1 trophée",show.slides.Last().title);
+        }
+        [Test] public void CupWinShowsTheRouteAndCountsRepeatTitles()
+        {
+            int year=c.world.year;string other=db.clubs.First(x=>x.id!=c.club).id;
+            c.world.honours.Add(new Honour{year=year-1,club=c.club,competition="cup-fra"});c.world.honours.Add(new Honour{year=year,club=c.club,competition="cup-fra"});
+            c.world.fixtures.Add(new Fixture{id="q",league="cup-fra",home=other,away=c.club,hg=0,ag=2,round=2,day=100,played=true,knockout=true});
+            c.world.fixtures.Add(new Fixture{id="f",league="cup-fra",home=c.club,away=other,hg=1,ag=1,penHome=5,penAway=4,round=3,day=300,played=true,knockout=true,neutral=true});
+            var show=Showcases.Build(c,db,Showcases.TitleKey("cup-fra",year));Assert.IsNotNull(show);StringAssert.Contains("2e sacre",show.slides[0].text);
+            var route=show.slides.Single(s=>s.eyebrow=="LE PARCOURS");Assert.AreEqual(2,route.lines.Count);StringAssert.StartsWith("Tour 3 · 2-0 chez",route.lines[0]);StringAssert.StartsWith("Finale · 1-1 contre",route.lines[1]);StringAssert.Contains("tab 5-4",route.lines[1]);
+            Assert.AreEqual("3",route.figures[0].value);
+        }
+        [Test] public void ChampionIsQueuedBeforeTheGalaAtSeasonEnd()
+        {
+            PlaySeason();int year=c.world.year;bool champion=c.Table("fra.1")[0].club==c.club;c.RecordSeasonStoryForTests(db);
+            Assert.AreEqual(champion,c.Story.pendingShows.Contains(Showcases.TitleKey("fra.1",year)));
+            Assert.AreEqual(Showcases.GalaKey(year),c.Story.pendingShows.Last());
+            var cer=c.CeremonyOf(year);Assert.AreEqual(cer.xi.Count,cer.xiClubs.Count);
+        }
         [Test] public void PendingShowsStayBounded()
         {
             for(int i=0;i<20;i++)c.QueueShow("gala/"+i);Assert.AreEqual(Career.PendingShowsKept,c.Story.pendingShows.Count);Assert.AreEqual("gala/19",c.Story.pendingShows.Last());

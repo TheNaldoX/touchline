@@ -168,7 +168,7 @@ namespace Touchline.Core
             cup.seeds.AddRange(ids.Skip(games).Take(ids.Count-games*2));
             if(!cup.european)AnnounceCupDraw(cup,day);
         }
-        void FinishCup(Tournament cup,string winner){cup.finished=true;world.honours.Add(new Honour{year=world.year,club=winner,competition=cup.id});if(winner==club){RecordManagerHonour(cup.id);Account(life.revenue/100,"Prime de titre • "+cup.id);Mail("Présidence","Un trophée pour le club","Félicitations pour ce titre. Il rejoint le palmarès de votre carrière.");}}
+        void FinishCup(Tournament cup,string winner){cup.finished=true;world.honours.Add(new Honour{year=world.year,club=winner,competition=cup.id});if(winner==club){RecordManagerHonour(cup.id);Account(life.revenue/100,"Prime de titre • "+cup.id);Mail("Présidence","Un trophée pour le club","Félicitations pour ce titre. Il rejoint le palmarès de votre carrière.",null,"show",Showcases.TitleKey(cup.id,world.year));QueueShow(Showcases.TitleKey(cup.id,world.year));}}
         void ProgressCups()
         {
             foreach(var cup in world.cups.Where(c=>!c.finished).ToArray()){
