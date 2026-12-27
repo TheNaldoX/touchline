@@ -31,7 +31,7 @@ namespace Touchline.Tests
             var white=KitTexture.Tone(Color.white);var navy=KitTexture.Tone(new Color(.05f,.08f,.3f));var red=KitTexture.Tone(new Color(.8f,.1f,.1f));
             Assert.That(white.linear.g,Is.InRange(.25f,.45f),"Blanc ramene a un albedo de tissu : l'ombre propre reste lisible");
             Assert.Greater(navy.b,.3f*.92f,"Couleur sombre presque inchangee");Assert.Greater(red.r,red.g*4,"Teinte conservee");
-            Assert.Greater(white.linear.g,red.linear.r,"L'ordre des clartes est conserve");
+            Assert.Greater(white.linear.grayscale,red.linear.grayscale,"L'ordre des clartes est conserve");
         }
         [Test] public void BakedKitShadeIsReadableAndDarkensOnlyOccludedFabric()
         {
