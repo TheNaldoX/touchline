@@ -35,6 +35,11 @@ namespace Touchline.Editor
         {
             var list=new List<Action>{SeedScout};
             void ScrollTo(string name){var s=Root.Q<ScrollView>("data-scroll");var e=Root.Q(name);if(s!=null&&e!=null)s.scrollOffset=new Vector2(0,s.scrollOffset.y+e.worldBound.yMin-s.worldBound.yMin);}
+            // Depuis la fiche joueur, en premier : le rendu logiciel peut dépasser le délai global sur les dernières étapes.
+            list.Add(()=>{Resize(1080,2520);Call("Navigate","Club");});
+            list.Add(()=>App.PlayerProfile(App.Database.Squad(App.Career.club).OrderByDescending(p=>p.rating).First().id));
+            list.Add(()=>{});list.Add(()=>{Capture("plie-fiche");Click("profile-replace");});list.Add(()=>{});
+            list.Add(()=>{if(Root.Q("scout-title")==null)throw new Exception("La fiche n'ouvre pas la recherche de remplaçant");Capture("plie-depuis-fiche");});
             foreach(var f in new[]{("plie",1080,2520),("deplie",2184,1968),("paysage",2520,1080)}){var (tag,width,height)=f;
                 list.Add(()=>{Resize(width,height);SetField("dataSection","Remplacer");Call("Navigate","Club");});
                 list.Add(()=>Call("Navigate","Données"));list.Add(()=>{var s=Root.Q<ScrollView>("data-scroll");if(s!=null)s.scrollOffset=Vector2.zero;});list.Add(()=>{});
@@ -42,11 +47,6 @@ namespace Touchline.Editor
                 list.Add(()=>{Capture(tag+"-titre");ScoutChecks(tag);});
                 foreach(var part in new[]{"scout-filters","scout-cloud","scout-table","scout-radars"}){var p=part;list.Add(()=>ScrollTo(p));list.Add(()=>{});list.Add(()=>Capture(tag+"-"+p.Substring("scout-".Length)));}
             }
-            // Depuis la fiche joueur.
-            list.Add(()=>{Resize(1080,2520);Call("Navigate","Club");});
-            list.Add(()=>App.PlayerProfile(App.Database.Squad(App.Career.club).OrderByDescending(p=>p.rating).First().id));
-            list.Add(()=>{});list.Add(()=>{Capture("plie-fiche");Click("profile-replace");});list.Add(()=>{});
-            list.Add(()=>{if(Root.Q("scout-title")==null)throw new Exception("La fiche n'ouvre pas la recherche de remplaçant");Capture("plie-depuis-fiche");});
             return list;
         }
     }

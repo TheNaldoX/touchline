@@ -17,6 +17,7 @@ namespace Touchline
         readonly List<Dot> dots = new List<Dot>(); float maxX = 1, maxY = 1; string axisX = "", axisY = "";
         public Action<string> Picked;
 
+        readonly List<(Vector2 from, Vector2 to, int kind)> leaders = new List<(Vector2, Vector2, int)>();
         public ScoutScatterElement()
         {
             AddToClassList("scout-scatter"); generateVisualContent += Draw;
@@ -55,7 +56,7 @@ namespace Touchline
         }
         void PlaceLabels()
         {
-            Clear(); if (contentRect.width <= 0 || dots.Count == 0) return;
+            Clear(); leaders.Clear(); MarkDirtyRepaint(); if (contentRect.width <= 0 || dots.Count == 0) return;
             var french = System.Globalization.CultureInfo.GetCultureInfo("fr-FR");
             Label Add(string text, string cls, float left, float top, float width)
             {
@@ -90,7 +91,10 @@ namespace Touchline
                 }
                 if (!found) continue;
                 taken.Add(rect);
+                // Nom écarté de son point : un trait les relie.
+                if (Mathf.Abs(rect.center.y - at.y) > 1) leaders.Add((at, new Vector2(left ? rect.xMax : rect.xMin, rect.center.y), d.kind));
                 var label = Add(text, "scout-name", rect.x, rect.y, rect.width);
+                if (d.kind == 2) label.style.color = Reference;
                 label.style.unityTextAlign = left ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
             }
         }
@@ -110,6 +114,7 @@ namespace Touchline
                     p.fillColor = kind == 0 ? Other : kind == 1 ? Pick : Reference;
                     p.BeginPath(); p.MoveTo(at + new Vector2(radius, 0)); p.LineTo(at + new Vector2(0, radius)); p.LineTo(at + new Vector2(-radius, 0)); p.LineTo(at + new Vector2(0, -radius)); p.ClosePath(); p.Fill();
                 }
+            foreach (var (from, to, kind) in leaders) { p.strokeColor = kind == 2 ? Reference : Pick; p.BeginPath(); p.MoveTo(from); p.LineTo(to); p.Stroke(); }
         }
     }
 
