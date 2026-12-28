@@ -13,6 +13,7 @@ namespace Touchline.Core
         public bool estimated,listed;                 // estimated : statistiques estimées à partir des scores ; listed : sur la liste des transferts (prix demandé réel)
         public long value,wage,price;                 // price : 0 = non estimable (valeur inconnue)
         public float note,adjusted,ratingPct,valuePct,pricePct;
+        public float levelRatio=1;                    // niveau du championnat du joueur / niveau du vôtre ; 0 = inconnu
         public ScoutLine line;                        // statistiques avancées de la saison, null si non suivies
         public float Gap=>ratingPct-valuePct;         // rang de la note ajustée moins rang de la valeur
         public float Deal=>ratingPct-pricePct;        // rang de la note ajustée moins rang du prix estimé
@@ -45,6 +46,7 @@ namespace Touchline.Core
         public const int LeadMaxAge=29;
         public const float SaleDropShare=.2f;          // baisse du prix estimé sur un an à partir de laquelle une vente est conseillée
         public const int YearDays=365;
+        public const float CloseLevelRatio=.9f;        // championnat « de votre niveau » : niveau moyen au moins égal à 90 % du vôtre
 
         // Prix demandé estimé d'un joueur non listé : la règle de mise en liste du jeu, sans prime de demande ni club en difficulté.
         public static long EstimatedPrice(long value,int age,int contractDays,long weeklyWage)=>
@@ -71,12 +73,12 @@ namespace Touchline.Core
                 .OrderByDescending(p=>p.Gap).ThenByDescending(p=>p.adjusted).ThenBy(p=>p.id,StringComparer.Ordinal).Take(GemCount).ToList();
 
         // Bonnes affaires : sur une liste des transferts, en fin de contrat ou sous-coté (21 ans et plus : les plus jeunes sont dans les pépites),
-        // toujours avec un rendement au moins médian. kind : "" = toutes.
-        public static List<Bargain> Bargains(IEnumerable<MarketPlayer> pool,string kind="",long budget=0)
+        // toujours avec un rendement au moins médian. kind : "" = toutes ; minLevel : rapport de niveau de championnat minimal (0 = tous).
+        public static List<Bargain> Bargains(IEnumerable<MarketPlayer> pool,string kind="",long budget=0,float minLevel=0)
         {
             var list=new List<Bargain>();
             foreach(var p in pool){
-                if(p.price<=0||p.ratingPct<BargainMinRank||budget>0&&p.price>budget)continue;
+                if(p.price<=0||p.ratingPct<BargainMinRank||budget>0&&p.price>budget||p.levelRatio<minLevel)continue;
                 string k=p.listed?"listed":p.contractDays>=0&&p.contractDays<=BargainContractDays?"contract":p.age>GemMaxAge&&p.Gap>=PlayerAnalytics.ValueGapGood?"under":null;
                 if(k==null||kind!=""&&k!=kind)continue;
                 list.Add(new Bargain{player=p,kind=k});
@@ -86,7 +88,7 @@ namespace Touchline.Core
 
         public static readonly string[] Groups={"GK","DF","MF","FW"};
         // Besoins : pour chaque ligne, effectif sous le minimum, titulaires (les meilleurs par note, autant que de places dans le onze) vieillissants,
-        // en fin de contrat, ou d'un niveau dans le dernier tiers du championnat. Pistes : joueurs du poste dont le prix estimé tient dans le budget.
+        // en fin de contrat, ou d'un niveau dans le dernier tiers du championnat. Pistes : joueurs du poste, d'un championnat de votre niveau, dont le prix estimé tient dans le budget.
         public static List<SquadNeed> Needs(IList<PlayerData> squad,Func<string,int> contractDays,IEnumerable<IList<PlayerData>> leagueSquads,IList<MarketPlayer> pool,long budget,Func<string,float> seasonNote)
         {
             var result=new List<SquadNeed>();var rivals=leagueSquads?.ToList()??new List<IList<PlayerData>>();
@@ -107,7 +109,7 @@ namespace Touchline.Core
                 n.ageing=starters.Count>0&&n.oldStarters*2>=starters.Count;
                 n.priority=(n.thin?3:0)+(n.weak?2:0)+(n.ageing?2:0)+(n.expiring>0?1:0);
                 if(n.priority>0&&pool!=null){
-                    var same=pool.Where(p=>p.group==g&&p.age<=LeadMaxAge&&p.adjusted>n.starterNote).OrderByDescending(p=>p.adjusted).ThenBy(p=>p.id,StringComparer.Ordinal).ToList();
+                    var same=pool.Where(p=>p.group==g&&p.age<=LeadMaxAge&&p.levelRatio>=CloseLevelRatio&&p.adjusted>n.starterNote).OrderByDescending(p=>p.adjusted).ThenBy(p=>p.id,StringComparer.Ordinal).ToList();
                     n.leads=same.Where(p=>p.price>0&&p.price<=budget).Take(LeadCount).ToList();
                     if(n.leads.Count==0){n.leads=same.Where(p=>p.contractDays>=0&&p.contractDays<=ExpiringDays).Take(LeadCount).ToList();n.freeLeads=n.leads.Count>0;}
                 }
@@ -160,7 +162,7 @@ namespace Touchline.Core
                 var listing=ListingFor(p.id);bool listed=listing!=null&&!listing.loan&&listing.asking>0;int days=ContractDaysLeft(p);
                 scout.TryGetValue(p.id,out var line);
                 pool.Add(new MarketPlayer{id=p.id,name=p.name,club=p.team,league=league,group=PlayerStats.Group(p.position),age=p.age,minutes=l.minutes,contractDays=days,estimated=l.estimated,listed=listed,
-                    value=p.value,wage=p.wage,price=listed?listing.asking:RecruitmentDesk.EstimatedPrice(p.value,p.age,days,p.wage),note=l.Rating,adjusted=RecruitmentAnalytics.AdjustedRating(l.Rating,own,level),line=line});
+                    value=p.value,wage=p.wage,price=listed?listing.asking:RecruitmentDesk.EstimatedPrice(p.value,p.age,days,p.wage),note=l.Rating,adjusted=RecruitmentAnalytics.AdjustedRating(l.Rating,own,level),levelRatio=own>0&&level>0?level/own:0,line=line});
             }
             RecruitmentDesk.RankPool(pool);
             return pool;

@@ -57,7 +57,7 @@ namespace Touchline.Core
         public static string GroupName(string group,bool plural)=>
             group=="GK"?(plural?"gardiens":"gardien"):group=="DF"?(plural?"défenseurs":"défenseur"):group=="MF"?(plural?"milieux":"milieu"):(plural?"attaquants":"attaquant");
         public static string Of(string name)=>!string.IsNullOrEmpty(name)&&"AEIOUÉÈÎÏÔÖÂ".IndexOf(char.ToUpperInvariant(name[0]))>=0?"d’"+name:"de "+name;
-        public static string Money(long value)=>value<=0?"n.d.":(value/1000000f).ToString(value%1000000==0?"0":"0.0",System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))+" M€";
+        public static string Money(long value)=>value<=0?"n.d.":value<1000000?Math.Round(value/1000.0).ToString("0")+" k€":(value/1000000f).ToString(value%1000000==0?"0":"0.0",System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))+" M€";
 
         static bool Passes(ScoutPlayer p,ScoutQuery q)=>p.Minutes>=Math.Max(1,q.minMinutes)&&(q.maxAge<=0||p.age<=q.maxAge)&&(q.maxValue<=0||p.value>0&&p.value<=q.maxValue);
 

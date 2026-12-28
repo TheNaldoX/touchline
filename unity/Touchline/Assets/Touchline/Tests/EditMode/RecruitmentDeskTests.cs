@@ -84,6 +84,9 @@ namespace Touchline.Tests
             CollectionAssert.AreEqual(new[]{"contrat"},RecruitmentDesk.Bargains(pool,"contract").Select(b=>b.player.id));
             Assert.IsTrue(RecruitmentDesk.Bargains(pool,"",5500000).All(b=>b.player.price<=5500000));
             for(int i=1;i<all.Count;i++)Assert.GreaterOrEqual(all[i-1].player.Deal,all[i].player.Deal);
+            pool.First(p=>p.id=="souscote").levelRatio=.6f;   // championnat bien plus faible
+            Assert.IsFalse(RecruitmentDesk.Bargains(pool,"",0,RecruitmentDesk.CloseLevelRatio).Any(b=>b.player.id=="souscote"));Assert.IsTrue(RecruitmentDesk.Bargains(pool).Any(b=>b.player.id=="souscote"));
+            Assert.AreEqual("500 k€",ScoutFinder.Money(500000));Assert.AreEqual("25 k€",ScoutFinder.Money(25000));Assert.AreEqual("n.d.",ScoutFinder.Money(0));
         }
         [Test] public void EstimatedPriceFollowsTheListingRule()
         {
@@ -121,6 +124,7 @@ namespace Touchline.Tests
             var broke=RecruitmentDesk.Needs(squad,_=>900,rivals,pool,0,_=>0f).First(n=>n.group=="FW");
             CollectionAssert.AreEqual(new[]{"fin"},broke.leads.Select(l=>l.id));Assert.IsTrue(broke.freeLeads);
             // Une piste doit faire mieux que la note de saison des titulaires.
+            pool.First(p=>p.id=="a").levelRatio=.5f;Assert.AreEqual(0,RecruitmentDesk.Needs(squad,_=>900,rivals,pool,5000000,_=>0f).First(n=>n.group=="FW").leads.Count(l=>l.id=="a"),"championnat trop faible");pool.First(p=>p.id=="a").levelRatio=1;
             var strict=RecruitmentDesk.Needs(squad,_=>900,rivals,pool,5000000,_=>7.5f).First(n=>n.group=="FW");Assert.AreEqual(0,strict.leads.Count(l=>l.id=="a"));
         }
 

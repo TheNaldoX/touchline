@@ -125,7 +125,7 @@ namespace Touchline
         static readonly Color Grid = new Color(.55f, .65f, .75f, .28f), Median = new Color(.85f, .90f, .95f, .75f);
         public static readonly Color Third = new Color(.78f, .96f, .20f);
         public static readonly Color[] Series = { ScoutScatterElement.Reference, ScoutScatterElement.Pick, Third };
-        readonly List<(float[] ranks, Color color, float fill)> shapes = new List<(float[], Color, float)>(); readonly string[] labels;
+        readonly List<(float[] ranks, Color color, float fill)> shapes = new List<(float[], Color, float)>(); readonly string[] labels; bool showRanks = true;
 
         public ScoutRadarElement(string[] axisLabels, float[] referenceRanks, float[] candidateRanks)
             : this(axisLabels, new List<(float[], Color, float)> { (candidateRanks, ScoutScatterElement.Pick, .30f), (referenceRanks, ScoutScatterElement.Reference, .06f) }) { }
@@ -134,7 +134,7 @@ namespace Touchline
         {
             var list = new List<(float[], Color, float)>();
             for (int i = 0; i < ranks.Count && i < Series.Length; i++) list.Add((ranks[i], Series[i], .12f));
-            return new ScoutRadarElement(axisLabels, list);
+            return new ScoutRadarElement(axisLabels, list) { showRanks = false };   // trois rangs par axe débordent sur le tracé : ils sont dans le tableau
         }
         ScoutRadarElement(string[] axisLabels, List<(float[], Color, float)> series)
         {
@@ -155,7 +155,7 @@ namespace Touchline
             {
                 float angle = -Mathf.PI / 2 + i * 2 * Mathf.PI / labels.Length;
                 var at = contentRect.center + new Vector2(Mathf.Cos(angle) * (Radius + LabelWidth * .38f), Mathf.Sin(angle) * (Radius + 22));
-                var label = new Label(labels[i] + "\n" + string.Join(" · ", shapes.ConvertAll(shape => Mathf.RoundToInt(shape.ranks[i]).ToString()))) { pickingMode = PickingMode.Ignore };
+                var label = new Label(!showRanks ? labels[i] : labels[i] + "\n" + string.Join(" · ", shapes.ConvertAll(shape => Mathf.RoundToInt(shape.ranks[i]).ToString()))) { pickingMode = PickingMode.Ignore };
                 label.AddToClassList("scout-radar-label");
                 label.style.position = UnityEngine.UIElements.Position.Absolute; label.style.width = LabelWidth;
                 label.style.left = Mathf.Clamp(at.x - LabelWidth / 2, 0, Mathf.Max(0, contentRect.width - LabelWidth)); label.style.top = at.y - 17;

@@ -13,7 +13,7 @@ namespace Touchline
     {
         static readonly string[] MarketViews={"Pépites","Affaires","Comparer","Besoins","Vendre"};
         static readonly (string label,string key)[] BargainKinds={("Toutes",""),("En vente","listed"),("Fin de contrat","contract"),("Sous-cotés","under")};
-        string marketView="Pépites",marketBargainKind="";bool marketInBudget;string[] marketCompare=new string[0];
+        string marketView="Pépites",marketBargainKind="";bool marketInBudget,marketAnyLevel;string[] marketCompare=new string[0];
         List<MarketPlayer> marketPool;
 
         void DataMarket(VisualElement s)
@@ -75,7 +75,7 @@ namespace Touchline
         void MarketBargains(VisualElement s)
         {
             long budget=Career.TransferBudget;
-            var rows=RecruitmentDesk.Bargains(marketPool,marketBargainKind,marketInBudget?Math.Max(1,budget):0);
+            var rows=RecruitmentDesk.Bargains(marketPool,marketBargainKind,marketInBudget?Math.Max(1,budget):0,marketAnyLevel?0:RecruitmentDesk.CloseLevelRatio);
             string scope=marketInBudget?"dans votre budget de "+ScoutFinder.Money(budget):"sur le marché";
             MarketTitle(s,rows.Count==0?"Aucune bonne affaire "+scope+" avec ce filtre":rows.Count==1?"Une seule bonne affaire "+scope+" : "+rows[0].player.name:
                 rows.Count+" bonnes affaires "+scope+", "+rows[0].player.name+" en tête");
@@ -83,6 +83,7 @@ namespace Touchline
             var kinds=DataChipRow(s,"market-bargain-kinds");
             foreach(var (label,key) in BargainKinds){var k=key;DataChip(kinds,label,marketBargainKind==k,()=>{marketBargainKind=k;DataRestart();},"market-bargain-"+(k==""?"all":k));}
             DataChip(kinds,"Dans le budget ("+ScoutFinder.Money(budget)+")",marketInBudget,()=>{marketInBudget=!marketInBudget;DataRestart();},"market-bargain-budget");
+            DataChip(kinds,"Championnats de votre niveau",!marketAnyLevel,()=>{marketAnyLevel=!marketAnyLevel;DataRestart();},"market-bargain-level");
             var card=SectionCard(s,"Bonnes affaires",name:"market-bargains");
             foreach(var b in rows){var p=b.player;var id=p.id;
                 string why=b.kind=="listed"?"sur la liste des transferts, prix demandé "+ScoutFinder.Money(p.price)+" pour une valeur de "+ScoutFinder.Money(p.value):
@@ -91,7 +92,7 @@ namespace Touchline
                 ListItem(card,p.name+" · "+p.age+" ans",ClubName(p.club)+" · "+why+" · note "+F1(p.adjusted)+" ajustée",()=>MarketOpen(id),null,null,MarketSigned(p.Deal),b.kind=="listed"?ToneLime:b.kind=="contract"?ToneOrange:ToneBlue,"market-bargain-row-"+id);}
             if(rows.Count==0)Text(card,"Aucun joueur ne correspond. Une affaire est en vente, à moins de douze mois de la fin de son contrat ou nettement sous-cotée, et son rang de note est au moins médian.","muted");
             DataLegend(card,(new Color(.78f,.96f,.20f),"En vente"),(ScoutScatterElement.Reference,"Fin de contrat"),(ScoutScatterElement.Pick,"Sous-coté"));
-            Text(card,"Pastille : rang de la note ajustée moins rang du prix, parmi les joueurs du même poste. Les moins de 21 ans sous-cotés sont dans Pépites.","dc-help");
+            Text(card,"Pastille : rang de la note ajustée moins rang du prix, parmi les joueurs du même poste. Les moins de 21 ans sous-cotés sont dans Pépites. Championnat de votre niveau : la note moyenne de ses joueurs vaut au moins "+Mathf.RoundToInt(RecruitmentDesk.CloseLevelRatio*100)+" % de celle du vôtre.","dc-help");
             MarketSource(card,true);
         }
 
@@ -126,12 +127,12 @@ namespace Touchline
             var chart=SectionCard(s,"Profils superposés",name:"market-compare-radar");
             var radar=ScoutRadarElement.Compare(cmp.axes.Select(a=>a.label).ToArray(),cmp.ranks);radar.name="market-radar";radar.AddToClassList("market-radar");chart.Add(radar);
             DataLegend(chart,cmp.players.Select((p,i)=>(ScoutRadarElement.Series[i],p.name)).ToArray());
-            Text(chart,"Rangs parmi "+cmp.rankPool+" "+ScoutFinder.GroupName(cmp.group,true)+" ayant joué au moins "+ScoutFinder.MinSampleMinutes+" minutes : 100 = meilleur, le cercle clair est la médiane. Sous chaque axe : les rangs dans l’ordre de la légende.","dc-help");
-            var table=SectionCard(s,"Chiffres par 90 minutes",name:"market-compare-table");
+            Text(chart,"Rangs parmi "+cmp.rankPool+" "+ScoutFinder.GroupName(cmp.group,true)+" ayant joué au moins "+ScoutFinder.MinSampleMinutes+" minutes : 100 = meilleur, le cercle clair est la médiane.","dc-help");
+            var table=SectionCard(s,"Chiffres par 90 minutes et rangs",name:"market-compare-table");
             void Line(string label,string[] values,int best,bool head=false)
             {
                 var row=Row(table,"tl-kv");row.AddToClassList("market-compare-line");Text(row,label,"tl-kv-label");
-                for(int i=0;i<values.Length;i++){var cell=Text(row,values[i],"tl-kv-value");cell.AddToClassList("market-cell");if(head)cell.style.color=ScoutRadarElement.Series[i];else if(i==best)cell.AddToClassList("tl-text-lime");}
+                for(int i=0;i<values.Length;i++){var cell=Text(row,values[i],"tl-kv-value");cell.AddToClassList("market-cell");if(head)cell.style.color=ScoutRadarElement.Series[i];else if(i==best)cell.style.color=ScoutRadarElement.Third;}
             }
             int Best(Func<ScoutPlayer,float> f,bool low=false)
             {
@@ -143,10 +144,10 @@ namespace Touchline
             Line("Valeur",cmp.players.Select(p=>ScoutFinder.Money(p.value)).ToArray(),-1);
             Line("Prix estimé",cmp.players.Select(p=>p.club==Career.club?"vôtre":ScoutFinder.Money(Price(p))).ToArray(),-1);
             Line("Minutes",cmp.players.Select(p=>p.Minutes.ToString()).ToArray(),-1);
-            foreach(var axis in cmp.axes){
-                var a=axis;bool share=a.key=="saveShare"||a.key=="cleanSheets";
+            for(int index=0;index<cmp.axes.Length;index++){
+                var a=cmp.axes[index];int at=index;bool share=a.key=="saveShare"||a.key=="cleanSheets";
                 string Show(ScoutPlayer p)=>a.key=="saveShare"?Mathf.RoundToInt(p.Get(a.key))+" %":a.key=="cleanSheets"?Mathf.RoundToInt(p.Get(a.key)*100)+" %":a.key=="conceded"?F2(-p.Get(a.key)):F2(p.Get(a.key));
-                Line(a.key=="conceded"?"Buts encaissés":a.label,cmp.players.Select(Show).ToArray(),Best(p=>p.Get(a.key)));
+                Line(a.key=="conceded"?"Buts encaissés":a.label,cmp.players.Select((p,i)=>Show(p)+"\nrang "+Mathf.RoundToInt(cmp.ranks[i][at])).ToArray(),Best(p=>p.Get(a.key)));
             }
             Text(table,"En vert : la meilleure valeur de la ligne (l’âge le plus bas, le moins de buts encaissés). xG et xA hors penalty.","dc-help");
             long minutes=0,estimated=0;foreach(var p in cmp.players){minutes+=p.line.minutes;estimated+=p.line.estimatedMinutes;}
@@ -208,10 +209,10 @@ namespace Touchline
                 foreach(var p in n.leads){var id=p.id;
                     ListItem(card,p.name+" · "+p.age+" ans",ClubName(p.club)+" · "+MarketPrice(p)+(p.contractDays>=0&&p.contractDays<=RecruitmentDesk.BargainContractDays?" · contrat : "+Months(p.contractDays):"")+" · "+p.minutes+" min",()=>MarketOpen(id),null,null,"note "+F1(p.adjusted),ToneBlue,"market-lead-"+n.group+"-"+id);}
                 if(n.leads.Count==0)Text(card,marketPool.Count==0?"Les pistes apparaissent quand les joueurs ont joué au moins "+PlayerAnalytics.MinMinutesForPercentile+" minutes cette saison.":
-                    "Aucun joueur de "+RecruitmentDesk.LeadMaxAge+" ans ou moins"+(n.starterNote>0?" mieux noté que vos titulaires":"")+" n’a un prix estimé sous "+ScoutFinder.Money(budget)+".","muted");
+                    "Aucun joueur de "+RecruitmentDesk.LeadMaxAge+" ans ou moins d’un championnat de votre niveau"+(n.starterNote>0?" mieux noté que vos titulaires":"")+" n’a un prix estimé sous "+ScoutFinder.Money(budget)+".","muted");
             }
             var help=SectionCard(s,"Lecture",name:"market-needs-help");
-            Text(help,"Vieillissant : la moitié des titulaires ou plus a "+RecruitmentDesk.AgeingAge+" ans ou plus ; le jeu baisse la note d’un joueur chaque été après "+RecruitmentDesk.DeclineAfterAge+" ans. Niveau : moyenne des notes des titulaires, comparée à celle des autres clubs du championnat. Pistes : "+RecruitmentDesk.LeadMaxAge+" ans au plus, note ajustée supérieure à la note de saison de vos titulaires quand elle est connue, classées par note ajustée.","dc-help");
+            Text(help,"Vieillissant : la moitié des titulaires ou plus a "+RecruitmentDesk.AgeingAge+" ans ou plus ; le jeu baisse la note d’un joueur chaque été après "+RecruitmentDesk.DeclineAfterAge+" ans. Niveau : moyenne des notes des titulaires, comparée à celle des autres clubs du championnat. Pistes : "+RecruitmentDesk.LeadMaxAge+" ans au plus, championnat de votre niveau ("+Mathf.RoundToInt(RecruitmentDesk.CloseLevelRatio*100)+" % au moins), note ajustée supérieure à la note de saison de vos titulaires quand elle est connue, classées par note ajustée.","dc-help");
             MarketSource(help,true);
         }
 
@@ -228,7 +229,7 @@ namespace Touchline
                     "Prix estimé aujourd’hui "+ScoutFinder.Money(a.priceNow)+", dans un an "+ScoutFinder.Money(a.priceNext)+" (−"+Mathf.RoundToInt(a.DropShare*100)+" %)."+
                     (a.kind=="extend"?" La baisse vient du contrat ("+Months(a.contractDays)+" restants) : une prolongation l’annule.":a.kind=="sell"?" Cause : "+(a.contractCause?"âge et contrat ("+Months(a.contractDays)+" restants).":"âge."):
                      " Le jeu baisse sa note chaque été après "+RecruitmentDesk.DeclineAfterAge+" ans.");
-                ListItem(card,a.name+" · "+a.age+" ans · "+ScoutFinder.GroupName(a.group,false),detail+" "+a.squadRank+(a.squadRank==1?"re":"e")+" note de l’effectif.",()=>MarketOpen(id),null,null,label,a.kind=="decline"?ToneBlue:a.kind=="extend"?ToneLime:ToneOrange,"market-sale-"+id);}
+                ListItem(card,a.name+" · "+a.age+" ans · "+ScoutFinder.GroupName(a.group,false),detail+" "+a.squadRank+(a.squadRank==1?"er":"e")+" joueur de l’effectif par la note.",()=>MarketOpen(id),null,null,label,a.kind=="decline"?ToneBlue:a.kind=="extend"?ToneLime:ToneOrange,"market-sale-"+id);}
             if(sales.Count==0)Text(card,"Aucun joueur n’est à moins de douze mois de la fin de son contrat, n’a "+RecruitmentDesk.DeclineAfterAge+" ans ou plus, ni ne perdrait "+Mathf.RoundToInt(RecruitmentDesk.SaleDropShare*100)+" % de son prix estimé en un an.","muted");
             Text(card,"Prix estimé : règle de mise en vente du jeu (valeur marchande, remise sous 24 mois de contrat et forte sous 12, remise à 29, 31 et 33 ans, salaire lourd). Dans un an : même valeur marchande, un an de plus et un an de contrat en moins. Une offre réelle peut être plus haute ou plus basse. Joueurs prêtés au club exclus.","dc-help").name="market-sales-source";
         }
