@@ -1,0 +1,25 @@
+# 8 tests en échec
+## Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor(30,-1)
+  msg: Expected: less than 0.0599999987f But was: 0.864355028f
+  at: at Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor (System.Int32 fps, Syst @EditMode/FullBodyMotionTests.cs:24
+## Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor(60,-1)
+  msg: Expected: less than 0.0599999987f But was: 0.81177479f
+  at: at Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor (System.Int32 fps, Syst @EditMode/FullBodyMotionTests.cs:24
+## Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor(120,-1)
+  msg: Expected: less than 0.0599999987f But was: 0.815522313f
+  at: at Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor (System.Int32 fps, Syst @EditMode/FullBodyMotionTests.cs:24
+## Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor(30,1)
+  msg: Expected: less than 0.0599999987f But was: 0.3485367f
+  at: at Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor (System.Int32 fps, Syst @EditMode/FullBodyMotionTests.cs:24
+## Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor(60,1)
+  msg: Expected: less than 0.0599999987f But was: 0.355660647f
+  at: at Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor (System.Int32 fps, Syst @EditMode/FullBodyMotionTests.cs:24
+## Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor(120,1)
+  msg: Expected: less than 0.0599999987f But was: 0.355165154f
+  at: at Touchline.Tests.FullBodyMotionTests.CapturedFootControlKeepsPauseAndContactWithoutMovingActor (System.Int32 fps, Syst @EditMode/FullBodyMotionTests.cs:24
+## Touchline.Tests.FullBodyMotionTests.ReceptionUsesTheFootOnTheBallSide(-0.23f,False)
+  msg: Control reaches for the ball rather than a fixed point ahead Expected: less than 0.0599999987f But was: 0.734771371f
+  at: at Touchline.Tests.FullBodyMotionTests.ReceptionUsesTheFootOnTheBallSide (System.Single lateral, System.Boolean left) [0 @EditMode/FullBodyMotionTests.cs:89
+## Touchline.Tests.FullBodyMotionTests.ReceptionUsesTheFootOnTheBallSide(0.23f,True)
+  msg: Control reaches for the ball rather than a fixed point ahead Expected: less than 0.0599999987f But was: 0.311496109f
+  at: at Touchline.Tests.FullBodyMotionTests.ReceptionUsesTheFootOnTheBallSide (System.Single lateral, System.Boolean left) [0 @EditMode/FullBodyMotionTests.cs:89
