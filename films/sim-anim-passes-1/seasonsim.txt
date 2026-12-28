@@ -1,0 +1,53 @@
+Base : 64 ligues, 1034 clubs, 28298 joueurs (0 générés en 6 ms)
+Club : Marseille — 3 saison(s), matchs du club tirés au sort
+
+  Front Office 2027 : fortune 1,7 M€, parts 0 %, abonnés 902,756, humeur 82, capacité 27,549, trésorerie 15,7 M€, dette 0,0 M€, confiance 95, statut employed
+  Front Office 2028 : fortune 2,2 M€, parts 0 %, abonnés 965,092, humeur 72, capacité 27,549, trésorerie 24,4 M€, dette 0,0 M€, confiance 86, statut employed
+  Front Office 2029 : fortune 2,7 M€, parts 0 %, abonnés 978,768, humeur 58, capacité 27,549, trésorerie 32,1 M€, dette 0,0 M€, confiance 50, statut employed
+128 matchs joués par le club, 220 s
+
+  Front Office 2029 : fortune 2,7 M€, parts 0 %, abonnés 978,768, humeur 58, capacité 27,549, trésorerie 32,1 M€, dette 0,0 M€, confiance 50, statut employed
+| Saison | Jour | Trésorerie club | Effectif | Force top 14 | Âge moyen | Salaire médian (monde) | Transferts IA cumulés |
+|---|---|---|---|---|---|---|---|
+| 2026 | 0 | 10,3 M€ | 24 | 76,6 | 26,0 | 1850 €/sem. | 1 |
+| 2027 | 374 | 15,7 M€ | 23 | 76,4 | 26,7 | 1650 €/sem. | 1085 |
+| 2028 | 731 | 24,4 M€ | 16 | 74,5 | 27,4 | 1728 €/sem. | 2657 |
+| 2029 | 1096 | 32,1 M€ | 16 | 61,8 | 20,9 | 1847 €/sem. | 3000 |
+
+Clubs jouables : 714. Taille d'effectif en fin de simulation : min 16, médiane 29, max 38 (début : médiane 27).
+Clubs sous 18 joueurs : 1 ; au-dessus de 40 : 0.
+Clubs jouables avec une ligne sous son minimum : GK 10, DF 72, MF 283, FW 1.
+Évolution de la force (top 14) des clubs : médiane +0,3, 10 % les plus bas -0,8, 10 % les plus hauts +1,9.
+Trésorerie des clubs IA : médiane 2,4 M€, négative pour 0 / 1162 (début : négative pour 0).
+Monde 2026 : 19354 joueurs, âge moyen 25.2, note moyenne 64.0, ≥80 : 469, ≤21 ans : 4543, ≥32 ans : 2087
+Monde 2027 : 20184 joueurs, âge moyen 25.5, note moyenne 64.0, ≥80 : 486, ≤21 ans : 4347, ≥32 ans : 2287
+Monde 2028 : 20175 joueurs, âge moyen 25.7, note moyenne 63.9, ≥80 : 526, ≤21 ans : 3977, ≥32 ans : 2231
+Monde 2029 : 20015 joueurs, âge moyen 25.8, note moyenne 63.8, ≥80 : 508, ≤21 ans : 3665, ≥32 ans : 2142
+Clubs IA endettés : 103 / 714 (clubs jouables ; début 0), dette médiane des endettés 0,5 M€.
+Salaires joueurs / recettes : médiane 35 % → 38 %, clubs au-dessus de 70 % : 1 → 9.
+Résultat annuel moyen / recettes (clubs IA) : 10 % -5 %, médiane 4 %, 90 % 12 % ; en perte : 182 / 714.
+Joueurs sans club : 274 → 993.
+Plus forte progression : Khor Fakkan Club +7,3, Al Wahda FC +7,0, Kalba FC +6,6
+Plus forte baisse : Marseille -14,8, FC Anyang -4,3, Buriram United -4,1
+
+Palmarès enregistré (extrait) :
+- year=2026 club=368 competition=cup-eng
+- year=2026 club=86 competition=cup-esp
+- year=2026 club=4050 competition=cup-ita
+- year=2026 club=437 competition=cup-por
+- year=2026 club=140 competition=cup-ned
+- year=2026 club=996 competition=cup-tur
+- year=2026 club=411 competition=cup-sco
+- year=2026 club=18794 competition=cup-aut
+
+## Histoire du club
+
+Cérémonies : 3, archives : 138, titres de l'entraîneur : 0, promotions : 3, bilan de mi-saison : saison 2028.
+- 2026 : Ballon d'Or Matteo Politano (9.55), équipe type 11 joueurs, meilleur buteur Esteban Lepaul 22.
+- 2027 : Ballon d'Or Kylian Mbappé (10.95), équipe type 11 joueurs, meilleur buteur Khvicha Kvaratskhelia 25.
+- 2028 : Ballon d'Or Lamine Yamal (11.38), équipe type 11 joueurs, meilleur buteur Ayase Ueda 27.
+Saisons du club : 3. Trophées : 0. Légendes : 8. Plus d'apparitions : Neal Maupay (123).
+Ballons d'Or distincts : 3 / 3.
+Changements de division : eng.1>eng.2 3, eng.2>eng.1 3, eng.2>eng.3 3, eng.3>eng.2 3, eng.3>eng.4 7, eng.4>eng.3 7, esp.1>esp.2 3, esp.2>esp.1 3, fra.1>fra.2 4, fra.2>fra.1 4, fra.2>fra.3 4, fra.3>fra.2 4, ger.1>ger.2 4, ger.2>ger.1 4, ger.2>ger.3 3, ger.3>ger.2 3, ita.1>ita.2 4, ita.2>ita.1 4, ned.1>ned.2 3, ned.2>ned.1 3, sco.1>sco.2 2, sco.2>sco.1 2, sui.1>sui.2 3, sui.2>sui.1 3
+Centre des données (format Unity) : 76.2 Ko, 128 matchs, 0 cumuls joueurs
+exit=0

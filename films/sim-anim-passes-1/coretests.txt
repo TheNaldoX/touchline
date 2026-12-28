@@ -1,0 +1,7 @@
+chargement base : json 2633 ms, compact 171 ms ; 28298 joueurs
+ÉCHEC PreparedDeliveryCommitmentTests.PreparedPassIsPlayedInsteadOfCarryingAway(0,-9) : attendu "carry", obtenu "pass"
+ÉCHEC PreparedDeliveryCommitmentTests.PreparedPassIsPlayedInsteadOfCarryingAway(0,9) : attendu "carry", obtenu "pass"
+ÉCHEC PreparedDeliveryCommitmentTests.PreparedPassIsPlayedInsteadOfCarryingAway(1,9) : attendu "carry", obtenu "pass"
+
+1901/1904 tests réussis en 106s
+exit=1
