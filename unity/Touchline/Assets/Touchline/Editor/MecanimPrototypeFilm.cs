@@ -208,7 +208,7 @@ namespace Touchline.Editor
                         view.ChangeIdentity(new PlayerData{id="rohr-keeper",heightCm=182});
                         Scenario("prise-basse-rohr-"+height,2f,(a,t)=>{
                             a.slot=0;a.angle=0;a.velocity=new Point();
-                            if(t>=.4f&&t<1.6f){Begin(a,"dive","save-catch",1.2f,.2f,a.position+new Point(.2f,.65f),height);a.actionTime=1.2f-(t-.4f);}
+                            if(t>=.4f&&t<1.6f){Begin(a,"dive","save-catch",MatchSimulation.KeeperDiveDuration,.2f,a.position+new Point(.2f,.65f),height);a.actionTime=MatchSimulation.KeeperDiveDuration-(t-.4f);}
                             else{a.action="idle";a.actionKind=null;a.actionTime=0;}
                         });
                     }

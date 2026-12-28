@@ -24,7 +24,7 @@ namespace Touchline.Core
             float remaining=fraction*ball.duration-ball.elapsed,lateral=intercept.z-keeper.position.z;
             if(remaining>0&&remaining<=.35f&&Math.Abs(lateral)>.45f&&keeper.action!="dive"){
                 keeper.diveSide=lateral*-(float)Math.Sin(keeper.angle)<0?-1:1;
-                keeper.action="dive";keeper.actionTime=1.2f;keeper.actionContactTime=Math.Max(.04f,remaining);
+                keeper.action="dive";keeper.actionTime=KeeperDiveDuration;keeper.actionContactTime=Math.Max(.04f,remaining);
                 keeper.actionKind="save-attempt";keeper.actionTarget=intercept;
                 keeper.actionHeight=ball.startHeight+(ball.endHeight-ball.startHeight)*fraction+(float)Math.Sin(Math.PI*fraction)*ball.loft;
                 keeper.actionSequence++;

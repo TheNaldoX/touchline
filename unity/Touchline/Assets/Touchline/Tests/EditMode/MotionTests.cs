@@ -60,7 +60,7 @@ namespace Touchline.Tests
         }
         [Test] public void DiveArmsFollowTheContactHeightInsteadOfOneFixedPose()
         {
-            var go=new GameObject("Dive target");var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="keeper"},0,0,Color.yellow);var actor=new Actor{action="dive",actionTime=.85f,diveSide=1,actionSequence=1,actionTarget=new Point(.85f,.3f)};
+            var go=new GameObject("Dive target");var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="keeper"},0,0,Color.yellow);var actor=new Actor{action="dive",actionTime=MatchSimulation.KeeperDiveDuration-.35f,diveSide=1,actionSequence=1,actionTarget=new Point(.85f,.3f)};
             try{actor.actionHeight=.3f;view.Render(actor,1,1f/60);var low=view.HeldBallPosition;actor.actionHeight=1.25f;view.Render(actor,1,1f/60);Assert.Greater(view.HeldBallPosition.y-low.y,.25f);}
             finally{Object.DestroyImmediate(go);}
         }
@@ -107,7 +107,7 @@ namespace Touchline.Tests
             for(int i=0;i<2;i++){
                 var go=new GameObject("Independent keeper dive");try{
                     var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="keeper"},0,0,Color.yellow);
-                    view.Render(new Actor{slot=0,action="dive",actionTime=1f,diveSide=i==0?1:-1},1,.016f);
+                    view.Render(new Actor{slot=0,action="dive",actionTime=MatchSimulation.KeeperDiveDuration-.2f,diveSide=i==0?1:-1},1,.016f);
                     var animator=go.GetComponentInChildren<Animator>();var hips=animator.GetBoneTransform(HumanBodyBones.Hips);var chest=animator.GetBoneTransform(HumanBodyBones.Chest);directions[i]=(chest.position-hips.position).normalized;
                     foreach(var bone in go.GetComponentsInChildren<Transform>())if(bone.name=="head"||bone.name.StartsWith("foot."))Assert.Greater(bone.position.y,-.025f,bone.name);
                 }finally{Object.DestroyImmediate(go);}

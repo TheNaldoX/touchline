@@ -13,7 +13,7 @@ namespace Touchline.Tests
             var career=new Career{club="a"};career.lineup=Career.Select(db,"a",career.tactic);var sim=MatchSimulation.Create(db,career,"b");
             var m=sim.State;m.restart=0;m.phase="play";m.clock=100;m.turnoverAt=-100;m.decision=100;m.possessionSide=1-defending;
             foreach(var actor in m.actors)actor.previous=actor.position=new Point(0,actor.slot*2-10);
-            var keeper=m.actors[defending*11];keeper.previous=keeper.position=new Point(-sim.Direction(defending)*48,1);keeper.action="dive";keeper.actionTime=1;keeper.controlTime=.45f;
+            var keeper=m.actors[defending*11];keeper.previous=keeper.position=new Point(-sim.Direction(defending)*48,1);keeper.action="dive";keeper.actionTime=MatchSimulation.KeeperDiveDuration-.2f;keeper.controlTime=.45f;
             var point=keeper.position+new Point(sim.Direction(defending)*3,1);
             m.ball=new BallState{kind="loose",previous=point,position=point,height=.5f,previousHeight=.5f,side=defending,lastTouch=defending,lastTouchId=keeper.id,goalAttempt=true,shotSide=1-defending};return sim;
         }

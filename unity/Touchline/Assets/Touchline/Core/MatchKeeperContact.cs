@@ -25,7 +25,7 @@ namespace Touchline.Core
                 float reach=.55f+KeeperSaveSkill(Skill(keeper,"gkDiving"))*.0035f;
                 return KeeperReachInterval(keeper,shot,first,1,reach,reach);
             }
-            float poseStart=1.2f-keeper.actionTime-Step;
+            float poseStart=KeeperDiveDuration-keeper.actionTime-Step;
             float startFraction=-poseStart/Step,fullFraction=(.28f-poseStart)/Step;
             float extension=KeeperDiveExtensionBase+KeeperSaveSkill(Skill(keeper,"gkDiving"))*KeeperDiveExtensionPerPoint;
             while(first<1){

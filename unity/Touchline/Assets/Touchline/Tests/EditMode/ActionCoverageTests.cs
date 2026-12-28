@@ -95,7 +95,7 @@ namespace Touchline.Tests
         [TestCase(30)] [TestCase(60)] [TestCase(120)] public void EveryEngineGestureHasFiniteBoundedSkeletonAndReturnsToLocomotion(int fps)
         {
             string[] actions={"idle","run","kick","header","control","miscontrol","tackle","block","claim","dive","throw","keeper-hold","place-ball","keeper-rise","hurt"};
-            foreach(string action in actions){var go=new GameObject(action);try{var v=View(go);var a=new Actor{action=action,actionSequence=1,actionTarget=new Point(.2f,.42f),actionHeight=action=="header"?1.95f:action=="throw"?1.8f:.11f,actionContactTime=action=="throw"?.5f:.18f};float duration=action=="hurt"?2:action=="dive"?1.2f:action=="throw"?1.1f:action=="claim"?.8f:.64f;
+            foreach(string action in actions){var go=new GameObject(action);try{var v=View(go);var a=new Actor{action=action,actionSequence=1,actionTarget=new Point(.2f,.42f),actionHeight=action=="header"?1.95f:action=="throw"?1.8f:.11f,actionContactTime=action=="throw"?.5f:.18f};float duration=action=="hurt"?2:action=="dive"?MatchSimulation.KeeperDiveDuration:action=="throw"?1.1f:action=="claim"?.8f:.64f;
                 var joints=go.GetComponentsInChildren<Transform>();
                 for(int frame=0;frame<fps*3;frame++){float time=frame/(float)fps;a.actionTime=Mathf.Max(0,duration-time);if(time>duration)a.action="idle";v.Render(a,1,1f/fps,new Vector3(.2f,a.actionHeight,.42f));
                     foreach(var bone in joints){var position=bone.position;Assert.IsFalse(float.IsNaN(position.x+position.y+position.z)||float.IsInfinity(position.x+position.y+position.z),action);Assert.That(position.magnitude,Is.LessThan(3.5f),action+" "+bone.name);}

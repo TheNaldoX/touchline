@@ -65,8 +65,8 @@ namespace Touchline.Core
             if(OffsideReception(hit))return true;
             if(hit.slot==0&&hit.side!=b.side&&InOwnArea(hit,impact)){
                 bool anticipated=hit.action=="dive";
-                float remaining=anticipated?hit.actionTime:1.2f-(.08f+Step*(1-first));if(!anticipated)hit.actionSequence++;
-                hit.actionContactTime=Math.Max(.02f,1.2f-remaining-Step+first*Step);
+                float remaining=anticipated?hit.actionTime:KeeperDiveDuration-(.08f+Step*(1-first));if(!anticipated)hit.actionSequence++;
+                hit.actionContactTime=Math.Max(.02f,KeeperDiveDuration-remaining-Step+first*Step);
                 hit.actionTarget=impact;hit.actionHeight=height;hit.diveSide=(impact.z-hit.position.z)*-(float)Math.Sin(hit.angle)<0?-1:1;
                 bool tip=Point.Distance(hit.position,impact)>1.05f||Random()>.46f+KeeperSaveSkill(Skill(hit,"gkHandling"))*.004f;
                 RecordKeeperContact(hit,first,impact,height,!tip);

@@ -63,7 +63,7 @@ namespace Touchline
             if(actor.intent=="keeper"||actor.intent=="close-angle")curl=.08f;
             if(actor.action=="claim")curl=Mathf.Lerp(.08f,.38f,Mathf.SmoothStep(0,1,(.8f-remaining)/.18f));
             if(actor.action=="dive"){
-                float elapsed=1.2f-remaining,contact=Mathf.Clamp(actor.actionContactTime>0?actor.actionContactTime:.2f,.02f,.4f);
+                float elapsed=MatchSimulation.KeeperDiveDuration-remaining,contact=Mathf.Clamp(actor.actionContactTime>0?actor.actionContactTime:.2f,.02f,.4f);
                 curl=actor.actionKind=="save-catch"?Mathf.Lerp(.08f,.38f,Mathf.SmoothStep(0,1,(elapsed-contact)/.12f)):.08f;
             }
             // The action takes precedence over the keeper's positional intent.

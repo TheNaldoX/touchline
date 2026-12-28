@@ -263,7 +263,7 @@ namespace Touchline
                     transitionRemaining=Mathf.Min(transitionRemaining,Mathf.Max(0,(actor.actionContactTime>0?actor.actionContactTime:.12f)-.02f-elapsedHeader));
                 }
                 if(MatchSimulation.HasRecordedKeeperClaim(actor))transitionRemaining=Mathf.Min(transitionRemaining,Mathf.Max(0,actor.actionContactTime-.005f-(MatchSimulation.KeeperClaimPresentationDuration-actionTime)));
-                if(actor.action=="dive")transitionRemaining=Mathf.Min(transitionRemaining,Mathf.Max(0,(actor.actionContactTime>0?actor.actionContactTime:.2f)-.02f-(1.2f-actionTime)));
+                if(actor.action=="dive")transitionRemaining=Mathf.Min(transitionRemaining,Mathf.Max(0,(actor.actionContactTime>0?actor.actionContactTime:.2f)-.02f-(MatchSimulation.KeeperDiveDuration-actionTime)));
                 if(actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel)transitionRemaining=Mathf.Min(transitionRemaining,Mathf.Max(0,MatchSimulation.TacklePreparation-.02f-(MatchSimulation.TacklePreparation+MatchSimulation.TackleRecovery-actionTime)));
                 if(MatchSimulation.HandDistribution(actor.action))transitionRemaining=Mathf.Min(transitionRemaining,Mathf.Max(0,actor.actionContactTime-.02f-(MatchSimulation.KeeperDistributionDuration-actionTime)));
                 float blend=Mathf.SmoothStep(0,1,1-transitionRemaining/transitionDuration);

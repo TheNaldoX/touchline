@@ -444,7 +444,7 @@ namespace Touchline
                 case "control":return MatchSimulation.IsBodyControl(actor)?MatchSimulation.BodyControlDuration(actor.actionKind):0;
                 case "keeper-throw":return MatchSimulation.KeeperDistributionDuration;
                 case "throw":return 1.1f;
-                case "dive":return 1.2f;
+                case "dive":return MatchSimulation.KeeperDiveDuration;
                 default:return 0; // Multi-clip falls, turns and variable foot controls retain their own timing.
             }
         }

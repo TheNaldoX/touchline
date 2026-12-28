@@ -18,7 +18,7 @@ namespace Touchline
                 var impact=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
                 float compact=KeeperCompactCatch.Weight(transform.InverseTransformPoint(impact));
                 float contact=Mathf.Clamp(actor.actionContactTime>0?actor.actionContactTime:.2f,.02f,.4f);
-                float elapsed=Mathf.Clamp(1.2f-remaining,0,1.2f);
+                float elapsed=Mathf.Clamp(MatchSimulation.KeeperDiveDuration-remaining,0,MatchSimulation.KeeperDiveDuration);
                 float weight=compact*Mathf.SmoothStep(0,1,elapsed/contact)*(1-Mathf.SmoothStep(0,1,(elapsed-contact)/.5f));
                 tracking=compact>0;
                 var direction=head.parent.InverseTransformDirection(impact-head.position);
@@ -42,7 +42,7 @@ namespace Touchline
         {
             if(actor.action!="dive"||actor.actionSequence<=0)return;
             float contact=Mathf.Clamp(actor.actionContactTime>0?actor.actionContactTime:.2f,.02f,.4f);
-            float elapsed=Mathf.Clamp(1.2f-remaining,0,1.2f);
+            float elapsed=Mathf.Clamp(MatchSimulation.KeeperDiveDuration-remaining,0,MatchSimulation.KeeperDiveDuration);
             const float ReleaseSeconds=.30f,MaximumWarpMetres=1.5f; // 1,1 m ne suffisait pas pour une balle haute et latérale (2,2 m à 2 m du but) acceptée par le moteur
             float weight=Mathf.SmoothStep(0,1,elapsed/contact)*(1-Mathf.SmoothStep(0,1,(elapsed-contact)/ReleaseSeconds));
             if(weight<=0){MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();return;}
@@ -116,6 +116,8 @@ namespace Touchline
         const float LowGatherMinHipHeight=.40f,LowGatherMaxCrouch=.6f; // m : hauteur minimale du bassin (taille standard) et course maximale de l'accroupi
         const float LowGatherSupportRate=4;        // les appuis sont plantés avant que les mains aient fini de descendre
         readonly Quaternion[] keeperGroundRotations=new Quaternion[2];
+        // s : le releve commence plus tard depuis que le plongeon dure KeeperDiveDuration ; les instants d'appui etaient cales sur 1,2 s.
+        const float KeeperRiseShift=MatchSimulation.KeeperDiveDuration-MatchSimulation.KeeperDiveGroundTime;
         void MecanimKeeperGroundSupport(Actor actor,float elapsed)
         {
             var local=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z));
@@ -137,7 +139,7 @@ namespace Touchline
             // boot underneath. Times follow the existing 1.2-second recovery.
             for(int i=0;i<2;i++){
                 bool near=(local.x>=0)==(i==0);
-                float plant=Mathf.SmoothStep(0,1,(elapsed-(near?.66f:.84f))/.18f)*lateral;
+                float plant=Mathf.SmoothStep(0,1,(elapsed-KeeperRiseShift-(near?.66f:.84f))/.18f)*lateral;
                 if(plant<=0)continue;
                 var leg=Limb(Sides[i]);var target=transform.TransformPoint(new Vector3(i==0?.18f:-.18f,.08f,0));
                 target=Vector3.Lerp(leg.foot.position,target,plant)+Vector3.up*(Mathf.Sin(plant*Mathf.PI)*.10f*transform.localScale.y);
@@ -183,7 +185,7 @@ namespace Touchline
         }
         void KeeperDivePose(Actor actor,float remaining)
         {
-            float elapsed=Mathf.Clamp(1.2f-remaining,0,1.2f);
+            float elapsed=Mathf.Clamp(MatchSimulation.KeeperDiveDuration-remaining,0,MatchSimulation.KeeperDiveDuration);
             float contact=Mathf.Clamp(actor.actionContactTime>0?actor.actionContactTime:.2f,.02f,.4f);
             var point=actor.actionSequence>0?new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z):transform.TransformPoint(new Vector3(actor.diveSide*.85f,.7f,.25f));
             var local=transform.InverseTransformPoint(point);var direction=new Vector3(local.x,0,local.z);
@@ -191,7 +193,7 @@ namespace Touchline
             if(compact>=.9999f){KeeperCompactPose(actor,elapsed,contact,point,local,1);return;}
             if(direction.sqrMagnitude<.01f)direction=Vector3.right*actor.diveSide;direction.Normalize();
             float launch=Mathf.SmoothStep(0,1,elapsed/contact),land=Mathf.SmoothStep(0,1,(elapsed-contact-.12f)/.28f);
-            float recover=Mathf.SmoothStep(0,1,(elapsed-.68f)/.52f),crouch=Mathf.Sin(recover*Mathf.PI);
+            float recover=Mathf.SmoothStep(0,1,(elapsed-.68f-KeeperRiseShift*.5f)/(.52f+KeeperRiseShift*.5f)),crouch=Mathf.Sin(recover*Mathf.PI);
             float tilt=Mathf.Lerp(78,35,Mathf.InverseLerp(.4f,2.3f,local.y));
             var rotation=Quaternion.AngleAxis(Mathf.Lerp(tilt,82,land)*launch*(1-recover),Vector3.Cross(Vector3.up,direction));
             var pivot=Vector3.up*.95f;
@@ -256,7 +258,7 @@ namespace Touchline
             // Keep each planted sole fixed while the pelvis rises.
             for(int i=0;i<2;i++){
                 bool near=(local.x>=0)==(i==0);
-                float plant=Mathf.SmoothStep(0,1,(elapsed-(near?.66f:.84f))/.18f);
+                float plant=Mathf.SmoothStep(0,1,(elapsed-KeeperRiseShift-(near?.66f:.84f))/.18f);
                 bool takeoff=elapsed<contact*.25f;if(takeoff)plant=1-launch;
                 if(plant<=0)continue;
                 var foot=Limb(Sides[i]).foot;var target=transform.TransformPoint(new Vector3(i==0?.18f:-.18f,.08f,0));

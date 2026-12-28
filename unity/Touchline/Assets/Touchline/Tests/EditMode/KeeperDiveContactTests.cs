@@ -18,7 +18,7 @@ namespace Touchline.Tests
                 var actor=new Actor{slot=0,action="idle"};view.Render(actor,1,1f/hz);
                 actor.action="dive";actor.actionKind="save-catch";actor.actionSequence=1;actor.actionContactTime=.18f;actor.actionTarget=new Point(1.1f,.3f);actor.actionHeight=1.1f;actor.diveSide=1;
                 var ball=new Vector3(1.1f,1.1f,.3f);var rig=go.transform.Find("Rig");var previous=rig.position;float time=0;
-                while(time<.18f){float dt=Mathf.Min(1f/hz,.18f-time);time+=dt;actor.actionTime=1.2f-time;view.Render(actor,1,dt,ball);Assert.Less(Vector3.Distance(previous,rig.position),10*dt+.015f,"Root correction jumped");previous=rig.position;}
+                while(time<.18f){float dt=Mathf.Min(1f/hz,.18f-time);time+=dt;actor.actionTime=MatchSimulation.KeeperDiveDuration-time;view.Render(actor,1,dt,ball);Assert.Less(Vector3.Distance(previous,rig.position),10*dt+.015f,"Root correction jumped");previous=rig.position;}
                 Assert.Less(Vector3.Distance(view.HeldBallPosition,ball),.17f);
             }finally{Object.DestroyImmediate(go);PlayerView.UseMecanim=previousMode;}
         }
@@ -42,9 +42,9 @@ namespace Touchline.Tests
                 var target=Quaternion.Euler(0,angle,0)*new Vector3(side*1.1f,0,.3f);
                 a.action="dive";a.actionSequence=1;a.actionKind="save-catch";a.actionContactTime=.18f;a.actionTarget=new Point(target.x,target.z);a.actionHeight=height;a.diveSide=side;
                 var ball=new Vector3(a.actionTarget.x,height,a.actionTarget.z);
-                for(int i=0;i<=18;i++){a.actionTime=1.2f-i*.01f;view.Render(a,1,.01f,ball);}
+                for(int i=0;i<=18;i++){a.actionTime=MatchSimulation.KeeperDiveDuration-i*.01f;view.Render(a,1,.01f,ball);}
                 Assert.Less(Vector3.Distance(view.HeldBallPosition,ball),.17f,"The save must be visible at the actual impact height");
-                for(int i=19;i<=120;i++){a.actionTime=1.2f-i*.01f;view.Render(a,1,.01f,ball);}
+                for(int i=19;i<=120;i++){a.actionTime=MatchSimulation.KeeperDiveDuration-i*.01f;view.Render(a,1,.01f,ball);}
                 Assert.That(go.transform.Find("Rig").localPosition.magnitude,Is.LessThan(.02f));Assert.That(Quaternion.Angle(go.transform.Find("Rig").localRotation,Quaternion.identity),Is.LessThan(.1f));
             }finally{Object.DestroyImmediate(go);}
         }
@@ -53,7 +53,7 @@ namespace Touchline.Tests
             var db=new Database{players=Enumerable.Range(0,40).Select(i=>new PlayerData{id="p"+i,name="P"+i,team=i<20?"a":"b",position=i%20==0?"GB":i%20<5?"DEF":i%20<9?"MIL":"ATT",rating=70}).ToArray()};
             var career=new Career{club="a"};career.lineup=Career.Select(db,"a",career.tactic);var sim=MatchSimulation.Create(db,career,"b");var m=sim.State;
             foreach(var a in m.actors)a.previous=a.position=new Point(20,a.slot*2-10);
-            var keeper=m.actors[0];keeper.previous=keeper.position=new Point(-48,0);keeper.angle=Mathf.PI/2;keeper.action="dive";keeper.actionTime=.9f;keeper.actionSequence=2;
+            var keeper=m.actors[0];keeper.previous=keeper.position=new Point(-48,0);keeper.angle=Mathf.PI/2;keeper.action="dive";keeper.actionTime=MatchSimulation.KeeperDiveDuration-.3f;keeper.actionSequence=2;
             m.ball=new BallState{kind="shot",side=1,from=m.actors[20].id,start=new Point(-30,1),previous=new Point(-45,1),position=new Point(-49,1),height=1.1f,previousHeight=1.1f,elapsed=.7f,velocity=new Point(-30,0)};
             Assert.IsTrue((bool)typeof(MatchSimulation).GetMethod("ResolveShotContact",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(sim,null));
             Assert.AreEqual("save-parry",keeper.actionKind);Assert.That(keeper.actionContactTime,Is.InRange(.2f,.3f));Assert.AreEqual(1,m.metrics[0].saves);

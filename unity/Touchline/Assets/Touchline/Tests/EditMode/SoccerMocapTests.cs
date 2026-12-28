@@ -45,7 +45,7 @@ namespace Touchline.Tests
                 var actor=new Actor{slot=0,action="dive",actionKind="save-catch",actionSequence=1,actionContactTime=.2f,actionHeight=height,actionTarget=new Point(.2f,.65f)};
                 var ball=new Vector3(.2f,height,.65f);var animator=root.GetComponentInChildren<Animator>();
                 for(int frame=0;frame<=fps;frame++){
-                    float t=frame/(float)fps;actor.actionTime=1.2f-t;view.Render(actor,1,1f/fps,ball);animator=root.GetComponentInChildren<Animator>();
+                    float t=frame/(float)fps;actor.actionTime=MatchSimulation.KeeperDiveDuration-t;view.Render(actor,1,1f/fps,ball);animator=root.GetComponentInChildren<Animator>();
                     Assert.AreEqual("Rohr_17_Goalkeeper_Save_03",view.MecanimGestureClip);
                     var spine=animator.GetBoneTransform(HumanBodyBones.Chest).position-animator.GetBoneTransform(HumanBodyBones.Hips).position;
                     Assert.Less(Mathf.Abs(Vector3.Dot(spine.normalized,root.transform.right)),.6f,"Low scoop must not roll sideways");

@@ -98,7 +98,7 @@ namespace Touchline
             if(actor.slot==0&&actor.action=="dive"&&context.reaction==0){
                 // Plongeon : le tronc s'incurve vers le ballon (portée), puis se plie légèrement à la réception (amorti).
                 float diveSide=Mathf.Sign(transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,0,actor.actionTarget.z)).x);
-                var dive=KeeperDiveStretch.Degrees(1-actor.actionTime/1.2f);
+                var dive=KeeperDiveStretch.Degrees((MatchSimulation.KeeperDiveDuration-actor.actionTime)/MatchSimulation.KeeperDiveGroundTime);
                 bones["spine02"].localRotation*=Quaternion.Euler(dive.y,0,-diveSide*dive.x);
             }
             if(!reset&&dt>.0001f&&(actor.action=="run"&&speed>=LocomotionSwingClearance.MinSpeed||actor.action=="idle"&&speed<LocomotionSwingClearance.MinSpeed)) // à l'arrêt (action idle), le pied qui balaie le sol dans les clips d'attente est dégagé aussi ; le filtre reste la vitesse du pied (MinSpeed)

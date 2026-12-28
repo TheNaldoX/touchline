@@ -73,7 +73,7 @@ namespace Touchline.Tests
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="recovering"},0,0,Color.yellow);
                 var actor=new Actor{action="dive",diveSide=side,actionSequence=1,actionTarget=new Point(side*.8f,.3f),actionHeight=.5f};
                 float crouch=0;for(int i=0;i<=120;i++){
-                    actor.actionTime=1.2f-i*.01f;view.Render(actor,1,.01f);
+                    actor.actionTime=MatchSimulation.KeeperDiveDuration-i*.01f;view.Render(actor,1,.01f);
                     if(i==90)crouch=go.transform.Find("Rig").localPosition.y;
                     if(i>=90){Assert.Greater(view.FootPosition(true).y,.025f);Assert.Greater(view.FootPosition(false).y,.025f);}
                 }
