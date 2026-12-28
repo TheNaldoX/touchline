@@ -1,3 +1,2 @@
-# 1 tests en échec
-## Touchline.Tests.MatchNotesTests.EngineRatingsAreCalibratedLikeFootballManager
-  msg: Timeout value of 180000 ms was exceeded. If this is intended, increase the timeout value using a TimeoutAttribute.
+# 0 tests en échec
+
