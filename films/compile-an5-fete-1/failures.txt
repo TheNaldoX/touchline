@@ -1,0 +1,9 @@
+# 2 tests en échec
+## Touchline.Tests.WalkingCelebrationTests.WalkingScorerRaisesAFistAndKeepsWalking(30)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.WalkingCelebrationTests.<WalkingScorerRaisesAFistAndKeepsWalking>g__Hand|0_1 (Touchline.Tests.Walking @EditMode/WalkingCelebrationTests.cs:20
+  at: at Touchline.Tests.WalkingCelebrationTests.WalkingScorerRaisesAFistAndKeepsWalking (System.Int32 fps) [0x000de] @EditMode/WalkingCelebrationTests.cs:21
+## Touchline.Tests.WalkingCelebrationTests.WalkingScorerRaisesAFistAndKeepsWalking(60)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.WalkingCelebrationTests.<WalkingScorerRaisesAFistAndKeepsWalking>g__Hand|0_1 (Touchline.Tests.Walking @EditMode/WalkingCelebrationTests.cs:20
+  at: at Touchline.Tests.WalkingCelebrationTests.WalkingScorerRaisesAFistAndKeepsWalking (System.Int32 fps) [0x000de] @EditMode/WalkingCelebrationTests.cs:21
