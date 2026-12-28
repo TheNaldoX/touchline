@@ -55,3 +55,17 @@ Constat : entre 0,7 et 1,5 m/s le buteur n'avait aucun geste (les gestes a l'arr
 
 ## Essai non garde : pores de peau (lot C, 1 essai)
 Hauteur de pores generee sous Blender (`bpy` 5.3.1 en venv, Cycles CPU, Voronoi + bruit, rendue repetable), normales de detail dans `PlayerSkin.shader`. Compilation et 3400 tests verts (`compile-an3-1`), mais film `court-start1` avant/apres : visage de quelques pixels en plan serre de diffusion, difference d'image moyenne 1,6/255 sans detail de peau perceptible. Retire (aucun gain visible). Pour qu'une peau plus fine se voie, il faut un plan beaucoup plus rapproche ou un autre modele de tete (retopologie), pas une texture de detail.
+
+## Controle du pied (feat/anim-controle)
+Constat (film `an4-base-controle`, image 33) : en course, le ballon est souvent a plus de 0,85 m du joueur quand le controle commence ; rien ne bougeait, puis le pied sautait au ballon en une image (0,87 m, 26 m/s) quand il entrait a portee.
+- `MecanimFootReceptionContact` : la portee s'ouvre progressivement entre 1,25 et 0,85 m, la montee du poids est bornee a la duree de l'approche (0,12 s) et la levee du pied suit le poids applique.
+- Audit d'un match entier (`film/audit-an5-base` contre `film/audit-an5-ctl`, graine 731, memes trajectoires, memes images de controle) :
+| | avant | apres |
+|---|---|---|
+| pied cote ballon en course, deplacement par image, p95 / max (m) | 0,51 / 1,05 | 0,37 / 0,69 |
+| pied cote ballon a l'arret, deplacement par image, p95 / max (m) | 0,53 / 1,04 | 0,28 / 0,82 |
+| glissement du pied au sol pendant un controle du pied, moyenne / p95 / max (m/s) | 1,16 / 4,85 / 25,84 | 1,03 / 4,59 / 16,13 |
+| pied oppose a l'arret, glissement p95 (m/s) | 2,31 | 1,55 |
+| pied oppose en course, glissement p95 (m/s) | 3,97 | 3,91 |
+Les sauts d'une image disparaissent ; le p95 du glissement au sol bouge peu (4,85 puis 4,59 m/s) : le pied rejoint toujours le ballon en 0,12 s et en revient en 0,11 s, au ras du sol. Pour le baisser il faudrait connaitre le controle plus tot (anticipation du vol du ballon, comme `BodyReceptionAnticipation` pour la poitrine et la cuisse). Non tente.
+- Un premier essai affichait p95 2,12 m/s : faux gain, la portee progressive etait mal ecrite (`Mathf.SmoothStep(a,b,t)` interpole entre a et b) et le pied n'allait plus au ballon au-dela de 0,4 m ; huit tests de `FullBodyMotionTests` l'ont montre. Corrige ; 3596 tests, 0 echec (`compile-an5-ctl-5`).
