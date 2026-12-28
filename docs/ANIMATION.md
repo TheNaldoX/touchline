@@ -43,6 +43,7 @@ Constat : le clip « Goalkeeper Diving Save » dure 3,23 s (contact a 1,25 s, au
 - Les appuis du releve (paume d'une parade, pieds) restent cales sur les memes images du clip (`LegacyDiveElapsed`).
 - Calibration, 3 x 200 matchs (graines 1, 2, 3), avant puis apres : buts 2,95 / 2,90 / 2,75 puis 3,05 / 3,01 / 2,88 (moyenne 2,87 puis 2,98, fourchette 2,5 a 3,0) ; tirs 25,95 puis 26,03. Ecart dans le bruit d'une serie (0,12) mais de meme signe sur les trois graines.
 - Images : `films/an4-base-arret-court` (avant) et `films/an5-plongeon-arret-court` (apres). Le moteur change, donc le match aussi : ce n'est pas le meme arret (meme gardien, 1403,1 s avant, 936,1 s apres).
+- Tests (3 essais, `compile-an5-3`) : 3589 sur 3596. Restent 6 cas de `AnimationGroundSurfaceTests` (parade : bout des doigts de la main libre 1,3 a 1,9 cm sous la pelouse a 1,2 s, gardien allonge ; tolerance 2 mm) et `FullMatchReloadRetainsDurationAndExactContinuation` (voir ligne suivante). Le clip passait deja par ces images, mais en 0,1 s : le test, qui mesure toutes les 0,1 s, ne les voyait pas. Non corrige.
 - Trouve en route : un match recharge pendant un controle divergeait (3 sauvegardes sur 141 essayees) ; le receveur en attente de jeu en une touche est maintenant dans l'etat sauvegarde (`MatchState.oneTouchId`). Reste un cas (1 sur 564) dans `MatchDataCapture` (dribble en cours non sauvegarde).
 
 ## Budget des joueurs (lot D, mesure avant modification)
