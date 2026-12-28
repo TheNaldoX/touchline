@@ -1,0 +1,47 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  (attente) Soccer Idle Weight Shift : 423
+  (attente) Soccer Idle : 263
+  Sprint Turn : 110
+  Sprint Turn (miroir) : 44
+  Kick Soccerball (1) : 42
+  Goalkeeper Diving Save : 33
+  (attente) Soccer Idle Look Around : 30
+  Soccer Pass : 19
+  Chip (miroir) : 8
+  Receive Soccerball : 5
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+41	idle	(attente) Soccer Idle	0.28	228
+42	idle	(attente) Soccer Idle	0.28	225
+43	idle	(attente) Soccer Idle	0.28	220
+44	idle	(attente) Soccer Idle	0.14	216
+45	idle	(attente) Soccer Idle	0.14	215
+46	idle	(attente) Soccer Idle	0.14	215
+47	idle	(attente) Soccer Idle	0.26	214
+48	idle	(attente) Soccer Idle	0.26	211
+49	idle	(attente) Soccer Idle	0.26	206
+176	idle	(attente) Soccer Idle	0.17	121
+177	idle	(attente) Soccer Idle	0.17	122
+178	idle	(attente) Soccer Idle	0.17	122
+179	idle	(attente) Soccer Idle	0.20	122
+180	idle	(attente) Soccer Idle	0.20	122
+181	idle	(attente) Soccer Idle	0.20	122
+188	idle	(attente) Soccer Idle	0.29	168
+189	idle	(attente) Soccer Idle	0.29	180
+190	idle	(attente) Soccer Idle	0.29	190
+191	idle	(attente) Soccer Idle	0.15	198
+192	idle	(attente) Soccer Idle	0.15	204
+193	idle	(attente) Soccer Idle	0.15	208
+194	idle	(attente) Soccer Idle	0.08	208
+195	idle	(attente) Soccer Idle	0.08	208
+196	idle	(attente) Soccer Idle	0.08	208
+197	idle	(attente) Soccer Idle	0.19	208
+198	idle	(attente) Soccer Idle	0.19	208
+199	idle	(attente) Soccer Idle	0.19	208
+263	idle	(attente) Soccer Idle	0.28	356
+264	idle	(attente) Soccer Idle	0.28	354
+265	idle	(attente) Soccer Idle	0.28	353
+266	idle	(attente) Soccer Idle	0.29	352
+267	idle	(attente) Soccer Idle	0.29	349
+268	idle	(attente) Soccer Idle	0.29	345
