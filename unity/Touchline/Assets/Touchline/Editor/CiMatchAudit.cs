@@ -47,7 +47,7 @@ namespace Touchline.Editor
                 var lastRoot=new Vector3[22];var lastYaw=new float[22];var lastFeet=new Vector3[44];var known=new bool[22];var lastAction=new string[22];var strikes=new Strike[22];var pump=new Pump[22];
                 var lastBall=Vector3.zero;bool ballKnown=false;string lastPhase=m.phase;float kickoffTurn=0,diveMin=99;int diver=-1,diveSequence=-1;string diveKind="";bool wasCeremony=false;
                 for(int i=0;i<22;i++)pump[i]=new Pump();
-                // Transitions entre clips : variation de vitesse angulaire (°/s d'une image a la suivante) des cuisses, des bras et du buste dans le repere du joueur.
+                // Transitions entre clips : variation de vitesse angulaire (°/s d'une image a la suivante) des cuisses, des bras et du buste, en orientation monde (ce que voit le spectateur ; le lacet du corps et celui du joueur se compensent pendant un virage).
                 // Une pose qui saute a un changement de geste donne un pic ; classe par transition (geste precedent > geste) pendant TransitionWindow, sinon « hors transition ».
                 var jointRotation=new Quaternion[22*JointBones.Length];var jointSpeed=new float[22*JointBones.Length];var jointKnown=new int[22];var transitionLeft=new int[22];var transitionKey=new string[22];var jointClip=new string[22];
                 while(!m.finished&&watch.Elapsed.TotalMinutes<WallMinutes){
@@ -93,9 +93,9 @@ namespace Touchline.Editor
                             string jt_clipNow=v.MecanimGestureClip??a.action;
                             if(jointKnown[k]>0&&jt_clipNow!=jointClip[k]){transitionKey[k]=Short(jointClip[k])+" > "+Short(jt_clipNow);transitionLeft[k]=TransitionWindow;}
                             if(!known[k])jointKnown[k]=0;
-                            float jt_jolt=0;string jt_worst="";var jt_inverse=Quaternion.Inverse(v.transform.rotation);
+                            float jt_jolt=0;string jt_worst="";
                             for(int jt_j=0;jt_j<JointBones.Length;jt_j++){
-                                var jt_bone=v.Bone(JointBones[jt_j]);if(jt_bone==null)continue;var jt_rotation=jt_inverse*jt_bone.rotation;int jt_index=k*JointBones.Length+jt_j;
+                                var jt_bone=v.Bone(JointBones[jt_j]);if(jt_bone==null)continue;var jt_rotation=jt_bone.rotation;int jt_index=k*JointBones.Length+jt_j;
                                 if(jointKnown[k]>=1){float jt_angular=Quaternion.Angle(jointRotation[jt_index],jt_rotation)/Dt;if(jointKnown[k]>=2){float jt_change=Mathf.Abs(jt_angular-jointSpeed[jt_index]);if(jt_change>jt_jolt){jt_jolt=jt_change;jt_worst=JointBones[jt_j];}}jointSpeed[jt_index]=jt_angular;}
                                 jointRotation[jt_index]=jt_rotation;
                             }
