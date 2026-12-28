@@ -24,7 +24,7 @@ namespace Touchline.Core
             if(s.groups==null||s.groups.Count==0)s.groups=FrontOfficeFans.DefaultGroups();
             s.boardRequests??=new List<BoardRequestRecord>();s.sponsorObjectives??=new List<SponsorObjective>();s.legends??=new List<LegendRecord>();
             s.works??=new StadiumWorks();s.shop??=new ShopCollection();s.tour??=new PreseasonTour();s.foundation??=new FoundationState();
-            s.satellites??=new List<SatelliteClub>();s.election??=new ElectionState();
+            s.satellites??=new List<SatelliteClub>();s.election??=new ElectionState();s.owned??=new List<OwnedClub>();
             if(string.IsNullOrEmpty(s.chairman)){
                 var data=db?.clubs?.FirstOrDefault(c=>c.id==club);
                 s.ownsGround=data==null||!string.IsNullOrWhiteSpace(data.stadium);
@@ -286,7 +286,7 @@ namespace Touchline.Core
             if(donation>0&&life.cash>donation){Account(-donation,"Contribution à la fondation");fo.fund+=donation;}
             fo.fund+=FrontOfficeClubLife.MonthlyFanDonations(s.followers);
             EnsureSponsorObjectives(db);
-            FoSatellitesAndElections(db);
+            FoSatellitesAndElections(db);GroupMonth(db);
         }
 
         void EnsureSponsorObjectives(Database db)

@@ -58,6 +58,8 @@ namespace Touchline.Core
         public List<LegendRecord> legends=new List<LegendRecord>();
         // Satellites et élections (voir FrontOfficeExtras)
         public List<SatelliteClub> satellites=new List<SatelliteClub>();public ElectionState election=new ElectionState();
+        // Groupe de clubs (voir ClubGroup) : absent des anciennes sauvegardes, liste vide
+        public List<OwnedClub> owned=new List<OwnedClub>();
     }
 
     public static class FrontOfficeRng

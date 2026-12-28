@@ -143,6 +143,7 @@ namespace Touchline.Core
             // Qualification is derived from the simulated domestic hierarchy, not an official access list.
             var rankings=world.divisions.Where(d=>IsTopDivision(d.id)&&db.leagues?.FirstOrDefault(l=>l.id==d.id)?.outsideEurope!=true).SelectMany(d=>d.clubs.Select((id,i)=>new{id,rank=i})).OrderBy(x=>x.rank).ThenByDescending(x=>Strength(db,x.id)).Select(x=>x.id).Distinct().ToList();
             foreach(var id in world.divisions.Where(d=>db.leagues?.FirstOrDefault(l=>l.id==d.id)?.outsideEurope!=true).SelectMany(d=>d.clubs))if(!rankings.Contains(id))rankings.Add(id);
+            GroupSeparateEurope(db,rankings);
             for(int c=0;c<3;c++){
                 string name=new[]{"ucl","uel","uecl"}[c];var ids=rankings.Skip(c*36).Take(36).ToList();if(ids.Count<36)continue;
                 var cup=new Tournament{id=name,european=true,entrants=ids,stage=-1};world.cups.Add(cup);
@@ -264,7 +265,7 @@ namespace Touchline.Core
         }
         void NewSeason(Database db)
         {
-            RecordFairPlaySeason(db);life.fairPlaySpent=0;RecordClubSeason(db);RecordSeasonStory(db);ManagerSeasonReputation(db);
+            GroupSeasonEnd(db);RecordFairPlaySeason(db);life.fairPlaySpent=0;RecordClubSeason(db);RecordSeasonStory(db);ManagerSeasonReputation(db);
             foreach(var d in world.divisions){var table=Table(d.id);if(table.Count>0){world.honours.Add(new Honour{year=world.year,club=table[0].club,competition=d.id});d.clubs=table.Select(t=>t.club).ToList();}}
             AiStatsSeasonEnd(db);
             SponsorSeasonEnd(db);FoSeasonEnd(db);
@@ -276,6 +277,7 @@ namespace Touchline.Core
             foreach(var e in exchanges){e.Item1.clubs.RemoveAll(x=>e.Item3.Contains(x));e.Item2.clubs.RemoveAll(x=>e.Item4.Contains(x));}
             foreach(var e in exchanges){e.Item1.clubs.AddRange(e.Item4);e.Item2.clubs.AddRange(e.Item3);foreach(var id in e.Item4)ChangeDivisionRevenue(db,id,true);foreach(var id in e.Item3)ChangeDivisionRevenue(db,id,false);}
             foreach(var d in world.divisions)foreach(var id in d.clubs)db.clubs.First(c=>c.id==id).league=d.id;
+            GroupDivisionCheck(db);
             AddCatalogueDivisions(db);
             var summerFriendlies=world.fixtures.Where(f=>f.league=="friendly"&&!f.played).ToList();
             world.history.AddRange(world.fixtures.Where(f=>f.played&&(f.home==club||f.away==club)));if(world.history.Count>2500)world.history.RemoveRange(0,world.history.Count-2500);

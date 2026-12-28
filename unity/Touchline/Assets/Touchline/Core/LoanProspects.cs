@@ -89,11 +89,11 @@ namespace Touchline.Core
                 var games=world.fixtures.Where(f=>f.played&&f.day>from&&f.day<=life.day&&f.day<=c.loanUntil&&(f.home==p.team||f.away==p.team)).GroupBy(f=>f.id??f.league+"/"+f.day+"/"+f.home+"/"+f.away).Select(g=>g.First()).ToArray();
                 path.loanReviewedThrough=life.day;
                 var assessment=LoanClubAssessment(db,p.id,p.team,c.terms??new MarketTerms{loanEndDay=c.loanUntil},0);
-                int perMatch=assessment?.estimatedMinutesPerMatch??0;
+                int perMatch=GroupLoanMinutes(c.club,p,assessment?.estimatedMinutesPerMatch??0);
                 // Keepers rotate whole matches rather than receive imaginary
                 // 20-minute substitutions. This remains a deterministic proxy.
                 int appearances=p.Goalkeeper?games.Count(f=>StableIdentity(p.id+"/"+f.id+"/"+f.day)%90<(uint)perMatch):perMatch>0?games.Length:0;
-                int minutes=p.Goalkeeper?appearances*90:appearances*perMatch;path.minutes+=minutes;path.trackedLoanMinutes+=minutes;path.progress+=minutes/90f*.022f;
+                int minutes=p.Goalkeeper?appearances*90:appearances*perMatch;path.minutes+=minutes;path.trackedLoanMinutes+=minutes;path.progress+=minutes/90f*.022f*GroupLoanGrowth(c.club);
                 path.loanAppearances+=appearances;
                 if(minutes>0&&path.progress>=1&&p.rating<p.potential){path.progress-=1;float gain=Math.Min(1,p.potential-p.rating);p.rating+=gain;foreach(var a in p.attributes??Array.Empty<AttributeValue>())a.value=Math.Min(99,a.value+gain);SavePlayer(p);}
             }
