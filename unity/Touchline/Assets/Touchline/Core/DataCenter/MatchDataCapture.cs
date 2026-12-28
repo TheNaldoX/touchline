@@ -35,7 +35,8 @@ namespace Touchline.Core
         public const float DribbleBeatenMargin=1.2f;    // m : l'adversaire est éliminé quand le porteur l'a dépassé d'autant
         public const float DribbleLoseRange=5f;         // m : au-delà, le duel est abandonné
         public const int MomentumMinutes=90;            // une case par minute de match (0 à 89 ; la 90e compte avec la 89e)
-        [NonSerialized] string carrier;[NonSerialized] List<string> faced;
+        // Duel de dribble en cours : sauvegardé avec le match, sinon un match rechargé oublie les adversaires déjà affrontés et compte d'autres dribbles que le match continu.
+        public string carrier;public List<string> faced=new List<string>();
 
         public int tick;
         public List<PlayerHeat> heat=new List<PlayerHeat>();

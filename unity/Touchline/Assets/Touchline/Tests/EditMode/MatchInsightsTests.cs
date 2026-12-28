@@ -92,6 +92,23 @@ namespace Touchline.Tests
             // Sauvegarde légère : moins de 2 000 caractères ajoutés par match, dont la chaleur gardée pour dix matchs seulement.
             Assert.Less(rec.spots.Length+rec.momentum.Length,1100);Assert.Less(rec.heat.Length,1200);
         }
+        [Test] public void ReloadedMatchKeepsTheDribbleDuelInProgress()
+        {
+            // Le porteur et les adversaires qu'il affronte font partie de l'état sauvegardé.
+            var d=new MatchDataCapture{carrier="a"};d.faced.Add("b");
+            var back=JsonUtility.FromJson<MatchDataCapture>(JsonUtility.ToJson(d));
+            Assert.AreEqual("a",back.carrier);CollectionAssert.AreEqual(new[]{"b"},back.faced);
+            // Match sauvegardé puis rechargé à différents instants : même relevé que le match joué d'une traite.
+            var opp=db.clubs.First(x=>x.id!=c.club).id;int duels=0;
+            for(int i=0;i<12;i++){
+                var sim=MatchSimulation.Create(db,new Career{club=c.club,lineup=(string[])c.lineup.Clone(),tactic=c.tactic.Copy()},opp,(uint)(179+i),360);
+                sim.Advance(40+23.7*i);if(sim.State.data.faced.Count>0)duels++;
+                var restored=new MatchSimulation(db,JsonUtility.FromJson<MatchState>(JsonUtility.ToJson(sim.State)));
+                sim.Advance(120);restored.Advance(120);
+                Assert.AreEqual(JsonUtility.ToJson(sim.State.data),JsonUtility.ToJson(restored.State.data),"sauvegarde "+i);
+            }
+            Assert.Greater(duels,0,"aucune sauvegarde prise pendant un duel : le test ne couvre pas le cas");
+        }
         [Test] public void PruneKeepsMatchHeatForTheLastTenMatchesOnly()
         {
             var st=new DataCenterState();
