@@ -21,6 +21,22 @@ Calque regard et respiration (film `court-start1-night`, graine 731, memes image
 | vitesse de la tete relative au corps, moyenne / p95 / max | 72,5 / 218,6 / 595,9 deg/s | 85,7 / 230,6 / 482,9 deg/s |
 | glissement du pied pose, a-coup, rotation | p95 2,17 m/s, 113,48 m/s3, 210,00 deg/s | identiques au chiffre pres |
 
+## Marche (feat/anim-marche)
+Constat : il n'y avait aucun clip de marche. Sous 2,3 m/s le joueur jouait le trot (« Jog Forward ») ralenti jusqu'a 70 % de sa cadence, melange a l'attente sous 1,3 m/s : coudes plies a 90 degres, jambe arriere levee haut, phase de vol a l'allure du pas. Un joueur de champ passe 36 % du temps de jeu sous 2 m/s (51 % en reel).
+- Clip : `Resources/Animations/CMU/Walk Forward.fbx`, cycle de marche de la base CMU (sujet 35, essai 01, images 144 a 278, foulee de 1,44 m en 1,117 s soit 1,29 m/s), converti par `tools/Blender/make_walk.py` (bpy 5.3.1) depuis la conversion BVH de Bruce Hahne. Licence : « free for use in research and commercial projects worldwide » (`Resources/Animations/CMU-terms.txt`). Meme source et meme fichier (sha256 91d947f8...) que `walk.json`, deja dans le depot. Importe en Humanoid par `MixamoImportSettings` (dossier CMU ajoute).
+- `PlayerMecanimMotion.cs` : entree `WalkInput` du melangeur. Sous 1,75 m/s le joueur marche, au-dessus de 2,05 m/s il trotte, entre les deux il garde son allure (pas de melange durable de deux foulees) ; fondu de 0,2 s ; l'allure de fond ne change pas pendant un geste. Les pas chasses, la course arriere et la conduite de balle gardent leurs clips.
+- Trouve en route : l'appui d'une frappe, une fois pose, pouvait refaire un pas de replacement avant l'impact ; il reste en place jusqu'a 0,22 s (`StrikeSupportHold`).
+- Films : `film/…marche…` suit de pres un joueur qui marche, `…controle…` un controle en course, `…arret…` le gardien qui plonge ; `sans-marche` dans le nom coupe le clip (temoin).
+
+Audit d'un match entier (`film/audit-an4-base` contre `film/audit-an4-apres`, graine 731, memes trajectoires) :
+| | avant | apres |
+|---|---|---|
+| joueur lent (moins de 1 m/s), deux pieds en l'air (images-joueur) | 700 | 165 |
+| glissement du pied pose en course, p95 (m/s) | 0,55 | 0,59 |
+| glissement du pied d'appui en course, p95 (m/s) | 0,10 | 0,10 |
+| rotation en course, p95 (deg/s) | 270 | 270 |
+Images, meme instant (graine 731, 712,1 s, joueur 240233) : `films/an4-base-marche` contre `films/an4-apres-marche`.
+
 ## Budget des joueurs (lot D, mesure avant modification)
 Film `court-start1-night` (graine 731, camera de diffusion, 22 joueurs, 120 images), `budget-joueurs.txt` et `timing.txt` :
 - Triangles par joueur : LOD0 27 124, LOD1 9 867, LOD2 3 481. Part d'ecran des seuils : `PlayerView.LodCameras`, hysteresis, mode Economie plus tot (`PlayerAppearance.UpdateLod`).

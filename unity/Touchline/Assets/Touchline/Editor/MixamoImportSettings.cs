@@ -19,7 +19,9 @@ namespace Touchline.Editor
         // À incrémenter quand les réglages changent : Unity réimporte alors les clips.
         public override uint GetVersion()=>7;
 
-        static bool Mixamo(string path)=>path.Replace('\\','/').StartsWith(Folder)&&path.EndsWith(".fbx",System.StringComparison.OrdinalIgnoreCase);
+        // Meme import pour les cycles tires de la base CMU (tools/Blender/make_walk.py), ranges a part pour leur licence.
+        const string CmuFolder="Assets/Touchline/Resources/Animations/CMU/";
+        static bool Mixamo(string path)=>(path.Replace('\\','/').StartsWith(Folder)||path.Replace('\\','/').StartsWith(CmuFolder))&&path.EndsWith(".fbx",System.StringComparison.OrdinalIgnoreCase);
 
         void OnPreprocessModel()
         {
