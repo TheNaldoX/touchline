@@ -23,6 +23,9 @@ namespace Touchline.Core
         public float lineF,lineA;                                   // hauteur moyenne du bloc défensif depuis son but (m)
         public string shots="";                                     // détail des tirs ; vidé au-delà de DataCenter.ShotDetailSeasons saisons
         public string links="";                                     // réseau de passes du club : de>vers>nombre séparés par ;
+        public string spots="";                                     // positions moyennes des deux camps (MatchInsights.EncodeSpots) ; même durée de conservation que les tirs
+        public string momentum="";                                  // pression territoriale par minute, deux caractères par minute (MatchInsights.EncodeMomentum)
+        public string heat="";                                      // chaleur par joueur du club pour ce match ; gardée pour les DataCenter.HeatDetailMatches derniers matchs
         public string Result=>FormGuide.Letter(true,gf,ga);
         public int Points=>gf>ga?3:gf==ga?1:0;
     }
@@ -44,6 +47,7 @@ namespace Touchline.Core
     public static class DataCenter
     {
         public const int ShotDetailSeasons=2,PlayerSeasonsKept=3,MaxRecords=400,MaxLinks=30;
+        public const int HeatDetailMatches=10;            // la chaleur par joueur d'un match n'est gardée que pour les dix derniers matchs (ceux du rapport d'après-match)
         public const float SetPieceWindowSeconds=12f;     // un tir est issu d'un coup de pied arrêté s'il suit la remise en jeu de moins de 12 s
         static readonly CultureInfo Inv=CultureInfo.InvariantCulture;
 
@@ -75,6 +79,7 @@ namespace Touchline.Core
             r.shots=sb.ToString();
             var top=d.links.Where(l=>d.heat.Any(h=>h.id==l.from&&h.side==0)&&d.heat.Any(h=>h.id==l.to&&h.side==0)).OrderByDescending(l=>l.count).ThenBy(l=>l.from,StringComparer.Ordinal).ThenBy(l=>l.to,StringComparer.Ordinal).Take(MaxLinks);
             r.links=string.Join(";",top.Select(l=>l.from+">"+l.to+">"+l.count.ToString(Inv)));
+            r.spots=MatchInsights.EncodeSpots(d.heat);r.momentum=MatchInsights.EncodeMomentum(d.pressure,m.SecondsPerMinute);r.heat=MatchInsights.EncodeHeat(d.heat,0);
             return r;
         }
         // Zone de pressing : u >= 0,4 dans le repère de l'équipe qui défend (les 60 % du terrain côté but adverse), soit x >= -10,5 m.
@@ -124,7 +129,8 @@ namespace Touchline.Core
         // Allège la sauvegarde : détail des tirs et réseaux limités aux dernières saisons, cumuls joueurs limités, nombre de lignes borné.
         public static void Prune(DataCenterState state,int season)
         {
-            foreach(var r in state.matches)if(r.season<season-ShotDetailSeasons+1){r.shots="";r.links="";}
+            foreach(var r in state.matches)if(r.season<season-ShotDetailSeasons+1){r.shots="";r.links="";r.spots="";r.momentum="";}
+            for(int i=0;i<state.matches.Count-HeatDetailMatches;i++)state.matches[i].heat="";
             state.players.RemoveAll(p=>p.season<season-PlayerSeasonsKept+1);
             if(state.matches.Count>MaxRecords)state.matches.RemoveRange(0,state.matches.Count-MaxRecords);
         }

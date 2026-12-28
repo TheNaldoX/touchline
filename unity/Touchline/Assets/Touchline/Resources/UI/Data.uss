@@ -88,3 +88,15 @@
 .market-compare-line { flex-shrink: 0; }
 .app .dc-page .market-compare-line > .tl-kv-label { width: 28%; min-width: 0; flex-shrink: 0; }
 .app .dc-page .market-compare-line > .market-cell { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; max-width: none; white-space: normal; -unity-text-align: middle-right; }
+
+/* Lot match : terrains, réseau de passes, momentum */
+.dc-pitch { align-self: center; }
+.map-pitch .map-shot.map-shot-picked { border-color: rgb(255,255,255); border-width: 4px; opacity: 1; }
+.dc-net-lines { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.dc-node { position: absolute; background-color: var(--tl-lime); border-width: 2px; border-color: rgb(10,16,30); }
+.dc-node.dc-node-theirs { background-color: var(--tl-orange); }
+.dc-node-name { position: absolute; font-size: 12px; color: var(--tl-text); margin: 0; padding: 0 2px; white-space: nowrap; background-color: rgba(10,16,30,0.75); border-radius: 4px; }
+.dc-stepper { flex-direction: row; flex-wrap: nowrap; align-items: center; flex-shrink: 0; margin: 4px 0; }
+.app .dc-page .dc-stepper > Button { min-height: 48px; min-width: 48px; margin: 0; padding: 0 10px; flex-shrink: 0; font-size: 14px; }
+.dc-stepper-label { flex-grow: 1; flex-shrink: 1; min-width: 0; font-size: 14px; color: var(--tl-text); white-space: normal; -unity-text-align: middle-center; margin: 0; padding: 0 4px; }
+.app .dc-page .dc-momentum { margin: 4px 0; }
