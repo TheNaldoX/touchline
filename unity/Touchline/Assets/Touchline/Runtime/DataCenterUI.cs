@@ -77,6 +77,7 @@ namespace Touchline
             float wanted=Mathf.Ceil(height*DataChartShare);
             // Posé sans lire la hauteur actuelle : un graphique neuf n’en a pas encore.
             page.Query<VisualElement>(className:"dc-chart").ForEach(c=>c.style.height=wanted);
+            float pitchWidth=Mathf.Floor(height*PitchScreenShare*105f/68f);page.Query<VisualElement>(className:"dc-pitch").ForEach(c=>c.style.maxWidth=pitchWidth);
         }
         // Carte d'un graphique : le dessin (grand si c'est le principal), sa phrase de lecture, puis sa légende.
         static VisualElement DataChartCard(VisualElement parent,string title,string name)=>SectionCard(parent,title,name:name);
@@ -219,6 +220,8 @@ namespace Touchline
             var totals=new Dictionary<(string,string),int>();
             foreach(var r in records)foreach(var l in DataCenter.ParseLinks(r.links)){var key=(l.from,l.to);totals.TryGetValue(key,out int c);totals[key]=c+l.count;}
             if(totals.Count==0){Text(card,"Le réseau de passes est conservé pour les "+DataCenter.ShotDetailSeasons+" dernières saisons.","muted");return;}
+            var net=MatchInsights.Network(MatchInsights.SeasonSpots(Career.DataState().players,dataSeason),MatchInsights.SeasonLinks(records));
+            if(net.nodes.Count>1&&net.edges.Count>0){DataNetworkPitch(card,net,"data-network-map");DataSentence(card,MatchInsights.NetworkReading(net,DataName));Text(card,"Ronds : position moyenne de la saison des "+MatchInsights.NetworkPlayers+" joueurs les plus présents. Traits : passes réussies échangées sur les matchs du filtre, d’autant plus épais qu’elles sont nombreuses.","dc-help");}
             foreach(var kv in totals.OrderByDescending(k=>k.Value).Take(8)){
                 string a=kv.Key.Item1,b=kv.Key.Item2;var pa=Database.Find(a);var pb=Database.Find(b);
                 var row=Row(card,"tl-kv");row.AddToClassList("dc-duo");var from=Button(row,pa?.name??a,()=>PlayerProfile(a,()=>Navigate("Données"),"Retour aux données"));from.AddToClassList("dc-chip");from.name="data-link-from-"+a+"-"+b;
@@ -339,6 +342,7 @@ namespace Touchline
             var notes=SectionCard(main,"Forces et faiblesses",name:"data-opp-notes");
             foreach(var t in r.strengths)Text(notes,"+ "+t);foreach(var t in r.weaknesses)Text(notes,"- "+t,"muted");
             Text(notes,"Qualités sur une échelle de 0 à 100, estimées par le staff.","dc-help");
+            DataOpponentNumbers(main,r);
             var keys=SectionCard(main,"Joueurs clés",name:"data-opp-keys");
             foreach(var p in r.keyPlayers){var id=p.id;ListItem(keys,p.name+" · "+FrenchFootballPositions.Short(p.position),p.note,()=>PlayerProfile(id,()=>Navigate("Données"),"Retour aux données"),null,null,Mathf.RoundToInt(p.rating).ToString(),ToneBlue);}
             if(r.keyPlayers.Count==0)Text(keys,"Aucun joueur clé identifié.","muted");
@@ -382,6 +386,7 @@ namespace Touchline
             int at=all.Count-1-all.IndexOf(rec);
             DataStepper("data-match",Label(rec),at,all.Count,i=>{dataMatchKey=Key(all[all.Count-1-i]);DataRestart();},Sheet);
             var shots=DataCenter.ParseShots(rec.shots);
+            if(DataMatchViews(s,rec,shots))return;
             var curveCard=DataChartCard(s,"xG cumulé au fil du match","data-post-curve");VisualElement moments=null;
             if(shots.Count==0)Text(curveCard,"Le détail des tirs de ce match n’est plus conservé (2 saisons).","muted");
             else{
