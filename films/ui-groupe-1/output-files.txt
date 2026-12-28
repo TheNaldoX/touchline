@@ -1,0 +1,14 @@
+total 2780
+drwxr-xr-x 2 root root   4096 Dec 28 20:48 .
+drwxr-xr-x 3 root root   4096 Dec 28 19:58 ..
+-rw-r--r-- 1 root root   5002 Dec 28 20:51 audit-progress.txt
+-rw-r--r-- 1 root root 319263 Dec 28 20:14 plie-cible.png
+-rw-r--r-- 1 root root 329658 Dec 28 20:07 plie-cibles.png
+-rw-r--r-- 1 root root 319877 Dec 28 20:30 plie-club-actions.png
+-rw-r--r-- 1 root root 315769 Dec 28 20:26 plie-club.png
+-rw-r--r-- 1 root root 284088 Dec 28 20:41 plie-placer-confirmation.png
+-rw-r--r-- 1 root root 289953 Dec 28 20:35 plie-placer.png
+-rw-r--r-- 1 root root 303460 Dec 28 20:20 plie-rachat-confirmation.png
+-rw-r--r-- 1 root root 304993 Dec 28 20:48 plie-recruter.png
+-rw-r--r-- 1 root root 339258 Dec 28 20:03 plie-vide.png
+-rw-r--r-- 1 root root   2690 Dec 28 20:51 progress.txt

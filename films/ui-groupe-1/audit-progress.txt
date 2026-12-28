@@ -1,0 +1,65 @@
+Groupe : trésorerie 42164235, recettes 84328471, mercato ouvert, cible Saint-Étienne prix 33726258, 6 accord(s) sur 7.
+## plie-vide · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 0 · textes 49 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · vide : contenu 86 %
+plie · vide · 10 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 5 : plie · vide : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-cibles · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 60 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « versé en fin de saison »
+   coupé « Comptabilité » x 324–428
+
+plie · cibles : contenu 86 %
+plie · cibles · 10 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 8 : plie · cibles : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-cible · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 0 · textes 79 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « versé en fin de saison »
+   coupé « Comptabilité » x 324–428
+
+plie · cible · 4 boutons
+## plie-rachat-confirmation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 0 · textes 64 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « versé en fin de saison »
+   coupé « Comptabilité » x 324–428
+
+plie · rachat-confirmation · 2 boutons
+Rachat : 33726258 € débités.
+## plie-club · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 0 · textes 61 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · club : contenu 86 %
+plie · club · 17 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 19 : plie · club : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-club-actions · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 0 · textes 65 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · club-actions : contenu 86 %
+plie · club-actions · 17 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 22 : plie · club-actions : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-placer · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 0 · textes 92 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · placer · 7 boutons
+## plie-placer-confirmation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 0 · textes 69 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · placer-confirmation · 2 boutons
+Placés : 1.
+## plie-recruter · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 0 · textes 103 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · recruter · 9 boutons

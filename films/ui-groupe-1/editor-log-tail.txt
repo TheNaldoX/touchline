@@ -1,0 +1,120 @@
+		OnDemandSchedulerStart: 0.333ms
+	PostProcessAllAssets: 27.170ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.453ms
+	UnloadStreamsBegin: 0.191ms
+	PersistCurrentRevisions: 0.111ms
+	UnloadStreamsEnd: 0.001ms
+	GenerateScriptTypeHashes: 4.265ms
+	Untracked: 768.504ms
+
+Unknown pseudo class "empty" in StyleSheet TouchlineErgo
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Debug:LogWarningFormat (UnityEngine.Object,string,object[])
+UnityEngine.UIElements.StyleComplexSelector:CachePseudoStateMasks (UnityEngine.UIElements.StyleSheet) (at /home/bokken/build/output/unity/unity/Modules/UIElements/Core/StyleSheets/StyleComplexSelector.cs:139)
+UnityEngine.UIElements.StyleSheet:SetupReferences () (at /home/bokken/build/output/unity/unity/Modules/UIElements/Core/StyleSheets/StyleSheet.cs:340)
+UnityEngine.UIElements.StyleSheet:OnEnable () (at /home/bokken/build/output/unity/unity/Modules/UIElements/Core/StyleSheets/StyleSheet.cs:210)
+UnityEngine.ResourcesAPIInternal:Load (string,System.Type)
+UnityEngine.ResourcesAPI:Load (string,System.Type) (at /home/bokken/build/output/unity/unity/Runtime/Export/Resources/Resources.bindings.cs:113)
+UnityEngine.Resources:Load (string,System.Type) (at /home/bokken/build/output/unity/unity/Runtime/Export/Resources/Resources.bindings.cs:164)
+UnityEngine.Resources:Load<UnityEngine.UIElements.StyleSheet> (string) (at /home/bokken/build/output/unity/unity/Runtime/Export/Resources/Resources.bindings.cs:159)
+Touchline.TouchlineApp:InstallPickerSheet () (at Assets/Touchline/Runtime/PickerSheetUI.cs:15)
+Touchline.TouchlineApp:Awake () (at Assets/Touchline/Runtime/TouchlineApp.cs:27)
+
+(Filename: /home/bokken/build/output/unity/unity/Modules/UIElements/Core/StyleSheets/StyleComplexSelector.cs Line: 139)
+
+Loaded scene 'Temp/__Backupscenes/0.backup'
+	Deserialize:            0.954 ms
+	Integration:            1048.181 ms
+	Integration of assets:  0.001 ms
+	Thread Wait Time:       0.028 ms
+	Total Operation Time:   1049.165 ms
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
+[Licensing::Client] Successfully resolved entitlement details
+Start Indexing on Editor startup
+ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+  at System.Collections.Generic.List`1[T].get_Item (System.Int32 index) [0x00009] in <1d26c8856bcb48938402e0be7f5cc174>:0 
+  at UnityEditor.Search.SearchDatabase+<EnumerateAll>d__83.MoveNext () [0x00106] in /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:453 
+  at System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) [0x00045] in <33953ffc026d46eb8cea4e584475e250>:0 
+  at System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) [0x00000] in <33953ffc026d46eb8cea4e584475e250>:0 
+  at UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () [0x00001] in /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:428 
+  at UnityEditor.Search.SearchInit.IndexationOnStartup () [0x0000c] in /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/SearchInit.cs:109 
+  at UnityEditor.EditorApplication.Internal_CallDelayFunctions () [0x0002c] in /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:407 
+
+(Filename: /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs Line: 453)
+
+Created GICache directory at /root/.cache/unity3d/GiCache. Took: 0.052s, timestamps: [110.215 - 110.267]
+Launched and connected shader compiler UnityShaderCompiler after 0.07 seconds
+TrimDiskCacheJob: Current cache size 0mb
+Exception: plie · vide : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+  at Touchline.Editor.CiUiScreens.GroupChecks (System.String where) [0x00401] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiGroup.cs:30 
+  at Touchline.Editor.CiUiScreens+<>c__DisplayClass68_2.<BuildGroupSteps>b__42 () [0x00020] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiGroup.cs:42 
+  at Touchline.Editor.CiUiScreens.Tick () [0x001fe] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:1280 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1281)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+(Filename: Assets/Touchline/Editor/CiUiScreens.cs Line: 1281)
+
+Exception: plie · cibles : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+  at Touchline.Editor.CiUiScreens.GroupChecks (System.String where) [0x00401] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiGroup.cs:30 
+  at Touchline.Editor.CiUiScreens+<>c__DisplayClass68_2.<BuildGroupSteps>b__42 () [0x00020] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiGroup.cs:42 
+  at Touchline.Editor.CiUiScreens.Tick () [0x001fe] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:1280 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1281)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+(Filename: Assets/Touchline/Editor/CiUiScreens.cs Line: 1281)
+
+Exception: plie · club : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+  at Touchline.Editor.CiUiScreens.GroupChecks (System.String where) [0x00401] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiGroup.cs:30 
+  at Touchline.Editor.CiUiScreens+<>c__DisplayClass68_2.<BuildGroupSteps>b__42 () [0x00020] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiGroup.cs:42 
+  at Touchline.Editor.CiUiScreens.Tick () [0x001fe] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:1280 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1281)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+(Filename: Assets/Touchline/Editor/CiUiScreens.cs Line: 1281)
+
+Exception: plie · club-actions : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+  at Touchline.Editor.CiUiScreens.GroupChecks (System.String where) [0x00401] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiGroup.cs:30 
+  at Touchline.Editor.CiUiScreens+<>c__DisplayClass68_2.<BuildGroupSteps>b__42 () [0x00020] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiGroup.cs:42 
+  at Touchline.Editor.CiUiScreens.Tick () [0x001fe] in /github/workspace/unity/Touchline/Assets/Touchline/Editor/CiUiScreens.cs:1280 
+UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+UnityEngine.DebugLogHandler:LogException(Exception, Object)
+UnityEngine.Logger:LogException(Exception, Object)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1281)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+(Filename: Assets/Touchline/Editor/CiUiScreens.cs Line: 1281)
+
