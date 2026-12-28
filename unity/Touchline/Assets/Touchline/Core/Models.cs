@@ -174,7 +174,7 @@ namespace Touchline.Core
             // position. Raising the line must compress, not translate, the block.
             const float DefensiveBandEnd=35,MidfieldBandEnd=55;
             float lineShare=Mathx.Clamp((MidfieldBandEnd-p.y)/(MidfieldBandEnd-DefensiveBandEnd),0,1);
-            var x=possession?baseX+ballX*.38f+(mentality-.5f)*MentalityDepthShift:baseX*.57f-10+(line-.45f)*LineHeightRange*lineShare+ballX*.24f+(pressHeight-.5f)*PressHeightRange*(1-lineShare)+(offsideTrap?OffsideTrapAdvance*lineShare:0);
+            var x=possession?baseX*MatchSimulation.AttackDepthScale+ballX*.38f+(mentality-.5f)*MentalityDepthShift:baseX*MatchSimulation.BlockDepthScale+MatchSimulation.BlockDepthOffset+(line-.45f)*LineHeightRange*lineShare+ballX*.24f+(pressHeight-.5f)*PressHeightRange*(1-lineShare)+(offsideTrap?OffsideTrapAdvance*lineShare:0);
             if(possession&&slot>0)x=Math.Min(x,ballX+24);
             // Board left is the player's left while facing the opposing goal.
             // Local attack is +X, whose left-hand flank is world +Z. Rotate

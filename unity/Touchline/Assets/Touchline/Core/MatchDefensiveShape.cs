@@ -3,6 +3,9 @@ namespace Touchline.Core
 {
     public sealed partial class MatchSimulation
     {
+        // Profondeur du bloc (voir docs/MATCH_REEL.md, lot 3) : part de la profondeur du poste gardee sans ballon et decalage (m), part gardee avec ballon.
+        // Historique : .57, -10 et 1.
+        public static float BlockDepthScale=.57f,BlockDepthOffset=-10f,AttackDepthScale=1f;
         Point DefensiveFocus(int side)
         {
             var b=State.ball;
