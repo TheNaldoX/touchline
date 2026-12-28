@@ -1,0 +1,306 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+ÉCHEC : 21 étape(s) en échec
+
+Groupe : trésorerie 42164235, recettes 84328471, mercato ouvert, cible Saint-Étienne prix 33726258, 6 accord(s) sur 7.
+## plie-vide · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 0 · textes 49 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · vide : contenu 86 %
+plie · vide · 10 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 5 : plie · vide : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-cibles · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 60 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « versé en fin de saison »
+   coupé « Comptabilité » x 324–428
+
+plie · cibles : contenu 86 %
+plie · cibles · 10 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 8 : plie · cibles : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-cible · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 78 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « versé en fin de saison »
+   coupé « Comptabilité » x 324–428
+
+plie · cible · 3 boutons
+## plie-rachat-confirmation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 0 · textes 64 · < 12 sp : 2 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×2 [unity-text-element.unity-label 11.0 sp] ex. « versé en fin de saison »
+   coupé « Comptabilité » x 324–428
+
+plie · rachat-confirmation · 2 boutons
+Rachat : 33726258 € débités.
+## plie-club · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 0 · textes 61 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · club : contenu 86 %
+plie · club · 17 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 19 : plie · club : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-club-actions · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 0 · textes 65 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · club-actions : contenu 86 %
+plie · club-actions · 17 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 22 : plie · club-actions : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-placer · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 0 · textes 92 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · placer · 7 boutons
+## plie-placer-confirmation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 0 · textes 69 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · placer-confirmation · 2 boutons
+Placés : 1.
+## plie-recruter · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 0 · textes 103 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · recruter · 9 boutons
+## plie-recruter-confirmation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 22 · < 48 dp : 0 · textes 72 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · recruter-confirmation · 2 boutons
+Transferts internes restants : 2.
+## plie-ceder · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 0 · textes 70 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · ceder · 1 boutons
+## plie-bilan · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 15 · < 48 dp : 0 · textes 60 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « rachetés »
+   coupé « Comptabilité » x 324–428
+
+plie · bilan : contenu 86 %
+plie · bilan · 18 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 44 : plie · bilan : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-agrandir · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 0 · textes 55 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Comptabilité » x 324–428
+
+plie · agrandir : contenu 86 %
+plie · agrandir · 18 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 47 : plie · agrandir : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## plie-cible-suivante · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 0 · textes 72 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Comptabilité » x 324–428
+
+plie · cible-suivante · 2 boutons
+## plie-apport-confirmation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 0 · textes 59 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Comptabilité » x 324–428
+
+plie · apport-confirmation · 2 boutons
+## plie-revente-confirmation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 0 · textes 59 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Comptabilité » x 324–428
+
+plie · revente-confirmation · 2 boutons
+## paysage-club · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 16 · < 48 dp : 0 · textes 31 · < 12 sp : 27 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Budget »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Ligue 2 · dans le groupe depuis 2026 »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Votre groupe »
+   petit texte ×4 [unity-text-element.unity-label 8.3 sp] ex. « rachetés »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Valeur de revente »
+
+paysage · club : contenu 85 %
+paysage · club · 18 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 65 : paysage · club : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## paysage-club-actions · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 0 · textes 31 · < 12 sp : 30 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×11 [unity-text-element.unity-button 11.3 sp] ex. « Budget »
+   petit texte ×4 [unity-text-element.unity-label 10.5 sp] ex. « -140 768 € »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « Frais de structure »
+
+paysage · club-actions : contenu 85 %
+paysage · club-actions · 18 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 68 : paysage · club-actions : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## paysage-placer · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 0 · textes 54 · < 12 sp : 47 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×12 [unity-text-element.unity-button 11.3 sp] ex. « Budget »
+   petit texte ×10 [unity-text-element.unity-label 10.5 sp] ex. « -140 768 € »
+   petit texte ×22 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « Frais de structure »
+
+paysage · placer · 7 boutons
+## paysage-bilan · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 17 · < 48 dp : 0 · textes 36 · < 12 sp : 34 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Budget »
+   petit texte ×9 [unity-text-element.unity-label 10.5 sp] ex. « 26,38 M€ »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×8 [unity-text-element.unity-label 9.8 sp] ex. « Valeur de revente »
+
+paysage · bilan : contenu 85 %
+paysage · bilan · 18 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 76 : paysage · bilan : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## paysage-agrandir · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 23 · < 48 dp : 0 · textes 35 · < 12 sp : 31 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×9 [unity-text-element.unity-button 11.3 sp] ex. « Budget »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Clubs dont les recettes ne dépassent pas la moi… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Agrandir le groupe »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · agrandir : contenu 85 %
+paysage · agrandir · 18 boutons · texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 79 : paysage · agrandir : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## paysage-cible-suivante · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 25 · < 48 dp : 0 · textes 52 · < 12 sp : 47 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×11 [unity-text-element.unity-button 11.3 sp] ex. « Budget »
+   petit texte ×12 [unity-text-element.unity-label 10.5 sp] ex. « Clubs dont les recettes ne dépassent pas la moi… »
+   petit texte ×3 [unity-text-element.unity-label 11.3 sp] ex. « Agrandir le groupe »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 9.8 sp] ex. « Recettes annuelles »
+
+paysage · cible-suivante · 2 boutons
+## paysage-revente-confirmation · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 25 · < 48 dp : 0 · textes 39 · < 12 sp : 33 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×11 [unity-text-element.unity-button 11.3 sp] ex. « Budget »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Clubs dont les recettes ne dépassent pas la moi… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Agrandir le groupe »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · revente-confirmation · 2 boutons
+## deplie-club · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 8 · textes 60 · < 12 sp : 4 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Mon pays » 100×47 dp
+   petit bouton ×1 « Étranger » 91×47 dp
+   petit bouton ×1 « Tous » 64×47 dp
+   petit texte ×4 [unity-text-element.unity-label 11.1 sp] ex. « rachetés »
+
+deplie · club : contenu 90 %
+deplie · club · 18 boutons · cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 93 : deplie · club : cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## deplie-club-actions · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 28 · < 48 dp : 5 · textes 73 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+
+deplie · club-actions : contenu 90 %
+deplie · club-actions · 18 boutons · cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 96 : deplie · club-actions : cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## deplie-placer · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 35 · < 48 dp : 6 · textes 100 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+
+deplie · placer · 7 boutons · cible Fermer 85x44
+ERREUR étape 99 : deplie · placer : cible Fermer 85x44
+## deplie-recruter · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 33 · < 48 dp : 6 · textes 92 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+
+deplie · recruter · 5 boutons · cible Fermer 85x44
+ERREUR étape 103 : deplie · recruter : cible Fermer 85x44
+## deplie-ceder · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 29 · < 48 dp : 6 · textes 77 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+
+deplie · ceder · 1 boutons · cible Fermer 85x44
+ERREUR étape 107 : deplie · ceder : cible Fermer 85x44
+## deplie-bilan · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 25 · < 48 dp : 5 · textes 77 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+
+deplie · bilan : contenu 90 %
+deplie · bilan · 18 boutons · cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 112 : deplie · bilan : cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## deplie-agrandir · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 25 · < 48 dp : 5 · textes 77 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+
+deplie · agrandir : contenu 90 %
+deplie · agrandir · 18 boutons · cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 115 : deplie · agrandir : cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+## deplie-cible-suivante · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 27 · < 48 dp : 6 · textes 94 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+
+deplie · cible-suivante · 2 boutons · cible Fermer 85x44
+ERREUR étape 118 : deplie · cible-suivante : cible Fermer 85x44
+## deplie-apport-confirmation · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 27 · < 48 dp : 7 · textes 81 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit bouton ×1 « Confirmer » 747×45 dp
+
+deplie · apport-confirmation · 2 boutons · cible Fermer 85x44 ; cible Confirmer 741x44
+ERREUR étape 122 : deplie · apport-confirmation : cible Fermer 85x44 ; cible Confirmer 741x44
+## deplie-revente-confirmation · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 27 · < 48 dp : 7 · textes 81 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit bouton ×1 « Confirmer » 747×45 dp
+
+deplie · revente-confirmation · 2 boutons · cible Fermer 85x44 ; cible Confirmer 741x44
+ERREUR étape 126 : deplie · revente-confirmation : cible Fermer 85x44 ; cible Confirmer 741x44
+Revente : 26383212 € encaissés.
+## deplie-apres-revente · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 24 · < 48 dp : 5 · textes 55 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+
+deplie · apres-revente : contenu 90 %
+deplie · apres-revente · 12 boutons · cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+ERREUR étape 130 : deplie · apres-revente : cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe

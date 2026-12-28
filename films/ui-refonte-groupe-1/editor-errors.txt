@@ -1,0 +1,150 @@
+213:			LogAssemblyErrors (0ms)
+256:[ScriptCompilation] Requested script compilation because: Assembly Definition File(s) changed
+257:[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+279:Starting: /opt/unity/Editor/Data/netcorerun/netcorerun "/opt/unity/Editor/Data/Tools/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/2400b0aE.dag.json" "Library/Bee/2400b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+349:[ 64/194    0s] MovedFromExtractor Library/Bee/artifacts/mvdfrm/UnityEditor.ShaderCompilationModule.dll_DF5B79229DBB99F4.mvfrm
+556:Start importing Packages/com.unity.modules.ui/package.ModuleCompilationTrigger using Guid(51fa60bb2bd1e5bc74e8cc95a7bfd5b7) (DefaultImporter) -> (artifact id: '237e32f9541121b786ca4b06eace0dfe') in 0.000759026 seconds
+557:Start importing Packages/com.unity.modules.hierarchycore/package.ModuleCompilationTrigger using Guid(d104359075a97392b803d3d5aebc77f7) (DefaultImporter) -> (artifact id: '5f087c93c58d9b1c35f89c539ed3a98d') in 0.000671063 seconds
+558:Start importing Packages/com.unity.modules.ai/package.ModuleCompilationTrigger using Guid(e2d09a26ce46dc617b54e49a534ace20) (DefaultImporter) -> (artifact id: 'a71f1fd08e4e9bf1ecd2d64209645034') in 0.000618224 seconds
+559:Start importing Packages/com.unity.modules.imageconversion/package.ModuleCompilationTrigger using Guid(830a36a23cf3ab1e61fa47940a6dc35e) (DefaultImporter) -> (artifact id: 'ee0f0c801f95c19382d8b454dc7586e1') in 0.000547772 seconds
+560:Start importing Packages/com.unity.modules.jsonserialize/package.ModuleCompilationTrigger using Guid(e6a135e3ea9cb46795d1b0e05ac3e1e5) (DefaultImporter) -> (artifact id: '8d26f1c211bce77f7cf17eccccd57b0d') in 0.000615048 seconds
+561:Start importing Packages/com.unity.modules.accessibility/package.ModuleCompilationTrigger using Guid(4745d06d5a7ca576dcf9e5e67b417652) (DefaultImporter) -> (artifact id: 'ae9e01646ac31a09b3de296582cd6de0') in 0.000677735 seconds
+562:Start importing Packages/com.unity.modules.adaptiveperformance/package.ModuleCompilationTrigger using Guid(1af35a910338381f753e8a985eb5daab) (DefaultImporter) -> (artifact id: '867fce9a42b816ffb5ac55f16cf2007e') in 0.000586534 seconds
+563:Start importing Packages/com.unity.modules.uielements/package.ModuleCompilationTrigger using Guid(8a752aaaadd2410dd9a84e01c1bace9f) (DefaultImporter) -> (artifact id: 'ae37e7f0f1483578fc0d8d28fd17e0e2') in 0.000641567 seconds
+564:Start importing Packages/com.unity.modules.vectorgraphics/package.ModuleCompilationTrigger using Guid(3cc1ebf2abb7fef6871ad48f499b6e21) (DefaultImporter) -> (artifact id: '51ba5d987381c742b47376b47674c513') in 0.000577848 seconds
+565:Start importing Packages/com.unity.modules.physics/package.ModuleCompilationTrigger using Guid(5c1ee4056d0ac7ad3c5a16597fcaa38a) (DefaultImporter) -> (artifact id: '288b7a03d6481d4e92cee0ae908758ad') in 0.000610199 seconds
+566:Start importing Packages/com.unity.modules.subsystems/package.ModuleCompilationTrigger using Guid(8d4bc6bfa28760b29f13174d6b6ea710) (DefaultImporter) -> (artifact id: '86683c86d6892e456463f75256ee724d') in 0.000620087 seconds
+567:Start importing Packages/com.unity.modules.imgui/package.ModuleCompilationTrigger using Guid(be13c398521e3c1ad21fb9da30ab2ab6) (DefaultImporter) -> (artifact id: 'ea0574aa05344c7e80357502346d73fc') in 0.000705958 seconds
+596:			LogAssemblyErrors (0ms)
+680:Start importing Packages/com.unity.ai.navigation/ValidationExceptions.json using Guid(203bedb65db239c4aa5d9cf073cd3b73) (TextScriptImporter) -> (artifact id: 'b0adf71f88467c8339d665a36ccdf3e8') in 0.001562576 seconds
+868:-executeMethod
+1038:			LogAssemblyErrors (0ms)
+1118:[ScriptCompilation] Requested script compilation because: Assetdatabase observed changes in script compilation related files
+1138:Starting: /opt/unity/Editor/Data/netcorerun/netcorerun "/opt/unity/Editor/Data/Tools/BuildPipeline/ScriptCompilationBuildProgram.exe" "Library/Bee/1300b0aE.dag.json" "Library/Bee/1300b0aE-inputdata.json" "Library/Bee/buildprogram0.traceevents"
+1335:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+1345:Assets/Touchline/Tests/EditMode/SquadSyncTests.cs(15,40): warning CS0219: The variable 'n' is assigned but its value is never used
+1400:			LogAssemblyErrors (0ms)
+1998:UnityEditor.UIElements.StyleSheets.StyleSheetImporterImpl:ImportParserStyleSheet (UnityEngine.UIElements.StyleSheet,ExCSS.Stylesheet,System.Collections.Generic.List`1<ExCSS.TokenizerError>) (at /home/bokken/build/output/unity/unity/Editor/Mono/UIElements/StyleSheets/StyleSheetImporterImpl.cs:1088)
+2022:UnityEngine.Rendering.RenderPipelineGlobalSettingsUtils:TryEnsure<UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings, UnityEngine.Rendering.Universal.UniversalRenderPipeline> (UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings&,string,bool,System.Exception&) (at ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs:126)
+2143:TOUCHLINE_CONFIGURATION_OK
+2201:			LogAssemblyErrors (0ms)
+2285:ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+2300:Exception: plie · vide : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2304:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2305:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2306:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2307:UnityEngine.Logger:LogException(Exception, Object)
+2308:UnityEngine.Debug:LogException(Exception)
+2314:Exception: plie · cibles : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2318:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2319:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2320:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2321:UnityEngine.Logger:LogException(Exception, Object)
+2322:UnityEngine.Debug:LogException(Exception)
+2328:Exception: plie · club : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2332:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2333:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2334:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2335:UnityEngine.Logger:LogException(Exception, Object)
+2336:UnityEngine.Debug:LogException(Exception)
+2342:Exception: plie · club-actions : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2346:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2347:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2348:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2349:UnityEngine.Logger:LogException(Exception, Object)
+2350:UnityEngine.Debug:LogException(Exception)
+2356:Exception: plie · bilan : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2360:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2361:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2362:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2363:UnityEngine.Logger:LogException(Exception, Object)
+2364:UnityEngine.Debug:LogException(Exception)
+2370:Exception: plie · agrandir : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2374:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2375:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2376:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2377:UnityEngine.Logger:LogException(Exception, Object)
+2378:UnityEngine.Debug:LogException(Exception)
+2384:Exception: paysage · club : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2388:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2389:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2390:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2391:UnityEngine.Logger:LogException(Exception, Object)
+2392:UnityEngine.Debug:LogException(Exception)
+2398:Exception: paysage · club-actions : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2402:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2403:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2404:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2405:UnityEngine.Logger:LogException(Exception, Object)
+2406:UnityEngine.Debug:LogException(Exception)
+2412:Exception: paysage · bilan : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2416:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2417:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2418:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2419:UnityEngine.Logger:LogException(Exception, Object)
+2420:UnityEngine.Debug:LogException(Exception)
+2426:Exception: paysage · agrandir : texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2430:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2431:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2432:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2433:UnityEngine.Logger:LogException(Exception, Object)
+2434:UnityEngine.Debug:LogException(Exception)
+2440:Exception: deplie · club : cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2444:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2445:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2446:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2447:UnityEngine.Logger:LogException(Exception, Object)
+2448:UnityEngine.Debug:LogException(Exception)
+2454:Exception: deplie · club-actions : cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2458:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2459:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2460:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2461:UnityEngine.Logger:LogException(Exception, Object)
+2462:UnityEngine.Debug:LogException(Exception)
+2468:Exception: deplie · placer : cible Fermer 85x44
+2472:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2473:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2474:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2475:UnityEngine.Logger:LogException(Exception, Object)
+2476:UnityEngine.Debug:LogException(Exception)
+2482:Exception: deplie · recruter : cible Fermer 85x44
+2486:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2487:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2488:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2489:UnityEngine.Logger:LogException(Exception, Object)
+2490:UnityEngine.Debug:LogException(Exception)
+2496:Exception: deplie · ceder : cible Fermer 85x44
+2500:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2501:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2502:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2503:UnityEngine.Logger:LogException(Exception, Object)
+2504:UnityEngine.Debug:LogException(Exception)
+2510:Exception: deplie · bilan : cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2514:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2515:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2516:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2517:UnityEngine.Logger:LogException(Exception, Object)
+2518:UnityEngine.Debug:LogException(Exception)
+2524:Exception: deplie · agrandir : cible group-scope-Mon pays 99x47 ; cible group-scope-Étranger 91x47 ; cible group-scope-Tous 64x47 ; texte sous 12 : rachetés ; texte sous 12 : affiliés ; texte sous 12 : versé en fin de saison ; texte sous 12 : dans le groupe
+2528:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2529:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2530:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2531:UnityEngine.Logger:LogException(Exception, Object)
+2532:UnityEngine.Debug:LogException(Exception)
+2538:Exception: deplie · cible-suivante : cible Fermer 85x44
+2542:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2543:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2544:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2545:UnityEngine.Logger:LogException(Exception, Object)
+2546:UnityEngine.Debug:LogException(Exception)
+2552:Exception: deplie · apport-confirmation : cible Fermer 85x44 ; cible Confirmer 741x44
+2556:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2557:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2558:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2559:UnityEngine.Logger:LogException(Exception, Object)
+2560:UnityEngine.Debug:LogException(Exception)
+2566:Exception: deplie · revente-confirmation : cible Fermer 85x44 ; cible Confirmer 741x44
+2570:UnityEngine.DebugLogHandler:Internal_LogException_Injected(Exception, IntPtr)
+2571:UnityEngine.DebugLogHandler:Internal_LogException(Exception, Object)
+2572:UnityEngine.DebugLogHandler:LogException(Exception, Object)
+2573:UnityEngine.Logger:LogException(Exception, Object)
