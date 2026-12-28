@@ -47,6 +47,9 @@ namespace Touchline.Editor
                 var lastRoot=new Vector3[22];var lastYaw=new float[22];var lastFeet=new Vector3[44];var known=new bool[22];var lastAction=new string[22];var strikes=new Strike[22];var pump=new Pump[22];
                 var lastBall=Vector3.zero;bool ballKnown=false;string lastPhase=m.phase;float kickoffTurn=0,diveMin=99;int diver=-1,diveSequence=-1;string diveKind="";bool wasCeremony=false;
                 for(int i=0;i<22;i++)pump[i]=new Pump();
+                // Transitions entre clips : variation de vitesse angulaire (°/s d'une image a la suivante) des cuisses, des bras et du buste dans le repere du joueur.
+                // Une pose qui saute a un changement de geste donne un pic ; classe par transition (geste precedent > geste) pendant TransitionWindow, sinon « hors transition ».
+                var jointRotation=new Quaternion[22*JointBones.Length];var jointSpeed=new float[22*JointBones.Length];var jointKnown=new int[22];var transitionLeft=new int[22];var transitionKey=new string[22];var jointClip=new string[22];
                 while(!m.finished&&watch.Elapsed.TotalMinutes<WallMinutes){
                     if(m.halfTime){sim.ResumeHalf();for(int k=0;k<22;k++)known[k]=false;ballKnown=false;}
                     arena.Paused=false;long cpuStart=System.Diagnostics.Stopwatch.GetTimestamp();arena.RenderFrame(Dt);frameCpuMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-cpuStart)*1000.0/System.Diagnostics.Stopwatch.Frequency;frames++;
@@ -86,6 +89,25 @@ namespace Touchline.Editor
                                 if(strike.frames>=3)strikes[k]=null;
                             }
                         }
+                        {
+                            string jt_clipNow=v.MecanimGestureClip??a.action;
+                            if(jointKnown[k]>0&&jt_clipNow!=jointClip[k]){transitionKey[k]=Short(jointClip[k])+" > "+Short(jt_clipNow);transitionLeft[k]=TransitionWindow;}
+                            if(!known[k])jointKnown[k]=0;
+                            float jt_jolt=0;string jt_worst="";var jt_inverse=Quaternion.Inverse(v.transform.rotation);
+                            for(int jt_j=0;jt_j<JointBones.Length;jt_j++){
+                                var jt_bone=v.Bone(JointBones[jt_j]);if(jt_bone==null)continue;var jt_rotation=jt_inverse*jt_bone.rotation;int jt_index=k*JointBones.Length+jt_j;
+                                if(jointKnown[k]>=1){float jt_angular=Quaternion.Angle(jointRotation[jt_index],jt_rotation)/Dt;if(jointKnown[k]>=2){float jt_change=Mathf.Abs(jt_angular-jointSpeed[jt_index]);if(jt_change>jt_jolt){jt_jolt=jt_change;jt_worst=JointBones[jt_j];}}jointSpeed[jt_index]=jt_angular;}
+                                jointRotation[jt_index]=jt_rotation;
+                            }
+                            if(jointKnown[k]>=2&&open){
+                                bool jt_inTransition=transitionLeft[k]>0;
+                                Value("à-coup articulaire (°/s par image), "+(jt_inTransition?"transition "+transitionKey[k]:"hors transition "+Short(jt_clipNow)),jt_jolt);
+                                Value("à-coup articulaire (°/s par image), "+(jt_inTransition?"toutes transitions":"hors transition"),jt_jolt);
+                                if(jt_inTransition&&jt_jolt>JointJoltAlert)Hit("à-coup articulaire en transition (> "+JointJoltAlert+" °/s par image)",At(k)+FormattableString.Invariant($" {transitionKey[k]} {jt_worst} {jt_jolt:0} °/s"));
+                            }
+                            if(transitionLeft[k]>0)transitionLeft[k]--;
+                            jointKnown[k]=Mathf.Min(2,jointKnown[k]+1);jointClip[k]=jt_clipNow;
+                        }
                         lastRoot[k]=p;lastYaw[k]=yaw;lastFeet[k*2]=left;lastFeet[k*2+1]=right;known[k]=true;
                     }
                     // Coup d'envoi : angle entre le corps du tireur et sa passe à l'image où le geste commence.
@@ -111,6 +133,10 @@ namespace Touchline.Editor
                 File.WriteAllText(Path.Combine(output,"audit.txt"),report.ToString());Debug.Log("TOUCHLINE_AUDIT_OK");EditorApplication.Exit(0);
             }catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
         }
+        static readonly string[] JointBones={"upperleg01.L","upperleg01.R","upperarm01.L","upperarm01.R","spine02"};
+        const int TransitionWindow=9;        // images (0,3 s) apres un changement de geste
+        const float JointJoltAlert=1500;     // °/s d'une image a la suivante
+        static string Short(string clip)=>clip==null?"?":clip.Replace(" (miroir)","");
         static float HandDistance(PlayerView v,Vector3 ball){float d=99;foreach(var n in new[]{"wrist.L","wrist.R"}){var bone=v.Bone(n);if(bone!=null)d=Mathf.Min(d,Vector3.Distance(bone.position,ball));}return d;}
         static float BodyDistance(PlayerView v,Vector3 ball){float d=HandDistance(v,ball);foreach(var n in new[]{"head","spine01","spine02","foot.L","foot.R","lowerleg01.L","lowerleg01.R","lowerarm01.L","lowerarm01.R"}){var bone=v.Bone(n);if(bone!=null)d=Mathf.Min(d,Vector3.Distance(bone.position,ball));}return d;}
     }
