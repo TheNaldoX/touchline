@@ -34,6 +34,7 @@ namespace Touchline.Core
         public const float DribbleEngageRange=1.6f;     // m : adversaire devant le porteur, assez proche pour qu'il ait à l'éliminer
         public const float DribbleBeatenMargin=1.2f;    // m : l'adversaire est éliminé quand le porteur l'a dépassé d'autant
         public const float DribbleLoseRange=5f;         // m : au-delà, le duel est abandonné
+        public const int MomentumMinutes=90;            // une case par minute de match (0 à 89 ; la 90e compte avec la 89e)
         [NonSerialized] string carrier;[NonSerialized] List<string> faced;
 
         public int tick;
@@ -41,6 +42,8 @@ namespace Touchline.Core
         public List<PassLink> links=new List<PassLink>();
         public List<SetPieceMark> marks=new List<SetPieceMark>();
         public int[] passesDone=new int[2],progressivePasses=new int[2],finalThirdPasses=new int[2],ownZonePasses=new int[2];
+        // Pression territoriale : pas de .1 s, par camp puis par minute, pendant lesquels le camp qui a touché le ballon en dernier l'a dans le dernier tiers adverse (ballon en jeu).
+        public int[] pressure=new int[2*MomentumMinutes];
         public string lastOwner,lastPhase;public int lastSide=-1;public float lastOwnerClock=-100;public Point ownedAt;
 
         public static int Direction(MatchState s,int side)=>(side==0?1:-1)*(s.period==2?-1:1);
@@ -85,6 +88,10 @@ namespace Touchline.Core
                 lastOwnerClock=s.clock;ownedAt=s.ball.position;
             }
             TrackDribbles(s,owner);
+            if(lastSide>=0&&lastSide<2&&s.restart<=0&&!s.halfTime&&!s.finished&&s.ball.position.x*Direction(s,lastSide)>=FinalThirdFromGoal){
+                if(pressure==null||pressure.Length!=2*MomentumMinutes)pressure=new int[2*MomentumMinutes];   // match repris d'une ancienne sauvegarde
+                pressure[lastSide*MomentumMinutes+Math.Min(MomentumMinutes-1,s.MinuteAt(s.clock))]++;
+            }
             // Positions : un relevé par seconde, ballon en jeu seulement.
             if(tick%SampleEveryTicks==0&&s.restart<=0&&!s.halfTime&&!s.finished){
                 foreach(var a in s.actors){
