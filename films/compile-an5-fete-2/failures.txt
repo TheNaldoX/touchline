@@ -1,0 +1,7 @@
+# 2 tests en échec
+## Touchline.Tests.WalkingCelebrationTests.WalkingScorerRaisesAFistAndKeepsWalking(30)
+  msg: The walker keeps its locomotion: no full-body gesture Expected: null But was: "Victory"
+  at: at Touchline.Tests.WalkingCelebrationTests.WalkingScorerRaisesAFistAndKeepsWalking (System.Int32 fps) [0x0014d] @EditMode/WalkingCelebrationTests.cs:24
+## Touchline.Tests.WalkingCelebrationTests.WalkingScorerRaisesAFistAndKeepsWalking(60)
+  msg: The walker keeps its locomotion: no full-body gesture Expected: null But was: "Victory"
+  at: at Touchline.Tests.WalkingCelebrationTests.WalkingScorerRaisesAFistAndKeepsWalking (System.Int32 fps) [0x0014d] @EditMode/WalkingCelebrationTests.cs:24
