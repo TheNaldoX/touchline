@@ -13,7 +13,7 @@ namespace Touchline.Editor
         const int ScoutRounds=10;
         static void SeedScout()
         {
-            var c=App.Career;var played=new Dictionary<string,int>();
+            var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var played=new Dictionary<string,int>();
             foreach(var f in c.world.fixtures.Where(f=>!f.played&&!f.knockout&&f.league!="friendly").OrderBy(f=>f.day).ToList()){
                 played.TryGetValue(f.home,out int h);played.TryGetValue(f.away,out int a);if(h>=ScoutRounds||a>=ScoutRounds)continue;
                 played[f.home]=h+1;played[f.away]=a+1;c.SimulateFixture(App.Database,f);
@@ -27,7 +27,8 @@ namespace Touchline.Editor
                 var e=Root.Q(name);if(e==null){problems.Add("absent : "+name);continue;}
                 if(e.worldBound.width<200||e.worldBound.xMax>screen.xMax+1||e.worldBound.xMin<screen.xMin-1)problems.Add(name+" coupé ou trop étroit ("+e.worldBound+")");
             }
-            foreach(var b in Root.Q("data-workspace").Query<Button>().ToList().Where(Visible))if(b.worldBound.height>0&&b.worldBound.height<47.5f)problems.Add("cible "+(b.name??b.text)+" "+b.worldBound.height.ToString("0"));
+            var zone=Root.Q("data-workspace");if(zone==null)throw new Exception(where+" : Centre des données non affiché");
+            foreach(var b in zone.Query<Button>().ToList().Where(Visible))if(b.worldBound.height>0&&b.worldBound.height<47.5f)problems.Add("cible "+(b.name??b.text)+" "+b.worldBound.height.ToString("0"));
             if(problems.Count>0)throw new Exception(where+" : "+string.Join(" ; ",problems.Take(8)));
         }
         static List<Action> BuildScoutSteps()
