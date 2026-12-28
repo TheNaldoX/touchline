@@ -1,0 +1,137 @@
+Joueurs suivis : 13553
+Mérité : 166 matchs suivis sur 166, club 13e réel, 7e mérité, 10 pts contre 13.1 mérités.
+Projection : 223 matchs restants, 1000 simulations, Europe 4 places, relégation 2, montée 0 ; club : titre 0.000, Europe 0.068, relégation 0.024, 44.5 pts.
+Projection : somme des titres 1.000.
+Blessures : 5 matchs sur 160 jours, échantillon 10 matchs, 0.89 blessures estimées, risque maximal 8.3 %.
+## plie-merite · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 0 · textes 50 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Mérité : contenu 86 %
+plie · Mérité · titre : Vous êtes 13e ; vos occasions valaient la 7e place
+plie · Mérité · lignes : 18
+## plie-merite-deserved · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 30 · < 48 dp : 0 · textes 56 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-merite-deserved-help · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 0 · textes 40 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-projections · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 0 · textes 45 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Projections : contenu 86 %
+plie · Projections · titre : Titre <1 % · Europe 9 % · relégation 2 %
+plie · Projections · lignes : 18
+## plie-projections-projection · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 30 · < 48 dp : 0 · textes 49 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-projections-projection-help · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 25 · < 48 dp : 0 · textes 34 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-blessures · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 49 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Blessures : contenu 86 %
+plie · Blessures · titre : 2 joueurs dépassent 8 % de risque sur vos 5 prochains matchs (160 jours)
+plie · Blessures · lignes : 24
+## plie-blessures-injury · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 0 · textes 54 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-blessures-injury-help · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## paysage-merite · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 0 · textes 36 · < 12 sp : 35 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×4 [unity-text-element.unity-label 10.5 sp] ex. « 1er · Paris Saint-Germain »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Classement selon les buts attendus »
+   petit texte ×15 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Mérité : contenu 85 %
+paysage · Mérité · titre : Vous êtes 13e ; vos occasions valaient la 7e place
+paysage · Mérité · lignes : 18
+ERREUR étape 39 : paysage · Mérité : season-deserved-stats coupé ou trop étroit ((x:104.13, y:78.22, width:0.00, height:0.00))
+## paysage-merite-deserved · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 30 · < 48 dp : 0 · textes 40 · < 12 sp : 39 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « 1er · Paris Saint-Germain »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Classement selon les buts attendus »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+## paysage-merite-deserved-help · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 26 · < 48 dp : 0 · textes 36 · < 12 sp : 36 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×4 [unity-text-element.unity-label 10.5 sp] ex. « 15e · Le Havre AC »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « D’où viennent ces chiffres »
+   petit texte ×16 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « Pastille : places gagnées (+) ou perdues (-) au… »
+
+## paysage-projections · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 0 · textes 32 · < 12 sp : 31 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×4 [unity-text-element.unity-label 10.5 sp] ex. « 1er · Paris Saint-Germain · 24 pts »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Estimation pour chaque club »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Projections : contenu 85 %
+paysage · Projections · titre : Titre <1 % · Europe 9 % · relégation 2 %
+paysage · Projections · lignes : 18
+ERREUR étape 50 : paysage · Projections : season-projection-stats coupé ou trop étroit ((x:104.13, y:78.22, width:0.00, height:0.00))
+## paysage-projections-projection · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 30 · < 48 dp : 0 · textes 35 · < 12 sp : 34 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « 1er · Paris Saint-Germain · 24 pts »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Estimation pour chaque club »
+   petit texte ×13 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+## paysage-projections-projection-help · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 26 · < 48 dp : 0 · textes 31 · < 12 sp : 31 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « 16e · AJ Auxerre · 7 pts »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Comment lire ces estimations »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « Ordre du classement actuel. Rangs extrêmes : le… »
+
+## paysage-blessures · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 0 · textes 40 · < 12 sp : 35 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×4 [unity-text-element.unity-label 10.5 sp] ex. « Geoffrey Kondogbia · MIL »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Risque de blessure en match, par joueur »
+   petit texte ×15 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Blessures : contenu 85 %
+paysage · Blessures · titre : 2 joueurs dépassent 8 % de risque sur vos 5 prochains matchs (160 jours)
+paysage · Blessures · lignes : 24
+ERREUR étape 61 : paysage · Blessures : season-injury-stats coupé ou trop étroit ((x:104.13, y:78.22, width:0.00, height:0.00))
+## paysage-blessures-injury · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 30 · < 48 dp : 0 · textes 45 · < 12 sp : 39 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Geoffrey Kondogbia · MIL »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Risque de blessure en match, par joueur »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+## paysage-blessures-injury-help · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 25 · < 48 dp : 0 · textes 37 · < 12 sp : 34 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Jelle Van Neck · GB »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Comment lire ce risque »
+   petit texte ×14 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 9.8 sp] ex. « Pastille : risque estimé de se blesser en match… »
+
+## paysage-onglet-saison · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 25 · < 48 dp : 0 · textes 37 · < 12 sp : 34 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×11 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Jelle Van Neck · GB »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Comment lire ce risque »
+   petit texte ×14 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 9.8 sp] ex. « Pastille : risque estimé de se blesser en match… »
+
