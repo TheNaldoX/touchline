@@ -56,7 +56,10 @@ Constat (film `an4-base-controle`, image 33) : en course, le ballon est souvent 
 - Audit d'un match entier (`film/audit-an5-base` contre `film/audit-an5-ctl`, graine 731, memes trajectoires, memes images de controle) :
 | | avant | apres |
 |---|---|---|
-| glissement du pied au sol pendant un controle du pied, moyenne / p95 / max (m/s) | 1,16 / 4,85 / 25,84 | 0,33 / 2,12 / 14,08 |
-| pied cote ballon en course, deplacement par image, p95 / max (m) | 0,51 / 1,05 | 0,37 / 0,64 |
-| pied cote ballon a l'arret, deplacement par image, p95 / max (m) | 0,53 / 1,04 | 0,23 / 0,82 |
-| pied oppose en course, glissement p95 (m/s) | 3,97 | 1,37 |
+| pied cote ballon en course, deplacement par image, p95 / max (m) | 0,51 / 1,05 | 0,37 / 0,69 |
+| pied cote ballon a l'arret, deplacement par image, p95 / max (m) | 0,53 / 1,04 | 0,28 / 0,82 |
+| glissement du pied au sol pendant un controle du pied, moyenne / p95 / max (m/s) | 1,16 / 4,85 / 25,84 | 1,03 / 4,59 / 16,13 |
+| pied oppose a l'arret, glissement p95 (m/s) | 2,31 | 1,55 |
+| pied oppose en course, glissement p95 (m/s) | 3,97 | 3,91 |
+Les sauts d'une image disparaissent ; le p95 du glissement au sol bouge peu (4,85 puis 4,59 m/s) : le pied rejoint toujours le ballon en 0,12 s et en revient en 0,11 s, au ras du sol. Pour le baisser il faudrait connaitre le controle plus tot (anticipation du vol du ballon, comme `BodyReceptionAnticipation` pour la poitrine et la cuisse). Non tente.
+- Un premier essai affichait p95 2,12 m/s : faux gain, la portee progressive etait mal ecrite (`Mathf.SmoothStep(a,b,t)` interpole entre a et b) et le pied n'allait plus au ballon au-dela de 0,4 m ; huit tests de `FullBodyMotionTests` l'ont montre. Corrige ; 3596 tests, 0 echec (`compile-an5-ctl-5`).
