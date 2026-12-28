@@ -11,6 +11,8 @@ namespace Touchline.Editor
     public static partial class CiUiScreens
     {
         const int ScoutRounds=10;
+        // Trois images par étape : à douze, le rendu logiciel dépassait le délai global avant la fin du film.
+        static bool FocusedScout=>System.IO.Path.GetFileName(Output).StartsWith("ui-scout",StringComparison.Ordinal);
         static void SeedScout()
         {
             var c=App.Career;c.EnsureWorld(App.Database);c.PrepareLineup(App.Database);var played=new Dictionary<string,int>();

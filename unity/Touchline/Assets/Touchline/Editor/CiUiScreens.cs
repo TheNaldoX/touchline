@@ -1268,7 +1268,7 @@ namespace Touchline.Editor
             SyncGpu();
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
             if(now-startedAt>(IsAudit?6900:RefonteFilm?RefonteTimeoutSeconds:RunTimeoutSeconds)){Finish("délai dépassé à l'étape "+stage);return;}
-            if(++frames<(IsAudit?FocusedStepFrames:RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedFold||FocusedMatchBugs?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
+            if(++frames<(IsAudit?FocusedStepFrames:RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedFold||FocusedMatchBugs||FocusedScout?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
             steps??=BuildSteps();
             if(stage<0)stage=0;
             if(stage>=steps.Count){Finish(failures==0?null:failures+" étape(s) en échec");return;}
