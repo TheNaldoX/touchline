@@ -402,6 +402,7 @@ namespace Touchline
             // standing anchors; release them only as cushioning actually starts.
             bool contactSupports=actor.action=="slide"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel||MatchSimulation.IsBodyControl(actor)&&remaining<MatchSimulation.BodyControlDuration(actor.actionKind)-.00001f;
             footContactOwned=!reset&&(contactSupports||capturedContactSupports);footHandoffEntry=!reset&&contactSupports&&!capturedContactSupports&&actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel;
+            {bool rigLeft=HumanSidesSwapped?!leftFootedNow:leftFootedNow;strikeSupportHeld=actor.action=="kick"&&.64f-remaining<StrikeSupportHold?System.Array.IndexOf(Sides,rigLeft?"R":"L"):-1;}
             MecanimFootLock(dt,reset||contactSupports||capturedContactSupports);
             capturedContactSupports=contactSupports;
             MecanimStandingSupport(actor,poseSpeed,dt,reset);
@@ -645,6 +646,8 @@ namespace Touchline
         // Un pied posé trop loin de sa place dans la pose (corps qui pivote pendant un
         // contrôle, clip qui piétine sur place) ne glisse pas pour la rejoindre : il se
         // lève et se repose par un petit pas.
+        const float StrikeSupportHold=.22f; // s depuis le debut de la frappe (impact a 0,18 s) : l'appui pose reste en place
+        int strikeSupportHeld=-1;
         const float FootContactHeight=.12f; // m (cheville), joueur de 1,82 m
         const float FootStepTrigger=.20f;   // m : écart pied posé / pose qui déclenche un pas de replacement
         const float FootLockRelease=.40f;   // m : écart maximal, même si l'autre pied est déjà en train de se replacer
@@ -685,7 +688,8 @@ namespace Touchline
                 // Verrouillage immédiat sur la position affichée du pied (pas de saut, pas de glissement d'entrée).
                 if(contact&&!footLocked[i]){var shown=Vector3.Lerp(p,footLockPoint[i],footLockWeight[i]);footLocked[i]=true;footLockPoint[i]=new Vector3(shown.x,p.y,shown.z);footLockWeight[i]=1;}
                 var drift=footLockPoint[i]-p;drift.y=0;
-                if(footLocked[i]&&contact&&(drift.magnitude>FootLockRelease||drift.magnitude>FootStepTrigger&&footStep[1-i]<=0)){
+                // Appui d'une frappe : une fois pose, il ne fait plus de pas de replacement avant l'impact (seul l'ecart maximal le libere).
+                if(footLocked[i]&&contact&&(drift.magnitude>FootLockRelease||drift.magnitude>FootStepTrigger&&footStep[1-i]<=0&&i!=strikeSupportHeld)){
                     // Preserve reachable anchors; only recover from the visible foot when IK cannot reach the old support.
                     var hip=Limb(side).upperLeg;var knee=Limb(side).lowerLeg;
                     float reach=Vector3.Distance(hip.position,knee.position)+Vector3.Distance(knee.position,p)-.005f; // m: same reach margin as SolveLeg
