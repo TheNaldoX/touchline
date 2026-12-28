@@ -15,7 +15,12 @@ namespace Touchline.Tests
                 PlayerView.UseMecanim=true;var view=root.AddComponent<PlayerView>();view.Build(new PlayerData{id="walking-scorer",heightCm=182},0,9,Color.blue);
                 Assert.IsTrue(PlayerView.MecanimReady&&PlayerView.WalkReady);
                 var actor=new Actor{id="walking-scorer",slot=9,action="run"};float dt=1f/fps,highestHand=0,highestLow=0,restHand=0;
-                void Step(PlayerMotionContext context){actor.velocity=new Point(0,1.1f);actor.previous=actor.position;actor.position+=actor.velocity*dt;view.Render(actor,1,dt,default,context);}
+                float time=0,clock=0; // pas du moteur de 0,1 s, image interpolee : la vitesse affichee vaut bien 1,1 m/s
+                void Step(PlayerMotionContext context){
+                    actor.velocity=new Point(0,1.1f);time+=dt;
+                    while(clock+MatchSimulation.Step<=time+1e-4f){clock+=MatchSimulation.Step;actor.previous=actor.position;actor.position=actor.previous+actor.velocity*MatchSimulation.Step;}
+                    view.Render(actor,Mathf.Clamp01((time-clock)/MatchSimulation.Step),dt,default,context);
+                }
                 float Hand()=>Mathf.Max(view.Bone("wrist.L").position.y,view.Bone("wrist.R").position.y);
                 for(int frame=0;frame<fps;frame++){Step(new PlayerMotionContext());restHand=Mathf.Max(restHand,Hand());}
                 Assert.AreEqual(0,view.WalkingCelebrationWeight,"No layer outside a celebration");
