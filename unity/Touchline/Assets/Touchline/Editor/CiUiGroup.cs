@@ -7,7 +7,7 @@ using Touchline.Core;
 
 namespace Touchline.Editor
 {
-    // film/ui-groupe-N : Finances > Groupe aux formats du Fold (plié, paysage, déplié). Parcours complet : club visé, confirmation,
+    // film/ui-refonte-groupe-N (préfixe ui-refonte : 3 images par étape) : Finances > Groupe aux formats du Fold (plié, paysage, déplié). Parcours complet : club visé, confirmation,
     // rachat, jeune placé, transferts internes, bilan, revente. Chaque achat ou vente doit passer par une confirmation.
     public static partial class CiUiScreens
     {
@@ -60,20 +60,21 @@ namespace Touchline.Editor
                         if(App.Career.GroupPlaced(App.Database,owned).Count!=0)throw new Exception("Placement effectué sans confirmation");Click("Confirmer");});
                     list.Add(()=>audit.AppendLine("Placés : "+App.Career.GroupPlaced(App.Database,owned).Count+"."));
                 }else list.Add(()=>Call("CloseModal"));
-                list.Add(()=>Click("group-buy-"+owned));Shot("recruter");
+                bool brief=tag=="paysage";   // paysage : les fenêtres de choix déjà vues en plié ne sont pas rejouées
+                if(!brief){list.Add(()=>Click("group-buy-"+owned));Shot("recruter");}
                 if(first){
                     list.Add(()=>{var row=GroupFirst("group-buy-sheet-");if(row==null){audit.AppendLine("Recrutement interne : aucun joueur proposé.");Call("CloseModal");return;}Click(row.name);});
                     list.Add(()=>{});
                     list.Add(()=>{if(Root.Q(className:"modal-panel")==null)return;Capture(tag+"-recruter-confirmation");GroupChecks(tag+" · recruter-confirmation");
                         if(App.Career.GroupMovesLeft(owned)!=ClubGroup.MaxMovesPerSeason)throw new Exception("Recrutement effectué sans confirmation");Click("Confirmer");});
                     list.Add(()=>audit.AppendLine("Transferts internes restants : "+App.Career.GroupMovesLeft(owned)+"."));
-                }else list.Add(()=>Call("CloseModal"));
-                list.Add(()=>Click("group-sale-"+owned));Shot("ceder");list.Add(()=>Call("CloseModal"));
+                }else if(!brief)list.Add(()=>Call("CloseModal"));
+                if(!brief){list.Add(()=>Click("group-sale-"+owned));Shot("ceder");list.Add(()=>Call("CloseModal"));}
                 list.Add(()=>{var fold=Root.Q<Foldout>("group-detail-"+owned);if(fold==null)throw new Exception("Détail du bilan absent");fold.value=true;});
                 list.Add(()=>ScrollIntoView(Root.Q<Foldout>("group-detail-"+owned)));Shot("bilan");
                 list.Add(()=>ScrollIntoView(Root.Q("group-targets")));Shot("agrandir");
                 list.Add(()=>{var other=GroupFirst("group-target-");if(other==null)throw new Exception("Aucun club visé affiché");Click(other.name);});Shot("cible-suivante");list.Add(()=>Call("CloseModal"));
-                list.Add(()=>Click("group-capital-"+owned));Shot("apport-confirmation");list.Add(()=>Call("CloseModal"));
+                if(!brief){list.Add(()=>Click("group-capital-"+owned));Shot("apport-confirmation");list.Add(()=>Call("CloseModal"));}
                 list.Add(()=>{cashBefore=App.Career.life.cash;Click("group-sell-"+owned);});Shot("revente-confirmation");
                 if(tag!="deplie")list.Add(()=>Call("CloseModal"));
                 else{
