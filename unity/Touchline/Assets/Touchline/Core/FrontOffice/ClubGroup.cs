@@ -40,7 +40,7 @@ namespace Touchline.Core
         public const float ForcedSaleFactor=.80f;            // décote d'une cession imposée par la règle de multipropriété
         public const float MaxPriceShare=.8f;                // prix maximal accepté par le conseil (part de nos recettes)
         public const float MinConfidence=60;                 // confiance du conseil requise (0-100)
-        public const float ReserveShare=.05f;                // trésorerie à garder après le versement (part de nos recettes)
+        public const float ReserveShare=.10f;                // trésorerie à garder après le versement (part de nos recettes)
         public const float InstalmentUpfront=.40f,InstalmentSurcharge=1.04f; // paiement échelonné : 40 % comptant, total majoré de 4 %
         public const int InstalmentCount=2;                  // annuités restantes, payées en fin de saison
         public const float DividendShare=.5f;                // part du résultat positif remontée au propriétaire
@@ -138,8 +138,11 @@ namespace Touchline.Core
         public long GroupValuation(Database db,string id,long squadValue=-1)
         {
             var data=GroupClubData(db,id);var a=GroupAccount(db,id);
-            return ClubGroup.Valuation(data.annualRevenue,a.operatingDebt+Math.Max(0,-a.cash),squadValue>=0?squadValue:db.Squad(id).Sum(p=>p.value));
+            return ClubGroup.Valuation(data.annualRevenue,a.operatingDebt+Math.Max(0,-a.cash),squadValue>=0?squadValue:GroupSquadValue(db,id));
         }
+        // Valeur de l'effectif propre au club : les joueurs qu'il a reçus en prêt (dont les jeunes placés) appartiennent à un autre club.
+        HashSet<string> BorrowedPlayers()=>new HashSet<string>(world.contracts.Where(c=>c.IsLoan).Select(c=>c.player));
+        long GroupSquadValue(Database db,string id){var borrowed=BorrowedPlayers();return db.players.Where(p=>p.team==id&&!borrowed.Contains(p.id)).Sum(p=>p.value);}
         // squadValue et fairPlay : valeurs déjà calculées quand plusieurs clubs sont évalués à la suite (GroupCandidates).
         public GroupOffer AcquisitionOffer(Database db,string id,bool instalments,long squadValue=-1,FairPlayVerdict fairPlay=null)
         {
@@ -160,8 +163,8 @@ namespace Touchline.Core
             var s=EnsureFrontOffice(db);var result=new List<GroupOffer>();if(s==null)return result;
             string country=db.clubs.FirstOrDefault(c=>c.id==club)?.country,own=DivisionOf(club);
             long spare=life.cash-(long)(life.revenue*ClubGroup.ReserveShare);
-            var sizes=new Dictionary<string,int>();var values=new Dictionary<string,long>();
-            foreach(var p in db.players){if(p.team==null)continue;sizes[p.team]=sizes.GetValueOrDefault(p.team)+1;values[p.team]=values.GetValueOrDefault(p.team)+p.value;}
+            var sizes=new Dictionary<string,int>();var values=new Dictionary<string,long>();var borrowed=BorrowedPlayers();
+            foreach(var p in db.players){if(p.team==null)continue;sizes[p.team]=sizes.GetValueOrDefault(p.team)+1;if(!borrowed.Contains(p.id))values[p.team]=values.GetValueOrDefault(p.team)+p.value;}
             var pool=db.clubs.Where(k=>k.id!=club&&k.playable&&!k.reserve&&Owned(k.id)==null&&k.annualRevenue<=life.revenue*ClubGroup.MaxRevenueShare&&sizes.GetValueOrDefault(k.id)>=11
                 &&DivisionOf(k.id)!=null&&DivisionOf(k.id)!=own&&(scope==GroupScopeAll||(scope==GroupScopeHome)==(k.country==country))).ToList();
             long Estimate(ClubData k)=>ClubGroup.PurchasePrice(ClubGroup.Valuation(k.annualRevenue,0,values.GetValueOrDefault(k.id)));

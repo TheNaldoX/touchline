@@ -53,7 +53,7 @@ namespace Touchline.Tests
             Refused(x=>x.alreadyOwned=true,"déjà dans le groupe");
             Refused(x=>x.unpaidInstalments=true,"rachat précédent non soldé");
             Refused(x=>x.price=90000000,"prix trop élevé");
-            Refused(x=>x.board.cash=16000000,"trésorerie insuffisante");
+            Refused(x=>x.board.cash=24000000,"trésorerie insuffisante");
             Refused(x=>x.board.cash=-1,"trésorerie négative");
             Refused(x=>x.board.debt=40000000,"dette trop élevée");
             Refused(x=>x.board.confidence=50,"confiance insuffisante");
@@ -156,6 +156,11 @@ namespace Touchline.Tests
             float ordinary=Progress(false);Assert.Greater(ordinary,0);
             float group=Progress(true);
             Assert.Greater(group,ordinary*1.2f);
+        }
+        [Test] public void PlacedPlayersDoNotInflateTheResalePrice()
+        {
+            c.AcquireClub(db,"d0",false);long before=c.OwnedResalePrice(db,"d0");db.Find("c0p2").value=50000000;
+            c.PlaceInGroup(db,"c0p2","d0");Assert.AreEqual(before,c.OwnedResalePrice(db,"d0"));
         }
         [Test] public void PlacementsAreCappedPerClub()
         {

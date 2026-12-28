@@ -4,7 +4,8 @@
 using System;using System.Collections.Generic;using System.Globalization;using System.Linq;using Touchline.Core;
 static class GroupManager{
  static readonly CultureInfo FR=CultureInfo.GetCultureInfo("fr-FR");
- const int SquadFloor=23; // le gestionnaire simulé ne descend pas sous 22 joueurs
+ const int SquadFloor=27,PlacedPerSeason=3; // le gestionnaire simulé garde 26 joueurs (trêves internationales) et place trois jeunes par saison au plus
+ static int placedYear=-1,placedCount;
  static string M(long v)=>(v/1e6).ToString("0.00",FR);
  static readonly List<string> Lines=new();static readonly Dictionary<string,float> placedAt=new();
  static int purchases,refusals,placements,buys,sales,forced,lastTry=-999;static long paid,resold;static string lastRefusal="";
@@ -24,7 +25,7 @@ static class GroupManager{
    }
    if(c.WindowOpen&&c.life.day%5==0)foreach(var o in c.GroupClubs){
     foreach(var p in db.Squad(c.club).Where(p=>p.age>=ClubGroup.PlacedMinAge&&p.age<=ClubGroup.PlacedMaxAge&&!p.Goalkeeper).OrderBy(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).Take(2))
-     if(db.Squad(c.club).Count>=SquadFloor&&c.GroupPlacementBlocker(db,p.id,o.club)==null){c.PlaceInGroup(db,p.id,o.club);placements++;placedAt[p.id]=p.rating;}
+     if(db.Squad(c.club).Count>=SquadFloor&&Quota(c)&&c.GroupPlacementBlocker(db,p.id,o.club)==null){placedCount++;c.PlaceInGroup(db,p.id,o.club);placements++;placedAt[p.id]=p.rating;}
     if(c.GroupMovesLeft(o.club)==ClubGroup.MaxMovesPerSeason){
      var star=db.Squad(o.club).OrderByDescending(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).FirstOrDefault(p=>c.GroupBuyBlocker(db,p.id)==null);
      if(star!=null){c.BuyFromGroup(db,star.id);buys++;}
@@ -33,6 +34,7 @@ static class GroupManager{
    }
   }catch(InvalidOperationException e){if(!e.Message.Contains("match"))Lines.Add($"  {c.world.year} jour {c.life.day} : {e.Message}");}
  }
+ static bool Quota(Career c){if(placedYear!=c.world.year){placedYear=c.world.year;placedCount=0;}return placedCount<PlacedPerSeason;}
  static readonly Dictionary<string,OwnedClub> seen=new();
  public static void EndSeason(Database db,Career c,int year,bool flip){
   foreach(var gone in seen.Keys.Where(id=>c.Owned(id)==null).ToList()){forced++;Lines.Add($"  {year} : {db.clubs.First(x=>x.id==gone).name} n'est plus dans le groupe (cession imposée ou changement de club)");seen.Remove(gone);}
