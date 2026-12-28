@@ -467,3 +467,4 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .kit-action-bar.grp-bar { flex-wrap: wrap; justify-content: flex-start; }
 .kit-action-bar.grp-bar > Button { min-height: 52px; flex-grow: 1; margin: 0 8px 8px 0; white-space: normal; }
 #group-targets .tl-tabs { margin-bottom: 8px; }
+#group-targets .tl-tabs Button { min-height: 52px; }

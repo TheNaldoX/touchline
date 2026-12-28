@@ -22,10 +22,11 @@ namespace Touchline
             var summary=SectionCard(main,"Votre groupe",name:"group-summary");var tiles=Row(summary,"tl-tile-grid");
             var forecasts=Career.GroupClubs.ToDictionary(o=>o.club,o=>Career.GroupAnnualForecast(Database,o.club));
             long net=Career.GroupClubs.Sum(o=>forecasts[o.club].Net-(o.instalmentsLeft>0?o.instalment:0));
-            Tile(tiles,"Clubs détenus",Career.GroupClubs.Count+" / "+ClubGroup.MaxOwned,"rachetés");
-            Tile(tiles,"Satellites",fo.satellites.Count+" / "+FrontOfficeSatellites.MaxSatellites,"affiliés");
-            Tile(tiles,"Solde annuel prévu",Money(net),"versé en fin de saison",warning:net<0);
-            Tile(tiles,"Jeunes placés",Career.GroupClubs.Sum(o=>Career.GroupPlaced(Database,o.club).Count).ToString(),"dans le groupe");
+            // Tuiles sans sous-titre : le sous-titre commun des tuiles passe sous 12 sp en plié.
+            Tile(tiles,"Clubs détenus",Career.GroupClubs.Count+" / "+ClubGroup.MaxOwned);
+            Tile(tiles,"Satellites affiliés",fo.satellites.Count+" / "+FrontOfficeSatellites.MaxSatellites);
+            Tile(tiles,"Solde prévu en fin de saison",Money(net),warning:net<0);
+            Tile(tiles,"Jeunes placés",Career.GroupClubs.Sum(o=>Career.GroupPlaced(Database,o.club).Count).ToString());
             if(Career.GroupClubs.Count==0&&fo.satellites.Count==0)
                 Text(summary,"Rachetez un club plus petit pour y placer vos jeunes, recruter sans négocier et toucher une part de ses résultats. Un satellite affilié coûte moins cher mais peut refuser vos prêts.","muted").name="group-intro";
             foreach(var owned in Career.GroupClubs)GroupOwnedCard(main,owned,forecasts[owned.club]);
@@ -136,11 +137,11 @@ namespace Touchline
             Text(body,Career.CompetitionName(Database,data.league)+(string.IsNullOrEmpty(data.country)?"":" · "+data.country),"muted");
             KeyValue(body,"Recettes annuelles",Money(data.annualRevenue));KeyValue(body,"Valeur du club",Money(cash.valuation));
             KeyValue(body,"Prix comptant",Money(cash.price),ToneViolet,"group-target-price");
-            KeyValue(body,"En trois versements",Money(plan.upfront)+" puis "+ClubGroup.InstalmentCount+" × "+Money(plan.instalment));
+            if(plan.verdict.approved)KeyValue(body,"En trois versements",Money(plan.upfront)+" puis "+ClubGroup.InstalmentCount+" × "+Money(plan.instalment));
             KeyValue(body,"Votre trésorerie",Money(Career.life.cash));
             var verdict=cash.verdict.approved?cash.verdict:plan.verdict;
             var board=SectionCard(body,"Avis du conseil",name:"group-target-board");
-            if(cash.verdict.approved)Text(board,"Le conseil accepte ce rachat, comptant ou en trois versements.","body-text");
+            if(cash.verdict.approved)Text(board,plan.verdict.approved?"Le conseil accepte ce rachat, comptant ou en trois versements.":"Le conseil accepte ce rachat au comptant. Pas de paiement échelonné : "+string.Join(" ; ",plan.verdict.blockers)+".","body-text");
             else if(plan.verdict.approved)Text(board,"Le conseil n’accepte ce rachat qu’en trois versements : la trésorerie ne couvre pas le prix comptant et la réserve.","body-text");
             else foreach(var blocker in verdict.blockers)Text(board,"Refus : "+blocker+".","status-warning");
             Text(body,"Un club racheté accueille vos jeunes sans pouvoir refuser, vend et achète au tarif du groupe et vous verse la moitié de son résultat. Vous couvrez ses déficits. Deux clubs du groupe ne jouent ni le même championnat ni la même compétition européenne.","muted");

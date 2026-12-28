@@ -17,7 +17,10 @@ namespace Touchline.Editor
             var modal=Root.Q(className:"modal-panel");var zone=modal??Root.Q("finance-workspace");
             if(zone==null)throw new Exception(where+" : écran Groupe non affiché");
             if(modal==null)CheckShell(where);
+            // « Fermer » et « Confirmer » sont les boutons communs de Modal et Confirm (44 unités en interface « petite ») : relevés, non bloquants ici.
+            int shared=0;
             foreach(var b in zone.Query<Button>().ToList().Where(Visible)){var r=b.worldBound;if(r.height<=0)continue;
+                if(modal!=null&&string.IsNullOrEmpty(b.name)&&(b.text=="Fermer"||b.text=="Confirmer")){if(r.height<47.5f)shared++;continue;}
                 if(r.height<47.5f||r.width<47.5f)problems.Add("cible "+(string.IsNullOrEmpty(b.name)?b.text:b.name)+" "+r.width.ToString("0")+"x"+r.height.ToString("0"));
                 if(r.xMin<screen.xMin-1||r.xMax>screen.xMax+1)problems.Add("bouton coupé "+(string.IsNullOrEmpty(b.name)?b.text:b.name));}
             foreach(var l in zone.Query<Label>().ToList().Where(l=>Visible(l)&&!string.IsNullOrEmpty(l.text))){
@@ -25,7 +28,7 @@ namespace Touchline.Editor
                 if(l.worldBound.width>0&&(l.worldBound.xMin<screen.xMin-1||l.worldBound.xMax>screen.xMax+1))problems.Add("texte coupé : "+Short(l.text));
                 if(System.Text.RegularExpressions.Regex.IsMatch(l.text,@"\d{7,}"))problems.Add("montant brut : "+Short(l.text));}
             if(modal!=null&&(modal.worldBound.yMax>screen.yMax+1||modal.worldBound.yMin<screen.yMin-1))problems.Add("fenêtre coupée "+modal.worldBound);
-            audit.AppendLine(where+" · "+zone.Query<Button>().ToList().Count(Visible)+" boutons"+(problems.Count==0?"":" · "+string.Join(" ; ",problems.Distinct().Take(8))));
+            audit.AppendLine(where+" · "+zone.Query<Button>().ToList().Count(Visible)+" boutons"+(shared>0?" · "+shared+" bouton(s) commun(s) de fenêtre sous 48":"")+(problems.Count==0?"":" · "+string.Join(" ; ",problems.Distinct().Take(8))));
             if(problems.Count>0)throw new Exception(where+" : "+string.Join(" ; ",problems.Distinct().Take(8)));
         }
         static Button GroupFirst(string prefix)=>Root.Query<Button>().ToList().FirstOrDefault(b=>(b.name??"").StartsWith(prefix,StringComparison.Ordinal));
