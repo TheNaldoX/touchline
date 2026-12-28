@@ -72,10 +72,10 @@ namespace Touchline.Tests
             var go=new GameObject("Dive recovery");try{
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="recovering"},0,0,Color.yellow);
                 var actor=new Actor{action="dive",diveSide=side,actionSequence=1,actionTarget=new Point(side*.8f,.3f),actionHeight=.5f};
-                float crouch=0;for(int i=0;i<=120;i++){
+                float crouch=0;const int mid=154;for(int i=0;i<=Mathf.RoundToInt(MatchSimulation.KeeperDiveDuration*100);i++){ // mid : milieu du releve (1,08 a 2 s)
                     actor.actionTime=MatchSimulation.KeeperDiveDuration-i*.01f;view.Render(actor,1,.01f);
-                    if(i==90)crouch=go.transform.Find("Rig").localPosition.y;
-                    if(i>=90){Assert.Greater(view.FootPosition(true).y,.025f);Assert.Greater(view.FootPosition(false).y,.025f);}
+                    if(i==mid)crouch=go.transform.Find("Rig").localPosition.y;
+                    if(i>=mid){Assert.Greater(view.FootPosition(true).y,.025f);Assert.Greater(view.FootPosition(false).y,.025f);}
                 }
                 Assert.That(crouch,Is.LessThan(-.12f));Assert.That(go.transform.Find("Rig").localPosition.y,Is.EqualTo(0).Within(.01f));
             }finally{Object.DestroyImmediate(go);PlayerView.UseMecanim=mecanimBefore;}

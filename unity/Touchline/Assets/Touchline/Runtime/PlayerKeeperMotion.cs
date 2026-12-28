@@ -118,6 +118,9 @@ namespace Touchline
         readonly Quaternion[] keeperGroundRotations=new Quaternion[2];
         // s : le releve commence plus tard depuis que le plongeon dure KeeperDiveDuration ; les instants d'appui etaient cales sur 1,2 s.
         const float KeeperRiseShift=MatchSimulation.KeeperDiveDuration-MatchSimulation.KeeperDiveGroundTime;
+        // s : la paume d'appui d'une parade quitte le sol quand le clip commence a se relever (memes images du clip qu'avant : 2,33 a 2,76 s),
+        // et non a 0,72 s, ou le gardien est maintenant encore allonge (gant a 13 cm sous la pelouse sans cet appui).
+        const float KeeperBraceReleaseStart=1.15f,KeeperBraceReleaseLength=.40f;
         void MecanimKeeperGroundSupport(Actor actor,float elapsed)
         {
             var local=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z));
@@ -125,7 +128,7 @@ namespace Touchline
             if(lateral<=0)return;
             if(actor.actionKind=="save-parry"){
                 int near=local.x>=0?0:1;var arm=Limb(Sides[near]);
-                float brace=Mathf.SmoothStep(0,1,(elapsed-.38f)/.20f)*(1-Mathf.SmoothStep(0,1,(elapsed-.72f)/.18f))*lateral;
+                float brace=Mathf.SmoothStep(0,1,(elapsed-.38f)/.20f)*(1-Mathf.SmoothStep(0,1,(elapsed-KeeperBraceReleaseStart)/KeeperBraceReleaseLength))*lateral;
                 var support=transform.TransformPoint(new Vector3(local.x*.65f,.10f,local.z+.22f));
                 SolveArm(Sides[near],Vector3.Lerp(arm.wrist.position,support,brace),body.forward);
                 // A planted palm cannot follow a still-moving captured torso.
@@ -245,7 +248,7 @@ namespace Touchline
                 // using the upper arm here would cross both arms over the
                 // chest. A catch keeps both hands protecting the ball.
                 if(parry&&((local.x>=0)==(i==0))){
-                    float brace=Mathf.SmoothStep(0,1,(elapsed-contact-.18f)/.14f)*(1-Mathf.SmoothStep(0,1,(elapsed-.72f)/.18f));
+                    float brace=Mathf.SmoothStep(0,1,(elapsed-contact-.18f)/.14f)*(1-Mathf.SmoothStep(0,1,(elapsed-KeeperBraceReleaseStart)/KeeperBraceReleaseLength));
                     var support=landingPelvis+direction*.45f+Vector3.forward*.22f;support.y=.12f;
                     var anchor=transform.TransformPoint(support);
                     SolveArm(Sides[i],Vector3.Lerp(wrist.position,anchor,brace),body.forward);
