@@ -1,4 +1,4 @@
 total 44
-drwxr-xr-x 2 root root  4096 Dec 28 14:55 .
-drwxr-xr-x 3 root root  4096 Dec 28 14:42 ..
--rw-r--r-- 1 root root 34154 Dec 28 14:55 audit.txt
+drwxr-xr-x 2 root root  4096 Dec 28 15:36 .
+drwxr-xr-x 3 root root  4096 Dec 28 15:24 ..
+-rw-r--r-- 1 root root 34154 Dec 28 15:36 audit.txt
