@@ -136,7 +136,7 @@ namespace Touchline.Core
             return (us,them,n);
         }
         public static string QuarterLabel(int q)=>q*QuarterMinutes+"e-"+(q+1)*QuarterMinutes+"e";
-        static string Duration(float seconds){int s=(int)Math.Round(seconds);return s>=60?s/60+" min "+(s%60).ToString("00",Inv)+" s":s+" s";}
+        public static string Duration(float seconds){int s=(int)Math.Round(seconds);return s>=60?s/60+" min "+(s%60).ToString("00",Inv)+" s":s+" s";}
         public static string MomentumReading(MomentumSeries s)
         {
             if(s==null)return "Pression non relevée pour ce match.";

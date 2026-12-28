@@ -114,21 +114,21 @@ namespace Touchline.Tests
         [Test] public void OpponentInsightsReadSeasonResults()
         {
             var league=new List<Fixture>();
-            // L'adversaire « o » : 6 matchs, 14 buts marqués, 9 encaissés ; le reste du championnat à 1 but par équipe et par match.
-            league.Add(F("1","o","x",3,2,1));league.Add(F("2","y","o",2,2,2));league.Add(F("3","o","z",2,1,3));league.Add(F("4","x","o",2,2,4));league.Add(F("5","o","y",3,1,5));league.Add(F("6","z","o",1,2,6));
+            // L'adversaire « o » : 6 matchs, 14 buts marqués, 10 encaissés ; le reste du championnat à 1 but par équipe et par match.
+            league.Add(F("1","o","x",3,2,1));league.Add(F("2","y","o",3,2,2));league.Add(F("3","o","z",2,1,3));league.Add(F("4","x","o",2,2,4));league.Add(F("5","o","y",3,1,5));league.Add(F("6","z","o",1,2,6));
             for(int i=0;i<12;i++)league.Add(F("r"+i,"x","y",1,1,10+i));
             var lines=new[]{new PlayerStatLine{id="s",name="Buteur",club="o",goals=5,apps=6},new PlayerStatLine{id="t",name="Autre",club="o",goals=5,apps=6},new PlayerStatLine{id="u",name="Tiers",club="o",goals=4,apps=6}};
             var o=OpponentAnalysis.Build("o",true,league,lines,null);
-            Assert.IsTrue(o.HasSeason);Assert.AreEqual(6,o.played);Assert.AreEqual(14f/6f,o.goalsFor,1e-4f);Assert.AreEqual(1.5f,o.goalsAgainst,1e-4f);
+            Assert.IsTrue(o.HasSeason);Assert.AreEqual(6,o.played);Assert.AreEqual(14f/6f,o.goalsFor,1e-4f);Assert.AreEqual(10f/6f,o.goalsAgainst,1e-4f);
             Assert.IsTrue(o.strengths.Any(l=>l.text=="Attaque au-dessus de la moyenne"&&l.basis.Contains("2,3")));
             Assert.IsTrue(o.weaknesses.Any(l=>l.text=="Défense perméable"));
             Assert.IsTrue(o.strengths.Any(l=>l.text=="Fort à domicile"&&l.basis.Contains("3,00")));
             Assert.IsTrue(o.strengths.Any(l=>l.text.StartsWith("Buteur à surveiller : Buteur")));
-            Assert.IsTrue(o.strengths.Any(l=>l.text=="En forme"&&l.basis.StartsWith("11 points")));
+            Assert.IsTrue(o.strengths.Any(l=>l.text=="En forme"&&l.basis.StartsWith("10 points")));
             Assert.AreEqual(MatchInstruction.Tempo,o.plan[0].advice.instruction);Assert.AreEqual(2,o.plan[0].advice.level);
             Assert.AreEqual(1,o.plan.Count(p=>p.advice!=null&&p.advice.instruction==MatchInstruction.Line));
             Assert.IsTrue(o.strengths.Concat(o.weaknesses).Concat(o.plan).All(l=>!string.IsNullOrEmpty(l.basis)&&!l.measured));
-            // À l'extérieur : deux nuls et une victoire, ni fort ni faible.
+            // À l'extérieur : une défaite, un nul, une victoire, ni fort ni faible.
             var away=OpponentAnalysis.Build("o",false,league,lines,null);Assert.IsFalse(away.strengths.Concat(away.weaknesses).Any(l=>l.text.Contains("extérieur")));
             // Terrain neutre : aucune lecture du lieu.
             Assert.IsFalse(OpponentAnalysis.Build("o",null,league,lines,null).strengths.Any(l=>l.text.StartsWith("Fort ")));
