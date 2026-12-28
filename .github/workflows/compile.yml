@@ -36,7 +36,7 @@ concurrency:
 jobs:
   compile:
     runs-on: ${{ vars.UNITY_RUNNER || 'ubuntu-latest' }}
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - name: Nom et options
         id: name

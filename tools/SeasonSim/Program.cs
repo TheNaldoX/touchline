@@ -61,6 +61,7 @@ static class P{
    if(recruit>=0)Recruit(db,c,recruit);
    if(a.Contains("--manager"))ActiveManager.Step(db,c);
    if(a.Contains("--depth"))DepthManager.Step(db,c);
+   if(a.Contains("--group"))GroupManager.Step(db,c,a.Contains("--group-flip"));
    if(a.Contains("--trust")){var o=c.world.boardObjectives?.LastOrDefault(x=>x.club==club);if(o!=null&&o.lastReviewDay!=lastReview){lastReview=o.lastReviewDay;Console.WriteLine($"  Conseil {c.world.year} jour {c.life.day} : rang {o.lastRank}/{o.targetRank} (objectif), effet sportif {o.lastSportingChange:+0.0;-0.0;0}, confiance {c.life.boardTrust:0.0}, joués {o.played}");}}
    if(a.Contains("--ledger"))LedgerTally(c,ledgerSums,ref lastEntry);
    try{bool win0=c.WindowOpen;long t0=System.Diagnostics.Stopwatch.GetTimestamp();c.AdvanceDay(db);if(dayTimes)DayTimer.Add(win0,(System.Diagnostics.Stopwatch.GetTimestamp()-t0)*1000.0/System.Diagnostics.Stopwatch.Frequency);if(national)NationalReport.Sample(db,c);}
@@ -84,7 +85,7 @@ static class P{
      Console.WriteLine("  Postes : "+string.Join(", ",sq.GroupBy(p=>p.position).Select(g=>g.Key+" "+g.Count())));
      break;
    }
-   if(c.world.year!=snapshots.Last().year){if(a.Contains("--injuries"))InjuryLine(db,c,club,c.world.year-1,ref injSeen);if(a.Contains("--ledger")){LedgerTally(c,ledgerSums,ref lastEntry);LedgerPrint(c.world.year-1,ledgerSums);}snapshots.Add(Snap(db,c));FoLine(c);if(a.Contains("--manager"))ActiveManager.EndSeason(db,c,c.world.year-1);if(a.Contains("--depth"))DepthManager.EndSeason(db,c,c.world.year-1);}
+   if(c.world.year!=snapshots.Last().year){if(a.Contains("--injuries"))InjuryLine(db,c,club,c.world.year-1,ref injSeen);if(a.Contains("--ledger")){LedgerTally(c,ledgerSums,ref lastEntry);LedgerPrint(c.world.year-1,ledgerSums);}snapshots.Add(Snap(db,c));FoLine(c);if(a.Contains("--manager"))ActiveManager.EndSeason(db,c,c.world.year-1);if(a.Contains("--depth"))DepthManager.EndSeason(db,c,c.world.year-1);if(a.Contains("--group"))GroupManager.EndSeason(db,c,c.world.year-1,a.Contains("--group-flip"));}
   }
   if(snapshots.Last().day!=c.life.day)snapshots.Add(Snap(db,c));
   Console.WriteLine($"{matches} matchs joués par le club, {sw.Elapsed.TotalSeconds:0} s\n");
@@ -101,6 +102,7 @@ static class P{
   if(recruit>=0)RecruitReport(db,c,recruit);
   if(a.Contains("--manager"))ActiveManager.Print();
   if(a.Contains("--depth"))DepthManager.Print();
+  if(a.Contains("--group"))GroupManager.Print(db,c);
   if(saveCheck)return a.Contains("--savebench")?SaveBench(c,dbText):SaveCheck(c,dbText);
   if(a.Contains("--savesize")){var t=System.Diagnostics.Stopwatch.StartNew();var json=UnityEngine.JsonUtility.ToJson(c);{var f1=Environment.GetEnvironmentVariable("CALIB_SAVEFILE");if(f1!=null)File.WriteAllText(f1+".end.json",json);}Console.WriteLine($"\nTaille de sauvegarde (format Unity) : {json.Length/1e6:0.0} Mo, sérialisée en {t.ElapsedMilliseconds} ms ; rosterChanges : {c.world.rosterChanges.Count} joueurs, contrats : {c.world.contracts.Count}, messages : {c.life.messages.Count}");}if(c.world.dataCenter!=null)Console.WriteLine($"Centre des données (format Unity) : {UnityEngine.JsonUtility.ToJson(c.world.dataCenter).Length/1e3:0.0} Ko, {c.world.dataCenter.matches.Count} matchs, {c.world.dataCenter.players.Count} cumuls joueurs");
   int di=Array.IndexOf(a,"--dump");if(di>=0)File.WriteAllLines(a[di+1],c.world.aiTransfers.Select(t=>t.year+" "+t.player+" "+t.seller+">"+t.buyer+" "+t.fee+" "+t.wage).Concat(db.players.OrderBy(p=>p.id,StringComparer.Ordinal).Select(p=>p.id+" "+p.team+" "+p.rating.ToString("R",CultureInfo.InvariantCulture)+" "+p.wage)));

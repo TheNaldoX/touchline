@@ -461,3 +461,10 @@ Button.tl-tile:hover { background-color: var(--tl-control-strong); }
 .tac-composition .tac-mentality .tl-num-label { display: none; }
 .tac-mentality .tl-num-segments-fill { flex-wrap: wrap; }
 .tac-mentality .tl-num-seg-fill { min-width: 66px; }
+/* Finances > Groupe (ClubGroupUI) : actions d'un club détenu en grille, barre de la fiche d'un club visé sur plusieurs rangées si besoin. */
+.grp-actions { flex-direction: row; flex-wrap: wrap; margin-top: 12px; padding-top: 12px; border-top-width: 1px; border-top-color: var(--tl-border); }
+.grp-actions > Button { min-height: 52px; min-width: 150px; flex-grow: 1; flex-basis: 40%; margin: 0 8px 8px 0; padding: 4px 12px; white-space: normal; background-color: var(--tl-control-strong); border-width: 0; }
+.kit-action-bar.grp-bar { flex-wrap: wrap; justify-content: flex-start; }
+.kit-action-bar.grp-bar > Button { min-height: 52px; flex-grow: 1; margin: 0 8px 8px 0; white-space: normal; }
+#group-targets .tl-tabs { margin-bottom: 8px; }
+#group-targets .tl-tabs Button { min-height: 52px; }

@@ -37,3 +37,4 @@ Options de diagnostic :
   et refuse tout joueur attribué à un club inexistant après traitement des contrats/prêts.
 - `--injuries` affiche par saison les blessures ouvertes au club géré (cas, graves, durée moyenne) et la fragilité moyenne de l'effectif ; `SEASONSIM_NO_PRONENESS=1` neutralise `injuryProneness` pour comparer (même graine).
 - `--national` : le club dirige aussi la sélection de sa nationalité la plus représentée (matchs simulés ; `--nationalengine` les joue au moteur) et ajoute un rapport des tournois d'été : vainqueurs, joueurs absents puis au repos, condition du club géré, Elo.
+- `--group` (avec `--manager`) : groupe de clubs. Rachète dès que le conseil l'accepte, place trois jeunes par saison, fait un transfert interne par saison et affiche le bilan de chaque club détenu ; `--group-flip` revend en fin de saison (coût d'un aller-retour).
