@@ -19,7 +19,8 @@ namespace Touchline
         void OpenReplacement(string id)
         {
             scoutReference=id;scoutSearch="";scoutMinMinutes=-1;scoutMaxValue=ScoutNoValueLimit;scoutPreviousPick=null;dataSection="Remplacer";
-            CloseModal();Navigate("Données");
+            CloseModal();Navigate("Données");CancelScrollRestore();
+            var scroll=root.Q<ScrollView>("data-scroll");if(scroll!=null)scroll.scrollOffset=Vector2.zero;
         }
 
         void DataReplace(VisualElement s)
@@ -112,24 +113,21 @@ namespace Touchline
         }
         void ScoutOpen(string id){PlayerProfile(id,()=>Navigate("Données"),"Retour aux données");}
 
-        // Nom et club fixes à gauche, chiffres à faire glisser à droite : lisible sur l'écran plié.
+        // Sans défilement horizontal : en écran étroit, les chiffres passent sous le nom ; sinon tout tient sur une ligne.
         void ScoutTable(VisualElement zone,ScoutFinderReport report,bool keeper)
         {
             var card=SectionCard(zone,keeper?"Les dix meilleurs avec ces filtres":"Les dix plus dangereux avec ces filtres",name:"scout-table");
             Text(card,keeper?"Classés par part d’arrêts.":"Classés par xG hors penalty + xA par 90 minutes.","dc-help");
             if(report.top.Count==0){Text(card,"Aucun joueur ne correspond : élargissez les filtres.","muted");return;}
-            var grid=new VisualElement();grid.AddToClassList("scout-grid");card.Add(grid);
-            var names=new VisualElement();names.AddToClassList("scout-names");grid.Add(names);
-            var scroll=new ScrollView(ScrollViewMode.Horizontal){name="scout-table-scroll"};scroll.verticalScrollerVisibility=ScrollerVisibility.Hidden;scroll.AddToClassList("scout-values");grid.Add(scroll);
-            Text(names,"Joueur","scout-head");
-            var header=new VisualElement();header.AddToClassList("scout-row");header.AddToClassList("scout-head");scroll.Add(header);
-            foreach(var title in keeper?new[]{"Âge","Valeur","Min.","Arrêts","Encaissés","% arrêts","Arrêts/90","Sans but"}:new[]{"Âge","Valeur","Min.","Buts","Passes D.","xG/90","xA/90"})Text(header,title,"scout-cell");
+            VisualElement Line(string cls){var line=new VisualElement();line.AddToClassList("scout-line");line.AddToClassList(cls);card.Add(line);return line;}
+            VisualElement Cells(VisualElement line,string[] texts){var cells=new VisualElement();cells.AddToClassList("scout-cells");line.Add(cells);foreach(var text in texts)Text(cells,text,"scout-cell");return cells;}
+            var header=Line("scout-head");Text(header,"Joueur","scout-player-head");
+            Cells(header,keeper?new[]{"Âge","Valeur","Min.","Arrêts","Encais.","% arr.","Arr./90","Sans but"}:new[]{"Âge","Valeur","Min.","Buts","P. déc.","xG/90","xA/90"});
             foreach(var x in report.top){
-                var id=x.id;var name=Button(names,x.name+"\n"+ClubName(x.club),()=>ScoutOpen(id));name.AddToClassList("scout-player");name.name="scout-row-"+id;
-                var row=new VisualElement();row.AddToClassList("scout-row");scroll.Add(row);var l=x.line;
-                var cells=keeper?new[]{x.age.ToString(),ScoutFinder.Money(x.value),l.minutes.ToString(),l.saves.ToString(),l.conceded.ToString(),Mathf.RoundToInt(x.SaveShare)+" %",F2(x.Saves),l.cleanSheets.ToString()}:
-                    new[]{x.age.ToString(),ScoutFinder.Money(x.value),l.minutes.ToString(),l.goals.ToString(),l.assists.ToString(),F2(x.Xg),F2(x.Xa)};
-                foreach(var cell in cells)Text(row,cell,"scout-cell");
+                var id=x.id;var line=Line("scout-entry");var l=x.line;
+                var name=Button(line,x.name+" · "+ClubName(x.club),()=>ScoutOpen(id));name.AddToClassList("scout-player");name.name="scout-row-"+id;
+                Cells(line,keeper?new[]{x.age.ToString(),ScoutFinder.Money(x.value),l.minutes.ToString(),l.saves.ToString(),l.conceded.ToString(),Mathf.RoundToInt(x.SaveShare)+" %",F2(x.Saves),l.cleanSheets.ToString()}:
+                    new[]{x.age.ToString(),ScoutFinder.Money(x.value),l.minutes.ToString(),l.goals.ToString(),l.assists.ToString(),F2(x.Xg),F2(x.Xa)});
             }
         }
         void ScoutRadars(VisualElement zone,ScoutFinderReport report,ScoutPlayer me)

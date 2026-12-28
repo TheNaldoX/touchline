@@ -37,9 +37,10 @@ namespace Touchline.Editor
             void ScrollTo(string name){var s=Root.Q<ScrollView>("data-scroll");var e=Root.Q(name);if(s!=null&&e!=null)s.scrollOffset=new Vector2(0,s.scrollOffset.y+e.worldBound.yMin-s.worldBound.yMin);}
             foreach(var f in new[]{("plie",1080,2520),("deplie",2184,1968),("paysage",2520,1080)}){var (tag,width,height)=f;
                 list.Add(()=>{Resize(width,height);SetField("dataSection","Remplacer");Call("Navigate","Club");});
-                list.Add(()=>Call("Navigate","Données"));list.Add(()=>{});
+                list.Add(()=>Call("Navigate","Données"));list.Add(()=>{var s=Root.Q<ScrollView>("data-scroll");if(s!=null)s.scrollOffset=Vector2.zero;});list.Add(()=>{});
+                list.Add(()=>{foreach(var n in new[]{"scout-age","scout-value","scout-minutes"}){var e=Root.Q(n);audit.AppendLine(tag+" · "+n+" : "+(e==null?"absent":e.worldBound+" visible="+Visible(e)+" opacité="+e.resolvedStyle.opacity));}});
                 list.Add(()=>{Capture(tag+"-titre");ScoutChecks(tag);});
-                foreach(var part in new[]{"scout-cloud","scout-table","scout-radars"}){var p=part;list.Add(()=>ScrollTo(p));list.Add(()=>{});list.Add(()=>Capture(tag+"-"+p.Substring("scout-".Length)));}
+                foreach(var part in new[]{"scout-filters","scout-cloud","scout-table","scout-radars"}){var p=part;list.Add(()=>ScrollTo(p));list.Add(()=>{});list.Add(()=>Capture(tag+"-"+p.Substring("scout-".Length)));}
             }
             // Depuis la fiche joueur.
             list.Add(()=>{Resize(1080,2520);Call("Navigate","Club");});

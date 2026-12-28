@@ -87,7 +87,7 @@ namespace Touchline.Tests
         [Test] public void SentenceReflectsRankGaps()
         {
             var axes=ScoutFinder.Axes("FW");var zero=Enumerable.Repeat(50f,axes.Length).ToArray();
-            Assert.AreEqual("Profil très proche du sien dans chaque domaine.",ScoutFinder.Sentence(axes,zero,zero));
+            Assert.AreEqual("Profil très proche du sien sur tous les axes.",ScoutFinder.Sentence(axes,zero,zero));
             var mixed=axes.Select(a=>a.family=="create"?80f:a.family=="finish"?20f:50f).ToArray();
             Assert.AreEqual("Crée plus que lui, mais conclut moins.",ScoutFinder.Sentence(axes,mixed,zero));
         }

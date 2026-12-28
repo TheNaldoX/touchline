@@ -70,15 +70,25 @@ namespace Touchline
             }
             Add(axisY, "scout-axis", Left, 0, 0);
             Add(axisX, "scout-axis-x", 0, contentRect.height - 15, contentRect.width - Right);
-            // Noms : à gauche du point dans la moitié droite, décalés vers le bas s'ils se chevauchent.
-            var taken = new List<Rect>();
-            foreach (var d in dots)
+            // Noms : référence d'abord, à côté du point, au premier emplacement libre qui reste dans le tracé.
+            var taken = new List<Rect>(); var plot = new Rect(Left, Top, contentRect.width - Left - Right, contentRect.height - Top - Bottom);
+            var named = dots.FindAll(d => d.kind > 0); named.Sort((a, b) => b.kind.CompareTo(a.kind));
+            foreach (var d in named) { var at = At(d.x, d.y); taken.Add(new Rect(at.x - 5, at.y - 5, 10, 10)); }
+            foreach (var d in named)
             {
-                if (d.kind == 0) continue;
                 var at = At(d.x, d.y); string text = d.name.Substring(d.name.LastIndexOf(' ') + 1); float width = Mathf.Min(120, text.Length * 7.5f + 8);
-                bool left = at.x + width + 8 > contentRect.width;
-                var rect = new Rect(left ? at.x - width - 7 : at.x + 7, at.y - LabelHeight / 2, width, LabelHeight);
-                for (int tries = 0; tries < 8 && taken.Exists(t => t.Overlaps(rect)); tries++) rect.y += LabelHeight;
+                Rect rect = default; bool found = false, left = false;
+                for (int step = 0; step <= 8 && !found; step++)
+                {
+                    float dy = (step % 2 == 0 ? step / 2 : -(step + 1) / 2) * LabelHeight;
+                    foreach (var toLeft in new[] { false, true })
+                    {
+                        var candidate = new Rect(toLeft ? at.x - width - 7 : at.x + 7, at.y - LabelHeight / 2 + dy, width, LabelHeight);
+                        if (candidate.xMin < plot.xMin || candidate.xMax > plot.xMax || candidate.yMin < plot.yMin || candidate.yMax > plot.yMax || taken.Exists(t => t.Overlaps(candidate))) continue;
+                        rect = candidate; left = toLeft; found = true; break;
+                    }
+                }
+                if (!found) continue;
                 taken.Add(rect);
                 var label = Add(text, "scout-name", rect.x, rect.y, rect.width);
                 label.style.unityTextAlign = left ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;

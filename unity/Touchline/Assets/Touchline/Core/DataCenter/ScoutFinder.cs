@@ -94,7 +94,7 @@ namespace Touchline.Core
             var parts=new List<string>();
             if(q.maxValue>0)parts.Add("à "+Money(q.maxValue)+" maximum");
             if(q.maxAge>0)parts.Add(q.maxAge+" ans ou moins");
-            if(parts.Count==0)return "Dans ta partie";
+            if(parts.Count==0)return "Dans votre partie";
             var text=string.Join(" et ",parts);return char.ToUpperInvariant(text[0])+text.Substring(1);
         }
         // Conclusion : ne dit que ce que les valeurs affichées permettent (au moins aussi bien = valeur supérieure ou égale).
@@ -120,7 +120,8 @@ namespace Touchline.Core
             string Join(List<string> l)=>l.Count<2?l[0]:string.Join(", ",l.Take(l.Count-1))+" et "+l[l.Count-1];
             string text=more.Count>0&&less.Count>0?Join(more)+" plus que lui, mais "+Join(less)+" moins.":
                 more.Count>0?Join(more)+" plus que lui, à niveau proche sur le reste.":
-                less.Count>0?Join(less)+" moins que lui, à niveau proche sur le reste.":"profil très proche du sien dans chaque domaine.";
+                less.Count>0?Join(less)+" moins que lui, à niveau proche sur le reste.":
+                ranks.Zip(reference,(a,b)=>Math.Abs(a-b)).Max()<SentenceGap*2?"profil très proche du sien sur tous les axes.":"profil proche en moyenne, avec des écarts sur certains axes.";
             return char.ToUpperInvariant(text[0])+text.Substring(1);
         }
         static string RadarTitle(ScoutFinderReport r)
