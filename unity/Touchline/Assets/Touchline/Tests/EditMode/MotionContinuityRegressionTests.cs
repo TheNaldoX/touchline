@@ -25,13 +25,19 @@ namespace Touchline.Tests
             match.Advance(.8);var actor=match.State.actors.Single(a=>a.id==goal.player);var context=PlayerMotionContext.From(match.State,actor,1);
             Assert.AreEqual(2,context.reaction);Assert.That(context.reactionTime,Is.EqualTo(.8f).Within(.02f));Assert.Greater(match.State.restart,10,"Exercise the long restart, rather than the legacy 3-second countdown");
             var restored=JsonUtility.FromJson<MatchState>(JsonUtility.ToJson(match.State));Assert.IsTrue(context.Same(PlayerMotionContext.From(restored,restored.actors.Single(a=>a.id==goal.player),1)));
-            var go=new GameObject("Natural scoring reaction");try{
+            var go=new GameObject("Natural scoring reaction");var plain=new GameObject("Same instant without the reaction");try{
                 var view=go.AddComponent<PlayerView>();view.Build(db.Find(actor.id),actor.side,actor.slot,Color.white);
                 var point=match.State.ball.position;view.Render(actor,1,1,new Vector3(point.x,match.State.ball.height,point.z),context);
                 var joints=go.GetComponentsInChildren<Transform>();float span=Vector3.Distance(joints.Single(t=>t.name=="wrist.L").position,joints.Single(t=>t.name=="wrist.R").position);
-                Assert.Greater(span,.75f,"The scorer must visibly open their arms immediately after scoring");
+                // Le but teste depend du moteur (graine) : le geste tire peut etre le poing leve ou la glissade, bras moins ecartes que la course bras ouverts.
+                // La reaction doit donc soit ouvrir les bras, soit deplacer nettement un poignet par rapport au meme instant rendu sans reaction.
+                var neutral=plain.AddComponent<PlayerView>();neutral.Build(db.Find(actor.id),actor.side,actor.slot,Color.white);var ordinary=context;ordinary.reaction=0;
+                neutral.Render(actor,1,1,new Vector3(point.x,match.State.ball.height,point.z),ordinary);var plainJoints=plain.GetComponentsInChildren<Transform>();
+                float moved=Mathf.Max(Vector3.Distance(joints.Single(t=>t.name=="wrist.L").position,plainJoints.Single(t=>t.name=="wrist.L").position),Vector3.Distance(joints.Single(t=>t.name=="wrist.R").position,plainJoints.Single(t=>t.name=="wrist.R").position));
+                TestContext.WriteLine($"span={span:F3} moved={moved:F3}");
+                Assert.IsTrue(span>.75f||moved>.25f,$"The scorer must visibly react immediately after scoring (arm span {span:F3} m, wrist moved {moved:F3} m)");
                 Assert.Less(Vector3.Distance(go.transform.position,new Vector3(actor.position.x,0,actor.position.z)),.00001f,"The reaction must preserve the simulated root");
-            }finally{Object.DestroyImmediate(go);}
+            }finally{Object.DestroyImmediate(go);Object.DestroyImmediate(plain);}
             match.Advance(3);Assert.AreEqual(0,PlayerMotionContext.From(match.State,actor,1).reaction,"Do not hold a scoring pose during the remaining preparation countdown");
             TestContext.WriteLine($"Natural goal at {goal.time:0.0}s, scorer {goal.player}, full-duration restart {match.State.restart:0.0}s");
         }
