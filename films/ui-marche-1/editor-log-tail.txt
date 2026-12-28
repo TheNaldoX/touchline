@@ -1,0 +1,120 @@
+cial/SimulateUntil.cs"
+"Assets/Touchline/Core/Social/SocialFeed.cs"
+"Assets/Touchline/Core/SquadSafetyNet.cs"
+"Assets/Touchline/Core/SquadSync.cs"
+"Assets/Touchline/Core/SquadTrim.cs"
+"Assets/Touchline/Core/StableOrder.cs"
+"Assets/Touchline/Core/StadiumMatch.cs"
+"Assets/Touchline/Core/StadiumPlan.cs"
+"Assets/Touchline/Core/StaffManagement.cs"
+"Assets/Touchline/Core/StaffMarket.cs"
+"Assets/Touchline/Core/StaffTrainingLifecycle.cs"
+"Assets/Touchline/Core/TacticPlans.cs"
+"Assets/Touchline/Core/TacticalFormationAssignment.cs"
+"Assets/Touchline/Core/TacticalLineup.cs"
+"Assets/Touchline/Core/TacticalPreparation.cs"
+"Assets/Touchline/Core/TacticalRoles.cs"
+"Assets/Touchline/Core/TacticsDepth/FormationStats.cs"
+"Assets/Touchline/Core/TacticsDepth/Formations.cs"
+"Assets/Touchline/Core/TacticsDepth/TacticPresets.cs"
+"Assets/Touchline/Core/TacticsDepth/TacticalAnalysis.cs"
+"Assets/Touchline/Core/TeamTalks.cs"
+"Assets/Touchline/Core/TransferListings.cs"
+"Assets/Touchline/Core/TransferListingsHuman.cs"
+"Assets/Touchline/Core/TransferMarket.cs"
+"Assets/Touchline/Core/TransferWillingness.cs"
+"Assets/Touchline/Core/ValueRatingModel.cs"
+"Assets/Touchline/Core/VerifiedStaffCatalog.cs"
+"Assets/Touchline/Core/YellowAccumulation.cs"
+"Assets/Touchline/Core/YouthTrials.cs"
+-langversion:9.0
+/deterministic
+/optimize+
+/debug:portable
+/nologo
+/RuntimeMetadataVersion:v4.0.30319
+/nowarn:0169
+/nowarn:0649
+/nowarn:0282
+/nowarn:1701
+/nowarn:1702
+/utf8output
+/preferreduilang:en-US
+/additionalfile:"Library/Bee/artifacts/1300b0aE.dag/Touchline.Core.UnityAdditionalFile.txt"
+Total cache size 540572
+Assets/Touchline/Runtime/MatchImmersionUI.cs(71,23): error CS0111: Type 'TouchlineApp' already defines a member called 'Signed' with the same parameter types
+Total cache size after purge 540572, took 00:00:00.0150052
+AssetDatabase: script compilation time: 6.768499s
+Scripts have compiler errors.
+
+Aborting batchmode due to failure:
+Scripts have compiler errors.
+
+
+SDL leaked 2 allocations
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Unity Editor version:    6000.3.24f1 (4e7b9b5b6244)
+Branch:                  6000.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+Kernel version:          7.0.0-1024-azure
+Architecture:            x86_64
+Available memory:        15983 MB
+Date:                    2026-12-28T13:41:30Z
+User audibert.victor13500@gmail.com logged in successfully
+[UnityConnect::TryLogin] Request Succeeded.
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2063)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-28T13:41:31.208127Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              9b96a5069d214450943c779318d8be22
+  Correlation Id:          101909d8ecb0347fda72241e96c0533f
+  External correlation Id: 2580239277049155166
+  Machine Id:              H8pJNi/kXNymOikPyR9xWQPaQ5g=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.25s, validation: 0.04s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-28T13:41:31.244743Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2063, launch time: 0.00, total connection time: 0.28s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token IgMSMbNrdr...
+[Licensing::Client] Successfully processed license management request
+[Licensing::Module] Successfully returned the entitlement license
+[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
+[Licensing::Client] Successfully returned ULF license with serial number : "F4-U776-56HB-EXF8-B6C4-XXXX"
