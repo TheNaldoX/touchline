@@ -49,3 +49,14 @@ Film `court-start1-night` (graine 731, camera de diffusion, 22 joueurs, 120 imag
 
 ## Essai non garde : pores de peau (lot C, 1 essai)
 Hauteur de pores generee sous Blender (`bpy` 5.3.1 en venv, Cycles CPU, Voronoi + bruit, rendue repetable), normales de detail dans `PlayerSkin.shader`. Compilation et 3400 tests verts (`compile-an3-1`), mais film `court-start1` avant/apres : visage de quelques pixels en plan serre de diffusion, difference d'image moyenne 1,6/255 sans detail de peau perceptible. Retire (aucun gain visible). Pour qu'une peau plus fine se voie, il faut un plan beaucoup plus rapproche ou un autre modele de tete (retopologie), pas une texture de detail.
+
+## Controle du pied (feat/anim-controle)
+Constat (film `an4-base-controle`, image 33) : en course, le ballon est souvent a plus de 0,85 m du joueur quand le controle commence ; rien ne bougeait, puis le pied sautait au ballon en une image (0,87 m, 26 m/s) quand il entrait a portee.
+- `MecanimFootReceptionContact` : la portee s'ouvre progressivement entre 1,25 et 0,85 m, la montee du poids est bornee a la duree de l'approche (0,12 s) et la levee du pied suit le poids applique.
+- Audit d'un match entier (`film/audit-an5-base` contre `film/audit-an5-ctl`, graine 731, memes trajectoires, memes images de controle) :
+| | avant | apres |
+|---|---|---|
+| glissement du pied au sol pendant un controle du pied, moyenne / p95 / max (m/s) | 1,16 / 4,85 / 25,84 | 0,33 / 2,12 / 14,08 |
+| pied cote ballon en course, deplacement par image, p95 / max (m) | 0,51 / 1,05 | 0,37 / 0,64 |
+| pied cote ballon a l'arret, deplacement par image, p95 / max (m) | 0,53 / 1,04 | 0,23 / 0,82 |
+| pied oppose en course, glissement p95 (m/s) | 3,97 | 1,37 |
