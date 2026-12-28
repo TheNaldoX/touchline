@@ -49,7 +49,7 @@ namespace Touchline.Tests
             Assert.Less(ratings.Count(r=>r<5)/(float)ratings.Count,.03f);Assert.Greater(ratings.Count(r=>r>=8)/(float)ratings.Count,.03f);
             Assert.Greater(best.Count(r=>r>=8)/(float)best.Count,.35f);   // l'homme du match atteint souvent 8
         }
-        [Test, Category("Slow")] public void EngineRatingsAreCalibratedLikeFootballManager()
+        [Test, Category("Slow"), Timeout(900000)] /* 12 matchs : depasse les 180 s par defaut d'Unity sur un runner CI */ public void EngineRatingsAreCalibratedLikeFootballManager()
         {
             var ratings=new List<float>();var best=new List<float>();
             // 12 matchs : sur 4, la moyenne varie de 6,84 a 7,34 pour un meme moteur selon les graines (7,02 et 7,12 sur 24), la mesure ne departageait rien.
