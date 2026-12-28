@@ -14,10 +14,9 @@ namespace Touchline.Tests
             try{
                 PlayerView.UseMecanim=true;var view=root.AddComponent<PlayerView>();view.Build(new PlayerData{id="walking-scorer",heightCm=182},0,9,Color.blue);
                 Assert.IsTrue(PlayerView.MecanimReady&&PlayerView.WalkReady);
-                var animator=root.GetComponentInChildren<Animator>();
                 var actor=new Actor{id="walking-scorer",slot=9,action="run"};float dt=1f/fps,highestHand=0,highestLow=0,restHand=0;
                 void Step(PlayerMotionContext context){actor.velocity=new Point(0,1.1f);actor.previous=actor.position;actor.position+=actor.velocity*dt;view.Render(actor,1,dt,default,context);}
-                float Hand()=>Mathf.Max(animator.GetBoneTransform(HumanBodyBones.LeftHand).position.y,animator.GetBoneTransform(HumanBodyBones.RightHand).position.y);
+                float Hand()=>Mathf.Max(view.Bone("wrist.L").position.y,view.Bone("wrist.R").position.y);
                 for(int frame=0;frame<fps;frame++){Step(new PlayerMotionContext());restHand=Mathf.Max(restHand,Hand());}
                 Assert.AreEqual(0,view.WalkingCelebrationWeight,"No layer outside a celebration");
                 for(int frame=0;frame<=Mathf.RoundToInt(2.2f*fps);frame++){
