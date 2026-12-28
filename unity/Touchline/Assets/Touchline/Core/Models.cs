@@ -253,6 +253,7 @@ namespace Touchline.Core
     [Serializable] public class MatchState
     {
         public string home, away;
+        public string oneTouchId; // receveur qui cherche a rejouer en une touche (MatchOneTouch), entre sa reception et sa decision
         // Match de selections : les 23 de chaque camp (vide pour un match de clubs, ou l'appartenance se lit sur PlayerData.team).
         public List<string> homeSquad=new List<string>(), awaySquad=new List<string>();
         public bool BelongsTo(PlayerData p,int side)

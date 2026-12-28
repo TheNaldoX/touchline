@@ -18,7 +18,9 @@ namespace Touchline.Core
         public static float OneTouchMaxLength=22f;      // m : au-dela, une passe se prepare
         public static float OneTouchError=1.25f;        // facteur d'erreur d'execution d'une passe en une touche
         public const float OneTouchMaxHeight=.5f;       // m : hauteur du ballon a la reception
-        string oneTouchId;bool oneTouchPass;
+        // Dans l'etat sauvegarde : le joueur attend sa decision rapide entre la reception et le pas suivant ; un match recharge a cet instant divergeait.
+        string oneTouchId{get=>State.oneTouchId;set=>State.oneTouchId=value;}
+        bool oneTouchPass;
         void PlanOneTouch(Actor p,bool passed)
         {
             oneTouchId=null;oneTouchPass=false;
