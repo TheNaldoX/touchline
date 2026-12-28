@@ -1,0 +1,5 @@
+1917:Assets/Touchline/Runtime/MatchImmersionUI.cs(71,23): error CS0111: Type 'TouchlineApp' already defines a member called 'Signed' with the same parameter types
+1922:Assets/Touchline/Runtime/MatchImmersionUI.cs(71,23): error CS0111: Type 'TouchlineApp' already defines a member called 'Signed' with the same parameter types
+1967:Assets/Touchline/Runtime/MatchImmersionUI.cs(71,23): error CS0111: Type 'TouchlineApp' already defines a member called 'Signed' with the same parameter types
+1970:Scripts have compiler errors.
+1973:Scripts have compiler errors.
