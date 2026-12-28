@@ -47,5 +47,11 @@ Film `court-start1-night` (graine 731, camera de diffusion, 22 joueurs, 120 imag
 - gpuSkinning reste a 0 (`ProjectSettings.asset`) : le gain n'est pas mesurable sans appareil (rendu logiciel en CI) et les formes de melange (visage, morphologie) passent par le CPU ; non active.
 - Le calque regard/respiration et les correctifs de pieds n'ajoutent aucune allocation par image (champs de la vue, pas de liste ni de chaine).
 
+## Celebration en marchant (feat/anim-fete)
+Constat : entre 0,7 et 1,5 m/s le buteur n'avait aucun geste (les gestes a l'arret font des pas sur place, la course bras ecartes glisse a cette allure).
+- `PlayerWalkingCelebration.cs` : le haut du corps de « Celebration Fist Pump » (buste, tete, bras, doigts) est pose sur les jambes de la locomotion par un calque masque (`AnimationLayerMixerPlayable`, `AvatarMask`). Le calque n'existe que pendant le geste. Le choix n'est pas garde : a l'arret ou en course, le geste habituel prend la suite.
+- Film : `film/proto-…fete…` ne joue que le scenario `fete-marche` (1,1 m/s, reaction de 0,5 a 3,5 s). Avant `films/proto-an5-base-fete`, apres `films/proto-an5-apres-fete`, memes images : poing leve de 1 a 3 s, glissement du pied pose inchange (p95 0,22 m/s).
+- `film/…fete…goal…` commence 0,5 s avant le but (celebration dans un film court).
+
 ## Essai non garde : pores de peau (lot C, 1 essai)
 Hauteur de pores generee sous Blender (`bpy` 5.3.1 en venv, Cycles CPU, Voronoi + bruit, rendue repetable), normales de detail dans `PlayerSkin.shader`. Compilation et 3400 tests verts (`compile-an3-1`), mais film `court-start1` avant/apres : visage de quelques pixels en plan serre de diffusion, difference d'image moyenne 1,6/255 sans detail de peau perceptible. Retire (aucun gain visible). Pour qu'une peau plus fine se voie, il faut un plan beaucoup plus rapproche ou un autre modele de tete (retopologie), pas une texture de detail.
