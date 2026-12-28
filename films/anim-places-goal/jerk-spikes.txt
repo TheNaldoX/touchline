@@ -1,0 +1,14 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	13	287005	run	cover	630	6.84
+4	14	159047	run	press	664	6.63
+4	16	288897	run	mark	509	5.67
+17	9	259743	control	carry	623	2.50
+21	9	259743	control	carry	1565	2.60
+23	9	259743	run	carry	2082	3.15
+25	9	259743	run	carry	511	3.80
+27	9	259743	run	loose-ball	527	3.73
+27	14	159047	tackle	duel	1010	1.95
+29	14	159047	tackle	duel	1400	0.22
+255	6	152270	run	restart-shape	597	3.99
+256	6	152270	run	restart-shape	599	4.93
+258	6	152270	run	restart-shape	669	5.83
