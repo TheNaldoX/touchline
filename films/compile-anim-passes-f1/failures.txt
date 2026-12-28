@@ -1,0 +1,5 @@
+# 1 tests en échec
+## Touchline.Tests.MotionContinuityRegressionTests.ActualFullDurationGoalReactsImmediatelyAndThenReturnsToOrdinaryMovement
+  msg: The scorer must visibly react immediately after scoring (arm span 0.593 m, wrist moved 0.004 m) Expected: True But was: False
+  at: at Touchline.Tests.MotionContinuityRegressionTests.ActualFullDurationGoalReactsImmediatelyAndThenReturnsToOrdinaryMoveme @EditMode/MotionContinuityRegressionTests.cs:38
+  out: span=0.593 moved=0.004 |
