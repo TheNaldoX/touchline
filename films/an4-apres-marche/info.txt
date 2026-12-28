@@ -1,0 +1,8 @@
+home=176 away=160 seed=731 start=712.1 seconds=6 fps=30 clock_end=718.1 score=0-0 walk_clock=714.6 walk_player=240233
+mecanim=True ready=True marche=True
+graphics=OpenGLCore llvmpipe (LLVM 15.0.7, 256 bits) OpenGL 4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4
+pipeline=TouchlineURP quality=TouchlineURP
+weather=none
+probe-red mean=255/0/0
+frame 0 broadcast mean=227/225/221 camera=(-20.27, 16.57, 49.03) enabled=True
+frame 179 broadcast mean=105/129/81 camera=(-41.64, 14.97, 51.82) enabled=True
