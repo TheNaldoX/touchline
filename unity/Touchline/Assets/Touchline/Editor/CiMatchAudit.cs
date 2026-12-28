@@ -34,7 +34,7 @@ namespace Touchline.Editor
         {
             values.Clear();counts.Clear();examples.Clear();
             try{
-                string name=Arg("-touchlineFilm","audit");uint seed=uint.Parse(Arg("-touchlineFilmSeed","731"));string home=Arg("-touchlineFilmHome","176"),away=Arg("-touchlineFilmAway","160");
+                string name=Arg("-touchlineFilm","audit");PlayerView.WalkEnabled=!name.Contains("sans-marche");uint seed=uint.Parse(Arg("-touchlineFilmSeed","731"));string home=Arg("-touchlineFilmHome","176"),away=Arg("-touchlineFilmAway","160");
                 var output=Path.GetFullPath(Path.Combine("build","film",name));Directory.CreateDirectory(output);
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
                 var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
@@ -103,7 +103,7 @@ namespace Touchline.Editor
                     if(ballKnown){float speed=Vector3.Distance(ball,lastBall)/Dt;if(speed>BallTeleportSpeed)Hit("ballon téléporté à l'écran "+(open?"en jeu":"sur "+m.phase),FormattableString.Invariant($"t={m.clock:0.0} {speed*Dt:0.0} m, type {m.ball.kind}, phase précédente {lastPhase}"));if(open&&ball.y<.05f)Hit("ballon sous la pelouse",FormattableString.Invariant($"t={m.clock:0.0} {ball.y:0.00}"));}
                     lastBall=ball;ballKnown=true;lastPhase=m.phase;for(int k=0;k<22;k++)lastAction[k]=m.actors[k].action;
                 }
-                var report=new System.Text.StringBuilder(FormattableString.Invariant($"Audit d'affichage : {home}-{away} graine {seed}, horloge atteinte {m.clock:0} s, {frames} images, {watch.Elapsed.TotalMinutes:0} min, score {m.score[0]}-{m.score[1]}, mecanim {PlayerView.MecanimReady}\nvariations de vitesse affichées par joueur (90 min) : {pumps/20f*5400/Mathf.Max(1,m.clock):0}\n\nAnomalies\n"));
+                var report=new System.Text.StringBuilder(FormattableString.Invariant($"Audit d'affichage : {home}-{away} graine {seed}, horloge atteinte {m.clock:0} s, {frames} images, {watch.Elapsed.TotalMinutes:0} min, score {m.score[0]}-{m.score[1]}, mecanim {PlayerView.MecanimReady}, marche {PlayerView.WalkEnabled&&PlayerView.WalkReady}\nvariations de vitesse affichées par joueur (90 min) : {pumps/20f*5400/Mathf.Max(1,m.clock):0}\n\nAnomalies\n"));
                 report.Append(FormattableString.Invariant($"cout CPU par image, sans rendu ({SystemInfo.processorType}) : RenderFrame {frameCpuMs/Math.Max(1,frames):0.00} ms"));for(int perfPost=0;perfPost<PerfSections.Count-1;perfPost++)report.Append(FormattableString.Invariant($" · {PerfSections.Names[perfPost]} {PerfSections.Milliseconds(perfPost)/Math.Max(1,frames):0.00}"));report.Append(" (graphe inclus dans poses)\n");PerfSections.Active=false;
                 foreach(var kv in counts.OrderByDescending(x=>x.Value))report.AppendLine($"  {kv.Key} : {kv.Value}\n    "+string.Join("\n    ",examples[kv.Key]));
                 report.AppendLine("\nMesures");

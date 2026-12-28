@@ -29,6 +29,7 @@ namespace Touchline.Editor
         const float GoalFilmSeconds=11f;  // s : 3 s avant le but + 8 s après (célébration, abattement)
         const float SpotTurnMaxSpeed=2.5f,TurnLookback=.6f,TurnLead=1.2f,IdleLead=.5f; // m/s ; s ; s ; s
         const int IdleMinPlayers=9; // joueurs debout pour un arrêt de jeu filmé
+        const float WalkMinSpeed=.9f,WalkMaxSpeed=1.8f,WalkHold=2.5f; // m/s ; m/s ; s : joueur qui marche pour un film « marche »
         const float NearFocusRadius=12f; // m : voisins cadrés avec le joueur suivi
         const uint GoalSeedAttempts=24;   // graines essayées pour trouver un but
         static string Arg(string key,string fallback)=>Environment.GetCommandLineArgs().FirstOrDefault(a=>a.StartsWith(key+"="))?.Substring(key.Length+1)??fallback;
@@ -95,12 +96,30 @@ namespace Touchline.Editor
                     if(!Tackling())throw new Exception("No prepared standing duel found in first half.");
                     start=Mathf.Max(0,probe.State.clock-.5f);goalNote+=$" standing_duel_clock={probe.State.clock:0.0}";
                 }
-                if(Arg("-touchlineFilmMovingControl","")=="true"){
+                if(Arg("-touchlineFilmMovingControl","")=="true"||name.Contains("controle")){
                     var probe=NewMatch(seed);
-                    bool Receiving()=>probe.State.actors.Any(p=>p.action=="control"&&p.actionKind=="control-foot"&&p.velocity.Length>1.5f&&Point.Dot(p.velocity.Normalized,(p.carryTarget-p.position).Normalized)>.7f);
+                    bool Moving(Actor x)=>x.action=="control"&&x.actionKind=="control-foot"&&x.velocity.Length>1.5f&&Point.Dot(x.velocity.Normalized,(x.carryTarget-x.position).Normalized)>.7f;
+                    bool Receiving()=>probe.State.clock>=start&&probe.State.actors.Any(Moving);
                     while(!probe.State.halfTime&&!probe.State.finished&&!Receiving())probe.Advance(MatchSimulation.Step);
                     if(!Receiving())throw new Exception("No moving foot reception found in first half.");
-                    start=Mathf.Max(0,probe.State.clock-.5f);goalNote+=$" moving_control_clock={probe.State.clock:0.0}";
+                    // « controle » dans le nom : la camera rapprochee suit le receveur, 1 s avant son controle.
+                    if(name.Contains("controle")){focusId=probe.State.actors.First(Moving).id;start=Mathf.Max(0,probe.State.clock-1f);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);if(Arg("-touchlineFilmSeconds",null)==null)seconds=5;}
+                    else start=Mathf.Max(0,probe.State.clock-.5f);
+                    goalNote+=$" moving_control_clock={probe.State.clock:0.0}";
+                }
+                if(name.Contains("marche")){
+                    // Joueur de champ qui marche (WalkMinSpeed a WalkMaxSpeed) depuis WalkHold s, jeu en cours : la camera rapprochee le suit.
+                    var probe=NewMatch(seed);var since=new float[probe.State.actors.Length];string walker=null;
+                    while(!probe.State.halfTime&&!probe.State.finished&&walker==null){
+                        probe.Advance(MatchSimulation.Step);
+                        for(int k=0;k<since.Length;k++){var a=probe.State.actors[k];float v=a.velocity.Length;
+                            bool walking=a.slot>0&&!a.sentOff&&probe.State.restart<=0&&a.action=="run"&&a.id!=probe.State.ball.owner&&v>=WalkMinSpeed&&v<=WalkMaxSpeed;
+                            since[k]=walking?since[k]+MatchSimulation.Step:0;
+                            if(probe.State.clock>=start&&since[k]>=WalkHold&&Point.Distance(a.position,probe.State.ball.position)<30){walker=a.id;break;}}
+                    }
+                    if(walker==null)throw new Exception("No walking player found in first half.");
+                    focusId=walker;start=Mathf.Max(0,probe.State.clock-WalkHold);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);goalNote+=$" walk_clock={probe.State.clock:0.0} walk_player={walker}";
+                    if(Arg("-touchlineFilmSeconds",null)==null)seconds=6;
                 }
                 if(Arg("-touchlineFilmHeader","")=="true"){
                     var probe=NewMatch(seed);
@@ -112,7 +131,9 @@ namespace Touchline.Editor
                     var probe=NewMatch(seed);
                     while(!probe.State.halfTime&&!probe.State.finished&&probe.State.metrics[0].saves+probe.State.metrics[1].saves==0)probe.Advance(MatchSimulation.Step);
                     if(probe.State.metrics[0].saves+probe.State.metrics[1].saves==0)throw new Exception("No save found in first half.");
-                    start=Mathf.Max(0,probe.State.clock-1);goalNote+=$" save_clock={probe.State.clock:0.0}";
+                    // La camera rapprochee suit le gardien qui plonge.
+                    focusId=probe.State.actors.FirstOrDefault(p=>p.slot==0&&p.action=="dive")?.id;keyFrame=Fps;
+                    start=Mathf.Max(0,probe.State.clock-1);goalNote+=$" save_clock={probe.State.clock:0.0} keeper={focusId}";
                 }
                 string fallPlayer=null;
                 if(Arg("-touchlineFilmFall","")=="true"){
@@ -156,6 +177,7 @@ namespace Touchline.Editor
                  File.WriteAllText(Path.Combine(output,"budget-decor.txt"),FormattableString.Invariant($"Décor (qualité {PlayerPrefs.GetInt("render-quality",1)}) : {decorTriangles} triangles, {decorCalls} appels de rendu (sans ombres ni joueurs)\n")+string.Join("\n",heaviest.Take(12).Select(h=>h.tris+" "+h.name))+"\n");}
                 if(cameraCrossing){arena.Paused=true;arena.SetAutomaticGoalReplays(false);if(arena.TacticalCamera)arena.CameraMode();}
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
+                PlayerView.WalkEnabled=!name.Contains("sans-marche"); // film temoin : memes images sans le clip de marche
                 LifeMotion.Enabled=!name.Contains("sans-vie"); // film témoin : mêmes images sans le calque regard/respiration
                 bool portraitFilm=name.Contains("portrait");
                 bool hdFilm=name.Contains("-hd"); // « -hd » dans le nom : 1920x1080 (juger les textures ; rendu logiciel ~4x plus lent, 2 s au plus)
@@ -248,7 +270,7 @@ namespace Touchline.Editor
                 File.WriteAllText(Path.Combine(output,"timing.txt"),FormattableString.Invariant($"ms par image (éditeur, rendu logiciel) : simulation+poses {simulationMs/count:0.0} · figeage des maillages (BakeMesh) {bakeMs/count:0.0} · rendu caméras {renderMs/count:0.0}\n")+RenderSpread());
                 File.WriteAllText(Path.Combine(output,"metrics.txt"),"pied posé, glissement (m/s) : "+Stats(slides)+"\nà-coup de trajectoire (m/s³) : "+Stats(jerks)+"\nrotation (°/s) : "+Stats(yawRates)+"\n\nglissement par action :\n"+string.Join("\n",slidesByAction.OrderByDescending(x=>x.Value.Count).Select(x=>"  "+x.Key+" : "+Stats(x.Value)))+"\n\nglissement du pied d'appui par action :\n"+string.Join("\n",supportByAction.OrderByDescending(x=>x.Value.Count).Select(x=>"  "+x.Key+" : "+Stats(x.Value)))+"\n\nrotation par action :\n"+string.Join("\n",yawByAction.OrderByDescending(x=>x.Value.Count).Select(x=>"  "+x.Key+" : "+Stats(x.Value)))+"\n");
                 if(cameraCrossing)File.WriteAllText(Path.Combine(output,"metrics.txt"),$"Diagnostic caméra uniquement, joueurs et simulation figés ; trajectoire ballon imposée.\nDéplacement maximal par image : {largestCameraStep:0.000} m à {Fps} i/s.\nBallon dans la zone utile à chaque image. Aucune mesure d'animation ni performance Android.\n");
-                File.WriteAllText(Path.Combine(output,"info.txt"),$"home={home} away={away} seed={seed} start={start} seconds={seconds} fps={Fps} clock_end={sim.State.clock:0.0} score={sim.State.score[0]}-{sim.State.score[1]}{goalNote}\nmecanim={PlayerView.UseMecanim} ready={PlayerView.MecanimReady}\ngraphics={SystemInfo.graphicsDeviceType} {SystemInfo.graphicsDeviceName} {SystemInfo.graphicsDeviceVersion}\n"+diagnostics);
+                File.WriteAllText(Path.Combine(output,"info.txt"),$"home={home} away={away} seed={seed} start={start} seconds={seconds} fps={Fps} clock_end={sim.State.clock:0.0} score={sim.State.score[0]}-{sim.State.score[1]}{goalNote}\nmecanim={PlayerView.UseMecanim} ready={PlayerView.MecanimReady} marche={PlayerView.WalkEnabled&&PlayerView.WalkReady}\ngraphics={SystemInfo.graphicsDeviceType} {SystemInfo.graphicsDeviceName} {SystemInfo.graphicsDeviceVersion}\n"+diagnostics);
                 arena.MatchCamera.targetTexture=null;target.Release();UnityEngine.Object.DestroyImmediate(target);UnityEngine.Object.DestroyImmediate(follow.gameObject);UnityEngine.Object.DestroyImmediate(root);
                 Debug.Log("TOUCHLINE_FILM_OK "+output);File.WriteAllText(logPath,log.ToString());EditorApplication.Exit(0);
             }catch(Exception e){Debug.LogException(e);if(logPath!=null)File.WriteAllText(logPath,log.ToString());EditorApplication.Exit(1);}

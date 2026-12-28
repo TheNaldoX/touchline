@@ -361,6 +361,7 @@ Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon
 |---|---|---|
 | SoccerKicks (github.com/larocs/SoccerKicks), penalties et coups francs | CC0 1.0 (LICENSE du dépôt, vérifiée) | Examinée, non intégrée : conversion vers le squelette Mixamo non faite (voir HANDOFF) |
 | CMU Graphics Lab Motion Capture Database | Conditions déjà copiées dans `Resources/Animations/CMU-terms.txt` ; site non joignable depuis cette session | Non utilisée dans ce lot |
+| CMU Graphics Lab Motion Capture Database, sujet 35 essai 01 (conversion BVH de Bruce Hahne, copie github.com/una-dinosauria/cmu-mocap, sha256 91d947f8…) | « free for use in research and commercial projects worldwide », `Resources/Animations/CMU-terms.txt` | Intégrée (feat/anim-marche) : `Resources/Animations/CMU/Walk Forward.fbx`, converti par `tools/Blender/make_walk.py`. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
 | HDM05 (MPI) | CC BY-SA 3.0 d'après la demande du propriétaire ; hôte non joignable, licence non vérifiée ; partage à l'identique | Non utilisée |
 | Sons du match et des menus (`tl_*.ogg`) | Générés par `tools/Audio/make_audio.py`, CC0 | Intégrés, voir docs/AUDIO.md |
 

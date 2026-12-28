@@ -22,6 +22,8 @@ namespace Touchline
         static Dictionary<string,AnimationClip> mecanimClips;
         static Dictionary<string,AnimationClip> MecanimClips{get{
             if(mecanimClips==null){mecanimClips=new Dictionary<string,AnimationClip>();foreach(var clip in Resources.LoadAll<AnimationClip>("Animations/Mixamo"))if(clip!=null&&!clip.name.StartsWith("__preview__"))mecanimClips[clip.name]=clip;
+                // Marche : cycle de la base CMU (Resources/Animations/CMU), garde seulement si Unity l'a importe en Humanoid.
+                foreach(var clip in Resources.LoadAll<AnimationClip>("Animations/CMU"))if(clip!=null&&clip.humanMotion&&!clip.name.StartsWith("__preview__"))mecanimClips[clip.name]=clip;
                 if(QaProbe.Requested)QaClipReport(mecanimClips);
                 // Load only the selected gestures, not the entire personal capture library.
                 var soccerPass=Resources.Load<AnimationClip>("Animations/RohrSoccer/"+CapturedInsidePass);
@@ -48,6 +50,15 @@ namespace Touchline
         // Rapport vitesse du clip / clip d'origine (intervalles entiers à 30 images/s : 25/29, 25/22, 22/26, 22/19).
         const float JogSlowFactor=25f/29f,JogFastFactor=25f/22f,RunSlowFactor=22f/26f,RunFastFactor=22f/19f;
         public static bool MecanimReady=>MecanimClips.ContainsKey(IdleClip)&&MecanimClips.ContainsKey(JogClip);
+        // Marche (CMU, sujet 35, essai 01 : foulee de 1,44 m en 1,117 s). Sans ce clip, un joueur a 1,3 m/s trottait au ralenti (clip de trot a 70 % de sa cadence).
+        const string WalkClip="Walk Forward";
+        const float WalkNaturalSpeed=1.29f;                 // m/s, mesuree sur le cycle
+        const float WalkBelow=1.75f,JogAbove=2.05f;         // m/s : en dessous il marche, au-dessus il trotte ; entre les deux il garde son allure
+        const float WalkBlendRate=5f;                       // 1/s : fondu marche <-> trot
+        public static bool WalkReady=>MecanimClips.ContainsKey(WalkClip);
+        public static bool WalkEnabled=true;                // film temoin : meme match sans la marche
+        public static float WalkTarget(float current,float speed)=>speed<WalkBelow?1:speed>JogAbove?0:current>=.5f?1:0;
+        public float WalkWeight=>walkBlend;
 
         // Vitesse (m/s) à laquelle le clip de course/conduite est joué à vitesse 1.
         // Vitesses naturelles des boucles (m/s), mesurées sur le modèle Touchline par
@@ -59,7 +70,7 @@ namespace Touchline
         const float DirectionTurnAngle=12f;           // ° : en dessous, le côté du pas chassé ne change pas (évite le scintillement gauche/droite)
         const float BackwardSmoothing=6f;              // 1/s : lissage de la direction de course
         // Entrées du mixeur : déplacements, puis deux emplacements de gestes.
-        const int IdleInput=0,JogInput=1,DribbleInput=2,RunInput=3,SprintInput=4,JogBackInput=5,RunBackInput=6,StrafeLeftInput=7,StrafeRightInput=8,ActionInput=9,JogSlowInput=11,JogFastInput=12,RunSlowInput=13,RunFastInput=14,MixerInputs=15;
+        const int IdleInput=0,JogInput=1,DribbleInput=2,RunInput=3,SprintInput=4,JogBackInput=5,RunBackInput=6,StrafeLeftInput=7,StrafeRightInput=8,ActionInput=9,JogSlowInput=11,JogFastInput=12,RunSlowInput=13,RunFastInput=14,WalkInput=15,MixerInputs=16;
         const float LoopRateMin=.7f,LoopRateMax=2.6f; // cadence relative ; au-delà, le verrouillage des pieds absorbe l'écart
         const float MoveBlendFrom=.25f,MoveBlendTo=1.3f;     // m/s : de l'arrêt à la course
         const float StrikeFadeOut=.40f;                        // s : le suivi du geste de frappe (jambe qui passe devant) finit avant le retour a la course
@@ -92,6 +103,7 @@ namespace Touchline
         };
 
         Animator mecanimAnimator;PlayableGraph mecanimGraph;AnimationMixerPlayable mecanimMixer;
+        AnimationClipPlayable walkPlayable;float walkBlend;
         AnimationClipPlayable idlePlayable,jogPlayable,dribblePlayable,runPlayable,sprintPlayable,jogBackPlayable,runBackPlayable,jogSlowPlayable,jogFastPlayable,runSlowPlayable,runFastPlayable;
         readonly AnimationClipPlayable[] actionPlayables=new AnimationClipPlayable[2];
         readonly string[] actionNames=new string[2]; // Cached once per gesture; Unity Object.name allocates on every read.
@@ -122,6 +134,7 @@ namespace Touchline
             // Variantes de cadence : mêmes boucles rééchantillonnées, même phase de départ que le clip d'origine (voir MecanimRender).
             jogSlowPlayable=Loop(JogSlowClip,JogClip);jogFastPlayable=Loop(JogFastClip,JogClip);runSlowPlayable=Loop(RunSlowClip,RunClip);runFastPlayable=Loop(RunFastClip,RunClip);
             mecanimGraph.Connect(jogSlowPlayable,0,mecanimMixer,JogSlowInput);mecanimGraph.Connect(jogFastPlayable,0,mecanimMixer,JogFastInput);mecanimGraph.Connect(runSlowPlayable,0,mecanimMixer,RunSlowInput);mecanimGraph.Connect(runFastPlayable,0,mecanimMixer,RunFastInput);
+            walkPlayable=Loop(WalkClip,JogClip);mecanimGraph.Connect(walkPlayable,0,mecanimMixer,WalkInput);
             strafeLeftPlayable=Loop(StrafeLeftClip,JogClip);strafeRightPlayable=Loop(StrafeRightClip,JogClip);mecanimGraph.Connect(strafeLeftPlayable,0,mecanimMixer,StrafeLeftInput);mecanimGraph.Connect(strafeRightPlayable,0,mecanimMixer,StrafeRightInput);
             for(int i=0;i<2;i++){actionWeights[i]=0;actionLive[i]=false;}activeAction=-1;mecanimActionKey=null;mecanimActionSequence=-1;
             return true;
@@ -236,6 +249,8 @@ namespace Touchline
             moveBlend=Mathf.Lerp(moveBlend,MoveBlendTarget(poseSpeed),k);
             dribbleBlend=Mathf.Lerp(dribbleBlend,carrying?1:0,k);
             float Rate(float natural)=>Mathf.Clamp(poseSpeed/natural,LoopRateMin,LoopRateMax);
+            // Marche ou trot : choisi par la vitesse, avec une plage ou l'allure en cours est gardee (pas de melange durable de deux foulees).
+            walkPlayable.SetSpeed(Rate(WalkNaturalSpeed));
             jogPlayable.SetSpeed(Rate(JogNaturalSpeed));dribblePlayable.SetSpeed(Rate(DribbleNaturalSpeed));runPlayable.SetSpeed(Rate(RunNaturalSpeed));sprintPlayable.SetSpeed(Rate(SprintNaturalSpeed));
             // Variantes : même fréquence de foulée que le clip d'origine (vitesse = durée relative), poids selon la vitesse.
             float jogRate=Rate(JogNaturalSpeed),runRate=Rate(RunNaturalSpeed);
@@ -356,6 +371,10 @@ namespace Touchline
             mecanimMixer.SetInputWeight(IdleInput,locomotion*(1-moveBlend));
             SpeedVariantWeights(poseSpeed,JogNaturalSpeed*JogSlowFactor,JogNaturalSpeed,JogNaturalSpeed*JogFastFactor,out float jogSlow,out float jogNormal,out float jogFast);
             SpeedVariantWeights(poseSpeed,RunNaturalSpeed*RunSlowFactor,RunNaturalSpeed,RunNaturalSpeed*RunFastFactor,out float runSlow,out float runNormal,out float runFast);
+            // Pendant un geste (frappe, controle, tacle), l'allure de fond ne change pas : l'appui pose avant l'impact ne doit pas bouger.
+            {bool walks=WalkEnabled&&WalkReady;float walkTarget=walks?WalkTarget(walkBlend,poseSpeed):0;
+             if(reset)walkBlend=walkTarget;else if(!acting||!walks)walkBlend=Mathf.MoveTowards(walkBlend,walkTarget,Mathf.Max(0,dt)*WalkBlendRate);}
+            float walkShare=forward*Mathf.SmoothStep(0,1,walkBlend);forward-=walkShare;mecanimMixer.SetInputWeight(WalkInput,walkShare);
             float jogShare=forward*(1-toRun),runShare=forward*toRun*(1-toSprint);
             mecanimMixer.SetInputWeight(JogInput,jogShare*jogNormal);mecanimMixer.SetInputWeight(JogSlowInput,jogShare*jogSlow);mecanimMixer.SetInputWeight(JogFastInput,jogShare*jogFast);
             mecanimMixer.SetInputWeight(RunInput,runShare*runNormal);mecanimMixer.SetInputWeight(RunSlowInput,runShare*runSlow);mecanimMixer.SetInputWeight(RunFastInput,runShare*runFast);
@@ -383,6 +402,7 @@ namespace Touchline
             // standing anchors; release them only as cushioning actually starts.
             bool contactSupports=actor.action=="slide"||actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel||MatchSimulation.IsBodyControl(actor)&&remaining<MatchSimulation.BodyControlDuration(actor.actionKind)-.00001f;
             footContactOwned=!reset&&(contactSupports||capturedContactSupports);footHandoffEntry=!reset&&contactSupports&&!capturedContactSupports&&actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel;
+            {bool rigLeft=HumanSidesSwapped?!leftFootedNow:leftFootedNow;strikeSupportHeld=actor.action=="kick"&&.64f-remaining<StrikeSupportHold?System.Array.IndexOf(Sides,rigLeft?"R":"L"):-1;}
             MecanimFootLock(dt,reset||contactSupports||capturedContactSupports);
             capturedContactSupports=contactSupports;
             MecanimStandingSupport(actor,poseSpeed,dt,reset);
@@ -626,6 +646,8 @@ namespace Touchline
         // Un pied posé trop loin de sa place dans la pose (corps qui pivote pendant un
         // contrôle, clip qui piétine sur place) ne glisse pas pour la rejoindre : il se
         // lève et se repose par un petit pas.
+        const float StrikeSupportHold=.22f; // s depuis le debut de la frappe (impact a 0,18 s) : l'appui pose reste en place
+        int strikeSupportHeld=-1;
         const float FootContactHeight=.12f; // m (cheville), joueur de 1,82 m
         const float FootStepTrigger=.20f;   // m : écart pied posé / pose qui déclenche un pas de replacement
         const float FootLockRelease=.40f;   // m : écart maximal, même si l'autre pied est déjà en train de se replacer
@@ -666,7 +688,8 @@ namespace Touchline
                 // Verrouillage immédiat sur la position affichée du pied (pas de saut, pas de glissement d'entrée).
                 if(contact&&!footLocked[i]){var shown=Vector3.Lerp(p,footLockPoint[i],footLockWeight[i]);footLocked[i]=true;footLockPoint[i]=new Vector3(shown.x,p.y,shown.z);footLockWeight[i]=1;}
                 var drift=footLockPoint[i]-p;drift.y=0;
-                if(footLocked[i]&&contact&&(drift.magnitude>FootLockRelease||drift.magnitude>FootStepTrigger&&footStep[1-i]<=0)){
+                // Appui d'une frappe : une fois pose, il ne fait plus de pas de replacement avant l'impact (seul l'ecart maximal le libere).
+                if(footLocked[i]&&contact&&(drift.magnitude>FootLockRelease||drift.magnitude>FootStepTrigger&&footStep[1-i]<=0&&i!=strikeSupportHeld)){
                     // Preserve reachable anchors; only recover from the visible foot when IK cannot reach the old support.
                     var hip=Limb(side).upperLeg;var knee=Limb(side).lowerLeg;
                     float reach=Vector3.Distance(hip.position,knee.position)+Vector3.Distance(knee.position,p)-.005f; // m: same reach margin as SolveLeg
