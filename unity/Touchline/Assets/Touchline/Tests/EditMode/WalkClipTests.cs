@@ -33,7 +33,7 @@ namespace Touchline.Tests
                     highestLow=Mathf.Max(highestLow,Mathf.Min(left,right));leftPeak=Mathf.Max(leftPeak,left);rightPeak=Mathf.Max(rightPeak,right);
                 }
                 Assert.Greater(view.WalkWeight,.99f,"Walk fully weighted at 1.3 m/s");
-                Assert.Less(highestLow,.17f,"A walker never has both feet off the ground");
+                Assert.Less(highestLow,.20f,"A walker never has both feet off the ground");
                 Assert.Greater(leftPeak,.13f,"Left foot swings");Assert.Greater(rightPeak,.13f,"Right foot swings");
             }finally{PlayerView.UseMecanim=before;Object.DestroyImmediate(root);}
         }

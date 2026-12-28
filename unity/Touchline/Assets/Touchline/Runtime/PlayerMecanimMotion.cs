@@ -250,8 +250,6 @@ namespace Touchline
             dribbleBlend=Mathf.Lerp(dribbleBlend,carrying?1:0,k);
             float Rate(float natural)=>Mathf.Clamp(poseSpeed/natural,LoopRateMin,LoopRateMax);
             // Marche ou trot : choisi par la vitesse, avec une plage ou l'allure en cours est gardee (pas de melange durable de deux foulees).
-            bool walks=WalkEnabled&&WalkReady;float walkTarget=walks?WalkTarget(walkBlend,poseSpeed):0;
-            walkBlend=reset?walkTarget:Mathf.MoveTowards(walkBlend,walkTarget,Mathf.Max(0,dt)*WalkBlendRate);
             walkPlayable.SetSpeed(Rate(WalkNaturalSpeed));
             jogPlayable.SetSpeed(Rate(JogNaturalSpeed));dribblePlayable.SetSpeed(Rate(DribbleNaturalSpeed));runPlayable.SetSpeed(Rate(RunNaturalSpeed));sprintPlayable.SetSpeed(Rate(SprintNaturalSpeed));
             // Variantes : même fréquence de foulée que le clip d'origine (vitesse = durée relative), poids selon la vitesse.
@@ -373,6 +371,9 @@ namespace Touchline
             mecanimMixer.SetInputWeight(IdleInput,locomotion*(1-moveBlend));
             SpeedVariantWeights(poseSpeed,JogNaturalSpeed*JogSlowFactor,JogNaturalSpeed,JogNaturalSpeed*JogFastFactor,out float jogSlow,out float jogNormal,out float jogFast);
             SpeedVariantWeights(poseSpeed,RunNaturalSpeed*RunSlowFactor,RunNaturalSpeed,RunNaturalSpeed*RunFastFactor,out float runSlow,out float runNormal,out float runFast);
+            // Pendant un geste (frappe, controle, tacle), l'allure de fond ne change pas : l'appui pose avant l'impact ne doit pas bouger.
+            {bool walks=WalkEnabled&&WalkReady;float walkTarget=walks?WalkTarget(walkBlend,poseSpeed):0;
+             if(reset)walkBlend=walkTarget;else if(!acting||!walks)walkBlend=Mathf.MoveTowards(walkBlend,walkTarget,Mathf.Max(0,dt)*WalkBlendRate);}
             float walkShare=forward*Mathf.SmoothStep(0,1,walkBlend);forward-=walkShare;mecanimMixer.SetInputWeight(WalkInput,walkShare);
             float jogShare=forward*(1-toRun),runShare=forward*toRun*(1-toSprint);
             mecanimMixer.SetInputWeight(JogInput,jogShare*jogNormal);mecanimMixer.SetInputWeight(JogSlowInput,jogShare*jogSlow);mecanimMixer.SetInputWeight(JogFastInput,jogShare*jogFast);
