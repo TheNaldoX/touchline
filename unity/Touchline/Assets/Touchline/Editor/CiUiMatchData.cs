@@ -8,7 +8,7 @@ using Touchline.Core;
 namespace Touchline.Editor
 {
     // film/ui-datamatch-N : Centre des données, lot « match » : vues d'un match (tirs, passes, chaleur, momentum), réseau de la saison (Équipe)
-    // et rapport chiffré (Adversaire), plié, paysage et déplié. Matchs joués par le moteur, dont deux contre le prochain adversaire.
+    // et rapport chiffré (Adversaire), plié et paysage. Matchs joués par le moteur, dont deux contre le prochain adversaire.
     public static partial class CiUiScreens
     {
         const float MaxPitchShare=.62f;   // un terrain ne doit pas dépasser 62 % de la hauteur de l'écran
@@ -54,7 +54,7 @@ namespace Touchline.Editor
             var list=new List<Action>{SeedScout,SeedDataCenter,SeedMatchData};
             void ScrollTo(string name){var s=Root.Q<ScrollView>("data-scroll");var e=Root.Q(name);if(s!=null&&e!=null)s.scrollOffset=new Vector2(0,s.scrollOffset.y+e.worldBound.yMin-s.worldBound.yMin);}
             void Open(string section,string view){
-                list.Add(()=>{SetField("dataSection",section);SetField("postView",view);Call("Navigate","Club");});
+                list.Add(()=>{SetField("dataSection",section);SetField("postView",view);SetField("postNetTheirs",false);Call("Navigate","Club");});
                 list.Add(()=>Call("Navigate","Données"));list.Add(()=>{var s=Root.Q<ScrollView>("data-scroll");if(s!=null)s.scrollOffset=Vector2.zero;});list.Add(()=>{});
             }
             var views=new (string view,string tag,string[] required,string[] parts,string click)[]{
@@ -62,7 +62,8 @@ namespace Touchline.Editor
                 ("Passes","passes",new[]{"post-views","post-network-map","post-network-list"},new[]{"post-network-list"},"post-net-theirs"),
                 ("Chaleur","chaleur",new[]{"post-views","post-heat-nav","post-heat-map"},new string[0],"post-heat-next"),
                 ("Momentum","momentum",new[]{"post-views","post-momentum-chart","post-momentum-quarters"},new[]{"post-momentum-quarters"},null)};
-            foreach(var f in new[]{("plie",1080,2520),("paysage",2520,1080),("deplie",2184,1968)}){var (tag,width,height)=f;
+            // Plié et paysage : avec le déplié en plus, le rendu logiciel dépassait le délai global (ui-datamatch-1, étape 169).
+            foreach(var f in new[]{("plie",1080,2520),("paysage",2520,1080)}){var (tag,width,height)=f;
                 list.Add(()=>Resize(width,height));
                 foreach(var v in views){var view=v;
                     Open("Après-match",view.view);

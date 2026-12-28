@@ -35,6 +35,7 @@ namespace Touchline.Core
         static readonly CultureInfo Inv=CultureInfo.InvariantCulture;
         static string N(float v,string format="0.0")=>v.ToString(format,Inv).Replace('.',',');
         static string Matches(int n)=>n+(n>1?" matchs":" match");
+        static string Unit(float v,string one,string many,float from=1.95f)=>v>=from?many:one;   // pluriel français à partir de 2 ; 1,95 s'affiche 2,0 à une décimale
 
         // opponentHome : vrai si l'adversaire reçoit, faux s'il se déplace, null sur terrain neutre.
         // leaguePlayed : matchs joués de son championnat cette saison (tous clubs). lines : lignes de saison de ses joueurs. meetings : vos matchs analysés contre lui.
@@ -53,8 +54,8 @@ namespace Touchline.Core
             if(o.HasSeason){
                 o.goalsFor=(float)own.Sum(Gf)/own.Count;o.goalsAgainst=(float)own.Sum(Ga)/own.Count;o.leagueGoals=league.Sum(f=>f.hg+f.ag)/(2f*league.Count);
                 string sample=" ("+Matches(own.Count)+" de championnat)";
-                string forBasis=N(o.goalsFor)+" but marqué par match contre "+N(o.leagueGoals)+" en moyenne dans son championnat"+sample;
-                string againstBasis=N(o.goalsAgainst)+" but encaissé par match contre "+N(o.leagueGoals)+" en moyenne dans son championnat"+sample;
+                string forBasis=N(o.goalsFor)+" "+Unit(o.goalsFor,"but marqué","buts marqués")+" par match contre "+N(o.leagueGoals)+" en moyenne dans son championnat"+sample;
+                string againstBasis=N(o.goalsAgainst)+" "+Unit(o.goalsAgainst,"but encaissé","buts encaissés")+" par match contre "+N(o.leagueGoals)+" en moyenne dans son championnat"+sample;
                 bool attackUp=o.leagueGoals>0&&o.goalsFor>=o.leagueGoals*AboveAverage,attackDown=o.leagueGoals>0&&o.goalsFor<=o.leagueGoals*BelowAverage;
                 bool defenceUp=o.leagueGoals>0&&o.goalsAgainst<=o.leagueGoals*BelowAverage,defenceDown=o.leagueGoals>0&&o.goalsAgainst>=o.leagueGoals*AboveAverage;
                 if(attackUp)Strong("Attaque au-dessus de la moyenne",forBasis);else if(attackDown)Weak("Attaque en dessous de la moyenne",forBasis);
@@ -65,7 +66,7 @@ namespace Touchline.Core
                 if(opponentHome.HasValue){
                     var venue=own.Where(f=>(f.home==opponent)==opponentHome.Value&&!f.neutral).ToList();
                     if(venue.Count>=MinVenueMatches){
-                        float ppg=(float)venue.Sum(Pts)/venue.Count;string where=opponentHome.Value?"à domicile":"à l’extérieur";string basis=N(ppg,"0.00")+" point par match "+where+" ("+Matches(venue.Count)+")";
+                        float ppg=(float)venue.Sum(Pts)/venue.Count;string where=opponentHome.Value?"à domicile":"à l’extérieur";string basis=N(ppg,"0.00")+" "+Unit(ppg,"point","points",2f)+" par match "+where+" ("+Matches(venue.Count)+")";
                         if(ppg>=VenueStrongPpg)Strong("Fort "+where,basis);else if(ppg<=VenueWeakPpg)Weak("En difficulté "+where,basis);
                     }
                 }

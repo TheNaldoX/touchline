@@ -120,9 +120,9 @@ namespace Touchline.Tests
             var lines=new[]{new PlayerStatLine{id="s",name="Buteur",club="o",goals=5,apps=6},new PlayerStatLine{id="t",name="Autre",club="o",goals=5,apps=6},new PlayerStatLine{id="u",name="Tiers",club="o",goals=4,apps=6}};
             var o=OpponentAnalysis.Build("o",true,league,lines,null);
             Assert.IsTrue(o.HasSeason);Assert.AreEqual(6,o.played);Assert.AreEqual(14f/6f,o.goalsFor,1e-4f);Assert.AreEqual(10f/6f,o.goalsAgainst,1e-4f);
-            Assert.IsTrue(o.strengths.Any(l=>l.text=="Attaque au-dessus de la moyenne"&&l.basis.Contains("2,3")));
-            Assert.IsTrue(o.weaknesses.Any(l=>l.text=="Défense perméable"));
-            Assert.IsTrue(o.strengths.Any(l=>l.text=="Fort à domicile"&&l.basis.Contains("3,00")));
+            Assert.IsTrue(o.strengths.Any(l=>l.text=="Attaque au-dessus de la moyenne"&&l.basis.StartsWith("2,3 buts marqués par match")));
+            Assert.IsTrue(o.weaknesses.Any(l=>l.text=="Défense perméable"&&l.basis.StartsWith("1,7 but encaissé par match")));   // pluriel à partir de 2
+            Assert.IsTrue(o.strengths.Any(l=>l.text=="Fort à domicile"&&l.basis.StartsWith("3,00 points par match")));
             Assert.IsTrue(o.strengths.Any(l=>l.text.StartsWith("Buteur à surveiller : Buteur")));
             Assert.IsTrue(o.strengths.Any(l=>l.text=="En forme"&&l.basis.StartsWith("10 points")));
             Assert.AreEqual(MatchInstruction.Tempo,o.plan[0].advice.instruction);Assert.AreEqual(2,o.plan[0].advice.level);

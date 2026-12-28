@@ -14,6 +14,7 @@ namespace Touchline
     {
         static readonly string[] PostViews={"Rapport","Tirs","Passes","Chaleur","Momentum"};
         const float ShotTouchRadius=30f;        // px : distance maximale entre le doigt et un tir pour le choisir
+        const float NodeNameEdge=.14f;          // part de la longueur du terrain, à chaque bout, où le nom d'un joueur n'est plus centré sous son rond
         const float PitchScreenShare=.6f;       // un terrain ne dépasse pas 60 % de la hauteur de l'écran (paysage)
         string postView="Rapport",postHeatPlayer;bool postNetTheirs;
 
@@ -76,7 +77,12 @@ namespace Touchline
             foreach(var n in net.nodes){
                 float size=18+14f*n.passes/maxNode;
                 var dot=new VisualElement{pickingMode=PickingMode.Ignore};dot.AddToClassList("dc-node");dot.EnableInClassList("dc-node-theirs",theirs);DataRound(dot,size);DataPlace(dot,n.u,n.v);pitch.Add(dot);
-                var label=Text(pitch,DataSurname(n.id),"dc-node-name");label.pickingMode=PickingMode.Ignore;label.style.left=Length.Percent(n.u*100);label.style.top=Length.Percent(n.v*100);label.style.translate=new Translate(Length.Percent(-50),new Length(size/2+1));
+            }
+            // Noms posés après tous les ronds pour rester lisibles ; près d'un bord, le nom part du rond vers l'intérieur du terrain.
+            foreach(var n in net.nodes){
+                float size=18+14f*n.passes/maxNode;
+                var label=Text(pitch,DataSurname(n.id),"dc-node-name");label.pickingMode=PickingMode.Ignore;label.style.left=Length.Percent(n.u*100);label.style.top=Length.Percent(n.v*100);
+                label.style.translate=new Translate(Length.Percent(n.u<NodeNameEdge?0:n.u>1-NodeNameEdge?-100:-50),new Length(size/2+1));
             }
         }
         void PostNetwork(VisualElement s,DataMatchRecord rec)
@@ -147,7 +153,7 @@ namespace Touchline
         {
             var o=Career.BuildOpponentInsights(Database,r.fixture);if(o==null)return;
             var card=SectionCard(parent,"Ce que disent les chiffres",name:"data-opp-numbers");
-            if(o.HasSeason)KeyValue(card,"Buts marqués / encaissés par match",F1(o.goalsFor)+" / "+F1(o.goalsAgainst)+" · moyenne du championnat "+F1(o.leagueGoals));
+            if(o.HasSeason){KeyValue(card,"Buts marqués / encaissés par match",F1(o.goalsFor)+" / "+F1(o.goalsAgainst));KeyValue(card,"Moyenne de son championnat",F1(o.leagueGoals));}
             else Text(card,"Moins de "+OpponentAnalysis.MinMatches+" matchs de championnat joués par ce club cette saison : pas de lecture de sa saison.","muted");
             void Group(string title,List<InsightLine> lines,string mark,string name)
             {
