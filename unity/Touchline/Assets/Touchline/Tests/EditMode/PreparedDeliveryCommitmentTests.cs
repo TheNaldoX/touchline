@@ -10,6 +10,7 @@ namespace Touchline.Tests
     public sealed class PreparedDeliveryCommitmentTests
     {
         const string Ready="foot-delivery-ready"; // MatchSimulation.PreparedFootDelivery
+        const float MateX=36,MateWide=2.6f; // partenaire a (36, +-23,4) : 32 m du porteur
         MatchSimulation sim;Actor carrier,mate,blocker,keeper;
         void Prepare(int side,Point carrierAt,Point blockerAt,Point? mateAt)
         {
@@ -41,11 +42,12 @@ namespace Touchline.Tests
         [TestCase(0,9)] [TestCase(0,-9)] [TestCase(1,9)]
         public void PreparedPassIsPlayedInsteadOfCarryingAway(int side,float lateral)
         {
-            // Pressé à 2 m, le milieu préfère d'ordinaire conduire pour éliminer.
-            Prepare(side,new Point(14,0),new Point(16,0),new Point(22,lateral));
+            // Pressé à 2 m, le milieu préfère d'ordinaire conduire pour éliminer plutôt que de chercher un partenaire à 32 m.
+            // (Avant la longueur de passe préférée de 14 m, un partenaire à 12 m suffisait : il le sert désormais sans préparation.)
+            Prepare(side,new Point(14,0),new Point(16,0),new Point(MateX,lateral*MateWide));
             Assert.AreEqual("carry",sim.Decide(carrier));
             // Une fois tourné vers son partenaire, il lui donne le ballon.
-            Prepare(side,new Point(14,0),new Point(16,0),new Point(22,lateral));
+            Prepare(side,new Point(14,0),new Point(16,0),new Point(MateX,lateral*MateWide));
             carrier.actionKind=Ready;
             Assert.AreEqual("pass",sim.Decide(carrier));Assert.AreEqual(mate.id,sim.State.ball.to);
         }

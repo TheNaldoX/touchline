@@ -60,7 +60,8 @@ namespace Touchline.Core
  float quality=ShotQuality(p);bool counter=CounterOn(p.side)&&m.clock-m.turnoverAt<TransitionWindow;  
    
 Actor best=null;float bestScore=-100;string kind="pass";  
- float line=OffsideLine(p.side),preferred=8+t.directness*26+(counter?TransitionPreferredExtra:0);  
+ bool firstTouch=OneTouchDecision(p);oneTouchId=null;
+ float line=OffsideLine(p.side),preferred=PreferredPassBase+t.directness*PreferredPassPerDirectness+(counter?TransitionPreferredExtra:0);  
  // The passer reads the defensive line from distance and in motion: he
  // may see a team-mate who has just strayed beyond it as onside (up to
  // about 1.5 m for a poor reader, under 0.8 m for the best).
@@ -104,6 +105,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // on pourrait jouer ailleurs, revient souvent à lui faire perdre le ballon.
  if((candidate=="pass"||candidate=="switch")&&mate.position.x*dir<MarkedReceiverZone)score-=MarkedReceiverCost(space);
  if(candidate=="pass"||candidate=="switch")score-=CrowdedReceiverCost(mate,m.actors);
+ if(firstTouch&&candidate=="pass"&&!aerial&&d<=OneTouchMaxLength&&FootDeliveryTurn(p,projected)<=Math.PI/3)score+=OneTouchBonus;
  score+=PassPreference(p,candidate,d)+RolePassScore(p,mate,candidate,forward,d);if(score>bestScore){bestScore=score;best=mate;kind=candidate;}  
  }  
  float passChance=best==null?0:ShotQuality(best,kind=="cross"&&!LowCross(p,best))*Safety(p,PassTarget(p,best,kind),kind=="cross"?!LowCross(p,best):kind=="switch");  
@@ -147,7 +149,9 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // pinned on his own touchline, does not gamble on a risky pass.
  bool pinned=p.slot>0&&pressure<ClearancePressure&&(p.position.x*dir< -26||p.position.x*dir<0&&Math.Abs(p.position.z)>20);
  if(pinned&&best!=null&&Safety(p,PassTarget(p,best,kind))<PinnedPassSafety)return Clear(p,dir);
- if(best!=null&&(p.slot==0||bestScore>carryScore)){if(BeginFootDeliveryPreparation(p,PassTarget(p,best,kind),kind))return "prepare";Pass(p,best,kind);return kind;}  
+ if(best!=null&&(p.slot==0||bestScore>carryScore)){if(BeginFootDeliveryPreparation(p,PassTarget(p,best,kind),kind))return "prepare";oneTouchPass=firstTouch;Pass(p,best,kind);oneTouchPass=false;return kind;}
+ // Decision rapide sans passe retenue : la decision suivante vient au delai habituel apres un controle.
+ if(firstTouch)m.decision=Math.Max(Step,DecisionInterval(p)*.55f-m.carryTime);  
  if(p.slot>0&&p.position.x*dir<-26&&pressure<ClearancePressure&&(best==null||Safety(p,PassTarget(p,best,kind))<ClearanceFallbackSafety))return Clear(p,dir);
  if(p.slot==0&&(m.carryTime>2||pressure<3)){Flight(p,null,"clearance",new Point(dir*8,Math.Sign(p.position.z+.01f)*27),.11f,2.6f,8);Emit("clearance",p.side,p.id,Data(p).name+" allonge pour sortir du pressing.");return "clearance";}  
  return "carry";  
@@ -217,7 +221,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // along the ground: its error is scaled by LongBallError.
  // Tempo already changes decision cadence and ball speed (hence reception
  // difficulty). Do not also worsen an otherwise identical prepared pass.
- float error=(1-skill/105)*(Random()-.5f)*(Math.Min(14,d*.30f)+pressure*2+BasePassExecutionUncertainty)*(kind=="switch"||d>30&&kind!="cross"?LongBallError:1)*PassErrorFactor(from)*(State.weather?.PassErrorFactor??1f);
+ float error=(1-skill/105)*(Random()-.5f)*(Math.Min(14,d*.30f)+pressure*2+BasePassExecutionUncertainty)*(kind=="switch"||d>30&&kind!="cross"?LongBallError:1)*PassErrorFactor(from)*(State.weather?.PassErrorFactor??1f)*(oneTouchPass?OneTouchError:1);
  var end=PassTarget(from,to,kind)+new Point(error,error*(Random()<.5f?-1:1));if(kind=="cross")crossDeliveryError=Math.Abs(error)*1.41f;
  // A lofted long ball is judged on its length: weight it wrongly and it
  // sails long (more often than short) and can carry over the touchline.
@@ -277,6 +281,8 @@ Actor best=null;float bestScore=-100;string kind="pass";
  public const float LongBallError=2.2f;
  // Valeur d'une passe vers l'avant dans le score de passe : base + directness (0-1) × pente. Plus la pente est forte, plus un jeu direct rapporte.
  public const float ForwardWeightBase=.17f,ForwardWeightPerDirectness=.14f;
+ // Longueur de passe preferee (m) : base + directness x pente. 5 + 18 (14 m a directness 0,5) ; 8 + 26 auparavant (21 m) : passe mediane 19,3 m contre 13,7 m en reel.
+ public static float PreferredPassBase=5f,PreferredPassPerDirectness=18f;
  // Vitesse d'une passe au sol (m/s) : base + tempo (0-1) × pente. Un rythme élevé accélère le jeu mais rend la réception plus difficile.
  public const float PassSpeedBase=17.75f,PassSpeedPerTempo=3.5f;public const float ShotLineMargin=.3f; // m : en deca de cette distance a la ligne de but, la cible du tir n'est plus prolongee derriere la ligne
  public static float PassSpeedScale=.85f; // part de la vitesse historique des passes au sol (mesure reelle : 11,7 m/s de moyenne sur la passe, moteur 16,4)

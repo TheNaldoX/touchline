@@ -151,3 +151,53 @@ Calibration 8 graines x 100 (memes affiches) :
 
 Limites : les accelerations restent loin du reel (14 % du temps a plus de 3 m/s2 contre 1,6 %) ; les chocs entre joueurs montent de 272 a 345 par match (des joueurs moins vifs s'evitent moins bien ; le test `BodyAvoidanceTests` reste vert) ; pressing, passes courtes et en une touche, longueur du bloc ne bougent pas : lots suivants.
 Essais retires pendant ce lot : retenue du marquage (buts 4,0), retenue selon la seule distance au ballon (buts 3,4, hors-jeu 5,4), anticipation de la vitesse de la destination (tirs 33), acceleration decroissante avec la vitesse seule (fautes 17,7), receveur a pleine acceleration (tirs 38, touches 24).
+
+## Lot 2 : jeu en une touche et passes plus courtes (feat/anim-passes)
+Cause : la premiere decision d'un receveur attendait toujours 55 % de son intervalle de decision (0,8 s environ), donc aucune passe ne repartait en moins de 0,6 s ; la longueur de passe preferee valait 8 + 26 x directness (21 m a 0,5).
+- `Core/MatchOneTouch.cs` : un joueur de champ qui recoit une passe au sol d'un partenaire peut decider des la fin de son controle (`OneTouchChance` 0,55 pour un joueur moyen, plus avec la vision, les passes courtes, le tempo et un adversaire a moins de 4 m). Cette decision rapide ne favorise qu'une passe au sol de 22 m au plus, jouable sans se retourner (`OneTouchBonus`), avec une erreur d'execution de 1,25 ; sinon il garde le ballon et decide au delai habituel.
+- Longueur preferee : 5 + 18 x directness (14 m a 0,5), `PreferredPassBase`, `PreferredPassPerDirectness`.
+- Reequilibrage : part des duels de pression siffles 0,26 -> 0,30 (les fautes baissaient d'un point : le ballon est tenu moins longtemps).
+
+| Mesure (8 matchs, graine 1) | Reel | Avant (main) | Apres |
+|---|---:|---:|---:|
+| passes en une touche, moins de 0,6 s (%) | 25.60 | 2.10 | 25.96 |
+| reception -> passe suivante : mediane (s) | 1.20 | 1.62 | 1.19 |
+| reception -> passe : p25 (s) | 0.50 | 0.80 | 0.45 |
+| reception -> passe : p75 (s) | 2.30 | 2.44 | 2.11 |
+| conservation de plus de 4 s avant la passe (%) | 7.56 | 12.00 | 9.68 |
+| passes courtes < 10 m (%) | 26.67 | 7.50 | 11.64 |
+| passe : longueur mediane (m) | 13.74 | 18.94 | 15.94 |
+| passes longues > 25 m (%) | 13.69 | 18.30 | 11.07 |
+| passes reussies par 10 min de jeu | 154.22 | 117.37 | 134.48 |
+| ballon au pied d un joueur : duree mediane (s) | 1.40 | 1.70 | 1.43 |
+| pressing : adversaire le plus proche du porteur, mediane (m) | 5.05 | 2.12 | 2.14 |
+| pressing : porteur avec un adversaire a moins de 2 m (%) | 16.43 | 47.96 | 47.66 |
+| sans ballon : longueur du bloc (m) | 30.84 | 39.03 | 39.40 |
+| avec ballon : longueur du bloc (m) | 33.70 | 44.20 | 44.06 |
+| Chocs entre joueurs par match (`--trajectory 40 1`) | | 335 | 327 |
+
+Calibration 8 graines x 100 (`films/sim-an4-main`, `films/sim-anim-passes-1`) :
+| Stat | Avant (main) | Apres | Fourchette |
+|---|---:|---:|---|
+| Buts | 2,83 | 2,99 | 2,5 a 3,0 |
+| Tirs | 25,84 | 25,77 | 22 a 28 |
+| Tirs cadres | 9,24 | 8,88 | 7 a 10 |
+| Corners | 8,83 | 8,14 | 8 a 11 |
+| Fautes | 21,04 | 20,91 | 20 a 26 |
+| Jaunes | 3,16 | 3,12 | 3 a 5 |
+| Penaltys | 0,28 | 0,25 | 0,20 a 0,35 |
+| Hors-jeu | 4,51 | 4,19 | 3 a 5 |
+| Touches | 43,30 | 46,38 | 35 a 50 |
+| Passes | 835,6 | 952,8 | 800 a 1000 |
+| Reussite des passes % | 76,05 | 77,70 | 75 a 87 |
+| Victoire du favori % | 62,4 | 59,5 | 52 a 62 |
+| Possession du favori % | 53,8 | 53,8 | 52 a 62 |
+
+Controle sur 64 x 100 (`films/sim-anim-passes-64`, 6 400 matchs) : buts 2,98, tirs 25,67, corners 8,03, fautes 21,19, jaunes 3,20, hors-jeu 4,21, touches 46,28, passes 951, reussite 77,75 %, victoire du favori 59,7 %, tout dans les plages.
+
+Limites : buts a 2,99 et corners a 8,14, au bord de leur plage. Les passes courtes restent a 12 % (reel 27 %) : les partenaires sont trop loin du porteur (bloc avec ballon de 44 m contre 34 m).
+
+Essais sans suite (3 essais par sujet, 200 matchs graine 1, reglages gardes inactifs dans `MatchDefensiveShape.cs` : `BlockDepthScale`, `BlockDepthOffset`, `AttackDepthScale`) :
+- Bloc sans ballon plus court. Ligne arriere remontee (.45, -5,9) : bloc 35,9 m mais hors-jeu 6,5, buts 3,08, corners 6,8. Attaquants replies (.45, -13,6) : bloc 34,4 m mais buts 2,38, tirs 20,6, passes 1 053. Entre les deux (.45, -9,6) : bloc 35,1 m, buts 2,48, corners 7,5, passes 1 001. Aucun des trois ne tient la calibration : il faudrait reequilibrer hors-jeu, tirs et corners en meme temps.
+- Bloc avec ballon plus court (`AttackDepthScale` .7) : 40,8 m, mais corners 7,1 et passes 1 018.
+- Presseur qui cadre le porteur a 3 m avant d'aller au contact : adversaire le plus proche 2,15 -> 2,38 m, part a moins de 2 m 47 -> 42 %. Effet trop faible, retire : la proximite vient aussi du marquage du porteur et de la couverture.
