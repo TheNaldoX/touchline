@@ -10,15 +10,15 @@ namespace Touchline
     // Centre des données, section « Remplacer » : recherche d'un remplaçant sur les statistiques de la partie.
     public sealed partial class TouchlineApp
     {
-        string scoutReference,scoutSearch="";int scoutMaxAge=ScoutNoAgeLimit,scoutValueStep=-1,scoutMinMinutes=-1;bool? scoutPreviousPick;
+        string scoutReference,scoutSearch="";int scoutMaxAge=ScoutNoAgeLimit,scoutMinMinutes=-1;long scoutMaxValue=ScoutNoValueLimit;bool? scoutPreviousPick;
         List<ScoutPlayer> scoutCache;bool scoutCachePrevious;VisualElement scoutResults;Label scoutTitle;IVisualElementScheduledItem scoutPending;
         const int ScoutNoAgeLimit=45,ScoutMinutesStep=90,ScoutDefaultMinutes=900,ScoutSearchHits=8;
-        static readonly long[] ScoutValueSteps={1000000,2000000,3000000,5000000,7500000,10000000,15000000,20000000,30000000,40000000,50000000,75000000,100000000,150000000};
+        const long ScoutNoValueLimit=200000000,ScoutLowestValue=500000;   // au maximum du curseur : aucune limite
 
         // Ouverture depuis la fiche joueur.
         void OpenReplacement(string id)
         {
-            scoutReference=id;scoutSearch="";scoutMinMinutes=-1;scoutValueStep=-1;scoutPreviousPick=null;dataSection="Remplacer";
+            scoutReference=id;scoutSearch="";scoutMinMinutes=-1;scoutMaxValue=ScoutNoValueLimit;scoutPreviousPick=null;dataSection="Remplacer";
             CloseModal();Navigate("Données");
         }
 
@@ -48,25 +48,23 @@ namespace Touchline
             int sliderMax=Math.Max(ScoutFinder.MinSampleMinutes,most/ScoutMinutesStep*ScoutMinutesStep);
             if(scoutMinMinutes<0)scoutMinMinutes=Math.Max(ScoutFinder.MinSampleMinutes,Math.Min(ScoutDefaultMinutes,most*6/10/ScoutMinutesStep*ScoutMinutesStep));
             scoutMinMinutes=Mathf.Clamp(scoutMinMinutes,ScoutFinder.MinSampleMinutes,sliderMax);
-            if(scoutValueStep<0||scoutValueStep>ScoutValueSteps.Length)scoutValueStep=ScoutValueSteps.Length;
 
             scoutTitle=Text(s,"","scout-title");scoutTitle.name="scout-title";
             var filters=SectionCard(s,"Filtres",name:"scout-filters");
             var sliders=new VisualElement();sliders.AddToClassList("scout-sliders");filters.Add(sliders);
-            ScoutSlider(sliders,"scout-age",16,ScoutNoAgeLimit,scoutMaxAge,v=>v>=ScoutNoAgeLimit?"Âge maximum : tous":"Âge maximum : "+v+" ans",v=>scoutMaxAge=v);
-            ScoutSlider(sliders,"scout-value",0,ScoutValueSteps.Length,scoutValueStep,v=>v>=ScoutValueSteps.Length?"Valeur maximum : toutes":"Valeur maximum : "+ScoutFinder.Money(ScoutValueSteps[v]),v=>scoutValueStep=v);
-            ScoutSlider(sliders,"scout-minutes",ScoutFinder.MinSampleMinutes/ScoutMinutesStep,sliderMax/ScoutMinutesStep,scoutMinMinutes/ScoutMinutesStep,v=>"Minutes minimum : "+v*ScoutMinutesStep,v=>scoutMinMinutes=v*ScoutMinutesStep);
+            ScoutNumber(sliders,"scout-age","Âge maximum (45 : tous)",NumberSpec.Count(16,ScoutNoAgeLimit,"ans"),scoutMaxAge,v=>scoutMaxAge=(int)v);
+            ScoutNumber(sliders,"scout-value","Valeur maximum (200 M€ : toutes)",NumberSpec.Euro(ScoutLowestValue,ScoutNoValueLimit).NoRelative().NoMax(),scoutMaxValue,v=>scoutMaxValue=v);
+            ScoutNumber(sliders,"scout-minutes","Minutes minimum",NumberSpec.Count(ScoutFinder.MinSampleMinutes,sliderMax,"min").WithStep(ScoutMinutesStep),scoutMinMinutes,v=>scoutMinMinutes=(int)v);
             var search=new TextField{value=scoutSearch,name="scout-search",tooltip="Trouver un joueur ou un club"};search.textEdition.placeholder="Trouver un joueur ou un club";search.AddToClassList("scout-search");filters.Add(search);
             search.RegisterValueChangedCallback(e=>{scoutSearch=e.newValue;ScoutSchedule();});
             scoutResults=new VisualElement{name="scout-results"};s.Add(scoutResults);
             ScoutFill();
         }
-        void ScoutSlider(VisualElement parent,string name,int low,int high,int value,Func<int,string> label,Action<int> set)
+        void ScoutNumber(VisualElement parent,string name,string label,NumberSpec spec,long value,Action<long> set)
         {
-            var box=new VisualElement();box.AddToClassList("scout-slider");parent.Add(box);
-            var caption=Text(box,label(value),"scout-slider-label");caption.name=name+"-label";
-            var slider=new SliderInt(low,Math.Max(low,high)){name=name,value=value};box.Add(slider);
-            slider.RegisterValueChangedCallback(e=>{set(e.newValue);caption.text=label(e.newValue);ScoutSchedule();});
+            var field=new NumberField(label,spec){name=name};field.AddToClassList("scout-number");parent.Add(field);
+            field.SetValueWithoutNotify(value);
+            field.RegisterValueChangedCallback(e=>{set(e.newValue);ScoutSchedule();});
         }
         // Pendant un glissement, les résultats ne sont recalculés qu'une fois le doigt ralenti.
         void ScoutSchedule(){scoutPending?.Pause();var zone=scoutResults;scoutPending=zone.schedule.Execute(()=>{if(zone.panel!=null)ScoutFill();}).StartingIn(150);}
@@ -76,7 +74,7 @@ namespace Touchline
             var zone=scoutResults;zone.Clear();
             var p=Database.Find(scoutReference);if(p==null)return;
             var me=scoutCache.FirstOrDefault(x=>x.id==p.id)??new ScoutPlayer{id=p.id,name=p.name,club=p.team,group=PlayerStats.Group(p.position),age=p.age,value=p.value,line=new ScoutLine{id=p.id}};
-            var query=new ScoutQuery{maxAge=scoutMaxAge>=ScoutNoAgeLimit?0:scoutMaxAge,maxValue=scoutValueStep>=ScoutValueSteps.Length?0:ScoutValueSteps[scoutValueStep],minMinutes=scoutMinMinutes,previous=scoutCachePrevious};
+            var query=new ScoutQuery{maxAge=scoutMaxAge>=ScoutNoAgeLimit?0:scoutMaxAge,maxValue=scoutMaxValue>=ScoutNoValueLimit?0:scoutMaxValue,minMinutes=scoutMinMinutes,previous=scoutCachePrevious};
             var report=ScoutFinder.Build(scoutCache,me,query);bool keeper=me.group=="GK";
             string many=ScoutFinder.GroupName(me.group,true),season=SeasonLabel(Career.world.year-(scoutCachePrevious?1:0));
             scoutTitle.text=report.title;
