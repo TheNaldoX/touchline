@@ -1,0 +1,64 @@
+ERREUR étape 0 : Object reference not set to an instance of an object
+## plie-titre · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 9 · < 48 dp : 0 · textes 10 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie : contenu 86 %
+ERREUR étape 4 : Value cannot be null.
+Parameter name: e
+## plie-cloud · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 9 · < 48 dp : 0 · textes 10 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-table · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 9 · < 48 dp : 0 · textes 10 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-radars · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 9 · < 48 dp : 0 · textes 10 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-titre · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 11 · < 48 dp : 0 · textes 12 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie : contenu 90 %
+ERREUR étape 17 : Value cannot be null.
+Parameter name: e
+## deplie-cloud · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 11 · < 48 dp : 0 · textes 12 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-table · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 11 · < 48 dp : 0 · textes 12 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-radars · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 11 · < 48 dp : 0 · textes 12 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## paysage-titre · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 11 · < 48 dp : 0 · textes 12 · < 12 sp : 10 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+paysage : contenu 85 %
+ERREUR étape 30 : Value cannot be null.
+Parameter name: e
+## paysage-cloud · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 11 · < 48 dp : 0 · textes 12 · < 12 sp : 10 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-table · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 11 · < 48 dp : 0 · textes 12 · < 12 sp : 10 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## paysage-radars · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 11 · < 48 dp : 0 · textes 12 · < 12 sp : 10 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lundi 15 juin 2026 · Marseille »
+
+## plie-fiche · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 30 · < 48 dp : 0 · textes 72 · < 12 sp : 7 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×7 [unity-text-element.unity-label 11.0 sp] ex. « Dernier résultat : La préparation commence »
+
+ERREUR étape 43 : Bouton absent : profile-replace
+ERREUR étape 45 : La fiche n'ouvre pas la recherche de remplaçant
