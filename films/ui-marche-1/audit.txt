@@ -1,0 +1,250 @@
+Audit d'interface Touchline · 1 dp = 2.625 px physiques · seuils : cible tactile 48 dp, texte 12 sp
+
+Joueurs suivis : 13553
+Marché : 8225 joueurs classés, 15 pépites, 20 affaires, budget 8223696, 10 ventes conseillées.
+## plie-pepites · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 45 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Pépites : contenu 86 %
+plie · Pépites · titre : 15 jeunes rendent nettement plus que leur valeur, Samir El Mourabet en tête
+plie · Pépites · lignes : 15
+## plie-pepites-gems-cloud · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 23 · < 48 dp : 0 · textes 51 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-pepites-gems · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 0 · textes 54 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-affaires · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 33 · < 48 dp : 0 · textes 47 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Affaires : contenu 86 %
+plie · Affaires · titre : 20 bonnes affaires sur le marché, Sam Clucas en tête
+plie · Affaires · lignes : 20
+## plie-affaires-bargains · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 31 · < 48 dp : 0 · textes 54 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-comparer · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Comparer : contenu 86 %
+plie · Comparer · titre : Erling Haaland est devant sur 5 des 8 axes
+plie · Comparer · lignes : 0
+## plie-comparer-compare-radar · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 22 · < 48 dp : 0 · textes 55 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-comparer-compare-table · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 0 · textes 80 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-besoins · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 0 · textes 45 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Besoins : contenu 86 %
+plie · Besoins · titre : Priorité : les gardiens (niveau dans le dernier tiers du championnat)
+plie · Besoins · lignes : 9
+## plie-besoins-need-FW · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-besoins-need-MF · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 56 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-vendre · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Vendre : contenu 86 %
+plie · Vendre · titre : 10 joueurs devraient perdre 58,1 M€ de prix de vente d’ici un an (estimation)
+plie · Vendre · lignes : 10
+## plie-vendre-sales · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-comparer-choix · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 31 · < 48 dp : 0 · textes 53 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-similaires · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 55 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · similaires : contenu 86 %
+## paysage-pepites · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 26 · < 48 dp : 0 · textes 37 · < 12 sp : 36 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Rendement contre valeur »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « 317 joueurs de moins de 21 ans ont joué au moin… »
+
+paysage · Pépites : contenu 85 %
+paysage · Pépites · titre : 15 jeunes rendent nettement plus que leur valeur, Samir El Mourabet en tête
+paysage · Pépites · lignes : 15
+## paysage-pepites-gems-cloud · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 21 · < 48 dp : 0 · textes 41 · < 12 sp : 40 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Rendement contre valeur »
+   petit texte ×26 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « 317 joueurs de moins de 21 ans ont joué au moin… »
+
+## paysage-pepites-gems · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 26 · < 48 dp : 0 · textes 44 · < 12 sp : 39 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Samir El Mourabet · 20 ans »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Pépites »
+   petit texte ×21 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « En haut à gauche : joue mieux que la plupart de… »
+
+## paysage-affaires · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 34 · < 48 dp : 0 · textes 43 · < 12 sp : 39 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×11 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Sam Clucas · 35 ans »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Bonnes affaires »
+   petit texte ×14 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Affaires : contenu 85 %
+paysage · Affaires · titre : 20 bonnes affaires sur le marché, Sam Clucas en tête
+paysage · Affaires · lignes : 20
+## paysage-affaires-bargains · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 31 · < 48 dp : 0 · textes 45 · < 12 sp : 40 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Sam Clucas · 35 ans »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Bonnes affaires »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+## paysage-comparer · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 3 · textes 33 · < 12 sp : 32 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Easton Ongaro · US Pianese ▾ » 830×36 dp
+   petit bouton ×1 « Daniel Udoh · Salford City ▾ » 830×36 dp
+   petit bouton ×1 « Erling Haaland · Manchester City ▾ » 830×36 dp
+   petit texte ×9 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Joueurs comparés »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Comparer : contenu 85 %
+paysage · Comparer · titre : Erling Haaland est devant sur 5 des 8 axes
+paysage · Comparer · lignes : 0
+## paysage-comparer-compare-radar · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 1 · textes 33 · < 12 sp : 33 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Erling Haaland · Manchester City ▾ » 830×36 dp
+   petit texte ×2 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Profils superposés »
+   petit texte ×19 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Rangs parmi 2088 attaquants ayant joué au moins… »
+
+## paysage-comparer-compare-table · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 21 · < 48 dp : 0 · textes 59 · < 12 sp : 59 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×27 [unity-text-element.unity-label 10.5 sp] ex. « Ongaro »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Chiffres par 90 minutes »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×9 [unity-text-element.unity-label 9.8 sp] ex. « Rangs parmi 2088 attaquants ayant joué au moins… »
+
+## paysage-besoins · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 26 · < 48 dp : 0 · textes 39 · < 12 sp : 38 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×6 [unity-text-element.unity-label 10.5 sp] ex. « 3 (minimum conseillé 2) »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Gardiens : niveau dans le dernier tiers du cham… »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 9.8 sp] ex. « Budget transferts disponible : 8,2 M€ (hors sal… »
+
+paysage · Besoins : contenu 85 %
+paysage · Besoins · titre : Priorité : les gardiens (niveau dans le dernier tiers du championnat)
+paysage · Besoins · lignes : 9
+## paysage-besoins-need-FW · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 0 · textes 39 · < 12 sp : 38 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×7 [unity-text-element.unity-label 10.5 sp] ex. « Millenic Alli · 26 ans »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Attaquants : rien à signaler »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×8 [unity-text-element.unity-label 9.8 sp] ex. « Effectif »
+
+## paysage-besoins-need-MF · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 0 · textes 44 · < 12 sp : 41 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×9 [unity-text-element.unity-label 10.5 sp] ex. « Léo Realpe · 25 ans »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Milieux : titulaires vieillissants »
+   petit texte ×13 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 9.8 sp] ex. « Effectif »
+
+## paysage-vendre · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 30 · < 48 dp : 0 · textes 41 · < 12 sp : 36 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×4 [unity-text-element.unity-label 10.5 sp] ex. « Igor Paixão · 25 ans · attaquant »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Quand vendre »
+   petit texte ×15 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Vendre : contenu 85 %
+paysage · Vendre · titre : 10 joueurs devraient perdre 58,1 M€ de prix de vente d’ici un an (estimation)
+paysage · Vendre · lignes : 10
+## paysage-vendre-sales · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 31 · < 48 dp : 0 · textes 46 · < 12 sp : 40 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Igor Paixão · 25 ans · attaquant »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Quand vendre »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+## paysage-comparer-choix · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 33 · < 48 dp : 5 · textes 45 · < 12 sp : 41 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Easton Ongaro · US Pianese ▾ » 830×36 dp
+   petit bouton ×1 « Daniel Udoh · Salford City ▾ » 830×36 dp
+   petit bouton ×1 « Erling Haaland · Manchester City ▾ » 830×36 dp
+   petit bouton ×1 « Fermer » 64×36 dp
+   petit bouton ×1 « Retirer ce joueur » 544×36 dp
+   petit texte ×11 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Amine Gouiri · 26 ans »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Joueurs comparés »
+   petit texte ×15 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Seuls les attaquants sont proposés : le premier… »
+
+## paysage-similaires · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 26 · < 48 dp : 0 · textes 41 · < 12 sp : 37 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 10.5 sp] ex. « Remplacer Pierre-Emile Højbjerg ▾ »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Crée plus que lui, à niveau proche sur le reste. »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Joueurs similaires et leur prix »
+   petit texte ×19 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · similaires : contenu 85 %
+## deplie-comparer · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 29 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Comparer : contenu 90 %
+deplie · Comparer · titre : Erling Haaland est devant sur 5 des 8 axes
+deplie · Comparer · lignes : 0
+## deplie-comparer-compare-radar · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 23 · < 48 dp : 0 · textes 44 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-comparer-compare-table · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 21 · < 48 dp : 0 · textes 78 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-besoins · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 28 · < 48 dp : 0 · textes 47 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Besoins : contenu 90 %
+deplie · Besoins · titre : Priorité : les gardiens (niveau dans le dernier tiers du championnat)
+deplie · Besoins · lignes : 9
+## deplie-besoins-need-FW · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 23 · < 48 dp : 0 · textes 42 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-besoins-need-MF · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 26 · < 48 dp : 0 · textes 51 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-comparer-choix · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 25 · < 48 dp : 0 · textes 84 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-similaires · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 29 · < 48 dp : 0 · textes 51 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · similaires : contenu 90 %
+## deplie-similaires-vers-comparateur · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 21 · < 48 dp : 0 · textes 74 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
