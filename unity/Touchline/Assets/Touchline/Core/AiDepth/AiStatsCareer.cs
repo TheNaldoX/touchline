@@ -91,15 +91,29 @@ namespace Touchline.Core
             return Leaders(SeasonStatLines(db).Where(l=>clubs.Contains(l.club)),kind).Take(n).ToList();
         }
         // Historique de tous les joueurs : saisons du club géré (réelles) puis saisons estimées de la base IA, en cours et archivées.
+        // L'archive de fin de saison contient déjà les lignes du club géré (SeasonStatLines) : une ligne présente des deux côtés n'est comptée qu'une fois.
         public List<PlayerStatLine> AnyPlayerStatHistory(string id)
         {
             var merged=new Dictionary<string,PlayerStatLine>(StringComparer.Ordinal);
             foreach(var l in PlayerStats.History(playerStats,id))MergeInto(merged,l);
             if(world!=null){
-                foreach(var row in AiDepth().statArchive){if(!row.Contains("|"+id+"|"))continue;var l=AiStatCodec.ReadArchive(row);if(l!=null&&l.id==id)MergeInto(merged,l);}
+                var own=new HashSet<string>(merged.Keys,StringComparer.Ordinal);
+                foreach(var row in AiDepth().statArchive){
+                    if(!row.Contains("|"+id+"|"))continue;var l=AiStatCodec.ReadArchive(row);if(l==null||l.id!=id)continue;
+                    if(own.Contains(l.id+"|"+l.club+"|"+l.season))CoverWithArchive(merged[l.id+"|"+l.club+"|"+l.season],l);else MergeInto(merged,l);
+                }
                 foreach(var l in AiLive().Values)if(l.id==id)MergeInto(merged,l);
             }
             return merged.Values.OrderBy(l=>l.season).ThenBy(l=>l.club,StringComparer.Ordinal).ToList();
+        }
+        // Même joueur, club et saison dans playerStats et dans l'archive : l'archive est la somme de la saison (matchs joués avant une prise de poste compris).
+        // Elle ne remplace la ligne réelle que si elle compte plus de matchs ; les champs qu'elle ne garde pas (passes clés, tacles, arrêts) restent ceux de la ligne réelle.
+        static void CoverWithArchive(PlayerStatLine real,PlayerStatLine archive)
+        {
+            if(archive.apps<=real.apps)return;
+            real.apps=archive.apps;real.ratingSum=archive.ratingSum;real.estimated|=archive.estimated;
+            real.minutes=Math.Max(real.minutes,archive.minutes);real.goals=Math.Max(real.goals,archive.goals);real.assists=Math.Max(real.assists,archive.assists);
+            real.cleanSheets=Math.Max(real.cleanSheets,archive.cleanSheets);real.yellows=Math.Max(real.yellows,archive.yellows);real.reds=Math.Max(real.reds,archive.reds);
         }
         public List<SeasonAward> AwardsOf(int season)=>(world?.aiDepth?.awards??new List<SeasonAward>()).Where(a=>a.season==season).ToList();
         static float AwardScore(PlayerStatLine l)=>l.Rating+l.goals*AwardGoalWeight+l.assists*AwardAssistWeight+((l.group=="GK"||l.group=="DF")?l.cleanSheets*AwardCleanSheetWeight:0);

@@ -12,7 +12,7 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string dataSection="Équipe",dataComp="";int dataSeason=-1,dataLast;bool dataShowTheirShots;
-        static readonly string[] DataSections={"Équipe","Joueur","Santé","Adversaire","Après-match","Recrutement","Remplacer","Tendances","Export"};string dataPlayerId,dataMatchKey,dataScoutId,dataScoutGroup="",dataScoutSort="gap",dataCompareA,dataCompareB;int dataScoutAge;long dataScoutValue;
+        static readonly string[] DataSections={"Équipe","Joueur","Santé","Adversaire","Après-match","Recrutement","Remplacer","Marché","Tendances","Export"};string dataPlayerId,dataMatchKey,dataScoutId,dataScoutGroup="",dataScoutSort="gap",dataCompareA,dataCompareB;int dataScoutAge;long dataScoutValue;
 
         StyleSheet dataStyles;VisualElement dataPage,dataLine,dataBody;List<int> dataSeasons;
         const float DataChartShare=.46f; // le graphique principal prend au moins 45 % de la hauteur de l'écran
@@ -55,6 +55,7 @@ namespace Touchline
                 var records=TeamAnalytics.Filter(state.matches,dataSeason,dataComp,dataLast,Career.IsLeagueCompetitionId);
                 switch(dataSection){
                     case "Remplacer":DataReplace(s);break;
+                    case "Marché":DataMarket(s);break;
                     case "Santé":DataHealth(s);break;
                     case "Adversaire":DataOpponent(s);break;
                     case "Tendances":DataTrends(s,state);break;

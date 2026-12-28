@@ -27,18 +27,19 @@ namespace Touchline.Core
     }
     public sealed class ScoutAxis { public string key,label,family; }
     public sealed class ScoutQuery { public int maxAge,minMinutes;public long maxValue;public bool previous; }   // 0 : pas de limite d'âge ou de valeur
-    public sealed class ScoutPick { public ScoutPlayer player;public float[] ranks;public float distance;public string sentence; }
+    public sealed class ScoutPick { public ScoutPlayer player;public float[] ranks;public float distance,similarity;public string sentence; }   // similarity : 0-100, voir ScoutFinder.Similarity
+    public sealed class ScoutComparison { public ScoutAxis[] axes;public List<ScoutPlayer> players=new List<ScoutPlayer>();public List<float[]> ranks=new List<float[]>();public int rankPool;public string group; }
     public sealed class ScoutFinderReport
     {
         public ScoutPlayer reference;public bool comparable;public string title,radarTitle;
         public List<ScoutPlayer> candidates=new List<ScoutPlayer>(),top=new List<ScoutPlayer>();
-        public List<ScoutPick> picks=new List<ScoutPick>();public ScoutAxis[] axes;public float[] referenceRanks;public int rankPool;
+        public List<ScoutPick> picks=new List<ScoutPick>(),similar=new List<ScoutPick>();public ScoutAxis[] axes;public float[] referenceRanks;public int rankPool;
     }
 
     public static class ScoutFinder
     {
         public const int MinSampleMinutes=270;      // trois matchs complets : en dessous, aucune comparaison
-        public const int PickCount=5,TableCount=10;
+        public const int PickCount=5,TableCount=10,SimilarCount=10,CompareMax=3;
         public const float SentenceGap=8f;          // écart de rang (points) à partir duquel une phrase signale une différence
 
         static ScoutAxis A(string key,string label,string family)=>new ScoutAxis{key=key,label=label,family=family};
@@ -56,7 +57,7 @@ namespace Touchline.Core
         public static string GroupName(string group,bool plural)=>
             group=="GK"?(plural?"gardiens":"gardien"):group=="DF"?(plural?"défenseurs":"défenseur"):group=="MF"?(plural?"milieux":"milieu"):(plural?"attaquants":"attaquant");
         public static string Of(string name)=>!string.IsNullOrEmpty(name)&&"AEIOUÉÈÎÏÔÖÂ".IndexOf(char.ToUpperInvariant(name[0]))>=0?"d’"+name:"de "+name;
-        public static string Money(long value)=>value<=0?"n.d.":(value/1000000f).ToString(value%1000000==0?"0":"0.0",System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))+" M€";
+        public static string Money(long value)=>value<=0?"n.d.":value<1000000?Math.Round(value/1000.0).ToString("0")+" k€":(value/1000000f).ToString(value%1000000==0?"0":"0.0",System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))+" M€";
 
         static bool Passes(ScoutPlayer p,ScoutQuery q)=>p.Minutes>=Math.Max(1,q.minMinutes)&&(q.maxAge<=0||p.age<=q.maxAge)&&(q.maxValue<=0||p.value>0&&p.value<=q.maxValue);
 
@@ -76,12 +77,32 @@ namespace Touchline.Core
             r.referenceRanks=Ranks(reference);
             foreach(var p in r.candidates.Where(p=>p.Minutes>=MinSampleMinutes)){
                 var ranks=Ranks(p);float d=0;for(int i=0;i<ranks.Length;i++){float x=ranks[i]-r.referenceRanks[i];d+=x*x;}
-                r.picks.Add(new ScoutPick{player=p,ranks=ranks,distance=(float)Math.Sqrt(d/ranks.Length)});
+                float distance=(float)Math.Sqrt(d/ranks.Length);
+                r.picks.Add(new ScoutPick{player=p,ranks=ranks,distance=distance,similarity=Similarity(distance)});
             }
-            r.picks=r.picks.OrderBy(x=>x.distance).ThenBy(x=>x.player.id,StringComparer.Ordinal).Take(PickCount).ToList();
+            r.similar=r.picks.OrderBy(x=>x.distance).ThenBy(x=>x.player.id,StringComparer.Ordinal).Take(SimilarCount).ToList();
+            r.picks=r.similar.Take(PickCount).ToList();
             foreach(var pick in r.picks)pick.sentence=Sentence(r.axes,pick.ranks,r.referenceRanks);
             r.radarTitle=RadarTitle(r);
             return r;
+        }
+        // Ressemblance (0-100) : 100 moins l'écart quadratique moyen des rangs (en points de rang). 100 = mêmes rangs sur tous les axes.
+        public static float Similarity(float distance)=>Math.Max(0,Math.Min(100,100f-distance));
+        // Comparateur : deux ou trois joueurs du même poste (celui du premier), en rangs parmi tous les joueurs suivis du poste ayant au moins MinSampleMinutes.
+        // Un joueur d'un autre poste ou sans assez de minutes est écarté.
+        public static ScoutComparison Compare(IEnumerable<ScoutPlayer> players,IList<string> ids)
+        {
+            var all=players as IList<ScoutPlayer>??players.ToList();var c=new ScoutComparison();
+            var first=ids.Select(id=>all.FirstOrDefault(p=>p.id==id)).FirstOrDefault(p=>p!=null&&p.Minutes>=MinSampleMinutes);
+            if(first==null){c.axes=new ScoutAxis[0];return c;}
+            c.group=first.group;c.axes=Axes(first.group);
+            var pool=all.Where(p=>p.group==first.group&&p.Minutes>=MinSampleMinutes).ToList();c.rankPool=pool.Count;
+            var sorted=c.axes.Select(a=>{var v=pool.Select(p=>p.Get(a.key)).ToArray();Array.Sort(v);return v;}).ToArray();
+            foreach(var id in ids.Distinct().Take(CompareMax)){
+                var p=pool.FirstOrDefault(x=>x.id==id);if(p==null)continue;
+                c.players.Add(p);c.ranks.Add(c.axes.Select((a,i)=>Rank(p.Get(a.key),sorted[i])).ToArray());
+            }
+            return c;
         }
         // Part (0-100) des valeurs du groupe strictement inférieures, plus la moitié des égales.
         static float Rank(float value,float[] sorted)
