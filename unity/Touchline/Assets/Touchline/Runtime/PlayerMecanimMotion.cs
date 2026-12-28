@@ -122,7 +122,7 @@ namespace Touchline
             // Courbes de lacet des virages mesurées avant la création du graphe du joueur.
             foreach(var turnClip in new[]{SprintTurnClip,Turn180Clip,Turn90Clip}){ClipYawCurve(turnClip);ClipYawCurve(turnClip+" (miroir)");}turning=false;turnSlot=-1;
             mecanimGraph=PlayableGraph.Create("Touchline player "+PlayerId);mecanimGraph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
-            var output=AnimationPlayableOutput.Create(mecanimGraph,"Body",mecanimAnimator);
+            var output=AnimationPlayableOutput.Create(mecanimGraph,"Body",mecanimAnimator);mecanimOutput=output;
             mecanimMixer=AnimationMixerPlayable.Create(mecanimGraph,MixerInputs);output.SetSourcePlayable(mecanimMixer);
             AnimationClipPlayable Loop(string name,string fallback=IdleClip){var clip=MecanimClips.TryGetValue(name,out var c)?c:MecanimClips[fallback];var p=AnimationClipPlayable.Create(mecanimGraph,clip);p.SetApplyFootIK(true);
                 // Phase de départ propre à chaque joueur : pas de foulées synchronisées.
@@ -278,6 +278,10 @@ namespace Touchline
                 else{celebrationClip=ReactionClip(actor.actionSequence,poseSpeed,context.reaction);reactionLock=celebrationClip;reactionLockSide=context.reaction;}
                 reactionLockTime=context.reactionTime;
             }else{reactionLock=null;reactionLockTime=-1;}
+            // Buteur qui marche : poing leve sur les jambes de la marche (calque du haut du corps). Ce choix n'est pas garde : a l'arret ou en course, le geste habituel prend la suite.
+            bool walkingCelebration=celebrationClip==WalkingCelebrationKey;
+            if(walkingCelebration){celebrationClip=null;reactionLock=null;walkingCelebration=!acting&&context.reactionTime<3&&(actor.action=="idle"||actor.action=="run");}
+            WalkingCelebration(walkingCelebration,context.reactionTime,dt,reset);
             bool celebrating=!acting&&celebrationClip!=null&&context.reactionTime>=0&&context.reactionTime<3&&(actor.action=="idle"||actor.action=="run");
             if(celebrating){acting=true;clipName=celebrationClip;mecanimPhased=true;}
             if(!acting)acting=turnGesture=MecanimSharpTurn(actor,poseSpeed,carrying,out clipName);else turning=false;
@@ -535,7 +539,7 @@ namespace Touchline
         {
             if(reaction==-1)return poseSpeed<ReceiveMaxSpeed&&MecanimClips.ContainsKey(DejectedClip)?DejectedClip:null;
             if(reaction!=2)return null;
-            if(poseSpeed>=ReceiveMaxSpeed)return poseSpeed>=ArmsOutMinSpeed&&MecanimClips.ContainsKey(ArmsOutRunClip)?ArmsOutRunClip:null;
+            if(poseSpeed>=ReceiveMaxSpeed)return poseSpeed>=ArmsOutMinSpeed?(MecanimClips.ContainsKey(ArmsOutRunClip)?ArmsOutRunClip:null):MecanimClips.ContainsKey(FistPumpClip)?WalkingCelebrationKey:null;
             return CelebrationClip(sequence);
         }
         public const int CelebrationVariants=5; // captures Rohr 02 et 03, poing, glissade, geste « Victory »

@@ -15,37 +15,46 @@ namespace Touchline
             if(bones.TryGetValue(name,out var bone))bone.localRotation=Quaternion.Slerp(bone.localRotation,Quaternion.Euler(x,y,z),weight);
         }
         static Vector3[] receptionBootVertices;
-        void MecanimFootReceptionContact(Actor actor,float remaining,bool reset,Vector3 renderedBall)
+        void MecanimFootReceptionContact(Actor actor,float remaining,float dt,bool reset,Vector3 renderedBall)
         {
-            if(actor.slot==0||actor.action!="control"||actor.actionKind!="control-foot")return;
+            if(actor.slot==0||actor.action!="control"||actor.actionKind!="control-foot"){footReceptionReach=0;return;}
             const float Duration=.30f,Lead=.10f,Arrival=.02f,ReleaseStart=.19f,MaximumCorrection=.85f; // seconds and metres; match the existing foot-cushioning envelope.
             // Le geste est connu un pas avant l'arrivée affichée du ballon (interpolation) : le pied part pendant ce pas et attend le ballon au point de contact,
             // au lieu de le rejoindre d'un coup après son arrivée (jusqu'à 0,65 m en une image).
             float progress=Duration-remaining;if(progress<=0)renderedBall=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
             var local=transform.InverseTransformPoint(renderedBall);
-            if(local.y>=.65f||new Vector2(local.x,local.z).magnitude>=MaximumCorrection)return;
+            // Ballon encore hors de portee au debut du geste (controle en course : le joueur le rejoint pendant le geste) : la jambe s'allonge peu a peu
+            // entre MaximumCorrection+SoftRange et MaximumCorrection. Avant, rien jusqu'a 0,85 m puis le pied sautait au ballon en une image
+            // (0,87 m, soit 26 m/s, film an4-base-controle image 33).
+            const float SoftRange=.40f; // m
+            float range=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(MaximumCorrection,MaximumCorrection+SoftRange,new Vector2(local.x,local.z).magnitude));
+            if(local.y>=.65f||range<=0){footReceptionReach=0;return;}
             // Pied choisi à la première image où le ballon est à portée (et non à la première image du geste, où il ne l'est pas toujours).
             if(reset||footReceptionSequence!=actor.actionSequence){
-                footReceptionSequence=actor.actionSequence;receptionPlantHeld=false;
+                footReceptionSequence=actor.actionSequence;receptionPlantHeld=false;footReceptionReach=0;
                 float lateral=transform.InverseTransformPoint(renderedBall).x;
                 receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
             }
             float elapsed=Mathf.Clamp(Duration-remaining,0,Duration);
             float approach=Mathf.Clamp01((progress+Lead)/(Lead+Arrival)),release=Mathf.Clamp01((elapsed-ReleaseStart)/(Duration-ReleaseStart));
             float weight=Mathf.SmoothStep(0,1,approach)*(1-Mathf.SmoothStep(0,1,(elapsed-ReleaseStart)/(Duration-ReleaseStart)));
+            // La montee du poids est bornee (duree de l'approche) : un geste rejoint en cours de route ne deplace pas le pied d'un coup.
+            weight*=range;if(!reset)weight=Mathf.Min(weight,footReceptionReach+Mathf.Max(0,dt)/(Lead+Arrival));footReceptionReach=weight;
             if(weight<=0)return;
             var foot=Limb(receivingLeft?"L":"R").foot;
             foot.rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);
             var rotation=foot.rotation;
             var correction=Vector3.ClampMagnitude(renderedBall-BootContactPosition(receivingLeft),MaximumCorrection);
             // Le pied se lève pour rejoindre le ballon au lieu de traîner sur la pelouse ; nul tant qu'il le touche.
-            float lift=(Mathf.Sin(approach*Mathf.PI)+Mathf.Sin(release*Mathf.PI))*Mathf.Min(.08f,correction.magnitude*.3f);
+            // La levee suit le poids reellement applique (et non l'horloge du geste) : le pied fait un pas vers le ballon meme quand il part en retard.
+            float lift=((release<=0?Mathf.Sin(Mathf.Clamp01(weight)*Mathf.PI):0)+Mathf.Sin(release*Mathf.PI))*Mathf.Min(.12f,correction.magnitude*.3f);
             SolveLeg(receivingLeft?"L":"R",foot.position+correction*weight+Vector3.up*lift);
             foot.rotation=rotation;
             // En course, l'autre jambe garde sa foulée et son verrou au sol.
             if(mecanimActionKey==ReceiveClip)HoldReceptionSupport(receivingLeft?1:0,Mathf.SmoothStep(0,1,approach),weight);
             KeepBootsAbovePitch(transform.forward,true);
         }
+        float footReceptionReach; // poids du pied vers le ballon applique a l'image precedente
         int footReceptionSequence=-1;Vector3 receptionPlant;bool receptionPlantHeld,receptionPlantGrounded;
         const float ReceptionPlantReach=.45f; // m : écart maximal entre l'appui tenu et la capture
         // Pied d'appui d'un contrôle arrêté : il reste où il est affiché s'il touche déjà le sol, sinon il se pose à sa verticale. Le verrou des pieds

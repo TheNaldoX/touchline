@@ -101,6 +101,7 @@ namespace Touchline
 
             ScoutTable(zone,report,keeper);
             ScoutRadars(zone,report,me);
+            ScoutSimilar(zone,report,me);
         }
         // Ce que valent les chiffres : la part estimée est toujours annoncée.
         void ScoutSource(VisualElement zone,ScoutPlayer me)
@@ -141,11 +142,26 @@ namespace Touchline
             var labels=report.axes.Select(a=>a.label).ToArray();
             foreach(var pick in report.picks){
                 var x=pick.player;var id=x.id;var block=new VisualElement{name="scout-pick-"+id};block.AddToClassList("scout-pick");list.Add(block);
-                var head=Button(block,x.name+"\n"+ClubName(x.club)+", "+x.age+" ans, "+ScoutFinder.Money(x.value),()=>ScoutOpen(id));head.AddToClassList("scout-player");
+                var head=Button(block,x.name+" · ressemblance "+Mathf.RoundToInt(pick.similarity)+" %\n"+ClubName(x.club)+", "+x.age+" ans, "+ScoutFinder.Money(x.value),()=>ScoutOpen(id));head.AddToClassList("scout-player");
                 block.Add(new ScoutRadarElement(labels,report.referenceRanks,pick.ranks));
                 Text(block,pick.sentence,"dc-reading");
             }
         }
+        // Joueurs similaires : score de ressemblance et prix, du plus proche au moins proche.
+        void ScoutSimilar(VisualElement zone,ScoutFinderReport report,ScoutPlayer me)
+        {
+            if(!report.comparable||report.similar.Count==0)return;
+            var card=SectionCard(zone,"Joueurs similaires et leur prix",name:"scout-similar");
+            foreach(var pick in report.similar){
+                var x=pick.player;var id=x.id;var data=Database.Find(id);var listing=Career.ListingFor(id);bool listed=listing!=null&&!listing.loan&&listing.asking>0;
+                long price=listed?listing.asking:RecruitmentDesk.EstimatedPrice(x.value,x.age,Career.ContractDaysLeft(data),data?.wage??0);
+                ListItem(card,x.name+" · "+x.age+" ans",ClubName(x.club)+" · valeur "+ScoutFinder.Money(x.value)+" · "+(listed?"prix demandé ":"prix estimé ")+ScoutFinder.Money(price)+" · "+x.Minutes+" min",()=>ScoutOpen(id),null,null,
+                    Mathf.RoundToInt(pick.similarity)+" %",pick.similarity>=SimilarClose?ToneLime:ToneBlue,"scout-similar-"+id);
+            }
+            Text(card,"Ressemblance : 100 moins l’écart moyen des rangs avec "+me.name+" sur les axes du radar (100 % = mêmes rangs partout). Prix demandé : celui de la liste des transferts. Prix estimé : règle de mise en vente du jeu d’après la valeur, l’âge, le contrat et le salaire ; le club peut demander plus.","dc-help");
+            DataChip(DataChipRow(card,"scout-similar-actions"),"Comparer les trois plus proches sur un radar",false,()=>{marketCompare=new[]{me.id}.Concat(report.similar.Take(2).Select(p=>p.player.id)).ToArray();marketView="Comparer";DataSwitch("Marché");},"scout-similar-compare");
+        }
+        const float SimilarClose=85f;   // pastille verte : écart moyen de rang de 15 points au plus
         void ScoutReferenceSheet()
         {
             var body=DataSheet("Joueur à remplacer","scout-reference-sheet");
