@@ -40,6 +40,7 @@ namespace Touchline.Core
     {
         public List<DataMatchRecord> matches=new List<DataMatchRecord>();
         public List<DataPlayerSeason> players=new List<DataPlayerSeason>();
+        public List<DataClubSeason> clubs=new List<DataClubSeason>();   // buts attendus par club, championnat du club dirigé, saison en cours (lot saison)
     }
 
     public sealed class ShotRow { public int minute,side;public float u,v,xg;public char outcome,origin;public string player,keyPass=""; }   // keyPass : passeur du tir (absent des lignes enregistrées avant le lot 2)
@@ -132,6 +133,7 @@ namespace Touchline.Core
             foreach(var r in state.matches)if(r.season<season-ShotDetailSeasons+1){r.shots="";r.links="";r.spots="";r.momentum="";}
             for(int i=0;i<state.matches.Count-HeatDetailMatches;i++)state.matches[i].heat="";
             state.players.RemoveAll(p=>p.season<season-PlayerSeasonsKept+1);
+            state.clubs.RemoveAll(c=>c.season<season);
             if(state.matches.Count>MaxRecords)state.matches.RemoveRange(0,state.matches.Count-MaxRecords);
         }
     }
@@ -146,6 +148,7 @@ namespace Touchline.Core
             var state=DataState();bool home=f.home==club;
             state.matches.Add(Touchline.Core.DataCenter.Build(match,world.year,f.day,f.league,home?f.away:f.home,home));
             Touchline.Core.DataCenter.AddPlayers(state,match.data,world.year);
+            RecordDeservedEngine(f);
             Touchline.Core.DataCenter.Prune(state,world.year);
         }
     }
