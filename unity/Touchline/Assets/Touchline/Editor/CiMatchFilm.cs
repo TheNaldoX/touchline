@@ -63,7 +63,8 @@ namespace Touchline.Editor
                         int before=probe.State.score[0]; // buts du club recevant (tribunes les plus grandes)
                         while(!probe.State.halfTime&&!probe.State.finished&&probe.State.score[0]==before)probe.Advance(MatchSimulation.Step);
                         if(probe.State.score[0]==before)continue;
-                        goalNote=$" goal_clock={probe.State.clock:0.0} goal_seed={seed+attempt}";seed+=attempt;start=Mathf.Max(0,probe.State.clock-GoalLead);keyFrame=Mathf.RoundToInt(GoalLead*Fps);focusId=probe.State.events.LastOrDefault(e=>e.kind=="goal"&&e.side==0)?.player;
+                        goalNote=$" goal_clock={probe.State.clock:0.0} goal_seed={seed+attempt}";seed+=attempt;float lead=name.Contains("fete")?.5f:GoalLead;start=Mathf.Max(0,probe.State.clock-lead);keyFrame=Mathf.RoundToInt(lead*Fps); // « fete » : le film commence 0,5 s avant le but (celebration dans un film court)
+                        focusId=probe.State.events.LastOrDefault(e=>e.kind=="goal"&&e.side==0)?.player;
                         if(Arg("-touchlineFilmSeconds",null)==null)seconds=GoalFilmSeconds;break;
                     }
                 }
@@ -242,7 +243,7 @@ namespace Touchline.Editor
                      if(fi>=0&&arena.PlayerVisual(fi)!=null)desired=NearbyCentroid(arena,sim,fi,sim.State.actors[fi].id);
                      else if(idleFocus){int near=-1;float best=float.MaxValue;for(int k=0;k<22;k++){var a=sim.State.actors[k];if(a.sentOff||a.action!="idle")continue;float d=Point.Distance(a.position,sim.State.ball.position);if(d<best){best=d;near=k;}}
                          if(near>=0&&arena.PlayerVisual(near)!=null)desired=NearbyCentroid(arena,sim,near,null);}}
-                    for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v==null||sim.State.actors[k].sentOff)continue;var clipSeen=v.MecanimGestureClip;if(clipSeen==null&&sim.State.actors[k].action=="idle"&&sim.State.actors[k].velocity.Length<.3f)clipSeen="(attente) "+v.MecanimIdleVariant;if(clipSeen==null)continue;clipUsage.TryGetValue(clipSeen,out var n);clipUsage[clipSeen]=n+1;
+                    for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v==null||sim.State.actors[k].sentOff)continue;var clipSeen=v.MecanimGestureClip??v.MecanimUpperClip;if(clipSeen==null&&sim.State.actors[k].action=="idle"&&sim.State.actors[k].velocity.Length<.3f)clipSeen="(attente) "+v.MecanimIdleVariant;if(clipSeen==null)continue;clipUsage.TryGetValue(clipSeen,out var n);clipUsage[clipSeen]=n+1;
                         if(sim.State.actors[k].id==focusId)focusTrace.AppendLine(FormattableString.Invariant($"{i}\t{sim.State.actors[k].action}\t{clipSeen}\t{sim.State.actors[k].velocity.Length:F2}\t{v.transform.eulerAngles.y:F0}"));}
                     // Plans d'officiels (film/…banc…, film/…arbitre…) : la caméra suit les remplaçants à l'échauffement ou l'arbitre.
                     if(Arg("-touchlineFilmFocus","")=="bench")desired=new Vector3(BenchWarmup.CentreX,.9f,BenchWarmup.TouchlineZ);
