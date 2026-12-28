@@ -31,7 +31,7 @@ namespace Touchline
         }
         Label MarketTitle(VisualElement s,string text){var t=Text(s,text,"scout-title");t.name="market-title";return t;}
         void MarketOpen(string id)=>PlayerProfile(id,()=>Navigate("Données"),"Retour aux données");
-        static string Signed(float v)=>(v>=0?"+":"")+Mathf.RoundToInt(v);
+        static string MarketSigned(float v)=>(v>=0?"+":"")+Mathf.RoundToInt(v);
         static string Months(int days)=>days<45?days+" jours":Mathf.RoundToInt(days/30f)+" mois";
         string MarketPrice(MarketPlayer p)=>(p.listed?"prix demandé ":"prix estimé ")+ScoutFinder.Money(p.price);
         // Ce que valent les chiffres : notes des autres clubs estimées, prix estimés, contrats de la partie.
@@ -65,7 +65,7 @@ namespace Touchline
             var card=SectionCard(s,"Pépites",name:"market-gems");
             foreach(var p in gems){var id=p.id;
                 ListItem(card,p.name+" · "+p.age+" ans",ClubName(p.club)+" · valeur "+ScoutFinder.Money(p.value)+" · "+MarketPrice(p)+" · note "+F1(p.adjusted)+" ajustée (rang "+Mathf.RoundToInt(p.ratingPct)+" contre "+Mathf.RoundToInt(p.valuePct)+" pour la valeur) · "+p.minutes+" min",
-                    ()=>MarketOpen(id),null,null,Signed(p.Gap),ToneLime,"market-gem-"+id);}
+                    ()=>MarketOpen(id),null,null,MarketSigned(p.Gap),ToneLime,"market-gem-"+id);}
             if(gems.Count==0)Text(card,"Une pépite a 20 ans ou moins et un rang de note supérieur d’au moins "+Mathf.RoundToInt(PlayerAnalytics.ValueGapGood)+" points à son rang de valeur.","muted");
             Text(card,"Pastille : rang de la note ajustée moins rang de la valeur, parmi les joueurs du même poste (au moins +"+Mathf.RoundToInt(PlayerAnalytics.ValueGapGood)+").","dc-help");
             MarketSource(card,true);
@@ -88,7 +88,7 @@ namespace Touchline
                 string why=b.kind=="listed"?"sur la liste des transferts, prix demandé "+ScoutFinder.Money(p.price)+" pour une valeur de "+ScoutFinder.Money(p.value):
                     b.kind=="contract"?"contrat : "+Months(p.contractDays)+" restants, prix estimé "+ScoutFinder.Money(p.price)+" pour une valeur de "+ScoutFinder.Money(p.value)+(p.contractDays<=RecruitmentDesk.ExpiringDays?", précontrat possible":""):
                     "sous-coté : rang de note "+Mathf.RoundToInt(p.ratingPct)+" contre "+Mathf.RoundToInt(p.valuePct)+" pour la valeur, prix estimé "+ScoutFinder.Money(p.price);
-                ListItem(card,p.name+" · "+p.age+" ans",ClubName(p.club)+" · "+why+" · note "+F1(p.adjusted)+" ajustée",()=>MarketOpen(id),null,null,Signed(p.Deal),b.kind=="listed"?ToneLime:b.kind=="contract"?ToneOrange:ToneBlue,"market-bargain-row-"+id);}
+                ListItem(card,p.name+" · "+p.age+" ans",ClubName(p.club)+" · "+why+" · note "+F1(p.adjusted)+" ajustée",()=>MarketOpen(id),null,null,MarketSigned(p.Deal),b.kind=="listed"?ToneLime:b.kind=="contract"?ToneOrange:ToneBlue,"market-bargain-row-"+id);}
             if(rows.Count==0)Text(card,"Aucun joueur ne correspond. Une affaire est en vente, à moins de douze mois de la fin de son contrat ou nettement sous-cotée, et son rang de note est au moins médian.","muted");
             DataLegend(card,(new Color(.78f,.96f,.20f),"En vente"),(ScoutScatterElement.Reference,"Fin de contrat"),(ScoutScatterElement.Pick,"Sous-coté"));
             Text(card,"Pastille : rang de la note ajustée moins rang du prix, parmi les joueurs du même poste. Les moins de 21 ans sous-cotés sont dans Pépites.","dc-help");
