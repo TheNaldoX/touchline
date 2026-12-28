@@ -42,7 +42,7 @@ namespace Touchline
         }
         void StartGoalCelebration(MatchEvent goal)
         {
-            var m=Simulation.State;int scorer=Array.FindIndex(m.actors,a=>a.id==goal.player);if(scorer<0||m.actors[scorer].sentOff)return;
+            var m=Simulation.State;int scorer=GoalCelebration.CelebrantFor(m.actors,goal);if(scorer<0)return;
             celebration=new GoalCelebration(m.actors.Select(a=>a.position).ToArray(),m.actors.Select(a=>a.angle).ToArray(),m.actors.Select(a=>a.side).ToArray(),m.actors.Select(a=>a.slot==0||a.sentOff).ToArray(),scorer,Simulation.Direction(goal.side));
             BeginCeremony(Ceremony.Goal,celebration.Length,null);
         }

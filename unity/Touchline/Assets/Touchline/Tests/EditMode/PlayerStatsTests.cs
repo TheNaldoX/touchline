@@ -8,6 +8,16 @@ namespace Touchline.Tests
 {
     public class PlayerStatsTests
     {
+        [Test] public void OwnGoalIsNotCreditedAsAGoalToTheCulprit()
+        {
+            // Contre son camp : le fautif (h1) est dans le camp 0, mais le but est marqué par le camp 1 (e.side).
+            var events=new List<MatchEvent>{
+                new MatchEvent{kind="goal",side=1,player="h1",text="BUT ! Le ballon est dévié dans son propre but."},
+                new MatchEvent{kind="goal",side=1,player="a9",assist=null,text="BUT ! Le ballon a entièrement franchi la ligne."}};
+            var lines=MatchContributions.Count(events);
+            Assert.IsFalse(lines.ContainsKey("h1"),"le fautif n'est pas crédité d'un but");
+            Assert.AreEqual(1,lines["a9"].goals);
+        }
         static List<string> Used()=>Enumerable.Range(0,22).Select(i=>(i<11?"h":"a")+i).Concat(new[]{"hsub"}).ToList();
         static string GroupOf(string id)=>id=="h0"?"GK":id=="h1"||id=="h2"?"DF":id=="h9"||id=="hsub"?"FW":"MF";
         static MatchEvent Ev(string kind,int side,string player,float time,string receiver=null,string text=null,string assist=null)=>new MatchEvent{kind=kind,side=side,player=player,receiver=receiver,time=time,text=text,assist=assist};

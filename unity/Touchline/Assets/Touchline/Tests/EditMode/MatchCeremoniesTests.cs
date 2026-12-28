@@ -56,6 +56,25 @@ namespace Touchline.Tests
             for(int i=11;i<22;i++)Assert.Less(Point.Distance(c.Pose(i,c.Length).position,m.p[i]),.01f,"adversaires immobiles");
             Assert.LessOrEqual(c.Length,c.RunEnd+GoalCelebration.MaxAfterRun+1e-4f);
         }
+        [Test] public void OwnGoalIsCelebratedByNearestAttackerNotByCulprit()
+        {
+            var actors=new Actor[22];
+            for(int i=0;i<22;i++)actors[i]=new Actor{id="p"+i,side=i/11,slot=i%11,position=new Point(-30+i,-20+i)};
+            actors[0].position=new Point(52,.5f);            // gardien de goal.side, le plus proche : exclu
+            actors[3].position=new Point(50,1);              // joueur de goal.side le plus proche hors gardien
+            actors[13].position=new Point(51,0);             // fautif (camp 1) : ne fête pas
+            var goal=new MatchEvent{kind="goal",side=0,player="p13",position=new Point(52,0),text="BUT ! Le ballon est dévié dans son propre but."};
+            Assert.AreEqual(3,GoalCelebration.CelebrantFor(actors,goal));
+        }
+        [Test] public void OrdinaryGoalIsCelebratedByItsScorerAndSentOffScorerGetsNoCeremony()
+        {
+            var actors=new Actor[22];
+            for(int i=0;i<22;i++)actors[i]=new Actor{id="p"+i,side=i/11,slot=i%11,position=new Point(i,i)};
+            var goal=new MatchEvent{kind="goal",side=1,player="p14",position=new Point(0,0)};
+            Assert.AreEqual(14,GoalCelebration.CelebrantFor(actors,goal));
+            actors[14].sentOff=true;
+            Assert.AreEqual(-1,GoalCelebration.CelebrantFor(actors,goal));
+        }
         [Test] public void DisplayedCelebrationPlayersNeitherOverlapNorStandAgainstTheCamera()
         {
             var m=Match();var c=new GoalCelebration(m.p,m.a,m.s,m.k,10,1);
