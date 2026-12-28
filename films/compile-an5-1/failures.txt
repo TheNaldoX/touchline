@@ -1,0 +1,46 @@
+# 12 tests en échec
+## Touchline.Tests.AnimationContactTests.KeeperReplantsFeetBeforeStandingUp(-1)
+  msg: Expected: less than -0.119999997f But was: 0.15338172f
+  at: at Touchline.Tests.AnimationContactTests.KeeperReplantsFeetBeforeStandingUp (System.Int32 side) [0x0014c] @EditMode/AnimationContactTests.cs:80
+## Touchline.Tests.AnimationContactTests.KeeperReplantsFeetBeforeStandingUp(1)
+  msg: Expected: less than -0.119999997f But was: 0.15338172f
+  at: at Touchline.Tests.AnimationContactTests.KeeperReplantsFeetBeforeStandingUp (System.Int32 side) [0x0014c] @EditMode/AnimationContactTests.cs:80
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("dive",1,2.2f)
+  msg: Visible geometry below pitch: Keeper gloves / finger3-3.L at 1.1 seconds Expected: greater than or equal to -0.0250000004f But was: -0.135551587f
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:163
+  out: dive minimum surface height -0.1355516 m at 1.1 s (Keeper gloves / finger3-3.L) |
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("dive",-1,2.2f)
+  msg: Visible geometry below pitch: Keeper gloves / finger3-3.R at 1.1 seconds Expected: greater than or equal to -0.0250000004f But was: -0.13598913f
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:163
+  out: dive minimum surface height -0.1359891 m at 1.1 s (Keeper gloves / finger3-3.R) |
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("dive",1,0.22f,185,True)
+  msg: Visible geometry below pitch: Keeper gloves / finger3-3.L at 1.1 seconds Expected: greater than or equal to -0.00200000009f But was: -0.135551587f
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:163
+  out: dive minimum surface height -0.1355516 m at 1.1 s (Keeper gloves / finger3-3.L) |
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("dive",-1,0.22f,185,True)
+  msg: Visible geometry below pitch: Keeper gloves / finger3-3.R at 1.1 seconds Expected: greater than or equal to -0.00200000009f But was: -0.13598913f
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:163
+  out: dive minimum surface height -0.1359891 m at 1.1 s (Keeper gloves / finger3-3.R) |
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("dive",1,1.1f,185,True)
+  msg: Visible geometry below pitch: Keeper gloves / finger3-3.L at 1.1 seconds Expected: greater than or equal to -0.00200000009f But was: -0.135551587f
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:163
+  out: dive minimum surface height -0.1355516 m at 1.1 s (Keeper gloves / finger3-3.L) |
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("dive",-1,1.1f,185,True)
+  msg: Visible geometry below pitch: Keeper gloves / finger3-3.R at 1.1 seconds Expected: greater than or equal to -0.00200000009f But was: -0.13598913f
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:163
+  out: dive minimum surface height -0.1359891 m at 1.1 s (Keeper gloves / finger3-3.R) |
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("dive",-1,0.22f,160,True)
+  msg: Visible geometry below pitch: Keeper gloves / finger3-3.R at 1.1 seconds Expected: greater than or equal to -0.00200000009f But was: -0.117612235f
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:163
+  out: dive minimum surface height -0.1176122 m at 1.1 s (Keeper gloves / finger3-3.R) |
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("dive",1,2.2f,205,True)
+  msg: Visible geometry below pitch: Keeper gloves / finger3-3.L at 1.1 seconds Expected: greater than or equal to -0.00200000009f But was: -0.150205746f
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:163
+  out: dive minimum surface height -0.1502057 m at 1.1 s (Keeper gloves / finger3-3.L) |
+## Touchline.Tests.FullMatchDurationTests.FullMatchReloadRetainsDurationAndExactContinuation
+  msg: String lengths are both 91845. Strings differ at index 4456. Expected: "...ve":3,"received":9,"dribbles":2},{"id":"307159","side":0,"..." But was: "...ve":3,"received":9,"dribbles":1},{"id":"307159","side":0,"..." --------------------------------------------^
+  at: at Touchline.Tests.FullMatchDurationTests.FullMatchReloadRetainsDurationAndExactContinuation () [0x0007b] @EditMode/FullMatchDurationTests.cs:41
+## Touchline.Tests.KeeperLaunchIntegrationTests.AnyDistantSaveMustHaveActualRootTravelAndReachBallWithTheRenderedGlove(2.0f,2.2f)
+  msg: Do not count a save beyond the rendered glove's physical reach; kind=save-parry contact=0.2807339 local ball=(1.20, 2.22, 1.19) root travel=0.8100001 held=(1.01, 1.89, 1.11) Expected: less than 0.170000002f But was: 0.203325883f
+  at: at Touchline.Tests.KeeperLaunchIntegrationTests.AnyDistantSaveMustHaveActualRootTravelAndReachBallWithTheRenderedGlove ( @EditMode/KeeperLaunchIntegrationTests.cs:39
+  out: Target 2m / 2.2m: saves=1, goals=0, root=0.8100001 | Actual glove-to-ball centre distance 0.2033259m at 0.2807339s |
