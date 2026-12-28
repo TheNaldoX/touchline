@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.MotionContinuityRegressionTests.ActualFullDurationGoalReactsImmediatelyAndThenReturnsToOrdinaryMovement
+  msg: The scorer must visibly open their arms immediately after scoring Expected: greater than 0.75f But was: 0.593445599f
+  at: at Touchline.Tests.MotionContinuityRegressionTests.ActualFullDurationGoalReactsImmediatelyAndThenReturnsToOrdinaryMoveme @EditMode/MotionContinuityRegressionTests.cs:32
