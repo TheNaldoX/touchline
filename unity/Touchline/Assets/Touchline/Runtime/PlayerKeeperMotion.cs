@@ -45,7 +45,7 @@ namespace Touchline
             float elapsed=Mathf.Clamp(MatchSimulation.KeeperDiveDuration-remaining,0,MatchSimulation.KeeperDiveDuration);
             const float ReleaseSeconds=.30f,MaximumWarpMetres=1.5f; // 1,1 m ne suffisait pas pour une balle haute et latérale (2,2 m à 2 m du but) acceptée par le moteur
             float weight=Mathf.SmoothStep(0,1,elapsed/contact)*(1-Mathf.SmoothStep(0,1,(elapsed-contact)/ReleaseSeconds));
-            if(weight<=0){MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();return;}
+            if(weight<=0){MecanimKeeperGroundSupport(actor,LegacyDiveElapsed(actor,elapsed));KeeperElbowClearance();return;}
             var ball=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
             bool parry=actor.actionKind=="save-parry";int near=transform.InverseTransformPoint(ball).x>=0?0:1;
             gripOffset=parry?Vector3.zero:body.up*.075f;
@@ -108,7 +108,7 @@ namespace Touchline
                 }
                 Reach();
             }
-            KeepBootsAbovePitch(Vector3.Slerp(body.forward,transform.forward,gatherWeight),true);MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();
+            KeepBootsAbovePitch(Vector3.Slerp(body.forward,transform.forward,gatherWeight),true);MecanimKeeperGroundSupport(actor,LegacyDiveElapsed(actor,elapsed));KeeperElbowClearance();
         }
         const float CompactChestHeight=.75f;       // m : en dessous, la prise dans l'axe est une prise basse
         const float LowGatherFoldDegrees=70;       // ° de flexion du buste aux hanches pour un ballon au ras du sol
@@ -118,9 +118,9 @@ namespace Touchline
         readonly Quaternion[] keeperGroundRotations=new Quaternion[2];
         // s : le releve commence plus tard depuis que le plongeon dure KeeperDiveDuration ; les instants d'appui etaient cales sur 1,2 s.
         const float KeeperRiseShift=MatchSimulation.KeeperDiveDuration-MatchSimulation.KeeperDiveGroundTime;
-        // s : la paume d'appui d'une parade quitte le sol quand le clip commence a se relever (memes images du clip qu'avant : 2,33 a 2,76 s),
-        // et non a 0,72 s, ou le gardien est maintenant encore allonge (gant a 13 cm sous la pelouse sans cet appui).
+        // s, pose sans clip (KeeperDivePose) : la paume d'appui d'une parade quitte le sol au debut du releve, et non a 0,72 s ou le gardien est encore allonge.
         const float KeeperBraceReleaseStart=1.15f,KeeperBraceReleaseLength=.40f;
+        // elapsed : temps de l'ancien plongeon de 1,2 s (LegacyDiveElapsed), sur lequel ces instants sont regles.
         void MecanimKeeperGroundSupport(Actor actor,float elapsed)
         {
             var local=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z));
@@ -128,7 +128,7 @@ namespace Touchline
             if(lateral<=0)return;
             if(actor.actionKind=="save-parry"){
                 int near=local.x>=0?0:1;var arm=Limb(Sides[near]);
-                float brace=Mathf.SmoothStep(0,1,(elapsed-.38f)/.20f)*(1-Mathf.SmoothStep(0,1,(elapsed-KeeperBraceReleaseStart)/KeeperBraceReleaseLength))*lateral;
+                float brace=Mathf.SmoothStep(0,1,(elapsed-.38f)/.20f)*(1-Mathf.SmoothStep(0,1,(elapsed-.72f)/.18f))*lateral;
                 var support=transform.TransformPoint(new Vector3(local.x*.65f,.10f,local.z+.22f));
                 SolveArm(Sides[near],Vector3.Lerp(arm.wrist.position,support,brace),body.forward);
                 // A planted palm cannot follow a still-moving captured torso.
@@ -142,7 +142,7 @@ namespace Touchline
             // boot underneath. Times follow the existing 1.2-second recovery.
             for(int i=0;i<2;i++){
                 bool near=(local.x>=0)==(i==0);
-                float plant=Mathf.SmoothStep(0,1,(elapsed-KeeperRiseShift-(near?.66f:.84f))/.18f)*lateral;
+                float plant=Mathf.SmoothStep(0,1,(elapsed-(near?.66f:.84f))/.18f)*lateral;
                 if(plant<=0)continue;
                 var leg=Limb(Sides[i]);var target=transform.TransformPoint(new Vector3(i==0?.18f:-.18f,.08f,0));
                 target=Vector3.Lerp(leg.foot.position,target,plant)+Vector3.up*(Mathf.Sin(plant*Mathf.PI)*.10f*transform.localScale.y);
