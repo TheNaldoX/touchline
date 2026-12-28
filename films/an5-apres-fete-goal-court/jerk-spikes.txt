@@ -1,0 +1,12 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	13	287005	run	press	722	6.00
+4	17	355061	run	cover	688	6.06
+4	18	214596	run	mark	534	3.52
+12	11	248699	dive	keeper	866	1.80
+13	11	248699	dive	keeper	1346	2.29
+14	11	248699	dive	keeper	519	3.59
+15	11	248699	dive	keeper	2161	2.76
+16	11	248699	dive	keeper	714	1.13
+17	11	248699	dive	restart-shape	1066	0.68
+20	11	248699	dive	restart-shape	743	0.81
+108	6	152270	run	restart-shape	617	5.79
