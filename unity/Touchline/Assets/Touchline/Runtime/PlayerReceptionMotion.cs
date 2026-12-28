@@ -27,7 +27,7 @@ namespace Touchline
             // entre MaximumCorrection+SoftRange et MaximumCorrection. Avant, rien jusqu'a 0,85 m puis le pied sautait au ballon en une image
             // (0,87 m, soit 26 m/s, film an4-base-controle image 33).
             const float SoftRange=.40f; // m
-            float range=1-Mathf.SmoothStep(MaximumCorrection,MaximumCorrection+SoftRange,new Vector2(local.x,local.z).magnitude);
+            float range=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(MaximumCorrection,MaximumCorrection+SoftRange,new Vector2(local.x,local.z).magnitude));
             if(local.y>=.65f||range<=0){footReceptionReach=0;return;}
             // Pied choisi à la première image où le ballon est à portée (et non à la première image du geste, où il ne l'est pas toujours).
             if(reset||footReceptionSequence!=actor.actionSequence){
