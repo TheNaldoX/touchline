@@ -41,6 +41,16 @@ Audit d'un match entier (`film/audit-an4-base` contre `film/audit-an4-apres`, gr
 | rotation en course, p95 (deg/s) | 270 | 270 |
 Images, meme instant (graine 731, 712,1 s, joueur 240233) : `films/an4-base-marche` contre `films/an4-apres-marche`.
 
+## Plongeon du gardien (feat/anim-plongeon)
+Constat : le clip « Goalkeeper Diving Save » dure 3,23 s (contact a 1,25 s, au sol a 1,4 s, allonge jusqu'a 2,1 s, debout a 3,2 s), mais le plongeon du moteur durait 1,2 s : les 2 s de clip apres le contact etaient jouees en 0,9 s et le gardien se relevait en 0,5 s environ.
+- `MatchSimulation.KeeperDiveDuration` = 2 s (avant 1,2 s en dur a huit endroits). Le clip joue sa fin a une allure proche de la capture (1,15 fois) : au sol 0,5 s, releve 0,8 s. C'est un changement du moteur : le gardien reste hors jeu 0,8 s de plus apres un arret.
+- Les appuis du releve (paume d'une parade, pieds) restent cales sur les memes images du clip (`LegacyDiveElapsed`).
+- Calibration, 3 x 200 matchs (graines 1, 2, 3), avant puis apres : buts 2,95 / 2,90 / 2,75 puis 3,05 / 3,01 / 2,88 (moyenne 2,87 puis 2,98, fourchette 2,5 a 3,0) ; tirs 25,95 puis 26,03. Ecart dans le bruit d'une serie (0,12) mais de meme signe sur les trois graines.
+- Images : `films/an4-base-arret-court` (avant) et `films/an5-plongeon-arret-court` (apres). Le moteur change, donc le match aussi : ce n'est pas le meme arret (meme gardien, 1403,1 s avant, 936,1 s apres).
+- Tests (3 essais, `compile-an5-3`) : 3589 sur 3596. Restent 6 cas de `AnimationGroundSurfaceTests` (parade : bout des doigts de la main libre 1,3 a 1,9 cm sous la pelouse a 1,2 s, gardien allonge ; tolerance 2 mm) et `FullMatchReloadRetainsDurationAndExactContinuation` (voir ligne suivante). Le clip passait deja par ces images, mais en 0,1 s : le test, qui mesure toutes les 0,1 s, ne les voyait pas. Non corrige.
+- Corrige (`compile-an5-4`, run cible, 107 sur 107) : `KeeperFreeHandClearance` (PlayerKeeperMotion.cs) pose un plancher sur le poignet de la main libre en parade ; tolerance du test inchangee (2 mm). Calibration apres mise a jour sur main, 3 x 200 matchs (graines 1, 2, 3) : buts 3,05 / 3,01 / 2,88 (moyenne 2,98), favori net 60,6 / 59,2 / 59,3 %.
+- Trouve en route : un match recharge pendant un controle divergeait (3 sauvegardes sur 141 essayees) ; le receveur en attente de jeu en une touche est maintenant dans l'etat sauvegarde (`MatchState.oneTouchId`). Reste un cas (1 sur 564) dans `MatchDataCapture` (dribble en cours non sauvegarde).
+
 ## Budget des joueurs (lot D, mesure avant modification)
 Film `court-start1-night` (graine 731, camera de diffusion, 22 joueurs, 120 images), `budget-joueurs.txt` et `timing.txt` :
 - Triangles par joueur : LOD0 27 124, LOD1 9 867, LOD2 3 481. Part d'ecran des seuils : `PlayerView.LodCameras`, hysteresis, mode Economie plus tot (`PlayerAppearance.UpdateLod`).

@@ -37,7 +37,7 @@ namespace Touchline.Editor
             else if(t<36){
                 int example=(filmFrame-720)/60;float phase=((filmFrame-720)%60)/30f;int side=example%2==0?1:-1;
                 if((filmFrame-720)%60==0){views[7].ChangeIdentity(new PlayerData{id="keeper-film-"+example,heightCm=185});actor.position=actor.previous=new Point();}
-                actor.slot=0;actor.velocity=new Point();actor.action=phase<1.2f?"dive":"idle";actor.actionTime=Mathf.Max(0,1.2f-phase);actor.actionKind=example>=4?"save-parry":"save-catch";actor.actionContactTime=.18f;actor.actionSequence=example+1;actor.diveSide=side;actor.actionTarget=new Point(side*1.1f,.3f);actor.actionHeight=example<2?.22f:example<4?1.1f:2.2f;
+                actor.slot=0;actor.velocity=new Point();actor.action=phase<MatchSimulation.KeeperDiveDuration?"dive":"idle";actor.actionTime=Mathf.Max(0,MatchSimulation.KeeperDiveDuration-phase);actor.actionKind=example>=4?"save-parry":"save-catch";actor.actionContactTime=.18f;actor.actionSequence=example+1;actor.diveSide=side;actor.actionTarget=new Point(side*1.1f,.3f);actor.actionHeight=example<2?.22f:example<4?1.1f:2.2f;
             }else if(t<40){
                 float phase=((filmFrame-1080)%60)/30f;string kind=t<38?"keeper-roll":"keeper-throw";
                 if((filmFrame-1080)%60==0){views[7].ChangeIdentity(new PlayerData{id="distribution-film-"+kind,heightCm=182});actor.position=actor.previous=new Point();}

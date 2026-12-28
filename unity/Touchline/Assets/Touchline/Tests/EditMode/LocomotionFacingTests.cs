@@ -21,7 +21,7 @@ namespace Touchline.Tests
         [TestCase("control", MatchSimulation.ChestControl, .60f, 9)]
         [TestCase("control", MatchSimulation.ThighControl, .48f, 9)]
         [TestCase("keeper-throw", "", 1.08f, 0)]
-        [TestCase("dive", "", 1.2f, 0)]
+        [TestCase("dive", "", MatchSimulation.KeeperDiveDuration, 0)]
         public void CapturedContactResumesAtInterpolatedMatchTime(string action,string kind,float duration,int slot)
         {
             bool before=PlayerView.UseMecanim;var root=new GameObject("Contact clock");

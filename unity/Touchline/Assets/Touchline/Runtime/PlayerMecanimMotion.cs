@@ -437,6 +437,19 @@ namespace Touchline
             return true;
         }
 
+        // Plongeon : instant de l'ancien plongeon de 1,2 s (KeeperDiveGroundTime) qui montrait la meme image du clip que `elapsed` aujourd'hui.
+        // Les appuis du releve (paume, pieds) ont ete regles sur ces images ; ils les suivent, quelle que soit la duree du plongeon.
+        float LegacyDiveElapsed(Actor actor,float elapsed)
+        {
+            if(activeAction<0||!actionPlayables[activeAction].IsValid()||mecanimActionKey!="Goalkeeper Diving Save"&&mecanimActionKey!="Goalkeeper Diving Save (miroir)")return elapsed;
+            float length=(float)actionPlayables[activeAction].GetAnimationClip().length,impact=actor.actionContactTime>0?actor.actionContactTime:.2f;
+            const float Old=MatchSimulation.KeeperDiveGroundTime,Now=MatchSimulation.KeeperDiveDuration;
+            float tailNow=Mathf.Max(0,length-.001f-(mecanimActionContact+Now)),tailOld=Mathf.Max(0,length-.001f-(mecanimActionContact+Old));
+            float shown=elapsed+tailNow*Mathf.SmoothStep(0,1,Mathf.InverseLerp(impact,Now,elapsed));
+            float low=0,high=Old;
+            for(int i=0;i<16;i++){float mid=(low+high)*.5f;if(mid+tailOld*Mathf.SmoothStep(0,1,Mathf.InverseLerp(impact,Old,mid))<shown)low=mid;else high=mid;}
+            return (low+high)*.5f;
+        }
         static float CapturedActionDuration(Actor actor)
         {
             // Seconds: legacy foot/hand deliveries and dives have fixed lifetimes in Core.
@@ -448,7 +461,7 @@ namespace Touchline
                 case "control":return MatchSimulation.IsBodyControl(actor)?MatchSimulation.BodyControlDuration(actor.actionKind):0;
                 case "keeper-throw":return MatchSimulation.KeeperDistributionDuration;
                 case "throw":return 1.1f;
-                case "dive":return 1.2f;
+                case "dive":return MatchSimulation.KeeperDiveDuration;
                 default:return 0; // Multi-clip falls, turns and variable foot controls retain their own timing.
             }
         }

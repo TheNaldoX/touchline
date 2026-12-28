@@ -17,8 +17,8 @@ namespace Touchline.Tests
                 var ball=new Vector3(.2f,height,.65f);
                 var previousLeft=view.FootPosition(true);var previousRight=view.FootPosition(false);
                 float Sole(HumanBodyBones bone){var foot=animator.GetBoneTransform(bone);var r=foot.rotation;float extent=Mathf.Abs((r*Vector3.right).y)*.057f+Mathf.Abs((r*Vector3.up).y)*.085f+Mathf.Abs((r*Vector3.forward).y)*.145f;return foot.position.y+((r*new Vector3(0,.02f,.075f)).y-extent)*root.transform.localScale.y;}
-                for(int f=0;f<=fps*1.2f;f++){
-                    float t=f/(float)fps;actor.actionTime=1.2f-t;string before=JsonUtility.ToJson(actor);view.Render(actor,1,1f/fps,ball);
+                for(int f=0;f<=fps*MatchSimulation.KeeperDiveDuration;f++){
+                    float t=f/(float)fps;actor.actionTime=MatchSimulation.KeeperDiveDuration-t;string before=JsonUtility.ToJson(actor);view.Render(actor,1,1f/fps,ball);
                     Assert.AreEqual("Goalkeeper Catch",view.MecanimGestureClip);
                     var displayedLeft=view.FootPosition(true);var displayedRight=view.FootPosition(false);
                     Assert.Less(Vector3.Distance(previousLeft,displayedLeft),6f/fps+.01f,"Planting does not snap the left boot");
@@ -45,7 +45,7 @@ namespace Touchline.Tests
                 actor.actionTarget=new Point(.2f,.65f);actor.actionHeight=1.1f;
                 var ball=new Vector3(.2f,1.1f,.65f);
                 for(int frame=0;frame<=fps;frame++){
-                    float elapsed=frame/(float)fps;actor.actionTime=1.2f-elapsed;view.Render(actor,1,1f/fps,ball);
+                    float elapsed=frame/(float)fps;actor.actionTime=MatchSimulation.KeeperDiveDuration-elapsed;view.Render(actor,1,1f/fps,ball);
                     var hips=animator.GetBoneTransform(HumanBodyBones.Hips);var chest=animator.GetBoneTransform(HumanBodyBones.Chest);
                     Assert.Less(Vector3.Angle(chest.position-hips.position,Vector3.up),35,"Actual captured spine must not roll into a lateral dive");
                     if(frame==fps/5)Assert.Less(Vector3.Distance(view.HeldBallPosition,ball),.15f,"Capture must retain the simulated contact");
@@ -65,8 +65,8 @@ namespace Touchline.Tests
                 actor.actionContactTime=.2f;actor.actionTarget=new Point(.2f,.65f);actor.actionHeight=height;
                 var ball=new Vector3(.2f,height,.65f);var body=go.transform.Find("Rig");var animator=go.GetComponentInChildren<Animator>();
                 float Sole(HumanBodyBones bone){var foot=animator.GetBoneTransform(bone);var r=foot.rotation;float extent=Mathf.Abs((r*Vector3.right).y)*.057f+Mathf.Abs((r*Vector3.up).y)*.085f+Mathf.Abs((r*Vector3.forward).y)*.145f;return foot.position.y+((r*new Vector3(0,.02f,.075f)).y-extent)*go.transform.localScale.y;}
-                for(int frame=0;frame<=Mathf.CeilToInt(1.2f*fps);frame++){
-                    float t=Mathf.Min(1.2f,frame/(float)fps);actor.actionTime=1.2f-t;view.Render(actor,1,1f/fps,ball);
+                for(int frame=0;frame<=Mathf.CeilToInt(MatchSimulation.KeeperDiveDuration*fps);frame++){
+                    float t=Mathf.Min(MatchSimulation.KeeperDiveDuration,frame/(float)fps);actor.actionTime=MatchSimulation.KeeperDiveDuration-t;view.Render(actor,1,1f/fps,ball);
                     var torso=animator.GetBoneTransform(HumanBodyBones.Chest).position-animator.GetBoneTransform(HumanBodyBones.Hips).position;
                     Assert.Less(Mathf.Abs(Vector3.Dot(torso.normalized,go.transform.right)),Mathf.Sin(35*Mathf.Deg2Rad),"Central gathers may bend forward but must not launch sideways");
                     float sole=Mathf.Min(Sole(HumanBodyBones.LeftFoot),Sole(HumanBodyBones.RightFoot));
@@ -75,7 +75,7 @@ namespace Touchline.Tests
                 }
                 actor.action="idle";for(int i=0;i<fps;i++)view.Render(actor,1,1f/fps,ball);
                 Assert.Less(body.localPosition.magnitude,.005f);Assert.Less(Quaternion.Angle(body.localRotation,Quaternion.identity),.05f);
-                actor.action="dive";actor.actionTime=1.0f;view.ResetPresentation();view.Render(actor,1,1f/fps,ball);
+                actor.action="dive";actor.actionTime=MatchSimulation.KeeperDiveDuration-.2f;view.ResetPresentation();view.Render(actor,1,1f/fps,ball);
                 Assert.Less(Vector3.Distance(view.HeldBallPosition,ball),.15f,"Both hands must meet the authoritative contact, even for low/high catches");
             }finally{Object.DestroyImmediate(go);}
         }
@@ -86,7 +86,7 @@ namespace Touchline.Tests
             var go=new GameObject("Lateral keeper test");
             try{
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="wide",heightCm=182},0,0,Color.yellow);
-                var actor=new Actor{slot=0,action="dive",actionKind="save-catch",actionSequence=1,actionTime=1,actionContactTime=.2f,actionTarget=new Point(side*1.1f,.3f),actionHeight=.6f,diveSide=side};
+                var actor=new Actor{slot=0,action="dive",actionKind="save-catch",actionSequence=1,actionTime=MatchSimulation.KeeperDiveDuration-.2f,actionContactTime=.2f,actionTarget=new Point(side*1.1f,.3f),actionHeight=.6f,diveSide=side};
                 view.Render(actor,1,.01f,new Vector3(side*1.1f,.6f,.3f));
                 var animator=go.GetComponentInChildren<Animator>();
                 var torso=animator.GetBoneTransform(HumanBodyBones.Chest).position-animator.GetBoneTransform(HumanBodyBones.Hips).position;
@@ -114,7 +114,7 @@ namespace Touchline.Tests
             var go=new GameObject("Blended keeper reach");
             try{
                 var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="blend",heightCm=182},0,0,Color.yellow);
-                var actor=new Actor{slot=0,action="dive",actionKind="save-catch",actionSequence=1,actionTime=1,actionContactTime=.2f,actionHeight=height,diveSide=side};
+                var actor=new Actor{slot=0,action="dive",actionKind="save-catch",actionSequence=1,actionTime=MatchSimulation.KeeperDiveDuration-.2f,actionContactTime=.2f,actionHeight=height,diveSide=side};
                 Vector3 previous=Vector3.zero;Quaternion previousRotation=Quaternion.identity;string previousClip=null;
                 for(int step=0;step<=50;step++){
                     float x=side*(.47f+step*.01f);actor.actionTarget=new Point(x,.3f);var ball=new Vector3(x,height,.3f);

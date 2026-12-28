@@ -23,6 +23,7 @@ namespace Touchline.Core
             if(string.IsNullOrEmpty(State.ball.from))State.ball.from=null;
             if(string.IsNullOrEmpty(State.ball.lastTouchId))State.ball.lastTouchId=null;
             if(string.IsNullOrEmpty(State.restartTaker))State.restartTaker=null;
+            if(string.IsNullOrEmpty(State.oneTouchId))State.oneTouchId=null;
             foreach(var actor in State.actors)if(string.IsNullOrEmpty(actor.tackleOpponent))actor.tackleOpponent=null;
             foreach(var e in State.events){if(string.IsNullOrEmpty(e.player))e.player=null;if(string.IsNullOrEmpty(e.receiver))e.receiver=null;}
             State.pendingSubstitutions??=new List<PendingSubstitution>();
