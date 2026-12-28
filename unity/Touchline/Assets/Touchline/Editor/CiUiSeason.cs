@@ -8,7 +8,7 @@ using Touchline.Core;
 namespace Touchline.Editor
 {
     // film/ui-saison-N : Centre des données, section Saison (classement mérité, projections, risque de blessure à venir),
-    // plié et paysage, avec dix journées simulées dans tous les championnats (SeedScout).
+    // plié et paysage (le bandeau de chiffres est masqué par le thème sur les écrans bas), avec dix journées simulées dans tous les championnats (SeedScout).
     public static partial class CiUiScreens
     {
         // Temps de jeu varié sur les matchs joués du club et quelques conditions basses : les trois niveaux de risque ont de quoi s'afficher.
@@ -62,7 +62,7 @@ namespace Touchline.Editor
                 foreach(var v in views){var view=v;
                     list.Add(()=>{Resize(width,height);SetField("dataSection","Saison");SetField("seasonView",view.view);Call("Navigate","Club");});
                     list.Add(()=>Call("Navigate","Données"));list.Add(()=>{var s=Root.Q<ScrollView>("data-scroll");if(s!=null)s.scrollOffset=Vector2.zero;});list.Add(()=>{});
-                    list.Add(()=>{Capture(tag+"-"+view.tag);SeasonChecks(tag+" · "+view.view,view.required);});
+                    list.Add(()=>{Capture(tag+"-"+view.tag);SeasonChecks(tag+" · "+view.view,view.required.Where(n=>tag=="plie"||!n.EndsWith("-stats",StringComparison.Ordinal)).ToArray());});
                     foreach(var part in view.parts){var p=part;list.Add(()=>ScrollTo(p));list.Add(()=>{});list.Add(()=>Capture(tag+"-"+view.tag+"-"+p.Substring("season-".Length)));}
                 }
             }

@@ -56,7 +56,7 @@ namespace Touchline.Core
         public const int DefaultRuns=1000;            // saisons simulées pour les projections (erreur d'environ 1,5 point de pourcentage)
         public const int InjuryHorizonMatches=5;      // prochains matchs officiels couverts par le risque à venir
         public const float FullMatchMinutes=90f;
-        public const float RiskHighPct=8f,RiskMidPct=5f;   // seuils de couleur du risque cumulé sur l'horizon (5 matchs à 0,9 % : 4,4 %)
+        public const float RiskHighPct=10f,RiskMidPct=8f;  // seuils de couleur du risque cumulé sur l'horizon ; repère : 6,4 % pour un titulaire frais sans fragilité qui joue cinq matchs entiers
 
         static double[] Cumulative(double lambda)
         {
