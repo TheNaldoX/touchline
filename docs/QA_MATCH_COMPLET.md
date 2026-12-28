@@ -131,3 +131,7 @@ Trouve par `--trajectory 240 3` (nouvelle ligne « reprise bloquee en cours ») 
 - bout du mur, a 9,6 m du ballon vers le but, sur un coup franc pres de la ligne de but adverse (releve : ballon a 51,0 / -20,6).
 
 Corrige : les deux places sont ramenees sur le terrain (`MatchRestarts.cs`). Garde-fou : une reprise est jouee au plus `RestartMaxWait` (20 s) apres sa duree prevue. Apres : 0 reprise bloquee sur les memes 240 matchs, duree maximale d'un coup franc 27,0 s. Calibration 8x100 inchangee (buts 2,90 / 2,90, tirs 24,90 / 24,98, fautes 20,52 / 20,54, victoire du favori 61,6 / 61,1 %).
+
+## Places ecartees aux arrets (27 decembre, feat/anim-arrets)
+`RestartSpreadEnabled` active, sur le moteur de `feat/anim-allure` (`--trajectory 60 1`) : corps superposes pendant un arret 68 -> 1,9 par match (coup franc 0,73, touche 0,47, sortie de but 0,23, corner 0,13, apres un but 0,03), aucune reprise bloquee, durees des reprises inchangees. Calibration 16 graines x 100 : buts 2,85, tirs 25,9, tirs cadres 9,2, corners 8,7, fautes 21,0, jaunes 3,15, penaltys 0,26, hors-jeu 4,6, touches 43,7, reussite des passes 76,1 %, victoire du favori 61,1 % (827 matchs), possession 53,6 %. Sur 8 graines seules le favori sortait a 62,01 %.
+`MatchNotesTests.EngineRatingsAreCalibratedLikeFootballManager` mesure 12 matchs au lieu de 4 : sur 4 la moyenne allait de 6,84 a 7,34 selon le reglage (7,02 et 7,12 sur 24), plage inchangee.

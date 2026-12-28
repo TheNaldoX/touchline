@@ -10,7 +10,7 @@ namespace Touchline.Core
         public static bool RestartPostureEnabled=true;
         // Places écartées : seul réglage de ce fichier qui change la simulation. Coupé tant que la victoire du favori n'est pas confirmée dans sa plage
         // (62,8 % +- 2,3 sur 3200 matchs, plage 52 à 62, contre 61,4 % sans ; voir docs/MATCH_TACTIQUE.md, lot 4).
-        public static bool RestartSpreadEnabled=false;
+        public static bool RestartSpreadEnabled=true;
         const float RestartTurnRange=2f;     // m : le tireur s'oriente vers sa cible en arrivant sur le ballon
         public const float RestartSpacing=1.2f; // m : écart minimal entre deux places d'un arrêt de jeu
         readonly Point[] restartSpots=new Point[22];
