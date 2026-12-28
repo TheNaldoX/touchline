@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.FullMatchDurationTests.FullMatchReloadRetainsDurationAndExactContinuation
+  msg: String lengths are both 91861. Strings differ at index 4472. Expected: "...ve":3,"received":9,"dribbles":2},{"id":"307159","side":0,"..." But was: "...ve":3,"received":9,"dribbles":1},{"id":"307159","side":0,"..." --------------------------------------------^
+  at: at Touchline.Tests.FullMatchDurationTests.FullMatchReloadRetainsDurationAndExactContinuation () [0x0007b] @EditMode/FullMatchDurationTests.cs:41
