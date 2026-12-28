@@ -118,16 +118,27 @@ namespace Touchline
         }
     }
 
-    // Radar en rangs (0-100, 100 = meilleur) : référence en orange, piste en bleu, cercle médian marqué.
+    // Radar en rangs (0-100, 100 = meilleur), cercle médian marqué. Deux formes (piste en bleu, référence en orange) ou jusqu'à trois joueurs comparés.
     public sealed class ScoutRadarElement : VisualElement
     {
         const float LabelMargin = 44, LabelWidth = 92;
         static readonly Color Grid = new Color(.55f, .65f, .75f, .28f), Median = new Color(.85f, .90f, .95f, .75f);
-        readonly float[] reference, candidate; readonly string[] labels;
+        public static readonly Color Third = new Color(.78f, .96f, .20f);
+        public static readonly Color[] Series = { ScoutScatterElement.Reference, ScoutScatterElement.Pick, Third };
+        readonly List<(float[] ranks, Color color, float fill)> shapes = new List<(float[], Color, float)>(); readonly string[] labels;
 
         public ScoutRadarElement(string[] axisLabels, float[] referenceRanks, float[] candidateRanks)
+            : this(axisLabels, new List<(float[], Color, float)> { (candidateRanks, ScoutScatterElement.Pick, .30f), (referenceRanks, ScoutScatterElement.Reference, .06f) }) { }
+        // Comparateur : une forme par joueur, dans l'ordre des couleurs de Series.
+        public static ScoutRadarElement Compare(string[] axisLabels, IList<float[]> ranks)
         {
-            labels = axisLabels; reference = referenceRanks; candidate = candidateRanks;
+            var list = new List<(float[], Color, float)>();
+            for (int i = 0; i < ranks.Count && i < Series.Length; i++) list.Add((ranks[i], Series[i], .12f));
+            return new ScoutRadarElement(axisLabels, list);
+        }
+        ScoutRadarElement(string[] axisLabels, List<(float[], Color, float)> series)
+        {
+            labels = axisLabels; shapes.AddRange(series);
             AddToClassList("scout-radar"); generateVisualContent += Draw;
             RegisterCallback<GeometryChangedEvent>(e => { float wanted = Mathf.Clamp(e.newRect.width, 240, 340); if (Mathf.Abs(e.newRect.height - wanted) > 1) style.height = wanted; PlaceLabels(); });
         }
@@ -144,7 +155,7 @@ namespace Touchline
             {
                 float angle = -Mathf.PI / 2 + i * 2 * Mathf.PI / labels.Length;
                 var at = contentRect.center + new Vector2(Mathf.Cos(angle) * (Radius + LabelWidth * .38f), Mathf.Sin(angle) * (Radius + 22));
-                var label = new Label(labels[i] + "\n" + Mathf.RoundToInt(candidate[i]) + " · " + Mathf.RoundToInt(reference[i])) { pickingMode = PickingMode.Ignore };
+                var label = new Label(labels[i] + "\n" + string.Join(" · ", shapes.ConvertAll(shape => Mathf.RoundToInt(shape.ranks[i]).ToString()))) { pickingMode = PickingMode.Ignore };
                 label.AddToClassList("scout-radar-label");
                 label.style.position = UnityEngine.UIElements.Position.Absolute; label.style.width = LabelWidth;
                 label.style.left = Mathf.Clamp(at.x - LabelWidth / 2, 0, Mathf.Max(0, contentRect.width - LabelWidth)); label.style.top = at.y - 17;
@@ -167,7 +178,7 @@ namespace Touchline
                 for (int i = 0; i < n; i++) { var at = At(i, values[i]); if (i == 0) p.MoveTo(at); else p.LineTo(at); }
                 p.ClosePath(); p.fillColor = new Color(color.r, color.g, color.b, fill); p.Fill(); p.lineWidth = 2.2f; p.strokeColor = color; p.Stroke();
             }
-            Shape(candidate, ScoutScatterElement.Pick, .30f); Shape(reference, ScoutScatterElement.Reference, .06f);
+            foreach (var shape in shapes) Shape(shape.ranks, shape.color, shape.fill);
         }
     }
 }
