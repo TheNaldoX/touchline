@@ -1,0 +1,2 @@
+scénario;images;geste(s);glissement médiane (m/s);p95;max;n
+fete-marche;10-129;aucun;0.00;0.22;0.28;56
