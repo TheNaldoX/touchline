@@ -109,3 +109,13 @@ Indices de jeu calculés depuis les règles et les données du jeu ; aucun diagn
 ## Taille de sauvegarde
 
 Par match : environ 40 entiers et deux courtes chaînes (tirs, duos). Détail des tirs et duos conservé pour 2 saisons, cumuls joueurs pour 3 saisons, 400 lignes au plus. Mesures dans la PR.
+
+## Remplacer un joueur (ScoutStats.cs, ScoutFinder.cs, ScoutUI.cs)
+
+Une ligne par joueur pour la saison en cours et la précédente (`AiDepthState.scout`, `scoutPrevious`).
+
+- **Matchs joués par le moteur** (club dirigé et adversaire) : tirs, xG et xA hors penalty, passes et passes progressives réussies, dribbles (adversaire qui faisait face au porteur, à 1,6 m au plus, puis dépassé de 1,2 m sans perte du ballon ; observateur passif).
+- **Autres matchs** : estimés à partir du score, des buteurs et passeurs déjà tirés, du poste, du temps de jeu et des attributs ; repères par 90 min calés sur le moteur. Aucun tirage du générateur de carrière : scores et notes inchangés. La part estimée est affichée sur l'écran.
+- **Rangs des radars** : parmi les joueurs du poste ayant le temps de jeu demandé, référence exclue (100 = meilleur, 50 = médiane).
+- **Seuil** : 270 minutes. En dessous en début de saison, la saison précédente est proposée, sinon un message.
+- Les minutes jouées avant cette version ne sont pas suivies : aucune valeur n'est reconstituée.
