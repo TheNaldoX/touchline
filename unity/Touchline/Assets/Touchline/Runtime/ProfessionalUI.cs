@@ -249,10 +249,11 @@ namespace Touchline
             Heading(content,"Finances");var w0=Career.world;
             StatStrip(content,"finance-overview",("trésorerie",Money(Career.life.cash),Career.life.cash<0?ToneRed:ToneLime),("dette",Money(w0.debt),w0.debt>0?ToneOrange:null),
                 ("salaires / mois",Money(Core.Career.MonthlySalary(Career.Payroll(Database))),null),("transferts",Money(Career.TransferBudget),null));
-            TabStrip(content,new[]{"Budget","Billetterie","Partenaires","Comptabilité"}.Select(t=>(t,t,"finance-tab-"+t)).ToArray(),financeTab,tab=>{financeTab=tab;Build();}).name="finance-tabs";
+            TabStrip(content,new[]{"Budget","Billetterie","Partenaires","Groupe","Comptabilité"}.Select(t=>(t,t,"finance-tab-"+t)).ToArray(),financeTab,tab=>{financeTab=tab;Build();}).name="finance-tabs";
             if(financeTab=="Partenaires"){SponsorshipWorkspace(content);return;} // liste et proposition ont chacune leur défilement
             var s=Scroll(content);s.name="finance-workspace";var w=Career.world;
             if(financeTab=="Billetterie"){FinanceTicketControls(s);return;}
+            if(financeTab=="Groupe"){GroupWorkspace(s);return;}
             if(financeTab=="Budget"){
             // Déplié : enveloppes à gauche, évolution de la trésorerie et coût du personnel à droite.
             var (main,aside)=SplitColumns(s,"finance-budget-columns");

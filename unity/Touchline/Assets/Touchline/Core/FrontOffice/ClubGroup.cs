@@ -135,21 +135,41 @@ namespace Touchline.Core
             var team=new ClubData{id=a.club,league=a.projectedLeague,annualRevenue=a.projectedRevenue};
             return a.projectedRevenue-EmploymentProjection(a.projectedLeague,a.projectedGrossPayroll).Total-AnnualOperatingCosts(team,a.projectedFacilityLevels)-(long)(a.operatingDebt*.052);
         }
-        public long GroupValuation(Database db,string id)
+        public long GroupValuation(Database db,string id,long squadValue=-1)
         {
             var data=GroupClubData(db,id);var a=GroupAccount(db,id);
-            return ClubGroup.Valuation(data.annualRevenue,a.operatingDebt+Math.Max(0,-a.cash),db.Squad(id).Sum(p=>p.value));
+            return ClubGroup.Valuation(data.annualRevenue,a.operatingDebt+Math.Max(0,-a.cash),squadValue>=0?squadValue:db.Squad(id).Sum(p=>p.value));
         }
-        public GroupOffer AcquisitionOffer(Database db,string id,bool instalments)
+        // squadValue et fairPlay : valeurs déjà calculées quand plusieurs clubs sont évalués à la suite (GroupCandidates).
+        public GroupOffer AcquisitionOffer(Database db,string id,bool instalments,long squadValue=-1,FairPlayVerdict fairPlay=null)
         {
-            var s=EnsureFrontOffice(db);var data=GroupClubData(db,id);long valuation=GroupValuation(db,id),price=ClubGroup.PurchasePrice(valuation);
+            var s=EnsureFrontOffice(db);var data=GroupClubData(db,id);long valuation=GroupValuation(db,id,squadValue),price=ClubGroup.PurchasePrice(valuation);
             long total=ClubGroup.TotalPrice(price,instalments);
             var offer=new GroupOffer{club=data,valuation=valuation,price=total,instalments=instalments,upfront=ClubGroup.Upfront(total,instalments),instalment=instalments?ClubGroup.Instalment(total):0};
             string own=DivisionOf(club);
             offer.verdict=ClubGroup.Review(new GroupReviewContext{board=BoardContextNow(),targetRevenue=data.annualRevenue,price=price,upfront=offer.upfront,owned=s.owned.Count,
-                alreadyOwned=Owned(id)!=null,sameClub=id==club,sameDivision=own!=null&&own==DivisionOf(id),sameEurope=SharesEurope(club,id),unpaidInstalments=s.owned.Any(o=>o.instalmentsLeft>0),fairPlay=FairPlay(db).level});
+                alreadyOwned=Owned(id)!=null,sameClub=id==club,sameDivision=own!=null&&own==DivisionOf(id),sameEurope=SharesEurope(club,id),unpaidInstalments=s.owned.Any(o=>o.instalmentsLeft>0),fairPlay=(fairPlay??FairPlay(db)).level});
             if(data.reserve||!data.playable){offer.verdict.approved=false;offer.verdict.titles.Insert(0,"club non cessible");offer.verdict.blockers.Insert(0,"ce club n'est pas à vendre");}
             return offer;
+        }
+        public const string GroupScopeHome="Mon pays",GroupScopeAbroad="Étranger",GroupScopeAll="Tous";
+        // Clubs que le groupe peut viser : d'abord ceux que la trésorerie permet de payer comptant (les plus grands en tête),
+        // puis les suivants par taille croissante. Une seule passe sur les joueurs pour les valeurs d'effectif.
+        public List<GroupOffer> GroupCandidates(Database db,string scope,int count)
+        {
+            var s=EnsureFrontOffice(db);var result=new List<GroupOffer>();if(s==null)return result;
+            string country=db.clubs.FirstOrDefault(c=>c.id==club)?.country,own=DivisionOf(club);
+            long spare=life.cash-(long)(life.revenue*ClubGroup.ReserveShare);
+            var sizes=new Dictionary<string,int>();var values=new Dictionary<string,long>();
+            foreach(var p in db.players){if(p.team==null)continue;sizes[p.team]=sizes.GetValueOrDefault(p.team)+1;values[p.team]=values.GetValueOrDefault(p.team)+p.value;}
+            var pool=db.clubs.Where(k=>k.id!=club&&k.playable&&!k.reserve&&Owned(k.id)==null&&k.annualRevenue<=life.revenue*ClubGroup.MaxRevenueShare&&sizes.GetValueOrDefault(k.id)>=11
+                &&DivisionOf(k.id)!=null&&DivisionOf(k.id)!=own&&(scope==GroupScopeAll||(scope==GroupScopeHome)==(k.country==country))).ToList();
+            long Estimate(ClubData k)=>ClubGroup.PurchasePrice(ClubGroup.Valuation(k.annualRevenue,0,values.GetValueOrDefault(k.id)));
+            var within=pool.Where(k=>Estimate(k)<=spare).OrderByDescending(k=>k.annualRevenue).ThenBy(k=>k.id,StringComparer.Ordinal).Take(Math.Max(1,count*2/3)).ToList();
+            var beyond=pool.Where(k=>Estimate(k)>spare).OrderBy(k=>k.annualRevenue).ThenBy(k=>k.id,StringComparer.Ordinal).Take(count-within.Count);
+            var fairPlay=FairPlay(db);
+            foreach(var k in within.Concat(beyond))result.Add(AcquisitionOffer(db,k.id,false,values.GetValueOrDefault(k.id),fairPlay));
+            return result;
         }
         public void AcquireClub(Database db,string id,bool instalments)
         {
