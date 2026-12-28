@@ -207,6 +207,7 @@ namespace Touchline.Core
             if(homeRested>0)home=Strength(db,f.home,homeRested);if(awayRested>0)away=Strength(db,f.away,awayRested);
             float diff=(home-away)/22;
             CommitFixture(f,Poisson(Mathx.Clamp(1.45f+diff,.25f,3.4f)),Poisson(Mathx.Clamp(1.1f-diff,.25f,3.1f)));
+            RecordDeservedSimulated(f,Mathx.Clamp(1.45f+diff,.25f,3.4f),Mathx.Clamp(1.1f-diff,.25f,3.1f));
             RecordAiFixtureStats(db,f,homeRested,awayRested);
         }
         public void CommitFixture(Fixture f,int home,int away)
