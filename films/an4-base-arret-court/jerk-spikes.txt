@@ -1,0 +1,12 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	6	152270	run	cover	503	4.81
+4	20	229744	run	carry	644	4.75
+5	20	229744	run	carry	661	4.49
+8	20	229744	kick	carry	560	5.39
+27	0	228707	dive	keeper	601	1.95
+28	0	228707	dive	keeper	896	2.68
+30	0	228707	dive	keeper	1076	3.44
+33	0	228707	dive	sweep	851	1.45
+35	0	228707	dive	sweep	1340	0.20
+110	21	336388	control	carry	563	3.81
+116	21	336388	run	carry	695	3.90

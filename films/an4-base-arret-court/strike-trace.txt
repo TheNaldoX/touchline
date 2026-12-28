@@ -1,0 +1,34 @@
+image	joueur	action	geste	actionTime	dist_pied_ballon	pied_x	pied_y	pied_z	ballon_x	ballon_y	ballon_z	[clip duree contactClip decalage ecoule tempsClip poids etat]
+8	20	kick	shot	0.640	0.447	-29.836	0.172	-6.826	-29.746	0.110	-6.392	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.000	0.287	0.33	live]
+9	20	kick	shot	0.640	0.893	-29.750	0.144	-7.167	-29.796	0.110	-6.276	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.000	0.287	0.67	live]
+10	20	kick	shot	0.640	1.322	-29.686	0.332	-7.454	-29.846	0.110	-6.160	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.000	0.287	1.00	live]
+11	20	kick	shot	0.540	1.282	-29.686	0.332	-7.288	-29.896	0.110	-6.044	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.000	0.287	1.00	live]
+12	20	kick	shot	0.540	1.076	-29.797	0.337	-7.032	-29.977	0.110	-5.996	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.033	0.320	1.00	live]
+13	20	kick	shot	0.540	0.650	-30.006	0.175	-6.592	-30.059	0.110	-5.948	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.067	0.354	1.00	live]
+14	20	kick	shot	0.440	0.218	-30.347	0.041	-5.890	-30.140	0.110	-5.900	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.100	0.387	1.00	live]
+15	20	kick	shot	0.440	0.332	-30.512	0.098	-5.473	-30.275	0.110	-5.705	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.133	0.420	1.00	live]
+16	20	kick	shot	0.440	0.128	-30.490	0.156	-5.421	-30.409	0.110	-5.510	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.167	0.454	1.00	live]
+17	20	kick	shot	0.340	0.517	-30.783	0.435	-5.220	-31.208	0.142	-5.186	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.200	0.487	1.00	live]
+18	20	kick	shot	0.340	1.596	-30.979	0.760	-5.044	-32.448	0.196	-4.778	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.233	0.520	1.00	live]
+19	20	kick	shot	0.340	2.805	-31.071	1.109	-4.893	-33.689	0.249	-4.370	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.267	0.554	1.00	live]
+20	20	kick	shot	0.240	4.079	-31.084	1.399	-4.760	-34.929	0.300	-3.962	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.300	0.587	1.00	live]
+21	20	kick	shot	0.240	5.318	-31.088	1.459	-4.660	-36.170	0.350	-3.553	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.333	0.620	1.00	live]
+22	20	kick	shot	0.240	6.532	-31.113	1.375	-4.580	-37.410	0.398	-3.145	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.367	0.654	1.00	live]
+23	20	kick	shot	0.140	7.764	-31.133	1.203	-4.522	-38.651	0.444	-2.737	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.400	0.687	1.00	live]
+24	20	kick	shot	0.140	9.045	-31.125	1.008	-4.495	-39.891	0.487	-2.329	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.433	0.720	1.00	live]
+25	20	kick	shot	0.140	10.364	-31.095	0.834	-4.485	-41.132	0.527	-1.921	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.467	0.754	1.00	live]
+26	20	kick	shot	0.040	11.686	-31.065	0.696	-4.464	-42.372	0.564	-1.512	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.500	0.787	1.00	live]
+27	20	kick	shot	0.040	12.999	-31.049	0.584	-4.443	-43.612	0.599	-1.104	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.533	0.820	1.00	live]
+28	20	kick	shot	0.040	14.311	-31.041	0.486	-4.439	-44.853	0.630	-0.696	[Strike Forward Jog (miroir)	1.300	0.467	0.287	0.567	0.854	1.00	live]
+104	21	control	control-foot	0.300	1.236	-30.720	0.103	17.913	-31.746	0.110	17.225	
+105	21	control	control-foot	0.300	0.855	-31.204	0.115	18.027	-31.661	0.110	17.304	
+106	21	control	control-foot	0.300	0.691	-31.399	0.125	18.051	-31.577	0.110	17.383	
+107	21	control	control-foot	0.200	0.575	-31.453	0.108	18.036	-31.492	0.110	17.463	
+108	21	control	control-foot	0.200	0.473	-31.451	0.089	18.048	-31.538	0.110	17.584	
+109	21	control	control-foot	0.200	0.388	-31.447	0.072	18.066	-31.584	0.110	17.705	
+110	21	control	control-foot	0.100	0.305	-31.434	0.044	18.050	-31.631	0.110	17.826	
+111	21	control	control-foot	0.100	0.470	-31.342	-0.020	18.012	-31.793	0.110	17.988	
+112	21	control	control-foot	0.100	0.573	-31.400	0.009	18.055	-31.956	0.110	18.151	
+113	21	control	control-foot	0.000	0.468	-31.679	0.008	18.187	-32.118	0.110	18.313	
+114	21	control	control-foot	0.000	0.264	-32.041	0.028	18.317	-32.279	0.110	18.396	
+115	21	control	control-foot	0.000	0.184	-32.289	0.011	18.447	-32.441	0.110	18.479	

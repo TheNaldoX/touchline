@@ -1,0 +1,45 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  Goalkeeper Diving Save (miroir) : 33
+  (attente) Soccer Idle Weight Shift : 24
+  Strike Forward Jog (miroir) : 21
+  Sprint Turn : 13
+  (attente) Soccer Idle : 3
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+26	dive	Goalkeeper Diving Save (miroir)	2.70	100
+27	dive	Goalkeeper Diving Save (miroir)	2.70	100
+28	dive	Goalkeeper Diving Save (miroir)	2.70	100
+29	dive	Goalkeeper Diving Save (miroir)	2.70	100
+30	dive	Goalkeeper Diving Save (miroir)	2.70	100
+31	dive	Goalkeeper Diving Save (miroir)	2.70	100
+32	dive	Goalkeeper Diving Save (miroir)	0.00	100
+33	dive	Goalkeeper Diving Save (miroir)	0.00	100
+34	dive	Goalkeeper Diving Save (miroir)	0.00	100
+35	dive	Goalkeeper Diving Save (miroir)	0.00	100
+36	dive	Goalkeeper Diving Save (miroir)	0.00	100
+37	dive	Goalkeeper Diving Save (miroir)	0.00	100
+38	dive	Goalkeeper Diving Save (miroir)	0.00	100
+39	dive	Goalkeeper Diving Save (miroir)	0.00	100
+40	dive	Goalkeeper Diving Save (miroir)	0.00	100
+41	dive	Goalkeeper Diving Save (miroir)	0.00	100
+42	dive	Goalkeeper Diving Save (miroir)	0.00	100
+43	dive	Goalkeeper Diving Save (miroir)	0.00	100
+44	dive	Goalkeeper Diving Save (miroir)	0.00	100
+45	dive	Goalkeeper Diving Save (miroir)	0.00	100
+46	dive	Goalkeeper Diving Save (miroir)	0.00	100
+47	dive	Goalkeeper Diving Save (miroir)	0.00	100
+48	dive	Goalkeeper Diving Save (miroir)	0.00	100
+49	dive	Goalkeeper Diving Save (miroir)	0.00	100
+50	dive	Goalkeeper Diving Save (miroir)	0.00	100
+51	dive	Goalkeeper Diving Save (miroir)	0.00	100
+52	dive	Goalkeeper Diving Save (miroir)	0.00	100
+53	dive	Goalkeeper Diving Save (miroir)	0.00	100
+54	dive	Goalkeeper Diving Save (miroir)	0.00	100
+55	dive	Goalkeeper Diving Save (miroir)	0.00	100
+56	dive	Goalkeeper Diving Save (miroir)	0.00	100
+57	dive	Goalkeeper Diving Save (miroir)	0.00	100
+58	dive	Goalkeeper Diving Save (miroir)	0.00	100
+59	idle	(attente) Soccer Idle	0.00	100
+60	idle	(attente) Soccer Idle	0.00	100
+61	idle	(attente) Soccer Idle	0.00	100
