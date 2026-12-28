@@ -63,19 +63,22 @@ namespace Touchline.Core
             all.RemoveAll(s=>s.line.minutes<PlayerStats.MinMinutesForRating);
             // Buts, passes décisives, passes clés.
             float Presence(Slot s)=>s.line.minutes/(float)MatchMinutes;
+            var scored=new List<(string,string)>();var extraPassers=new List<string>();
             for(int g=0;g<goalsFor;g++){
                 var scorer=Choose(all,s=>{float w=ScorerWeight(s.group,s.p.position)*Presence(s)*(float)Math.Exp((s.p.rating+s.p.development-average)/ScorerSpread);
                     if(w>0&&s.group!="DF"){float finishing=s.p.Attribute("finishing");w*=(float)Math.Pow(Math.Max(20,finishing)/60f,FinishingExponent);}return w;},hash("goal/"+key+"/"+g));
                 if(scorer==null)break;scorer.line.goals++;
+                Slot assister=null;
                 if(hash("hasassist/"+key+"/"+g)%1000<AssistShare*1000){
                     var passer=Choose(all.Where(s=>s!=scorer).ToList(),s=>AssisterWeight(s.group)*Presence(s)*(float)Math.Exp((s.p.rating+s.p.development-average)/16f),hash("assist/"+key+"/"+g));
-                    if(passer!=null){passer.line.assists++;passer.line.keyPasses++;}
+                    if(passer!=null){passer.line.assists++;passer.line.keyPasses++;assister=passer;}
                 }
+                scored.Add((scorer.line.id,assister?.line.id));
             }
             int extraKeyPasses=ExtraKeyPassBase+(int)(hash("kp/"+key)%ExtraKeyPassSpread);
             for(int k=0;k<extraKeyPasses;k++){
                 var passer=Choose(all,s=>AssisterWeight(s.group)*Presence(s)*(float)Math.Exp((s.p.rating+s.p.development-average)/16f),hash("kpwho/"+key+"/"+k));
-                if(passer!=null)passer.line.keyPasses++;
+                if(passer!=null){passer.line.keyPasses++;extraPassers.Add(passer.line.id);}
             }
             // Cartons jaunes : plutôt défenseurs et milieux.
             float cumulative=(hash("yellows/"+key)%1000)/1000f;int yellows=0;while(yellows<YellowCurve.Length-1&&cumulative>YellowCurve[yellows])yellows++;
@@ -96,6 +99,8 @@ namespace Touchline.Core
                 float rating=PlayerStats.Rating(l,s.group)+(s.p.rating+s.p.development-average)*.02f+form;
                 l.rating=Mathx.Clamp(rating,PlayerStats.MinRating,PlayerStats.MaxRating);output.Add(l);
             }
+            // Après les notes : les statistiques avancées ne changent ni les notes ni les tirages précédents.
+            ScoutModel.Estimate(all.Select(s=>(s.p,s.group,s.line)).ToList(),scored,extraPassers,key,hash);
             return output;
         }
         static Slot Choose(List<Slot> pool,Func<Slot,float> weight,uint draw)
@@ -133,6 +138,8 @@ namespace Touchline.Core
         public List<string> statRows=new List<string>();       // saison en cours : une ligne par joueur et club
         public List<string> statArchive=new List<string>();    // saisons passées : agrégats compacts
         public List<SeasonAward> awards=new List<SeasonAward>();
+        public List<ScoutLine> scout=new List<ScoutLine>(),scoutPrevious=new List<ScoutLine>();   // statistiques avancées (saison en cours et précédente)
+        public int scoutSeason=-1;
         public int statSeason=-1,lastWeek=-1,lastStaffReview=-1,lastClauseSeed=-1000;
         public long staffSpent,agentFeesPaid,agentFeesRenewals,clauseSales;      // cumuls pour le contrôle de l'économie
         public int clauseTriggers;

@@ -36,7 +36,7 @@ namespace Touchline.Core
                 l.apps++;l.minutes+=m.minutes;l.goals+=m.goals;l.assists+=m.assists;l.keyPasses+=m.keyPasses;l.yellows+=m.yellows;l.reds+=m.reds;l.saves+=m.saves;l.tackles+=m.tackles;
                 if(m.cleanSheet&&(l.group=="GK"||l.group=="DF"))l.cleanSheets++;l.ratingSum+=m.rating;l.estimated|=estimated;
                 if(league)AiDiscipline(p,m,l.yellows-m.yellows,l.yellows);
-                NoteAggregate(comp,m);
+                NoteAggregate(comp,m);AddScoutLine(m);
             }
             aiLiveDirty=true;
         }
@@ -122,7 +122,7 @@ namespace Touchline.Core
             MailSeasonAwards(db,d.awards.Where(a=>a.season==world.year).ToList());
             foreach(var l in lines)if(l.apps>=AiStatsArchiveMinApps||l.goals>0){l.season=world.year;d.statArchive.Add(AiStatCodec.WriteArchive(l));}
             d.statArchive.RemoveAll(r=>{int bar=r.IndexOf('|');return bar>0&&int.TryParse(r.Substring(0,bar),out int s)&&s<=world.year-AiStatsArchiveSeasons;});
-            d.statRows=new List<string>();aiLive=new Dictionary<string,PlayerStatLine>(StringComparer.Ordinal);aiLiveDirty=false;d.statSeason=world.year+1;
+            RollScoutSeason(world.year+1);d.statRows=new List<string>();aiLive=new Dictionary<string,PlayerStatLine>(StringComparer.Ordinal);aiLiveDirty=false;d.statSeason=world.year+1;
         }
         static string AwardLabel(string kind)=>kind=="best"?"Meilleur joueur":kind=="young"?"Meilleur jeune":kind=="scorer"?"Meilleur buteur":"Meilleur passeur";
         void MailSeasonAwards(Database db,List<SeasonAward> awards)
