@@ -74,6 +74,12 @@ namespace Touchline.Tests
             Assert.Greater(p.rows[0].title,.5f);Assert.Greater(p.rows[3].relegation,.5f);Assert.Greater(p.rows[0].meanPoints,p.rows[3].meanPoints);
             Assert.AreEqual(12,p.remaining);
         }
+        [Test] public void SimulatedProbabilitiesAreNeverShownAsCertain()
+        {
+            Assert.AreEqual("<1 %",SeasonOutlook.Percent(0f,false));Assert.AreEqual(">99 %",SeasonOutlook.Percent(1f,false));Assert.AreEqual("37 %",SeasonOutlook.Percent(.372f,false));
+            Assert.AreEqual("0 %",SeasonOutlook.Percent(0f,true));Assert.AreEqual("100 %",SeasonOutlook.Percent(1f,true));
+            Assert.AreEqual("1er",SeasonOutlook.Ordinal(1));Assert.AreEqual("12e",SeasonOutlook.Ordinal(12));
+        }
         [Test] public void SplitGroupsAndReservesFollowTheGameOrder()
         {
             var table=new List<Standing>{S("a",4,3),S("b",4,9),S("c",4,5)};

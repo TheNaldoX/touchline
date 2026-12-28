@@ -157,6 +157,13 @@ namespace Touchline.Core
             }
             endFitness=fit;return (float)(100*(1-safe));
         }
+        // Probabilité affichée : une simulation ne prouve ni 0 ni 100 %, sauf si plus aucun match ne reste (settled).
+        public static string Percent(float p,bool settled)
+        {
+            if(!settled&&p<.005f)return "<1 %";if(!settled&&p>.995f)return ">99 %";
+            return ((int)Math.Round(p*100)).ToString(System.Globalization.CultureInfo.InvariantCulture)+" %";
+        }
+        public static string Ordinal(int rank)=>rank==1?"1er":rank.ToString(System.Globalization.CultureInfo.InvariantCulture)+"e";
         public static string RiskTone(float pct)=>pct>=RiskHighPct?"red":pct>=RiskMidPct?"orange":"blue";
     }
 
@@ -244,7 +251,7 @@ namespace Touchline.Core
             var o=new InjuryOutlook();if(world==null||db==null||life==null)return o;
             var next=world.fixtures.Where(f=>!f.played&&f.league!="friendly"&&f.day>=life.day&&(f.home==club||f.away==club)).OrderBy(f=>f.day).ThenBy(f=>f.id,StringComparer.Ordinal).Take(SeasonOutlook.InjuryHorizonMatches).Select(f=>f.day).ToList();
             o.matches=next.Count;o.days=next.Count==0?0:next[next.Count-1]-life.day;
-            var played=world.fixtures.Where(f=>f.played&&f.league!="friendly"&&f.day<=life.day&&(f.home==club||f.away==club)).Select(f=>f.day).ToList();
+            var played=world.fixtures.Where(f=>f.played&&f.league!="friendly"&&(f.home==club||f.away==club)).Select(f=>f.day).ToList();
             var recent=played.Where(d=>life.day-d<HealthAnalytics.ChronicDays).ToList();
             var sample=recent.Count>0?recent:played;o.sampleIsSeason=recent.Count==0&&played.Count>0;o.sampleMatches=sample.Count;
             int lastPlayed=played.Count>0?played.Max():int.MinValue/2;var days=new HashSet<int>(sample);
