@@ -63,7 +63,8 @@ namespace Touchline.Editor
                         int before=probe.State.score[0]; // buts du club recevant (tribunes les plus grandes)
                         while(!probe.State.halfTime&&!probe.State.finished&&probe.State.score[0]==before)probe.Advance(MatchSimulation.Step);
                         if(probe.State.score[0]==before)continue;
-                        goalNote=$" goal_clock={probe.State.clock:0.0} goal_seed={seed+attempt}";seed+=attempt;start=Mathf.Max(0,probe.State.clock-GoalLead);keyFrame=Mathf.RoundToInt(GoalLead*Fps);focusId=probe.State.events.LastOrDefault(e=>e.kind=="goal"&&e.side==0)?.player;
+                        goalNote=$" goal_clock={probe.State.clock:0.0} goal_seed={seed+attempt}";seed+=attempt;float lead=name.Contains("fete")?.5f:GoalLead;start=Mathf.Max(0,probe.State.clock-lead);keyFrame=Mathf.RoundToInt(lead*Fps); // « fete » : le film commence 0,5 s avant le but (celebration dans un film court)
+                        focusId=probe.State.events.LastOrDefault(e=>e.kind=="goal"&&e.side==0)?.player;
                         if(Arg("-touchlineFilmSeconds",null)==null)seconds=GoalFilmSeconds;break;
                     }
                 }
