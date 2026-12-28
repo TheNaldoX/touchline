@@ -1,0 +1,6 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	21	336388	run	support	522	4.95
+35	19	274745	control	carry	550	3.75
+41	19	274745	run	carry	737	4.01
+95	19	274745	prepare-kick	carry	558	3.81
+97	19	274745	prepare-kick	carry	544	3.22
