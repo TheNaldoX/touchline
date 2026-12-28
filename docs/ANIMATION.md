@@ -13,6 +13,10 @@ Mesures reproductibles pour juger une modification des joueurs. Toute technique 
 - `PlayerLifeMotion.cs` : regard (nuque 40 %, tete 60 %, vitesse max 210 deg/s, amplitude 50 deg en lacet, fondu en sprint) et respiration (haut du buste et epaules, amplitude et cadence selon l'effort et la fatigue, dephasage par joueur). Joueurs de champ en `idle`/`run` uniquement. Calque coupe par `LifeMotion.Enabled`.
 - Existaient deja : inclinaison du buste a l'acceleration (`LocomotionAcceleration`) et dans les virages (`LocomotionTurnLean`), variete de posture (`PlayerVariety`), pas d'arret (`PlayerStopStepMotion`), degagement du pied qui balance (`LocomotionSwingClearance`), regard du gardien.
 
+## Transitions entre clips (feat/anim-transitions, mesure seulement)
+`audit.txt` donne l'a-coup articulaire : variation de vitesse angulaire d'une image a la suivante (cuisses, bras, buste, orientation monde), classee par transition (geste precedent > geste) pendant 0,3 s apres un changement de geste, sinon « hors transition ».
+Match entier (`film/audit-an5-base`, graine 731) : toutes transitions p95 562 °/s par image, hors transition p95 539. Les transitions ne sont donc pas pires en moyenne que le mouvement courant. Cas a part : « Turn 180 > run » p95 3450, max 5139 (n=489, saut du bras sur une image a la sortie du demi-tour) ; puis « idle > Soccer Pass » p95 2349, entree dans « Chip » mediane 620 a 720. Aucun correctif tente.
+
 ## Resultats mesures
 Calque regard et respiration (film `court-start1-night`, graine 731, memes images avec et sans calque) :
 | | sans | avec |
