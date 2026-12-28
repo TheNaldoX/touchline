@@ -148,6 +148,8 @@ namespace Touchline.Tests
             Assert.AreEqual(rows,back.dataCenter.clubs.Count);Assert.AreEqual(c.DataState().clubs[0].xPts,back.dataCenter.clubs[0].xPts,1e-4f);
             var old=JsonUtility.FromJson<CareerWorld>(json.Replace("\"clubs\":[{\"club\"","\"formerField\":[{\"club\""));
             Assert.IsNotNull(old.dataCenter.clubs);Assert.AreEqual(0,old.dataCenter.clubs.Count);
+            var state=new DataCenterState();SeasonOutlook.Record(state,2026,"a","b",1.5f,1f,2,0,false);SeasonOutlook.Record(state,2027,"a","c",1.5f,1f,1,1,true);
+            Assert.AreEqual(2,state.clubs.Count,"une nouvelle saison efface la précédente");Assert.IsTrue(state.clubs.All(x=>x.season==2027));Assert.AreEqual(1,state.clubs.First(x=>x.club=="a").engine);
             DataCenter.Prune(c.DataState(),c.world.year+1);Assert.AreEqual(0,c.DataState().clubs.Count,"seule la saison en cours est gardée");
         }
     }

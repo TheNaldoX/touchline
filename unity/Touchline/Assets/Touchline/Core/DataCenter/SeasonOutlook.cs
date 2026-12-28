@@ -80,7 +80,7 @@ namespace Touchline.Core
         static void Add(DataCenterState state,int season,string club,float f,float a,int gf,int ga,bool engine)
         {
             var row=state.clubs.FirstOrDefault(x=>x.club==club&&x.season==season);
-            if(row==null){row=new DataClubSeason{club=club,season=season};state.clubs.Add(row);}
+            if(row==null){state.clubs.RemoveAll(x=>x.season<season);row=new DataClubSeason{club=club,season=season};state.clubs.Add(row);}   // seule la saison en cours est gardée
             row.matches++;if(engine)row.engine++;row.xgF+=f;row.xgA+=a;row.xPts+=ExpectedPoints(f,a);row.gf+=gf;row.ga+=ga;row.points+=gf>ga?3:gf==ga?1:0;
         }
         // Classement mérité : clubs du classement réel triés par points attendus (puis différence de buts attendus, puis identifiant).
