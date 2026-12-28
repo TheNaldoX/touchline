@@ -45,7 +45,7 @@ namespace Touchline
             float elapsed=Mathf.Clamp(MatchSimulation.KeeperDiveDuration-remaining,0,MatchSimulation.KeeperDiveDuration);
             const float ReleaseSeconds=.30f,MaximumWarpMetres=1.5f; // 1,1 m ne suffisait pas pour une balle haute et latérale (2,2 m à 2 m du but) acceptée par le moteur
             float weight=Mathf.SmoothStep(0,1,elapsed/contact)*(1-Mathf.SmoothStep(0,1,(elapsed-contact)/ReleaseSeconds));
-            if(weight<=0){MecanimKeeperGroundSupport(actor,LegacyDiveElapsed(actor,elapsed));KeeperElbowClearance();return;}
+            if(weight<=0){MecanimKeeperGroundSupport(actor,LegacyDiveElapsed(actor,elapsed));KeeperElbowClearance();KeeperFreeHandClearance(actor);return;}
             var ball=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
             bool parry=actor.actionKind=="save-parry";int near=transform.InverseTransformPoint(ball).x>=0?0:1;
             gripOffset=parry?Vector3.zero:body.up*.075f;
@@ -108,7 +108,7 @@ namespace Touchline
                 }
                 Reach();
             }
-            KeepBootsAbovePitch(Vector3.Slerp(body.forward,transform.forward,gatherWeight),true);MecanimKeeperGroundSupport(actor,LegacyDiveElapsed(actor,elapsed));KeeperElbowClearance();
+            KeepBootsAbovePitch(Vector3.Slerp(body.forward,transform.forward,gatherWeight),true);MecanimKeeperGroundSupport(actor,LegacyDiveElapsed(actor,elapsed));KeeperElbowClearance();KeeperFreeHandClearance(actor);
         }
         const float CompactChestHeight=.75f;       // m : en dessous, la prise dans l'axe est une prise basse
         const float LowGatherFoldDegrees=70;       // ° de flexion du buste aux hanches pour un ballon au ras du sol
@@ -150,6 +150,26 @@ namespace Touchline
                 leg.foot.rotation=Quaternion.Slerp(leg.foot.rotation,transform.rotation,plant);
             }
             KeepBootsAbovePitch(body.forward,true);
+        }
+        // Parade : la main libre (celle qui ne s'appuie pas) suit le clip ; gardien allonge, le bout de ses doigts passait 1,3 a 1,9 cm sous la pelouse.
+        // Plancher sur le poignet libre : il monte de ce qui manque au point le plus bas de la main, sans changer l'orientation de la main.
+        void KeeperFreeHandClearance(Actor actor)
+        {
+            if(actor.actionKind!="save-parry")return;
+            const float FingerRadius=.018f,PalmRadius=.045f,Floor=.005f; // m a taille standard : demi-epaisseur du doigt gante (peau + 3,5 mm de gant), paume, garde au-dessus de la pelouse
+            int free=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z)).x>=0?1:0;
+            var arm=Limb(Sides[free]);var wrist=arm.wrist;
+            for(int pass=0;pass<2;pass++){ // un bras presque tendu n'atteint pas la cible du premier coup
+                float lowest=wrist.position.y-PalmRadius*transform.localScale.y;
+                for(int i=free*15;i<(free+1)*15;i++){
+                    var bone=fingerBones[i];if(bone==null)continue;
+                    lowest=Mathf.Min(lowest,Mathf.Min(bone.position.y,bone.TransformPoint(fingerTips[i]).y)-FingerRadius*transform.localScale.y);
+                }
+                if(lowest>=Floor)return;
+                var rotation=wrist.rotation;
+                SolveArm(Sides[free],wrist.position+Vector3.up*(Floor-lowest),arm.lowerArm.position-arm.upperArm.position);
+                wrist.rotation=rotation;
+            }
         }
         void KeeperElbowClearance()
         {
