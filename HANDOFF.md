@@ -28,6 +28,7 @@ Méthode : `cd tools/Calibration && dotnet run -c Release -- --trajectory 60 1` 
 ## Match reel et animation (2026-12-27, Claude)
 - `docs/MATCH_REEL.md` : moteur compare a des donnees de suivi reelles (Metrica, hors depot). Outils : `tools/Calibration --track`, `--pace-by`, `--nan`, `tools/RealCompare/compare.py`. Plus gros ecarts restants : pressing (adversaire a 2,1 m du porteur contre 5,1 m), passes en une touche (2 % contre 26 %), passes courtes (7 % contre 27 %), bloc trop long (38,8 m contre 30,8 m).
 - Lissage a l'affichage : essaye en prototype, sans suite (voir le document).
+- Lot 2 (2026-12-28, `feat/anim-passes`) : jeu en une touche (`Core/MatchOneTouch.cs`) et longueur de passe preferee 14 m. Restent : passes courtes 12 % contre 27 %, pressing 2,1 m contre 5,1 m, bloc 39 m contre 31 m, chocs 327 par match. Bloc et distance du presseur essayes 3 fois chacun, hors calibration ou sans effet (chiffres dans le document) : il faut reequilibrer hors-jeu, tirs et corners en meme temps que le bloc.
 - Cout CPU de l'animation mesure sur un match entier sans rendu (`film/audit-*`, en tete de `audit.txt`) : 4,3 ms par image sur un coeur de serveur, dont poses 3,6 (graphes Mecanim 2,2). Ce n'est pas la cause des 10 images/s. Le journal de l'appareil donne un diagnostic en une phrase (`docs/PERFORMANCE.md`, lot 6).
 - Pieges : les films `-start<s>` au-dela de 2700 s restent bloques a la mi-temps ; plus de 4 films lances ensemble depassent 150 min et sont annules ; `TUNE=Nom=valeur` accepte les chaines.
 
