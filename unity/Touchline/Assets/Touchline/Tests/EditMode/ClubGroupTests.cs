@@ -55,6 +55,7 @@ namespace Touchline.Tests
             Refused(x=>x.price=90000000,"prix trop élevé");
             Refused(x=>x.board.cash=24000000,"trésorerie insuffisante");
             Refused(x=>x.board.cash=-1,"trésorerie négative");
+            Refused(x=>x.instalment=7000000,"annuités trop lourdes");
             Refused(x=>x.board.debt=40000000,"dette trop élevée");
             Refused(x=>x.board.confidence=50,"confiance insuffisante");
             Refused(x=>x.fairPlay=FairPlayLevel.Restricted,"fair-play financier");

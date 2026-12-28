@@ -100,7 +100,7 @@ namespace Touchline
         void GroupBuyPicker(string id,string name)
         {
             var players=Database.Squad(id).Where(p=>Career.GroupBuyBlocker(Database,p.id)==null).OrderByDescending(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).ToList();
-            GroupPicker("Recruter · "+name,"group-buy-sheet","Tarif du groupe : "+(int)(ClubGroup.GroupFeeFactor*100)+" % de la valeur, sans négociation. Contrat de "+ClubGroup.GroupContractYears+" ans au salaire actuel.",players,
+            GroupPicker("Recruter · "+name,"group-buy-sheet","Tarif du groupe : "+ClubGroup.GroupFeePercent+" % de la valeur, sans négociation. Contrat de "+ClubGroup.GroupContractYears+" ans au salaire actuel.",players,
                 p=>GroupPlayerLine(p)+" · "+Money(Career.GroupFee(Database,p.id)),
                 p=>Confirm("Recruter "+p.name+" ?","Indemnité de "+Money(Career.GroupFee(Database,p.id))+" versée à "+name+". Salaire : "+Money(Core.Career.MonthlySalary(p.wage))+" par mois, contrat de "+ClubGroup.GroupContractYears+" ans. Budget de transferts : "+Money(Career.TransferBudget)+".",()=>RunDecision(()=>Career.BuyFromGroup(Database,p.id))),
                 "Aucun joueur à recruter","Le budget de transferts ("+Money(Career.TransferBudget)+"), le plafond salarial ou la limite de "+ClubGroup.MaxMovesPerSeason+" transferts internes par saison bloquent tout recrutement dans ce club."+GroupWindowNote);
@@ -125,7 +125,7 @@ namespace Touchline
             if(offers.Count==0){KitEmpty(card,"Aucun club à viser","Aucun club assez petit dans ce périmètre. Essayez « "+Core.Career.GroupScopeAll+" ».");return;}
             foreach(var o in offers){var offer=o;
                 ListItem(card,o.club.name,Career.CompetitionName(Database,o.club.league)+" · rachat "+Money(o.price),()=>GroupTargetSheet(offer.club.id),o.verdict.approved?ToneLime:ToneOrange,tag:o.verdict.approved?"Accord":"Refus",tagTone:o.verdict.approved?ToneLime:ToneOrange,name:"group-target-"+o.club.id);}
-            Text(card,"Prix : 1,2 fois les recettes, plus un quart de la valeur de l’effectif, moins la dette, avec une prime de contrôle de "+(int)Math.Round((ClubGroup.ControlPremium-1)*100)+" %.","footnote");
+            Text(card,"Prix : 1,2 fois les recettes, plus un quart de la valeur de l’effectif, moins la dette, avec une prime de contrôle de "+(ClubGroup.ControlPercent-100)+" %.","footnote");
         }
 
         // Fiche d'un club visé : prix, ce que dit le conseil, puis les trois façons de l'intégrer.

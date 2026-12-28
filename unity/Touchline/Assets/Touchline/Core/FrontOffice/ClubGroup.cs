@@ -26,7 +26,7 @@ namespace Touchline.Core
     }
     public sealed class GroupReviewContext
     {
-        public BoardContext board;public long targetRevenue,price,upfront;public int owned;
+        public BoardContext board;public long targetRevenue,price,upfront,instalment;public int owned;
         public bool alreadyOwned,sameClub,sameDivision,sameEurope,unpaidInstalments;public FairPlayLevel fairPlay;
     }
 
@@ -34,40 +34,42 @@ namespace Touchline.Core
     {
         public const int MaxOwned=2;                         // clubs détenus au plus
         public const float MaxRevenueShare=.5f;              // un club racheté pèse au plus la moitié de nos recettes
-        public const float RevenueMultiple=FrontOfficeBoard.ValuationMultiple,SquadValueShare=.25f; // valeur = 1,2 x recettes + 25 % de la valeur de l'effectif - dette
-        public const float ControlPremium=1.15f;             // prime de contrôle payée à l'achat
-        public const float ResaleFactor=.90f;                // décote de revente
-        public const float ForcedSaleFactor=.80f;            // décote d'une cession imposée par la règle de multipropriété
+        // Montants en arithmétique entière (pourcentages) : mêmes euros sur toutes les plateformes.
+        public const int RevenuePercent=120,SquadValuePercent=25; // valeur = 1,2 x recettes + 25 % de la valeur de l'effectif - dette
+        public const int ControlPercent=115;                 // prix d'achat : valeur + prime de contrôle de 15 %
+        public const int ResalePercent=90;                   // revente : 90 % de la valeur
+        public const int ForcedSalePercent=80;               // cession imposée par la règle de multipropriété : 80 %
         public const float MaxPriceShare=.8f;                // prix maximal accepté par le conseil (part de nos recettes)
         public const float MinConfidence=60;                 // confiance du conseil requise (0-100)
         public const float ReserveShare=.10f;                // trésorerie à garder après le versement (part de nos recettes)
-        public const float InstalmentUpfront=.40f,InstalmentSurcharge=1.04f; // paiement échelonné : 40 % comptant, total majoré de 4 %
+        public const int InstalmentUpfrontPercent=40,InstalmentTotalPercent=104; // paiement échelonné : 40 % comptant, total majoré de 4 %
+        public const float MaxInstalmentShare=.06f;          // annuité maximale d'un paiement échelonné (part de nos recettes)
         public const int InstalmentCount=2;                  // annuités restantes, payées en fin de saison
-        public const float DividendShare=.5f;                // part du résultat positif remontée au propriétaire
-        public const float SubsidiaryReserveShare=.10f;      // trésorerie que le club détenu garde avant toute remontée (part de ses recettes)
-        public const float StructureShare=.01f;              // frais de structure du groupe (part des recettes du club détenu)
-        public const float SynergyShare=.015f;               // sponsors et boutique communs (part des recettes du club détenu)
-        public const float CapitalShare=.05f;                // un apport en capital = 5 % des recettes du club détenu
+        public const int DividendPercent=50;                 // part du résultat positif remontée au propriétaire
+        public const int SubsidiaryReservePercent=10;        // trésorerie que le club détenu garde avant toute remontée (% de ses recettes)
+        public const int StructurePerMille=10;               // frais de structure du groupe (pour mille des recettes du club détenu)
+        public const int SynergyPerMille=15;                 // sponsors et boutique communs (pour mille des recettes du club détenu)
+        public const int CapitalPercent=5;                   // un apport en capital = 5 % des recettes du club détenu
         public const int MaxPlaced=6,PlacedMinAge=18,PlacedMaxAge=23; // jeunes placés par club détenu, âges admis
         public const int PlacedMinutes=70;                   // minutes par match garanties à un jeune placé
         public const float PlacedGrowth=1.25f;               // progression d'un jeune placé (x celle d'un prêt ordinaire)
         public const float PlacedLevelGap=12;                // écart de note toléré sous le niveau du club détenu
         public const int PlacedWagePercent=50;               // part du salaire payée par le club détenu
-        public const float GroupFeeFactor=.90f;              // transfert interne : 90 % de la valeur du joueur, sans négociation
+        public const int GroupFeePercent=90;                 // transfert interne : 90 % de la valeur du joueur, sans négociation
         public const int MaxMovesPerSeason=3;                // transferts internes par saison et par club détenu
         public const int MinSquad=18,MinKeepers=2;           // effectif et gardiens laissés à chaque club
         public const int GroupContractYears=3;               // contrat signé lors d'un transfert interne
         public const int EuropeBlock=36,EuropeBlocks=3;      // places par compétition européenne, nombre de compétitions
 
-        public static long Valuation(long revenue,long debt,long squadValue)=>Math.Max(revenue/10,(long)(revenue*RevenueMultiple+squadValue*SquadValueShare)-debt);
-        public static long PurchasePrice(long valuation)=>(long)(valuation*ControlPremium);
-        public static long ResalePrice(long valuation)=>(long)(valuation*ResaleFactor);
-        public static long ForcedSalePrice(long valuation)=>(long)(valuation*ForcedSaleFactor);
-        public static long TotalPrice(long price,bool instalments)=>instalments?(long)(price*InstalmentSurcharge):price;
-        public static long Upfront(long total,bool instalments)=>instalments?(long)(total*InstalmentUpfront):total;
-        public static long Instalment(long total)=>(long)(total*(1-InstalmentUpfront)/InstalmentCount);
-        public static long CapitalAmount(long revenue)=>Math.Max(10000,(long)(revenue*CapitalShare));
-        public static long GroupFee(long playerValue)=>(long)(playerValue*GroupFeeFactor);
+        public static long Valuation(long revenue,long debt,long squadValue)=>Math.Max(revenue/10,revenue*RevenuePercent/100+squadValue*SquadValuePercent/100-debt);
+        public static long PurchasePrice(long valuation)=>valuation*ControlPercent/100;
+        public static long ResalePrice(long valuation)=>valuation*ResalePercent/100;
+        public static long ForcedSalePrice(long valuation)=>valuation*ForcedSalePercent/100;
+        public static long TotalPrice(long price,bool instalments)=>instalments?price*InstalmentTotalPercent/100:price;
+        public static long Upfront(long total,bool instalments)=>instalments?total*InstalmentUpfrontPercent/100:total;
+        public static long Instalment(long total)=>total*(100-InstalmentUpfrontPercent)/100/InstalmentCount;
+        public static long CapitalAmount(long revenue)=>Math.Max(10000,revenue*CapitalPercent/100);
+        public static long GroupFee(long playerValue)=>playerValue*GroupFeePercent/100;
 
         // Accord du conseil pour un rachat : tous les blocages sont listés, le premier sert de titre.
         public static BoardVerdict Review(GroupReviewContext c)
@@ -82,6 +84,7 @@ namespace Touchline.Core
             if(c.sameEurope)Block("même compétition européenne","deux clubs d'un même groupe ne peuvent pas disputer la même compétition européenne");
             if(c.unpaidInstalments)Block("rachat précédent non soldé","un rachat précédent n'est pas entièrement payé");
             if(c.price>rev*MaxPriceShare)Block("prix trop élevé","le prix dépasse le plafond de "+((long)(rev*MaxPriceShare)).ToString("N0")+" €");
+            if(c.instalment>rev*MaxInstalmentShare)Block("annuités trop lourdes","chaque annuité dépasserait "+(int)(MaxInstalmentShare*100)+" % des recettes");
             if(c.board.cash<0)Block("trésorerie négative","le club est dans le rouge");
             else if(c.board.cash-c.upfront<rev*ReserveShare)Block("trésorerie insuffisante","il faut "+(c.upfront+(long)(rev*ReserveShare)).ToString("N0")+" € en caisse (versement et réserve)");
             if(c.board.debt>rev*FrontOfficeBoard.DebtCeilingShare)Block("dette trop élevée","la dette dépasse "+(int)(FrontOfficeBoard.DebtCeilingShare*100)+" % des recettes");
@@ -95,8 +98,8 @@ namespace Touchline.Core
         // subsidiaryCash : sa trésorerie ; ownerSpare : ce que le propriétaire peut verser sans entamer sa réserve.
         public static GroupAnnual Annual(long operating,long revenue,long subsidiaryCash,long ownerSpare)
         {
-            var a=new GroupAnnual{operating=operating,structure=(long)(revenue*StructureShare),synergy=(long)(revenue*SynergyShare)};
-            if(operating>0)a.dividend=Math.Max(0,Math.Min((long)(operating*DividendShare),subsidiaryCash-(long)(revenue*SubsidiaryReserveShare)));
+            var a=new GroupAnnual{operating=operating,structure=revenue*StructurePerMille/1000,synergy=revenue*SynergyPerMille/1000};
+            if(operating>0)a.dividend=Math.Max(0,Math.Min(operating*DividendPercent/100,subsidiaryCash-revenue*SubsidiaryReservePercent/100));
             else a.cover=Math.Max(0,Math.Min(-operating,ownerSpare));
             return a;
         }
@@ -150,7 +153,7 @@ namespace Touchline.Core
             long total=ClubGroup.TotalPrice(price,instalments);
             var offer=new GroupOffer{club=data,valuation=valuation,price=total,instalments=instalments,upfront=ClubGroup.Upfront(total,instalments),instalment=instalments?ClubGroup.Instalment(total):0};
             string own=DivisionOf(club);
-            offer.verdict=ClubGroup.Review(new GroupReviewContext{board=BoardContextNow(),targetRevenue=data.annualRevenue,price=price,upfront=offer.upfront,owned=s.owned.Count,
+            offer.verdict=ClubGroup.Review(new GroupReviewContext{board=BoardContextNow(),targetRevenue=data.annualRevenue,price=price,upfront=offer.upfront,instalment=offer.instalment,owned=s.owned.Count,
                 alreadyOwned=Owned(id)!=null,sameClub=id==club,sameDivision=own!=null&&own==DivisionOf(id),sameEurope=SharesEurope(club,id),unpaidInstalments=s.owned.Any(o=>o.instalmentsLeft>0),fairPlay=(fairPlay??FairPlay(db)).level});
             if(data.reserve||!data.playable){offer.verdict.approved=false;offer.verdict.titles.Insert(0,"club non cessible");offer.verdict.blockers.Insert(0,"ce club n'est pas à vendre");}
             return offer;
