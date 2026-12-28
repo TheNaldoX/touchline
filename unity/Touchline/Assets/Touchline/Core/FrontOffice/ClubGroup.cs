@@ -55,7 +55,7 @@ namespace Touchline.Core
         public const int PlacedWagePercent=50;               // part du salaire payée par le club détenu
         public const float GroupFeeFactor=.90f;              // transfert interne : 90 % de la valeur du joueur, sans négociation
         public const int MaxMovesPerSeason=3;                // transferts internes par saison et par club détenu
-        public const int MinSquad=18;                        // effectif minimal laissé à chaque club
+        public const int MinSquad=18,MinKeepers=2;           // effectif et gardiens laissés à chaque club
         public const int GroupContractYears=3;               // contrat signé lors d'un transfert interne
         public const int EuropeBlock=36,EuropeBlocks=3;      // places par compétition européenne, nombre de compétitions
 
@@ -231,6 +231,7 @@ namespace Touchline.Core
             if(p.age<ClubGroup.PlacedMinAge||p.age>ClubGroup.PlacedMaxAge)return "Le placement concerne les joueurs de "+ClubGroup.PlacedMinAge+" à "+ClubGroup.PlacedMaxAge+" ans.";
             if(!WindowOpen)return "Mercato fermé : placement possible du 15 juin au 1er septembre et en janvier.";
             if(db.Squad(club).Count<=ClubGroup.MinSquad)return "Votre effectif doit garder "+ClubGroup.MinSquad+" joueurs.";
+            if(GroupLastKeepers(db,p))return "Votre effectif doit garder "+ClubGroup.MinKeepers+" gardiens.";
             if(o.placed.Count>=ClubGroup.MaxPlaced)return "Ce club accueille déjà "+ClubGroup.MaxPlaced+" joueurs placés.";
             var c=Contract(db,player);if(c.IsLoan||HasActiveLoan(player))return "Ce joueur est déjà prêté.";
             if(GroupPlacementEnd(c)<life.day+28)return "Son contrat se termine trop tôt pour un placement.";
@@ -238,6 +239,7 @@ namespace Touchline.Core
             if(p.rating<Strength(db,id)-ClubGroup.PlacedLevelGap)return "Son niveau est trop éloigné de celui du club pour y jouer.";
             return null;
         }
+        bool GroupLastKeepers(Database db,PlayerData p)=>p.Goalkeeper&&db.Squad(p.team).Count(x=>x.Goalkeeper)<=ClubGroup.MinKeepers;
         int GroupPlacementEnd(Employment c)=>Math.Min(c.until,Math.Max(life.day+30,world.seasonEnd-20));
         public void PlaceInGroup(Database db,string player,string id)
         {
@@ -280,6 +282,7 @@ namespace Touchline.Core
             if(HasActiveLoan(player))return "Ce joueur est prêté : attendez son retour.";
             if(GroupMoves(o)>=ClubGroup.MaxMovesPerSeason)return "Trois transferts internes au plus par saison avec ce club.";
             if(db.Squad(o.club).Count<=ClubGroup.MinSquad)return "Ce club doit garder "+ClubGroup.MinSquad+" joueurs.";
+            if(GroupLastKeepers(db,p))return "Ce club doit garder "+ClubGroup.MinKeepers+" gardiens.";
             long fee=GroupFee(db,player);
             if(fee>TransferBudget)return "Budget de transferts insuffisant ("+fee.ToString("N0")+" € requis).";
             if(fee+p.wage*2>life.cash)return "La trésorerie ne couvre pas l'indemnité.";
@@ -313,6 +316,7 @@ namespace Touchline.Core
             if(p.age<18)return "Les transferts de mineurs sont exclus.";
             if(Contract(db,player).IsLoan||HasActiveLoan(player))return "Un joueur prêté ne peut pas être cédé.";
             if(db.Squad(club).Count<=ClubGroup.MinSquad)return "Votre effectif doit garder "+ClubGroup.MinSquad+" joueurs.";
+            if(GroupLastKeepers(db,p))return "Votre effectif doit garder "+ClubGroup.MinKeepers+" gardiens.";
             if(GroupMoves(o)>=ClubGroup.MaxMovesPerSeason)return "Trois transferts internes au plus par saison avec ce club.";
             var squad=db.Squad(id);var core=squad.OrderByDescending(x=>x.rating).Take(ClubGroup.MinSquad).ToList();
             if(squad.Count>=AiSquadTargetMax+2)return "L'effectif de ce club est complet.";

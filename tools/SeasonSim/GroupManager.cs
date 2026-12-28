@@ -4,6 +4,7 @@
 using System;using System.Collections.Generic;using System.Globalization;using System.Linq;using Touchline.Core;
 static class GroupManager{
  static readonly CultureInfo FR=CultureInfo.GetCultureInfo("fr-FR");
+ const int SquadFloor=23; // le gestionnaire simulé ne descend pas sous 22 joueurs
  static string M(long v)=>(v/1e6).ToString("0.00",FR);
  static readonly List<string> Lines=new();static readonly Dictionary<string,float> placedAt=new();
  static int purchases,refusals,placements,buys,sales,forced,lastTry=-999;static long paid,resold;static string lastRefusal="";
@@ -22,12 +23,12 @@ static class GroupManager{
     }
    }
    if(c.WindowOpen&&c.life.day%5==0)foreach(var o in c.GroupClubs){
-    foreach(var p in db.Squad(c.club).Where(p=>p.age>=ClubGroup.PlacedMinAge&&p.age<=ClubGroup.PlacedMaxAge).OrderBy(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).Take(3))
-     if(c.GroupPlacementBlocker(db,p.id,o.club)==null){c.PlaceInGroup(db,p.id,o.club);placements++;placedAt[p.id]=p.rating;}
+    foreach(var p in db.Squad(c.club).Where(p=>p.age>=ClubGroup.PlacedMinAge&&p.age<=ClubGroup.PlacedMaxAge&&!p.Goalkeeper).OrderBy(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).Take(2))
+     if(db.Squad(c.club).Count>=SquadFloor&&c.GroupPlacementBlocker(db,p.id,o.club)==null){c.PlaceInGroup(db,p.id,o.club);placements++;placedAt[p.id]=p.rating;}
     if(c.GroupMovesLeft(o.club)==ClubGroup.MaxMovesPerSeason){
      var star=db.Squad(o.club).OrderByDescending(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).FirstOrDefault(p=>c.GroupBuyBlocker(db,p.id)==null);
      if(star!=null){c.BuyFromGroup(db,star.id);buys++;}
-     else{var spare=db.Squad(c.club).OrderBy(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).FirstOrDefault(p=>c.GroupSaleBlocker(db,p.id,o.club)==null);if(spare!=null){c.SellToGroup(db,spare.id,o.club);sales++;}}
+     else if(db.Squad(c.club).Count>=SquadFloor+1){var spare=db.Squad(c.club).OrderBy(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).FirstOrDefault(p=>c.GroupSaleBlocker(db,p.id,o.club)==null);if(spare!=null){c.SellToGroup(db,spare.id,o.club);sales++;}}
     }
    }
   }catch(InvalidOperationException e){if(!e.Message.Contains("match"))Lines.Add($"  {c.world.year} jour {c.life.day} : {e.Message}");}

@@ -138,7 +138,7 @@ namespace Touchline.Tests
         }
         [Test] public void YoungPlayerIsPlacedPlaysMoreAndCanBeRecalled()
         {
-            c.AcquireClub(db,"d0",false);string id="c0p0";int squad=db.Squad("c0").Count;
+            c.AcquireClub(db,"d0",false);string id="c0p2";int squad=db.Squad("c0").Count;
             Assert.IsNotNull(c.GroupPlacementBlocker(db,"c0p10","d0"));   // 25 ans
             Assert.IsNull(c.GroupPlacementBlocker(db,id,"d0"));c.PlaceInGroup(db,id,"d0");
             Assert.AreEqual("d0",db.Find(id).team);Assert.IsTrue(c.HasActiveLoan(id));Assert.AreEqual(squad-1,db.Squad("c0").Count);
@@ -149,20 +149,21 @@ namespace Touchline.Tests
         {
             float Progress(bool owned)
             {
-                Setup();if(owned){c.AcquireClub(db,"d0",false);c.PlaceInGroup(db,"c0p0","d0");}else c.LoanYouth(db,"c0p0","d0");
+                Setup();if(owned){c.AcquireClub(db,"d0",false);c.PlaceInGroup(db,"c0p2","d0");}else c.LoanYouth(db,"c0p2","d0");
                 foreach(var f in c.world.fixtures.Where(f=>f.home=="d0"||f.away=="d0").Take(6)){f.played=true;f.day=c.life.day+1;}
-                c.life.day+=2;c.ReviewOutgoingLoanAppearances(db);var path=c.world.youth.First(y=>y.player=="c0p0");return path.progress+(db.Find("c0p0").rating-65);
+                c.life.day+=2;c.ReviewOutgoingLoanAppearances(db);var path=c.world.youth.First(y=>y.player=="c0p2");return path.progress+(db.Find("c0p2").rating-65);
             }
-            c.world.youth.Add(new YouthPath{player="c0p0"});float ordinary=Progress(false);
+            float ordinary=Progress(false);Assert.Greater(ordinary,0);
             float group=Progress(true);
             Assert.Greater(group,ordinary*1.2f);
         }
         [Test] public void PlacementsAreCappedPerClub()
         {
             c.AcquireClub(db,"d0",false);foreach(var p in db.players.Where(p=>p.team=="c0"))p.age=20;
-            for(int i=0;i<ClubGroup.MaxPlaced;i++)c.PlaceInGroup(db,"c0p"+i,"d0");
-            Assert.Throws<InvalidOperationException>(()=>c.PlaceInGroup(db,"c0p6","d0"));
-            c.Owned("d0").placed.Clear();StringAssert.Contains("effectif",c.GroupPlacementBlocker(db,"c0p6","d0"));   // 18 joueurs restants
+            StringAssert.Contains("gardiens",c.GroupPlacementBlocker(db,"c0p0","d0"));
+            for(int i=2;i<2+ClubGroup.MaxPlaced;i++)c.PlaceInGroup(db,"c0p"+i,"d0");
+            Assert.Throws<InvalidOperationException>(()=>c.PlaceInGroup(db,"c0p8","d0"));
+            c.Owned("d0").placed.Clear();StringAssert.Contains("effectif",c.GroupPlacementBlocker(db,"c0p8","d0"));   // 18 joueurs restants
         }
         [Test] public void InternalPurchaseIsImmediateAtTheGroupRate()
         {
@@ -234,10 +235,10 @@ namespace Touchline.Tests
         }
         [Test] public void GroupSurvivesTheBinarySave()
         {
-            c.AcquireClub(db,"d0",true);c.PlaceInGroup(db,"c0p0","d0");
+            c.AcquireClub(db,"d0",true);c.PlaceInGroup(db,"c0p2","d0");
             var copy=SaveFile.Decode<FrontOfficeState>(SaveFile.Encode(c.frontOffice));
             Assert.AreEqual(1,copy.owned.Count);Assert.AreEqual("d0",copy.owned[0].club);Assert.AreEqual(c.Owned("d0").price,copy.owned[0].price);
-            Assert.AreEqual(ClubGroup.InstalmentCount,copy.owned[0].instalmentsLeft);CollectionAssert.AreEqual(new[]{"c0p0"},copy.owned[0].placed);
+            Assert.AreEqual(ClubGroup.InstalmentCount,copy.owned[0].instalmentsLeft);CollectionAssert.AreEqual(new[]{"c0p2"},copy.owned[0].placed);
         }
         object Call(string name,params object[] args)=>typeof(Career).GetMethod(name,System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(c,args);
     }
