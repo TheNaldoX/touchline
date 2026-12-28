@@ -1,0 +1,269 @@
+Joueurs suivis : 13553
+Matchs enregistrés : 6, cumuls joueurs : 11
+Dernier match : 8 tirs, 26 positions, 11 chaleurs, momentum 180 caractères ; ajout par match 1386 caractères.
+Rapport chiffré : 9 matchs de championnat, 2 confrontations, 5 forces, 1 failles, 3 conseils.
+  Attaque au-dessus de la moyenne | 2,7 but marqué par match contre 1,3 en moyenne dans son championnat (9 matchs de championnat)
+  Défense solide | 1,0 but encaissé par match contre 1,3 en moyenne dans son championnat (9 matchs de championnat)
+  Garde souvent sa cage inviolée | 4 matchs sans but encaissé sur 9
+  Buteur à surveiller : Gelson Martins | 6 buts en 10 matchs cette saison
+  Temps fort contre vous : 30e-45e | 187 s de pression pour eux, 116 s pour vous par match sur ce quart d’heure sur 2 confrontations analysées
+  Temps faible contre vous : 60e-75e | 20 s de pression pour eux, 284 s pour vous par match sur ce quart d’heure sur 2 confrontations analysées
+  Peu d’espaces à attendre : patience, faites circuler le ballon. | 1,0 but encaissé par match contre 1,3 en moyenne dans son championnat (9 matchs de championnat)
+  Ils marquent beaucoup : gardez un bloc prudent. | 2,7 but marqué par match contre 1,3 en moyenne dans son championnat (9 matchs de championnat)
+  Restez compacts entre la 30e et la 45e minute. | 187 s de pression pour eux, 116 s pour vous par match sur ce quart d’heure sur 2 confrontations analysées
+## plie-tirs · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Tirs : contenu 86 %
+plie · Tirs · terrain post-shot-map 324x210, 0 joueurs, 8 tirs, 0 cases
+plie · Tirs · lecture : Touchez un tir sur la carte pour lire son xG.
+plie · Tirs · lecture : 5 tirs pour 0,42 xG (0,08 par tir), 0 but. Meilleure occasion : 30e minute, 0,19 xG, non cadré.
+plie · Tirs · lecture : 3 tirs pour 0,40 xG (0,13 par tir), 1 but. Meilleure occasion : 17e minute, 0,26 xG, but.
+## plie-tirs-shots-0 · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 22 · < 48 dp : 0 · textes 46 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-passes · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Passes : contenu 86 %
+plie · Passes · terrain post-network-map 324x210, 11 joueurs, 0 tirs, 0 cases
+plie · Passes · lecture : Relation la plus utilisée : Pierre-Emile Højbjerg et Igor Paixão (9 passes réussies). Joueur le plus sollicité : Pierre-Emile Højbjerg (28 passes données ou reçues).
+## plie-passes-network-list · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 51 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-passes-suite · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Passes · post-net-theirs : contenu 86 %
+plie · Passes · post-net-theirs · terrain post-network-map 324x210, 11 joueurs, 0 tirs, 0 cases
+plie · Passes · post-net-theirs · lecture : Positions moyennes des 11 joueurs adverses les plus présents. Leurs passes ne sont pas conservées.
+## plie-chaleur · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 30 · < 48 dp : 0 · textes 34 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Chaleur : contenu 86 %
+plie · Chaleur · terrain post-heat-map 324x210, 1 joueurs, 0 tirs, 10 cases
+plie · Chaleur · lecture : Environ 25 % de ses positions dans le camp adverse, position moyenne à 39,9 m de son but et 0,8 m de l’axe.
+## plie-chaleur-suite · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 30 · < 48 dp : 0 · textes 34 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Chaleur · post-heat-next : contenu 86 %
+plie · Chaleur · post-heat-next · terrain post-heat-map 324x210, 1 joueurs, 0 tirs, 9 cases
+plie · Chaleur · post-heat-next · lecture : Environ 22 % de ses positions dans le camp adverse, position moyenne à 39,7 m de son but et 21,4 m de l’axe.
+## plie-momentum · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 32 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Momentum : contenu 86 %
+plie · Momentum · lecture : Ascendant : vous sur 3 quart(s) d’heure, l’adversaire sur 2, 1 équilibré(s). Votre temps fort : 60e-75e (4 min 41 s de pression contre 9 s).
+## plie-momentum-momentum-quarters · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 22 · < 48 dp : 0 · textes 41 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## plie-rapport · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 27 · < 48 dp : 0 · textes 32 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Rapport : contenu 86 %
+plie · Rapport · lecture : 0,4 xG contre 0,4 : les occasions se sont équilibrées.
+## plie-adversaire-chiffres · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 0 · textes 41 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Adversaire : contenu 86 %
+plie · Adversaire · lecture : L’adversaire est devant : coups de pied arrêtés.
+## plie-equipe-reseau · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 31 · < 48 dp : 0 · textes 54 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · Équipe : contenu 86 %
+plie · Équipe · terrain data-network-map 324x210, 11 joueurs, 0 tirs, 0 cases
+plie · Équipe · lecture : Plus de danger créé que concédé dans 7 sur 8 matchs (moyenne +0,26 xG par match).
+plie · Équipe · lecture : Relation la plus utilisée : Amine Gouiri et Keyliane Abdallah (53 passes réussies). Joueur le plus sollicité : Angel Gomes (187 passes données ou reçues).
+## paysage-tirs · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 0 · textes 28 · < 12 sp : 28 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Carte des tirs et xG de chaque frappe »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Tirs : contenu 85 %
+paysage · Tirs · terrain post-shot-map 508x329, 0 joueurs, 8 tirs, 0 cases
+paysage · Tirs · lecture : Touchez un tir sur la carte pour lire son xG.
+paysage · Tirs · lecture : 5 tirs pour 0,42 xG (0,08 par tir), 0 but. Meilleure occasion : 30e minute, 0,19 xG, non cadré.
+paysage · Tirs · lecture : 3 tirs pour 0,40 xG (0,13 par tir), 1 but. Meilleure occasion : 17e minute, 0,26 xG, but.
+## paysage-tirs-shots-0 · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 0 · textes 40 · < 12 sp : 40 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×8 [unity-text-element.unity-label 10.5 sp] ex. « Touchez un tir sur la carte pour lire son xG. »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Vos tirs »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×6 [unity-text-element.unity-label 9.8 sp] ex. « Les deux équipes attaquent vers la droite. Plei… »
+
+## paysage-passes · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 31 · < 48 dp : 0 · textes 34 · < 12 sp : 34 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×8 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Réseau de passes et positions moyennes »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Passes : contenu 85 %
+paysage · Passes · terrain post-network-map 508x329, 11 joueurs, 0 tirs, 0 cases
+paysage · Passes · lecture : Positions moyennes des 11 joueurs adverses les plus présents. Leurs passes ne sont pas conservées.
+ERREUR étape 73 : paysage · Passes : absent : post-network-list
+## paysage-passes-network-list · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 31 · < 48 dp : 0 · textes 34 · < 12 sp : 34 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×8 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Réseau de passes et positions moyennes »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+## paysage-passes-suite · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 31 · < 48 dp : 0 · textes 34 · < 12 sp : 34 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×8 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Réseau de passes et positions moyennes »
+   petit texte ×12 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Passes · post-net-theirs : contenu 85 %
+paysage · Passes · post-net-theirs · terrain post-network-map 508x329, 11 joueurs, 0 tirs, 0 cases
+paysage · Passes · post-net-theirs · lecture : Positions moyennes des 11 joueurs adverses les plus présents. Leurs passes ne sont pas conservées.
+## paysage-chaleur · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 31 · < 48 dp : 2 · textes 31 · < 12 sp : 31 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « ‹ » 36×36 dp
+   petit bouton ×1 « › » 36×36 dp
+   petit texte ×5 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « Emerson · 2/11 »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Carte de chaleur par joueur »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Chaleur : contenu 85 %
+paysage · Chaleur · terrain post-heat-map 508x329, 1 joueurs, 0 tirs, 9 cases
+paysage · Chaleur · lecture : Environ 22 % de ses positions dans le camp adverse, position moyenne à 39,7 m de son but et 21,4 m de l’axe.
+## paysage-chaleur-suite · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 31 · < 48 dp : 2 · textes 31 · < 12 sp : 31 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « ‹ » 36×36 dp
+   petit bouton ×1 « › » 36×36 dp
+   petit texte ×5 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 10.5 sp] ex. « Pierre-Emile Højbjerg · 3/11 »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Carte de chaleur par joueur »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Chaleur · post-heat-next : contenu 85 %
+paysage · Chaleur · post-heat-next · terrain post-heat-map 508x329, 1 joueurs, 0 tirs, 12 cases
+paysage · Chaleur · post-heat-next · lecture : Environ 48 % de ses positions dans le camp adverse, position moyenne à 51,8 m de son but et 13,9 m de l’axe.
+## paysage-momentum · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 0 · textes 28 · < 12 sp : 28 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Momentum : qui pousse, minute par minute »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Momentum : contenu 85 %
+paysage · Momentum · lecture : Ascendant : vous sur 3 quart(s) d’heure, l’adversaire sur 2, 1 équilibré(s). Votre temps fort : 60e-75e (4 min 41 s de pression contre 9 s).
+## paysage-momentum-momentum-quarters · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 0 · textes 41 · < 12 sp : 41 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×7 [unity-text-element.unity-label 10.5 sp] ex. « Ascendant : vous sur 3 quart(s) d’heure, l’adve… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Pression par quart d’heure (vous / Olympiacos) »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×8 [unity-text-element.unity-label 9.8 sp] ex. « Pression : temps pendant lequel une équipe a le… »
+
+## paysage-rapport · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 0 · textes 28 · < 12 sp : 28 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×3 [unity-text-element.unity-button 10.5 sp] ex. « ‹ »
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « xG cumulé au fil du match »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · Rapport : contenu 85 %
+paysage · Rapport · lecture : 0,4 xG contre 0,4 : les occasions se sont équilibrées.
+## paysage-adversaire-chiffres · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 21 · < 48 dp : 0 · textes 35 · < 12 sp : 29 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×2 [unity-text-element.unity-label 10.5 sp] ex. « Prochain adversaire : Olympiacos · 15/10/2026 »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Ce que disent les chiffres »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 9.8 sp] ex. « Qualités sur une échelle de 0 à 100, estimées p… »
+
+paysage · Adversaire : contenu 85 %
+paysage · Adversaire · lecture : L’adversaire est devant : coups de pied arrêtés.
+## paysage-equipe-reseau · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 25 · < 48 dp : 0 · textes 36 · < 12 sp : 36 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×4 [unity-text-element.unity-button 10.5 sp] ex. « Saison »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×10 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Réseau de passes »
+   petit texte ×19 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Où les joueurs se tiennent, ballon en jeu (un r… »
+
+paysage · Équipe : contenu 85 %
+paysage · Équipe · terrain data-network-map 508x329, 11 joueurs, 0 tirs, 0 cases
+paysage · Équipe · lecture : Plus de danger créé que concédé dans 7 sur 8 matchs (moyenne +0,26 xG par match).
+paysage · Équipe · lecture : Relation la plus utilisée : Amine Gouiri et Keyliane Abdallah (53 passes réussies). Joueur le plus sollicité : Angel Gomes (187 passes données ou reçues).
+## deplie-tirs · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 29 · < 48 dp : 0 · textes 31 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Tirs : contenu 90 %
+deplie · Tirs · terrain post-shot-map 659x427, 0 joueurs, 8 tirs, 0 cases
+deplie · Tirs · lecture : Touchez un tir sur la carte pour lire son xG.
+deplie · Tirs · lecture : 5 tirs pour 0,42 xG (0,08 par tir), 0 but. Meilleure occasion : 30e minute, 0,19 xG, non cadré.
+deplie · Tirs · lecture : 3 tirs pour 0,40 xG (0,13 par tir), 1 but. Meilleure occasion : 17e minute, 0,26 xG, but.
+## deplie-tirs-shots-0 · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 24 · < 48 dp : 0 · textes 48 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-passes · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 31 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Passes : contenu 90 %
+deplie · Passes · terrain post-network-map 659x427, 11 joueurs, 0 tirs, 0 cases
+deplie · Passes · lecture : Positions moyennes des 11 joueurs adverses les plus présents. Leurs passes ne sont pas conservées.
+ERREUR étape 130 : deplie · Passes : absent : post-network-list
+## deplie-passes-network-list · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 31 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-passes-suite · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 31 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Passes · post-net-theirs : contenu 90 %
+deplie · Passes · post-net-theirs · terrain post-network-map 659x427, 11 joueurs, 0 tirs, 0 cases
+deplie · Passes · post-net-theirs · lecture : Positions moyennes des 11 joueurs adverses les plus présents. Leurs passes ne sont pas conservées.
+## deplie-chaleur · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 31 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Chaleur : contenu 90 %
+deplie · Chaleur · terrain post-heat-map 659x427, 1 joueurs, 0 tirs, 12 cases
+deplie · Chaleur · lecture : Environ 48 % de ses positions dans le camp adverse, position moyenne à 51,8 m de son but et 13,9 m de l’axe.
+## deplie-chaleur-suite · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 31 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Chaleur · post-heat-next : contenu 90 %
+deplie · Chaleur · post-heat-next · terrain post-heat-map 659x427, 1 joueurs, 0 tirs, 2 cases
+deplie · Chaleur · post-heat-next · lecture : Environ 0 % de ses positions dans le camp adverse, position moyenne à 4,7 m de son but et 0,2 m de l’axe.
+## deplie-momentum · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 29 · < 48 dp : 0 · textes 35 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Momentum : contenu 90 %
+deplie · Momentum · lecture : Ascendant : vous sur 3 quart(s) d’heure, l’adversaire sur 2, 1 équilibré(s). Votre temps fort : 60e-75e (4 min 41 s de pression contre 9 s).
+## deplie-momentum-momentum-quarters · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 24 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-rapport · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 29 · < 48 dp : 0 · textes 34 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Rapport : contenu 90 %
+deplie · Rapport · lecture : 0,4 xG contre 0,4 : les occasions se sont équilibrées.
+## deplie-adversaire-chiffres · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 21 · < 48 dp : 0 · textes 39 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+deplie · Adversaire : contenu 90 %
+deplie · Adversaire · lecture : L’adversaire est devant : coups de pied arrêtés.
