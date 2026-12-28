@@ -85,6 +85,23 @@ namespace Touchline.Core
         public float Length{get;}    // s : durée de la scène
         public float GoalSign{get;}
 
+        // Joueur qui fête un but (index dans actors, -1 si personne). Hors contre son camp, c'est le joueur désigné par le but.
+        // Sur contre son camp, il est dans l'autre camp (e.side = camp qui marque) : le fautif ne fête pas, c'est le joueur
+        // de goal.side le plus proche du ballon, hors gardien et expulsé. Aucun candidat : pas de cérémonie.
+        public static int CelebrantFor(Actor[] actors,MatchEvent goal)
+        {
+            if(actors==null||goal==null||string.IsNullOrEmpty(goal.player))return -1;
+            int culprit=Array.FindIndex(actors,a=>a.id==goal.player);if(culprit<0)return -1;
+            if(actors[culprit].side==goal.side)return actors[culprit].sentOff?-1:culprit;
+            int best=-1;float bestDistance=float.MaxValue;
+            for(int i=0;i<actors.Length;i++){
+                if(actors[i].side!=goal.side||actors[i].slot==0||actors[i].sentOff)continue;
+                float distance=Point.Distance(actors[i].position,goal.position);
+                if(distance<bestDistance){bestDistance=distance;best=i;}
+            }
+            return best;
+        }
+
         // goalSign : côté (−1/+1) du but marqué ; keepers : gardiens (ne bougent pas).
         public GoalCelebration(Point[] positions,float[] angles,int[] side,bool[] keepers,int scorerIndex,float goalSign)
         {
