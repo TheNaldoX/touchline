@@ -22,6 +22,7 @@ namespace Touchline.Core
         public int clearances,claims,fouls,miscontrols,errors;   // dégagements/blocs, sorties du gardien, fautes commises, mauvais contrôles, erreurs menant à un but
         public float xgShot;public bool cleanSheet;public int result; // result : 1 victoire, 0 nul, -1 défaite
         public float rating;
+        public ScoutLine scout;   // tirs, xG, xA, dribbles, passes ; null : non suivis (aucune donnée inventée)
     }
 
     public static class PlayerStats
@@ -136,10 +137,11 @@ namespace Touchline.Core
             bool home=f.home==club;int gf=match.score[home?0:1],ga=match.score[home?1:0];
             string GroupOf(string id)=>PlayerStats.Group(db.Find(id)?.position);
             var lines=PlayerStats.FromMatch(match.used,match.events,0,match.HalfDuration*2f,gf,ga,GroupOf);
-            var mine=new List<PlayerMatchLine>();
-            foreach(var l in lines){var p=db.Find(l.id);if(p==null||p.team!=club)continue;PlayerStats.Add(playerStats,l,p.name,club,GroupOf(l.id),world.year);mine.Add(l);}
+            var mine=new List<PlayerMatchLine>();ScoutModel.Measure(match,0,lines);
+            foreach(var l in lines){var p=db.Find(l.id);if(p==null||p.team!=club)continue;PlayerStats.Add(playerStats,l,p.name,club,GroupOf(l.id),world.year);AddScoutLine(l);mine.Add(l);}
             NoteManagedMatch(f,home?f.away:f.home,mine);
-            RecordOpponentStats(db,f,PlayerStats.FromMatch(match.used,match.events,1,match.HalfDuration*2f,ga,gf,GroupOf));
+            var theirs=PlayerStats.FromMatch(match.used,match.events,1,match.HalfDuration*2f,ga,gf,GroupOf);ScoutModel.Measure(match,1,theirs);
+            RecordOpponentStats(db,f,theirs);
             return lines;
         }
         public List<PlayerStatLine> PlayerStatHistory(string id)=>AnyPlayerStatHistory(id);

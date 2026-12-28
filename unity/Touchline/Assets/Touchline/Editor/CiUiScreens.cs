@@ -107,6 +107,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotF",StringComparison.Ordinal))return BuildLockerSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotH",StringComparison.Ordinal))return BuildDataLotSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-scout",StringComparison.Ordinal)&&!Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotJ",StringComparison.Ordinal))return BuildCareerLotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-effectif",StringComparison.Ordinal))return BuildEffectifSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal))return BuildRefonteSteps();
@@ -1267,7 +1268,7 @@ namespace Touchline.Editor
             SyncGpu();
             if(TouchlineApp.Instance==null){if(now-startedAt>BootTimeoutSeconds)Finish("TouchlineApp absent");return;}
             if(now-startedAt>(IsAudit?6900:RefonteFilm?RefonteTimeoutSeconds:RunTimeoutSeconds)){Finish("délai dépassé à l'étape "+stage);return;}
-            if(++frames<(IsAudit?FocusedStepFrames:RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedFold||FocusedMatchBugs?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
+            if(++frames<(IsAudit?FocusedStepFrames:RefonteFilm?RefonteStepFrames:FocusedTactics||FocusedRecruitment||FocusedLoan||FocusedNegotiation||FocusedBoard||FocusedCups||FocusedDepth||FocusedCareer||FocusedImmersion||FocusedTv||FocusedImmersionFilm||FocusedFold||FocusedMatchBugs||FocusedScout?FocusedStepFrames:StepFrames)||now-stepAt<StepSeconds)return;frames=0;stepAt=now;
             steps??=BuildSteps();
             if(stage<0)stage=0;
             if(stage>=steps.Count){Finish(failures==0?null:failures+" étape(s) en échec");return;}
