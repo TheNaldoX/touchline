@@ -1,0 +1,88 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  (attente) Soccer Idle : 68
+  Goalkeeper Diving Save (miroir) : 57
+  Soccer Tackle : 51
+  (attente) Soccer Idle Weight Shift : 50
+  (attente) Soccer Idle Look Around : 21
+  Kick Soccerball (1) : 21
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+2	idle	(attente) Soccer Idle	0.27	99
+3	idle	(attente) Soccer Idle	0.27	99
+4	idle	(attente) Soccer Idle	0.27	99
+5	idle	(attente) Soccer Idle	0.21	99
+6	idle	(attente) Soccer Idle	0.21	99
+7	idle	(attente) Soccer Idle	0.21	99
+8	idle	(attente) Soccer Idle	0.15	100
+9	idle	(attente) Soccer Idle	0.15	100
+10	idle	(attente) Soccer Idle	0.15	100
+11	idle	(attente) Soccer Idle	0.12	100
+12	idle	(attente) Soccer Idle	0.12	100
+13	idle	(attente) Soccer Idle	0.12	100
+14	idle	(attente) Soccer Idle	0.09	100
+15	idle	(attente) Soccer Idle	0.09	100
+16	idle	(attente) Soccer Idle	0.09	100
+17	idle	(attente) Soccer Idle	0.18	100
+18	idle	(attente) Soccer Idle	0.18	100
+19	idle	(attente) Soccer Idle	0.18	100
+26	dive	Goalkeeper Diving Save (miroir)	0.00	98
+27	dive	Goalkeeper Diving Save (miroir)	0.00	98
+28	dive	Goalkeeper Diving Save (miroir)	0.00	98
+29	dive	Goalkeeper Diving Save (miroir)	0.00	98
+30	dive	Goalkeeper Diving Save (miroir)	0.00	98
+31	dive	Goalkeeper Diving Save (miroir)	0.00	98
+32	dive	Goalkeeper Diving Save (miroir)	0.00	98
+33	dive	Goalkeeper Diving Save (miroir)	0.00	98
+34	dive	Goalkeeper Diving Save (miroir)	0.00	98
+35	dive	Goalkeeper Diving Save (miroir)	0.00	98
+36	dive	Goalkeeper Diving Save (miroir)	0.00	98
+37	dive	Goalkeeper Diving Save (miroir)	0.00	98
+38	dive	Goalkeeper Diving Save (miroir)	0.00	98
+39	dive	Goalkeeper Diving Save (miroir)	0.00	98
+40	dive	Goalkeeper Diving Save (miroir)	0.00	98
+41	dive	Goalkeeper Diving Save (miroir)	0.00	98
+42	dive	Goalkeeper Diving Save (miroir)	0.00	98
+43	dive	Goalkeeper Diving Save (miroir)	0.00	98
+44	dive	Goalkeeper Diving Save (miroir)	0.00	98
+45	dive	Goalkeeper Diving Save (miroir)	0.00	98
+46	dive	Goalkeeper Diving Save (miroir)	0.00	98
+47	dive	Goalkeeper Diving Save (miroir)	0.00	98
+48	dive	Goalkeeper Diving Save (miroir)	0.00	98
+49	dive	Goalkeeper Diving Save (miroir)	0.00	98
+50	dive	Goalkeeper Diving Save (miroir)	0.00	98
+51	dive	Goalkeeper Diving Save (miroir)	0.00	98
+52	dive	Goalkeeper Diving Save (miroir)	0.00	98
+53	dive	Goalkeeper Diving Save (miroir)	0.00	98
+54	dive	Goalkeeper Diving Save (miroir)	0.00	98
+55	dive	Goalkeeper Diving Save (miroir)	0.00	98
+56	dive	Goalkeeper Diving Save (miroir)	0.00	98
+57	dive	Goalkeeper Diving Save (miroir)	0.00	98
+58	dive	Goalkeeper Diving Save (miroir)	0.00	98
+59	dive	Goalkeeper Diving Save (miroir)	0.00	98
+60	dive	Goalkeeper Diving Save (miroir)	0.00	98
+61	dive	Goalkeeper Diving Save (miroir)	0.00	98
+62	dive	Goalkeeper Diving Save (miroir)	0.00	98
+63	dive	Goalkeeper Diving Save (miroir)	0.00	98
+64	dive	Goalkeeper Diving Save (miroir)	0.00	98
+65	dive	Goalkeeper Diving Save (miroir)	0.00	98
+66	dive	Goalkeeper Diving Save (miroir)	0.00	98
+67	dive	Goalkeeper Diving Save (miroir)	0.00	98
+68	dive	Goalkeeper Diving Save (miroir)	0.00	98
+69	dive	Goalkeeper Diving Save (miroir)	0.00	98
+70	dive	Goalkeeper Diving Save (miroir)	0.00	98
+71	dive	Goalkeeper Diving Save (miroir)	0.00	98
+72	dive	Goalkeeper Diving Save (miroir)	0.00	98
+73	dive	Goalkeeper Diving Save (miroir)	0.00	98
+74	dive	Goalkeeper Diving Save (miroir)	0.00	98
+75	dive	Goalkeeper Diving Save (miroir)	0.00	98
+76	dive	Goalkeeper Diving Save (miroir)	0.00	98
+77	dive	Goalkeeper Diving Save (miroir)	0.00	98
+78	dive	Goalkeeper Diving Save (miroir)	0.00	98
+79	dive	Goalkeeper Diving Save (miroir)	0.00	98
+80	dive	Goalkeeper Diving Save (miroir)	0.00	98
+81	dive	Goalkeeper Diving Save (miroir)	0.00	98
+82	dive	Goalkeeper Diving Save (miroir)	0.00	98
+83	idle	(attente) Soccer Idle	0.00	98
+84	idle	(attente) Soccer Idle	0.00	98
+85	idle	(attente) Soccer Idle	0.00	98
