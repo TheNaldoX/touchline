@@ -34,7 +34,7 @@ python3 tools/RealCompare/compare.py --real sample-data/data --engine /tmp/suivi
 | acceleration p99 (m/s2) | 2.75 | 2.71 | 2.80 | 7.11 |
 | freinage p95 (m/s2) | 1.65 | 1.63 | 1.67 | 6.16 |
 | freinage p99 (m/s2) | 2.91 | 2.87 | 2.94 | 8.01 |
-| part du temps a | a | > 3 m/s2 (%) | 1.59 | 1.50 |
+| part du temps a plus de 3 m/s2, acceleration ou freinage (%) | 1.59 | 1.50 | 1.68 | 26.63 |
 | changements d allure >= 3 m/s en < 2,5 s, par joueur et 90 min de jeu en cours | 100.49 | 93.76 | 107.21 | 1364.08 |
 | possession d equipe : duree mediane (s) | 2.00 | 2.20 | 1.80 | 3.05 |
 | possession d equipe : duree moyenne (s) | 4.83 | 5.15 | 4.51 | 5.96 |
@@ -88,3 +88,66 @@ python3 tools/RealCompare/compare.py --real sample-data/data --engine /tmp/suivi
 
 ## Essais sans suite
 - Lissage a l'affichage (ressort amorti sur la position affichee, exact pres du ballon), prototype sur les memes fichiers : avec avance de vitesse, accelerations et changements d'allure augmentent (1 364 -> 1 510) ; sans avance, l'ecart entre joueur affiche et joueur simule atteint 4,4 m au 95e centile. Le defaut doit etre corrige dans la simulation.
+
+## Lot 1 : acceleration par role et vitesse de passe (feat/anim-allure)
+Cause : `MoveActor` appliquait a tout changement d'allure l'acceleration maximale du joueur (3 a 8,5 m/s2), et les passes au sol allaient 1,4 fois plus vite qu'en reel. Les deux exces se compensaient dans la calibration ; ils sont reduits ensemble.
+- `Core/MatchPace.cs` : part de l'acceleration selon ce que fait le joueur (deplacement ordinaire 0,6 ; receveur 0,78 ; pressing, couverture, poursuite 0,75 ; defense de sa zone de but 0,9 ; entiere pour le gardien, le ballon libre, le centre a couper, le retour d'un hors-jeu et l'evitement d'un corps), puis retenue supplementaire loin du ballon pour un replacement (0,35 avec ballon, 0,55 sans, de 8 a 16 m du ballon).
+- Passes au sol a 85 % de leur vitesse (`PassSpeedScale`). Reequilibrage : part des duels de pression siffles 0,19 -> 0,26, fautes tactiques 0,7 -> 1 par seconde, prime de centre 1,5 -> 2,5 (les centres baissaient de 10 %, et les corners avec).
+- Correctif trouve en route : une tete reprise sur la ligne de but donnait une cible de tir a l'infini et un ballon NaN (`ShotLineMargin`).
+
+| Mesure | Reel | Avant (main) | Apres |
+|---|---:|---:|---:|
+| part du temps a plus de 3 m/s2, acceleration ou freinage (%) | 1.59 | 26.63 | 13.87 |
+| acceleration p95 (m/s2) | 1.66 | 5.82 | 3.49 |
+| acceleration p99 (m/s2) | 2.75 | 7.11 | 5.20 |
+| freinage p95 (m/s2) | 1.65 | 6.16 | 3.67 |
+| freinage p99 (m/s2) | 2.91 | 8.01 | 5.71 |
+| changements d allure >= 3 m/s en < 2,5 s, par joueur et 90 min de jeu en cours | 100.49 | 1364.08 | 716.02 |
+| vitesse, part du temps marche <2 m/s (%) | 50.82 | 37.36 | 36.44 |
+| vitesse, part du temps trot 2-4 m/s (%) | 36.71 | 31.44 | 35.22 |
+| vitesse, part du temps course 4-5,5 m/s (%) | 9.23 | 16.60 | 18.11 |
+| vitesse, part du temps rapide 5,5-7 m/s (%) | 2.61 | 10.73 | 8.53 |
+| vitesse, part du temps sprint >7 m/s (%) | 0.62 | 3.88 | 1.71 |
+| vitesse moyenne joueur de champ (m/s) | 2.29 | 3.06 | 2.94 |
+| distance par joueur de champ sur 90 min (km) | 9.85 | 10.77 | 10.72 |
+| courses sans ballon > 5,5 m/s d au moins 1 s, par coequipier et 10 min de possession | 5.77 | 19.43 | 15.73 |
+| dont sprints > 7 m/s | 1.81 | 10.75 | 6.58 |
+| passe : vitesse moyenne du ballon, mediane (m/s) | 11.69 | 16.37 | 14.26 |
+| reception -> passe suivante : mediane (s) | 1.20 | 1.75 | 1.65 |
+| passes en une touche, moins de 0,6 s (%) | 25.60 | 1.11 | 2.20 |
+| passes courtes < 10 m (%) | 26.67 | 6.77 | 7.24 |
+| passes reussies (%) (ratees : pertes sur passe) | 81.23 | 78.35 | 73.73 |
+| pressing : adversaire le plus proche du porteur, mediane (m) | 5.05 | 2.02 | 2.08 |
+| pressing : porteur avec un adversaire a moins de 2 m (%) | 16.43 | 49.74 | 48.34 |
+| sans ballon : longueur du bloc (m) | 30.84 | 38.60 | 38.84 |
+| sans ballon : hauteur de la ligne de 4 (m du but) | 35.79 | 26.65 | 28.19 |
+| possession d equipe : duree moyenne (s) | 4.83 | 5.96 | 5.37 |
+
+Memes 4 matchs (graine 1) avant et apres. Autres mesures :
+| Mesure | Avant | Apres | Cible |
+|---|---:|---:|---|
+| Variations de vitesse par joueur et match (`--trajectory 60 1`) | 167 | 36 | 60 |
+| Pompage de vitesse (`--natural 40 1`) | 143 | 33 | 60 |
+| Part des pas a plus de 3 m/s2 (`--pace-by 8 1`, 10 Hz) | 28,2 % | 14,8 % | reel 1,6 % |
+| Score naturel composite | 76,9 | 78,9 | |
+| Chocs entre joueurs par match (`--trajectory`) | 272 | 345 | |
+
+Calibration 8 graines x 100 (memes affiches) :
+| Stat | Avant (main) | Apres | Fourchette |
+|---|---:|---:|---|
+| Buts | 2,92 | 2,79 | 2,5 a 3,0 |
+| Tirs | 25,06 | 25,89 | 22 a 28 |
+| Tirs cadres | 8,49 | 9,11 | 7 a 10 |
+| Corners | 9,60 | 8,75 | 8 a 11 |
+| Fautes | 20,63 | 21,15 | 20 a 26 |
+| Jaunes | 3,64 | 3,24 | 3 a 5 |
+| Penaltys | 0,24 | 0,24 | 0,20 a 0,35 |
+| Hors-jeu | 3,91 | 4,50 | 3 a 5 |
+| Touches | 42,79 | 44,13 | 35 a 50 |
+| Passes | 888,7 | 833,5 | |
+| Reussite des passes % | 78,25 | 76,10 | 75 a 87 |
+| Victoire du favori % | 62,3 | 60,5 | 52 a 62 |
+| Possession du favori % | 55,9 | 53,9 | 52 a 62 |
+
+Limites : les accelerations restent loin du reel (14 % du temps a plus de 3 m/s2 contre 1,6 %) ; les chocs entre joueurs montent de 272 a 345 par match (des joueurs moins vifs s'evitent moins bien ; le test `BodyAvoidanceTests` reste vert) ; pressing, passes courtes et en une touche, longueur du bloc ne bougent pas : lots suivants.
+Essais retires pendant ce lot : retenue du marquage (buts 4,0), retenue selon la seule distance au ballon (buts 3,4, hors-jeu 5,4), anticipation de la vitesse de la destination (tirs 33), acceleration decroissante avec la vitesse seule (fautes 17,7), receveur a pleine acceleration (tirs 38, touches 24).

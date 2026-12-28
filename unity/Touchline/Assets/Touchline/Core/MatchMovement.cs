@@ -227,7 +227,7 @@ namespace Touchline.Core
             if(AdvanceKeeperLaunch(p))return;
             if(AdvanceAerialAction(p))return;
             if(AdvanceGroundAction(p))return;
-            var delta=target-p.position;float speed=Math.Min(delta.Length*2,maxSpeed);var desired=delta.Normalized*speed;var acceleration=3+Skill(p,"acceleration")*.055f;acceleration=StandingDuelAcceleration(p,acceleration);
+            var delta=target-p.position;float speed=Math.Min(delta.Length*2,maxSpeed);var desired=delta.Normalized*speed;var acceleration=(3+Skill(p,"acceleration")*.055f)*BodyAcceleration(p);acceleration=StandingDuelAcceleration(p,acceleration);
             var carrier=Owner??CommittedKickerBody();
             desired=SteadyPace(p,carrier,delta,desired,maxSpeed);
             desired=HoldOffThird(p,carrier,desired);
@@ -238,7 +238,9 @@ namespace Touchline.Core
                 desired+=carrier.velocity;if(desired.Length>maxSpeed)desired=desired.Normalized*maxSpeed;
             }
             if(carrier!=null&&p.side!=carrier.side&&p.slot>0&&(p.action=="run"||p.action=="idle"))desired=ControlledPressVelocity(p,carrier,desired,maxSpeed);
-            desired=AvoidBodies(p,carrier,target,desired,maxSpeed);
+            var straight=desired;desired=AvoidBodies(p,carrier,target,desired,maxSpeed);
+            // Un joueur qui contourne un corps garde son acceleration entiere : avec la retenue il n'evitait plus a temps (chocs loin du ballon 55 -> 77 sur le match de BodyAvoidanceTests).
+            if((desired-straight).Length>DodgeThreshold)acceleration=StandingDuelAcceleration(p,3+Skill(p,"acceleration")*.055f);else acceleration=PaceAcceleration(p,carrier,acceleration);
             if(p.velocity.Length>1&&Point.Dot(p.velocity.Normalized,desired.Normalized)<.2f)acceleration*=1.25f;
             var protectedKeeper=KeeperBodyInHands();
             if(protectedKeeper!=null&&p!=protectedKeeper&&(p.action=="run"||p.action=="idle"))desired=KeeperBodySafeVelocity(p,protectedKeeper,desired,maxSpeed);
