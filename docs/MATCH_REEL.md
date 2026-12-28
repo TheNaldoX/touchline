@@ -193,6 +193,8 @@ Calibration 8 graines x 100 (`films/sim-an4-main`, `films/sim-anim-passes-1`) :
 | Victoire du favori % | 62,4 | 59,5 | 52 a 62 |
 | Possession du favori % | 53,8 | 53,8 | 52 a 62 |
 
+Controle sur 64 x 100 (`films/sim-anim-passes-64`, 6 400 matchs) : buts 2,98, tirs 25,67, corners 8,03, fautes 21,19, jaunes 3,20, hors-jeu 4,21, touches 46,28, passes 951, reussite 77,75 %, victoire du favori 59,7 %, tout dans les plages.
+
 Limites : buts a 2,99 et corners a 8,14, au bord de leur plage. Les passes courtes restent a 12 % (reel 27 %) : les partenaires sont trop loin du porteur (bloc avec ballon de 44 m contre 34 m).
 
 Essais sans suite (3 essais par sujet, 200 matchs graine 1, reglages gardes inactifs dans `MatchDefensiveShape.cs` : `BlockDepthScale`, `BlockDepthOffset`, `AttackDepthScale`) :
