@@ -18,7 +18,7 @@ namespace Touchline
                 var impact=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
                 float compact=KeeperCompactCatch.Weight(transform.InverseTransformPoint(impact));
                 float contact=Mathf.Clamp(actor.actionContactTime>0?actor.actionContactTime:.2f,.02f,.4f);
-                float elapsed=Mathf.Clamp(1.2f-remaining,0,1.2f);
+                float elapsed=Mathf.Clamp(MatchSimulation.KeeperDiveDuration-remaining,0,MatchSimulation.KeeperDiveDuration);
                 float weight=compact*Mathf.SmoothStep(0,1,elapsed/contact)*(1-Mathf.SmoothStep(0,1,(elapsed-contact)/.5f));
                 tracking=compact>0;
                 var direction=head.parent.InverseTransformDirection(impact-head.position);
@@ -42,10 +42,10 @@ namespace Touchline
         {
             if(actor.action!="dive"||actor.actionSequence<=0)return;
             float contact=Mathf.Clamp(actor.actionContactTime>0?actor.actionContactTime:.2f,.02f,.4f);
-            float elapsed=Mathf.Clamp(1.2f-remaining,0,1.2f);
+            float elapsed=Mathf.Clamp(MatchSimulation.KeeperDiveDuration-remaining,0,MatchSimulation.KeeperDiveDuration);
             const float ReleaseSeconds=.30f,MaximumWarpMetres=1.5f; // 1,1 m ne suffisait pas pour une balle haute et latérale (2,2 m à 2 m du but) acceptée par le moteur
             float weight=Mathf.SmoothStep(0,1,elapsed/contact)*(1-Mathf.SmoothStep(0,1,(elapsed-contact)/ReleaseSeconds));
-            if(weight<=0){MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();return;}
+            if(weight<=0){MecanimKeeperGroundSupport(actor,LegacyDiveElapsed(actor,elapsed));KeeperElbowClearance();KeeperFreeHandClearance(actor);return;}
             var ball=new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z);
             bool parry=actor.actionKind=="save-parry";int near=transform.InverseTransformPoint(ball).x>=0?0:1;
             gripOffset=parry?Vector3.zero:body.up*.075f;
@@ -108,7 +108,7 @@ namespace Touchline
                 }
                 Reach();
             }
-            KeepBootsAbovePitch(Vector3.Slerp(body.forward,transform.forward,gatherWeight),true);MecanimKeeperGroundSupport(actor,elapsed);KeeperElbowClearance();
+            KeepBootsAbovePitch(Vector3.Slerp(body.forward,transform.forward,gatherWeight),true);MecanimKeeperGroundSupport(actor,LegacyDiveElapsed(actor,elapsed));KeeperElbowClearance();KeeperFreeHandClearance(actor);
         }
         const float CompactChestHeight=.75f;       // m : en dessous, la prise dans l'axe est une prise basse
         const float LowGatherFoldDegrees=70;       // ° de flexion du buste aux hanches pour un ballon au ras du sol
@@ -116,6 +116,11 @@ namespace Touchline
         const float LowGatherMinHipHeight=.40f,LowGatherMaxCrouch=.6f; // m : hauteur minimale du bassin (taille standard) et course maximale de l'accroupi
         const float LowGatherSupportRate=4;        // les appuis sont plantés avant que les mains aient fini de descendre
         readonly Quaternion[] keeperGroundRotations=new Quaternion[2];
+        // s : le releve commence plus tard depuis que le plongeon dure KeeperDiveDuration ; les instants d'appui etaient cales sur 1,2 s.
+        const float KeeperRiseShift=MatchSimulation.KeeperDiveDuration-MatchSimulation.KeeperDiveGroundTime;
+        // s, pose sans clip (KeeperDivePose) : la paume d'appui d'une parade quitte le sol au debut du releve, et non a 0,72 s ou le gardien est encore allonge.
+        const float KeeperBraceReleaseStart=1.15f,KeeperBraceReleaseLength=.40f;
+        // elapsed : temps de l'ancien plongeon de 1,2 s (LegacyDiveElapsed), sur lequel ces instants sont regles.
         void MecanimKeeperGroundSupport(Actor actor,float elapsed)
         {
             var local=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z));
@@ -145,6 +150,26 @@ namespace Touchline
                 leg.foot.rotation=Quaternion.Slerp(leg.foot.rotation,transform.rotation,plant);
             }
             KeepBootsAbovePitch(body.forward,true);
+        }
+        // Parade : la main libre (celle qui ne s'appuie pas) suit le clip ; gardien allonge, le bout de ses doigts passait 1,3 a 1,9 cm sous la pelouse.
+        // Plancher sur le poignet libre : il monte de ce qui manque au point le plus bas de la main, sans changer l'orientation de la main.
+        void KeeperFreeHandClearance(Actor actor)
+        {
+            if(actor.actionKind!="save-parry")return;
+            const float FingerRadius=.018f,PalmRadius=.045f,Floor=.005f; // m a taille standard : demi-epaisseur du doigt gante (peau + 3,5 mm de gant), paume, garde au-dessus de la pelouse
+            int free=transform.InverseTransformPoint(new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z)).x>=0?1:0;
+            var arm=Limb(Sides[free]);var wrist=arm.wrist;
+            for(int pass=0;pass<2;pass++){ // un bras presque tendu n'atteint pas la cible du premier coup
+                float lowest=wrist.position.y-PalmRadius*transform.localScale.y;
+                for(int i=free*15;i<(free+1)*15;i++){
+                    var bone=fingerBones[i];if(bone==null)continue;
+                    lowest=Mathf.Min(lowest,Mathf.Min(bone.position.y,bone.TransformPoint(fingerTips[i]).y)-FingerRadius*transform.localScale.y);
+                }
+                if(lowest>=Floor)return;
+                var rotation=wrist.rotation;
+                SolveArm(Sides[free],wrist.position+Vector3.up*(Floor-lowest),arm.lowerArm.position-arm.upperArm.position);
+                wrist.rotation=rotation;
+            }
         }
         void KeeperElbowClearance()
         {
@@ -183,7 +208,7 @@ namespace Touchline
         }
         void KeeperDivePose(Actor actor,float remaining)
         {
-            float elapsed=Mathf.Clamp(1.2f-remaining,0,1.2f);
+            float elapsed=Mathf.Clamp(MatchSimulation.KeeperDiveDuration-remaining,0,MatchSimulation.KeeperDiveDuration);
             float contact=Mathf.Clamp(actor.actionContactTime>0?actor.actionContactTime:.2f,.02f,.4f);
             var point=actor.actionSequence>0?new Vector3(actor.actionTarget.x,actor.actionHeight,actor.actionTarget.z):transform.TransformPoint(new Vector3(actor.diveSide*.85f,.7f,.25f));
             var local=transform.InverseTransformPoint(point);var direction=new Vector3(local.x,0,local.z);
@@ -191,7 +216,7 @@ namespace Touchline
             if(compact>=.9999f){KeeperCompactPose(actor,elapsed,contact,point,local,1);return;}
             if(direction.sqrMagnitude<.01f)direction=Vector3.right*actor.diveSide;direction.Normalize();
             float launch=Mathf.SmoothStep(0,1,elapsed/contact),land=Mathf.SmoothStep(0,1,(elapsed-contact-.12f)/.28f);
-            float recover=Mathf.SmoothStep(0,1,(elapsed-.68f)/.52f),crouch=Mathf.Sin(recover*Mathf.PI);
+            float recover=Mathf.SmoothStep(0,1,(elapsed-.68f-KeeperRiseShift*.5f)/(.52f+KeeperRiseShift*.5f)),crouch=Mathf.Sin(recover*Mathf.PI);
             float tilt=Mathf.Lerp(78,35,Mathf.InverseLerp(.4f,2.3f,local.y));
             var rotation=Quaternion.AngleAxis(Mathf.Lerp(tilt,82,land)*launch*(1-recover),Vector3.Cross(Vector3.up,direction));
             var pivot=Vector3.up*.95f;
@@ -243,7 +268,7 @@ namespace Touchline
                 // using the upper arm here would cross both arms over the
                 // chest. A catch keeps both hands protecting the ball.
                 if(parry&&((local.x>=0)==(i==0))){
-                    float brace=Mathf.SmoothStep(0,1,(elapsed-contact-.18f)/.14f)*(1-Mathf.SmoothStep(0,1,(elapsed-.72f)/.18f));
+                    float brace=Mathf.SmoothStep(0,1,(elapsed-contact-.18f)/.14f)*(1-Mathf.SmoothStep(0,1,(elapsed-KeeperBraceReleaseStart)/KeeperBraceReleaseLength));
                     var support=landingPelvis+direction*.45f+Vector3.forward*.22f;support.y=.12f;
                     var anchor=transform.TransformPoint(support);
                     SolveArm(Sides[i],Vector3.Lerp(wrist.position,anchor,brace),body.forward);
@@ -256,7 +281,7 @@ namespace Touchline
             // Keep each planted sole fixed while the pelvis rises.
             for(int i=0;i<2;i++){
                 bool near=(local.x>=0)==(i==0);
-                float plant=Mathf.SmoothStep(0,1,(elapsed-(near?.66f:.84f))/.18f);
+                float plant=Mathf.SmoothStep(0,1,(elapsed-KeeperRiseShift-(near?.66f:.84f))/.18f);
                 bool takeoff=elapsed<contact*.25f;if(takeoff)plant=1-launch;
                 if(plant<=0)continue;
                 var foot=Limb(Sides[i]).foot;var target=transform.TransformPoint(new Vector3(i==0?.18f:-.18f,.08f,0));

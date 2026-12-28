@@ -55,7 +55,7 @@ namespace Touchline.Editor
                     var ball=GameObject.CreatePrimitive(PrimitiveType.Sphere);ball.transform.localScale=Vector3.one*.22f;ball.GetComponent<Renderer>().sharedMaterial=PlayerView.Material(Color.white);
                     var impact=new Vector3(lateral,heights[scenario],forward);
                     for(int frame=0;frame<=120;frame++){
-                        float time=frame*.01f;actor.actionTime=1.2f-time;view.Render(actor,1,.01f,impact);
+                        float time=frame*.01f;actor.actionTime=MatchSimulation.KeeperDiveDuration-time;view.Render(actor,1,.01f,impact);
                         ball.transform.position=time<.2f?impact+Vector3.forward*(.2f-time)*8:view.HeldBallPosition;
                         if(frame!=10&&frame!=20&&frame!=40&&frame!=70&&frame!=120&&!(animation&&frame%4==0))continue;
                         string file=names[scenario]+"-"+frame.ToString("D3")+".png";

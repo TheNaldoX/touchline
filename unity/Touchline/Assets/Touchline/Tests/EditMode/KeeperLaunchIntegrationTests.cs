@@ -28,7 +28,7 @@ namespace Touchline.Tests
             Assert.Greater(Point.Distance(original,keeper.position),.15f,"Extended coverage must come from physical movement");
             var go=new GameObject("Natural distant keeper impact");var baked=new Mesh();try{
                 var view=go.AddComponent<PlayerView>();view.Build(db.Find(keeper.id),1,0,Color.yellow);go.transform.rotation=Quaternion.Euler(0,keeper.angle*Mathf.Rad2Deg,0);
-                float remaining=1.2f-keeper.actionContactTime;
+                float remaining=MatchSimulation.KeeperDiveDuration-keeper.actionContactTime;
                 float alpha=Mathf.Clamp01(1-(remaining-keeper.actionTime)/MatchSimulation.Step);
                 var point=new Vector3(keeper.actionTarget.x,keeper.actionHeight,keeper.actionTarget.z);view.Render(keeper,alpha,1f/60,point);
                 float nearest=100;

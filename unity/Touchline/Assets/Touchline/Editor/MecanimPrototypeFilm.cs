@@ -80,8 +80,9 @@ namespace Touchline.Editor
                     // Pose neutre d'abord (contrôle de l'avatar), puis une sélection jouée à la suite.
                     {var handler=new HumanPoseHandler(avatar,view.RigRoot);var pose=new HumanPose();handler.GetHumanPose(ref pose);pose.muscles=new float[HumanTrait.MuscleCount];pose.bodyPosition=new Vector3(0,1,0);pose.bodyRotation=Quaternion.identity;handler.SetHumanPose(ref pose);for(int k=0;k<10;k++)Shoot();info.AppendLine("pose neutre frames 0-9");}
                     string[] wanted=Arg("-touchlineClips","Header Soccerball (1);Kneeing Soccerball;Kneeing Soccerball (1);Soccer Pass;Soccer Pass (miroir);Sprint Turn;Sprint Turn (miroir)").Split(';');
+                    string onlyScenario=name.Contains("fete")?"fete-marche":null;if(onlyScenario!=null)wanted=new string[0]; // film/proto-…fete… : seulement le buteur qui marche
                     var selection=wanted.Select(w=>clips.FirstOrDefault(c=>string.Equals(c.name,w,StringComparison.OrdinalIgnoreCase))).Where(c=>c!=null).ToList();
-                    if(selection.Count==0)selection=clips.OrderBy(c=>c.name).Take(8).ToList();
+                    if(selection.Count==0&&onlyScenario==null)selection=clips.OrderBy(c=>c.name).Take(8).ToList();
                     // Analyse de chaque clip (60 Hz) : instant de vitesse maximale de chaque
                     // pied et de chaque main, hauteur maxi de la tête — sert à caler le contact
                     // avec le ballon sur l'instant décidé par le moteur de match.
@@ -129,6 +130,7 @@ namespace Touchline.Editor
                     void Begin(Actor a,string action,string kind,float duration,float contact,Point aim,float height){if(a.action==action&&a.actionKind==kind)return;a.action=action;a.actionKind=kind;a.actionSequence++;a.actionTime=duration;a.actionContactTime=contact;a.actionTarget=aim;a.actionHeight=height;}
                     var contactBall=GameObject.CreatePrimitive(PrimitiveType.Sphere);contactBall.name="Recorded pass contact";contactBall.transform.SetParent(root.transform);contactBall.transform.localScale=Vector3.one*.22f;contactBall.GetComponent<Renderer>().sharedMaterial=PlayerView.Material(Color.white);contactBall.SetActive(false);
                     void Scenario(string label,float seconds,Action<Actor,float> script,Func<float,PlayerMotionContext> context=null){
+                        if(onlyScenario!=null&&label!=onlyScenario)return;
                         var actor=new Actor{id=player.id,slot=5,action="idle",angle=0,position=new Point(0,-4),previous=new Point(0,-4)};
                         script(actor,0);view.ResetPresentation();float clock=0;int start=frame;var slides=new List<float>();var lastFeet=new Vector3[2];var seen=new List<string>();
                         int frames=Mathf.RoundToInt(seconds*Fps);
@@ -195,6 +197,8 @@ namespace Touchline.Editor
                             else{a.action="idle";a.actionKind=null;a.actionTime=0;}
                         });
                     }
+                    // Buteur qui marche a 1,1 m/s : reaction de but de 0,5 a 3,5 s.
+                    Scenario("fete-marche",4f,(a,t)=>{a.action="run";a.actionTime=0;a.angle=0;a.velocity=Dir(0)*1.1f;},t=>new PlayerMotionContext{reaction=t>=.5f&&t<3.5f?2:0,reactionTime=t-.5f});
                     Scenario("celebration-rohr",3.6f,(a,t)=>{a.action="idle";a.actionTime=0;a.velocity=new Point();},t=>new PlayerMotionContext{reaction=t<3?2:0,reactionTime=t});
                     foreach(int height in new[]{160,182,200}){
                         view.ChangeIdentity(new PlayerData{id="rohr-throw",heightCm=height});
@@ -208,7 +212,7 @@ namespace Touchline.Editor
                         view.ChangeIdentity(new PlayerData{id="rohr-keeper",heightCm=182});
                         Scenario("prise-basse-rohr-"+height,2f,(a,t)=>{
                             a.slot=0;a.angle=0;a.velocity=new Point();
-                            if(t>=.4f&&t<1.6f){Begin(a,"dive","save-catch",1.2f,.2f,a.position+new Point(.2f,.65f),height);a.actionTime=1.2f-(t-.4f);}
+                            if(t>=.4f&&t<1.6f){Begin(a,"dive","save-catch",MatchSimulation.KeeperDiveDuration,.2f,a.position+new Point(.2f,.65f),height);a.actionTime=MatchSimulation.KeeperDiveDuration-(t-.4f);}
                             else{a.action="idle";a.actionKind=null;a.actionTime=0;}
                         });
                     }

@@ -13,6 +13,10 @@ Mesures reproductibles pour juger une modification des joueurs. Toute technique 
 - `PlayerLifeMotion.cs` : regard (nuque 40 %, tete 60 %, vitesse max 210 deg/s, amplitude 50 deg en lacet, fondu en sprint) et respiration (haut du buste et epaules, amplitude et cadence selon l'effort et la fatigue, dephasage par joueur). Joueurs de champ en `idle`/`run` uniquement. Calque coupe par `LifeMotion.Enabled`.
 - Existaient deja : inclinaison du buste a l'acceleration (`LocomotionAcceleration`) et dans les virages (`LocomotionTurnLean`), variete de posture (`PlayerVariety`), pas d'arret (`PlayerStopStepMotion`), degagement du pied qui balance (`LocomotionSwingClearance`), regard du gardien.
 
+## Transitions entre clips (feat/anim-transitions, mesure seulement)
+`audit.txt` donne l'a-coup articulaire : variation de vitesse angulaire d'une image a la suivante (cuisses, bras, buste, orientation monde), classee par transition (geste precedent > geste) pendant 0,3 s apres un changement de geste, sinon « hors transition ».
+Match entier (`film/audit-an5-base`, graine 731) : toutes transitions p95 562 °/s par image, hors transition p95 539. Les transitions ne sont donc pas pires en moyenne que le mouvement courant. Cas a part : « Turn 180 > run » p95 3450, max 5139 (n=489, saut du bras sur une image a la sortie du demi-tour) ; puis « idle > Soccer Pass » p95 2349, entree dans « Chip » mediane 620 a 720. Aucun correctif tente.
+
 ## Resultats mesures
 Calque regard et respiration (film `court-start1-night`, graine 731, memes images avec et sans calque) :
 | | sans | avec |
@@ -37,6 +41,16 @@ Audit d'un match entier (`film/audit-an4-base` contre `film/audit-an4-apres`, gr
 | rotation en course, p95 (deg/s) | 270 | 270 |
 Images, meme instant (graine 731, 712,1 s, joueur 240233) : `films/an4-base-marche` contre `films/an4-apres-marche`.
 
+## Plongeon du gardien (feat/anim-plongeon)
+Constat : le clip « Goalkeeper Diving Save » dure 3,23 s (contact a 1,25 s, au sol a 1,4 s, allonge jusqu'a 2,1 s, debout a 3,2 s), mais le plongeon du moteur durait 1,2 s : les 2 s de clip apres le contact etaient jouees en 0,9 s et le gardien se relevait en 0,5 s environ.
+- `MatchSimulation.KeeperDiveDuration` = 2 s (avant 1,2 s en dur a huit endroits). Le clip joue sa fin a une allure proche de la capture (1,15 fois) : au sol 0,5 s, releve 0,8 s. C'est un changement du moteur : le gardien reste hors jeu 0,8 s de plus apres un arret.
+- Les appuis du releve (paume d'une parade, pieds) restent cales sur les memes images du clip (`LegacyDiveElapsed`).
+- Calibration, 3 x 200 matchs (graines 1, 2, 3), avant puis apres : buts 2,95 / 2,90 / 2,75 puis 3,05 / 3,01 / 2,88 (moyenne 2,87 puis 2,98, fourchette 2,5 a 3,0) ; tirs 25,95 puis 26,03. Ecart dans le bruit d'une serie (0,12) mais de meme signe sur les trois graines.
+- Images : `films/an4-base-arret-court` (avant) et `films/an5-plongeon-arret-court` (apres). Le moteur change, donc le match aussi : ce n'est pas le meme arret (meme gardien, 1403,1 s avant, 936,1 s apres).
+- Tests (3 essais, `compile-an5-3`) : 3589 sur 3596. Restent 6 cas de `AnimationGroundSurfaceTests` (parade : bout des doigts de la main libre 1,3 a 1,9 cm sous la pelouse a 1,2 s, gardien allonge ; tolerance 2 mm) et `FullMatchReloadRetainsDurationAndExactContinuation` (voir ligne suivante). Le clip passait deja par ces images, mais en 0,1 s : le test, qui mesure toutes les 0,1 s, ne les voyait pas. Non corrige.
+- Corrige (`compile-an5-4`, run cible, 107 sur 107) : `KeeperFreeHandClearance` (PlayerKeeperMotion.cs) pose un plancher sur le poignet de la main libre en parade ; tolerance du test inchangee (2 mm). Calibration apres mise a jour sur main, 3 x 200 matchs (graines 1, 2, 3) : buts 3,05 / 3,01 / 2,88 (moyenne 2,98), favori net 60,6 / 59,2 / 59,3 %.
+- Trouve en route : un match recharge pendant un controle divergeait (3 sauvegardes sur 141 essayees) ; le receveur en attente de jeu en une touche est maintenant dans l'etat sauvegarde (`MatchState.oneTouchId`). Reste un cas (1 sur 564) dans `MatchDataCapture` (dribble en cours non sauvegarde).
+
 ## Budget des joueurs (lot D, mesure avant modification)
 Film `court-start1-night` (graine 731, camera de diffusion, 22 joueurs, 120 images), `budget-joueurs.txt` et `timing.txt` :
 - Triangles par joueur : LOD0 27 124, LOD1 9 867, LOD2 3 481. Part d'ecran des seuils : `PlayerView.LodCameras`, hysteresis, mode Economie plus tot (`PlayerAppearance.UpdateLod`).
@@ -47,5 +61,25 @@ Film `court-start1-night` (graine 731, camera de diffusion, 22 joueurs, 120 imag
 - gpuSkinning reste a 0 (`ProjectSettings.asset`) : le gain n'est pas mesurable sans appareil (rendu logiciel en CI) et les formes de melange (visage, morphologie) passent par le CPU ; non active.
 - Le calque regard/respiration et les correctifs de pieds n'ajoutent aucune allocation par image (champs de la vue, pas de liste ni de chaine).
 
+## Celebration en marchant (feat/anim-fete)
+Constat : entre 0,7 et 1,5 m/s le buteur n'avait aucun geste (les gestes a l'arret font des pas sur place, la course bras ecartes glisse a cette allure).
+- `PlayerWalkingCelebration.cs` : le haut du corps de « Celebration Fist Pump » (buste, tete, bras, doigts) est pose sur les jambes de la locomotion par un calque masque (`AnimationLayerMixerPlayable`, `AvatarMask`). Le calque n'existe que pendant le geste. Le choix n'est pas garde : a l'arret ou en course, le geste habituel prend la suite.
+- Film : `film/proto-…fete…` ne joue que le scenario `fete-marche` (1,1 m/s, reaction de 0,5 a 3,5 s). Avant `films/proto-an5-base-fete`, apres `films/proto-an5-apres-fete`, memes images : poing leve de 1 a 3 s, glissement du pied pose inchange (p95 0,22 m/s).
+- `film/…fete…goal…` commence 0,5 s avant le but (celebration dans un film court).
+
 ## Essai non garde : pores de peau (lot C, 1 essai)
 Hauteur de pores generee sous Blender (`bpy` 5.3.1 en venv, Cycles CPU, Voronoi + bruit, rendue repetable), normales de detail dans `PlayerSkin.shader`. Compilation et 3400 tests verts (`compile-an3-1`), mais film `court-start1` avant/apres : visage de quelques pixels en plan serre de diffusion, difference d'image moyenne 1,6/255 sans detail de peau perceptible. Retire (aucun gain visible). Pour qu'une peau plus fine se voie, il faut un plan beaucoup plus rapproche ou un autre modele de tete (retopologie), pas une texture de detail.
+
+## Controle du pied (feat/anim-controle)
+Constat (film `an4-base-controle`, image 33) : en course, le ballon est souvent a plus de 0,85 m du joueur quand le controle commence ; rien ne bougeait, puis le pied sautait au ballon en une image (0,87 m, 26 m/s) quand il entrait a portee.
+- `MecanimFootReceptionContact` : la portee s'ouvre progressivement entre 1,25 et 0,85 m, la montee du poids est bornee a la duree de l'approche (0,12 s) et la levee du pied suit le poids applique.
+- Audit d'un match entier (`film/audit-an5-base` contre `film/audit-an5-ctl`, graine 731, memes trajectoires, memes images de controle) :
+| | avant | apres |
+|---|---|---|
+| pied cote ballon en course, deplacement par image, p95 / max (m) | 0,51 / 1,05 | 0,37 / 0,69 |
+| pied cote ballon a l'arret, deplacement par image, p95 / max (m) | 0,53 / 1,04 | 0,28 / 0,82 |
+| glissement du pied au sol pendant un controle du pied, moyenne / p95 / max (m/s) | 1,16 / 4,85 / 25,84 | 1,03 / 4,59 / 16,13 |
+| pied oppose a l'arret, glissement p95 (m/s) | 2,31 | 1,55 |
+| pied oppose en course, glissement p95 (m/s) | 3,97 | 3,91 |
+Les sauts d'une image disparaissent ; le p95 du glissement au sol bouge peu (4,85 puis 4,59 m/s) : le pied rejoint toujours le ballon en 0,12 s et en revient en 0,11 s, au ras du sol. Pour le baisser il faudrait connaitre le controle plus tot (anticipation du vol du ballon, comme `BodyReceptionAnticipation` pour la poitrine et la cuisse). Non tente.
+- Un premier essai affichait p95 2,12 m/s : faux gain, la portee progressive etait mal ecrite (`Mathf.SmoothStep(a,b,t)` interpole entre a et b) et le pied n'allait plus au ballon au-dela de 0,4 m ; huit tests de `FullBodyMotionTests` l'ont montre. Corrige ; 3596 tests, 0 echec (`compile-an5-ctl-5`).

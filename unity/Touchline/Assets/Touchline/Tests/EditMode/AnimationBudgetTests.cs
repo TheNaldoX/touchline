@@ -43,7 +43,7 @@ namespace Touchline.Tests
         static void RenderFrame(PlayerView view,Actor actor,PlayerMotionContext context,Vector3 ball,int i)
         {
             actor.previous=actor.position;actor.velocity=actor.action=="run"?new Point(0,-2):new Point();actor.position+=actor.velocity/60;
-            float duration=actor.action=="dive"?1.2f:actor.action=="keeper-roll"?1.08f:actor.action=="tackle"?(actor.actionKind==MatchSimulation.StandingDuel?.75f:.55f):.64f;
+            float duration=actor.action=="dive"?MatchSimulation.KeeperDiveDuration:actor.action=="keeper-roll"?1.08f:actor.action=="tackle"?(actor.actionKind==MatchSimulation.StandingDuel?.75f:.55f):.64f;
             if(MatchSimulation.IsBodyControl(actor))duration=MatchSimulation.BodyControlDuration(actor.actionKind);
             if(actor.action=="fall")duration=MatchSimulation.ContactFallDuration;
             if(actor.action=="slide")duration=MatchSimulation.SlidingDuelDuration;

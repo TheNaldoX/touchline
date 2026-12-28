@@ -122,7 +122,7 @@ namespace Touchline
             // Courbes de lacet des virages mesurées avant la création du graphe du joueur.
             foreach(var turnClip in new[]{SprintTurnClip,Turn180Clip,Turn90Clip}){ClipYawCurve(turnClip);ClipYawCurve(turnClip+" (miroir)");}turning=false;turnSlot=-1;
             mecanimGraph=PlayableGraph.Create("Touchline player "+PlayerId);mecanimGraph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
-            var output=AnimationPlayableOutput.Create(mecanimGraph,"Body",mecanimAnimator);
+            var output=AnimationPlayableOutput.Create(mecanimGraph,"Body",mecanimAnimator);mecanimOutput=output;
             mecanimMixer=AnimationMixerPlayable.Create(mecanimGraph,MixerInputs);output.SetSourcePlayable(mecanimMixer);
             AnimationClipPlayable Loop(string name,string fallback=IdleClip){var clip=MecanimClips.TryGetValue(name,out var c)?c:MecanimClips[fallback];var p=AnimationClipPlayable.Create(mecanimGraph,clip);p.SetApplyFootIK(true);
                 // Phase de départ propre à chaque joueur : pas de foulées synchronisées.
@@ -278,6 +278,10 @@ namespace Touchline
                 else{celebrationClip=ReactionClip(actor.actionSequence,poseSpeed,context.reaction);reactionLock=celebrationClip;reactionLockSide=context.reaction;}
                 reactionLockTime=context.reactionTime;
             }else{reactionLock=null;reactionLockTime=-1;}
+            // Buteur qui marche : poing leve sur les jambes de la marche (calque du haut du corps). Ce choix n'est pas garde : a l'arret ou en course, le geste habituel prend la suite.
+            bool walkingCelebration=celebrationClip==WalkingCelebrationKey;
+            if(walkingCelebration){celebrationClip=null;reactionLock=null;walkingCelebration=!acting&&context.reactionTime<3&&(actor.action=="idle"||actor.action=="run");}
+            WalkingCelebration(walkingCelebration,context.reactionTime,dt,reset);
             bool celebrating=!acting&&celebrationClip!=null&&context.reactionTime>=0&&context.reactionTime<3&&(actor.action=="idle"||actor.action=="run");
             if(celebrating){acting=true;clipName=celebrationClip;mecanimPhased=true;}
             if(!acting)acting=turnGesture=MecanimSharpTurn(actor,poseSpeed,carrying,out clipName);else turning=false;
@@ -433,6 +437,19 @@ namespace Touchline
             return true;
         }
 
+        // Plongeon : instant de l'ancien plongeon de 1,2 s (KeeperDiveGroundTime) qui montrait la meme image du clip que `elapsed` aujourd'hui.
+        // Les appuis du releve (paume, pieds) ont ete regles sur ces images ; ils les suivent, quelle que soit la duree du plongeon.
+        float LegacyDiveElapsed(Actor actor,float elapsed)
+        {
+            if(activeAction<0||!actionPlayables[activeAction].IsValid()||mecanimActionKey!="Goalkeeper Diving Save"&&mecanimActionKey!="Goalkeeper Diving Save (miroir)")return elapsed;
+            float length=(float)actionPlayables[activeAction].GetAnimationClip().length,impact=actor.actionContactTime>0?actor.actionContactTime:.2f;
+            const float Old=MatchSimulation.KeeperDiveGroundTime,Now=MatchSimulation.KeeperDiveDuration;
+            float tailNow=Mathf.Max(0,length-.001f-(mecanimActionContact+Now)),tailOld=Mathf.Max(0,length-.001f-(mecanimActionContact+Old));
+            float shown=elapsed+tailNow*Mathf.SmoothStep(0,1,Mathf.InverseLerp(impact,Now,elapsed));
+            float low=0,high=Old;
+            for(int i=0;i<16;i++){float mid=(low+high)*.5f;if(mid+tailOld*Mathf.SmoothStep(0,1,Mathf.InverseLerp(impact,Old,mid))<shown)low=mid;else high=mid;}
+            return (low+high)*.5f;
+        }
         static float CapturedActionDuration(Actor actor)
         {
             // Seconds: legacy foot/hand deliveries and dives have fixed lifetimes in Core.
@@ -444,7 +461,7 @@ namespace Touchline
                 case "control":return MatchSimulation.IsBodyControl(actor)?MatchSimulation.BodyControlDuration(actor.actionKind):0;
                 case "keeper-throw":return MatchSimulation.KeeperDistributionDuration;
                 case "throw":return 1.1f;
-                case "dive":return 1.2f;
+                case "dive":return MatchSimulation.KeeperDiveDuration;
                 default:return 0; // Multi-clip falls, turns and variable foot controls retain their own timing.
             }
         }
@@ -522,7 +539,7 @@ namespace Touchline
         {
             if(reaction==-1)return poseSpeed<ReceiveMaxSpeed&&MecanimClips.ContainsKey(DejectedClip)?DejectedClip:null;
             if(reaction!=2)return null;
-            if(poseSpeed>=ReceiveMaxSpeed)return poseSpeed>=ArmsOutMinSpeed&&MecanimClips.ContainsKey(ArmsOutRunClip)?ArmsOutRunClip:null;
+            if(poseSpeed>=ReceiveMaxSpeed)return poseSpeed>=ArmsOutMinSpeed?(MecanimClips.ContainsKey(ArmsOutRunClip)?ArmsOutRunClip:null):MecanimClips.ContainsKey(FistPumpClip)?WalkingCelebrationKey:null;
             return CelebrationClip(sequence);
         }
         public const int CelebrationVariants=5; // captures Rohr 02 et 03, poing, glissade, geste « Victory »

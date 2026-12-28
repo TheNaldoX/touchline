@@ -37,14 +37,14 @@ namespace Touchline.Tests
         }
         [TestCase(-1)] [TestCase(1)] public void DeflectedBallCrossingGoalLineAwardsAttackingCorner(int side)
         {
-            var impact=new Point(-48.5f,side*2.2f);keeper.previous=keeper.position=new Point(-48,side);keeper.action="dive";keeper.actionTime=1.2f;keeper.controlTime=.45f;
+            var impact=new Point(-48.5f,side*2.2f);keeper.previous=keeper.position=new Point(-48,side);keeper.action="dive";keeper.actionTime=MatchSimulation.KeeperDiveDuration;keeper.controlTime=.45f;
             sim.State.ball=new BallState{kind="loose",position=impact,previous=impact,velocity=MatchSimulation.KeeperParryVelocity(new Point(-24,side),keeper.position,impact,1,75,.5f),height=.5f,previousHeight=.5f,verticalVelocity=1.5f,lastTouch=0,lastTouchId=keeper.id,side=0};
             for(int i=0;i<30&&sim.State.phase!="corner";i++)sim.Advance(.1);
             Assert.AreEqual("corner",sim.State.phase);Assert.AreEqual(1,sim.State.restartSide);Assert.AreEqual(1,sim.State.metrics[1].corners);Assert.AreEqual(0,sim.State.score.Sum());
         }
         [Test] public void ParryDoesNotImmediatelyReturnPossessionAndResumesIdentically()
         {
-            keeper.action="dive";keeper.actionTime=.9f; // Hand extension has already developed before impact.
+            keeper.action="dive";keeper.actionTime=MatchSimulation.KeeperDiveDuration-.3f; // Hand extension has already developed before impact.
             sim.State.ball=new BallState{kind="shot",from=sim.State.actors[11].id,side=1,lastTouch=1,start=new Point(-30,2.2f),previous=new Point(-45,2.2f),position=new Point(-50,2.2f),velocity=new Point(-25,0),height=.6f,previousHeight=.6f,elapsed=1,goalAttempt=true,shotOnTarget=true,shotSide=1};sim.State.shots[1]=1;
             Assert.IsTrue((bool)typeof(MatchSimulation).GetMethod("ResolveShotContact",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(sim,null));
             Assert.AreEqual("save-parry",keeper.actionKind);Assert.Greater(keeper.controlTime,.4f);Assert.IsNull(sim.State.ball.owner);Assert.AreEqual(0,sim.State.ball.lastTouch);
@@ -52,7 +52,7 @@ namespace Touchline.Tests
         }
         [TestCase(false)] [TestCase(true)] public void AShotHeadingWideDoesNotInflateSavesOrShotsOnTarget(bool onTarget)
         {
-            keeper.action="dive";keeper.actionTime=.9f;
+            keeper.action="dive";keeper.actionTime=MatchSimulation.KeeperDiveDuration-.3f;
             sim.State.ball=new BallState{kind="shot",from=sim.State.actors[11].id,side=1,lastTouch=1,start=new Point(-30,2.2f),previous=new Point(-45,2.2f),position=new Point(-50,2.2f),velocity=new Point(-25,0),height=.6f,previousHeight=.6f,elapsed=1,goalAttempt=true,shotOnTarget=onTarget,shotSide=1};sim.State.shots[1]=1;
             Assert.IsTrue((bool)typeof(MatchSimulation).GetMethod("ResolveShotContact",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(sim,null));
             Assert.AreEqual(onTarget?1:0,sim.State.metrics[0].saves);
@@ -61,7 +61,7 @@ namespace Touchline.Tests
         }
         [Test] public void KeeperNeedsRecoveryTimeBeforeTouchingOwnReboundAgain()
         {
-            keeper.action="dive";keeper.actionTime=1;keeper.controlTime=.45f;var point=keeper.position+new Point(.2f,0);
+            keeper.action="dive";keeper.actionTime=MatchSimulation.KeeperDiveDuration-.2f;keeper.controlTime=.45f;var point=keeper.position+new Point(.2f,0);
             sim.State.ball=new BallState{kind="loose",previous=point,position=point,height=.2f,previousHeight=.2f,side=0,lastTouch=0,lastTouchId=keeper.id};
             var receive=typeof(MatchSimulation).GetMethod("ResolveReception",BindingFlags.Instance|BindingFlags.NonPublic);
             Assert.IsFalse((bool)receive.Invoke(sim,null));Assert.IsNull(sim.State.ball.owner);

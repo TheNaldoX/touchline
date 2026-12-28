@@ -40,7 +40,7 @@ namespace Touchline.Tests
                         for(int i=0;i<hz;i++)view.Render(actor,1,dt);
                         actor.action="dive";actor.actionKind=catchBall?"save-catch":"save-parry";actor.actionSequence=1;actor.actionContactTime=.18f;actor.actionTarget=new Point(1,.3f);actor.actionHeight=1.1f;
                         for(int i=0;i<=hz/2;i++){
-                            float elapsed=i*dt;actor.actionTime=1.2f-elapsed;view.Render(actor,1,dt,new Vector3(1,1.1f,.3f));
+                            float elapsed=i*dt;actor.actionTime=MatchSimulation.KeeperDiveDuration-elapsed;view.Render(actor,1,dt,new Vector3(1,1.1f,.3f));
                             if(elapsed<=actor.actionContactTime)Assert.Less(Quaternion.Angle(Finger(go).localRotation,Quaternion.identity),8,"Hand stays open until impact");
                         }
                         float curl=Quaternion.Angle(Finger(go).localRotation,Quaternion.identity);
@@ -57,7 +57,7 @@ namespace Touchline.Tests
                 var go=new GameObject("Keeper grip");try{
                     var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id="grip",heightCm=185},0,0,Color.yellow);
                     var actor=new Actor{action="dive",actionKind=trial==0?"save-catch":"save-parry",actionSequence=1,actionContactTime=.18f,actionHeight=1.1f,actionTarget=new Point(1,.3f)};
-                    float before=0;for(int frame=0;frame<=50;frame++){actor.actionTime=1.2f-frame*.01f;view.Render(actor,1,.01f,new Vector3(1,1.1f,.3f));if(frame==17)before=Quaternion.Angle(Finger(go).localRotation,Quaternion.identity);}
+                    float before=0;for(int frame=0;frame<=50;frame++){actor.actionTime=MatchSimulation.KeeperDiveDuration-frame*.01f;view.Render(actor,1,.01f,new Vector3(1,1.1f,.3f));if(frame==17)before=Quaternion.Angle(Finger(go).localRotation,Quaternion.identity);}
                     Assert.That(before,Is.LessThan(8),"Do not close the fingers before reaching the ball");
                     curls[trial]=Quaternion.Angle(Finger(go).localRotation,Quaternion.identity);
                 }finally{Object.DestroyImmediate(go);}

@@ -4,6 +4,9 @@ namespace Touchline.Core
 {
     public sealed partial class MatchSimulation
     {
+        // Plongeon : 1,2 s jusqu'au sol (comme avant) puis le temps de se relever. Le clip joue sa fin a une allure proche de la capture
+        // (avant : 2 s de clip jouees en 0,9 s, le gardien se relevait en 0,5 s).
+        public const float KeeperDiveDuration=2f,KeeperDiveGroundTime=1.2f;
         public const float KeeperHoldDuration=.35f,KeeperPlaceDuration=.65f,KeeperRiseDuration=.45f;
         bool FinishKeeperAction(Actor player)
         {

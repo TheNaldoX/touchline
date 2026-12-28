@@ -25,7 +25,7 @@ namespace Touchline.Tests
                     var actor=new Actor{slot=0,action="dive",actionKind=kind,actionSequence=1,actionContactTime=.35f,actionTarget=new Point(distance,.3f),actionHeight=height,diveSide=1};
                     var ball=new Vector3(distance,height,.3f);Vector3 last=default;float maxStep=0;
                     for(int frame=0;frame<=35;frame++){
-                        float t=frame*.01f;actor.actionTime=1.2f-t;actor.previous=actor.position;actor.position=new Point(travel*Mathf.SmoothStep(0,1,t/.35f),0);
+                        float t=frame*.01f;actor.actionTime=MatchSimulation.KeeperDiveDuration-t;actor.previous=actor.position;actor.position=new Point(travel*Mathf.SmoothStep(0,1,t/.35f),0);
                         view.Render(actor,1,.01f,ball);if(frame>0)maxStep=Mathf.Max(maxStep,Vector3.Distance(last,wrist.position));last=wrist.position;
                     }
                     float closest=100;

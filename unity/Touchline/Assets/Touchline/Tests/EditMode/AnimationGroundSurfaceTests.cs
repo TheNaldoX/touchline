@@ -43,7 +43,7 @@ namespace Touchline.Tests
                 var skin=go.GetComponentInChildren<SkinnedMeshRenderer>();var weights=skin.sharedMesh.boneWeights;
                 float lowest=100;int samples=0;
                 for(int frame=0;frame<=hz;frame++){
-                    actor.actionTime=1.2f-frame*dt;view.Render(actor,1,dt,new Vector3(side*1.1f,.22f,.42f));
+                    actor.actionTime=MatchSimulation.KeeperDiveDuration-frame*dt;view.Render(actor,1,dt,new Vector3(side*1.1f,.22f,.42f));
                     Assert.Less(go.transform.position.sqrMagnitude,.000001f,"Visual ground contact must not displace the simulated actor");
                     skin.BakeMesh(baked,true);var vertices=baked.vertices;
                     for(int v=0;v<vertices.Length;v++)if(skin.bones[weights[v].boneIndex0].name.StartsWith("upperarm01")){
@@ -68,8 +68,8 @@ namespace Touchline.Tests
                 actor.actionTarget=new Point(side*1.1f,.42f);actor.actionHeight=.22f;actor.diveSide=side;
                 var skin=go.GetComponentInChildren<SkinnedMeshRenderer>();var weights=skin.sharedMesh.boneWeights;var bones=skin.bones;
                 float lowest=float.PositiveInfinity;int samples=0;
-                for(int frame=0;frame<=2*hz;frame++){
-                    float t=frame*dt;actor.action=t<=1.2f?"dive":"idle";actor.actionTime=Mathf.Max(0,1.2f-t);
+                for(int frame=0;frame<=3*hz;frame++){
+                    float t=frame*dt;actor.action=t<=MatchSimulation.KeeperDiveDuration?"dive":"idle";actor.actionTime=Mathf.Max(0,MatchSimulation.KeeperDiveDuration-t);
                     view.Render(actor,1,dt,new Vector3(side*1.1f,.22f,.42f));
                     if(t<.6f)continue; // Recovery, after the ball contact; full-body coverage remains in the test below.
                     skin.BakeMesh(baked,true);var vertices=baked.vertices;
@@ -128,7 +128,7 @@ namespace Touchline.Tests
                 bool keeper=action=="dive"||action=="claim"||action=="place-ball"||action.StartsWith("keeper-");var view=go.AddComponent<PlayerView>();
                 view.Build(new PlayerData{id="surface-"+action,heightCm=playerHeight>0?playerHeight:keeper?185:180},0,keeper?0:9,Color.white);
                 var actor=new Actor{slot=keeper?0:9,action="idle"};for(int i=0;i<20;i++)view.Render(actor,1,.02f);
-                float duration=action=="dive"?1.2f:action=="throw"?1.1f:action=="hurt"?2:action=="tackle"?.75f:MatchSimulation.HandDistribution(action)?1.08f:action=="miscontrol"?.4f:action=="control"?.3f:action=="block"?.45f:action=="claim"?.8f:action=="place-ball"?MatchSimulation.KeeperPlaceDuration:action=="keeper-rise"?MatchSimulation.KeeperRiseDuration:action=="keeper-hold"||action=="idle"||action=="run"||action=="pivot"?3:.64f;
+                float duration=action=="dive"?MatchSimulation.KeeperDiveDuration:action=="throw"?1.1f:action=="hurt"?2:action=="tackle"?.75f:MatchSimulation.HandDistribution(action)?1.08f:action=="miscontrol"?.4f:action=="control"?.3f:action=="block"?.45f:action=="claim"?.8f:action=="place-ball"?MatchSimulation.KeeperPlaceDuration:action=="keeper-rise"?MatchSimulation.KeeperRiseDuration:action=="keeper-hold"||action=="idle"||action=="run"||action=="pivot"?3:.64f;
                 actor.action=action;actor.actionKind=action=="dive"?(parry||height>2?"save-parry":"save-catch"):action=="tackle"?MatchSimulation.StandingDuel:action=="kick"?"pass":action;
                 actor.actionSequence=1;actor.diveSide=side;actor.actionContactTime=action=="dive"?.18f:action=="tackle"?.2f:action=="header"?.12f:action=="throw"?.5f:.48f;
                 actor.actionTarget=new Point(action=="dive"?side*1.1f:action=="tackle"?side*.85f:action.StartsWith("keeper-")?-.2f:.1f,.42f);actor.actionHeight=height;

@@ -24,7 +24,7 @@ public static class KeeperSubstepScenarios
         foreach(float afterReaction in new[]{-.02f,.02f,.06f,.14f})foreach(float lateral in new[]{.2f,.6f,.85f,1.15f,1.6f})foreach(float startX in new[]{46f,47.5f,49f}){
             var sim=Create(side,period,out var keeper);var m=sim.State;int direction=-sim.Direction(side);
             keeper.previous=new Point(direction*49,0);keeper.position=new Point(direction*49,.08f);
-            keeper.action=pose<0?"idle":"dive";keeper.actionTime=pose<0?0:1.2f-pose;
+            keeper.action=pose<0?"idle":"dive";keeper.actionTime=pose<0?0:MatchSimulation.KeeperDiveDuration-pose;
             float reaction=MatchSimulation.KeeperReactionTime(Skill(sim,keeper,"gkReflexes")),elapsed=reaction+afterReaction;
             float diving=Skill(sim,keeper,"gkDiving");
             var shot=new BallState{kind="shot",side=1-side,from="unrelated",previous=new Point(direction*startX,lateral),position=new Point(direction*(startX+3),lateral),height=.4f,previousHeight=.4f,elapsed=elapsed,velocity=new Point(direction*30,0)};

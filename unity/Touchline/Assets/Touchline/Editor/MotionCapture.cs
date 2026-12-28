@@ -30,7 +30,7 @@ namespace Touchline.Editor
                 if(frame>=60){CaptureDetails();return;}
                 if(frame>0&&frame%12==0)SaveCapture("pose-"+frame.ToString("D3"));
                 frame++;float t=frame/60f;
-                for(int i=0;i<10;i++){var actor=actors[i];actor.previous=actor.position;if(i<2){float speed=i==0?1.8f:5;actor.velocity=new Point(0,speed);actor.position.z=t*speed;actor.stride=t*speed;}else actor.actionTime=i<4?.64f-Mathf.Repeat(t,.64f):i<6?1.2f-t:i==6?.8f-Mathf.Repeat(t,.8f):i==8?MatchSimulation.KeeperPlaceDuration*(1-t):i==9?MatchSimulation.KeeperRiseDuration*(1-t):.4f-Mathf.Repeat(t,.4f);var point=new Vector3(actor.position.x,.3f,actor.position.z+.45f);if(i>=8){float phase=i==8?Mathf.SmoothStep(0,1,t):1;point=new Vector3(actor.position.x,Mathf.Lerp(1.1f,.11f,phase),actor.position.z+Mathf.Lerp(.36f,.42f,phase));footballs[i].position=point;}views[i].Render(actor,1,1f/60,point);}
+                for(int i=0;i<10;i++){var actor=actors[i];actor.previous=actor.position;if(i<2){float speed=i==0?1.8f:5;actor.velocity=new Point(0,speed);actor.position.z=t*speed;actor.stride=t*speed;}else actor.actionTime=i<4?.64f-Mathf.Repeat(t,.64f):i<6?MatchSimulation.KeeperDiveDuration-t:i==6?.8f-Mathf.Repeat(t,.8f):i==8?MatchSimulation.KeeperPlaceDuration*(1-t):i==9?MatchSimulation.KeeperRiseDuration*(1-t):.4f-Mathf.Repeat(t,.4f);var point=new Vector3(actor.position.x,.3f,actor.position.z+.45f);if(i>=8){float phase=i==8?Mathf.SmoothStep(0,1,t):1;point=new Vector3(actor.position.x,Mathf.Lerp(1.1f,.11f,phase),actor.position.z+Mathf.Lerp(.36f,.42f,phase));footballs[i].position=point;}views[i].Render(actor,1,1f/60,point);}
             }catch(Exception error){SessionState.SetBool("TouchlineMotionCapture",false);Debug.LogException(error);EditorApplication.Exit(1);}
         }
         static void SaveCapture(string name){var previous=RenderTexture.active;RenderTexture.active=target;var texture=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);texture.ReadPixels(new Rect(0,0,target.width,target.height),0,0);texture.Apply();File.WriteAllBytes(Path.Combine(output,name+".png"),texture.EncodeToPNG());UnityEngine.Object.Destroy(texture);RenderTexture.active=previous;}
@@ -51,7 +51,7 @@ namespace Touchline.Editor
                 views[index].transform.rotation=Quaternion.identity;
             }
             actor.action=footwork?"run":index==3?"header":index==4?"dive":t<.3f?"control":"idle";
-            actor.actionTime=index==3?Mathf.Max(0,.64f-t):index==4?Mathf.Max(0,1.2f-t):Mathf.Max(0,.3f-t);
+            actor.actionTime=index==3?Mathf.Max(0,.64f-t):index==4?Mathf.Max(0,MatchSimulation.KeeperDiveDuration-t):Mathf.Max(0,.3f-t);
             var ball=index==3?new Vector3(.1f,2.05f,.3f+Mathf.Max(0,t-.12f)*5):index==4?new Vector3(.8f,.55f,.3f):new Vector3(.23f,.11f,.42f);
             if(footwork){actor.previous=actor.position;actor.velocity=backward?new Point(0,-2.5f):new Point(2.5f,0);actor.position+=actor.velocity*.01f;var center=new Vector3(actor.position.x,1,actor.position.z);camera.transform.position=center+new Vector3(3.1f,1.1f,4);camera.transform.LookAt(center);}
             views[index].Render(actor,1,.01f,ball);
@@ -94,7 +94,7 @@ namespace Touchline.Editor
             }
             if(label.StartsWith("dive-")){
                 int side=label.EndsWith("left")?1:-1;actor.slot=0;actor.diveSide=side;actor.actionContactTime=.18f;actor.actionKind=label.Contains("high")?"save-parry":"save-catch";
-                actor.actionTarget=new Point(side*1.1f,.3f);actor.actionHeight=label.Contains("low")?.22f:label.Contains("high")?2.2f:1.1f;actor.action=t<1.2f?"dive":"idle";actor.actionTime=Mathf.Max(0,1.2f-t);
+                actor.actionTarget=new Point(side*1.1f,.3f);actor.actionHeight=label.Contains("low")?.22f:label.Contains("high")?2.2f:1.1f;actor.action=t<MatchSimulation.KeeperDiveDuration?"dive":"idle";actor.actionTime=Mathf.Max(0,MatchSimulation.KeeperDiveDuration-t);
                 ball=new Vector3(actor.actionTarget.x,actor.actionHeight,.3f)+Vector3.forward*Mathf.Max(0,.18f-t)*6;
                 if(actor.actionKind=="save-parry"&&t>.18f)ball+=new Vector3(side*4,1,2)*(t-.18f);
             }
