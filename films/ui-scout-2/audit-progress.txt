@@ -1,0 +1,76 @@
+Joueurs suivis : 13553
+## plie-titre · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 0 · textes 29 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie : contenu 86 %
+## plie-cloud · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 0 · textes 64 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Min. » x 341–413
+
+## plie-table · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 0 · textes 60 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Min. » x 341–413
+
+## plie-radars · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 26 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-titre · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 31 · < 48 dp : 0 · textes 44 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « 34 » x 786–858
+
+deplie : contenu 90 %
+## deplie-cloud · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 21 · < 48 dp : 0 · textes 53 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## deplie-table · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 30 · < 48 dp : 0 · textes 55 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « 34 » x 786–858
+
+## deplie-radars · 2184×1968 px · échelle 2.63 · 1 unité UI = 1.00 dp · largeur logique 832 · hauteur 750
+   boutons visibles 26 · < 48 dp : 0 · textes 47 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## paysage-titre · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 25 · < 48 dp : 0 · textes 36 · < 12 sp : 35 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 10.5 sp] ex. « Remplacer Pierre-Emile Højbjerg ▾ »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×13 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Les pistes les plus proches »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Chaque radar superpose une piste (bleu) à Pierr… »
+
+paysage : contenu 85 %
+## paysage-cloud · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 21 · < 48 dp : 0 · textes 38 · < 12 sp : 38 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 10.5 sp] ex. « Remplacer Pierre-Emile Højbjerg ▾ »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×9 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Danger créé par 90 minutes »
+   petit texte ×24 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×2 [unity-text-element.unity-label 9.8 sp] ex. « Saison 2026–2027. 2777 milieux avec ces filtres… »
+
+## paysage-table · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 25 · < 48 dp : 0 · textes 52 · < 12 sp : 52 · plus petit texte 9.0 sp · coupés au bord : 1
+   petit texte ×1 [unity-text-element.unity-button 10.5 sp] ex. « Remplacer Pierre-Emile Højbjerg ▾ »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×13 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Les dix plus dangereux avec ces filtres »
+   petit texte ×27 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×9 [unity-text-element.unity-label 9.8 sp] ex. « Touchez un point pour ouvrir la fiche du joueur. »
+   coupé « 0,16 » x 1218–1290
+
+## paysage-radars · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 25 · < 48 dp : 0 · textes 36 · < 12 sp : 35 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 10.5 sp] ex. « Remplacer Pierre-Emile Højbjerg ▾ »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×13 [unity-text-element.unity-button 9.8 sp] ex. « Équipe »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Les pistes les plus proches »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Chaque radar superpose une piste (bleu) à Pierr… »
+
+## plie-fiche · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 31 · < 48 dp : 0 · textes 76 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Dernier résultat : La préparation commence »
+
+## plie-depuis-fiche · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 39 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
