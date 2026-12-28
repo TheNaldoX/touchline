@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.ClubGroupTests.InternalPurchaseIsImmediateAtTheGroupRate
+  msg: Expected: 180000 But was: 179999
+  at: at Touchline.Tests.ClubGroupTests.InternalPurchaseIsImmediateAtTheGroupRate () [0x00043] @EditMode/ClubGroupTests.cs:169
