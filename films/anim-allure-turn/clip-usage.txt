@@ -1,0 +1,22 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  (attente) Soccer Idle : 665
+  (attente) Soccer Idle Weight Shift : 219
+  (attente) Soccer Idle Look Around : 139
+  Sprint Turn : 22
+  Turn 90 : 13
+  Turn 90 (miroir) : 10
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+164	idle	(attente) Soccer Idle	0.28	243
+165	idle	(attente) Soccer Idle	0.28	243
+166	idle	(attente) Soccer Idle	0.28	243
+167	idle	(attente) Soccer Idle	0.09	243
+168	idle	(attente) Soccer Idle	0.09	243
+169	idle	(attente) Soccer Idle	0.09	243
+170	idle	(attente) Soccer Idle	0.10	243
+171	idle	(attente) Soccer Idle	0.10	243
+172	idle	(attente) Soccer Idle	0.10	243
+173	idle	(attente) Soccer Idle	0.29	244
+174	idle	(attente) Soccer Idle	0.29	247
+175	idle	(attente) Soccer Idle	0.29	252
