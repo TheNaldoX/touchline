@@ -31,6 +31,7 @@ namespace Touchline.Core
             var result=new Dictionary<string,Line>();
             foreach(var e in events){
                 if(e.kind!="goal"||string.IsNullOrEmpty(e.player))continue;
+                if(e.text!=null&&e.text.Contains("propre but"))continue;   // contre son camp : le fautif ne marque pas (e.player est dans l'autre camp)
                 if(!result.TryGetValue(e.player,out var scorer))result[e.player]=scorer=new Line();scorer.goals++;
                 if(!string.IsNullOrEmpty(e.assist)){if(!result.TryGetValue(e.assist,out var passer))result[e.assist]=passer=new Line();passer.assists++;}
             }
