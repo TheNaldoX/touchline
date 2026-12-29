@@ -12,7 +12,7 @@ namespace Touchline.Core
     {
         public static bool CloseSupportEnabled=true;
         public static float CloseSupportRange=7f;  // m : distance au porteur en deca de laquelle un soutien ne se rapproche plus
-        public static float CloseSupportPull=5f;   // m : rapprochement maximal de la destination
+        public static float CloseSupportPull=4f;   // m : rapprochement maximal de la destination
         public const int CloseSupportCount=2;      // partenaires concernes
         const float CloseSupportBackLineY=36f;     // profondeur de poste (0-100) : en dessous, ligne arriere, laissee en place
         readonly int[] closeSupport=new int[CloseSupportCount];
