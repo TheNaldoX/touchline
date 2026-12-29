@@ -2,7 +2,7 @@
 #   python commons.py search <rapport> "<recherche>" ...   liste des videos trouvees : licence, auteur, duree, taille, vignette
 #   python commons.py fetch <sources.json> <dossier>       telecharge les fichiers de sources.json dont la licence est admise
 # Licences admises : domaine public, CC0, CC BY (toutes versions). Tout le reste est refuse (CC BY-SA compris : partage a l'identique).
-import sys, os, json, re, urllib.request, urllib.parse
+import sys, os, json, re, time, urllib.request, urllib.parse, urllib.error
 API = 'https://commons.wikimedia.org/w/api.php'
 UA = {'User-Agent': 'TouchlinePoseCapture/1.0 (GitHub Actions; python-urllib)'}
 def allowed(short):
@@ -10,7 +10,13 @@ def allowed(short):
     return s in ('cc0', 'public domain', 'pd') or s.startswith('cc0') or (s.startswith('cc by ') and not s.startswith('cc by-') ) or re.fullmatch(r'cc by \d\.\d( \w+)?', s) is not None
 def call(params):
     params = dict(params, format='json', formatversion='2')
-    with urllib.request.urlopen(urllib.request.Request(API + '?' + urllib.parse.urlencode(params), headers=UA), timeout=60) as r: return json.load(r)
+    for wait in (2, 20, 60, 0):  # Commons limite le debit (429) : pause entre les appels, nouvel essai
+        time.sleep(2)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(API + '?' + urllib.parse.urlencode(params), headers=UA), timeout=60) as r: return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or not wait: raise
+            time.sleep(wait)
 def info(titles):
     out = []
     for i in range(0, len(titles), 20):
