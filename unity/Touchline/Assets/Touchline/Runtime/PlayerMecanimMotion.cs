@@ -60,6 +60,13 @@ namespace Touchline
         public static float WalkTarget(float current,float speed)=>speed<WalkBelow?1:speed>JogAbove?0:current>=.5f?1:0;
         public float WalkWeight=>walkBlend;
 
+        // Deplacement capture de la base CMU (tools/Blender/make_cmu_clips.py, liste MOVES), avec son interrupteur pour les films temoins.
+        // Virage a 90 degres en course (sujet 16, essai 51, 2,3 a 3,6 m/s) : pour un coureur a allure moyenne, la ou « Sprint Turn » (60 degres, sprint) etait etire.
+        const string RunTurnClip="Run Turn 90";
+        public static bool CmuTurnEnabled=true;
+        const float RunTurnMaxSpeed=4.5f;                   // m/s : au-dela, le virage de sprint
+        const float RunTurnMinAngle=60f;                    // deg : en dessous, le virage de sprint (60 degres) suffit
+
         // Vitesse (m/s) à laquelle le clip de course/conduite est joué à vitesse 1.
         // Vitesses naturelles des boucles (m/s), mesurées sur le modèle Touchline par
         // MecanimPrototypeFilm (recul du pied d'appui par rapport aux hanches).
@@ -124,7 +131,7 @@ namespace Touchline
             if(mecanimAnimator==null){mecanimAnimator=body.gameObject.GetComponent<Animator>();if(mecanimAnimator==null)mecanimAnimator=body.gameObject.AddComponent<Animator>();}
             mecanimAnimator.avatar=HumanoidAvatar();mecanimAnimator.applyRootMotion=false;mecanimAnimator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
             // Courbes de lacet des virages mesurées avant la création du graphe du joueur.
-            foreach(var turnClip in new[]{SprintTurnClip,Turn180Clip,Turn90Clip}){ClipYawCurve(turnClip);ClipYawCurve(turnClip+" (miroir)");}turning=false;turnSlot=-1;
+            foreach(var turnClip in new[]{SprintTurnClip,Turn180Clip,Turn90Clip,RunTurnClip}){ClipYawCurve(turnClip);ClipYawCurve(turnClip+" (miroir)");}turning=false;turnSlot=-1;
             mecanimGraph=PlayableGraph.Create("Touchline player "+PlayerId);mecanimGraph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
             var output=AnimationPlayableOutput.Create(mecanimGraph,"Body",mecanimAnimator);mecanimOutput=output;
             mecanimMixer=AnimationMixerPlayable.Create(mecanimGraph,MixerInputs);output.SetSourcePlayable(mecanimMixer);
@@ -632,7 +639,10 @@ namespace Touchline
             if(backwardBlend>SharpTurnMaxBackward||sideBlend>SharpTurnMaxSide)return false;
             string turnClip=TurnClipFor(actor.action=="run",poseSpeed,delta);
             if(turnClip==null)return false;
-            clip=(delta>=0)==(SprintTurnClipSide>0)?turnClip:turnClip+" (miroir)";
+            float clipSide=SprintTurnClipSide;
+            // Le sens du virage capture est lu sur sa courbe de lacet (+ = vers la droite).
+            if(turnClip==RunTurnClip){var yaw=ClipYawCurve(RunTurnClip);if(yaw==null)turnClip=SprintTurnClip;else clipSide=Mathf.Sign(yaw[yaw.Length-1]);}
+            clip=(delta>=0)==(clipSide>0)?turnClip:turnClip+" (miroir)";
             if(!MecanimClips.ContainsKey(clip)||ClipYawCurve(clip)==null){clip=null;return false;}
             turning=true;turnFrom=transform.eulerAngles.y;return true;
         }
@@ -643,7 +653,10 @@ namespace Touchline
         string TurnClipFor(bool running,float poseSpeed,float delta)
         {
             float angle=Mathf.Abs(delta);
-            if(poseSpeed>=SharpTurnMinSpeed)return running&&angle>=SharpTurnMinAngle&&angle<=SharpTurnMaxAngle?SprintTurnClip:null;
+            if(poseSpeed>=SharpTurnMinSpeed){
+                if(!running||angle<SharpTurnMinAngle||angle>SharpTurnMaxAngle)return null;
+                return CmuTurnEnabled&&poseSpeed<=RunTurnMaxSpeed&&angle>=RunTurnMinAngle&&MecanimClips.ContainsKey(RunTurnClip)&&MecanimClips.ContainsKey(RunTurnClip+" (miroir)")?RunTurnClip:SprintTurnClip;
+            }
             string clip=angle>=ReverseTurnMinAngle?Turn180Clip:angle>=SpotTurnMinAngle?Turn90Clip:null;
             return clip!=null&&MecanimClips.ContainsKey(clip)?clip:null;
         }

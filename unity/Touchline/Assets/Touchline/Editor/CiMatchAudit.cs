@@ -34,7 +34,7 @@ namespace Touchline.Editor
         {
             values.Clear();counts.Clear();examples.Clear();
             try{
-                string name=Arg("-touchlineFilm","audit");PlayerView.WalkEnabled=!name.Contains("sans-marche");uint seed=uint.Parse(Arg("-touchlineFilmSeed","731"));string home=Arg("-touchlineFilmHome","176"),away=Arg("-touchlineFilmAway","160");
+                string name=Arg("-touchlineFilm","audit");PlayerView.WalkEnabled=!name.Contains("sans-marche");PlayerView.CmuTurnEnabled=!name.Contains("sans-dep")&&!name.Contains("sans-virage");uint seed=uint.Parse(Arg("-touchlineFilmSeed","731"));string home=Arg("-touchlineFilmHome","176"),away=Arg("-touchlineFilmAway","160");
                 var output=Path.GetFullPath(Path.Combine("build","film",name));Directory.CreateDirectory(output);
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
                 var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
@@ -70,7 +70,13 @@ namespace Touchline.Editor
                                 if(now.y<GroundedFoot&&old.y<GroundedFoot)Value("contrôle "+pace+", pied opposé au ballon, glissement (m/s)",Vector3.ProjectOnPlane(now-old,Vector3.up).magnitude/Dt);
                                 var toe=plant==0?right:left;var toeOld=lastFeet[k*2+1-plant];Value("contrôle "+pace+", pied côté ballon, déplacement par image (m)",Vector3.Distance(toe,toeOld));}
                             for(int f=0;f<2;f++){var now=f==0?left:right;var old=lastFeet[k*2+f];if(now.y>=GroundedFoot||old.y>=GroundedFoot)continue;var d=now-old;float vertical=Mathf.Abs(d.y)/Dt;d.y=0;float slide=d.magnitude/Dt;
-                                Value("glissement, pied au sol (m/s) "+gesture,slide);if(f==low&&vertical<.3f)Value("glissement, pied d'appui (m/s) "+gesture,slide);}
+                                Value("glissement, pied au sol (m/s) "+gesture,slide);if(f==low&&vertical<.3f)Value("glissement, pied d'appui (m/s) "+gesture,slide);
+                                // Deplacements : meme mesure par geste de deplacement (arret, virage) et pour les pas chasses (plus de 70 % de la vitesse de cote, au-dessus de 0,5 m/s).
+                                if(a.action=="run"||a.action=="idle"){
+                                    var local=v.transform.InverseTransformDirection(p-lastRoot[k]);
+                                    string move=v.MecanimGestureClip!=null?Short(v.MecanimGestureClip):speed>.5f&&Mathf.Abs(local.x)>.7f*speed*Dt?"pas chassés":null;
+                                    if(move!=null){Value("glissement, pied au sol (m/s) déplacement "+move,slide);if(f==low&&vertical<.3f)Value("glissement, pied d'appui (m/s) déplacement "+move,slide);}
+                                }}
                             if((a.action=="run"||a.action=="idle")&&speed<1&&Mathf.Min(left.y,right.y)>.22f)Hit("joueur lent, deux pieds en l'air",At(k)+FormattableString.Invariant($" {Mathf.Min(left.y,right.y):0.00} m"));
                             if(Mathf.Min(left.y,right.y)<0)Hit("pied sous la pelouse",At(k));
                         }

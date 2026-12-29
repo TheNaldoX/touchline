@@ -81,7 +81,9 @@ namespace Touchline.Editor
                     // Pose neutre d'abord (contrôle de l'avatar), puis une sélection jouée à la suite.
                     {var handler=new HumanPoseHandler(avatar,view.RigRoot);var pose=new HumanPose();handler.GetHumanPose(ref pose);pose.muscles=new float[HumanTrait.MuscleCount];pose.bodyPosition=new Vector3(0,1,0);pose.bodyRotation=Quaternion.identity;handler.SetHumanPose(ref pose);for(int k=0;k<10;k++)Shoot();info.AppendLine("pose neutre frames 0-9");}
                     string[] wanted=Arg("-touchlineClips","Header Soccerball (1);Kneeing Soccerball;Kneeing Soccerball (1);Soccer Pass;Soccer Pass (miroir);Sprint Turn;Sprint Turn (miroir)").Split(';');
-                    string onlyScenario=name.Contains("fete")?"fete-marche":name.Contains("main")?"passe-droite-contact;passe-trot;demi-tour;demi-tour-arret":null;if(onlyScenario!=null)wanted=new string[0];
+                    string onlyScenario=name.Contains("fete")?"fete-marche":name.Contains("dep")?"arret-course;virage-trot-gauche;virage-trot-droite;pas-chasses":name.Contains("main")?"passe-droite-contact;passe-trot;demi-tour;demi-tour-arret":null;if(onlyScenario!=null)wanted=new string[0];
+                    // film/proto-…dep… : deplacements captures CMU (virage a 90 degres en course ; les scenarios arret-course et pas-chasses restent comme temoins des essais non gardes) ; « sans-dep » : temoin
+                    PlayerView.CmuTurnEnabled=!name.Contains("sans-dep")&&!name.Contains("sans-virage");
                     PlayerView.TurnFadeMeasured=!name.Contains("sans-main");
                     PlayerView.HandmadeClipsEnabled=!name.Contains("sans-main"); // film/proto-…main… : gestes ecrits a la main et demi-tours ; « sans-main » : temoin
                     var jointTrace=new System.Text.StringBuilder("scenario\timage\tgeste\tlacet\tbassin\tbras.G\tbras.D\tavant-bras.G\tavant-bras.D\tbuste\tcuisse.G\tcuisse.D\n"); // film/proto-…fete… : seulement le buteur qui marche
@@ -171,6 +173,16 @@ namespace Touchline.Editor
                         if(t>=.8f&&t<1.44f){Begin(a,"kick","pass",.64f,.18f,a.position+new Point(0,.42f),.11f);a.actionTime=.64f-(t-.8f);}
                         else{a.action="run";a.actionKind=null;a.actionTime=0;}
                     });
+                    // Deplacements captures CMU (film/proto-…dep…).
+                    Scenario("arret-course",3.4f,(a,t)=>{
+                        // Course a 4,2 m/s puis arret comme dans le moteur : vitesse = 2 x distance restante (soit x 0,8 par pas), variation bornee a 6,5 m/s2.
+                        float speed=t<.8f?4.2f:Mathf.Max(a.velocity.Length-6.5f*MatchSimulation.Step,a.velocity.Length*.8f);if(speed<.05f)speed=0;
+                        a.angle=0;a.velocity=Dir(0)*speed;a.action=speed>0?"run":"idle";
+                    });
+                    foreach(float turn in new[]{-90f,90f})
+                        Scenario(turn<0?"virage-trot-gauche":"virage-trot-droite",2.6f,(a,t)=>{float heading=t<1f?0:turn;a.action="run";a.angle=heading*Mathf.Deg2Rad;a.velocity=Dir(heading)*3.2f;});
+                    // Pas chasses face a +Z : 2,4 m/s vers la droite, puis vers la gauche (inversion en 0,5 s).
+                    Scenario("pas-chasses",3.6f,(a,t)=>{a.action="run";a.angle=0;a.velocity=Dir(90)*(Mathf.Clamp((1.8f-t)*4f,-1,1)*2.4f);});
                     Scenario("demi-tour",3.2f,(a,t)=>{float heading=t<1f?0:180;a.action="run";a.angle=heading*Mathf.Deg2Rad;a.velocity=Dir(heading)*(t<1f?1.6f:Mathf.Min(3.2f,.4f+(t-1f)*2.2f));});
                     Scenario("demi-tour-arret",3.2f,(a,t)=>{float heading=t<1f?0:180;a.angle=heading*Mathf.Deg2Rad;if(t<1.4f){a.action="idle";a.velocity=new Point();}else{a.action="run";a.velocity=Dir(heading)*Mathf.Min(3.2f,(t-1.4f)*2.5f);}});
                     Scenario("virage-droite",2.4f,(a,t)=>{float heading=t<1f?0:CutAngle;a.action="run";a.angle=heading*Mathf.Deg2Rad;a.velocity=Dir(heading)*RunSpeed;});
