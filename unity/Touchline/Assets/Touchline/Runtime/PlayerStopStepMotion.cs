@@ -90,8 +90,7 @@ namespace Touchline
             float speed=actor.velocity.Length;
             bool ready=DefensiveReadinessIntent(actor.intent);
             bool locomotion=actor.action=="idle"||actor.action=="run";
-            // Arret capture en cours : ses propres pas finissent l'arret, pas de pas de rassemblement en plus.
-            bool contact=actor.slot==0||context.carrying||context.contactWeight>.1f||context.reaction!=0||runStopping;
+            bool contact=actor.slot==0||context.carrying||context.contactWeight>.1f||context.reaction!=0;
             if(reset||!locomotion||contact){stoppingSteps.Cancel();movedBeforeStop=!reset&&locomotion&&speed>.35f;return;}
             // Readiness plants both feet at .25m/s. Capture the outgoing
             // support on that same crossing, before its unconditional IK snap.

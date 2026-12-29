@@ -81,9 +81,9 @@ namespace Touchline.Editor
                     // Pose neutre d'abord (contrôle de l'avatar), puis une sélection jouée à la suite.
                     {var handler=new HumanPoseHandler(avatar,view.RigRoot);var pose=new HumanPose();handler.GetHumanPose(ref pose);pose.muscles=new float[HumanTrait.MuscleCount];pose.bodyPosition=new Vector3(0,1,0);pose.bodyRotation=Quaternion.identity;handler.SetHumanPose(ref pose);for(int k=0;k<10;k++)Shoot();info.AppendLine("pose neutre frames 0-9");}
                     string[] wanted=Arg("-touchlineClips","Header Soccerball (1);Kneeing Soccerball;Kneeing Soccerball (1);Soccer Pass;Soccer Pass (miroir);Sprint Turn;Sprint Turn (miroir)").Split(';');
-                    string onlyScenario=name.Contains("fete")?"fete-marche":name.Contains("dep-arret")?"arret-course":name.Contains("dep")?"arret-course;virage-trot-gauche;virage-trot-droite;pas-chasses":name.Contains("main")?"passe-droite-contact;passe-trot;demi-tour;demi-tour-arret":null;if(onlyScenario!=null)wanted=new string[0];
-                    // film/proto-…dep… : deplacements captures CMU (arret de course, virage a 90 degres ; le scenario pas-chasses reste pour un essai futur) ; « sans-dep » : temoin
-                    PlayerView.CmuStopEnabled=!name.Contains("sans-dep")&&!name.Contains("sans-arret");PlayerView.CmuTurnEnabled=!name.Contains("sans-dep")&&!name.Contains("sans-virage");
+                    string onlyScenario=name.Contains("fete")?"fete-marche":name.Contains("dep")?"arret-course;virage-trot-gauche;virage-trot-droite;pas-chasses":name.Contains("main")?"passe-droite-contact;passe-trot;demi-tour;demi-tour-arret":null;if(onlyScenario!=null)wanted=new string[0];
+                    // film/proto-…dep… : deplacements captures CMU (virage a 90 degres en course ; les scenarios arret-course et pas-chasses restent comme temoins des essais non gardes) ; « sans-dep » : temoin
+                    PlayerView.CmuTurnEnabled=!name.Contains("sans-dep")&&!name.Contains("sans-virage");
                     PlayerView.TurnFadeMeasured=!name.Contains("sans-main");
                     PlayerView.HandmadeClipsEnabled=!name.Contains("sans-main"); // film/proto-…main… : gestes ecrits a la main et demi-tours ; « sans-main » : temoin
                     var jointTrace=new System.Text.StringBuilder("scenario\timage\tgeste\tlacet\tbassin\tbras.G\tbras.D\tavant-bras.G\tavant-bras.D\tbuste\tcuisse.G\tcuisse.D\n"); // film/proto-…fete… : seulement le buteur qui marche

@@ -15,10 +15,10 @@ CLIPS = [
     ('Shot Instep E', '011/11_01.bvh', 'RightToeBase', .9, 1.0),
 ]
 # Deplacements : nom du clip, fichier, premiere et derniere image de la capture (indice BVH, 120 par seconde ; l'indice 0 est la pose en T).
-# Run Stop : course a 4,2 m/s puis arret en petits pas (2 s) et debout. Run Turn 90 : virage de 90 degres a gauche en course (2,3 a 3,6 m/s).
-# Essaye puis retire : un cycle de pas chasses, ('Shuffle Strafe', '078/78_30.bvh', 198, 246), voir docs/ANIMATION.md.
+# Run Turn 90 : virage de 90 degres a gauche en course (2,3 a 3,6 m/s).
+# Essaye puis retire : un arret de course, ('Run Stop', '104/104_56.bvh', 24, 288), voir docs/ANIMATION.md.
+# Essaye puis retire aussi : un cycle de pas chasses, ('Shuffle Strafe', '078/78_30.bvh', 198, 246), voir docs/ANIMATION.md.
 MOVES = [
-    ('Run Stop', '104/104_56.bvh', 24, 288),
     ('Run Turn 90', '016/16_51.bvh', 12, 174),
 ]
 import math
