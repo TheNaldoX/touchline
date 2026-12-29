@@ -1,0 +1,120 @@
+Start importing Assets/Touchline/Resources/UI/TouchlineErgo.uss using Guid(d6c8678ec7754e69b54e203c5bc7a037) (ScriptedImporter)Unknown pseudo class "empty" in StyleSheet 
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Debug:LogWarningFormat (UnityEngine.Object,string,object[])
+UnityEngine.UIElements.StyleComplexSelector:CachePseudoStateMasks (UnityEngine.UIElements.StyleSheet) (at /home/bokken/build/output/unity/unity/Modules/UIElements/Core/StyleSheets/StyleComplexSelector.cs:139)
+UnityEngine.UIElements.StyleSheet:SetupReferences () (at /home/bokken/build/output/unity/unity/Modules/UIElements/Core/StyleSheets/StyleSheet.cs:340)
+UnityEngine.UIElements.StyleSheet:SetRules (UnityEngine.UIElements.StyleRule[]) (at /home/bokken/build/output/unity/unity/Modules/UIElements/Core/StyleSheets/StyleSheet.cs:290)
+UnityEngine.UIElements.StyleSheets.StyleSheetBuilder:BuildTo (UnityEngine.UIElements.StyleSheet) (at /home/bokken/build/output/unity/unity/Modules/UIElements/Core/StyleSheets/StyleSheetBuilder.cs:222)
+UnityEditor.UIElements.StyleSheets.StyleSheetImporterImpl:ImportParserStyleSheet (UnityEngine.UIElements.StyleSheet,ExCSS.Stylesheet,System.Collections.Generic.List`1<ExCSS.TokenizerError>) (at /home/bokken/build/output/unity/unity/Editor/Mono/UIElements/StyleSheets/StyleSheetImporterImpl.cs:1088)
+UnityEditor.UIElements.StyleSheets.StyleSheetImporterImpl:Import (UnityEngine.UIElements.StyleSheet,string) (at /home/bokken/build/output/unity/unity/Editor/Mono/UIElements/StyleSheets/StyleSheetImporterImpl.cs:1039)
+UnityEditor.UIElements.StyleSheets.StyleSheetImporter:OnImportAsset (UnityEditor.AssetImporters.AssetImportContext) (at /home/bokken/build/output/unity/unity/Editor/Mono/UIElements/StyleSheets/StyleSheetImporter.cs:79)
+UnityEditor.AssetImporters.ScriptedImporter:GenerateAssetData (UnityEditor.AssetImporters.AssetImportContext) (at /home/bokken/build/output/unity/unity/Modules/AssetPipelineEditor/Public/ScriptedImporter.cs:25)
+
+(Filename: /home/bokken/build/output/unity/unity/Modules/UIElements/Core/StyleSheets/StyleComplexSelector.cs Line: 139)
+
+ -> (artifact id: '166b14b1f9de6118c9695b1a056a3757') in 0.013586318 seconds
+Start importing Assets/Touchline/Resources/UI/Touchline.uss using Guid(e73b854c65688404385629a655be05a9) (ScriptedImporter)Assets/Touchline/Resources/UI/Touchline.uss (line 486): warning: Unknown property 'box-sizing' (did you mean 'flex-shrink'?)
+    box-sizing: border-box
+Assets/Touchline/Resources/UI/Touchline.uss (line 1314): warning: Unknown property 'border-style' (did you mean 'border-color'?)
+    border-style: solid
+ -> (artifact id: 'e899d3a4bc29653182a7c420a0e02b0c') in 0.172518856 seconds
+Start importing Assets/Touchline/Resources/UI/TouchlineTheme.uss using Guid(5bb77f804c434d56985e51c1f7c8b16b) (ScriptedImporter) -> (artifact id: '4321c51a9732dd8b59d108ec47f3dac7') in 0.049506628 seconds
+Start importing Assets/Touchline/Resources/UI/MatchDay.uss using Guid(5e84189d851a474d93e628242caf4667) (ScriptedImporter) -> (artifact id: 'f5790f27b6db86ba54f2cbdb1204b3d1') in 0.011622204 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(5ccad200770d28a8caf73afa5c5b41fd) (NativeFormatImporter) -> (artifact id: '80c8dfd79583d92432236e03c97b30f9') in 0.001283951 seconds
+Start importing Assets/UniversalRenderPipelineGlobalSettings.asset using Guid(5ccad200770d28a8caf73afa5c5b41fd) (NativeFormatImporter) -> (artifact id: '80c8dfd79583d92432236e03c97b30f9') in 0.001069172 seconds
+URP Global Settings Asset has been created for you. If you want to modify it, go to Project Settings > Graphics > URP Global Settings Asset
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:LogWarning (object)
+UnityEngine.Rendering.RenderPipelineGlobalSettingsUtils:TryEnsure<UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings, UnityEngine.Rendering.Universal.UniversalRenderPipeline> (UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings&,string,bool,System.Exception&) (at ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs:126)
+UnityEngine.Rendering.RenderPipelineGlobalSettingsUtils:TryEnsure<UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings, UnityEngine.Rendering.Universal.UniversalRenderPipeline> (UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings&,string,bool) (at ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs:90)
+UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings:Ensure (bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@37583deabdbe/Runtime/UniversalRenderPipelineGlobalSettings.cs:284)
+UnityEditor.Rendering.Universal.UniversalRenderPipelineGlobalSettingsPostprocessor:OnPostprocessAllAssets (string[],string[],string[],string[],bool) (at ./Library/PackageCache/com.unity.render-pipelines.universal@37583deabdbe/Editor/AssetPostProcessors/UniversalRenderPipelineGlobalSettingsPostprocessor.cs:14)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+UnityEditor.AssetPostprocessingInternal:InvokeMethod (System.Reflection.MethodInfo,object[]) (at /home/bokken/build/output/unity/unity/Editor/Mono/AssetPostprocessor.cs:1168)
+UnityEditor.AssetPostprocessingInternal:PostprocessAllAssets (string[],string[],string[],string[],string[],bool) (at /home/bokken/build/output/unity/unity/Editor/Mono/AssetPostprocessor.cs:395)
+
+(Filename: ./Library/PackageCache/com.unity.render-pipelines.core@21d6c4fca829/Runtime/RenderPipeline/RenderPipelineGlobalSettingsUtils.cs Line: 126)
+
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=ab0743fb6812ea1c29e21d811e456ce4): Total: 80.365 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	Summary:
+		Imports: total=540 (actual=528, local cache=12, cache server=0)
+		Asset DB Process Time: managed=445 ms, native=50558 ms
+		Asset DB Callback time: managed=304 ms, native=13658 ms
+		Scripting: domain reloads=1, domain reload time=723 ms, compile time=14612 ms, other=29 ms
+		Project Asset Count: scripts=742, non-scripts=2893
+		Asset File Changes: new=55, changed=804, moved=0, deleted=2
+		Scan Filter Count: 1
+	InvokeCustomDependenciesCallbacks: 0.008ms
+	InvokePackagesCallback: 13542.510ms
+	ApplyChangesToAssetFolders: 0.492ms
+	Scan: 1318.317ms
+	OnSourceAssetsModified: 2.425ms
+	CategorizeAssetsWithTransientArtifact: 16.988ms
+	ProcessAssetsWithTransientArtifactChanges: 55.598ms
+	UnregisterDeletedAssets: 0.002ms
+	CategorizeAssets: 87.104ms
+	ImportOutOfDateAssets: 49451.520ms (-12065.750ms without children)
+		ImportManagerImport: 46893.298ms (473.672ms without children)
+			ImportInProcess: 46415.465ms
+			UpdateCategorizedAssets: 4.161ms
+		CompileScripts: 14612.082ms
+		ReloadNativeAssets: 7.748ms
+		UnloadImportedAssets: 0.993ms
+		ReloadImportedAssets: 0.377ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.566ms
+		InitializingProgressBar: 0.014ms
+		PostProcessAllAssetNotificationsAddChangedAssets: 0.001ms
+		OnDemandSchedulerStart: 1.190ms
+	PostProcessAllAssets: 607.969ms
+	Hotreload: 3.379ms
+	GatherAllCurrentPrimaryArtifactRevisions: 0.711ms
+	UnloadStreamsBegin: 4.300ms
+	PersistCurrentRevisions: 0.769ms
+	UnloadStreamsEnd: 0.153ms
+	GenerateScriptTypeHashes: 2.735ms
+	Untracked: 15273.076ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 0.122ms
+Initializing Unity extensions:
+UpdateMenuTitleForLanguage: 10
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-Touchline Unity
+[Licensing::Client] Successfully resolved entitlement details
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 4237 unused Assets / (6.1 MB). Loaded Objects now: 4967.
+Memory consumption went from 155.0 MB to 148.9 MB.
+Total: 23.885783 ms (FindLiveObjects: 0.527956 ms CreateObjectMapping: 0.261359 ms MarkObjects: 19.001000 ms  DeleteObjects: 4.094757 ms)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4967.
+Memory consumption went from 146.9 MB to 146.9 MB.
+Total: 16.415420 ms (FindLiveObjects: 0.211996 ms CreateObjectMapping: 0.098076 ms MarkObjects: 16.096155 ms  DeleteObjects: 0.008503 ms)
+
+TL_SSAO quality=1 available=True active=False
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at /home/bokken/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:35)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+Touchline.BroadcastGrade:Apply () (at Assets/Touchline/Runtime/BroadcastGrade.cs:108)
+Touchline.BroadcastGrade:Attach (UnityEngine.Transform,UnityEngine.Camera,bool) (at Assets/Touchline/Runtime/BroadcastGrade.cs:59)
+Touchline.MatchArena/<InitializeSteps>d__100:MoveNext () (at Assets/Touchline/Runtime/MatchArena.cs:118)
+Touchline.MatchArena:Initialize (Touchline.Core.Database,Touchline.Core.MatchSimulation) (at Assets/Touchline/Runtime/MatchArena.cs:54)
+Touchline.Editor.CiMatchFilm:Run () (at Assets/Touchline/Editor/CiMatchFilm.cs:192)
+
+(Filename: Assets/Touchline/Runtime/BroadcastGrade.cs Line: 108)
+
