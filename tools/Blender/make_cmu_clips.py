@@ -64,6 +64,15 @@ for name, rel, first, last in MOVES:
         d = world('Hips', f + 12) - world('Hips', f); d.z = 0; s = side(f)
         rows.append('%.2f/%.2f/%.0f' % (d.length * 10, d.dot(s) * 10, math.degrees(math.atan2(s0.x * s.y - s0.y * s.x, s0.dot(s)))))
     print('CMU %s : %s indices %d a %d, duree %.3f s ; vitesse/vers la droite/lacet par 0,1 s : %s' % (name, rel, first, last, (last - first) / FPS, ' '.join(rows)))
+    # Pose de reference du fichier : Blender ecrit comme pose par defaut celle de l'image courante, et Unity en tire l'avatar du clip (taille, sens des pieds).
+    # Avec une pose flechie (fin du cycle de pas chasses), le bassin sortait 15 cm trop haut et les pieds pointes vers le sol (films proto-dep1 et 2).
+    # On exporte donc depuis l'image 1 (pose en T de la conversion), remontee pour que ses chevilles soient a la hauteur d'un pied pose de l'extrait.
+    ankle = min(min(world('LeftFoot', f).z, world('RightFoot', f).z) for f in range(scene.frame_start, scene.frame_end + 1, 3))
+    scene.frame_set(1); rest = min(world('LeftFoot', 1).z, world('RightFoot', 1).z)
+    hip.matrix = inv @ mathutils.Matrix.Translation((0, 0, ankle - rest)) @ arm.matrix_world @ hip.matrix; hip.keyframe_insert('location', frame=1)
+    bpy.context.view_layer.update()
+    print('CMU %s : pose de reference image 1, bassin %.2f m, chevilles %.2f m (extrait : cheville posee %.2f m)' % (name, (arm.matrix_world @ hip.head).z,
+          min((arm.matrix_world @ arm.pose.bones[b].head).z for b in ('LeftFoot', 'RightFoot')), ankle))
     export(arm, name)
 for name, rel, bone, before, after in CLIPS:
     bpy.ops.wm.read_factory_settings(use_empty=True)

@@ -20,7 +20,7 @@ namespace Touchline.Editor
         static readonly string[] OneShotKeywords={"stop","turn","strike","kick","pass","shot","chip","header","tackle","trip","catch","save","throw","scoop","place","receive","victory","celebrat","defeat","pump"};
 
         // À incrémenter quand les réglages changent : Unity réimporte alors les clips.
-        public override uint GetVersion()=>9;
+        public override uint GetVersion()=>10;
 
         // Meme import pour les cycles tires de la base CMU (tools/Blender/make_walk.py), ranges a part pour leur licence.
         const string CmuFolder="Assets/Touchline/Resources/Animations/CMU/";
