@@ -92,7 +92,7 @@ namespace Touchline.Tests
                     }
                 }
             }finally{Object.DestroyImmediate(root);}
-            Assert.Fail(text.ToString());
+            TestContext.Out.WriteLine(text.ToString());Assert.Fail("diagnostic");
         }
     }
 }
