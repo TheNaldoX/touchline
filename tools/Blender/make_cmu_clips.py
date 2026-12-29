@@ -22,6 +22,7 @@ MOVES = [
     ('Run Turn 90', '016/16_51.bvh', 12, 174),
     ('Shuffle Strafe', '078/78_30.bvh', 198, 246),
 ]
+import math
 def load(rel, name):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene; scene.render.fps = FPS
@@ -41,8 +42,23 @@ for name, rel, first, last in MOVES:
         scene.frame_set(f); return (arm.matrix_world @ arm.pose.bones[b].head).copy()
     def side(f):  # vecteur unitaire horizontal vers la droite du sujet
         v = world('RightUpLeg', f) - world('LeftUpLeg', f); v.z = 0; return v.normalized()
+    # Cap : la capture est tournee autour de la verticale pour que le sujet regarde vers l'avant (-Y de Blender, +Z d'Unity) a la premiere image.
+    # Unity garde alors l'orientation d'origine du clip (MixamoImportSettings) : son reglage par defaut redresse le corps de la premiere image,
+    # et un coureur penche en avant ou un defenseur flechi se retrouvait bascule en arriere, pieds en l'air (film proto-dep1).
+    import mathutils
+    hip = arm.pose.bones['Hips']; frames = list(range(scene.frame_start, scene.frame_end + 1)); mats = []
+    for f in frames: scene.frame_set(f); mats.append(arm.matrix_world @ hip.matrix)
+    scene.frame_set(scene.frame_start); r0 = side(scene.frame_start); facing = mathutils.Vector((0, 0, 1)).cross(r0)
+    turn = mathutils.Matrix.Rotation(-math.atan2(facing.x, -facing.y), 4, 'Z')
+    inv = arm.matrix_world.inverted()
+    for f, m in zip(frames, mats):
+        scene.frame_set(f); hip.matrix = inv @ turn @ m
+        hip.keyframe_insert('location', frame=f); hip.keyframe_insert('rotation_euler', frame=f)
+    scene.frame_set(scene.frame_start); r1 = side(scene.frame_start); f1 = mathutils.Vector((0, 0, 1)).cross(r1)
+    lean = lambda f: math.degrees((world('Neck', f) - world('Hips', f)).angle(mathutils.Vector((0, 0, 1))))
+    print('CMU %s : regard a la premiere image (%.2f, %.2f) attendu (0, -1) ; buste penche de %.0f deg au debut, %.0f a la fin ; pied le plus bas %.3f m'
+          % (name, f1.x, f1.y, lean(scene.frame_start), lean(scene.frame_end), min(min(world('LeftToeBase', f).z, world('RightToeBase', f).z) for f in range(scene.frame_start, scene.frame_end + 1, 6))))
     # vitesse du bassin tous les 0,1 s (m/s), sa composante vers la droite du sujet, et lacet du bassin depuis le debut (deg, + = vers la gauche du sujet)
-    import math
     s0 = side(scene.frame_start); rows = []
     for f in range(scene.frame_start, scene.frame_end - 11, 12):
         d = world('Hips', f + 12) - world('Hips', f); d.z = 0; s = side(f)

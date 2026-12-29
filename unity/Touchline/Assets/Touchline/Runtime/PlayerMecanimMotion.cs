@@ -68,11 +68,11 @@ namespace Touchline
         // m/s, vitesse du bassin de la capture tous les 0,1 s (mesure du convertisseur, rendue decroissante).
         static readonly float[] RunStopSpeeds={3.83f,3.83f,3.83f,3.35f,3.07f,3.07f,2.57f,2.46f,2.36f,1.59f,1.37f,1.37f,1.11f,.77f,.55f,.40f,.27f,.13f,.07f,.01f,0f};
         const float RunStopTableStep=.1f;                   // s entre deux valeurs de RunStopSpeeds
-        const float RunStopMinSpeed=1.2f,RunStopMaxSpeed=4.4f; // m/s : allure du joueur au declenchement
-        const float RunStopBrake=2.5f;                      // m/s2 : freinage (lisse) qui declenche le geste ; un changement d'allure de placement freine a 1,5
+        const float RunStopMinSpeed=2.2f,RunStopMaxSpeed=4.4f; // m/s : allure du joueur au declenchement (a 1,2 m/s le geste occupait 12 % des images d'un match)
+        const float RunStopBrake=3.5f;                      // m/s2 : freinage (lisse) qui declenche le geste ; un changement d'allure de placement freine a 1,5
         const float RunStopBrakeSmoothing=12f;              // 1/s : lissage du freinage mesure d'une image a la suivante
         const float RunStopRestart=.4f;                     // m/s repris au-dessus de la vitesse la plus basse atteinte : le joueur repart, le geste s'efface
-        const float RunStopMinRate=.6f,RunStopMaxRate=2.2f; // cadence de lecture du clip, bornee, pendant le freinage
+        const float RunStopMinRate=.6f,RunStopMaxRate=2.6f; // cadence de lecture du clip, bornee, pendant le freinage
         const float RunStopFadeIn=.2f;                      // s : entree plus longue qu'un geste de ballon (deux foulees a raccorder)
         const float RunStopMaxSideways=.3f;                 // part de course arriere ou de cote toleree au declenchement
         bool runStopping;string runStopKey;float runStopTime,runStopBrake,runStopLastSpeed,runStopLowest;
