@@ -1,6 +1,6 @@
-compile=skipped
-tests=non lancés
+compile=success
+tests=success (total="3690" passed="3658" failed="0" )
 cache_exact_hit=false
-duree_s=147
-commit=fac4566
+duree_s=3249
+commit=e34fccf
 erreurs_cs=0
