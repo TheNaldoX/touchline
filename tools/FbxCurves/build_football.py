@@ -104,14 +104,14 @@ def pass_stand():
     # appui : le bassin passe au-dessus du pied gauche et avance un peu, genou d'appui flechi ; retour a l'attente en fin de clip
     w = smoothstep(k / 3.0) * (1 - smoothstep((k - 12) / 8.0))
     T = c.T[h].copy(); side = np.sign(ref[lf, 0, 0] - hip0[0])
-    T[:, 0] += side * 7.0 * w; T[:, 2] += 5.0 * w; T[:, 1] -= 3.5 * w; c.write_curves("Hips", "T", T)
+    T[:, 0] += side * 9.0 * w; T[:, 2] += 8.0 * w; T[:, 1] -= 4.5 * w; c.write_curves("Hips", "T", T)
     env = bump(k, kc - 6, kc + 7)
-    add_world_rot(c, "Hips", yaw(-side * 12 * env)); add_world_rot(c, "Spine", yaw(side * 8 * env) * pitch(3 * env)); add_world_rot(c, "Spine2", yaw(side * 6 * env))
+    add_world_rot(c, "Hips", yaw(-side * 16 * env)); add_world_rot(c, "Spine", yaw(side * 11 * env) * pitch(5 * env)); add_world_rot(c, "Spine2", yaw(side * 6 * env))
     add_world_rot(c, "Neck", pitch(12 * bump(k, -4, kc + 6))); add_world_rot(c, "Head", pitch(8 * bump(k, -4, kc + 6)))
-    add_world_rot(c, "LeftArm", pitch(-14 * env) * roll(-side * 8 * env)); add_world_rot(c, "RightArm", pitch(10 * env) * roll(side * 6 * env))
+    add_world_rot(c, "LeftArm", pitch(-22 * env) * roll(-side * 12 * env)); add_world_rot(c, "RightArm", pitch(16 * env) * roll(side * 10 * env))
     # pied droit : armé court, contact au ras du sol devant le pied d'appui, accompagnement bas, repose a sa place
     inward = side * 9.0    # vers l'axe du corps
-    keys = {0: a0, 3: a0 + np.array([inward * .3, 13.0, -27.0]), kc: a0 + np.array([inward, 3.0, 16.0]), kc + 3: a0 + np.array([inward * .9, 13.0, 38.0]),
+    keys = {0: a0, 3: a0 + np.array([inward * .3, 17.0, -34.0]), kc: a0 + np.array([inward, 3.0, 18.0]), kc + 3: a0 + np.array([inward * .9, 14.0, 44.0]),
             kc + 8: a0 + np.array([inward * .2, 4.0, 6.0]), kc + 11: a0}
     ks = sorted(keys); spline = CubicSpline(ks, np.stack([keys[j] for j in ks]), axis=0, bc_type="clamped")
     frames = list(range(0, kc + 12)); target = [spline(j) if j <= kc + 11 else a0 for j in frames]
