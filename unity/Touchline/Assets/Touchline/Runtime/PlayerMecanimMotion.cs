@@ -140,11 +140,6 @@ namespace Touchline
         public static bool CmuTurnEnabled=true;
         const float RunTurnMaxSpeed=4.5f;                   // m/s : au-dela, le virage de sprint
         const float RunTurnMinAngle=60f;                    // deg : en dessous, le virage de sprint (60 degres) suffit
-        // Pas chasses (sujet 78, essai 30) : un cycle de deplacement lateral vers la gauche, miroir vers la droite.
-        const string ShuffleClip="Shuffle Strafe";
-        public static bool CmuShuffleEnabled=true;
-        const float ShuffleNaturalSpeed=2.6f;               // m/s, mesuree sur le cycle
-        bool cmuShuffle;
 
         // Vitesse (m/s) à laquelle le clip de course/conduite est joué à vitesse 1.
         // Vitesses naturelles des boucles (m/s), mesurées sur le modèle Touchline par
@@ -226,8 +221,7 @@ namespace Touchline
             jogSlowPlayable=Loop(JogSlowClip,JogClip);jogFastPlayable=Loop(JogFastClip,JogClip);runSlowPlayable=Loop(RunSlowClip,RunClip);runFastPlayable=Loop(RunFastClip,RunClip);
             mecanimGraph.Connect(jogSlowPlayable,0,mecanimMixer,JogSlowInput);mecanimGraph.Connect(jogFastPlayable,0,mecanimMixer,JogFastInput);mecanimGraph.Connect(runSlowPlayable,0,mecanimMixer,RunSlowInput);mecanimGraph.Connect(runFastPlayable,0,mecanimMixer,RunFastInput);
             walkPlayable=Loop(WalkClip,JogClip);mecanimGraph.Connect(walkPlayable,0,mecanimMixer,WalkInput);
-            cmuShuffle=CmuShuffleEnabled&&MecanimClips.ContainsKey(ShuffleClip)&&MecanimClips.ContainsKey(ShuffleClip+" (miroir)");
-            strafeLeftPlayable=Loop(cmuShuffle?ShuffleClip:StrafeLeftClip,JogClip);strafeRightPlayable=Loop(cmuShuffle?ShuffleClip+" (miroir)":StrafeRightClip,JogClip);mecanimGraph.Connect(strafeLeftPlayable,0,mecanimMixer,StrafeLeftInput);mecanimGraph.Connect(strafeRightPlayable,0,mecanimMixer,StrafeRightInput);
+            strafeLeftPlayable=Loop(StrafeLeftClip,JogClip);strafeRightPlayable=Loop(StrafeRightClip,JogClip);mecanimGraph.Connect(strafeLeftPlayable,0,mecanimMixer,StrafeLeftInput);mecanimGraph.Connect(strafeRightPlayable,0,mecanimMixer,StrafeRightInput);
             for(int i=0;i<2;i++){actionWeights[i]=0;actionLive[i]=false;}activeAction=-1;mecanimActionKey=null;mecanimActionSequence=-1;
             return true;
         }
@@ -376,7 +370,7 @@ namespace Touchline
             float jogRate=Rate(JogNaturalSpeed),runRate=Rate(RunNaturalSpeed);
             jogSlowPlayable.SetSpeed(VariantRate(JogSlowClip,jogRate,JogSlowFactor));jogFastPlayable.SetSpeed(VariantRate(JogFastClip,jogRate,JogFastFactor));
             runSlowPlayable.SetSpeed(VariantRate(RunSlowClip,runRate,RunSlowFactor));runFastPlayable.SetSpeed(VariantRate(RunFastClip,runRate,RunFastFactor));
-            jogBackPlayable.SetSpeed(Rate(JogBackNaturalSpeed));runBackPlayable.SetSpeed(Rate(RunBackNaturalSpeed));strafeLeftPlayable.SetSpeed(Rate(cmuShuffle?ShuffleNaturalSpeed:StrafeLeftNaturalSpeed));strafeRightPlayable.SetSpeed(Rate(cmuShuffle?ShuffleNaturalSpeed:StrafeRightNaturalSpeed));
+            jogBackPlayable.SetSpeed(Rate(JogBackNaturalSpeed));runBackPlayable.SetSpeed(Rate(RunBackNaturalSpeed));strafeLeftPlayable.SetSpeed(Rate(StrafeLeftNaturalSpeed));strafeRightPlayable.SetSpeed(Rate(StrafeRightNaturalSpeed));
             // Direction de course par rapport au regard : avant, arrière (repli) ou de côté
             // (pas chassés d'un défenseur qui reste face au jeu). Poids = cos² / sin².
             var travel=transform.InverseTransformDirection(new Vector3(poseVelocity.x,0,poseVelocity.z));travel.y=0;
@@ -413,7 +407,7 @@ namespace Touchline
             if(acting&&(key!=mecanimActionKey||!turnGesture&&!stopGesture&&actor.actionSequence!=mecanimActionSequence)){
                 int slot=activeAction<0?0:1-activeAction;
                 if(actionPlayables[slot].IsValid()){mecanimGraph.Disconnect(mecanimMixer,ActionInput+slot);actionPlayables[slot].Destroy();}
-                var clip=MecanimClips[clipName];actionPlayables[slot]=AnimationClipPlayable.Create(mecanimGraph,clip);actionPlayables[slot].SetApplyFootIK(true);
+                var clip=MecanimClips[clipName];actionPlayables[slot]=AnimationClipPlayable.Create(mecanimGraph,clip);actionPlayables[slot].SetApplyFootIK(!stopGesture); // arret capture : l'IK des pieds d'Unity pointait son pied gauche vers le sol (-56 degres contre -23 sans IK)
                 mecanimGraph.Connect(actionPlayables[slot],0,mecanimMixer,ActionInput+slot);actionLive[slot]=true;if(activeAction>=0)actionLive[activeAction]=false;
                 actionNames[slot]=clipName;activeAction=slot;mecanimActionKey=key;mecanimActionSequence=actor.actionSequence;mecanimActionElapsed=0;
                 mecanimActionContact=(ClipContact.TryGetValue(clipName,out var c)?c:clip.length*.4f)-simContact;

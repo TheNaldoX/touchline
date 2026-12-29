@@ -16,11 +16,10 @@ CLIPS = [
 ]
 # Deplacements : nom du clip, fichier, premiere et derniere image de la capture (indice BVH, 120 par seconde ; l'indice 0 est la pose en T).
 # Run Stop : course a 4,2 m/s puis arret en petits pas (2 s) et debout. Run Turn 90 : virage de 90 degres a gauche en course (2,3 a 3,6 m/s).
-# Shuffle Strafe : un cycle de pas chasses (pieds ecartes -> serres -> ecartes) d'un deplacement defensif lateral.
+# Essaye puis retire : un cycle de pas chasses, ('Shuffle Strafe', '078/78_30.bvh', 198, 246), voir docs/ANIMATION.md.
 MOVES = [
     ('Run Stop', '104/104_56.bvh', 24, 288),
     ('Run Turn 90', '016/16_51.bvh', 12, 174),
-    ('Shuffle Strafe', '078/78_30.bvh', 198, 246),
 ]
 import math
 def load(rel, name):

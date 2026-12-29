@@ -13,14 +13,14 @@ namespace Touchline.Editor
         const string Folder="Assets/Touchline/Resources/Animations/Mixamo/";
         static readonly string[] LoopKeywords={"idle","walk","jog","run","strafe","backward","sidestep","dribble","sprint"};
         // Clips doublés en version miroir (gauche/droite) : « <nom> (miroir) ».
-        static readonly string[] MirroredClips={"Goalkeeper Diving Save","Goalkeeper Diving Save (1)","Sprint Turn","Soccer Pass","Strike Forward Jog","Chip","Turn 180","Turn 90","Shot Instep A","Shot Instep B","Shot Instep C","Shot Instep D","Shot Instep E","Pass Jog","Run Stop","Run Turn 90","Shuffle Strafe"};
+        static readonly string[] MirroredClips={"Goalkeeper Diving Save","Goalkeeper Diving Save (1)","Sprint Turn","Soccer Pass","Strike Forward Jog","Chip","Turn 180","Turn 90","Shot Instep A","Shot Instep B","Shot Instep C","Shot Instep D","Shot Instep E","Pass Jog","Run Stop","Run Turn 90"};
         // Clips dont l'orientation d'origine est gardee : le reglage par defaut (orientation du corps) redresse la pose de la premiere image, et un
         // coureur penche ou un defenseur flechi se retrouvait bascule en arriere. Leur cap est mis vers l'avant par tools/Blender/make_cmu_clips.py.
-        static readonly string[] OriginalOrientationClips={"Run Stop","Run Turn 90","Shuffle Strafe"};
+        static readonly string[] OriginalOrientationClips={"Run Stop","Run Turn 90"};
         static readonly string[] OneShotKeywords={"stop","turn","strike","kick","pass","shot","chip","header","tackle","trip","catch","save","throw","scoop","place","receive","victory","celebrat","defeat","pump"};
 
         // À incrémenter quand les réglages changent : Unity réimporte alors les clips.
-        public override uint GetVersion()=>10;
+        public override uint GetVersion()=>11;
 
         // Meme import pour les cycles tires de la base CMU (tools/Blender/make_walk.py), ranges a part pour leur licence.
         const string CmuFolder="Assets/Touchline/Resources/Animations/CMU/";
