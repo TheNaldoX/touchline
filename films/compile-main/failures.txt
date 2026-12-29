@@ -1,2 +1,3 @@
-# 0 tests en échec
-
+# 1 tests en échec
+## Touchline.Tests.TacticsOffMatchTests.ShootMoreInstructionProducesMoreShots
+  msg: Timeout value of 1800000 ms was exceeded. If this is intended, increase the timeout value using a TimeoutAttribute.
