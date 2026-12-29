@@ -209,6 +209,7 @@ namespace Touchline.Editor
                  File.WriteAllText(Path.Combine(output,"budget-decor.txt"),FormattableString.Invariant($"Décor (qualité {PlayerPrefs.GetInt("render-quality",1)}) : {decorTriangles} triangles, {decorCalls} appels de rendu (sans ombres ni joueurs)\n")+string.Join("\n",heaviest.Take(12).Select(h=>h.tris+" "+h.name))+"\n");}
                 if(cameraCrossing){arena.Paused=true;arena.SetAutomaticGoalReplays(false);if(arena.TacticalCamera)arena.CameraMode();}
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
+                PlayerView.TurnFadeMeasured=!name.Contains("sans-main");
                 PlayerView.HandmadeClipsEnabled=!name.Contains("sans-main"); // film temoin : memes images sans les gestes ecrits a la main
                 PlayerView.CmuShotsEnabled=!name.Contains("sans-cmu"); // film temoin : memes images sans les frappes CMU
                 PlayerView.WalkEnabled=!name.Contains("sans-marche"); // film temoin : memes images sans le clip de marche

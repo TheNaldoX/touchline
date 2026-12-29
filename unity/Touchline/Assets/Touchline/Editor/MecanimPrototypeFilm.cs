@@ -82,6 +82,7 @@ namespace Touchline.Editor
                     {var handler=new HumanPoseHandler(avatar,view.RigRoot);var pose=new HumanPose();handler.GetHumanPose(ref pose);pose.muscles=new float[HumanTrait.MuscleCount];pose.bodyPosition=new Vector3(0,1,0);pose.bodyRotation=Quaternion.identity;handler.SetHumanPose(ref pose);for(int k=0;k<10;k++)Shoot();info.AppendLine("pose neutre frames 0-9");}
                     string[] wanted=Arg("-touchlineClips","Header Soccerball (1);Kneeing Soccerball;Kneeing Soccerball (1);Soccer Pass;Soccer Pass (miroir);Sprint Turn;Sprint Turn (miroir)").Split(';');
                     string onlyScenario=name.Contains("fete")?"fete-marche":name.Contains("main")?"passe-droite-contact;passe-trot;demi-tour;demi-tour-arret":null;if(onlyScenario!=null)wanted=new string[0];
+                    PlayerView.TurnFadeMeasured=!name.Contains("sans-main");
                     PlayerView.HandmadeClipsEnabled=!name.Contains("sans-main"); // film/proto-…main… : gestes ecrits a la main et demi-tours ; « sans-main » : temoin
                     var jointTrace=new System.Text.StringBuilder("scenario\timage\tgeste\tlacet\tbassin\tbras.G\tbras.D\tavant-bras.G\tavant-bras.D\tbuste\tcuisse.G\tcuisse.D\n"); // film/proto-…fete… : seulement le buteur qui marche
                     var selection=wanted.Select(w=>clips.FirstOrDefault(c=>string.Equals(c.name,w,StringComparison.OrdinalIgnoreCase))).Where(c=>c!=null).ToList();

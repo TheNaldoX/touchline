@@ -665,6 +665,9 @@ namespace Touchline
             return 0;
         }
 
+        public static bool TurnFadeMeasured=true; // film temoin : ancienne sortie de virage
+        bool turnFadeKnown;float turnFadeBias;
+        const float TurnFadeRelease=.12f; // poids du clip de virage sous lequel la correction mesuree s'efface
         void MecanimTurnYaw(float weight)
         {
             var playable=actionPlayables[turnSlot];if(!playable.IsValid())return;
@@ -674,7 +677,22 @@ namespace Touchline
             if(Mathf.Abs(clipTotal)<1)return;
             float scale=Mathf.Clamp(Mathf.DeltaAngle(turnFrom,mecanimFacingTarget)/clipTotal,0,SharpTurnMaxScale);
             // Lacet visible = mélange (poids du geste) entre l'orientation de présentation et le virage du clip.
-            float offset=weight*(Mathf.DeltaAngle(transform.eulerAngles.y,turnFrom+scale*clipYaw)-clipYaw);
+            float wanted=Mathf.DeltaAngle(transform.eulerAngles.y,turnFrom+scale*clipYaw);
+            float offset=weight*(wanted-clipYaw);
+            // Fondu de sortie : le melange du clip (bassin tourne de 180 degres) et de la locomotion ne donne pas « poids x lacet du clip »
+            // (deux poses opposees : le lacet melange n'est pas lineaire, et le corps faisait un tour complet en six images, film proto-mv4-main).
+            // On mesure donc le lacet du bassin reellement obtenu et on l'annule ; l'ecart avec l'ancienne formule a la premiere image du fondu
+            // (pose de depart du clip) est garde et rendu avec le poids, pour une sortie continue.
+            if(TurnFadeMeasured&&!actionLive[turnSlot]&&mecanimAnimator!=null){
+                var left=mecanimAnimator.GetBoneTransform(HumanBodyBones.LeftUpperLeg);var right=mecanimAnimator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
+                if(left!=null&&right!=null){
+                    var facing=Vector3.Cross(body.InverseTransformDirection(right.position-left.position),Vector3.up);
+                    float measured=weight*wanted-Mathf.Atan2(facing.x,facing.z)*Mathf.Rad2Deg;
+                    if(!turnFadeKnown){turnFadeBias=Mathf.DeltaAngle(measured,offset);turnFadeKnown=true;}
+                    // En toute fin de fondu la mesure ne contient plus que le balancement du bassin de la course : la correction s'efface avec le poids.
+                    offset=(measured+turnFadeBias*weight)*Mathf.SmoothStep(0,1,weight/TurnFadeRelease);
+                }
+            }else turnFadeKnown=false;
             body.localRotation=Quaternion.Euler(0,offset,0);
         }
 
