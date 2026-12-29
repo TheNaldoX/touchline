@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.BallVisibilityTests.FoldedPortraitMeasuresTheNarrowSide
+  msg: Expected: greater than or equal to 1.00057304f But was: 1.0f
+  at: at Touchline.Tests.BallVisibilityTests.FoldedPortraitMeasuresTheNarrowSide () [0x00054] @EditMode/BallVisibilityTests.cs:23
