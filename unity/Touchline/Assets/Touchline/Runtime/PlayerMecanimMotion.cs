@@ -100,7 +100,6 @@ namespace Touchline
             // Frappes CMU : pic de vitesse du pied droit, 0,9 s apres le debut de l'extrait (make_cmu_clips.py).
             {"Shot Instep A",.9f},{"Shot Instep B",.9f},{"Shot Instep C",.9f},{"Shot Instep D",.9f},{"Shot Instep E",.9f},
             {"Shot Instep A (miroir)",.9f},{"Shot Instep B (miroir)",.9f},{"Shot Instep C (miroir)",.9f},{"Shot Instep D (miroir)",.9f},{"Shot Instep E (miroir)",.9f},
-            {"Pass Stand",.2f},{"Pass Stand (miroir)",.2f}, // image 6
             {"Pass Jog",.533f},{"Pass Jog (miroir)",.533f}, // image 16 sur 30 par seconde (build_football.py)
             {"Soccer Pass (miroir)",.433f},{"Strike Forward Jog (miroir)",.467f},{"Chip (miroir)",.483f},{"Victory",0f},
             // Amortis : poitrine juste avant le recul maximal du buste (0,75 s), cuisse au plus haut du genou.
@@ -177,14 +176,6 @@ namespace Touchline
         const string PassJogClip="Pass Jog";
         const float PassJogMinSpeed=1.7f,PassJogMaxSpeed=3.4f; // m/s : allure du passeur au debut du geste (clip au trot, 2,5 m/s)
         const float PassJogFollowStart=.42f,PassJogFollowEnd=.72f; // s apres le debut du geste : le clip rend la main a la locomotion, qui suit l'allure reelle du joueur
-        // Passe courte a l'arret ou au pas : geste ecrit depuis la pose d'attente, qui tient dans le delai du moteur (contact a 0,18 s).
-        const string PassStandClip="Pass Stand";
-        string PassStand(Actor actor)
-        {
-            if(!HandmadeClipsEnabled||actor.slot==0||!ShortPass(actor)||actor.actionHeight>=CmuShotMaxHeight||mecanimPoseSpeed>=PassJogMinSpeed)return null;
-            string clip=leftFootedNow?PassStandClip+" (miroir)":PassStandClip;
-            return MecanimClips.ContainsKey(clip)?clip:null;
-        }
         string PassJog(Actor actor)
         {
             if(!HandmadeClipsEnabled||actor.slot==0||!ShortPass(actor)||actor.actionHeight>=CmuShotMaxHeight||mecanimPoseSpeed<PassJogMinSpeed||mecanimPoseSpeed>PassJogMaxSpeed)return null;
@@ -233,7 +224,7 @@ namespace Touchline
                         if(MecanimClips.ContainsKey(strike))clip=strike;
                     }
                     if(actor.actionKind=="shot"){string instep=CmuShot(actor);if(instep!=null)clip=instep;}
-                    {string inStride=PassJog(actor)??PassStand(actor);if(inStride!=null)clip=inStride;}
+                    {string inStride=PassJog(actor);if(inStride!=null)clip=inStride;}
                     if(actor.slot==0&&MecanimClips.ContainsKey("Goalkeeper Drop Kick")&&actor.actionKind=="clearance")clip="Goalkeeper Drop Kick";
                     simContact=.18f;break;
                 case "header":clip="Header";simContact=actor.actionContactTime>0?actor.actionContactTime:.12f;break;

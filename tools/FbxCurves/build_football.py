@@ -1,5 +1,5 @@
 """Gestes de football ecrits a la main sur les clips Mixamo (courbes FBX, IK a deux os), sans capture.
-Usage : python3 build_football.py <dossier Mixamo> [pass]   (lit les originaux, ecrit les nouveaux fichiers, deterministe)
+Usage : python3 build_football.py <dossier Mixamo> [pass] [stand]   (lit les originaux, ecrit les nouveaux fichiers, deterministe)
 Reperes : cm, Y haut, +Z vers l'avant, 30 images/s. Pied droit = cote -X ; version miroir faite a l'import Unity."""
 import sys, os
 import numpy as np
@@ -91,6 +91,8 @@ def pass_jog():
 
 
 
+# NON ADOPTEE (films proto-mv4-sans-main / proto-mv6-main : plus sobre que « Soccer Pass », mais buste raide, pas visiblement meilleure).
+# Gardee pour reprise : python3 build_football.py <dossier> stand
 # Passe courte de l'interieur du pied droit, a l'arret ou au pas. Ecrite depuis la pose d'attente : le geste tient dans le delai du
 # moteur (contact 0,18 s apres le debut du geste), la ou la frappe « Soccer Pass » etait prise en plein armé et montait le pied a 75 cm.
 STAND_CONTACT = 6   # image du contact (0,2 s)
@@ -129,4 +131,5 @@ def pass_stand():
 
 if __name__ == "__main__":
     which = sys.argv[2:] or ["pass"]
-    if "pass" in which: pass_jog(); pass_stand()
+    if "pass" in which: pass_jog()
+    if "stand" in which: pass_stand()
