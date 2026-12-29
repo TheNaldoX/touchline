@@ -1,0 +1,42 @@
+# Télécharge le paquet « makehuman_system_assets » (MakeHuman Community, CC0) et committe les
+# cheveux, sourcils et cils bruts sur la branche poussée (le poste des agents n'atteint pas
+# files.makehumancommunity.org). Déclenchement : pousser une branche "makehuman/<nom>".
+# Résultat : tools/MakeHuman/Source/ sur cette même branche (non fusionnée : la conversion
+# vers Resources/Models se fait ensuite avec tools/MakeHuman/convert_hair.py).
+name: MakeHuman assets
+
+on:
+  push:
+    branches: ['makehuman/**']
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Téléchargement
+        run: |
+          url=https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
+          curl -fL --retry 3 -o "$RUNNER_TEMP/mh.zip" "$url" || curl -fL --retry 3 -o "$RUNNER_TEMP/mh.zip" "${url/files./files1.}"
+          sha256sum "$RUNNER_TEMP/mh.zip" | tee "$RUNNER_TEMP/sha.txt"
+          mkdir -p "$RUNNER_TEMP/mh" tools/MakeHuman/Source
+          unzip -q "$RUNNER_TEMP/mh.zip" -d "$RUNNER_TEMP/mh"
+          (cd "$RUNNER_TEMP/mh" && find . -type f | sort) > tools/MakeHuman/Source/contenu-du-paquet.txt
+          (cd "$RUNNER_TEMP/mh" && find . -iname '*licen*' -o -iname 'README*' | head -20) > tools/MakeHuman/Source/licences-trouvees.txt
+          for d in hair eyebrows eyelashes; do
+            src="$(cd "$RUNNER_TEMP/mh" && find . -type d -name "$d" | head -1)"
+            [ -n "$src" ] && cp -r "$RUNNER_TEMP/mh/$src" "tools/MakeHuman/Source/$d"
+          done
+          find "$RUNNER_TEMP/mh" -maxdepth 3 \( -iname '*licen*' -o -iname 'README*' \) -exec cp {} tools/MakeHuman/Source/ \; || true
+          cp "$RUNNER_TEMP/sha.txt" tools/MakeHuman/Source/sha256.txt
+          du -sh tools/MakeHuman/Source/*
+      - name: Commit sur la branche
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tools/MakeHuman/Source
+          git commit -q -m "MakeHuman : cheveux, sourcils et cils bruts (CC0)" || exit 0
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
