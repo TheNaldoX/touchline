@@ -18,11 +18,11 @@ namespace Touchline.Editor
         void OnPreprocessTexture()
         {
             if(assetPath.StartsWith("Assets/Touchline/Resources/Logos/")){ConfigureBadge((TextureImporter)assetImporter);return;}
-            if(!assetPath.StartsWith("Assets/Touchline/Resources/Models/skin-")&&!assetPath.EndsWith("Models/eyes-brown.png")&&!assetPath.EndsWith("Models/hair-short.png"))return;
-            var importer=(TextureImporter)assetImporter;int size=assetPath.Contains("eyes-brown")?512:1024;
+            if(!assetPath.StartsWith("Assets/Touchline/Resources/Models/skin-")&&!assetPath.EndsWith("Models/eyes-brown.png")&&!assetPath.EndsWith("Models/hair-short.png")&&!assetPath.StartsWith("Assets/Touchline/Resources/Models/hair-style-"))return;
+            var importer=(TextureImporter)assetImporter;bool hair=assetPath.EndsWith("hair-short.png")||assetPath.Contains("Models/hair-style-");int size=assetPath.Contains("eyes-brown")||assetPath.Contains("Models/hair-style-")?512:1024;
             importer.textureType=TextureImporterType.Default;importer.sRGBTexture=true;importer.mipmapEnabled=true;importer.isReadable=false;
-            importer.maxTextureSize=size;importer.anisoLevel=2;importer.alphaSource=assetPath.EndsWith("hair-short.png")?TextureImporterAlphaSource.FromInput:TextureImporterAlphaSource.None;
-            importer.alphaIsTransparency=assetPath.EndsWith("hair-short.png");
+            importer.maxTextureSize=size;importer.anisoLevel=2;importer.alphaSource=hair?TextureImporterAlphaSource.FromInput:TextureImporterAlphaSource.None;
+            importer.alphaIsTransparency=hair;
             importer.textureCompression=TextureImporterCompression.Compressed;
             importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings{name="Android",overridden=true,maxTextureSize=size,format=TextureImporterFormat.ASTC_6x6,compressionQuality=70});
         }

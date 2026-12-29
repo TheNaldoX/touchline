@@ -3,7 +3,8 @@ using UnityEngine.UIElements;
 
 namespace Touchline
 {
-    public enum MatchBallDisplay { Off,Discreet,Enhanced }
+    // Natural (defaut) : aucun repere dessine sur l'image, le ballon lui-meme reste lisible (BallVisibility). Discreet/Enhanced : cercle. Off : aucune aide.
+    public enum MatchBallDisplay { Off,Discreet,Enhanced,Natural }
 
     // Accessibility overlay only. The physical ball, contacts and camera retain
     // their original sizes and trajectories. Its centre is never shifted inward.
