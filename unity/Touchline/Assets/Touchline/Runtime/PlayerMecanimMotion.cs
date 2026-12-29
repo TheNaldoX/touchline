@@ -97,6 +97,9 @@ namespace Touchline
             // Estimés (pas de membre dominant mesuré) : tête, tacle glissé, chute.
             {"Header",.55f},{"Receive Soccerball",.30f},{"Fallen Idle",0f},{"Standing Up",StandUpSkip},{"Soccer Header",.95f},{"Soccer Tackle",.45f},{"Soccer Trip",.70f},
             // Tacle debout (pied intérieur) : pic de vitesse du pied, comme la passe.
+            // Frappes CMU : pic de vitesse du pied droit, 0,9 s apres le debut de l'extrait (make_cmu_clips.py).
+            {"Shot Instep A",.9f},{"Shot Instep B",.9f},{"Shot Instep C",.9f},{"Shot Instep D",.9f},{"Shot Instep E",.9f},
+            {"Shot Instep A (miroir)",.9f},{"Shot Instep B (miroir)",.9f},{"Shot Instep C (miroir)",.9f},{"Shot Instep D (miroir)",.9f},{"Shot Instep E (miroir)",.9f},
             {"Soccer Pass (miroir)",.433f},{"Strike Forward Jog (miroir)",.467f},{"Chip (miroir)",.483f},{"Victory",0f},
             // Amortis : poitrine juste avant le recul maximal du buste (0,75 s), cuisse au plus haut du genou.
             {"Header Soccerball (1)",.65f},{"Kneeing Soccerball",.283f},{"Kneeing Soccerball (1)",.55f},
@@ -159,6 +162,20 @@ namespace Touchline
         bool leftFootedNow;float mecanimPoseSpeed;
         bool capturedContactSupports;
         const string RunningStrikeClip="Strike Forward Jog",KeeperThrowClip="Goalkeeper Overhand Throw";
+        // Frappes du cou-de-pied de la base CMU (sujets 10 et 11, tools/Blender/make_cmu_clips.py), pied droit, elan de 1 a 1,8 m/s au contact :
+        // pour un tireur qui avance a une allure de marche ou de petit trot, la ou il n'y avait que la frappe a l'arret. Miroir pour les gauchers.
+        static readonly string[] CmuShotClips={"Shot Instep A","Shot Instep B","Shot Instep C","Shot Instep D","Shot Instep E"};
+        public static bool CmuShotsEnabled=true; // film temoin : memes images sans ces clips
+        const float CmuShotMinSpeed=.7f;      // m/s : en dessous, frappe a l'arret
+        const float CmuShotSlowSpeed=1.3f;    // m/s : en dessous, le clip A (elan de 1,1 m/s) ; au-dessus, B a E (1,5 a 1,8 m/s)
+        const float CmuShotMaxHeight=.3f;     // m : ballon au sol seulement
+        string CmuShot(Actor actor)
+        {
+            if(!CmuShotsEnabled||actor.slot==0||actor.actionHeight<=0||actor.actionHeight>=CmuShotMaxHeight||mecanimPoseSpeed<CmuShotMinSpeed||mecanimPoseSpeed>=RunningStrikeSpeed)return null;
+            string clip=mecanimPoseSpeed<CmuShotSlowSpeed?CmuShotClips[0]:CmuShotClips[1+actor.actionSequence%(CmuShotClips.Length-1)];
+            if(leftFootedNow)clip+=" (miroir)";
+            return MecanimClips.ContainsKey(clip)?clip:null;
+        }
         const float RunningStrikeSpeed=2.5f; // m/s : au-delà, le tireur frappe dans sa course
         const string ReceiveClip="Receive Soccerball",FallenClip="Fallen Idle",StandUpClip="Standing Up";
         const float ReceiveMaxSpeed=.7f;    // m/s : contrôle arrêté seulement (le clip fait des pas sur place)
@@ -193,6 +210,7 @@ namespace Touchline
                         string strike=leftFootedNow?CapturedPowerKick:actor.actionSequence%2==0?CapturedPlacedKick:CapturedDrivenKick;
                         if(MecanimClips.ContainsKey(strike))clip=strike;
                     }
+                    if(actor.actionKind=="shot"){string instep=CmuShot(actor);if(instep!=null)clip=instep;}
                     if(actor.slot==0&&MecanimClips.ContainsKey("Goalkeeper Drop Kick")&&actor.actionKind=="clearance")clip="Goalkeeper Drop Kick";
                     simContact=.18f;break;
                 case "header":clip="Header";simContact=actor.actionContactTime>0?actor.actionContactTime:.12f;break;

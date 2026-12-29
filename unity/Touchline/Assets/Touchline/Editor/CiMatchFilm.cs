@@ -108,6 +108,16 @@ namespace Touchline.Editor
                     else start=Mathf.Max(0,probe.State.clock-.5f);
                     goalNote+=$" moving_control_clock={probe.State.clock:0.0}";
                 }
+                if(name.Contains("tir-elan")){
+                    // Tir au sol d'un joueur de champ qui avance a allure de marche ou de petit trot : la camera rapprochee suit le tireur, 1 s avant sa frappe.
+                    var probe=NewMatch(seed);
+                    bool Striking(Actor x)=>x.slot>0&&x.action=="kick"&&x.actionKind=="shot"&&x.actionHeight>0&&x.actionHeight<.3f&&x.velocity.Length>1f&&x.velocity.Length<2.2f;
+                    bool Shooting()=>probe.State.clock>=start&&probe.State.actors.Any(Striking);
+                    while(!probe.State.halfTime&&!probe.State.finished&&!Shooting())probe.Advance(MatchSimulation.Step);
+                    if(!Shooting())throw new Exception("No moving ground shot found in first half.");
+                    var striker=probe.State.actors.First(Striking);focusId=striker.id;goalNote+=$" shot_clock={probe.State.clock:0.0} shot_speed={striker.velocity.Length:0.0}";
+                    start=Mathf.Max(0,probe.State.clock-1f);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);if(Arg("-touchlineFilmSeconds",null)==null)seconds=4;
+                }
                 if(name.Contains("marche")){
                     // Joueur de champ qui marche (WalkMinSpeed a WalkMaxSpeed) depuis WalkHold s, jeu en cours : la camera rapprochee le suit.
                     var probe=NewMatch(seed);var since=new float[probe.State.actors.Length];string walker=null;
@@ -178,6 +188,7 @@ namespace Touchline.Editor
                  File.WriteAllText(Path.Combine(output,"budget-decor.txt"),FormattableString.Invariant($"Décor (qualité {PlayerPrefs.GetInt("render-quality",1)}) : {decorTriangles} triangles, {decorCalls} appels de rendu (sans ombres ni joueurs)\n")+string.Join("\n",heaviest.Take(12).Select(h=>h.tris+" "+h.name))+"\n");}
                 if(cameraCrossing){arena.Paused=true;arena.SetAutomaticGoalReplays(false);if(arena.TacticalCamera)arena.CameraMode();}
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
+                PlayerView.CmuShotsEnabled=!name.Contains("sans-cmu"); // film temoin : memes images sans les frappes CMU
                 PlayerView.WalkEnabled=!name.Contains("sans-marche"); // film temoin : memes images sans le clip de marche
                 LifeMotion.Enabled=!name.Contains("sans-vie"); // film témoin : mêmes images sans le calque regard/respiration
                 bool portraitFilm=name.Contains("portrait");
