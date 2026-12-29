@@ -76,6 +76,6 @@ else:
         r = rows.get(s.get('title'))
         if not r: print('introuvable', s.get('title')); continue
         if not r['ok']: print('REFUSE (licence %s) %s' % (r['license'], r['title'])); continue
-        path = os.path.join(out, s['name'] + os.path.splitext(r['url'])[1]); get(r['url'], path)
+        path = os.path.join(out, s['name'] + os.path.splitext(urllib.parse.urlparse(r['url']).path)[1]); get(r['url'], path)
         credits.append('%s : %s, %s, %s, %s' % (s['name'], r['title'], r['author'], r['license'], r['page'])); print('ok', path, r['license'])
     open(os.path.join(out, 'credits.txt'), 'w').write('\n'.join(credits) + '\n')
