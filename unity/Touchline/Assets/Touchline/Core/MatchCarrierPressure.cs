@@ -21,7 +21,7 @@ namespace Touchline.Core
         public const float CarrierPressureOwnBox=.35f;    // facteur de risque dans la surface du presseur : il retient son geste
         public static float CarrierPressureFoulShare=.30f; // part des duels de pression sifflés (joueurs égaux, agressivité 60)
         public const float CarrierPressureAreaFoulFactor=.35f; // risque de faute réduit dans la surface, jamais supprimé
-        const float CarrierPressureFoulCaution=.06f;      // part de ces fautes sanctionnées d'un carton
+        const float CarrierPressureFoulCaution=.10f;      // part de ces fautes sanctionnées d'un carton
         const float CarrierPressurePokeSpeed=2.5f,CarrierPressurePokeExtra=3f; // m/s : vitesse du ballon chipé, de 2,5 à 5,5
 
         // Risque par seconde que le porteur perde le ballon sous la pression

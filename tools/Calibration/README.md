@@ -100,3 +100,5 @@ centres et attaquants libres dans la surface, dispersion de la ligne, compacité
   aucun défenseur de champ entre lui et le but. Part des réceptions suivies d'un tir du receveur dans les 5 s (cible : 50–70 %), buts, et première issue
   (tir, passe, balle perdue, conduite sans tir). Peu d'événements par match (≈ 0,1–0,2) : cumuler plusieurs graines avant de conclure.
 - **Remises en jeu par cause (touches, corners)** : état du ballon avant la sortie (vol de dégagement, ballon libre issu d'une passe, d'un duel, d'une rentrée…), nombre et part de ballons libres sortant en touche, selon l'événement associé et la vitesse.
+
+`--press [matchs] [graine]` : adversaire le plus proche du porteur et son intention (`PRESS_DETAIL=1` : presseur engage, cadre, zone de but). `--jockey-match` : mesure du test `JockeyTests` sur son match.

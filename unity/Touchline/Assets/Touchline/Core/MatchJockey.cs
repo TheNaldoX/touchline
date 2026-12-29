@@ -15,14 +15,15 @@ namespace Touchline.Core
         public static bool JockeyEnabled=true;
         public static float JockeyDistance=4f;       // m : distance de cadrage a pressing neutre (0,5)
         public static float JockeyPerPressing=2f;    // m retires a pressing 1, ajoutes a pressing 0
-        public static float JockeyDangerFar=34f;     // m du but defendu : au-dela, cadrage a pleine distance
-        public static float JockeyDangerNear=24f;    // m du but defendu : en deca, contact comme avant
+        public static float JockeyDangerFar=36f;     // m du but defendu : au-dela, cadrage a pleine distance
+        public static float JockeyDangerNear=25.5f;   // m du but defendu : en deca, contact comme avant
         public static float JockeyCommitRate=.2f;    // engagements par seconde, pressing et agressivite neutres
         public static float JockeyBackTurned=2.5f;   // facteur du rythme quand le porteur tourne le dos au but vise
         public static float JockeyCommitTime=1.5f;   // s : duree d'un engagement au contact
         public static float JockeyTouchRange=1.6f;   // m : un controle du porteur a cette portee declenche l'engagement
         public static float JockeyArrived=1.5f;      // m : le presseur ne tire son engagement qu'une fois a cette marge de sa distance de cadrage
-        public static float JockeyCommitHazard=2.5f; // facteur du risque de perte et du rythme de tacle face a un presseur engage : il joue le ballon, la ou le presseur colle d'avant pesait en continu
+        public static float JockeyCommitHazard=5.5f; // facteur du risque de perte et du rythme de tacle face a un presseur engage : il joue le ballon, la ou le presseur colle d'avant pesait en continu
+        public static float JockeyTouchline=3f;      // m de la ligne de touche : en deca, contact
         public const float JockeyMinimum=1f;         // m : sous cette distance de cadrage, le contact habituel
 
         // Distance de cadrage du presseur de ce camp face a ce porteur ; 0 = contact.
@@ -31,9 +32,25 @@ namespace Touchline.Core
             if(!JockeyEnabled||carrier==null||carrier.side==side||carrier.slot==0)return 0;
             var t=Tactic(side);
             if(t.counterPress&&State.clock-State.turnoverAt<5)return 0;
-            float toGoal=Point.Distance(carrier.position,new Point(-Direction(side)*52.5f,0));
-            float stand=(JockeyDistance-(t.pressing-.5f)*JockeyPerPressing)*Mathx.Clamp((toGoal-JockeyDangerNear)/(JockeyDangerFar-JockeyDangerNear),0,1);
+            if(Math.Abs(carrier.position.z)>34-JockeyTouchline)return 0; // porteur le long de la touche : la ligne ferme un cote, on va au contact
+            return JockeyStandDistance(t.pressing,Point.Distance(carrier.position,new Point(-Direction(side)*52.5f,0)));
+        }
+        // Distance de cadrage (m) selon la consigne de pressing (0-1) et la distance (m) du porteur au but defendu ; 0 = contact.
+        public static float JockeyStandDistance(float pressing,float toGoal)
+        {
+            float stand=(JockeyDistance-(pressing-.5f)*JockeyPerPressing)*Mathx.Clamp((toGoal-JockeyDangerNear)/(JockeyDangerFar-JockeyDangerNear),0,1);
             return stand<JockeyMinimum?0:stand;
+        }
+        // Couvreur : derriere le porteur sur la ligne du but comme avant ; quand le presseur cadre a distance, il recule d'autant et se
+        // decale vers l'axe du terrain, pour couvrir l'interieur sans se tenir derriere le presseur sur la meme ligne de course.
+        public static float JockeyCoverInside=.6f; // part de la distance de cadrage reportee vers l'axe
+        public static Point JockeyCoverTarget(Point focus,int dir,float depth,float stand)
+        {
+            var toGoal=(new Point(-dir*52.5f,0)-focus).Normalized;
+            var target=focus+toGoal*(depth+stand);
+            if(stand<=0)return target;
+            var side=new Point(-toGoal.z,toGoal.x);if(side.z*focus.z>0)side=side*-1; // vers l'axe (z = 0)
+            return target+side*(stand*JockeyCoverInside);
         }
         // Destination du presseur : le point de contact habituel s'il s'engage, sinon le point de cadrage entre le porteur et son but.
         Point JockeyTarget(Actor presser,Actor carrier,Point contact)

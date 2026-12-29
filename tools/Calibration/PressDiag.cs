@@ -25,3 +25,16 @@ static partial class P{
   foreach(var kv in by.OrderByDescending(k=>k.Value.Count))Console.WriteLine($"  {kv.Key,-16} part {kv.Value.Count*100.0/all.Count,5:0.0} %  mediane {Med(kv.Value),5:0.00} m  <2 m {kv.Value.Count(x=>x<2)*100.0/kv.Value.Count,5:0.0} %  part des pas <2 m {kv.Value.Count(x=>x<2)*100.0/all.Count,5:0.0} %");
  }
 }
+static partial class P{
+ // Meme mesure que JockeyTests.CarrierIsNotShadowedAtArmsLengthAwayFromGoal, pour regler son seuil.
+ static void JockeyMatch(){
+  var db=JsonSerializer.Deserialize<Database>(File.ReadAllText(FindDatabase()),new JsonSerializerOptions{IncludeFields=true});db.Find(db.players[0].id);
+  var career=new Career{club="176"};career.lineup=Career.Select(db,career.club,career.tactic);var s=MatchSimulation.Create(db,career,"160",731);var m=s.State;int steps=0,close=0;
+  while(!m.finished){if(m.halfTime){s.ResumeHalf();continue;}s.Advance(.1);if(m.phase!="play"||m.ball.owner==null)continue;
+   Actor o=null;foreach(var a in m.actors)if(a.id==m.ball.owner)o=a;if(o==null||o.slot==0)continue;
+   float goalX=-s.Direction(1-o.side)*52.5f;if(Point.Distance(o.position,new Point(goalX,0))<MatchSimulation.JockeyDangerFar)continue;
+   float nearest=1e9f;foreach(var a in m.actors){if(a.sentOff||a.side==o.side||a.slot==0)continue;nearest=Math.Min(nearest,Point.Distance(a.position,o.position));}
+   steps++;if(nearest<2)close++;}
+  Console.WriteLine($"match 176-160 graine 731 : porteur avec un adversaire a moins de 2 m, hors zone de but : {close} / {steps} = {close*100.0/steps:0.0} %");
+ }
+}
