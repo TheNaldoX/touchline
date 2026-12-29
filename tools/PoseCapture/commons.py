@@ -14,9 +14,9 @@ def call(params):
 def info(titles):
     out = []
     for i in range(0, len(titles), 20):
-        d = call({'action': 'query', 'titles': '|'.join(titles[i:i + 20]), 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': '320'})
+        d = call({'action': 'query', 'titles': '|'.join(titles[i:i + 20]), 'prop': 'videoinfo', 'viprop': 'url|size|extmetadata|mime', 'viurlwidth': '320'})
         for p in d.get('query', {}).get('pages', []):
-            ii = (p.get('imageinfo') or [None])[0]
+            ii = (p.get('videoinfo') or [None])[0]
             if not ii: continue
             m = ii.get('extmetadata', {})
             g = lambda k: re.sub(r'<[^>]+>', '', m.get(k, {}).get('value', '')).strip()
@@ -32,10 +32,10 @@ if sys.argv[1] == 'search':
         d = call({'action': 'query', 'list': 'search', 'srsearch': q + ' filetype:video', 'srnamespace': '6', 'srlimit': '40'})
         for h in d.get('query', {}).get('search', []):
             if h['title'] not in titles: titles.append(h['title'])
-    rows = [r for r in info(titles) if r['duration'] and r['duration'] < 240]
+    print('titres trouves', len(titles)); rows = info(titles); print('avec informations', len(rows)); rows = [r for r in rows if (r['mime'] or '').startswith('video') and (r['duration'] or 0) < 240]
     lines = ['| # | Fichier | Licence | Admise | Duree (s) | Taille | Auteur |', '|---|---|---|---|---:|---|---|']
     for i, r in enumerate(rows):
-        lines.append('| %d | [%s](%s) | %s | %s | %.0f | %sx%s | %s |' % (i, r['title'], r['page'], r['license'], 'oui' if r['ok'] else 'non', r['duration'], r['width'], r['height'], r['author']))
+        lines.append('| %d | [%s](%s) | %s | %s | %.0f | %sx%s | %s |' % (i, r['title'], r['page'], r['license'], 'oui' if r['ok'] else 'non', r['duration'] or 0, r['width'], r['height'], r['author']))
         if r['ok'] and r['thumb']:
             try: get(r['thumb'], os.path.join(report, 'thumb-%03d.jpg' % i))
             except Exception as e: print('vignette', i, e)
