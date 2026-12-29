@@ -2,7 +2,7 @@
 #   python commons.py search <rapport> "<recherche>" ...   liste des videos trouvees : licence, auteur, duree, taille, vignette
 #   python commons.py fetch <sources.json> <dossier>       telecharge les fichiers de sources.json dont la licence est admise
 # Licences admises : domaine public, CC0, CC BY (toutes versions). Tout le reste est refuse (CC BY-SA compris : partage a l'identique).
-import sys, os, json, re, time, urllib.request, urllib.parse, urllib.error
+import sys, os, json, re, time, shutil, urllib.request, urllib.parse, urllib.error
 API = 'https://commons.wikimedia.org/w/api.php'
 UA = {'User-Agent': 'TouchlinePoseCapture/1.0 (GitHub Actions; python-urllib)'}
 def allowed(short):
@@ -30,8 +30,17 @@ def info(titles):
                         'size': ii.get('size'), 'thumb': ii.get('thumburl'), 'license': g('LicenseShortName'), 'author': g('Artist')[:120], 'credit': g('Credit')[:120],
                         'page': ii.get('descriptionurl'), 'ok': allowed(g('LicenseShortName'))})
     return out
+done = {}
 def get(url, path):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r, open(path, 'wb') as f: f.write(r.read())
+    if url in done: shutil.copyfile(done[url], path); return  # un meme fichier decoupe en plusieurs extraits n'est telecharge qu'une fois
+    for wait in (30, 90, 180, 0):
+        time.sleep(3)
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r, open(path, 'wb') as f: f.write(r.read())
+            done[url] = path; return
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or not wait: raise
+            time.sleep(wait)
 if sys.argv[1] == 'search':
     report = sys.argv[2]; os.makedirs(report, exist_ok=True); titles = []
     for q in sys.argv[3:]:
