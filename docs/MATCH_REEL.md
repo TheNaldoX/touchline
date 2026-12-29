@@ -211,7 +211,7 @@ Regles :
 - `Core/MatchJockey.cs` : a plus de 36 m de son but, le presseur cadre le porteur a 4 m (3 m a pressing 1, 5 m a pressing 0), cote but, et recule avec lui ; la distance tombe au contact entre 36 et 25,5 m du but. Il s'engage au contact par sequences de 1,5 s (0,2 par seconde, 2,5 fois plus sur un porteur dos au but), sur un controle a moins de 1,6 m, en contre-pressing et sur un porteur a moins de 3 m de la touche. Un presseur engage joue le ballon : risque de perte et rythme de tacle multiplies par 5,5 (`JockeyCommitHazard`), ce qui garde les fautes et les ballons gagnes malgre un temps de contact plus court. Le couvreur recule d'autant et se decale vers l'axe. Etat : `Actor.pressCommit`, enregistre avec le match.
 - `Core/MatchCloseSupport.cs` : les deux partenaires de champ les plus proches du porteur (ou du receveur pendant la passe), hors ligne arriere, en soutien, rapprochent leur destination de lui de 5 m au plus, sans passer sous 7 m.
 - `Core/MatchBodyAvoidance.cs` : un joueur contourne aussi son partenaire qui porte, frappe ou recoit le ballon (seuls les adversaires au ballon restent hors evitement), et un partenaire qui arme sa frappe compte comme un corps a l'arret.
-- Carton sur faute de pression : 6 % -> 10 % (les jaunes passaient sous 3).
+- Carton sur faute de pression : 6 % -> 10 % (les jaunes passaient sous 3). Part des duels de pression siffles 0,30 -> 0,27, regle apres le tableau ci-dessous : les coups francs etaient a 26,35 par match (plage 20 a 26, `films/sim-moteur-5`).
 
 | Mesure (8 matchs, graine 1) | Reel | Avant (main) | Apres |
 |---|---:|---:|---:|
@@ -253,6 +253,8 @@ Calibration 8 graines x 200 matchs, memes affiches (main be055439 puis ce lot) :
 | Reussite des passes % | 77,70 | 80,25 | 75 a 87 |
 | Victoire du favori % | 58,1 | 58,2 | 52 a 62 |
 | Possession du favori % | 54,0 | 54,0 | 52 a 62 |
+
+Reglage final, CI 8 graines x 100 (`films/sim-moteur-5b`) : buts 2,64 (2,57 a 2,77 selon la graine), tirs 23,33, cadres 7,79, corners 8,55, fautes 22,43, jaunes 3,45, penaltys 0,24, hors-jeu 3,54, touches 41,09, coups francs 25,73, passes 985,6, reussite 80,27 %, victoire du favori 57,0 %, tout dans les plages ; CoreTests 1984 sur 1984.
 
 Limites : le pressing reste plus proche que le reel (3,0 m contre 5,1 m ; 34 % du temps a moins de 2 m contre 16 %) : un tiers du temps le presseur est engage, dans la zone de but ou le long de la touche. Passes a 981 par match, pres du plafond de 1 000, et tirs a 23,1, pres du plancher de 22. La possession d'equipe s'allonge (6,25 s de moyenne contre 4,83 en reel) et les passes longues baissent (9 % contre 14 %). Le bloc ne bouge pas (39 m et 45 m).
 Essais de ce lot, chiffres sur 200 matchs graine 1 sauf mention :
