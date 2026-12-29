@@ -1,0 +1,307 @@
+scenario	image	geste	lacet	bassin	bras.G	bras.D	avant-bras.G	avant-bras.D	buste	cuisse.G	cuisse.D
+passe-trot	10	-	0	6	0	0	0	0	0	0	0
+passe-trot	11	-	0	6	3	2	8	1	1	3	2
+passe-trot	12	-	0	5	2	2	7	2	2	3	6
+passe-trot	13	-	0	4	2	3	4	2	1	4	5
+passe-trot	14	-	0	3	9	7	6	5	4	5	12
+passe-trot	15	-	0	1	7	7	11	6	3	1	7
+passe-trot	16	-	0	-1	9	6	16	3	4	12	11
+passe-trot	17	-	0	-3	7	10	16	6	2	10	13
+passe-trot	18	-	0	-5	4	7	11	3	2	9	4
+passe-trot	19	-	0	-6	1	2	3	1	2	3	7
+passe-trot	20	-	0	-6	3	6	11	4	2	5	6
+passe-trot	21	-	0	-5	6	10	14	6	1	8	3
+passe-trot	22	-	0	-3	8	12	15	10	1	7	13
+passe-trot	23	-	0	-1	9	11	10	11	0	6	11
+passe-trot	24	-	0	1	7	7	4	12	1	5	5
+passe-trot	25	-	0	3	6	5	3	12	1	4	5
+passe-trot	26	-	0	4	6	4	3	10	0	3	10
+passe-trot	27	-	0	4	3	4	2	10	0	3	5
+passe-trot	28	-	0	2	1	4	3	9	1	4	6
+passe-trot	29	-	0	-1	3	4	5	5	1	7	6
+passe-trot	30	-	0	-3	6	5	7	3	1	13	6
+passe-trot	31	-	0	-4	8	6	7	8	1	3	13
+passe-trot	32	-	0	-4	9	7	7	14	2	2	12
+passe-trot	33	-	0	-6	10	9	10	17	1	4	12
+passe-trot	34	Pass Jog	0	-7	9	8	10	12	1	11	6
+passe-trot	35	Pass Jog	0	-6	1	1	1	1	1	12	1
+passe-trot	36	Pass Jog	0	-4	4	7	6	8	1	6	9
+passe-trot	37	Pass Jog	0	-4	2	2	2	2	0	4	0
+passe-trot	38	Pass Jog	0	-4	10	11	13	15	1	4	2
+passe-trot	39	Pass Jog	0	-2	8	12	12	12	1	2	3
+passe-trot	40	Pass Jog	0	-1	5	10	8	10	2	4	4
+passe-trot	41	Pass Jog	0	1	3	7	7	6	2	10	1
+passe-trot	42	Pass Jog	0	2	3	4	7	4	2	3	6
+passe-trot	43	Pass Jog	0	4	2	1	5	2	1	9	18
+passe-trot	44	Pass Jog	0	3	2	2	2	2	1	12	27
+passe-trot	45	Pass Jog	0	1	3	6	5	5	2	5	41
+passe-trot	46	Pass Jog	0	-1	3	9	7	8	2	12	21
+passe-trot	47	Pass Jog	0	-3	4	8	12	8	2	10	40
+passe-trot	48	Pass Jog	0	-5	5	10	15	7	2	11	18
+passe-trot	49	Pass Jog	0	-4	7	14	15	10	2	11	5
+passe-trot	50	Pass Jog	0	-2	9	13	16	11	1	9	3
+passe-trot	51	Pass Jog	0	-3	13	12	14	12	3	9	12
+passe-trot	52	Pass Jog	0	-8	14	10	12	11	7	10	17
+passe-trot	53	Pass Jog	0	-17	17	11	14	11	10	13	12
+passe-trot	54	Pass Jog	0	-29	18	11	16	10	12	15	49
+passe-trot	55	-	0	-39	13	9	11	8	10	12	22
+passe-trot	56	-	0	-48	11	7	11	7	9	16	11
+passe-trot	57	-	0	-57	9	5	12	7	8	15	11
+passe-trot	58	-	0	-66	10	6	14	10	7	15	12
+passe-trot	59	-	0	-64	6	9	2	13	4	6	5
+passe-trot	60	-	0	-59	11	11	9	14	8	10	7
+passe-trot	61	-	0	-59	3	4	2	6	2	2	1
+passe-trot	62	-	0	-49	17	13	17	15	11	14	11
+passe-trot	63	-	0	-39	16	13	17	13	11	14	14
+passe-trot	64	-	0	-33	8	7	9	7	6	8	10
+passe-trot	65	-	0	-25	12	8	13	7	8	11	9
+passe-trot	66	-	0	-19	9	6	10	4	6	9	5
+passe-trot	67	-	0	-14	6	4	7	3	4	8	8
+passe-trot	68	-	0	-11	4	3	4	4	2	9	10
+passe-trot	69	-	0	-9	3	3	3	6	1	7	5
+passe-trot	70	-	0	-7	1	3	2	4	1	6	5
+passe-trot	71	-	0	-6	3	4	3	6	1	4	6
+passe-trot	72	-	0	-6	7	10	13	7	2	9	5
+passe-trot	73	-	0	-7	11	16	20	8	2	11	9
+passe-trot	74	-	0	-9	10	15	20	8	2	20	21
+passe-trot	75	-	0	-11	6	10	13	7	1	16	10
+demi-tour	76	-	0	-60	0	0	0	0	0	0	0
+demi-tour	77	-	0	-54	4	3	6	5	4	8	7
+demi-tour	78	-	0	-49	4	2	6	7	4	8	7
+demi-tour	79	-	0	-44	4	3	5	7	4	12	9
+demi-tour	80	-	0	-30	19	22	12	24	16	15	15
+demi-tour	81	-	0	-21	14	18	11	18	12	12	13
+demi-tour	82	-	0	-14	12	15	9	16	10	9	14
+demi-tour	83	-	0	-9	11	11	9	11	7	6	13
+demi-tour	84	-	0	-5	10	8	8	9	6	5	8
+demi-tour	85	-	0	-3	8	6	6	8	4	5	6
+demi-tour	86	-	0	-1	5	4	4	6	3	5	10
+demi-tour	87	-	0	0	4	4	2	4	2	6	3
+demi-tour	88	-	0	0	2	3	1	4	1	4	4
+demi-tour	89	-	0	1	2	3	1	3	1	1	5
+demi-tour	90	-	0	1	2	1	2	1	1	2	4
+demi-tour	91	-	0	1	1	2	2	2	1	6	3
+demi-tour	92	-	0	1	1	3	1	4	1	7	0
+demi-tour	93	-	0	0	1	3	2	4	1	6	5
+demi-tour	94	-	0	0	2	3	3	5	2	6	11
+demi-tour	95	-	0	0	2	3	2	5	2	4	10
+demi-tour	96	-	0	0	2	3	2	5	1	4	4
+demi-tour	97	-	0	0	2	2	3	4	1	5	5
+demi-tour	98	-	0	0	2	2	3	2	1	1	4
+demi-tour	99	-	0	0	2	1	3	1	1	3	4
+demi-tour	100	-	0	0	1	1	2	1	0	17	4
+demi-tour	101	-	0	-1	1	1	1	2	1	3	4
+demi-tour	102	-	0	-2	1	2	1	3	1	12	7
+demi-tour	103	-	0	-2	1	2	2	4	1	1	9
+demi-tour	104	-	0	-1	1	2	1	4	2	3	10
+demi-tour	105	-	0	-1	2	2	2	3	2	3	8
+demi-tour	106	Turn 180	1	1	6	6	9	5	1	9	8
+demi-tour	107	Turn 180	4	3	6	9	10	8	2	9	9
+demi-tour	108	Turn 180	9	6	4	6	5	5	2	7	11
+demi-tour	109	Turn 180	16	11	6	6	6	6	5	5	6
+demi-tour	110	Turn 180	25	17	8	8	8	8	7	6	8
+demi-tour	111	Turn 180	36	25	9	9	9	9	8	7	9
+demi-tour	112	Turn 180	48	35	10	10	10	10	9	14	10
+demi-tour	113	Turn 180	59	45	11	11	11	11	10	9	19
+demi-tour	114	Turn 180	71	56	11	11	11	11	11	9	76
+demi-tour	115	Turn 180	82	67	12	12	12	12	12	14	16
+demi-tour	116	Turn 180	94	79	12	12	12	12	12	19	11
+demi-tour	117	Turn 180	106	91	12	12	12	12	12	17	14
+demi-tour	118	Turn 180	117	103	12	12	12	12	12	11	11
+demi-tour	119	Turn 180	128	115	11	11	11	11	12	11	11
+demi-tour	120	Turn 180	140	127	11	11	11	11	11	11	10
+demi-tour	121	Turn 180	151	138	10	10	10	10	11	13	6
+demi-tour	122	Turn 180	161	148	9	9	9	9	10	15	10
+demi-tour	123	Turn 180	169	157	8	8	8	8	9	16	7
+demi-tour	124	Turn 180	175	165	7	7	7	7	8	13	6
+demi-tour	125	Turn 180	179	171	5	5	5	5	6	10	6
+demi-tour	126	Turn 180	180	176	4	4	4	4	5	11	8
+demi-tour	127	Turn 180	180	179	3	3	3	3	3	15	15
+demi-tour	128	Turn 180	180	180	1	1	1	1	1	8	10
+demi-tour	129	-	180	-143	37	37	37	37	37	40	41
+demi-tour	130	-	180	-102	41	41	40	41	41	43	43
+demi-tour	131	-	180	-58	45	45	45	44	45	44	45
+demi-tour	132	-	180	-11	49	48	49	45	48	47	45
+demi-tour	133	-	180	37	52	50	53	45	49	50	49
+demi-tour	134	-	180	168	142	138	143	132	135	126	138
+demi-tour	135	-	180	165	10	17	20	8	3	18	4
+demi-tour	136	-	180	166	13	20	20	13	5	11	3
+demi-tour	137	-	180	165	5	11	10	8	4	11	7
+demi-tour	138	-	180	165	3	5	8	4	1	11	3
+demi-tour	139	-	180	168	2	2	4	2	3	7	5
+demi-tour	140	-	180	165	5	8	8	7	2	7	9
+demi-tour	141	-	180	166	4	5	6	4	2	3	5
+demi-tour	142	-	180	170	5	8	13	6	2	5	12
+demi-tour	143	-	180	170	5	7	8	3	6	4	5
+demi-tour	144	-	180	172	7	5	10	6	2	2	9
+demi-tour	145	-	180	174	10	16	18	13	3	11	6
+demi-tour	146	-	180	173	6	5	3	6	4	3	5
+demi-tour	147	-	180	174	8	7	11	9	1	11	5
+demi-tour	148	-	180	176	9	13	15	14	2	18	6
+demi-tour	149	-	180	177	8	8	12	13	2	13	3
+demi-tour	150	-	180	179	7	6	8	12	2	7	7
+demi-tour	151	-	180	180	7	4	4	9	2	2	6
+demi-tour	152	-	180	-180	7	4	4	7	3	2	5
+demi-tour	153	-	180	178	6	4	4	6	4	2	5
+demi-tour	154	-	180	174	6	8	5	5	4	3	7
+demi-tour	155	-	180	170	4	7	4	4	3	2	6
+demi-tour	156	-	180	167	2	4	5	4	1	3	6
+demi-tour	157	-	180	165	4	4	6	6	1	2	9
+demi-tour	158	-	180	164	7	4	7	8	1	2	10
+demi-tour	159	-	180	164	9	4	6	10	1	2	6
+demi-tour	160	-	180	164	10	5	4	11	1	1	5
+demi-tour	161	-	180	164	10	6	1	12	1	1	6
+demi-tour	162	-	180	164	8	5	3	12	2	3	5
+demi-tour	163	-	180	162	8	3	8	8	2	5	2
+demi-tour	164	-	180	161	8	8	11	4	2	6	1
+demi-tour	165	-	180	161	6	11	11	3	4	15	0
+demi-tour	166	-	180	162	4	10	9	2	4	20	2
+demi-tour	167	-	180	164	3	7	7	3	4	6	4
+demi-tour	168	-	180	167	3	5	5	3	3	10	5
+demi-tour	169	-	180	170	2	5	3	5	2	4	8
+demi-tour	170	-	180	171	3	6	4	6	1	5	6
+demi-tour	171	-	180	170	6	5	7	5	1	5	2
+demi-tour-arret	172	-	0	-16	0	0	0	0	0	0	0
+demi-tour-arret	173	-	0	-15	4	7	5	4	1	6	5
+demi-tour-arret	174	-	0	-13	3	6	5	2	1	5	5
+demi-tour-arret	175	-	0	-10	2	5	5	2	2	3	5
+demi-tour-arret	176	-	0	-6	2	4	5	4	3	2	4
+demi-tour-arret	177	-	0	-4	3	3	4	4	2	1	3
+demi-tour-arret	178	-	0	-3	3	2	2	3	1	0	2
+demi-tour-arret	179	-	0	-4	1	2	4	1	1	3	1
+demi-tour-arret	180	-	0	-5	1	3	8	1	2	1	1
+demi-tour-arret	181	-	0	-6	2	4	9	1	2	1	1
+demi-tour-arret	182	-	0	-7	3	4	9	2	1	3	1
+demi-tour-arret	183	-	0	-9	4	4	9	2	1	5	1
+demi-tour-arret	184	-	0	-10	5	5	10	3	0	7	1
+demi-tour-arret	185	-	0	-11	5	5	11	3	1	6	0
+demi-tour-arret	186	-	0	-10	5	6	10	3	2	6	1
+demi-tour-arret	187	-	0	-9	4	6	8	3	2	6	1
+demi-tour-arret	188	-	0	-8	4	5	5	2	2	6	1
+demi-tour-arret	189	-	0	-7	4	5	4	2	2	6	2
+demi-tour-arret	190	-	0	-5	3	4	4	2	2	7	2
+demi-tour-arret	191	-	0	-4	3	3	4	2	2	7	3
+demi-tour-arret	192	-	0	-3	3	3	4	2	1	6	4
+demi-tour-arret	193	-	0	-2	4	2	4	2	1	5	4
+demi-tour-arret	194	-	0	0	4	2	5	1	2	7	5
+demi-tour-arret	195	-	0	2	4	1	6	1	2	8	5
+demi-tour-arret	196	-	0	5	4	1	7	1	2	5	2
+demi-tour-arret	197	-	0	6	4	1	7	1	1	7	2
+demi-tour-arret	198	-	0	6	3	1	8	1	1	5	5
+demi-tour-arret	199	-	0	6	3	2	8	1	1	3	2
+demi-tour-arret	200	-	0	5	2	2	7	2	2	3	6
+demi-tour-arret	201	-	0	4	2	2	4	2	1	4	5
+demi-tour-arret	202	Turn 180	1	3	11	12	6	2	5	4	5
+demi-tour-arret	203	Turn 180	4	4	13	11	7	4	5	8	8
+demi-tour-arret	204	Turn 180	9	6	14	11	8	6	6	10	10
+demi-tour-arret	205	Turn 180	16	11	6	6	6	6	5	4	5
+demi-tour-arret	206	Turn 180	25	17	8	8	8	8	7	5	7
+demi-tour-arret	207	Turn 180	36	25	9	9	9	9	8	7	8
+demi-tour-arret	208	Turn 180	48	35	10	10	10	10	9	5	10
+demi-tour-arret	209	Turn 180	60	45	11	11	11	11	10	10	19
+demi-tour-arret	210	Turn 180	72	56	11	11	11	11	11	17	77
+demi-tour-arret	211	Turn 180	84	67	12	12	12	12	12	15	16
+demi-tour-arret	212	Turn 180	96	79	12	12	12	12	12	19	11
+demi-tour-arret	213	Turn 180	108	91	12	12	12	12	12	16	9
+demi-tour-arret	214	Turn 180	120	103	12	12	12	12	12	11	5
+demi-tour-arret	215	Turn 180	132	115	11	11	11	11	12	10	7
+demi-tour-arret	216	Turn 180	144	127	11	11	11	11	11	10	8
+demi-tour-arret	217	Turn 180	155	138	10	10	10	10	11	10	4
+demi-tour-arret	218	Turn 180	164	148	9	9	9	9	10	7	3
+demi-tour-arret	219	Turn 180	172	157	8	8	8	8	9	9	6
+demi-tour-arret	220	Turn 180	177	165	7	7	7	7	8	9	5
+demi-tour-arret	221	Turn 180	180	171	5	5	5	5	6	11	5
+demi-tour-arret	222	Turn 180	180	176	4	4	4	4	5	10	4
+demi-tour-arret	223	Turn 180	180	179	3	3	3	3	3	13	8
+demi-tour-arret	224	Turn 180	180	180	1	1	1	1	1	4	5
+demi-tour-arret	225	-	180	-143	37	36	37	36	36	38	40
+demi-tour-arret	226	-	180	-103	40	40	41	40	40	42	43
+demi-tour-arret	227	-	180	-60	44	45	45	45	44	44	44
+demi-tour-arret	228	-	180	-13	47	48	47	48	47	46	43
+demi-tour-arret	229	-	180	33	47	49	48	49	47	50	47
+demi-tour-arret	230	-	180	77	44	48	44	49	45	47	46
+demi-tour-arret	231	-	180	119	41	45	39	46	42	39	44
+demi-tour-arret	232	-	180	158	38	42	36	43	40	35	43
+demi-tour-arret	233	-	180	173	16	18	14	18	17	17	18
+demi-tour-arret	234	-	180	174	2	3	1	3	2	3	5
+demi-tour-arret	235	-	180	176	2	2	2	2	2	3	5
+demi-tour-arret	236	-	180	176	3	1	4	1	2	3	5
+demi-tour-arret	237	-	180	177	3	2	6	1	2	3	8
+demi-tour-arret	238	-	180	178	3	2	2	2	2	5	6
+demi-tour-arret	239	-	180	179	3	2	3	2	2	5	12
+demi-tour-arret	240	-	180	179	2	3	4	5	1	8	9
+demi-tour-arret	241	-	180	179	2	5	2	9	2	4	8
+demi-tour-arret	242	-	180	180	1	3	2	4	1	1	4
+demi-tour-arret	243	-	180	178	4	9	8	12	4	9	4
+demi-tour-arret	244	-	180	175	7	13	13	12	5	3	8
+demi-tour-arret	245	-	180	171	6	14	13	8	4	9	7
+demi-tour-arret	246	-	180	169	7	12	11	3	3	14	5
+demi-tour-arret	247	-	180	169	8	10	15	10	2	14	3
+demi-tour-arret	248	-	180	169	21	13	20	21	5	24	24
+demi-tour-arret	249	-	180	168	10	9	12	11	3	12	6
+demi-tour-arret	250	-	180	169	8	2	3	7	3	4	15
+demi-tour-arret	251	-	180	166	24	15	29	23	8	28	7
+demi-tour-arret	252	-	180	166	6	9	10	7	3	6	3
+demi-tour-arret	253	-	180	169	7	8	3	9	3	6	5
+demi-tour-arret	254	-	180	166	1	9	5	11	5	6	4
+demi-tour-arret	255	-	180	164	11	8	13	13	2	7	5
+demi-tour-arret	256	-	180	163	9	6	11	5	3	12	3
+demi-tour-arret	257	-	180	161	8	11	13	4	3	11	3
+demi-tour-arret	258	-	180	160	6	11	11	3	4	15	4
+demi-tour-arret	259	-	180	161	5	9	10	2	4	6	7
+demi-tour-arret	260	-	180	165	4	7	7	5	4	4	11
+demi-tour-arret	261	-	180	168	4	6	5	9	3	5	9
+demi-tour-arret	262	-	180	169	5	7	6	9	1	7	3
+demi-tour-arret	263	-	180	168	5	5	6	6	1	3	4
+demi-tour-arret	264	-	180	168	6	5	8	4	1	6	4
+demi-tour-arret	265	-	180	168	7	7	9	5	1	4	9
+demi-tour-arret	266	-	180	169	7	9	12	6	1	4	7
+demi-tour-arret	267	-	180	171	9	11	15	9	1	6	4
+passe-droite-contact	268	-	0	-39	0	0	0	0	0	0	0
+passe-droite-contact	269	-	0	-35	3	9	4	5	4	4	8
+passe-droite-contact	270	-	0	-31	3	12	3	6	4	7	5
+passe-droite-contact	271	-	0	-27	5	12	4	6	5	4	7
+passe-droite-contact	272	-	0	-22	8	11	9	8	6	2	6
+passe-droite-contact	273	-	0	-17	10	9	11	9	6	5	6
+passe-droite-contact	274	-	0	-13	10	8	8	11	6	4	6
+passe-droite-contact	275	-	0	-8	9	9	6	10	6	4	7
+passe-droite-contact	276	-	0	-5	8	10	5	10	6	5	7
+passe-droite-contact	277	-	0	-2	7	9	7	10	4	4	15
+passe-droite-contact	278	-	0	-2	7	6	12	10	3	3	10
+passe-droite-contact	279	-	0	-2	8	6	16	8	2	4	6
+passe-droite-contact	280	Pass Stand	0	-2	13	15	4	8	3	7	7
+passe-droite-contact	281	Pass Stand	0	-1	9	11	9	9	3	6	6
+passe-droite-contact	282	Pass Stand	0	0	8	7	15	12	2	6	19
+passe-droite-contact	283	Pass Stand	0	0	2	2	2	2	0	2	0
+passe-droite-contact	284	Pass Stand	0	2	1	2	1	2	0	5	7
+passe-droite-contact	285	Pass Stand	0	4	3	3	3	3	1	4	5
+passe-droite-contact	286	Pass Stand	0	7	2	5	2	5	1	2	13
+passe-droite-contact	287	Pass Stand	0	9	3	3	3	3	1	2	13
+passe-droite-contact	288	Pass Stand	0	11	2	2	2	2	1	3	18
+passe-droite-contact	289	Pass Stand	0	12	1	1	1	1	0	1	45
+passe-droite-contact	290	Pass Stand	0	11	1	1	1	1	0	1	24
+passe-droite-contact	291	Pass Stand	0	9	2	2	2	2	1	2	10
+passe-droite-contact	292	Pass Stand	0	6	2	4	2	5	1	3	8
+passe-droite-contact	293	Pass Stand	0	4	3	3	3	4	1	3	68
+passe-droite-contact	294	Pass Stand	0	1	2	3	2	3	1	3	161
+passe-droite-contact	295	Pass Stand	0	0	1	4	1	4	0	1	44
+passe-droite-contact	296	Pass Stand	0	0	0	0	0	0	0	12	19
+passe-droite-contact	297	Pass Stand	0	0	0	0	0	0	0	5	9
+passe-droite-contact	298	Pass Stand	0	0	0	0	0	0	0	3	6
+passe-droite-contact	299	Pass Stand	0	0	0	0	0	0	0	6	5
+passe-droite-contact	300	Pass Stand	0	0	0	0	0	0	0	10	2
+passe-droite-contact	301	-	0	0	0	0	0	0	0	8	21
+passe-droite-contact	302	-	0	0	0	0	0	0	0	1	21
+passe-droite-contact	303	-	0	0	0	0	0	1	0	1	21
+passe-droite-contact	304	-	0	-1	1	0	1	1	1	2	158
+passe-droite-contact	305	-	0	-2	2	1	1	2	1	3	23
+passe-droite-contact	306	-	0	-3	2	1	2	3	1	2	23
+passe-droite-contact	307	-	0	-5	3	2	3	4	1	3	23
+passe-droite-contact	308	-	0	-6	4	2	5	4	0	3	26
+passe-droite-contact	309	-	0	-6	5	2	6	3	1	2	11
+passe-droite-contact	310	-	0	-6	5	2	6	2	2	1	2
+passe-droite-contact	311	-	0	-5	4	3	8	1	2	4	5
+passe-droite-contact	312	-	0	-5	2	4	11	1	2	8	11
+passe-droite-contact	313	-	0	-5	2	4	13	2	2	9	6
+passe-droite-contact	314	-	0	-5	3	3	11	2	1	4	5
+passe-droite-contact	315	-	0	-4	3	3	5	2	1	1	2
