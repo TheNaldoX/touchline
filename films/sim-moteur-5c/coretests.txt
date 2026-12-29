@@ -1,0 +1,4 @@
+chargement base : json 1941 ms, compact 291 ms ; 28298 joueurs
+
+1984/1984 tests réussis en 70s
+exit=0
