@@ -1,6 +1,8 @@
 using NUnit.Framework;
 using Touchline.Core;
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 
 namespace Touchline.Tests
 {
