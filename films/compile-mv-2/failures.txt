@@ -1,0 +1,19 @@
+# 6 tests en échec
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(False,"pass")
+  msg: Expected string length 11 but was 10. Strings differ at index 0. Expected: "Soccer Pass" But was: "Pass Stand" -----------^
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:86
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(True,"pass")
+  msg: Expected string length 20 but was 19. Strings differ at index 0. Expected: "Soccer Pass (miroir)" But was: "Pass Stand (miroir)" -----------^
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:86
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(False,"through")
+  msg: Expected string length 11 but was 10. Strings differ at index 0. Expected: "Soccer Pass" But was: "Pass Stand" -----------^
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:86
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(True,"through")
+  msg: Expected string length 20 but was 19. Strings differ at index 0. Expected: "Soccer Pass (miroir)" But was: "Pass Stand (miroir)" -----------^
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:86
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(False,"cutback")
+  msg: Expected string length 11 but was 10. Strings differ at index 0. Expected: "Soccer Pass" But was: "Pass Stand" -----------^
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:86
+## Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot(True,"cutback")
+  msg: Expected string length 20 but was 19. Strings differ at index 0. Expected: "Soccer Pass (miroir)" But was: "Pass Stand (miroir)" -----------^
+  at: at Touchline.Tests.LocomotionFacingTests.CapturedShortPassUsesPreferredFoot (System.Boolean left, System.String kind) [0 @EditMode/LocomotionFacingTests.cs:86
