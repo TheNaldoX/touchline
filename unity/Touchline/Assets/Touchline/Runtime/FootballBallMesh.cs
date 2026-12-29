@@ -5,11 +5,12 @@ namespace Touchline
 {
     public static class FootballBallMesh
     {
+        public const float Diameter=.22f; // m
         static Mesh shared;
         public static GameObject Create(Material light,Material dark)
         {
             var go=new GameObject("Ball · diameter 22 cm");go.AddComponent<MeshFilter>().sharedMesh=Shared;
-            go.AddComponent<MeshRenderer>().sharedMaterials=new[]{light,dark};go.transform.localScale=Vector3.one*.22f;return go;
+            go.AddComponent<MeshRenderer>().sharedMaterials=new[]{light,dark};go.transform.localScale=Vector3.one*Diameter;return go;
         }
         public static Mesh Shared
         {
