@@ -16,7 +16,7 @@ namespace Touchline
         public const float AirFadeHeight=6f;      // m : hauteur a laquelle l'ombre atteint sa force minimale
         public const float AirMinimumShade=.45f;  // part de l'assombrissement gardee sous un ballon tres haut (0-1)
         static readonly Color NearPrint=new Color(.025f,.032f,.04f);  // panneaux sombres vus de pres
-        static readonly Color FarPrint=new Color(.2f,.215f,.24f);     // vus de loin : le ballon reste clair sur le gazon
+        static readonly Color FarPrint=new Color(.42f,.44f,.48f);   // vus de loin : le ballon reste clair sur le gazon
 
         // Diametre apparent d'un objet de diameter m a distance m, en part du petit cote de l'image.
         public static float ScreenShare(float diameter,float distance,float fieldOfView,float aspect)

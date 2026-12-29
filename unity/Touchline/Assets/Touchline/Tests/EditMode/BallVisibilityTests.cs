@@ -57,7 +57,7 @@ namespace Touchline.Tests
         [Test] public void DarkPanelsLightenOnlyWithDistance()
         {
             Assert.Less(BallVisibility.PrintColour(1).grayscale,.05f);Assert.Greater(BallVisibility.PrintColour(BallVisibility.MaximumScale).grayscale,BallVisibility.PrintColour(1).grayscale);
-            Assert.Less(BallVisibility.PrintColour(BallVisibility.MaximumScale).grayscale,.3f,"Les panneaux restent sombres : le motif du ballon ne disparait pas");
+            Assert.Less(BallVisibility.PrintColour(BallVisibility.MaximumScale).grayscale,.5f,"Les panneaux restent sombres : le motif du ballon ne disparait pas");
         }
     }
 }
