@@ -1,0 +1,5 @@
+scénario;images;geste(s);glissement médiane (m/s);p95;max;n
+passe-trot;10-75;Pass Jog;0.01;1.53;2.70;23
+demi-tour;76-171;Turn 180;0.00;0.16;0.90;38
+demi-tour-arret;172-267;Turn 180;0.00;2.71;3.84;94
+passe-droite-contact;268-315;Soccer Pass;0.00;3.13;6.66;52
