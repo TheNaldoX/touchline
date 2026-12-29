@@ -83,3 +83,10 @@ Constat (film `an4-base-controle`, image 33) : en course, le ballon est souvent 
 | pied oppose en course, glissement p95 (m/s) | 3,97 | 3,91 |
 Les sauts d'une image disparaissent ; le p95 du glissement au sol bouge peu (4,85 puis 4,59 m/s) : le pied rejoint toujours le ballon en 0,12 s et en revient en 0,11 s, au ras du sol. Pour le baisser il faudrait connaitre le controle plus tot (anticipation du vol du ballon, comme `BodyReceptionAnticipation` pour la poitrine et la cuisse). Non tente.
 - Un premier essai affichait p95 2,12 m/s : faux gain, la portee progressive etait mal ecrite (`Mathf.SmoothStep(a,b,t)` interpole entre a et b) et le pied n'allait plus au ballon au-dela de 0,4 m ; huit tests de `FullBodyMotionTests` l'ont montre. Corrige ; 3596 tests, 0 echec (`compile-an5-ctl-5`).
+
+## Frappes capturees pour le tireur en mouvement lent (feat/mouvements-cmu)
+Constat : un tir part soit de « Kick Soccerball » (frappe a l'arret, sous 2,5 m/s), soit de « Strike Forward Jog » (au-dessus). Entre 0,7 et 2,5 m/s le tireur jouait donc une frappe a l'arret en avancant.
+- Source : base CMU, sujets 10 et 11, « soccer - kick ball » (seules frappes de football de la base). `tools/Blender/make_cmu_clips.py` garde 0,9 s avant et 1 s apres le pic de vitesse du pied droit (12,8 a 15,6 m/s) : `Resources/Animations/CMU/Shot Instep A` a `E`, elan de 1,1 m/s (A) et de 1,5 a 1,8 m/s (B a E) au contact, version miroir pour les gauchers (`MixamoImportSettings`).
+- `PlayerMecanimMotion.CmuShot` : tir au sol (ballon sous 0,3 m), joueur de champ entre 0,7 et 2,5 m/s ; clip A sous 1,3 m/s, sinon B a E selon le numero du geste. Affichage seulement, le moteur ne change pas.
+- Film : `film/…tir-elan…` suit un tireur qui avance entre 1 et 2,2 m/s au debut de sa frappe ; `sans-cmu` dans le nom coupe ces clips (temoin).
+- Autres sources de mouvement examinees et capture depuis une video : `ATTRIBUTIONS.md` (Sources d'animation examinees) et `tools/PoseCapture/README.md`.
