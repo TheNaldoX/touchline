@@ -29,16 +29,25 @@ namespace Touchline.Tests
                     string id="hair-"+i;var view=go.AddComponent<PlayerView>();view.Build(new PlayerData{id=id,heightCm=182},0,9,Color.blue);
                     var look=PlayerLook.For(id,182,0);var renderer=go.GetComponentInChildren<SkinnedMeshRenderer>();var mesh=renderer.sharedMesh;
                     int hidden=mesh.GetBlendShapeIndex(PlayerView.HiddenHairShape);Assert.GreaterOrEqual(hidden,0,"Forme ajoutee par tools/MakeHuman/convert_hair.py");
-                    var hair=go.GetComponentsInChildren<MeshRenderer>(true).FirstOrDefault(r=>r.name=="Hair style");
+                    var hair=go.GetComponentsInChildren<MeshRenderer>(true).Single(r=>r.name=="Hair style");
                     bool expected=look.hairStyle==2||look.hairStyle==3||look.hairStyle==5||look.hairStyle==8||look.hairStyle==9;
-                    Assert.AreEqual(expected,hair!=null,"style "+look.hairStyle);
-                    if(hair!=null){
+                    Assert.AreEqual(expected,view.HairStyleMesh!=null,"style "+look.hairStyle);
+                    if(expected){
                         seen.Add(view.HairStyleMesh);Assert.AreEqual("head",hair.transform.parent.name);Assert.AreEqual(Vector3.zero,hair.transform.localPosition);
                         Assert.AreEqual(view.LodLevel<=1,view.HairStyleShown);Assert.AreEqual(view.HairStyleShown?100:0,renderer.GetBlendShapeWeight(hidden),1e-3f,"Coque rentree quand la vraie coiffure est affichee");
                         Assert.IsNotNull(hair.sharedMaterial.mainTexture);Assert.AreNotSame(renderer.sharedMaterials[5],hair.sharedMaterial);
-                    }else{shells++;Assert.AreEqual(0,renderer.GetBlendShapeWeight(hidden),1e-3f,"Coque d'origine visible");}
+                    }else{shells++;Assert.IsFalse(hair.enabled);Assert.IsFalse(view.HairStyleShown);Assert.AreEqual(0,renderer.GetBlendShapeWeight(hidden),1e-3f,"Coque d'origine visible");}
                 }finally{Object.DestroyImmediate(go);}
             }
+            // Changement de joueur (remplacement) : l'objet de coiffure reste le meme, il n'est jamais detruit.
+            var keep=new GameObject("Hair style identity");
+            try{
+                var view=keep.AddComponent<PlayerView>();view.Build(new PlayerData{id="hair-0",heightCm=182},0,9,Color.blue);
+                var hair=keep.GetComponentsInChildren<MeshRenderer>(true).Single(r=>r.name=="Hair style").transform;
+                for(int i=1;i<12;i++){view.ChangeIdentity(new PlayerData{id="hair-"+i,heightCm=182});Assert.IsTrue(hair!=null,"Transform de coiffure detruit");
+                    Assert.AreSame(hair,keep.GetComponentsInChildren<MeshRenderer>(true).Single(r=>r.name=="Hair style").transform);
+                    var look=PlayerLook.For("hair-"+i,182,0);Assert.AreEqual(look.hairStyle==2||look.hairStyle==3||look.hairStyle==5||look.hairStyle==8||look.hairStyle==9,view.HairStyleMesh!=null);}
+            }finally{Object.DestroyImmediate(keep);}
             Assert.GreaterOrEqual(seen.Count,3,"Plusieurs coiffures differentes sur 60 joueurs");Assert.Greater(shells,10);
         }
     }

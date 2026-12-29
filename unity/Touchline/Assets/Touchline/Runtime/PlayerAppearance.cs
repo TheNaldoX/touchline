@@ -110,7 +110,7 @@ namespace Touchline
                 bool facial=Array.IndexOf(FaceShapeNames,shapeNames[i])>=0||Array.IndexOf(FeatureShapes,shapeNames[i])>=0;
                 float weight=shapeWeights[i];
                 // Vraie coiffure affichee : la coque d'origine rentre dans le crane et sa deformation de style est inutile ; au loin, l'inverse.
-                if(hairStyleRenderer!=null){if(i==hiddenHairShape)weight=HairStyleShown?1:0;else if(i==replacedHairShape)weight=HairStyleShown?0:1;}
+                if(hasHairStyle){if(i==hiddenHairShape)weight=HairStyleShown?1:0;else if(i==replacedHairShape)weight=HairStyleShown?0:1;}
                 bodyRenderer.SetBlendShapeWeight(i,facial&&LodLevel==LodLevels-1?0:weight*100);
             }
         }
@@ -135,9 +135,9 @@ namespace Touchline
         const float HairStyleSmoothness=.3f;   // cheveux mats, comme la coque
         const float HairStyleTint=2f;          // les textures converties ont une luminance moyenne de .5 : la teinte du joueur est doublee
         static System.Collections.Generic.Dictionary<string,Mesh> hairStyleMeshes;static System.Collections.Generic.Dictionary<string,Texture2D> hairStyleTextures;
-        MeshRenderer hairStyleRenderer;Material hairStyleMaterial;int hiddenHairShape=-1,replacedHairShape=-1;
+        MeshRenderer hairStyleRenderer;Material hairStyleMaterial;int hiddenHairShape=-1,replacedHairShape=-1;bool hasHairStyle;
         public bool HairStyleShown=>hairStyleRenderer!=null&&hairStyleRenderer.enabled;
-        public string HairStyleMesh=>hairStyleRenderer!=null?hairStyleRenderer.GetComponent<MeshFilter>().sharedMesh.name:null;
+        public string HairStyleMesh=>hasHairStyle?hairStyleRenderer.GetComponent<MeshFilter>().sharedMesh.name:null;
         public static Mesh HairStyleGeometry(string name)
         {
             if(hairStyleMeshes==null){
@@ -155,22 +155,27 @@ namespace Touchline
             return name!=null&&hairStyleMeshes.TryGetValue(name,out var found)?found:null;
         }
         // Pose (ou retire) la vraie coiffure du joueur ; hairMaterial est la matiere de la coque, dont on reprend les reglages de decoupe.
+        // L'objet « Hair style » est cree une fois pour chaque joueur et jamais detruit (un changement de joueur ne retire aucun
+        // Transform : le ralenti des buts garde ceux du joueur en memoire) ; sans vraie coiffure il reste vide et masque.
         void ApplyHairStyle(Material hairMaterial)
         {
+            if(!bones.TryGetValue("head",out var head))return;
+            if(hairStyleRenderer==null){
+                var go=new GameObject("Hair style");go.transform.SetParent(head,false);go.AddComponent<MeshFilter>();hairStyleRenderer=go.AddComponent<MeshRenderer>();
+                hairStyleMaterial=new Material(hairMaterial);hairStyleRenderer.sharedMaterial=hairStyleMaterial;hairStyleRenderer.enabled=false;
+            }
             string wanted=HairStyleMeshes[Mathf.Clamp(look.hairStyle,0,HairStyleMeshes.Length-1)];var mesh=HairStyleGeometry(wanted);
             hiddenHairShape=shapeNames==null?-1:Array.IndexOf(shapeNames,HiddenHairShape);replacedHairShape=shapeNames==null?-1:Array.IndexOf(shapeNames,HairStyleNames[look.hairStyle]);
             Texture2D texture=null;if(mesh!=null)hairStyleTextures.TryGetValue(wanted,out texture);
-            if(mesh==null||texture==null||hiddenHairShape<0||!bones.TryGetValue("head",out var head)){if(hairStyleRenderer!=null)Dispose(hairStyleRenderer.gameObject);hairStyleRenderer=null;return;}
-            if(hairStyleRenderer==null){
-                var go=new GameObject("Hair style");go.transform.SetParent(head,false);go.AddComponent<MeshFilter>();hairStyleRenderer=go.AddComponent<MeshRenderer>();
-                hairStyleMaterial=new Material(hairMaterial);hairStyleRenderer.sharedMaterial=hairStyleMaterial;
+            hasHairStyle=mesh!=null&&texture!=null&&hiddenHairShape>=0;
+            hairStyleRenderer.GetComponent<MeshFilter>().sharedMesh=hasHairStyle?mesh:null;
+            if(hasHairStyle){
+                hairStyleMaterial.CopyPropertiesFromMaterial(hairMaterial);hairStyleMaterial.mainTexture=texture;hairStyleMaterial.SetFloat("_Smoothness",HairStyleSmoothness);
+                var tint=HairShades[look.hairShade]*HairStyleTint;hairStyleMaterial.color=new Color(Mathf.Min(1,tint.r),Mathf.Min(1,tint.g),Mathf.Min(1,tint.b),1);
             }
-            hairStyleRenderer.GetComponent<MeshFilter>().sharedMesh=mesh;
-            hairStyleMaterial.CopyPropertiesFromMaterial(hairMaterial);hairStyleMaterial.mainTexture=texture;hairStyleMaterial.SetFloat("_Smoothness",HairStyleSmoothness);
-            var tint=HairShades[look.hairShade]*HairStyleTint;hairStyleMaterial.color=new Color(Mathf.Min(1,tint.r),Mathf.Min(1,tint.g),Mathf.Min(1,tint.b),1);
             ShowHairStyle();
         }
-        void ShowHairStyle(){if(hairStyleRenderer==null)return;bool show=LodLevel<=HairStyleMaxLod;if(hairStyleRenderer.enabled!=show)hairStyleRenderer.enabled=show;}
+        void ShowHairStyle(){if(hairStyleRenderer==null)return;bool show=hasHairStyle&&LodLevel<=HairStyleMaxLod;if(hairStyleRenderer.enabled!=show)hairStyleRenderer.enabled=show;}
 
         // Chaussure detaillee (FootballBootMesh.Detailed) affichee aux niveaux 0 et 1 ; au loin le chausson simple suffit.
         // L'objet « Football boot » garde le chausson simple : volume de contact des appuis, jamais remplace.
