@@ -36,7 +36,7 @@ namespace Touchline.Tests
                         seen.Add(view.HairStyleMesh);Assert.AreEqual("head",hair.transform.parent.name);Assert.AreEqual(Vector3.zero,hair.transform.localPosition);
                         Assert.AreEqual(view.LodLevel<=1,view.HairStyleShown);Assert.AreEqual(view.HairStyleShown?100:0,renderer.GetBlendShapeWeight(hidden),1e-3f,"Coque rentree quand la vraie coiffure est affichee");
                         Assert.IsNotNull(hair.sharedMaterial.mainTexture);Assert.AreNotSame(renderer.sharedMaterials[5],hair.sharedMaterial);
-                    }else{shells++;Assert.IsFalse(hair.enabled);Assert.IsFalse(view.HairStyleShown);Assert.AreEqual(0,renderer.GetBlendShapeWeight(hidden),1e-3f,"Coque d'origine visible");}
+                    }else{shells++;Assert.IsFalse(hair.enabled);Assert.IsNotNull(hair.GetComponent<MeshFilter>().sharedMesh);Assert.AreEqual(0,hair.GetComponent<MeshFilter>().sharedMesh.vertexCount);Assert.IsFalse(view.HairStyleShown);Assert.AreEqual(0,renderer.GetBlendShapeWeight(hidden),1e-3f,"Coque d'origine visible");}
                 }finally{Object.DestroyImmediate(go);}
             }
             // Changement de joueur (remplacement) : l'objet de coiffure reste le meme, il n'est jamais detruit.

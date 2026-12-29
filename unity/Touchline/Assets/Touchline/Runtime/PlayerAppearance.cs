@@ -136,6 +136,7 @@ namespace Touchline
         const float HairStyleTint=2f;          // les textures converties ont une luminance moyenne de .5 : la teinte du joueur est doublee
         static System.Collections.Generic.Dictionary<string,Mesh> hairStyleMeshes;static System.Collections.Generic.Dictionary<string,Texture2D> hairStyleTextures;
         MeshRenderer hairStyleRenderer;Material hairStyleMaterial;int hiddenHairShape=-1,replacedHairShape=-1;bool hasHairStyle;
+        static Mesh noHairStyle;static Mesh NoHairStyle{get{if(noHairStyle==null)noHairStyle=new Mesh{name="No hair style"};return noHairStyle;}}
         public bool HairStyleShown=>hairStyleRenderer!=null&&hairStyleRenderer.enabled;
         public string HairStyleMesh=>hasHairStyle?hairStyleRenderer.GetComponent<MeshFilter>().sharedMesh.name:null;
         public static Mesh HairStyleGeometry(string name)
@@ -168,7 +169,7 @@ namespace Touchline
             hiddenHairShape=shapeNames==null?-1:Array.IndexOf(shapeNames,HiddenHairShape);replacedHairShape=shapeNames==null?-1:Array.IndexOf(shapeNames,HairStyleNames[look.hairStyle]);
             Texture2D texture=null;if(mesh!=null)hairStyleTextures.TryGetValue(wanted,out texture);
             hasHairStyle=mesh!=null&&texture!=null&&hiddenHairShape>=0;
-            hairStyleRenderer.GetComponent<MeshFilter>().sharedMesh=hasHairStyle?mesh:null;
+            hairStyleRenderer.GetComponent<MeshFilter>().sharedMesh=hasHairStyle?mesh:NoHairStyle; // jamais nul : des outils lisent les sommets de tous les maillages du joueur
             if(hasHairStyle){
                 hairStyleMaterial.CopyPropertiesFromMaterial(hairMaterial);hairStyleMaterial.mainTexture=texture;hairStyleMaterial.SetFloat("_Smoothness",HairStyleSmoothness);
                 var tint=HairShades[look.hairShade]*HairStyleTint;hairStyleMaterial.color=new Color(Mathf.Min(1,tint.r),Mathf.Min(1,tint.g),Mathf.Min(1,tint.b),1);
