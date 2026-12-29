@@ -1,0 +1,5 @@
+# 1 tests en échec
+## Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump(182,-1,90)
+  msg: A pose discontinuity must not grow with rendering rate after getting up Expected: less than or equal to 5.36115122f But was: 5.37237358f
+  at: at Touchline.Tests.SlidingRunHandoffTests.ReturningToLocomotionDoesNotCreateAFixedJointJump (System.Int32 height, System @EditMode/SlidingRunHandoffTests.cs:20
+  out: supportPitch30=-0.00125; supportPitch60=-0.00122; supportPitch120=-0.00125 | joint=0; local30=2.01812m/s; local60=0.69607m/s; local120=0.83338m/s | joint=1; local30=2.11540m/s; local60=0.70478m/s; local120=0.85801m/s | joint=2; local30=2.50748m/s; local60=3.24077m/s; local120=5.37237m/s |
