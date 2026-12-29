@@ -21,6 +21,7 @@ namespace Touchline.Editor
     {
         const int Fps=30,Width=960,Height=540;
         const string ClipFolder="Assets/Touchline/Resources/Animations/Mixamo";
+        static readonly HumanBodyBones[] JointTraceBones={HumanBodyBones.LeftUpperArm,HumanBodyBones.RightUpperArm,HumanBodyBones.LeftLowerArm,HumanBodyBones.RightLowerArm,HumanBodyBones.Chest,HumanBodyBones.LeftUpperLeg,HumanBodyBones.RightUpperLeg};
         static string Arg(string key,string fallback)=>Environment.GetCommandLineArgs().FirstOrDefault(a=>a.StartsWith(key+"="))?.Substring(key.Length+1)??fallback;
 
         public static int CaptureFrameCount(float length,bool looping,float start,float duration)
@@ -80,7 +81,9 @@ namespace Touchline.Editor
                     // Pose neutre d'abord (contrôle de l'avatar), puis une sélection jouée à la suite.
                     {var handler=new HumanPoseHandler(avatar,view.RigRoot);var pose=new HumanPose();handler.GetHumanPose(ref pose);pose.muscles=new float[HumanTrait.MuscleCount];pose.bodyPosition=new Vector3(0,1,0);pose.bodyRotation=Quaternion.identity;handler.SetHumanPose(ref pose);for(int k=0;k<10;k++)Shoot();info.AppendLine("pose neutre frames 0-9");}
                     string[] wanted=Arg("-touchlineClips","Header Soccerball (1);Kneeing Soccerball;Kneeing Soccerball (1);Soccer Pass;Soccer Pass (miroir);Sprint Turn;Sprint Turn (miroir)").Split(';');
-                    string onlyScenario=name.Contains("fete")?"fete-marche":null;if(onlyScenario!=null)wanted=new string[0]; // film/proto-…fete… : seulement le buteur qui marche
+                    string onlyScenario=name.Contains("fete")?"fete-marche":name.Contains("main")?"passe-droite-contact;passe-trot;demi-tour;demi-tour-arret":null;if(onlyScenario!=null)wanted=new string[0];
+                    PlayerView.HandmadeClipsEnabled=!name.Contains("sans-main"); // film/proto-…main… : gestes ecrits a la main et demi-tours ; « sans-main » : temoin
+                    var jointTrace=new System.Text.StringBuilder("scenario\timage\tgeste\tlacet\tbassin\tbras.G\tbras.D\tavant-bras.G\tavant-bras.D\tbuste\tcuisse.G\tcuisse.D\n"); // film/proto-…fete… : seulement le buteur qui marche
                     var selection=wanted.Select(w=>clips.FirstOrDefault(c=>string.Equals(c.name,w,StringComparison.OrdinalIgnoreCase))).Where(c=>c!=null).ToList();
                     if(selection.Count==0&&onlyScenario==null)selection=clips.OrderBy(c=>c.name).Take(8).ToList();
                     // Analyse de chaque clip (60 Hz) : instant de vitesse maximale de chaque
@@ -130,7 +133,8 @@ namespace Touchline.Editor
                     void Begin(Actor a,string action,string kind,float duration,float contact,Point aim,float height){if(a.action==action&&a.actionKind==kind)return;a.action=action;a.actionKind=kind;a.actionSequence++;a.actionTime=duration;a.actionContactTime=contact;a.actionTarget=aim;a.actionHeight=height;}
                     var contactBall=GameObject.CreatePrimitive(PrimitiveType.Sphere);contactBall.name="Recorded pass contact";contactBall.transform.SetParent(root.transform);contactBall.transform.localScale=Vector3.one*.22f;contactBall.GetComponent<Renderer>().sharedMaterial=PlayerView.Material(Color.white);contactBall.SetActive(false);
                     void Scenario(string label,float seconds,Action<Actor,float> script,Func<float,PlayerMotionContext> context=null){
-                        if(onlyScenario!=null&&label!=onlyScenario)return;
+                        if(onlyScenario!=null&&System.Array.IndexOf(onlyScenario.Split(';'),label)<0)return;
+                        var traceLast=new Quaternion[JointTraceBones.Length];
                         var actor=new Actor{id=player.id,slot=5,action="idle",angle=0,position=new Point(0,-4),previous=new Point(0,-4)};
                         script(actor,0);view.ResetPresentation();float clock=0;int start=frame;var slides=new List<float>();var lastFeet=new Vector3[2];var seen=new List<string>();
                         int frames=Mathf.RoundToInt(seconds*Fps);
@@ -143,6 +147,11 @@ namespace Touchline.Editor
                             contactBall.SetActive(contactAction);contactBall.transform.position=ball;
                             view.Render(actor,Mathf.Clamp01((t-clock)/MatchSimulation.Step),f==0?0:1f/Fps,ball,context==null?default:context(t));
                             if(view.MecanimGestureClip!=null&&!seen.Contains(view.MecanimGestureClip))seen.Add(view.MecanimGestureClip);
+                            // Trace articulaire : rotation monde de chaque os depuis l'image precedente (deg), lacet du joueur et du bassin.
+                            {var legs=animator.GetBoneTransform(HumanBodyBones.RightUpperLeg).position-animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg).position;var face=Vector3.Cross(legs,Vector3.up);
+                             jointTrace.Append(label).Append('\t').Append(frame).Append('\t').Append(view.MecanimGestureClip??"-").Append('\t').Append(view.transform.eulerAngles.y.ToString("F0")).Append('\t').Append((Mathf.Atan2(face.x,face.z)*Mathf.Rad2Deg).ToString("F0"));
+                             for(int b=0;b<JointTraceBones.Length;b++){var bone=animator.GetBoneTransform(JointTraceBones[b]);jointTrace.Append('\t').Append((f>0?Quaternion.Angle(traceLast[b],bone.rotation):0).ToString("F0"));traceLast[b]=bone.rotation;}
+                             jointTrace.Append('\n');}
                             for(int s=0;s<2;s++){var foot=view.FootPosition(s==0);if(f>1&&foot.y<.12f&&lastFeet[s].y<.12f){var d=foot-lastFeet[s];d.y=0;slides.Add(d.magnitude*Fps);}lastFeet[s]=foot;}
                             var hips=animator.GetBoneTransform(HumanBodyBones.Hips);var focus=hips.position+Vector3.up*.05f;
                             camFront.transform.position=focus+new Vector3(0,.8f,6f);camFront.transform.LookAt(focus);camSide.transform.position=focus+new Vector3(6f,.8f,0);camSide.transform.LookAt(focus);
@@ -153,6 +162,16 @@ namespace Touchline.Editor
                         info.AppendLine($"scénario {label} frames {start}-{frame-1}");
                     }
                     const float RunSpeed=4.5f,CutAngle=80f; // m/s, ° : virage serré en pleine course
+                    // Gestes ecrits a la main et demi-tours (film/proto-…main…).
+                    view.ChangeIdentity(new PlayerData{id="main-droitier",heightCm=182,preferredFoot="Right"});
+                    Scenario("passe-trot",2.2f,(a,t)=>{
+                        // Trot a 2,5 m/s, passe au sol a 0,8 s ; comme dans le moteur, le passeur freine pendant le geste puis repart.
+                        float speed=t<.8f?2.5f:t<1.44f?Mathf.Max(0,2.5f-(t-.8f)*5f):Mathf.Min(2.5f,(t-1.44f)*4f);a.angle=0;a.velocity=Dir(0)*speed;
+                        if(t>=.8f&&t<1.44f){Begin(a,"kick","pass",.64f,.18f,a.position+new Point(0,.42f),.11f);a.actionTime=.64f-(t-.8f);}
+                        else{a.action="run";a.actionKind=null;a.actionTime=0;}
+                    });
+                    Scenario("demi-tour",3.2f,(a,t)=>{float heading=t<1f?0:180;a.action="run";a.angle=heading*Mathf.Deg2Rad;a.velocity=Dir(heading)*(t<1f?1.6f:Mathf.Min(3.2f,.4f+(t-1f)*2.2f));});
+                    Scenario("demi-tour-arret",3.2f,(a,t)=>{float heading=t<1f?0:180;a.angle=heading*Mathf.Deg2Rad;if(t<1.4f){a.action="idle";a.velocity=new Point();}else{a.action="run";a.velocity=Dir(heading)*Mathf.Min(3.2f,(t-1.4f)*2.5f);}});
                     Scenario("virage-droite",2.4f,(a,t)=>{float heading=t<1f?0:CutAngle;a.action="run";a.angle=heading*Mathf.Deg2Rad;a.velocity=Dir(heading)*RunSpeed;});
                     Scenario("virage-gauche",2.4f,(a,t)=>{float heading=t<1f?0:-CutAngle;a.action="run";a.angle=heading*Mathf.Deg2Rad;a.velocity=Dir(heading)*RunSpeed;});
                     Scenario("amorti-poitrine",2f,(a,t)=>{
@@ -216,7 +235,7 @@ namespace Touchline.Editor
                             else{a.action="idle";a.actionKind=null;a.actionTime=0;}
                         });
                     }
-                    File.WriteAllText(Path.Combine(output,"lab.txt"),lab.ToString());info.AppendLine().Append(lab); // lab.txt n'est pas publié par le workflow ; info.txt l'est
+                    File.WriteAllText(Path.Combine(output,"joint-trace.txt"),jointTrace.ToString());File.WriteAllText(Path.Combine(output,"lab.txt"),lab.ToString());info.AppendLine().Append(lab); // lab.txt n'est pas publié par le workflow ; info.txt l'est
                 }
                 File.WriteAllText(Path.Combine(output,"info.txt"),info.ToString());
                 File.WriteAllText(Path.Combine(output,"metrics.txt"),"prototype Mecanim\n");
