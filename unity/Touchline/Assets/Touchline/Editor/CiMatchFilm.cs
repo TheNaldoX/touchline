@@ -119,6 +119,16 @@ namespace Touchline.Editor
                     var striker=probe.State.actors.First(Striking);focusId=striker.id;goalNote+=$" shot_clock={probe.State.clock:0.0} shot_speed={striker.velocity.Length:0.0}";
                     start=Mathf.Max(0,probe.State.clock-1f);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);if(Arg("-touchlineFilmSeconds",null)==null)seconds=4;
                 }
+                if(name.Contains("passe-elan")){
+                    // Passe au sol d'un joueur de champ qui trotte (1,9 a 3,2 m/s au premier pas du geste) : la camera rapprochee suit le passeur, 1 s avant.
+                    var probe=NewMatch(seed);
+                    bool Passing(Actor x)=>x.slot>0&&x.action=="kick"&&(x.actionKind=="pass"||x.actionKind=="through"||x.actionKind=="cutback")&&x.actionHeight<.3f&&x.actionTime>.6f&&x.velocity.Length>1.9f&&x.velocity.Length<3.2f;
+                    bool Found()=>probe.State.clock>=start&&probe.State.actors.Any(Passing);
+                    while(!probe.State.halfTime&&!probe.State.finished&&!Found())probe.Advance(MatchSimulation.Step);
+                    if(!Found())throw new Exception("No jogging ground pass found in first half.");
+                    var passer=probe.State.actors.First(Passing);focusId=passer.id;goalNote+=$" pass_clock={probe.State.clock:0.0} pass_speed={passer.velocity.Length:0.0}";
+                    start=Mathf.Max(0,probe.State.clock-1f);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);if(Arg("-touchlineFilmSeconds",null)==null)seconds=4;
+                }
                 if(name.Contains("marche")){
                     // Joueur de champ qui marche (WalkMinSpeed a WalkMaxSpeed) depuis WalkHold s, jeu en cours : la camera rapprochee le suit.
                     var probe=NewMatch(seed);var since=new float[probe.State.actors.Length];string walker=null;
@@ -189,6 +199,7 @@ namespace Touchline.Editor
                  File.WriteAllText(Path.Combine(output,"budget-decor.txt"),FormattableString.Invariant($"Décor (qualité {PlayerPrefs.GetInt("render-quality",1)}) : {decorTriangles} triangles, {decorCalls} appels de rendu (sans ombres ni joueurs)\n")+string.Join("\n",heaviest.Take(12).Select(h=>h.tris+" "+h.name))+"\n");}
                 if(cameraCrossing){arena.Paused=true;arena.SetAutomaticGoalReplays(false);if(arena.TacticalCamera)arena.CameraMode();}
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
+                PlayerView.HandmadeClipsEnabled=!name.Contains("sans-main"); // film temoin : memes images sans les gestes ecrits a la main
                 PlayerView.CmuShotsEnabled=!name.Contains("sans-cmu"); // film temoin : memes images sans les frappes CMU
                 PlayerView.WalkEnabled=!name.Contains("sans-marche"); // film temoin : memes images sans le clip de marche
                 LifeMotion.Enabled=!name.Contains("sans-vie"); // film témoin : mêmes images sans le calque regard/respiration
