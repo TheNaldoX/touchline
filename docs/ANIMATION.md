@@ -101,3 +101,27 @@ Outils : `tools/FbxCurves/build_football.py` (nouveaux gestes sur les clips Mixa
 - Passe courte a l'arret, « Pass Stand » (non adoptee, 2 essais) : plus sobre que « Soccer Pass » mais buste raide ; pas visiblement meilleure. Generateur garde (`build_football.py … stand`), clip retire.
 - Non faits : controle du pied (un clip doit commencer avant le contact, or l'action `control` du moteur commence au contact : il faut d'abord une anticipation du vol du ballon, comme pour la poitrine et la cuisse) ; tetes et plongeons (clips captures existants ; un geste aerien ecrit par script n'a pas ete tente).
 
+## Deplacements captures CMU (feat/cmu-deplacements)
+Demande : integrer les captures CMU non utilisees (arrets de course, virages a 90 degres, pas chasses, releves). Affichage seulement, trois essais au plus par geste, garde seulement si le film compare est visiblement meilleur et si l'audit n'ajoute ni glissement ni saut.
+Outils : `tools/Blender/make_cmu_clips.py` (liste `MOVES` : extrait borne par indices, cap mis vers l'avant, pose de reference en T) ; film `film/proto-…dep…` (scenarios `arret-course`, `virage-trot-gauche`, `virage-trot-droite`, `pas-chasses` ; `sans-dep` ou `sans-virage` = temoin) ; `audit.txt` donne maintenant le glissement par geste de deplacement (`déplacement <clip>`, `déplacement pas chassés`).
+
+- Virage a 90 degres en course, « Run Turn 90 » (adopte). Sujet 16, essai 51, virage a gauche a 2,3-3,6 m/s, 1,35 s ; miroir pour la droite. Joue a la place de « Sprint Turn » quand le coureur va de 2,5 a 4,5 m/s et tourne de 60 degres ou plus (`TurnClipFor`) ; au-dela, « Sprint Turn » reste. Le sens du clip est lu sur sa courbe de lacet. Avant : virage de sprint (60 degres, foulees de sprinter, jambes en grand ecart a 3,2 m/s). Apres : appuis courts, buste incline dans le virage.
+  - Films, memes images (scenarios `virage-trot-*`, 3,2 m/s, 90 degres) : `films/proto-dep1-sans-dep` puis `films/proto-dep6`. Rotation la plus forte d'un os en une image : 126 degres avant, 46 apres ; moyenne 21 puis 14.
+  - Audit d'un match entier (`films/audit-dep3-sans-dep` puis `films/audit-dep6`, graine 731, memes trajectoires) :
+
+| | avant | apres |
+|---|---|---|
+| glissement du pied pose en course, p95 (m/s) | 0,68 | 0,68 |
+| glissement du pied d'appui en course, moyenne / p95 (m/s) | 0,06 / 0,10 | 0,06 / 0,11 |
+| glissement du pied pose a l'arret, p95 (m/s) | 0,08 | 0,08 |
+| a-coups articulaires en transition (plus de 1500 deg/s par image) | 637 | 641 |
+| a-coup articulaire, toutes transitions, p95 (deg/s par image) | 533 | 526 |
+| pendant le virage : a-coup p95, « Sprint Turn » puis « Run Turn 90 » | 3225 | 605 |
+| pendant le virage : glissement du pied d'appui p95 (m/s), idem | 5,13 (n=79) | 2,79 (n=1185) |
+| joueur lent, deux pieds en l'air (images-joueur) | 179 | 152 |
+
+  Le virage capture garde ses pieds pres du sol (1185 images d'appui mesurees contre 79), d'ou le p95 d'appui en course a 0,11 au lieu de 0,10 ; la moyenne ne bouge pas.
+- Arret de course, « Run Stop » (abandonne, 3 essais). Sujet 104, essai 56 (course a 4,2 m/s, arret en petits pas, 2 s). Le clip etait lu a l'instant ou la capture allait a la vitesse reelle du joueur, declenche par un freinage de 3,5 m/s2 au-dessus de 2,2 m/s. Audit du dernier essai (`films/audit-dep5`) : glissement du pied d'appui pendant le geste p95 1,19 m/s, en course 0,10 -> 0,21, pied pose a l'arret 0,08 -> 0,30, a-coups en transition 637 -> 817. Cause : le moteur arrete un joueur en 0,5 a 1 s (vitesse = 2 x distance restante), la capture en 2 s ; lue jusqu'a 2,6 fois plus vite, ses pas ne suivent plus le corps. Le geste occupait aussi 6 % des images d'un match (12 % au premier essai). Clip et code retires.
+- Pas chasses, « Shuffle Strafe » (abandonne, 3 essais). Sujet 78, essai 30 (deplacement defensif lateral, 2,6 m/s). Mesure sur l'avatar (test de diagnostic, retire) : pieds pointes de 50 degres vers le sol et bassin 6 a 16 cm trop haut, que l'orientation ou la pose de reference du fichier changent ou non. Hypothese non verifiee : la cheville Humanoid n'a que deux axes (flexion, torsion), et une garde basse jambes ecartees demande le troisieme. A l'audit (`films/audit-dep3-sans-arret-sans-virage`) : images de pied pose en pas chasses 221 811 -> 45 833, glissement du pied d'appui p95 0,11 -> 0,28 m/s, joueur lent deux pieds en l'air 179 -> 294. Clip et code retires ; les clips Mixamo restent.
+- Releves (abandonne sans film). Sujet 140 : 3 a 3,5 s du sol a debout, fin en posture flechie (tete a 1,15 m). Le releve du jeu dure 1 s (chute de 2,2 s du moteur, `ContactFallDuration`, non modifiable ici) et « Standing Up » le fait en 1 s : il aurait fallu accelerer la capture trois fois.
+- Deux pieges de conversion, corriges dans `make_cmu_clips.py` et `MixamoImportSettings` : Unity redresse par defaut l'orientation du corps a la premiere image (un clip qui commence penche doit garder son orientation d'origine, cap mis vers l'avant avant l'export) ; Blender ecrit comme pose par defaut du fichier celle de l'image courante (on exporte depuis la pose en T, posee au sol). Sur l'avatar Touchline, ni l'un ni l'autre n'a change les poses mesurees.
