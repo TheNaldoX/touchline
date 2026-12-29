@@ -111,7 +111,7 @@ namespace Touchline.Editor
                 if(name.Contains("tir-elan")){
                     // Tir au sol d'un joueur de champ qui avance a allure de marche ou de petit trot : la camera rapprochee suit le tireur, 1 s avant sa frappe.
                     var probe=NewMatch(seed);
-                    bool Striking(Actor x)=>x.slot>0&&x.action=="kick"&&x.actionKind=="shot"&&x.actionHeight>0&&x.actionHeight<.3f&&x.velocity.Length>1f&&x.velocity.Length<2.2f;
+                    bool Striking(Actor x)=>x.slot>0&&x.action=="kick"&&x.actionKind=="shot"&&x.actionHeight>0&&x.actionHeight<.3f&&x.actionTime>.6f&&x.velocity.Length>1f&&x.velocity.Length<2.2f; // actionTime : premier pas de la frappe (0,64 s), l'allure qui choisit le clip
                     bool Shooting()=>probe.State.clock>=start&&probe.State.actors.Any(Striking);
                     while(!probe.State.halfTime&&!probe.State.finished&&!Shooting())probe.Advance(MatchSimulation.Step);
                     if(!Shooting())throw new Exception("No moving ground shot found in first half.");
