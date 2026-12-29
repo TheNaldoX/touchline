@@ -1,0 +1,10 @@
+total 4728
+drwxr-xr-x 3 root root    4096 Dec 29 09:06 .
+drwxr-xr-x 3 root root    4096 Dec 29 08:11 ..
+-rw-r--r-- 1 root root    1085 Dec 29 08:58 audit-progress.txt
+-rw-r--r-- 1 root root    1229 Dec 29 09:06 audit.txt
+-rw-r--r-- 1 root root 2659898 Dec 29 08:38 plie-imm-interview-large.png
+-rw-r--r-- 1 root root 2149983 Dec 29 08:58 plie-imm-interview-question.png
+-rw-r--r-- 1 root root    2350 Dec 29 08:58 progress.txt
+drwxr-xr-x 2 root root    4096 Dec 29 08:29 tv-imm-interview
+-rw-r--r-- 1 root root    1329 Dec 29 09:06 unity-messages.txt
