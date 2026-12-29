@@ -10,6 +10,8 @@ Effectifs actuels des clubs : Wikipédia (anglais, français et langue du champi
 
 Textures et ciels du match 3D : Poly Haven (https://polyhaven.com), licence CC0 1.0, détail des ressources et auteurs dans `docs/ressources-poly-haven.md`.
 
+Coiffures des joueurs (`Resources/Models/hair-styles.json`, `hair-style-*.png` : afro01, short01, short02, short03, ponytail01) : MakeHuman Community, paquet « makehuman_system_assets » (https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html), licence CC0 1.0 (mention « explicitly released as CC0 in september 2020 », Copyright (C) 2020 Data Collection AB, Joel Palmius, Jonas Hauquier, en tête de chaque fichier du paquet) ; converties par `tools/MakeHuman/convert_hair.py`.
+
 Chaussures des joueurs (`FootballBootMesh.Detailed`) : modèle généré par le code de Touchline, sans fichier tiers ni motif de marque.
 
 Polices de l'interface : Inter (Copyright 2020 The Inter Project Authors, https://github.com/rsms/inter) et Space Grotesk (Copyright 2020 The Space Grotesk Project Authors, https://github.com/floriankarsten/space-grotesk), SIL Open Font License 1.1 ; fichiers TTF des paquets npm `@expo-google-fonts/inter` et `@expo-google-fonts/space-grotesk` (copies de Google Fonts), non modifiés, licences jointes dans `Resources/UI/Fonts/OFL-*.txt`.

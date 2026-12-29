@@ -11,6 +11,8 @@ namespace Touchline
     // tools/Blender/make_player_variants.py) : le squelette et les poids de peau ne changent
     // pas, donc l'avatar Humanoid et les animations Mixamo restent identiques. Trois niveaux de
     // détail partagés (footballer, -lod1, -lod2) sont choisis selon la taille à l'écran.
+    [Serializable] public class HairStyleSource{public string name;public float[] position,normal,uv;public int[] index;}
+    [Serializable] public class HairStyleFile{public string source;public HairStyleSource[] styles;}
     public sealed partial class PlayerView
     {
         [Serializable] class ShapeSet { public string name; public int[] index; public int[] delta; }
@@ -95,6 +97,7 @@ namespace Touchline
             for(int i=0;i<FeatureShapes.Length;i++)SetShape(FeatureShapes[i],look.features[i]);
             for(int i=0;i<FaceShapeNames.Length;i++)SetShape(FaceShapeNames[i],look.face[i]);
             if(HairStyleNames[look.hairStyle]!=null)SetShape(HairStyleNames[look.hairStyle],1);
+            ApplyHairStyle(materials[7]);
             if(BeardNames[look.beard]!=null)SetShape(BeardNames[look.beard],1);
             ApplyShapeWeights();
         }
@@ -105,11 +108,14 @@ namespace Touchline
             if(bodyRenderer==null||shapeWeights==null)return;var mesh=bodyRenderer.sharedMesh;if(mesh==null)return;
             for(int i=0;i<shapeWeights.Length&&i<mesh.blendShapeCount;i++){
                 bool facial=Array.IndexOf(FaceShapeNames,shapeNames[i])>=0||Array.IndexOf(FeatureShapes,shapeNames[i])>=0;
-                bodyRenderer.SetBlendShapeWeight(i,facial&&LodLevel==LodLevels-1?0:shapeWeights[i]*100);
+                float weight=shapeWeights[i];
+                // Vraie coiffure affichee : la coque d'origine rentre dans le crane et sa deformation de style est inutile ; au loin, l'inverse.
+                if(hairStyleRenderer!=null){if(i==hiddenHairShape)weight=HairStyleShown?1:0;else if(i==replacedHairShape)weight=HairStyleShown?0:1;}
+                bodyRenderer.SetBlendShapeWeight(i,facial&&LodLevel==LodLevels-1?0:weight*100);
             }
         }
         const float SkinShadeVariant=.9f;  // seconde nuance de chaque texture de peau (multiplicateur)
-        const float SkinSmoothness=.36f,HairSmoothness=.58f;
+        const float SkinSmoothness=.36f,HairSmoothness=.3f; // cheveux mats : a .58 la coque brillait comme un casque en plan proche
         // Couleurs de cheveux (indices de PlayerLook.hairShade) : noir -> blond clair.
         static readonly Color[] HairShades={
             new Color(.035f,.03f,.028f),new Color(.11f,.075f,.05f),new Color(.24f,.15f,.085f),new Color(.40f,.28f,.16f),
@@ -118,6 +124,53 @@ namespace Touchline
         static readonly Color[] BootShades={
             new Color(.045f,.055f,.065f),new Color(.045f,.055f,.065f),new Color(.045f,.055f,.065f),new Color(.92f,.93f,.94f),new Color(.92f,.93f,.94f),
             new Color(.98f,.42f,.08f),new Color(.80f,.95f,.15f),new Color(.10f,.40f,.95f),new Color(.88f,.10f,.14f),new Color(.95f,.40f,.65f),new Color(.80f,.68f,.30f),new Color(.12f,.85f,.80f)};
+
+        // ---- Vraies coiffures (MakeHuman, CC0 ; tools/MakeHuman/convert_hair.py) ----
+        // Maillage rigide lie a l'os de la tete, a la place de la coque d'origine deformee, pour cinq styles. Affiche aux niveaux
+        // de detail 0 et 1 ; au niveau 2 (plan large) la coque deformee d'origine suffit et ne coute rien de plus.
+        // Style de PlayerLook (0-9) -> coiffure MakeHuman ; null : coque d'origine (court, ras, crete, degrade, plaque).
+        static readonly string[] HairStyleMeshes={null,null,"short02","short03",null,"afro01",null,null,"short01","ponytail01"};
+        public const string HiddenHairShape="Coiffure Masquee";
+        const int HairStyleMaxLod=1;
+        const float HairStyleSmoothness=.3f;   // cheveux mats, comme la coque
+        const float HairStyleTint=2f;          // les textures converties ont une luminance moyenne de .5 : la teinte du joueur est doublee
+        static System.Collections.Generic.Dictionary<string,Mesh> hairStyleMeshes;static System.Collections.Generic.Dictionary<string,Texture2D> hairStyleTextures;
+        MeshRenderer hairStyleRenderer;Material hairStyleMaterial;int hiddenHairShape=-1,replacedHairShape=-1;
+        public bool HairStyleShown=>hairStyleRenderer!=null&&hairStyleRenderer.enabled;
+        public string HairStyleMesh=>hairStyleRenderer!=null?hairStyleRenderer.GetComponent<MeshFilter>().sharedMesh.name:null;
+        public static Mesh HairStyleGeometry(string name)
+        {
+            if(hairStyleMeshes==null){
+                hairStyleMeshes=new System.Collections.Generic.Dictionary<string,Mesh>();hairStyleTextures=new System.Collections.Generic.Dictionary<string,Texture2D>();
+                var text=Resources.Load<TextAsset>("Models/hair-styles")?.text;var file=text==null?null:JsonUtility.FromJson<HairStyleFile>(text);
+                if(source==null)source=JsonUtility.FromJson<HumanSource>(Resources.Load<TextAsset>("Models/footballer").text);
+                Vector3 head=Vector3.zero;foreach(var b in source.bones)if(b.name=="head")head=Vector(b.head);
+                if(file?.styles!=null)foreach(var style in file.styles){
+                    int count=style.position.Length/3;var vertices=new Vector3[count];var normals=new Vector3[count];var uv=new Vector2[count];
+                    for(int i=0;i<count;i++){vertices[i]=new Vector3(style.position[i*3],style.position[i*3+1],style.position[i*3+2])-head;normals[i]=new Vector3(style.normal[i*3],style.normal[i*3+1],style.normal[i*3+2]);uv[i]=new Vector2(style.uv[i*2],style.uv[i*2+1]);}
+                    var mesh=new Mesh{name=style.name};mesh.vertices=vertices;mesh.normals=normals;mesh.uv=uv;mesh.triangles=style.index;mesh.RecalculateBounds();hairStyleMeshes[style.name]=mesh;
+                    hairStyleTextures[style.name]=Resources.Load<Texture2D>("Models/hair-style-"+style.name);
+                }
+            }
+            return name!=null&&hairStyleMeshes.TryGetValue(name,out var found)?found:null;
+        }
+        // Pose (ou retire) la vraie coiffure du joueur ; hairMaterial est la matiere de la coque, dont on reprend les reglages de decoupe.
+        void ApplyHairStyle(Material hairMaterial)
+        {
+            string wanted=HairStyleMeshes[Mathf.Clamp(look.hairStyle,0,HairStyleMeshes.Length-1)];var mesh=HairStyleGeometry(wanted);
+            hiddenHairShape=shapeNames==null?-1:Array.IndexOf(shapeNames,HiddenHairShape);replacedHairShape=shapeNames==null?-1:Array.IndexOf(shapeNames,HairStyleNames[look.hairStyle]);
+            Texture2D texture=null;if(mesh!=null)hairStyleTextures.TryGetValue(wanted,out texture);
+            if(mesh==null||texture==null||hiddenHairShape<0||!bones.TryGetValue("head",out var head)){if(hairStyleRenderer!=null)Dispose(hairStyleRenderer.gameObject);hairStyleRenderer=null;return;}
+            if(hairStyleRenderer==null){
+                var go=new GameObject("Hair style");go.transform.SetParent(head,false);go.AddComponent<MeshFilter>();hairStyleRenderer=go.AddComponent<MeshRenderer>();
+                hairStyleMaterial=new Material(hairMaterial);hairStyleRenderer.sharedMaterial=hairStyleMaterial;
+            }
+            hairStyleRenderer.GetComponent<MeshFilter>().sharedMesh=mesh;
+            hairStyleMaterial.CopyPropertiesFromMaterial(hairMaterial);hairStyleMaterial.mainTexture=texture;hairStyleMaterial.SetFloat("_Smoothness",HairStyleSmoothness);
+            var tint=HairShades[look.hairShade]*HairStyleTint;hairStyleMaterial.color=new Color(Mathf.Min(1,tint.r),Mathf.Min(1,tint.g),Mathf.Min(1,tint.b),1);
+            ShowHairStyle();
+        }
+        void ShowHairStyle(){if(hairStyleRenderer==null)return;bool show=LodLevel<=HairStyleMaxLod;if(hairStyleRenderer.enabled!=show)hairStyleRenderer.enabled=show;}
 
         // Chaussure detaillee (FootballBootMesh.Detailed) affichee aux niveaux 0 et 1 ; au loin le chausson simple suffit.
         // L'objet « Football boot » garde le chausson simple : volume de contact des appuis, jamais remplace.
@@ -155,12 +208,12 @@ namespace Touchline
                 }
             }
             if(wanted==LodLevel&&bodyRenderer.sharedMesh==SharedMesh(wanted))return;
-            LodLevel=wanted;bodyRenderer.sharedMesh=SharedMesh(wanted);ApplyShapeWeights();ShowBootDetail();
+            LodLevel=wanted;bodyRenderer.sharedMesh=SharedMesh(wanted);ShowHairStyle();ApplyShapeWeights();ShowBootDetail();
         }
         // Niveau que choisirait cette caméra seule (sans hystérésis) : mesures de budget.
         public int LevelFor(Camera c){if(c==null)return 0;float share=ScreenShare(c),factor=EconomyLod?EconomyLodFactor:1;return share>=Lod0ScreenShare*factor?0:share>=Lod1ScreenShare*factor?1:2;}
         // Appels de rendu du joueur (sous-maillages non vides + crampons + gants), hors passe d'ombre.
-        public int DrawCalls{get{var mesh=bodyRenderer!=null?bodyRenderer.sharedMesh:null;if(mesh==null)return 0;int n=2;for(int s=0;s<mesh.subMeshCount;s++)if(mesh.GetIndexCount(s)>0)n++;if(keeperGloves!=null&&keeperGloves.enabled)n+=2;return n;}}
+        public int DrawCalls{get{var mesh=bodyRenderer!=null?bodyRenderer.sharedMesh:null;if(mesh==null)return 0;int n=2;for(int s=0;s<mesh.subMeshCount;s++)if(mesh.GetIndexCount(s)>0)n++;if(keeperGloves!=null&&keeperGloves.enabled)n+=2;if(HairStyleShown)n++;return n;}}
         float ScreenShare(Camera c)
         {
             if(c.orthographic)return MotionStature/Mathf.Max(.01f,2*c.orthographicSize);
