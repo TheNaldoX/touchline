@@ -101,7 +101,7 @@ namespace Touchline
             var sections=new Material[source.parts.Length+1];for(int i=0;i<source.parts.Length;i++)sections[i]=mats[Mathf.Clamp(source.parts[i].material,0,mats.Length-1)];sections[source.parts.Length]=mats[PrintSlot];renderer.sharedMaterials=sections;
             renderer.localBounds=new Bounds(new Vector3(0,.9f,0),new Vector3(4.6f,3.8f,3.6f));renderer.updateWhenOffscreen=false;renderer.quality=SkinQuality.Bone4; // le niveau de qualite Android par defaut (Medium) limite a 2 os par sommet : hanches et epaules se deforment mal
             ApplyAppearance(mats,player);
-            foreach(var sideName in Sides)if(bones.TryGetValue("foot."+sideName,out var foot)){var boot=new GameObject("Football boot");boot.transform.SetParent(foot,false);boot.AddComponent<MeshFilter>().sharedMesh=FootballBootMesh.Shared;boot.AddComponent<MeshRenderer>().sharedMaterial=mats[5];}
+            foreach(var sideName in Sides)if(bones.TryGetValue("foot."+sideName,out var foot)){var boot=new GameObject("Football boot");boot.transform.SetParent(foot,false);boot.AddComponent<MeshFilter>().sharedMesh=FootballBootMesh.Shared;var simple=boot.AddComponent<MeshRenderer>();simple.sharedMaterial=mats[5];AddBootDetail(boot.transform,simple,mats[5]);}
             var pick=gameObject.AddComponent<CapsuleCollider>();pick.height=1.85f;pick.radius=.36f;pick.center=new Vector3(0,.92f,0);
             PrepareLimbs();PrepareHands();ApplyPhysique(player);SetPrintIdentity(player);SetKeeperAppearance(slot==0);
         }

@@ -68,7 +68,7 @@ namespace Touchline
                     if(parts==null||parts.Length==0){lodMeshes[lod]=lodMeshes[lod-1];lodTriangles[lod]=lodTriangles[lod-1];continue;}
                     lodMeshes[lod]=BuildGeometry(parts,map,lod,beardCount>0&&lod<LodLevels-1?shapes.beard:null,dense,total);
                     int tris=0;for(int s=0;s<lodMeshes[lod].subMeshCount;s++)tris+=(int)lodMeshes[lod].GetIndexCount(s)/3;
-                    lodTriangles[lod]=tris+2*(int)FootballBootMesh.Shared.GetIndexCount(0)/3;
+                    lodTriangles[lod]=tris+2*(int)(lod<=BootDetailMaxLod?FootballBootMesh.Detailed:FootballBootMesh.Shared).GetIndexCount(0)/3;
                 }
             }
             return lodMeshes[Mathf.Clamp(level,0,LodLevels-1)];
@@ -89,7 +89,7 @@ namespace Touchline
             materials[6].mainTexture=eyeTexture;materials[6].SetFloat("_Smoothness",.52f);
             var hair=materials[7];hair.mainTexture=hairTexture;hair.color=HairShades[look.hairShade];hair.SetFloat("_Smoothness",HairSmoothness);
             hair.SetFloat("_AlphaClip",1);hair.SetFloat("_Cutoff",.42f);hair.SetFloat("_Cull",0);hair.EnableKeyword("_ALPHATEST_ON");hair.SetOverrideTag("RenderType","TransparentCutout");hair.renderQueue=2450;
-            materials[5].color=BootShades[look.bootShade];materials[5].SetFloat("_Smoothness",.6f); // chaussures vernies
+            materials[5].color=Color.white;materials[5].mainTexture=BootPalette(look.bootShade);materials[5].SetFloat("_Smoothness",.6f); // chaussures vernies ; teintes (tige, semelle, bout, lacets) lues dans la palette
             shapeWeights=new float[shapeNames?.Length??0];
             for(int i=0;i<BodyShapes.Length;i++)SetShape(BodyShapes[i],i==0?look.slim:i==1?look.heavy:look.muscle);
             for(int i=0;i<FeatureShapes.Length;i++)SetShape(FeatureShapes[i],look.features[i]);
@@ -119,6 +119,20 @@ namespace Touchline
             new Color(.045f,.055f,.065f),new Color(.045f,.055f,.065f),new Color(.045f,.055f,.065f),new Color(.92f,.93f,.94f),new Color(.92f,.93f,.94f),
             new Color(.98f,.42f,.08f),new Color(.80f,.95f,.15f),new Color(.10f,.40f,.95f),new Color(.88f,.10f,.14f),new Color(.95f,.40f,.65f),new Color(.80f,.68f,.30f),new Color(.12f,.85f,.80f)};
 
+        // Chaussure detaillee (FootballBootMesh.Detailed) affichee aux niveaux 0 et 1 ; au loin le chausson simple suffit.
+        // L'objet « Football boot » garde le chausson simple : volume de contact des appuis, jamais remplace.
+        const int BootDetailMaxLod=1;
+        static readonly Texture2D[] bootPalettes=new Texture2D[BootShades.Length];
+        readonly System.Collections.Generic.List<MeshRenderer> bootSimple=new System.Collections.Generic.List<MeshRenderer>(2),bootDetail=new System.Collections.Generic.List<MeshRenderer>(2);
+        static Texture2D BootPalette(int shade){shade=Mathf.Clamp(shade,0,BootShades.Length-1);if(bootPalettes[shade]==null)bootPalettes[shade]=FootballBootMesh.PaletteTexture(BootShades[shade]);return bootPalettes[shade];}
+        void AddBootDetail(Transform boot,MeshRenderer simple,Material material)
+        {
+            var detail=new GameObject("Boot detail");detail.transform.SetParent(boot,false);detail.AddComponent<MeshFilter>().sharedMesh=FootballBootMesh.Detailed;
+            var renderer=detail.AddComponent<MeshRenderer>();renderer.sharedMaterial=material;bootSimple.Add(simple);bootDetail.Add(renderer);ShowBootDetail();
+        }
+        void ShowBootDetail(){bool detailed=LodLevel<=BootDetailMaxLod;foreach(var r in bootDetail)if(r!=null&&r.enabled!=detailed)r.enabled=detailed;foreach(var r in bootSimple)if(r!=null&&r.enabled==detailed)r.enabled=!detailed;}
+        public bool BootDetailShown=>bootDetail.Count>0&&bootDetail[0]!=null&&bootDetail[0].enabled;
+
         public static Color HairColour(string id)=>HairShades[PlayerLook.For(id,0,0).hairShade];
         public static Color BootColour(string id)=>BootShades[PlayerLook.For(id,0,0).bootShade];
 
@@ -141,7 +155,7 @@ namespace Touchline
                 }
             }
             if(wanted==LodLevel&&bodyRenderer.sharedMesh==SharedMesh(wanted))return;
-            LodLevel=wanted;bodyRenderer.sharedMesh=SharedMesh(wanted);ApplyShapeWeights();
+            LodLevel=wanted;bodyRenderer.sharedMesh=SharedMesh(wanted);ApplyShapeWeights();ShowBootDetail();
         }
         // Niveau que choisirait cette caméra seule (sans hystérésis) : mesures de budget.
         public int LevelFor(Camera c){if(c==null)return 0;float share=ScreenShare(c),factor=EconomyLod?EconomyLodFactor:1;return share>=Lod0ScreenShare*factor?0:share>=Lod1ScreenShare*factor?1:2;}

@@ -10,6 +10,8 @@ Effectifs actuels des clubs : Wikipédia (anglais, français et langue du champi
 
 Textures et ciels du match 3D : Poly Haven (https://polyhaven.com), licence CC0 1.0, détail des ressources et auteurs dans `docs/ressources-poly-haven.md`.
 
+Chaussures des joueurs (`FootballBootMesh.Detailed`) : modèle généré par le code de Touchline, sans fichier tiers ni motif de marque.
+
 Polices de l'interface : Inter (Copyright 2020 The Inter Project Authors, https://github.com/rsms/inter) et Space Grotesk (Copyright 2020 The Space Grotesk Project Authors, https://github.com/floriankarsten/space-grotesk), SIL Open Font License 1.1 ; fichiers TTF des paquets npm `@expo-google-fonts/inter` et `@expo-google-fonts/space-grotesk` (copies de Google Fonts), non modifiés, licences jointes dans `Resources/UI/Fonts/OFL-*.txt`.
 
 Joueurs absents d'EA : notes EFEM.club (avec autorisation) si disponibles, sinon modèle ouvert Touchline (docs/open-data.md).
