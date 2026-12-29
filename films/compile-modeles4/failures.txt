@@ -1,0 +1,76 @@
+# 25 tests en échec
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("header",1,2.05f)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("throw",1,1.8f)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("tackle",1,0.11f)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("keeper-roll",1,0.24f)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("claim",1,0.7f)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("keeper-hold",1,1.1f)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("keeper-rise",1,1.1f)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("run",1,0.11f)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("pivot",1,0.11f)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("keeper-roll",1,0.24f,160)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("tackle",1,0.11f,160,False,True)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("tackle",-1,0.11f,205,False,True)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("header",1,1.85f,160)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("header",1,2.25f,205)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("control-thigh",1,0.83f,160)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("control-thigh",-1,1.07f,205)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("fall",1,0.11f,160)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("fall",-1,0.11f,205)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("slide",1,0.11f,160)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("slide",-1,0.11f,205)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("aerial-contest",1,1.8f,160)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch("aerial-contest",-1,2.25f,205)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.RenderedBodyAndBootSurfacesStayAboveThePitch (System.String action, Syste @EditMode/AnimationGroundSurfaceTests.cs:160
+## Touchline.Tests.AnimationGroundSurfaceTests.ThrowRecoveryKeepsBootsAbovePitch(30)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.ThrowRecoveryKeepsBootsAbovePitch (System.Int32 hz) [0x00172] @EditMode/AnimationGroundSurfaceTests.cs:97
+## Touchline.Tests.AnimationGroundSurfaceTests.ThrowRecoveryKeepsBootsAbovePitch(60)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.ThrowRecoveryKeepsBootsAbovePitch (System.Int32 hz) [0x00172] @EditMode/AnimationGroundSurfaceTests.cs:97
+## Touchline.Tests.AnimationGroundSurfaceTests.ThrowRecoveryKeepsBootsAbovePitch(120)
+  msg: System.NullReferenceException : Object reference not set to an instance of an object
+  at: at Touchline.Tests.AnimationGroundSurfaceTests.ThrowRecoveryKeepsBootsAbovePitch (System.Int32 hz) [0x00172] @EditMode/AnimationGroundSurfaceTests.cs:97
