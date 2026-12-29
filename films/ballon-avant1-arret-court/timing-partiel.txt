@@ -1,0 +1,1 @@
+camera.Render (240 appels) : médiane 578 ms · p95 14092 · max 193645 · 10 premiers 1217 ms · total 1111 s
