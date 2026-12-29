@@ -50,5 +50,47 @@ namespace Touchline.Tests
 
         [Test]
         public void GentlePaceChangeKeepsTheLocomotionLoops()=>Assert.IsNull(Brake(1.5f,out _),"A placement pace change (1.5 m/s2) is not a stop gesture");
+
+        // DIAGNOSTIC TEMPORAIRE : pose brute des clips sur l'avatar (hauteurs, inclinaisons), puis en jeu.
+        [Test]
+        public void DiagnosticClipPoses()
+        {
+            var root=new GameObject("Diag");var text=new System.Text.StringBuilder();
+            try{
+                var view=root.AddComponent<PlayerView>();view.Build(new PlayerData{id="diag",heightCm=182},0,9,Color.blue);
+                var animator=view.RigRoot.gameObject.GetComponent<Animator>();if(animator==null)animator=view.RigRoot.gameObject.AddComponent<Animator>();
+                animator.avatar=view.HumanoidAvatar();animator.applyRootMotion=false;
+                var clips=new System.Collections.Generic.List<AnimationClip>();clips.AddRange(Resources.LoadAll<AnimationClip>("Animations/CMU"));clips.AddRange(Resources.LoadAll<AnimationClip>("Animations/Mixamo"));
+                string Pose(){
+                    Transform B(HumanBodyBones b)=>animator.GetBoneTransform(b);
+                    var hips=B(HumanBodyBones.Hips).position;var head=B(HumanBodyBones.Head).position;var lf=B(HumanBodyBones.LeftFoot);var rf=B(HumanBodyBones.RightFoot);var lt=B(HumanBodyBones.LeftToes);var rt=B(HumanBodyBones.RightToes);
+                    float Pitch(Transform foot,Transform toe)=>toe==null?999:Mathf.Asin(Mathf.Clamp((toe.position-foot.position).normalized.y,-1,1))*Mathf.Rad2Deg;
+                    var spine=head-hips;float lean=Mathf.Atan2(new Vector2(spine.x,spine.z).magnitude,spine.y)*Mathf.Rad2Deg;
+                    return System.FormattableString.Invariant($"hips {hips.y:F2} head {head.y:F2} lean {lean:F0} headZ {head.z-hips.z:F2} footY {lf.position.y:F2}/{rf.position.y:F2} toeY {(lt?lt.position.y:-1):F2}/{(rt?rt.position.y:-1):F2} toePitch {Pitch(lf,lt):F0}/{Pitch(rf,rt):F0} body {view.RigRoot.localPosition.y:F2}");
+                }
+                foreach(var name in new[]{"Walk Forward","Jog Forward","Run Stop","Run Turn 90","Shuffle Strafe","Shot Instep B"}){
+                    var clip=clips.Find(c=>c.name==name);if(clip==null){text.AppendLine(name+" ABSENT");continue;}
+                    var settings=UnityEditor.AnimationUtility.GetAnimationClipSettings(clip);
+                    text.AppendLine(System.FormattableString.Invariant($"{name} len {clip.length:F2} human {clip.humanMotion} loop {settings.loopTime} keepOri {settings.keepOriginalOrientation} keepY {settings.keepOriginalPositionY} bakeRot {settings.loopBlendOrientation} bakeY {settings.loopBlendPositionY} level {settings.level:F2} oriOffset {settings.orientationOffsetY:F1}"));
+                    foreach(bool ik in new[]{false,true}){
+                        var graph=UnityEngine.Playables.PlayableGraph.Create("diag");graph.SetTimeUpdateMode(UnityEngine.Playables.DirectorUpdateMode.Manual);
+                        var output=UnityEngine.Animations.AnimationPlayableOutput.Create(graph,"d",animator);var playable=UnityEngine.Animations.AnimationClipPlayable.Create(graph,clip);playable.SetApplyFootIK(ik);output.SetSourcePlayable(playable);
+                        foreach(float u in new[]{0f,.5f,.95f}){view.RigRoot.localPosition=Vector3.zero;view.RigRoot.localRotation=Quaternion.identity;playable.SetTime(clip.length*u);graph.Evaluate(0);text.AppendLine($"  ik {ik} u {u:F2} : {Pose()}");}
+                        graph.Destroy();
+                    }
+                }
+                // En jeu : pas chasses a 2,4 m/s, puis marche a 1,3 m/s.
+                foreach(var (label,velocity) in new[]{("jeu pas chasses",new Point(2.4f,0)),("jeu marche",new Point(0,1.3f)),("jeu trot",new Point(0,2.6f))}){
+                    var actor=new Actor{id="diag",slot=9,action="run",velocity=velocity};float clock=0;view.ResetPresentation();
+                    for(int frame=0;frame<75;frame++){
+                        float t=frame/30f;
+                        while(clock+MatchSimulation.Step<=t+1e-4f){clock+=MatchSimulation.Step;actor.previous=actor.position;actor.position=actor.previous+actor.velocity*MatchSimulation.Step;}
+                        view.Render(actor,Mathf.Clamp01((t-clock)/MatchSimulation.Step),frame==0?0:1f/30,default,default);
+                        if(frame>=60&&frame%5==0)text.AppendLine($"  {label} image {frame} : {Pose()} | {view.MotionDiagnostics}");
+                    }
+                }
+            }finally{Object.DestroyImmediate(root);}
+            Assert.Fail(text.ToString());
+        }
     }
 }
