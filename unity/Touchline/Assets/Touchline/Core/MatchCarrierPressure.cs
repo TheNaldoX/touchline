@@ -41,7 +41,7 @@ namespace Touchline.Core
                 float projection=Projection(d.position,b.position,carrier.position);
                 if(projection>.15f&&projection<.9f&&Point.Distance(carrier.position,Point.Lerp(d.position,b.position,projection))<.3f)weight*=CarrierPressureShielded;
                 float skill=Skill(d,"standingTackle")*.6f+Skill(d,"defensiveAwareness")*.4f;
-                weight*=(float)Math.Exp((skill-CarrierControl(carrier))*CarrierPressureSkillScale);
+                weight*=(float)Math.Exp((skill-CarrierControl(carrier))*CarrierPressureSkillScale);if(d.pressCommit>0)weight*=JockeyCommitHazard;
                 pressure+=weight;count++;if(weight>best){best=weight;presser=d;}
                 if(reach<=CarrierPressurePokeReach&&weight>bestPoke){bestPoke=weight;poker=d;}
             }

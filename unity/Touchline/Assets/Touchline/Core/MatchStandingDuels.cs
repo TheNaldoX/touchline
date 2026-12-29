@@ -105,6 +105,7 @@ namespace Touchline.Core
                 *(ChallengePressingBase+t.pressing*ChallengePressingSlope) // consignes : 0,80× (attentiste) à 1,20× (pressing max)
                 *(.75f+Skill(defender,"aggression")*.005f)               // tempérament : 0,75× à 1,25×
                 *(1+Math.Max(0,exposed-.45f)*2.5f);                      // ballon mal protégé : opportunité
+            if(defender.pressCommit>0)rate*=JockeyCommitHazard;
             bool ownBox=owner.position.x*Direction(owner.side)>36&&Math.Abs(owner.position.z)<20.16f;
             if(ownBox)rate*=.55f; // prudence dans sa propre surface
             if(defender.yellows>0)rate*=.6f;

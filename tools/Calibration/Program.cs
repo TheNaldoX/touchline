@@ -19,6 +19,7 @@ static partial class P{
   if(a.Length>0&&a[0]=="--pace-by"){PaceBy(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--nan"){NanDiag(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--track"){DumpTracking(a.Skip(1).ToArray());return;}
+  if(a.Length>0&&a[0]=="--press"){PressDiag(a.Skip(1).ToArray());return;}
   int n=a.Length>0?int.Parse(a[0]):200;uint seed0=a.Length>1?uint.Parse(a[1]):1;string dbPath=a.Length>2?a[2]:FindDatabase();
   var db=JsonSerializer.Deserialize<Database>(File.ReadAllText(dbPath),new JsonSerializerOptions{IncludeFields=true});
   db.Find(db.players[0].id); // construit l'index joueur une fois : Database.Find n'est pas thread-safe
