@@ -1,0 +1,52 @@
+# Videos libres de Wikimedia Commons pour tools/PoseCapture (le poste des agents n'atteint pas Commons : lance par la CI).
+#   python commons.py search <rapport> "<recherche>" ...   liste des videos trouvees : licence, auteur, duree, taille, vignette
+#   python commons.py fetch <sources.json> <dossier>       telecharge les fichiers de sources.json dont la licence est admise
+# Licences admises : domaine public, CC0, CC BY (toutes versions). Tout le reste est refuse (CC BY-SA compris : partage a l'identique).
+import sys, os, json, re, urllib.request, urllib.parse
+API = 'https://commons.wikimedia.org/w/api.php'
+UA = {'User-Agent': 'TouchlinePoseCapture/1.0 (GitHub Actions; python-urllib)'}
+def allowed(short):
+    s = (short or '').strip().lower()
+    return s in ('cc0', 'public domain', 'pd') or s.startswith('cc0') or (s.startswith('cc by ') and not s.startswith('cc by-') ) or re.fullmatch(r'cc by \d\.\d( \w+)?', s) is not None
+def call(params):
+    params = dict(params, format='json', formatversion='2')
+    with urllib.request.urlopen(urllib.request.Request(API + '?' + urllib.parse.urlencode(params), headers=UA), timeout=60) as r: return json.load(r)
+def info(titles):
+    out = []
+    for i in range(0, len(titles), 20):
+        d = call({'action': 'query', 'titles': '|'.join(titles[i:i + 20]), 'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata|mime', 'iiurlwidth': '320'})
+        for p in d.get('query', {}).get('pages', []):
+            ii = (p.get('imageinfo') or [None])[0]
+            if not ii: continue
+            m = ii.get('extmetadata', {})
+            g = lambda k: re.sub(r'<[^>]+>', '', m.get(k, {}).get('value', '')).strip()
+            out.append({'title': p['title'], 'url': ii['url'], 'mime': ii.get('mime'), 'width': ii.get('width'), 'height': ii.get('height'), 'duration': ii.get('duration'),
+                        'size': ii.get('size'), 'thumb': ii.get('thumburl'), 'license': g('LicenseShortName'), 'author': g('Artist')[:120], 'credit': g('Credit')[:120],
+                        'page': ii.get('descriptionurl'), 'ok': allowed(g('LicenseShortName'))})
+    return out
+def get(url, path):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r, open(path, 'wb') as f: f.write(r.read())
+if sys.argv[1] == 'search':
+    report = sys.argv[2]; os.makedirs(report, exist_ok=True); titles = []
+    for q in sys.argv[3:]:
+        d = call({'action': 'query', 'list': 'search', 'srsearch': q + ' filetype:video', 'srnamespace': '6', 'srlimit': '40'})
+        for h in d.get('query', {}).get('search', []):
+            if h['title'] not in titles: titles.append(h['title'])
+    rows = [r for r in info(titles) if r['duration'] and r['duration'] < 240]
+    lines = ['| # | Fichier | Licence | Admise | Duree (s) | Taille | Auteur |', '|---|---|---|---|---:|---|---|']
+    for i, r in enumerate(rows):
+        lines.append('| %d | [%s](%s) | %s | %s | %.0f | %sx%s | %s |' % (i, r['title'], r['page'], r['license'], 'oui' if r['ok'] else 'non', r['duration'], r['width'], r['height'], r['author']))
+        if r['ok'] and r['thumb']:
+            try: get(r['thumb'], os.path.join(report, 'thumb-%03d.jpg' % i))
+            except Exception as e: print('vignette', i, e)
+    open(os.path.join(report, 'search.md'), 'w').write('\n'.join(lines) + '\n'); print('\n'.join(lines))
+else:
+    src = json.load(open(sys.argv[2])); out = sys.argv[3]; os.makedirs(out, exist_ok=True); credits = []
+    rows = {r['title']: r for r in info([s['title'] for s in src if s.get('title')])}
+    for s in src:
+        r = rows.get(s.get('title'))
+        if not r: print('introuvable', s.get('title')); continue
+        if not r['ok']: print('REFUSE (licence %s) %s' % (r['license'], r['title'])); continue
+        path = os.path.join(out, s['name'] + os.path.splitext(r['url'])[1]); get(r['url'], path)
+        credits.append('%s : %s, %s, %s, %s' % (s['name'], r['title'], r['author'], r['license'], r['page'])); print('ok', path, r['license'])
+    open(os.path.join(out, 'credits.txt'), 'w').write('\n'.join(credits) + '\n')

@@ -1,0 +1,56 @@
+# Capture de mouvement depuis des videos (tools/PoseCapture) : estimation de pose 3D sur CPU (MediaPipe, Apache 2.0).
+# Le poste des agents n'atteint ni Wikimedia Commons ni le modele : tout passe par ce workflow.
+# Declenchement : pousser une branche "pose/<nom>". Entrees : tools/PoseCapture/search.txt (une recherche Commons par ligne, facultatif),
+# tools/PoseCapture/sources.json (fichiers Commons a analyser), tools/PoseCapture/videos/ (videos filmees soi-meme).
+# Resultat : tools/PoseCapture/Reports/ sur cette meme branche (planches d'images, points 3D, credits). Les videos ne sont pas committees.
+name: Pose capture
+
+on:
+  push:
+    branches: ['pose/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pose-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Dépendances
+        run: pip install -q mediapipe opencv-python-headless numpy
+      - name: Modèle
+        run: curl -fsSL -o /tmp/pose.task https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/latest/pose_landmarker_heavy.task && ls -la /tmp/pose.task
+      - name: Recherche Commons
+        run: |
+          cd tools/PoseCapture
+          if [ -s search.txt ]; then mapfile -t Q < search.txt; python commons.py search Reports/search "${Q[@]}"; fi
+      - name: Téléchargement des sources libres
+        run: cd tools/PoseCapture && python commons.py fetch sources.json /tmp/pose-src
+      - name: Pose
+        run: |
+          cd tools/PoseCapture
+          python - <<'PY'
+          import json, glob, os, subprocess, sys
+          jobs = []
+          for s in json.load(open('sources.json')):
+              f = glob.glob('/tmp/pose-src/' + s['name'] + '.*')
+              if f: jobs.append((f[0], str(s.get('start', 0)), str(s.get('end', 30))))
+          for f in sorted(glob.glob('videos/*')):
+              if f.lower().endswith(('.mp4', '.mov', '.webm', '.m4v')): jobs.append((f, '0', '30'))
+          for f, a, b in jobs: subprocess.run([sys.executable, 'pose_capture.py', f, '/tmp/pose.task', 'Reports', a, b], check=False)
+          PY
+          cp /tmp/pose-src/credits.txt Reports/credits.txt 2>/dev/null || true
+      - name: Commit sur la branche
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tools/PoseCapture/Reports
+          git commit -q -m "Pose capture : rapports (${GITHUB_SHA::7})" || exit 0
+          git push -q origin "HEAD:${GITHUB_REF_NAME}"
