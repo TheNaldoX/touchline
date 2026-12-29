@@ -32,6 +32,7 @@ namespace Touchline.Editor
         const float WalkMinSpeed=.9f,WalkMaxSpeed=1.8f,WalkHold=2.5f; // m/s ; m/s ; s : joueur qui marche pour un film « marche »
         const float NearFocusRadius=12f; // m : voisins cadrés avec le joueur suivi
         const uint GoalSeedAttempts=24;   // graines essayées pour trouver un but
+        static readonly string[] JointTraceBones={"upperarm01.L","upperarm01.R","lowerarm01.L","lowerarm01.R","spine02","upperleg01.L","upperleg01.R"};
         static string Arg(string key,string fallback)=>Environment.GetCommandLineArgs().FirstOrDefault(a=>a.StartsWith(key+"="))?.Substring(key.Length+1)??fallback;
 
         public static void Run()
@@ -108,6 +109,36 @@ namespace Touchline.Editor
                     else start=Mathf.Max(0,probe.State.clock-.5f);
                     goalNote+=$" moving_control_clock={probe.State.clock:0.0}";
                 }
+                if(name.Contains("tir-elan")){
+                    // Tir au sol d'un joueur de champ qui avance a allure de marche ou de petit trot : la camera rapprochee suit le tireur, 1 s avant sa frappe.
+                    var probe=NewMatch(seed);
+                    bool Striking(Actor x)=>x.slot>0&&x.action=="kick"&&x.actionKind=="shot"&&x.actionHeight>0&&x.actionHeight<.3f&&x.actionTime>.6f&&x.velocity.Length>1f&&x.velocity.Length<2.2f; // actionTime : premier pas de la frappe (0,64 s), l'allure qui choisit le clip
+                    bool Shooting()=>probe.State.clock>=start&&probe.State.actors.Any(Striking);
+                    while(!probe.State.halfTime&&!probe.State.finished&&!Shooting())probe.Advance(MatchSimulation.Step);
+                    if(!Shooting())throw new Exception("No moving ground shot found in first half.");
+                    var striker=probe.State.actors.First(Striking);focusId=striker.id;goalNote+=$" shot_clock={probe.State.clock:0.0} shot_speed={striker.velocity.Length:0.0}";
+                    start=Mathf.Max(0,probe.State.clock-1f);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);if(Arg("-touchlineFilmSeconds",null)==null)seconds=4;
+                }
+                if(name.Contains("passe-arret")){
+                    // Passe au sol d'un joueur de champ a l'arret ou au pas (moins de 1 m/s au premier pas du geste), sans controle juste avant : la camera rapprochee suit le passeur.
+                    var probe=NewMatch(seed);
+                    bool Passing(Actor x)=>x.slot>0&&x.action=="kick"&&(x.actionKind=="pass"||x.actionKind=="through"||x.actionKind=="cutback")&&x.actionHeight<.3f&&x.actionTime>.6f&&x.velocity.Length<1f;
+                    bool Found()=>probe.State.clock>=start&&probe.State.actors.Any(Passing);
+                    while(!probe.State.halfTime&&!probe.State.finished&&!Found())probe.Advance(MatchSimulation.Step);
+                    if(!Found())throw new Exception("No standing ground pass found in first half.");
+                    var passer=probe.State.actors.First(Passing);focusId=passer.id;goalNote+=$" pass_clock={probe.State.clock:0.0} pass_speed={passer.velocity.Length:0.0}";
+                    start=Mathf.Max(0,probe.State.clock-1f);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);if(Arg("-touchlineFilmSeconds",null)==null)seconds=4;
+                }
+                if(name.Contains("passe-elan")){
+                    // Passe au sol d'un joueur de champ qui trotte (1,9 a 3,2 m/s au premier pas du geste) : la camera rapprochee suit le passeur, 1 s avant.
+                    var probe=NewMatch(seed);
+                    bool Passing(Actor x)=>x.slot>0&&x.action=="kick"&&(x.actionKind=="pass"||x.actionKind=="through"||x.actionKind=="cutback")&&x.actionHeight<.3f&&x.actionTime>.6f&&x.velocity.Length>1.9f&&x.velocity.Length<3.2f;
+                    bool Found()=>probe.State.clock>=start&&probe.State.actors.Any(Passing);
+                    while(!probe.State.halfTime&&!probe.State.finished&&!Found())probe.Advance(MatchSimulation.Step);
+                    if(!Found())throw new Exception("No jogging ground pass found in first half.");
+                    var passer=probe.State.actors.First(Passing);focusId=passer.id;goalNote+=$" pass_clock={probe.State.clock:0.0} pass_speed={passer.velocity.Length:0.0}";
+                    start=Mathf.Max(0,probe.State.clock-1f);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);if(Arg("-touchlineFilmSeconds",null)==null)seconds=4;
+                }
                 if(name.Contains("marche")){
                     // Joueur de champ qui marche (WalkMinSpeed a WalkMaxSpeed) depuis WalkHold s, jeu en cours : la camera rapprochee le suit.
                     var probe=NewMatch(seed);var since=new float[probe.State.actors.Length];string walker=null;
@@ -180,6 +211,9 @@ namespace Touchline.Editor
                  File.WriteAllText(Path.Combine(output,"budget-decor.txt"),FormattableString.Invariant($"Décor (qualité {PlayerPrefs.GetInt("render-quality",1)}) : {decorTriangles} triangles, {decorCalls} appels de rendu (sans ombres ni joueurs)\n")+string.Join("\n",heaviest.Take(12).Select(h=>h.tris+" "+h.name))+"\n");}
                 if(cameraCrossing){arena.Paused=true;arena.SetAutomaticGoalReplays(false);if(arena.TacticalCamera)arena.CameraMode();}
                 // « portrait » dans le nom : format du Fold plié (540×1260), aussi pour un match normal.
+                PlayerView.TurnFadeMeasured=!name.Contains("sans-main");
+                PlayerView.HandmadeClipsEnabled=!name.Contains("sans-main"); // film temoin : memes images sans les gestes ecrits a la main
+                PlayerView.CmuShotsEnabled=!name.Contains("sans-cmu"); // film temoin : memes images sans les frappes CMU
                 PlayerView.WalkEnabled=!name.Contains("sans-marche"); // film temoin : memes images sans le clip de marche
                 LifeMotion.Enabled=!name.Contains("sans-vie"); // film témoin : mêmes images sans le calque regard/respiration
                 bool portraitFilm=name.Contains("portrait");
@@ -206,6 +240,7 @@ namespace Touchline.Editor
                 var rootTrace=new System.Text.StringBuilder("frame\tid\tkind\troot_x\troot_z\tprev_x\tprev_z\tsim_x\tsim_z\tspeed\n");
                 const float FootTraceThreshold=4f; // m/s: locate the most visible grounded-foot jumps in this editor diagnostic
                 var footTrace=new System.Text.StringBuilder("frame\tactor\tfoot\taction\tx\ty\tz\tactor_speed\tclip\tstate\n");var footEvents=new System.Text.StringBuilder("frame\tactor\tid\tfoot\taction\tspeed_m_s\tprevious_y\tcurrent_y\tscreen_x\tscreen_y_from_bottom\tactor_speed\tstate\n");
+                var jointTrace=new System.Text.StringBuilder("image\taction\tgeste\tlacet\tbassin\t"+string.Join("\t",JointTraceBones)+"\n");var jointTraceLast=new Quaternion[JointTraceBones.Length];bool jointTraceKnown=false;
                 Vector3 previousCamera=Vector3.zero;float largestCameraStep=0;var clipUsage=new Dictionary<string,int>();var strikeTrace=new System.Text.StringBuilder("image\tjoueur\taction\tgeste\tactionTime\tdist_pied_ballon\tpied_x\tpied_y\tpied_z\tballon_x\tballon_y\tballon_z\t[clip duree contactClip decalage ecoule tempsClip poids etat]\n");var focusTrace=new System.Text.StringBuilder("frame\taction\tgesture_clip\tspeed_m_s\tyaw_deg\n");
                 for(int i=0;i<count;i++){
                     if(cameraCrossing){
@@ -247,6 +282,14 @@ namespace Touchline.Editor
                          if(near>=0&&arena.PlayerVisual(near)!=null)desired=NearbyCentroid(arena,sim,near,null);}}
                     for(int k=0;k<22;k++){var v=arena.PlayerVisual(k);if(v==null||sim.State.actors[k].sentOff)continue;var clipSeen=v.MecanimGestureClip??v.MecanimUpperClip;if(clipSeen==null&&sim.State.actors[k].action=="idle"&&sim.State.actors[k].velocity.Length<.3f)clipSeen="(attente) "+v.MecanimIdleVariant;if(clipSeen==null)continue;clipUsage.TryGetValue(clipSeen,out var n);clipUsage[clipSeen]=n+1;
                         if(sim.State.actors[k].id==focusId)focusTrace.AppendLine(FormattableString.Invariant($"{i}\t{sim.State.actors[k].action}\t{clipSeen}\t{sim.State.actors[k].velocity.Length:F2}\t{v.transform.eulerAngles.y:F0}"));}
+                    // Trace articulaire du joueur suivi, a chaque image : lacet du joueur, lacet du bassin (ligne des cuisses), rotation de chaque os depuis l'image precedente (deg).
+                    {int fj=focusId==null?-1:Array.FindIndex(sim.State.actors,a=>a.id==focusId);var fv=fj>=0?arena.PlayerVisual(fj):null;
+                     if(fv!=null){var line=new System.Text.StringBuilder();var legL=fv.Bone("upperleg01.L");var legR=fv.Bone("upperleg01.R");float pelvis=0;
+                         if(legL!=null&&legR!=null){var facing=Vector3.Cross(legR.position-legL.position,Vector3.up);pelvis=Mathf.Atan2(facing.x,facing.z)*Mathf.Rad2Deg;}
+                         line.Append(FormattableString.Invariant($"{i}\t{sim.State.actors[fj].action}\t{fv.MecanimGestureClip??"-"}\t{fv.transform.eulerAngles.y:F0}\t{pelvis:F0}"));
+                         for(int b=0;b<JointTraceBones.Length;b++){var bone=fv.Bone(JointTraceBones[b]);if(bone==null){line.Append("\t");continue;}
+                             line.Append('\t').Append((jointTraceKnown?Quaternion.Angle(jointTraceLast[b],bone.rotation):0).ToString("F0",System.Globalization.CultureInfo.InvariantCulture));jointTraceLast[b]=bone.rotation;}
+                         jointTraceKnown=true;jointTrace.AppendLine(line.ToString());}}
                     // Plans d'officiels (film/…banc…, film/…arbitre…) : la caméra suit les remplaçants à l'échauffement ou l'arbitre.
                     if(Arg("-touchlineFilmFocus","")=="bench")desired=new Vector3(BenchWarmup.CentreX,.9f,BenchWarmup.TouchlineZ);
                     else if(Arg("-touchlineFilmFocus","")=="referee"&&arena.RefereePosition.HasValue)desired=arena.RefereePosition.Value+Vector3.up*.9f;
@@ -261,6 +304,7 @@ namespace Touchline.Editor
                     if(!cameraCrossing)Capture(follow,target,root,Path.Combine(followDir,"frame-"+i.ToString("D4")+".jpg")); // le diagnostic mesure seulement la caméra du match
                     if(arena.Paused&&!cameraCrossing)arena.Paused=false; // pas d'arrêt de diffusion pendant le tournage normal
                 }
+                if(focusId!=null)File.WriteAllText(Path.Combine(output,"joint-trace.txt"),jointTrace.ToString());
                 File.WriteAllText(Path.Combine(output,"clip-usage.txt"),"clips Mecanim d'action (image-joueur, 22 joueurs) :\n"+string.Join("\n",clipUsage.OrderByDescending(x=>x.Value).Select(x=>"  "+x.Key+" : "+x.Value))+"\n\ntrace du joueur suivi :\n"+focusTrace);
                 if(keyFrame>=0)File.WriteAllText(Path.Combine(output,"key-frame.txt"),keyFrame.ToString());
                 File.WriteAllText(Path.Combine(output,"strike-trace.txt"),strikeTrace.ToString());File.WriteAllText(Path.Combine(output,"foot-events.txt"),footEvents.ToString());File.WriteAllText(Path.Combine(output,"foot-trace.txt"),footTrace.ToString());

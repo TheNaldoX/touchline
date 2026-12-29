@@ -97,6 +97,10 @@ namespace Touchline
             // Estimés (pas de membre dominant mesuré) : tête, tacle glissé, chute.
             {"Header",.55f},{"Receive Soccerball",.30f},{"Fallen Idle",0f},{"Standing Up",StandUpSkip},{"Soccer Header",.95f},{"Soccer Tackle",.45f},{"Soccer Trip",.70f},
             // Tacle debout (pied intérieur) : pic de vitesse du pied, comme la passe.
+            // Frappes CMU : pic de vitesse du pied droit, 0,9 s apres le debut de l'extrait (make_cmu_clips.py).
+            {"Shot Instep A",.9f},{"Shot Instep B",.9f},{"Shot Instep C",.9f},{"Shot Instep D",.9f},{"Shot Instep E",.9f},
+            {"Shot Instep A (miroir)",.9f},{"Shot Instep B (miroir)",.9f},{"Shot Instep C (miroir)",.9f},{"Shot Instep D (miroir)",.9f},{"Shot Instep E (miroir)",.9f},
+            {"Pass Jog",.533f},{"Pass Jog (miroir)",.533f}, // image 16 sur 30 par seconde (build_football.py)
             {"Soccer Pass (miroir)",.433f},{"Strike Forward Jog (miroir)",.467f},{"Chip (miroir)",.483f},{"Victory",0f},
             // Amortis : poitrine juste avant le recul maximal du buste (0,75 s), cuisse au plus haut du genou.
             {"Header Soccerball (1)",.65f},{"Kneeing Soccerball",.283f},{"Kneeing Soccerball (1)",.55f},
@@ -159,6 +163,32 @@ namespace Touchline
         bool leftFootedNow;float mecanimPoseSpeed;
         bool capturedContactSupports;
         const string RunningStrikeClip="Strike Forward Jog",KeeperThrowClip="Goalkeeper Overhand Throw";
+        // Frappes du cou-de-pied de la base CMU (sujets 10 et 11, tools/Blender/make_cmu_clips.py), pied droit, elan de 1 a 1,8 m/s au contact :
+        // pour un tireur qui avance a une allure de marche ou de petit trot, la ou il n'y avait que la frappe a l'arret. Miroir pour les gauchers.
+        static readonly string[] CmuShotClips={"Shot Instep A","Shot Instep B","Shot Instep C","Shot Instep D","Shot Instep E"};
+        public static bool CmuShotsEnabled=true; // film temoin : memes images sans ces clips
+        const float CmuShotMinSpeed=.7f;      // m/s : en dessous, frappe a l'arret
+        const float CmuShotSlowSpeed=1.3f;    // m/s : en dessous, le clip A (elan de 1,1 m/s) ; au-dessus, B a E (1,5 a 1,8 m/s)
+        const float CmuShotMaxHeight=.3f;     // m : ballon au sol seulement
+        // Gestes ecrits a la main sur les clips existants (tools/FbxCurves/build_football.py).
+        public static bool HandmadeClipsEnabled=true; // film temoin : memes images sans ces clips
+        // Passe de l'interieur du pied dans la foulee du trot : pour un passeur qui court, la ou la passe a l'arret bloquait ses jambes.
+        const string PassJogClip="Pass Jog";
+        const float PassJogMinSpeed=1.7f,PassJogMaxSpeed=3.4f; // m/s : allure du passeur au debut du geste (clip au trot, 2,5 m/s)
+        const float PassJogFollowStart=.42f,PassJogFollowEnd=.72f; // s apres le debut du geste : le clip rend la main a la locomotion, qui suit l'allure reelle du joueur
+        string PassJog(Actor actor)
+        {
+            if(!HandmadeClipsEnabled||actor.slot==0||!ShortPass(actor)||actor.actionHeight>=CmuShotMaxHeight||mecanimPoseSpeed<PassJogMinSpeed||mecanimPoseSpeed>PassJogMaxSpeed)return null;
+            string clip=leftFootedNow?PassJogClip+" (miroir)":PassJogClip;
+            return MecanimClips.ContainsKey(clip)?clip:null;
+        }
+        string CmuShot(Actor actor)
+        {
+            if(!CmuShotsEnabled||actor.slot==0||actor.actionHeight<=0||actor.actionHeight>=CmuShotMaxHeight||mecanimPoseSpeed<CmuShotMinSpeed||mecanimPoseSpeed>=RunningStrikeSpeed)return null;
+            string clip=mecanimPoseSpeed<CmuShotSlowSpeed?CmuShotClips[0]:CmuShotClips[1+actor.actionSequence%(CmuShotClips.Length-1)];
+            if(leftFootedNow)clip+=" (miroir)";
+            return MecanimClips.ContainsKey(clip)?clip:null;
+        }
         const float RunningStrikeSpeed=2.5f; // m/s : au-delà, le tireur frappe dans sa course
         const string ReceiveClip="Receive Soccerball",FallenClip="Fallen Idle",StandUpClip="Standing Up";
         const float ReceiveMaxSpeed=.7f;    // m/s : contrôle arrêté seulement (le clip fait des pas sur place)
@@ -193,6 +223,8 @@ namespace Touchline
                         string strike=leftFootedNow?CapturedPowerKick:actor.actionSequence%2==0?CapturedPlacedKick:CapturedDrivenKick;
                         if(MecanimClips.ContainsKey(strike))clip=strike;
                     }
+                    if(actor.actionKind=="shot"){string instep=CmuShot(actor);if(instep!=null)clip=instep;}
+                    {string inStride=PassJog(actor);if(inStride!=null)clip=inStride;}
                     if(actor.slot==0&&MecanimClips.ContainsKey("Goalkeeper Drop Kick")&&actor.actionKind=="clearance")clip="Goalkeeper Drop Kick";
                     simContact=.18f;break;
                 case "header":clip="Header";simContact=actor.actionContactTime>0?actor.actionContactTime:.12f;break;
@@ -350,6 +382,8 @@ namespace Touchline
                     if(actor.tackleWithdrawFrom>0){float withdrawal=Mathf.Min(actor.tackleWithdrawFrom,MatchSimulation.TackleRecovery*.35f);envelope*=Mathf.SmoothStep(0,1,remaining/Mathf.Max(.001f,withdrawal));}
                     actionWeights[i]=Mathf.Min(actionWeights[i],envelope);
                 }
+                if(i==activeAction&&actor.action=="kick"&&(actionClip==PassJogClip||actionClip==PassJogClip+" (miroir)"))
+                    actionWeights[i]=Mathf.Min(actionWeights[i],1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(PassJogFollowStart,PassJogFollowEnd,mecanimActionElapsed)));
                 if(i==activeAction&&actor.action=="kick"&&ShortPassClip(actionClip))
                     actionWeights[i]=Mathf.Min(actionWeights[i],1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(PassFollowStart,PassFollowEnd,mecanimActionElapsed)));
                 if(i==activeAction&&actor.action=="slide"){
@@ -622,6 +656,9 @@ namespace Touchline
             return 0;
         }
 
+        public static bool TurnFadeMeasured=true; // film temoin : ancienne sortie de virage
+        float turnFadeBias;
+        const float TurnFadeRelease=.12f; // poids du clip de virage sous lequel la correction mesuree s'efface
         void MecanimTurnYaw(float weight)
         {
             var playable=actionPlayables[turnSlot];if(!playable.IsValid())return;
@@ -631,7 +668,22 @@ namespace Touchline
             if(Mathf.Abs(clipTotal)<1)return;
             float scale=Mathf.Clamp(Mathf.DeltaAngle(turnFrom,mecanimFacingTarget)/clipTotal,0,SharpTurnMaxScale);
             // Lacet visible = mélange (poids du geste) entre l'orientation de présentation et le virage du clip.
-            float offset=weight*(Mathf.DeltaAngle(transform.eulerAngles.y,turnFrom+scale*clipYaw)-clipYaw);
+            float wanted=Mathf.DeltaAngle(transform.eulerAngles.y,turnFrom+scale*clipYaw);
+            float offset=weight*(wanted-clipYaw);
+            // Fondu de sortie : le melange du clip (bassin tourne de 180 degres) et de la locomotion ne donne pas « poids x lacet du clip »
+            // (deux poses opposees : le lacet melange n'est pas lineaire, et le corps faisait un tour complet en six images, film proto-mv4-main).
+            // On mesure donc le lacet du bassin reellement obtenu et on l'annule. Tant que le clip joue seul, l'ecart entre cette mesure et
+            // la formule d'origine (orientation du bassin dans la pose de depart du clip) est releve ; il est rendu avec le poids pendant le fondu.
+            if(TurnFadeMeasured&&mecanimAnimator!=null){
+                var left=mecanimAnimator.GetBoneTransform(HumanBodyBones.LeftUpperLeg);var right=mecanimAnimator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
+                if(left!=null&&right!=null){
+                    var facing=Vector3.Cross(body.InverseTransformDirection(right.position-left.position),Vector3.up);
+                    float measured=weight*wanted-Mathf.Atan2(facing.x,facing.z)*Mathf.Rad2Deg;
+                    if(actionLive[turnSlot]){if(weight>=.999f)turnFadeBias=Mathf.DeltaAngle(measured,offset);}
+                    // En toute fin de fondu la mesure ne contient plus que le balancement du bassin de la course : la correction s'efface avec le poids.
+                    else offset=(measured+turnFadeBias*weight)*Mathf.SmoothStep(0,1,weight/TurnFadeRelease);
+                }
+            }
             body.localRotation=Quaternion.Euler(0,offset,0);
         }
 
