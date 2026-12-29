@@ -1,0 +1,8 @@
+# 1 tests en échec
+## Touchline.Tests.ArenaPauseContinuityTests.CalmPresentationStopsCameraAndPoseWorkThenRestoresCurrentPlayers
+  msg: UnityEngine.MissingReferenceException : The object of type 'UnityEngine.Transform' has been destroyed but you are still trying to access it. Your script should either check if it is null or you should not destroy the object.
+  at: at Touchline.GoalReplayPoses.Capture (System.Single time, System.Boolean force) [0x000d6]
+  at: at Touchline.MatchArena.CaptureGoalReplay (Touchline.Core.MatchState state, System.Single alpha) [0x000f3]
+  at: at Touchline.MatchArena.RenderFrame (System.Single frameDelta) [0x00c54]
+  at: at Touchline.Tests.ArenaPauseContinuityTests.CalmPresentationStopsCameraAndPoseWorkThenRestoresCurrentPlayers () [0x00 @EditMode/ArenaPauseContinuityTests.cs:58
+  out: TL_SSAO quality=1 available=True active=False |
