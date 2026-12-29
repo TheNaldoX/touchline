@@ -9,8 +9,8 @@ namespace Touchline
     // du ballon et son point de contact au sol ne changent pas.
     public static class BallVisibility
     {
-        public const float TargetShare=.012f;     // diametre voulu, en part du petit cote de l'image (12 px sur 1000)
-        public const float MaximumScale=1.5f;     // grossissement maximal (au-dela le ballon parait faux a cote des joueurs)
+        public const float TargetShare=.018f;     // diametre voulu, en part du petit cote de l'image (18 px sur 1000 ; le cercle retire en couvrait environ 20)
+        public const float MaximumScale=1.8f;     // grossissement maximal (au-dela le ballon parait faux a cote des joueurs)
         public const float AirSpread=.12f;        // elargissement de l'ombre par metre de hauteur (penombre)
         public const float AirSpreadLimit=6f;     // m : au-dela l'ombre ne s'elargit plus
         public const float AirFadeHeight=6f;      // m : hauteur a laquelle l'ombre atteint sa force minimale
