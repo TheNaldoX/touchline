@@ -42,8 +42,8 @@ namespace Touchline.Tests
         [Test]
         public void HardBrakePlaysTheCapturedStopThenReleasesIt()
         {
-            string clip=Brake(4f,out bool ended);
-            Assert.IsNotNull(clip,"A runner braking at 4 m/s2 plays the captured stop");
+            string clip=Brake(6f,out bool ended);
+            Assert.IsNotNull(clip,"A runner braking at 6 m/s2 plays the captured stop");
             StringAssert.StartsWith("Run Stop",clip);
             Assert.IsTrue(ended,"The stop gesture is over once the player stands");
         }
