@@ -1,0 +1,120 @@
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Killing ADB server in 0.070037 seconds.
+The command could not be loaded, possibly because:
+  * You intended to execute a .NET application:
+      The application 'build-server' does not exist.
+  * You intended to execute a .NET SDK command:
+      No .NET SDKs were found.
+
+Download a .NET SDK:
+https://aka.ms/dotnet-download
+
+Learn about SDK resolution:
+https://aka.ms/dotnet/sdk-not-found
+Start importing ProjectSettings/GraphicsSettings.asset using Guid(00000000000000006100000000000000) (LibraryAssetImporter) -> (artifact id: '24b4b693ce382094a440504002921ecc') in 0.001409566 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/FloodlightMast.fbx using Guid(00b29902c9974a24ebbc346ae9796ab2) (FBXImporter) -> (artifact id: 'f02cb959b2c78129577d23c229773457') in 0.010831714 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/Debug/ProbeSamplingDebugMesh.fbx using Guid(20be25aac4e22ee49a7db76fb3df6de2) (FBXImporter) -> (artifact id: 'eff946fc6d177ddeecf0f71f52fd8872') in 0.010586812 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/StandCorner.fbx using Guid(c1d41963fb585a237974879f4db1005a) (FBXImporter) -> (artifact id: '2e523fd10af2162ff61addc4a6c5b2cc') in 0.010273264 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/Dugout.fbx using Guid(82d225f5689339bff81cf0a98806c6ee) (FBXImporter) -> (artifact id: '9660b0fa77326f96d81bbd97cfe1016b') in 0.010117906 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/AdBoard.fbx using Guid(63275d54e3a843001a21e6113edb8f1b) (FBXImporter) -> (artifact id: 'c4d2d2706ccb2b7cb6ca1a6417d0d712') in 0.009952295 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/StandSingle.fbx using Guid(b4b8b7aaef1fb5032b43e1c4e30294e4) (FBXImporter) -> (artifact id: '7e44e943e898e483dbdc5483fa7d4d2f') in 0.009975702 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/Tunnel.fbx using Guid(f6bde1833990527d1a8072a6b4d986d6) (FBXImporter) -> (artifact id: 'a836862ef97f2b36a924308297186a1f') in 0.009940867 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/RoofCantilever.fbx using Guid(884efd5bf90cb4a24955f7c2257ae8e1) (FBXImporter) -> (artifact id: 'b546d4c25db4b28d3c1f4101219682fd') in 0.009894179 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/UnityMaterialBall.fbx using Guid(39857cfad1651644682ff5b772e6e697) (FBXImporter) -> (artifact id: '7bdecd0ffc9d99b71afcdbc8ddf88a66') in 0.074030162 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/BackgroundMesh.fbx using Guid(b9ae429aca254fa41966db24b9e53232) (FBXImporter) -> (artifact id: '73c130667e83f24e7fac4de8bd343390') in 0.013349262 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/RoofOpen.fbx using Guid(fabff345f8684002ea2a706fb8f38dd9) (FBXImporter) -> (artifact id: 'b22def1b852254eae70ed6bded10426b') in 0.010092671 seconds
+Start importing Assets/Touchline/Resources/Models/Stadium/StandDouble.fbx using Guid(5cb55491f2da3d70db218ac37c073d99) (FBXImporter) -> (artifact id: '4eed1e4f93c22e1d5a5d1db1dd12f537') in 0.010311942 seconds
+Start importing Packages/com.unity.render-pipelines.core/Runtime/RenderPipelineResources/Mesh/SamplesSpotlightModel.fbx using Guid(4e8732d4875cc0647b52b55a218072b6) (FBXImporter) -> (artifact id: 'd00423823d993cd6e97d44fea78d104f') in 0.020575421 seconds
+Start importing Packages/com.unity.render-pipelines.core/Editor/Resources/DebugProbe.fbx using Guid(9e1c97fc44f9a8744b61b58f72c56de4) (FBXImporter) -> (artifact id: '4f818b9c623ea46e92936fbaaf6870ec') in 0.010462685 seconds
+Refreshing native plugins compatible for Editor in 0.00 ms, found 0 plugins.
+Preloading 0 native plugins for Editor in 0.00 ms.
+Asset Pipeline Refresh (id=29e6196d428fc5395ae02498443b1b74): Total: 0.299 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-root-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-root channel disconnected successfully.
+AcceleratorClientConnectionCallback - disconnected - :0
+[40m[32minfo[39m[22m[49m: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[40m[32minfo[39m[22m[49m: Unity.ILPP.Runner.PostProcessingAssemblyLoadContext[0]
+      ALC ILPP context 1 is unloading
+Cleanup mono
+debugger-agent: Unable to listen on 44
+[Package Manager] Server process was shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1798565465228,"processId":1732,"allocatedMemory":11701810,"memoryLabels":[{"Default":24121},{"Permanent":15960},{"Thread":1085256},{"Manager":17742},{"VertexData":8},{"Geometry":408},{"Texture":160},{"Shader":96204},{"Material":24},{"GfxDevice":36040},{"Animation":456},{"Audio":3032},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":360},{"Input":26888},{"JobScheduler":33024},{"TextLib":280},{"Mono":32},{"MonoCode":96},{"ScriptingNativeRuntime":155096},{"BaseObject":1622952},{"Resource":1064},{"Renderer":3000},{"Transform":4717},{"File":832},{"WebCam":80},{"Culling":32},{"Terrain":11298},{"Wind":24},{"String":213674},{"DynamicArray":96688},{"HashMap":86624},{"Utility":2658752},{"Curl":2648},{"PoolAlloc":1952},{"AI":80},{"TypeTree":14981},{"ScriptManager":512},{"RuntimeInitializeOnLoadManager":64},{"SpriteAtlas":112},{"GI":7384},{"Director":8208},{"CloudService":66792},{"WebRequest":1189},{"VR":47754},{"SceneManager":536},{"Video":64},{"LazyScriptCache":32},{"Camera":17},{"Secure":12449},{"SerializationCache":1576},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57552},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1416},{"CoreStats":13112},{"Identifiers":6480},{"Gui":128},{"EditorUtility":79081},{"VersionControl":4},{"Undo":979},{"AssetDatabase":4844432},{"EditorGi":328},{"UnityConnect":29408},{"Upm":1744},{"AssetCompliance":64},{"DrivenProperties":72},{"LocalIPC":147},{"ProfilerEditor":9746},{"CoreBusinessMetrics":2377},{"Licensing":1128},{"AssetReference":32},{"IPCStream":32}]}
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+[UnityConnectServicesConfig] Local config successfully read: "/usr/share/unity3d/config/services-config.json"
+[UnityConnectServicesConfig] "clientConnectTimeoutSec" was overridden with "5"
+[UnityConnectServicesConfig] "clientHandshakeTimeoutSec" was overridden with "10"
+[UnityConnectServicesConfig] Service configuration:
+    "servicesConfigBaseUrl": "",
+    "disableServicesWindow": false,
+    "disableUserLogin": false,
+    "entitlementCacheTimeoutInSeconds": 60,
+    "clientConnectTimeoutSec": 5,
+    "clientHandshakeTimeoutSec": 10,
+    "clientResolveEntitlementsTimeoutSec": 30,
+    "clientUpdateLicenseTimeoutSec": 30,
+    "licensingServiceBaseUrl": "",
+    "enableProxyAutoconfig": "false"
+
+Unity Editor version:    6000.3.24f1 (4e7b9b5b6244)
+Branch:                  6000.3/staging
+Build type:              Release
+Batch mode:              YES
+System name:             Linux
+Distro version:          #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026
+Kernel version:          7.0.0-1021-aws
+Architecture:            x86_64
+Available memory:        15700 MB
+Date:                    2026-12-29T17:31:05Z
+User audibert.victor13500@gmail.com logged in successfully
+[UnityConnect::TryLogin] Request Succeeded.
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-root doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 2290)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root" at "2026-12-29T17:31:06.453838Z"
+[SignatureVerifier] Application signature verification not supported on this platform.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              60f6cb94c6064d85a2b5a6e2e5db3040
+  Correlation Id:          3af77905e51f8a0ddec54e4c1a95df08
+  External correlation Id: 7729164186775047538
+  Machine Id:              yJHHVp46GnPcZK0VnGNHYWtdkWg=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-root" (connect: 0.25s, validation: 0.06s, handshake: 0.00s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-root-notifications" at "2026-12-29T17:31:06.509154Z"
+[Licensing::Module] Connected to LicensingClient (PId: 2290, launch time: 0.00, total connection time: 0.30s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token bq5UHvGojD...
+[Licensing::Client] Successfully processed license management request
+[Licensing::Module] Successfully returned the entitlement license
+[Licensing::Client] Successfully queried for the EntitlementGroupsDetails
+[Licensing::Client] Successfully returned ULF license with serial number : "F4-U776-56HB-EXF8-B6C4-XXXX"
