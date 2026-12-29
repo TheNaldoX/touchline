@@ -60,6 +60,92 @@ namespace Touchline
         public static float WalkTarget(float current,float speed)=>speed<WalkBelow?1:speed>JogAbove?0:current>=.5f?1:0;
         public float WalkWeight=>walkBlend;
 
+        // Deplacements captures de la base CMU (tools/Blender/make_cmu_clips.py, liste MOVES). Chacun a son interrupteur pour les films temoins.
+        // Arret de course (sujet 104, essai 56) : course a 4,2 m/s, freinage en petits pas, debout. Le clip n'est pas joue a sa cadence :
+        // il est lu a l'instant ou la capture allait a la vitesse reelle du joueur, pour que ses appuis avancent comme le corps.
+        const string RunStopClip="Run Stop";
+        public static bool CmuStopEnabled=true;
+        // m/s, vitesse du bassin de la capture tous les 0,1 s (mesure du convertisseur, rendue decroissante).
+        static readonly float[] RunStopSpeeds={3.83f,3.83f,3.83f,3.35f,3.07f,3.07f,2.57f,2.46f,2.36f,1.59f,1.37f,1.37f,1.11f,.77f,.55f,.40f,.27f,.13f,.07f,.01f,0f};
+        const float RunStopTableStep=.1f;                   // s entre deux valeurs de RunStopSpeeds
+        const float RunStopMinSpeed=1.2f,RunStopMaxSpeed=4.4f; // m/s : allure du joueur au declenchement
+        const float RunStopBrake=2.5f;                      // m/s2 : freinage (lisse) qui declenche le geste ; un changement d'allure de placement freine a 1,5
+        const float RunStopBrakeSmoothing=12f;              // 1/s : lissage du freinage mesure d'une image a la suivante
+        const float RunStopRestart=.4f;                     // m/s repris au-dessus de la vitesse la plus basse atteinte : le joueur repart, le geste s'efface
+        const float RunStopMinRate=.6f,RunStopMaxRate=2.2f; // cadence de lecture du clip, bornee, pendant le freinage
+        const float RunStopFadeIn=.2f;                      // s : entree plus longue qu'un geste de ballon (deux foulees a raccorder)
+        const float RunStopMaxSideways=.3f;                 // part de course arriere ou de cote toleree au declenchement
+        bool runStopping;string runStopKey;float runStopTime,runStopBrake,runStopLastSpeed,runStopLowest;
+        public bool RunStopActive=>runStopping;
+        // Instant du clip (s) ou la capture allait a la vitesse `speed`.
+        public static float RunStopTimeFor(float speed)
+        {
+            for(int k=0;k<RunStopSpeeds.Length;k++)if(RunStopSpeeds[k]<=speed){
+                if(k==0)return 0;
+                float above=RunStopSpeeds[k-1],below=RunStopSpeeds[k];
+                return (k-1+(above>below?Mathf.InverseLerp(above,below,speed):1))*RunStopTableStep;
+            }
+            return (RunStopSpeeds.Length-1)*RunStopTableStep;
+        }
+        // Ecart avant-arriere des deux pieds (m, pied gauche du squelette Humanoid moins pied droit) dans le repere du joueur.
+        float StrideOffset()
+        {
+            if(mecanimAnimator==null)return 0;
+            var left=mecanimAnimator.GetBoneTransform(HumanBodyBones.LeftFoot);var right=mecanimAnimator.GetBoneTransform(HumanBodyBones.RightFoot);
+            return left==null||right==null?0:transform.InverseTransformPoint(left.position).z-transform.InverseTransformPoint(right.position).z;
+        }
+        // Meme ecart dans un clip, echantillonne une fois (YawCurveRate par seconde) : sert a entrer dans le clip sur le bon pied.
+        static readonly Dictionary<string,float[]> clipStrideCurves=new Dictionary<string,float[]>();
+        float[] ClipStrideCurve(string name)
+        {
+            if(clipStrideCurves.TryGetValue(name,out var curve))return curve;
+            curve=null;
+            if(mecanimAnimator!=null&&MecanimClips.TryGetValue(name,out var clip)){
+                var graph=PlayableGraph.Create("Touchline stride "+name);graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                var output=AnimationPlayableOutput.Create(graph,"Stride",mecanimAnimator);var playable=AnimationClipPlayable.Create(graph,clip);output.SetSourcePlayable(playable);
+                int count=Mathf.Max(2,Mathf.CeilToInt(clip.length*YawCurveRate)+1);curve=new float[count];
+                for(int k=0;k<count;k++){playable.SetTime(Mathf.Min(k/YawCurveRate,clip.length));graph.Evaluate(0);curve[k]=StrideOffset();}
+                graph.Destroy();
+            }
+            clipStrideCurves[name]=curve;return curve;
+        }
+        // Arret de course : vrai tant que le clip d'arret doit etre joue. Appele a chaque image (le freinage est mesure en continu).
+        bool MecanimRunStop(Actor actor,float poseSpeed,float dt,bool reset,bool free,PlayerMotionContext context,out string clip)
+        {
+            clip=null;
+            float brake=!reset&&dt>0?(runStopLastSpeed-poseSpeed)/dt:0;runStopLastSpeed=poseSpeed;
+            runStopBrake=reset?0:Mathf.Lerp(runStopBrake,brake,1-Mathf.Exp(-Mathf.Max(0,dt)*RunStopBrakeSmoothing));
+            bool eligible=CmuStopEnabled&&free&&!reset&&actor.slot!=0&&(actor.action=="run"||actor.action=="idle")&&!context.carrying&&context.reaction==0&&context.contactWeight<=.1f;
+            if(!eligible){runStopping=false;return false;}
+            if(runStopping){
+                runStopLowest=Mathf.Min(runStopLowest,poseSpeed);
+                float length=MecanimClips[runStopKey].length,settle=(RunStopSpeeds.Length-1)*RunStopTableStep;
+                // Freinage : le clip suit la vitesse reelle, sans jamais reculer ; une fois la capture arretee, il finit a sa cadence.
+                runStopTime=runStopTime>=settle?runStopTime+dt:Mathf.Clamp(RunStopTimeFor(poseSpeed),runStopTime+dt*RunStopMinRate,runStopTime+dt*RunStopMaxRate);
+                if(poseSpeed>runStopLowest+RunStopRestart||runStopTime>=length-ActionFadeOut){runStopping=false;return false;}
+                clip=runStopKey;return true;
+            }
+            if(runStopBrake<RunStopBrake||poseSpeed<RunStopMinSpeed||poseSpeed>RunStopMaxSpeed||backwardBlend>RunStopMaxSideways||sideBlend>RunStopMaxSideways||!MecanimClips.ContainsKey(RunStopClip))return false;
+            runStopTime=RunStopTimeFor(poseSpeed);runStopKey=RunStopClip;
+            // Entree sur le bon pied : si le pied avance n'est pas celui du clip a cet instant, la version miroir (l'autre foulee).
+            string mirror=RunStopClip+" (miroir)";var stride=ClipStrideCurve(RunStopClip);
+            if(stride!=null&&MecanimClips.ContainsKey(mirror)){
+                float ahead=stride[Mathf.Clamp(Mathf.RoundToInt(runStopTime*YawCurveRate),0,stride.Length-1)];
+                if(ahead*StrideOffset()<0)runStopKey=mirror;
+            }
+            runStopping=true;runStopLowest=poseSpeed;clip=runStopKey;return true;
+        }
+        // Virage a 90 degres en course (sujet 16, essai 51, 2,3 a 3,6 m/s) : pour un coureur a allure moyenne, la ou « Sprint Turn » (60 degres, sprint) etait etire.
+        const string RunTurnClip="Run Turn 90";
+        public static bool CmuTurnEnabled=true;
+        const float RunTurnMaxSpeed=4.5f;                   // m/s : au-dela, le virage de sprint
+        const float RunTurnMinAngle=60f;                    // deg : en dessous, le virage de sprint (60 degres) suffit
+        // Pas chasses (sujet 78, essai 30) : un cycle de deplacement lateral vers la gauche, miroir vers la droite.
+        const string ShuffleClip="Shuffle Strafe";
+        public static bool CmuShuffleEnabled=true;
+        const float ShuffleNaturalSpeed=2.6f;               // m/s, mesuree sur le cycle
+        bool cmuShuffle;
+
         // Vitesse (m/s) à laquelle le clip de course/conduite est joué à vitesse 1.
         // Vitesses naturelles des boucles (m/s), mesurées sur le modèle Touchline par
         // MecanimPrototypeFilm (recul du pied d'appui par rapport aux hanches).
@@ -124,7 +210,8 @@ namespace Touchline
             if(mecanimAnimator==null){mecanimAnimator=body.gameObject.GetComponent<Animator>();if(mecanimAnimator==null)mecanimAnimator=body.gameObject.AddComponent<Animator>();}
             mecanimAnimator.avatar=HumanoidAvatar();mecanimAnimator.applyRootMotion=false;mecanimAnimator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
             // Courbes de lacet des virages mesurées avant la création du graphe du joueur.
-            foreach(var turnClip in new[]{SprintTurnClip,Turn180Clip,Turn90Clip}){ClipYawCurve(turnClip);ClipYawCurve(turnClip+" (miroir)");}turning=false;turnSlot=-1;
+            foreach(var turnClip in new[]{SprintTurnClip,Turn180Clip,Turn90Clip,RunTurnClip}){ClipYawCurve(turnClip);ClipYawCurve(turnClip+" (miroir)");}turning=false;turnSlot=-1;
+            ClipStrideCurve(RunStopClip);runStopping=false;
             mecanimGraph=PlayableGraph.Create("Touchline player "+PlayerId);mecanimGraph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
             var output=AnimationPlayableOutput.Create(mecanimGraph,"Body",mecanimAnimator);mecanimOutput=output;
             mecanimMixer=AnimationMixerPlayable.Create(mecanimGraph,MixerInputs);output.SetSourcePlayable(mecanimMixer);
@@ -139,7 +226,8 @@ namespace Touchline
             jogSlowPlayable=Loop(JogSlowClip,JogClip);jogFastPlayable=Loop(JogFastClip,JogClip);runSlowPlayable=Loop(RunSlowClip,RunClip);runFastPlayable=Loop(RunFastClip,RunClip);
             mecanimGraph.Connect(jogSlowPlayable,0,mecanimMixer,JogSlowInput);mecanimGraph.Connect(jogFastPlayable,0,mecanimMixer,JogFastInput);mecanimGraph.Connect(runSlowPlayable,0,mecanimMixer,RunSlowInput);mecanimGraph.Connect(runFastPlayable,0,mecanimMixer,RunFastInput);
             walkPlayable=Loop(WalkClip,JogClip);mecanimGraph.Connect(walkPlayable,0,mecanimMixer,WalkInput);
-            strafeLeftPlayable=Loop(StrafeLeftClip,JogClip);strafeRightPlayable=Loop(StrafeRightClip,JogClip);mecanimGraph.Connect(strafeLeftPlayable,0,mecanimMixer,StrafeLeftInput);mecanimGraph.Connect(strafeRightPlayable,0,mecanimMixer,StrafeRightInput);
+            cmuShuffle=CmuShuffleEnabled&&MecanimClips.ContainsKey(ShuffleClip)&&MecanimClips.ContainsKey(ShuffleClip+" (miroir)");
+            strafeLeftPlayable=Loop(cmuShuffle?ShuffleClip:StrafeLeftClip,JogClip);strafeRightPlayable=Loop(cmuShuffle?ShuffleClip+" (miroir)":StrafeRightClip,JogClip);mecanimGraph.Connect(strafeLeftPlayable,0,mecanimMixer,StrafeLeftInput);mecanimGraph.Connect(strafeRightPlayable,0,mecanimMixer,StrafeRightInput);
             for(int i=0;i<2;i++){actionWeights[i]=0;actionLive[i]=false;}activeAction=-1;mecanimActionKey=null;mecanimActionSequence=-1;
             return true;
         }
@@ -288,7 +376,7 @@ namespace Touchline
             float jogRate=Rate(JogNaturalSpeed),runRate=Rate(RunNaturalSpeed);
             jogSlowPlayable.SetSpeed(VariantRate(JogSlowClip,jogRate,JogSlowFactor));jogFastPlayable.SetSpeed(VariantRate(JogFastClip,jogRate,JogFastFactor));
             runSlowPlayable.SetSpeed(VariantRate(RunSlowClip,runRate,RunSlowFactor));runFastPlayable.SetSpeed(VariantRate(RunFastClip,runRate,RunFastFactor));
-            jogBackPlayable.SetSpeed(Rate(JogBackNaturalSpeed));runBackPlayable.SetSpeed(Rate(RunBackNaturalSpeed));strafeLeftPlayable.SetSpeed(Rate(StrafeLeftNaturalSpeed));strafeRightPlayable.SetSpeed(Rate(StrafeRightNaturalSpeed));
+            jogBackPlayable.SetSpeed(Rate(JogBackNaturalSpeed));runBackPlayable.SetSpeed(Rate(RunBackNaturalSpeed));strafeLeftPlayable.SetSpeed(Rate(cmuShuffle?ShuffleNaturalSpeed:StrafeLeftNaturalSpeed));strafeRightPlayable.SetSpeed(Rate(cmuShuffle?ShuffleNaturalSpeed:StrafeRightNaturalSpeed));
             // Direction de course par rapport au regard : avant, arrière (repli) ou de côté
             // (pas chassés d'un défenseur qui reste face au jeu). Poids = cos² / sin².
             var travel=transform.InverseTransformDirection(new Vector3(poseVelocity.x,0,poseVelocity.z));travel.y=0;
@@ -316,11 +404,13 @@ namespace Touchline
             WalkingCelebration(walkingCelebration,context.reactionTime,dt,reset);
             bool celebrating=!acting&&celebrationClip!=null&&context.reactionTime>=0&&context.reactionTime<3&&(actor.action=="idle"||actor.action=="run");
             if(celebrating){acting=true;clipName=celebrationClip;mecanimPhased=true;}
+            bool stopGesture=MecanimRunStop(actor,poseSpeed,dt,reset,!acting&&!turning,context,out var stopClip);
+            if(stopGesture){acting=true;clipName=stopClip;}
             if(!acting)acting=turnGesture=MecanimSharpTurn(actor,poseSpeed,carrying,out clipName);else turning=false;
             // Un geste garde le clip choisi à son début, même si la vitesse change ensuite.
-            if(acting&&!turnGesture&&!mecanimPhased&&mecanimActionKey!=null&&actor.actionSequence==mecanimActionSequence)clipName=mecanimActionKey;
+            if(acting&&!turnGesture&&!stopGesture&&!mecanimPhased&&mecanimActionKey!=null&&actor.actionSequence==mecanimActionSequence)clipName=mecanimActionKey;
             string key=acting?clipName:null;
-            if(acting&&(key!=mecanimActionKey||!turnGesture&&actor.actionSequence!=mecanimActionSequence)){
+            if(acting&&(key!=mecanimActionKey||!turnGesture&&!stopGesture&&actor.actionSequence!=mecanimActionSequence)){
                 int slot=activeAction<0?0:1-activeAction;
                 if(actionPlayables[slot].IsValid()){mecanimGraph.Disconnect(mecanimMixer,ActionInput+slot);actionPlayables[slot].Destroy();}
                 var clip=MecanimClips[clipName];actionPlayables[slot]=AnimationClipPlayable.Create(mecanimGraph,clip);actionPlayables[slot].SetApplyFootIK(true);
@@ -349,6 +439,7 @@ namespace Touchline
                     mecanimActionElapsed=Mathf.Max(0,MatchSimulation.TacklePreparation+MatchSimulation.TackleRecovery-actor.tackleWithdrawFrom-Mathf.Max(0,remaining-withdrawal));
                 }
                 float clipTime=mecanimActionContact+mecanimActionElapsed;
+                if(stopGesture)clipTime=runStopTime;
                 if(actor.action=="dive"&&(mecanimActionKey=="Goalkeeper Diving Save"||mecanimActionKey=="Goalkeeper Diving Save (miroir)")){
                     // Keep impact at its recorded instant, then finish recovery
                     // inside the physical action instead of cutting a prone clip
@@ -365,7 +456,7 @@ namespace Touchline
                 string actionClip=actionNames[i];
                 // Grounded and standing-up phases crossfade at the same rate,
                 // avoiding an abrupt pelvis lift when the new phase takes over.
-                float fadeIn=actionClip=="Soccer Trip"?FallFadeIn:actionClip==FallenClip?FallGroundFade:actionClip==StandUpClip?FallRecoveryFade:ActionFadeIn;
+                float fadeIn=actionClip=="Soccer Trip"?FallFadeIn:actionClip==FallenClip?FallGroundFade:actionClip==StandUpClip?FallRecoveryFade:actionClip==RunStopClip||actionClip==RunStopClip+" (miroir)"?RunStopFadeIn:ActionFadeIn;
                 float fadeOut=actionClip=="Soccer Trip"?FallGroundFade:actionClip==FallenClip||actionClip==StandUpClip?FallRecoveryFade:PersonalStrike(actionClip)?StrikeFadeOut:ActionFadeOut;
                 float target=actionLive[i]?1:0;float rate=actionLive[i]?1/fadeIn:1/fadeOut;
                 actionWeights[i]=Mathf.MoveTowards(actionWeights[i],target,rate*dt);
@@ -632,7 +723,10 @@ namespace Touchline
             if(backwardBlend>SharpTurnMaxBackward||sideBlend>SharpTurnMaxSide)return false;
             string turnClip=TurnClipFor(actor.action=="run",poseSpeed,delta);
             if(turnClip==null)return false;
-            clip=(delta>=0)==(SprintTurnClipSide>0)?turnClip:turnClip+" (miroir)";
+            float clipSide=SprintTurnClipSide;
+            // Le sens du virage capture est lu sur sa courbe de lacet (+ = vers la droite).
+            if(turnClip==RunTurnClip){var yaw=ClipYawCurve(RunTurnClip);if(yaw==null)turnClip=SprintTurnClip;else clipSide=Mathf.Sign(yaw[yaw.Length-1]);}
+            clip=(delta>=0)==(clipSide>0)?turnClip:turnClip+" (miroir)";
             if(!MecanimClips.ContainsKey(clip)||ClipYawCurve(clip)==null){clip=null;return false;}
             turning=true;turnFrom=transform.eulerAngles.y;return true;
         }
@@ -643,7 +737,10 @@ namespace Touchline
         string TurnClipFor(bool running,float poseSpeed,float delta)
         {
             float angle=Mathf.Abs(delta);
-            if(poseSpeed>=SharpTurnMinSpeed)return running&&angle>=SharpTurnMinAngle&&angle<=SharpTurnMaxAngle?SprintTurnClip:null;
+            if(poseSpeed>=SharpTurnMinSpeed){
+                if(!running||angle<SharpTurnMinAngle||angle>SharpTurnMaxAngle)return null;
+                return CmuTurnEnabled&&poseSpeed<=RunTurnMaxSpeed&&angle>=RunTurnMinAngle&&MecanimClips.ContainsKey(RunTurnClip)&&MecanimClips.ContainsKey(RunTurnClip+" (miroir)")?RunTurnClip:SprintTurnClip;
+            }
             string clip=angle>=ReverseTurnMinAngle?Turn180Clip:angle>=SpotTurnMinAngle?Turn90Clip:null;
             return clip!=null&&MecanimClips.ContainsKey(clip)?clip:null;
         }

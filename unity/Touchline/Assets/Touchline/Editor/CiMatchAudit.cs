@@ -34,7 +34,7 @@ namespace Touchline.Editor
         {
             values.Clear();counts.Clear();examples.Clear();
             try{
-                string name=Arg("-touchlineFilm","audit");PlayerView.WalkEnabled=!name.Contains("sans-marche");uint seed=uint.Parse(Arg("-touchlineFilmSeed","731"));string home=Arg("-touchlineFilmHome","176"),away=Arg("-touchlineFilmAway","160");
+                string name=Arg("-touchlineFilm","audit");PlayerView.WalkEnabled=!name.Contains("sans-marche");PlayerView.CmuStopEnabled=PlayerView.CmuTurnEnabled=PlayerView.CmuShuffleEnabled=!name.Contains("sans-dep");uint seed=uint.Parse(Arg("-touchlineFilmSeed","731"));string home=Arg("-touchlineFilmHome","176"),away=Arg("-touchlineFilmAway","160");
                 var output=Path.GetFullPath(Path.Combine("build","film",name));Directory.CreateDirectory(output);
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
                 var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);

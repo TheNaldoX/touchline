@@ -14,6 +14,41 @@ CLIPS = [
     ('Shot Instep D', '010/10_06.bvh', 'RightToeBase', .9, 1.0),
     ('Shot Instep E', '011/11_01.bvh', 'RightToeBase', .9, 1.0),
 ]
+# Deplacements : nom du clip, fichier, premiere et derniere image de la capture (indice BVH, 120 par seconde ; l'indice 0 est la pose en T).
+# Run Stop : course a 4,2 m/s puis arret en petits pas (2 s) et debout. Run Turn 90 : virage de 90 degres a gauche en course (2,3 a 3,6 m/s).
+# Shuffle Strafe : un cycle de pas chasses (pieds ecartes -> serres -> ecartes) d'un deplacement defensif lateral.
+MOVES = [
+    ('Run Stop', '104/104_56.bvh', 24, 288),
+    ('Run Turn 90', '016/16_51.bvh', 12, 174),
+    ('Shuffle Strafe', '078/78_30.bvh', 198, 246),
+]
+def load(rel, name):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene; scene.render.fps = FPS
+    bpy.ops.import_anim.bvh(filepath=os.path.join(data, rel), global_scale=SCALE, frame_start=1, use_fps_scale=False, update_scene_fps=False,
+                            update_scene_duration=True, rotate_mode='NATIVE', axis_forward='-Z', axis_up='Y')
+    arm = bpy.context.object; arm.name = name.replace(' ', '')
+    return scene, arm
+def export(arm, name):
+    bpy.ops.object.select_all(action='DESELECT'); arm.select_set(True); bpy.context.view_layer.objects.active = arm
+    bpy.ops.export_scene.fbx(filepath=os.path.join(out, name + '.fbx'), use_selection=True, object_types={'ARMATURE'}, add_leaf_bones=False, bake_anim=True,
+        bake_anim_use_all_bones=True, bake_anim_use_nla_strips=False, bake_anim_use_all_actions=False, bake_anim_force_startend_keying=True, bake_anim_step=4,
+        bake_anim_simplify_factor=0, axis_forward='-Z', axis_up='Y', primary_bone_axis='Y', secondary_bone_axis='X', armature_nodetype='NULL')
+for name, rel, first, last in MOVES:
+    scene, arm = load(rel, name)
+    scene.frame_start, scene.frame_end = first + 1, last + 1  # image Blender = indice BVH + 1
+    def world(b, f):
+        scene.frame_set(f); return (arm.matrix_world @ arm.pose.bones[b].head).copy()
+    def side(f):  # vecteur unitaire horizontal vers la droite du sujet
+        v = world('RightUpLeg', f) - world('LeftUpLeg', f); v.z = 0; return v.normalized()
+    # vitesse du bassin tous les 0,1 s (m/s), sa composante vers la droite du sujet, et lacet du bassin depuis le debut (deg, + = vers la gauche du sujet)
+    import math
+    s0 = side(scene.frame_start); rows = []
+    for f in range(scene.frame_start, scene.frame_end - 11, 12):
+        d = world('Hips', f + 12) - world('Hips', f); d.z = 0; s = side(f)
+        rows.append('%.2f/%.2f/%.0f' % (d.length * 10, d.dot(s) * 10, math.degrees(math.atan2(s0.x * s.y - s0.y * s.x, s0.dot(s)))))
+    print('CMU %s : %s indices %d a %d, duree %.3f s ; vitesse/vers la droite/lacet par 0,1 s : %s' % (name, rel, first, last, (last - first) / FPS, ' '.join(rows)))
+    export(arm, name)
 for name, rel, bone, before, after in CLIPS:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene; scene.render.fps = FPS
