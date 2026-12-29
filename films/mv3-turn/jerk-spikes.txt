@@ -1,0 +1,6 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	18	214596	run	cover	628	6.27
+70	20	229744	run	shape	682	2.26
+72	20	229744	idle	shape	640	0.52
+95	7	256773	run	carry	517	2.76
+107	7	256773	kick	carry	508	4.97
