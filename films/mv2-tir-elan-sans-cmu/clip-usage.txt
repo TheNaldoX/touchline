@@ -1,0 +1,36 @@
+clips Mecanim d'action (image-joueur, 22 joueurs) :
+  (attente) Soccer Idle Weight Shift : 123
+  (attente) Soccer Idle : 104
+  Goalkeeper Diving Save : 57
+  Soccer Tackle : 51
+  Sprint Turn : 22
+  Kick Soccerball : 21
+  (attente) Soccer Idle Look Around : 15
+  Turn 90 : 4
+
+trace du joueur suivi :
+frame	action	gesture_clip	speed_m_s	yaw_deg
+29	kick	Kick Soccerball	1.38	257
+30	kick	Kick Soccerball	1.38	255
+31	kick	Kick Soccerball	1.38	254
+32	kick	Kick Soccerball	0.77	254
+33	kick	Kick Soccerball	0.77	254
+34	kick	Kick Soccerball	0.77	254
+35	kick	Kick Soccerball	0.29	254
+36	kick	Kick Soccerball	0.29	254
+37	kick	Kick Soccerball	0.29	254
+38	kick	Kick Soccerball	0.00	254
+39	kick	Kick Soccerball	0.00	254
+40	kick	Kick Soccerball	0.00	254
+41	kick	Kick Soccerball	0.00	254
+42	kick	Kick Soccerball	0.00	254
+43	kick	Kick Soccerball	0.00	254
+44	kick	Kick Soccerball	0.00	254
+45	kick	Kick Soccerball	0.00	254
+46	kick	Kick Soccerball	0.00	254
+47	kick	Kick Soccerball	0.00	254
+48	kick	Kick Soccerball	0.00	254
+49	kick	Kick Soccerball	0.00	254
+50	idle	(attente) Soccer Idle Weight Shift	0.00	254
+51	idle	(attente) Soccer Idle Weight Shift	0.00	254
+52	idle	(attente) Soccer Idle Weight Shift	0.00	254
