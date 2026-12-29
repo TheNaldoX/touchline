@@ -119,6 +119,16 @@ namespace Touchline.Editor
                     var striker=probe.State.actors.First(Striking);focusId=striker.id;goalNote+=$" shot_clock={probe.State.clock:0.0} shot_speed={striker.velocity.Length:0.0}";
                     start=Mathf.Max(0,probe.State.clock-1f);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);if(Arg("-touchlineFilmSeconds",null)==null)seconds=4;
                 }
+                if(name.Contains("passe-arret")){
+                    // Passe au sol d'un joueur de champ a l'arret ou au pas (moins de 1 m/s au premier pas du geste), sans controle juste avant : la camera rapprochee suit le passeur.
+                    var probe=NewMatch(seed);
+                    bool Passing(Actor x)=>x.slot>0&&x.action=="kick"&&(x.actionKind=="pass"||x.actionKind=="through"||x.actionKind=="cutback")&&x.actionHeight<.3f&&x.actionTime>.6f&&x.velocity.Length<1f;
+                    bool Found()=>probe.State.clock>=start&&probe.State.actors.Any(Passing);
+                    while(!probe.State.halfTime&&!probe.State.finished&&!Found())probe.Advance(MatchSimulation.Step);
+                    if(!Found())throw new Exception("No standing ground pass found in first half.");
+                    var passer=probe.State.actors.First(Passing);focusId=passer.id;goalNote+=$" pass_clock={probe.State.clock:0.0} pass_speed={passer.velocity.Length:0.0}";
+                    start=Mathf.Max(0,probe.State.clock-1f);keyFrame=Mathf.RoundToInt((probe.State.clock-start)*Fps);if(Arg("-touchlineFilmSeconds",null)==null)seconds=4;
+                }
                 if(name.Contains("passe-elan")){
                     // Passe au sol d'un joueur de champ qui trotte (1,9 a 3,2 m/s au premier pas du geste) : la camera rapprochee suit le passeur, 1 s avant.
                     var probe=NewMatch(seed);

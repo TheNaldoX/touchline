@@ -90,6 +90,42 @@ def pass_jog():
     lo = min(pos[c.idx[b], :, 1].min() for b in ("LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase")); print("   point le plus bas des pieds %.1f cm ; glissement de l'appui pose (images %d-%d) %.2f cm" % (lo, land, off, np.abs(np.diff(a[land:off + 1], axis=0)).max()))
 
 
+
+# Passe courte de l'interieur du pied droit, a l'arret ou au pas. Ecrite depuis la pose d'attente : le geste tient dans le delai du
+# moteur (contact 0,18 s apres le debut du geste), la ou la frappe « Soccer Pass » etait prise en plein armé et montait le pied a 75 cm.
+STAND_CONTACT = 6   # image du contact (0,2 s)
+def pass_stand():
+    c = load("Soccer Idle"); n = 22
+    T, R = c.T[:, [0] * n, :].copy(), c.R[:, [0] * n, :].copy()
+    times = (np.arange(n) * TICK).astype(np.int64); c.resize(n, times, T, R); c.set_stop(int(times[-1]))
+    k = np.arange(n, dtype=float); kc = STAND_CONTACT
+    ref, rotref = c.fk(); h = c.idx["Hips"]; rf, lf = c.idx["RightFoot"], c.idx["LeftFoot"]
+    a0 = ref[rf, 0].copy(); hip0 = ref[h, 0].copy()
+    # appui : le bassin passe au-dessus du pied gauche et avance un peu, genou d'appui flechi ; retour a l'attente en fin de clip
+    w = smoothstep(k / 3.0) * (1 - smoothstep((k - 12) / 8.0))
+    T = c.T[h].copy(); side = np.sign(ref[lf, 0, 0] - hip0[0])
+    T[:, 0] += side * 7.0 * w; T[:, 2] += 5.0 * w; T[:, 1] -= 3.5 * w; c.write_curves("Hips", "T", T)
+    env = bump(k, kc - 6, kc + 7)
+    add_world_rot(c, "Hips", yaw(-side * 12 * env)); add_world_rot(c, "Spine", yaw(side * 8 * env) * pitch(3 * env)); add_world_rot(c, "Spine2", yaw(side * 6 * env))
+    add_world_rot(c, "Neck", pitch(12 * bump(k, -4, kc + 6))); add_world_rot(c, "Head", pitch(8 * bump(k, -4, kc + 6)))
+    add_world_rot(c, "LeftArm", pitch(-14 * env) * roll(-side * 8 * env)); add_world_rot(c, "RightArm", pitch(10 * env) * roll(side * 6 * env))
+    # pied droit : armé court, contact au ras du sol devant le pied d'appui, accompagnement bas, repose a sa place
+    inward = side * 9.0    # vers l'axe du corps
+    keys = {0: a0, 3: a0 + np.array([inward * .3, 13.0, -27.0]), kc: a0 + np.array([inward, 3.0, 16.0]), kc + 3: a0 + np.array([inward * .9, 13.0, 38.0]),
+            kc + 8: a0 + np.array([inward * .2, 4.0, 6.0]), kc + 11: a0}
+    ks = sorted(keys); spline = CubicSpline(ks, np.stack([keys[j] for j in ks]), axis=0, bc_type="clamped")
+    frames = list(range(0, kc + 12)); target = [spline(j) if j <= kc + 11 else a0 for j in frames]
+    for q in target: q[1] = max(q[1], a0[1])
+    open_ = -side * 65 * bump(k, kc - 6, kc + 7)
+    foot = [yaw(open_[j])[0] * rotref[rf][0] for j in frames]
+    over = ik_leg(c, "Right", frames, target, end_world=foot)
+    over = max(over, ik_leg(c, "Left", list(range(n)), [ref[lf, 0]] * n, end_world=[rotref[lf][0]] * n))
+    c.save(os.path.join(D, "Pass Stand.fbx"))
+    pos, _ = c.fk(); a = pos[rf]; v = np.linalg.norm(np.diff(a, axis=0), axis=1) * FPS / 100
+    lo = min(pos[c.idx[b], :, 1].min() for b in ("LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase")); rest = min(ref[c.idx[b], 0, 1] for b in ("LeftToeBase", "RightToeBase"))
+    print("Pass Stand : %d images, contact image %d (%.3f s), depassement IK %.1f cm, vitesse du pied au contact %.1f m/s, hauteur max de la cheville %.1f cm, pieds au plus bas %.1f cm (attente %.1f)"
+          % (n, kc, kc / FPS, over, v[kc - 1], a[:, 1].max(), lo, rest))
+
 if __name__ == "__main__":
     which = sys.argv[2:] or ["pass"]
-    if "pass" in which: pass_jog()
+    if "pass" in which: pass_jog(); pass_stand()
