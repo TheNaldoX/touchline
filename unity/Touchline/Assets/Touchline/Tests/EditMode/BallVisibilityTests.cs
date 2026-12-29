@@ -18,9 +18,10 @@ namespace Touchline.Tests
         }
         [Test] public void FoldedPortraitMeasuresTheNarrowSide()
         {
-            // Ecran plie (540 x 1260) : la largeur est le petit cote, le ballon y est grossi plus tot qu'en paysage.
+            // Ecran plie (540 x 1260) : la largeur est le petit cote. A meme distance le ballon en couvre une plus grande part
+            // qu'en paysage : il est donc moins grossi, jamais plus.
             float portrait=BallVisibility.ScreenShare(.22f,30,34,540f/1260),landscape=BallVisibility.ScreenShare(.22f,30,34,16f/9);
-            Assert.AreEqual(landscape*1260f/540,portrait,1e-5f);Assert.GreaterOrEqual(BallVisibility.Scale(20,34,540f/1260),BallVisibility.Scale(20,34,16f/9));
+            Assert.AreEqual(landscape*1260f/540,portrait,1e-5f);Assert.LessOrEqual(BallVisibility.Scale(20,34,540f/1260),BallVisibility.Scale(20,34,16f/9));Assert.Less(BallVisibility.Scale(60,34,540f/1260),BallVisibility.Scale(60,34,16f/9));
         }
         [TestCase(0f,34f,1.7f)] [TestCase(-3f,34f,1.7f)] [TestCase(float.NaN,34f,1.7f)] [TestCase(40f,0f,1.7f)] [TestCase(40f,34f,0f)] [TestCase(float.PositiveInfinity,34f,1.7f)]
         public void InvalidCamerasLeaveTheBallAtItsRealSize(float distance,float fieldOfView,float aspect)
