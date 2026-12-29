@@ -20,10 +20,12 @@ namespace Touchline.Core
                     if(d<first){second=first;coverPress[side]=firstPress[side];first=d;firstPress[side]=i;}else if(d<second){second=d;coverPress[side]=i;}}}
             for(int side=0;side<2;side++)carrierDoubled[side]=CarrierDoubled(side,owner);
             AssignBoxMarks(m.actors);AssignForwardOption(owner);
+            Actor supportFocus=owner;if(supportFocus==null&&possession>=0&&b.side==possession&&!string.IsNullOrEmpty(b.to)&&b.kind!="none"&&b.kind!="loose")supportFocus=Find(b.to);
+            if(supportFocus!=null&&supportFocus.side!=possession)supportFocus=null;AssignCloseSupport(supportFocus);
             for(int i=0;i<22;i++){
                 var p=m.actors[i];
                 // A run in behind lasts a fixed time whatever happens to the ball.
-                if(p.runBehind>0)p.runBehind=Math.Max(0,p.runBehind-Step);if(p.overlap>0)p.overlap=Math.Max(0,p.overlap-Step);if(p.thirdMan>0)p.thirdMan=Math.Max(0,p.thirdMan-Step);
+                if(p.runBehind>0)p.runBehind=Math.Max(0,p.runBehind-Step);if(p.overlap>0)p.overlap=Math.Max(0,p.overlap-Step);if(p.thirdMan>0)p.thirdMan=Math.Max(0,p.thirdMan-Step);if(p.pressCommit>0)p.pressCommit=Math.Max(0,p.pressCommit-Step);
                 if(PreparingFootDelivery(p)&&(b.owner!=p.id||p.sentOff)){p.action=p.velocity.Length>.4f?"run":"idle";p.actionTime=0;}
                 if(p.sentOff){targets[i]=p.position;continue;}var dir=Direction(p.side);var has=possession==p.side;var t=Tactic(p.side);var slot=(has?t.withBall:t.withoutBall)[p.slot];var bx=b.position.x*dir;
                 var q=RoleShape(p,t.Position(p.slot,has,bx),has);p.intent=has?"support":"shape";
@@ -46,6 +48,7 @@ namespace Touchline.Core
                 // Transition défensive lente : les joueurs engagés restent un temps à hauteur de leur position d'attaque après la perte du ballon.
                 if(!has&&p.slot>0&&slot.y>=MentalityBlockFromY&&m.clock-m.turnoverAt<MentalityCommit(t)*MentalityTransitionDelay)q.x=Math.Max(q.x,t.Position(p.slot,true,bx).x);
                 q=q*dir;
+                if(has&&supportFocus!=null&&p!=supportFocus&&(p.intent=="support"||p.intent=="show-for-pass")&&CloseSupporter(i))q=CloseSupportTarget(supportFocus.position,q);
                 if(p.slot==0){p.intent="keeper";q=KeeperTarget(p);}
                 else if(p==owner){if(Point.Distance(p.carryTarget,p.position)<1)m.decision=Math.Min(m.decision,.1f);if(p.slot>0&&OpponentsOnCarry(p,p.carryTarget)>=CarryCrowdReactCount)m.decision=Math.Min(m.decision,CarryCrowdReactDelay+(100-Skill(p,"composure"))*CarryCrowdReactPerPoint);q=p.carryTarget;p.intent="carry";if(p.controlTime>0&&!MovingFootControl(p))q=p.position;}
                 // Until contact, keep the visible supporting run instead of chasing the random endpoint.
@@ -64,8 +67,8 @@ namespace Touchline.Core
                     // Ballon perdu haut : le plus proche presse aussitôt au lieu de se replier.
                     bool press=trigger&&(!recovering||closeDelay||highPress)||transition&&t.counterPress;
                     float radius=(PressRadiusBase+t.pressing*PressRadiusPerPressing+(transition&&t.counterPress?7:0)+RolePress(p))*(1+Drive(p)*DrivePressReach);
-                    if(firstPress[p.side]==i&&press&&Point.Distance(p.position,focus)<radius){q=focus-new Point(dir*(closeDelay?1.4f:.65f),0);p.intent=closeDelay?"delay":"press";}
-                    else if(coverPress[p.side]==i&&press&&t.pressing>.35f&&Point.Distance(p.position,focus)<(radius+3)*(1+Understanding(p.side)*UnderstandingCoverReach)){q=focus+(new Point(-dir*52.5f,0)-focus).Normalized*(4.8f-t.pressing*2);p.intent="cover";}
+                    if(firstPress[p.side]==i&&press&&Point.Distance(p.position,focus)<radius){q=JockeyTarget(p,owner,focus-new Point(dir*(closeDelay?1.4f:.65f),0));p.intent=closeDelay?"delay":"press";}
+                    else if(coverPress[p.side]==i&&press&&t.pressing>.35f&&Point.Distance(p.position,focus)<(radius+3)*(1+Understanding(p.side)*UnderstandingCoverReach)){q=JockeyCoverTarget(focus,dir,4.8f-t.pressing*2,firstPress[p.side]>=0&&m.actors[firstPress[p.side]].pressCommit<=0?JockeyStand(p.side,owner):0);p.intent="cover";}
                     else{
                         // Track a runner only inside this player's zone; retain cover.
                         bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0&&!(o==owner&&(carrierDoubled[p.side]||CarrierLeftToPressers&&firstPress[p.side]!=i&&coverPress[p.side]!=i))){float d=Point.Distance(o.position,q)-(IsRunner(o,dir)?RunnerReachBonus:0);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
