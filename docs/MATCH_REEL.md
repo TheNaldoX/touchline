@@ -254,7 +254,7 @@ Calibration 8 graines x 200 matchs, memes affiches (main be055439 puis ce lot) :
 | Victoire du favori % | 58,1 | 57,0 | 52 a 62 |
 | Possession du favori % | 54,0 | 54,0 | 52 a 62 |
 
-Meme reglage en CI, 8 graines x 100 (`films/sim-moteur-5c`) : buts 2,72, tirs 23,12, corners 8,61, fautes 22,57, coups francs 25,86, passes 976,4 (988 au plus sur une graine), victoire du favori 54,9 %, tout dans les plages ; CoreTests 1984 sur 1984. Tests EditMode Unity : 3639 reussis, 0 echec (`films/compile-moteur-5`, avant les deux derniers reglages).
+Meme reglage en CI, 8 graines x 100 (`films/sim-moteur-5c`) : buts 2,72, tirs 23,12, corners 8,61, fautes 22,57, coups francs 25,86, passes 976,4 (988 au plus sur une graine), victoire du favori 54,9 %, tout dans les plages ; CoreTests 1984 sur 1984. Tests EditMode Unity : 3639 reussis, 0 echec (`films/compile-moteur-5-final`).
 
 Limites : le pressing reste plus proche que le reel (3,0 m contre 5,1 m ; 34 % du temps a moins de 2 m contre 16 %) : un tiers du temps le presseur est engage, dans la zone de but ou le long de la touche. Passes a 977 par match, pres du plafond de 1 000, et tirs a 23,2, pres du plancher de 22. La possession d'equipe s'allonge (6,14 s de moyenne contre 4,83 en reel) et les passes longues baissent (9 % contre 14 %). Le bloc ne bouge pas (39 m et 45 m).
 Essais de ce lot, chiffres sur 200 matchs graine 1 sauf mention :
