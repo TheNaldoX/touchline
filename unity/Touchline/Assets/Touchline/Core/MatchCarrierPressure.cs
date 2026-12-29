@@ -19,9 +19,9 @@ namespace Touchline.Core
         public const float CarrierPressureCrowd=.6f;      // +60 % par presseur supplémentaire au contact
         public const float CarrierPressureShielded=.4f;   // part du risque quand le corps du porteur s'interpose
         public const float CarrierPressureOwnBox=.35f;    // facteur de risque dans la surface du presseur : il retient son geste
-        public static float CarrierPressureFoulShare=.30f; // part des duels de pression sifflés (joueurs égaux, agressivité 60)
+        public static float CarrierPressureFoulShare=.27f; // part des duels de pression sifflés (joueurs égaux, agressivité 60)
         public const float CarrierPressureAreaFoulFactor=.35f; // risque de faute réduit dans la surface, jamais supprimé
-        const float CarrierPressureFoulCaution=.06f;      // part de ces fautes sanctionnées d'un carton
+        const float CarrierPressureFoulCaution=.10f;      // part de ces fautes sanctionnées d'un carton
         const float CarrierPressurePokeSpeed=2.5f,CarrierPressurePokeExtra=3f; // m/s : vitesse du ballon chipé, de 2,5 à 5,5
 
         // Risque par seconde que le porteur perde le ballon sous la pression
@@ -41,7 +41,7 @@ namespace Touchline.Core
                 float projection=Projection(d.position,b.position,carrier.position);
                 if(projection>.15f&&projection<.9f&&Point.Distance(carrier.position,Point.Lerp(d.position,b.position,projection))<.3f)weight*=CarrierPressureShielded;
                 float skill=Skill(d,"standingTackle")*.6f+Skill(d,"defensiveAwareness")*.4f;
-                weight*=(float)Math.Exp((skill-CarrierControl(carrier))*CarrierPressureSkillScale);
+                weight*=(float)Math.Exp((skill-CarrierControl(carrier))*CarrierPressureSkillScale);if(d.pressCommit>0)weight*=JockeyCommitHazard;
                 pressure+=weight;count++;if(weight>best){best=weight;presser=d;}
                 if(reach<=CarrierPressurePokeReach&&weight>bestPoke){bestPoke=weight;poker=d;}
             }

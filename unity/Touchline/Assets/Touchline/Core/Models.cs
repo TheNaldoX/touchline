@@ -217,6 +217,7 @@ namespace Touchline.Core
         public float runBehind; // secondes restantes d'un appel en profondeur
         public float overlap; // secondes restantes d'un débordement de latéral
         public float thirdMan; // secondes restantes d'une course de troisième homme
+        public float pressCommit; // secondes restantes d'un engagement au contact du presseur (MatchJockey)
         public Point carryTarget,actionTarget;public float actionHeight=.11f,actionContactTime;public int actionSequence;
         public string actionKind;
         public string tackleOpponent;

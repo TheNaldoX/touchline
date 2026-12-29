@@ -16,9 +16,10 @@ namespace Touchline
         public static readonly int[] LiveSpeeds={1,2,3,5,10};
         public MatchNameDisplay NameDisplay {get;private set;}=MatchNameDisplay.NearBall;
         public void SetNameDisplay(MatchNameDisplay mode){NameDisplay=(MatchNameDisplay)Mathf.Clamp((int)mode,0,2);PlayerPrefs.SetInt("match-player-names",(int)NameDisplay);}
-        public MatchBallDisplay BallDisplay {get;private set;}=MatchBallDisplay.Discreet;
+        public const string BallDisplayKey="match-ball-aid"; // nouvelle cle : l'ancien defaut (cercle discret, cle match-ball-locator) ne doit pas masquer le mode Naturel
+        public MatchBallDisplay BallDisplay {get;private set;}=MatchBallDisplay.Natural;
         public Vector3 BallDisplayPosition=>ball!=null?ball.position:Vector3.zero;
-        public void SetBallDisplay(MatchBallDisplay mode){BallDisplay=(MatchBallDisplay)Mathf.Clamp((int)mode,0,2);PlayerPrefs.SetInt("match-ball-locator",(int)BallDisplay);}
+        public void SetBallDisplay(MatchBallDisplay mode){BallDisplay=(MatchBallDisplay)Mathf.Clamp((int)mode,0,3);PlayerPrefs.SetInt(BallDisplayKey,(int)BallDisplay);}
         public void SetLiveSpeed(int speed){Speed=Array.IndexOf(LiveSpeeds,speed)>=0?speed:1;PlayerPrefs.SetInt("match-live-speed",Speed);}
         public Action<string> PlayerSelected;
         public Camera MatchCamera {get; private set;}
@@ -32,7 +33,7 @@ namespace Touchline
         float renderedAlpha=1,renderedClock=float.NaN;
         public int PoseEvaluations {get;private set;}
         Transform ball,world;
-        readonly BallVisualRotation ballRotation=new BallVisualRotation();
+        readonly BallVisualRotation ballRotation=new BallVisualRotation();Transform ballVisual;Material ballPrintMaterial;float ballScale=1;
         readonly GoalNetPresentation goalNet=new GoalNetPresentation();readonly GoalNetRipple[] netRipples=new GoalNetRipple[2];
         readonly ExitRestartPresentation exitRestart=new ExitRestartPresentation();
         ExitRestartSample exitSample;bool showingExit,exitWasRepositioned;
@@ -60,7 +61,7 @@ namespace Touchline
             goalNet.Reset();ResetGoalReplay(simulation.State);
             exitRestart.Reset();exitSample=default;showingExit=exitWasRepositioned=false;
             NameDisplay=(MatchNameDisplay)Mathf.Clamp(PlayerPrefs.GetInt("match-player-names",1),0,2);Speed=PlayerPrefs.GetInt("match-live-speed",1);if(Array.IndexOf(LiveSpeeds,Speed)<0)Speed=1;
-            BallDisplay=(MatchBallDisplay)Mathf.Clamp(PlayerPrefs.GetInt("match-ball-locator",1),0,2);
+            BallDisplay=(MatchBallDisplay)Mathf.Clamp(PlayerPrefs.GetInt(BallDisplayKey,(int)MatchBallDisplay.Natural),0,3);
             tactical=PlayerPrefs.GetInt("match-camera-mode",0)==1;zoom=Mathf.Clamp(PlayerPrefs.GetFloat("match-camera-zoom",DefaultZoom),.8f,1.35f);cameraReset=true;cameraHasFocus=false;velocity=Vector3.zero;
             poseCache.Reset();renderedAlpha=1;renderedClock=float.NaN;
             PlayerView.UseMecanim=PlayerPrefs.GetInt("match-mecanim",1)==1; // animations capturées (Mixamo) ou procédurales
@@ -124,12 +125,27 @@ namespace Touchline
             var kits=MatchKit.ForClubs(Touchline.Core.ClubKitCatalogue.For(simulation.State.home,"#"+ColorUtility.ToHtmlStringRGB(homeColor)),Touchline.Core.ClubKitCatalogue.For(simulation.State.away,"#"+ColorUtility.ToHtmlStringRGB(awayColor))); // tenues réelles (catalogue) ou repli sur la couleur du club
             yield return null;for(int i=0;i<22;i++){var p=m.actors[i];var go=new GameObject("Player "+database.Find(p.id).name);go.transform.SetParent(world);players[i]=go.AddComponent<PlayerView>();players[i].Build(database.Find(p.id),p.side,p.slot,kits[p.side]);if(i%2==1)yield return null;}
             BuildReferee(world);BuildWarmup(world);
-            var ballPanel=PlayerView.Material(BallWhite);ballPanel.SetFloat("_Smoothness",BallSmoothness);var ballPrint=PlayerView.Material(new Color(.025f,.032f,.04f));ballPrint.SetFloat("_Smoothness",BallSmoothness);var football=FootballBallMesh.Create(ballPanel,ballPrint);football.transform.SetParent(world,false);ball=football.transform;
+            var ballPanel=PlayerView.Material(BallWhite);ballPanel.SetFloat("_Smoothness",BallSmoothness);var ballPrint=PlayerView.Material(new Color(.025f,.032f,.04f));ballPrint.SetFloat("_Smoothness",BallSmoothness);var football=FootballBallMesh.Create(ballPanel,ballPrint);ball=new GameObject("Ball").transform;ball.SetParent(world,false);football.transform.SetParent(ball,false);ballVisual=football.transform;ballPrintMaterial=ballPrint;ballScale=1; // ball : position simulee ; ballVisual : maillage, grossi selon la camera (FitBallToCamera)
             tacticalMaterial=PlayerView.Material(new Color(.75f,.9f,.25f));tacticalLines=new LineRenderer[11];for(int i=0;i<11;i++){var marker=new GameObject("Tactical intention "+i);marker.transform.SetParent(world);var line=marker.AddComponent<LineRenderer>();line.sharedMaterial=tacticalMaterial;line.positionCount=2;line.widthMultiplier=.075f;line.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;line.enabled=false;tacticalLines[i]=line;}
             yield return null;BuildContactShadows();BuildGoalReplay();RenderBowlReflections();MatchCamera.enabled=true;Ready=true;
         }
         int perfFrame;readonly float[] farDelta=new float[22];
         void Update()=>RenderFrame(Time.unscaledDeltaTime);
+        void OnEnable()=>UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering+=FitBallToCamera;
+        void OnDisable()=>UnityEngine.Rendering.RenderPipelineManager.beginCameraRendering-=FitBallToCamera;
+        // Grossissement du ballon affiche pour la camera actuelle de la rencontre (1 hors mode Naturel).
+        public float BallScaleFor(Camera camera)=>BallDisplay==MatchBallDisplay.Natural&&ball!=null&&camera!=null&&!camera.orthographic?BallVisibility.Scale(Vector3.Distance(camera.transform.position,ball.position),camera.fieldOfView,camera.aspect):1;
+        public float BallVisualScale=>ballScale;
+        // Avant le rendu de chaque camera : taille minimale a l'ecran du ballon pour cette camera (une camera proche le voit a sa taille reelle).
+        void FitBallToCamera(UnityEngine.Rendering.ScriptableRenderContext context,Camera camera){if(camera!=null&&camera.cameraType==CameraType.Game)FitBallTo(camera);}
+        // Aussi appele a chaque image pour la camera du match, et par les outils qui rendent une autre camera hors mode Play (films CI).
+        public void FitBallTo(Camera camera){if(ballVisual!=null&&camera!=null)ApplyBallScale(BallScaleFor(camera));}
+        void ApplyBallScale(float scale)
+        {
+            if(Mathf.Abs(scale-ballScale)<.002f)return;ballScale=scale;
+            ballVisual.localScale=Vector3.one*(FootballBallMesh.Diameter*scale);ballVisual.localPosition=new Vector3(0,BallVisibility.Lift(scale),0);
+            if(ballPrintMaterial!=null)ballPrintMaterial.color=BallVisibility.PrintColour(scale);
+        }
         // Explicit elapsed time also permits deterministic footage and replay
         // validation. Production calls this once per rendered frame.
         public void RenderFrame(float frameDelta)
@@ -184,7 +200,7 @@ namespace Touchline
             foreach(var ripple in netRipples)ripple?.Advance(ball.position,showingGoal,Paused?0:frameDelta*Speed);
             bool ballVisible=!showingExit||exitSample.ballVisible;if(ball.gameObject.activeSelf!=ballVisible)ball.gameObject.SetActive(ballVisible);
             bool visuallyHeld=!ExitBallIsOutgoing&&m.ball.held&&(!KeeperBallPresentation.Current(Simulation.KeeperContact,m)||alpha>=Simulation.KeeperContact.fraction);
-            ballRotation.Advance(ball.position,visuallyHeld,Paused?0:frameDelta*Speed);ball.rotation=ballRotation.Rotation;
+            ballRotation.Advance(ball.position,visuallyHeld,Paused?0:frameDelta*Speed);ballVisual.rotation=ballRotation.Rotation;
             // Render the same ball path that the simulation uses; no separate
             // visual attachment that could hide a missed control or a rebound.
             bool setPiece=m.restart>0&&(m.phase=="penalty"||m.phase=="corner"||m.phase=="free-kick"&&ball.position.x*Simulation.Direction(m.restartSide)>20);
