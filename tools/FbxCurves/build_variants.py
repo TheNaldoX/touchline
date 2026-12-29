@@ -150,7 +150,10 @@ def turn_clip(name, total, frames, steps, sign):
     worst = 0.0
     for s in ("Left", "Right"):
         ew = yaw(foot_yaw[s]) * rot0[s]
-        worst = max(worst, ik_leg(c, s, list(range(frames)), targets[s], end_world=ew))
+        # genou : toujours vers l'avant du pied et du bassin (direction imposee). Avec la direction de la pose courante, le genou
+        # droit du demi-tour basculait de 40 degres en une image au depart du premier pas (film proto-mv4-main, image 114).
+        poles = [yaw(.5 * (theta[j] + foot_yaw[s][j]))[0].apply([0.0, 0.0, 1.0]) for j in range(frames)]
+        worst = max(worst, edits.ik_chain(c, s + "UpLeg", s + "Leg", s + "Foot", list(range(frames)), targets[s], poles=poles, end_world=ew))
     save(c, name); print("%s: portee depassee de %.2f cm au pire" % (name, worst))
 
 
