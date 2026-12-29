@@ -153,6 +153,7 @@ def turn_clip(name, total, frames, steps, sign):
         # genou : toujours vers l'avant du pied et du bassin (direction imposee). Avec la direction de la pose courante, le genou
         # droit du demi-tour basculait de 40 degres en une image au depart du premier pas (film proto-mv4-main, image 114).
         poles = [yaw(.5 * (theta[j] + foot_yaw[s][j]))[0].apply([0.0, 0.0, 1.0]) for j in range(frames)]
+        if total < 120: poles = None   # quart de tour : pas de bascule, clip d'origine garde tel quel (SlidingRunHandoffTests y est sensible au centieme)
         worst = max(worst, edits.ik_chain(c, s + "UpLeg", s + "Leg", s + "Foot", list(range(frames)), targets[s], poles=poles, end_world=ew))
     save(c, name); print("%s: portee depassee de %.2f cm au pire" % (name, worst))
 
