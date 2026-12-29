@@ -1,0 +1,5 @@
+scénario;images;geste(s);glissement médiane (m/s);p95;max;n
+arret-course;10-111;Run Stop (miroir);0.01;2.91;3.45;71
+virage-trot-gauche;112-189;Run Turn 90;0.02;1.79;1.79;12
+virage-trot-droite;190-267;Run Turn 90 (miroir);0.00;0.70;0.70;18
+pas-chasses;268-375;aucun;1.22;1.22;1.22;2
