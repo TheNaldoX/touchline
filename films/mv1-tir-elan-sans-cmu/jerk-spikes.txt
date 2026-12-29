@@ -1,0 +1,12 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+4	2	245243	run	recover	562	5.41
+4	16	288897	run	counter	530	5.32
+4	19	274745	run	show-for-pass	696	5.84
+4	20	229744	run	carry	1075	7.27
+5	20	229744	run	carry	958	6.81
+23	20	229744	kick	carry	811	5.18
+24	20	229744	kick	carry	524	5.08
+25	20	229744	kick	carry	801	4.09
+26	20	229744	kick	run-behind	510	3.67
+29	20	229744	kick	run-behind	563	2.59
+32	20	229744	kick	run-behind	561	1.58
