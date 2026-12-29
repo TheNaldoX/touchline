@@ -72,11 +72,12 @@ namespace Touchline
         }
         void UpdateContactShadows()
         {
+            FitBallTo(MatchCamera);
             if(contactShadows==null)return;
             var urp=UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset;
             float shadowReach=urp!=null?urp.shadowDistance:0;var eye=MatchCamera!=null?MatchCamera.transform.position:Vector3.zero;
             for(int i=0;i<players.Length&&i<ContactCasters-1;i++){var p=players[i].transform.position;contactShadows.Set(i,p,ContactShadows.PlayerRadiusAt(MatchCamera!=null?Vector3.Distance(eye,p):float.MaxValue,shadowReach),players[i].gameObject.activeInHierarchy?ContactShadows.Strength(p.y):0);}
-            if(ball.gameObject.activeInHierarchy)contactShadows.SetBall(ContactCasters-1,ball.position);else contactShadows.Set(ContactCasters-1,ball.position,0,0);
+            if(ball.gameObject.activeInHierarchy){if(BallDisplay==MatchBallDisplay.Natural)contactShadows.SetBallNatural(ContactCasters-1,ball.position,BallScaleFor(MatchCamera));else contactShadows.SetBall(ContactCasters-1,ball.position);}else contactShadows.Set(ContactCasters-1,ball.position,0,0);
             contactShadows.Apply();
         }
         void AdvanceAtmosphere(float frameDelta)
