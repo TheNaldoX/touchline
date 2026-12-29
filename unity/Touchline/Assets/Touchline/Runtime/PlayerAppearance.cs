@@ -85,7 +85,7 @@ namespace Touchline
             // Variantes génériques et stables : pas des scans ni des ressemblances des joueurs réels.
             look=PlayerLook.For(data.id,data.heightCm,data.weightKg);
             var texture=skinTextures[look.skinTone/2];
-            if(texture!=null){materials[0].mainTexture=texture;materials[0].color=look.skinTone%2==0?Color.white:new Color(SkinShadeVariant,SkinShadeVariant,SkinShadeVariant,1);materials[0].SetFloat("_Smoothness",SkinSmoothness);}
+            if(texture!=null){materials[0].mainTexture=texture;float tone=SkinTone[look.skinTone/2]*(look.skinTone%2==0?1:SkinShadeVariant);materials[0].color=new Color(tone,tone,tone,1);materials[0].SetFloat("_Smoothness",SkinSmoothness);}
             materials[6].mainTexture=eyeTexture;materials[6].SetFloat("_Smoothness",.52f);
             var hair=materials[7];hair.mainTexture=hairTexture;hair.color=HairShades[look.hairShade];hair.SetFloat("_Smoothness",HairSmoothness);
             hair.SetFloat("_AlphaClip",1);hair.SetFloat("_Cutoff",.42f);hair.SetFloat("_Cull",0);hair.EnableKeyword("_ALPHATEST_ON");hair.SetOverrideTag("RenderType","TransparentCutout");hair.renderQueue=2450;
@@ -108,6 +108,9 @@ namespace Touchline
                 bodyRenderer.SetBlendShapeWeight(i,facial&&LodLevel==LodLevels-1?0:shapeWeights[i]*100);
             }
         }
+        // Albedo de la peau ramene sous l'exposition du match (multiplicateur sRGB par texture : claire, moyenne, foncee) :
+        // les textures claires (albedo lineaire ~0,5) sortaient saturees, sans modele ; la foncee (~0,05) ne change presque pas.
+        static readonly float[] SkinTone={.73f,.66f,.96f};
         const float SkinShadeVariant=.9f;  // seconde nuance de chaque texture de peau (multiplicateur)
         const float SkinSmoothness=.36f,HairSmoothness=.58f;
         // Couleurs de cheveux (indices de PlayerLook.hairShade) : noir -> blond clair.

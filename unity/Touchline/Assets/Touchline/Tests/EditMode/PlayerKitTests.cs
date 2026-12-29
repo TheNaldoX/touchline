@@ -26,6 +26,20 @@ namespace Touchline.Tests
             }finally{if(go!=null)Object.DestroyImmediate(go);PlayerView.UseMecanim=mode;}
         }
 
+        [Test] public void KitToneCompressesBrightFabricsAndKeepsDarkOnes()
+        {
+            var white=KitTexture.Tone(Color.white);var navy=KitTexture.Tone(new Color(.05f,.08f,.3f));var red=KitTexture.Tone(new Color(.8f,.1f,.1f));
+            Assert.That(white.linear.g,Is.InRange(.25f,.45f),"Blanc ramene a un albedo de tissu : l'ombre propre reste lisible");
+            Assert.Greater(navy.b,.3f*.92f,"Couleur sombre presque inchangee");Assert.Greater(red.r,red.g*4,"Teinte conservee");
+            Assert.Greater(white.linear.grayscale,red.linear.grayscale,"L'ordre des clartes est conserve");
+        }
+        [Test] public void BakedKitShadeIsReadableAndDarkensOnlyOccludedFabric()
+        {
+            Assert.IsNotNull(KitTexture.ShadeTexture,"Resources/Models/kit-shade.png");Assert.IsTrue(KitTexture.ShadeTexture.isReadable);
+            float sum=0,min=1;int n=0;
+            for(int y=0;y<64;y++)for(int x=0;x<64;x++){float v=KitTexture.Shade((x+.5f)/64,(y+.5f)/64);Assert.That(v,Is.InRange(.45f,1f));sum+=v;min=Mathf.Min(min,v);n++;}
+            Assert.Greater(sum/n,.9f,"Tissu degage : pas d'assombrissement");Assert.Less(min,.8f,"Creux (col, aisselles, ourlets) assombris");
+        }
         [Test] public void FabricDetailPreservesKitColoursAndIsSpatiallyStable()
         {
             float min=1,max=0;

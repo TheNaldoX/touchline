@@ -36,7 +36,7 @@ namespace Touchline
         {
             if(cache.TryGetValue(kit.key,out var cached)&&cached!=null){order.Remove(kit.key);order.Add(kit.key);return cached;}
             Prepare(shirt);
-            var pixels=new Color32[Width*Height];var fallback=(Color32)kit.shirt;
+            var pixels=new Color32[Width*Height];var fallback=(Color32)kit.shirt;bool plain=kit==MatchKit.WhiteShirt; // tenue unie : texture blanche des plis, teinte (et ramenee) par la couleur du materiau
             var front=TextMask.Of(kit.sponsor,-SponsorHalfWidth,SponsorBottom,2*SponsorHalfWidth,SponsorTop-SponsorBottom);
             var side=TextMask.Of(kit.sleeveSponsor,SleeveSponsorZ-SleeveSponsorHalfWidth,SleeveSponsorX-SleeveSponsorHalfHeight,2*SleeveSponsorHalfWidth,2*SleeveSponsorHalfHeight);
             for(int i=0;i<pixels.Length;i++){
@@ -51,7 +51,7 @@ namespace Touchline
                     colour=Color.Lerp(colour,kit.trim,Mathf.Clamp01(.5f+(CrestRadius-r)/EdgeSoftness)*(1-Mathf.Clamp01(.5f+(CrestInner-r)/EdgeSoftness)));}
                 if(front!=null&&!sleeve&&p.z>.02f)colour=Color.Lerp(colour,kit.sponsorColour,front.Ink(-p.x,p.y));
                 if(side!=null&&sleeve&&p.x<0&&p.y>SleeveCentreY)colour=Color.Lerp(colour,kit.sponsorColour,side.Ink(-p.z,p.x));
-                colour*=FabricShade(p)*FoldCavity(p,sleeve);colour.a=1;pixels[i]=colour;
+                colour=(plain?colour:Tone(colour))*(FabricShade(p)*FoldCavity(p,sleeve)*Shade((i%Width+.5f)/Width,VMin+(i/Width+.5f)/Height*(1-VMin)));colour.a=1;pixels[i]=colour;
             }
             var texture=new Texture2D(Width,Height,TextureFormat.RGB24,true,false){name="Kit "+kit.key,wrapMode=TextureWrapMode.Clamp,filterMode=FilterMode.Trilinear,anisoLevel=2};
             texture.SetPixels32(pixels);texture.Apply(true,true);
@@ -60,6 +60,27 @@ namespace Touchline
             return texture;
         }
 
+        // Albedo des tenues ramene a celui d'un tissu reel sous l'exposition du match : un blanc a 0,9 sortait sature
+        // (aucun modele d'ombre lisible sur un maillot clair) ; les couleurs sombres ne changent presque pas.
+        public const float ToneKnee=2f;      // compression : albedo lineaire L -> L / (1 + ToneKnee * L)
+        public static float ToneScale(float linearLuminance)=>Mathf.LinearToGammaSpace(1/(1+ToneKnee*Mathf.Max(0,linearLuminance)));
+        public static Color Tone(Color c){float k=ToneScale(c.linear.r*.2126f+c.linear.g*.7152f+c.linear.b*.0722f);return new Color(c.r*k,c.g*k,c.b*k,c.a);}
+        // Ombrage cuit des tenues (Resources/Models/kit-shade.png, tools/Blender/make_player_look.py) : occlusion ambiante
+        // du maillot, du short et des chaussettes dans leur atlas d'UV commun. Absent : pas d'ombrage (1).
+        public const string ShadePath="Models/kit-shade";
+        static Texture2D shadeTexture;static Color32[] shade;static int shadeSize;static bool shadeLoaded;
+        public static Texture2D ShadeTexture{get{
+            if(!shadeLoaded){shadeLoaded=true;shadeTexture=Resources.Load<Texture2D>(ShadePath);
+                if(shadeTexture!=null&&shadeTexture.isReadable&&shadeTexture.width==shadeTexture.height){shade=shadeTexture.GetPixels32();shadeSize=shadeTexture.width;}}
+            return shadeTexture;}}
+        public static float Shade(float u,float v)
+        {
+            if(ShadeTexture==null||shade==null)return 1;
+            float x=Mathf.Clamp(u*shadeSize-.5f,0,shadeSize-1),y=Mathf.Clamp(v*shadeSize-.5f,0,shadeSize-1);
+            int x0=(int)x,y0=(int)y,x1=Mathf.Min(shadeSize-1,x0+1),y1=Mathf.Min(shadeSize-1,y0+1);float fx=x-x0,fy=y-y0;
+            float low=Mathf.Lerp(shade[y0*shadeSize+x0].r,shade[y0*shadeSize+x1].r,fx),high=Mathf.Lerp(shade[y1*shadeSize+x0].r,shade[y1*shadeSize+x1].r,fx);
+            return Mathf.Lerp(low,high,fy)/255f;
+        }
         // Rest-space fabric: continuous across UV islands, baked once per kit.
         // Fine knit is mip-filtered; broad seams remain readable in close replays.
         public static float FabricShade(Vector3 p)
