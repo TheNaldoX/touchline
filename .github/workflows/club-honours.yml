@@ -1,0 +1,26 @@
+name: club-honours
+on:
+  workflow_dispatch:
+  push:
+    branches: ['honours/**']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Palmares des clubs (Wikidata, CC0)
+        run: |
+          mkdir -p out
+          python3 tools/OpenData/fetch_club_honours.py unity/Touchline/Assets/Touchline/Resources/Data/database.json out/club-honours.tsv out/club-honours-matches.tsv 2>&1 | tee out/club-honours.log
+          ls -l out
+      - name: Publier honours/ sur data/open-data
+        if: always()
+        run: |
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch data/open-data "$U" dd
+          mkdir -p dd/honours; cp out/* dd/honours/
+          git -C dd config user.name open-data-bot; git -C dd config user.email open-data-bot@users.noreply.github.com
+          git -C dd add -A; git -C dd commit -qm "club-honours ${{ github.run_id }}"; git -C dd push -q origin data/open-data
