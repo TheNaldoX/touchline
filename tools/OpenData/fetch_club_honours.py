@@ -5,7 +5,7 @@
 2. Pour les clubs reconnus : saisons de competition (P3450) dont le vainqueur (P1346) est le club.
 Aucune donnee inventee : une saison absente de Wikidata est absente du jeu. Aucune donnee EA, Transfermarkt ou Football Manager.
 Usage : fetch_club_honours.py database.json out.tsv matches.tsv [--limit N]
-Sortie out.tsv : clubId <TAB> QID du club <TAB> QID de la competition <TAB> nom de la competition <TAB> saisons separees par des virgules."""
+Sortie out.tsv : clubId <TAB> QID du club <TAB> QID de la competition <TAB> nom francais <TAB> nom anglais <TAB> saisons separees par des virgules."""
 import json, re, sys, time, unicodedata, urllib.request, urllib.parse, urllib.error
 
 UA = "TouchlineOpenData/0.1 (https://github.com/TheNaldoX/touchline; personal offline football manager game) python-urllib"
@@ -137,7 +137,7 @@ def main():
         for cid, (c, q, label, key) in chosen.items(): f.write("\t".join([cid, c["name"], c.get("country") or "", q, label, "%.2f" % key[1], "exact" if key[0] else ""]) + "\n")
     print("clubs reconnus", len(chosen), "/", len(clubs), flush=True)
     # 2. palmares
-    by_q = {q: cid for cid, (c, q, label, key) in chosen.items()}; qids = sorted(by_q); honours = {}; labels = {}
+    by_q = {q: cid for cid, (c, q, label, key) in chosen.items()}; qids = sorted(by_q); honours = {}; labels = {}; english = {}
     Q = """SELECT ?club ?season ?seasonLabel ?comp ?compFr ?compEn ?start ?end ?pit ?sport WHERE {
   VALUES ?club { %s }
   ?season wdt:P1346 ?club; wdt:P3450 ?comp.
@@ -157,13 +157,14 @@ def main():
             if sport and sport != FOOTBALL: continue
             comp = g("comp").rsplit("/", 1)[-1]; name = g("compFr") or g("compEn")
             if not name or re.fullmatch(r"Q\d+", name) or NOT_SENIOR.search(name) or NOT_SENIOR.search(g("compEn")): continue
+            english[comp] = g("compEn") or name
             season = season_text(g("seasonLabel"), g("start"), g("end"), g("pit"))
             if not season: continue
             labels[comp] = name; honours.setdefault((by_q[g("club").rsplit("/", 1)[-1]], comp), set()).add(season)
         print("palmares", min(i + 60, len(qids)), "/", len(qids), "lignes", len(honours), flush=True)
     with open(out_path, "w", encoding="utf-8") as f:
         for (cid, comp), seasons in sorted(honours.items(), key=lambda kv: (kv[0][0], -len(kv[1]), kv[0][1])):
-            f.write("\t".join([cid, chosen[cid][1], comp, labels[comp].replace("\t", " "), ",".join(sorted(seasons))]) + "\n")
+            f.write("\t".join([cid, chosen[cid][1], comp, labels[comp].replace("\t", " "), english[comp].replace("\t", " "), ",".join(sorted(seasons))]) + "\n")
     print("clubs avec palmares", len({k[0] for k in honours}), "lignes", len(honours), "titres", sum(len(v) for v in honours.values()), "lots en echec", failed, flush=True)
     if failed: sys.exit(1)
 
