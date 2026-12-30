@@ -2,7 +2,7 @@
 // salaires hors des 14 meilleurs pendant le mercato, accepte les offres et rembourse la dette, pour mesurer si un défi financier est jouable.
 using System;using System.Linq;using Touchline.Core;
 static class ChallengeManager{
- const int KeepBest=14,MinSquad=23,ListPerWeek=3;   // MinSquad : le gestionnaire ne vend plus sous cet effectifconst long CashReservePercent=5;
+ const int KeepBest=14,MinSquad=23,ListPerWeek=3;const long CashReservePercent=5;   // MinSquad : le gestionnaire ne vend plus sous cet effectif
  static int sold,listed;static long repaid,fees;
  static float Ab(PlayerData p)=>p.rating+p.development;
  public static string Club(Database db,string id,string club)=>Challenges.PickClub(db,id,db.clubs.First(x=>x.id==club).league)??club;
