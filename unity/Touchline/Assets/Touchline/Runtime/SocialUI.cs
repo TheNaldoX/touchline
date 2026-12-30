@@ -9,21 +9,44 @@ namespace Touchline
     // Pages « Réseaux » (fil fictif + humeur des tribunes), « Succès » et résumé des jours simulés. Charte InterfaceKit : cartes, pastilles, texte.
     public sealed partial class TouchlineApp
     {
+        string socialFilter="tous";
+        static string SocialTone(SocialPost p)=>p.tone=="joie"||p.tone=="triomphe"||p.tone=="exploit"?ToneLime:p.tone=="colere"?ToneRed:p.tone=="deception"?ToneOrange:ToneNeutral;
+        static string SocialKindTone(string kind)=>kind==SocialReactions.Rival?ToneRed:kind=="journalist"?ToneBlue:kind=="pundit"?ToneViolet:kind=="club"?ToneLime:ToneNeutral;
+        // Une publication : qui parle (nom, rôle), de quoi (sujet), le texte. Les noms de joueurs et de clubs du texte ouvrent leur fiche (NameLinks).
+        static VisualElement SocialPostCard(VisualElement parent,SocialPost p,bool compact)
+        {
+            var card=Card(parent,"social-post");card.name="social-post-"+p.id;card.AddToClassList("social-post-"+SocialTone(p));var head=Row(card,"social-post-head");
+            Text(head,p.name,"social-post-name");Badge(head,SocialFeed.KindLabel(p.kind),SocialKindTone(p.kind));if(!compact)Badge(head,SocialReactions.TopicLabel(p.topic),ToneNeutral);
+            if(!compact)Text(card,p.handle+" · "+Core.Career.Epoch.AddDays(p.day).ToString("dd MMM",French),"muted");
+            Text(card,p.text,"social-post-text");if(!compact)Text(card,"♥ "+p.likes+"   ↻ "+p.shares,"footnote");
+            return card;
+        }
         void SocialPage()
         {
-            var s=Scroll(content);s.name="social-workspace";s.AddToClassList("cr-page");var hero=Card(s,"academy-hero");Heading(hero,"Réseaux");
+            var s=Scroll(content);s.name="social-workspace";s.AddToClassList("cr-page");var hero=Card(s,"academy-hero");Heading(hero,"Fil d’actualité");
             float mood=Career.TribuneMood;Text(hero,SocialFeed.MoodLabel(mood)+" · humeur "+mood.ToString("0")+" / 100","section-title").name="social-mood";
             var bar=new ProgressBar{value=mood,lowValue=0,highValue=100,name="social-mood-bar"};hero.Add(bar);
-            Text(hero,"Comptes et personnes entièrement fictifs : supporters, journalistes et consultants réagissent aux matchs, transferts et conférences de presse.","muted");
-            var posts=Career.SocialFeedPosts(40);
-            if(posts.Count==0)Text(s,"Aucune publication pour l’instant. Le fil s’anime après vos matchs, vos signatures et vos conférences de presse.","empty-state");
-            foreach(var p in posts){
-                var card=Card(s,"social-post");card.name="social-post-"+p.id;var head=Row(card,"academy-player-heading");
-                Text(head,p.name,"section-title");Text(head,SocialFeed.KindLabel(p.kind),"pill");
-                Text(card,p.handle+" · "+Core.Career.Epoch.AddDays(p.day).ToString("dd MMM",French),"muted");
-                Text(card,p.text,"body-text");Text(card,"♥ "+p.likes+"   ↻ "+p.shares,"footnote");
+            Text(hero,"Supporters, journalistes, consultants et tribune adverse réagissent à vos résultats et à vos choix : composition, mentalité, départs, prolongations, déclarations. Comptes entièrement fictifs.","muted");
+            var all=Career.SocialFeedPosts(60);VisualElement strip=null;var list=new VisualElement{name="social-posts"};
+            void Show(string filter)
+            {
+                socialFilter=filter;foreach(var f in SocialReactions.Filters)strip.Q<Button>("social-filter-"+f.key)?.EnableInClassList("active",f.key==filter);
+                list.Clear();var posts=all.Where(p=>SocialReactions.Matches(p,filter)).ToList();
+                if(posts.Count==0)Text(list,all.Count==0?"Aucune publication pour l’instant. Le fil s’anime après vos matchs, vos signatures et vos conférences de presse.":"Aucune publication de ce type pour l’instant.","empty-state");
+                foreach(var p in posts)SocialPostCard(list,p,false);
             }
+            // Nouveau filtre : le fil se lit depuis le début (aucune reconstruction de l’écran).
+            strip=TabStrip(s,SocialReactions.Filters.Select(f=>(f.key,f.label+(f.key=="tous"?"":" ("+all.Count(p=>SocialReactions.Matches(p,f.key))+")"),"social-filter-"+f.key)).ToArray(),socialFilter,f=>{Show(f);CancelScrollRestore();s.scrollOffset=Vector2.zero;});
+            strip.name="social-filters";s.Add(list);Show(socialFilter);
         }
+        // Accueil : les trois dernières publications, une touche ouvre le fil.
+        void HomeNewsFeed(VisualElement grid)
+        {
+            if(Career.world==null)return;var posts=Career.SocialFeedPosts(HomeNewsRows);if(posts.Count==0)return;
+            var card=SectionCard(grid,"Fil d’actualité","Tout voir",()=>Navigate("Réseaux"),"manager-news");
+            foreach(var p in posts)SocialPostCard(card,p,true);
+        }
+        const int HomeNewsRows=3;
         void AchievementsPage()
         {
             var s=Scroll(content);s.name="achievements-workspace";s.AddToClassList("cr-page");var hero=Card(s,"academy-hero");Heading(hero,"Succès");

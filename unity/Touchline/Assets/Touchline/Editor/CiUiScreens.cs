@@ -113,6 +113,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-saison",StringComparison.Ordinal))return BuildSeasonSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotJ",StringComparison.Ordinal))return BuildCareerLotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-groupe",StringComparison.Ordinal))return BuildGroupSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-fil",StringComparison.Ordinal))return BuildNewsSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-effectif",StringComparison.Ordinal))return BuildEffectifSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte",StringComparison.Ordinal))return BuildRefonteSteps();
             if(Path.GetFileName(Output).StartsWith("ui-mercato",StringComparison.Ordinal))return BuildMercatoSteps();

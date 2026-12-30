@@ -194,3 +194,15 @@
 .app .sp-terminate { min-height: 48px; align-self: flex-start; margin: 6px 0 0 0; white-space: normal; }
 .app #sponsor-workspace .kit-action-bar > Button, .app .sp-sheet .kit-action-bar > Button { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; white-space: normal; padding: 0 6px; margin: 0 2px; }
 #sponsor-clauses > Toggle, #sponsor-kits-fold > Toggle, #finance-budget-detail > Toggle, #finance-payroll-detail > Toggle, #facility-ledger > Toggle, .direction-body .unity-foldout > Toggle { min-height: 48px; margin-left: 0; }
+
+/* ---------- Fil d'actualité (page Réseaux et carte de l'accueil) ---------- */
+.app .social-post { border-left-width: 3px; border-left-color: var(--tl-border); padding: 10px 12px; margin-bottom: 8px; }
+.app .social-post-lime { border-left-color: var(--tl-lime); }
+.app .social-post-red { border-left-color: var(--tl-red); }
+.app .social-post-orange { border-left-color: var(--tl-orange); }
+.app .social-post-head { flex-direction: row; flex-wrap: wrap; align-items: center; margin-bottom: 2px; }
+.app .social-post-name { font-size: 14px; color: var(--tl-text); margin-right: 8px; flex-shrink: 1; white-space: normal; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.app .social-post-text { font-size: 14px; color: var(--tl-text-soft); white-space: normal; margin-top: 4px; }
+.app .tl-card .social-post { background-color: var(--tl-control); border-radius: 10px; margin: 0 0 6px 0; }
+.app #social-filters { flex-shrink: 0; margin-bottom: 8px; }
+.app #social-filters Button { min-height: 48px; min-width: 48px; }

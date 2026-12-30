@@ -23,6 +23,7 @@ namespace Touchline
             if(!employed){ManagerInbox(s);return;}
             ManagerSportingSummary(s,grid);
             HomeClubGlance(grid);
+            HomeNewsFeed(grid);
             HomeOffice(grid);
             HomeScouting(grid);
             HomeSquadForm(grid);
