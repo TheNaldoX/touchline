@@ -34,6 +34,7 @@ namespace Touchline.Core
         }
         void CaptureLoanParent(Employment c,PlayerData p)
         {
+            c.clauseBreached=false;c.clauseShort=0;c.clauseWarnDay=0;   // suivi de la clause de temps de jeu : repart de zéro à chaque prêt
             CaptureLoanPlayerHistory(p,c.club);c.parentConditions=Conditions(c);c.parentConditions.wage=p.wage;if(string.IsNullOrWhiteSpace(c.parentConditions.source))c.parentConditions.source="Conditions parent enregistrées avant la signature du prêt";c.parentConditionsUnavailable=false;
         }
         void PrepareLoanPurchase(Employment c,int years,bool estimated)

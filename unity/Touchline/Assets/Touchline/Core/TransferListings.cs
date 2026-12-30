@@ -13,6 +13,7 @@ namespace Touchline.Core
         public int listedDay,until,cuts,lastCutDay;            // jour de mise en liste, dernier jour de validité, baisses de prix
         public long value,asking;                              // valeur de marché à la mise en liste, prix demandé (indemnité de prêt pour un prêt)
         public int loanEndDay,wagePercent;                     // prêt : fin et part du salaire payée par le club d'accueil
+        public int minutes;                                    // prêt : minutes par match attendues par le club prêteur (0 = sans exigence)
         public long optionFee,obligationFee;                   // prêt : option d'achat, obligation d'achat (0 = aucune)
         public string buyer;                                   // club preneur une fois conclu
         public bool Active=>status==0;
@@ -20,7 +21,7 @@ namespace Touchline.Core
     [Serializable] public class ListingWindowStats
     {
         public string window;
-        public int saleListed,loanListed,sold,loaned,expired,withdrawn,elsewhere,cuts,optionsTaken,humanListed;
+        public int saleListed,loanListed,sold,loaned,expired,withdrawn,elsewhere,cuts,optionsTaken,humanListed,recalled;
         public int[] reasons=new int[12];
     }
     public sealed class ListingSuggestion { public string player,reasonLabel;public bool loan;public int reason;public long asking;public int loanEndDay,wagePercent;public long optionFee,obligationFee; }
@@ -101,6 +102,7 @@ namespace Touchline.Core
             if(l.wagePercent<100)text+=" · "+l.wagePercent+" % du salaire pour l’accueil";
             if(l.asking>0)text+=" · frais "+ListingMoney(l.asking);
             if(l.optionFee>0)text+=" · option "+ListingMoney(l.optionFee);else if(l.obligationFee>0)text+=" · obligation "+ListingMoney(l.obligationFee);
+            if(l.minutes>0)text+=" · "+LoanClauses.Short(l.minutes);
             return text;
         }
         // Version courte pour une ligne de liste.
@@ -141,6 +143,7 @@ namespace Touchline.Core
             }
             if(WindowOpen){ListingMarketDay(db);if(life.day%7==0)HumanListingOffers(db);}
             if(life.day%7==3)AiLoanOptionWeek(db);
+            LoanClauseDay(db);
         }
 
         public void ListingStageForTests(Database db,string stage){world.transferListings??=new List<TransferListing>();world.listingDone??=new List<string>();RunListingStage(db,stage);}
@@ -344,6 +347,7 @@ namespace Touchline.Core
             else if(l.reason==TransferListRules.ReasonRhythm){l.wagePercent=100;l.asking=p.value>=1000000?(long)(p.value*.02):0;}
             else{l.wagePercent=h%100<35?100:70;if(l.wagePercent==100&&p.value>=1000000)l.asking=(long)(p.value*.03);
                 if(p.age<=27&&c!=null&&c.until-life.day>=500&&p.value>=500000&&h/100%100<25)l.obligationFee=(long)(p.value*.85);else if(h/100%100<50)l.optionFee=(long)(p.value*1.1);}
+            l.minutes=l.reason==TransferListRules.ReasonRhythm?LoanClauses.Starter:LoanClauses.Rotation;
             l.until=WindowOpen?Math.Max(WindowCloseDay,life.day+1):l.until;
         }
         // Part (-1..1) des clubs plausibles de l'échantillon qui ont un besoin pour ce joueur : prime ou remise du prix demandé.
@@ -423,7 +427,7 @@ namespace Touchline.Core
             ForgetNeeds(w,sellerId);ForgetNeeds(w,buyerId);p.team=buyerId;p.wage=wage;p.salarySource="Salaire négocié dans la simulation IA";
             var c=Contract(db,p.id);c.club=buyerId;c.wage=wage;c.until=life.day+365*AiContractYears(p.age);c.joined=life.day;c.estimated=true;c.parent=null;c.aiRelease=false;c.nextWage=0;c.wageChangeDay=0;
             var extras=AiExtras(PlayerStats.Group(p.position),wage);c.goalBonus=extras.goalBonus;c.cleanSheetBonus=extras.cleanSheetBonus;c.releaseClause=AiReleaseClauseFor(p,avg,MixedIdentity("clause/"+p.id+"/"+life.day));
-            SavePlayer(p);world.aiTransfers.Add(new AiTransferRecord{player=p.id,buyer=buyerId,seller=sellerId,year=world.year,fee=fee,agentFee=agent,wage=wage});
+            SavePlayer(p);world.aiTransfers.Add(new AiTransferRecord{day=life.day,player=p.id,buyer=buyerId,seller=sellerId,year=world.year,fee=fee,agentFee=agent,wage=wage});
             w.busy.Add(p.id);
             l.status=1;l.buyer=buyerId;listingVersion++;StatsFor(l.window).sold++;listingEvent?.Invoke("sold",l);
         }
@@ -432,7 +436,7 @@ namespace Touchline.Core
             if(!w.squads.TryGetValue(l.club,out var from)||from.Count<=TransferListRules.MinSquadAfterListing||w.busy.Contains(p.id)||w.loanContracts.Contains(p.id))return;
             var c=w.contractOf.TryGetValue(p.id,out var emp)?emp:null;if(c==null||c.IsLoan||l.loanEndDay>c.until-14||l.loanEndDay<=life.day+14)return;
             var owner=w.teams[l.club];float e=p.rating+p.development;string best=null;float bestScore=float.MinValue;
-            var terms=new MarketTerms{loanWagePercent=l.wagePercent,loanEndDay=l.loanEndDay,upfrontPercent=100,optionFee=l.optionFee,obligationFee=l.obligationFee};
+            var terms=ListedLoanTerms(l);
             foreach(var id in LoanBorrowerCandidates(w,p,l,14)){
                 if(!w.teams.TryGetValue(id,out var borrower)||!w.accounts.TryGetValue(id,out var payer)||!w.squads.TryGetValue(id,out var squad)||squad.Count>=AiSquadTargetMax+1||ManagedClub(id)||payer.operatingDebt>0)continue;
                 float bl=w.level[id];bool youth=l.reason==TransferListRules.ReasonYouth;
@@ -444,7 +448,7 @@ namespace Touchline.Core
                 // Le salaire pris en charge reste dans les habitudes du club d'accueil.
                 if(p.wage*l.wagePercent/100>w.weeklyWages.GetValueOrDefault(id)/Math.Max(1,squad.Count)*3/2)continue;
                 var assessment=AssessLoan(p,borrower,squad,terms,l.asking,true);
-                if(!assessment.levelCompatible||!assessment.affordable||assessment.estimatedMinutesPerMatch<45)continue;
+                if(!assessment.levelCompatible||!assessment.affordable||assessment.estimatedMinutesPerMatch<Math.Max(45,l.minutes))continue;
                 // Une obligation d’achat est un engagement ferme : elle doit être financée dès la signature.
                 long reserve=(long)(borrower.annualRevenue*(AiCashReserveMax-AiCashReserveRange*AiAmbition(id)));
                 if(l.obligationFee>0&&payer.cash-reserve-w.committed.GetValueOrDefault(id)<l.obligationFee+l.asking)continue;
@@ -482,7 +486,7 @@ namespace Touchline.Core
                 float e=p.rating+p.development;long fee=c.terms.optionFee;
                 if(e<bl-1||MixedIdentity("option/"+p.id+"/"+c.loanUntil)%100>=55||payer.cash-borrower.annualRevenue/4-w.committed.GetValueOrDefault(c.club)<fee+p.wage*26)continue;
                 string owner=c.parent;SettleSignedPrincipal(db,c.club,owner,fee,"Option d’achat IA · "+p.name);ConvertLoanPurchase(c,p);
-                world.aiTransfers.Add(new AiTransferRecord{player=p.id,buyer=c.club,seller=owner,year=world.year,fee=fee,wage=p.wage});SavePlayer(p);StatsFor(WindowKeyFor(c.loanUntil)).optionsTaken++;
+                world.aiTransfers.Add(new AiTransferRecord{day=life.day,player=p.id,buyer=c.club,seller=owner,year=world.year,fee=fee,wage=p.wage});SavePlayer(p);StatsFor(WindowKeyFor(c.loanUntil)).optionsTaken++;
                 listingEvent?.Invoke("option",new TransferListing{player=p.id,club=owner,buyer=c.club,loan=true,asking=fee,window=WindowKeyFor(c.loanUntil)});
             }
         }

@@ -13,7 +13,7 @@ namespace Touchline.Core
         public long projectedRevenue,projectedGrossPayroll;
         public int projectedFacilityLevels;
     }
-    [Serializable] public class AiTransferRecord { public string player,buyer,seller;public int year;public long fee,agentFee,wage; }
+    [Serializable] public class AiTransferRecord { public string player,buyer,seller;public int year,day;public long fee,agentFee,wage; }
     public partial class Career
     {
         // Contrat initial d'un joueur d'un club IA : fin de contrat Transfermarkt si elle est dans 5 ans au plus, sinon échéance stable déduite de l'identifiant.
@@ -273,7 +273,7 @@ namespace Touchline.Core
                     budget-=fee+agentFee;squads[sellerId].Remove(candidate);squad.Add(candidate);candidate.team=team.id;candidate.wage=wage;candidate.salarySource="Salaire négocié dans la simulation IA";
                     var contract=Contract(db,candidate.id);contract.club=team.id;contract.wage=wage;contract.until=life.day+365*3;contract.joined=life.day;contract.estimated=true;contract.parent=null;contract.aiRelease=false;contract.nextWage=0;contract.wageChangeDay=0;
                     {var extras=AiExtras(PlayerStats.Group(candidate.position),wage);contract.goalBonus=extras.goalBonus;contract.cleanSheetBonus=extras.cleanSheetBonus;contract.releaseClause=AiReleaseClauseFor(candidate,(float)squad.Average(x=>x.rating),MixedIdentity("clause/"+candidate.id+"/"+world.year));AiDepth().agentFeesPaid+=agentFee;}
-                    SavePlayer(candidate);protectedPlayers.Add(candidate.id);if(listing!=null){listed.Remove(candidate.id);listing.status=1;listing.buyer=team.id;listingVersion++;StatsFor(listing.window).sold++;listingEvent?.Invoke("sold",listing);}world.aiTransfers.Add(new AiTransferRecord{player=candidate.id,buyer=team.id,seller=sellerId,year=world.year,fee=fee,agentFee=agentFee,wage=wage});
+                    SavePlayer(candidate);protectedPlayers.Add(candidate.id);if(listing!=null){listed.Remove(candidate.id);listing.status=1;listing.buyer=team.id;listingVersion++;StatsFor(listing.window).sold++;listingEvent?.Invoke("sold",listing);}world.aiTransfers.Add(new AiTransferRecord{day=life.day,player=candidate.id,buyer=team.id,seller=sellerId,year=world.year,fee=fee,agentFee=agentFee,wage=wage});
                     // No hoarding: above its size, the buyer lists its weakest senior
                     // player of the same kind; a club processed later may buy him.
                     if(Active(squad)>target){var spare=squad.Where(p=>p!=candidate&&p.Goalkeeper==candidate.Goalkeeper&&p.age>AiListedMinAge&&!protectedPlayers.Contains(p.id)&&!listed.Contains(p.id)&&!leaving.Contains(p.id)).OrderBy(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).FirstOrDefault();if(spare!=null)listed.Add(spare.id);}
