@@ -58,6 +58,9 @@
 .kit-undo > Button { min-height: 48px; margin: 0 0 0 8px; padding: 0 12px; border-width: 0; background-color: rgba(0,0,0,0); color: var(--tl-lime); }
 .app .tl-card .kit-task { min-height: 56px; margin: 0 0 6px 0; }
 .app .tl-card .kit-task-urgent { border-left-width: 4px; border-left-color: var(--tl-red); }
+/* Gestes rapides d'une tâche : rattachés à la ligne du dessus, passent à la ligne sur écran étroit. */
+.app .tl-card .kit-task-quicks { flex-direction: row; flex-wrap: wrap; align-items: center; margin: -2px 0 8px 0; padding: 0 0 0 12px; border-left-width: 2px; border-left-color: var(--tl-border); }
+.app .tl-card .kit-task-quick { min-height: 48px; min-width: 48px; margin: 0 8px 4px 0; padding: 0 14px; border-radius: 10px; font-size: 14px; flex-shrink: 1; white-space: normal; }
 
 /* ---------- Écrans existants dans la coquille ---------- */
 .app .tl-stat-strip { padding: 4px; margin-bottom: 4px; border-radius: 12px; }

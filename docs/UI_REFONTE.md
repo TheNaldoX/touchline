@@ -49,6 +49,7 @@ Nombre de touches, depuis n'importe quel écran (lu dans le code, saisie de text
 - « Plus » ouvre tous les menus, groupés, avec récents et recherche ; il se rouvre là où il a été laissé.
 - Retour : ferme la fenêtre ouverte, sinon écran précédent au même endroit.
 - Accueil : « À faire aujourd'hui » (urgences toujours visibles, 5 tâches puis « Voir les autres ») et prochain match côte à côte.
+- Gestes rapides (`Core/Management/TodayDesk.cs`, `TodayQuickRow`) : sous une tâche, un bouton par décision possible sans ouvrir l'écran (avis médical, dossier de vestiaire, messages lus, contrat du staff, chantier financé). Argent engagé : `Confirm` avec le montant. Une tâche sans règle sûre par défaut (offre, prêt, promesse, contrat de joueur) n'a pas de geste : y brancher `TodayQuicks` et `ResolveToday` quand la règle existe. Film `ui-refonte-aujourdhui-N` (`Editor/CiUiToday.cs`).
 
 ## 4. Système de design
 Jetons dans `Resources/UI/Kit.uss` : espacements `--kit-space-1..5` (4, 8, 12, 16, 24), textes `--kit-text-meta/body/title/page` (12, 14, 16, 20), `--kit-touch` (48), rayons (10, 14). Couleurs : jetons `--tl-*` de `TouchlineTheme.uss` ; citron = action ou actif, rouge = urgent, orange = attention, bleu = information, violet = argent.

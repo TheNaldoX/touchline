@@ -257,9 +257,28 @@ namespace Touchline
             if(expiring.Length>0){var first=Database.Find(expiring[0].player);Decision(expiring.Length>1?expiring.Length+" contrats à prolonger":"Contrat à prolonger",(first?.name??"Un joueur")+" · fin le "+AgreementDate(expiring[0].until),"Fins de contrat","contracts",expiring[0].until<=life.day+ExpiringContractDays/2,()=>{if(first!=null&&expiring.Length==1){profileStartTab="Contrat";PlayerProfile(first.id);}else{contractsTab="Mes joueurs";Navigate("Fins de contrat");}},ToneOrange);}
             if(Career.world!=null){var press=Career.Conference("before");if(press.Available&&press.fixture!=null)Decision("Conférence de presse","Avant "+ClubName(press.fixture.home==Career.club?press.fixture.away:press.fixture.home),"Presse","press",false,null,ToneBlue);}
             var (shown,hidden)=TodayPlan.Pick(tasks,t=>t.urgent,HomeTaskLimit,homeAllTasks);
-            foreach(var t in shown)KitTask(card,t.title,t.detail,t.urgent,t.tone,t.open,"manager-decision-"+t.key);
+            foreach(var t in shown){KitTask(card,t.title,t.detail,t.urgent,t.tone,t.open,"manager-decision-"+t.key);TodayQuickRow(card,t.key);}
             if(tasks.Count==0){Text(card,"Aucune décision urgente détectée","manager-all-clear");Text(card,"Rien ne vous retient : avancez d’un jour ou préparez la suite.","muted");}
             if(hidden>0||homeAllTasks&&tasks.Count>HomeTaskLimit){var more=Button(card,hidden>0?"Voir les "+hidden+" autres":"Réduire la liste",()=>{homeAllTasks=hidden>0;Build();});more.AddToClassList("tl-link");more.name="manager-decisions-more";}
+        }
+
+        // Gestes rapides sous une tâche : une touche règle la décision sur place (règles : Core/Management/TodayDesk.cs).
+        // Sans argent en jeu le geste s'applique tout de suite ; sinon une confirmation rappelle le montant.
+        void TodayQuickRow(VisualElement card,string key)
+        {
+            var quicks=Career.TodayQuicks(Database,key);if(quicks.Count==0)return;
+            var row=Row(card,"kit-task-quicks");row.name="manager-quick-"+key;
+            foreach(var q in quicks){var quick=q;var b=Button(row,quick.label,()=>RunTodayQuick(quick));b.name="manager-quick-"+key+"-"+quick.choice;b.AddToClassList("kit-task-quick");b.EnableInClassList("primary",quick.primary);}
+        }
+        void RunTodayQuick(TodayQuick quick)
+        {
+            void Apply()
+            {
+                int[] unread=quick.key==Core.Career.TodayInbox?Career.life.messages.Where(m=>!m.read).Select(m=>m.id).ToArray():null;string done=null;
+                RunDecision(()=>done=Career.ResolveToday(Database,quick.key,quick.choice));if(done==null)return;
+                if(unread!=null)ToastUndo(done,()=>{Career.RestoreUnread(unread);SaveSoon();Build();});else Toast(done);
+            }
+            if(quick.confirm!=null)Confirm(quick.label,quick.confirm,Apply);else Apply();
         }
 
         const int HomeTaskLimit=5;bool homeAllTasks; // tâches affichées d’emblée ; les urgentes le sont toujours
