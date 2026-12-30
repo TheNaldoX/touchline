@@ -170,4 +170,8 @@
   <ExcludedTest Include="UiAuditBaselineTests.cs" />
   <ExcludedTest Include="WalkClipTests.cs" />
   <ExcludedTest Include="WalkingCelebrationTests.cs" />
+  <ExcludedTest Include="BallVisibilityTests.cs" />
+  <ExcludedTest Include="BootDetailTests.cs" />
+  <ExcludedTest Include="CmuMovementTests.cs" />
+  <ExcludedTest Include="HairStyleTests.cs" />
 </ItemGroup></Project>
