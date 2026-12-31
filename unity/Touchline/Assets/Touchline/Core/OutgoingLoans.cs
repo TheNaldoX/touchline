@@ -25,6 +25,9 @@ namespace Touchline.Core
                     continue;
                 }
                 var assessment=LoanClubAssessment(db,o.player,o.borrower,o.terms,o.fee);bool fit=assessment?.levelCompatible==true,affordable=assessment?.affordable==true;
+                // Clause de temps de jeu : le club d'accueil ne s'engage que s'il compte vraiment faire jouer le joueur.
+                bool minutesOk=o.terms.minutesClause<=0||assessment?.estimatedMinutesPerMatch>=o.terms.minutesClause;
+                if(fit&&affordable&&!minutesOk){o.status="declined";if(o.owner==club)Mail("Agent · "+p.name,"Prêt refusé","Le club d’accueil ne peut pas garantir "+LoanClauses.Short(o.terms.minutesClause)+" : il prévoit environ "+(assessment?.estimatedMinutesPerMatch??0)+" minutes par match. Allégez la clause ou choisissez un autre club.",p.id,"transfer",OutgoingLoanMessageReference(o));continue;}
                 o.status=fit&&affordable?"accepted":"declined";if(o.owner==club)Mail("Agent · "+p.name,o.status=="accepted"?"Accord de prêt":"Prêt refusé",o.status=="accepted"?"Le club accepte les conditions. Vous disposez de sept jours pour signer.":!fit?"Le niveau et le temps de jeu envisagés ne conviennent pas au joueur.":"Le club d’accueil ne peut pas financer ces conditions. Réduisez l’indemnité, la part salariale ou les clauses.",p.id,"transfer",OutgoingLoanMessageReference(o));}
             foreach(var o in outgoingLoans.Where(o=>o.status=="accepted"&&o.due+7<life.day))o.status="expired";
         }

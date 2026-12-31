@@ -64,6 +64,7 @@ namespace Touchline.Core
         public static StoryOption[] Options(string kind)
         {
             if(OfficeRules.Handles(kind))return OfficeRules.Options(kind);
+            if(DemandRules.Handles(kind))return DemandRules.Options(kind);
             StoryOption O(string k,string l)=>new StoryOption{key=k,label=l};
             switch(kind){
                 case Grievance:return new[]{O("reassure","Le rassurer"),O("promise","Promettre du temps de jeu"),O("ignore","Ne rien faire")};
@@ -186,6 +187,7 @@ namespace Touchline.Core
                 s.lastDivision=life.day;var groups=DressingGroups(db);string who=groups.Count>0?" Le clan "+groups[0].Key+" ("+groups[0].Value.Count+" joueurs) fait bande à part.":"";
                 OpenStory(StoryRules.Division,"Le vestiaire se divise","Cohésion "+s.cohesion.ToString("0")+" / 100 : promesses non tenues, joueurs écartés et résultats pèsent sur le groupe."+who,life.day+StoryRules.DivisionDays);
             }
+            DemandWeek(db,s);
             BoardPressure(db,s);
         }
         void ScanFixtures(Database db,StoriesState s)
@@ -272,12 +274,13 @@ namespace Touchline.Core
         void ExpireStory(Database db,StoryEvent e)
         {
             var s=EnsureStories();
-            ApplyStory(db,s,e,OfficeRules.Handles(e.kind)?OfficeRules.ExpiryChoice(e.kind):e.kind==StoryRules.Grievance||e.kind==StoryRules.Division?"ignore":e.kind==StoryRules.Rivalry?"calm":e.kind==StoryRules.Echo?"soften":"defend",true);
+            ApplyStory(db,s,e,OfficeRules.Handles(e.kind)?OfficeRules.ExpiryChoice(e.kind):DemandRules.Handles(e.kind)?DemandRules.Refuse:e.kind==StoryRules.Grievance||e.kind==StoryRules.Division?"ignore":e.kind==StoryRules.Rivalry?"calm":e.kind==StoryRules.Echo?"soften":"defend",true);
         }
         void ApplyStory(Database db,StoriesState s,StoryEvent e,string choice,bool expired)
         {
             e.status=expired?"expired":"resolved";e.choice=choice;e.resolved=life.day;string note=null;
             if(OfficeRules.Handles(e.kind)){note=ApplyOffice(db,s,e,choice,expired);if(e.status=="void")return;Mail("Vous",e.title,(expired?"Sans réponse. ":"")+note,e.player,null);return;}
+            if(DemandRules.Handles(e.kind)){note=ApplyDemand(db,s,e,choice,expired);if(e.status=="void")return;Mail("Vous",e.title,(expired?"Sans réponse. ":"")+note,e.player,"talk");return;}
             switch(e.kind){
                 case StoryRules.Grievance:{
                     var p=life.players.FirstOrDefault(x=>x.id==e.player);var d=db.Find(e.player);if(p==null||d==null||d.team!=club){e.status="void";return;}

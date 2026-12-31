@@ -20,6 +20,7 @@ namespace Touchline
             ProfileFact(body,"Option d’achat",terms?.optionFee>0?Money(terms.optionFee):"Aucune");
             ProfileFact(body,"Obligation d’achat",terms?.obligationFee>0?Money(terms.obligationFee)+(terms.obligationAppearances>0?" après "+terms.obligationAppearances+" apparitions":" · automatique à la fin du prêt"):"Aucune");
             ProfileFact(body,"Clause de rappel",terms?.recall==true?"Pendant le mercato":"Aucune");
+            ProfileFact(body,"Temps de jeu attendu",LoanClauses.Label(terms?.minutesClause??0));
         }
         void TransferAgreementReview(TransferOffer offer)
         {
