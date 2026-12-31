@@ -64,6 +64,10 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 - `feat/data-match`, empilée sur `feat/data-recrutement` (#433). Après-match : vues Tirs, Passes, Chaleur, Momentum (`Runtime/MatchDataUI.cs`, `MatchChartElements.cs`) ; Équipe : réseau dessiné ; Adversaire : carte « Ce que disent les chiffres ». Règles : `Core/DataCenter/MatchInsights.cs`, `OpponentInsights.cs` ; formules et limites : `docs/CENTRE_DONNEES.md` (Lot match). Film `ui-datamatch-N` (`Editor/CiUiMatchData.cs`).
 - `MatchDataCapture.pressure` est le seul ajout à l'observateur (lecture seule) ; `tools/Calibration -- 100 1` identique avant et après.
 
+## Ambiance sonore (2026-12-31, Claude)
+- `feat/ux-son` : `Core/CrowdAudioModel.cs` (sons `Ooh`, `Applause`, `Jeers`, variantes de chant, enjeu), `Runtime/GameAudio.cs`, six sons synthétisés (`tools/Audio/make_audio.py --ambiance`), détail dans `docs/AUDIO.md`. Tests `CrowdAmbianceTests`.
+- Non vérifié : écoute sur l’appareil et niveaux relatifs (aucun moyen d’écouter depuis la CI).
+
 ## Recrutement data (2026-12-28, Claude)
 - Centre des données > Marché : `Core/DataCenter/RecruitmentDesk.cs` (règles, lecture seule), `Runtime/MarketDataUI.cs`, formules dans `docs/CENTRE_DONNEES.md`. Joueurs similaires avec ressemblance et prix dans `ScoutUI.cs`. Film `ui-marche-N` (`Editor/CiUiMarket.cs`).
 - Limites : prix estimés par la règle de mise en liste (`TransferListRules.AskingPrice`), pas par une négociation ; la valeur marchande des joueurs du club dirigé ne bouge pas en cours de carrière, donc la vente conseillée ne projette que l'âge et le contrat ; besoins par ligne (quatre groupes), pas par poste précis.
