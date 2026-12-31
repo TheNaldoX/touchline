@@ -32,3 +32,25 @@
 /* Éditeur de données */
 .app .cr-editor Button { min-height: 48px; white-space: normal; }
 .app .cr-editor .unity-base-popup-field, .app .cr-editor .unity-base-text-field { min-height: 48px; }
+
+/* ---------- Vitrine des trophées (Histoire du club) ---------- */
+.trophy-summary { font-size: 16px; color: var(--tl-text); margin-bottom: 8px; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.trophy-shelf-title { font-size: 12px; letter-spacing: 1px; color: var(--tl-muted); margin: 12px 0 4px 0; }
+/* Étagère : fond de vitrine sombre, tablette dorée en bas sur laquelle reposent les trophées. */
+.app .trophy-shelf { flex-direction: row; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; padding: 12px 6px 0 6px; margin-bottom: 4px; border-radius: 10px; background-color: #080D1B; border-width: 1px; border-color: #1B2644; border-bottom-width: 6px; border-bottom-color: #5A4A22; }
+.app .cr-page Button.trophy-case { width: 132px; min-height: 190px; margin: 0 6px 8px 0; padding: 6px 4px; flex-direction: column; align-items: center; justify-content: flex-start; border-radius: 10px; border-width: 0; background-color: rgba(0,0,0,0); }
+.app .cr-page Button.trophy-case:hover { background-color: rgba(255,255,255,0.05); }
+.trophy-art { width: 88px; height: 104px; flex-shrink: 0; }
+.trophy-art-large { width: 120px; height: 144px; margin-right: 20px; }
+.trophy-count { font-size: 18px; color: #EEC25C; margin-top: 4px; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); -unity-text-align: middle-center; }
+.trophy-name { font-size: 13px; color: var(--tl-text); white-space: normal; -unity-text-align: upper-center; margin-top: 2px; }
+.trophy-seasons { font-size: 12px; color: var(--tl-muted); white-space: normal; -unity-text-align: upper-center; margin-top: 2px; }
+.trophy-own { font-size: 12px; color: var(--tl-lime); white-space: normal; -unity-text-align: upper-center; margin-top: 2px; -unity-font-definition: url("Fonts/Inter-SemiBold.ttf"); }
+.trophy-source { font-size: 12px; color: var(--tl-muted); white-space: normal; margin-top: 8px; }
+.app .trophy-detail-head { flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: flex-start; margin-bottom: 12px; padding: 12px; border-radius: 10px; background-color: #080D1B; border-bottom-width: 6px; border-bottom-color: #5A4A22; }
+.trophy-detail-head .tl-item-copy { flex-grow: 1; }
+.trophy-detail-head .trophy-count { font-size: 30px; -unity-text-align: middle-left; margin: 0; }
+.trophy-detail-head .trophy-own { -unity-text-align: middle-left; font-size: 14px; margin-top: 6px; }
+.trophy-years, .trophy-years-own { font-size: 14px; white-space: normal; margin-bottom: 10px; color: var(--tl-text-soft); }
+.trophy-years-own { color: var(--tl-lime); }
+.app.narrow .cr-page Button.trophy-case { width: 47%; }

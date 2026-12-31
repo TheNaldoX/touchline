@@ -19,7 +19,7 @@ namespace Touchline
         {
             if(Array.FindIndex(StoryTabs,t=>t.key==storyTab)<0)storyTab=storyTab=="legendes"?"records":storyTab=="ceremonies"?"saisons":"trophees";   // onglet d'une ancienne session
             var page=CareerPageRoot("story-workspace");var book=Career.RecordBook(Career.club);var room=Career.TrophyRoom(Career.club);var story=Career.Story;
-            StatStrip(page,"story-stats",("Trophées",room.Sum(t=>t.years.Count).ToString(),ToneLime),("Saisons",book.seasons.Count.ToString(),null),("Légendes",Career.ClubLegends(Career.club,99).Count.ToString(),ToneBlue),("Vos titres",story.managerHonours.Count.ToString(),ToneViolet));
+            StatStrip(page,"story-stats",("Trophées",TrophyCabinet(Career.club,room).Sum(t=>t.Count).ToString(),ToneLime),("Saisons",book.seasons.Count.ToString(),null),("Légendes",Career.ClubLegends(Career.club,99).Count.ToString(),ToneBlue),("Vos titres",story.managerHonours.Count.ToString(),ToneViolet));
             CareerTabs(page,StoryTabs,storyTab,k=>storyTab=k,(zone,key)=>{
                 var s=Scroll(zone);s.name="story-"+key;var (main,aside)=SplitColumns(s,"story-columns");
                 switch(key){
@@ -32,9 +32,7 @@ namespace Touchline
         }
         void StoryTrophies(VisualElement main,VisualElement aside,List<TrophyLine> room)
         {
-            var card=SectionCard(main,"Salle des trophées",name:"story-trophies");
-            foreach(var t in room)ListItem(card,Career.CompetitionName(Database,t.competition),string.Join(" · ",t.years.Select(y=>y+"/"+(y+1))),null,ToneLime,tag:"× "+t.years.Count,tagTone:ToneLime);
-            if(room.Count==0)Text(card,"Aucun titre pour l'instant. Les trophées gagnés avec le club s'affichent ici.","muted");
+            var card=TrophyShowcase(main,TrophyCabinet(Career.club,room));
             var lastTitle=(Career.world.honours??new List<Honour>()).LastOrDefault(h=>h.club==Career.club);
             if(lastTitle!=null){string sacre=Showcases.TitleKey(lastTitle.competition,lastTitle.year);Button(card,"Revoir le dernier sacre · "+Career.CompetitionName(Database,lastTitle.competition)+" "+Showcases.Season(lastTitle.year),()=>ReplayShowcase(sacre)).name="story-title-replay";}
             var recent=SectionCard(aside,"Dernières saisons");foreach(var r in Career.RecordBook(Career.club).seasons.OrderByDescending(r=>r.year).Take(3))KeyValue(recent,r.year+" / "+(r.year+1),r.rank+"e sur "+r.teams+(r.cup!=null?" · "+r.cup:""),r.rank==1?ToneLime:null);
