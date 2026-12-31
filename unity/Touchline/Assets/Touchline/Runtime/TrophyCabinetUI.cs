@@ -34,6 +34,8 @@ Bronze=new Color(.80f,.52f,.30f),BronzeDark=new Color(.50f,.30f,.15f),BronzeLigh
         {
             var r=contentRect;if(r.width<=0||r.height<=0)return;var p=ctx.painter2D;
             scale=Mathf.Min(r.width/100f,r.height/120f);origin=new Vector2(r.center.x-50*scale,r.yMax-120*scale);
+            // Halo de vitrine éclairée derrière le trophée : disques translucides de plus en plus petits.
+            for(int i=0;i<4;i++)Disc(p,new Color(1f,.92f,.62f,.035f),50,52,58-i*11);
             Color body=silver?Silver:bronze?Bronze:Gold,dark=silver?SilverDark:bronze?BronzeDark:GoldDark,light=silver?SilverLight:bronze?BronzeLight:GoldLight;
             // Socle commun, avec sa plaque (citron si un titre a été gagné en carrière).
             Poly(p,Plinth,P(24,104),P(76,104),P(80,118),P(20,118));Poly(p,PlinthEdge,P(24,104),P(76,104),P(77,107),P(23,107));
@@ -98,7 +100,8 @@ Bronze=new Color(.80f,.52f,.30f),BronzeDark=new Color(.50f,.30f,.15f),BronzeLigh
                     var box=Button(row,"",()=>TrophyDetail(trophy));box.AddToClassList("trophy-case");box.EnableInClassList("trophy-case-own",trophy.career.Count>0);box.name="trophy-"+ClubHonours.Key(trophy.name);
                     box.Add(new TrophyElement(trophy.kind,trophy.career.Count>0));
                     Text(box,"× "+trophy.Count,"trophy-count").pickingMode=PickingMode.Ignore;Text(box,trophy.name,"trophy-name").pickingMode=PickingMode.Ignore;
-                    Text(box,ClubHonours.SeasonsText(trophy,CabinetSeasonsShown),"trophy-seasons").pickingMode=PickingMode.Ignore;}
+                    Text(box,ClubHonours.SeasonsText(trophy,CabinetSeasonsShown),"trophy-seasons").pickingMode=PickingMode.Ignore;
+                    if(trophy.career.Count>0)Text(box,"Avec vous × "+trophy.career.Count,"trophy-own").pickingMode=PickingMode.Ignore;}
             }
             if(real>0)Text(card,"Palmarès d’avant votre arrivée : Wikidata (CC0), saisons renseignées seulement. Trophées dessinés pour le jeu.","trophy-source").name="trophy-source";
             return card;
@@ -109,6 +112,7 @@ Bronze=new Color(.80f,.52f,.30f),BronzeDark=new Color(.50f,.30f,.15f),BronzeLigh
             var head=Row(body,"trophy-detail-head");var art=new TrophyElement(t.kind,t.career.Count>0);art.AddToClassList("trophy-art-large");head.Add(art);
             var copy=new VisualElement();copy.AddToClassList("tl-item-copy");head.Add(copy);
             Text(copy,"× "+t.Count,"trophy-count");Text(copy,ClubHonours.KindLabel(t.kind),"muted");
+            if(t.career.Count>0)Text(copy,"Dont "+t.career.Count+" sous votre direction","trophy-own");
             if(t.career.Count>0){Text(body,"Sous votre direction","section-title");Text(body,string.Join(" · ",t.career.Select(ClubHonours.SeasonLabel)),"trophy-years-own");}
             if(t.real.Count>0){Text(body,"Avant votre arrivée","section-title");Text(body,string.Join(" · ",t.real),"trophy-years");Text(body,"Source : Wikidata (CC0).","muted");}
         }
