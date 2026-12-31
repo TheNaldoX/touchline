@@ -20,6 +20,10 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 - Branchements : `RecruitmentViews.Lists` (5e onglet de Recrutement), `TransferListDay` appelle `LoanClauseDay`, `SignTransfer` appelle `ApplyListedLoanClauses`, la réponse à une offre plafonne l'indemnité au prix de la liste. Point d'entrée pour un autre écran : `OpenMarketLists(vue)`.
 - Piège : `ListingContext` est mis en cache pour la journée ; un test qui change les effectifs le même jour doit repartir d'une carrière neuve.
 
+## Gestion : échanges (2026-12-31, Claude)
+- `feat/gestion-echanges` (empilée sur `feat/gestion-prets`) : `Core/PlayerExchange.cs` (complément, offre avec échange des clubs de l'IA, échange entre clubs de l'IA), liste « Joueur proposé en échange » dans `ProfessionalUI.TransferDialog`, carte d'échange dans `RecruitmentWorkspaceUI.SaleNegotiationDialog`. Détail : `docs/IA_TRANSFERTS.md` section 6. Tests `ExchangeMarketTests`.
+- Non filmé : la fenêtre de négociation avec échange et la fiche d'offre avec échange.
+
 ## Visibilite du ballon (2026-12-29, Claude)
 - `feat/ballon-visible` : mode Naturel par defaut (cle `match-ball-aid`), sans cercle UI. Regles dans `Runtime/BallVisibility.cs` (taille minimale 1,8 % du petit cote, plafond 1,8, ombre en l'air) ; le maillage du ballon est un enfant de `ball` (position simulee intacte), ajuste par camera (`MatchArena.FitBallTo`, rappel avant rendu en mode Play). Ombre : cases de force dans la texture de `ContactShadows`.
 - Films temoins : un nom contenant `ballon-avant` rend sans le mode Naturel. Non verifie : rendu sur le Fold reel.
