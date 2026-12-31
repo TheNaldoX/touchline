@@ -47,6 +47,14 @@ namespace Touchline.Core
             s=s.Trim();foreach(var (from,to) in Same)if(s==from)s=to;
             return s.Replace(" ","");
         }
+        // Nom affiché : majuscule initiale, sans « de football » (toutes les compétitions du jeu en sont).
+        public static string Display(string name)
+        {
+            if(string.IsNullOrEmpty(name))return "";string s=name.Trim();
+            foreach(var tail in new[]{" de football"," de soccer"})if(s.EndsWith(tail,StringComparison.OrdinalIgnoreCase))s=s.Substring(0,s.Length-tail.Length);
+            s=s.Replace(" de football de "," de ");
+            return char.ToUpperInvariant(s[0])+s.Substring(1);
+        }
         static bool Has(string s,params string[] words)=>words.Any(w=>(" "+s+" ").Contains(" "+w+" "));
         // Famille du trophée, pour le dessin : déduite du nom (français ou anglais), jamais d'un logo.
         public static TrophyKind KindOf(string name,string english=null)
@@ -70,7 +78,7 @@ namespace Touchline.Core
             foreach(var h in real??Enumerable.Empty<RealHonour>()){
                 var seasons=h.seasons.Where(s=>FirstYear(s)<careerStartYear).ToList();if(seasons.Count==0)continue;
                 string key=Key(h.name);
-                if(!byKey.TryGetValue(key,out var t)){t=new CabinetTrophy{name=h.name,kind=KindOf(h.name,h.english)};list.Add(t);byKey[key]=t;string other=Key(h.english);if(other.Length>0&&!byKey.ContainsKey(other))byKey[other]=t;}
+                if(!byKey.TryGetValue(key,out var t)){t=new CabinetTrophy{name=Display(h.name),kind=KindOf(h.name,h.english)};list.Add(t);byKey[key]=t;string other=Key(h.english);if(other.Length>0&&!byKey.ContainsKey(other))byKey[other]=t;}
                 foreach(var s in seasons)if(!t.real.Contains(s))t.real.Add(s);
             }
             foreach(var line in career??Enumerable.Empty<TrophyLine>()){

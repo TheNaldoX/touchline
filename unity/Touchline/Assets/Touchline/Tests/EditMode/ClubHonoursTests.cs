@@ -25,7 +25,8 @@ namespace Touchline.Tests
             var cabinet=ClubHonours.Cabinet(real,career,Name,2026);
             var league=cabinet.Single(t=>t.name=="Ligue 1");Assert.AreEqual(5,league.Count);CollectionAssert.AreEqual(new[]{2027,2026},league.career);Assert.AreEqual(TrophyKind.League,league.kind);
             var europe=cabinet.Single(t=>t.kind==TrophyKind.Continental);Assert.AreEqual(2,europe.Count);Assert.AreEqual("Ligue des champions de l'UEFA",europe.name);
-            var cup=cabinet.Single(t=>t.name=="Coupe de France de football");Assert.AreEqual(3,cup.Count);
+            Assert.AreEqual("Championnat de France de deuxième division",ClubHonours.Display("championnat de France de football de deuxième division"));Assert.AreEqual("Coupe d'Angleterre",ClubHonours.Display("Coupe d'Angleterre de football"));
+            var cup=cabinet.Single(t=>t.name=="Coupe de France");Assert.AreEqual(3,cup.Count);
             Assert.AreEqual(1,cabinet.Count(t=>t.name=="cup-ligue"),"un titre sans ligne réelle ouvre la sienne");
             Assert.AreEqual(4,cabinet.Count);Assert.AreEqual("2027-28 · 2026-27 · 2009-10 · +2",ClubHonours.SeasonsText(league,3));
         }
