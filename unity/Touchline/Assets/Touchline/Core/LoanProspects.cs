@@ -95,6 +95,7 @@ namespace Touchline.Core
                 int appearances=p.Goalkeeper?games.Count(f=>StableIdentity(p.id+"/"+f.id+"/"+f.day)%90<(uint)perMatch):perMatch>0?games.Length:0;
                 int minutes=p.Goalkeeper?appearances*90:appearances*perMatch;path.minutes+=minutes;path.trackedLoanMinutes+=minutes;path.progress+=minutes/90f*.022f*GroupLoanGrowth(c.club);
                 path.loanAppearances+=appearances;
+                OutgoingLoanClauseReview(db,c,p,perMatch,games.Length);
                 if(minutes>0&&path.progress>=1&&p.rating<p.potential){path.progress-=1;float gain=Math.Min(1,p.potential-p.rating);p.rating+=gain;foreach(var a in p.attributes??Array.Empty<AttributeValue>())a.value=Math.Min(99,a.value+gain);SavePlayer(p);}
             }
         }

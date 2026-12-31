@@ -219,10 +219,11 @@ namespace Touchline
             var wage=new NumberField("Part du salaire payée par le club d’accueil",NumberSpec.Percent(0,100).Preset("Moitié",50).Preset("Tout",100)){value=50};wage.name="outgoing-loan-share";s.Add(wage);
             var fee=new NumberField("Indemnité demandée",NumberSpec.Euro(0,loanCap).Zero("Aucune").NoRelative());fee.name="outgoing-loan-fee";s.Add(fee);var days=new NumberField("Durée du prêt",LoanDaysSpec(parent)){value=LoanDefaultDays(parent)};days.name="outgoing-loan-days";s.Add(days);
             var option=new NumberField("Option d’achat",NumberSpec.Euro(0,loanCap).Zero("Aucune").Preset("Valeur du joueur",loanValue).NoRelative());option.name="outgoing-loan-option";s.Add(option);var obligation=new NumberField("Obligation d’achat",NumberSpec.Euro(0,loanCap).Zero("Aucune").Preset("Valeur du joueur",loanValue).NoRelative());obligation.name="outgoing-loan-obligation";s.Add(obligation);var count=new NumberField("Apparitions qui déclenchent l’obligation",NumberSpec.Count(0,50,"matchs").Zero("Automatique").NoMax());count.name="outgoing-loan-appearances";s.Add(count);var recall=new Toggle("Clause de rappel, incompatible avec obligation");recall.name="outgoing-loan-recall";s.Add(recall);
+            var minutes=new DropdownField("Temps de jeu garanti",new List<string>{LoanClauses.Label(0),LoanClauses.Label(LoanClauses.Rotation),LoanClauses.Label(LoanClauses.Starter)},0);minutes.name="outgoing-loan-minutes";s.Add(minutes);Text(s,"Avec une clause, le club d’accueil refuse s’il ne compte pas faire jouer le joueur ; s’il ne la tient pas, il paie tout le salaire et vous pouvez rappeler le joueur.","footnote");
             var duration=Text(s,"","muted");duration.name="outgoing-loan-end-date";var shareError=Text(s,"","notice");shareError.name="outgoing-loan-share-error";
             Text(s,"Recommandations selon ce joueur, ses postes, la concurrence et les moyens simulés du club. Les minutes sont une estimation par rencontre jouée, jamais une garantie de titularisation ou une révélation du potentiel.","footnote");
             string selected=null;bool loading=false;var reports=new List<LoanProspect>();var pickerIds=new List<string>();
-            MarketTerms Terms()=>new MarketTerms{loanWagePercent=wage.intValue,loanEndDay=Career.life.day+days.intValue,optionFee=option.value,obligationFee=obligation.value,obligationAppearances=count.intValue,recall=recall.value};
+            MarketTerms Terms()=>new MarketTerms{loanWagePercent=wage.intValue,loanEndDay=Career.life.day+days.intValue,optionFee=option.value,obligationFee=obligation.value,obligationAppearances=count.intValue,recall=recall.value,minutesClause=minutes.index==2?LoanClauses.Starter:minutes.index==1?LoanClauses.Rotation:0};
             var submit=Button(s,"Soumettre le prêt",()=>RunDecision(()=>Career.ProposeOutgoingLoan(Database,id,selected,fee.value,Terms())));submit.name="outgoing-loan-send";
             var leagues=Database.leagues.ToDictionary(l=>l.id);
             string ClubLabel(LoanProspect report){leagues.TryGetValue(report.club.league??"",out var league);return report.club.name+" · "+(league?.country??"")+" · "+(league?.name??report.club.league);}
@@ -232,6 +233,7 @@ namespace Touchline
                 submit.SetEnabled(PlayerManagementAvailable&&!parent.IsLoan&&LoanDurationValid(parent,days.intValue)&&validShare&&report!=null);
                 if(report==null){advice.text="Aucun club admissible avec au moins onze joueurs. Élargissez votre base de données.";return;}
                 advice.text="Poste envisagé : "+FrenchFootballPositions.Label(report.role)+" · "+report.competition+" joueur(s) déjà capables d’y évoluer. "+(report.levelCompatible?"Niveau compatible avec les critères du club.":"Écart de niveau : le club ou le joueur devrait refuser.")+"\n"+(report.affordable?"Coût proposé compatible avec l’enveloppe simulée.":"Coût ou obligation au-dessus des moyens estimés ; réduisez les conditions.")+"\n"+(report.calendarLoaded?"Temps de jeu projeté : environ "+report.estimatedMinutesPerMatch+" minutes par rencontre réellement jouée, sous réserve de disponibilité et de concurrence.":"Pas de rencontre programmée dans la durée proposée : aucune minute de match ne sera inventée pour la progression.");
+                if(Terms().minutesClause>report.estimatedMinutesPerMatch)advice.text+="\nClause de temps de jeu au-dessus du temps de jeu projeté : ce club devrait refuser.";
             };
             Action updatePicker=()=>{
                 var pool=mode.index==0?reports.Take(12):reports.AsEnumerable();var matches=pool.Where(r=>MessageContains(ClubLabel(r),search.value)).ToList();
@@ -241,7 +243,7 @@ namespace Touchline
             };
             Action refresh=()=>{reports=Career.LoanClubRecommendations(Database,id,Terms(),fee.value);if(selected==null&&reports.Count>0)selected=reports[0].club.id;updatePicker();};
             opponent.RegisterValueChangedCallback(e=>{if(loading||opponent.index<0||opponent.index>=pickerIds.Count)return;selected=pickerIds[opponent.index];updatePicker();});
-            mode.RegisterValueChangedCallback(e=>updatePicker());search.RegisterValueChangedCallback(e=>updatePicker());days.RegisterValueChangedCallback(e=>refresh());wage.RegisterValueChangedCallback(e=>refresh());fee.RegisterValueChangedCallback(e=>refresh());obligation.RegisterValueChangedCallback(e=>refresh());refresh();
+            mode.RegisterValueChangedCallback(e=>updatePicker());search.RegisterValueChangedCallback(e=>updatePicker());days.RegisterValueChangedCallback(e=>refresh());wage.RegisterValueChangedCallback(e=>refresh());fee.RegisterValueChangedCallback(e=>refresh());obligation.RegisterValueChangedCallback(e=>refresh());minutes.RegisterValueChangedCallback(e=>updateAdvice());refresh();
         }
         string financeTab="Budget";
         void FinancePage()

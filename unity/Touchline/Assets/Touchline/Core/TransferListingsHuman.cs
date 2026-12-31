@@ -69,10 +69,10 @@ namespace Touchline.Core
                     try{ListForSale(db,l.player,(long)(l.asking*.95));}catch(InvalidOperationException){}
                 }else{
                     if(outgoingLoans.Any(o=>o.player==l.player&&(o.status=="pending"||o.status=="accepted")))continue;
-                    var w=ListingContext(db);var terms=new MarketTerms{loanWagePercent=l.wagePercent,loanEndDay=l.loanEndDay,upfrontPercent=100,optionFee=l.optionFee,obligationFee=l.obligationFee};
+                    var w=ListingContext(db);var terms=ListedLoanTerms(l);
                     foreach(var id in LoanBorrowerCandidates(w,p,l,12)){
                         if(!LoanRecipientAllowed(db,id)||!w.squads.TryGetValue(id,out var squad)||squad.Count>=AiSquadTargetMax+1)continue;var a=AssessLoan(p,w.teams[id],squad,terms,l.asking,true);
-                        if(!a.levelCompatible||!a.affordable||a.estimatedMinutesPerMatch<45||terms.loanEndDay<=life.day+7)continue;
+                        if(!a.levelCompatible||!a.affordable||a.estimatedMinutesPerMatch<Math.Max(45,l.minutes)||terms.loanEndDay<=life.day+7)continue;
                         var offer=new OutgoingLoanOffer{player=l.player,owner=club,borrower=id,fee=l.asking,terms=terms,due=life.day,status="accepted"};outgoingLoans.Add(offer);
                         Mail(w.teams[id].name,"Demande de prêt pour "+p.name,w.teams[id].name+" souhaite accueillir "+p.name+" jusqu’au "+Epoch.AddDays(terms.loanEndDay).ToString("dd/MM")+" ("+terms.loanWagePercent+" % du salaire pris en charge). Vous disposez de sept jours pour signer le prêt.",l.player,"transfer",OutgoingLoanMessageReference(offer));
                         break;
