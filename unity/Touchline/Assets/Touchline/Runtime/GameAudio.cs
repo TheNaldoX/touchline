@@ -7,7 +7,7 @@ using Touchline.Core;
 namespace Touchline
 {
     // Sons du jeu : ambiance de stade (boucle de foule dont le volume suit l'intensité, boucle « excitée », sons ponctuels pour
-    // but, occasion, sifflets, chants), sifflet de l'arbitre, frappes, musique douce des menus. La logique est dans
+    // but, occasion, stupeur, applaudissements, sifflets, chants selon le score et l'enjeu), sifflet de l'arbitre, frappes, musique douce des menus. La logique est dans
     // Core/CrowdAudioModel ; ici seulement la lecture. Sons générés (tools/Audio/make_audio.py), voir docs/AUDIO.md.
     public sealed partial class TouchlineApp
     {
@@ -55,12 +55,18 @@ namespace Touchline
                     case AudioCue.Goal:crowdFxSource.PlayOneShot(Clip("tl_crowd_goal"),crowdVol*c.strength);break;
                     case AudioCue.Chance:crowdFxSource.PlayOneShot(Clip("tl_crowd_swell"),crowdVol*c.strength);break;
                     case AudioCue.Boo:crowdFxSource.PlayOneShot(Clip("tl_crowd_boo"),crowdVol*c.strength);break;
-                    case AudioCue.Chant:crowdFxSource.PlayOneShot(Clip("tl_chant"),crowdVol*c.strength);break;
+                    case AudioCue.Chant:PlayCrowd(ChantClip(c.variant),crowdVol*c.strength);break;
+                    case AudioCue.Ooh:PlayCrowd(Clip("tl_crowd_ooh"),crowdVol*c.strength);break;
+                    case AudioCue.Applause:PlayCrowd(Clip("tl_crowd_applause"),crowdVol*c.strength);break;
+                    case AudioCue.Jeers:PlayCrowd(Clip("tl_crowd_whistles"),crowdVol*c.strength);break;
                     case AudioCue.Whistle:fxSource.PlayOneShot(Clip(c.strength>=1?"tl_whistle_long":"tl_whistle_short"),fxVol*.6f);break;
                     case AudioCue.Kick:fxSource.PlayOneShot(Clip("tl_kick"),fxVol*c.strength);break;
                 }
             }
         }
+        // Chant selon le moment (Core/CrowdAudioModel) ; un fichier absent ramène au chant d'origine.
+        static AudioClip ChantClip(int variant)=>(variant==CrowdAudioModel.ChantPush?Clip("tl_chant_push"):variant==CrowdAudioModel.ChantHymn?Clip("tl_chant_hymn"):variant==CrowdAudioModel.ChantAway?Clip("tl_chant_away"):null)??Clip("tl_chant");
+        void PlayCrowd(AudioClip clip,float volume){if(clip!=null&&volume>0)crowdFxSource.PlayOneShot(clip,volume);}
         // Contexte du public, lu une fois au début du match : remplissage attendu du stade du club (à domicile) et enjeu de l'affiche.
         void CrowdContext(CrowdAudioModel model,MatchState m)
         {

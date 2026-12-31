@@ -100,6 +100,94 @@ def menu_music():
     wrapped = out.copy(); tail = int(1.2 * SR)  # queue de la dernière note ramenée au début : boucle sans couture
     return norm(wrapped, .5)
 
+# ---- Ambiance étendue (lot « ambiance sonore ») : chaque son a sa propre graine, tirée de son nom, pour qu'en ajouter un ne change pas les autres. ----
+def seeded(name):
+    global RNG; RNG = np.random.default_rng(int(hashlib.md5(("touchline-audio-" + name).encode()).hexdigest()[:8], 16))
+
+def choir(f, tt, voices=14, detune=.012, vibrato=0.0):
+    """Chœur : voix en dents de scie adoucies, légèrement désaccordées ; vibrato en demi-tons."""
+    seg = np.zeros(len(tt))
+    for _ in range(voices):
+        fv = f * (1 + RNG.normal(0, detune)); ph0 = RNG.uniform(0, 6.28); rate = RNG.uniform(4.5, 6.0)
+        ph = 2 * np.pi * np.cumsum(fv * (1 + vibrato * .06 * np.sin(2 * np.pi * rate * tt + ph0))) / SR
+        for h in range(1, 12): seg += np.sin(ph * h + ph0 * h) / h
+    return seg
+
+def claps(sec, times, people=30, spread=.03):
+    """Frappes de mains d'un groupe : `people` claquements par frappe, étalés de `spread` s."""
+    n = int(sec * SR); hits = np.zeros(n)
+    for t0 in times:
+        for _ in range(people):
+            i = int((t0 + abs(RNG.normal(0, spread))) * SR)
+            if 0 <= i < n: hits[i] += RNG.uniform(.4, 1.0)
+    k = int(.05 * SR); tk = np.arange(k) / SR; kernel = RNG.standard_normal(k) * np.exp(-tk / .009)
+    spec = np.fft.rfft(kernel); f = np.fft.rfftfreq(k, 1 / SR); kernel = np.fft.irfft(spec * ((f > 900) & (f < 4200)), k)
+    return np.convolve(hits, kernel)[:n]
+
+def chant_push():
+    """Encouragement rythmé : deux frappes, trois frappes, puis deux syllabes scandées ; quatre fois."""
+    bar = 1.75; sec = bar * 4; t = t_axis(sec); out = np.zeros_like(t); clap_times = []
+    for b in range(4):
+        t0 = b * bar; clap_times += [t0, t0 + .22, t0 + .55, t0 + .72, t0 + .89]
+        for k, f in enumerate([174.6, 196.0]):   # deux syllabes criées, la seconde plus haute
+            ts = t0 + 1.15 + k * .26; d = .22; m = (t >= ts) & (t < ts + d); tt = t[m] - ts
+            out[m] += formant(choir(f, tt, 16, .02), [700, 1150], [150, 200]) * np.sin(np.pi * tt / d) ** .5
+    out = out / (np.abs(out).max() + 1e-9) * .8 + claps(sec, clap_times) / 22 + .04 * band_noise(sec, 200, 2500, 0.2)
+    return fade(norm(out, .7), .01, .1)
+
+def chant_hymn():
+    """Hymne de tribune : mélodie lente, tenue, sur une voyelle fermée. Mélodie écrite pour le jeu."""
+    notes = [146.8, 174.6, 196.0, 174.6, 220.0, 196.0, 174.6, 146.8]; step = 1.2; sec = step * len(notes) + .6; t = t_axis(sec); out = np.zeros_like(t)
+    for i, f in enumerate(notes):
+        t0 = i * step; d = step * 1.12; m = (t >= t0) & (t < t0 + d); tt = t[m] - t0
+        env = np.minimum(tt / .18, 1) * np.minimum((d - tt) / .25, 1)
+        out[m] += formant(choir(f, tt, 20, .015, 1.0) + .5 * choir(f * 2, tt, 8, .015, 1.0), [420, 780, 2400], [110, 150, 300]) * env
+    out += .06 * np.abs(out).max() * band_noise(sec, 150, 2200, 0.3)
+    return fade(norm(out, .7), .05, .4)
+
+def chant_away():
+    """Parcage visiteur : petit groupe, lointain (aigus coupés, écho de tribune)."""
+    sec = 6.0; t = t_axis(sec); out = np.zeros_like(t); beat = .375
+    pattern = [185.0, 185.0, 220.0, 0, 207.7, 185.0, 164.8, 0] * 2
+    for i, f in enumerate(pattern):
+        if not f: continue
+        t0 = i * beat; d = beat * .85; m = (t >= t0) & (t < t0 + d); tt = t[m] - t0
+        out[m] += formant(choir(f, tt, 7, .02), [500, 900], [130, 170]) * np.sin(np.pi * tt / d) ** .6
+    spec = np.fft.rfft(out); f = np.fft.rfftfreq(len(out), 1 / SR); out = np.fft.irfft(spec / (1 + (f / 1300.0) ** 2), len(out))
+    delay = int(.11 * SR); echo = np.zeros_like(out); echo[delay:] = out[:-delay] * .45
+    return fade(norm(out + echo + .03 * np.abs(out).max() * band_noise(sec, 150, 1200, 0.3), .5), .02, .3)
+
+def crowd_ooh():
+    """Stupeur sur une occasion manquée : « oooh » collectif, attaque franche, hauteur qui retombe."""
+    sec = 2.2; t = t_axis(sec); glide = 250 * np.exp(-t / 2.6)
+    voices = np.zeros_like(t)
+    for _ in range(40):
+        fv = glide * RNG.uniform(.72, 1.35); ph0 = RNG.uniform(0, 6.28); ph = 2 * np.pi * np.cumsum(fv) / SR
+        for h in range(1, 9): voices += np.sin(ph * h + ph0 * h) / h
+    body = formant(voices, [430, 820, 2500], [120, 170, 350]) ; body = body / (np.abs(body).max() + 1e-9)
+    air = formant(band_noise(sec, 150, 3000, 0.4), [450, 850], [200, 260]); air = air / (np.abs(air).max() + 1e-9)
+    env = np.minimum(t / .07, 1) * np.exp(-np.maximum(t - .35, 0) / .65)
+    return fade(norm((body * .7 + air * .5) * env, .75), .005, .2)
+
+def crowd_applause():
+    """Applaudissements : claquements denses, qui montent vite et s'éteignent."""
+    sec = 3.6; t = t_axis(sec); density = np.minimum(t / .35, 1) * np.exp(-np.maximum(t - 1.3, 0) / .9)
+    n = len(t); hits = np.zeros(n); count = 2600
+    idx = RNG.choice(n, size=count, p=density / density.sum()); np.add.at(hits, idx, RNG.uniform(.3, 1.0, count))
+    k = int(.04 * SR); tk = np.arange(k) / SR; kernel = RNG.standard_normal(k) * np.exp(-tk / .007)
+    spec = np.fft.rfft(kernel); f = np.fft.rfftfreq(k, 1 / SR); kernel = np.fft.irfft(spec * ((f > 1000) & (f < 5000)), k)
+    return fade(norm(np.convolve(hits, kernel)[:n], .7), .01, .3)
+
+def crowd_whistles():
+    """Sifflets du public (bronca, gain de temps) : nappe de sifflets aigus, sans huée grave."""
+    sec = 4.2; t = t_axis(sec); out = np.zeros_like(t)
+    for _ in range(70):
+        t0 = RNG.uniform(0, 2.9); d = RNG.uniform(.6, 1.6); f0 = RNG.uniform(2100, 3900); m = (t >= t0) & (t < t0 + d)
+        tt = t[m] - t0; ph = 2 * np.pi * np.cumsum(f0 * (1 + .05 * np.sin(np.pi * tt / d)) + 70 * np.sin(2 * np.pi * RNG.uniform(14, 28) * tt)) / SR
+        out[m] += np.sin(ph) * np.sin(np.pi * tt / d) ** .7 * RNG.uniform(.08, .22)
+    out += .08 * np.abs(out).max() * band_noise(sec, 400, 2500, 0.3) * np.minimum(t / .4, 1) * np.minimum((sec - t) / 1.0, 1)
+    return fade(norm(out, .65), .02, .5)
+
 def write(name, x, quality, loop_type, comp_quality):
     wav = os.path.join(OUT, name + ".wav"); ogg = os.path.join(OUT, name + ".ogg")
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
@@ -140,5 +228,10 @@ SOUNDS = [("tl_crowd_loop", crowd_loop, 1, 2), ("tl_crowd_excited_loop", crowd_e
           ("tl_crowd_goal", crowd_goal, 1, 1), ("tl_crowd_swell", crowd_swell, 1, 1), ("tl_crowd_boo", crowd_boo, 1, 1),
           ("tl_chant", chant, 1, 1), ("tl_whistle_short", lambda: whistle([(0, .32)]), 0, 1),
           ("tl_whistle_long", lambda: whistle([(0, .25), (.35, 1.05)]), 0, 1), ("tl_kick", kick, 0, 1), ("tl_menu_music", menu_music, 2, 2)]
+# Sons à graine propre : `make_audio.py <dossier> --ambiance` n'écrit que ceux-là (les fichiers d'origine ne sont pas régénérés).
+AMBIANCE = [("tl_chant_push", chant_push, 1, 1), ("tl_chant_hymn", chant_hymn, 1, 1), ("tl_chant_away", chant_away, 1, 1),
+            ("tl_crowd_ooh", crowd_ooh, 1, 1), ("tl_crowd_applause", crowd_applause, 1, 1), ("tl_crowd_whistles", crowd_whistles, 1, 1)]
 if __name__ == "__main__":
-    for name, fn, load, q in SOUNDS: write(name, fn(), 2 if load != 0 else 3, load, .5 if q == 1 else .4)
+    if "--ambiance" not in sys.argv:
+        for name, fn, load, q in SOUNDS: write(name, fn(), 2 if load != 0 else 3, load, .5 if q == 1 else .4)
+    for name, fn, load, q in AMBIANCE: seeded(name); write(name, fn(), 2, load, .5)
