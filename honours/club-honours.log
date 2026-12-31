@@ -11,15 +11,25 @@ recherche 900 / 1024
 recherche 1000 / 1024
 non reconnu : 363 Chelsea | Angleterre | candidats 5 | proches []
 non reconnu : 887 AEK Athens | Grèce | candidats 2 | proches []
+non reconnu : 1895 Besiktas | Turquie | candidats 0 | proches []
+non reconnu : 490 Levski Sofia | Bulgarie | candidats 0 | proches []
+non reconnu : 987 Lillestrom | Norvège | candidats 0 | proches []
 non reconnu : 1010 OFI Crete | Grèce | candidats 1 | proches []
 non reconnu : 435 Olympiacos | Grèce | candidats 5 | proches [('Olympiakos Patras F.C.', 1, 2), ('Olympiacos Neon Liosion', 1, 2), ('Olympiacos Loutraki', 1, 1)]
+non reconnu : 347 Cardiff City | Angleterre | candidats 0 | proches []
 non reconnu : 352 Wrexham | Angleterre | candidats 11 | proches [('Civil Service (Wrexham) Cricket and Football Club', 1, 1), ('Wrexham Hare and Hounds Club', 1, 1), ('Wrexham Excelsior F.C.', 1, 1)]
 non reconnu : 11487 CD Sabadell | Espagne | candidats 0 | proches []
+non reconnu : 9812 Girona | Espagne | candidats 0 | proches []
+non reconnu : 131858 RC Celta Fortuna | Espagne | candidats 0 | proches []
 non reconnu : 20983 Real Sociedad II | Espagne | candidats 0 | proches []
+non reconnu : 3616 Royal Charleroi SC | Belgique | candidats 0 | proches []
 non reconnu : 19267 Erzurum BB | Turquie | candidats 1 | proches []
 non reconnu : 1382 Austria Vienna | Autriche | candidats 6 | proches []
 non reconnu : 401 Walsall | Angleterre | candidats 7 | proches [('Walsall Town F.C.', 1, 2), ('Walsall Wood F.C.', 1, 1)]
 non reconnu : 20851 Athletic | Brésil | candidats 20 | proches []
+non reconnu : 9970 CRB | Brésil | candidats 0 | proches []
+non reconnu : 9969 Ceará | Brésil | candidats 0 | proches []
+non reconnu : 9971 Criciúma | Brésil | candidats 0 | proches []
 non reconnu : 18187 Operário PR | Brésil | candidats 1 | proches []
 non reconnu : 3 Argentinos Juniors | Argentine | candidats 1 | proches []
 non reconnu : 4 Belgrano (Córdoba) | Argentine | candidats 0 | proches []
@@ -29,17 +39,33 @@ non reconnu : 19685 Estudiantes de Río Cuarto | Argentine | candidats 0 | proch
 non reconnu : 7764 Platense | Argentine | candidats 3 | proches []
 non reconnu : 18 San Lorenzo | Argentine | candidats 15 | proches [('Club Atlético San Lorenzo de Alem', 1, 2)]
 non reconnu : 10158 Sarmiento (Junín) | Argentine | candidats 0 | proches []
+non reconnu : 3393 Tokyo Verdy 1969 | Japon | candidats 0 | proches []
+non reconnu : 22028 Al Kholood | Arabie saoudite | candidats 0 | proches []
+non reconnu : 5325 Central Coast Mariners | Australie / Nouvelle-Zélande | candidats 0 | proches []
 non reconnu : 9761 Alianza FC | Colombie | candidats 5 | proches []
 non reconnu : 4815 Atlético Junior | Colombie | candidats 8 | proches []
+non reconnu : 10144 Unión La Calera | Chili | candidats 0 | proches []
+non reconnu : 9999 Boston River | Uruguay | candidats 0 | proches []
+non reconnu : 4817 Danubio | Uruguay | candidats 0 | proches []
+non reconnu : 19002 Montevideo City Torque | Uruguay | candidats 0 | proches []
 non reconnu : 21314 ADT | Pérou | candidats 3 | proches [('Asociación Deportiva Tarma', 1, 9)]
+non reconnu : 2668 Emelec | Équateur | candidats 0 | proches []
+non reconnu : 11913 Chippa United | Afrique du Sud | candidats 0 | proches []
 non reconnu : 22350 Kruger United | Afrique du Sud | candidats 1 | proches []
 non reconnu : 131704 Chongqing Tonglianglong | Chine | candidats 1 | proches []
 non reconnu : 22198 Qingdao West Coast | Chine | candidats 1 | proches []
 non reconnu : 22199 Shenzhen Xinpengcheng | Chine | candidats 0 | proches []
 non reconnu : ea-pol-legia-warszawa Legia Warszawa | Pologne | candidats 2 | proches []
+non reconnu : ea-pol-radomiak-radom Radomiak Radom | Pologne | candidats 0 | proches []
+non reconnu : ea-pol-widzew-łodz Widzew Łódź | Pologne | candidats 0 | proches []
+non reconnu : ea-pol-wisła-płock Wisła Płock | Pologne | candidats 0 | proches []
+non reconnu : ea-den-brøndby-if Brøndby IF | Danemark | candidats 0 | proches []
+non reconnu : ea-den-odense-bk Odense BK | Danemark | candidats 0 | proches []
+non reconnu : ea-den-randers-fc Randers FC | Danemark | candidats 0 | proches []
 non reconnu : ea-den-viborg-ff Viborg FF | Danemark | candidats 2 | proches []
 non reconnu : ea-rou-fc-corvinul-1921-hunedoara FC Corvinul 1921 Hunedoara | Roumanie | candidats 1 | proches []
 non reconnu : ea-rou-fc-univ-cluj FC Univ. Cluj | Roumanie | candidats 0 | proches []
+non reconnu : ea-kor-incheon-united Incheon United | Corée du Sud | candidats 0 | proches []
 non reconnu : ea-ind-punjab-fc Punjab FC | Inde | candidats 7 | proches [('FC Punjab Police', 1, 3)]
 non reconnu : ea-europe-paok-fc PAOK FC | Grèce | candidats 1 | proches []
 non reconnu : ea-europe-apoel-fc APOEL FC | Chypre | candidats 0 | proches []
@@ -48,6 +74,8 @@ non reconnu : wp-tha-lamphun-warriors-f-c Lamphun Warriors F.C. | Thaïlande | c
 non reconnu : wp-qat-qatar-sc Qatar SC | Qatar | candidats 19 | proches [('Al-Gharafa SC', 1, 40), ('Al-Arabi SC', 1, 32)]
 non reconnu : wp-gre-aris-thessaloniki-f-c Aris Thessaloniki F.C. | Grèce | candidats 0 | proches []
 non reconnu : wp-gre-iraklis-f-c Iraklis F.C. | Grèce | candidats 8 | proches [('Iraklis Psachna F.C.', 1, 3), ('G.S. Pannafpliakos Iraklis', 1, 2), ('Iraklis Thermaikou', 1, 2)]
+non reconnu : wp-cze-fc-hradec-kralove FC Hradec Králové | Tchéquie | candidats 0 | proches []
+non reconnu : wp-cro-hnk-rijeka HNK Rijeka | Croatie | candidats 0 | proches []
 non reconnu : wp-cro-nk-varazdin NK Varaždin | Croatie | candidats 4 | proches [('NK Varteks', 3, 29), ('NK Varaždin ŠN', 3, 27), ('NK Varteks', 1, 4)]
 non reconnu : wp-hun-2026-27-debreceni-vsc-season 2026–27 Debreceni VSC season | Hongrie | candidats 0 | proches []
 non reconnu : wp-hun-2026-27-gyori-eto-fc-season 2026–27 Győri ETO FC season | Hongrie | candidats 0 | proches []
@@ -59,41 +87,38 @@ non reconnu : wp-ita-treviso-fbc Treviso FBC | Italie | candidats 1 | proches []
 non reconnu : wp-ita-atalanta-bc-under-23 Atalanta BC Under-23 | Italie | candidats 1 | proches []
 non reconnu : wp-ita-inter-milan-under-23 Inter Milan Under-23 | Italie | candidats 1 | proches []
 non reconnu : wp-esp-ud-ourense UD Ourense | Espagne | candidats 0 | proches []
-clubs reconnus 974 / 1024
-palmares 60 / 974 lignes 89
-palmares 120 / 974 lignes 182
-palmares 180 / 974 lignes 291
-palmares 240 / 974 lignes 436
-palmares 300 / 974 lignes 695
-palmares 360 / 974 lignes 854
-palmares 420 / 974 lignes 1000
-palmares 480 / 974 lignes 1112
-palmares 540 / 974 lignes 1202
-palmares 600 / 974 lignes 1340
-palmares 660 / 974 lignes 1467
-palmares 720 / 974 lignes 1575
-palmares 780 / 974 lignes 1673
-palmares 840 / 974 lignes 1753
-palmares 900 / 974 lignes 1875
-palmares 960 / 974 lignes 2004
-palmares 974 / 974 lignes 2030
-ecarte : autre sport | Coupe de France de football | 85
-ecarte : autre sport | Copa Libertadores de Beach Soccer | 5
+clubs reconnus 946 / 1024
+palmares 60 / 946 lignes 104
+palmares 120 / 946 lignes 192
+palmares 180 / 946 lignes 301
+palmares 240 / 946 lignes 482
+palmares 300 / 946 lignes 721
+palmares 360 / 946 lignes 884
+palmares 420 / 946 lignes 1014
+palmares 480 / 946 lignes 1128
+palmares 540 / 946 lignes 1239
+palmares 600 / 946 lignes 1363
+palmares 660 / 946 lignes 1503
+palmares 720 / 946 lignes 1592
+palmares 780 / 946 lignes 1667
+palmares 840 / 946 lignes 1773
+palmares 900 / 946 lignes 1901
+palmares 946 / 946 lignes 2004
+saisons de championnat comptees deux fois, retirees : 168
 ecarte : autre sport | Ukrainian Premier Reserve League | 3
-ecarte : autre sport | Ligue internationale de basket-ball des Balkans | 2
 ecarte : autre sport | championnat du Brésil de futsal | 2
 ecarte : autre sport | Mundialito de Clubes | 2
 ecarte : autre sport | Handball-Oberliga Rheinland-Pfalz/Saar | 1
-ecarte : autre sport | Campeonato Nacional Futsal | 1
 ecarte : autre sport | Ligue européenne de rink hockey | 1
+ecarte : autre sport | Campeonato Nacional Futsal | 1
 ecarte : autre sport | Coupe d’Europe (billard) | 1
 ecarte : autre sport | championnat du Portugal de rugby à XV | 1
 ecarte : autre sport | Soyuz-Viktan | 1
 ecarte : autre sport | championnat d'Argentine féminin de volley-ball | 1
 ecarte : autre sport | Cypriot Futsal Cup | 1
 ecarte : autre sport | Polish Basketball Supercup | 1
-ecarte : autre sport | Euro Winners Cup | 1
 ecarte : autre sport | Coupe européenne masculine de handball | 1
+ecarte : autre sport | Euro Winners Cup | 1
 ecarte : barrages | Football League play-offs | 28
 ecarte : barrages | MLS Cup playoffs | 14
 ecarte : competition d'un autre pays ou de pays inconnu | Coupe des Alpes de football | 6
@@ -104,10 +129,10 @@ ecarte : competition d'un autre pays ou de pays inconnu | Major League Soccer | 
 ecarte : competition d'un autre pays ou de pays inconnu | Coupe d'Allemagne de football | 1
 ecarte : competition d'un autre pays ou de pays inconnu | Professional Football Championship | 1
 ecarte : competition d'un autre pays ou de pays inconnu | German football championship | 1
-ecarte : competition d'un autre pays ou de pays inconnu | Coupe de Singapour de football | 1
 ecarte : competition d'un autre pays ou de pays inconnu | supercoupe des champions intercontinentaux | 1
-ecarte : competition d'un autre pays ou de pays inconnu | championnat d'Islande de football de deuxième division | 1
+ecarte : competition d'un autre pays ou de pays inconnu | Coupe de Singapour de football | 1
 ecarte : competition d'un autre pays ou de pays inconnu | Coupe de la Ligue anglo-italienne | 1
+ecarte : competition d'un autre pays ou de pays inconnu | championnat d'Islande de football de deuxième division | 1
 ecarte : competition d'un autre pays ou de pays inconnu | championnat d'Uruguay de football | 1
 ecarte : competition d'un autre pays ou de pays inconnu | Gibraltar Third Division | 1
 ecarte : competition d'un autre pays ou de pays inconnu | championnat d'Afrique du Sud de football | 1
@@ -123,11 +148,9 @@ ecarte : competition non reconnue | Isthmian Football League | 13
 ecarte : competition non reconnue | Trofeo Ciudad de Vigo | 10
 ecarte : competition non reconnue | Coupe Suruga Bank | 10
 ecarte : competition non reconnue | FA Trophy | 10
-ecarte : competition non reconnue | Milli Küme Şampiyonası | 10
 ecarte : competition non reconnue | Tennents' Sixes | 10
 ecarte : competition non reconnue | Svenska Serien | 10
 ecarte : competition non reconnue | Campeonato Regional Centro | 10
-ecarte : competition non reconnue | Copa do Nordeste | 9
 ecarte : competition non reconnue | Lancashire Combination | 9
 ecarte : competition non reconnue | Coupe du golfe des clubs champions | 9
 ecarte : competition non reconnue | Superliga Colombiana | 9
@@ -135,165 +158,163 @@ ecarte : competition non reconnue | Middle Rhine Cup | 9
 ecarte : competition non reconnue | King Cup of Champions | 9
 ecarte : competition non reconnue | Villa de Madrid trophy | 8
 ecarte : competition non reconnue | MTN 8 | 7
-ecarte : competition non reconnue | Coupe des Balkans des clubs | 7
 ecarte : competition non reconnue | Structure pyramidale des ligues de football en Suisse | 7
+ecarte : competition non reconnue | Copa do Nordeste | 7
 ecarte : competition non reconnue | London League | 7
 ecarte : competition non reconnue | FFA Cup | 7
+ecarte : competition non reconnue | Milli Küme Şampiyonası | 7
 ecarte : competition non reconnue | The Combination | 7
 ecarte : competition non reconnue | Fußball-Oberliga Nordost | 6
-ecarte : competition non reconnue | Fußball-Bayernliga | 6
-ecarte : competition non reconnue | Gauliga Bavière | 6
 ecarte : competition non reconnue | Segunda Divisão | 6
+ecarte : competition non reconnue | Gauliga Bavière | 6
+ecarte : competition non reconnue | Fußball-Bayernliga | 6
+ecarte : competition non reconnue | Coupe des Balkans des clubs | 6
 ecarte : competition non reconnue | West Midlands (Regional) League | 6
 ecarte : competition non reconnue | Northern Football Alliance | 6
 ecarte : competition non reconnue | Setanta Sports Cup | 6
-ecarte : competition non reconnue | Copa Federación de España | 6
 ecarte : competition non reconnue | Copa Perú | 6
-ecarte : competition non reconnue | Coupe de la paix | 5
-ecarte : competition non reconnue | Guadiana Trophy | 5
 ecarte : competition non reconnue | Challenger Pro League | 5
+ecarte : competition non reconnue | Guadiana Trophy | 5
+ecarte : competition non reconnue | Coupe de la paix | 5
 ecarte : competition non reconnue | Audi Cup | 5
 ecarte : competition non reconnue | Full Members Cup | 5
 ecarte : competition non reconnue | Leinster Senior Cup | 5
 ecarte : competition non reconnue | Football Championship of the Ukrainian SSR | 5
+ecarte : competition non reconnue | Copa Federación de España | 5
 ecarte : competition non reconnue | Coupe Eva Duarte | 4
-ecarte : competition non reconnue | Puchar Polski | 4
 ecarte : competition non reconnue | Supercopa Argentina | 4
-ecarte : competition non reconnue | Istanbul Football Cup | 4
-ecarte : competition non reconnue | Coupe de l'association de football du pays de Galles | 4
 ecarte : competition non reconnue | Watney Cup | 4
 ecarte : competition non reconnue | Nicasio Vila Cup | 4
 ecarte : competition non reconnue | Hessenliga | 4
-ecarte : competition non reconnue | Torneo Argentino A | 3
 ecarte : competition non reconnue | Third Division B - South Zone | 3
-ecarte : competition non reconnue | Coupe Eusébio | 3
-ecarte : competition non reconnue | Coupe des champions de l'A3 | 3
-ecarte : competition non reconnue | Adidas Cup | 3
-ecarte : competition non reconnue | Concepción Arenal Trophy | 3
-ecarte : competition non reconnue | Yugoslav Second League | 3
+ecarte : competition non reconnue | Torneo Argentino A | 3
 ecarte : competition non reconnue | Lancashire League | 3
+ecarte : competition non reconnue | Coupe des champions de l'A3 | 3
+ecarte : competition non reconnue | Yugoslav Second League | 3
+ecarte : competition non reconnue | Coupe Eusébio | 3
+ecarte : competition non reconnue | Concepción Arenal Trophy | 3
+ecarte : competition non reconnue | Adidas Cup | 3
 ecarte : competition non reconnue | Coppa del Mediterraneo | 3
 ecarte : competition non reconnue | International Champions Cup | 3
+ecarte : competition non reconnue | Coupe de l'association de football du pays de Galles | 3
 ecarte : competition non reconnue | Conference North | 3
-ecarte : competition non reconnue | Royal League | 3
+ecarte : competition non reconnue | Puchar Polski | 3
+ecarte : competition non reconnue | Football Alliance | 3
 ecarte : competition non reconnue | Premier League Asia Trophy | 3
 ecarte : competition non reconnue | Dallas Cup | 3
-ecarte : competition non reconnue | Football Alliance | 3
 ecarte : competition non reconnue | Copa Verde | 3
 ecarte : competition non reconnue | Coupe Crown Prince de Qatar | 3
 ecarte : competition non reconnue | SuperLiga | 3
 ecarte : competition non reconnue | tournoi Rio-São Paulo de football | 3
+ecarte : competition non reconnue | Coupe de la Reinnes | 2
 ecarte : competition non reconnue | Chinese Jia-A League | 2
 ecarte : competition non reconnue | Supercopa Euroamericana | 2
-ecarte : competition non reconnue | Coupe de la Reinnes | 2
 ecarte : competition non reconnue | Eccellenza Campania | 2
 ecarte : competition non reconnue | Castilla y León Cup | 2
 ecarte : competition non reconnue | Gauliga Marches de l’Est | 2
-ecarte : competition non reconnue | Copa Simón Bolívar | 2
 ecarte : competition non reconnue | Trophée Joan Gamper | 2
+ecarte : competition non reconnue | Copa Simón Bolívar | 2
 ecarte : competition non reconnue | Japanese Regional Football League Competition | 2
-ecarte : competition non reconnue | Copa del Sol | 2
-ecarte : competition non reconnue | Coupe de la fédération turque | 2
 ecarte : competition non reconnue | J.League | 2
-ecarte : competition non reconnue | Cup of the Ukrainian SSR | 2
-ecarte : competition non reconnue | Valeriy Lobanovskyi Memorial Tournament | 2
 ecarte : competition non reconnue | Copa de Oro | 2
-ecarte : competition non reconnue | United Tournament | 2
-ecarte : competition non reconnue | Korea Exchange Bank | 2
+ecarte : competition non reconnue | Cup of the Ukrainian SSR | 2
 ecarte : competition non reconnue | NextGen Series | 2
-ecarte : competition non reconnue | United Counties League | 2
+ecarte : competition non reconnue | Copa del Sol | 2
+ecarte : competition non reconnue | United Tournament | 2
+ecarte : competition non reconnue | Valeriy Lobanovskyi Memorial Tournament | 2
 ecarte : competition non reconnue | Birmingham Senior Cup | 2
+ecarte : competition non reconnue | Royal League | 2
+ecarte : competition non reconnue | United Counties League | 2
 ecarte : competition non reconnue | SPFL Development League | 2
 ecarte : competition non reconnue | Oleh Makarov Memorial | 2
 ecarte : competition non reconnue | Mästerskapsserien | 2
 ecarte : competition non reconnue | Copa de Competencia La Nación | 2
 ecarte : competition non reconnue | Eccellenza Liguria | 2
+ecarte : competition non reconnue | Coupe anglo-italienne | 2
 ecarte : competition non reconnue | Eccellenza Basilicata | 2
 ecarte : competition non reconnue | King Cup | 2
-ecarte : competition non reconnue | Coupe anglo-italienne | 2
 ecarte : competition non reconnue | Prima Categoria | 2
 ecarte : competition non reconnue | International football cup | 2
 ecarte : competition non reconnue | Thai League 4 | 2
-ecarte : competition non reconnue | Bavarian Cup | 2
+ecarte : competition non reconnue | Istanbul Football Cup | 2
 ecarte : competition non reconnue | Copa de Honor Cousenier | 2
+ecarte : competition non reconnue | Bavarian Cup | 2
 ecarte : competition non reconnue | Tipsport liga | 2
 ecarte : competition non reconnue | Copa Rio | 2
-ecarte : competition non reconnue | FEF President Cup | 2
+ecarte : competition non reconnue | National Soccer League | 2
 ecarte : competition non reconnue | Copa Xunta de Galicia | 2
 ecarte : competition non reconnue | Trofeo Memorial Quinocho | 2
-ecarte : competition non reconnue | National Soccer League | 2
-ecarte : competition non reconnue | Torneo Federal A | 1
+ecarte : competition non reconnue | FEF President Cup | 2
 ecarte : competition non reconnue | Hana Financial Group | 1
 ecarte : competition non reconnue | PSD-Bank-Cup | 1
+ecarte : competition non reconnue | Torneo Federal A | 1
 ecarte : competition non reconnue | Railways Cup | 1
-ecarte : competition non reconnue | Iberian Cup | 1
 ecarte : competition non reconnue | Coupe du Président/Coupe de Corée | 1
 ecarte : competition non reconnue | Coupe de Bolivie | 1
 ecarte : competition non reconnue | Republika Srpska Cup | 1
 ecarte : competition non reconnue | Algarve Football Cup | 1
-ecarte : competition non reconnue | USL Championship | 1
+ecarte : competition non reconnue | Benelux Cup | 1
+ecarte : competition non reconnue | Iberian Cup | 1
+ecarte : competition non reconnue | Pirveli Liga | 1
+ecarte : competition non reconnue | Copa Bandes | 1
 ecarte : competition non reconnue | Copa Aldao | 1
 ecarte : competition non reconnue | Regionalliga | 1
-ecarte : competition non reconnue | Benelux Cup | 1
-ecarte : competition non reconnue | Fußball-Regionalliga Südwest | 1
-ecarte : competition non reconnue | Copa Bandes | 1
-ecarte : competition non reconnue | Pirveli Liga | 1
-ecarte : competition non reconnue | Durand Cup | 1
-ecarte : competition non reconnue | Cypriot Cup for lower divisions | 1
+ecarte : competition non reconnue | USL Championship | 1
+ecarte : competition non reconnue | Korea Exchange Bank | 1
 ecarte : competition non reconnue | Goa Professional League | 1
+ecarte : competition non reconnue | Durand Cup | 1
+ecarte : competition non reconnue | Fußball-Regionalliga Südwest | 1
+ecarte : competition non reconnue | Cypriot Cup for lower divisions | 1
 ecarte : competition non reconnue | Sikkim Gold Cup | 1
 ecarte : competition non reconnue | Campeonato Internacional de Verano | 1
-ecarte : competition non reconnue | Prima Divisione | 1
 ecarte : competition non reconnue | Copa Master de Supercopa | 1
+ecarte : competition non reconnue | Prima Divisione | 1
+ecarte : competition non reconnue | Coupe des Alliés | 1
 ecarte : competition non reconnue | International Soccer League | 1
 ecarte : competition non reconnue | North Regional League | 1
-ecarte : competition non reconnue | Coupe des Alliés | 1
 ecarte : competition non reconnue | Shropshire & District League | 1
 ecarte : competition non reconnue | Scottish Cup Final | 1
 ecarte : competition non reconnue | structure pyramidale des ligues de football en Belgique | 1
-ecarte : competition non reconnue | football en Angleterre | 1
 ecarte : competition non reconnue | B-sarja | 1
-ecarte : competition non reconnue | National Premier Soccer League | 1
-ecarte : competition non reconnue | Copa Ecuador | 1
+ecarte : competition non reconnue | football en Angleterre | 1
 ecarte : competition non reconnue | tournoi d'Amsterdam | 1
+ecarte : competition non reconnue | Seconda Divisione | 1
+ecarte : competition non reconnue | National Premier Soccer League | 1
+ecarte : competition non reconnue | Trophée Costa del Sol | 1
 ecarte : competition non reconnue | Vodacom Challenge | 1
 ecarte : competition non reconnue | Telkom Charity Cup | 1
 ecarte : competition non reconnue | Champions Cup | 1
+ecarte : competition non reconnue | Copa Ecuador | 1
 ecarte : competition non reconnue | Primera C | 1
-ecarte : competition non reconnue | Seconda Divisione | 1
-ecarte : competition non reconnue | Scandinavian Masters | 1
-ecarte : competition non reconnue | Trophée Costa del Sol | 1
-ecarte : competition non reconnue | Coupe Sheikh Jassem du Qatar | 1
-ecarte : competition non reconnue | North of Scotland Cup | 1
-ecarte : competition non reconnue | Ligas Superiores del Peru | 1
 ecarte : competition non reconnue | Copa Bicentenario | 1
-ecarte : competition non reconnue | football au Qatar | 1
-ecarte : competition non reconnue | A Championship | 1
+ecarte : competition non reconnue | Scandinavian Masters | 1
+ecarte : competition non reconnue | Ligas Superiores del Peru | 1
+ecarte : competition non reconnue | North of Scotland Cup | 1
+ecarte : competition non reconnue | Coupe Sheikh Jassem du Qatar | 1
 ecarte : competition non reconnue | Al Kass International Cup | 1
+ecarte : competition non reconnue | A Championship | 1
 ecarte : competition non reconnue | Hyundai Oilbank | 1
-ecarte : competition non reconnue | Ligas Provinciales de Lima y Callao | 1
-ecarte : competition non reconnue | Copa Inca | 1
-ecarte : competition non reconnue | Kvalsvenskan | 1
 ecarte : competition non reconnue | Copa Suat | 1
+ecarte : competition non reconnue | Copa Inca | 1
+ecarte : competition non reconnue | National Professional Soccer League | 1
+ecarte : competition non reconnue | Ligas Provinciales de Lima y Callao | 1
+ecarte : competition non reconnue | Torneo Descentralizado | 1
+ecarte : competition non reconnue | Kvalsvenskan | 1
+ecarte : competition non reconnue | Segunda División de México | 1
 ecarte : competition non reconnue | Oberliga Hamburg | 1
 ecarte : competition non reconnue | Regional League South Division | 1
-ecarte : competition non reconnue | Japan Soccer League | 1
-ecarte : competition non reconnue | National Professional Soccer League | 1
-ecarte : competition non reconnue | Torneo Descentralizado | 1
-ecarte : competition non reconnue | Westfalenliga | 1
-ecarte : competition non reconnue | Segunda División de México | 1
-ecarte : competition non reconnue | Pan-Pacific Championship | 1
 ecarte : competition non reconnue | Regionalliga Ouest | 1
-ecarte : competition non reconnue | Regionalliga Nord-Est | 1
-ecarte : competition non reconnue | Coupe Kirin | 1
-ecarte : competition non reconnue | A-League Pre-Season Challenge Cup | 1
-ecarte : competition non reconnue | Trofeo Emma Cuervo | 1
+ecarte : competition non reconnue | Westfalenliga | 1
 ecarte : competition non reconnue | InterLiga | 1
-ecarte : competition non reconnue | Copa FGF | 1
+ecarte : competition non reconnue | Regionalliga Nord-Est | 1
+ecarte : competition non reconnue | Pan-Pacific Championship | 1
+ecarte : competition non reconnue | Leagues Cup | 1
 ecarte : competition non reconnue | Taça Brasil | 1
+ecarte : competition non reconnue | Trofeo Emma Cuervo | 1
+ecarte : competition non reconnue | Coupe Kirin | 1
+ecarte : competition non reconnue | Copa FGF | 1
 ecarte : competition non reconnue | Divisione Nazionale | 1
 ecarte : competition non reconnue | Trophée Santiago Bernabéu | 1
-ecarte : competition non reconnue | Leagues Cup | 1
 ecarte : competition non reconnue | Conference South | 1
 ecarte : jeunes, reserve ou feminines | tournoi de Viareggio | 56
 ecarte : jeunes, reserve ou feminines | Coupe Gambardella | 50
@@ -303,6 +324,7 @@ ecarte : jeunes, reserve ou feminines | Torneo de Reserva (Argentina) | 10
 ecarte : jeunes, reserve ou feminines | Ukrainian football championship among amateurs | 8
 ecarte : jeunes, reserve ou feminines | Hallenmasters Winterthur | 7
 ecarte : jeunes, reserve ou feminines | Copa Libertadores des moins de 20 ans | 6
+ecarte : jeunes, reserve ou feminines | Copa Libertadores de Beach Soccer | 5
 ecarte : jeunes, reserve ou feminines | UEFA Youth League | 4
 ecarte : jeunes, reserve ou feminines | championnat d'Uruguay féminin de football | 4
 ecarte : jeunes, reserve ou feminines | U21 Premier League Cup | 4
@@ -311,15 +333,14 @@ ecarte : jeunes, reserve ou feminines | Torneo de Promoción y Reserva | 4
 ecarte : jeunes, reserve ou feminines | División de Honor Juvenil de España | 2
 ecarte : jeunes, reserve ou feminines | Campeonato de Fútbol Femenino de Primera División B | 2
 ecarte : jeunes, reserve ou feminines | Copa São Paulo de Futebol Júnior | 2
-ecarte : jeunes, reserve ou feminines | Danish Reserve League | 2
 ecarte : jeunes, reserve ou feminines | Copa Libertadores féminine | 2
-ecarte : jeunes, reserve ou feminines | championnat d'Allemagne féminin de football de deuxième division | 1
-ecarte : jeunes, reserve ou feminines | Coupe d'Espagne féminine de football | 1
 ecarte : jeunes, reserve ou feminines | Coupe d'Allemagne féminine de football en salle | 1
+ecarte : jeunes, reserve ou feminines | Coupe d'Espagne féminine de football | 1
+ecarte : jeunes, reserve ou feminines | championnat d'Allemagne féminin de football de deuxième division | 1
 ecarte : jeunes, reserve ou feminines | Professional Football League of Ukraine Under 19 | 1
 ecarte : jeunes, reserve ou feminines | FA Youth Cup | 1
-ecarte : jeunes, reserve ou feminines | championnat du Danemark féminin de football | 1
 ecarte : jeunes, reserve ou feminines | championnat de Gibraltar féminin de football | 1
+ecarte : jeunes, reserve ou feminines | Danish Reserve League | 1
 ecarte : jeunes, reserve ou feminines | Mobcast Cup | 1
 ecarte : saison sans annee | championnat de Catalogne de football | 13
 ecarte : saison sans annee | championnat de France de football de troisième division | 6
@@ -358,4 +379,4 @@ ecarte : sans nom | Q16535207 | 1
 ecarte : titre retire | championnat de France de football | 1
 ecarte : titre retire | championnat d'Italie de football | 1
 ecarte : tournoi amical | Petite coupe du monde des clubs | 2
-clubs avec palmares 714 lignes 2030 titres 6897 lots en echec 0
+clubs avec palmares 693 lignes 1962 titres 6567 lots en echec 0
