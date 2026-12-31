@@ -10,7 +10,8 @@ namespace Touchline
     public sealed partial class TouchlineApp
     {
         string socialFilter="tous";
-        static string SocialTone(SocialPost p)=>p.tone=="joie"||p.tone=="triomphe"||p.tone=="exploit"?ToneLime:p.tone=="colere"?ToneRed:p.tone=="deception"?ToneOrange:ToneNeutral;
+        // Couleur du liseré vue du club dirigé : la joie de la tribune adverse est une mauvaise nouvelle.
+        static string SocialTone(SocialPost p)=>p.kind==SocialReactions.Rival?(p.tone=="joie"?ToneRed:p.tone=="deception"?ToneLime:ToneNeutral):p.tone=="joie"||p.tone=="triomphe"||p.tone=="exploit"?ToneLime:p.tone=="colere"?ToneRed:p.tone=="deception"?ToneOrange:ToneNeutral;
         static string SocialKindTone(string kind)=>kind==SocialReactions.Rival?ToneRed:kind=="journalist"?ToneBlue:kind=="pundit"?ToneViolet:kind=="club"?ToneLime:ToneNeutral;
         // Une publication : qui parle (nom, rôle), de quoi (sujet), le texte. Les noms de joueurs et de clubs du texte ouvrent leur fiche (NameLinks).
         static VisualElement SocialPostCard(VisualElement parent,SocialPost p,bool compact)
@@ -23,7 +24,7 @@ namespace Touchline
         }
         void SocialPage()
         {
-            var s=Scroll(content);s.name="social-workspace";s.AddToClassList("cr-page");var hero=Card(s,"academy-hero");Heading(hero,"Fil d’actualité");
+            var s=Scroll(content);s.name="social-workspace";s.AddToClassList("cr-page");var hero=Card(s,"academy-hero");
             float mood=Career.TribuneMood;Text(hero,SocialFeed.MoodLabel(mood)+" · humeur "+mood.ToString("0")+" / 100","section-title").name="social-mood";
             var bar=new ProgressBar{value=mood,lowValue=0,highValue=100,name="social-mood-bar"};hero.Add(bar);
             Text(hero,"Supporters, journalistes, consultants et tribune adverse réagissent à vos résultats et à vos choix : composition, mentalité, départs, prolongations, déclarations. Comptes entièrement fictifs.","muted");
@@ -36,7 +37,7 @@ namespace Touchline
                 foreach(var p in posts)SocialPostCard(list,p,false);
             }
             // Nouveau filtre : le fil se lit depuis le début (aucune reconstruction de l’écran).
-            strip=TabStrip(s,SocialReactions.Filters.Select(f=>(f.key,f.label+(f.key=="tous"?"":" ("+all.Count(p=>SocialReactions.Matches(p,f.key))+")"),"social-filter-"+f.key)).ToArray(),socialFilter,f=>{Show(f);CancelScrollRestore();s.scrollOffset=Vector2.zero;});
+            strip=TabStrip(s,SocialReactions.Filters.Select(f=>(f.key,f.label,"social-filter-"+f.key)).ToArray(),socialFilter,f=>{Show(f);CancelScrollRestore();s.scrollOffset=Vector2.zero;});
             strip.name="social-filters";s.Add(list);Show(socialFilter);
         }
         // Accueil : les trois dernières publications, une touche ouvre le fil.
