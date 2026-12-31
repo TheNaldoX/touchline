@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.MarketBoardTests.BorrowedPlayerLeftOutIsWarnedThenRecalledInJanuary
+  msg: Expected: 4 But was: 5
+  at: at Touchline.Tests.MarketBoardTests.BorrowedPlayerLeftOutIsWarnedThenRecalledInJanuary () [0x00275] @EditMode/MarketBoardTests.cs:83
