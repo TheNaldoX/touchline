@@ -17,6 +17,7 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 
 ## Accueil, gestes rapides (2026-12-31, Claude)
 - `feat/ux-aujourdhui` : sous une tâche de « À faire aujourd’hui », une touche règle la décision (`Core/Management/TodayDesk.cs`, `TodayQuickRow` dans `Runtime/ManagementDashboard.cs`). Règles existantes appelées telles quelles ; argent engagé : confirmation avec le montant. Film `ui-refonte-aujourdhui-N` (`Editor/CiUiToday.cs`).
+- Lignes « Promesse à tenir » (`TodayOpenPromises`, parole du manager, ouvre Vestiaire > Humeur) et « Mouvement sur le marché » (`TodayMarketMoves`, ouvre Recrutement > Listes > Mouvements par `OpenMarketLists`).
 - Branchements laissés libres : offres, prêts, promesses et contrats de joueurs n’ont pas de geste rapide ; en ajouter un = une entrée dans `TodayQuicks` et `ResolveToday` avec la clé de la tâche (`offers`, `outgoing`, `promises`, `contracts`).
 - Sections « Graphismes du match, phase 2 » et « Immersion, grands moments » déplacées dans `docs/archive/HANDOFF-archive.md` (fichier au-dessus de 20 Ko).
 ## Gestion : listes, prêts (2026-12-31, Claude)
