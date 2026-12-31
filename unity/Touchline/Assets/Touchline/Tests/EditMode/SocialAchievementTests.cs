@@ -45,9 +45,9 @@ namespace Touchline.Tests
         }
         [Test] public void SigningAndTribuneAddPostsWithoutTouchingCareerRng()
         {
-            int n=c.SocialFeedPosts().Count;c.Mail("Secrétariat","Contrat signé","Joueur 9 rejoint votre projet.");
+            int n=c.SocialFeedPosts().Count;c.Mail("Secrétariat","Contrat signé","Joueur 30 rejoint votre projet.");   // joueur d'un autre club : une arrivée (un joueur déjà au club prolonge, voir SocialReactionsTests)
             Assert.AreEqual(n+3,c.SocialFeedPosts().Count);Assert.AreEqual(1,c.AchievementOf(Achievements.Signings).value);
-            Assert.IsTrue(c.SocialFeedPosts().Any(p=>p.topic=="transfert"&&p.text.Contains("Joueur 9")));
+            Assert.IsTrue(c.SocialFeedPosts().Any(p=>p.topic=="transfert"&&p.text.Contains("Joueur 30")));
         }
         [Test] public void MatchesUnlockAchievementsAndNotify()
         {

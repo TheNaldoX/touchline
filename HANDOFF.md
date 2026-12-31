@@ -56,6 +56,10 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 - Seuls ajouts hors lecture : `RecordDeservedSimulated` dans `SimulateFixture` (après le tirage, sans `Roll()`) et `RecordDeservedEngine` dans `RecordDataCenter`. `SeasonSim -- 1 176 --dump` identique avant et après.
 - Les constantes de récupération et d'usure (`Career.RestDayRecovery`, `EstimatedFitnessPerMinute`...) recopient `AdvanceDay` et `RecordMatch` ; le test `RecoveryConstantsMatchADayReallyAdvanced` casse si `AdvanceDay` change.
 
+## Fil d’actualité (2026-12-31, Claude)
+- `feat/ux-fil` : `Core/Social/SocialReactions.cs` (tribune adverse, réactions aux choix), branché dans `SocialAfterMatch` (qui reçoit les lignes de match), `SocialDay` (départs par comparaison de l’effectif de la veille, dossiers de rivalité résolus) et `SocialOnSigning` (prolongation). Écran `Runtime/SocialUI.cs` (filtres, carte de l’accueil), film `ui-refonte-fil-N` (`Editor/CiUiNews.cs`).
+- Marché et promesses : `SocialMarketDay` et `SocialWordDay` lisent `MarketMoves`, `Promises` et `ManagerWord` chaque jour (départ avec destination, transferts du championnat, promesse tenue ou rompue, palier de la parole). Un nouveau type d'événement = une méthode `On...` dans `SocialReactions` et un appel `SocialAdd`.
+
 ## Données de match (2026-12-28, Claude)
 - `feat/data-match`, empilée sur `feat/data-recrutement` (#433). Après-match : vues Tirs, Passes, Chaleur, Momentum (`Runtime/MatchDataUI.cs`, `MatchChartElements.cs`) ; Équipe : réseau dessiné ; Adversaire : carte « Ce que disent les chiffres ». Règles : `Core/DataCenter/MatchInsights.cs`, `OpponentInsights.cs` ; formules et limites : `docs/CENTRE_DONNEES.md` (Lot match). Film `ui-datamatch-N` (`Editor/CiUiMatchData.cs`).
 - `MatchDataCapture.pressure` est le seul ajout à l'observateur (lecture seule) ; `tools/Calibration -- 100 1` identique avant et après.

@@ -8,7 +8,14 @@ namespace Touchline.Core
     // Les publications sont tirees avec un generateur a graine (club + jour + sujet) : le meme match donne le meme fil, et le tirage
     // n'utilise jamais le generateur de la carriere (aucun effet sur les simulations existantes).
     [Serializable] public class SocialPost { public int id,day,likes,shares;public string kind,handle,name,text,tone,topic; }
-    [Serializable] public class SocialState { public int serial,lastTribuneDay=-100;public List<SocialPost> posts=new List<SocialPost>(); }
+    [Serializable] public class SocialState
+    {
+        public int serial,lastTribuneDay=-100;public List<SocialPost> posts=new List<SocialPost>();
+        // Réactions (SocialReactions) : effectif de la veille pour repérer les départs, dernier dossier de rivalité commenté. Absents des anciennes sauvegardes : vides, rien n'est commenté le premier jour.
+        public List<string> squad=new List<string>(),squadNames=new List<string>();public string squadClub,clubName;public int storySeen;
+        // Marché et parole du manager (Core/MarketBoard.cs, Core/Management/PlayerDemands.cs) : dernier jour de marché commenté, dernier jour de promesses résolues commenté, dernier palier de la parole. -1 : rien encore relevé.
+        public int marketDay=-1,promiseSeen=-1;public string wordLabel;
+    }
     public sealed class SocialMatchContext { public string club,opponent,scorer;public int gf,ga;public float strengthGap;public bool home;public float mood=70; }
 
     public static class SocialFeed
@@ -19,7 +26,7 @@ namespace Touchline.Core
         public const int BigMargin=3;                // ecart de buts qui rend un resultat « historique »
         public const float BaseLikes=40f,LikesPerMoodPoint=4f,MaxViralRoll=900f;
         public static readonly string[] Kinds={"fan","journalist","pundit","club"};
-        public static string KindLabel(string kind)=>kind=="fan"?"Supporter":kind=="journalist"?"Journaliste":kind=="pundit"?"Consultant":"Club";
+        public static string KindLabel(string kind)=>kind=="fan"?"Supporter":kind=="journalist"?"Journaliste":kind=="pundit"?"Consultant":kind==SocialReactions.Rival?"Tribune adverse":"Club";
 
         // Comptes inventes (aucune ressemblance voulue avec une personne ou un compte reel).
         static readonly string[][] Fans={
@@ -88,7 +95,7 @@ namespace Touchline.Core
 
         static string Fill(string t,SocialMatchContext c)=>t.Replace("{club}",c.club).Replace("{opp}",c.opponent).Replace("{score}",c.gf+"–"+c.ga).Replace("{scorer}",string.IsNullOrEmpty(c.scorer)?"l’attaquant":c.scorer);
 
-        static SocialPost Make(ref Rng rng,int day,string kind,string[] account,string text,string tone,string topic,float mood)
+        internal static SocialPost Make(ref Rng rng,int day,string kind,string[] account,string text,string tone,string topic,float mood)
         {
             float viral=rng.Float();float likes=BaseLikes+mood*LikesPerMoodPoint*rng.Float()+viral*viral*MaxViralRoll*(kind=="journalist"?1.3f:kind=="club"?1.1f:1f);
             return new SocialPost{day=day,kind=kind,handle=account[0],name=account[1],text=text,tone=tone,topic=topic,likes=(int)likes,shares=(int)(likes*(.04f+.1f*rng.Float()))};
@@ -140,21 +147,25 @@ namespace Touchline.Core
             if(s.posts.Count>SocialFeed.MaxPosts)s.posts.RemoveRange(0,s.posts.Count-SocialFeed.MaxPosts);
         }
         string SocialClubName(Database db,string id)=>db.clubs?.FirstOrDefault(c=>c.id==id)?.name??id;
-        void SocialAfterMatch(Database db,Fixture f,IList<MatchEvent> events)
+        void SocialAfterMatch(Database db,Fixture f,IList<MatchEvent> events,IList<PlayerMatchLine> lines=null)
         {
             if(f==null||f.league=="friendly"||world==null)return;bool home=f.home==club;string opp=home?f.away:f.home;
             string scorer=null;var goal=events?.FirstOrDefault(e=>e.kind=="goal"&&e.side==0);if(goal!=null)scorer=db.Find(goal.player)?.name;
             var c=new SocialMatchContext{club=SocialClubName(db,club),opponent=SocialClubName(db,opp),gf=home?f.hg:f.ag,ga=home?f.ag:f.hg,home=home,scorer=scorer,mood=TribuneMood,strengthGap=Strength(db,club)-Strength(db,opp)};
-            SocialAdd(SocialFeed.AfterMatch(c,life.day));
+            SocialAdd(SocialFeed.AfterMatch(c,life.day));SocialReactionsAfterMatch(db,f,events,lines);
         }
         void SocialOnSigning(string text)
         {
             if(world==null||string.IsNullOrEmpty(text))return;int cut=text.IndexOf(" rejoint",StringComparison.Ordinal);if(cut<=0)return;
-            SocialAdd(SocialFeed.OnSigning(club,text.Substring(0,cut),life.day,TribuneMood));AchievementCount("signings");
+            string name=text.Substring(0,cut);
+            // Un joueur déjà dans l'effectif de la veille prolonge : pas de message de bienvenue.
+            string shown=social!=null&&social.squadClub==club&&!string.IsNullOrEmpty(social.clubName)?social.clubName:club;
+            if(social!=null&&social.squadClub==club&&social.squadNames.Contains(name)){SocialAdd(SocialReactions.OnRenewal(shown,name,life.day,TribuneMood));return;}
+            SocialAdd(SocialFeed.OnSigning(shown,name,life.day,TribuneMood));AchievementCount("signings");
         }
         void SocialDay(Database db)
         {
-            if(world==null||world.managerStatus!="employed")return;var s=Social();
+            if(world==null||world.managerStatus!="employed")return;var s=Social();SocialReactionsDay(db);
             if(life.day-s.lastTribuneDay<SocialFeed.TribuneIntervalDays)return;s.lastTribuneDay=life.day;
             SocialAdd(new[]{SocialFeed.Tribune(SocialClubName(db,club),life.day,TribuneMood)});
         }

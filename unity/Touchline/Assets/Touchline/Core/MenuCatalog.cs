@@ -31,7 +31,7 @@ namespace Touchline.Core
         public static string Label(string id)=>id switch
         {
             "Club"=>"Accueil","Messages"=>"Messages","Recrutement"=>"Mercato","Formation"=>"Centre de formation","Finances"=>"Finances & partenaires",
-            "Coulisses"=>"Zone grise","Staff et délégation"=>"Staff & délégation",_=>id
+            "Coulisses"=>"Zone grise","Staff et délégation"=>"Staff & délégation","Réseaux"=>"Fil d’actualité",_=>id
         };
         // Libellé court de la barre du bas.
         public static string TabLabel(string id)=>id switch{"Club"=>"Accueil","Recrutement"=>"Mercato","Messages"=>"Messages",_=>id};
