@@ -1,0 +1,153 @@
+Préparation : 3 rencontre(s) jouée(s) par le club.
+## plie-menu · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 33 · < 48 dp : 0 · textes 86 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « limite : Trésorerie après engagements »
+   coupé « Comptabilité » x 324–428
+
+plie · menu : 24 entrée(s) pour 28 pages, 1 accès récent(s).
+## plie-menu-recherche · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 0 · textes 69 · < 12 sp : 4 · plus petit texte 11.0 sp · coupés au bord : 1
+   petit texte ×4 [unity-text-element.unity-label 11.0 sp] ex. « limite : Trésorerie après engagements »
+   coupé « Comptabilité » x 324–428
+
+## plie-histoire-records · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Entraîneur » x 355–467
+
+plie · Histoire, records et légendes : contenu 86 %
+## plie-histoire-saisons · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 0 · textes 27 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Entraîneur » x 355–467
+
+ERREUR étape 19 : plie : aucun résultat affiché
+ERREUR étape 21 : plie : toucher un résultat n'ouvre aucune fiche
+plie · Accueil : 0 nom(s) touchable(s), 9 dans une ligne à action
+plie · Messages : 0 nom(s) touchable(s), 1 dans une ligne à action ; tient sans défiler
+plie · Calendrier : 0 nom(s) touchable(s), 9 dans une ligne à action
+plie · Presse : 2 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Réseaux : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Effectif : 9 nom(s) touchable(s), 0 dans une ligne à action
+plie · Tactique : 2 nom(s) touchable(s), 13 dans une ligne à action
+plie · Vestiaire : 6 nom(s) touchable(s), 0 dans une ligne à action
+plie · Staff & délégation : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Centre de formation : 7 nom(s) touchable(s), 0 dans une ligne à action
+plie · Santé : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Équipes : 10 nom(s) touchable(s), 0 dans une ligne à action
+plie · Statistiques : 0 nom(s) touchable(s), 0 dans une ligne à action
+plie · Données : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Mercato : 0 nom(s) touchable(s), 8 dans une ligne à action
+plie · Fins de contrat : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Finances & partenaires : 0 nom(s) touchable(s), 0 dans une ligne à action
+plie · Direction : 0 nom(s) touchable(s), 0 dans une ligne à action
+plie · Infrastructures : 0 nom(s) touchable(s), 0 dans une ligne à action
+plie · Vie du match : 6 nom(s) touchable(s), 0 dans une ligne à action
+plie · Sélection : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Histoire du club : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Carrière : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Succès : 0 nom(s) touchable(s), 0 dans une ligne à action
+plie · Zone grise : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+plie · Réglages : 1 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+## plie-fenetre-reconstruite · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 22 · < 48 dp : 0 · textes 69 · < 12 sp : 1 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-label 11.0 sp] ex. « Dernier résultat : La préparation commence »
+
+## deplie-menu · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 34 · < 48 dp : 7 · textes 93 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit bouton ×1 « Menu principal » 141×45 dp
+   petit texte ×3 [unity-text-element.unity-label 10.1 sp] ex. « 20/04 »
+   petit texte ×4 [unity-text-element.unity-label 11.1 sp] ex. « limite : Trésorerie après engagements »
+
+deplie · menu : 22 entrée(s) pour 28 pages, 4 accès récent(s).
+## deplie-menu-recherche · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 21 · < 48 dp : 7 · textes 78 · < 12 sp : 7 · plus petit texte 10.1 sp · coupés au bord : 0
+   petit bouton ×1 « Budget » 81×47 dp
+   petit bouton ×1 « Billetterie » 98×47 dp
+   petit bouton ×1 « Partenaires » 112×47 dp
+   petit bouton ×1 « Groupe » 83×47 dp
+   petit bouton ×1 « Comptabilité » 122×47 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit bouton ×1 « Menu principal » 141×45 dp
+   petit texte ×3 [unity-text-element.unity-label 10.1 sp] ex. « 20/04 »
+   petit texte ×4 [unity-text-element.unity-label 11.1 sp] ex. « limite : Trésorerie après engagements »
+
+## deplie-histoire-records · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 0 · textes 40 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · Histoire, records et légendes : contenu 90 %
+## deplie-histoire-saisons · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 15 · < 48 dp : 0 · textes 29 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+ERREUR étape 154 : deplie : aucun résultat affiché
+ERREUR étape 156 : deplie : toucher un résultat n'ouvre aucune fiche
+deplie · Accueil : 0 nom(s) touchable(s), 9 dans une ligne à action
+deplie · Messages : 0 nom(s) touchable(s), 1 dans une ligne à action ; tient sans défiler
+deplie · Calendrier : 0 nom(s) touchable(s), 8 dans une ligne à action
+deplie · Presse : 2 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Réseaux : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+deplie · Effectif : 8 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Tactique : 2 nom(s) touchable(s), 13 dans une ligne à action
+deplie · Vestiaire : 6 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Staff & délégation : 0 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Centre de formation : 6 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Santé : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+deplie · Équipes : 8 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Statistiques : 0 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Données : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+deplie · Mercato : 2 nom(s) touchable(s), 8 dans une ligne à action
+deplie · Fins de contrat : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+deplie · Finances & partenaires : 0 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Direction : 0 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Infrastructures : 0 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Vie du match : 6 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Sélection : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+deplie · Histoire du club : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+deplie · Carrière : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+deplie · Succès : 0 nom(s) touchable(s), 0 dans une ligne à action
+deplie · Zone grise : 0 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+deplie · Réglages : 1 nom(s) touchable(s), 0 dans une ligne à action ; tient sans défiler
+## deplie-fenetre-reconstruite · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 30 · < 48 dp : 14 · textes 65 · < 12 sp : 1 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 216×45 dp
+   petit bouton ×1 « Préparer le match » 132×45 dp
+   petit bouton ×1 « Préparer la tactique » 162×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 186×44 dp
+   petit bouton ×1 « #manager-standing-176 » 362×45 dp
+   petit bouton ×1 « #manager-standing-180 » 362×45 dp
+   petit bouton ×1 « #manager-standing-174 » 362×45 dp
+   petit bouton ×1 « #manager-standing-160 » 362×45 dp
+   petit bouton ×1 « #manager-standing-166 » 362×45 dp
+   petit bouton ×1 « Classement complet » 354×44 dp
+   petit bouton ×1 « Calendrier » 78×44 dp
+   petit bouton ×1 « Finances » 69×45 dp
+   petit bouton ×1 « Ouvrir » 52×45 dp
+   petit bouton ×1 « Fermer » 86×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+
+## paysage-menu · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 32 · < 48 dp : 0 · textes 67 · < 12 sp : 61 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit texte ×21 [unity-text-element.unity-button 11.3 sp] ex. « Budget »
+   petit texte ×1 [unity-text-element.unity-button 9.8 sp] ex. « Signaler un problème »
+   petit texte ×7 [unity-text-element.unity-label 10.5 sp] ex. « +212 491 € »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Ce que vous pouvez engager »
+   petit texte ×4 [unity-text-element.unity-label 8.3 sp] ex. « limite : Trésorerie après engagements »
+   petit texte ×19 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 9.8 sp] ex. « Partenariat (2) »
+
+paysage · menu : 22 entrée(s) pour 28 pages, 4 accès récent(s).
+## paysage-menu-recherche · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 21 · < 48 dp : 0 · textes 55 · < 12 sp : 48 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit texte ×10 [unity-text-element.unity-button 11.3 sp] ex. « Budget »
+   petit texte ×1 [unity-text-element.unity-button 9.8 sp] ex. « Signaler un problème »
+   petit texte ×7 [unity-text-element.unity-label 10.5 sp] ex. « +212 491 € »
+   petit texte ×2 [unity-text-element.unity-label 11.3 sp] ex. « Ce que vous pouvez engager »
+   petit texte ×4 [unity-text-element.unity-label 8.3 sp] ex. « limite : Trésorerie après engagements »
+   petit texte ×17 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×7 [unity-text-element.unity-label 9.8 sp] ex. « Partenariat (2) »
+
+34 contrôle(s) de position, 0 échec(s).

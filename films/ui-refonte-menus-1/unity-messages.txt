@@ -1,0 +1,38 @@
+Exception: ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+System.Collections.Generic.List`1[T].get_Item (System.Int32 index) (at <1d26c8856bcb48938402e0be7f5cc174>:0)
+UnityEditor.Search.SearchDatabase+<EnumerateAll>d__83.MoveNext () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:453)
+System.Linq.Enumerable.TryGetFirst[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Boolean& found) (at <33953ffc026d46eb8cea4e584475e250>:0)
+System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) (at <33953ffc026d46eb8cea4e584475e250>:0)
+UnityEditor.Search.SearchDatabase.GetDefaultSearchDatabase () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/Indexing/SearchDatabase.cs:428)
+UnityEditor.Search.SearchInit.IndexationOnStartup () (at /home/bokken/build/output/unity/unity/Modules/QuickSearch/Editor/SearchInit.cs:109)
+UnityEditor.EditorApplication.Internal_CallDelayFunctions () (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:407)
+
+Exception: Exception: plie : aucun résultat affiché
+Touchline.Editor.CiUiScreens+<>c__DisplayClass83_2.<BuildMenusSteps>b__23 () (at Assets/Touchline/Editor/CiUiMenus.cs:65)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1282)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1283)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: plie : toucher un résultat n'ouvre aucune fiche
+Touchline.Editor.CiUiScreens+<>c__DisplayClass83_2.<BuildMenusSteps>b__25 () (at Assets/Touchline/Editor/CiUiMenus.cs:68)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1282)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1283)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie : aucun résultat affiché
+Touchline.Editor.CiUiScreens+<>c__DisplayClass83_2.<BuildMenusSteps>b__23 () (at Assets/Touchline/Editor/CiUiMenus.cs:65)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1282)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1283)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+
+Exception: Exception: deplie : toucher un résultat n'ouvre aucune fiche
+Touchline.Editor.CiUiScreens+<>c__DisplayClass83_2.<BuildMenusSteps>b__25 () (at Assets/Touchline/Editor/CiUiMenus.cs:68)
+Touchline.Editor.CiUiScreens.Tick () (at Assets/Touchline/Editor/CiUiScreens.cs:1282)
+UnityEngine.Debug:LogException(Exception)
+Touchline.Editor.CiUiScreens:Tick() (at Assets/Touchline/Editor/CiUiScreens.cs:1283)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions() (at /home/bokken/build/output/unity/unity/Editor/Mono/EditorApplication.cs:392)
+

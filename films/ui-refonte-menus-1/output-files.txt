@@ -1,0 +1,19 @@
+total 3128
+drwxr-xr-x 2 root root   4096 Dec 31 01:16 .
+drwxr-xr-x 3 root root   4096 Dec 31 00:19 ..
+-rw-r--r-- 1 root root  11450 Dec 31 01:16 audit-progress.txt
+-rw-r--r-- 1 root root  11584 Dec 31 01:16 audit.txt
+-rw-r--r-- 1 root root 230456 Dec 31 01:14 deplie-fenetre-reconstruite.png
+-rw-r--r-- 1 root root 370573 Dec 31 00:52 deplie-histoire-records.png
+-rw-r--r-- 1 root root 283554 Dec 31 00:52 deplie-histoire-saisons.png
+-rw-r--r-- 1 root root 350212 Dec 31 00:51 deplie-menu-recherche.png
+-rw-r--r-- 1 root root 276965 Dec 31 00:50 deplie-menu.png
+-rw-r--r-- 1 root root 175622 Dec 31 01:16 paysage-menu-recherche.png
+-rw-r--r-- 1 root root 198563 Dec 31 01:15 paysage-menu.png
+-rw-r--r-- 1 root root 217958 Dec 31 00:47 plie-fenetre-reconstruite.png
+-rw-r--r-- 1 root root 302426 Dec 31 00:21 plie-histoire-records.png
+-rw-r--r-- 1 root root 221737 Dec 31 00:22 plie-histoire-saisons.png
+-rw-r--r-- 1 root root 272907 Dec 31 00:21 plie-menu-recherche.png
+-rw-r--r-- 1 root root 209714 Dec 31 00:20 plie-menu.png
+-rw-r--r-- 1 root root  22476 Dec 31 01:16 progress.txt
+-rw-r--r-- 1 root root   3328 Dec 31 01:16 unity-messages.txt
