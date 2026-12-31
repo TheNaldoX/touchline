@@ -13,6 +13,7 @@ namespace Touchline
     {
         const string MarketListMoves="Mouvements",MarketListMine="Mes prêts";
         const int MarketListPage=40;       // lignes affichées avant « Afficher plus »
+        const float MarketListButtonHeight=52;   // boutons pleine largeur de bas de liste (cible tactile d'au moins 48)
         string marketListView=MarketBoardFilter.Sales,marketMoveScope=MarketBoardFilter.All,marketMoveKind=MarketBoardFilter.All;
         int marketListLimit=MarketListPage;
         readonly MarketBoardFilter marketListFilter=new MarketBoardFilter();
@@ -51,7 +52,7 @@ namespace Touchline
                     var copy=item.Q(className:"tl-item-copy");
                     if(copy!=null){var line=Text(copy,(loans?r.terms+" · ":"")+r.reason,"tl-row-sub");line.pickingMode=PickingMode.Ignore;line.style.whiteSpace=WhiteSpace.Normal;}
                 }
-                if(total>rows.Count)Button(body,"Afficher "+Math.Min(MarketListPage,total-rows.Count)+" joueurs de plus",()=>{marketListLimit+=MarketListPage;Fill();}).name="market-lists-more";
+                if(total>rows.Count){var wide=Button(body,"Afficher "+Math.Min(MarketListPage,total-rows.Count)+" joueurs de plus",()=>{marketListLimit+=MarketListPage;Fill();});wide.name="market-lists-more";wide.style.minHeight=MarketListButtonHeight;}
             }
             IVisualElementScheduledItem pending=null;
             field.RegisterValueChangedCallback(e=>{marketListFilter.search=e.newValue;marketListLimit=MarketListPage;pending?.Pause();pending=field.schedule.Execute(Fill).StartingIn(120);});
@@ -128,7 +129,7 @@ namespace Touchline
                     string detail=ClubName(m.from)+" → "+ClubName(m.to)+(m.loan?" · prêt jusqu’au "+Core.Career.Epoch.AddDays(m.until).ToString("dd MMM yyyy",French):m.day>0?" · "+Core.Career.Epoch.AddDays(m.day).ToString("dd MMM",French):"");
                     ListItem(body,m.name,detail,()=>PlayerProfile(id),m.mine?ToneBlue:m.loan?ToneViolet:ToneLime,null,m.loan?"Prêt":m.fee>0?Money(m.fee):"Libre",m.loan?ToneViolet:ToneLime,"market-move-"+id);
                 }
-                if(total>moves.Count)Button(body,"Afficher "+Math.Min(MarketListPage,total-moves.Count)+" mouvements de plus",()=>{marketListLimit+=MarketListPage;Fill();}).name="market-moves-more";
+                if(total>moves.Count){var wide=Button(body,"Afficher "+Math.Min(MarketListPage,total-moves.Count)+" mouvements de plus",()=>{marketListLimit+=MarketListPage;Fill();});wide.name="market-moves-more";wide.style.minHeight=MarketListButtonHeight;}
             }
             scope.RegisterValueChangedCallback(e=>{marketMoveScope=e.newValue;marketListLimit=MarketListPage;Fill();});
             kind.RegisterValueChangedCallback(e=>{marketMoveKind=e.newValue;marketListLimit=MarketListPage;Fill();});Fill();
@@ -167,7 +168,7 @@ namespace Touchline
                 foreach(var s in advice){var p=Database.Find(s.player);if(p==null)continue;string id=p.id;bool loan=s.loan;
                     ListItem(adviceCard,p.name,(loan?"Prêt":"Transfert · "+Money(s.asking))+" · "+s.reasonLabel,()=>Confirm((loan?"Proposer en prêt ":"Mettre en vente ")+p.name+" ?",loan?"Les clubs d’accueil adaptés feront une demande pendant le mercato.":"Prix demandé : "+Money(s.asking)+". Les offres arrivent pendant le mercato.",()=>RunDecision(()=>Career.ListMyPlayer(Database,id,loan))),ToneOrange,null,loan?"Prêter":"Vendre",ToneLime,"market-mine-advice-"+id);}
             }
-            Button(parent,"Offres et accords à signer : Dossiers",()=>SwitchRecruitTab(RecruitmentViews.Negotiations)).name="market-mine-dossiers";
+            {var wide=Button(parent,"Offres et accords à signer : Dossiers",()=>SwitchRecruitTab(RecruitmentViews.Negotiations));wide.name="market-mine-dossiers";wide.style.minHeight=MarketListButtonHeight;}
         }
     }
 }
