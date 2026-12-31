@@ -7,7 +7,7 @@ namespace Touchline.Core
     // Vitrine des trophées : palmarès réel du club avant la carrière (Wikidata, CC0, collecté par la CI :
     // tools/OpenData/fetch_club_honours.py, fichier Resources/Data/club-honours.txt) et titres gagnés en carrière
     // (world.honours), réunis par compétition. Rien n'est inventé : un club ou une saison absents du fichier restent absents.
-    public enum TrophyKind { League, Cup, SuperCup, Continental, World }
+    public enum TrophyKind { League, Cup, SuperCup, Continental, World, LowerLeague }
     public sealed class RealHonour { public string club,competition,name,english;public string[] seasons; }
     public sealed class CabinetTrophy
     {
@@ -54,15 +54,17 @@ namespace Touchline.Core
             string s=OpenDataImporter.Norm(name)+" "+OpenDataImporter.Norm(english);
             if(Has(s,"intercontinentale","intercontinental","mondial","mondiale","world","monde"))return TrophyKind.World;
             if(Has(s,"supercoupe","supercup","supercopa","supercoppa","supertaca","superpokal","superpuchar","trophee","shield","super")&&!Has(s,"superliga","superligaen","superettan","superleague","lig","league","liga","ligue"))return TrophyKind.SuperCup;
-            if(Has(s,"champions","uefa","europa","conference","libertadores","sudamericana","concacaf","afc","caf","ofc","coupes","europe","europeens","european","intertoto","foires","fairs"))return TrophyKind.Continental;
+            if(Has(s,"champions","uefa","europa","conference","libertadores","sudamericana","concacaf","afc","caf","ofc","coupes","europe","europeens","european","intertoto","foires","fairs","latine","latin","mitropa","mercosur","merconorte","conmebol","recopa","interamericana"))return TrophyKind.Continental;
             if(Has(s,"coupe","cup","copa","coppa","pokal","taca","beker","puchar","kupa","kupasi","cupa","pohar","kup","trophy","challenge"))return TrophyKind.Cup;
+            if(Has(s,"deuxieme","troisieme","quatrieme","cinquieme","second","third","fourth","segunda","eerste")||s.Contains("ligue 2")||s.Contains("serie b")||s.Contains("serie c")||s.Contains("serie d")
+                ||s.Contains("2 bundesliga")||s.Contains("league one")||s.Contains("league two")||s.Contains("efl championship"))return TrophyKind.LowerLeague;
             return TrophyKind.League;
         }
         public static TrophyKind KindOfCompetitionId(string id)=>id=="ucl"||id=="uel"||id=="uecl"?TrophyKind.Continental:id!=null&&id.StartsWith("cup-",StringComparison.Ordinal)?TrophyKind.Cup:TrophyKind.League;
 
         // Vitrine d'un club : un trophée par compétition. Un titre de carrière rejoint la ligne réelle de même nom (français ou anglais) ;
         // sinon il ouvre sa propre ligne. Une saison réelle qui recouvre une saison de carrière (base plus récente que la sauvegarde) est ignorée.
-        public static List<CabinetTrophy> Cabinet(IEnumerable<RealHonour> real,IEnumerable<TrophyLine> career,Func<string,string> competitionName,int careerStartYear)
+        public static List<CabinetTrophy> Cabinet(IEnumerable<RealHonour> real,IEnumerable<TrophyLine> career,Func<string,string> competitionName,int careerStartYear,Func<string,TrophyKind> kindOfCompetition=null)
         {
             var byKey=new Dictionary<string,CabinetTrophy>();var list=new List<CabinetTrophy>();
             foreach(var h in real??Enumerable.Empty<RealHonour>()){
@@ -73,15 +75,15 @@ namespace Touchline.Core
             }
             foreach(var line in career??Enumerable.Empty<TrophyLine>()){
                 if(line.years.Count==0)continue;string name=competitionName(line.competition);string key=Key(name);
-                if(!byKey.TryGetValue(key,out var t)){t=new CabinetTrophy{name=name,kind=KindOfCompetitionId(line.competition)};list.Add(t);byKey[key]=t;}
+                if(!byKey.TryGetValue(key,out var t)){t=new CabinetTrophy{name=name,kind=kindOfCompetition!=null?kindOfCompetition(line.competition):KindOfCompetitionId(line.competition)};list.Add(t);byKey[key]=t;}
                 foreach(int y in line.years)if(!t.career.Contains(y))t.career.Add(y);
             }
             foreach(var t in list){t.real=t.real.OrderByDescending(FirstYear).ToList();t.career.Sort((a,b)=>b.CompareTo(a));}
             return list.OrderBy(t=>KindRank(t.kind)).ThenByDescending(t=>t.Count).ThenByDescending(t=>t.LastYear).ThenBy(t=>t.name,StringComparer.Ordinal).ToList();
         }
-        // Ordre des étagères : championnats, coupes nationales, supercoupes, coupes continentales, titres mondiaux.
-        public static int KindRank(TrophyKind kind)=>kind==TrophyKind.League?0:kind==TrophyKind.Cup?1:kind==TrophyKind.SuperCup?2:kind==TrophyKind.Continental?3:4;
-        public static string KindLabel(TrophyKind kind)=>kind==TrophyKind.League?"Championnats":kind==TrophyKind.Cup?"Coupes nationales":kind==TrophyKind.SuperCup?"Supercoupes":kind==TrophyKind.Continental?"Coupes continentales":"Titres mondiaux";
+        // Ordre des étagères : championnats, coupes nationales, supercoupes, coupes continentales, titres mondiaux, divisions inférieures.
+        public static int KindRank(TrophyKind kind)=>kind==TrophyKind.League?0:kind==TrophyKind.Cup?1:kind==TrophyKind.SuperCup?2:kind==TrophyKind.Continental?3:kind==TrophyKind.World?4:5;
+        public static string KindLabel(TrophyKind kind)=>kind==TrophyKind.League?"Championnats":kind==TrophyKind.Cup?"Coupes nationales":kind==TrophyKind.SuperCup?"Supercoupes":kind==TrophyKind.Continental?"Coupes continentales":kind==TrophyKind.World?"Titres mondiaux":"Divisions inférieures";
         // Résumé d'une ligne : dernières saisons d'abord, celles de la carrière en tête.
         public static string SeasonsText(CabinetTrophy t,int max)
         {

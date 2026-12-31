@@ -29,6 +29,13 @@ namespace Touchline.Tests
             Assert.AreEqual(1,cabinet.Count(t=>t.name=="cup-ligue"),"un titre sans ligne réelle ouvre la sienne");
             Assert.AreEqual(4,cabinet.Count);Assert.AreEqual("2027-28 · 2026-27 · 2009-10 · +2",ClubHonours.SeasonsText(league,3));
         }
+        [Test] public void ALowerDivisionTitleJoinsItsRealLineOnTheLastShelf()
+        {
+            var real=new[]{new RealHonour{club="1",competition="Q2",name="championnat de France de football de deuxième division",english="Ligue 2",seasons=new[]{"1994-95"}},
+                new RealHonour{club="1",competition="Q1",name="championnat de France de football",english="Ligue 1",seasons=new[]{"2009-10"}}};
+            var cabinet=ClubHonours.Cabinet(real,new List<TrophyLine>{new TrophyLine{competition="fra.2",years={2027}}},id=>id=="fra.2"?"Ligue 2":id,2026,id=>TrophyKind.LowerLeague);
+            Assert.AreEqual(2,cabinet.Count);Assert.AreEqual(TrophyKind.League,cabinet[0].kind);Assert.AreEqual(TrophyKind.LowerLeague,cabinet[1].kind);Assert.AreEqual(2,cabinet[1].Count);
+        }
         [Test] public void WithoutRealDataTheCabinetStillShowsCareerTitles()
         {
             var cabinet=ClubHonours.Cabinet(null,new List<TrophyLine>{new TrophyLine{competition="cup-fra",years={2030}}},Name,2026);
@@ -51,6 +58,8 @@ namespace Touchline.Tests
             Assert.AreEqual(TrophyKind.Continental,ClubHonours.KindOf("Ligue Europa","UEFA Europa League"));
             Assert.AreEqual(TrophyKind.Continental,ClubHonours.KindOf("Coupe des clubs champions européens","European Cup"));
             Assert.AreEqual(TrophyKind.World,ClubHonours.KindOf("Coupe intercontinentale","Intercontinental Cup"));
+            Assert.AreEqual(TrophyKind.LowerLeague,ClubHonours.KindOf("championnat de France de football de deuxième division","Ligue 2"));Assert.AreEqual(TrophyKind.LowerLeague,ClubHonours.KindOf("Football League Second Division","Football League Second Division"));
+            Assert.AreEqual(TrophyKind.League,ClubHonours.KindOf("Football League First Division","Football League First Division"));Assert.AreEqual(TrophyKind.Cup,ClubHonours.KindOf("Coupe de la Major League Soccer","MLS Cup"));
             Assert.AreEqual(TrophyKind.Continental,ClubHonours.KindOfCompetitionId("uel"));Assert.AreEqual(TrophyKind.Cup,ClubHonours.KindOfCompetitionId("cup-eng"));Assert.AreEqual(TrophyKind.League,ClubHonours.KindOfCompetitionId("eng.1"));
             Assert.AreEqual(ClubHonours.Key("Ligue des champions"),ClubHonours.Key("UEFA Champions League"));Assert.AreEqual(ClubHonours.Key("LaLiga"),ClubHonours.Key("La Liga"));
         }

@@ -106,6 +106,7 @@ namespace Touchline.Editor
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotG",StringComparison.Ordinal))return BuildFormationSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scroll-refonte",StringComparison.Ordinal))return BuildScrollKeeperSteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotF",StringComparison.Ordinal))return BuildLockerSteps();
+            if(Path.GetFileName(Output).StartsWith("ui-refonte-trophees",StringComparison.Ordinal))return BuildTrophySteps();
             if(Path.GetFileName(Output).StartsWith("ui-refonte-lotH",StringComparison.Ordinal))return BuildDataLotSteps();
             if(Path.GetFileName(Output).StartsWith("ui-scout",StringComparison.Ordinal)&&!Path.GetFileName(Output).StartsWith("ui-scout-snapshot-",StringComparison.Ordinal))return BuildScoutSteps();
             if(Path.GetFileName(Output).StartsWith("ui-marche",StringComparison.Ordinal))return BuildMarketSteps();

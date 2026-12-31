@@ -12,12 +12,13 @@ namespace Touchline
     {
         static readonly Color Gold=new Color(.93f,.76f,.36f),GoldDark=new Color(.62f,.45f,.14f),GoldLight=new Color(1f,.93f,.68f),
             Silver=new Color(.80f,.84f,.90f),SilverDark=new Color(.45f,.50f,.60f),SilverLight=new Color(.96f,.97f,1f),
+Bronze=new Color(.80f,.52f,.30f),BronzeDark=new Color(.50f,.30f,.15f),BronzeLight=new Color(.96f,.74f,.52f),
             Plinth=new Color(.13f,.17f,.29f),PlinthEdge=new Color(.24f,.31f,.50f),Lime=new Color(.776f,.957f,.196f);
-        readonly TrophyKind kind;readonly bool career,silver;
-        // career : au moins un titre gagné sous la direction du joueur (liseré citron) ; silver : métal argenté (supercoupes, pour varier l'étagère).
+        readonly TrophyKind kind;readonly bool career,silver,bronze;
+        // career : au moins un titre gagné sous la direction du joueur (plaque citron) ; argent pour les supercoupes, bronze pour les divisions inférieures.
         public TrophyElement(TrophyKind kind,bool career)
         {
-            this.kind=kind;this.career=career;silver=kind==TrophyKind.SuperCup;pickingMode=PickingMode.Ignore;AddToClassList("trophy-art");generateVisualContent+=Draw;
+            this.kind=kind;this.career=career;silver=kind==TrophyKind.SuperCup;bronze=kind==TrophyKind.LowerLeague;pickingMode=PickingMode.Ignore;AddToClassList("trophy-art");generateVisualContent+=Draw;
         }
         float scale;Vector2 origin;
         Vector2 P(float x,float y)=>origin+new Vector2(x,y)*scale;
@@ -33,12 +34,12 @@ namespace Touchline
         {
             var r=contentRect;if(r.width<=0||r.height<=0)return;var p=ctx.painter2D;
             scale=Mathf.Min(r.width/100f,r.height/120f);origin=new Vector2(r.center.x-50*scale,r.yMax-120*scale);
-            Color body=silver?Silver:Gold,dark=silver?SilverDark:GoldDark,light=silver?SilverLight:GoldLight;
+            Color body=silver?Silver:bronze?Bronze:Gold,dark=silver?SilverDark:bronze?BronzeDark:GoldDark,light=silver?SilverLight:bronze?BronzeLight:GoldLight;
             // Socle commun, avec sa plaque (citron si un titre a été gagné en carrière).
             Poly(p,Plinth,P(24,104),P(76,104),P(80,118),P(20,118));Poly(p,PlinthEdge,P(24,104),P(76,104),P(77,107),P(23,107));
             Poly(p,career?Lime:dark,P(38,110),P(62,110),P(62,115),P(38,115));
             switch(kind){
-                case TrophyKind.League:   // bouclier
+                case TrophyKind.League:case TrophyKind.LowerLeague:   // bouclier
                     p.fillColor=dark;p.BeginPath();p.MoveTo(P(18,10));p.LineTo(P(82,10));p.LineTo(P(82,50));p.QuadraticCurveTo(P(82,86),P(50,102));p.QuadraticCurveTo(P(18,86),P(18,50));p.ClosePath();p.Fill();
                     p.fillColor=body;p.BeginPath();p.MoveTo(P(23,15));p.LineTo(P(77,15));p.LineTo(P(77,50));p.QuadraticCurveTo(P(77,82),P(50,96));p.QuadraticCurveTo(P(23,82),P(23,50));p.ClosePath();p.Fill();
                     p.fillColor=light;p.BeginPath();p.MoveTo(P(23,15));p.LineTo(P(50,15));p.LineTo(P(50,96));p.QuadraticCurveTo(P(23,82),P(23,50));p.ClosePath();p.Fill();
@@ -82,7 +83,8 @@ namespace Touchline
             realHonours??=ClubHonours.Parse(Resources.Load<TextAsset>(ClubHonours.ResourcePath)?.text);
             return realHonours.TryGetValue(club??"",out var list)?list:null;
         }
-        List<CabinetTrophy> TrophyCabinet(string club,List<TrophyLine> room)=>ClubHonours.Cabinet(RealHonoursOf(club),room,id=>Career.CompetitionName(Database,id),ClubHonours.CareerStartYear);
+        List<CabinetTrophy> TrophyCabinet(string club,List<TrophyLine> room)=>ClubHonours.Cabinet(RealHonoursOf(club),room,id=>Career.CompetitionName(Database,id),ClubHonours.CareerStartYear,
+            id=>(Database.leagues?.FirstOrDefault(l=>l.id==id)?.tier??1)>1?TrophyKind.LowerLeague:ClubHonours.KindOfCompetitionId(id));
         VisualElement TrophyShowcase(VisualElement parent,List<CabinetTrophy> cabinet)
         {
             var card=SectionCard(parent,"Vitrine des trophées",name:"story-trophies");card.AddToClassList("trophy-cabinet");
