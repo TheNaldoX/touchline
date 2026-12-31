@@ -43,7 +43,7 @@ namespace Touchline.Editor
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",size);Resize(width,height);Call("Navigate","Club");});Shot("decisions");
                 if(tag=="plie"){
                     // Liste descendue : le geste ne doit pas la faire remonter.
-                    list.Add(()=>{var s=Root.Q<ScrollView>("manager-dashboard");var row=Root.Q("manager-quick-story");if(s==null||row==null)throw new Exception("Dossier de vestiaire absent de l'accueil");s.ScrollTo(row);});
+                    list.Add(()=>{var s=Root.Q<ScrollView>("manager-dashboard");var row=Root.Q("manager-quick-story");if(s==null||row==null)throw new Exception("Dossier de vestiaire absent de l'accueil");float max=Mathf.Max(0,s.contentContainer.layout.height-s.contentViewport.layout.height);s.scrollOffset=new Vector2(0,Mathf.Min(260,max));});   // liste descendue pour de bon : le geste se trouve encore dans la partie affichée
                     list.Add(()=>{kept=Root.Q<ScrollView>("manager-dashboard").scrollOffset.y;Capture(tag+"-avant-geste");Click("manager-quick-story-soften");});
                     list.Add(()=>{});
                     list.Add(()=>{var c=App.Career;if(c.OpenStories().Any())throw new Exception("Le dossier de vestiaire est resté ouvert après le geste rapide");
