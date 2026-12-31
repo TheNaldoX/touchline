@@ -19,6 +19,12 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 - `feat/gestion-prets` : Recrutement > Listes (`Runtime/MarketListsUI.cs`, règles `Core/MarketBoard.cs`), clause de temps de jeu et rappels (`Core/LoanClauses.cs`), détail et mesures dans `docs/IA_TRANSFERTS.md` section 5. Film `ui-refonte-listes-N` (`Editor/CiUiLists.cs`).
 - Branchements : `RecruitmentViews.Lists` (5e onglet de Recrutement), `TransferListDay` appelle `LoanClauseDay`, `SignTransfer` appelle `ApplyListedLoanClauses`, la réponse à une offre plafonne l'indemnité au prix de la liste. Point d'entrée pour un autre écran : `OpenMarketLists(vue)`.
 - Piège : `ListingContext` est mis en cache pour la journée ; un test qui change les effectifs le même jour doit repartir d'une carrière neuve.
+## Gestion : personnalités (2026-12-31, Claude)
+- `feat/gestion-personnalites` : demandes des joueurs, promesses de titulaire et de départ, parole du manager dans `Core/Management/PlayerDemands.cs` et `Promises.cs` ; règles et mesures dans `docs/MANAGEMENT_DEPTH.md`. Les demandes sont des `StoryEvent` (`DemandRules`) : la boîte de réception affiche leurs réponses sans code d'interface. Contrôle : `tools/SeasonSim -- 3 <club> --manager --demands promise|explain|refuse|ignore`.
+- Piège : une demande n'est ouverte que si aucune plainte ni demande n'attend de réponse et qu'aucune n'a moins de 28 jours.
+## Gestion : défis (2026-12-31, Claude)
+- `feat/gestion-defis` : quatre scénarios de plus dans `Core/ClubDepth/Challenges.cs` (finances, Europe, coupe nationale, austérité), règles dans `docs/CLUB_DEPTH.md`. L'écran de lancement lit `Challenges.All` : aucun code d'interface. Contrôle : `tools/SeasonSim -- 2 <club> --challenge finance|wages`.
+- Non vérifié : une partie jouée à la main ; le défi Europe n'a pas de sens dans un championnat sans place européenne (dit dans ses règles, non bloqué).
 
 ## Gestion : échanges (2026-12-31, Claude)
 - `feat/gestion-echanges` (empilée sur `feat/gestion-prets`) : `Core/PlayerExchange.cs` (complément, offre avec échange des clubs de l'IA, échange entre clubs de l'IA), liste « Joueur proposé en échange » dans `ProfessionalUI.TransferDialog`, carte d'échange dans `RecruitmentWorkspaceUI.SaleNegotiationDialog`. Détail : `docs/IA_TRANSFERTS.md` section 6. Tests `ExchangeMarketTests`.
