@@ -11,9 +11,10 @@ namespace Touchline
     // résultats, feuille de match, transferts, messagerie, statistiques, notes, formation, recrutement, histoire du club).
     // Un seul gestionnaire de toucher à la racine : il fonctionne aussi pour les listes virtualisées, sans câblage écran par écran.
     // Les boutons, champs de saisie et gestes déjà traités (la navigation a changé pendant le toucher) sont laissés tranquilles.
+    // Une ligne de liste sans action (ListItem sans geste : résultat, palmarès, archive) n'est pas un bouton pour cette règle : ses noms ouvrent leur fiche.
     public sealed partial class TouchlineApp
     {
-        public const string NameLinkClass="name-link";
+        public const string NameLinkClass="name-link",StaticRowClass="tl-item-static";
         int navigationSerial,serialAtClick;
         PlayerData[] linkedPlayers;Dictionary<string,string> playerByName;
         ClubData[] linkedClubs;Dictionary<string,string> clubByName;
@@ -28,7 +29,7 @@ namespace Touchline
         static bool InsideControl(VisualElement element,VisualElement stop)
         {
             for(var v=element;v!=null&&v!=stop;v=v.parent)
-                if(v is Button||v is TextField||v is DropdownField||v is Toggle||v is Slider||v is NumberField||v is Foldout||v.ClassListContains("no-name-link"))return true;
+                if(v is Button&&!v.ClassListContains(StaticRowClass)||v is TextField||v is DropdownField||v is Toggle||v is Slider||v is NumberField||v is Foldout||v.ClassListContains("no-name-link"))return true;
             return false;
         }
         void IndexNames()

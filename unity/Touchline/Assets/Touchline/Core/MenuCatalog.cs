@@ -23,6 +23,10 @@ namespace Touchline.Core
         // Rail (déplié, paysage) : une touche pour les écrans du quotidien, « Plus » pour tout le reste et la recherche.
         public static readonly string[] RailTabs={"Club","Messages","Effectif","Tactique","Match","Recrutement",More};
         public static IEnumerable<string> AllPages=>Groups.SelectMany(g=>g.items);
+        // Menu complet : une page déjà présente dans la barre ou le rail n'y est pas répétée (moins d'entrées à parcourir).
+        // La recherche et les accès récents continuent de lister toutes les pages. Un groupe vidé disparaît.
+        public static (string title,string[] items)[] MenuGroups(string[] navigationTabs)=>
+            Groups.Select(g=>(g.title,g.items.Where(i=>Array.IndexOf(navigationTabs,i)<0).ToArray())).Where(g=>g.Item2.Length>0).ToArray();
         // Libellé du menu (maquettes validées) ; l'identifiant de page reste inchangé.
         public static string Label(string id)=>id switch
         {

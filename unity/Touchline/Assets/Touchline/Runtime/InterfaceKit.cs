@@ -30,10 +30,12 @@ namespace Touchline
         static Button ListItem(VisualElement parent,string title,string sub,Action open,string dotTone=null,string avatar=null,string tag=null,string tagTone=null,string name=null)
         {
             var row=Button(parent,"",open);row.AddToClassList("tl-item");if(name!=null)row.name=name;
+            bool inert=open==null;if(inert)row.AddToClassList(StaticRowClass);   // ligne sans action : ses noms ouvrent leur fiche (NameLinks)
             if(avatar!=null)Text(row,avatar,"tl-avatar").pickingMode=PickingMode.Ignore;
             else if(dotTone!=null){var dot=new VisualElement{pickingMode=PickingMode.Ignore};dot.AddToClassList("tl-dot");dot.AddToClassList(ToneClass(dotTone));row.Add(dot);}
             var copy=new VisualElement{pickingMode=PickingMode.Ignore};copy.AddToClassList("tl-item-copy");row.Add(copy);
-            Text(copy,title,"tl-row-title").pickingMode=PickingMode.Ignore;if(!string.IsNullOrEmpty(sub))Text(copy,sub,"tl-row-sub").pickingMode=PickingMode.Ignore;
+            Text(copy,title,"tl-row-title").pickingMode=inert?PickingMode.Position:PickingMode.Ignore;if(!string.IsNullOrEmpty(sub))Text(copy,sub,"tl-row-sub").pickingMode=inert?PickingMode.Position:PickingMode.Ignore;
+            if(inert)copy.pickingMode=PickingMode.Position;
             if(tag!=null)Badge(row,tag,tagTone);
             if(open!=null)Text(row,"›","tl-chevron").pickingMode=PickingMode.Ignore;
             return row;
