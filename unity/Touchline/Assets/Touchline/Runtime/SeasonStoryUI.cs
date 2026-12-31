@@ -10,21 +10,21 @@ namespace Touchline
     // Deux colonnes déplié (liste / détail), une colonne plié (SplitColumns), composants de la charte (InterfaceKit).
     public sealed partial class TouchlineApp
     {
-        static readonly (string key,string label,string name)[] StoryTabs={("trophees","Trophées","story-tab-trophees"),("records","Records","story-tab-records"),("legendes","Légendes","story-tab-legendes"),("saisons","Saisons","story-tab-saisons"),("ceremonies","Cérémonies","story-tab-ceremonies"),("entraineur","Entraîneur","story-tab-entraineur")};
+        // Quatre onglets (six auparavant) : les légendes suivent les records, les cérémonies suivent les saisons.
+        static readonly (string key,string label,string name)[] StoryTabs={("trophees","Trophées","story-tab-trophees"),("records","Records et légendes","story-tab-records"),("saisons","Saisons","story-tab-saisons"),("entraineur","Entraîneur","story-tab-entraineur")};
         string storyTab="trophees";
         string PlayerLabel(string id)=>Database.Find(id)?.name??id;
 
         void ClubHistoryPage()
         {
+            if(Array.FindIndex(StoryTabs,t=>t.key==storyTab)<0)storyTab=storyTab=="legendes"?"records":storyTab=="ceremonies"?"saisons":"trophees";   // onglet d'une ancienne session
             var page=CareerPageRoot("story-workspace");var book=Career.RecordBook(Career.club);var room=Career.TrophyRoom(Career.club);var story=Career.Story;
             StatStrip(page,"story-stats",("Trophées",room.Sum(t=>t.years.Count).ToString(),ToneLime),("Saisons",book.seasons.Count.ToString(),null),("Légendes",Career.ClubLegends(Career.club,99).Count.ToString(),ToneBlue),("Vos titres",story.managerHonours.Count.ToString(),ToneViolet));
             CareerTabs(page,StoryTabs,storyTab,k=>storyTab=k,(zone,key)=>{
                 var s=Scroll(zone);s.name="story-"+key;var (main,aside)=SplitColumns(s,"story-columns");
                 switch(key){
-                    case "records":StoryRecords(main,aside,book);break;
-                    case "legendes":StoryLegends(main,aside);break;
-                    case "saisons":StorySeasons(main,aside,book);break;
-                    case "ceremonies":StoryCeremonies(main,aside);break;
+                    case "records":StoryRecords(main,aside,book);StoryLegends(main,aside);break;
+                    case "saisons":StorySeasons(main,aside,book);StoryCeremonies(main,aside);break;
                     case "entraineur":StoryManager(main,aside,book);break;
                     default:StoryTrophies(main,aside,room);break;
                 }

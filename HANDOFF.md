@@ -39,6 +39,10 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 - `feat/ballon-visible` : mode Naturel par defaut (cle `match-ball-aid`), sans cercle UI. Regles dans `Runtime/BallVisibility.cs` (taille minimale 1,8 % du petit cote, plafond 1,8, ombre en l'air) ; le maillage du ballon est un enfant de `ball` (position simulee intacte), ajuste par camera (`MatchArena.FitBallTo`, rappel avant rendu en mode Play). Ombre : cases de force dans la texture de `ContactShadows`.
 - Films temoins : un nom contenant `ballon-avant` rend sans le mode Naturel. Non verifie : rendu sur le Fold reel.
 
+## Menus et gestes (2026-12-31, Claude)
+- `feat/ux-menus` : menu complet sans les pages de la barre (`MenuCatalog.MenuGroups`), Histoire du club en quatre onglets, noms touchables dans les lignes `ListItem` sans action (`tl-item-static`, `Runtime/NameLinks.cs`), listes des fenêtres conservées (`KeepModalScrolls`, `Runtime/ScrollKeeper.cs`). Film `ui-refonte-menus-N` (`Editor/CiUiMenus.cs`) : position de la liste principale sur chaque page, relevé des noms par page dans `audit.txt`.
+- Reste : une ligne qui a sa propre action (sélection, remplacement) garde son geste ; le nom n’y ouvre pas la fiche.
+
 ## Groupe de clubs (2026-12-28, Claude)
 - `feat/finances-groupe` : Finances > Groupe. Règles `Core/FrontOffice/ClubGroup.cs`, écran `Runtime/ClubGroupUI.cs`, formules et équilibre mesuré dans `docs/FRONT_OFFICE.md` (Groupe de clubs). Branchements : `NewSeason` (bilan avant le fair-play, cession imposée après les montées), `ScheduleEurope`, `ReviewOutgoingLoanAppearances`, `FrontOfficeMonth`. Sans club détenu, aucun de ces branchements ne change un résultat.
 - Contrôle : `ClubGroupTests`, `tools/SeasonSim -- 5 <club> --manager --group`, film `ui-refonte-groupe-N` (`Editor/CiUiGroup.cs`).

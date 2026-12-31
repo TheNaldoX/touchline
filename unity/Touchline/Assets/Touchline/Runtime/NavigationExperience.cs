@@ -70,9 +70,11 @@ namespace Touchline
             var panel=Modal("Tous les menus");panel.AddToClassList("club-directory");var search=new TextField("Rechercher un joueur, un club ou un menu"){name="directory-search"};panel.Add(search);
             if(shellPlan.shortHeight){search.label="";search.textEdition.placeholder="Rechercher un joueur, un club ou un menu";search.AddToClassList("directory-search-inline");panel[0].Insert(1,search);}
             var list=Scroll(panel);list.name="directory-results";
-            var groups=Core.MenuCatalog.Groups.Select(g=>(title:g.title.ToUpper(French),g.items)).ToArray(); // mêmes groupes que le menu latéral
+            // Sans recherche : les pages de la barre de navigation ne sont pas répétées. Une recherche parcourt tout.
+            var every=Core.MenuCatalog.Groups.Select(g=>(title:g.title.ToUpper(French),g.items)).ToArray();
+            var trimmed=Core.MenuCatalog.MenuGroups(shellPlan.rail?Core.MenuCatalog.RailTabs:Core.MenuCatalog.BottomTabs).Select(g=>(title:g.title.ToUpper(French),g.items)).ToArray();
             void Entry(VisualElement parent,string id){var button=Button(parent,PageLabel(id),()=>Navigate(id));button.AddToClassList("directory-entry");button.tooltip=DirectoryHint(id);if(id==page)button.AddToClassList("active");}
-            void Populate(){list.Clear();string query=search.value.Trim();int count=0;
+            void Populate(){list.Clear();string query=search.value.Trim();int count=0;var groups=query.Length==0?trimmed:every;
                 if(query.Length==0&&recentPages.Count>0){Text(list,"ACCÈS RÉCENTS","directory-caption");var recent=Row(list,"directory-grid");foreach(var id in recentPages)Entry(recent,id);}
                 foreach(var group in groups){var matches=group.items.Where(id=>DirectoryMatches(PageLabel(id),query)||DirectoryMatches(DirectoryHint(id),query)).ToArray();if(matches.Length==0)continue;Text(list,group.title,"directory-caption");var row=Row(list,"directory-grid");foreach(var id in matches){Entry(row,id);count++;}}
                 int before=list.childCount;AppendEntityResults(list,query,CloseModal);count+=list.childCount-before;
@@ -80,7 +82,7 @@ namespace Touchline
             search.RegisterValueChangedCallback(_=>Populate());Populate();KeepMenuScroll(list,()=>search.value.Trim().Length>0);var bottom=Row(panel);Button(bottom,"Menu principal",()=>{CloseModal();ReturnToLaunchMenu();}).name="manager-main-menu";ReportButton(bottom);AnimateEntry(panel,true);
         }
         static string DirectoryHint(string id)=>id switch{
-            "Histoire du club"=>"Salle des trophées, records, légendes, archive des saisons, cérémonies et palmarès de l’entraîneur",
+            "Histoire du club"=>"Trophées, records et légendes, saisons et cérémonies, palmarès de l’entraîneur",
             "Sélection"=>"Sélection nationale : poste, liste de 23, matchs, qualifications et tournois",
             "Réseaux"=>"Fil d’actualité des supporters, journalistes et consultants (comptes fictifs) et humeur des tribunes",
             "Succès"=>"Succès à débloquer, progression et défis de carrière",

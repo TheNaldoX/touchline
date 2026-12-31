@@ -62,6 +62,25 @@ namespace Touchline
             var active=list.Q(className:"active");if(active!=null)list.schedule.Execute(()=>{if(active.panel!=null&&!searching()&&!scrollPending.ContainsKey(list))list.ScrollTo(active);}).StartingIn(MenuActiveDelayMs);
             list.verticalScroller.valueChanged+=y=>{if(!searching()&&!scrollPending.ContainsKey(list)&&ScrollReady(list))scrollMemory.Remember(MenuScrollPage,"list",ScrollFormat,0,y,ScrollMax(list));};
         }
+        // Fenêtre reconstruite après une action (même titre, rouverte dans la même image) : ses listes gardent leur position.
+        // Une fenêtre différente, ou la même rouverte plus tard, se lit depuis le début.
+        const long ModalRestoreDelayMs=1;
+        Dictionary<string,ScrollMemory.Place> ModalScrolls(string title)
+        {
+            if(modal==null||modal.Q<Label>(className:"heading")?.text!=title)return null;
+            var kept=new Dictionary<string,ScrollMemory.Place>();var seen=new Dictionary<string,int>();
+            foreach(var s in modal.Query<ScrollView>().ToList()){string id=ScrollMemory.Identify(s.name,s.GetClasses(),seen);
+                if(scrollPending.TryGetValue(s,out var waiting))kept[id]=waiting;
+                else if(ScrollReady(s)&&(s.scrollOffset.x>0||s.scrollOffset.y>0))kept[id]=new ScrollMemory.Place{x=s.scrollOffset.x,y=s.scrollOffset.y,maxY=ScrollMax(s),format=ScrollFormat};}
+            return kept.Count>0?kept:null;
+        }
+        void KeepModalScrolls(VisualElement panel,Dictionary<string,ScrollMemory.Place> kept)
+        {
+            if(kept==null)return;
+            // Le contenu est ajouté par l'appelant après le retour de Modal() : on replace les listes dès la fin de l'appel en cours.
+            panel.schedule.Execute(()=>{if(panel.panel==null)return;var seen=new Dictionary<string,int>();
+                foreach(var s in panel.parent.Query<ScrollView>().ToList())if(kept.TryGetValue(ScrollMemory.Identify(s.name,s.GetClasses(),seen),out var place))RestoreScroll(s,place);}).StartingIn(ModalRestoreDelayMs);
+        }
         // Nouvelle recherche, nouveau filtre ou nouvel ordre : les résultats se lisent depuis le début.
         static void ListToTop(ListView list){var s=list.Q<ScrollView>();if(s!=null)s.scrollOffset=Vector2.zero;}
     }

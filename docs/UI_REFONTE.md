@@ -47,6 +47,9 @@ Nombre de touches, depuis n'importe quel écran (lu dans le code, saisie de text
 
 - En-tête unique : retour, titre et date, loupe, (messages en format plié), action principale.
 - « Plus » ouvre tous les menus, groupés, avec récents et recherche ; il se rouvre là où il a été laissé.
+- Le menu complet ne répète pas les pages de la barre ou du rail (`MenuCatalog.MenuGroups`) ; la recherche parcourt toutes les pages.
+- Noms : une étiquette qui porte un nom de joueur ou de club ouvre sa fiche (`NameLinks`), y compris dans une ligne `ListItem` sans action (classe `tl-item-static`). Une ligne qui a sa propre action la garde : le film `ui-refonte-menus-N` relève, page par page, les noms portés par de telles lignes.
+- Fenêtres : `Modal()` rouvert sous le même titre dans la foulée d'une action replace les listes de la fenêtre (`KeepModalScrolls`) ; nommer chaque `ScrollView` d'une fenêtre.
 - Retour : ferme la fenêtre ouverte, sinon écran précédent au même endroit.
 - Accueil : « À faire aujourd'hui » (urgences toujours visibles, 5 tâches puis « Voir les autres ») et prochain match côte à côte.
 - Gestes rapides (`Core/Management/TodayDesk.cs`, `TodayQuickRow`) : sous une tâche, un bouton par décision possible sans ouvrir l'écran (avis médical, dossier de vestiaire, messages lus, contrat du staff, chantier financé). Argent engagé : `Confirm` avec le montant. Une tâche sans règle sûre par défaut (offre, prêt, promesse, contrat de joueur) n'a pas de geste : y brancher `TodayQuicks` et `ResolveToday` quand la règle existe. Film `ui-refonte-aujourdhui-N` (`Editor/CiUiToday.cs`).
