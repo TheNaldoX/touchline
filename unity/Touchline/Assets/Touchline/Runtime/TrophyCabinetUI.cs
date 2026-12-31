@@ -20,6 +20,7 @@ Bronze=new Color(.80f,.52f,.30f),BronzeDark=new Color(.50f,.30f,.15f),BronzeLigh
         {
             this.kind=kind;this.career=career;silver=kind==TrophyKind.SuperCup;bronze=kind==TrophyKind.LowerLeague;pickingMode=PickingMode.Ignore;AddToClassList("trophy-art");generateVisualContent+=Draw;
         }
+        const int HaloRings=12;const float HaloAlpha=.012f,HaloRadius=60f;   // halo : anneaux très peu opaques, pour un dégradé sans bord visible (rayon en unités du repère)
         float scale;Vector2 origin;
         Vector2 P(float x,float y)=>origin+new Vector2(x,y)*scale;
         static void Poly(Painter2D p,Color fill,params Vector2[] points){p.fillColor=fill;p.BeginPath();p.MoveTo(points[0]);for(int i=1;i<points.Length;i++)p.LineTo(points[i]);p.ClosePath();p.Fill();}
@@ -35,7 +36,7 @@ Bronze=new Color(.80f,.52f,.30f),BronzeDark=new Color(.50f,.30f,.15f),BronzeLigh
             var r=contentRect;if(r.width<=0||r.height<=0)return;var p=ctx.painter2D;
             scale=Mathf.Min(r.width/100f,r.height/120f);origin=new Vector2(r.center.x-50*scale,r.yMax-120*scale);
             // Halo de vitrine éclairée derrière le trophée : disques translucides de plus en plus petits.
-            for(int i=0;i<4;i++)Disc(p,new Color(1f,.92f,.62f,.035f),50,52,58-i*11);
+            for(int i=0;i<HaloRings;i++)Disc(p,new Color(1f,.92f,.62f,HaloAlpha),50,52,HaloRadius*(1f-i/(float)HaloRings));
             Color body=silver?Silver:bronze?Bronze:Gold,dark=silver?SilverDark:bronze?BronzeDark:GoldDark,light=silver?SilverLight:bronze?BronzeLight:GoldLight;
             // Socle commun, avec sa plaque (citron si un titre a été gagné en carrière).
             Poly(p,Plinth,P(24,104),P(76,104),P(80,118),P(20,118));Poly(p,PlinthEdge,P(24,104),P(76,104),P(77,107),P(23,107));
