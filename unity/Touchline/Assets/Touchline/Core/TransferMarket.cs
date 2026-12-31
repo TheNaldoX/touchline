@@ -11,6 +11,7 @@ namespace Touchline.Core
         public long optionFee,obligationFee,goalBonus;
         public float sellOnPercent,annualRise,promotionRise,relegationCut;
         public bool recall;
+        public int minutesClause;   // minutes par match attendues par le club prêteur (0 = aucune clause, sinon LoanClauses.Rotation ou LoanClauses.Starter)
     }
     [Serializable] public class PaymentDue { public string player,label,club,counterparty;public int due;public long amount;public bool settled,legacyUnpaired; }
     public sealed class TransferCostPreview
@@ -59,7 +60,7 @@ namespace Touchline.Core
         }
         void ValidateTerms(MarketTerms t,bool loan)
         {
-            if(t==null||t.loanWagePercent<0||t.loanWagePercent>100||t.optionFee<0||t.obligationFee<0||t.optionFee>0&&t.obligationFee>0||t.obligationAppearances<0||t.upfrontPercent<25||t.upfrontPercent>100||t.instalments<0||t.instalments>4||t.upfrontPercent<100&&t.instalments==0||t.upfrontPercent==100&&t.instalments!=0||t.sellOnPercent<0||t.sellOnPercent>30||t.annualRise<0||t.annualRise>15||t.promotionRise<0||t.promotionRise>30||t.relegationCut<0||t.relegationCut>35||t.goalBonus<0||t.recall&&t.obligationFee>0)throw new ArgumentException("Clauses invalides.");
+            if(t==null||t.loanWagePercent<0||t.loanWagePercent>100||t.optionFee<0||t.obligationFee<0||t.optionFee>0&&t.obligationFee>0||t.obligationAppearances<0||t.upfrontPercent<25||t.upfrontPercent>100||t.instalments<0||t.instalments>4||t.upfrontPercent<100&&t.instalments==0||t.upfrontPercent==100&&t.instalments!=0||t.sellOnPercent<0||t.sellOnPercent>30||t.annualRise<0||t.annualRise>15||t.promotionRise<0||t.promotionRise>30||t.relegationCut<0||t.relegationCut>35||t.goalBonus<0||t.recall&&t.obligationFee>0||!LoanClauses.Valid(t.minutesClause))throw new ArgumentException("Clauses invalides.");
             if(loan&&(t.loanEndDay<life.day+28||t.loanEndDay>life.day+365||t.instalments>0))throw new ArgumentException("Un prêt dure de 28 jours à un an, sans échéancier d’indemnité.");
         }
         public void ToggleShortlist(string id){if(shortlist.Contains(id))shortlist.Remove(id);else shortlist.Add(id);}
@@ -70,7 +71,7 @@ namespace Touchline.Core
         }
         public void RecallLoan(Database db,string id)
         {
-            OffPitch();var c=world.contracts.FirstOrDefault(x=>x.player==id&&x.parent==club);if(c?.terms?.recall!=true||!WindowOpen)throw new InvalidOperationException("Le rappel nécessite une clause prévue au contrat et une fenêtre ouverte.");c.loanUntil=life.day;ResolveLoans(db);
+            OffPitch();var c=world.contracts.FirstOrDefault(x=>x.player==id&&x.parent==club);if(c==null||!LoanRecallAllowed(c))throw new InvalidOperationException("Le rappel nécessite une clause prévue au contrat et une fenêtre ouverte.");c.loanUntil=life.day;ResolveLoans(db);
         }
         void ResolveLoans(Database db)
         {
