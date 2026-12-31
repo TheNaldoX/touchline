@@ -52,6 +52,7 @@ static class P{
   var simFixture=typeof(Career).GetMethod("SimulateFixture",BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic);
   Console.WriteLine($"Club : {db.clubs.First(x=>x.id==club).name} — {seasons} saison(s), matchs du club {(engine?"au moteur":"tirés au sort")}\n");
   if(a.Contains("--savesize")){{var f0=Environment.GetEnvironmentVariable("CALIB_SAVEFILE");if(f0!=null)File.WriteAllText(f0+".start.json",UnityEngine.JsonUtility.ToJson(c));}Console.WriteLine($"Sauvegarde initiale (format Unity) : {UnityEngine.JsonUtility.ToJson(c).Length/1e6:0.0} Mo, rosterChanges : {c.world.rosterChanges.Count}");}
+  int dmi=Array.IndexOf(a,"--demands");
   int ri=Array.IndexOf(a,"--recruit");int recruit=ri>=0?int.Parse(a[ri+1]):-1;
   int injSeen=0;if(a.Contains("--injuries")&&Environment.GetEnvironmentVariable("SEASONSIM_NO_PRONENESS")=="1")foreach(var pl in db.players)pl.injuryProneness=0;
   bool dayTimes=a.Contains("--daytimes");
@@ -60,6 +61,7 @@ static class P{
   for(int guard=0;guard<400*seasons+50&&c.world.year<startYear+seasons;guard++){
    if(recruit>=0)Recruit(db,c,recruit);
    if(a.Contains("--manager"))ActiveManager.Step(db,c);
+   if(dmi>=0)DemandManager.Step(db,c,a[dmi+1]);
    if(a.Contains("--depth"))DepthManager.Step(db,c);
    if(a.Contains("--group"))GroupManager.Step(db,c,a.Contains("--group-flip"));
    if(a.Contains("--trust")){var o=c.world.boardObjectives?.LastOrDefault(x=>x.club==club);if(o!=null&&o.lastReviewDay!=lastReview){lastReview=o.lastReviewDay;Console.WriteLine($"  Conseil {c.world.year} jour {c.life.day} : rang {o.lastRank}/{o.targetRank} (objectif), effet sportif {o.lastSportingChange:+0.0;-0.0;0}, confiance {c.life.boardTrust:0.0}, joués {o.played}");}}
@@ -101,6 +103,7 @@ static class P{
   Console.WriteLine("Changements de division : "+string.Join(", ",db.clubs.Where(x=>startLeague.TryGetValue(x.id,out var l0)&&l0!=x.league).GroupBy(x=>startLeague[x.id]+">"+x.league).OrderBy(g=>g.Key).Select(g=>g.Key+" "+g.Count())));
   if(recruit>=0)RecruitReport(db,c,recruit);
   if(a.Contains("--manager"))ActiveManager.Print();
+  if(dmi>=0)DemandManager.Print(db,c,a[dmi+1]);
   if(a.Contains("--depth"))DepthManager.Print();
   if(a.Contains("--group"))GroupManager.Print(db,c);
   if(saveCheck)return a.Contains("--savebench")?SaveBench(c,dbText):SaveCheck(c,dbText);
