@@ -42,6 +42,7 @@ wp-cyp-nea-salamis-famagusta-fc	Nea Salamis Famagusta FC	Chypre	Q714581	Nea Sala
 3263	Genoa	Italie	Q2074	Genoa CFC	identique	87
 357	Leeds United	Angleterre	Q1128631	Leeds United F.C.	identique	86
 142	Feyenoord Rotterdam	Pays-Bas	Q134241	Feyenoord Rotterdam	identique	86
+1895	Besiktas	Turquie	Q172567	Beşiktaş J.K.	identique	86
 371	West Ham United	Angleterre	Q18747	West Ham United F.C.	identique	86
 176	Marseille	France	Q132885	Olympique de Marseille	identique	85
 268	Borussia Mönchengladbach	Allemagne	Q101959	Borussia Mönchengladbach	identique	85
@@ -99,6 +100,7 @@ ea-europe-dynamo-kyiv	Dynamo Kyiv	Ukraine	Q179075	FC Dynamo Kyiv	identique	84
 3997	Sassuolo	Italie	Q8603	US Sassuolo Calcio	identique	71
 441	Anderlecht	Belgique	Q187528	R.S.C. Anderlecht	identique	71
 358	Bolton Wanderers	Angleterre	Q19451	Bolton Wanderers F.C.	identique	71
+347	Cardiff City	Angleterre	Q18662	Cardiff City F.C.	identique	71
 381	Norwich City	Angleterre	Q18721	Norwich City F.C.	identique	71
 84	Mallorca	Espagne	Q8835	RCD Mallorca	identique	71
 306	Hull City	Angleterre	Q19477	Hull City A.F.C.	identique	70
@@ -142,6 +144,7 @@ wp-esp-real-zaragoza	Real Zaragoza	Espagne	Q10308	Real Zaragoza	identique	66
 2990	Lech Poznan	Pologne	Q52942	Lech Poznań	identique	64
 2790	RB Salzburg	Autriche	Q994811	FC Red Bull Salzburg	identique	64
 165	Nantes	France	Q192071	FC Nantes	identique	64
+9812	Girona	Espagne	Q11945	Girona FC	identique	64
 3788	Sporting Gijón	Espagne	Q12278	Sporting de Gijón	identique	64
 20232	Inter Miami CF	États-Unis / Canada	Q16844931	Inter Miami CF	identique	64
 96	Alavés	Espagne	Q223620	Deportivo Alavés	identique	63
@@ -235,6 +238,7 @@ wp-ita-delfino-pescara-1936	Delfino Pescara 1936	Italie	Q2710	Delfino Pescara 19
 14	Newell's Old Boys	Argentine	Q221882	Newell's Old Boys	identique	53
 5327	Sydney FC	Australie / Nouvelle-Zélande	Q330143	Sydney FC	identique	53
 ea-pol-wisła-krakow	Wisła Kraków	Pologne	Q190943	Wisła Kraków	identique	53
+ea-den-brøndby-if	Brøndby IF	Danemark	Q211906	Brøndby IF	identique	53
 wp-ita-us-livorno-1915	US Livorno 1915	Italie	Q6767	US Livorno 1915	identique	53
 3746	SK Sturm Graz	Autriche	Q124007617	SK Sturm Graz	identique	52
 620	SK Brann	Norvège	Q205685	SK Brann	identique	52
@@ -256,6 +260,7 @@ ea-europe-hjk-helsinki	HJK Helsinki	Finlande	Q208584	Helsingin Jalkapalloklubi	i
 ea-ger-msv-duisburg	MSV Duisburg	Allemagne	Q154293	MSV Duisburg	identique	51
 ea-rou-cfr-1907-cluj	CFR 1907 Cluj	Roumanie	Q205998	CFR Cluj	identique	51
 wp-qat-al-sadd-sc	Al Sadd SC	Qatar	Q283545	Al Sadd Sports Club	identique	51
+wp-cro-hnk-rijeka	HNK Rijeka	Croatie	Q318969	HNK Rijeka	identique	51
 3236	Le Havre AC	France	Q328658	Le Havre AC	identique	50
 4411	LASK Linz	Autriche	Q392310	LASK Linz	identique	50
 617	Omonia Nicosia	Chypre	Q240783	AC Omonia	identique	50
@@ -272,6 +277,7 @@ wp-qat-al-sadd-sc	Al Sadd SC	Qatar	Q283545	Al Sadd Sports Club	identique	51
 ea-swe-aik	AIK	Suède	Q221602	AIK Fotboll	identique	50
 wp-ita-ssc-bari	SSC Bari	Italie	Q6641	SSC Bari	identique	50
 wp-esp-sd-huesca	SD Huesca	Espagne	Q11971	Sociedad Deportiva Huesca	identique	50
+490	Levski Sofia	Bulgarie	Q144190	PFC Levski Sofia	identique	49
 3170	Dijon FCO	France	Q503317	Dijon FCO	identique	49
 272	Sochaux	France	Q19512	FC Sochaux-Montbéliard	identique	49
 123	Energie Cottbus	Allemagne	Q107818	FC Energie Cottbus	identique	49
@@ -352,6 +358,7 @@ wp-ita-novara-fc	Novara FC	Italie	Q8416	Novara Calcio	identique	45
 936	Sint-Truidense	Belgique	Q138248	Sint-Truidense V.V.	identique	44
 3822	Rio Ave	Portugal	Q622432	Rio Ave F.C.	identique	44
 143	Fortuna Sittard	Pays-Bas	Q854167	Fortuna Sittard	identique	44
+3616	Royal Charleroi SC	Belgique	Q19585	Royal Charleroi S.C.	identique	44
 4691	Zulte-Waregem	Belgique	Q376635	S.V. Zulte Waregem	identique	44
 254	Falkirk	Écosse	Q219241	Falkirk F.C.	identique	44
 267	St Johnstone	Écosse	Q268776	St Johnstone F.C.	identique	44
@@ -367,6 +374,8 @@ wp-ita-novara-fc	Novara FC	Italie	Q8416	Novara Calcio	identique	45
 5328	Melbourne Victory	Australie / Nouvelle-Zélande	Q316789	Melbourne Victory FC	identique	44
 7085	Orlando Pirates	Afrique du Sud	Q607939	Orlando Pirates F.C.	identique	44
 ea-swe-bk-hacken	BK Häcken	Suède	Q639723	BK Häcken	identique	44
+ea-pol-widzew-łodz	Widzew Łódź	Pologne	Q244981	RTS Widzew Łódź	identique	44
+ea-den-odense-bk	Odense BK	Danemark	Q211912	Odense Boldklub	identique	44
 wp-cyp-ael-limassol	AEL Limassol	Chypre	Q291471	AEL Limassol FC	identique	44
 8169	KuPS Kuopio	Finlande	Q382324	Kuopion Palloseura	identique	43
 3696	Moreirense	Portugal	Q1346314	Moreirense F.C.	identique	43
@@ -379,6 +388,7 @@ wp-cyp-ael-limassol	AEL Limassol	Chypre	Q291471	AEL Limassol FC	identique	44
 184	Colorado Rapids	États-Unis / Canada	Q642408	Colorado Rapids	identique	43
 12011	Orlando City SC	États-Unis / Canada	Q15214308	Orlando City SC	identique	43
 9727	Vancouver Whitecaps	États-Unis / Canada	Q196107	Vancouver Whitecaps FC	identique	43
+3393	Tokyo Verdy 1969	Japon	Q620499	Tokyo Verdy	identique	43
 977	Shanghai Shenhua	Chine	Q725367	Shanghai Shenhua F.C.	identique	43
 ea-pol-cracovia	Cracovia	Pologne	Q24074158	Cracovia	identique	43
 ea-pol-rakow-czestochowa	Raków Częstochowa	Pologne	Q287236	Raków Częstochowa	identique	43
@@ -443,6 +453,7 @@ wp-esp-real-murcia-cf	Real Murcia CF	Espagne	Q12230	Real Murcia	identique	41
 7521	Shandong Taishan	Chine	Q1046367	Shandong Taishan F.C.	identique	40
 ea-nor-fredrikstad-fk	Fredrikstad FK	Norvège	Q216131	Fredrikstad FK	identique	40
 ea-pol-zagłebie-lubin	Zagłębie Lubin	Pologne	Q140497	Zagłębie Lubin	identique	40
+ea-den-randers-fc	Randers FC	Danemark	Q729560	Randers FC	identique	40
 ea-den-silkeborg-if	Silkeborg IF	Danemark	Q723489	Silkeborg IF	identique	40
 ea-kor-fc-seoul	FC Seoul	Corée du Sud	Q482406	FC Seoul	identique	40
 ea-kor-pohang-steelers	Pohang Steelers	Corée du Sud	Q169985	FC Pohang Steelers	identique	40
@@ -470,6 +481,7 @@ wp-qat-al-rayyan-sc	Al-Rayyan SC	Qatar	Q311268	Al-Rayyan	identique	40
 7107	Avispa Fukuoka	Japon	Q791164	Avispa Fukuoka	identique	39
 793	Al Shabab	Arabie saoudite	Q2636005	Al-Shabab Football Club	identique	39
 5326	Brisbane Roar	Australie / Nouvelle-Zélande	Q839997	Brisbane Roar FC	identique	39
+5325	Central Coast Mariners	Australie / Nouvelle-Zélande	Q762294	Central Coast Mariners FC	identique	39
 2685	Universitario	Pérou	Q19066	Club Universitario de Deportes	identique	39
 ea-ger-1-fc-saarbrucken	1. FC Saarbrücken	Allemagne	Q157463	1. FC Saarbrücken	identique	39
 ea-swe-kalmar-ff	Kalmar FF	Suède	Q644157	Kalmar FF	identique	39
@@ -524,6 +536,7 @@ wp-uae-al-jazira-club	Al Jazira Club	Émirats arabes unis	Q429630	Al Jazira Club
 wp-uae-al-wahda-fc	Al Wahda FC	Émirats arabes unis	Q283767	Al-Wahda S.C.C.	identique	37
 wp-qat-al-duhail-sc	Al Duhail SC	Qatar	Q1056948	Al-Duhail SC	identique	37
 wp-cze-1-fc-slovacko	1. FC Slovácko	Tchéquie	Q847499	1. FC Slovácko	identique	37
+wp-cze-fc-hradec-kralove	FC Hradec Králové	Tchéquie	Q581423	FC Hradec Králové	identique	37
 wp-esp-cultural-y-deportiva-leonesa	Cultural y Deportiva Leonesa	Espagne	Q582342		identique	37
 20179	FC Andorra	Espagne	Q1386854	FC Andorra	identique	36
 3975	Juve Stabia	Italie	Q6748	S.S. Juve Stabia	identique	36
@@ -598,9 +611,11 @@ wp-cze-fc-zbrojovka-brno	FC Zbrojovka Brno	Tchéquie	Q724832	FC Zbrojovka Brno	i
 7767	Tigre	Argentine	Q80886	Club Atlético Tigre	identique	32
 22522	Fagiano Okayama	Japon	Q595489	Fagiano Okayama	identique	32
 21827	Al Fayha	Arabie saoudite	Q20081435	Al-Feiha FC	identique	32
+2668	Emelec	Équateur	Q249612	Club Sport Emelec	identique	32
 18203	Zhejiang Professional FC	Chine	Q79380	Zhejiang Professional F.C.	identique	32
 ea-ger-jahn-regensburg	Jahn Regensburg	Allemagne	Q265570	SSV Jahn Regensburg	identique	32
 ea-den-ac-horsens	AC Horsens	Danemark	Q289286	AC Horsens	identique	32
+ea-kor-incheon-united	Incheon United	Corée du Sud	Q482562	Incheon United FC	identique	32
 ea-kor-jeju-united	Jeju United	Corée du Sud	Q482617	Jeju SK FC	identique	32
 ea-ind-odisha-fc	Odisha FC	Inde	Q16838244	Odisha FC	identique	32
 ea-tha-buriram-united	Buriram United	Thaïlande	Q252065	Buriram United F.C.	identique	32
@@ -626,6 +641,7 @@ wp-qat-al-wakrah-sc	Al-Wakrah SC	Qatar	Q284281	Al-Wakrah Sports Club	identique	3
 17086	Independiente del Valle	Équateur	Q249648	Independiente del Valle	identique	30
 ea-swe-brommapojkarna	Brommapojkarna	Suède	Q754339	IF Brommapojkarna	identique	30
 ea-pol-gks-katowice	GKS Katowice	Pologne	Q925935	GKS Katowice	identique	30
+ea-pol-wisła-płock	Wisła Płock	Pologne	Q1475269	Wisła Płock	identique	30
 ea-ind-bengaluru-fc	Bengaluru FC	Inde	Q16243716	Bengaluru FC	identique	30
 wp-gre-levadiakos-f-c	Levadiakos F.C.	Grèce	Q824450	Levadiakos F.C.	identique	30
 wp-esp-racing-de-ferrol	Racing de Ferrol	Espagne	Q843396	Racing Club de Ferrol	identique	30
@@ -689,6 +705,7 @@ wp-cro-nk-rudes	NK Rudeš	Croatie	Q6954589	NK Rudeš	identique	26
 7719	Rodez Aveyron	France	Q292231	Rodez AF	identique	25
 21607	Académico de Viseu	Portugal	Q2410944	Académico de Viseu FC	identique	25
 3775	Helmond Sport	Pays-Bas	Q636315	Helmond Sport	identique	25
+9970	CRB	Brésil	Q1024264	Clube de Regatas Brasil	identique	25
 21446	Al Faisaly	Arabie saoudite	Q2829334	Al-Faisaly FC	identique	25
 21965	Al Riyadh	Arabie saoudite	Q2655899	Al-Riyadh SC	identique	25
 5489	Deportes Tolima	Colombie	Q332532	Deportes Tolima	identique	25
@@ -730,10 +747,12 @@ wp-ita-latina-calcio-1932	Latina Calcio 1932	Italie	Q2118510	Latina Calcio 1932	
 5486	Deportivo Pereira	Colombie	Q515178	Deportivo Pereira	identique	22
 9902	Cerro Largo	Uruguay	Q1055895	Cerro Largo FC	identique	22
 9903	Racing (Montevideo)	Uruguay	Q1417183	Racing Club de Montevideo	identique	22
+ea-pol-radomiak-radom	Radomiak Radom	Pologne	Q2000763	Radomiak Radom	identique	22
 wp-tha-ratchaburi-f-c	Ratchaburi F.C.	Thaïlande	Q4352413	Ratchaburi Mitr Phol F.C.	identique	22
 wp-ita-ravenna-fc	Ravenna FC	Italie	Q1349814	S.C. Ravenna Sport	identique	22
 wp-esp-barakaldo-cf	Barakaldo CF	Espagne	Q790195	Barakaldo CF	identique	22
 wp-esp-ud-logrones	UD Logroñés	Espagne	Q1067737	UD Logroñés	identique	22
+131858	RC Celta Fortuna	Espagne	Q2311865	RC Celta Fortuna	identique	21
 132335	Amed SFK	Turquie	Q1231804	Amed S.F.K.	identique	21
 4133	Cobresal	Chili	Q642669	Cobresal	identique	21
 ea-ger-sv-meppen	SV Meppen	Allemagne	Q819400	SV Meppen	identique	21
@@ -744,7 +763,9 @@ wp-fra-us-orleans	US Orléans	France	Q369349	US Orléans	identique	21
 wp-ita-as-gubbio-1910	AS Gubbio 1910	Italie	Q298314	A.S. Gubbio 1910	identique	21
 wp-ita-sorrento-calcio-1945	Sorrento Calcio 1945	Italie	Q1508747	Sorrento Calcio 1945	identique	21
 10281	Botafogo-SP	Brésil	Q2332493	Botafogo Futebol Clube	identique	20
+22028	Al Kholood	Arabie saoudite	Q12247459	Al-Kholood	identique	20
 5480	Boyacá Chicó FC	Colombie	Q332863	Boyacá Chicó F.C.	identique	20
+10144	Unión La Calera	Chili	Q719383	Unión La Calera	identique	20
 21910	Qingdao Hainiu	Chine	Q1192574	Qingdao Hainiu F.C.	identique	20
 ea-ger-tsv-havelse	TSV Havelse	Allemagne	Q537301	TSV Havelse	identique	20
 wp-fra-football-bourg-en-bresse-peronnas-01	Football Bourg-en-Bresse Péronnas 01	France	Q74030	Football Bourg-en-Bresse Péronnas 01	identique	20
@@ -770,6 +791,7 @@ wp-esp-zamora-cf	Zamora CF	Espagne	Q544120	Zamora CF	identique	19
 8110	Deportes Concepcion	Chili	Q2317166	Club Social y de Deportes Concepción	identique	18
 5362	Universidad de Concepción	Chili	Q721560	C.D. Universidad de Concepción	identique	18
 7427	Ñublense	Chili	Q2317539	Club Deportivo Ñublense	identique	18
+9999	Boston River	Uruguay	Q1022910	Boston River	identique	18
 8416	Juventud	Uruguay	Q217644	Juventud de Las Piedras	identique	18
 10318	Sport Huancayo	Pérou	Q602987	Sport Huancayo	identique	18
 ea-ger-sg-sonnenhof-großaspach	SG Sonnenhof Großaspach	Allemagne	Q692755	SG Sonnenhof Großaspach	identique	18
@@ -779,6 +801,7 @@ wp-sui-etoile-carouge-fc	Étoile Carouge FC	Suisse	Q166496	Étoile Carouge FC	id
 wp-ita-sef-torres-1903	SEF Torres 1903	Italie	Q963110	S.E.F. Torres 1903	identique	18
 wp-esp-cp-cacereno	CP Cacereño	Espagne	Q856415	CP Cacereño	identique	18
 10309	Jaguares de Córdoba	Colombie	Q5924752	Jaguares de Córdoba	identique	17
+19002	Montevideo City Torque	Uruguay	Q48646	Montevideo City Torque	identique	17
 11995	Cusco FC	Pérou	Q602397	Cusco FC	identique	17
 7077	Golden Arrows	Afrique du Sud	Q1525804	Lamontville Golden Arrows F.C.	identique	17
 ea-pol-motor-lublin	Motor Lublin	Pologne	Q727918	Motor Lublin	identique	17
@@ -812,6 +835,7 @@ wp-ita-ac-renate	AC Renate	Italie	Q289668	A.C. Renate	identique	14
 wp-ita-casertana-fc	Casertana FC	Italie	Q1886341	A.S.D. Casertana Calcio	identique	14
 wp-ita-potenza-calcio	Potenza Calcio	Italie	Q2457991	Potenza Calcio	identique	14
 10307	Manta F.C.	Équateur	Q2501106	Manta Fútbol Club	identique	13
+11913	Chippa United	Afrique du Sud	Q5101632	Chippa United F.C.	identique	13
 wp-fra-fc-versailles-78	FC Versailles 78	France	Q3076595	FC Versailles	identique	13
 wp-tha-uthai-thani-f-c	Uthai Thani F.C.	Thaïlande	Q4925132	Uthai Thani F.C.	identique	13
 wp-ita-ac-trento-1921	AC Trento 1921	Italie	Q638882	Trento Calcio 1921	identique	13
@@ -878,6 +902,7 @@ wp-ita-team-altamura	Team Altamura	Italie	Q125784026	ASD Team Altamura	identique
 17544	Antwerp	Belgique	Q732002	Royal Antwerp F.C.	memes mots	48
 220	Monterrey	Mexique	Q768253	Club de Fútbol Monterrey	memes mots	47
 170	Troyes	France	Q501693	ES Troyes AC	memes mots	46
+987	Lillestrom	Norvège	Q214374	Lillestrøm SK	memes mots	45
 13294	Wolfsberger	Autriche	Q694484	Wolfsberger AC	memes mots	45
 3956	Pisa	Italie	Q289613	Pisa SC	memes mots	43
 3699	Gil Vicente	Portugal	Q926438	Gil Vicente F.C.	memes mots	42
@@ -885,6 +910,7 @@ wp-ita-team-altamura	Team Altamura	Italie	Q125784026	ASD Team Altamura	identique
 22281	Pafos	Chypre	Q17442894	Pafos FC	memes mots	41
 6994	Grenoble	France	Q209509	Grenoble Foot 38	memes mots	41
 231	Puebla	Mexique	Q646596	Puebla F.C.	memes mots	40
+4817	Danubio	Uruguay	Q584316	Danubio F.C.	memes mots	40
 22022	Al Qadsiah	Arabie saoudite	Q286191	Al Qadsiah FC	memes mots	39
 223	Toluca	Mexique	Q670186	Toluca FC	memes mots	38
 885	Universidad Católica	Chili	Q427446	Club Deportivo Universidad Católica	memes mots	38
@@ -895,6 +921,7 @@ wp-uae-al-wasl-f-c	Al Wasl F.C.	Émirats arabes unis	Q520066	Al Wasl FC	memes mo
 216	Atlas	Mexique	Q1023532	Atlas F.C.	memes mots	36
 10678	Pau	France	Q288419	Foot club de Pau	memes mots	34
 3991	Mantova	Italie	Q430993	Mantova 1911	memes mots	34
+9969	Ceará	Brésil	Q1052219	Ceará Sporting Club	memes mots	34
 21943	Egnatia	Albanie	Q1302027	KF Egnatia	memes mots	33
 12597	Burgos	Espagne	Q852079	Burgos CF	memes mots	33
 10125	Tijuana	Mexique	Q1103168	Club Tijuana	memes mots	32
@@ -940,6 +967,7 @@ ea-europe-pfc-ludogorets	PFC Ludogorets	Bulgarie	Q1339086	PFC Ludogorets 1945	in
 ea-rou-fc-dinamo-1948	FC Dinamo 1948	Roumanie	Q204237	FC Dinamo Bucharest	inclus	51
 13083	Hapoel Be'er	Israël	Q986529	Hapoel Be'er Sheva F.C.	inclus	44
 225	Santos	Mexique	Q745246	Santos Laguna	inclus	40
+9971	Criciúma	Brésil	Q598834	Criciúma Esporte Clube	inclus	34
 ea-rou-fc-petrolul	FC Petrolul	Roumanie	Q1322550	FC Petrolul Ploiești	inclus	32
 ea-kor-daejeon-hana	Daejeon Hana	Corée du Sud	Q484584	Daejeon Hana Citizen FC	inclus	29
 4936	Remo	Brésil	Q2552872	Clube do Remo	inclus	22
