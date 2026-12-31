@@ -473,7 +473,7 @@ namespace Touchline.Core
             w.committed[borrowerId]=w.committed.GetValueOrDefault(borrowerId)+terms.obligationFee;l.status=2;l.buyer=borrowerId;listingVersion++;StatsFor(l.window).loaned++;listingEvent?.Invoke("loaned",l);
         }
         // Les prêts IA issus de la liste suivent la convention des autres transferts IA : la projection annuelle des comptes est mise à jour à la fin de saison.
-        const string ListingLoanSource="Prêt entre clubs IA (liste des prêts)";
+        public const string ListingLoanSource="Prêt entre clubs IA (liste des prêts)";
         static bool IsListingLoan(Employment c)=>c.parentConditions?.source==ListingLoanSource;
         // Un club d'accueil lève parfois l'option d'achat juste avant la fin du prêt (joueur à son niveau, budget disponible).
         void AiLoanOptionWeek(Database db)

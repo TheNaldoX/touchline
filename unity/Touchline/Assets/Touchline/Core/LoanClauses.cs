@@ -25,7 +25,7 @@ namespace Touchline.Core
     {
         MarketTerms ListedLoanTerms(TransferListing l)=>new MarketTerms{loanWagePercent=l.wagePercent,loanEndDay=l.loanEndDay,upfrontPercent=100,optionFee=l.optionFee,obligationFee=l.obligationFee,minutesClause=l.minutes,recall=l.obligationFee==0&&l.minutes>0};
         // L'offre de prêt du club géré reprend-elle au moins les conditions affichées sur la liste ?
-        static bool ListedLoanTermsMet(TransferListing l,MarketTerms t)
+        public static bool ListedLoanTermsMet(TransferListing l,MarketTerms t)
         {
             if(l==null||t==null||t.loanWagePercent<l.wagePercent||t.loanEndDay>l.loanEndDay||t.obligationFee<l.obligationFee)return false;
             if(t.optionFee>0&&t.optionFee<(l.optionFee>0?l.optionFee:l.value))return false;   // une option non prévue se paie au moins la valeur du joueur
@@ -95,5 +95,6 @@ namespace Touchline.Core
             }
         }
         public void LoanClauseDayForTests(Database db)=>LoanClauseDay(db);
+        public void OutgoingLoanClauseReviewForTests(Database db,Employment c,PlayerData p,int minutesPerMatch,int games)=>OutgoingLoanClauseReview(db,c,p,minutesPerMatch,games);
     }
 }

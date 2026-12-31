@@ -46,6 +46,7 @@ namespace Touchline
             TabStrip(nav,RecruitmentViews.Groups.Select(g=>(g,g==RecruitmentViews.Tracking&&Career.shortlist.Count>0?g+" ("+Career.shortlist.Count+")":g==RecruitmentViews.Files&&activeOffers>0?g+" ("+activeOffers+")":g,
                 "recruit-tab-"+(g==RecruitmentViews.Files?RecruitmentViews.Negotiations:g))).ToArray(),group,g=>SwitchRecruitTab(RecruitmentViews.Open(g,recruitObservation))).name="recruit-tabs";
             if(group==RecruitmentViews.Market){MarketView(zone);return;}
+            if(group==RecruitmentViews.Lists){MarketListsView(nav,zone);return;}
             if(group==RecruitmentViews.Tracking){ShortlistTrackingPanel(Scroll(zone));return;}
             if(group==RecruitmentViews.Files){RecruitmentDossiers(Scroll(zone));return;}
             TabStrip(nav,RecruitmentViews.ObservationViews.Select(v=>(v,v,"recruit-tab-"+v)).ToArray(),recruitmentTab,SwitchRecruitTab).name="recruit-observation-tabs";
