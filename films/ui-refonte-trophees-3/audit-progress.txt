@@ -1,0 +1,62 @@
+Palmarès : 714 club(s) dans le fichier ; club dirigé Marseille : 28 titre(s) réel(s) en 7 compétition(s), plus 2 titre(s) de carrière ajoutés pour le film.
+## plie-vitrine · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 16 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Saisons » x 355–467
+
+plie · vitrine : contenu 86 %
+plie · vitrine · 7 vitrine(s) visibles
+plie · 30 trophées · dont 2 sous votre direction ; 2 trophée(s) avec titre de carrière.
+## plie-vitrine-bas · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 18 · < 48 dp : 0 · textes 36 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Saisons » x 355–467
+
+plie · vitrine-bas : contenu 86 %
+plie · vitrine-bas · 7 vitrine(s) visibles
+## plie-fiche · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 0 · textes 46 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Saisons » x 355–467
+
+plie · fiche · 0 vitrine(s) visibles
+## paysage-vitrine · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 21 · < 48 dp : 0 · textes 25 · < 12 sp : 23 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×7 [unity-text-element.unity-button 11.3 sp] ex. « Trophées »
+   petit texte ×13 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « Trophée des champions »
+
+paysage · vitrine : contenu 85 %
+paysage · vitrine · 7 vitrine(s) visibles
+paysage · 30 trophées · dont 2 sous votre direction ; 2 trophée(s) avec titre de carrière.
+## paysage-vitrine-bas · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 19 · < 48 dp : 0 · textes 22 · < 12 sp : 21 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×8 [unity-text-element.unity-button 11.3 sp] ex. « Trophées »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Dernières saisons »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Championnat de France de deuxième division »
+
+paysage · vitrine-bas : contenu 85 %
+paysage · vitrine-bas · 7 vitrine(s) visibles
+## paysage-fiche · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 20 · < 48 dp : 0 · textes 32 · < 12 sp : 27 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×9 [unity-text-element.unity-button 11.3 sp] ex. « Trophées »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Championnats »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Dernières saisons »
+   petit texte ×11 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « Championnat de France de deuxième division »
+
+paysage · fiche · 0 vitrine(s) visibles
+## deplie-vitrine · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 21 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · vitrine : contenu 90 %
+deplie · vitrine · 7 vitrine(s) visibles
+deplie · 30 trophées · dont 2 sous votre direction ; 2 trophée(s) avec titre de carrière.
+## deplie-vitrine-bas · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 21 · < 48 dp : 0 · textes 37 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · vitrine-bas : contenu 90 %
+deplie · vitrine-bas · 7 vitrine(s) visibles
+## deplie-fiche · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 22 · < 48 dp : 1 · textes 47 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Fermer » 86×44 dp
+
+deplie · fiche · 0 vitrine(s) visibles
