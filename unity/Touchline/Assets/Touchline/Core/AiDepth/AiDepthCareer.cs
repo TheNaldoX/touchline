@@ -201,7 +201,7 @@ namespace Touchline.Core
                     AiEntry(payer,-fee,"Clause libératoire IA · "+p.name);AiEntry(receiver,fee,"Clause libératoire IA · vente de "+p.name);AiEntry(payer,-agent,"Honoraires agent IA · "+p.name);
                     string from=p.team;SettlePermanentDepartureGrowth(p);p.team=buyer.id;p.wage=wage;c.club=buyer.id;c.wage=wage;c.until=life.day+365*3;c.joined=life.day;c.releaseClause=(long)(p.value*2);c.estimated=true;
                     counts[from]=counts.GetValueOrDefault(from)-1;counts[buyer.id]=counts.GetValueOrDefault(buyer.id)+1;SavePlayer(p);
-                    world.aiTransfers.Add(new AiTransferRecord{player=p.id,buyer=buyer.id,seller=from,year=world.year,fee=fee,agentFee=agent,wage=wage});
+                    world.aiTransfers.Add(new AiTransferRecord{day=life.day,player=p.id,buyer=buyer.id,seller=from,year=world.year,fee=fee,agentFee=agent,wage=wage});
                     d.clauseTriggers++;d.clauseSales+=fee;d.agentFeesPaid+=agent;break;
                 }
             }

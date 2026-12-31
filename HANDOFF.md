@@ -19,6 +19,20 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 - `feat/ux-aujourdhui` : sous une tâche de « À faire aujourd’hui », une touche règle la décision (`Core/Management/TodayDesk.cs`, `TodayQuickRow` dans `Runtime/ManagementDashboard.cs`). Règles existantes appelées telles quelles ; argent engagé : confirmation avec le montant. Film `ui-refonte-aujourdhui-N` (`Editor/CiUiToday.cs`).
 - Branchements laissés libres : offres, prêts, promesses et contrats de joueurs n’ont pas de geste rapide ; en ajouter un = une entrée dans `TodayQuicks` et `ResolveToday` avec la clé de la tâche (`offers`, `outgoing`, `promises`, `contracts`).
 - Sections « Graphismes du match, phase 2 » et « Immersion, grands moments » déplacées dans `docs/archive/HANDOFF-archive.md` (fichier au-dessus de 20 Ko).
+## Gestion : listes, prêts (2026-12-31, Claude)
+- `feat/gestion-prets` : Recrutement > Listes (`Runtime/MarketListsUI.cs`, règles `Core/MarketBoard.cs`), clause de temps de jeu et rappels (`Core/LoanClauses.cs`), détail et mesures dans `docs/IA_TRANSFERTS.md` section 5. Film `ui-refonte-listes-N` (`Editor/CiUiLists.cs`).
+- Branchements : `RecruitmentViews.Lists` (5e onglet de Recrutement), `TransferListDay` appelle `LoanClauseDay`, `SignTransfer` appelle `ApplyListedLoanClauses`, la réponse à une offre plafonne l'indemnité au prix de la liste. Point d'entrée pour un autre écran : `OpenMarketLists(vue)`.
+- Piège : `ListingContext` est mis en cache pour la journée ; un test qui change les effectifs le même jour doit repartir d'une carrière neuve.
+## Gestion : personnalités (2026-12-31, Claude)
+- `feat/gestion-personnalites` : demandes des joueurs, promesses de titulaire et de départ, parole du manager dans `Core/Management/PlayerDemands.cs` et `Promises.cs` ; règles et mesures dans `docs/MANAGEMENT_DEPTH.md`. Les demandes sont des `StoryEvent` (`DemandRules`) : la boîte de réception affiche leurs réponses sans code d'interface. Contrôle : `tools/SeasonSim -- 3 <club> --manager --demands promise|explain|refuse|ignore`.
+- Piège : une demande n'est ouverte que si aucune plainte ni demande n'attend de réponse et qu'aucune n'a moins de 28 jours.
+## Gestion : défis (2026-12-31, Claude)
+- `feat/gestion-defis` : quatre scénarios de plus dans `Core/ClubDepth/Challenges.cs` (finances, Europe, coupe nationale, austérité), règles dans `docs/CLUB_DEPTH.md`. L'écran de lancement lit `Challenges.All` : aucun code d'interface. Contrôle : `tools/SeasonSim -- 2 <club> --challenge finance|wages`.
+- Non vérifié : une partie jouée à la main ; le défi Europe n'a pas de sens dans un championnat sans place européenne (dit dans ses règles, non bloqué).
+
+## Gestion : échanges (2026-12-31, Claude)
+- `feat/gestion-echanges` (empilée sur `feat/gestion-prets`) : `Core/PlayerExchange.cs` (complément, offre avec échange des clubs de l'IA, échange entre clubs de l'IA), liste « Joueur proposé en échange » dans `ProfessionalUI.TransferDialog`, carte d'échange dans `RecruitmentWorkspaceUI.SaleNegotiationDialog`. Détail : `docs/IA_TRANSFERTS.md` section 6. Tests `ExchangeMarketTests`.
+- Non filmé : la fenêtre de négociation avec échange et la fiche d'offre avec échange.
 
 ## Visibilite du ballon (2026-12-29, Claude)
 - `feat/ballon-visible` : mode Naturel par defaut (cle `match-ball-aid`), sans cercle UI. Regles dans `Runtime/BallVisibility.cs` (taille minimale 1,8 % du petit cote, plafond 1,8, ombre en l'air) ; le maillage du ballon est un enfant de `ball` (position simulee intacte), ajuste par camera (`MatchArena.FitBallTo`, rappel avant rendu en mode Play). Ombre : cases de force dans la texture de `ContactShadows`.

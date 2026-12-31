@@ -128,7 +128,7 @@ namespace Touchline.Core
             p.team = team.id; p.wage = bid.wage; p.salarySource = "Salaire négocié dans la simulation IA";
             var contract = Contract(db, p.id); contract.club = team.id; contract.wage = bid.wage; contract.until = life.day + 365 * 3; contract.joined = life.day; contract.estimated = true; contract.parent = null; contract.aiRelease = false; contract.nextWage = 0; contract.wageChangeDay = 0;
             AfterFinancialTermsChange(db, team.id, bid.seller); SavePlayer(p);
-            world.aiTransfers.Add(new AiTransferRecord { player = p.id, buyer = team.id, seller = bid.seller, year = world.year, fee = bid.fee, wage = bid.wage });
+            world.aiTransfers.Add(new AiTransferRecord{day=life.day,player = p.id, buyer = team.id, seller = bid.seller, year = world.year, fee = bid.fee, wage = bid.wage });
             foreach (var o in world.offers.Where(o => o.player == p.id && OfferForManagedClub(o) && (o.status == "pending" || o.status == "counter"))) o.status = "expired";
             bid.status = "signed"; NotifyRivalOutcome(db, bid, p, true);
         }

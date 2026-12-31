@@ -225,7 +225,7 @@ namespace Touchline.Tests
         // ---- defis ----
         [Test] public void ChallengePresetsPickClubsAndStart()
         {
-            Assert.AreEqual(5,Challenges.All.Length);Assert.IsTrue(Challenges.All.All(p=>p.rules.Length>0&&!string.IsNullOrEmpty(p.success)&&!string.IsNullOrEmpty(p.failure)));
+            Assert.AreEqual(9,Challenges.All.Length);Assert.IsTrue(Challenges.All.All(p=>p.rules.Length>0&&!string.IsNullOrEmpty(p.success)&&!string.IsNullOrEmpty(p.failure)));
             foreach(var cl in db.clubs.Select((x,i)=>new{x,i})){foreach(var p in db.players.Where(p=>p.team==cl.x.id))p.rating=50+cl.i*5;}
             Assert.AreEqual("c0",Challenges.PickClub(db,Challenges.Survive,"fra.1"));Assert.AreEqual("c2",Challenges.PickClub(db,Challenges.WinNoBudget,"fra.1"),"un prétendant : 2e effectif d'un championnat de 4 clubs");
             Assert.AreEqual("c0",Challenges.PickClub(db,Challenges.Youth,"fra.1"),"c0 est le seul club avec une academie");Assert.IsNull(Challenges.PickClub(db,Challenges.Survive,"inconnu"));
@@ -259,11 +259,64 @@ namespace Touchline.Tests
             var target=db.players.First(p=>p.team=="c1");c.life.day=Day(7,1);
             Assert.Throws<InvalidOperationException>(()=>c.ProposeTransfer(db,target.id,target.value,target.wage*2,3,"rotation"));
         }
+        [Test] public void FinancialAndCupChallengesPickClubsByPayrollAndStrength()
+        {
+            foreach(var cl in db.clubs.Select((x,i)=>new{x,i})){foreach(var p in db.players.Where(p=>p.team==cl.x.id)){p.rating=50+cl.i*5;p.wage=cl.i==1?9000:cl.i==3?8000:5000;}}
+            db.clubs.First(t=>t.id=="c3").annualRevenue=50000000;
+            Assert.AreEqual("c1",Challenges.PickClub(db,Challenges.Wages,"fra.1"),"la plus grosse masse salariale");
+            Assert.AreEqual("c3",Challenges.PickClub(db,Challenges.Finances,"fra.1"),"les salaires les plus lourds par rapport aux recettes");
+            Assert.AreEqual("c2",Challenges.PickClub(db,Challenges.Continental,"fra.1"));Assert.AreEqual("c2",Challenges.PickClub(db,Challenges.Cup,"fra.1"));
+        }
+        [Test] public void FinanceChallengeImposesDebtAndIsWonOnceRepaidWithoutRelegation()
+        {
+            c.life.cash=c.life.revenue;long debtBefore=c.world.debt;c.StartChallenge(db,Challenges.Finances);string league=c.challenge.leagueId;
+            long imposed=c.life.revenue/100*Challenges.FinanceDebtPercent;Assert.Greater(imposed,0);
+            Assert.AreEqual(debtBefore+imposed,c.world.debt);Assert.AreEqual(c.world.debt,c.challenge.startDebt);Assert.AreEqual(c.life.revenue/100*Challenges.FinanceCashPercent,c.life.cash);
+            Assert.IsTrue(c.ChallengeReport(db).Any(l=>l.StartsWith("Dette")));
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=league,rank=12,teams=20});c.world.year++;c.ChallengeDayForTests(db);Assert.IsTrue(c.ChallengeActive,"dette restante après une saison");
+            c.world.debt=0;c.life.cash=1000;c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=league,rank=12,teams=20});c.world.year++;c.ChallengeDayForTests(db);
+            Assert.AreEqual("won",c.challenge.status);StringAssert.Contains("remboursée",c.challenge.reason);
+            c.challenge=null;c.StartChallenge(db,Challenges.Finances);
+            for(int i=0;i<2;i++){c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=league,rank=10,teams=20});c.world.year++;c.ChallengeDayForTests(db);}
+            Assert.AreEqual("lost",c.challenge.status);StringAssert.Contains("dette",c.challenge.reason);
+        }
+        [Test] public void WagesChallengeNeedsTheCutAndATopHalfFinish()
+        {
+            c.StartChallenge(db,Challenges.Wages);string league=c.challenge.leagueId;long start=c.Payroll(db);Assert.Greater(start,0);
+            Assert.AreEqual(start,c.challenge.startWages);Assert.AreEqual(start/100*(100-Challenges.WagesCutPercent),c.challenge.targetWages);
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=league,rank=4,teams=20});c.world.year++;c.ChallengeDayForTests(db);
+            Assert.AreEqual("lost",c.challenge.status,"aucun salaire en moins");
+            c.challenge=null;c.StartChallenge(db,Challenges.Wages);foreach(var p in db.players.Where(p=>p.team=="c0"))p.wage=p.wage*3/4;
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=league,rank=14,teams=20});c.world.year++;c.ChallengeDayForTests(db);
+            Assert.AreEqual("lost",c.challenge.status);StringAssert.Contains("14e",c.challenge.reason);
+            c.challenge=null;foreach(var p in db.players.Where(p=>p.team=="c0"))p.wage=5000;c.StartChallenge(db,Challenges.Wages);foreach(var p in db.players.Where(p=>p.team=="c0"))p.wage=p.wage*3/4;
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=league,rank=9,teams=20});c.world.year++;c.ChallengeDayForTests(db);
+            Assert.AreEqual("won",c.challenge.status);
+        }
+        [Test] public void CupAndContinentalChallengesFollowHonoursAndEuropeanEntries()
+        {
+            c.StartChallenge(db,Challenges.Cup);string league=c.challenge.leagueId;
+            c.world.honours.Add(new Honour{year=c.world.year,club="c1",competition="cup-fra"});c.ChallengeDayForTests(db);Assert.IsTrue(c.ChallengeActive,"la coupe d'un autre club ne compte pas");
+            c.world.honours.Add(new Honour{year=c.world.year,club="c0",competition=league});c.ChallengeDayForTests(db);Assert.IsTrue(c.ChallengeActive,"un titre de champion n'est pas la coupe");
+            c.world.honours.Add(new Honour{year=c.world.year,club="c0",competition="cup-fra"});c.ChallengeDayForTests(db);Assert.AreEqual("won",c.challenge.status);
+            c.challenge=null;c.world.cups.RemoveAll(t=>t.european);c.StartChallenge(db,Challenges.Continental);
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=league,rank=9,teams=20});c.world.year++;c.ChallengeDayForTests(db);Assert.IsTrue(c.ChallengeActive);
+            c.world.cups.Add(new Tournament{id="uecl",european=true,entrants=new List<string>{"c0"}});
+            c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=league,rank=6,teams=20});c.world.year++;c.ChallengeDayForTests(db);
+            Assert.AreEqual("won",c.challenge.status);StringAssert.Contains("Conference League",c.challenge.reason);
+        }
+        [Test] public void ChallengeStateFromAnOlderSaveKeepsWorking()
+        {
+            c.StartChallenge(db,Challenges.Survive);string json=JsonUtility.ToJson(c.challenge);
+            foreach(var field in new[]{"startDebt","startWages","targetWages"})json=System.Text.RegularExpressions.Regex.Replace(json,",?\""+field+"\":-?\\d+","");
+            StringAssert.DoesNotContain("startDebt",json);var old=JsonUtility.FromJson<ChallengeState>(json);
+            Assert.AreEqual(0,old.startDebt);Assert.AreEqual(Challenges.Survive,old.id);c.challenge=old;Assert.IsTrue(c.ChallengeActive);Assert.IsTrue(c.ChallengeReport(db).Count>=3);
+        }
         [Test] public void PromotionChallengeIsWonOnPromotionAndLostAfterTwoSeasons()
         {
             string start=c.world.divisions.First(d=>d.clubs.Contains("c0")).id;
             db.leagues=new[]{new LeagueData{id=start,tier=2},new LeagueData{id="top",tier=1}};c.world.divisions.Add(new Division{id="top",clubs=new List<string>()});
-            Assert.AreEqual(5,Challenges.All.Length);StringAssert.Contains("division",Challenges.Find(Challenges.Promotion).summary);
+            Assert.AreEqual(9,Challenges.All.Length);StringAssert.Contains("division",Challenges.Find(Challenges.Promotion).summary);
             c.StartChallenge(db,Challenges.Promotion);Assert.IsTrue(c.ChallengeActive);
             c.RecordBook("c0").seasons.Add(new ClubSeasonRecord{year=c.world.year,league=start,rank=2,teams=20,points=80});
             foreach(var dv in c.world.divisions)dv.clubs.Remove("c0");c.world.divisions.First(dv=>dv.id=="top").clubs.Add("c0");c.world.year++;c.ChallengeDayForTests(db);
