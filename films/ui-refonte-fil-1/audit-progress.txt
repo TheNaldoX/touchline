@@ -1,0 +1,100 @@
+Fil : 23 publication(s), dont 3 de la tribune adverse.
+## plie-fil · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 0 · textes 34 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Rivaux (3) » x 321–422
+
+plie · fil : contenu 86 %
+plie · fil · 23 publication(s) affichée(s)
+## plie-rivaux · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Rivaux (3) » x 321–422
+
+plie · rivaux : contenu 86 %
+plie · rivaux · 3 publication(s) affichée(s)
+plie · filtre Rivaux : tribune adverse seule, fil au début.
+## plie-presse · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 13 · < 48 dp : 0 · textes 33 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Rivaux (3) » x 321–422
+
+plie · presse : contenu 86 %
+plie · presse · 7 publication(s) affichée(s)
+## plie-accueil · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 17 · < 48 dp : 0 · textes 35 · < 12 sp : 6 · plus petit texte 11.0 sp · coupés au bord : 0
+   petit texte ×6 [unity-text-element.unity-label 11.0 sp] ex. « Finances et budgets  › »
+
+plie · accueil : 3 publication(s).
+## paysage-fil · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 16 · < 48 dp : 5 · textes 27 · < 12 sp : 25 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Tous » 48×36 dp
+   petit bouton ×1 « Supporters (11) » 105×36 dp
+   petit bouton ×1 « Presse (7) » 77×36 dp
+   petit bouton ×1 « Rivaux (3) » 77×36 dp
+   petit bouton ×1 « Club (2) » 66×36 dp
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Tous »
+   petit texte ×6 [unity-text-element.unity-label 10.5 sp] ex. « Supporters, journalistes, consultants et tribun… »
+   petit texte ×13 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · fil : contenu 85 %
+paysage · fil · 23 publication(s) affichée(s)
+## paysage-rivaux · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 16 · < 48 dp : 5 · textes 27 · < 12 sp : 25 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Tous » 48×36 dp
+   petit bouton ×1 « Supporters (11) » 105×36 dp
+   petit bouton ×1 « Presse (7) » 77×36 dp
+   petit bouton ×1 « Rivaux (3) » 77×36 dp
+   petit bouton ×1 « Club (2) » 66×36 dp
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Tous »
+   petit texte ×6 [unity-text-element.unity-label 10.5 sp] ex. « Supporters, journalistes, consultants et tribun… »
+   petit texte ×13 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · rivaux : contenu 85 %
+paysage · rivaux · 3 publication(s) affichée(s)
+paysage · filtre Rivaux : tribune adverse seule, fil au début.
+## paysage-presse · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 16 · < 48 dp : 5 · textes 27 · < 12 sp : 25 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « Tous » 48×36 dp
+   petit bouton ×1 « Supporters (11) » 105×36 dp
+   petit bouton ×1 « Presse (7) » 77×36 dp
+   petit bouton ×1 « Rivaux (3) » 77×36 dp
+   petit bouton ×1 « Club (2) » 66×36 dp
+   petit texte ×6 [unity-text-element.unity-button 11.3 sp] ex. « Tous »
+   petit texte ×6 [unity-text-element.unity-label 10.5 sp] ex. « Supporters, journalistes, consultants et tribun… »
+   petit texte ×13 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · presse : contenu 85 %
+paysage · presse · 7 publication(s) affichée(s)
+## paysage-accueil · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 13 · < 48 dp : 0 · textes 25 · < 12 sp : 24 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×1 [unity-text-element.unity-button 9.8 sp] ex. « Tout voir »
+   petit texte ×7 [unity-text-element.unity-label 10.5 sp] ex. « Objectif saison : 8e place ou mieux · actuellem… »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Fil d’actualité »
+   petit texte ×13 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×1 [unity-text-element.unity-label 9.8 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+
+paysage · accueil : 3 publication(s).
+## deplie-fil · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 16 · < 48 dp : 0 · textes 31 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · fil : contenu 90 %
+deplie · fil · 23 publication(s) affichée(s)
+## deplie-rivaux · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 16 · < 48 dp : 0 · textes 31 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · rivaux : contenu 90 %
+deplie · rivaux · 3 publication(s) affichée(s)
+deplie · filtre Rivaux : tribune adverse seule, fil au début.
+## deplie-presse · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 16 · < 48 dp : 0 · textes 31 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · presse : contenu 90 %
+deplie · presse · 7 publication(s) affichée(s)
+## deplie-accueil · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 5 · textes 49 · < 12 sp : 8 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Classement complet » 354×45 dp
+   petit bouton ×1 « Finances » 69×44 dp
+   petit bouton ×2 « Tout voir » 67×44 dp
+   petit bouton ×1 « Ouvrir » 52×45 dp
+   petit texte ×8 [unity-text-element.unity-label 11.1 sp] ex. « TRÉSORERIE »
+
+deplie · accueil : 3 publication(s).
