@@ -13,6 +13,7 @@ namespace Touchline.Editor
     // total affiché égal à la somme des trophées, fiche d'un trophée avec ses saisons.
     public static partial class CiUiScreens
     {
+        const float MaxCaseGap=40;   // unités : écart maximal entre deux vitrines voisines d'une même rangée
         static void TrophyChecks(string where)
         {
             var screen=Root.worldBound;var problems=new List<string>();var modal=Root.Q(className:"modal-panel");
@@ -23,6 +24,9 @@ namespace Touchline.Editor
                 if(r.height<47.5f||r.width<47.5f)problems.Add("cible "+b.name+" "+r.width.ToString("0")+"x"+r.height.ToString("0"));
                 if(r.xMin<screen.xMin-1||r.xMax>screen.xMax+1)problems.Add("vitrine coupée "+b.name);
                 var art=b.Q(className:"trophy-art");if(art==null||art.worldBound.width<40||art.worldBound.height<40)problems.Add("trophée non dessiné "+b.name);}
+            // Les trophées se rangent côte à côte depuis la gauche de l'étagère (pas répartis sur sa largeur).
+            foreach(var shelf in zone.Query<VisualElement>(className:"trophy-shelf").ToList()){var row=shelf.Query<Button>(className:"trophy-case").ToList().OrderBy(b=>b.worldBound.yMin).ThenBy(b=>b.worldBound.xMin).ToList();
+                for(int i=1;i<row.Count;i++)if(Mathf.Abs(row[i].worldBound.yMin-row[i-1].worldBound.yMin)<4&&row[i].worldBound.xMin-row[i-1].worldBound.xMax>MaxCaseGap)problems.Add("vitrines écartées dans "+shelf.name);}
             foreach(var l in zone.Query<Label>().ToList().Where(l=>Visible(l)&&!string.IsNullOrEmpty(l.text))){
                 if(l.resolvedStyle.fontSize<11.9f)problems.Add("texte sous 12 : "+Short(l.text));
                 if(l.worldBound.width>0&&(l.worldBound.xMin<screen.xMin-1||l.worldBound.xMax>screen.xMax+1))problems.Add("texte coupé : "+Short(l.text));}
