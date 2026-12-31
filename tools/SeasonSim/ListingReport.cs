@@ -6,7 +6,7 @@ static class ListingReport
     sealed class Row{public int loanListed,listed,sold,loaned,expired,elsewhere,withdrawn;}
     static readonly SortedDictionary<string,Row> byWindow=new(),byWindowTier=new();
     static readonly Dictionary<string,int> perClub=new();static readonly List<double> priceRatio=new(),loanGap=new(),rankOfListed=new();
-    static int starterListed,starListed,loanSameLeague,loanTotal,loanHighClub,keyListed;static readonly int[] reasons=new int[12];
+    static int starterListed,starListed,loanSameLeague,loanTotal,loanHighClub,keyListed,recalled,swaps;static readonly int[] reasons=new int[12];
     static Database db;static Career c;
     static Row R(SortedDictionary<string,Row> d,string k){if(!d.TryGetValue(k,out var r))d[k]=r=new Row();return r;}
     static string Tier(string club){var t=db.clubs.FirstOrDefault(x=>x.id==club);if(t?.league==null)return "?";var bits=t.league.Split('.');return bits.Length>1?"D"+bits[1]:"D?";}
@@ -26,6 +26,8 @@ static class ListingReport
                 case "expired":w.expired++;wt.expired++;break;
                 case "elsewhere":w.elsewhere++;wt.elsewhere++;break;
                 case "withdrawn":w.withdrawn++;wt.withdrawn++;break;
+                case "recalled":recalled++;break;
+                case "swap":swaps++;break;
             }
         };
     }
@@ -37,6 +39,7 @@ static class ListingReport
         foreach(var kv in byWindow)Console.WriteLine($"| {kv.Key} | {kv.Value.listed} | {kv.Value.loanListed} | {kv.Value.sold} | {kv.Value.loaned} | {kv.Value.expired} | {kv.Value.elsewhere} | {kv.Value.withdrawn} | {(kv.Value.listed==0?0:100.0*(kv.Value.sold+kv.Value.loaned)/kv.Value.listed):0} % |");
         Console.WriteLine("\nPar division (premier chiffre : listés / vendus / prêtés) :");
         foreach(var g in byWindowTier.GroupBy(k=>k.Key.Substring(k.Key.IndexOf(' ')+1)).OrderBy(g=>g.Key))Console.WriteLine($"- {g.Key} : {g.Sum(k=>k.Value.listed)} / {g.Sum(k=>k.Value.sold)} / {g.Sum(k=>k.Value.loaned)}");
+        Console.WriteLine($"\nPrêts rappelés par le prêteur en janvier : {recalled} ; échanges entre clubs : {swaps}.");
         var totalTransfers=c.world.aiTransfers.Count;int viaList=byWindow.Values.Sum(r=>r.sold);
         Console.WriteLine($"\nTransferts IA enregistrés (derniers 3000) : {totalTransfers}, dont via la liste (toutes saisons) : {viaList}.");
         Console.WriteLine($"Plafond par club et par fenêtre : max {(perClub.Count==0?0:perClub.Values.Max())} listés, clubs concernés {perClub.Count}.");

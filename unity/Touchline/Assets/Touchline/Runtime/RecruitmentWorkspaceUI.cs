@@ -46,6 +46,7 @@ namespace Touchline
             TabStrip(nav,RecruitmentViews.Groups.Select(g=>(g,g==RecruitmentViews.Tracking&&Career.shortlist.Count>0?g+" ("+Career.shortlist.Count+")":g==RecruitmentViews.Files&&activeOffers>0?g+" ("+activeOffers+")":g,
                 "recruit-tab-"+(g==RecruitmentViews.Files?RecruitmentViews.Negotiations:g))).ToArray(),group,g=>SwitchRecruitTab(RecruitmentViews.Open(g,recruitObservation))).name="recruit-tabs";
             if(group==RecruitmentViews.Market){MarketView(zone);return;}
+            if(group==RecruitmentViews.Lists){MarketListsView(nav,zone);return;}
             if(group==RecruitmentViews.Tracking){ShortlistTrackingPanel(Scroll(zone));return;}
             if(group==RecruitmentViews.Files){RecruitmentDossiers(Scroll(zone));return;}
             TabStrip(nav,RecruitmentViews.ObservationViews.Select(v=>(v,v,"recruit-tab-"+v)).ToArray(),recruitmentTab,SwitchRecruitTab).name="recruit-observation-tabs";
@@ -214,7 +215,7 @@ namespace Touchline
             ActiveLoansPanel(parent);Heading(parent,"Négociations");
             var offers=Career.world.offers.Where(o=>o.destination==null||o.destination==Career.club).TakeLast(30).Reverse().ToArray();
             if(offers.Length==0)Text(parent,"Aucune négociation. Ouvrez une fiche ou contactez un agent depuis Marché.","empty-state");
-            foreach(var o in offers){var p=Database.Find(o.player);if(p==null)continue;var card=Card(parent,"recruit-dossier");card.AddToClassList("tl-card");var dossierHead=Row(card,"tl-section-head");Text(dossierHead,p.name,"tl-section-title");Badge(dossierHead,OfferStatus(o.status),OfferTone(o.status));bool sale=o.status.StartsWith("sale",StringComparison.Ordinal)||o.status=="sold"||o.saleInitialFee>0;Text(card,sale?Money(o.fee)+" proposés par "+ClubName(o.seller):Money(o.fee)+" d’indemnité · "+Money(Core.Career.MonthlySalary(o.wage))+" / mois","muted");var actions=Row(card,"recruit-dossier-actions");Button(actions,"Fiche",()=>PlayerProfile(p.id));
+            foreach(var o in offers){var p=Database.Find(o.player);if(p==null)continue;var card=Card(parent,"recruit-dossier");card.AddToClassList("tl-card");var dossierHead=Row(card,"tl-section-head");Text(dossierHead,p.name,"tl-section-title");Badge(dossierHead,OfferStatus(o.status),OfferTone(o.status));bool sale=o.status.StartsWith("sale",StringComparison.Ordinal)||o.status=="sold"||o.saleInitialFee>0;Text(card,sale?Money(o.fee)+(string.IsNullOrEmpty(o.exchange)?"":" et "+(Database.Find(o.exchange)?.name??"un joueur")+" en échange,")+" proposés par "+ClubName(o.seller):Money(o.fee)+" d’indemnité · "+Money(Core.Career.MonthlySalary(o.wage))+" / mois","muted");var actions=Row(card,"recruit-dossier-actions");Button(actions,"Fiche",()=>PlayerProfile(p.id));
                 if(p.team=="retired"||Career.PlayerRetirementEffective(p.id)){Text(card,"Retraite effective · dossier historique", "muted");continue;}
                 bool decision=Career.RecruitmentOfferNeedsDecision(Database,o);
                 if(Career.HasActiveLoan(o.player)&&(o.status=="accepted"||o.status=="counter"))Button(actions,"Consulter le prêt",()=>ActiveLoanContractDialog(o.player));
@@ -231,12 +232,20 @@ namespace Touchline
             Heading(body,ClubName(offer.seller));Text(body,"Offre actuelle : "+Money(offer.fee),"section-title");Text(body,"Valable jusqu’au "+Core.Career.Epoch.AddDays(offer.due).ToString("dd MMM",French)+" · versement à la signature.","muted");
             Text(body,"Salaire libéré après le départ : "+Money(Core.Career.MonthlySalary(p.wage))+" / mois. Le joueur reste dans votre effectif jusqu’à confirmation.","muted");
             if(!string.IsNullOrEmpty(offer.saleReason))Text(body,"Projet du club : "+offer.saleReason,"muted").name="sale-buyer-project";
+            var given=string.IsNullOrEmpty(offer.exchange)?null:Database.Find(offer.exchange);
+            if(given!=null){
+                var swapCard=SectionCard(body,"Joueur proposé en échange",name:"sale-exchange");
+                KeyValue(swapCard,given.name,given.age+" ans · "+FrenchFootballPositions.Label(given.positions?.FirstOrDefault()??given.position));
+                KeyValue(swapCard,"Valeur reconnue",Money(offer.exchangeCredit));KeyValue(swapCard,"Complément en argent",Money(offer.fee));KeyValue(swapCard,"Son salaire, à votre charge",Money(Core.Career.MonthlySalary(given.wage))+" / mois");
+                var swapActions=Row(swapCard,"grp-actions");Button(swapActions,"Fiche du joueur proposé",()=>{CloseModal();PlayerProfile(given.id);}).name="sale-exchange-profile";
+                PlayerManagementButton(swapActions,"Demander une offre tout en argent",()=>RunDecision(()=>{Career.RequestCashSale(Database,offer);CloseModal();})).name="sale-exchange-cash";
+            }
             var amount=new NumberField("Votre prix demandé",NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(1000000L,Math.Max(offer.fee,p.value)*3))).Recommend(offer.fee+offer.fee/10,"+10 % sur l’offre").Preset("Offre actuelle",offer.fee).Preset("Valeur du joueur",p.value).NoRelative()){value=offer.fee+offer.fee/10,name="sale-asking"};body.Add(amount);
             void AskingHint(){long gap=amount.value-offer.fee;amount.SetHint(gap<=0?"Au plus égal à l’offre actuelle : le club acheteur devrait accepter.":"Soit "+Money(gap)+" de plus que l’offre ("+Money(offer.fee)+"). Trois contre-propositions au plus.",gap<=0?"ok":null);}
             amount.RegisterValueChangedCallback(_=>AskingHint());AskingHint();
             Text(body,"Trois contre-propositions maximum. La réponse arrive le lendemain ; négocier ne prolonge pas l’offre.","muted");
             var counter=PlayerManagementButton(actions,"Transmettre ce prix",()=>RunDecision(()=>{Career.CounterSale(Database,offer,amount.value);CloseModal();}));counter.name="sale-counter";counter.AddToClassList("primary");counter.SetEnabled(PlayerManagementAvailable&&offer.attempts<3&&offer.due>Career.life.day);
-            var accept=PlayerManagementButton(actions,"Accepter "+Money(offer.fee),()=>Confirm("Confirmer la vente ?",p.name+" rejoindra "+ClubName(offer.seller)+" pour "+Money(offer.fee)+".",()=>RunDecision(()=>Career.AcceptSale(Database,offer))));accept.name="sale-accept";accept.SetEnabled(PlayerManagementAvailable&&Career.WindowOpen);
+            var accept=PlayerManagementButton(actions,"Accepter "+Money(offer.fee),()=>Confirm("Confirmer la vente ?",p.name+" rejoindra "+ClubName(offer.seller)+" pour "+Money(offer.fee)+(given==null?"":" et "+given.name+" en échange")+".",()=>RunDecision(()=>Career.AcceptSale(Database,offer))));accept.name="sale-accept";accept.SetEnabled(PlayerManagementAvailable&&Career.WindowOpen);
             if(!Career.WindowOpen)Text(body,"Signature disponible à l’ouverture du mercato.","muted");
             PlayerManagementButton(actions,"Refuser l’offre",()=>RunDecision(()=>{Career.RejectSale(Database,offer);CloseModal();})).name="sale-reject";
         }
