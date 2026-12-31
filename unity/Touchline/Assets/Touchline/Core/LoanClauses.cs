@@ -16,8 +16,8 @@ namespace Touchline.Core
         public static bool Valid(int minutes)=>minutes==0||minutes==Rotation||minutes==Starter;
         public static string Label(int minutes)=>minutes<=0?"Aucune":minutes>=Starter?"Titulaire : 70 minutes par match":"Rotation : 45 minutes par match";
         public static string Short(int minutes)=>minutes>=Starter?"70 min par match attendues":"45 min par match attendues";
-        // Prêt entrant : part des matchs officiels que le joueur doit disputer.
-        public static float RequiredShare(int minutes)=>minutes>=Starter?.5f:minutes>0?1f/3:0;
+        // Prêt entrant : le joueur doit disputer un match officiel sur deux (titulaire) ou sur trois (rotation). Division entière : un produit en float arrondit autrement sous Unity.
+        public static int RequiredMatches(int minutes,int matches)=>minutes<=0?0:minutes>=Starter?(matches+1)/2:(matches+2)/3;
     }
     public sealed class LoanClauseStatus { public int minutes,matches,appearances,required;public bool judged,respected; }
 
@@ -48,7 +48,7 @@ namespace Touchline.Core
                 .Where(f=>f!=null&&f.played&&f.league!="friendly"&&f.day>=c.joined&&f.day<=life.day&&(f.home==club||f.away==club))
                 .GroupBy(f=>f.id??f.league+"/"+f.day+"/"+f.home+"/"+f.away).Select(g=>g.First()).Count(f=>!KnownMedicalAbsence(c.player,f.day));
             s.appearances=Math.Max(0,(life.players.FirstOrDefault(p=>p.id==c.player)?.appearances??0)-c.appearancesAtSigning);
-            s.required=(int)Math.Ceiling(s.matches*LoanClauses.RequiredShare(s.minutes));
+            s.required=LoanClauses.RequiredMatches(s.minutes,s.matches);
             s.judged=s.matches>=LoanClauses.MinMatches;s.respected=!s.judged||s.appearances>=s.required;return s;
         }
         // Prêt sortant : le club d'accueil qui ne tient pas la clause paie tout le salaire et le joueur peut être rappelé.

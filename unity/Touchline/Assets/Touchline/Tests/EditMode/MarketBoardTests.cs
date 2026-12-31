@@ -81,6 +81,7 @@ namespace Touchline.Tests
             PlayedMatches(12);int mails=c.life.messages.Count;c.LoanClauseDayForTests(db);
             Assert.AreEqual(c.life.day,loan.clauseWarnDay);Assert.AreEqual(mails+1,c.life.messages.Count);StringAssert.Contains("Temps de jeu",c.life.messages.Last().subject);
             var status=c.BorrowedClauseStatus(loan);Assert.IsFalse(status.respected);Assert.AreEqual(12,status.matches);Assert.AreEqual(4,status.required);
+            Assert.AreEqual(5,LoanClauses.RequiredMatches(LoanClauses.Rotation,13));Assert.AreEqual(6,LoanClauses.RequiredMatches(LoanClauses.Starter,12));Assert.AreEqual(7,LoanClauses.RequiredMatches(LoanClauses.Starter,13));Assert.AreEqual(0,LoanClauses.RequiredMatches(0,20));
             c.LoanClauseDayForTests(db);Assert.AreEqual(mails+1,c.life.messages.Count,"un seul avertissement");
             c.life.day=Day(2027,1,5);c.LoanClauseDayForTests(db);
             Assert.IsTrue(loan.clauseBreached);Assert.AreEqual(c.life.day,loan.loanUntil,"le prêteur met fin au prêt");StringAssert.Contains("Rappel",c.life.messages.Last().subject);
