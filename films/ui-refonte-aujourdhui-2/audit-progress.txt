@@ -1,0 +1,83 @@
+## plie-decisions · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 0 · textes 34 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · decisions : contenu 86 %
+plie · decisions · 5 geste(s) rapide(s) : Soins conservateurs, Lancer les travaux, Assumer mes propos, Nuancer en interne, Tout marquer lu
+## plie-avant-geste · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 20 · < 48 dp : 0 · textes 34 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+plie · dossier réglé en une touche ; défilement 0 -> 0 (maximum 4107).
+## plie-apres-geste · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 0 · textes 35 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 0
+
+## paysage-decisions · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 0 · textes 37 · < 12 sp : 31 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit texte ×2 [unity-text-element.unity-button 10.5 sp] ex. « Soins conservateurs »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-button 9.0 sp] ex. « Jusqu’au prochain événement »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Avis médical attendu »
+   petit texte ×3 [unity-text-element.unity-label 11.3 sp] ex. « À faire aujourd’hui »
+   petit texte ×1 [unity-text-element.unity-label 8.3 sp] ex. « Dernier résultat : La préparation commence »
+   petit texte ×14 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+
+paysage · decisions : contenu 85 %
+paysage · decisions · 3 geste(s) rapide(s) : Soins conservateurs, Lancer les travaux, Tout marquer lu
+paysage · avis médicaux réglés en une touche.
+## paysage-apres-medical · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 0 · textes 37 · < 12 sp : 31 · plus petit texte 8.3 sp · coupés au bord : 0
+   petit texte ×2 [unity-text-element.unity-button 10.5 sp] ex. « Lancer les travaux »
+   petit texte ×1 [unity-text-element.unity-button 11.3 sp] ex. « Continuer  → »
+   petit texte ×4 [unity-text-element.unity-button 9.0 sp] ex. « Jusqu’au prochain événement »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Plafond salarial dépassé »
+   petit texte ×3 [unity-text-element.unity-label 11.3 sp] ex. « À faire aujourd’hui »
+   petit texte ×1 [unity-text-element.unity-label 8.3 sp] ex. « Dernier résultat : La préparation commence »
+   petit texte ×14 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×3 [unity-text-element.unity-label 9.8 sp] ex. « lun. 15 juin · Ligue 1, 1re journée »
+
+## deplie-decisions · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 4 · textes 42 · < 12 sp : 1 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 216×45 dp
+   petit bouton ×1 « Préparer le match » 132×45 dp
+   petit bouton ×1 « Préparer la tactique » 162×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 186×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+
+deplie · decisions : contenu 90 %
+deplie · decisions · 2 geste(s) rapide(s) : Lancer les travaux, Tout marquer lu
+## deplie-confirmation · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 25 · < 48 dp : 6 · textes 46 · < 12 sp : 1 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 216×45 dp
+   petit bouton ×1 « Préparer le match » 132×45 dp
+   petit bouton ×1 « Préparer la tactique » 162×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 186×44 dp
+   petit bouton ×1 « Fermer » 86×45 dp
+   petit bouton ×1 « Confirmer » 747×45 dp
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+
+deplie · chantier lancé après confirmation, 250 000 € débités.
+## deplie-apres-chantier · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 4 · textes 43 · < 12 sp : 1 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 216×45 dp
+   petit bouton ×1 « Préparer le match » 132×45 dp
+   petit bouton ×1 « Préparer la tactique » 162×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 186×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+
+## deplie-apres-lu · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 24 · < 48 dp : 4 · textes 44 · < 12 sp : 1 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 216×45 dp
+   petit bouton ×1 « Préparer le match » 132×45 dp
+   petit bouton ×1 « Préparer la tactique » 162×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 186×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+
+deplie · 17 message(s) marqués lus puis rendus par Annuler.
+## deplie-apres-annuler · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 4 · textes 43 · < 12 sp : 1 · plus petit texte 11.1 sp · coupés au bord : 0
+   petit bouton ×1 « Jusqu’au prochain événement » 216×45 dp
+   petit bouton ×1 « Préparer le match » 132×45 dp
+   petit bouton ×1 « Préparer la tactique » 162×44 dp
+   petit bouton ×1 « Rapport sur l’adversaire » 186×44 dp
+   petit texte ×1 [unity-text-element.unity-label 11.1 sp] ex. « Dernier résultat : La préparation commence »
+
