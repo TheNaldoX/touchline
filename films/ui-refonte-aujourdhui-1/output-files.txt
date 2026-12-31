@@ -1,0 +1,15 @@
+total 2688
+drwxr-xr-x 2 root root   4096 Dec 31 00:01 .
+drwxr-xr-x 3 root root   4096 Dec 30 23:53 ..
+-rw-r--r-- 1 root root   5351 Dec 31 00:01 audit-progress.txt
+-rw-r--r-- 1 root root   5485 Dec 31 00:01 audit.txt
+-rw-r--r-- 1 root root 463835 Dec 30 23:59 deplie-apres-chantier.png
+-rw-r--r-- 1 root root 353614 Dec 30 23:59 deplie-confirmation.png
+-rw-r--r-- 1 root root 457604 Dec 30 23:57 deplie-decisions.png
+-rw-r--r-- 1 root root 279763 Dec 30 23:56 paysage-apres-medical.png
+-rw-r--r-- 1 root root 284520 Dec 30 23:56 paysage-decisions.png
+-rw-r--r-- 1 root root 291810 Dec 30 23:54 plie-apres-geste.png
+-rw-r--r-- 1 root root 283834 Dec 30 23:54 plie-avant-geste.png
+-rw-r--r-- 1 root root 283834 Dec 30 23:53 plie-decisions.png
+-rw-r--r-- 1 root root   2213 Dec 31 00:01 progress.txt
+-rw-r--r-- 1 root root   2250 Dec 31 00:01 unity-messages.txt
