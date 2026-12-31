@@ -261,3 +261,20 @@ PR179, branche feat/android-072-validated-fixes. APK0.72.0-preview.1/code65 sour
 
 # Ligne deplacee de « Match reel et animation » (feat/cmu-deplacements)
 - Marche (2026-12-28, `feat/anim-marche`) : clip `Resources/Animations/CMU/Walk Forward.fbx` sous 1,75 m/s (`docs/ANIMATION.md`). Restes de la couche d'animation, non traites : glissement du pied au controle (p95 5,1 m/s sur l'audit, non reproduit sur le film `an4-base-controle`), gardien releve en 0,5 s apres un plongeon (film `an4-base-arret-court` : la duree de l'action `dive`, 1,2 s, comprime la fin du clip), celebrations non jugees. Les films rapproches (champ de 22 degres) durent 60 a 120 min pour 5 a 6 s : preferer `-court`.
+
+## Graphismes du match, phase 2 (2026-12-26, Claude)
+Constat lu dans le code, pas mesure : a 10 images/s le Fold tourne au cran 4 ou 5 du gouverneur et a l'echelle 0,55 (30 % des pixels, sans MSAA, sans etalonnage, ombres 512). Ce que Victor voit est ce rendu degrade, pas celui des films CI (qualite haute). Toute retouche d'etalonnage est invisible tant que cet etat dure.
+- Fusionnees : #406 (degradation annulee si elle n'accelere rien ; compile + tests 51932502852, 3511 reussis, 0 echec) et #407 (tache de contact 0,7 -> 0,38 m ; compile 51932622039, 3508 reussis ; films `gfx1-court-start1-haute[-night]` contre `gfx0-*` : halo sombre autour des pieds reduit de jour et de nuit, ombre reelle intacte).
+- Fusionnees ensuite (2026-12-26), chacune apres compile + tests verts (0 echec) et comparaison d'images de meme instant avec `gfx0-*` (trajectoires identiques) : #408 (focale 34 degres, films `gfx-cam1-*`), #409 (sieges, `gfx-sieges1-*`), #410 (etalonnage, `gfx-etal1-*`), #411 (rayons du soir, `gfx-rayons1-*`).
+  - #408 : le ballon reste cadre (`BroadcastFraming.Apply` l'ajuste avec 12 % de marge), mais des joueurs en bord de champ sortent du cadre. Non filme : Fold deplie, surface de but, corner.
+  - #410 : gain surtout dans les coins (luminance 63 -> 106 le jour) ; l'image est un peu plus plate (saturation -7 %). A juger sur l'appareil.
+- Fermee sans fusion : #412 `feat/gfx-joueurs-volume` (ombrage de volume), images indiscernables de `gfx0-*` ; branche conservee.
+- Cause des 10 images/s : toujours inconnue. Lecture du code sans suspect a 100 ms par image (pelouse, foule, ombres, post : couts ordinaires). Il faut le journal du Fold : Reglages, « Copier le journal de mesures », et la ligne `TL_PERF` de logcat.
+- Piege : les films `-hd` sont encodes en 960x540 comme les autres ; les captures `ui-*-match-direct.png` sont a la resolution du Fold mais en rendu emulateur.
+
+## Immersion, grands moments (2026-12-27, Claude)
+PR #417 a #422, empilees, a fusionner dans cet ordre (chacune contient les precedentes), seulement apres compile + tests verts : runs 52129660380 (#417), 52130305566 (#418, #419), 52131359638 (#420 a #422).
+- Mises en scene hors action de jeu : tableaux dans `Core/Original/Showcase.cs` (cle `gala/<annee>`, `sacre/<competition>/<annee>`, `recrue/<joueur>`) et `Core/Original/BigMatch.cs` (affiche), lecteur unique `Runtime/ShowcaseUI.cs` (interface seule, aucun rendu 3D). File `Story.pendingShows`, jouee apres une avancee du calendrier ou une decision ; message `action="show"` pour rejouer. Reglage `big-moments`.
+- Regle : un tableau ne montre que ce que la carriere a enregistre (pas de chiffre pour une ancienne ceremonie, « Une premiere » sans confrontation passee). Aucun dossier pour un match ordinaire (`BigMatch.Reasons` vide).
+- Foule : `CrowdAudioModel` suit le club qui recoit (`venueSide`), le score, `occupancy` et `stakes` fixes par `GameAudio.CrowdContext`. Commentaire : `CommentaryMemory` et `CommentaryContext` (`MatchStoryUI.CommentContext`).
+- Non verifie : rendu des tableaux (ni film ni Fold), ecoute sur l'appareil. Non fait : harnais de film pour le lecteur, presentation d'un precontrat a l'arrivee, ceremonie de trophee en 3D.

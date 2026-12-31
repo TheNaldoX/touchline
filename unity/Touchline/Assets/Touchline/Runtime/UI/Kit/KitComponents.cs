@@ -41,7 +41,7 @@ namespace Touchline
             var b=ListItem(parent,title,detail,open,tone,name:name);b.AddToClassList("kit-task");b.EnableInClassList("kit-task-urgent",urgent);return b;
         }
         // Action réversible faite tout de suite, sans fenêtre de confirmation : bandeau avec « Annuler ».
-        const long UndoDurationMs=6000;
+        static long UndoDurationMs=6000;   // ms ; allongé par le harnais de film, dont une image peut prendre plusieurs secondes
         void ToastUndo(string text,Action undo)
         {
             root.Q("kit-undo")?.RemoveFromHierarchy();var bar=new VisualElement{name="kit-undo"};bar.AddToClassList("kit-undo");root.Add(bar);Text(bar,text,"kit-undo-text");

@@ -248,6 +248,10 @@ namespace Touchline
             var approaches=Career.approaches.Where(o=>o.status=="open"&&o.club!=Career.club&&o.until>=life.day).ToArray();if(approaches.Length>0)Decision("Approches de clubs",approaches.Length+" offre(s) · première échéance "+AgreementDate(approaches.Min(o=>o.until)),"Carrière","approaches",approaches.Min(o=>o.until)<=life.day+1);
             if(Career.PendingNationalFixture()!=null)Decision("Match de sélection","Un match de sélection vous attend aujourd’hui","Sélection","national",true,()=>{nationalTab="Calendrier";Navigate("Sélection");});
             var promises=life.players.Where(p=>p.promiseUntil>=life.day&&!Career.PlayerPromiseFulfilled(p.id)).OrderBy(p=>p.promiseUntil).ToArray();if(promises.Length>0)Decision("Engagements de temps de jeu",promises.Length+" promesse(s) · première échéance "+AgreementDate(promises[0].promiseUntil),"Messages","promises",promises[0].promiseUntil<=life.day+7,()=>Conversation(promises[0].id));
+            // Registre des promesses (titulaire, départ, recrue...) et parole du manager : une touche ouvre l’humeur du vestiaire, où elles se suivent.
+            var word=Career.TodayOpenPromises();if(word!=null)Decision(word.count>1?word.count+" promesses à tenir":"Promesse à tenir",(Database.Find(word.firstPlayer)?.name??"Un joueur")+" · échéance "+AgreementDate(word.firstDue)+" · "+word.word+" ("+Mathf.RoundToInt(word.score)+" / 100)","Vestiaire","word",word.urgent,()=>{lockerTab="Humeur";Navigate("Vestiaire");});
+            // Marché : mouvements de la semaine dans le championnat, une touche ouvre la liste des mouvements.
+            if(Career.world!=null){var moves=Career.TodayMarketMoves(Database);if(moves.Count>0){var m=moves[0];Decision(moves.Count>1?moves.Count+" mouvements sur le marché":"Mouvement sur le marché",m.name+" : "+ClubName(m.from)+" → "+ClubName(m.to)+(m.loan?" (prêt)":m.fee>0?" · "+Money(m.fee):""),"Recrutement","market",false,()=>OpenMarketLists(MarketListMoves),ToneBlue);}}
             var stories=Career.OpenStories().OrderBy(e=>e.due).ToArray();if(stories.Length>0)Decision(stories[0].title+(stories.Length>1?" · +"+(stories.Length-1):""),"Réponse attendue avant le "+Touchline.Core.Career.Epoch.AddDays(stories[0].due).ToString("dd MMM",French),"Messages","story",stories[0].kind=="ultimatum"||stories[0].due-life.day<=1);
             int unread=life.messages.Count(m=>!m.read);
             if(unread>0){var latest=life.messages.LastOrDefault(m=>!m.read);Decision(unread==1?"1 message non lu":unread+" messages non lus",latest==null?"Messages du staff et des joueurs":latest.sender+" · "+latest.subject,"Messages","inbox",false,null,ToneBlue);}
@@ -257,9 +261,28 @@ namespace Touchline
             if(expiring.Length>0){var first=Database.Find(expiring[0].player);Decision(expiring.Length>1?expiring.Length+" contrats à prolonger":"Contrat à prolonger",(first?.name??"Un joueur")+" · fin le "+AgreementDate(expiring[0].until),"Fins de contrat","contracts",expiring[0].until<=life.day+ExpiringContractDays/2,()=>{if(first!=null&&expiring.Length==1){profileStartTab="Contrat";PlayerProfile(first.id);}else{contractsTab="Mes joueurs";Navigate("Fins de contrat");}},ToneOrange);}
             if(Career.world!=null){var press=Career.Conference("before");if(press.Available&&press.fixture!=null)Decision("Conférence de presse","Avant "+ClubName(press.fixture.home==Career.club?press.fixture.away:press.fixture.home),"Presse","press",false,null,ToneBlue);}
             var (shown,hidden)=TodayPlan.Pick(tasks,t=>t.urgent,HomeTaskLimit,homeAllTasks);
-            foreach(var t in shown)KitTask(card,t.title,t.detail,t.urgent,t.tone,t.open,"manager-decision-"+t.key);
+            foreach(var t in shown){KitTask(card,t.title,t.detail,t.urgent,t.tone,t.open,"manager-decision-"+t.key);TodayQuickRow(card,t.key);}
             if(tasks.Count==0){Text(card,"Aucune décision urgente détectée","manager-all-clear");Text(card,"Rien ne vous retient : avancez d’un jour ou préparez la suite.","muted");}
             if(hidden>0||homeAllTasks&&tasks.Count>HomeTaskLimit){var more=Button(card,hidden>0?"Voir les "+hidden+" autres":"Réduire la liste",()=>{homeAllTasks=hidden>0;Build();});more.AddToClassList("tl-link");more.name="manager-decisions-more";}
+        }
+
+        // Gestes rapides sous une tâche : une touche règle la décision sur place (règles : Core/Management/TodayDesk.cs).
+        // Sans argent en jeu le geste s'applique tout de suite ; sinon une confirmation rappelle le montant.
+        void TodayQuickRow(VisualElement card,string key)
+        {
+            var quicks=Career.TodayQuicks(Database,key);if(quicks.Count==0)return;
+            var row=Row(card,"kit-task-quicks");row.name="manager-quick-"+key;
+            foreach(var q in quicks){var quick=q;var b=Button(row,quick.label,()=>RunTodayQuick(quick));b.name="manager-quick-"+key+"-"+quick.choice;b.AddToClassList("kit-task-quick");b.EnableInClassList("primary",quick.primary);}
+        }
+        void RunTodayQuick(TodayQuick quick)
+        {
+            void Apply()
+            {
+                int[] unread=quick.key==Core.Career.TodayInbox?Career.life.messages.Where(m=>!m.read).Select(m=>m.id).ToArray():null;string done=null;
+                RunDecision(()=>done=Career.ResolveToday(Database,quick.key,quick.choice));if(done==null)return;
+                if(unread!=null)ToastUndo(done,()=>{Career.RestoreUnread(unread);SaveSoon();Build();});else Toast(done);
+            }
+            if(quick.confirm!=null)Confirm(quick.label,quick.confirm,Apply);else Apply();
         }
 
         const int HomeTaskLimit=5;bool homeAllTasks; // tâches affichées d’emblée ; les urgentes le sont toujours
