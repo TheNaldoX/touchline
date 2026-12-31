@@ -193,7 +193,7 @@ def main():
   OPTIONAL { ?comp rdfs:label ?compEn FILTER(lang(?compEn)="en") }
   OPTIONAL { ?season rdfs:label ?seasonLabel FILTER(lang(?seasonLabel)="en") }
 }"""
-    failed = 0; dropped = {}; seen_country = {}
+    failed = 0; dropped = {}; seen_country = {}; national_comps = set()
     club_country = {q: set(claim_ids(ent[q], "P17")) for q in qids}
     # pays equivalents (Monaco en France, Canada en MLS...) : libelles francais acceptes du pays du jeu
     def same_country(cid, comp_countries, fr_label):
@@ -222,15 +222,18 @@ def main():
             if row["sports"] and FOOTBALL not in row["sports"] and not re.search(r"football|soccer", fr + " " + en, re.I): drop("autre sport"); continue
             if NOT_SENIOR.search(fr) or NOT_SENIOR.search(en): drop("jeunes, reserve ou feminines"); continue
             if re.search(r"\bpetite\b", fr, re.I): drop("tournoi amical"); continue
+            national = False
             if INTERNATIONAL.search(fr) or (not fr and INTERNATIONAL.search(en)): pass
             elif NOT_A_TITLE.search(fr) or NOT_A_TITLE.search(en): drop("barrages"); continue
             elif NATIONAL_FR.search(fr) or NATIONAL_EN.search(en):
                 if not same_country(cid, row["countries"], fr): drop("competition d'un autre pays ou de pays inconnu"); continue
+                national = True
             else: drop("competition non reconnue"); continue
             season = season_text(g("seasonLabel"), g("start"), g("end"), g("pit"))
             if not season: drop("saison sans annee"); continue
             if any(chosen[cid][0]["name"] == club_name and norm(name).startswith(start) and season == year for club_name, start, year in REVOKED): drop("titre retire"); continue
             labels[comp] = name; english[comp] = en or name; honours.setdefault((cid, comp), set()).add(season)
+            if national: national_comps.add(comp)
         print("palmares", min(i + 60, len(qids)), "/", len(qids), "lignes", len(honours), flush=True)
     # Un club ne gagne qu'un championnat par saison : quand Wikidata range le meme titre sous deux competitions
     # (« Football League » et « Football League First Division »), la saison n'est gardee que sous une seule.
@@ -239,7 +242,8 @@ def main():
         name = labels[key[1]]; return (norm(name).startswith("championnat"), "division" in norm(name), len(honours[key]), key[1])
     by_club = {}
     for key in honours:
-        if not CUP.search(labels[key[1]]) and not CUP.search(english[key[1]]): by_club.setdefault(key[0], []).append(key)
+        # championnats nationaux seulement : une coupe d'Europe se gagne la meme saison qu'un championnat
+        if key[1] in national_comps and not CUP.search(labels[key[1]]) and not CUP.search(english[key[1]]): by_club.setdefault(key[0], []).append(key)
     removed = 0
     for cid, keys in by_club.items():
         keys.sort(key=rank, reverse=True); taken = set()
