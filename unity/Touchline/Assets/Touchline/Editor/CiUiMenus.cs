@@ -33,7 +33,8 @@ namespace Touchline.Editor
         {
             var list=new List<Action>();var failures=new List<string>();int checks=0;
             list.Add(()=>{var c=App.Career;var db=App.Database;c.EnsureWorld(db);c.EnsureLife(db);
-                foreach(var f in c.world.fixtures.Where(f=>!f.played&&f.league!="friendly"&&(f.home==c.club||f.away==c.club)).OrderBy(f=>f.day).Take(3).ToList())c.SimulateFixture(db,f);
+                // Trois rencontres du club ramenées aux jours passés puis simulées : l'accueil n'affiche que les résultats déjà joués.
+                int back=0;foreach(var f in c.world.fixtures.Where(f=>!f.played&&f.league!="friendly"&&(f.home==c.club||f.away==c.club)).OrderBy(f=>f.day).Take(3).ToList()){f.day=c.life.day-3+back++;c.SimulateFixture(db,f);}
                 audit.AppendLine("Préparation : "+c.world.fixtures.Count(f=>f.played&&(f.home==c.club||f.away==c.club))+" rencontre(s) jouée(s) par le club.");});
             foreach(var f in new[]{("plie",1080,2520,1),("deplie",2448,1848,0),("paysage",2520,1080,1)}){var (tag,width,height,size)=f;
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",size);Resize(width,height);Call("Navigate","Finances");});list.Add(()=>{});
