@@ -13,6 +13,8 @@ namespace Touchline.Core
         public int serial,lastTribuneDay=-100;public List<SocialPost> posts=new List<SocialPost>();
         // Réactions (SocialReactions) : effectif de la veille pour repérer les départs, dernier dossier de rivalité commenté. Absents des anciennes sauvegardes : vides, rien n'est commenté le premier jour.
         public List<string> squad=new List<string>(),squadNames=new List<string>();public string squadClub,clubName;public int storySeen;
+        // Marché et parole du manager (Core/MarketBoard.cs, Core/Management/PlayerDemands.cs) : dernier jour de marché commenté, dernier jour de promesses résolues commenté, dernier palier de la parole. -1 : rien encore relevé.
+        public int marketDay=-1,promiseSeen=-1;public string wordLabel;
     }
     public sealed class SocialMatchContext { public string club,opponent,scorer;public int gf,ga;public float strengthGap;public bool home;public float mood=70; }
 

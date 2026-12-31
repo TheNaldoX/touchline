@@ -35,6 +35,9 @@ namespace Touchline.Editor
                 c.SocialAdd(SocialReactions.AfterMatch(new SocialMatchFacts{club=club,opponent=rival,gf=3,ga=0,winStreak=4,rank=1,teams=18,played=9,hatTrick=squad[1].name,mood=c.TribuneMood},day-9));
                 c.SocialAdd(SocialReactions.OnRenewal(club,squad[2].name,day-6,c.TribuneMood));
                 c.SocialAdd(SocialReactions.OnDeparture(club,squad[3].name,true,day-4,c.TribuneMood));
+                c.SocialAdd(SocialReactions.OnDepartureTo(club,squad[4].name,rival,false,12000000,false,day-3,c.TribuneMood));
+                c.SocialAdd(SocialReactions.OnLeagueMove(club,db.Squad(db.clubs.First(x=>x.name==rival).id)[0].name,"Lille",rival,8000000,null,true,day-3,c.TribuneMood));
+                c.SocialAdd(SocialReactions.OnPromise(club,squad[5].name,false,day-2,c.TribuneMood));c.SocialAdd(SocialReactions.OnWordChange(club,false,day-2,c.TribuneMood));
                 c.SocialAdd(SocialReactions.OnRivalryStance(club,rival,"fire",day-2,c.TribuneMood));
                 c.SocialAdd(SocialFeed.AfterMatch(new SocialMatchContext{club=club,opponent=rival,gf=1,ga=3,home=false,scorer=squad[1].name,strengthGap=8,mood=c.TribuneMood},day-1));
                 c.SocialAdd(SocialReactions.AfterMatch(new SocialMatchFacts{club=club,opponent=rival,gf=1,ga=3,rivalry=true,benchedStar=squad[0].name,loseStreak=1,rank=4,teams=18,played=10,mentality=.2f,mood=c.TribuneMood},day-1));

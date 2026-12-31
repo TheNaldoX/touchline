@@ -65,9 +65,36 @@ namespace Touchline.Tests
         [Test] public void OldSavesLoadWithoutTheNewFields()
         {
             var old=JsonUtility.FromJson<Career>("{\"club\":\"c0\",\"social\":{\"serial\":1,\"lastTribuneDay\":3,\"posts\":[{\"id\":1,\"day\":2,\"kind\":\"fan\",\"handle\":\"@a\",\"name\":\"A\",\"text\":\"t\",\"tone\":\"joie\",\"topic\":\"match\"}]}}");
-            Assert.AreEqual(1,old.social.posts.Count);Assert.IsNotNull(old.social.squad);Assert.AreEqual(0,old.social.squad.Count);Assert.AreEqual(0,old.social.storySeen);
+            Assert.AreEqual(1,old.social.posts.Count);Assert.IsNotNull(old.social.squad);Assert.AreEqual(0,old.social.squad.Count);Assert.AreEqual(0,old.social.storySeen);Assert.AreEqual(-1,old.social.marketDay);Assert.AreEqual(-1,old.social.promiseSeen);
             old.lineup=Career.Select(db,old.club,old.tactic);old.EnsureWorld(db);old.EnsureLife(db);ManagementTestKit.Days(old,db,2);
             Assert.AreEqual(0,old.social.posts.Count(p=>p.topic=="transfert"));Assert.Greater(old.social.squad.Count,0);
+        }
+        [Test] public void ASaleIsReportedWithItsDestinationAndFee()
+        {
+            c.life.day=30;ManagementTestKit.Days(c,db,1);int before=c.social.posts.Count;var gone=db.Squad("c0")[6];gone.team="c2";
+            c.world.offers.Add(new TransferOffer{player=gone.id,seller="c2",status="sold",fee=4500000,due=c.life.day});
+            ManagementTestKit.Days(c,db,1);var said=c.social.posts.Skip(before).Where(p=>p.topic=="transfert").ToList();
+            Assert.IsTrue(said.Any(p=>p.kind=="journalist"&&p.text.Contains(gone.name)&&p.text.Contains("Club 2")&&p.text.Contains("4,5 M€")),string.Join(" | ",said.Select(p=>p.text)));
+        }
+        [Test] public void LeagueMovesAreReportedOnceAndARivalBuyerAnswers()
+        {
+            c.life.day=30;ManagementTestKit.Days(c,db,1);int before=c.social.posts.Count;var p=db.Squad("c2")[0];
+            c.EnsureStories().rivalries.Add(new RivalryRecord{rival="c1",origin="derby",heat=60});
+            c.world.aiTransfers.Add(new AiTransferRecord{player=p.id,seller="c2",buyer="c1",year=c.world.year,day=c.life.day+1,fee=2000000});
+            ManagementTestKit.Days(c,db,1);var said=c.social.posts.Skip(before).Where(x=>x.topic=="transfert").ToList();
+            Assert.AreEqual(2,said.Count,string.Join(" | ",said.Select(x=>x.text)));Assert.IsTrue(said.Any(x=>x.kind=="journalist"&&x.text.Contains(p.name)&&x.text.Contains("Club 1")));Assert.IsTrue(said.Any(x=>x.kind==SocialReactions.Rival));
+            int count=c.social.posts.Count(x=>x.topic=="transfert");ManagementTestKit.Days(c,db,3);Assert.AreEqual(count,c.social.posts.Count(x=>x.topic=="transfert"));
+        }
+        [Test] public void AKeptOrBrokenPromiseAndAFallingWordAreCommented()
+        {
+            c.life.day=30;ManagementTestKit.Days(c,db,1);int before=c.social.posts.Count;string who=db.Squad("c0")[2].name;
+            c.Promises().Add(new PromiseRecord{id=50,player=db.Squad("c0")[2].id,kind=PromiseKinds.Role,status="kept",made=c.life.day-20,due=c.life.day,resolved=c.life.day});
+            ManagementTestKit.Days(c,db,2);var said=c.social.posts.Skip(before).Where(x=>x.topic=="parole").ToList();
+            Assert.AreEqual(1,said.Count(x=>x.text.Contains(who)&&x.tone=="joie"));
+            before=c.social.posts.Count;for(int i=0;i<4;i++)c.Promises().Add(new PromiseRecord{id=60+i,player=db.Squad("c0")[3+i].id,kind=PromiseKinds.Starts,status="broken",made=c.life.day-20,due=c.life.day,resolved=c.life.day});
+            ManagementTestKit.Days(c,db,2);said=c.social.posts.Skip(before).Where(x=>x.topic=="parole").ToList();
+            Assert.IsTrue(said.Any(x=>x.kind=="journalist"&&x.tone=="colere"));Assert.IsTrue(said.Any(x=>x.kind=="pundit"&&x.tone=="colere"),"la parole a changé de palier");
+            Assert.IsTrue(said.All(x=>!x.text.Contains("{")&&x.text.Length<=140));Assert.AreEqual("Parole",SocialReactions.TopicLabel("parole"));
         }
         [Test] public void FiltersSortWhoSpeaks()
         {

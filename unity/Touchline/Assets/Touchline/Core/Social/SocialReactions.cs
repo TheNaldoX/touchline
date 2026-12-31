@@ -28,6 +28,7 @@ namespace Touchline.Core
         public const int StarStarterMinutes=1;         // un joueur entré en jeu n'est pas « laissé sur le banc »
         public const float LowMentality=.3f,HighMentality=.7f;
         public const float RivalChance=.35f;           // tribune adverse hors derby
+        public const int MaxMarketPostsPerDay=2;       // mouvements du championnat commentés par jour
         public const int KeyPlayerRank=5;              // un départ parmi les 5 meilleurs de l'effectif fâche les supporters
 
         static readonly string[][] Rivals={
@@ -64,6 +65,15 @@ namespace Touchline.Core
         static readonly string[] DepartureFan={"{player} quitte le club. Merci pour tout et bonne route.","Bonne continuation à {player}. Place aux autres."};
         static readonly string[] DepartureJournalist={"{player} ne fait plus partie de l’effectif de {club}.","Mouvement à {club} : {player} n’est plus dans le groupe."};
         static readonly string[] DepartureRival={"{club} laisse filer {player} ? Chez nous, on ne s’en plaint pas.","{player} quitte {club}. Un souci de moins pour nous."};
+        static readonly string[] SoldJournalist={"{player} quitte {club} pour {to}{fee}.","Officiel : {player} passe de {club} à {to}{fee}."};
+        static readonly string[] LoanedJournalist={"{player} est prêté par {club} à {to}.","Prêt : {player} rejoint {to}, {club} garde la main sur son contrat."};
+        static readonly string[] LeagueMove={"Mercato : {player} quitte {from} pour {to}{fee}.","{to} recrute {player}, en provenance de {from}{fee}."};
+        static readonly string[] LeagueSwap={"Échange : {player} rejoint {to}, {swap} fait le chemin inverse vers {from}."};
+        static readonly string[] RivalSigns={"{player} est des nôtres. À {club}, ils regarderont ça de loin.","Bienvenue à {player} ! Un renfort de plus pour recevoir {club}."};
+        static readonly string[] PromiseKept={"Promesse tenue pour {player}. Dans ce vestiaire, la parole du coach compte.","Le coach avait donné sa parole à {player}, il l’a tenue. Ça se respecte."};
+        static readonly string[] PromiseBroken={"Selon nos informations, une promesse faite à {player} n’a pas été tenue. Le vestiaire s’en souviendra.","{player} attendait un geste du coach de {club} : il n’est pas venu."};
+        static readonly string[] WordDown={"La parole du coach de {club} ne vaut plus grand-chose dans le vestiaire, glisse-t-on en interne.","Trop de promesses non tenues à {club} : les joueurs n’écoutent plus de la même oreille."};
+        static readonly string[] WordUp={"À {club}, le coach fait ce qu’il dit. Les joueurs le savent, et ça se voit.","Promesses tenues, vestiaire apaisé : la méthode du coach de {club} porte ses fruits."};
         static readonly string[] RenewalFan={"{player} prolonge ! Voilà une bonne nouvelle pour le club.","{player} reste avec nous. C’est tout ce qu’on demandait."};
         static readonly string[] RenewalJournalist={"{club} verrouille {player} : prolongation signée.","Prolongation de {player} à {club}, un dossier bouclé pour la direction."};
         static readonly string[] StanceFireRival={"Ça parle beaucoup du côté de {club} avant le match. Réponse sur le terrain.","Le coach de {club} chauffe son vestiaire ? On adore, ça nous motive aussi."};
@@ -108,6 +118,35 @@ namespace Touchline.Core
                 list.Add(SocialFeed.Make(ref rng,day,Rival,rng.Pick(Rivals),Fill(rng.Pick(DepartureRival),club,player),"joie","transfert",mood));}
             return list;
         }
+        static string FeeText(long fee)=>fee>=1000000?" contre "+(fee/1000000f).ToString(fee%1000000==0?"0":"0.0",System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))+" M€":fee>0?" contre "+Math.Round(fee/1000.0).ToString("0")+" k€":"";
+        // Départ dont le marché connaît la suite (Career.MarketMoves) : destination, prêt ou vente, montant.
+        public static List<SocialPost> OnDepartureTo(string club,string player,string destination,bool loan,long fee,bool key,int day,float mood)
+        {
+            var list=OnDeparture(club,player,key,day,mood);var rng=new SocialFeed.Rng(SocialFeed.Seed(club,day,"suite/"+player));
+            string text=rng.Pick(loan?LoanedJournalist:SoldJournalist).Replace("{player}",player).Replace("{club}",club).Replace("{to}",destination).Replace("{fee}",loan?"":FeeText(fee));
+            list.RemoveAll(p=>p.kind=="journalist");list.Insert(0,SocialFeed.Make(ref rng,day,"journalist",rng.Pick(Journalists),text,"neutre","transfert",mood));return list;
+        }
+        // Mouvement entre deux autres clubs du championnat ; si l'acheteur est un rival, sa tribune s'en mêle.
+        public static List<SocialPost> OnLeagueMove(string club,string player,string from,string to,long fee,string swap,bool rivalBuyer,int day,float mood)
+        {
+            var rng=new SocialFeed.Rng(SocialFeed.Seed(club,day,"marche/"+player));
+            string text=rng.Pick(swap!=null?LeagueSwap:LeagueMove).Replace("{player}",player).Replace("{from}",from).Replace("{to}",to).Replace("{swap}",swap??"").Replace("{fee}",swap!=null?"":FeeText(fee));
+            var list=new List<SocialPost>{SocialFeed.Make(ref rng,day,"journalist",rng.Pick(Journalists),text,"neutre","transfert",mood)};
+            if(rivalBuyer)list.Add(SocialFeed.Make(ref rng,day,Rival,rng.Pick(Rivals),Fill(rng.Pick(RivalSigns),club,player),"joie","transfert",mood));
+            return list;
+        }
+        // Promesse du registre tenue ou rompue.
+        public static List<SocialPost> OnPromise(string club,string player,bool kept,int day,float mood)
+        {
+            var rng=new SocialFeed.Rng(SocialFeed.Seed(club,day,"promesse/"+player+(kept?"/tenue":"/rompue")));
+            return new List<SocialPost>{SocialFeed.Make(ref rng,day,kept?"fan":"journalist",rng.Pick(kept?Fans:Journalists),Fill(rng.Pick(kept?PromiseKept:PromiseBroken),club,player),kept?"joie":"colere","parole",mood)};
+        }
+        // La parole du manager change de palier (WordRules.Label) : vers le bas ou vers le haut.
+        public static List<SocialPost> OnWordChange(string club,bool better,int day,float mood)
+        {
+            var rng=new SocialFeed.Rng(SocialFeed.Seed(club,day,"parole/"+(better?"haut":"bas")));
+            return new List<SocialPost>{SocialFeed.Make(ref rng,day,"pundit",rng.Pick(Pundits),Fill(rng.Pick(better?WordUp:WordDown),club,""),better?"joie":"colere","parole",mood)};
+        }
         public static List<SocialPost> OnRenewal(string club,string player,int day,float mood)
         {
             var rng=new SocialFeed.Rng(SocialFeed.Seed(club,day,"prolongation/"+player));
@@ -127,7 +166,7 @@ namespace Touchline.Core
         public static readonly (string key,string label)[] Filters={("tous","Tous"),("fan","Supporters"),("presse","Presse"),(Rival,"Rivaux"),("club","Club")};
         public static bool Matches(SocialPost p,string filter)=>filter==null||filter=="tous"||(filter=="presse"?p.kind=="journalist"||p.kind=="pundit":p.kind==filter);
         public static string TopicLabel(string topic)=>topic switch{"match"=>"Match","derby"=>"Derby","composition"=>"Composition","serie"=>"Série","joueur"=>"Joueur","tactique"=>"Tactique","classement"=>"Classement",
-            "transfert"=>"Mercato","contrat"=>"Contrat","declaration"=>"Déclaration","tribunes"=>"Tribunes",_=>"Actualité"};
+            "transfert"=>"Mercato","contrat"=>"Contrat","parole"=>"Parole","declaration"=>"Déclaration","tribunes"=>"Tribunes",_=>"Actualité"};
     }
 
     public partial class Career
@@ -157,6 +196,26 @@ namespace Touchline.Core
             }
             return facts;
         }
+        // Mouvements datés entre d'autres clubs du championnat depuis le dernier relevé (les mouvements du club dirigé ont leurs propres réactions).
+        void SocialMarketDay(Database db,SocialState s)
+        {
+            if(s.marketDay<0){s.marketDay=life.day;return;}   // premier relevé : rien n'est commenté rétroactivement
+            var moves=MarketMoves(db,MarketBoardFilter.MyLeague,"Transferts",200,out _).Where(m=>!m.mine&&m.day>s.marketDay&&m.day<=life.day).OrderByDescending(m=>m.fee).ThenBy(m=>m.player,StringComparer.Ordinal).Take(SocialReactions.MaxMarketPostsPerDay);
+            foreach(var m in moves)SocialAdd(SocialReactions.OnLeagueMove(SocialClubName(db,club),m.name,SocialClubName(db,m.from),SocialClubName(db,m.to),m.fee,m.swap,RivalryWith(m.to)!=null||StoryRules.IsDerby(SocialClubName(db,club),SocialClubName(db,m.to)),life.day,TribuneMood));
+            s.marketDay=life.day;
+        }
+        // Promesses du registre résolues depuis le dernier relevé, et palier de la parole du manager.
+        void SocialWordDay(Database db,SocialState s)
+        {
+            var word=ManagerWord();
+            if(s.promiseSeen<0){s.promiseSeen=life.day-1;s.wordLabel=word.label;return;}   // premier relevé : rien n'est commenté rétroactivement
+            // Promesses résolues jusqu'à la veille : aucune n'échappe au relevé, quel que soit l'ordre des traitements du jour.
+            foreach(var r in Promises().Where(r=>(r.status=="kept"||r.status=="broken")&&r.resolved>s.promiseSeen&&r.resolved<life.day).OrderBy(r=>r.id).Take(2)){var p=db.Find(r.player);if(p!=null)SocialAdd(SocialReactions.OnPromise(SocialClubName(db,club),p.name,r.status=="kept",life.day,TribuneMood));}
+            s.promiseSeen=life.day-1;
+            if(!string.IsNullOrEmpty(s.wordLabel)&&s.wordLabel!=word.label)SocialAdd(SocialReactions.OnWordChange(SocialClubName(db,club),WordRank(word.label)>WordRank(s.wordLabel),life.day,TribuneMood));
+            s.wordLabel=word.label;
+        }
+        static int WordRank(string label)=>label==WordRules.Label(100)?3:label==WordRules.Label(WordRules.Reliable)?2:label==WordRules.Label(WordRules.Discredited)?1:0;
         void SocialReactionsAfterMatch(Database db,Fixture f,IList<MatchEvent> events,IList<PlayerMatchLine> lines)
         {
             if(f==null||f.league=="friendly"||world==null)return;SocialAdd(SocialReactions.AfterMatch(SocialFacts(db,f,events,lines),life.day));
@@ -168,10 +227,14 @@ namespace Touchline.Core
             if(s.squad.Count>0&&s.squadClub==club){
                 var top=new HashSet<string>(s.squad.Select(db.Find).Where(p=>p!=null).OrderByDescending(p=>p.rating).ThenBy(p=>p.id,StringComparer.Ordinal).Take(SocialReactions.KeyPlayerRank).Select(p=>p.id));
                 int said=0;
+                var mine=MarketMoves(db,MarketBoardFilter.MyClub,MarketBoardFilter.All,200,out _);
                 foreach(var id in s.squad.Where(id=>!now.Contains(id))){var p=db.Find(id);if(p==null||p.team=="retired"||PlayerRetirementEffective(id)||said>=2)continue;
-                    SocialAdd(SocialReactions.OnDeparture(SocialClubName(db,club),p.name,top.Contains(id),life.day,TribuneMood));said++;}
+                    var move=mine.FirstOrDefault(m=>m.player==id&&m.from==club);   // le marché sait où il est parti : vente ou prêt, sinon le départ est commenté sans sa cause
+                    SocialAdd(move!=null?SocialReactions.OnDepartureTo(SocialClubName(db,club),p.name,SocialClubName(db,move.to),move.loan,move.fee,top.Contains(id),life.day,TribuneMood)
+                        :SocialReactions.OnDeparture(SocialClubName(db,club),p.name,top.Contains(id),life.day,TribuneMood));said++;}
             }
             s.squad=now;s.squadNames=squadNow.Select(p=>p.name).ToList();s.squadClub=club;s.clubName=SocialClubName(db,club);
+            SocialMarketDay(db,s);SocialWordDay(db,s);
             var events=management?.stories?.events;if(events==null)return;
             foreach(var e in events.Where(e=>e.id>s.storySeen&&e.status=="resolved"&&e.kind==StoryRules.Rivalry&&!string.IsNullOrEmpty(e.rival)))
                 SocialAdd(SocialReactions.OnRivalryStance(SocialClubName(db,club),SocialClubName(db,e.rival),e.choice,life.day,TribuneMood));
