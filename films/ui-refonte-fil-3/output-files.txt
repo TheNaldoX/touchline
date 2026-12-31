@@ -1,0 +1,19 @@
+total 3948
+drwxr-xr-x 2 root root   4096 Dec 31 21:08 .
+drwxr-xr-x 3 root root   4096 Dec 31 20:54 ..
+-rw-r--r-- 1 root root   6256 Dec 31 21:07 audit-progress.txt
+-rw-r--r-- 1 root root   6359 Dec 31 21:08 audit.txt
+-rw-r--r-- 1 root root 443384 Dec 31 21:07 deplie-accueil.png
+-rw-r--r-- 1 root root 382404 Dec 31 21:03 deplie-fil.png
+-rw-r--r-- 1 root root 392485 Dec 31 21:05 deplie-presse.png
+-rw-r--r-- 1 root root 383922 Dec 31 21:04 deplie-rivaux.png
+-rw-r--r-- 1 root root 201169 Dec 31 21:02 paysage-accueil.png
+-rw-r--r-- 1 root root 250545 Dec 31 20:59 paysage-fil.png
+-rw-r--r-- 1 root root 258745 Dec 31 21:01 paysage-presse.png
+-rw-r--r-- 1 root root 251922 Dec 31 21:00 paysage-rivaux.png
+-rw-r--r-- 1 root root 294971 Dec 31 20:58 plie-accueil.png
+-rw-r--r-- 1 root root 375481 Dec 31 20:55 plie-fil.png
+-rw-r--r-- 1 root root 382528 Dec 31 20:57 plie-presse.png
+-rw-r--r-- 1 root root 356863 Dec 31 20:56 plie-rivaux.png
+-rw-r--r-- 1 root root   4114 Dec 31 21:07 progress.txt
+-rw-r--r-- 1 root root   1166 Dec 31 21:08 unity-messages.txt
