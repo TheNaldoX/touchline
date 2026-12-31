@@ -35,7 +35,9 @@ namespace Touchline.Editor
                 var s=c.EnsureStories();s.events.Add(new StoryEvent{id=++s.serial,day=c.life.day,due=c.life.day+2,kind=StoryRules.Echo,title="Vos propos reviennent",text="Une phrase de conférence de presse circule dans le vestiaire.",options=StoryRules.Options(StoryRules.Echo).Select(o=>o.key).ToArray()});
                 c.life.projects.Add(new FacilityProject{kind="medical",status="approved",funding="board",level=c.Level("medical")+1,cost=400000,contribution=150000,requested=c.life.day,due=c.life.day+3});
                 for(int i=0;i<4;i++)c.Mail("Adjoint","Point du jour "+(i+1),"Message de contrôle.",null,"info");
-                SetField("homeAllTasks",true);});
+                SetField("homeAllTasks",true);
+                // Rendu logiciel : une image dure plusieurs secondes, le bandeau « Annuler » (6 s) disparaîtrait avant la capture.
+                typeof(TouchlineApp).GetField("UndoDurationMs",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).SetValue(null,600000L);});
             foreach(var f in new[]{("plie",1080,2520,1),("paysage",2520,1080,1),("deplie",2448,1848,0)}){var (tag,width,height,size)=f;
                 void Shot(string name,bool quicks=true){list.Add(()=>{});list.Add(()=>{Capture(tag+"-"+name);TodayChecks(tag+" · "+name,quicks);});}
                 list.Add(()=>{PlayerPrefs.SetInt("interface-size",size);Resize(width,height);Call("Navigate","Club");});Shot("decisions");
