@@ -18,6 +18,9 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 ## Gestion : personnalités (2026-12-31, Claude)
 - `feat/gestion-personnalites` : demandes des joueurs, promesses de titulaire et de départ, parole du manager dans `Core/Management/PlayerDemands.cs` et `Promises.cs` ; règles et mesures dans `docs/MANAGEMENT_DEPTH.md`. Les demandes sont des `StoryEvent` (`DemandRules`) : la boîte de réception affiche leurs réponses sans code d'interface. Contrôle : `tools/SeasonSim -- 3 <club> --manager --demands promise|explain|refuse|ignore`.
 - Piège : une demande n'est ouverte que si aucune plainte ni demande n'attend de réponse et qu'aucune n'a moins de 28 jours.
+## Gestion : défis (2026-12-31, Claude)
+- `feat/gestion-defis` : quatre scénarios de plus dans `Core/ClubDepth/Challenges.cs` (finances, Europe, coupe nationale, austérité), règles dans `docs/CLUB_DEPTH.md`. L'écran de lancement lit `Challenges.All` : aucun code d'interface. Contrôle : `tools/SeasonSim -- 2 <club> --challenge finance|wages`.
+- Non vérifié : une partie jouée à la main ; le défi Europe n'a pas de sens dans un championnat sans place européenne (dit dans ses règles, non bloqué).
 
 ## Visibilite du ballon (2026-12-29, Claude)
 - `feat/ballon-visible` : mode Naturel par defaut (cle `match-ball-aid`), sans cercle UI. Regles dans `Runtime/BallVisibility.cs` (taille minimale 1,8 % du petit cote, plafond 1,8, ombre en l'air) ; le maillage du ballon est un enfant de `ball` (position simulee intacte), ajuste par camera (`MatchArena.FitBallTo`, rappel avant rendu en mode Play). Ombre : cases de force dans la texture de `ContactShadows`.

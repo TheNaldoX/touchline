@@ -44,8 +44,9 @@ static class P{
   Console.WriteLine($"Base : {db.leagues.Length} ligues, {db.clubs.Length} clubs, {db.players.Length} joueurs ({generatedPlayers} générés en {genWatch.ElapsedMilliseconds} ms)");
   // Comme le jeu : empreinte prise sur la base elle-même, avant que la carrière la modifie.
   SaveBaseline baseline=saveCheck?SaveBaseline.From(db):null;
+  int chi=Array.IndexOf(a,"--challenge");if(chi>=0)club=ChallengeManager.Club(db,a[chi+1],club);
   var c=new Career{club=club,saveBaseline=baseline,youthGenerationFromYear=withGenerated?0:Career.ImportedRosterYear+1};c.lineup=Career.Select(db,club,c.tactic);if(a.Contains("--listings"))ListingReport.Attach(db,c);c.EnsureLife(db);
-  int wsi=Array.IndexOf(a,"--worldseed");if(wsi>=0)c.life.seed=uint.Parse(a[wsi+1]);c.EnsureWorld(db);var startLeague=db.clubs.ToDictionary(x=>x.id,x=>x.league);
+  int wsi=Array.IndexOf(a,"--worldseed");if(wsi>=0)c.life.seed=uint.Parse(a[wsi+1]);c.EnsureWorld(db);if(chi>=0)c.StartChallenge(db,a[chi+1]);var startLeague=db.clubs.ToDictionary(x=>x.id,x=>x.league);
   bool national=a.Contains("--national");if(national)NationalReport.Appoint(db,c,club);
   // --world : personne ne dirige le club, l'IA gère tous les effectifs (observation du monde seul).
   if(worldOnly){c.world.managerStatus="unemployed";c.life.nextFixture=int.MaxValue;}
@@ -62,6 +63,7 @@ static class P{
    if(recruit>=0)Recruit(db,c,recruit);
    if(a.Contains("--manager"))ActiveManager.Step(db,c);
    if(dmi>=0)DemandManager.Step(db,c,a[dmi+1]);
+   if(chi>=0)ChallengeManager.Step(db,c);
    if(a.Contains("--depth"))DepthManager.Step(db,c);
    if(a.Contains("--group"))GroupManager.Step(db,c,a.Contains("--group-flip"));
    if(a.Contains("--trust")){var o=c.world.boardObjectives?.LastOrDefault(x=>x.club==club);if(o!=null&&o.lastReviewDay!=lastReview){lastReview=o.lastReviewDay;Console.WriteLine($"  Conseil {c.world.year} jour {c.life.day} : rang {o.lastRank}/{o.targetRank} (objectif), effet sportif {o.lastSportingChange:+0.0;-0.0;0}, confiance {c.life.boardTrust:0.0}, joués {o.played}");}}
@@ -104,6 +106,7 @@ static class P{
   if(recruit>=0)RecruitReport(db,c,recruit);
   if(a.Contains("--manager"))ActiveManager.Print();
   if(dmi>=0)DemandManager.Print(db,c,a[dmi+1]);
+  if(chi>=0)ChallengeManager.Print(db,c);
   if(a.Contains("--depth"))DepthManager.Print();
   if(a.Contains("--group"))GroupManager.Print(db,c);
   if(saveCheck)return a.Contains("--savebench")?SaveBench(c,dbText):SaveCheck(c,dbText);
