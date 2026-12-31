@@ -29,8 +29,21 @@ COUNTRY_RAW = {"Angleterre": ["Royaume-Uni"], "Écosse": ["Royaume-Uni"], "État
 NOT_SENIOR = re.compile(r"\b(women|ladies|femen\w*|f[ée]minin\w*|feminino|femminile|frauen|damen|vrouwen|kvinner|w\.?f\.?c\.?|youth|juvenil\w*|j[uú]nior\w*|juniors?|reserves?|reserva|academy|amateurs?|u-?\d\d|under[- ]\d\d|b team|futsal|beach|indoor|hallen\w*|e-?sports?|gambardella|viareggio)\b", re.I)
 # Competitions officielles reconnues a leur nom francais (ou anglais quand le francais manque).
 INTERNATIONAL = re.compile(r"uefa|conmebol|concacaf|\bafc\b|\bcaf\b|libertadores|sudamericana|intercontinentale|coupe du monde des clubs|ligue des champions|ligue europa|vainqueurs de coupe|intertoto|villes de foires|mercosur|merconorte|coupe mitropa|coupe latine|european cup|champions league|europa league|cup winners|club world cup|intercontinental cup", re.I)
-NATIONAL_FR = re.compile(r"^(championnat d(e|u|es)\b|championnat d['’]|coupe d(e|u|es)\b.* de football$|coupe d['’].* de football$|coupe de la ligue\b|supercoupe d|troph[ée]e des champions$|ligue d['’].*division$|serie [abcd]$|.*premier league$|.*bundesliga$|major league soccer$)", re.I)
-NATIONAL_EN = re.compile(r"(football championship|premier division|first division|premier league|super league|superliga|football league|major league soccer|primera divisi[oó]n|bundesliga|eredivisie|serie a|allsvenskan|eliteserien|ekstraklasa|league cup|fa cup|super cup|community shield)$", re.I)
+NATIONAL_FR = re.compile(r"^(championnat d(e|u|es)\b|championnat d['’]|championnat canadien$|coupe d(e|u|es)\b.* de (football|soccer)$|coupe d['’].* de (football|soccer)$|coupe de la ligue\b|coupe de la major league soccer$|supercoupe d|troph[ée]e des champions$|ligue d['’].*division$|serie [abcd]$|.*premier league$|.*bundesliga$|major league soccer$)", re.I)
+NATIONAL_EN = re.compile(r"(football championship|premier division|(first|second|third|fourth) division|premier league|super league|superliga|football league|major league soccer|primera divisi[oó]n|segunda divisi[oó]n|bundesliga|eredivisie|eerste divisie|serie [abcd]|ligue [12]|efl championship|league one|league two|allsvenskan|eliteserien|ekstraklasa|league cup|fa cup|super cup|community shield)$", re.I)
+NOT_A_TITLE = re.compile(r"play-?offs?|barrages?", re.I)
+# Pays disparus : leurs competitions comptent pour les clubs des pays qui en sont issus.
+HISTORIC_RAW = {"Tchéquie": ["Tchécoslovaquie"], "Slovaquie": ["Tchécoslovaquie"],
+                "Serbie": ["Yougoslavie", "royaume de Yougoslavie", "République fédérative socialiste de Yougoslavie", "République fédérale de Yougoslavie", "Serbie-et-Monténégro"],
+                "Croatie": ["Yougoslavie", "royaume de Yougoslavie", "République fédérative socialiste de Yougoslavie"], "Slovénie": ["Yougoslavie", "République fédérative socialiste de Yougoslavie"],
+                "Bosnie-Herzégovine": ["Yougoslavie", "République fédérative socialiste de Yougoslavie"],
+                "Ukraine": ["Union soviétique", "Union des républiques socialistes soviétiques"], "Géorgie": ["Union soviétique", "Union des républiques socialistes soviétiques"],
+                "Arménie": ["Union soviétique", "Union des républiques socialistes soviétiques"], "Azerbaïdjan": ["Union soviétique", "Union des républiques socialistes soviétiques"],
+                "Kazakhstan": ["Union soviétique", "Union des républiques socialistes soviétiques"], "Lettonie": ["Union soviétique"], "Lituanie": ["Union soviétique"],
+                "Allemagne": ["République démocratique allemande", "Allemagne de l'Est"]}
+# Titres retires par les instances et non reattribues, que Wikidata garde au nom du club : (nom du club dans le jeu, debut du nom francais de la competition, saison).
+REVOKED = {("Marseille", "championnat de france de football", "1992-93"),   # titre retire par la FFF (affaire VA-OM), non attribue
+           ("Juventus", "championnat d italie de football", "2004-05")}      # titre retire (Calciopoli), non attribue
 
 def norm(s):
     """minuscules, sans accents, tout signe remplace par une espace"""
@@ -42,6 +55,7 @@ def tokens(name):
     return kept or all_
 
 COUNTRY = {norm(k): [norm(x) for x in v] for k, v in COUNTRY_RAW.items()}
+HISTORIC = {norm(k): [norm(x) for x in v] for k, v in HISTORIC_RAW.items()}
 
 def accepted_countries(game_country):
     want = norm(game_country or ""); return COUNTRY.get(want, [want])
@@ -50,7 +64,7 @@ def name_grade(game, candidate_names):
     """3 : nom identique ; 2 : memes mots hors sigles ; 1 : mots du jeu tous presents chez le candidat ; 0 : rien."""
     g = norm(game); gt = set(tokens(game)); best = 0
     for x in candidate_names:
-        if norm(x) == g: return 3
+        if norm(x) == g: best = 3; break
         ct = set(tokens(x))
         if ct == gt: best = max(best, 2)
         elif gt and gt <= ct: best = max(best, 1)
@@ -147,14 +161,17 @@ def main():
             countries = [country_fr.get(x, "") for x in claim_ids(e, "P17")]
             if not any(a and a in countries for a in accepted): continue   # pays absent ou different : jamais retenu
             grade = name_grade(c["name"], names(e))
-            if grade: graded.append((grade, len(e.get("sitelinks") or {}), q, label))
+            # a nom egal, le club dont le libelle (et non un simple alias) porte les memes mots passe devant : « Rangers » est Rangers F.C., pas Queens Park Rangers
+            own = any(set(tokens(v["value"])) == set(tokens(c["name"])) for v in (e.get("labels") or {}).values())
+            if grade: graded.append((grade, own, len(e.get("sitelinks") or {}), q, label))
         graded.sort(reverse=True); best = None
         if graded:
-            top = graded[0]; same = [g for g in graded if g[0] == top[0]]
-            if top[0] >= 2: best = top if len(same) == 1 or same[0][1] >= SITELINK_MARGIN * max(1, same[1][1]) else None
-            elif top[1] >= MIN_SITELINKS and (len(same) == 1 or top[1] >= SITELINK_MARGIN * max(1, same[1][1])): best = top
-        if best: rows.append((c, ((best[0], best[1]), best[2], best[3])))
-        else: print("non reconnu :", c["id"], c["name"], "|", c.get("country"), "| candidats", len(cand[c["id"]]), "| proches", [(g[3], g[0], g[1]) for g in graded[:3]], flush=True)
+            top = graded[0]; same = [g for g in graded if g[:2] == top[:2]]
+            clear = len(same) == 1 or same[0][2] >= SITELINK_MARGIN * max(1, same[1][2])
+            if top[0] >= 2: best = top if clear else None
+            elif top[2] >= MIN_SITELINKS and clear: best = top
+        if best: rows.append((c, ((best[0], best[2]), best[3], best[4])))
+        else: print("non reconnu :", c["id"], c["name"], "|", c.get("country"), "| candidats", len(cand[c["id"]]), "| proches", [(g[4], g[0], g[2]) for g in graded[:3]], flush=True)
     # un club Wikidata ne sert qu'a un club du jeu : le mieux note garde le lien
     for c, best in sorted(rows, key=lambda r: r[1][0], reverse=True):
         if best[1] in {v[1] for v in chosen.values()}: print("doublon ecarte :", c["id"], c["name"], best[1], flush=True); continue
@@ -164,9 +181,11 @@ def main():
     print("clubs reconnus", len(chosen), "/", len(clubs), flush=True)
     # 2. palmares
     by_q = {q: cid for cid, (c, q, label, key) in chosen.items()}; qids = sorted(by_q); honours = {}; labels = {}; english = {}
-    Q = """SELECT ?club ?season ?seasonLabel ?comp ?compFr ?compEn ?start ?end ?pit ?sport ?compCountry WHERE {
+    Q = """SELECT ?club ?season ?seasonLabel ?comp ?compFr ?compEn ?start ?end ?pit ?sport ?compCountry ?finalLabel WHERE {
   VALUES ?club { %s }
-  ?season wdt:P1346 ?club; wdt:P3450 ?comp.
+  { ?season wdt:P1346 ?club; wdt:P3450 ?comp. }
+  UNION
+  { ?final wdt:P1346 ?club; wdt:P361 ?season. ?season wdt:P3450 ?comp. ?final rdfs:label ?finalLabel FILTER(lang(?finalLabel)="en") }
   OPTIONAL { ?season wdt:P580 ?start } OPTIONAL { ?season wdt:P582 ?end } OPTIONAL { ?season wdt:P585 ?pit }
   OPTIONAL { ?comp wdt:P641 ?sport }
   OPTIONAL { ?comp wdt:P17 ?compCountry }
@@ -177,15 +196,18 @@ def main():
     failed = 0; dropped = {}; seen_country = {}
     club_country = {q: set(claim_ids(ent[q], "P17")) for q in qids}
     # pays equivalents (Monaco en France, Canada en MLS...) : libelles francais acceptes du pays du jeu
-    def same_country(cid, comp_countries):
-        accepted = accepted_countries(chosen[cid][0].get("country"))
-        return any(country_fr.get(x, "") in accepted for x in comp_countries)
+    def same_country(cid, comp_countries, fr_label):
+        game = norm(chosen[cid][0].get("country")); accepted = accepted_countries(game) + HISTORIC.get(game, [])
+        if any(country_fr.get(x, "") in accepted for x in comp_countries): return True
+        # pays d'accueil d'une finale ou pays absent : le nom francais de la competition nomme le pays (« Supercoupe d'Espagne de football »)
+        return any(a and (" " + a + " ") in (" " + norm(fr_label) + " ") for a in accepted)
     for i in range(0, len(qids), 60):
         res = sparql(Q % " ".join("wd:" + q for q in qids[i:i + 60])); time.sleep(1.5)
         if res is None: failed += 1; print("echec lot", i, flush=True); continue
         rows_by = {}
         for r in res:
             g = lambda k: r.get(k, {}).get("value", "")
+            if g("finalLabel") and (not re.search(r"\bfinals?\b", g("finalLabel"), re.I) or re.search(r"semi|quarter|play-?off|leg\b|round", g("finalLabel"), re.I)): continue   # seule la finale designe le vainqueur
             key = (g("club").rsplit("/", 1)[-1], g("season")); row = rows_by.setdefault(key, {"r": r, "countries": set(), "sports": set()})
             if g("compCountry"): row["countries"].add(g("compCountry").rsplit("/", 1)[-1])
             if g("sport"): row["sports"].add(g("sport").rsplit("/", 1)[-1])
@@ -200,12 +222,13 @@ def main():
             if NOT_SENIOR.search(fr) or NOT_SENIOR.search(en): drop("jeunes, reserve ou feminines"); continue
             if re.search(r"\bpetite\b", fr, re.I): drop("tournoi amical"); continue
             if INTERNATIONAL.search(fr) or (not fr and INTERNATIONAL.search(en)): pass
-            elif NATIONAL_FR.search(fr) or (not fr and NATIONAL_EN.search(en)):
-                if not row["countries"]: drop("pays de la competition inconnu"); continue
-                if not same_country(cid, row["countries"]): drop("competition d'un autre pays"); continue
+            elif NOT_A_TITLE.search(fr) or NOT_A_TITLE.search(en): drop("barrages"); continue
+            elif NATIONAL_FR.search(fr) or NATIONAL_EN.search(en):
+                if not same_country(cid, row["countries"], fr): drop("competition d'un autre pays ou de pays inconnu"); continue
             else: drop("competition non reconnue"); continue
             season = season_text(g("seasonLabel"), g("start"), g("end"), g("pit"))
             if not season: drop("saison sans annee"); continue
+            if any(chosen[cid][0]["name"] == club_name and norm(name).startswith(start) and season == year for club_name, start, year in REVOKED): drop("titre retire"); continue
             labels[comp] = name; english[comp] = en or name; honours.setdefault((cid, comp), set()).add(season)
         print("palmares", min(i + 60, len(qids)), "/", len(qids), "lignes", len(honours), flush=True)
     with open(out_path, "w", encoding="utf-8") as f:
