@@ -218,7 +218,8 @@ def main():
             comp = g("comp").rsplit("/", 1)[-1]; fr = g("compFr"); en = g("compEn"); name = fr or en
             def drop(why): dropped[(why, name or comp)] = dropped.get((why, name or comp), 0) + 1
             if not name or re.fullmatch(r"Q\d+", name): drop("sans nom"); continue
-            if row["sports"] and FOOTBALL not in row["sports"]: drop("autre sport"); continue
+            # le nom fait foi quand il dit « football » (la Coupe de France porte un autre sport sur Wikidata)
+            if row["sports"] and FOOTBALL not in row["sports"] and not re.search(r"football|soccer", fr + " " + en, re.I): drop("autre sport"); continue
             if NOT_SENIOR.search(fr) or NOT_SENIOR.search(en): drop("jeunes, reserve ou feminines"); continue
             if re.search(r"\bpetite\b", fr, re.I): drop("tournoi amical"); continue
             if INTERNATIONAL.search(fr) or (not fr and INTERNATIONAL.search(en)): pass
@@ -231,6 +232,21 @@ def main():
             if any(chosen[cid][0]["name"] == club_name and norm(name).startswith(start) and season == year for club_name, start, year in REVOKED): drop("titre retire"); continue
             labels[comp] = name; english[comp] = en or name; honours.setdefault((cid, comp), set()).add(season)
         print("palmares", min(i + 60, len(qids)), "/", len(qids), "lignes", len(honours), flush=True)
+    # Un club ne gagne qu'un championnat par saison : quand Wikidata range le meme titre sous deux competitions
+    # (« Football League » et « Football League First Division »), la saison n'est gardee que sous une seule.
+    CUP = re.compile(r"coupe|cup|copa|coppa|pokal|ta[cç]a|beker|puchar|troph|shield|super", re.I)
+    def rank(key):
+        name = labels[key[1]]; return (norm(name).startswith("championnat"), "division" in norm(name), len(honours[key]), key[1])
+    by_club = {}
+    for key in honours:
+        if not CUP.search(labels[key[1]]) and not CUP.search(english[key[1]]): by_club.setdefault(key[0], []).append(key)
+    removed = 0
+    for cid, keys in by_club.items():
+        keys.sort(key=rank, reverse=True); taken = set()
+        for key in keys:
+            twice = honours[key] & taken; removed += len(twice); honours[key] -= twice; taken |= honours[key]
+    for key in [k for k, v in honours.items() if not v]: del honours[key]
+    print("saisons de championnat comptees deux fois, retirees :", removed, flush=True)
     with open(out_path, "w", encoding="utf-8") as f:
         for (cid, comp), seasons in sorted(honours.items(), key=lambda kv: (kv[0][0], -len(kv[1]), kv[0][1])):
             f.write("\t".join([cid, chosen[cid][1], comp, labels[comp].replace("\t", " "), english[comp].replace("\t", " "), ",".join(sorted(seasons))]) + "\n")
