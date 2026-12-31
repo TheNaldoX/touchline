@@ -23,6 +23,7 @@
 10309	Q5924752	Q635198	championnat de Colombie de football de deuxième division	Categoría Primera B	2014
 10357	Q198034	Q2037826	championnat du Brésil de football de troisième division	Campeonato Brasileiro Série C	1990,2008
 10357	Q198034	Q610175	championnat du Brésil de football de deuxième division	Campeonato Brasileiro Série B	2016
+10382	Q155730	Q157553	championnat de RDA de football	DDR-Oberliga	1971-72,1973-74,1974-75
 10382	Q155730	Q154069	championnat d'Allemagne de football de troisième division	3. Liga	2017-18
 10382	Q155730	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1973-74
 104	Q2739	Q169918	Coupe d'Italie de football	Coppa Italia	1963-64,1968-69,1979-80,1980-81,1983-84,1985-86,1990-91,2006-07,2007-08
@@ -35,9 +36,10 @@
 105	Q1886	Q18760	Ligue Europa	UEFA Europa League	2023-24
 10678	Q288419	Q864298	championnat de France de football de troisième division	Ligue 3	2019-20
 1068	Q8701	Q324867	championnat d'Espagne de football	La Liga	1939-40,1940-41,1949-50,1950-51,1965-66,1969-70,1972-73,1976-77,1995-96,2013-14,2020-21
-1068	Q8701	Q483794	Coupe d'Espagne de football	Copa del Rey	1959-60,1960-61,1964-65,1971-72,1975-76,1984-85,1990-91,1991-92,1995-96,2012-13
+1068	Q8701	Q483794	Coupe d'Espagne de football	Copa del Rey	1959-60,1960-61,1964-65,1965-66,1971-72,1975-76,1984-85,1990-91,1991-92,1995-96,2012-13
 1068	Q8701	Q18760	Ligue Europa	UEFA Europa League	2009-10,2011-12,2017-18
 1068	Q8701	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	2010,2012,2018
+1068	Q8701	Q485997	Supercoupe d'Espagne de football	Supercopa de España	1985,2014
 1068	Q8701	Q182473	Coupe intercontinentale	Intercontinental Cup	1974
 1068	Q8701	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	2001-02
 1068	Q8701	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1961-62
@@ -61,13 +63,13 @@
 11	Q214978	Q60585	Copa Sudamericana	Copa Sudamericana	2010
 11	Q214978	Q734296	Recopa Sudamericana	Recopa Sudamericana	1995
 110	Q631	Q15804	championnat d'Italie de football	championnat d'Italie de football	1909-10,1919-20,1929-30,1937-38,1939-40,1952-53,1953-54,1962-63,1964-65,1965-66,1970-71,1979-80,1988-89,2005-06,2006-07,2007-08,2008-09,2009-10,2020-21,2023-24,2025-26
-110	Q631	Q169918	Coupe d'Italie de football	Coppa Italia	1938-39,1977-78,1981-82,2004-05,2005-06,2009-10,2010-11,2021-22,2022-23,2025-26
+110	Q631	Q169918	Coupe d'Italie de football	Coppa Italia	1938-39,1977-78,1981-82,2004-05,2005-06,2006-07,2009-10,2010-11,2021-22,2022-23,2025-26
 110	Q631	Q19618	Supercoupe d'Italie de football	Supercoppa Italiana	1989,2005,2006,2008,2010,2022
 110	Q631	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1963-64,1964-65,2009-10
 110	Q631	Q715496	UEFA Cup	UEFA Cup	1990-91,1993-94,1997-98
 110	Q631	Q182473	Coupe intercontinentale	Intercontinental Cup	1964,1965
 110	Q631	Q223366	Coupe du monde des clubs de la FIFA	FIFA Club World Cup	2010
-111	Q1422	Q15804	championnat d'Italie de football	championnat d'Italie de football	1905,1925-26,1930-31,1931-32,1932-33,1933-34,1934-35,1949-50,1951-52,1957-58,1959-60,1960-61,1966-67,1971-72,1972-73,1974-75,1976-77,1977-78,1980-81,1981-82,1983-84,1985-86,1994-95,1996-97,1997-98,2001-02,2002-03,2004-05,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19,2019-20
+111	Q1422	Q15804	championnat d'Italie de football	championnat d'Italie de football	1905,1925-26,1930-31,1931-32,1932-33,1933-34,1934-35,1949-50,1951-52,1957-58,1959-60,1960-61,1966-67,1971-72,1972-73,1974-75,1976-77,1977-78,1980-81,1981-82,1983-84,1985-86,1994-95,1996-97,1997-98,2001-02,2002-03,2011-12,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19,2019-20
 111	Q1422	Q169918	Coupe d'Italie de football	Coppa Italia	1937-38,1941-42,1958-59,1959-60,1964-65,1978-79,1982-83,1989-90,1994-95,2014-15,2015-16,2016-17,2017-18,2020-21
 111	Q1422	Q19618	Supercoupe d'Italie de football	Supercoppa Italiana	2015,2018,2020
 111	Q1422	Q715496	UEFA Cup	UEFA Cup	1976-77,1989-90,1992-93
@@ -110,13 +112,16 @@
 119	Q8639	Q194052	championnat d'Italie de football de deuxième division	Serie B	1956-57,1981-82,1998-99
 119	Q8639	Q15804	championnat d'Italie de football	championnat d'Italie de football	1984-85
 11913	Q5101632	Q2217353	championnat d'Afrique du Sud de football de deuxième division	National First Division	2013-14
+11913	Q5101632	Q7388515	SAFA Second Division	SAFA Second Division	2010-11
 12	Q324589	Q1062311	Coupe CONMEBOL	Copa CONMEBOL	1996
 12	Q324589	Q223170	championnat d'Argentine de football	Argentine Primera División	2016
 12	Q324589	Q60585	Copa Sudamericana	Copa Sudamericana	2013
 12	Q324589	Q934724	championnat d'Argentine de football de deuxième division	Primera Nacional	1991-92
 120	Q56542463	Q194052	championnat d'Italie de football de deuxième division	Serie B	1954-55,1976-77,1999-00
 120	Q56542463	Q169918	Coupe d'Italie de football	Coppa Italia	1996-97
+120	Q56542463	Q252836	Coppa Italia Serie C	Coppa Italia Serie C	2022-23
 120	Q56542463	Q607965	Serie C	Serie C	2025-26
+12011	Q15214308	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	2022
 122	Q104770	Q150880	Coupe d'Allemagne de football	DFB-Pokal	1967-68,1976-77,1977-78,1982-83
 122	Q104770	Q15805431	German football championship	German football championship	1962,1963-64,1977-78
 122	Q104770	Q152665	championnat d'Allemagne de football de deuxième division	2. Bundesliga	2018-19,2024-25
@@ -153,9 +158,10 @@
 131	Q104761	Q715496	UEFA Cup	UEFA Cup	1987-88
 131688	Q1053786	Q1033083	championnat d'Uruguay de football de deuxième division	Uruguayan Segunda División	2011-12
 131701	Q1060184	Q1140581	championnat du Japon de football de deuxième division	J2 League	2025
+131705	Q22662512	Q1053080	China League Two	China League Two	2019
 131705	Q22662512	Q1207912	championnat de Chine de football de deuxième division	China League One	2025
 132	Q15789	Q15805431	German football championship	German football championship	1932,1971-72,1972-73,1973-74,1979-80,1980-81,1984-85,1985-86,1986-87,1988-89,1989-90,1993-94,1996-97,1998-99,1999-00,2000-01,2002-03,2004-05,2005-06,2007-08,2009-10,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19,2019-20,2024-25,2025-26
-132	Q15789	Q150880	Coupe d'Allemagne de football	DFB-Pokal	1956-57,1965-66,1966-67,1968-69,1970-71,1981-82,1983-84,1985-86,1997-98,1999-00,2002-03,2004-05,2005-06,2007-08,2009-10,2012-13,2013-14,2015-16,2018-19,2019-20,2025-26
+132	Q15789	Q150880	Coupe d'Allemagne de football	DFB-Pokal	1956-57,1965-66,1966-67,1968-69,1970-71,1981-82,1983-84,1985-86,1997-98,1998-99,1999-00,2002-03,2004-05,2005-06,2007-08,2009-10,2012-13,2013-14,2015-16,2018-19,2019-20,2025-26
 132	Q15789	Q156973	Supercoupe d'Allemagne de football	Franz Beckenbauer Supercup	2010,2012,2016,2017,2018,2020,2025,2026
 132	Q15789	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1973-74,1974-75,1975-76,2000-01,2012-13,2019-20
 132	Q15789	Q303844	Coupe de la Ligue d'Allemagne de football	DFB-Ligapokal	1997,1998,1999,2000,2004,2007
@@ -303,14 +309,17 @@
 175	Q191843	Q182068	Coupe Intertoto	UEFA Intertoto Cup	2005
 175	Q191843	Q476539	Coupe de la Ligue française de football	Coupe de la Ligue	1998-99
 17530	Q501245	Q194052	championnat d'Italie de football de deuxième division	Serie B	1960-61,1965-66,2025-26
+17530	Q501245	Q169918	Coupe d'Italie de football	Coppa Italia	1940-41
+17530	Q501245	Q252836	Coppa Italia Serie C	Coppa Italia Serie C	2016-17
 17544	Q732002	Q216022	Championnat de Belgique de football	Belgian Pro League	1928-29,1930-31,1943-44,1956-57
-17544	Q732002	Q736856	Coupe de Belgique de football	Belgian Cup	1991-92,2019-20,2022-23
-176	Q132885	Q13394	championnat de France de football	Ligue 1	1936-37,1947-48,1970-71,1971-72,1988-89,1989-90,1990-91,1991-92,1992-93,2009-10
+17544	Q732002	Q736856	Coupe de Belgique de football	Belgian Cup	1954-55,1991-92,2019-20,2022-23
+176	Q132885	Q13394	championnat de France de football	Ligue 1	1936-37,1947-48,1970-71,1971-72,1988-89,1989-90,1990-91,1991-92,2009-10
 176	Q132885	Q476539	Coupe de la Ligue française de football	Coupe de la Ligue	2009-10,2010-11,2011-12
 176	Q132885	Q653544	Trophée des champions	Trophée des Champions	1971,2010,2011
 176	Q132885	Q182068	Coupe Intertoto	UEFA Intertoto Cup	2005
 176	Q132885	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1992-93
 176	Q132885	Q217374	championnat de France de football de deuxième division	Ligue 2	1994-95
+17606	Q13361030	Q577698	Coupe de la Major League Soccer	MLS Cup	2021
 177	Q221525	Q217374	championnat de France de football de deuxième division	Ligue 2	1934-35,2006-07,2013-14,2018-19
 177	Q221525	Q476539	Coupe de la Ligue française de football	Coupe de la Ligue	1995-96
 177	Q221525	Q973312	championnat de France de football de cinquième division	Championnat National 3	2009-10
@@ -318,6 +327,10 @@
 178	Q19521	Q653544	Trophée des champions	Trophée des Champions	1957,1962,1967,1968,1969
 178	Q19521	Q217374	championnat de France de football de deuxième division	Ligue 2	1962-63,1998-99,2003-04
 178	Q19521	Q476539	Coupe de la Ligue française de football	Coupe de la Ligue	2012-13
+17856	Q3241301	Q1522963	championnat de Gibraltar de football	Gibraltar National League	2011-12,2012-13,2013-14,2014-15,2015-16,2017-18,2018-19
+17856	Q3241301	Q13377815	Coupe de Gibraltar de football	Rock Cup	2014,2015,2016
+17856	Q3241301	Q16587857	Supercoupe de Gibraltar de football	Pepe Reyes Cup	2015,2017
+17856	Q3241301	Q16839993	Coupe de la Ligue de Gibraltar de football	Gibraltar Premier Cup	2013-14
 179	Q19518	Q217374	championnat de France de football de deuxième division	Ligue 2	1981-82,2002-03,2021-22
 180	Q126334	Q217374	championnat de France de football de deuxième division	Ligue 2	1976-77,1987-88,2016-17
 180	Q126334	Q476539	Coupe de la Ligue française de football	Coupe de la Ligue	1996-97,2004-05,2018-19
@@ -326,30 +339,46 @@
 180	Q126334	Q864298	championnat de France de football de troisième division	Ligue 3	2015-16
 18127	Q4115694	Q2037826	championnat du Brésil de football de troisième division	Campeonato Brasileiro Série C	1994
 18153	Q5151530	Q507576	championnat du Pérou de football de deuxième division	Peruvian Segunda División	2015
+182	Q308683	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	1998,2000,2003,2006
 182	Q308683	Q18543	Major League Soccer	Major League Soccer	1998
 183	Q457163	Q18543	Major League Soccer	Major League Soccer	2008,2020
+183	Q457163	Q577698	Coupe de la Major League Soccer	MLS Cup	2020,2023
+183	Q457163	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	2002
 184	Q642408	Q18543	Major League Soccer	Major League Soccer	2010
 18418	Q16836317	Q18543	Major League Soccer	Major League Soccer	2018
+18418	Q16836317	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	2019
+18418	Q16836317	Q577698	Coupe de la Major League Soccer	MLS Cup	2018
+185	Q642291	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	1997,2016
+185	Q642291	Q577698	Coupe de la Major League Soccer	MLS Cup	2010
+186	Q329812	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	2004,2012,2015,2017
 186	Q329812	Q18543	Major League Soccer	Major League Soccer	2000,2013
+186	Q329812	Q577698	Coupe de la Major League Soccer	MLS Cup	2013
 18615	Q28129381	Q2217353	championnat d'Afrique du Sud de football de deuxième division	National First Division	2018-19
+187	Q204357	Q577698	Coupe de la Major League Soccer	MLS Cup	2002,2005,2012,2014,2024
 187	Q204357	Q18543	Major League Soccer	Major League Soccer	2005,2011,2012,2014
+187	Q204357	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	2001,2005
 187	Q204357	Q83335	Ligue des champions de la CONCACAF	CONCACAF Champions Cup	2000
+189	Q309095	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	2007
 1895	Q172567	Q2513548	Istanbul Football League	Istanbul Football League	1923-24,1933-34,1938-39,1939-40,1940-41,1941-42,1942-43,1944-45,1945-46,1949-50,1950-51,1951-52,1953-54
 1895	Q172567	Q485568	championnat de Turquie de football	Süper Lig	1959-60,1965-66,1966-67,1981-82,1985-86,1989-90,1990-91,1991-92,1994-95,2002-03,2008-09,2015-16,2016-17
-1895	Q172567	Q752145	Coupe de Turquie de football	Turkish Cup	1974-75,1988-89,1989-90,1997-98,2005-06,2006-07,2008-09,2010-11,2020-21
+1895	Q172567	Q752145	Coupe de Turquie de football	Turkish Cup	1974-75,1988-89,1989-90,1993-94,1997-98,2005-06,2006-07,2008-09,2010-11,2020-21
 1895	Q172567	Q4740644	Turkish Football Championship	Turkish Football Championship	1934,1951
+18966	Q18380286	Q577698	Coupe de la Major League Soccer	MLS Cup	2022
 19	Q1022939	Q934724	championnat d'Argentine de football de deuxième division	Primera Nacional	1997-98,2016
 19	Q1022939	Q1062311	Coupe CONMEBOL	Copa CONMEBOL	1999
 19001	Q3029309	Q1370603	championnat du Japon de football de quatrième division	Japan Football League	2012
 19001	Q3029309	Q4729038	All Japan Senior Football Championship	All Japan Senior Football Championship	2006
+191	Q575370	Q577698	Coupe de la Major League Soccer	MLS Cup	2003
 19246	Q19963391	Q308798	championnat de Lettonie de football	Latvian Higher League	2018,2019
 19246	Q19963391	Q163773	championnat de Lettonie de football de deuxième division	Latvian First League	2015
 19246	Q19963391	Q843446	Coupe de Lettonie de football	Latvian Football Cup	2018
+1929	Q131499	Q29224	Coupe du Portugal de football	Taça de Portugal	1939-40,1942-43,1943-44,1948-49,1950-51,1951-52,1952-53,1954-55,1956-57,1958-59,1961-62,1963-64,1968-69,1969-70,1971-72,1979-80,1980-81,1982-83,1984-85,1985-86,1986-87,1992-93,1995-96,2003-04,2013-14,2016-17
 1929	Q131499	Q182994	championnat du Portugal de football	Primeira Liga	1935-36,1936-37,1937-38,1941-42,1942-43,1971-72,1972-73,1974-75,1975-76,1976-77,1980-81,1982-83,1983-84,1986-87,1988-89,1993-94,2009-10,2022-23
-1929	Q131499	Q29224	Coupe du Portugal de football	Taça de Portugal	1968-69,1982-83,1995-96,2003-04
-1929	Q131499	Q966559	Coupe de la Ligue portugaise de football	Taça da Liga	2008-09,2009-10,2015-16
+1929	Q131499	Q966559	Coupe de la Ligue portugaise de football	Taça da Liga	2008-09,2009-10,2010-11,2011-12,2013-14,2014-15,2015-16,2024-25
 1929	Q131499	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1960-61,1961-62
 193	Q238593	Q18543	Major League Soccer	Major League Soccer	1996,1997,1999,2004
+193	Q238593	Q577698	Coupe de la Major League Soccer	MLS Cup	1996,1997,1999,2004
+193	Q238593	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	1996,2008,2013
 193	Q238593	Q83335	Ligue des champions de la CONCACAF	CONCACAF Champions Cup	1998
 1936	Q80845	Q1887849	championnat du Rio Grande do Sul de football	Campeonato Gaúcho	1981,1982,1983,1984,1991,1992,1994,1997,2002,2003,2004,2005,2008,2009,2011,2012,2013,2014,2015
 1936	Q80845	Q206813	championnat du Brésil de football	Campeonato Brasileiro Série A	1975,1976,1979
@@ -365,12 +394,13 @@
 20032	Q219235	Q25762	championnat de Suisse de football de troisième division	Promotion League	2015-16
 20032	Q219235	Q531476	Coupe de la Ligue suisse de football	Swiss League Cup	1979-80
 20032	Q219235	Q669073	championnat de Suisse de football de deuxième division	Challenge League	2018-19
-2022	Q188277	Q731877	championnat du Minas Gerais de football	Campeonato Mineiro	1928,1929,1930,1940,1943,1944,1945,1956,1959,1960,1961,2009,2018,2019
+2022	Q188277	Q731877	championnat du Minas Gerais de football	Campeonato Mineiro	1928,1929,1930,1940,1943,1944,1945,1956,1959,1960,1961,2009,2018,2019,2026
 2022	Q188277	Q843989	Coupe du Brésil de football	Copa do Brasil	1993,1996,2000,2003,2017,2018
 2022	Q188277	Q206813	championnat du Brésil de football	Campeonato Brasileiro Série A	1966,2003,2013,2014
 2022	Q188277	Q184795	Copa Libertadores	Copa Libertadores	1976
 2022	Q188277	Q734296	Recopa Sudamericana	Recopa Sudamericana	1998
 20232	Q16844931	Q18543	Major League Soccer	Major League Soccer	2025
+20232	Q16844931	Q577698	Coupe de la Major League Soccer	MLS Cup	2025
 2026	Q38568	Q1348155	championnat de São Paulo de football	Campeonato Paulista de Futebol	1931,1943,1945,1946,1948,1949,1953,1957,1970,1971,1975,1980,1981,1985,1987,1989,1991,1992,1998,2000,2005
 2026	Q38568	Q206813	championnat du Brésil de football	Campeonato Brasileiro Série A	1977,1986,1991,2006,2007,2008
 2026	Q38568	Q182473	Coupe intercontinentale	Intercontinental Cup	1992,1993
@@ -407,10 +437,12 @@
 21	Q215163	Q734296	Recopa Sudamericana	Recopa Sudamericana	1997
 21361	Q1047535	Q1140581	championnat du Japon de football de deuxième division	J2 League	2001,2005
 21361	Q1047535	Q609289	Coupe du Japon de football	Emperor's Cup	2002
+21506	Q65062245	Q1053080	China League Two	China League Two	2020
 21506	Q65062245	Q1207912	championnat de Chine de football de deuxième division	China League One	2021
 21581	Q1046440	Q13668768	championnat du Portugal de football de quatrième division	Campeonato de Portugal	2018-19
 216	Q1023532	Q1130376	Coupe du Mexique de football	Copa MX	1945-46,1949-50,1967-68
 216	Q1023532	Q764690	championnat du Mexique de football	Liga MX	1950-51
+21610	Q838134	Q29224	Coupe du Portugal de football	Taça de Portugal	1989-90
 21610	Q838134	Q754488	championnat du Portugal de football de deuxième division	Liga Portugal 2	1992-93
 218	Q845859	Q764690	championnat du Mexique de football	Liga MX	1968-69,1970,1971-72,1972-73,1973-74,1978-79,1979-80
 218	Q845859	Q83335	Ligue des champions de la CONCACAF	CONCACAF Champions Cup	1969,1970,1971,1996,1997,2013-14
@@ -423,6 +455,7 @@
 219	Q503321	Q1130376	Coupe du Mexique de football	Copa MX	1962-63,2015,2017
 219	Q503321	Q83335	Ligue des champions de la CONCACAF	CONCACAF Champions Cup	1962,2018
 219	Q503321	Q1031000	Supercoupe du Mexique de football	Campeón de Campeones	1959
+21910	Q1192574	Q1053080	China League Two	China League Two	2021
 21943	Q1302027	Q116909	championnat d'Albanie de football de deuxième division	Kategoria e Parë	2002-03
 220	Q768253	Q83335	Ligue des champions de la CONCACAF	CONCACAF Champions Cup	2010-11,2011-12,2012-13,2019
 220	Q768253	Q764690	championnat du Mexique de football	Liga MX	2003,2010,2017-18
@@ -440,7 +473,7 @@
 225	Q745246	Q764690	championnat du Mexique de football	Liga MX	2001,2008,2012
 225	Q745246	Q1130376	Coupe du Mexique de football	Copa MX	2014
 2250	Q75729	Q182994	championnat du Portugal de football	Primeira Liga	1940-41,1943-44,1946-47,1947-48,1948-49,1950-51,1951-52,1952-53,1953-54,1957-58,1961-62,1965-66,1969-70,1973-74,1979-80,1981-82,1999-00,2001-02,2020-21,2024-25
-2250	Q75729	Q29224	Coupe du Portugal de football	Taça de Portugal	1940-41,1941-42,1942-43,1944-45,1945-46,1947-48,1962-63,1994-95,2001-02,2006-07,2007-08,2014-15,2018-19
+2250	Q75729	Q29224	Coupe du Portugal de football	Taça de Portugal	1940-41,1941-42,1942-43,1944-45,1945-46,1947-48,1953-54,1962-63,1970-71,1972-73,1973-74,1977-78,1981-82,1994-95,2001-02,2006-07,2007-08,2014-15,2018-19
 2250	Q75729	Q966559	Coupe de la Ligue portugaise de football	Taça da Liga	2017-18,2018-19,2020-21,2021-22
 2250	Q75729	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1963-64
 22537	Q118904181	Q209318	championnat de Chine de football	Chinese Super League	2026
@@ -462,7 +495,10 @@
 229	Q1280895	Q1031000	Supercoupe du Mexique de football	Campeón de Campeones	1965-66
 229	Q1280895	Q129950	championnat du Mexique de football de deuxième division	Ascenso MX	2010
 229	Q1280895	Q83335	Ligue des champions de la CONCACAF	CONCACAF Champions Cup	1999
+2290	Q173009	Q163786	Championnat de Yougoslavie de football	Yugoslav First League	1951,1952-53,1955-56,1956-57,1958-59,1959-60,1963-64,1967-68,1968-69,1969-70,1972-73,1976-77,1979-80,1980-81,1983-84,1987-88,1989-90,1990-91,1991-92
+2290	Q173009	Q2466171	Coupe de Serbie-et-Monténégro de football	Serbia and Montenegro Cup	1992-93,1994-95,1995-96,1996-97,1998-99,1999-00,2001-02,2003-04,2005-06
 2290	Q173009	Q235307	championnat de Serbie de football	Serbian SuperLiga	2006-07,2013-14,2015-16,2017-18,2018-19,2024-25,2025-26
+2290	Q173009	Q1129213	Coupe de Yougoslavie de football	Yugoslav Cup	1957-58,1958-59,1963-64,1967-68,1981-82
 2290	Q173009	Q1344912	championnat de Serbie-et-Monténégro de football	First League of Serbia and Montenegro	1994-95,1999-00,2000-01,2003-04,2005-06
 2290	Q173009	Q973716	Coupe de Serbie de football	Serbian Cup	2006-07,2009-10,2011-12
 2290	Q173009	Q330558	Coupe Mitropa	Mitropa Cup	1958,1967-68
@@ -494,6 +530,7 @@
 243	Q10329	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1929,1933-34,1968-69,2000-01
 243	Q10329	Q715496	UEFA Cup	UEFA Cup	2005-06,2006-07
 243	Q10329	Q324867	championnat d'Espagne de football	La Liga	1945-46
+243	Q10329	Q485997	Supercoupe d'Espagne de football	Supercopa de España	2007
 244	Q8723	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1931-32,1941-42,1970-71,1973-74,2010-11
 244	Q8723	Q483794	Coupe d'Espagne de football	Copa del Rey	1976-77,2004-05,2021-22
 244	Q8723	Q324867	championnat d'Espagne de football	La Liga	1934-35,2014-15
@@ -501,12 +538,15 @@
 245	Q216661	Q751826	Championnat d'Espagne de football de troisième division	Segunda División B	1986-87
 247	Q822722	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1896-97,1970-71,2000-01
 247	Q822722	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1975-76,2001-02,2012-13
+247	Q822722	Q2261276	Scottish Football League	Scottish Football League	1899-00
 247	Q822722	Q308822	Coupe d'Écosse de football	Scottish Cup	1920-21
 247	Q822722	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1971-72
 248	Q793241	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1927-28,1936-37,1958-59,1965-66,1987-88,1996-97
+248	Q793241	Q2261276	Scottish Football League	Scottish Football League	1911-12,1912-13
 248	Q793241	Q14468449	championnat d'Écosse de football de troisième division	Scottish League One	2017-18
 249	Q1046939	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1937-38,1948-49,2002-03,2008-09
 249	Q1046939	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1992-93,1994-95
+249	Q1046939	Q2261276	Scottish Football League	Scottish Football League	1907-08
 249	Q1046939	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1994-95
 250	Q319136	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1976-77,1999-00,2005-06
 250	Q319136	Q308822	Coupe d'Écosse de football	Scottish Cup	1925-26,1958-59,1986-87
@@ -530,10 +570,12 @@
 254	Q219241	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1990-91,1993-94,2002-03,2004-05
 254	Q219241	Q308822	Coupe d'Écosse de football	Scottish Cup	1912-13,1956-57
 254	Q219241	Q14468438	championnat d'Écosse de football de deuxième division	Scottish Championship	2024-25
-256	Q19593	Q308822	Coupe d'Écosse de football	Scottish Cup	1891-92,1898-99,1899-00,1903-04,1906-07,1907-08,1910-11,1911-12,1913-14,1922-23,1924-25,1926-27,1930-31,1932-33,1936-37,1950-51,1953-54,1964-65,1966-67,1968-69,1970-71,1971-72,1973-74,1974-75,1976-77,1979-80,1984-85,1987-88,1988-89,1994-95,2000-01,2003-04,2004-05,2006-07,2010-11,2012-13,2016-17,2017-18,2018-19,2019-20,2025-26
+256	Q19593	Q308822	Coupe d'Écosse de football	Scottish Cup	1891-92,1898-99,1899-00,1903-04,1906-07,1907-08,1910-11,1911-12,1913-14,1922-23,1924-25,1926-27,1930-31,1932-33,1936-37,1950-51,1953-54,1964-65,1966-67,1968-69,1970-71,1971-72,1973-74,1974-75,1976-77,1979-80,1984-85,1987-88,1988-89,1994-95,2000-01,2003-04,2004-05,2006-07,2010-11,2012-13,2016-17,2017-18,2018-19,2019-20,2022-23,2023-24,2025-26
+256	Q19593	Q2261276	Scottish Football League	Scottish Football League	1892-93,1893-94,1895-96,1897-98,1904-05,1905-06,1906-07,1907-08,1908-09,1909-10,1913-14,1914-15,1915-16,1916-17,1918-19,1921-22,1925-26,1935-36,1937-38,1953-54,1965-66,1966-67,1967-68,1968-69,1969-70,1970-71,1971-72,1972-73,1973-74
 256	Q19593	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1956-57,1957-58,1965-66,1966-67,1967-68,1968-69,1969-70,1974-75,1982-83,1997-98,1999-00,2000-01,2005-06,2008-09,2014-15,2016-17,2017-18,2018-19,2019-20,2021-22,2022-23,2024-25
 256	Q19593	Q14377162	championnat d'Écosse de football	Scottish Premiership	2013-14,2014-15,2015-16,2016-17,2017-18,2018-19,2019-20,2021-22,2022-23,2023-24,2024-25,2025-26
 256	Q19593	Q187304	Championnat d'Écosse de football	Scottish Premier League	2000-01,2001-02,2003-04,2005-06,2006-07,2007-08,2011-12,2012-13
+256	Q19593	Q843012	Scottish Football League Premier Division	Scottish Football League Premier Division	1976-77,1978-79,1980-81,1981-82,1985-86,1987-88,1997-98
 256	Q19593	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1966-67
 2565	Q269151	Q610823	championnat des Pays-Bas de football de deuxième division	Eerste Divisie	1977-78,2001-02,2011-12
 2565	Q269151	Q216858	Coupe des Pays-Bas de football	KNVB Cup	2013-14
@@ -541,9 +583,20 @@
 2566	Q370712	Q610823	championnat des Pays-Bas de football de deuxième division	Eerste Divisie	1973-74,1978-79,2005-06
 2567	Q48929	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2014-15
 2567	Q48929	Q58916	championnat d'Angleterre de football de cinquième division	National League	2008-09
+257	Q19597	Q2261276	Scottish Football League	Scottish Football League	1890-91,1898-99,1899-00,1900-01,1901-02,1910-11,1911-12,1912-13,1917-18,1919-20,1920-21,1922-23,1923-24,1924-25,1926-27,1927-28,1928-29,1929-30,1930-31,1932-33,1933-34,1934-35,1936-37,1938-39,1946-47,1948-49,1949-50,1952-53,1955-56,1956-57,1958-59,1960-61,1962-63,1963-64,1974-75,1999-00,2009-10
+257	Q19597	Q308822	Coupe d'Écosse de football	Scottish Cup	1893-94,1896-97,1897-98,1902-03,1927-28,1929-30,1931-32,1933-34,1934-35,1935-36,1947-48,1948-49,1949-50,1952-53,1959-60,1961-62,1962-63,1963-64,1965-66,1972-73,1975-76,1977-78,1978-79,1980-81,1991-92,1992-93,1995-96,1998-99,1999-00,2001-02,2002-03,2007-08,2008-09,2021-22
+257	Q19597	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1946-47,1947-48,1948-49,1960-61,1961-62,1963-64,1964-65,1970-71,1975-76,1977-78,1978-79,1981-82,1983-84,1984-85,1986-87,1987-88,1988-89,1990-91,1992-93,1993-94,1996-97,1998-99,2001-02,2002-03,2004-05,2007-08,2009-10,2010-11,2023-24
+257	Q19597	Q843012	Scottish Football League Premier Division	Scottish Football League Premier Division	1975-76,1977-78,1986-87,1988-89,1989-90,1990-91,1991-92,1992-93,1994-95,1995-96,1996-97
+257	Q19597	Q187304	Championnat d'Écosse de football	Scottish Premier League	1998-99,2002-03,2004-05,2008-09,2010-11
+257	Q19597	Q1394554	Championnat d'Écosse de football de quatrième division	Scottish Football League Third Division	2012-13
+257	Q19597	Q14377162	championnat d'Écosse de football	Scottish Premiership	2020-21
+257	Q19597	Q14468438	championnat d'Écosse de football de deuxième division	Scottish Championship	2015-16
+257	Q19597	Q14468449	championnat d'Écosse de football de troisième division	Scottish League One	2013-14
+257	Q19597	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1971-72
 2572	Q1120838	Q194052	championnat d'Italie de football de deuxième division	Serie B	1948-49,1979-80,2001-02
 2573	Q8408	Q194052	championnat d'Italie de football de deuxième division	Serie B	1942-43
 2574	Q6703	Q194052	championnat d'Italie de football de deuxième division	Serie B	2004-05,2017-18
+258	Q192597	Q2261276	Scottish Football League	Scottish Football League	1893-94,1894-95,1902-03,1947-48,1950-51,1951-52
 258	Q192597	Q308822	Coupe d'Écosse de football	Scottish Cup	1886-87,1901-02,2015-16
 258	Q192597	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1972-73,1991-92,2006-07
 258	Q192597	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1980-81,1998-99
@@ -554,26 +607,34 @@
 259	Q867921	Q14468449	championnat d'Écosse de football de troisième division	Scottish League One	2016-17
 259	Q867921	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	2000-01
 259	Q867921	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	2003-04
+2594	Q19584	Q18573	Southern Football League	Southern Football League	2003-04
 2594	Q19584	Q58916	championnat d'Angleterre de football de cinquième division	National League	2010-11
 260	Q210961	Q308822	Coupe d'Écosse de football	Scottish Cup	1919-20,1928-29,1996-97
 260	Q210961	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1897-98,1898-99
+260	Q210961	Q2261276	Scottish Football League	Scottish Football League	1964-65
 260	Q210961	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	2011-12
 261	Q335483	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1978-79,1991-92,1997-98
 261	Q335483	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1951-52,1952-53,1973-74
 261	Q335483	Q14468438	championnat d'Écosse de football de deuxième division	Scottish Championship	2013-14
 261	Q335483	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1946-47
+261	Q335483	Q2261276	Scottish Football League	Scottish Football League	1961-62
 261	Q335483	Q308822	Coupe d'Écosse de football	Scottish Cup	1909-10
 262	Q202093	Q308822	Coupe d'Écosse de football	Scottish Cup	1890-91,1895-96,1900-01,1905-06,1955-56,1997-98,2005-06,2011-12
+262	Q202093	Q2261276	Scottish Football League	Scottish Football League	1894-95,1896-97,1957-58,1959-60
 262	Q202093	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1954-55,1958-59,1959-60,1962-63
 262	Q202093	Q14468438	championnat d'Écosse de football de deuxième division	Scottish Championship	2014-15
 262	Q202093	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1979-80
 263	Q187326	Q308822	Coupe d'Écosse de football	Scottish Cup	1946-47,1969-70,1981-82,1982-83,1983-84,1985-86,1989-90,2024-25
 263	Q187326	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1955-56,1976-77,1985-86,1989-90,1995-96,2013-14
+263	Q187326	Q843012	Scottish Football League Premier Division	Scottish Football League Premier Division	1979-80,1983-84,1984-85
+263	Q187326	Q2261276	Scottish Football League	Scottish Football League	1954-55
 263	Q187326	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1982-83
 263	Q187326	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	1983
 264	Q192873	Q308822	Coupe d'Écosse de football	Scottish Cup	1993-94,2009-10
 264	Q192873	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1979-80,1980-81
 264	Q192873	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1928-29
+264	Q192873	Q2261276	Scottish Football League	Scottish Football League	1924-25
+264	Q192873	Q843012	Scottish Football League Premier Division	Scottish Football League Premier Division	1982-83
 265	Q390256	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1988-89,1995-96,2010-11
 265	Q390256	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1925-26,1985-86
 265	Q390256	Q308822	Coupe d'Écosse de football	Scottish Cup	1960-61,1967-68
@@ -581,12 +642,14 @@
 266	Q216523	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1953-54,1968-69
 266	Q216523	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1981-82,1984-85
 266	Q216523	Q308822	Coupe d'Écosse de football	Scottish Cup	1951-52,1990-91
+266	Q216523	Q2261276	Scottish Football League	Scottish Football League	1931-32
 266	Q216523	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	1950-51
 2668	Q249612	Q2289847	championnat d'Équateur de football	Ecuador Serie A	1957,1961,1965,1972,2013,2014,2015,2017
 267	Q268776	Q177138	Championnat d'Écosse de football D2	Scottish Football League First Division	1982-83,1989-90,1996-97,2008-09
 267	Q268776	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1959-60,1962-63
 267	Q268776	Q308822	Coupe d'Écosse de football	Scottish Cup	2013-14,2020-21
 267	Q268776	Q14468438	championnat d'Écosse de football de deuxième division	Scottish Championship	2025-26
+267	Q268776	Q2261276	Scottish Football League	Scottish Football League	1923-24
 267	Q268776	Q864672	Coupe de la Ligue écossaise de football	Scottish League Cup	2020-21
 2672	Q663400	Q1033349	championnat de Colombie de football	Categoría Primera A	1965,1967,1969,1970,1974,1995-96,1998,2015
 2672	Q663400	Q1543206	Coupe de Colombie de football	Copa Colombia	2010
@@ -648,6 +711,8 @@
 274	Q19513	Q217374	championnat de France de football de deuxième division	Ligue 2	1945-46,1960-61,1986-87
 274	Q19513	Q13394	championnat de France de football	Ligue 1	2011-12
 274	Q19513	Q182068	Coupe Intertoto	UEFA Intertoto Cup	1999
+279	Q19589	Q1436315	Football League Fourth Division	Football League Fourth Division	1965-66,1968-69
+279	Q19589	Q1436448	Football League Third Division	Football League Third Division	2003-04
 279	Q19589	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2012-13
 279	Q19589	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2024-25
 2790	Q994811	Q219592	championnat d'Autriche de football	Bundesliga	1993-94,1994-95,1996-97,2006-07,2008-09,2009-10,2011-12,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19
@@ -672,42 +737,62 @@
 2994	Q75684	Q182068	Coupe Intertoto	UEFA Intertoto Cup	2008
 301	Q18520	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2004-05,2018-19
 301	Q18520	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1987-88
+301	Q18520	Q1436315	Football League Fourth Division	Football League Fourth Division	1967-68
 301	Q18520	Q58916	championnat d'Angleterre de football de cinquième division	National League	2013-14
+301	Q18520	Q769744	Football League Second Division	Football League Second Division	1981-82
 3019	Q206692	Q658806	Coupe de Suisse de football	Swiss Cup	1999-00,2004-05,2013-14,2015-16,2017-18
 3019	Q206692	Q202699	championnat de Suisse de football	Swiss Super League	2005-06,2006-07,2008-09
 3019	Q206692	Q669073	championnat de Suisse de football de deuxième division	Challenge League	2016-17
 302	Q19626	Q511040	Coupe du pays de Galles de football	Welsh Cup	1890-91,1937-38,1976-77,1978-79
+302	Q19626	Q1436448	Football League Third Division	Football League Third Division	1978-79,1993-94
 3024	Q464775	Q202699	championnat de Suisse de football	Swiss Super League	2025-26
+304	Q18522	Q1436315	Football League Fourth Division	Football League Fourth Division	1974-75
+304	Q18522	Q1436448	Football League Third Division	Football League Third Division	1976-77
 304	Q18522	Q58916	championnat d'Angleterre de football de cinquième division	National League	2012-13
+306	Q19477	Q1436448	Football League Third Division	Football League Third Division	1965-66
 306	Q19477	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2020-21
 3067	Q154053	Q154069	championnat d'Allemagne de football de troisième division	3. Liga	2010-11
 3067	Q154053	Q15805431	German football championship	German football championship	1966-67
 3067	Q154053	Q2188121	championnat d'Allemagne de football de quatrième division	Regionalliga	1973-74
 307	Q48947	Q2422930	Western Football League	Western Football League	1904-05,1927-28,1931-32
+307	Q48947	Q1436448	Football League Third Division	Football League Third Division	1958-59,2001-02
+307	Q48947	Q18573	Southern Football League	Southern Football League	1912-13,1921-22
 307	Q48947	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2022-23
+307	Q48947	Q769744	Football League Second Division	Football League Second Division	2003-04
 3070	Q153539	Q15805431	German football championship	German football championship	1914,1926,1929
 3076	Q321061	Q658806	Coupe de Suisse de football	Swiss Cup	2005-06,2008-09,2010-11,2014-15
 308	Q48925	Q2422930	Western Football League	Western Football League	1899-00,1912-13,1928-29,1935-36,1936-37,1945-46
+308	Q48925	Q1436448	Football League Third Division	Football League Third Division	1989-90
+308	Q48925	Q18573	Southern Football League	Southern Football League	1904-05
+309	Q19595	Q1436448	Football League Third Division	Football League Third Division	1969-70
 309	Q19595	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2022-23
 309	Q19595	Q58916	championnat d'Angleterre de football de cinquième division	National League	2018-19
 3101	Q210025	Q750605	Coupe du Danemark de football	Danish Cup	2009-10,2010-11
 3101	Q210025	Q204752	championnat du Danemark de football	Danish Superliga	2011-12
+311	Q48946	Q18573	Southern Football League	Southern Football League	1952-53,1960-61,1961-62
+311	Q48946	Q1436448	Football League Third Division	Football League Third Division	1967-68,1983-84
 311	Q48946	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1985-86
+311	Q48946	Q769744	Football League Second Division	Football League Second Division	1984-85
 3129	Q1584552	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2025-26
 314	Q18519	Q58916	championnat d'Angleterre de football de cinquième division	National League	1987-88,2016-17
+314	Q18519	Q1436315	Football League Fourth Division	Football League Fourth Division	1975-76
 314	Q18519	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2025-26
 314	Q18519	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2018-19
+315	Q48954	Q1436315	Football League Fourth Division	Football League Fourth Division	1983-84
 315	Q48954	Q58916	championnat d'Angleterre de football de cinquième division	National League	2025-26
 3170	Q503317	Q864298	championnat de France de football de troisième division	Ligue 3	2025-26
 318	Q18659	Q511040	Coupe du pays de Galles de football	Welsh Cup	1931-32,1949-50,1960-61,1965-66
 318	Q18659	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	2012-13
+318	Q18659	Q1436448	Football League Third Division	Football League Third Division	1999-00
 318	Q18659	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2007-08
 320	Q48932	Q58916	championnat d'Angleterre de football de cinquième division	National League	1998-99,2015-16
+320	Q48932	Q18573	Southern Football League	Southern Football League	1984-85
 320	Q48932	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2020-21
 3236	Q328658	Q217374	championnat de France de football de deuxième division	Ligue 2	1937-38,1958-59,1984-85,1990-91,2007-08,2022-23
 3236	Q328658	Q37479217	USFSA Football Championship	USFSA Football Championship	1899
 3236	Q328658	Q653544	Trophée des champions	Trophée des Champions	1959
 324	Q48939	Q2422930	Western Football League	Western Football League	1930-31,1932-33
+324	Q48939	Q1436315	Football League Fourth Division	Football League Fourth Division	1989-90
 3243	Q208228	Q13394	championnat de France de football	Ligue 1	1948-49,1952-53,1954-55,1957-58,1959-60,1961-62
 3243	Q208228	Q653544	Trophée des champions	Trophée des Champions	1955,1958,1960,1966
 3243	Q208228	Q217374	championnat de France de football de deuxième division	Ligue 2	1965-66,2017-18
@@ -720,24 +805,49 @@
 3267	Q19523	Q217374	championnat de France de football de deuxième division	Ligue 2	1974-75,1989-90,1997-98,2004-05,2015-16
 3267	Q19523	Q476539	Coupe de la Ligue française de football	Coupe de la Ligue	2005-06
 3267	Q19523	Q864298	championnat de France de football de troisième division	Ligue 3	2024-25
+331	Q19453	Q18573	Southern Football League	Southern Football League	1909-10,1920-21,1926-27
+331	Q19453	Q1436315	Football League Fourth Division	Football League Fourth Division	1964-65
+331	Q19453	Q1436448	Football League Third Division	Football League Third Division	2000-01
+331	Q19453	Q769744	Football League Second Division	Football League Second Division	2001-02
+332	Q19601	Q769744	Football League Second Division	Football League Second Division	1907-08,1990-91
+332	Q19601	Q1436448	Football League Third Division	Football League Third Division	1973-74
 333	Q19456	Q2422930	Western Football League	Western Football League	1897-98,1910-11,1920-21,1925-26,1926-27,1937-38,1961-62,1962-63
+333	Q19456	Q18573	Southern Football League	Southern Football League	1922-23
 333	Q19456	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2014-15
 333	Q19456	Q511040	Coupe du pays de Galles de football	Welsh Cup	1933-34
+333	Q19456	Q769744	Football League Second Division	Football League Second Division	1905-06
+334	Q18723	Q18573	Southern Football League	Southern Football League	1907-08,1911-12
 334	Q18723	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1966-67
+334	Q18723	Q1436448	Football League Third Division	Football League Third Division	1966-67
 334	Q18723	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2010-11
+334	Q18723	Q213347	Football League	English Football League	2010-11
 334	Q18723	Q2422930	Western Football League	Western Football League	1905-06
+334	Q18723	Q769744	Football League Second Division	Football League Second Division	1982-83
 3345	Q297430	Q607965	Serie C	Serie C	2025-26
 3346	Q6630	Q194052	championnat d'Italie de football de deuxième division	Serie B	1977-78,1985-86
+335	Q19473	Q213347	Football League	English Football League	1923-24,1924-25,1925-26
+335	Q19473	Q754839	Football League First Division	Football League First Division	1923-24,1924-25,1925-26
 335	Q19473	Q11151	Coupe d'Angleterre de football	FA Cup	1921-22
+335	Q19473	Q1436315	Football League Fourth Division	Football League Fourth Division	1979-80
+335	Q19473	Q1436448	Football League Third Division	Football League Third Division	1925-26
+335	Q19473	Q769744	Football League Second Division	Football League Second Division	1969-70
+336	Q18736	Q769744	Football League Second Division	Football League Second Division	1932-33,1962-63,1992-93
 336	Q18736	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1971-72
 3362	Q31533	Q631005	Slovenian Republic Football League	Slovenian Republic Football League	1952-53,1963-64
 3362	Q31533	Q275005	championnat de Slovénie de football	Slovenian PrvaLiga	2025-26
 3362	Q31533	Q915956	Coupe de Slovénie de football	Slovenian Football Cup	2004-05
+337	Q19571	Q1436448	Football League Third Division	Football League Third Division	1991-92,1998-99
+337	Q19571	Q1436315	Football League Fourth Division	Football League Fourth Division	1962-63
 337	Q19571	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2008-09
+337	Q19571	Q769744	Football League Second Division	Football League Second Division	1934-35
 3372	Q602482	Q507576	championnat du Pérou de football de deuxième division	Peruvian Segunda División	2019
 3372	Q602482	Q60585	Copa Sudamericana	Copa Sudamericana	2003
 3372	Q602482	Q734296	Recopa Sudamericana	Recopa Sudamericana	2004
 338	Q18729	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2005-06,2011-12
+338	Q18729	Q213347	Football League	English Football League	2005-06,2011-12
+338	Q18729	Q1436315	Football League Fourth Division	Football League Fourth Division	1978-79
+338	Q18729	Q1436448	Football League Third Division	Football League Third Division	1985-86
+338	Q18729	Q769744	Football League Second Division	Football League Second Division	1993-94
 3384	Q856619	Q601333	Coupe de la Ligue japonaise de football	J.League Cup	2004,2009,2020
 3384	Q856619	Q1140581	championnat du Japon de football de deuxième division	J2 League	2011
 3384	Q856619	Q609289	Coupe du Japon de football	Emperor's Cup	2011
@@ -745,18 +855,28 @@
 3385	Q218883	Q193041	Ligue des champions de l'AFC	AFC Champions League Elite	2007,2017
 3385	Q218883	Q601333	Coupe de la Ligue japonaise de football	J.League Cup	2003,2016
 3385	Q218883	Q276445	championnat du Japon de football	J1 League	2006
+339	Q19578	Q18573	Southern Football League	Southern Football League	1938-39
 339	Q19578	Q58916	championnat d'Angleterre de football de cinquième division	National League	1991-92
 3393	Q620499	Q609289	Coupe du Japon de football	Emperor's Cup	1984,1986,1987,1996,2004
 3393	Q620499	Q601333	Coupe de la Ligue japonaise de football	J.League Cup	1992,1993,1994
+3393	Q620499	Q657332	Japan Soccer League Cup	Japan Soccer League Cup	1979,1985,1991
 3393	Q620499	Q276445	championnat du Japon de football	J1 League	1993,1994
 3393	Q620499	Q193041	Ligue des champions de l'AFC	AFC Champions League Elite	1987-88
 3395	Q816779	Q610175	championnat du Brésil de football de deuxième division	Campeonato Brasileiro Série B	1999,2012
 3395	Q816779	Q931386	championnat du Goiás de football	Campeonato Goiano	2013
+340	Q19598	Q769744	Football League Second Division	Football League Second Division	1896-97,1913-14,1922-23
 340	Q19598	Q11151	Coupe d'Angleterre de football	FA Cup	1893-94
+340	Q19598	Q1436315	Football League Fourth Division	Football League Fourth Division	1970-71
+340	Q19598	Q1436448	Football League Third Division	Football League Third Division	1997-98
 340	Q19598	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2009-10
+341	Q19634	Q18573	Southern Football League	Southern Football League	1910-11,1913-14
 341	Q19634	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2011-12,2019-20
 341	Q19634	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1968-69
+341	Q19634	Q1436315	Football League Fourth Division	Football League Fourth Division	1985-86
 341	Q19634	Q2422930	Western Football League	Western Football League	1898-99
+341	Q19634	Q769744	Football League Second Division	Football League Second Division	1995-96
+342	Q19495	Q1436315	Football League Fourth Division	Football League Fourth Division	1960-61,1973-74
+343	Q48935	Q1436315	Football League Fourth Division	Football League Fourth Division	1969-70,1984-85
 343	Q48935	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2010-11,2013-14
 343	Q48935	Q58916	championnat d'Angleterre de football de cinquième division	National League	2023-24
 344	Q48953	Q58916	championnat d'Angleterre de football de cinquième division	National League	1992-93
@@ -782,170 +902,305 @@
 3458	Q506832	Q920397	championnat du Paraná de football	Campeonato Paranaense	2019
 3459	Q219120	Q1348155	championnat de São Paulo de football	Campeonato Paulista de Futebol	1969
 346	Q19449	Q11151	Coupe d'Angleterre de football	FA Cup	1952-53
+346	Q19449	Q769744	Football League Second Division	Football League Second Division	1929-30
 347	Q18662	Q511040	Coupe du pays de Galles de football	Welsh Cup	1955-56,1958-59,1963-64,1964-65,1966-67,1967-68,1968-69,1969-70,1970-71,1972-73,1973-74,1975-76
 347	Q18662	Q11151	Coupe d'Angleterre de football	FA Cup	1926-27
+347	Q18662	Q1436448	Football League Third Division	Football League Third Division	1992-93
 347	Q18662	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2012-13
+347	Q18662	Q213347	Football League	English Football League	2012-13
 347	Q18662	Q2422930	Western Football League	Western Football League	1913-14
 3472	Q216459	Q754488	championnat du Portugal de football de deuxième division	Liga Portugal 2	2017-18
+348	Q48948	Q1436315	Football League Fourth Division	Football League Fourth Division	1958-59
+349	Q19568	Q1436448	Football League Third Division	Football League Third Division	1986-87
 349	Q19568	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2014-15
+349	Q19568	Q213347	Football League	English Football League	2014-15
 350	Q18750	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2015-16,2017-18,2021-22
 350	Q18750	Q18502	Northern Premier League	Northern Premier League	1970-71,1974-75
 350	Q18750	Q11151	Coupe d'Angleterre de football	FA Cup	2012-13
+350	Q18750	Q1436448	Football League Third Division	Football League Third Division	1996-97
+350	Q18750	Q769744	Football League Second Division	Football League Second Division	2002-03
+351	Q18509	Q18573	Southern Football League	Southern Football League	1968-69,1969-70
+351	Q18509	Q1436315	Football League Fourth Division	Football League Fourth Division	1976-77
+351	Q18509	Q1436448	Football League Third Division	Football League Third Division	1990-91
+353	Q48945	Q1436315	Football League Fourth Division	Football League Fourth Division	1986-87
+353	Q48945	Q1436448	Football League Third Division	Football League Third Division	1962-63
+353	Q48945	Q18573	Southern Football League	Southern Football League	1908-09
 353	Q48945	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2015-16
+357	Q1128631	Q213347	Football League	English Football League	1968-69,1973-74,1991-92
+357	Q1128631	Q754839	Football League First Division	Football League First Division	1968-69,1973-74,1991-92
+357	Q1128631	Q769744	Football League Second Division	Football League Second Division	1923-24,1963-64,1989-90
 357	Q1128631	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2019-20,2024-25
 357	Q1128631	Q245375	Coupe des villes de foires	Inter-Cities Fairs Cup	1967-68,1970-71
 357	Q1128631	Q11151	Coupe d'Angleterre de football	FA Cup	1971-72
 357	Q1128631	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1967-68
 358	Q19451	Q11151	Coupe d'Angleterre de football	FA Cup	1922-23,1925-26,1928-29,1957-58
+358	Q19451	Q769744	Football League Second Division	Football League Second Division	1908-09,1977-78
+358	Q19451	Q1436448	Football League Third Division	Football League Third Division	1972-73
+358	Q19451	Q213347	Football League	English Football League	1996-97
+358	Q19451	Q754839	Football League First Division	Football League First Division	1996-97
 359	Q9617	Q11151	Coupe d'Angleterre de football	FA Cup	1929-30,1935-36,1949-50,1970-71,1978-79,1992-93,1997-98,2001-02,2002-03,2004-05,2013-14,2014-15,2016-17,2019-20
+359	Q9617	Q213347	Football League	English Football League	1930-31,1932-33,1933-34,1934-35,1937-38,1947-48,1952-53,1970-71,1988-89,1990-91
+359	Q9617	Q754839	Football League First Division	Football League First Division	1930-31,1932-33,1933-34,1934-35,1937-38,1947-48,1952-53,1970-71,1988-89,1990-91
+359	Q9617	Q189188	Community Shield	FA Community Shield	1998,1999,2002,2004,2014,2015,2017,2020
 359	Q9617	Q9448	championnat d'Angleterre de football	Premier League	1997-98,2001-02,2003-04,2025-26
 359	Q9617	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1986-87,1992-93
 359	Q9617	Q245375	Coupe des villes de foires	Inter-Cities Fairs Cup	1969-70
 359	Q9617	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1993-94
 360	Q18656	Q11151	Coupe d'Angleterre de football	FA Cup	1908-09,1947-48,1962-63,1976-77,1982-83,1984-85,1989-90,1993-94,1995-96,1998-99,2003-04,2015-16,2023-24
 360	Q18656	Q9448	championnat d'Angleterre de football	Premier League	1992-93,1993-94,1995-96,1996-97,1998-99,1999-00,2000-01,2002-03,2006-07,2007-08,2008-09,2010-11,2012-13
+360	Q18656	Q189188	Community Shield	FA Community Shield	2003,2007,2008,2010,2011,2013,2016
+360	Q18656	Q213347	Football League	English Football League	1907-08,1910-11,1951-52,1955-56,1956-57,1964-65,1966-67
+360	Q18656	Q754839	Football League First Division	Football League First Division	1907-08,1910-11,1951-52,1955-56,1956-57,1964-65,1966-67
 360	Q18656	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1991-92,2005-06,2008-09,2009-10,2016-17,2022-23
 360	Q18656	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1967-68,1998-99,2007-08
+360	Q18656	Q769744	Football League Second Division	Football League Second Division	1935-36,1974-75
 360	Q18656	Q182473	Coupe intercontinentale	Intercontinental Cup	1999
 360	Q18656	Q18760	Ligue Europa	UEFA Europa League	2016-17
 360	Q18656	Q223366	Coupe du monde des clubs de la FIFA	FIFA Club World Cup	2008
 360	Q18656	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1990-91
 360	Q18656	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	1991
+361	Q18716	Q213347	Football League	English Football League	1904-05,1906-07,1908-09,1926-27,1992-93,2009-10,2016-17
 361	Q18716	Q11151	Coupe d'Angleterre de football	FA Cup	1909-10,1923-24,1931-32,1950-51,1951-52,1954-55
+361	Q18716	Q754839	Football League First Division	Football League First Division	1904-05,1906-07,1908-09,1926-27,1992-93
 361	Q18716	Q2750075	Northern Football League	Northern Football League	1902-03,1903-04,1904-05
 361	Q18716	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2009-10,2016-17
 361	Q18716	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	2024-25
 361	Q18716	Q182068	Coupe Intertoto	UEFA Intertoto Cup	2006
 361	Q18716	Q245375	Coupe des villes de foires	Inter-Cities Fairs Cup	1968-69
+361	Q18716	Q769744	Football League Second Division	Football League Second Division	1964-65
 3610	Q364698	Q216022	Championnat de Belgique de football	Belgian Pro League	1910-11,1926-27,1929-30
-3611	Q18232	Q736856	Coupe de Belgique de football	Belgian Cup	2009-10,2021-22
+3610	Q364698	Q736856	Coupe de Belgique de football	Belgian Cup	1926-27,1984-85
+3611	Q18232	Q736856	Coupe de Belgique de football	Belgian Cup	1963-64,1983-84,2009-10,2021-22
 3611	Q18232	Q216022	Championnat de Belgique de football	Belgian Pro League	2014-15
 3616	Q19585	Q233199	championnat de Belgique de football de deuxième division	Belgian First Division B	2011-12
 362	Q18711	Q11151	Coupe d'Angleterre de football	FA Cup	1886-87,1894-95,1896-97,1904-05,1912-13,1919-20,1956-57
+362	Q18711	Q213347	Football League	English Football League	1893-94,1895-96,1896-97,1898-99,1899-00,1909-10,1980-81
+362	Q18711	Q754839	Football League First Division	Football League First Division	1893-94,1895-96,1896-97,1898-99,1899-00,1909-10,1980-81
 362	Q18711	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1960-61,1974-75,1976-77,1993-94,1995-96
+362	Q18711	Q1436448	Football League Third Division	Football League Third Division	1971-72
 362	Q18711	Q182068	Coupe Intertoto	UEFA Intertoto Cup	2001
 362	Q18711	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1981-82
 362	Q18711	Q18760	Ligue Europa	UEFA Europa League	2025-26
 362	Q18711	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	1982
+362	Q18711	Q769744	Football League Second Division	Football League Second Division	1937-38
+364	Q1130849	Q213347	Football League	English Football League	1900-01,1905-06,1921-22,1922-23,1946-47,1963-64,1965-66,1972-73,1975-76,1976-77,1978-79,1979-80,1981-82,1982-83,1983-84,1985-86,1987-88,1989-90,2019-20
+364	Q1130849	Q754839	Football League First Division	Football League First Division	1900-01,1905-06,1921-22,1922-23,1946-47,1963-64,1965-66,1972-73,1975-76,1976-77,1978-79,1979-80,1981-82,1982-83,1983-84,1985-86,1987-88,1989-90
 364	Q1130849	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1980-81,1981-82,1982-83,1983-84,1994-95,2000-01,2002-03,2011-12,2021-22,2023-24
 364	Q1130849	Q11151	Coupe d'Angleterre de football	FA Cup	1964-65,1973-74,1985-86,1988-89,1991-92,2000-01,2005-06,2021-22
 364	Q1130849	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1976-77,1977-78,1980-81,1983-84,2004-05,2018-19
+364	Q1130849	Q769744	Football League Second Division	Football League Second Division	1893-94,1895-96,1904-05,1961-62
+364	Q1130849	Q189188	Community Shield	FA Community Shield	2001,2006,2022
 364	Q1130849	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	1977,2001,2019
 364	Q1130849	Q715496	UEFA Cup	UEFA Cup	1972-73,1975-76,2000-01
 364	Q1130849	Q9448	championnat d'Angleterre de football	Premier League	2019-20,2024-25
 364	Q1130849	Q223366	Coupe du monde des clubs de la FIFA	FIFA Club World Cup	2019
 365	Q19446	Q11151	Coupe d'Angleterre de football	FA Cup	1883-84,1884-85,1885-86,1889-90,1890-91,1927-28
+365	Q19446	Q213347	Football League	English Football League	1911-12,1913-14
+365	Q19446	Q754839	Football League First Division	Football League First Division	1911-12,1913-14
 365	Q19446	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	2001-02
+365	Q19446	Q1436448	Football League Third Division	Football League Third Division	1974-75
+365	Q19446	Q769744	Football League Second Division	Football League Second Division	1938-39
 365	Q19446	Q9448	championnat d'Angleterre de football	Premier League	1994-95
+366	Q18739	Q213347	Football League	English Football League	1891-92,1892-93,1894-95,1901-02,1912-13,1935-36,1995-96,1998-99,2004-05,2006-07
+366	Q18739	Q754839	Football League First Division	Football League First Division	1892-93,1894-95,1901-02,1912-13,1935-36,1995-96,1998-99
 366	Q18739	Q11151	Coupe d'Angleterre de football	FA Cup	1936-37,1972-73
 366	Q18739	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2004-05,2006-07
+366	Q18739	Q1436448	Football League Third Division	Football League Third Division	1987-88
 366	Q18739	Q2750075	Northern Football League	Northern Football League	1905-06
+366	Q18739	Q769744	Football League Second Division	Football League Second Division	1975-76
 367	Q18741	Q11151	Coupe d'Angleterre de football	FA Cup	1900-01,1920-21,1960-61,1961-62,1966-67,1980-81,1981-82,1990-91
 367	Q18741	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1970-71,1972-73,1998-99,2007-08
+367	Q18741	Q213347	Football League	English Football League	1950-51,1960-61
 367	Q18741	Q715496	UEFA Cup	UEFA Cup	1971-72,1983-84
+367	Q18741	Q754839	Football League First Division	Football League First Division	1950-51,1960-61
+367	Q18741	Q769744	Football League Second Division	Football League Second Division	1919-20,1949-50
+367	Q18741	Q18573	Southern Football League	Southern Football League	1899-00
 367	Q18741	Q18760	Ligue Europa	UEFA Europa League	2024-25
 367	Q18741	Q2422930	Western Football League	Western Football League	1903-04
 367	Q18741	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1962-63
+368	Q5794	Q213347	Football League	English Football League	1890-91,1914-15,1927-28,1931-32,1938-39,1962-63,1969-70,1984-85,1986-87
+368	Q5794	Q754839	Football League First Division	Football League First Division	1914-15,1927-28,1931-32,1938-39,1962-63,1969-70,1984-85,1986-87
 368	Q5794	Q11151	Coupe d'Angleterre de football	FA Cup	1905-06,1932-33,1965-66,1983-84,1994-95
 368	Q5794	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1984-85
+368	Q5794	Q769744	Football League Second Division	Football League Second Division	1930-31
 369	Q18661	Q2750075	Northern Football League	Northern Football League	1893-94,1894-95,1896-97
+369	Q18661	Q769744	Football League Second Division	Football League Second Division	1926-27,1928-29,1973-74
 369	Q18661	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	2003-04
+369	Q18661	Q213347	Football League	English Football League	1994-95
+369	Q18661	Q754839	Football League First Division	Football League First Division	1994-95
 3696	Q1346314	Q754488	championnat du Portugal de football de deuxième division	Liga Portugal 2	2001-02,2013-14
 3696	Q1346314	Q966559	Coupe de la Ligue portugaise de football	Taça da Liga	2016-17
 3699	Q926438	Q754488	championnat du Portugal de football de deuxième division	Liga Portugal 2	1998-99,2010-11
+370	Q18708	Q18573	Southern Football League	Southern Football League	1905-06,1906-07
+370	Q18708	Q769744	Football League Second Division	Football League Second Division	1948-49,1998-99
 370	Q18708	Q182068	Coupe Intertoto	UEFA Intertoto Cup	2002
+370	Q18708	Q18760	Ligue Europa	UEFA Europa League	2009-10
 370	Q18708	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2021-22
+370	Q18708	Q213347	Football League	English Football League	2000-01
+370	Q18708	Q754839	Football League First Division	Football League First Division	2000-01
 3706	Q749589	Q167541	championnat des Pays-Bas de football	Eredivisie	1916-17,1921-22,1929-30,1932-33
 3706	Q749589	Q216858	Coupe des Pays-Bas de football	KNVB Cup	2024-25
 3708	Q11961	Q610823	championnat des Pays-Bas de football de deuxième division	Eerste Divisie	1961-62,1984-85,2004-05
 3708	Q11961	Q167541	championnat des Pays-Bas de football	Eredivisie	1926-27,1940-41
 371	Q18747	Q11151	Coupe d'Angleterre de football	FA Cup	1963-64,1974-75,1979-80
+371	Q18747	Q769744	Football League Second Division	Football League Second Division	1957-58,1980-81
 371	Q18747	Q182068	Coupe Intertoto	UEFA Intertoto Cup	1999
 371	Q18747	Q2422930	Western Football League	Western Football League	1906-07
 371	Q18747	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1964-65
 371	Q18747	Q59365764	Ligue Conférence de l'UEFA	UEFA Conference League	2022-23
 372	Q19462	Q11151	Coupe d'Angleterre de football	FA Cup	1946-47
 372	Q19462	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2011-12
+372	Q19462	Q213347	Football League	English Football League	1999-00
+372	Q19462	Q754839	Football League First Division	Football League First Division	1999-00
+373	Q9653	Q769744	Football League Second Division	Football League Second Division	1960-61,1967-68,1991-92
 373	Q9653	Q11151	Coupe d'Angleterre de football	FA Cup	1977-78
+373	Q9653	Q18573	Southern Football League	Southern Football League	1936-37
+373	Q9653	Q213347	Football League	English Football League	1961-62
 373	Q9653	Q715496	UEFA Cup	UEFA Cup	1980-81
+373	Q9653	Q754839	Football League First Division	Football League First Division	1961-62
 3730	Q876568	Q610823	championnat des Pays-Bas de football de deuxième division	Eerste Divisie	1983-84,1996-97
 3731	Q24689	Q610823	championnat des Pays-Bas de football de deuxième division	Eerste Divisie	1992-93,2008-09,2016-17
 3732	Q876699	Q167541	championnat des Pays-Bas de football	Eredivisie	1953-54
 3736	Q875120	Q2777436	championnat des Pays-Bas de football de troisième division (1956-1971)	Tweede Divisie	1956-57,1964-65
 3736	Q875120	Q610823	championnat des Pays-Bas de football de deuxième division	Eerste Divisie	1991-92,2012-13
+374	Q19470	Q769744	Football League Second Division	Football League Second Division	1911-12,1914-15,1968-69,1986-87
+374	Q19470	Q213347	Football League	English Football League	1971-72,1974-75
+374	Q19470	Q754839	Football League First Division	Football League First Division	1971-72,1974-75
 374	Q19470	Q11151	Coupe d'Angleterre de football	FA Cup	1945-46
 3746	Q124007617	Q219592	championnat d'Autriche de football	Bundesliga	1997-98,1998-99,2010-11,2024-25
 3746	Q124007617	Q293790	Coupe d'Autriche de football	Austrian Cup	1998-99,2009-10,2017-18,2022-23
 3747	Q8812	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1940-41,2022-23
 3747	Q8812	Q751826	Championnat d'Espagne de football de troisième division	Segunda División B	2009-10
+375	Q19481	Q769744	Football League Second Division	Football League Second Division	1924-25,1936-37,1953-54,1956-57,1970-71,1979-80
 375	Q19481	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1963-64,1996-97,1999-00
 375	Q19481	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2013-14,2023-24
 375	Q19481	Q11151	Coupe d'Angleterre de football	FA Cup	2020-21
 375	Q19481	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2008-09
+375	Q19481	Q213347	Football League	English Football League	2013-14
 375	Q19481	Q9448	championnat d'Angleterre de football	Premier League	2015-16
 3751	Q10512	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	2012-13
 3752	Q770740	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	2013-14
 3759	Q457460	Q293790	Coupe d'Autriche de football	Austrian Cup	2010-11
+376	Q18732	Q18573	Southern Football League	Southern Football League	1896-97,1897-98,1898-99,1900-01,1902-03,1903-04,1924-25
 376	Q18732	Q11151	Coupe d'Angleterre de football	FA Cup	1975-76
+376	Q18732	Q1436448	Football League Third Division	Football League Third Division	1959-60
 3775	Q636315	Q610823	championnat des Pays-Bas de football de deuxième division	Eerste Divisie	1981-82
 3788	Q12278	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1943-44,1950-51,1956-57,1976-77
+379	Q19458	Q213347	Football League	English Football League	1920-21,1959-60,2015-16
 379	Q19458	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2015-16,2022-23
+379	Q19458	Q754839	Football League First Division	Football League First Division	1920-21,1959-60
+379	Q19458	Q769744	Football League Second Division	Football League Second Division	1897-98,1972-73
 379	Q19458	Q11151	Coupe d'Angleterre de football	FA Cup	1913-14
+379	Q19458	Q1436315	Football League Fourth Division	Football League Fourth Division	1991-92
+379	Q19458	Q1436448	Football League Third Division	Football League Third Division	1981-82
+380	Q19500	Q213347	Football League	English Football League	1953-54,1957-58,1958-59,2008-09,2017-18
 380	Q19500	Q11151	Coupe d'Angleterre de football	FA Cup	1892-93,1907-08,1948-49,1959-60
+380	Q19500	Q754839	Football League First Division	Football League First Division	1953-54,1957-58,1958-59
 380	Q19500	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1973-74,1979-80
 380	Q19500	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2008-09,2017-18
+380	Q19500	Q769744	Football League Second Division	Football League Second Division	1931-32,1976-77
+380	Q19500	Q1436315	Football League Fourth Division	Football League Fourth Division	1987-88
+380	Q19500	Q1436448	Football League Third Division	Football League Third Division	1988-89
 380	Q19500	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2013-14
+381	Q18721	Q18573	Southern Football League	Southern Football League	1932-33,1933-34,1934-35
 381	Q18721	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1961-62,1984-85
 381	Q18721	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2018-19,2020-21
+381	Q18721	Q213347	Football League	English Football League	2003-04,2018-19
+381	Q18721	Q769744	Football League Second Division	Football League Second Division	1971-72,1985-86
 381	Q18721	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2009-10
+381	Q18721	Q754839	Football League First Division	Football League First Division	2003-04
 382	Q50602	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1969-70,1975-76,2013-14,2015-16,2017-18,2018-19,2019-20,2020-21,2025-26
 382	Q50602	Q11151	Coupe d'Angleterre de football	FA Cup	1903-04,1933-34,1955-56,1968-69,2010-11,2018-19,2022-23,2025-26
 382	Q50602	Q9448	championnat d'Angleterre de football	Premier League	2011-12,2013-14,2017-18,2018-19,2020-21,2021-22,2022-23,2023-24
+382	Q50602	Q189188	Community Shield	FA Community Shield	1968,1972,2012,2018,2019,2024
+382	Q50602	Q769744	Football League Second Division	Football League Second Division	1898-99,1902-03,1909-10,1927-28,1946-47,1965-66
+382	Q50602	Q213347	Football League	English Football League	1936-37,1967-68,2001-02
+382	Q50602	Q754839	Football League First Division	Football League First Division	1936-37,1967-68,2001-02
 382	Q50602	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	2022-23
 382	Q50602	Q223366	Coupe du monde des clubs de la FIFA	FIFA Club World Cup	2023
 382	Q50602	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1969-70
 3822	Q622432	Q754488	championnat du Portugal de football de deuxième division	Liga Portugal 2	1995-96,2002-03
 383	Q18744	Q11151	Coupe d'Angleterre de football	FA Cup	1887-88,1891-92,1930-31,1953-54,1967-68
+383	Q18744	Q213347	Football League	English Football League	1919-20,2007-08
+383	Q18744	Q769744	Football League Second Division	Football League Second Division	1901-02,1910-11
 383	Q18744	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1965-66
 383	Q18744	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2007-08
+383	Q18744	Q754839	Football League First Division	Football League First Division	1919-20
 384	Q19467	Q11151	Coupe d'Angleterre de football	FA Cup	2024-25
+384	Q19467	Q189188	Community Shield	FA Community Shield	2025
+384	Q19467	Q213347	Football League	English Football League	1993-94
 384	Q19467	Q59365764	Ligue Conférence de l'UEFA	UEFA Conference League	2025-26
+384	Q19467	Q754839	Football League First Division	Football League First Division	1993-94
 3842	Q460448	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	2004-05
 3842	Q460448	Q751826	Championnat d'Espagne de football de troisième division	Segunda División B	2008-09
+385	Q19604	Q213347	Football League	English Football League	1948-49,1949-50,2002-03
 385	Q19604	Q2422930	Western Football League	Western Football League	1900-01,1901-02,1902-03
+385	Q19604	Q754839	Football League First Division	Football League First Division	1948-49,1949-50,2002-03
 385	Q19604	Q11151	Coupe d'Angleterre de football	FA Cup	1938-39,2007-08
+385	Q19604	Q1436448	Football League Third Division	Football League Third Division	1961-62,1982-83
+385	Q19604	Q18573	Southern Football League	Southern Football League	1901-02,1919-20
 385	Q19604	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2023-24
 385	Q19604	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2016-17
+386	Q18515	Q769744	Football League Second Division	Football League Second Division	1900-01,1933-34
+386	Q18515	Q1436315	Football League Fourth Division	Football League Fourth Division	1971-72
+386	Q18515	Q1436448	Football League Third Division	Football League Third Division	1979-80
 387	Q48879	Q11151	Coupe d'Angleterre de football	FA Cup	1910-11
+387	Q48879	Q1436448	Football League Third Division	Football League Third Division	1984-85
 388	Q19580	Q11151	Coupe d'Angleterre de football	FA Cup	1986-87
+388	Q19580	Q1436448	Football League Third Division	Football League Third Division	1963-64
 388	Q19580	Q19510	championnat d'Angleterre de football de deuxième division	EFL Championship	2025-26
 388	Q19580	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2019-20
+388	Q19580	Q769744	Football League Second Division	Football League Second Division	1966-67
+389	Q48943	Q18573	Southern Football League	Southern Football League	1946-47,1948-49
+389	Q48943	Q1436315	Football League Fourth Division	Football League Fourth Division	1963-64
 389	Q48943	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2012-13
 3891	Q48941	Q18502	Northern Premier League	Northern Premier League	2007-08
 3891	Q48941	Q58916	championnat d'Angleterre de football de cinquième division	National League	2011-12
+3891	Q48941	Q62222	North West Counties Football League	North West Counties Football League	2004-05
 390	Q248188	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2007-08
+391	Q19487	Q18573	Southern Football League	Southern Football League	1894-95,1895-96,1925-26
 391	Q19487	Q2422930	Western Football League	Western Football League	1907-08,1908-09
+391	Q19487	Q769744	Football League Second Division	Football League Second Division	1987-88,2000-01
+391	Q19487	Q1436315	Football League Fourth Division	Football League Fourth Division	1961-62
+392	Q19444	Q769744	Football League Second Division	Football League Second Division	1892-93,1920-21,1947-48,1954-55,1959-60,1994-95
 392	Q19444	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1962-63,2010-11
 392	Q19444	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2024-25
 393	Q19490	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1977-78,1978-79,1988-89,1989-90
 393	Q19490	Q11151	Coupe d'Angleterre de football	FA Cup	1897-98,1958-59
 393	Q19490	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1978-79,1979-80
+393	Q19490	Q213347	Football League	English Football League	1977-78,1997-98
+393	Q19490	Q754839	Football League First Division	Football League First Division	1977-78,1997-98
+393	Q19490	Q769744	Football League Second Division	Football League Second Division	1906-07,1921-22
 393	Q19490	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	1979
+394	Q19612	Q769744	Football League Second Division	Football League Second Division	1903-04,1912-13,1950-51,1999-00
 394	Q19612	Q11151	Coupe d'Angleterre de football	FA Cup	1888-89,1937-38
+394	Q19612	Q1436448	Football League Third Division	Football League Third Division	1970-71,1995-96
+394	Q19612	Q213347	Football League	English Football League	1888-89,1889-90
+3952	Q8428	Q252836	Coppa Italia Serie C	Coppa Italia Serie C	2021-22
 3956	Q289613	Q194052	championnat d'Italie de football de deuxième division	Serie B	1984-85
 396	Q19587	Q511040	Coupe du pays de Galles de football	Welsh Cup	1935-36,1936-37
 397	Q19442	Q11151	Coupe d'Angleterre de football	FA Cup	1911-12
 398	Q19607	Q11151	Coupe d'Angleterre de football	FA Cup	1898-99,1901-02,1914-15,1924-25
+398	Q19607	Q1436315	Football League Fourth Division	Football League Fourth Division	1981-82
 398	Q19607	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2016-17
+398	Q19607	Q213347	Football League	English Football League	1897-98
+398	Q19607	Q754839	Football League First Division	Football League First Division	1897-98
+398	Q19607	Q769744	Football League Second Division	Football League Second Division	1952-53
+399	Q19498	Q769744	Football League Second Division	Football League Second Division	1899-00,1925-26,1951-52,1955-56,1958-59
+399	Q19498	Q213347	Football League	English Football League	1902-03,1903-04,1928-29,1929-30
+399	Q19498	Q754839	Football League First Division	Football League First Division	1902-03,1903-04,1928-29,1929-30
 399	Q19498	Q11151	Coupe d'Angleterre de football	FA Cup	1895-96,1906-07,1934-35
 399	Q19498	Q11152	Coupe de la Ligue anglaise de football	EFL Cup	1990-91
 399	Q19498	Q19565	championnat d'Angleterre de football de troisième division	EFL League One	2010-11
 3991	Q430993	Q194052	championnat d'Italie de football de deuxième division	Serie B	1970-71
 3997	Q8603	Q194052	championnat d'Italie de football de deuxième division	Serie B	2012-13
+400	Q18526	Q1436315	Football League Fourth Division	Football League Fourth Division	1966-67
 400	Q18526	Q48837	championnat d'Angleterre de football de quatrième division	EFL League Two	2023-24
 400	Q18526	Q58916	championnat d'Angleterre de football de cinquième division	National League	2021-22
 4007	Q289482	Q1141778	championnat d'Italie de football de quatrième division	Serie D	2016-17
 4007	Q289482	Q607965	Serie C	Serie C	1926-27
+402	Q48950	Q1436315	Football League Fourth Division	Football League Fourth Division	1988-89
+402	Q48950	Q1436448	Football League Third Division	Football League Third Division	1980-81
 4050	Q759482	Q607965	Serie C	Serie C	2016-17
 4055	Q298217	Q1141778	championnat d'Italie de football de quatrième division	Serie D	2018-19
 4059	Q652516	Q607965	Serie C	Serie C	2025-26
@@ -968,29 +1223,31 @@
 422	Q852753	Q308822	Coupe d'Écosse de football	Scottish Cup	1873-74,1874-75,1875-76,1879-80,1880-81,1881-82,1883-84,1885-86,1889-90,1892-93
 422	Q852753	Q1473324	Championnat d'Écosse de football D3	Scottish Football League Second Division	1955-56,1980-81
 422	Q852753	Q1394554	Championnat d'Écosse de football de quatrième division	Scottish Football League Third Division	1999-00
+422	Q852753	Q2261276	Scottish Football League	Scottish Football League	1922-23
 432	Q495299	Q485568	championnat de Turquie de football	Süper Lig	1961-62,1962-63,1968-69,1970-71,1971-72,1972-73,1986-87,1987-88,1992-93,1993-94,1996-97,1997-98,1998-99,1999-00,2001-02,2005-06,2007-08,2011-12,2012-13,2014-15,2017-18,2018-19,2025-26
+432	Q495299	Q752145	Coupe de Turquie de football	Turkish Cup	1962-63,1963-64,1964-65,1965-66,1972-73,1975-76,1981-82,1984-85,1990-91,1992-93,1995-96,1996-97,1998-99,1999-00,2004-05,2013-14,2014-15,2015-16,2018-19
 432	Q495299	Q2513548	Istanbul Football League	Istanbul Football League	1908-09,1909-10,1910-11,1915-16,1921-22,1924-25,1925-26,1926-27,1928-29,1930-31,1948-49,1954-55,1955-56,1957-58
-432	Q495299	Q752145	Coupe de Turquie de football	Turkish Cup	1965-66,1995-96,1998-99,1999-00,2004-05,2013-14,2014-15,2015-16,2018-19
 432	Q495299	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	2000
 432	Q495299	Q715496	UEFA Cup	UEFA Cup	1999-00
+433	Q193481	Q586726	championnat de Tchécoslovaquie de football	Czechoslovak First League	1925-26,1927,1931-32,1935-36,1937-38,1945-46,1947-48,1952,1954,1964-65,1966-67,1983-84,1984-85,1986-87,1987-88,1988-89,1989-90,1990-91,1992-93
 433	Q193481	Q217016	championnat de Tchéquie de football	Czech First League	1993-94,1994-95,1996-97,1997-98,1998-99,1999-00,2000-01,2002-03,2004-05,2006-07,2009-10,2013-14
 433	Q193481	Q254716	Coupe de République tchèque de football	Czech Cup	1995-96,2003-04,2005-06,2006-07,2007-08,2013-14,2019-20
 433	Q193481	Q330558	Coupe Mitropa	Mitropa Cup	1927,1935,1964
 436	Q6601875	Q485568	championnat de Turquie de football	Süper Lig	1959,1960-61,1963-64,1964-65,1967-68,1969-70,1973-74,1974-75,1977-78,1982-83,1984-85,1988-89,1995-96,2000-01,2003-04,2004-05,2006-07,2010-11,2013-14
+436	Q6601875	Q752145	Coupe de Turquie de football	Turkish Cup	1967-68,1973-74,1978-79,1982-83,2011-12,2012-13
 436	Q6601875	Q4740644	Turkish Football Championship	Turkish Football Championship	1933,1935,1944
 436	Q6601875	Q2513548	Istanbul Football League	Istanbul Football League	1914-15,1958-59
-436	Q6601875	Q752145	Coupe de Turquie de football	Turkish Cup	2011-12,2012-13
 437	Q128446	Q182994	championnat du Portugal de football	Primeira Liga	1934-35,1938-39,1939-40,1955-56,1958-59,1977-78,1978-79,1984-85,1985-86,1987-88,1989-90,1991-92,1992-93,1994-95,1995-96,1996-97,1997-98,1998-99,2002-03,2003-04,2005-06,2006-07,2007-08,2008-09,2010-11,2011-12,2012-13,2017-18,2021-22,2025-26
-437	Q128446	Q29224	Coupe du Portugal de football	Taça de Portugal	1922,1924-25,1967-68,1987-88,1990-91,1993-94,1997-98,1999-00,2000-01,2002-03,2005-06,2008-09,2009-10,2010-11,2019-20,2021-22
+437	Q128446	Q29224	Coupe du Portugal de football	Taça de Portugal	1922,1924-25,1955-56,1957-58,1967-68,1976-77,1983-84,1987-88,1990-91,1993-94,1997-98,1999-00,2000-01,2002-03,2005-06,2008-09,2009-10,2010-11,2019-20,2021-22
 437	Q128446	Q182473	Coupe intercontinentale	Intercontinental Cup	1987,2004
 437	Q128446	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1986-87,2003-04
 437	Q128446	Q18760	Ligue Europa	UEFA Europa League	2010-11
 437	Q128446	Q715496	UEFA Cup	UEFA Cup	2002-03
 437	Q128446	Q754488	championnat du Portugal de football de deuxième division	Liga Portugal 2	2015-16
 441	Q187528	Q216022	Championnat de Belgique de football	Belgian Pro League	1946-47,1948-49,1949-50,1950-51,1953-54,1954-55,1955-56,1958-59,1961-62,1963-64,1964-65,1965-66,1966-67,1967-68,1971-72,1973-74,1980-81,1984-85,1985-86,1986-87,1990-91,1992-93,1993-94,1994-95,1999-00,2000-01,2003-04,2005-06,2006-07,2009-10,2011-12,2012-13,2013-14,2016-17
+441	Q187528	Q736856	Coupe de Belgique de football	Belgian Cup	1964-65,1971-72,1972-73,1974-75,1975-76,1987-88,1988-89,1993-94,2007-08
 441	Q187528	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1975-76,1977-78
 441	Q187528	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	1976,1978
-441	Q187528	Q736856	Coupe de Belgique de football	Belgian Cup	1993-94,2007-08
 441	Q187528	Q715496	UEFA Cup	UEFA Cup	1982-83
 4411	Q392310	Q219592	championnat d'Autriche de football	Bundesliga	1964-65,2025-26
 4411	Q392310	Q650236	championnat d'Autriche de football de deuxième division	Austrian Football Second League	2016-17
@@ -1005,7 +1262,7 @@
 4471	Q105853	Q154069	championnat d'Allemagne de football de troisième division	3. Liga	2012-13
 4471	Q105853	Q15805431	German football championship	German football championship	1909
 4471	Q105853	Q182068	Coupe Intertoto	UEFA Intertoto Cup	1996
-4691	Q376635	Q736856	Coupe de Belgique de football	Belgian Cup	2005-06,2016-17
+4691	Q376635	Q736856	Coupe de Belgique de football	Belgian Cup	1973-74,2005-06,2016-17
 4771	Q391353	Q18543	Major League Soccer	Major League Soccer	2009
 4812	Q248765	Q2289847	championnat d'Équateur de football	Ecuador Serie A	2004
 4816	Q249643	Q2289847	championnat d'Équateur de football	Ecuador Serie A	1969,1974,1975,1990,1998,1999,2003,2007,2010,2018,2024
@@ -1014,6 +1271,8 @@
 4816	Q249643	Q223366	Coupe du monde des clubs de la FIFA	FIFA Club World Cup	2008
 4816	Q249643	Q60585	Copa Sudamericana	Copa Sudamericana	2009
 4817	Q584316	Q287453	championnat d'Uruguay de football	Uruguayan Primera División	2013-14
+489	Q181216	Q163786	Championnat de Yougoslavie de football	Yugoslav First League	1927,1950,1952,1954-55,1970-71,1973-74,1974-75,1978-79
+489	Q181216	Q1129213	Coupe de Yougoslavie de football	Yugoslav Cup	1966-67,1971-72,1973,1974,1976-77,1990-91
 489	Q181216	Q162604	championnat de Croatie de football	Croatian Football League	1992,1993-94,1994-95,2000-01,2003-04,2004-05
 489	Q181216	Q958034	Coupe de Croatie de football	Croatian Cup	1992-93,1994-95,1999-00,2002-03,2009-10,2012-13
 490	Q144190	Q1004054	Coupe de Bulgarie de football	Bulgarian Cup	1942,1946,1947,1949,1950,1956,1957,1958-59,1966-67,1969-70,1970-71,1975-76,1976-77,1978-79,1983-84,1985-86,1990-91,1991-92,1993-94,1997-98,1999-00,2001-02,2002-03,2004-05,2006-07
@@ -1024,10 +1283,12 @@
 492	Q201360	Q531476	Coupe de la Ligue suisse de football	Swiss League Cup	1973
 493	Q172969	Q206073	championnat d'Ukraine de football	Premier League	2001-02,2004-05,2005-06,2007-08,2009-10,2010-11,2011-12,2012-13,2013-14,2016-17,2017-18,2018-19,2022-23,2025-26
 493	Q172969	Q952396	Coupe d'Ukraine de football	Ukrainian Cup	1994-95,1996-97,2000-01,2001-02,2003-04,2007-08,2010-11,2011-12,2012-13,2015-16,2016-17,2017-18,2018-19
+493	Q172969	Q647690	Coupe d'Union soviétique de football	Soviet Cup	1961,1962,1980,1983
 493	Q172969	Q843930	Supercoupe d'Ukraine de football	Ukrainian Super Cup	2012,2017,2021
 493	Q172969	Q715496	UEFA Cup	UEFA Cup	2008-09
 4936	Q2552872	Q975886	championnat du Pará de football	Campeonato Paraense	2014,2015,2018,2019
 4936	Q2552872	Q2037826	championnat du Brésil de football de troisième division	Campeonato Brasileiro Série C	2005
+494	Q194393	Q586726	championnat de Tchécoslovaquie de football	Czechoslovak First League	1925,1928-29,1929-30,1930-31,1932-33,1933-34,1934-35,1936-37,1946-47
 494	Q194393	Q217016	championnat de Tchéquie de football	Czech First League	1995-96,2007-08,2008-09,2016-17,2018-19,2025-26
 494	Q194393	Q254716	Coupe de République tchèque de football	Czech Cup	1996-97,1998-99,2001-02,2017-18,2018-19,2020-21
 494	Q194393	Q330558	Coupe Mitropa	Mitropa Cup	1938
@@ -1036,6 +1297,7 @@
 510	Q211177	Q353508	championnat de Norvège de football de deuxième division	1. divisjon football	1967,1974,1988,2018
 519	Q131215	Q219592	championnat d'Autriche de football	Bundesliga	1911-12,1912-13,1915-16,1916-17,1918-19,1919-20,1920-21,1922-23,1928-29,1929-30,1934-35,1937-38,1945-46,1947-48,1950-51,1951-52,1953-54,1955-56,1956-57,1959-60,1963-64,1966-67,1967-68,1981-82,1982-83,1986-87,1987-88,1995-96,2004-05,2007-08
 519	Q131215	Q330558	Coupe Mitropa	Mitropa Cup	1930,1951
+521	Q192253	Q586726	championnat de Tchécoslovaquie de football	Czechoslovak First League	1939-40,1940-41,1941-42,1943-44,1949,1950,1951,1955,1969-70,1973-74,1974-75,1991-92
 521	Q192253	Q238113	championnat de Slovaquie de football	Slovak First Football League	1993-94,1994-95,1995-96,1998-99,2008-09,2010-11,2012-13,2013-14,2018-19,2024-25,2025-26
 521	Q192253	Q1140621	Coupe de Slovaquie de football	Slovak Cup	1993-94,1996-97,1998-99,2009-10,2010-11,2012-13,2016-17,2017-18,2019-20,2020-21
 521	Q192253	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1968-69
@@ -1053,7 +1315,7 @@
 5326	Q839997	Q219586	championnat d'Australie de football	A-League Men	2010-11,2011-12,2013-14
 5327	Q330143	Q219586	championnat d'Australie de football	A-League Men	2005-06,2009-10,2016-17,2017-18,2018-19
 5327	Q330143	Q648474	Ligue des champions de l'OFC	OFC Champions League	2005
-5328	Q316789	Q219586	championnat d'Australie de football	A-League Men	2006-07,2014-15
+5328	Q316789	Q219586	championnat d'Australie de football	A-League Men	2006-07,2014-15,2017-18
 5362	Q721560	Q1130037	Coupe du Chili de football	Copa Chile	2008,2014-15
 5362	Q721560	Q2686290	Championnat du Chili de football de deuxième division	Chilean First B Division	2013
 5480	Q332863	Q635198	championnat de Colombie de football de deuxième division	Categoría Primera B	2017
@@ -1075,16 +1337,19 @@
 5570	Q603060	Q606652	championnat du Pérou de football	Peruvian Primera División	1935,1937,1942
 5579	Q916199	Q233199	championnat de Belgique de football de deuxième division	Belgian First Division B	2010-11
 559	Q190561	Q216022	Championnat de Belgique de football	Belgian Pro League	1957-58,1960-61,1962-63,1968-69,1969-70,1970-71,1981-82,1982-83,2007-08,2008-09
-559	Q190561	Q736856	Coupe de Belgique de football	Belgian Cup	1992-93,2010-11,2015-16,2017-18
+559	Q190561	Q736856	Coupe de Belgique de football	Belgian Cup	1953-54,1965-66,1966-67,1980-81,1992-93,2010-11,2015-16,2017-18
 562	Q216773	Q507971	Coupe du Liechtenstein de football	Liechtenstein Football Cup	1994-95,1995-96,1997-98,1998-99,1999-00,2000-01,2001-02,2002-03,2003-04,2004-05,2005-06,2006-07,2007-08,2008-09,2009-10,2010-11,2012-13,2013-14,2014-15,2015-16,2016-17,2017-18,2018-19,2021-22,2022-23
 562	Q216773	Q669073	championnat de Suisse de football de deuxième division	Challenge League	2013-14
 570	Q190916	Q216022	Championnat de Belgique de football	Belgian Pro League	1919-20,1972-73,1975-76,1976-77,1977-78,1979-80,1987-88,1989-90,1991-92,1995-96,1997-98,2002-03,2004-05,2015-16,2017-18,2025-26
-570	Q190916	Q736856	Coupe de Belgique de football	Belgian Cup	1990-91,1995-96,2001-02,2003-04,2006-07,2014-15
+570	Q190916	Q736856	Coupe de Belgique de football	Belgian Cup	1967-68,1969-70,1976-77,1985-86,1990-91,1994-95,1995-96,2001-02,2003-04,2006-07,2014-15
 572	Q618520	Q204752	championnat du Danemark de football	Danish Superliga	2014-15,2017-18
 572	Q618520	Q750605	Coupe du Danemark de football	Danish Cup	2018-19,2021-22
 5807	Q196160	Q216022	Championnat de Belgique de football	Belgian Pro League	1904-05,1905-06,1906-07,1908-09,1909-10,1912-13,1922-23,1932-33,1933-34,1934-35,2024-25
+5807	Q196160	Q736856	Coupe de Belgique de football	Belgian Cup	1912-13,1913-14
 597	Q172803	Q162604	championnat de Croatie de football	Croatian Football League	1992-93,1995-96,1996-97,1997-98,1998-99,1999-00,2002-03,2005-06,2006-07,2007-08,2008-09,2009-10,2010-11,2011-12,2012-13,2013-14,2014-15,2015-16,2017-18,2018-19,2025-26
 597	Q172803	Q958034	Coupe de Croatie de football	Croatian Cup	1993-94,1995-96,1996-97,1997-98,2000-01,2001-02,2003-04,2006-07,2007-08,2008-09,2010-11,2011-12,2014-15,2015-16,2017-18,2020-21
+597	Q172803	Q1129213	Coupe de Yougoslavie de football	Yugoslav Cup	1951,1959-60,1962-63,1964-65,1968-69,1979-80,1982-83
+597	Q172803	Q163786	Championnat de Yougoslavie de football	Yugoslav First League	1947-48,1953-54,1957-58,1981-82
 597	Q172803	Q245375	Coupe des villes de foires	Inter-Cities Fairs Cup	1966-67
 598	Q141971	Q154069	championnat d'Allemagne de football de troisième division	3. Liga	2008-09
 598	Q141971	Q2188121	championnat d'Allemagne de football de quatrième division	Regionalliga	2000-01
@@ -1093,6 +1358,7 @@
 6072	Q719722	Q2686290	Championnat du Chili de football de deuxième division	Chilean First B Division	1964
 6072	Q719722	Q606832	championnat du Chili de football	Chilean Primera División	2013
 6077	Q328313	Q18543	Major League Soccer	Major League Soccer	2006,2007
+6077	Q328313	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	2018
 6079	Q541744	Q1348155	championnat de São Paulo de football	Campeonato Paulista de Futebol	1965,1988,1990
 6079	Q541744	Q2037826	championnat du Brésil de football de troisième division	Campeonato Brasileiro Série C	2007
 6079	Q541744	Q610175	championnat du Brésil de football de deuxième division	Campeonato Brasileiro Série B	1989
@@ -1136,7 +1402,9 @@
 6994	Q209509	Q1061291	championnat de France de football de quatrième division	Championnat National 1	2016-17
 7013	Q160530	Q2188121	championnat d'Allemagne de football de quatrième division	Regionalliga	1968-69,1969-70,1970-71,1999-00
 7013	Q160530	Q154069	championnat d'Allemagne de football de troisième division	3. Liga	2009-10,2018-19,2025-26
+7017	Q141931	Q157553	championnat de RDA de football	DDR-Oberliga	1952-53,1970-71,1972-73,1975-76,1976-77,1977-78,1988-89,1989-90
 7017	Q141931	Q154069	championnat d'Allemagne de football de troisième division	3. Liga	2015-16
+7017	Q141931	Q698076	Coupe de RDA de football	FDGB-Pokal	1984-85
 7077	Q1525804	Q2217353	championnat d'Afrique du Sud de football de deuxième division	National First Division	2014-15
 7081	Q247731	Q603439	Championnat d'Afrique du Sud de football	Premier Soccer League	2004-05,2012-13,2014-15
 7081	Q247731	Q2163530	Coupe d'Afrique du Sud de football	Nedbank Cup	2012-13,2024-25
@@ -1168,8 +1436,10 @@
 7108	Q249662	Q609289	Coupe du Japon de football	Emperor's Cup	1995,1999
 7108	Q249662	Q276445	championnat du Japon de football	J1 League	2010
 7109	Q855809	Q609289	Coupe du Japon de football	Emperor's Cup	1968,1970,1974,1983,2017
+7109	Q855809	Q657332	Japan Soccer League Cup	Japan Soccer League Cup	1983,1984
 7109	Q855809	Q601333	Coupe de la Ligue japonaise de football	J.League Cup	2017
 7109	Q855809	Q6156628	Japan Football League	Japan Football League	1994
+7111	Q646204	Q657332	Japan Soccer League Cup	Japan Soccer League Cup	1977,1978,1982,1986
 7111	Q646204	Q609289	Coupe du Japon de football	Emperor's Cup	1960,1961,1976
 7111	Q646204	Q601333	Coupe de la Ligue japonaise de football	J.League Cup	2005,2006
 7111	Q646204	Q193041	Ligue des champions de l'AFC	AFC Champions League Elite	1986-87
@@ -1188,10 +1458,13 @@
 7115	Q16932	Q609289	Coupe du Japon de football	Emperor's Cup	1997,2000,2007,2010,2016
 7115	Q16932	Q193041	Ligue des champions de l'AFC	AFC Champions League Elite	2018
 7116	Q854932	Q276445	championnat du Japon de football	J1 League	1995,2004,2019
+7116	Q854932	Q657332	Japan Soccer League Cup	Japan Soccer League Cup	1988,1989,1990
 7116	Q854932	Q312249	Coupe d'Asie des vainqueurs de coupe de football	Asian Cup Winners' Cup	1991-92,1992-93
 7116	Q854932	Q609289	Coupe du Japon de football	Emperor's Cup	1992,2013
 7116	Q854932	Q601333	Coupe de la Ligue japonaise de football	J.League Cup	2001
 7312	Q602542	Q606652	championnat du Pérou de football	Peruvian Primera División	1981,2015
+7318	Q327238	Q1032086	championnat canadien	Canadian Championship	2009,2010,2011,2012,2016,2017,2018
+7318	Q327238	Q577698	Coupe de la Major League Soccer	MLS Cup	2016,2017
 7318	Q327238	Q18543	Major League Soccer	Major League Soccer	2017
 7427	Q2317539	Q2686290	Championnat du Chili de football de deuxième division	Chilean First B Division	1976,2020
 7476	Q844931	Q609289	Coupe du Japon de football	Emperor's Cup	1972,1975,2012
@@ -1199,6 +1472,7 @@
 7476	Q844931	Q601333	Coupe de la Ligue japonaise de football	J.League Cup	1999,2013
 7476	Q844931	Q276445	championnat du Japon de football	J1 League	2011
 7476	Q844931	Q511086	Supercoupe du Japon de football	Japanese Super Cup	2012
+7476	Q844931	Q657332	Japan Soccer League Cup	Japan Soccer League Cup	1976
 7477	Q844271	Q276445	championnat du Japon de football	J1 League	2023,2024
 7477	Q844271	Q609289	Coupe du Japon de football	Emperor's Cup	2019,2024
 7477	Q844271	Q511086	Supercoupe du Japon de football	Japanese Super Cup	2020
@@ -1229,11 +1503,12 @@
 7853	Q301431	Q204752	championnat du Danemark de football	Danish Superliga	2025-26
 7868	Q845137	Q217374	championnat de France de football de deuxième division	Ligue 2	1968-69,1975-76
 7879	Q113000	Q216022	Championnat de Belgique de football	Belgian Pro League	1942-43,1945-46,1947-48,1988-89
+7879	Q113000	Q736856	Coupe de Belgique de football	Belgian Cup	1986-87,2018-19
 7879	Q113000	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1987-88
 7879	Q113000	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	1988
-7879	Q113000	Q736856	Coupe de Belgique de football	Belgian Cup	2018-19
 7884	Q157828	Q2188121	championnat d'Allemagne de football de quatrième division	Regionalliga	1964-65,2012-13
 7884	Q157828	Q15805431	German football championship	German football championship	1912
+789	Q1423118	Q752145	Coupe de Turquie de football	Turkish Cup	1968-69,1969-70
 789	Q1423118	Q1780954	championnat de Turquie de football de troisième division	TFF Second League	2010-11
 789	Q1423118	Q4740644	Turkish Football Championship	Turkish Football Championship	1950
 7922	Q425599	Q254716	Coupe de République tchèque de football	Czech Cup	1997-98,2012-13
@@ -1241,7 +1516,7 @@
 793	Q2636005	Q2248534	Coupe d'Arabie saoudite de football	Saudi Crown Prince Cup	1995-96,1998-99
 793	Q2636005	Q312249	Coupe d'Asie des vainqueurs de coupe de football	Asian Cup Winners' Cup	2000-01
 8	Q214940	Q184795	Copa Libertadores	Copa Libertadores	1968,1969,1970,2009
-8	Q214940	Q223170	championnat d'Argentine de football	Argentine Primera División	1913,1982
+8	Q214940	Q223170	championnat d'Argentine de football	Argentine Primera División	1913,1967,1982
 8	Q214940	Q182473	Coupe intercontinentale	Intercontinental Cup	1968
 8	Q214940	Q934724	championnat d'Argentine de football de deuxième division	Primera Nacional	1994-95
 8089	Q16838020	Q1138388	Coupe de Roumanie de football	Cupa României	1976-77,1977-78,1980-81,1982-83,1990-91,2017-18,2020-21
@@ -1269,6 +1544,7 @@
 8346	Q44441	Q255633	Championnat d'Arabie saoudite de football	Saudi Pro League	1977-78,1983-84,2015-16
 8363	Q72844	Q255633	Championnat d'Arabie saoudite de football	Saudi Pro League	1982-83,1986-87
 84	Q8835	Q483794	Coupe d'Espagne de football	Copa del Rey	2002-03
+84	Q8835	Q485997	Supercoupe d'Espagne de football	Supercopa de España	1998
 84	Q8835	Q751826	Championnat d'Espagne de football de troisième division	Segunda División B	2017-18
 85	Q8749	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1935-36,1981-82,1991-92
 85	Q8749	Q182068	Coupe Intertoto	UEFA Intertoto Cup	2000
@@ -1277,6 +1553,7 @@
 86	Q8682	Q324867	championnat d'Espagne de football	La Liga	1931-32,1932-33,1953-54,1954-55,1956-57,1957-58,1960-61,1961-62,1962-63,1963-64,1964-65,1966-67,1967-68,1968-69,1971-72,1974-75,1975-76,1977-78,1978-79,1979-80,1985-86,1986-87,1987-88,1988-89,1989-90,1994-95,1996-97,2000-01,2002-03,2006-07,2007-08,2011-12,2016-17,2018,2021-22,2023-24
 86	Q8682	Q483794	Coupe d'Espagne de football	Copa del Rey	1905,1906,1907,1908,1917,1934,1936,1946,1947,1961-62,1969-70,1973-74,1974-75,1979-80,1981-82,1988-89,1992-93,2010-11,2013-14,2022-23
 86	Q8682	Q18756	Ligue des champions de l'UEFA	UEFA Champions League	1955-56,1956-57,1957-58,1958-59,1959-60,1965-66,1997-98,1999-00,2001-02,2013-14,2015-16,2016-17,2017-18,2021-22,2023-24
+86	Q8682	Q485997	Supercoupe d'Espagne de football	Supercopa de España	1988,1990,1993,1997,2001,2003,2008,2012,2017,2018-19,2022,2024
 86	Q8682	Q223366	Coupe du monde des clubs de la FIFA	FIFA Club World Cup	2014,2016,2017,2018,2022
 86	Q8682	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	2002,2014,2016,2017,2022
 86	Q8682	Q182473	Coupe intercontinentale	Intercontinental Cup	1960,1998,2002
@@ -1301,13 +1578,15 @@
 89	Q10315	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1948-49,1966-67,2009-10
 89	Q10315	Q483794	Coupe d'Espagne de football	Copa del Rey	1986-87,2019-20,2025-26
 89	Q10315	Q324867	championnat d'Espagne de football	La Liga	1980-81,1981-82
+89	Q10315	Q485997	Supercoupe d'Espagne de football	Supercopa de España	1982
 8950	Q1024338	Q60585	Copa Sudamericana	Copa Sudamericana	2020
 90	Q8760	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1961-62,1963-64,1965-66,1967-68,2011-12
+90	Q8760	Q485997	Supercoupe d'Espagne de football	Supercopa de España	1995,2000,2002
 90	Q8760	Q483794	Coupe d'Espagne de football	Copa del Rey	1994-95,2001-02
 90	Q8760	Q100146559	championnat d'Espagne de football de troisième division	Primera Federación	2023-24
 90	Q8760	Q324867	championnat d'Espagne de football	La Liga	1999-00
 909	Q188430	Q204752	championnat du Danemark de football	Danish Superliga	1992-93,2000-01,2002-03,2003-04,2005-06,2006-07,2008-09,2009-10,2010-11,2012-13,2015-16,2016-17,2018-19,2024-25
-909	Q188430	Q750605	Coupe du Danemark de football	Danish Cup	1996-97,2003-04,2008-09,2011-12,2014-15,2015-16,2016-17,2022-23
+909	Q188430	Q750605	Coupe du Danemark de football	Danish Cup	1996-97,2003-04,2006-07,2008-09,2011-12,2014-15,2015-16,2016-17,2022-23
 92	Q271574	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1932-33,1951-52,1957-58,1971-72,1974-75
 92	Q271574	Q751826	Championnat d'Espagne de football de troisième division	Segunda División B	2014-15
 929	Q73965	Q255633	Championnat d'Arabie saoudite de football	Saudi Pro League	1976-77,1978-79,1984-85,1985-86,1987-88,1989-90,1995-96,1997-98,2001-02,2004-05,2007-08,2009-10,2010-11,2016-17,2017-18,2023-24
@@ -1316,10 +1595,11 @@
 929	Q73965	Q312249	Coupe d'Asie des vainqueurs de coupe de football	Asian Cup Winners' Cup	1996-97,2001-02
 93	Q8687	Q483794	Coupe d'Espagne de football	Copa del Rey	1903,1904,1910,1911,1914,1915,1916,1921,1923,1930,1931,1932,1933,1943,1944,1944-45,1949-50,1955,1956,1958,1969,1972-73,1983-84,2023-24
 93	Q8687	Q324867	championnat d'Espagne de football	La Liga	1929-30,1930-31,1933-34,1935-36,1942-43,1955-56,1982-83,1983-84
+93	Q8687	Q485997	Supercoupe d'Espagne de football	Supercopa de España	2015,2020
 9318	Q2536715	Q2317199	championnat de Santa Catarina de football	Campeonato Catarinense	1977,2020
 9318	Q2536715	Q60585	Copa Sudamericana	Copa Sudamericana	2016
 936	Q138248	Q233199	championnat de Belgique de football de deuxième division	Belgian First Division B	2014-15
-938	Q216032	Q736856	Coupe de Belgique de football	Belgian Cup	1997-98,1999-00,2008-09,2012-13,2020-21
+938	Q216032	Q736856	Coupe de Belgique de football	Belgian Cup	1979-80,1981-82,1997-98,1999-00,2008-09,2012-13,2020-21
 938	Q216032	Q216022	Championnat de Belgique de football	Belgian Pro League	1998-99,2001-02,2010-11,2018-19
 94	Q10333	Q483794	Coupe d'Espagne de football	Copa del Rey	1941,1948-49,1954,1966-67,1978-79,1998-99,2007-08,2018-19
 94	Q10333	Q324867	championnat d'Espagne de football	La Liga	1941-42,1943-44,1946-47,1970-71,2001-02,2003-04
@@ -1328,6 +1608,7 @@
 94	Q10333	Q182068	Coupe Intertoto	UEFA Intertoto Cup	1998
 94	Q10333	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1979-80
 94	Q10333	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	1980
+94	Q10333	Q485997	Supercoupe d'Espagne de football	Supercopa de España	1999
 94	Q10333	Q715496	UEFA Cup	UEFA Cup	2003-04
 95	Q10319	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1947-48,1958-59,2006-07
 95	Q10319	Q749736	championnat d'Espagne de football de quatrième division	Tercera División	1933-34
@@ -1336,9 +1617,15 @@
 96	Q223620	Q749736	championnat d'Espagne de football de quatrième division	Tercera División	1940-41
 97	Q10286	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1952-53,1955-56,1960-61,2018-19
 97	Q10286	Q749736	championnat d'Espagne de football de quatrième division	Tercera División	1931-32
+9720	Q167615	Q1032086	championnat canadien	Canadian Championship	2008,2013,2014,2019,2021
 9723	Q1031200	Q18543	Major League Soccer	Major League Soccer	2015,2020
+9723	Q1031200	Q577698	Coupe de la Major League Soccer	MLS Cup	2015
+9726	Q632511	Q27192	Coupe des États-Unis de soccer	U.S. Open Cup	2009,2010,2011,2014
 9726	Q632511	Q18543	Major League Soccer	Major League Soccer	2016,2019
+9726	Q632511	Q577698	Coupe de la Major League Soccer	MLS Cup	2019
+9727	Q196107	Q1032086	championnat canadien	Canadian Championship	2015
 9727	Q196107	Q18543	Major League Soccer	Major League Soccer	2026
+9727	Q196107	Q577698	Coupe de la Major League Soccer	MLS Cup	2026
 9739	Q971490	Q934724	championnat d'Argentine de football de deuxième division	Primera Nacional	2017-18
 9762	Q332833	Q635198	championnat de Colombie de football de deuxième division	Categoría Primera B	2010
 977	Q725367	Q1324507	Coupe de Chine de football	Chinese FA Cup	2017,2019,2023
@@ -1354,14 +1641,14 @@
 99	Q8857	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1998-99
 995	Q513237	Q752145	Coupe de Turquie de football	Turkish Cup	1996-97,2001-02
 996	Q641373	Q4740644	Turkish Football Championship	Turkish Football Championship	1941,1946
-996	Q641373	Q752145	Coupe de Turquie de football	Turkish Cup	2000-01
+996	Q641373	Q752145	Coupe de Turquie de football	Turkish Cup	1986-87,2000-01
 9966	Q374069	Q2317199	championnat de Santa Catarina de football	Campeonato Catarinense	2012,2019
 9966	Q374069	Q2037826	championnat du Brésil de football de troisième division	Campeonato Brasileiro Série C	1998
 9967	Q198032	Q604925	championnat de Bahia de football	Campeonato Baiano	1931,1933,1934,1936,1940,1944,1945,1947,1948,1949,1950,1952,1954,1955,1956,1957,1958,1959,1960,1961,1962,1970,1971,1973,1974,1975,1976,1977,1978,1979,1981,1982,1984,1986,1987,1988,2001,2012,2014,2015,2018,2019,2020
 9967	Q198032	Q206813	championnat du Brésil de football	Campeonato Brasileiro Série A	1959,1988
 9969	Q1052219	Q2469206	championnat du Ceará de football	Campeonato Cearense	1915,1922,1925,1931,1932,1939,1941,1942,1948,1951,1957,1958,1961,1962,1963,1971,1972,1975,1976,1977,1978,1980,1981,1984,1986,1989,1990,1992,1993,1996,1997,1998,1999,2012,2013,2014,2015,2017
+997	Q192641	Q752145	Coupe de Turquie de football	Turkish Cup	1976-77,1977-78,1983-84,1991-92,1994-95,2002-03,2003-04,2009-10,2019-20
 997	Q192641	Q485568	championnat de Turquie de football	Süper Lig	1975-76,1976-77,1978-79,1979-80,1980-81,1983-84
-997	Q192641	Q752145	Coupe de Turquie de football	Turkish Cup	1994-95,2002-03,2003-04,2009-10,2019-20
 9970	Q1024264	Q2469248	championnat de l'Alagoas de football	Campeonato Alagoano	1950,1951,1961,1964,1969,1970,1972,1973,1976,1977,1978,1979,1983,1986,1987,1992,1993,1995,2002,2012,2013,2017,2020
 9971	Q598834	Q2037826	championnat du Brésil de football de troisième division	Campeonato Brasileiro Série C	2006
 9971	Q598834	Q2317199	championnat de Santa Catarina de football	Campeonato Catarinense	2013
@@ -1384,6 +1671,8 @@ ea-den-silkeborg-if	Q723489	Q750605	Coupe du Danemark de football	Danish Cup	202
 ea-den-sønderjyske	Q3511548	Q750605	Coupe du Danemark de football	Danish Cup	2019-20
 ea-europe-dynamo-kyiv	Q179075	Q206073	championnat d'Ukraine de football	Premier League	1992-93,1993-94,1994-95,1995-96,1996-97,1997-98,1998-99,1999-00,2000-01,2002-03,2003-04,2006-07,2008-09,2014-15,2015-16
 ea-europe-dynamo-kyiv	Q179075	Q952396	Coupe d'Ukraine de football	Ukrainian Cup	1992-93,1995-96,1997-98,1998-99,1999-00,2002-03,2004-05,2005-06,2006-07,2013-14,2014-15,2019-20,2020-21
+ea-europe-dynamo-kyiv	Q179075	Q647690	Coupe d'Union soviétique de football	Soviet Cup	1954,1964,1965-66,1974,1978,1982,1984-85,1986-87,1989-90
+ea-europe-dynamo-kyiv	Q179075	Q490700	championnat d'Union soviétique de football	Soviet Top League	1977,1980,1981,1985,1986,1990
 ea-europe-dynamo-kyiv	Q179075	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1974-75,1985-86
 ea-europe-dynamo-kyiv	Q179075	Q484028	Supercoupe de l'UEFA	UEFA Super Cup	1975
 ea-europe-dynamo-kyiv	Q179075	Q843930	Supercoupe d'Ukraine de football	Ukrainian Super Cup	2018
@@ -1402,18 +1691,26 @@ ea-ger-msv-duisburg	Q154293	Q154069	championnat d'Allemagne de football de trois
 ea-ger-rot-weiss-essen	Q155218	Q150880	Coupe d'Allemagne de football	DFB-Pokal	1952-53
 ea-ger-rot-weiss-essen	Q155218	Q15805431	German football championship	German football championship	1955
 ea-ind-bengaluru-fc	Q16243716	Q15938614	championnat d'Inde de football	Indian Football League	2013-14,2015-16
+ea-ind-bengaluru-fc	Q16243716	Q16056350	Indian Super League	Indian Super League	2017-18,2018-19
 ea-ind-bengaluru-fc	Q16243716	Q1400156	Coupe d'Inde de football	Federation Cup	2014-15
 ea-ind-bengaluru-fc	Q16243716	Q3504420	Supercoupe d'Inde de football	Indian Super Cup	2018
+ea-ind-chennaiyin-fc	Q17594408	Q16056350	Indian Super League	Indian Super League	2015
 ea-ind-fc-goa	Q16839398	Q3504420	Supercoupe d'Inde de football	Indian Super Cup	2019
 ea-irl-bohemians	Q212708	Q312370	championnat d'Irlande de football	League of Ireland	1923-24,1927-28,1929-30,1933-34,1935-36,1974-75,1977-78
 ea-irl-bohemians	Q212708	Q338594	Coupe d'Irlande de football	FAI Cup	1927-28,1934-35,2000-01,2008
+ea-irl-bohemians	Q212708	Q831202	League of Ireland Premier Division	League of Ireland Premier Division	2000-01,2002-03,2008,2009
 ea-irl-bohemians	Q212708	Q887632	Coupe de la Ligue d'Irlande de football	League of Ireland Cup	2009
 ea-irl-derry-city	Q459622	Q887632	Coupe de la Ligue d'Irlande de football	League of Ireland Cup	2005,2006,2007,2008,2011,2018
 ea-irl-derry-city	Q459622	Q338594	Coupe d'Irlande de football	FAI Cup	2002,2006,2012,2022,2026
 ea-irl-derry-city	Q459622	Q2474177	Ligue d'Irlande de première division	League of Ireland First Division	1986-87,2010
+ea-irl-derry-city	Q459622	Q831202	League of Ireland Premier Division	League of Ireland Premier Division	1988-89,1996-97
+ea-irl-derry-city	Q459622	Q277945	championnat d'Irlande du Nord de football	NIFL Premiership	1964-65
+ea-irl-derry-city	Q459622	Q312419	Coupe d'Irlande du Nord de football	Irish Cup	1948-49
 ea-irl-drogheda-united	Q761498	Q2474177	Ligue d'Irlande de première division	League of Ireland First Division	1988-89,1990-91,1998-99,2001-02,2020
 ea-irl-drogheda-united	Q761498	Q338594	Coupe d'Irlande de football	FAI Cup	2005,2024
+ea-irl-drogheda-united	Q761498	Q831202	League of Ireland Premier Division	League of Ireland Premier Division	2007
 ea-irl-drogheda-united	Q761498	Q887632	Coupe de la Ligue d'Irlande de football	League of Ireland Cup	2012
+ea-irl-dundalk	Q338557	Q831202	League of Ireland Premier Division	League of Ireland Premier Division	1987-88,1990-91,1994-95,2014,2015,2016,2018,2019
 ea-irl-dundalk	Q338557	Q312370	championnat d'Irlande de football	League of Ireland	1932-33,1962-63,1966-67,1975-76,1978-79,1981-82
 ea-irl-dundalk	Q338557	Q338594	Coupe d'Irlande de football	FAI Cup	2001-02,2015,2018,2020
 ea-irl-dundalk	Q338557	Q2474177	Ligue d'Irlande de première division	League of Ireland First Division	2000-01,2008,2025
@@ -1421,15 +1718,19 @@ ea-irl-dundalk	Q338557	Q887632	Coupe de la Ligue d'Irlande de football	League of
 ea-irl-galway-united	Q945043	Q2474177	Ligue d'Irlande de première division	League of Ireland First Division	1992-93,2023
 ea-irl-shamrock-rovers	Q203976	Q312370	championnat d'Irlande de football	League of Ireland	1922-23,1924-25,1926-27,1931-32,1937-38,1938-39,1953-54,1956-57,1958-59,1963-64,1983-84,1984-85
 ea-irl-shamrock-rovers	Q203976	Q338594	Coupe d'Irlande de football	FAI Cup	1924-25,1928-29,1929-30,1930-31,1931-32,1932-33,1935-36,1961-62,2019,2025
+ea-irl-shamrock-rovers	Q203976	Q831202	League of Ireland Premier Division	League of Ireland Premier Division	1985-86,1986-87,1993-94,2010,2011,2025,2026
 ea-irl-shamrock-rovers	Q203976	Q2474177	Ligue d'Irlande de première division	League of Ireland First Division	2006
 ea-irl-shamrock-rovers	Q203976	Q887632	Coupe de la Ligue d'Irlande de football	League of Ireland Cup	2013
 ea-irl-shelbourne	Q394474	Q312370	championnat d'Irlande de football	League of Ireland	1925-26,1928-29,1930-31,1943-44,1946-47,1952-53,1961-62
+ea-irl-shelbourne	Q394474	Q831202	League of Ireland Premier Division	League of Ireland Premier Division	1991-92,1999-00,2001-02,2003,2004,2006,2024
 ea-irl-shelbourne	Q394474	Q2474177	Ligue d'Irlande de première division	League of Ireland First Division	2019,2021
 ea-irl-shelbourne	Q394474	Q338594	Coupe d'Irlande de football	FAI Cup	1999-00
 ea-irl-sligo-rovers	Q244874	Q338594	Coupe d'Irlande de football	FAI Cup	2010,2011,2013
 ea-irl-sligo-rovers	Q244874	Q2474177	Ligue d'Irlande de première division	League of Ireland First Division	1993-94,2005
 ea-irl-sligo-rovers	Q244874	Q312370	championnat d'Irlande de football	League of Ireland	1936-37,1976-77
+ea-irl-sligo-rovers	Q244874	Q831202	League of Ireland Premier Division	League of Ireland Premier Division	2012
 ea-irl-sligo-rovers	Q244874	Q887632	Coupe de la Ligue d'Irlande de football	League of Ireland Cup	2010
+ea-irl-st-patrick-s-athletic	Q394452	Q831202	League of Ireland Premier Division	League of Ireland Premier Division	1989-90,1995-96,1997-98,1998-99,2013
 ea-irl-st-patrick-s-athletic	Q394452	Q312370	championnat d'Irlande de football	League of Ireland	1951-52,1954-55,1955-56
 ea-irl-st-patrick-s-athletic	Q394452	Q338594	Coupe d'Irlande de football	FAI Cup	2014,2021,2023
 ea-irl-st-patrick-s-athletic	Q394452	Q887632	Coupe de la Ligue d'Irlande de football	League of Ireland Cup	2015,2016
@@ -1461,8 +1762,10 @@ ea-nor-fredrikstad-fk	Q216131	Q617335	Coupe de Norvège de football	Norwegian Fo
 ea-nor-fredrikstad-fk	Q216131	Q201671	championnat de Norvège de football	Eliteserien	1937-38,1938-39,1948-49,1950-51,1951-52,1953-54,1956-57,1959-60,1960-61
 ea-nor-fredrikstad-fk	Q216131	Q353508	championnat de Norvège de football de deuxième division	1. divisjon football	1979,1983,2023
 ea-nor-hamkam-fotball	Q1130961	Q353508	championnat de Norvège de football de deuxième division	1. divisjon football	1980,1985,2003
+ea-nor-hamkam-fotball	Q1130961	Q46582	PostNord-Ligaen	Norwegian Second Division	2017
 ea-nor-ik-start	Q737947	Q353508	championnat de Norvège de football de deuxième division	1. divisjon football	1968,1972,2004,2012
 ea-nor-ik-start	Q737947	Q201671	championnat de Norvège de football	Eliteserien	1978,1980
+ea-nor-kfum-kameratene	Q3432730	Q46582	PostNord-Ligaen	Norwegian Second Division	2015
 ea-nor-kristiansund-bk	Q496190	Q353508	championnat de Norvège de football de deuxième division	1. divisjon football	2016
 ea-nor-molde-fk	Q208552	Q201671	championnat de Norvège de football	Eliteserien	2011,2012,2014,2019,2022
 ea-nor-molde-fk	Q208552	Q617335	Coupe de Norvège de football	Norwegian Football Cup	1994,2005,2013,2014,2021-22
@@ -1519,6 +1822,7 @@ ea-rou-uta-arad	Q680770	Q237753	championnat de Roumanie de football	Liga I	1946-
 ea-rou-uta-arad	Q680770	Q1138388	Coupe de Roumanie de football	Cupa României	1947-48,1953
 ea-swe-aik	Q221602	Q750585	Coupe de Suède de football	Svenska Cupen	1949,1950,1975-76,1984-85,1995-96,1996-97,1998-99,2009
 ea-swe-aik	Q221602	Q202243	championnat de Suède de football	Allsvenskan	1931-32,1936-37,1983,1998,2009,2018
+ea-swe-aik	Q221602	Q581172	Svenska Mästerskapet	Swedish Association Football Championship	1900,1901,1911,1914,1916,1923
 ea-swe-aik	Q221602	Q1231117	Championnat de Suède de deuxième division	Swedish Football Division 2	1951-52
 ea-swe-aik	Q221602	Q268921	Supercoupe de Suède de football	Svenska Supercupen	2010
 ea-swe-aik	Q221602	Q692009	championnat de Suède de football de deuxième division	Superettan	2005
@@ -1532,10 +1836,12 @@ ea-swe-degerfors-if	Q1140767	Q750585	Coupe de Suède de football	Svenska Cupen	1
 ea-swe-degerfors-if	Q1140767	Q959186	championnat de Suède de football de troisième division	Ettan Fotboll	2009
 ea-swe-djurgardens-if	Q622430	Q202243	championnat de Suède de football	Allsvenskan	1954-55,1959,1964,1966,2002,2003,2005,2019
 ea-swe-djurgardens-if	Q622430	Q750585	Coupe de Suède de football	Svenska Cupen	1989-90,2002,2004,2005,2017-18
+ea-swe-djurgardens-if	Q622430	Q581172	Svenska Mästerskapet	Swedish Association Football Championship	1912,1915,1917,1920
 ea-swe-djurgardens-if	Q622430	Q1231117	Championnat de Suède de deuxième division	Swedish Football Division 2	1944-45,1948-49
 ea-swe-djurgardens-if	Q622430	Q692009	championnat de Suède de football de deuxième division	Superettan	2000
 ea-swe-djurgardens-if	Q622430	Q959186	championnat de Suède de football de troisième division	Ettan Fotboll	1987
 ea-swe-gais	Q391789	Q202243	championnat de Suède de football	Allsvenskan	1924-25,1926-27,1930-31,1953-54
+ea-swe-gais	Q391789	Q581172	Svenska Mästerskapet	Swedish Association Football Championship	1919,1922
 ea-swe-gais	Q391789	Q750585	Coupe de Suède de football	Svenska Cupen	1942
 ea-swe-halmstads-bk	Q584858	Q202243	championnat de Suède de football	Allsvenskan	1976,1979,1997,2000
 ea-swe-halmstads-bk	Q584858	Q692009	championnat de Suède de football de deuxième division	Superettan	2020
@@ -1549,6 +1855,7 @@ ea-swe-if-elfsborg	Q211753	Q750585	Coupe de Suède de football	Svenska Cupen	200
 ea-swe-if-elfsborg	Q211753	Q268921	Supercoupe de Suède de football	Svenska Supercupen	2007
 ea-swe-ifk-goteborg	Q201567	Q202243	championnat de Suède de football	Allsvenskan	1934-35,1941-42,1957-58,1969,1982,1984,1990,1991,1993,1994,1995,1996,2007
 ea-swe-ifk-goteborg	Q201567	Q750585	Coupe de Suède de football	Svenska Cupen	1978-79,1981-82,1982-83,1991,2008,2012-13,2014-15,2019-20
+ea-swe-ifk-goteborg	Q201567	Q581172	Svenska Mästerskapet	Swedish Association Football Championship	1908,1910,1918
 ea-swe-ifk-goteborg	Q201567	Q715496	UEFA Cup	UEFA Cup	1981-82,1986-87
 ea-swe-ifk-goteborg	Q201567	Q268921	Supercoupe de Suède de football	Svenska Supercupen	2008
 ea-swe-ik-sirius	Q1471336	Q202243	championnat de Suède de football	Allsvenskan	2026
@@ -1569,6 +1876,7 @@ ea-tha-buriram-united	Q252065	Q796457	Coupe de Thaïlande de football	Thai FA Cu
 ea-uae-al-ain-fc	Q812720	Q5334350	championnat des Émirats arabes unis de football	UAE Pro League	2011-12,2012-13,2014-15,2017-18
 ea-uae-al-ain-fc	Q812720	Q193041	Ligue des champions de l'AFC	AFC Champions League Elite	2002-03
 ea-uae-al-ain-fc	Q812720	Q2309854	Coupe des Émirats arabes unis de football	UAE President's Cup	2017-18
+ea-uae-al-ain-fc	Q812720	Q2481037	Etisalat Emirates Cup	UAE League Cup	2008-09
 ea-ven-carabobo-fc	Q1035297	Q1033339	Championnat du Venezuela de football	Venezuelan Primera División	1971
 ea-ven-caracas-fc	Q1130244	Q1033339	Championnat du Venezuela de football	Venezuelan Primera División	1991-92,1993-94,1994-95,1996-97,2000-01,2002-03,2003-04,2005-06,2006-07,2008-09,2009-10
 ea-ven-caracas-fc	Q1130244	Q2568268	Coupe du Venezuela de football	Copa Venezuela	2013
@@ -1576,6 +1884,7 @@ ea-ven-deportivo-la-guaira	Q628860	Q2568268	Coupe du Venezuela de football	Copa 
 ea-ven-ucv-fc	Q3076549	Q1033339	Championnat du Venezuela de football	Venezuelan Primera División	1951,1953
 wp-cro-hnk-gorica	Q918425	Q209967	championnat de Croatie de football de deuxième division	Prva nogometna liga	2010-11,2017-18
 wp-cro-hnk-rijeka	Q318969	Q958034	Coupe de Croatie de football	Croatian Cup	2004-05,2005-06,2013-14,2016-17,2018-19,2019-20
+wp-cro-hnk-rijeka	Q318969	Q1129213	Coupe de Yougoslavie de football	Yugoslav Cup	1977-78,1978-79
 wp-cro-hnk-rijeka	Q318969	Q162604	championnat de Croatie de football	Croatian Football League	2016-17
 wp-cro-nk-istra-1961	Q725916	Q209967	championnat de Croatie de football de deuxième division	Prva nogometna liga	2008-09
 wp-cro-nk-osijek	Q738876	Q958034	Coupe de Croatie de football	Croatian Cup	1998-99
@@ -1599,12 +1908,16 @@ wp-cyp-nea-salamis-famagusta-fc	Q714581	Q245970	Coupe de Chypre de football	Cypr
 wp-cze-1-fc-slovacko	Q847499	Q1261184	championnat de Tchéquie de football de deuxième division	Czech FNL	1999-00
 wp-cze-1-fc-slovacko	Q847499	Q254716	Coupe de République tchèque de football	Czech Cup	2021-22
 wp-cze-bohemians-1905	Q849221	Q1261184	championnat de Tchéquie de football de deuxième division	Czech FNL	1998-99,2008-09
+wp-cze-bohemians-1905	Q849221	Q586726	championnat de Tchécoslovaquie de football	Czechoslovak First League	1982-83
+wp-cze-fc-banik-ostrava	Q329471	Q586726	championnat de Tchécoslovaquie de football	Czechoslovak First League	1975-76,1979-80,1980-81
 wp-cze-fc-banik-ostrava	Q329471	Q217016	championnat de Tchéquie de football	Czech First League	2003-04
 wp-cze-fc-banik-ostrava	Q329471	Q254716	Coupe de République tchèque de football	Czech Cup	2004-05
 wp-cze-fc-hradec-kralove	Q581423	Q1261184	championnat de Tchéquie de football de deuxième division	Czech FNL	2000-01,2009-10
 wp-cze-fc-hradec-kralove	Q581423	Q254716	Coupe de République tchèque de football	Czech Cup	1994-95
+wp-cze-fc-hradec-kralove	Q581423	Q586726	championnat de Tchécoslovaquie de football	Czechoslovak First League	1959-60
 wp-cze-fc-slovan-liberec	Q221671	Q217016	championnat de Tchéquie de football	Czech First League	2001-02,2005-06,2011-12
 wp-cze-fc-slovan-liberec	Q221671	Q254716	Coupe de République tchèque de football	Czech Cup	1999-00,2014-15
+wp-cze-fc-zbrojovka-brno	Q724832	Q586726	championnat de Tchécoslovaquie de football	Czechoslovak First League	1977-78
 wp-cze-fk-teplice	Q738886	Q254716	Coupe de République tchèque de football	Czech Cup	2002-03,2008-09
 wp-cze-sk-sigma-olomouc	Q385518	Q1261184	championnat de Tchéquie de football de deuxième division	Czech FNL	2014-15,2016-17
 wp-cze-sk-sigma-olomouc	Q385518	Q254716	Coupe de République tchèque de football	Czech Cup	2011-12
@@ -1626,6 +1939,7 @@ wp-esp-real-zaragoza	Q10308	Q483794	Coupe d'Espagne de football	Copa del Rey	196
 wp-esp-real-zaragoza	Q10308	Q245375	Coupe des villes de foires	Inter-Cities Fairs Cup	1963-64
 wp-esp-real-zaragoza	Q10308	Q35615	championnat d'Espagne de football de deuxième division	LaLiga 2	1977-78
 wp-esp-real-zaragoza	Q10308	Q40241	Coupe d'Europe des vainqueurs de coupe de football	UEFA Cup Winners' Cup	1994-95
+wp-esp-real-zaragoza	Q10308	Q485997	Supercoupe d'Espagne de football	Supercopa de España	2004
 wp-fra-fc-rouen	Q867320	Q217374	championnat de France de football de deuxième division	Ligue 2	1935-36
 wp-fra-us-concarneau	Q3550532	Q864298	championnat de France de football de troisième division	Ligue 3	2022-23
 wp-fra-us-orleans	Q369349	Q864298	championnat de France de football de troisième division	Ligue 3	2013-14
@@ -1653,6 +1967,7 @@ wp-ita-catania-fc	Q2018	Q194052	championnat d'Italie de football de deuxième di
 wp-ita-delfino-pescara-1936	Q2710	Q194052	championnat d'Italie de football de deuxième division	Serie B	1986-87,2011-12
 wp-ita-fc-crotone	Q6690	Q194052	championnat d'Italie de football de deuxième division	Serie B	2019-20
 wp-ita-fc-pro-vercelli-1892	Q8455	Q15804	championnat d'Italie de football	championnat d'Italie de football	1908,1909,1910-11,1911-12,1912-13,1920-21,1921-22
+wp-ita-latina-calcio-1932	Q2118510	Q252836	Coppa Italia Serie C	Coppa Italia Serie C	2012-13
 wp-ita-novara-fc	Q8416	Q194052	championnat d'Italie de football de deuxième division	Serie B	1926-27,1937-38
 wp-ita-novara-fc	Q8416	Q607965	Serie C	Serie C	2014-15
 wp-ita-spezia-calcio	Q8615	Q607965	Serie C	Serie C	1928-29
@@ -1686,21 +2001,30 @@ wp-tha-port-f-c	Q580378	Q6419188	Thai League Cup	Thai League Cup	2010
 wp-tha-ratchaburi-f-c	Q4352413	Q842888	championnat de Thaïlande de football de deuxième division	Thai League 2	2012
 wp-uae-al-jazira-club	Q429630	Q2309854	Coupe des Émirats arabes unis de football	UAE President's Cup	2010-11,2011-12,2015-16
 wp-uae-al-jazira-club	Q429630	Q5334350	championnat des Émirats arabes unis de football	UAE Pro League	2010-11,2016-17
+wp-uae-al-jazira-club	Q429630	Q2481037	Etisalat Emirates Cup	UAE League Cup	2009-10
 wp-uae-al-nasr-sc	Q812723	Q2309854	Coupe des Émirats arabes unis de football	UAE President's Cup	2014-15
 wp-uae-al-wahda-fc	Q283767	Q2309854	Coupe des Émirats arabes unis de football	UAE President's Cup	2016-17
+wp-uae-al-wahda-fc	Q283767	Q2481037	Etisalat Emirates Cup	UAE League Cup	2017-18
 wp-uae-al-wahda-fc	Q283767	Q5334350	championnat des Émirats arabes unis de football	UAE Pro League	2009-10
 wp-uae-al-wasl-f-c	Q520066	Q5334350	championnat des Émirats arabes unis de football	UAE Pro League	1996-97
 wp-uae-baniyas-club	Q1344302	Q1046766	Championnat des Émirats arabes unis de football de deuxième division	UAE Division 1 Group A	2017-18
 wp-uae-hatta-club	Q2756902	Q1046766	Championnat des Émirats arabes unis de football de deuxième division	UAE Division 1 Group A	2015-16
 wp-uae-khor-fakkan-club	Q6878716	Q1046766	Championnat des Émirats arabes unis de football de deuxième division	UAE Division 1 Group A	2018-19
 wp-uae-shabab-al-ahli-club	Q424943	Q2309854	Coupe des Émirats arabes unis de football	UAE President's Cup	2012-13,2018-19,2020-21
+wp-uae-shabab-al-ahli-club	Q424943	Q2481037	Etisalat Emirates Cup	UAE League Cup	2011-12,2013-14
 wp-uae-shabab-al-ahli-club	Q424943	Q5334350	championnat des Émirats arabes unis de football	UAE Pro League	2015-16
 wp-uae-sharjah-fc	Q286801	Q2309854	Coupe des Émirats arabes unis de football	UAE President's Cup	2021-22
 wp-uae-sharjah-fc	Q286801	Q291808	Coupe de l'AFC	AFC Champions League Two	2024-25
 wp-uae-sharjah-fc	Q286801	Q5334350	championnat des Émirats arabes unis de football	UAE Pro League	2018-19
 wp-ukr-fc-chornomorets-odesa	Q44296	Q952396	Coupe d'Ukraine de football	Ukrainian Cup	1992,1993-94
+wp-ukr-fc-chornomorets-odesa	Q44296	Q2294285	Coupe de la fédération soviétique de football	USSR Federation Cup	1990
+wp-ukr-fc-chornomorets-odesa	Q44296	Q490700	championnat d'Union soviétique de football	Soviet Top League	1961
+wp-ukr-fc-karpaty-lviv	Q223360	Q4127913	championnat d'Union soviétique de football de troisième division	Soviet Second League	1991
+wp-ukr-fc-karpaty-lviv	Q223360	Q647690	Coupe d'Union soviétique de football	Soviet Cup	1969
 wp-ukr-fc-kolos-kovalivka	Q20077871	Q2532727	championnat d'Ukraine de football de troisième division	Ukrainian Second League	2015-16
 wp-ukr-fc-polissya-zhytomyr	Q2036903	Q21209398	Ukrainian Second League Cup	Ukrainian Second League Cup	2000-01
 wp-ukr-fc-polissya-zhytomyr	Q2036903	Q952396	Coupe d'Ukraine de football	Ukrainian Cup	1990
 wp-ukr-fc-zorya-luhansk	Q754307	Q1561244	championnat d'Ukraine de football de deuxième division	Ukrainian First League	2005-06
+wp-ukr-fc-zorya-luhansk	Q754307	Q490700	championnat d'Union soviétique de football	Soviet Top League	1962
 wp-ukr-fsc-bukovyna-chernivtsi	Q2947829	Q2532727	championnat d'Ukraine de football de troisième division	Ukrainian Second League	1999-00,2009-10
+wp-ukr-fsc-bukovyna-chernivtsi	Q2947829	Q4127913	championnat d'Union soviétique de football de troisième division	Soviet Second League	1990

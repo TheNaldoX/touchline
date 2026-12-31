@@ -71,6 +71,7 @@ ea-europe-dynamo-kyiv	Dynamo Kyiv	Ukraine	Q179075	FC Dynamo Kyiv	identique	84
 393	Nottingham Forest	Angleterre	Q19490	Nottingham Forest F.C.	identique	80
 118	Udinese	Italie	Q2798	Udinese Calcio	identique	80
 318	Swansea City	Angleterre	Q18659	Swansea City A.F.C.	identique	80
+257	Rangers	Écosse	Q19597	Rangers F.C.	identique	80
 2925	Cagliari	Italie	Q1900	Cagliari Calcio	identique	79
 379	Burnley	Angleterre	Q19458	Burnley F.C.	identique	79
 127	Hamburg SV	Allemagne	Q51974	Hamburger SV	identique	78
@@ -734,6 +735,7 @@ wp-ita-cosenza-calcio	Cosenza Calcio	Italie	Q1136016	Cosenza Calcio	identique	24
 3988	Carrarese	Italie	Q650365	Carrarese Calcio	identique	23
 22344	Auckland FC	Australie / Nouvelle-Zélande	Q123717355	Auckland FC	identique	23
 6137	Atlético Bucaramanga	Colombie	Q757418	Atlético Bucaramanga	identique	23
+5490	Cerro	Uruguay	Q719344	C.A. Cerro	identique	23
 3372	Cienciano del Cusco	Pérou	Q602482	Cienciano	identique	23
 ea-ger-viktoria-koln	Viktoria Köln	Allemagne	Q695008	FC Viktoria Köln	identique	23
 wp-gre-volos-f-c	Volos F.C.	Grèce	Q43375974	Volos N.F.C.	identique	23
@@ -764,6 +766,7 @@ wp-ita-sorrento-calcio-1945	Sorrento Calcio 1945	Italie	Q1508747	Sorrento Calcio
 22028	Al Kholood	Arabie saoudite	Q12247459	Al-Kholood	identique	20
 5480	Boyacá Chicó FC	Colombie	Q332863	Boyacá Chicó F.C.	identique	20
 10144	Unión La Calera	Chili	Q719383	Unión La Calera	identique	20
+21910	Qingdao Hainiu	Chine	Q1192574	Qingdao Hainiu F.C.	identique	20
 ea-ger-tsv-havelse	TSV Havelse	Allemagne	Q537301	TSV Havelse	identique	20
 wp-fra-football-bourg-en-bresse-peronnas-01	Football Bourg-en-Bresse Péronnas 01	France	Q74030	Football Bourg-en-Bresse Péronnas 01	identique	20
 wp-hun-nyiregyhaza-spartacus-fc	Nyíregyháza Spartacus FC	Hongrie	Q1051340	Nyíregyháza Spartacus FC	identique	20
@@ -942,7 +945,6 @@ ea-bol-bolivar	Bolívar	Bolivie	Q128024	Club Bolívar	memes mots	29
 4137	La Serena	Chili	Q642098	Club Deportes La Serena	memes mots	19
 1011	Delfín	Équateur	Q5253709	Delfín Sporting Club	memes mots	19
 wp-esp-real-aviles-industrial-cf	Real Avilés Industrial CF	Espagne	Q720872	Real Avilés CF	memes mots	19
-5404	Ceuta	Espagne	Q290841	AD Ceuta	memes mots	18
 131746	Al Diriyah	Arabie saoudite	Q7069287	Al-Diriyah Club	memes mots	17
 wp-ukr-fc-kharkiv	FC Kharkiv	Ukraine	Q28704136	FC Metalist 1925 Kharkiv	memes mots	17
 11268	São Bernardo	Brésil	Q557103	São Bernardo Futebol Clube	memes mots	15
@@ -956,6 +958,7 @@ ea-ven-ucv-fc	UCV FC	Venezuela	Q3076549	Universidad Central de Venezuela Fútbol
 131361	Siwelele	Afrique du Sud	Q135404226	Siwelele F.C.	memes mots	8
 22168	Los Chankas	Pérou	Q23409530	Club Deportivo Los Chankas	memes mots	7
 131702	Leones	Équateur	Q109313809	Leones Futbol Club	memes mots	6
+5404	Ceuta	Espagne	Q6130808	SD Ceuta	memes mots	5
 131654	Deportivo Moquegua	Pérou	Q130467118	Club Deportivo Moquegua	memes mots	5
 6997	Brest	France	Q2868076	Association sportive brestoise	memes mots	2
 395	Watford	Angleterre	Q23210523	Watford F.C. Under-23s	memes mots	2
