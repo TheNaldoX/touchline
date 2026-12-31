@@ -97,3 +97,18 @@ Tests : `TransferListingsTests` (12 : déterminisme, rechargement, plafonds, auc
 - Léger surcroît d’endettement des clubs IA (98 contre 80).
 - Pas de temps de jeu mesuré pour les joueurs IA : le rang dans l’effectif sert de proxy.
 - Le film UI et la compilation Unity passent par la CI.
+
+## 5. Listes du marché, clause de temps de jeu, rappels (feat/gestion-prets)
+
+Code : `Core/MarketBoard.cs` (lecture seule), `Core/LoanClauses.cs`, écran `Runtime/MarketListsUI.cs` (Recrutement, onglet Listes), film `ui-refonte-listes-N` (`Editor/CiUiLists.cs`), tests `MarketBoardTests`.
+
+- **Écran Listes** : quatre vues. À vendre et En prêt (tous les clubs, club géré compris) avec recherche par nom de joueur ou de club, tri (prix, valeur, âge, récents) et une feuille de filtres à choix fixes : poste, âge, prix ou frais (dont « Dans mon budget »), championnat (dont « Mon championnat »), motif. Mouvements : transferts de la saison (clubs de l'IA et club géré) et prêts en cours, ceux du club d'abord. Mes prêts et listes : prêts entrants et sortants (part de salaire, option ou obligation, rappel, clause de temps de jeu et son suivi), joueurs du club listés, conseils de l'adjoint. Aucun nombre à saisir.
+- **Conditions affichées respectées** : pour une offre du club géré, le vendeur ne demande pas plus que le prix de sa liste ; un prêt demandé aux conditions de la liste (une touche, `RequestListedLoan`) est accepté sans surcoût (`ListedLoanTermsMet` : part de salaire, fin, obligation, option).
+- **Clause de temps de jeu** (`MarketTerms.minutesClause`, 0, 45 ou 70 minutes par match) :
+  - Listes de prêts de l'IA : 45 minutes (jeune bloqué, surnombre), 70 minutes (retour de blessure). Le club d'accueil de l'IA doit prévoir au moins ce temps de jeu (`AssessLoan`).
+  - Prêt entrant pris sur la liste : la clause et le droit de rappel du prêteur entrent au contrat à la signature. Après 8 matchs officiels (hors absences médicales), le joueur doit en avoir disputé un tiers (45 min) ou la moitié (70 min). Sinon : avertissement du prêteur, puis rappel au mercato d'hiver si rien n'a changé 14 jours plus tard.
+  - Prêt sortant : choix « Temps de jeu garanti » dans la fenêtre de prêt. Le club d'accueil refuse s'il prévoit moins de minutes. Après 4 matchs sous la clause, il paie tout le salaire et le rappel devient possible (sauf obligation d'achat).
+- **Rappel entre clubs de l'IA** : du 2 au 6 janvier, un prêteur tombé au minimum de joueurs disponibles à un poste rappelle son joueur si le club d'accueil garde plus de 22 joueurs et plus que le minimum à ce poste.
+- **Sauvegardes** : champs ajoutés `TransferListing.minutes`, `MarketTerms.minutesClause`, `Employment.clauseBreached/clauseShort/clauseWarnDay`, `AiTransferRecord.day`, `ListingWindowStats.recalled` ; une ancienne sauvegarde les charge à zéro (test `OlderSaveWithoutClauseFieldsLoadsAndRuns`) : pas de clause sur les prêts déjà signés, mouvements anciens sans date.
+- **Équilibre** (SeasonSim `3 176 --world --report --listings --worldseed 77`, avant / après) : listés par fenêtre d'été 1 730 et 1 910 / 1 705 et 1 922 ; prêtés 143 et 120 / 140 et 112 ; vendus par la liste 290 et 275 / 286 et 286 ; effectifs en fin de simulation min 23, médiane 29, max 36 dans les deux cas ; clubs endettés 98 / 104 sur 714 ; clubs en perte 186 / 189 ; 37 prêts rappelés en trois hivers.
+- **Limites** : le temps de jeu d'un joueur prêté entre clubs de l'IA n'est pas mesuré (estimation à la signature seulement) ; les mouvements d'une ancienne sauvegarde n'ont pas de date ; rendu vérifié par film CI, pas sur le Fold.
