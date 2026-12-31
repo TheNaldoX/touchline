@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Palmares reel des clubs du jeu depuis Wikidata (CC0).
 1. Chaque club de database.json est cherche sur Wikidata (recherche plein texte limitee aux clubs de football, P31 = Q476028),
-   puis valide : nom proche du libelle ou d'un alias, meme pays (P17). Un club non reconnu avec certitude n'a pas de palmares.
-2. Pour les clubs reconnus : saisons de competition (P3450) dont le vainqueur (P1346) est le club.
+   puis valide : meme pays (P17) et nom identique a un libelle ou a un alias, ou memes mots hors sigles, ou nom du jeu contenu
+   dans celui d'un club nettement plus connu que ses homonymes (liens de sites). Un club non reconnu avec certitude n'a pas de palmares.
+2. Pour les clubs reconnus : saisons de competition (P3450) dont le vainqueur (P1346) est le club. Ne sont gardees que les
+   competitions officielles reconnaissables a leur nom (championnats, coupes nationales, coupes de la ligue, supercoupes, coupes
+   continentales et mondiales) ; une competition nationale doit etre du pays du club. Tournois amicaux, jeunes, reserves et
+   lignes incoherentes de Wikidata sont ecartes (liste dans le journal).
 Aucune donnee inventee : une saison absente de Wikidata est absente du jeu. Aucune donnee EA, Transfermarkt ou Football Manager.
 Usage : fetch_club_honours.py database.json out.tsv matches.tsv [--limit N]
 Sortie out.tsv : clubId <TAB> QID du club <TAB> QID de la competition <TAB> nom francais <TAB> nom anglais <TAB> saisons separees par des virgules."""
@@ -14,21 +18,43 @@ SPARQL = "https://query.wikidata.org/sparql"
 FOOTBALL_CLUB = "Q476028"     # association football club
 FOOTBALL = "Q2736"            # association football
 LANGS = ["fr", "en", "de", "es", "it", "pt", "nl", "tr", "pl", "sv", "da", "nb", "cs", "el", "ro", "hu", "hr", "ja", "ko"]
-MIN_SCORE = 0.85              # ressemblance minimale du nom (0-1)
+MIN_SITELINKS = 12            # liens de sites minimaux d'un club reconnu par inclusion du nom (un homonyme local en a peu)
+SITELINK_MARGIN = 1.5         # et il doit en avoir 1,5 fois plus que le suivant
 STOP = set("fc cf sc ac as afc ca cd ud sd sv fk ssc us club de the calcio fsv tsv vfl vfb sk if bk ik ff og gd cs cr rc 1 and y e la le el il do da du of football futbol futebol".split())
 # Pays du jeu -> libelles francais acceptes pour le pays (P17) du club sur Wikidata, sans accents ni majuscules.
-COUNTRY = {"angleterre": ["royaume-uni"], "ecosse": ["royaume-uni"], "etats-unis / canada": ["etats-unis", "canada"],
-           "australie / nouvelle-zelande": ["australie", "nouvelle-zelande"], "chine": ["republique populaire de chine", "chine"],
-           "tchequie": ["tchequie", "republique tcheque"], "irlande": ["irlande", "republique d'irlande"], "pays-bas": ["pays-bas", "royaume des pays-bas"]}
-NOT_SENIOR = re.compile(r"\b(women|ladies|femen|f[ée]minin|femminile|frauen|vrouwen|youth|juvenil|reserve|academy|u-?\d\d|under[- ]\d\d|b team|futsal|beach|e-?sports?)\b", re.I)
+COUNTRY_RAW = {"Angleterre": ["Royaume-Uni"], "Écosse": ["Royaume-Uni"], "États-Unis / Canada": ["États-Unis", "Canada"],
+               "Australie / Nouvelle-Zélande": ["Australie", "Nouvelle-Zélande"], "Chine": ["République populaire de Chine", "Chine"],
+               "Tchéquie": ["Tchéquie", "République tchèque"], "Irlande": ["Irlande", "République d'Irlande"], "Pays-Bas": ["Pays-Bas", "Royaume des Pays-Bas"],
+               "France": ["France", "Monaco"], "Suisse": ["Suisse", "Liechtenstein"], "Espagne": ["Espagne", "Andorre"]}
+NOT_SENIOR = re.compile(r"\b(women|ladies|femen\w*|f[ée]minin\w*|feminino|femminile|frauen|damen|vrouwen|kvinner|w\.?f\.?c\.?|youth|juvenil\w*|j[uú]nior\w*|juniors?|reserves?|reserva|academy|amateurs?|u-?\d\d|under[- ]\d\d|b team|futsal|beach|indoor|hallen\w*|e-?sports?|gambardella|viareggio)\b", re.I)
+# Competitions officielles reconnues a leur nom francais (ou anglais quand le francais manque).
+INTERNATIONAL = re.compile(r"uefa|conmebol|concacaf|\bafc\b|\bcaf\b|libertadores|sudamericana|intercontinentale|coupe du monde des clubs|ligue des champions|ligue europa|vainqueurs de coupe|intertoto|villes de foires|mercosur|merconorte|coupe mitropa|coupe latine|european cup|champions league|europa league|cup winners|club world cup|intercontinental cup", re.I)
+NATIONAL_FR = re.compile(r"^(championnat d(e|u|es)\b|championnat d['’]|coupe d(e|u|es)\b.* de football$|coupe d['’].* de football$|coupe de la ligue\b|supercoupe d|troph[ée]e des champions$|ligue d['’].*division$|serie [abcd]$|.*premier league$|.*bundesliga$|major league soccer$)", re.I)
+NATIONAL_EN = re.compile(r"(football championship|premier division|first division|premier league|super league|superliga|football league|major league soccer|primera divisi[oó]n|bundesliga|eredivisie|serie a|allsvenskan|eliteserien|ekstraklasa|league cup|fa cup|super cup|community shield)$", re.I)
 
 def norm(s):
+    """minuscules, sans accents, tout signe remplace par une espace"""
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 def tokens(name):
-    all_ = norm(name).split(); kept = [t for t in all_ if t not in STOP]
+    all_ = norm(name).split(); kept = [t for t in all_ if t not in STOP and len(t) > 1]
     return kept or all_
+
+COUNTRY = {norm(k): [norm(x) for x in v] for k, v in COUNTRY_RAW.items()}
+
+def accepted_countries(game_country):
+    want = norm(game_country or ""); return COUNTRY.get(want, [want])
+
+def name_grade(game, candidate_names):
+    """3 : nom identique ; 2 : memes mots hors sigles ; 1 : mots du jeu tous presents chez le candidat ; 0 : rien."""
+    g = norm(game); gt = set(tokens(game)); best = 0
+    for x in candidate_names:
+        if norm(x) == g: return 3
+        ct = set(tokens(x))
+        if ct == gt: best = max(best, 2)
+        elif gt and gt <= ct: best = max(best, 1)
+    return best
 
 def tok(a, b): return a == b or (len(a) >= 3 and b.startswith(a)) or (len(b) >= 3 and a.startswith(b))
 
@@ -59,7 +85,7 @@ def sparql(q):
     return None if d is None else d["results"]["bindings"]
 
 def search(name):
-    d = api(action="query", list="search", srsearch='%s haswbstatement:P31=%s' % (name.replace('"', " "), FOOTBALL_CLUB), srnamespace="0", srlimit="8")
+    d = api(action="query", list="search", srsearch='%s haswbstatement:P31=%s' % (name.replace('"', " "), FOOTBALL_CLUB), srnamespace="0", srlimit="20")
     return [r["title"] for r in (d or {}).get("query", {}).get("search", []) if re.fullmatch(r"Q\d+", r.get("title", ""))]
 
 def entities(qids, props="labels|aliases|claims|sitelinks"):
@@ -110,61 +136,82 @@ def main():
     ent = entities(sorted({q for qs in cand.values() for q in qs}))
     country_ids = sorted({q for e in ent.values() for q in claim_ids(e, "P17")})
     country_fr = {q: norm(((e.get("labels") or {}).get("fr") or {}).get("value", "")) for q, e in entities(country_ids, "labels").items()}
-    chosen, rows = {}, []
+    chosen, rows = {}, []; club_countries = {}
     for c in clubs:
-        want = norm(c.get("country") or ""); accepted = COUNTRY.get(want, [want]); best = None
+        accepted = accepted_countries(c.get("country")); graded = []
         for q in cand[c["id"]]:
             e = ent.get(q)
             if not e or FOOTBALL_CLUB not in claim_ids(e, "P31"): continue
             label = ((e.get("labels") or {}).get("en") or (e.get("labels") or {}).get("fr") or {}).get("value", "")
-            if NOT_SENIOR.search(label): continue
-            score = max([similarity(c["name"], x) for x in names(e)] or [0])
-            exact = any(norm(x) == norm(c["name"]) for x in names(e))
+            if any(NOT_SENIOR.search(x) for x in names(e)): continue
             countries = [country_fr.get(x, "") for x in claim_ids(e, "P17")]
-            same = any(a and a in countries for a in accepted)
-            if countries and not same: continue
-            if not countries and not exact: continue
-            if score < MIN_SCORE: continue
-            key = (exact, round(score, 3), len(e.get("sitelinks") or {}))
-            if best is None or key > best[0]: best = (key, q, label)
-        if best: rows.append((c, best))
-        else: print("non reconnu :", c["id"], c["name"], "|", c.get("country"), "| candidats", len(cand[c["id"]]), flush=True)
+            if not any(a and a in countries for a in accepted): continue   # pays absent ou different : jamais retenu
+            grade = name_grade(c["name"], names(e))
+            if grade: graded.append((grade, len(e.get("sitelinks") or {}), q, label))
+        graded.sort(reverse=True); best = None
+        if graded:
+            top = graded[0]; same = [g for g in graded if g[0] == top[0]]
+            if top[0] >= 2: best = top if len(same) == 1 or same[0][1] >= SITELINK_MARGIN * max(1, same[1][1]) else None
+            elif top[1] >= MIN_SITELINKS and (len(same) == 1 or top[1] >= SITELINK_MARGIN * max(1, same[1][1])): best = top
+        if best: rows.append((c, ((best[0], best[1]), best[2], best[3])))
+        else: print("non reconnu :", c["id"], c["name"], "|", c.get("country"), "| candidats", len(cand[c["id"]]), "| proches", [(g[3], g[0], g[1]) for g in graded[:3]], flush=True)
     # un club Wikidata ne sert qu'a un club du jeu : le mieux note garde le lien
     for c, best in sorted(rows, key=lambda r: r[1][0], reverse=True):
         if best[1] in {v[1] for v in chosen.values()}: print("doublon ecarte :", c["id"], c["name"], best[1], flush=True); continue
         chosen[c["id"]] = (c, best[1], best[2], best[0])
     with open(match_path, "w", encoding="utf-8") as f:
-        for cid, (c, q, label, key) in chosen.items(): f.write("\t".join([cid, c["name"], c.get("country") or "", q, label, "%.2f" % key[1], "exact" if key[0] else ""]) + "\n")
+        for cid, (c, q, label, key) in chosen.items(): f.write("\t".join([cid, c["name"], c.get("country") or "", q, label, ["", "inclus", "memes mots", "identique"][key[0]], str(key[1])]) + "\n")
     print("clubs reconnus", len(chosen), "/", len(clubs), flush=True)
     # 2. palmares
     by_q = {q: cid for cid, (c, q, label, key) in chosen.items()}; qids = sorted(by_q); honours = {}; labels = {}; english = {}
-    Q = """SELECT ?club ?season ?seasonLabel ?comp ?compFr ?compEn ?start ?end ?pit ?sport WHERE {
+    Q = """SELECT ?club ?season ?seasonLabel ?comp ?compFr ?compEn ?start ?end ?pit ?sport ?compCountry WHERE {
   VALUES ?club { %s }
   ?season wdt:P1346 ?club; wdt:P3450 ?comp.
   OPTIONAL { ?season wdt:P580 ?start } OPTIONAL { ?season wdt:P582 ?end } OPTIONAL { ?season wdt:P585 ?pit }
   OPTIONAL { ?comp wdt:P641 ?sport }
+  OPTIONAL { ?comp wdt:P17 ?compCountry }
   OPTIONAL { ?comp rdfs:label ?compFr FILTER(lang(?compFr)="fr") }
   OPTIONAL { ?comp rdfs:label ?compEn FILTER(lang(?compEn)="en") }
   OPTIONAL { ?season rdfs:label ?seasonLabel FILTER(lang(?seasonLabel)="en") }
 }"""
-    failed = 0
+    failed = 0; dropped = {}; seen_country = {}
+    club_country = {q: set(claim_ids(ent[q], "P17")) for q in qids}
+    # pays equivalents (Monaco en France, Canada en MLS...) : libelles francais acceptes du pays du jeu
+    def same_country(cid, comp_countries):
+        accepted = accepted_countries(chosen[cid][0].get("country"))
+        return any(country_fr.get(x, "") in accepted for x in comp_countries)
     for i in range(0, len(qids), 60):
         res = sparql(Q % " ".join("wd:" + q for q in qids[i:i + 60])); time.sleep(1.5)
         if res is None: failed += 1; print("echec lot", i, flush=True); continue
+        rows_by = {}
         for r in res:
             g = lambda k: r.get(k, {}).get("value", "")
-            sport = g("sport").rsplit("/", 1)[-1]
-            if sport and sport != FOOTBALL: continue
-            comp = g("comp").rsplit("/", 1)[-1]; name = g("compFr") or g("compEn")
-            if not name or re.fullmatch(r"Q\d+", name) or NOT_SENIOR.search(name) or NOT_SENIOR.search(g("compEn")): continue
-            english[comp] = g("compEn") or name
+            key = (g("club").rsplit("/", 1)[-1], g("season")); row = rows_by.setdefault(key, {"r": r, "countries": set(), "sports": set()})
+            if g("compCountry"): row["countries"].add(g("compCountry").rsplit("/", 1)[-1])
+            if g("sport"): row["sports"].add(g("sport").rsplit("/", 1)[-1])
+        missing = sorted({x for row in rows_by.values() for x in row["countries"]} - set(country_fr))
+        if missing: country_fr.update({q: norm(((e.get("labels") or {}).get("fr") or {}).get("value", "")) for q, e in entities(missing, "labels").items()})
+        for (club_q, _), row in rows_by.items():
+            r = row["r"]; g = lambda k: r.get(k, {}).get("value", ""); cid = by_q[club_q]
+            comp = g("comp").rsplit("/", 1)[-1]; fr = g("compFr"); en = g("compEn"); name = fr or en
+            def drop(why): dropped[(why, name or comp)] = dropped.get((why, name or comp), 0) + 1
+            if not name or re.fullmatch(r"Q\d+", name): drop("sans nom"); continue
+            if row["sports"] and FOOTBALL not in row["sports"]: drop("autre sport"); continue
+            if NOT_SENIOR.search(fr) or NOT_SENIOR.search(en): drop("jeunes, reserve ou feminines"); continue
+            if re.search(r"\bpetite\b", fr, re.I): drop("tournoi amical"); continue
+            if INTERNATIONAL.search(fr) or (not fr and INTERNATIONAL.search(en)): pass
+            elif NATIONAL_FR.search(fr) or (not fr and NATIONAL_EN.search(en)):
+                if not row["countries"]: drop("pays de la competition inconnu"); continue
+                if not same_country(cid, row["countries"]): drop("competition d'un autre pays"); continue
+            else: drop("competition non reconnue"); continue
             season = season_text(g("seasonLabel"), g("start"), g("end"), g("pit"))
-            if not season: continue
-            labels[comp] = name; honours.setdefault((by_q[g("club").rsplit("/", 1)[-1]], comp), set()).add(season)
+            if not season: drop("saison sans annee"); continue
+            labels[comp] = name; english[comp] = en or name; honours.setdefault((cid, comp), set()).add(season)
         print("palmares", min(i + 60, len(qids)), "/", len(qids), "lignes", len(honours), flush=True)
     with open(out_path, "w", encoding="utf-8") as f:
         for (cid, comp), seasons in sorted(honours.items(), key=lambda kv: (kv[0][0], -len(kv[1]), kv[0][1])):
             f.write("\t".join([cid, chosen[cid][1], comp, labels[comp].replace("\t", " "), english[comp].replace("\t", " "), ",".join(sorted(seasons))]) + "\n")
+    for (why, name), n in sorted(dropped.items(), key=lambda kv: (kv[0][0], -kv[1])): print("ecarte :", why, "|", name, "|", n, flush=True)
     print("clubs avec palmares", len({k[0] for k in honours}), "lignes", len(honours), "titres", sum(len(v) for v in honours.values()), "lots en echec", failed, flush=True)
     if failed: sys.exit(1)
 
