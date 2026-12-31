@@ -13,7 +13,8 @@ namespace Touchline.Core
         public const int MemoryDays=365;                 // promesses dont le vestiaire se souvient
         public const float Start=60,PerKept=6,PerBroken=14;   // 0–100
         public const float Respected=75,Reliable=50,Doubted=40,Discredited=30;
-        public const float DiscreditedWeeklyTrust=-.5f;  // confiance perdue chaque semaine par tout l'effectif sous Discredited
+        public const float DiscreditedWeeklyTrust=-.25f; // confiance perdue chaque semaine par tout l'effectif sous Discredited
+        public const float DiscreditedTrustFloor=45;     // ce doute général ne fait pas descendre la confiance d'un joueur sous ce seuil
         public static float Score(int kept,int broken)=>Mathx.Clamp(Start+PerKept*kept-PerBroken*broken,0,100);
         public static string Label(float score)=>score>=Respected?"Parole respectée":score>=Reliable?"Parole fiable":score>=Discredited?"Parole fragile":"Parole discréditée";
     }
@@ -21,9 +22,10 @@ namespace Touchline.Core
     {
         public const string Role="demand-role",Contract="demand-contract",Sale="demand-sale";
         public const string Promise="promise",Explain="explain",Refuse="refuse";
-        public const int AnswerDays=7,Cooldown=45,SaleCooldown=120,MinOpportunities=5,QuietDays=7;
-        public const int RoleTopRanks=11,ContractTopRanks=5;          // rang dans l'effectif (note + progression)
-        public const float RoleShareBelow=.5f;                        // part des matchs jouée sous laquelle un cadre réclame sa place
+        public const int AnswerDays=7,Cooldown=90,SaleCooldown=180,MinOpportunities=8;
+        public const int QuietDays=28;                                // délai entre deux affaires de joueur (demande ou plainte)
+        public const int RoleTopRanks=11,RoleDemandRanks=8,ContractTopRanks=5;   // rang dans l'effectif (note + progression) : onze de référence, cadres qui réclament leur place, cadres qui réclament un contrat
+        public const float RoleShareBelow=.4f;                        // part des matchs jouée sous laquelle un cadre réclame sa place
         public const float ContractWageShare=.6f;                     // salaire sous cette part de la moyenne des cinq meilleurs
         public const float SaleLevelGap=4;                            // points au-dessus du niveau du onze
         public const int SaleAmbition=14,SaleWindowLeadDays=30;       // ambition cachée (1–20) ; jours avant l'ouverture du mercato
@@ -114,7 +116,7 @@ namespace Touchline.Core
         void DemandWeek(Database db,StoriesState s)
         {
             if(world?.managerStatus!="employed"||life==null)return;
-            if(ManagerWord().score<WordRules.Discredited)Shift(p=>true,0,WordRules.DiscreditedWeeklyTrust);
+            if(ManagerWord().score<WordRules.Discredited)Shift(p=>p.trust>WordRules.DiscreditedTrustFloor,0,WordRules.DiscreditedWeeklyTrust);
             // Une seule affaire de joueur à la fois : pas de demande tant qu'une autre attend une réponse, ni la semaine d'une plainte.
             if(life.matches<MoodModel.MinMatchesForPlaytime||s.events.Any(e=>(DemandRules.Handles(e.kind)||e.kind==StoryRules.Grievance)&&(e.status=="open"||life.day-e.day<DemandRules.QuietDays)))return;
             var squad=life.players.Select(p=>(life:p,data:db.Find(p.id))).Where(x=>x.data!=null&&x.data.team==club&&Available(x.life.id)&&!HasActiveLoan(x.life.id))
@@ -130,7 +132,7 @@ namespace Touchline.Core
                     OpenStory(DemandRules.Sale,name+" veut voir plus haut",name+" (ambitieux) : « J’ai le niveau pour un plus grand club. Au prochain mercato, laissez-moi partir si une offre arrive. »",life.day+DemandRules.AnswerDays,id,null,name);return;}
                 // Cadre qui joue moins d'un match sur deux : il réclame sa place avant que son moral ne tombe.
                 int opportunities=RoleMatchOpportunities(id);
-                if(pushy&&opportunities>=DemandRules.MinOpportunities&&RoleAppearances(id)<opportunities*DemandRules.RoleShareBelow&&!DemandBlocked(s,id,DemandRules.Role)){
+                if(pushy&&rank<DemandRules.RoleDemandRanks&&opportunities>=DemandRules.MinOpportunities&&RoleAppearances(id)<opportunities*DemandRules.RoleShareBelow&&!DemandBlocked(s,id,DemandRules.Role)){
                     OpenStory(DemandRules.Role,name+" réclame sa place",name+" ("+personality.ToLowerInvariant()+") : « "+RoleAppearances(id)+" match(s) sur "+opportunities+". Je fais partie des meilleurs de l’effectif : je veux être titulaire. »",life.day+DemandRules.AnswerDays,id,null,name);return;}
                 // Cadre payé bien en dessous des autres cadres.
                 if(pushy&&rank<DemandRules.ContractTopRanks&&x.data.age<=31&&x.data.wage<topWage*DemandRules.ContractWageShare&&!DemandBlocked(s,id,DemandRules.Contract)
