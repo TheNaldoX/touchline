@@ -5,9 +5,9 @@ namespace Touchline.Tests
 {
     public sealed class RecruitmentViewsTests
     {
-        [Test] public void EveryViewBelongsToOneOfFourTabs()
+        [Test] public void EveryViewBelongsToOneOfFiveTabs()
         {
-            Assert.AreEqual(4,RecruitmentViews.Groups.Length);
+            Assert.AreEqual(5,RecruitmentViews.Groups.Length);Assert.AreEqual("Listes",RecruitmentViews.Group("Listes"));Assert.AreEqual("Listes",RecruitmentViews.Open("Listes","Rapports"));
             Assert.AreEqual("Marché",RecruitmentViews.Group("Marché"));
             Assert.AreEqual("Suivis",RecruitmentViews.Group("Suivis"));
             foreach(var view in new[]{"Missions","Rapports","Détection","Synthèse","Analyse","Observation"})Assert.AreEqual("Observation",RecruitmentViews.Group(view),view);

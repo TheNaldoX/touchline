@@ -134,7 +134,9 @@ namespace Touchline
             StatStrip(s,"mood-stats",
                 ("humeur moyenne",squad.Count==0?"-":Mathf.RoundToInt(squad.Average(x=>Career.Happiness(Database,x.person.id)))+" / 100",null),
                 ("mécontents (sous 45)",squad.Count(x=>Career.Happiness(Database,x.person.id)<45).ToString(),null),
-                ("promesses en cours",Career.OpenPromises().Count().ToString(),null));
+                ("promesses en cours",Career.OpenPromises().Count().ToString(),null),
+                ("votre parole",Mathf.RoundToInt(Career.ManagerWord().score)+" / 100",Career.ManagerWord().score<WordRules.Doubted?ToneOrange:null));
+            {var word=Career.ManagerWord();Text(s,word.label+" : "+word.kept+" promesse(s) tenue(s), "+word.broken+" rompue(s) sur un an. Une parole entamée rassure moins et les explications ne passent plus ; un joueur trahi n’accepte plus de promesse pendant trois mois.","muted").name="mood-word";}
             Text(s,"Le moral dérive chaque jour vers l’humeur : temps de jeu par rapport au rôle, contrat, résultats de l’équipe et promesses. La personnalité change le poids de chaque raison.","muted");
             var open=Career.Promises().OrderByDescending(r=>r.made).Take(8).ToList();
             if(open.Count>0){Heading(s,"Registre des promesses");foreach(var r in open){var d=Database.Find(r.player);var card=Card(s);Text(card,(d?.name??r.player)+" · "+PromiseKinds.Label(r.kind),"section-title");Text(card,r.detail+" Échéance : "+Core.Career.Epoch.AddDays(r.due).ToString("dd/MM/yyyy"));Text(card,Career.PromiseProgress(Database,r),r.status=="broken"?"status-warning":r.status=="kept"?"positive":"muted");}}
@@ -143,13 +145,15 @@ namespace Touchline
                 var id=x.person.id;var card=Card(s);card.name="mood-"+id;
                 Text(card,x.data.name+" · "+Career.CareerPersonality(id)+" · "+Career.HappinessLabel(Database,id)+" ("+Mathf.RoundToInt(Career.Happiness(Database,id))+")","section-title");
                 var reasons=Career.MoodBreakdown(Database,id);Text(card,reasons.Count==0?"Aucune raison marquante.":string.Join(" · ",reasons.Select(r=>r.label+" "+r.value.ToString("+0.0;-0.0"))),"muted");
-                Text(card,"Moral "+Mathf.RoundToInt(x.person.morale)+" · confiance "+Mathf.RoundToInt(x.person.trust),"footnote");
+                Text(card,"Moral "+Mathf.RoundToInt(x.person.morale)+" · confiance "+Mathf.RoundToInt(x.person.trust)+" · promesses : "+Career.PromiseMemory(Database,id),"footnote");
                 var chats=Row(card);
                 foreach(var kind in PrivateChats.All){var k=kind;var b=Button(chats,PrivateChats.Label(kind),()=>RunDecision(()=>{var o=Career.PrivateChat(Database,id,k);Message(x.data.name+" : « "+o.response+" »");}));b.name="chat-"+kind+"-"+id;b.SetEnabled(PlayerManagementAvailable);}
                 var promises=Row(card);
                 var starts=Button(promises,"Promettre 2 apparitions",()=>Confirm("Promesse",x.data.name+" : 2 apparitions en match officiel sous six semaines. Une promesse rompue coûte plus de confiance qu’une promesse tenue n’en rapporte.",()=>RunDecision(()=>Career.MakePromise(Database,id,PromiseKinds.Starts,2))));starts.SetEnabled(PlayerManagementAvailable);
                 var renew=Button(promises,"Promettre un renouvellement",()=>Confirm("Promesse",x.data.name+" : proposer une prolongation avant l’échéance (six semaines).",()=>RunDecision(()=>Career.MakePromise(Database,id,PromiseKinds.Renewal,0))));renew.SetEnabled(PlayerManagementAvailable);
                 var signing=Button(promises,"Promettre un renfort",()=>SigningPromiseDialog(id,x.data.name));signing.SetEnabled(PlayerManagementAvailable);
+                var role=Button(promises,"Promettre une place de titulaire",()=>Confirm("Promesse",x.data.name+" : au moins "+PromiseKinds.RoleSharePercent+" % des matchs officiels sous six semaines. Jugée à l’échéance.",()=>RunDecision(()=>Career.MakePromise(Database,id,PromiseKinds.Role,0))));role.name="promise-role-"+id;role.SetEnabled(PlayerManagementAvailable);
+                var sale=Button(promises,"Promettre un départ",()=>Confirm("Promesse",x.data.name+" : placé sur la liste des transferts ou vendu avant la clôture du prochain mercato.",()=>RunDecision(()=>Career.MakePromise(Database,id,PromiseKinds.Sale,0))));sale.name="promise-sale-"+id;sale.SetEnabled(PlayerManagementAvailable);
             }
         }
         void SigningPromiseDialog(string id,string name)
