@@ -3,6 +3,11 @@
 Historique déplacé de `CHANGELOG.md` par `refactor/dette-4-archives` (aucune ligne supprimée). Ordre d'origine : lignes récentes d'abord, puis l'ancienne section « À venir », puis 0.41.
 
 ## Lignes déplacées depuis « Récent »
+- Match : au contrôle le pied d'appui reste posé (glissement 1,32 -> environ 0,5 m/s), à la passe le pied accompagne le ballon, le tireur se tourne vers sa cible avant la reprise (pivot du coup d'envoi 99 -> 2 degrés), coupe de caméra après un but ; audits de match entier `--trajectory` et `film/audit-*`. Simulation inchangée.
+- Match : touches, trois partenaires se proposent et deux adversaires les marquent (1,2 -> 3,0 partenaires à moins de 25 m).
+- Match : pressing à trois désordonné 4,4 -> 1,4 par match, coach IA plus réactif au score (docs/MATCH_TACTIQUE.md, lot 2).
+- Match : course en profondeur suivie dès son départ, allure de soutien tenue (variations de vitesse 236 -> 147 par joueur, défenseur statique 8,1 -> 5,6), outil `--shape` de cohérence tactique (docs/MATCH_TACTIQUE.md).
+- Audit UI (`fix/ui-audit-5`) : banc de match en deux colonnes sur grand écran, feuille en pleine hauteur sur écran étroit, pour rendre la hauteur à la liste des remplaçants ; baseline d’audit ramenée de 324 à 189 exceptions ; films `film/ui-audit-6-*`.
 - Refonte UI, lot J (`feat/ux-carriere-lancement`) : Réglages en sections repliables (sources dans Crédits, sauvegarde en barre fixe), « Reprendre » en tête du menu, Carrière et Histoire en onglets, titre explicite sur « Changer de club », confirmation de « Tout réinitialiser » dans l’éditeur, coquille à 48 dp en paysage.
 - Refonte UI, lot I (`feat/ux-selection`) : Sélection avec onglets sans reconstruire l’écran, liste de 23 en liste et fiche (ListView, compteur et « Valider » fixes en bas, filtres en une touche, liste automatique annulable), match du jour en barre fixe, deux colonnes en déplié, démission confirmée ; film `film/ui-refonte-lotI-*`.
 - Refonte UI, lot H (`feat/ux-donnees`) : Données avec sections et sujet en une ligne, graphique principal en tête avec sa phrase de lecture et sa légende, filtres et choix longs en fenêtre, classement data qui ne bouge plus, plus aucune reconstruction d’écran ; saisons des Statistiques sans reconstruction.
