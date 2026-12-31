@@ -1,0 +1,195 @@
+Listes : 704 à vendre, 220 en prêt, 1 du club ; mercato ouvert.
+## plie-vente · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 25 · < 48 dp : 0 · textes 50 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Mes prêts et listes (3) » x 352–520
+
+plie · vente : contenu 86 %
+plie · vente · 42 boutons
+## plie-filtres · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 0 · textes 65 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Mes prêts et listes (3) » x 352–520
+
+plie · filtres · 3 boutons
+## plie-fiche-vente · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 29 · < 48 dp : 0 · textes 65 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Mes prêts et listes (3) » x 352–520
+
+plie · fiche-vente · 4 boutons
+## plie-pret · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 23 · < 48 dp : 0 · textes 41 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Mes prêts et listes (3) » x 352–520
+
+plie · pret : contenu 86 %
+plie · pret · 42 boutons
+## plie-fiche-pret · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 28 · < 48 dp : 0 · textes 66 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Mes prêts et listes (3) » x 352–520
+
+plie · fiche-pret · 5 boutons
+## plie-pret-confirmation · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 25 · < 48 dp : 0 · textes 45 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Mes prêts et listes (3) » x 352–520
+
+plie · pret-confirmation · 2 boutons
+Demande de prêt : refusée par les règles (budget ou masse salariale).
+## plie-pret-reponse · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 44 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Mes prêts et listes (3) » x 352–520
+
+## plie-mouvements · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 24 · < 48 dp : 0 · textes 47 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « Mes prêts et listes (3) » x 352–520
+
+plie · mouvements : contenu 86 %
+plie · mouvements · 41 boutons
+## plie-mes-prets · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 19 · < 48 dp : 0 · textes 40 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « À vendre (704) » x -108–12
+
+plie · mes-prets : contenu 86 %
+plie · mes-prets · 6 boutons
+## plie-mes-listes · 1080×2520 px · échelle 2.62 · 1 unité UI = 1.00 dp · largeur logique 412 · hauteur 961
+   boutons visibles 21 · < 48 dp : 0 · textes 45 · < 12 sp : 0 · plus petit texte 12.0 sp · coupés au bord : 1
+   coupé « À vendre (704) » x -108–12
+
+plie · mes-listes : contenu 86 %
+plie · mes-listes · 6 boutons
+## paysage-vente · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 4 · textes 36 · < 12 sp : 32 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « À vendre (704) » 104×36 dp
+   petit bouton ×1 « En prêt (220) » 94×36 dp
+   petit bouton ×1 « Mouvements » 94×36 dp
+   petit bouton ×1 « Mes prêts et listes (3) » 141×36 dp
+   petit texte ×11 [unity-text-element.unity-button 11.3 sp] ex. « Marché »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Geovany Quenda »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · vente : contenu 85 %
+paysage · vente · 42 boutons
+## paysage-filtres · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 27 · < 48 dp : 4 · textes 51 · < 12 sp : 41 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « À vendre (704) » 104×36 dp
+   petit bouton ×1 « En prêt (220) » 94×36 dp
+   petit bouton ×1 « Mouvements » 94×36 dp
+   petit bouton ×1 « Mes prêts et listes (3) » 141×36 dp
+   petit texte ×14 [unity-text-element.unity-button 11.3 sp] ex. « Marché »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Geovany Quenda »
+   petit texte ×24 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · filtres · 3 boutons
+## paysage-fiche-vente · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 28 · < 48 dp : 4 · textes 51 · < 12 sp : 46 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « À vendre (704) » 104×36 dp
+   petit bouton ×1 « En prêt (220) » 94×36 dp
+   petit bouton ×1 « Mouvements » 94×36 dp
+   petit bouton ×1 « Mes prêts et listes (3) » 141×36 dp
+   petit texte ×15 [unity-text-element.unity-button 11.3 sp] ex. « Marché »
+   petit texte ×8 [unity-text-element.unity-label 10.5 sp] ex. « Geovany Quenda »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×5 [unity-text-element.unity-label 9.8 sp] ex. « Club »
+
+paysage · fiche-vente · 4 boutons
+## paysage-pret · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 4 · textes 36 · < 12 sp : 32 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « À vendre (704) » 104×36 dp
+   petit bouton ×1 « En prêt (220) » 94×36 dp
+   petit bouton ×1 « Mouvements » 94×36 dp
+   petit bouton ×1 « Mes prêts et listes (3) » 141×36 dp
+   petit texte ×11 [unity-text-element.unity-button 11.3 sp] ex. « Marché »
+   petit texte ×3 [unity-text-element.unity-label 10.5 sp] ex. « Noni Madueke »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · pret : contenu 85 %
+paysage · pret · 42 boutons
+## paysage-fiche-pret · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 29 · < 48 dp : 4 · textes 61 · < 12 sp : 56 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « À vendre (704) » 104×36 dp
+   petit bouton ×1 « En prêt (220) » 94×36 dp
+   petit bouton ×1 « Mouvements » 94×36 dp
+   petit bouton ×1 « Mes prêts et listes (3) » 141×36 dp
+   petit texte ×16 [unity-text-element.unity-button 11.3 sp] ex. « Marché »
+   petit texte ×12 [unity-text-element.unity-label 10.5 sp] ex. « Noni Madueke »
+   petit texte ×19 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×9 [unity-text-element.unity-label 9.8 sp] ex. « Club »
+
+paysage · fiche-pret · 5 boutons
+## paysage-mouvements · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 24 · < 48 dp : 4 · textes 38 · < 12 sp : 32 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « À vendre (704) » 104×36 dp
+   petit bouton ×1 « En prêt (220) » 94×36 dp
+   petit bouton ×1 « Mouvements » 94×36 dp
+   petit bouton ×1 « Mes prêts et listes (3) » 141×36 dp
+   petit texte ×10 [unity-text-element.unity-button 11.3 sp] ex. « Marché »
+   petit texte ×4 [unity-text-element.unity-label 10.5 sp] ex. « Hamed Traoré »
+   petit texte ×18 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+
+paysage · mouvements : contenu 85 %
+paysage · mouvements · 41 boutons
+## paysage-mes-prets · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 4 · textes 30 · < 12 sp : 30 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « À vendre (704) » 104×36 dp
+   petit bouton ×1 « En prêt (220) » 94×36 dp
+   petit bouton ×1 « Mouvements » 94×36 dp
+   petit bouton ×1 « Mes prêts et listes (3) » 141×36 dp
+   petit texte ×12 [unity-text-element.unity-button 11.3 sp] ex. « Marché »
+   petit texte ×5 [unity-text-element.unity-label 10.5 sp] ex. « Prêté à AS Roma · jusqu’au 30 juin 2027 »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Leonardo Balerdi »
+   petit texte ×8 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 9.8 sp] ex. « Part payée par le club d’accueil »
+
+paysage · mes-prets : contenu 85 %
+paysage · mes-prets · 6 boutons
+## paysage-mes-listes · 2520×1080 px · échelle 1.97 · 1 unité UI = 0.75 dp · largeur logique 1280 · hauteur 549
+   boutons visibles 22 · < 48 dp : 4 · textes 33 · < 12 sp : 32 · plus petit texte 9.0 sp · coupés au bord : 0
+   petit bouton ×1 « À vendre (704) » 104×36 dp
+   petit bouton ×1 « En prêt (220) » 94×36 dp
+   petit bouton ×1 « Mouvements » 94×36 dp
+   petit bouton ×1 « Mes prêts et listes (3) » 141×36 dp
+   petit texte ×11 [unity-text-element.unity-button 11.3 sp] ex. « Marché »
+   petit texte ×6 [unity-text-element.unity-label 10.5 sp] ex. « Prêté à AS Roma · jusqu’au 30 juin 2027 »
+   petit texte ×1 [unity-text-element.unity-label 11.3 sp] ex. « Vos joueurs sur les listes »
+   petit texte ×10 [unity-text-element.unity-label 9.0 sp] ex. « Accueil »
+   petit texte ×4 [unity-text-element.unity-label 9.8 sp] ex. « Part payée par le club d’accueil »
+
+paysage · mes-listes : contenu 85 %
+paysage · mes-listes · 6 boutons
+## deplie-vente · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 25 · < 48 dp : 0 · textes 43 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · vente : contenu 90 %
+deplie · vente · 42 boutons
+## deplie-filtres · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 28 · < 48 dp : 1 · textes 58 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Fermer » 86×45 dp
+
+deplie · filtres · 3 boutons · 1 bouton(s) commun(s) de fenêtre sous 48
+## deplie-fiche-vente · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 29 · < 48 dp : 1 · textes 58 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Fermer » 86×45 dp
+
+deplie · fiche-vente · 4 boutons · 1 bouton(s) commun(s) de fenêtre sous 48
+## deplie-pret · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 25 · < 48 dp : 0 · textes 42 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · pret : contenu 90 %
+deplie · pret · 42 boutons
+## deplie-fiche-pret · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 30 · < 48 dp : 1 · textes 67 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+   petit bouton ×1 « Fermer » 86×45 dp
+
+deplie · fiche-pret · 5 boutons · 1 bouton(s) commun(s) de fenêtre sous 48
+## deplie-mouvements · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 25 · < 48 dp : 0 · textes 45 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · mouvements : contenu 90 %
+deplie · mouvements · 41 boutons
+## deplie-mes-prets · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · mes-prets : contenu 90 %
+deplie · mes-prets · 6 boutons
+## deplie-mes-listes · 2448×1848 px · échelle 2.65 · 1 unité UI = 1.01 dp · largeur logique 924 · hauteur 698
+   boutons visibles 23 · < 48 dp : 0 · textes 38 · < 12 sp : 0 · plus petit texte 12.1 sp · coupés au bord : 0
+
+deplie · mes-listes : contenu 90 %
+deplie · mes-listes · 6 boutons
