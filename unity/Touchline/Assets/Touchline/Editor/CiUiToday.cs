@@ -35,6 +35,10 @@ namespace Touchline.Editor
                 var s=c.EnsureStories();s.events.Add(new StoryEvent{id=++s.serial,day=c.life.day,due=c.life.day+2,kind=StoryRules.Echo,title="Vos propos reviennent",text="Une phrase de conférence de presse circule dans le vestiaire.",options=StoryRules.Options(StoryRules.Echo).Select(o=>o.key).ToArray()});
                 c.life.projects.Add(new FacilityProject{kind="medical",status="approved",funding="board",level=c.Level("medical")+1,cost=400000,contribution=150000,requested=c.life.day,due=c.life.day+3});
                 for(int i=0;i<4;i++)c.Mail("Adjoint","Point du jour "+(i+1),"Message de contrôle.",null,"info");
+                // Registre des promesses et marché : une promesse ouverte, un transfert du jour entre deux clubs du championnat.
+                c.Promises().Add(new PromiseRecord{id=9001,player=squad[5].id,kind=PromiseKinds.Role,made=c.life.day,due=c.life.day+30});
+                var league=db.clubs.First(x=>x.id==c.club).league;var others=db.clubs.Where(x=>x.league==league&&x.id!=c.club).Take(2).ToList();
+                c.world.aiTransfers.Add(new AiTransferRecord{player=db.Squad(others[0].id)[0].id,seller=others[0].id,buyer=others[1].id,year=c.world.year,day=c.life.day,fee=3000000});
                 SetField("homeAllTasks",true);
                 // Rendu logiciel : une image dure plusieurs secondes, le bandeau « Annuler » (6 s) disparaîtrait avant la capture.
                 typeof(TouchlineApp).GetField("UndoDurationMs",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).SetValue(null,600000L);});
@@ -68,7 +72,10 @@ namespace Touchline.Editor
                     list.Add(()=>{unread=App.Career.life.messages.Count(m=>!m.read);Click("manager-quick-inbox-read");});list.Add(()=>{});
                     list.Add(()=>{if(App.Career.life.messages.Any(m=>!m.read))throw new Exception("Messages encore non lus");if(Root.Q("kit-undo")==null)throw new Exception("Bandeau Annuler absent");Capture(tag+"-apres-lu");Click("kit-undo-action");});
                     list.Add(()=>{});
-                    list.Add(()=>{int now=App.Career.life.messages.Count(m=>!m.read);if(now!=unread)throw new Exception("Annuler n'a pas rendu les messages non lus : "+now+" au lieu de "+unread);audit.AppendLine(tag+" · "+unread+" message(s) marqués lus puis rendus par Annuler.");Capture(tag+"-apres-annuler");});
+                    list.Add(()=>{if(Root.Q("manager-decision-word")==null)throw new Exception("Promesse à tenir absente de l'accueil");if(Root.Q("manager-decision-market")==null)throw new Exception("Mouvement du marché absent de l'accueil");});
+                    list.Add(()=>{int now=App.Career.life.messages.Count(m=>!m.read);if(now!=unread)throw new Exception("Annuler n'a pas rendu les messages non lus : "+now+" au lieu de "+unread);audit.AppendLine(tag+" · "+unread+" message(s) marqués lus puis rendus par Annuler.");Capture(tag+"-apres-annuler");Click("manager-decision-market");});
+                    list.Add(()=>{});
+                    list.Add(()=>{if(Root.Q<Button>("market-lists-tab-moves")==null)throw new Exception("Le mouvement du marché n'ouvre pas la liste des mouvements");audit.AppendLine(tag+" · mouvement du marché : ouvre Recrutement > Listes > Mouvements.");Capture(tag+"-marche");});
                 }
             }
             return list;

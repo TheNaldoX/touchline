@@ -77,6 +77,21 @@ namespace Touchline.Core
             }
             throw new ArgumentException("Tâche inconnue.");
         }
+        // Promesses du registre encore ouvertes, la plus proche d'abord, et la parole du manager qui va avec (Core/Management/Promises.cs, PlayerDemands.cs).
+        public const int TodayPromiseSoonDays=7;     // échéance jugée proche
+        public sealed class TodayPromises { public int count,firstDue;public string firstPlayer,word;public float score;public bool urgent; }
+        public TodayPromises TodayOpenPromises()
+        {
+            var open=OpenPromises().OrderBy(r=>r.due).ThenBy(r=>r.id).ToList();if(open.Count==0)return null;var word=ManagerWord();
+            return new TodayPromises{count=open.Count,firstDue=open[0].due,firstPlayer=open[0].player,word=word.label,score=word.score,
+                urgent=open[0].due-life.day<=TodayPromiseSoonDays||word.score<WordRules.Doubted};
+        }
+        // Mouvements du marché des derniers jours qui touchent le club ou son championnat (Core/MarketBoard.cs), du plus récent au plus ancien.
+        public const int TodayMarketDays=7,TodayMarketRows=40;   // un prêt entre clubs de l'IA n'a pas de date (jour 0) : il n'est pas une nouvelle
+        public List<MarketMove> TodayMarketMoves(Database db)
+        {
+            return MarketMoves(db,MarketBoardFilter.MyLeague,MarketBoardFilter.All,TodayMarketRows,out _).Where(m=>!(m.loan&&m.day==0)&&m.day<=life.day&&life.day-m.day<=TodayMarketDays).OrderByDescending(m=>m.day).ThenByDescending(m=>m.mine).ToList();
+        }
         // Renvoie les identifiants des messages qui étaient non lus, pour qu'« Annuler » puisse les rendre.
         public int[] MarkAllMessagesRead(){var ids=life.messages.Where(m=>!m.read).Select(m=>m.id).ToArray();foreach(var m in life.messages)m.read=true;return ids;}
         public void RestoreUnread(int[] ids){if(ids==null)return;foreach(var m in life.messages)if(Array.IndexOf(ids,m.id)>=0)m.read=false;}

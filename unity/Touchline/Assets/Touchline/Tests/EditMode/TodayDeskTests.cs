@@ -46,6 +46,23 @@ namespace Touchline.Tests
             var quick=c.TodayQuicks(db,Career.TodayFacilities).Single();StringAssert.Contains("250",quick.confirm);long cash=c.life.cash;
             c.ResolveToday(db,quick.key,quick.choice);Assert.AreEqual("building",c.life.projects.Last().status);Assert.AreEqual(cash-250000,c.life.cash);
         }
+        [Test] public void OpenPromisesComeWithTheManagersWord()
+        {
+            Assert.IsNull(c.TodayOpenPromises());c.life.day=40;
+            var list=c.Promises();list.Add(new PromiseRecord{id=1,player=c.lineup[3],kind=PromiseKinds.Role,made=c.life.day,due=c.life.day+40});list.Add(new PromiseRecord{id=2,player=c.lineup[4],kind=PromiseKinds.Sale,made=c.life.day,due=c.life.day+5});
+            var p=c.TodayOpenPromises();Assert.AreEqual(2,p.count);Assert.AreEqual(c.lineup[4],p.firstPlayer);Assert.IsTrue(p.urgent,"échéance dans la semaine");Assert.AreEqual(c.ManagerWord().label,p.word);
+            list[1].due=c.life.day+60;Assert.IsFalse(c.TodayOpenPromises().urgent);
+            for(int i=0;i<3;i++)list.Add(new PromiseRecord{id=10+i,player=c.lineup[5],kind=PromiseKinds.Starts,status="broken",made=c.life.day-30,due=c.life.day-2,resolved=c.life.day-1});
+            Assert.Less(c.ManagerWord().score,WordRules.Doubted);Assert.IsTrue(c.TodayOpenPromises().urgent,"parole entamée");
+        }
+        [Test] public void RecentMarketMovesOfTheLeagueAreListedNewestFirst()
+        {
+            c.life.day=40;Assert.AreEqual(0,c.TodayMarketMoves(db).Count);
+            c.world.aiTransfers.Add(new AiTransferRecord{player=db.Squad("c1")[0].id,seller="c1",buyer="c2",year=c.world.year,day=c.life.day-2,fee=2000000});
+            c.world.aiTransfers.Add(new AiTransferRecord{player=db.Squad("c2")[0].id,seller="c2",buyer="c3",year=c.world.year,day=c.life.day,fee=500000});
+            c.world.aiTransfers.Add(new AiTransferRecord{player=db.Squad("c3")[0].id,seller="c3",buyer="c1",year=c.world.year,day=c.life.day-30,fee=900000});
+            var moves=c.TodayMarketMoves(db);Assert.AreEqual(2,moves.Count,"le mouvement d'il y a un mois n'est plus une nouvelle");Assert.AreEqual(c.life.day,moves[0].day);Assert.AreEqual("c2",moves[0].from);
+        }
         [Test] public void NoQuickActionDuringAMatchOrASuspension()
         {
             c.OpenInjury(db,c.lineup[9],"muscle");c.life.managerBanUntil=c.life.day+3;
