@@ -23,6 +23,10 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 - `feat/finances-groupe` : Finances > Groupe. Règles `Core/FrontOffice/ClubGroup.cs`, écran `Runtime/ClubGroupUI.cs`, formules et équilibre mesuré dans `docs/FRONT_OFFICE.md` (Groupe de clubs). Branchements : `NewSeason` (bilan avant le fair-play, cession imposée après les montées), `ScheduleEurope`, `ReviewOutgoingLoanAppearances`, `FrontOfficeMonth`. Sans club détenu, aucun de ces branchements ne change un résultat.
 - Contrôle : `ClubGroupTests`, `tools/SeasonSim -- 5 <club> --manager --group`, film `ui-refonte-groupe-N` (`Editor/CiUiGroup.cs`).
 - Pièges : un libellé d'écriture positif commençant par « Rachat » est compté comme apport du propriétaire (`Account`) ; montants en arithmétique entière (un produit en `float` donnait 179 999 au lieu de 180 000 sous Unity). Non fait : rachats par les clubs de l'IA, groupe conservé quand le manager change de club.
+## Vitrine des trophées (2026-12-31, Claude)
+- `feat/ux-trophees` : palmarès réel (Wikidata, CC0) dans `Resources/Data/club-honours.txt`, collecté par le workflow `club-honours` (branche `honours/<nom>`, `tools/OpenData/fetch_club_honours.py`, règles et limites dans `docs/open-data.md`). Jeu : `Core/ClubHonours.cs`, `Runtime/TrophyCabinetUI.cs` (trophées dessinés, Painter2D), film `ui-refonte-trophees-N` (`Editor/CiUiTrophies.cs`).
+- Les titres de carrière viennent de `world.honours` : rien à brancher pour un nouveau trophée, il suffit qu’il y soit inscrit. Le palmarès réel reste incomplet là où Wikidata l’est.
+
 ## Données de saison (2026-12-28, Claude)
 - `feat/data-saison` : Centre des données > Saison (Mérité, Projections, Blessures). Règles : `Core/DataCenter/SeasonOutlook.cs` ; écran : `Runtime/SeasonDataUI.cs` ; formules et limites : `docs/CENTRE_DONNEES.md` (Lot saison). Film `ui-saison-N` (`Editor/CiUiSeason.cs`).
 - Seuls ajouts hors lecture : `RecordDeservedSimulated` dans `SimulateFixture` (après le tirage, sans `Roll()`) et `RecordDeservedEngine` dans `RecordDataCenter`. `SeasonSim -- 1 176 --dump` identique avant et après.
