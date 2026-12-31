@@ -66,6 +66,7 @@ namespace Touchline.Core
                 if(!l.loan){
                     if(world.offers.Any(o=>o.player==l.player&&(o.status=="sale"||o.status=="sale-pending")&&o.due>=life.day))continue;
                     if(life.day-l.lastCutDay>=TransferListRules.CutEveryDays){l.asking=TransferListRules.CutPrice(l.asking,l.value);l.lastCutDay=life.day;l.cuts++;}
+                    if(MixedIdentity("humanswap/"+l.player+"/"+life.day)%100<ExchangeOfferChance&&ProposeSaleExchange(db,l,p))continue;
                     try{ListForSale(db,l.player,(long)(l.asking*.95));}catch(InvalidOperationException){}
                 }else{
                     if(outgoingLoans.Any(o=>o.player==l.player&&(o.status=="pending"||o.status=="accepted")))continue;

@@ -103,6 +103,10 @@ namespace Touchline
             var clauses=new Foldout{text="Primes et clauses",value=false,name="negotiation-extra-clauses"};playerStep.Add(clauses);
             var bonus=new NumberField("Prime de présence (par apparition)",NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(100000L,Core.Career.MonthlySalary(p.wage)))).Zero("Aucune").NoMax());bonus.name="negotiation-bonus";clauses.Add(bonus);
             var clause=new NumberField("Clause libératoire",NumberSpec.Euro(0,NumberStepping.NiceCeiling(Math.Max(1000000L,p.value*5))).Zero("Aucune").Preset("Valeur du joueur",p.value).Preset("2 x sa valeur",p.value*2).NoRelative());clause.name="negotiation-clause";clauses.Add(clause);
+            // Échange : un de vos joueurs que le club vendeur accepte, déduit de l'indemnité ; le complément se règle en argent.
+            var swapPlayers=own||p.team=="free"?new List<PlayerData>():Career.ExchangeCandidates(Database,id,ExchangePickerRows);
+            var swap=new DropdownField("Joueur proposé en échange",new[]{"Aucun"}.Concat(swapPlayers.Select(x=>x.name+" · crédité "+Money((long)(x.value*Core.Career.ExchangeValueShare)))).ToList(),0);swap.name="negotiation-exchange";clubStep.Add(swap);swap.style.display=swapPlayers.Count>0?DisplayStyle.Flex:DisplayStyle.None;
+            var swapNote=Text(clubStep,"","footnote");swapNote.name="negotiation-exchange-note";swapNote.style.display=DisplayStyle.None;
             var pre=new Toggle("Précontrat : arrivée après le contrat actuel");pre.name="negotiation-precontract";clubStep.Add(pre);pre.SetEnabled(Career.CanPrecontract(Database,id));
             var loan=new Toggle("Négocier un prêt");loan.name="negotiation-loan";clubStep.Add(loan);loan.SetEnabled(!own&&p.team!="free"&&!contract.IsLoan&&LoanMaximumDays(contract)>=28);if(!own&&p.team!="free"&&!contract.IsLoan&&LoanMaximumDays(contract)<28)Text(clubStep,LoanDurationText(contract,0),"notice").name="negotiation-loan-unavailable";
             var terms=new Foldout{text="Prêt : salaire, durée et achat",value=false};terms.name="negotiation-loan-terms";clubStep.Add(terms);
@@ -171,8 +175,11 @@ namespace Touchline
             foreach(var field in new[]{fee,wage,bonus,option,obligation})field.RegisterValueChangedCallback(_=>refreshCost());
             foreach(var field in new[]{share,days,appearances,upfront,instalments})field.RegisterValueChangedCallback(_=>refreshCost());
             foreach(var field in new[]{loan,pre,recall})field.RegisterValueChangedCallback(_=>refreshCost());
+            swap.RegisterValueChangedCallback(_=>{var given=swap.index>0&&swap.index<=swapPlayers.Count?swapPlayers[swap.index-1]:null;swapNote.style.display=given==null?DisplayStyle.None:DisplayStyle.Flex;if(given==null)return;
+                long complement=Career.ExchangeComplement(Database,p,given);fee.value=complement;
+                swapNote.text=ClubName(p.team)+" reconnaît à "+given.name+" "+Money((long)(given.value*Core.Career.ExchangeValueShare))+" ("+Mathf.RoundToInt(Core.Career.ExchangeValueShare*100)+" % de sa valeur). Complément en argent attendu : "+(complement>0?Money(complement):"aucun")+", reporté dans l’indemnité. "+given.name+" rejoint "+ClubName(p.team)+" à la signature. Un échange ne vaut que pour un transfert définitif.";});
             void ShowError(string message){error.text=message+" Vos conditions sont conservées : corrigez-les puis renvoyez l’offre.";error.style.display=DisplayStyle.Flex;error.schedule.Execute(()=>{s.ScrollTo(error);error.Focus();});}
-            submit=Button(footer,"Envoyer à l’agent",()=>{error.style.display=DisplayStyle.None;RunDecision(()=>{Career.ProposeTransfer(Database,id,fee.value,loan.value?p.wage:Core.Career.WeeklySalary(wage.value),years.intValue,PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)],loan.value,bonus.value,clause.value,new MarketTerms{loanWagePercent=loan.value?share.intValue:100,loanEndDay=Career.life.day+days.intValue,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.intValue:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.intValue,instalments=loan.value||pre.value?0:instalments.intValue},pre.value);transferDrafts.Remove(id);},ShowError);});submit.name="negotiation-send";submit.AddToClassList("primary");
+            submit=Button(footer,"Envoyer à l’agent",()=>{error.style.display=DisplayStyle.None;RunDecision(()=>{Career.ProposeTransfer(Database,id,fee.value,loan.value?p.wage:Core.Career.WeeklySalary(wage.value),years.intValue,PlayingTimeRoles.All[Mathf.Clamp(role.index,0,PlayingTimeRoles.All.Length-1)],loan.value,bonus.value,clause.value,new MarketTerms{loanWagePercent=loan.value?share.intValue:100,loanEndDay=Career.life.day+days.intValue,optionFee=loan.value?option.value:0,obligationFee=loan.value?obligation.value:0,obligationAppearances=loan.value?appearances.intValue:0,recall=loan.value&&recall.value,upfrontPercent=loan.value||pre.value?100:upfront.intValue,instalments=loan.value||pre.value?0:instalments.intValue},pre.value,exchange:loan.value||pre.value||swap.index<=0||swap.index>swapPlayers.Count?null:swapPlayers[swap.index-1].id);transferDrafts.Remove(id);},ShowError);});submit.name="negotiation-send";submit.AddToClassList("primary");
             restore(resumed?draft.loan:loanPrevious!=null);
             refreshCost();
             // Branché après la restauration : seuls les gestes du joueur créent un brouillon.
@@ -245,6 +252,7 @@ namespace Touchline
             opponent.RegisterValueChangedCallback(e=>{if(loading||opponent.index<0||opponent.index>=pickerIds.Count)return;selected=pickerIds[opponent.index];updatePicker();});
             mode.RegisterValueChangedCallback(e=>updatePicker());search.RegisterValueChangedCallback(e=>updatePicker());days.RegisterValueChangedCallback(e=>refresh());wage.RegisterValueChangedCallback(e=>refresh());fee.RegisterValueChangedCallback(e=>refresh());obligation.RegisterValueChangedCallback(e=>refresh());minutes.RegisterValueChangedCallback(e=>updateAdvice());refresh();
         }
+        const int ExchangePickerRows=20;   // joueurs proposés dans la liste « Joueur proposé en échange »
         string financeTab="Budget";
         void FinancePage()
         {

@@ -13,7 +13,7 @@ namespace Touchline.Core
         public long projectedRevenue,projectedGrossPayroll;
         public int projectedFacilityLevels;
     }
-    [Serializable] public class AiTransferRecord { public string player,buyer,seller;public int year,day;public long fee,agentFee,wage; }
+    [Serializable] public class AiTransferRecord { public string player,buyer,seller,swap;public int year,day;public long fee,agentFee,wage; }   // swap : joueur reçu en échange (fee = valeur convenue du joueur)
     public partial class Career
     {
         // Contrat initial d'un joueur d'un club IA : fin de contrat Transfermarkt si elle est dans 5 ans au plus, sinon échéance stable déduite de l'identifiant.

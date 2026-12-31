@@ -126,8 +126,8 @@ namespace Touchline
                 if(moves.Count==0){KitEmpty(body,"Aucun mouvement","Les transferts et les prêts conclus pendant la saison apparaissent ici, ceux de votre club en premier.").name="market-moves-empty";return;}
                 foreach(var m in moves){
                     string id=m.player;
-                    string detail=ClubName(m.from)+" → "+ClubName(m.to)+(m.loan?" · prêt jusqu’au "+Core.Career.Epoch.AddDays(m.until).ToString("dd MMM yyyy",French):m.day>0?" · "+Core.Career.Epoch.AddDays(m.day).ToString("dd MMM",French):"");
-                    ListItem(body,m.name,detail,()=>PlayerProfile(id),m.mine?ToneBlue:m.loan?ToneViolet:ToneLime,null,m.loan?"Prêt":m.fee>0?Money(m.fee):"Libre",m.loan?ToneViolet:ToneLime,"market-move-"+id);
+                    string detail=ClubName(m.from)+" → "+ClubName(m.to)+(m.loan?" · prêt jusqu’au "+Core.Career.Epoch.AddDays(m.until).ToString("dd MMM yyyy",French):m.day>0?" · "+Core.Career.Epoch.AddDays(m.day).ToString("dd MMM",French):"")+(m.swap!=null?" · échangé contre "+m.swap:"");
+                    ListItem(body,m.name,detail,()=>PlayerProfile(id),m.mine?ToneBlue:m.loan?ToneViolet:ToneLime,null,m.loan?"Prêt":m.swap!=null?"Échange":m.fee>0?Money(m.fee):"Libre",m.loan?ToneViolet:m.swap!=null?ToneOrange:ToneLime,"market-move-"+id);
                 }
                 if(total>moves.Count){var wide=Button(body,"Afficher "+Math.Min(MarketListPage,total-moves.Count)+" mouvements de plus",()=>{marketListLimit+=MarketListPage;Fill();});wide.name="market-moves-more";wide.style.minHeight=MarketListButtonHeight;}
             }

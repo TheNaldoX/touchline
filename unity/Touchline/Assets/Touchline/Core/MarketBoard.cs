@@ -32,7 +32,7 @@ namespace Touchline.Core
     }
     public sealed class MarketMove
     {
-        public string player,name,from,to;public bool loan,mine;public long fee;public int day,until;
+        public string player,name,from,to,swap;public bool loan,mine;public long fee;public int day,until;   // swap : nom du joueur échangé (fee = complément en argent pour le club géré, valeur convenue entre clubs de l'IA)
     }
     public sealed class LoanBookRow
     {
@@ -90,19 +90,19 @@ namespace Touchline.Core
             var moves=new List<MarketMove>();total=0;if(world==null||db==null)return moves;
             var clubs=db.clubs.ToDictionary(c=>c.id);string myLeague=clubs.TryGetValue(club??"",out var me)?me.league:null;int start=MarketSeasonStart;
             bool wantLoans=kind!="Transferts",wantSales=kind!="Prêts";
-            void Add(string player,string from,string to,bool loan,long fee,int day,int until)
+            void Add(string player,string from,string to,bool loan,long fee,int day,int until,string swap=null)
             {
                 var p=db.Find(player);if(p==null||from==null||to==null)return;bool mine=from==club||to==club;
                 if(scope==MarketBoardFilter.MyClub&&!mine)return;
                 if(scope==MarketBoardFilter.MyLeague&&!(clubs.TryGetValue(from,out var a)&&a.league==myLeague||clubs.TryGetValue(to,out var b)&&b.league==myLeague))return;
-                moves.Add(new MarketMove{player=player,name=p.name,from=from,to=to,loan=loan,fee=fee,day=day,until=until,mine=mine});
+                moves.Add(new MarketMove{player=player,name=p.name,from=from,to=to,loan=loan,fee=fee,day=day,until=until,mine=mine,swap=string.IsNullOrEmpty(swap)?null:db.Find(swap)?.name});
             }
             if(wantSales){
-                foreach(var t in world.aiTransfers??new List<AiTransferRecord>())if(t.year==world.year)Add(t.player,t.seller,t.buyer,false,t.fee,t.day,0);
+                foreach(var t in world.aiTransfers??new List<AiTransferRecord>())if(t.year==world.year)Add(t.player,t.seller,t.buyer,false,t.fee,t.day,0,t.swap);
                 foreach(var o in world.offers??new List<TransferOffer>()){
                     if(o.due<start||o.renewal||o.loan)continue;
-                    if(o.status=="signed"&&o.seller!="free"&&o.seller!=club)Add(o.player,o.seller,club,false,o.fee,o.due,0);
-                    else if(o.status=="sold")Add(o.player,club,o.seller,false,o.fee,o.due,0);
+                    if(o.status=="signed"&&o.seller!="free"&&o.seller!=club)Add(o.player,o.seller,club,false,o.fee,o.due,0,o.exchange);
+                    else if(o.status=="sold")Add(o.player,club,o.seller,false,o.fee,o.due,0,o.exchange);
                 }
             }
             if(wantLoans)foreach(var c in world.contracts)if(c.IsLoan&&c.loanUntil>=life.day)Add(c.player,c.parent,c.club,true,0,c.joined>0&&c.parent!=club&&c.club==club?c.joined:0,c.loanUntil);

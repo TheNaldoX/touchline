@@ -21,7 +21,7 @@ namespace Touchline.Core
     [Serializable] public class ListingWindowStats
     {
         public string window;
-        public int saleListed,loanListed,sold,loaned,expired,withdrawn,elsewhere,cuts,optionsTaken,humanListed,recalled;
+        public int saleListed,loanListed,sold,loaned,expired,withdrawn,elsewhere,cuts,optionsTaken,humanListed,recalled,swaps;
         public int[] reasons=new int[12];
     }
     public sealed class ListingSuggestion { public string player,reasonLabel;public bool loan;public int reason;public long asking;public int loanEndDay,wagePercent;public long optionFee,obligationFee; }
@@ -409,7 +409,7 @@ namespace Touchline.Core
                 float score=-Math.Abs(w.level[id]-e)+(AiLineShortage(squad,GroupOf(p))>0?3:0)+MixedIdentity("pick/"+p.id+"/"+id+"/"+life.day)%100/100f;
                 if(score>bestScore){bestScore=score;best=id;}
             }
-            if(best==null)return;ExecuteListedSale(db,w,l,p,best);
+            if(best==null){TrySwapListing(db,w,l,p);return;}ExecuteListedSale(db,w,l,p,best);
         }
         // Plafond de salaires bruts hebdomadaires, même formule que AiGrossWageCeiling sans ses termes de trésorerie (trop coûteux à chaque dossier).
         long WageRoomCeiling(ClubData team)
