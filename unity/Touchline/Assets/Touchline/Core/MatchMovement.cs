@@ -15,9 +15,9 @@ namespace Touchline.Core
             var m=State;var b=m.ball;var owner=Owner;var protectedBody=owner??CommittedKickerBody();var protectedKeeper=KeeperBodyInHands();int possession=PossessionSide(m);var transition=m.clock-m.turnoverAt<5;bool free=owner==null&&(b.kind=="none"||b.kind=="loose");
             for(int side=0;side<2;side++){firstPress[side]=coverPress[side]=-1;float first=10000,second=10000;
                 var focus=DefensiveFocus(side);
-                for(int i=0;i<22;i++){var p=m.actors[i];if(p.sentOff||p.side!=side||p.slot==0)continue;var d=Point.Distance(p.position,focus);if(Tactic(side).withoutBall[p.slot].y<36)d+=3;d+=(100-p.fitness)*.025f;
+                for(int i=0;i<22;i++){var p=m.actors[i];if(p.sentOff||p.side!=side||p.slot==0)continue;var d=Point.Distance(p.position,focus);if(Tactic(side).withoutBall[p.slot].y<36)d+=3;d+=(100-p.fitness)*.025f;d-=PressRoleKeep(p);
                     if(Tactic(side).withoutBall[p.slot].y<36&&b.position.x*Direction(side)<-30&&Math.Abs(b.position.z)<18)d-=2.65f;
-                    if(d<first){second=first;coverPress[side]=firstPress[side];first=d;firstPress[side]=i;}else if(d<second){second=d;coverPress[side]=i;}}}
+                    if(d<first){second=first;coverPress[side]=firstPress[side];first=d;firstPress[side]=i;}else if(d<second){second=d;coverPress[side]=i;}}RememberPressRoles(side);}
             for(int side=0;side<2;side++)carrierDoubled[side]=CarrierDoubled(side,owner);
             AssignBoxMarks(m.actors);AssignForwardOption(owner);
             Actor supportFocus=owner;if(supportFocus==null&&possession>=0&&b.side==possession&&!string.IsNullOrEmpty(b.to)&&b.kind!="none"&&b.kind!="loose")supportFocus=Find(b.to);
@@ -71,10 +71,10 @@ namespace Touchline.Core
                     else if(coverPress[p.side]==i&&press&&t.pressing>.35f&&Point.Distance(p.position,focus)<(radius+3)*(1+Understanding(p.side)*UnderstandingCoverReach)){q=JockeyCoverTarget(focus,dir,4.8f-t.pressing*2,firstPress[p.side]>=0&&m.actors[firstPress[p.side]].pressCommit<=0?JockeyStand(p.side,owner):0);p.intent="cover";}
                     else{
                         // Track a runner only inside this player's zone; retain cover.
-                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0&&!(o==owner&&(carrierDoubled[p.side]||CarrierLeftToPressers&&firstPress[p.side]!=i&&coverPress[p.side]!=i))){float d=Point.Distance(o.position,q)-(IsRunner(o,dir)?RunnerReachBonus:0);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
+                        bool tight=Instruction(t,p.slot)==TightMarking;Actor threat=null;float best=tight?TightMarkingReach:DefaultMarkingReach;foreach(var o in m.actors)if(!o.sentOff&&o.side!=p.side&&o.slot>0&&!(o==owner&&(carrierDoubled[p.side]||CarrierLeftToPressers&&firstPress[p.side]!=i&&coverPress[p.side]!=i))){float d=Point.Distance(o.position,q)-(RunnerFor(p,o,dir)?RunnerReachBonus:0)-MarkKept(p,o);if(d<best&&o.position.x*dir<p.position.x*dir+12){best=d;threat=o;}}
                         if(slot.y<60)threat=CloseGoalSideMark(p,threat,m.actors,dir);
-                        bool boxMarked=boxMark[p.side][i]!=null;if(boxMarked){threat=boxMark[p.side][i];}
-                        if(threat!=null&&slot.y<60){q=boxMarked?Point.Lerp(q,threat.position-new Point(dir*BoxMarkGoalSide,0),BoxMarkPull):Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p)+RunnerPull(p,threat,dir));p.intent=threat==owner?"mark-carrier":"mark";q=RunnerInterception(p,threat,q,dir,boxMarked);}
+                        bool boxMarked=boxMark[p.side][i]!=null;if(boxMarked){threat=boxMark[p.side][i];}bool runs=threat!=null&&RunnerFor(p,threat,dir);RememberMark(p,threat,dir);
+                        if(threat!=null&&slot.y<60){q=boxMarked?Point.Lerp(q,threat.position-new Point(dir*BoxMarkGoalSide,0),BoxMarkPull):Point.Lerp(q,threat.position-new Point(dir*2,0),(tight?TightMarkingPull:.30f)+Skill(p,"defensiveAwareness")*.003f+RoleMark(p)+RunnerPull(p,threat,dir,runs));p.intent=threat==owner?"mark-carrier":"mark";q=RunnerInterception(p,threat,q,dir,boxMarked,runs);}
                         if(!boxMarked&&focusX< -24&&slot.y<60){float behind=slot.y<38?4.2f:1.2f;q.x=dir*Math.Max(-49,Math.Min(q.x*dir,focusX-behind));}
                         if(recovering&&!boxMarked){q.x-=dir*5;p.intent="recover";}
                     }
@@ -230,7 +230,7 @@ namespace Touchline.Core
             if(AdvanceKeeperLaunch(p))return;
             if(AdvanceAerialAction(p))return;
             if(AdvanceGroundAction(p))return;
-            var delta=target-p.position;float speed=Math.Min(delta.Length*2,maxSpeed);var desired=delta.Normalized*speed;var acceleration=(3+Skill(p,"acceleration")*.055f)*BodyAcceleration(p);acceleration=StandingDuelAcceleration(p,acceleration);
+            var delta=target-p.position;bool motion=MotionFree(p);float speed=Math.Min(delta.Length*2,maxSpeed);var desired=motion?MotionDesired(p,ref target,maxSpeed):delta.Normalized*speed;var acceleration=(3+Skill(p,"acceleration")*.055f)*BodyAcceleration(p);acceleration=StandingDuelAcceleration(p,acceleration);
             var carrier=Owner??CommittedKickerBody();
             desired=SteadyPace(p,carrier,delta,desired,maxSpeed);
             desired=HoldOffThird(p,carrier,desired);
@@ -243,11 +243,11 @@ namespace Touchline.Core
             if(carrier!=null&&p.side!=carrier.side&&p.slot>0&&(p.action=="run"||p.action=="idle"))desired=ControlledPressVelocity(p,carrier,desired,maxSpeed);
             var straight=desired;desired=AvoidBodies(p,carrier,target,desired,maxSpeed);
             // Un joueur qui contourne un corps garde son acceleration entiere : avec la retenue il n'evitait plus a temps (chocs loin du ballon 55 -> 77 sur le match de BodyAvoidanceTests).
-            if((desired-straight).Length>DodgeThreshold)acceleration=StandingDuelAcceleration(p,3+Skill(p,"acceleration")*.055f);else acceleration=PaceAcceleration(p,carrier,acceleration);
+            bool dodging=(desired-straight).Length>DodgeThreshold;if(dodging)acceleration=StandingDuelAcceleration(p,3+Skill(p,"acceleration")*.055f);else acceleration=PaceAcceleration(p,carrier,acceleration);
             if(p.velocity.Length>1&&Point.Dot(p.velocity.Normalized,desired.Normalized)<.2f)acceleration*=1.25f;
             var protectedKeeper=KeeperBodyInHands();
             if(protectedKeeper!=null&&p!=protectedKeeper&&(p.action=="run"||p.action=="idle"))desired=KeeperBodySafeVelocity(p,protectedKeeper,desired,maxSpeed);
-            var change=desired-p.velocity;var maxChange=acceleration*Step;if(change.Length>maxChange)change=change.Normalized*maxChange;
+            var change=desired-p.velocity;var maxChange=acceleration*Step;if(motion)change=MotionChange(p,desired,acceleration,dodging);else if(change.Length>maxChange)change=change.Normalized*maxChange;
             p.velocity+=change;p.position+=p.velocity*Step;p.position.x=Mathx.Clamp(p.position.x,-52.5f,52.5f);p.position.z=Mathx.Clamp(p.position.z,-33.8f,33.8f);p.stride+=p.velocity.Length*Step;
             var look=p.action=="tackle"&&p.actionKind==StandingDuel?p.actionTarget-p.position:p.slot==0?State.ball.position-p.position:p.velocity;
             look=KeeperDistributionLook(p,look);

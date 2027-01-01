@@ -214,6 +214,8 @@ namespace Touchline.Core
         public float angle, stride, actionTime, fitness=100;
         public float duelCooldown, controlTime, diveSide=1;
         public Point supportGoal;public bool supportGoalOn;public float supportGoalClock; // destination de soutien lissée (MatchArrival), enregistrée pour qu'une reprise de match soit identique
+        public Point goalSeen,goalVelocity;public float goalClock; // destination du pas précédent et sa vitesse estimée (MatchMotion), enregistrées pour qu'une reprise de match soit identique
+        public string markId,runnerId;public float runnerUntil;public int pressRole; // rôles défensifs tenus (MatchCommitment) : adversaire marqué, coureur suivi, 1 = presseur, 2 = couvreur
         public float runBehind; // secondes restantes d'un appel en profondeur
         public float overlap; // secondes restantes d'un débordement de latéral
         public float thirdMan; // secondes restantes d'une course de troisième homme
