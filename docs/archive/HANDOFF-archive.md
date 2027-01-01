@@ -278,3 +278,6 @@ PR #417 a #422, empilees, a fusionner dans cet ordre (chacune contient les prece
 - Regle : un tableau ne montre que ce que la carriere a enregistre (pas de chiffre pour une ancienne ceremonie, « Une premiere » sans confrontation passee). Aucun dossier pour un match ordinaire (`BigMatch.Reasons` vide).
 - Foule : `CrowdAudioModel` suit le club qui recoit (`venueSide`), le score, `occupancy` et `stakes` fixes par `GameAudio.CrowdContext`. Commentaire : `CommentaryMemory` et `CommentaryContext` (`MatchStoryUI.CommentContext`).
 - Non verifie : rendu des tableaux (ni film ni Fold), ecoute sur l'appareil. Non fait : harnais de film pour le lecteur, presentation d'un precontrat a l'arrivee, ceremonie de trophee en 3D.
+
+## Recherche de remplacant (2026-12-28, Claude)
+- `feat/data-scout` : voir `docs/CENTRE_DONNEES.md`. Captures : film `ui-scout-N`. Constat non traite : `AnyPlayerStatHistory` additionne `playerStats` et l'archive IA pour les saisons passees du club dirige (matchs probablement comptes deux fois).
