@@ -1,0 +1,33 @@
+pied posé, glissement (m/s) : moyenne 0.73 · médiane 0.00 · p95 1.95 · max 1150.52 (n=17173)
+à-coup de trajectoire (m/s³) : moyenne 5916.24 · médiane 10.62 · p95 93.10 · max 3502336.00 (n=23584)
+rotation (°/s) : moyenne 41.01 · médiane 0.02 · p95 262.72 · max 357.37 (n=23584)
+
+glissement par action :
+  idle : moyenne 0.67 · médiane 0.00 · p95 2.11 · max 1150.52 (n=11917)
+  run : moyenne 0.90 · médiane 0.00 · p95 0.45 · max 910.98 (n=4909)
+  kick : moyenne 0.24 · médiane 0.00 · p95 2.16 · max 9.53 (n=169)
+  control : moyenne 0.81 · médiane 0.00 · p95 4.22 · max 4.53 (n=73)
+  prepare-kick : moyenne 0.32 · médiane 0.01 · p95 2.29 · max 3.41 (n=69)
+  header : moyenne 0.17 · médiane 0.00 · p95 2.21 · max 2.21 (n=17)
+  tackle : moyenne 1.02 · médiane 0.77 · p95 3.27 · max 3.27 (n=14)
+  block : moyenne 0.51 · médiane 0.31 · p95 1.18 · max 1.18 (n=5)
+
+glissement du pied d'appui par action :
+  idle : moyenne 0.26 · médiane 0.00 · p95 0.95 · max 573.14 (n=6616)
+  run : moyenne 0.58 · médiane 0.00 · p95 0.09 · max 901.79 (n=3501)
+  kick : moyenne 0.20 · médiane 0.00 · p95 0.49 · max 9.53 (n=140)
+  prepare-kick : moyenne 0.30 · médiane 0.00 · p95 2.29 · max 3.20 (n=53)
+  control : moyenne 0.36 · médiane 0.00 · p95 3.33 · max 4.22 (n=50)
+  header : moyenne 0.00 · médiane 0.00 · p95 0.00 · max 0.00 (n=9)
+  tackle : moyenne 0.63 · médiane 0.69 · p95 1.05 · max 1.05 (n=6)
+  block : moyenne 0.51 · médiane 0.31 · p95 1.18 · max 1.18 (n=5)
+
+rotation par action :
+  run : moyenne 57.90 · médiane 25.06 · p95 285.24 · max 354.46 (n=14868)
+  idle : moyenne 8.35 · médiane 0.00 · p95 29.33 · max 357.37 (n=8170)
+  kick : moyenne 35.39 · médiane 0.00 · p95 184.94 · max 278.90 (n=271)
+  prepare-kick : moyenne 130.22 · médiane 122.52 · p95 211.39 · max 262.73 (n=126)
+  control : moyenne 85.73 · médiane 68.06 · p95 260.58 · max 300.00 (n=110)
+  header : moyenne 40.57 · médiane 0.00 · p95 202.39 · max 241.54 (n=21)
+  tackle : moyenne 100.00 · médiane 120.00 · p95 120.00 · max 120.00 (n=12)
+  block : moyenne 99.40 · médiane 135.00 · p95 164.79 · max 164.79 (n=6)

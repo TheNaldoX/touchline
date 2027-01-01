@@ -1,0 +1,15 @@
+image	horloge	événement
+0	95.0	ouverture : Changement de visionnage · phase goal · ballon none à (-53,2) · caméra (-45, 15, 32)
+119	99.0	retour au tableau de bord
+119	106.7	ouverture : Engagement · phase kickoff · ballon none à (0,0) · caméra (1, 15, 30)
+248	111.3	retour au tableau de bord
+248	138.4	ouverture : Ballon vers la surface · phase play · ballon cross à (-50,28) · caméra (-44, 15, 47)
+365	142.3	shot (en direct)
+515	148.2	retour au tableau de bord
+515	285.7	ouverture : Ballon vers la surface · phase play · ballon cross à (-28,21) · caméra (-23, 22, 58)
+647	290.6	retour au tableau de bord
+647	360.2	ouverture : Possibilité de frappe · phase play · ballon none à (-47,1) · caméra (-41, 15, 30)
+683	361.4	shot (en direct)
+833	366.8	retour au tableau de bord
+833	420.8	corner (hors direct)
+833	448.3	ouverture : Corner · phase corner · ballon none à (-53,-34) · caméra (-44, 32, 44)
