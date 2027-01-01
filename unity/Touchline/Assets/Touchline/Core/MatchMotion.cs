@@ -30,7 +30,7 @@ namespace Touchline.Core
         public static float MotionCarryCruise=3f;    // m/s : allure minimale gardée par le porteur à l'approche de son point de conduite (0 = il freine dessus)
         public static float MotionCarryStop=.5f;     // m : sous cette distance du point de conduite, le porteur s'arrête
         public static float MotionBoxDepth=30f;      // m depuis sa ligne de but : zone où l'équipe sans ballon défend sans plafond...
-        public static float MotionBoxNear=10f;       // m : ...pour ses joueurs à cette distance ou moins du ballon
+        public static float MotionBoxNear=15f;       // m : ...pour ses joueurs à cette distance ou moins du ballon
         const float MotionUncapped=99f;              // m/s2 : valeur « sans plafond »
         bool MotionFree(Actor p)=>MotionLaw&&State.restart<=0&&(p.action=="run"||p.action=="idle");
         bool MotionOffside(Actor p)=>State.ball.side==p.side&&p.position.x*Direction(p.side)>OffsideLine(p.side)-1f; // position de hors-jeu : retour sans retenue
