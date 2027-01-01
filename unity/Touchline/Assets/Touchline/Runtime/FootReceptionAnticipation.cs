@@ -10,8 +10,8 @@ namespace Touchline
         public const float Reach=.85f;     // m : portée du pied autour du joueur (celle du geste de contrôle)
         public const float MaxHeight=.45f; // m : plus haut, le ballon n'est pas amorti du pied près du sol
         const float Probe=.025f;           // s : pas de lecture du vol
-        public bool active;public float eta,height;public Point point,offset,flightStart;public string source; // offset : ballon par rapport au joueur à l'arrivée (m, repère du terrain)
-        public bool Same(FootReceptionAnticipationSample other)=>active==other.active&&eta==other.eta&&height==other.height&&point.x==other.point.x&&point.z==other.point.z&&offset.x==other.offset.x&&offset.z==other.offset.z&&source==other.source&&flightStart.x==other.flightStart.x&&flightStart.z==other.flightStart.z;
+        public bool active;public float eta,height;public Point point,flightStart;public string source;
+        public bool Same(FootReceptionAnticipationSample other)=>active==other.active&&eta==other.eta&&height==other.height&&point.x==other.point.x&&point.z==other.point.z&&source==other.source&&flightStart.x==other.flightStart.x&&flightStart.z==other.flightStart.z;
         public static FootReceptionAnticipationSample From(MatchState match,Actor actor,float alpha)
         {
             var b=match.ball;
@@ -25,11 +25,10 @@ namespace Touchline
             for(float eta=0;eta<=Horizon+.0001f;eta+=Probe){
                 float u=Math.Max(0,Math.Min(1,(elapsed+eta)/flight));
                 var ball=Point.Lerp(b.start,b.end,u);
-                var body=current+actor.velocity*eta;
-                if(Point.Distance(ball,body)>Reach)continue;
+                if(Point.Distance(ball,current+actor.velocity*eta)>Reach)continue;
                 float height=b.startHeight+(b.endHeight-b.startHeight)*u+(float)Math.Sin(Math.PI*u)*b.loft;
                 if(height>MaxHeight)return default;
-                return new FootReceptionAnticipationSample{active=true,eta=eta,height=height,point=ball,offset=ball-body,source=b.from,flightStart=b.start};
+                return new FootReceptionAnticipationSample{active=true,eta=eta,height=height,point=ball,source=b.from,flightStart=b.start};
             }
             return default;
         }

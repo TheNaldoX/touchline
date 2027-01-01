@@ -21,15 +21,12 @@ namespace Touchline.Tests
             var late=FootReceptionAnticipationSample.From(Pass(.70f,out var b),b,1);Assert.IsTrue(late.active);
             Assert.That(late.eta,Is.InRange(.20f,.26f),"ballon a 8,4 m, a portee (0,85 m) dans 0,23 s");
             Assert.LessOrEqual(Point.Distance(late.point,b.position),FootReceptionAnticipationSample.Reach+.01f);
-            Assert.That(late.offset.x,Is.EqualTo(late.point.x-b.position.x).Within(.001f),"receveur a l'arret : le point vise est celui du terrain");
             var later=FootReceptionAnticipationSample.From(Pass(.85f,out var c),c,1);Assert.IsTrue(later.active);Assert.Less(later.eta,late.eta,"le delai diminue quand le ballon approche");
         }
         [Test] public void MovingReceiverMeetsTheBallAhead()
         {
             var m=Pass(.70f,out var r);r.action="run";r.velocity=new Point(0,4);m.ball.end=new Point(12,1.2f);
             var s=FootReceptionAnticipationSample.From(m,r,1);Assert.IsTrue(s.active);Assert.Greater(s.point.z,.5f,"le point d'arrivee suit la course du receveur");
-            Assert.LessOrEqual(s.offset.Length,FootReceptionAnticipationSample.Reach+.01f,"le pied vise le ballon par rapport au joueur a l'arrivee, a portee de jambe");
-            Assert.Less(System.Math.Abs(s.offset.z),System.Math.Abs(s.point.z-r.position.z)+.001f);
         }
         [Test] public void HighBallContestedBallAndOtherTargetsAreLeftToTheirOwnGestures()
         {
