@@ -1,0 +1,11 @@
+image	horloge	événement
+0	95.0	ouverture : Changement de visionnage · phase goal · ballon none à (-53,2) · caméra (-45, 15, 32)
+119	99.0	retour au tableau de bord
+119	106.7	ouverture : Engagement · phase kickoff · ballon none à (0,0) · caméra (1, 15, 30)
+247	111.0	retour au tableau de bord
+247	130.4	ouverture : Construction de l’action · phase play · ballon none à (-28,15) · caméra (-23, 23, 57)
+603	142.3	shot (en direct)
+753	147.3	retour au tableau de bord
+753	280.7	ouverture : Construction de l’action · phase throw-in · ballon none à (-30,34) · caméra (-25, 19, 61)
+1035	290.7	retour au tableau de bord
+1035	354.3	ouverture : Construction de l’action · phase play · ballon none à (-45,-20) · caméra (-39, 19, 29)
