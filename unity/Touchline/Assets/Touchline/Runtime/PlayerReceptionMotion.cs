@@ -15,9 +15,9 @@ namespace Touchline
             if(bones.TryGetValue(name,out var bone))bone.localRotation=Quaternion.Slerp(bone.localRotation,Quaternion.Euler(x,y,z),weight);
         }
         static Vector3[] receptionBootVertices;
-        void MecanimFootReceptionContact(Actor actor,float remaining,float dt,bool reset,Vector3 renderedBall,FootReceptionAnticipationSample incoming=default)
+        void MecanimFootReceptionContact(Actor actor,float remaining,float dt,bool reset,Vector3 renderedBall)
         {
-            if(actor.slot==0||actor.action!="control"||actor.actionKind!="control-foot"){FootReceptionReadiness(actor,dt,reset,incoming);return;}
+            if(actor.slot==0||actor.action!="control"||actor.actionKind!="control-foot"){footReceptionReach=0;return;}
             const float Duration=.30f,Lead=.10f,Arrival=.02f,ReleaseStart=.19f,MaximumCorrection=.85f; // seconds and metres; match the existing foot-cushioning envelope.
             // Le geste est connu un pas avant l'arrivée affichée du ballon (interpolation) : le pied part pendant ce pas et attend le ballon au point de contact,
             // au lieu de le rejoindre d'un coup après son arrivée (jusqu'à 0,65 m en une image).
@@ -31,21 +31,13 @@ namespace Touchline
             if(local.y>=.65f||range<=0){footReceptionReach=0;return;}
             // Pied choisi à la première image où le ballon est à portée (et non à la première image du geste, où il ne l'est pas toujours).
             if(reset||footReceptionSequence!=actor.actionSequence){
-                footReceptionSequence=actor.actionSequence;receptionPlantHeld=false;
-                // Le pied déjà parti pendant le vol du ballon (FootReceptionReadiness) continue : même pied, même poids, pas de retour à zéro.
-                footReadinessCarry=reset||!footReadinessLive?0:footReceptionReach;
-                if(reset||!footReadinessLive){
-                    footReceptionReach=0;
-                    float lateral=transform.InverseTransformPoint(renderedBall).x;
-                    receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
-                }
+                footReceptionSequence=actor.actionSequence;receptionPlantHeld=false;footReceptionReach=0;
+                float lateral=transform.InverseTransformPoint(renderedBall).x;
+                receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
             }
-            footReadinessLive=false;
             float elapsed=Mathf.Clamp(Duration-remaining,0,Duration);
             float approach=Mathf.Clamp01((progress+Lead)/(Lead+Arrival)),release=Mathf.Clamp01((elapsed-ReleaseStart)/(Duration-ReleaseStart));
             float weight=Mathf.SmoothStep(0,1,approach)*(1-Mathf.SmoothStep(0,1,(elapsed-ReleaseStart)/(Duration-ReleaseStart)));
-            // Part du trajet déjà faite pendant le vol du ballon : elle reste acquise jusqu'au relâchement.
-            if(footReadinessCarry>0)weight=Mathf.Max(weight,footReadinessCarry*(1-Mathf.SmoothStep(0,1,(elapsed-ReleaseStart)/(Duration-ReleaseStart))));
             // La montee du poids est bornee (duree de l'approche) : un geste rejoint en cours de route ne deplace pas le pied d'un coup.
             weight*=range;if(!reset)weight=Mathf.Min(weight,footReceptionReach+Mathf.Max(0,dt)/(Lead+Arrival));footReceptionReach=weight;
             if(weight<=0)return;
@@ -60,45 +52,6 @@ namespace Touchline
             foot.rotation=rotation;
             // En course, l'autre jambe garde sa foulée et son verrou au sol.
             if(mecanimActionKey==ReceiveClip)HoldReceptionSupport(receivingLeft?1:0,Mathf.SmoothStep(0,1,approach),weight);
-            KeepBootsAbovePitch(transform.forward,true);
-        }
-        // Avant le contact : le moteur ne commence « control » qu'à l'arrivée du ballon, le geste partait donc après. Pendant le vol d'une passe basse
-        // vers ce joueur, le pied côté ballon va peu à peu vers le point d'arrivée (jusqu'à ReadinessWeight), puis le geste de contrôle prend la suite.
-        const float ReadinessWeight=.6f;   // part du trajet du pied faite avant le contact
-        const float ReadinessRise=.30f;    // s pour atteindre cette part (montée bornée)
-        const float ReadinessRelease=.18f; // s pour reposer le pied si le ballon n'arrive pas (interception, passe déviée)
-        public bool FootReadinessLive=>footReadinessLive&&footReceptionReach>0; // le pied se prépare à une passe en vol (audit)
-        bool footReadinessLive;float footReadinessCarry;Vector3 footReadinessPoint;string footReadinessSource;Point footReadinessStart;
-        void FootReceptionReadiness(Actor actor,float dt,bool reset,FootReceptionAnticipationSample incoming)
-        {
-            bool moving=actor.action=="run"||actor.action=="idle";
-            if(reset||actor.slot==0||!moving){footReceptionReach=0;footReadinessLive=false;return;}
-            float step=Mathf.Max(0,dt);
-            if(incoming.active){
-                var point=new Vector3(incoming.point.x,incoming.height,incoming.point.z);
-                if(!footReadinessLive||footReadinessSource!=incoming.source||footReadinessStart.x!=incoming.flightStart.x||footReadinessStart.z!=incoming.flightStart.z){
-                    // Nouveau ballon : pied choisi une fois, du côté où il arrive.
-                    footReadinessSource=incoming.source;footReadinessStart=incoming.flightStart;if(!footReadinessLive)footReceptionReach=0;
-                    float lateral=transform.InverseTransformPoint(point).x;receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
-                }
-                footReadinessLive=true;footReadinessPoint=point;
-                float wanted=ReadinessWeight*Mathf.SmoothStep(0,1,1-incoming.eta/FootReceptionAnticipationSample.Horizon);
-                footReceptionReach=Mathf.Min(wanted,footReceptionReach+step*ReadinessWeight/ReadinessRise);
-            }else{
-                if(!footReadinessLive){footReceptionReach=0;return;}
-                footReceptionReach=Mathf.Max(0,footReceptionReach-step*ReadinessWeight/ReadinessRelease);
-                if(footReceptionReach<=0){footReadinessLive=false;return;}
-            }
-            float weight=footReceptionReach;if(weight<=0)return;
-            var local=transform.InverseTransformPoint(footReadinessPoint);
-            if(new Vector2(local.x,local.z).magnitude>FootReceptionAnticipationSample.Reach+.40f)return; // hors de portée du pied : rien à préparer
-            var foot=Limb(receivingLeft?"L":"R").foot;
-            foot.rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);
-            var rotation=foot.rotation;
-            var correction=Vector3.ClampMagnitude(footReadinessPoint-BootContactPosition(receivingLeft),FootReceptionAnticipationSample.Reach);
-            float lift=Mathf.Sin(Mathf.Clamp01(weight)*Mathf.PI)*Mathf.Min(.12f,correction.magnitude*.3f); // le pied se lève pour avancer, comme dans le geste
-            SolveLeg(receivingLeft?"L":"R",foot.position+correction*weight+Vector3.up*lift);
-            foot.rotation=rotation;
             KeepBootsAbovePitch(transform.forward,true);
         }
         float footReceptionReach; // poids du pied vers le ballon applique a l'image precedente

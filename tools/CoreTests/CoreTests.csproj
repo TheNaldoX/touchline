@@ -17,8 +17,6 @@
     <Compile Include="../Calibration/StrengthBuckets.cs" />
     <Compile Include="../Calibration/ThroughPassObserver.cs" />
     <Compile Include="../Calibration/DecisionAuditObserver.cs" />
-    <!-- Lecture du vol d'une passe pour le pied du receveur : C# pur, testée ici. -->
-    <Compile Include="$(CoreDir)/../Runtime/FootReceptionAnticipation.cs" />
     <Compile Include="$(TestsDir)/*.cs" Exclude="@(ExcludedTest->'$(TestsDir)/%(Identity)')" />
   </ItemGroup>
 </Project>
