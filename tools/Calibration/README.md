@@ -102,3 +102,12 @@ centres et attaquants libres dans la surface, dispersion de la ligne, compacité
 - **Remises en jeu par cause (touches, corners)** : état du ballon avant la sortie (vol de dégagement, ballon libre issu d'une passe, d'un duel, d'une rentrée…), nombre et part de ballons libres sortant en touche, selon l'événement associé et la vitesse.
 
 `--press [matchs] [graine]` : adversaire le plus proche du porteur et son intention (`PRESS_DETAIL=1` : presseur engage, cadre, zone de but). `--jockey-match` : mesure du test `JockeyTests` sur son match.
+
+## Calage des temps forts
+
+`dotnet run -c Release -- --highlights 24 1 [Highlights|KeyMoments|Extended] [vitesse=1] [chrono calme=60]`
+
+Regarde les mêmes affiches à travers `Runtime/MatchBroadcast.cs` (compilé ici tel quel), image par image à 60 Hz.
+Donne le délai entre l'ouverture du direct et le tir, la part des tirs dont l'action a commencé avant l'ouverture
+(début d'action : dernier changement de possession ou dernière remise en jeu, contexte plafonné à 8 s), les retours
+au tableau de bord trop courts pour être lus et la durée du match à l'écran. Voir `docs/TEMPS_FORTS.md`.
