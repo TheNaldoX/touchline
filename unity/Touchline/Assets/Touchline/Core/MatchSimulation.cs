@@ -13,9 +13,13 @@ namespace Touchline.Core
         readonly Dictionary<string,PlayerData> roster;
         readonly Point[] targets=new Point[22];
         readonly int[] firstPress=new int[2],coverPress=new int[2];
-        public MatchSimulation(Database db,MatchState state)
+        public MatchSimulation(Database db,MatchState state):this(db.players.ToDictionary(p=>p.id),state){}
+        // Copie indépendante du match à cet instant (même effectif, état copié en profondeur) : avancée seule, elle rejoue
+        // exactement la suite du match tant que rien n'est changé de l'extérieur. Sert à voir venir une action (MatchBroadcast).
+        public MatchSimulation Fork()=>new MatchSimulation(roster,SaveClone.Of(State));
+        MatchSimulation(Dictionary<string,PlayerData> players,MatchState state)
         {
-            State=state;roster=db.players.ToDictionary(p=>p.id);
+            State=state;roster=players;
             // JsonUtility restores null string references as empty strings.
             // Canonicalise identifiers before any physical or restart decision.
             if(string.IsNullOrEmpty(State.ball.owner))State.ball.owner=null;

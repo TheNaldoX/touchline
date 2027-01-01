@@ -50,7 +50,6 @@
   <ExcludedTest Include="HeaderFacingContinuityTests.cs" />
   <ExcludedTest Include="HeaderLandingTests.cs" />
   <ExcludedTest Include="HeaderZeroProgressEntryTests.cs" />
-  <ExcludedTest Include="HighlightSelectionRegressionTests034.cs" />
   <ExcludedTest Include="KeeperAppearanceTests.cs" />
   <ExcludedTest Include="KeeperBallPresentationTests.cs" />
   <ExcludedTest Include="KeeperClaimAnticipationTests.cs" />

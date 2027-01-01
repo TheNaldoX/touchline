@@ -202,6 +202,10 @@ namespace Touchline.Editor
                 // « ballon-avant » dans le nom : film temoin sans le mode Naturel du ballon (taille reelle, ancienne ombre) ; sinon mode par defaut.
                 if(name.Contains("ballon-avant"))PlayerPrefs.SetInt(MatchArena.BallDisplayKey,(int)MatchBallDisplay.Off);else PlayerPrefs.DeleteKey(MatchArena.BallDisplayKey);
                 var root=new GameObject("CI match film");var arena=root.AddComponent<MatchArena>();arena.Initialize(db,sim);PlayerView.UseMecanim=Arg("-touchlineMecanim","1")=="1";arena.Speed=1;arena.Paused=false;arena.Broadcast.SetMode(MatchViewingMode.Full);
+                // « temps-forts » dans le nom : le match est vu en mode Temps forts (chrono calme x60). Seules les images du direct sont filmées ;
+                // temps-forts.txt date chaque ouverture, chaque retour au tableau de bord et chaque tir (image, horloge du match).
+                bool highlightsFilm=name.Contains("temps-forts");var highlightsLog=new System.Text.StringBuilder("image\thorloge\tévénement\n");bool highlightsQuiet=true;int highlightsSeen=sim.State.events.Count;
+                if(highlightsFilm){arena.Broadcast.SetMode(MatchViewingMode.Highlights);arena.Broadcast.QuietSpeed=60;arena.SetAutomaticGoalReplays(false);if(Arg("-touchlineFilmSeconds",null)==null)seconds=20;}
                 if(name.Contains("goal"))arena.SetAutomaticGoalReplays(false); // le ralenti rejoue le but dans le monde et masquerait la célébration filmée
                 {// Budget du décor (stade, public, ciel ; sans les joueurs) : triangles et appels de rendu (sous-maillages), hors ombres.
                  long decorTriangles=0;int decorCalls=0;var heaviest=new List<(long tris,string name)>();
@@ -251,6 +255,14 @@ namespace Touchline.Editor
                         sim.State.ball.height=sim.State.ball.previousHeight=.11f;
                     }
                     var frameWatch=System.Diagnostics.Stopwatch.StartNew();arena.RenderFrame(1f/Fps);simulationMs+=frameWatch.Elapsed.TotalMilliseconds;
+                    if(highlightsFilm){
+                        if(arena.Paused)arena.Paused=false; // blessure ou exclusion : pas d'arrêt pendant le tournage
+                        string At(string what)=>FormattableString.Invariant($"{i}\t{sim.State.clock:0.0}\t{what}\n");
+                        for(;highlightsSeen<sim.State.events.Count;highlightsSeen++){var e=sim.State.events[highlightsSeen];if(e.kind=="shot"||e.kind=="goal"||e.kind=="save"||e.kind=="corner"||e.kind=="free-kick")highlightsLog.Append(At(e.kind+" ("+(arena.QuietPresentation?"hors direct":"en direct")+")"));}
+                        if(sim.State.halfTime||sim.State.finished){highlightsLog.Append(At("fin de période"));count=i;break;}
+                        if(arena.QuietPresentation){if(!highlightsQuiet)highlightsLog.Append(At("retour au tableau de bord"));highlightsQuiet=true;i--;continue;} // hors direct : rien à filmer, l'image suivante reprend le même numéro
+                        if(highlightsQuiet){highlightsQuiet=false;var b=sim.State.ball;highlightsLog.Append(At("ouverture : "+arena.Broadcast.Reason+" · phase "+sim.State.phase+" · ballon "+b.kind+FormattableString.Invariant($" à ({b.position.x:0},{b.position.z:0})")+" · caméra "+arena.MatchCamera.transform.position.ToString("F0")));}
+                    }
                     if(cameraCrossing){
                         var position=arena.MatchCamera.transform.position;if(i>0)largestCameraStep=Mathf.Max(largestCameraStep,Vector3.Distance(previousCamera,position));previousCamera=position;
                         var projected=arena.MatchCamera.WorldToViewportPoint(arena.BallDisplayPosition);
@@ -302,9 +314,10 @@ namespace Touchline.Editor
                      broadcastTriangles+=frameTriangles;peakTriangles=Mathf.Max(peakTriangles,frameTriangles);budgetFrames++;}
                     Capture(arena.MatchCamera,target,root,Path.Combine(broadcastDir,"frame-"+i.ToString("D4")+".jpg"));
                     if(i==0||i==count-1)diagnostics.AppendLine("frame "+i+" broadcast mean="+MeanColor(target)+" camera="+arena.MatchCamera.transform.position+" enabled="+arena.MatchCamera.enabled);
-                    if(!cameraCrossing)Capture(follow,target,root,Path.Combine(followDir,"frame-"+i.ToString("D4")+".jpg")); // le diagnostic mesure seulement la caméra du match
+                    if(!cameraCrossing&&!highlightsFilm)Capture(follow,target,root,Path.Combine(followDir,"frame-"+i.ToString("D4")+".jpg")); // le diagnostic mesure seulement la caméra du match
                     if(arena.Paused&&!cameraCrossing)arena.Paused=false; // pas d'arrêt de diffusion pendant le tournage normal
                 }
+                if(highlightsFilm)File.WriteAllText(Path.Combine(output,"temps-forts.txt"),highlightsLog.ToString());
                 if(focusId!=null)File.WriteAllText(Path.Combine(output,"joint-trace.txt"),jointTrace.ToString());
                 File.WriteAllText(Path.Combine(output,"clip-usage.txt"),"clips Mecanim d'action (image-joueur, 22 joueurs) :\n"+string.Join("\n",clipUsage.OrderByDescending(x=>x.Value).Select(x=>"  "+x.Key+" : "+x.Value))+"\n\ntrace du joueur suivi :\n"+focusTrace);
                 if(keyFrame>=0)File.WriteAllText(Path.Combine(output,"key-frame.txt"),keyFrame.ToString());
