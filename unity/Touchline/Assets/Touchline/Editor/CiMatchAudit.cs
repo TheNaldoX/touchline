@@ -69,6 +69,8 @@ namespace Touchline.Editor
                             if(gesture=="control control-foot"&&open){int plant=Vector3.Distance(left,ball)>Vector3.Distance(right,ball)?0:1;var now=plant==0?left:right;var old=lastFeet[k*2+plant];string pace=a.velocity.Length<1.5f?"lent":"en course";
                                 if(now.y<GroundedFoot&&old.y<GroundedFoot)Value("contrôle "+pace+", pied opposé au ballon, glissement (m/s)",Vector3.ProjectOnPlane(now-old,Vector3.up).magnitude/Dt);
                                 var toe=plant==0?right:left;var toeOld=lastFeet[k*2+1-plant];Value("contrôle "+pace+", pied côté ballon, déplacement par image (m)",Vector3.Distance(toe,toeOld));}
+                            // Préparation du contrôle (passe en vol vers ce joueur) : le pied part avant le contact ; son déplacement par image doit rester sous celui du geste.
+                            if(v.FootReadinessLive&&open){string pace=a.velocity.Length<1.5f?"lent":"en course";Value("préparation du contrôle "+pace+", pied le plus rapide, déplacement par image (m)",Mathf.Max(Vector3.Distance(left,lastFeet[k*2]),Vector3.Distance(right,lastFeet[k*2+1])));}
                             for(int f=0;f<2;f++){var now=f==0?left:right;var old=lastFeet[k*2+f];if(now.y>=GroundedFoot||old.y>=GroundedFoot)continue;var d=now-old;float vertical=Mathf.Abs(d.y)/Dt;d.y=0;float slide=d.magnitude/Dt;
                                 Value("glissement, pied au sol (m/s) "+gesture,slide);if(f==low&&vertical<.3f)Value("glissement, pied d'appui (m/s) "+gesture,slide);
                                 // Deplacements : meme mesure par geste de deplacement (arret, virage) et pour les pas chasses (plus de 70 % de la vitesse de cote, au-dessus de 0,5 m/s).
