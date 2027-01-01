@@ -205,7 +205,7 @@ namespace Touchline.Editor
                 // « temps-forts » dans le nom : le match est vu en mode Temps forts (chrono calme x60). Seules les images du direct sont filmées ;
                 // temps-forts.txt date chaque ouverture, chaque retour au tableau de bord et chaque tir (image, horloge du match).
                 bool highlightsFilm=name.Contains("temps-forts");var highlightsLog=new System.Text.StringBuilder("image\thorloge\tévénement\n");bool highlightsQuiet=true;int highlightsSeen=sim.State.events.Count;
-                if(highlightsFilm){arena.Broadcast.SetMode(MatchViewingMode.Highlights);arena.Broadcast.QuietSpeed=60;arena.SetAutomaticGoalReplays(false);if(Arg("-touchlineFilmSeconds",null)==null)seconds=36;}
+                if(highlightsFilm){arena.Broadcast.SetMode(MatchViewingMode.Highlights);arena.Broadcast.QuietSpeed=60;arena.SetAutomaticGoalReplays(false);if(Arg("-touchlineFilmSeconds",null)==null)seconds=20;}
                 if(name.Contains("goal"))arena.SetAutomaticGoalReplays(false); // le ralenti rejoue le but dans le monde et masquerait la célébration filmée
                 {// Budget du décor (stade, public, ciel ; sans les joueurs) : triangles et appels de rendu (sous-maillages), hors ombres.
                  long decorTriangles=0;int decorCalls=0;var heaviest=new List<(long tris,string name)>();
