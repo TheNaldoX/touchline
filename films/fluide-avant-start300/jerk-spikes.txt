@@ -1,0 +1,5 @@
+frame	actor	id	action	intent	jerk	speed_m_s
+377	21	336388	kick	carry	743	5.35
+378	21	336388	kick	carry	505	5.37
+379	21	336388	kick	carry	706	4.61
+448	4	266027	run	support	541	1.29
