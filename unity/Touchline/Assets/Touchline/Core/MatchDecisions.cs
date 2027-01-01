@@ -286,7 +286,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // Vitesse d'une passe au sol (m/s) : base + tempo (0-1) × pente. Un rythme élevé accélère le jeu mais rend la réception plus difficile.
  public const float PassSpeedBase=17.75f,PassSpeedPerTempo=3.5f;public const float ShotLineMargin=.3f; // m : en deca de cette distance a la ligne de but, la cible du tir n'est plus prolongee derriere la ligne
  public static float PassSpeedScale=.85f; // part de la vitesse historique des passes au sol (mesure reelle : 11,7 m/s de moyenne sur la passe, moteur 16,4)
- public static float CrossScoreBonus=2.5f; // prime de score d'un centre (1,5 avant) : avec des joueurs moins vifs les centres baissaient de 10 %, et les corners avec
+ public static float CrossScoreBonus=3.2f; // prime de score d'un centre (1,5 puis 2,5 avant ; loi de deplacement MatchMotion : corners 7,8 a 2,5) : avec des joueurs moins vifs les centres baissaient de 10 %, et les corners avec
  public const float ThrowSpeed=11f; // m/s : une rentrée de touche à deux mains, bien moins rapide qu'une passe du pied
  // Metres before skill/random scaling; preserves execution noise at default tempo.
  public const float BasePassExecutionUncertainty=1f;

@@ -230,7 +230,7 @@ namespace Touchline.Core
             if(AdvanceKeeperLaunch(p))return;
             if(AdvanceAerialAction(p))return;
             if(AdvanceGroundAction(p))return;
-            var delta=target-p.position;bool motion=MotionFree(p);float speed=Math.Min(delta.Length*2,maxSpeed);var desired=motion?MotionDesired(p,ref target,maxSpeed):delta.Normalized*speed;var acceleration=(3+Skill(p,"acceleration")*.055f)*BodyAcceleration(p);acceleration=StandingDuelAcceleration(p,acceleration);
+            var delta=target-p.position;bool motion=MotionFree(p);float speed=motion?MotionSpeed(p,delta.Length,maxSpeed):Math.Min(delta.Length*2,maxSpeed);var desired=delta.Normalized*speed;var acceleration=(3+Skill(p,"acceleration")*.055f)*BodyAcceleration(p);acceleration=StandingDuelAcceleration(p,acceleration);
             var carrier=Owner??CommittedKickerBody();
             desired=SteadyPace(p,carrier,delta,desired,maxSpeed);
             desired=HoldOffThird(p,carrier,desired);
@@ -247,7 +247,8 @@ namespace Touchline.Core
             if(p.velocity.Length>1&&Point.Dot(p.velocity.Normalized,desired.Normalized)<.2f)acceleration*=1.25f;
             var protectedKeeper=KeeperBodyInHands();
             if(protectedKeeper!=null&&p!=protectedKeeper&&(p.action=="run"||p.action=="idle"))desired=KeeperBodySafeVelocity(p,protectedKeeper,desired,maxSpeed);
-            var change=desired-p.velocity;var maxChange=acceleration*Step;if(motion)change=MotionChange(p,desired,acceleration,dodging);else if(change.Length>maxChange)change=change.Normalized*maxChange;
+            if(motion)acceleration=MotionAcceleration(p,acceleration,dodging);
+            var change=desired-p.velocity;var maxChange=acceleration*Step;if(change.Length>maxChange)change=change.Normalized*maxChange;
             p.velocity+=change;p.position+=p.velocity*Step;p.position.x=Mathx.Clamp(p.position.x,-52.5f,52.5f);p.position.z=Mathx.Clamp(p.position.z,-33.8f,33.8f);p.stride+=p.velocity.Length*Step;
             var look=p.action=="tackle"&&p.actionKind==StandingDuel?p.actionTarget-p.position:p.slot==0?State.ball.position-p.position:p.velocity;
             look=KeeperDistributionLook(p,look);
