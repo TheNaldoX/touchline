@@ -125,3 +125,21 @@ Outils : `tools/Blender/make_cmu_clips.py` (liste `MOVES` : extrait borne par in
 - Pas chasses, « Shuffle Strafe » (abandonne, 3 essais). Sujet 78, essai 30 (deplacement defensif lateral, 2,6 m/s). Mesure sur l'avatar (test de diagnostic, retire) : pieds pointes de 50 degres vers le sol et bassin 6 a 16 cm trop haut, que l'orientation ou la pose de reference du fichier changent ou non. Hypothese non verifiee : la cheville Humanoid n'a que deux axes (flexion, torsion), et une garde basse jambes ecartees demande le troisieme. A l'audit (`films/audit-dep3-sans-arret-sans-virage`) : images de pied pose en pas chasses 221 811 -> 45 833, glissement du pied d'appui p95 0,11 -> 0,28 m/s, joueur lent deux pieds en l'air 179 -> 294. Clip et code retires ; les clips Mixamo restent.
 - Releves (abandonne sans film). Sujet 140 : 3 a 3,5 s du sol a debout, fin en posture flechie (tete a 1,15 m). Le releve du jeu dure 1 s (chute de 2,2 s du moteur, `ContactFallDuration`, non modifiable ici) et « Standing Up » le fait en 1 s : il aurait fallu accelerer la capture trois fois.
 - Deux pieges de conversion, corriges dans `make_cmu_clips.py` et `MixamoImportSettings` : Unity redresse par defaut l'orientation du corps a la premiere image (un clip qui commence penche doit garder son orientation d'origine, cap mis vers l'avant avant l'export) ; Blender ecrit comme pose par defaut du fichier celle de l'image courante (on exporte depuis la pose en T, posee au sol). Sur l'avatar Touchline, ni l'un ni l'autre n'a change les poses mesurees.
+
+## Essai non garde : pied du receveur pendant le vol de la passe (feat/moteur-6, 2 essais)
+Demande : le moteur commence l'action `control` au contact, le geste du pied part donc trop tard ; anticiper a l'affichage.
+- Essai 1 (35ea7e5) : lecture du vol d'une passe basse adressee au joueur (`FootReceptionAnticipationSample`, horizon 0,4 s, portee 0,85 m, hors duel), pied cote ballon amene a 60 % du trajet avant le contact, puis reprise par `MecanimFootReceptionContact`. Compilation et 3731 tests verts (`films/compile-moteur-6a`). Audit d'un match entier (`films/audit-m6-base` contre `films/audit-m6-ctl1`) : pied cote ballon pendant le controle inchange (p95 0,37 m par image en course, 0,27 a l'arret). Film `m6-controle-ctl1` contre `m6-controle-base` : un receveur voit son pied partir de 0,41 m en une image au debut de la preparation (0,15 sans) : le point vise etait celui du terrain, hors de portee du joueur en course, et le poids s'accumulait sans effet avant de s'appliquer d'un coup.
+- Essai 2 (37d07135) : point vise exprime par rapport au joueur a l'arrivee, poids toujours borne, temoin `sans-prepa` sur les memes images (`films/audit-m6-sans-prepa` contre `films/audit-m6-ctl2`, pied le plus rapide par rapport au corps, m par image) :
+
+| | sans preparation | avec |
+|---|---|---|
+| controle du pied en course, moyenne / p95 / max | 0,16 / 0,31 / 1,06 | 0,16 / 0,31 / 1,06 |
+| controle du pied a l'arret, moyenne / p95 / max | 0,14 / 0,27 / 0,90 | 0,14 / 0,27 / 0,90 |
+| passe en vol vers le joueur en course, moyenne / p95 | 0,12 / 0,24 | 0,13 / 0,25 |
+| passe en vol vers le joueur a l'arret, moyenne / p95 | 0,07 / 0,14 | 0,08 / 0,16 |
+| controle a l'arret, pied oppose, glissement p95 (m/s) | 1,26 | 1,05 |
+| joueur lent, deux pieds en l'air (par match) | 152 | 188 |
+| a-coup articulaire en transition, plus de 1500 degres/s (par match) | 641 | 653 |
+
+Le pied bouge un peu plus tot, mais le geste de controle lui-meme ne change pas (memes chiffres a deux decimales) et deux anomalies augmentent. Retire. Piste pour un troisieme essai : les sauts de plus de 0,9 m en une image pendant le controle (max 1,06 m par rapport au corps) ne viennent pas du retard du geste ; il faut d'abord les tracer image par image (test EditMode filtre, `-f filter=…`) avant de changer le geste. Les deux commits restent dans l'historique de la branche.
+
