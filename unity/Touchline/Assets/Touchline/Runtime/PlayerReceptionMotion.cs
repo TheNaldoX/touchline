@@ -33,8 +33,9 @@ namespace Touchline
             if(reset||footReceptionSequence!=actor.actionSequence){
                 footReceptionSequence=actor.actionSequence;receptionPlantHeld=false;
                 // Le pied déjà parti pendant le vol du ballon (FootReceptionReadiness) continue : même pied, même poids, pas de retour à zéro.
-                footReadinessCarry=reset||!footReadinessLive?0:footReceptionReach;
-                if(reset||!footReadinessLive){
+                bool prepared=!reset&&FootReadinessEnabled&&footReadinessLive;
+                footReadinessCarry=prepared?footReceptionReach:0;
+                if(!prepared){
                     footReceptionReach=0;
                     float lateral=transform.InverseTransformPoint(renderedBall).x;
                     receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
@@ -67,22 +68,24 @@ namespace Touchline
         const float ReadinessWeight=.6f;   // part du trajet du pied faite avant le contact
         const float ReadinessRise=.30f;    // s pour atteindre cette part (montée bornée)
         const float ReadinessRelease=.18f; // s pour reposer le pied si le ballon n'arrive pas (interception, passe déviée)
-        public bool FootReadinessLive=>footReadinessLive&&footReceptionReach>0; // le pied se prépare à une passe en vol (audit)
-        bool footReadinessLive;float footReadinessCarry;Vector3 footReadinessPoint;string footReadinessSource;Point footReadinessStart;
+        public static bool FootReadinessEnabled=true; // audit témoin : mêmes images sans la préparation (le pied ne part qu'au contact)
+        public bool FootReadinessCandidate=>footReadinessLive; // une passe basse arrive sur ce joueur (audit, avec ou sans la préparation)
+        bool footReadinessLive;float footReadinessCarry;Vector3 footReadinessPoint,footReadinessOrigin;string footReadinessSource;Point footReadinessStart;
         void FootReceptionReadiness(Actor actor,float dt,bool reset,FootReceptionAnticipationSample incoming)
         {
             bool moving=actor.action=="run"||actor.action=="idle";
             if(reset||actor.slot==0||!moving){footReceptionReach=0;footReadinessLive=false;return;}
             float step=Mathf.Max(0,dt);
             if(incoming.active){
-                var point=new Vector3(incoming.point.x,incoming.height,incoming.point.z);
+                // Point d'arrivée du ballon par rapport au joueur : le pied se place où le ballon sera quand le joueur y sera, pas où il est sur le terrain.
+                var point=transform.position+new Vector3(incoming.offset.x,incoming.height,incoming.offset.z);
                 if(!footReadinessLive||footReadinessSource!=incoming.source||footReadinessStart.x!=incoming.flightStart.x||footReadinessStart.z!=incoming.flightStart.z){
                     // Nouveau ballon : pied choisi une fois, du côté où il arrive.
                     footReadinessSource=incoming.source;footReadinessStart=incoming.flightStart;if(!footReadinessLive)footReceptionReach=0;
                     float lateral=transform.InverseTransformPoint(point).x;receivingLeft=Mathf.Abs(lateral)<.06f?leftFooted:lateral>0;
                 }
-                footReadinessLive=true;footReadinessPoint=point;
-                float wanted=ReadinessWeight*Mathf.SmoothStep(0,1,1-incoming.eta/FootReceptionAnticipationSample.Horizon);
+                footReadinessLive=true;footReadinessPoint=point;footReadinessOrigin=transform.position;
+                float wanted=FootReadinessEnabled?ReadinessWeight*Mathf.SmoothStep(0,1,1-incoming.eta/FootReceptionAnticipationSample.Horizon):0;
                 footReceptionReach=Mathf.Min(wanted,footReceptionReach+step*ReadinessWeight/ReadinessRise);
             }else{
                 if(!footReadinessLive){footReceptionReach=0;return;}
@@ -90,8 +93,8 @@ namespace Touchline
                 if(footReceptionReach<=0){footReadinessLive=false;return;}
             }
             float weight=footReceptionReach;if(weight<=0)return;
-            var local=transform.InverseTransformPoint(footReadinessPoint);
-            if(new Vector2(local.x,local.z).magnitude>FootReceptionAnticipationSample.Reach+.40f)return; // hors de portée du pied : rien à préparer
+            footReadinessPoint=transform.position+(footReadinessPoint-footReadinessOrigin); // le point suit le joueur (aussi pendant le relâchement)
+            footReadinessOrigin=transform.position;
             var foot=Limb(receivingLeft?"L":"R").foot;
             foot.rotation=Quaternion.Slerp(foot.rotation,Quaternion.LookRotation(transform.forward,Vector3.up),weight);
             var rotation=foot.rotation;
