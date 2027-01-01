@@ -246,7 +246,7 @@ namespace Touchline.Core
             bool dodging=(desired-straight).Length>DodgeThreshold;if(dodging)acceleration=StandingDuelAcceleration(p,3+Skill(p,"acceleration")*.055f);else acceleration=PaceAcceleration(p,carrier,acceleration);
             if(p.velocity.Length>1&&Point.Dot(p.velocity.Normalized,desired.Normalized)<.2f)acceleration*=1.25f;
             var protectedKeeper=KeeperBodyInHands();
-            if(protectedKeeper!=null&&p!=protectedKeeper&&(p.action=="run"||p.action=="idle"))desired=KeeperBodySafeVelocity(p,protectedKeeper,desired,maxSpeed);
+            if(protectedKeeper!=null&&p!=protectedKeeper&&(p.action=="run"||p.action=="idle")){var around=KeeperBodySafeVelocity(p,protectedKeeper,desired,maxSpeed);if((around-desired).Length>DodgeThreshold)dodging=true;desired=around;} // contourner le gardien qui tient le ballon : même accélération qu'un évitement
             if(motion)acceleration=MotionAcceleration(p,acceleration,dodging);
             var change=desired-p.velocity;var maxChange=acceleration*Step;if(change.Length>maxChange)change=change.Normalized*maxChange;
             p.velocity+=change;p.position+=p.velocity*Step;p.position.x=Mathx.Clamp(p.position.x,-52.5f,52.5f);p.position.z=Mathx.Clamp(p.position.z,-33.8f,33.8f);p.stride+=p.velocity.Length*Step;
