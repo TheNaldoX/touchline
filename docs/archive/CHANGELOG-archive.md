@@ -3,6 +3,7 @@
 Historique déplacé de `CHANGELOG.md` par `refactor/dette-4-archives` (aucune ligne supprimée). Ordre d'origine : lignes récentes d'abord, puis l'ancienne section « À venir », puis 0.41.
 
 ## Lignes déplacées depuis « Récent »
+- Match : tirs plafonnés à 40 m/s sur leur trajectoire réelle (ballon à plus de 45 m/s : 1,55 -> 0 par match, maximum relevé 57,7 m/s).
 - Outil `--trajectory` : chocs entre joueurs comptés (saut de vitesse au contact, loin ou près du ballon, détail par intentions avec `TRAJ_SHOCKS=1`), pivots à la frappe détaillés par type de frappe, reprise bloquée signalée pendant l'arrêt, jeu figé. Moteur inchangé.
 - Match : au contrôle le pied d'appui reste posé (glissement 1,32 -> environ 0,5 m/s), à la passe le pied accompagne le ballon, le tireur se tourne vers sa cible avant la reprise (pivot du coup d'envoi 99 -> 2 degrés), coupe de caméra après un but ; audits de match entier `--trajectory` et `film/audit-*`. Simulation inchangée.
 - Match : touches, trois partenaires se proposent et deux adversaires les marquent (1,2 -> 3,0 partenaires à moins de 25 m).

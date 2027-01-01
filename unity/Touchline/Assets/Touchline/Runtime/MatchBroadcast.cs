@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Touchline.Core;
 
 namespace Touchline
@@ -16,6 +17,25 @@ namespace Touchline
         int presentationSpeed=1;
         string protectedReason;float protectedUntil;
         string threatOwner,flightSource,flightKind;int threatPeriod,flightSequence=-1;Point threatPosition;float previousFlightElapsed;
+        // Anticipation : une copie du match (MatchSimulation.Fork) joue ScoutLead secondes en avance. Quand elle ouvre un temps fort,
+        // le direct commence avant, à la récupération ou à la remise en jeu qui lance l'action, au lieu d'arriver sur le tir.
+        public const float MaxContext=8;       // s montrées au plus avant le déclencheur, à vitesse x1 (l'action en cours est rejointe au-delà)
+        public const float MinContext=3;       // s montrées au moins avant le déclencheur, à vitesse x1
+        public const int ContextSpeedCap=3;    // le contexte s'allonge avec la vitesse du direct jusqu'à x3 (8 s de match à x1, 24 s à x3 et au-delà)
+        public const float RecoveryContext=1.5f;// s de match montrées avant la récupération du ballon qui lance l'action
+        public const float MinQuietSeconds=1;  // s réelles : durée minimale du tableau de bord avant un temps fort connu d'avance (pas de flash)
+        public const float RestartContext=1.5f;// s de match montrées avant la remise en jeu qui lance l'action
+        public const float BridgeGap=4;        // s de match : deux temps forts plus proches que cela s'enchaînent sans retour au tableau de bord
+        public const float ScoutMargin=BridgeGap+1; // s de match : avance de la copie au-delà du contexte maximal (voir venir le temps fort suivant avant de couper)
+        const int ScoutStepsQuiet=224,ScoutStepsLive=12; // pas de 0,1 s de la copie par image : rattrapage rapide hors direct, étalé pendant le direct
+        const string BuildupReason="Construction de l’action";
+        readonly bool isScout;MatchSimulation scoutSim;MatchBroadcast scoutView;int scoutBudget,verifiedTick=-1;float scoutResumedAt=-100;
+        readonly int[] scoutTicks=new int[512],scoutPrints=new int[512]; // empreinte de la copie à chaque pas (51,2 s gardées)
+        float quietSeconds;bool holding; // temps réel passé sur le tableau de bord ; attente avant un temps fort connu
+        int ContextScale=>Math.Min(ContextSpeedCap,presentationSpeed);
+        public float ScoutLead=>MaxContext*ContextScale+ScoutMargin; // s de match : avance de la copie sur le match affiché
+        readonly List<float> leadStart=new List<float>(),leadEnd=new List<float>(); // débuts anticipés connus : [début affiché, déclencheur]
+        public int ScoutResyncs {get;private set;} // fois où la copie a dû repartir du match (consigne du manager, mi-temps, écart)
         public MatchViewingMode Mode {get;private set;}=MatchViewingMode.Full;
         // Compatibility for old callers: the previous highlights switch means
         // the standard selection, not the new minimal selection.
@@ -29,7 +49,7 @@ namespace Touchline
             _=>"Actions dangereuses et approches de la surface, avec un suivi statistique entre les séquences."};
         public void SetMode(MatchViewingMode mode)
         {
-            Mode=ResolveMode((int)mode,1);threatOwner=flightSource=flightKind=null;flightSequence=-1;
+            Mode=ResolveMode((int)mode,1);threatOwner=flightSource=flightKind=null;flightSequence=-1;DropScout();
             ShowLive(4,"Changement de visionnage");Refresh();
         }
         public int QuietSpeed=12;
@@ -61,6 +81,62 @@ namespace Touchline
             QuietSpeed=simulation.State.HalfDuration==2700?60:12;
             observedEvents=simulation.State.events.Count;visibleUntil=simulation.State.clock+4;
         }
+        // Vue de la copie : mêmes règles et même mémoire de détection que la vue affichée au moment de la copie.
+        MatchBroadcast(MatchSimulation copy,MatchBroadcast shown)
+        {
+            simulation=copy;isScout=true;Mode=shown.Mode;QuietSpeed=shown.QuietSpeed;presentationSpeed=shown.presentationSpeed;Quiet=shown.Quiet;
+            observedEvents=shown.observedEvents;visibleUntil=shown.visibleUntil;protectedReason=shown.protectedReason;protectedUntil=shown.protectedUntil;
+            threatOwner=shown.threatOwner;threatPeriod=shown.threatPeriod;threatPosition=shown.threatPosition;
+            flightSource=shown.flightSource;flightKind=shown.flightKind;flightSequence=shown.flightSequence;previousFlightElapsed=shown.previousFlightElapsed;
+        }
+        void DropScout(){scoutSim=null;scoutView=null;leadStart.Clear();leadEnd.Clear();}
+        // Empreinte d'un instant du match : tirages (graine), ballon, joueurs, score, événements. Deux matchs qui la partagent pas après pas jouent la même suite.
+        static int Print(MatchState m)
+        {
+            unchecked{
+                int h=(int)m.seed*31+m.events.Count;h=h*31+m.score[0]*7+m.score[1];h=h*31+m.ball.position.x.GetHashCode();h=h*31+m.ball.position.z.GetHashCode();
+                float x=0,z=0,fitness=0;foreach(var a in m.actors){x+=a.position.x;z+=a.position.z;fitness+=a.fitness;}
+                return (h*31+x.GetHashCode())*31+z.GetHashCode()+fitness.GetHashCode()*17+m.pendingSubstitutions.Count;
+            }
+        }
+        static int Tick(MatchState m)=>(int)Math.Round(m.clock*10)+m.period*100000;
+        // Avance la copie jusqu'à ScoutLead secondes devant le match affiché et note les temps forts qu'elle ouvre.
+        void RunScout()
+        {
+            var m=simulation.State;
+            if(isScout||!Enabled||m.halfTime||m.finished){if(scoutSim!=null)DropScout();return;}
+            if(scoutSim==null||scoutView.Mode!=Mode){DropScout();scoutSim=simulation.Fork();scoutView=new MatchBroadcast(scoutSim,this);scoutResumedAt=-100;verifiedTick=Tick(m);ScoutResyncs++;}
+            var s=scoutSim.State;scoutView.presentationSpeed=presentationSpeed;
+            while(scoutBudget>0&&!s.halfTime&&!s.finished&&s.clock<m.clock+ScoutLead){
+                bool stopped=s.restart>0,quiet=scoutView.Quiet;
+                scoutSim.Advance(MatchSimulation.Step);scoutBudget--;
+                int tick=Tick(s);scoutTicks[tick&511]=tick;scoutPrints[tick&511]=Print(s);
+                if(stopped&&s.restart<=0)scoutResumedAt=s.clock;
+                scoutView.Refresh();
+                if(!quiet||scoutView.Quiet||s.halfTime||s.finished)continue;
+                // Coup de pied arrêté : la mise en place est déjà le début de l'action. Jeu en cours : remonter à ce qui l'a lancée.
+                float trigger=s.clock,start=s.restart>0?trigger:Math.Min(trigger-MinContext*ContextScale,Math.Max(trigger-MaxContext*ContextScale,Math.Max(s.turnoverAt-RecoveryContext,scoutResumedAt-RestartContext)));
+                leadStart.Add(start);leadEnd.Add(trigger);
+            }
+        }
+        bool ScoutBehind=>scoutSim!=null&&!scoutSim.State.halfTime&&!scoutSim.State.finished&&scoutSim.State.clock<simulation.State.clock+ScoutLead;
+        // Le match affiché doit suivre pas après pas ce que la copie a joué ; sinon (consigne, remplacement, reprise) elle repart d'ici.
+        void VerifyScout()
+        {
+            if(scoutSim==null)return;var m=simulation.State;int tick=Tick(m);if(tick==verifiedTick)return;verifiedTick=tick;
+            if(m.halfTime||m.finished)return;
+            if(scoutTicks[tick&511]!=tick||scoutPrints[tick&511]!=Print(m))DropScout();
+        }
+        bool AnnouncedAt(float clock){for(int i=0;i<leadStart.Count;i++)if(clock>=leadStart[i]&&clock<=leadEnd[i])return true;return false;}
+        // Ouvre le direct au début anticipé d'une action, ou le garde ouvert quand la suivante est proche.
+        void FollowScout(MatchState m)
+        {
+            for(int i=leadStart.Count-1;i>=0;i--){
+                if(m.clock>leadEnd[i]){leadStart.RemoveAt(i);leadEnd.RemoveAt(i);continue;}
+                if(m.clock<leadStart[i]-(m.clock<visibleUntil?BridgeGap:0))continue;
+                ShowLive(leadEnd[i]-m.clock+MatchSimulation.Step,BuildupReason);
+            }
+        }
         public void ShowLive(float seconds=5,string reason="Retour au direct")
         {visibleUntil=Math.Max(visibleUntil,simulation.State.clock+seconds);Reason=simulation.State.clock<protectedUntil?protectedReason:reason;Quiet=false;}
         void ShowEvent(string kind,string reason)
@@ -74,6 +150,9 @@ namespace Touchline
         public void Refresh()
         {
             var m=simulation.State;
+            // Le tableau de bord vient d'apparaître et un temps fort connu d'avance commence ici : le laisser lire, l'horloge attend.
+            holding=!isScout&&Enabled&&Quiet&&quietSeconds<MinQuietSeconds&&!m.halfTime&&!m.finished&&AnnouncedAt(m.clock);
+            if(holding)return;
             visibleUntil=exitWindow.Extend(simulation.ExitContact,m,Quiet,visibleUntil);
             if(observedEvents>m.events.Count)observedEvents=m.events.Count;
             while(observedEvents<m.events.Count){
@@ -88,6 +167,7 @@ namespace Touchline
             if(!Enabled){Quiet=false;return;}
             string threat=Threat(m);
             if(threat!=null){ShowLive(Mode==MatchViewingMode.Extended?8:Mode==MatchViewingMode.KeyMoments?3:4,threat);}
+            if(threat==null&&leadStart.Count>0)FollowScout(m);
             Quiet=Enabled&&m.clock>=visibleUntil;
         }
         string Threat(MatchState m)
@@ -153,17 +233,19 @@ namespace Touchline
             int requestedSpeed=Math.Max(1,Math.Min(10,liveSpeed));
             if(requestedSpeed!=presentationSpeed&&simulation.State.clock<protectedUntil){float previousUntil=protectedUntil;protectedUntil=simulation.State.clock+(protectedUntil-simulation.State.clock)/presentationSpeed*requestedSpeed;visibleUntil+=protectedUntil-previousUntil;}
             presentationSpeed=requestedSpeed;
-            PauseRequested=false;LastFrameSteps=0;BudgetLimited=false;EffectiveSpeed=0;Refresh();
+            PauseRequested=false;LastFrameSteps=0;BudgetLimited=false;EffectiveSpeed=0;scoutBudget=Quiet?ScoutStepsQuiet:ScoutStepsLive;quietSeconds=Quiet?quietSeconds+Math.Min(.1f,realSeconds):0;Refresh();
             if(PauseRequested)return;
             float startClock=simulation.State.clock;
             double remaining=Math.Min(.1f,realSeconds);
             // Reconsider at every 0.1 s boundary: an accelerated frame cannot
             // silently consume a whole shot, goal or medical interruption.
             while(remaining>1e-8&&!simulation.State.halfTime&&!simulation.State.finished&&!PauseRequested&&LastFrameSteps<64){
+                RunScout();
+                if(Quiet&&(ScoutBehind||holding))break; // hors direct, ne pas dépasser ce que la copie a déjà vu : attendre l'image suivante
                 int speed=Quiet?Math.Max(4,Math.Min(simulation.State.HalfDuration==2700?120:24,QuietSpeed)):Math.Max(1,Math.Min(10,liveSpeed));
                 double untilTick=Math.Max(1e-7,MatchSimulation.Step-simulation.State.remainder);
                 double realStep=Math.Min(remaining,untilTick/speed);
-                simulation.Advance(realStep*speed);remaining-=realStep;LastFrameSteps++;Refresh();
+                simulation.Advance(realStep*speed);remaining-=realStep;LastFrameSteps++;VerifyScout();Refresh();
             }
             BudgetLimited=LastFrameSteps>=64&&remaining>1e-8&&!simulation.State.halfTime&&!simulation.State.finished;
             EffectiveSpeed=(simulation.State.clock-startClock)/Math.Min(.1f,realSeconds);

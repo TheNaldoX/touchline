@@ -17,6 +17,9 @@
     <Compile Include="../Calibration/StrengthBuckets.cs" />
     <Compile Include="../Calibration/ThroughPassObserver.cs" />
     <Compile Include="../Calibration/DecisionAuditObserver.cs" />
+    <!-- Sélection des temps forts : C# pur (System et Touchline.Core seulement), testée ici comme le Core. -->
+    <Compile Include="$(CoreDir)/../Runtime/MatchBroadcast.cs" />
+    <Compile Include="$(CoreDir)/../Runtime/ExitBroadcastWindow.cs" />
     <Compile Include="$(TestsDir)/*.cs" Exclude="@(ExcludedTest->'$(TestsDir)/%(Identity)')" />
   </ItemGroup>
 </Project>
