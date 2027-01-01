@@ -263,3 +263,22 @@ Essais de ce lot, chiffres sur 200 matchs graine 1 sauf mention :
 - Zone de but de 34 a 24 m : buts 3,02 sur 8 graines. De 40 a 28 m : buts 2,67 sur 2 graines. Retenu : 36 a 25,5 m (2,88 sur 8 graines avant le soutien proche).
 - Avec un rapprochement de 5 m et une part sifflee de 0,30 : passes courtes 21 %, mais coups francs 26,35 (plage 20 a 26) et passes 981 avec une graine a 1 001 (`films/sim-moteur-5`, `sim-moteur-5b`). Retenu : 4 m et 0,27.
 - Outil : `TUNE=Nom=0` ou `=1` pour un reglage booleen (`true` et `false` sont lus comme faux).
+
+## Lot 4 : etat des lieux « robotique » et essais sans suite (feat/moteur-6)
+Retour sur l'APK 1.05 : « le game engine est robotique ». Mesures sur main a9bab537 : `--natural 24 1`, `--pace-by 8 1`, `--trajectory 24 1`, audit d'affichage d'un match entier (`films/audit-m6-base`).
+
+Defauts les plus visibles, du plus lourd au plus leger :
+1. Accelerations : 14,8 % des pas a plus de 3 m/s2 (reel 1,6 %). Le marquage en porte 31 % (40 % de ses pas), la couverture 10 %, le pressing 7 %.
+2. Tacle debout : 76 sauts de vitesse par match (freinage de 20 m/s2 au retrait, choisi pour que l'appui ne glisse pas), glissade 35.
+3. Enchainements d'animation : 641 a-coups articulaires de plus de 1500 degres/s par match en transition ; clips les plus heurtes hors transition : « Sprint Turn » (p95 3219 degres/s sur 6446 images-joueur), « Soccer Tackle » (2535), « Chip » (1508), « Throw In » (1455) ; course ordinaire 543.
+4. Controle du pied : saut du pied jusqu'a 1,06 m en une image par rapport au corps (voir `docs/ANIMATION.md`).
+5. Decisions : 15,3 decisions peu logiques par match (defenseur statique qui perd son coureur 5,2 ; joueurs agglutines 4,0 ; pressing a trois 1,7), diversite des sequences de 4 passes 0,59 (cible 0,85), reussite des passes sans lien avec la qualite de passe (90 / 89 / 91 % par tiers).
+6. Joueur lent avec les deux pieds en l'air : 152 par match.
+
+Diagnostic du marquage (compteur temporaire dans `MoveActor`, 8 matchs) : 75 % des pas d'un marqueur demandent plus de 3 m/s2. Parmi eux : 40 % accelerent vers la destination (vitesse voulue = 2 x distance, saturee par l'acceleration), 19 % sont a moins de 1,5 m de la destination (oscillation), 17 % des virages, 11 % des sauts de destination de plus de 6 m/s, 6 % des freinages, 3 % des esquives, 3 % pres du porteur.
+
+Essais sans suite (`--pace-by 8 1`, part des pas du marqueur a plus de 3 m/s2 ; calibration 200 matchs graine 1) :
+- Vitesse de l'adversaire marque ajoutee a celle du marqueur : 40,2 -> 39,7 %. Buts 2,71 -> 2,62, tirs 22,7 -> 23,5, corners 9,10 -> 8,25.
+- Destination du marqueur lissee (0,3 s puis 0,6 s, recul jamais retarde) : 39,0 % et 39,3 %. Buts 2,84 et 2,98.
+Aucun effet sur la mesure : ni le retard sur l'adversaire ni les sauts de destination ne sont la cause principale. La cause est la commande elle-meme (vitesse voulue proportionnelle a la distance, suivie a l'acceleration maximale). La changer ralentit les defenseurs (deux essais anterieurs : buts 3,29 et 4,0) : il faudrait une commande amortie pour le marquage et un reequilibrage complet, hors de portee de ce lot. Bloc trop long : non repris (trois essais deja rates).
+
