@@ -143,7 +143,7 @@ Mesures avant -> après (24 matchs, graine 1, mêmes affiches ; `--pace-by`, `--
 | pas à plus de 3 m/s² (joueurs de champ) | 15,2 % | 7,3 % | 1,6 % (réel) |
 | dont marquage (part de ses pas) | 41,1 % | 6,5 % | |
 | dont couverture | 47,8 % | 16,0 % | |
-| dont porteur | 57,9 % | 11 % | |
+| dont porteur | 57,9 % | 12,2 % | |
 | pompage de vitesse par joueur et match | 37,2 | 14,1 | <= 60 |
 | changements d'avis par match (retour à l'intention quittée depuis moins de 1,5 s) | 3 289 | 2 300 | |
 | sauts de destination de plus de 3 m en un pas, par match | 25 885 | 23 510 | |
