@@ -19,7 +19,7 @@ static partial class P{
   if(a.Length>0&&a[0]=="--pace-by"){PaceBy(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--nan"){NanDiag(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--track"){DumpTracking(a.Skip(1).ToArray());return;}
-  if(a.Length>0&&a[0]=="--jockey-match"){JockeyMatch();return;}
+  if(a.Length>0&&a[0]=="--jockey-match"){JockeyMatch(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--press"){PressDiag(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--highlights"){AuditHighlights(a.Skip(1).ToArray());return;}
   int n=a.Length>0?int.Parse(a[0]):200;uint seed0=a.Length>1?uint.Parse(a[1]):1;string dbPath=a.Length>2?a[2]:FindDatabase();

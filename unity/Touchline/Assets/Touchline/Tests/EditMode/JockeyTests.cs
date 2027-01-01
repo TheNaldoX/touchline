@@ -24,8 +24,8 @@ namespace Touchline.Tests
             var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);
             var career=new Career{club="176"};career.lineup=Career.Select(db,career.club,career.tactic);
             int steps=0,close=0;bool engaged=false;
-            // Trois matchs : sur un seul, la part varie de 31 a 40 % selon la graine et la plateforme (les matchs divergent), pour une moyenne de 35,6 % sur 24 matchs.
-            for(uint seed=731;seed<734;seed++){var s=MatchSimulation.Create(db,career,"160",seed);var m=s.State;
+            // Six matchs : sur un seul, la part varie de 31 a 40 % selon la graine et la plateforme (les matchs divergent) ; 36,4 % sur 16 matchs (`--jockey-match 16`).
+            for(uint seed=731;seed<737;seed++){var s=MatchSimulation.Create(db,career,"160",seed);var m=s.State;
             while(!m.finished){
                 if(m.halfTime){s.ResumeHalf();continue;}
                 s.Advance(.1);
@@ -36,7 +36,7 @@ namespace Touchline.Tests
                 float nearest=1e9f;foreach(var a in m.actors){if(a.sentOff||a.side==o.side||a.slot==0)continue;nearest=Mathf.Min(nearest,Point.Distance(a.position,o.position));if(a.pressCommit>0)engaged=true;}
                 steps++;if(nearest<2)close++;
             }}
-            Assert.Greater(steps,6000);
+            Assert.Greater(steps,12000);
             Assert.IsTrue(engaged,"un presseur s'engage au contact au moins une fois");
             Assert.Less(close/(float)steps,.39f,"porteur avec un adversaire a moins de 2 m : "+close+" / "+steps);
         }
