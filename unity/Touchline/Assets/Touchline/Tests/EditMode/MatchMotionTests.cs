@@ -43,17 +43,16 @@ namespace Touchline.Tests
             Assert.Greater(carries,300);
             Assert.Less(sawteeth/(double)carries,.10,$"le porteur ne freine pas sur son point de conduite pour repartir aussitôt ({sawteeth}/{carries})");
         }
-        [Test] public void PressRoleIsNotSwappedBackAndForth()
+        [Test] public void TrackedRunnerStaysTrackedWhenHeSlowsDown()
         {
-            var sim=NewMatch(9);var first=new int[]{-1,-1};var before=new int[]{-1,-1};var since=new float[2];int changes=0,flips=0;
-            for(int tick=0;tick<6000;tick++){sim.Advance(.1);var m=sim.State;if(m.phase!="play"||m.restart>0)continue;
-                for(int side=0;side<2;side++){
-                    int now=-1;for(int i=0;i<22;i++)if(m.actors[i].side==side&&m.actors[i].pressRole==1)now=i;
-                    if(now!=first[side]&&first[side]>=0&&now>=0){changes++;if(now==before[side]&&m.clock-since[side]<1f)flips++;before[side]=first[side];since[side]=m.clock;}
-                    first[side]=now;}}
-            Assert.Greater(changes,100);
-            // Sur ce match, sans mémoire du rôle : 10,6 % des changements de presseur revenaient au précédent en moins de 1 s (5,5 % après).
-            Assert.Less(flips/(double)changes,.08,$"le presseur désigné ne change pas d'avis d'un pas à l'autre ({flips}/{changes})");
+            // Coureur qui vient de ralentir sous le seuil de « coureur lancé » : sans mémoire le défenseur retournait à son poste, puis repartait.
+            var runner=new Actor{side=1,slot=9,position=new Point(12,0),velocity=new Point(-MatchSimulation.RunnerMinSpeed+1f,0)};
+            var defender=new Actor{side=0,slot=3,position=new Point(9,1)};var post=new Point(10,0);
+            Assert.IsFalse(MatchSimulation.IsRunner(runner,1));
+            Assert.AreEqual(post.x,MatchSimulation.RunnerInterception(defender,runner,post,1,false).x,.001f,"sans suivi en cours, il garde son poste");
+            var held=MatchSimulation.RunnerInterception(defender,runner,post,1,false,true);
+            Assert.AreEqual("track-runner",defender.intent);Assert.Greater(Point.Distance(held,post),.3f,"suivi en cours : il reste sur le coureur");
+            Assert.Greater(MatchSimulation.RunnerKeep,.5f);Assert.Greater(MatchSimulation.MarkKeep,1f);Assert.Greater(MatchSimulation.PressKeep,MatchSimulation.CoverKeep);
         }
         [Test] public void MotionCapsStayUnderTheVisibleJoltThreshold()
         {

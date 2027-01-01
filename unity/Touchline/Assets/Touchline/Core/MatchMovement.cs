@@ -217,7 +217,7 @@ namespace Touchline.Core
         // Tacle debout : le clip joué sur place ne suit pas le déplacement du corps, donc toute vitesse restante devient un
         // glissement visible du pied d'appui. Le défenseur freine pendant la préparation (appui qui se plante) puis franchement
         // une fois le contact résolu (retrait). La résolution du contact et des fautes garde la vitesse d'approche.
-        public const float StandingDuelPrepareBrake=0f,StandingDuelRecoverBrake=20f; // m/s² : décélération pendant la préparation / le retrait du tacle
+        public const float StandingDuelPrepareBrake=0f;public static float StandingDuelRecoverBrake=15f; // m/s² : décélération pendant la préparation / le retrait du tacle (20 avant : 69 sauts de vitesse de plus de 16 m/s² par match ; 15 arrête encore un sprinteur avant la fin du retrait)
         public static float StandingDuelAcceleration(Actor p,float acceleration)
         {
             if(p.action!="tackle"||p.actionTime<=0)return acceleration;
@@ -244,7 +244,7 @@ namespace Touchline.Core
             var straight=desired;desired=AvoidBodies(p,carrier,target,desired,maxSpeed);
             // Un joueur qui contourne un corps garde son acceleration entiere : avec la retenue il n'evitait plus a temps (chocs loin du ballon 55 -> 77 sur le match de BodyAvoidanceTests).
             bool dodging=(desired-straight).Length>DodgeThreshold;if(dodging)acceleration=StandingDuelAcceleration(p,3+Skill(p,"acceleration")*.055f);else acceleration=PaceAcceleration(p,carrier,acceleration);
-            if(p.velocity.Length>1&&Point.Dot(p.velocity.Normalized,desired.Normalized)<.2f)acceleration*=1.25f;
+            if(p.velocity.Length>1&&Point.Dot(p.velocity.Normalized,desired.Normalized)<.2f&&p.action!="tackle")acceleration*=1.25f; // le freinage du tacle est déjà fixé : majoré, il dépassait 16 m/s² (saut de vitesse)
             var protectedKeeper=KeeperBodyInHands();
             if(protectedKeeper!=null&&p!=protectedKeeper&&(p.action=="run"||p.action=="idle")){var around=KeeperBodySafeVelocity(p,protectedKeeper,desired,maxSpeed);if((around-desired).Length>DodgeThreshold)dodging=true;desired=around;} // contourner le gardien qui tient le ballon : même accélération qu'un évitement
             if(motion)acceleration=MotionAcceleration(p,acceleration,dodging);
