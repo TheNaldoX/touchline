@@ -1,0 +1,4 @@
+# 1 tests en échec
+## Touchline.Tests.JockeyTests.CarrierIsNotShadowedAtArmsLengthAwayFromGoal
+  msg: porteur avec un adversaire a moins de 2 m : 1001 / 2483 Expected: less than 0.389999986f But was: 0.40314135f
+  at: at Touchline.Tests.JockeyTests.CarrierIsNotShadowedAtArmsLengthAwayFromGoal () [0x00243] @EditMode/JockeyTests.cs:39
