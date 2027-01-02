@@ -565,7 +565,7 @@ namespace Touchline
             const float personalReach=.60f; // metres: wider recorded swing; leg IK still enforces anatomical reach.
             var correction=Vector3.ClampMagnitude(ball-(strike||general?BootContactPosition(rigLeft):InsideFootContactPosition(rigLeft)),personal||general?personalReach:maxCorrection);
             var rotation=foot.rotation;
-            SolveLegInPlane(rigLeft?"L":"R",foot.position+correction*weight);
+            SolveLegInPlane(rigLeft?"L":"R",foot.position+correction*weight,weight);
             foot.rotation=rotation;
         }
         static bool PersonalStrike(string clip)=>clip==CapturedPowerKick||clip==CapturedPlacedKick||clip==CapturedDrivenKick;
