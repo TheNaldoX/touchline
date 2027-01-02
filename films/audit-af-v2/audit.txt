@@ -1,0 +1,421 @@
+Audit d'affichage : 176-160 graine 731, horloge atteinte 5400 s, 162000 images, 11 min, score 0-5, mecanim True, marche True
+variations de vitesse affichées par joueur (90 min) : 15
+
+Anomalies
+cout CPU par image, sans rendu (Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz) : RenderFrame 3.63 ms · simulation 0.06 · poses 2.95 · camera 0.03 · atmosphere 0.06 · noms+ui 0.00 · graphe 1.78 (graphe inclus dans poses)
+  à-coup articulaire en transition (> 1500 °/s par image) : 254
+    t=88.9 joueur 7 run//press idle > run upperleg01.R 1677 °/s
+    t=88.9 joueur 7 run//press idle > run upperleg01.R 1690 °/s
+    t=91.1 joueur 1 header/clearance/support run > Header upperleg01.L 1504 °/s
+    t=92.0 joueur 3 control/control-chest/carry run > Header Soccerball (1) upperleg01.R 2001 °/s
+    t=98.5 joueur 0 run/control-foot/keeper control > run upperleg01.R 2093 °/s
+    t=98.5 joueur 0 run/control-foot/keeper control > run upperleg01.R 1612 °/s
+    t=98.5 joueur 0 run/control-foot/keeper control > run upperleg01.R 1791 °/s
+    t=98.6 joueur 0 run/control-foot/keeper control > run upperleg01.R 1709 °/s
+  joueur lent, deux pieds en l'air : 84
+    t=29.7 joueur 21 run//support 0.23 m
+    t=98.4 joueur 2 run//support 0.23 m
+    t=98.5 joueur 2 run//support 0.23 m
+    t=99.6 joueur 6 run/pass/support 0.22 m
+    t=152.0 joueur 13 run//support 0.22 m
+    t=152.0 joueur 13 run//support 0.23 m
+    t=152.1 joueur 13 run//support 0.22 m
+    t=204.8 joueur 6 run/pass/mark 0.22 m
+  ballon téléporté à l'écran sur throw-in : 26
+    t=8.0 3.1 m, type none, phase précédente throw-in
+    t=339.7 2.1 m, type none, phase précédente throw-in
+    t=383.0 3.1 m, type none, phase précédente throw-in
+    t=406.6 3.5 m, type none, phase précédente throw-in
+    t=705.6 2.7 m, type none, phase précédente throw-in
+    t=1087.3 2.8 m, type none, phase précédente throw-in
+    t=1113.2 3.0 m, type none, phase précédente throw-in
+    t=1206.2 3.0 m, type none, phase précédente throw-in
+  ballon téléporté à l'écran sur corner : 19
+    t=260.7 25.9 m, type none, phase précédente corner
+    t=972.4 15.5 m, type none, phase précédente corner
+    t=2047.6 26.3 m, type none, phase précédente corner
+    t=2086.0 23.8 m, type none, phase précédente corner
+    t=2862.8 24.8 m, type none, phase précédente corner
+    t=2901.0 25.8 m, type none, phase précédente corner
+    t=2938.9 25.0 m, type none, phase précédente corner
+    t=2977.0 22.0 m, type none, phase précédente corner
+  ballon téléporté à l'écran sur goal-kick : 14
+    t=547.3 10.8 m, type none, phase précédente goal-kick
+    t=735.6 14.1 m, type none, phase précédente goal-kick
+    t=886.3 31.3 m, type none, phase précédente goal-kick
+    t=918.6 12.8 m, type none, phase précédente goal-kick
+    t=1345.8 31.2 m, type none, phase précédente goal-kick
+    t=1632.4 17.7 m, type none, phase précédente goal-kick
+    t=1665.5 12.6 m, type none, phase précédente goal-kick
+    t=1832.4 12.5 m, type none, phase précédente goal-kick
+  contrôle du pied : pied côté ballon déplacé de plus de 0.5 m en une image : 10
+    t=42.4 joueur 1 control/control-foot/carry 0.55 m
+    t=583.1 joueur 21 control/control-foot/carry 0.53 m
+    t=764.3 joueur 13 control/control-foot/carry 0.55 m
+    t=947.4 joueur 2 control/control-foot/carry 0.50 m
+    t=1393.2 joueur 17 control/control-foot/carry 0.51 m
+    t=2142.4 joueur 16 control/control-foot/loose-ball 0.53 m
+    t=2189.6 joueur 2 control/control-foot/support 0.57 m
+    t=2421.7 joueur 10 control/control-foot/press 0.50 m
+  joueur téléporté à l'écran : 9
+    t=2700.0 joueur 1 run/pass/support 29 m/s phase play
+    t=2700.0 joueur 2 run/clearance/support 35 m/s phase play
+    t=2700.0 joueur 4 run//support 16 m/s phase play
+    t=2700.0 joueur 5 run/pass/support 17 m/s phase play
+    t=2700.0 joueur 8 run/pass/support 30 m/s phase play
+    t=2700.0 joueur 18 run/pass/cover 29 m/s phase play
+    t=2700.0 joueur 19 run/pass/shape 27 m/s phase play
+    t=2700.0 joueur 17 idle/pass/mark 25 m/s phase kickoff
+  ballon téléporté à l'écran sur kickoff : 5
+    t=1065.9 54.2 m, type none, phase précédente goal
+    t=1296.2 54.3 m, type none, phase précédente goal
+    t=1598.4 53.7 m, type none, phase précédente goal
+    t=3796.0 54.3 m, type none, phase précédente goal
+    t=5026.8 54.3 m, type none, phase précédente goal
+  rotation plus rapide que 620 °/s : 5
+    t=2700.0 joueur 3 run/pass/support 2200 °/s
+    t=2700.0 joueur 6 run/pass/support 625 °/s
+    t=2700.0 joueur 12 run/pass/shape 1164 °/s
+    t=2700.0 joueur 16 run/pass/mark 1432 °/s
+    t=2700.0 joueur 20 run/pass/press 5324 °/s
+  ballon frappé sans contact visible (cross) : 3
+    t=2082.5 joueur 20 kick/cross/near-post 0.34 m cross, ballon local (0.41, 0.11, -0.13), pied local (0.04, 0.41, -0.01), vitesse 0.0, clip Chip (miroir)
+    t=2121.1 joueur 19 kick/cross/support 0.35 m cross, ballon local (-0.39, 0.11, -0.15), pied local (-0.02, 0.41, -0.01), vitesse 0.0, clip Chip
+    t=2897.7 joueur 19 kick/cross/support 0.35 m cross, ballon local (-0.40, 0.11, -0.11), pied local (-0.03, 0.41, 0.01), vitesse 0.0, clip Chip
+  ballon téléporté à l'écran sur free-kick : 2
+    t=817.2 2.3 m, type none, phase précédente play
+    t=4754.0 3.5 m, type none, phase précédente play
+  ballon frappé sans contact visible (shot) : 1
+    t=2587.2 joueur 20 kick/shot/run-behind 0.32 m shot, ballon local (0.16, 0.11, -0.21), pied local (0.03, 0.12, -0.06), vitesse 0.5, clip Shot Instep C (miroir)
+  ballon téléporté à l'écran sur penalty : 1
+    t=4936.0 2.9 m, type none, phase précédente play
+
+Mesures
+  à-coup articulaire (°/s par image), hors transition : moyenne 154.64 · médiane 118.97 · p95 410.55 · max 5093.72 (n=1629599)
+  à-coup articulaire (°/s par image), hors transition block : moyenne 128.73 · médiane 103.63 · p95 313.52 · max 471.39 (n=90)
+  à-coup articulaire (°/s par image), hors transition Chip : moyenne 366.67 · médiane 239.16 · p95 1117.99 · max 1412.33 (n=774)
+  à-coup articulaire (°/s par image), hors transition control : moyenne 287.54 · médiane 200.12 · p95 850.17 · max 1515.69 (n=621)
+  à-coup articulaire (°/s par image), hors transition Goalkeeper Catch : moyenne 128.84 · médiane 60.68 · p95 509.82 · max 1950.10 (n=129)
+  à-coup articulaire (°/s par image), hors transition Goalkeeper Diving Save : moyenne 361.36 · médiane 151.57 · p95 1708.77 · max 3489.58 (n=111)
+  à-coup articulaire (°/s par image), hors transition Goalkeeper Overhand Throw : moyenne 671.32 · médiane 396.18 · p95 1942.73 · max 3081.38 (n=21)
+  à-coup articulaire (°/s par image), hors transition Header : moyenne 141.04 · médiane 60.24 · p95 514.30 · max 1302.94 (n=237)
+  à-coup articulaire (°/s par image), hors transition Header Soccerball (1) : moyenne 62.09 · médiane 55.33 · p95 126.96 · max 187.21 (n=84)
+  à-coup articulaire (°/s par image), hors transition idle : moyenne 49.78 · médiane 14.93 · p95 184.34 · max 2188.21 (n=115431)
+  à-coup articulaire (°/s par image), hors transition keeper-hold : moyenne 54.61 · médiane 46.44 · p95 194.29 · max 240.02 (n=57)
+  à-coup articulaire (°/s par image), hors transition keeper-rise : moyenne 75.23 · médiane 21.68 · p95 384.19 · max 384.19 (n=18)
+  à-coup articulaire (°/s par image), hors transition Kick Soccerball : moyenne 128.68 · médiane 76.15 · p95 333.35 · max 555.65 (n=90)
+  à-coup articulaire (°/s par image), hors transition Kick Soccerball (1) : moyenne 104.98 · médiane 70.52 · p95 392.21 · max 477.92 (n=57)
+  à-coup articulaire (°/s par image), hors transition Kneeing Soccerball : moyenne 69.05 · médiane 60.36 · p95 138.37 · max 249.60 (n=84)
+  à-coup articulaire (°/s par image), hors transition Kneeing Soccerball (1) : moyenne 92.24 · médiane 76.94 · p95 237.43 · max 474.60 (n=102)
+  à-coup articulaire (°/s par image), hors transition miscontrol : moyenne 109.23 · médiane 77.91 · p95 298.73 · max 747.50 (n=171)
+  à-coup articulaire (°/s par image), hors transition Pass Jog : moyenne 363.87 · médiane 289.09 · p95 884.36 · max 1499.29 (n=1368)
+  à-coup articulaire (°/s par image), hors transition place-ball : moyenne 26.93 · médiane 19.89 · p95 70.71 · max 80.88 (n=36)
+  à-coup articulaire (°/s par image), hors transition prepare-kick : moyenne 150.24 · médiane 93.97 · p95 446.62 · max 2048.04 (n=9996)
+  à-coup articulaire (°/s par image), hors transition Receive Soccerball : moyenne 158.10 · médiane 119.56 · p95 372.77 · max 559.87 (n=150)
+  à-coup articulaire (°/s par image), hors transition run : moyenne 160.94 · médiane 125.54 · p95 413.51 · max 5015.46 (n=1482021)
+  à-coup articulaire (°/s par image), hors transition Run Turn 90 : moyenne 261.76 · médiane 176.80 · p95 742.03 · max 4128.91 (n=3898)
+  à-coup articulaire (°/s par image), hors transition Shot Instep A : moyenne 131.38 · médiane 118.66 · p95 227.98 · max 299.13 (n=24)
+  à-coup articulaire (°/s par image), hors transition Shot Instep C : moyenne 237.97 · médiane 190.25 · p95 599.68 · max 599.68 (n=12)
+  à-coup articulaire (°/s par image), hors transition Shot Instep E : moyenne 163.96 · médiane 115.19 · p95 458.95 · max 458.95 (n=12)
+  à-coup articulaire (°/s par image), hors transition Soccer Pass : moyenne 271.78 · médiane 244.14 · p95 543.36 · max 1714.52 (n=9693)
+  à-coup articulaire (°/s par image), hors transition Soccer Tackle : moyenne 561.07 · médiane 194.93 · p95 2817.94 · max 4074.95 (n=933)
+  à-coup articulaire (°/s par image), hors transition Soccer Trip : moyenne 330.53 · médiane 321.29 · p95 936.98 · max 936.98 (n=18)
+  à-coup articulaire (°/s par image), hors transition Standing Up : moyenne 234.67 · médiane 68.42 · p95 1329.95 · max 1333.52 (n=21)
+  à-coup articulaire (°/s par image), hors transition Strike Forward Jog : moyenne 147.79 · médiane 118.12 · p95 361.62 · max 434.37 (n=60)
+  à-coup articulaire (°/s par image), hors transition tackle : moyenne 47.86 · médiane 47.28 · p95 89.70 · max 89.70 (n=9)
+  à-coup articulaire (°/s par image), hors transition Throw In : moyenne 320.75 · médiane 237.73 · p95 974.36 · max 1623.13 (n=1008)
+  à-coup articulaire (°/s par image), hors transition Turn 180 : moyenne 291.57 · médiane 154.10 · p95 705.09 · max 5093.72 (n=869)
+  à-coup articulaire (°/s par image), hors transition Turn 90 : moyenne 204.09 · médiane 128.21 · p95 676.31 · max 4384.42 (n=1394)
+  à-coup articulaire (°/s par image), toutes transitions : moyenne 143.67 · médiane 89.40 · p95 458.11 · max 5335.85 (n=167405)
+  à-coup articulaire (°/s par image), transition block > control : moyenne 308.94 · médiane 253.81 · p95 727.90 · max 831.08 (n=53)
+  à-coup articulaire (°/s par image), transition block > Receive Soccerball : moyenne 489.33 · médiane 530.76 · p95 530.76 · max 530.76 (n=2)
+  à-coup articulaire (°/s par image), transition block > run : moyenne 213.26 · médiane 185.98 · p95 492.93 · max 825.64 (n=118)
+  à-coup articulaire (°/s par image), transition block > Turn 90 : moyenne 251.12 · médiane 230.39 · p95 522.67 · max 522.67 (n=9)
+  à-coup articulaire (°/s par image), transition Chip > control : moyenne 237.26 · médiane 224.55 · p95 347.33 · max 347.33 (n=9)
+  à-coup articulaire (°/s par image), transition Chip > idle : moyenne 271.50 · médiane 199.41 · p95 733.12 · max 1094.78 (n=276)
+  à-coup articulaire (°/s par image), transition Chip > Receive Soccerball : moyenne 468.76 · médiane 390.12 · p95 851.49 · max 851.49 (n=7)
+  à-coup articulaire (°/s par image), transition Chip > run : moyenne 212.94 · médiane 221.75 · p95 328.50 · max 328.50 (n=18)
+  à-coup articulaire (°/s par image), transition control > Chip : moyenne 517.88 · médiane 516.55 · p95 1036.15 · max 1036.15 (n=9)
+  à-coup articulaire (°/s par image), transition control > Pass Jog : moyenne 313.58 · médiane 248.56 · p95 857.02 · max 1745.45 (n=234)
+  à-coup articulaire (°/s par image), transition control > prepare-kick : moyenne 293.82 · médiane 186.13 · p95 976.89 · max 2536.75 (n=360)
+  à-coup articulaire (°/s par image), transition control > Receive Soccerball : moyenne 330.46 · médiane 283.21 · p95 761.30 · max 1953.71 (n=2399)
+  à-coup articulaire (°/s par image), transition control > run : moyenne 261.84 · médiane 186.33 · p95 762.91 · max 2164.30 (n=3519)
+  à-coup articulaire (°/s par image), transition control > Soccer Pass : moyenne 385.22 · médiane 318.21 · p95 889.28 · max 2191.38 (n=333)
+  à-coup articulaire (°/s par image), transition Fallen Idle > Standing Up : moyenne 317.68 · médiane 200.49 · p95 953.13 · max 953.13 (n=9)
+  à-coup articulaire (°/s par image), transition Goalkeeper Catch > keeper-hold : moyenne 119.91 · médiane 44.29 · p95 644.06 · max 644.18 (n=36)
+  à-coup articulaire (°/s par image), transition Goalkeeper Diving Save > idle : moyenne 1448.36 · médiane 1938.42 · p95 2292.18 · max 2292.18 (n=6)
+  à-coup articulaire (°/s par image), transition Goalkeeper Overhand Throw > idle : moyenne 130.13 · médiane 126.07 · p95 228.84 · max 228.84 (n=3)
+  à-coup articulaire (°/s par image), transition Header > idle : moyenne 181.27 · médiane 152.72 · p95 349.37 · max 661.01 (n=84)
+  à-coup articulaire (°/s par image), transition Header > Turn 90 : moyenne 245.79 · médiane 234.05 · p95 522.80 · max 522.80 (n=9)
+  à-coup articulaire (°/s par image), transition Header Soccerball (1) > idle : moyenne 141.40 · médiane 126.04 · p95 245.79 · max 245.79 (n=3)
+  à-coup articulaire (°/s par image), transition Header Soccerball (1) > prepare-kick : moyenne 93.42 · médiane 90.20 · p95 227.16 · max 227.16 (n=9)
+  à-coup articulaire (°/s par image), transition Header Soccerball (1) > run : moyenne 150.77 · médiane 140.66 · p95 300.51 · max 300.51 (n=18)
+  à-coup articulaire (°/s par image), transition idle > Chip : moyenne 535.35 · médiane 497.58 · p95 1027.40 · max 1274.63 (n=171)
+  à-coup articulaire (°/s par image), transition idle > Header : moyenne 278.18 · médiane 174.86 · p95 636.42 · max 675.82 (n=45)
+  à-coup articulaire (°/s par image), transition idle > Kick Soccerball : moyenne 381.85 · médiane 427.66 · p95 581.26 · max 581.26 (n=9)
+  à-coup articulaire (°/s par image), transition idle > Kick Soccerball (1) : moyenne 339.11 · médiane 349.71 · p95 582.50 · max 582.50 (n=18)
+  à-coup articulaire (°/s par image), transition idle > Kneeing Soccerball : moyenne 327.55 · médiane 221.59 · p95 851.85 · max 864.56 (n=27)
+  à-coup articulaire (°/s par image), transition idle > Kneeing Soccerball (1) : moyenne 428.04 · médiane 157.71 · p95 1439.05 · max 1581.03 (n=27)
+  à-coup articulaire (°/s par image), transition idle > miscontrol : moyenne 135.16 · médiane 110.68 · p95 432.25 · max 432.25 (n=18)
+  à-coup articulaire (°/s par image), transition idle > prepare-kick : moyenne 182.68 · médiane 111.54 · p95 880.35 · max 1102.81 (n=36)
+  à-coup articulaire (°/s par image), transition idle > Receive Soccerball : moyenne 341.09 · médiane 289.48 · p95 796.01 · max 1197.25 (n=340)
+  à-coup articulaire (°/s par image), transition idle > run : moyenne 93.00 · médiane 72.98 · p95 235.49 · max 4412.60 (n=77611)
+  à-coup articulaire (°/s par image), transition idle > Soccer Pass : moyenne 466.33 · médiane 348.84 · p95 1081.33 · max 1301.93 (n=423)
+  à-coup articulaire (°/s par image), transition idle > tackle : moyenne 393.03 · médiane 447.48 · p95 682.40 · max 682.40 (n=3)
+  à-coup articulaire (°/s par image), transition idle > Turn 180 : moyenne 180.11 · médiane 136.30 · p95 712.20 · max 1000.05 (n=177)
+  à-coup articulaire (°/s par image), transition idle > Turn 90 : moyenne 255.12 · médiane 185.49 · p95 540.30 · max 874.04 (n=420)
+  à-coup articulaire (°/s par image), transition keeper-hold > Goalkeeper Overhand Throw : moyenne 692.72 · médiane 754.48 · p95 1241.98 · max 1241.98 (n=9)
+  à-coup articulaire (°/s par image), transition keeper-hold > place-ball : moyenne 86.33 · médiane 66.89 · p95 189.85 · max 195.75 (n=27)
+  à-coup articulaire (°/s par image), transition keeper-rise > prepare-kick : moyenne 315.84 · médiane 180.95 · p95 741.45 · max 741.45 (n=9)
+  à-coup articulaire (°/s par image), transition keeper-rise > Soccer Pass : moyenne 301.68 · médiane 280.94 · p95 579.99 · max 579.99 (n=18)
+  à-coup articulaire (°/s par image), transition Kick Soccerball (1) > idle : moyenne 178.62 · médiane 176.75 · p95 424.29 · max 424.29 (n=12)
+  à-coup articulaire (°/s par image), transition Kick Soccerball > idle : moyenne 104.82 · médiane 87.28 · p95 297.12 · max 297.12 (n=15)
+  à-coup articulaire (°/s par image), transition Kick Soccerball > Receive Soccerball : moyenne 182.14 · médiane 97.49 · p95 521.60 · max 521.60 (n=9)
+  à-coup articulaire (°/s par image), transition Kneeing Soccerball (1) > idle : moyenne 269.03 · médiane 118.02 · p95 656.13 · max 675.87 (n=30)
+  à-coup articulaire (°/s par image), transition Kneeing Soccerball (1) > run : moyenne 218.16 · médiane 110.54 · p95 642.14 · max 756.33 (n=87)
+  à-coup articulaire (°/s par image), transition Kneeing Soccerball (1) > Soccer Pass : moyenne 284.87 · médiane 241.66 · p95 637.23 · max 637.23 (n=9)
+  à-coup articulaire (°/s par image), transition Kneeing Soccerball > run : moyenne 186.26 · médiane 102.54 · p95 507.84 · max 587.86 (n=108)
+  à-coup articulaire (°/s par image), transition miscontrol > control : moyenne 188.72 · médiane 152.21 · p95 416.50 · max 614.21 (n=46)
+  à-coup articulaire (°/s par image), transition miscontrol > Receive Soccerball : moyenne 281.74 · médiane 233.85 · p95 885.97 · max 1061.44 (n=79)
+  à-coup articulaire (°/s par image), transition miscontrol > run : moyenne 128.40 · médiane 113.43 · p95 446.26 · max 446.26 (n=18)
+  à-coup articulaire (°/s par image), transition miscontrol > Soccer Pass : moyenne 436.18 · médiane 285.56 · p95 1058.21 · max 1058.21 (n=9)
+  à-coup articulaire (°/s par image), transition Pass Jog > idle : moyenne 308.41 · médiane 134.08 · p95 1219.13 · max 1588.38 (n=651)
+  à-coup articulaire (°/s par image), transition place-ball > keeper-rise : moyenne 30.62 · médiane 27.81 · p95 78.91 · max 82.67 (n=27)
+  à-coup articulaire (°/s par image), transition prepare-kick > Chip : moyenne 614.58 · médiane 498.09 · p95 1391.10 · max 1694.58 (n=279)
+  à-coup articulaire (°/s par image), transition prepare-kick > idle : moyenne 186.03 · médiane 128.90 · p95 650.57 · max 1207.79 (n=114)
+  à-coup articulaire (°/s par image), transition prepare-kick > Kick Soccerball : moyenne 325.95 · médiane 257.60 · p95 786.71 · max 947.14 (n=81)
+  à-coup articulaire (°/s par image), transition prepare-kick > Kick Soccerball (1) : moyenne 348.73 · médiane 306.31 · p95 917.36 · max 917.36 (n=18)
+  à-coup articulaire (°/s par image), transition prepare-kick > Pass Jog : moyenne 281.91 · médiane 201.67 · p95 637.57 · max 764.02 (n=27)
+  à-coup articulaire (°/s par image), transition prepare-kick > run : moyenne 154.42 · médiane 112.50 · p95 375.00 · max 1312.57 (n=340)
+  à-coup articulaire (°/s par image), transition prepare-kick > Shot Instep A : moyenne 346.93 · médiane 378.82 · p95 608.71 · max 608.71 (n=9)
+  à-coup articulaire (°/s par image), transition prepare-kick > Soccer Pass : moyenne 419.56 · médiane 374.32 · p95 850.86 · max 1579.77 (n=3330)
+  à-coup articulaire (°/s par image), transition Receive Soccerball > Chip : moyenne 516.28 · médiane 530.86 · p95 1041.58 · max 1041.58 (n=18)
+  à-coup articulaire (°/s par image), transition Receive Soccerball > control : moyenne 260.11 · médiane 216.93 · p95 593.04 · max 1486.95 (n=967)
+  à-coup articulaire (°/s par image), transition Receive Soccerball > idle : moyenne 265.21 · médiane 200.09 · p95 645.13 · max 920.42 (n=78)
+  à-coup articulaire (°/s par image), transition Receive Soccerball > Kick Soccerball : moyenne 583.43 · médiane 230.44 · p95 1919.35 · max 1919.35 (n=9)
+  à-coup articulaire (°/s par image), transition Receive Soccerball > Kick Soccerball (1) : moyenne 481.01 · médiane 195.91 · p95 1618.39 · max 1618.39 (n=9)
+  à-coup articulaire (°/s par image), transition Receive Soccerball > prepare-kick : moyenne 245.14 · médiane 144.44 · p95 796.41 · max 2467.68 (n=648)
+  à-coup articulaire (°/s par image), transition Receive Soccerball > run : moyenne 174.59 · médiane 140.92 · p95 414.99 · max 1015.71 (n=1009)
+  à-coup articulaire (°/s par image), transition Receive Soccerball > Soccer Pass : moyenne 315.45 · médiane 261.30 · p95 742.29 · max 2416.54 (n=1341)
+  à-coup articulaire (°/s par image), transition run > block : moyenne 502.08 · médiane 231.06 · p95 1964.22 · max 3424.99 (n=117)
+  à-coup articulaire (°/s par image), transition run > Chip : moyenne 508.53 · médiane 441.30 · p95 945.51 · max 1669.47 (n=117)
+  à-coup articulaire (°/s par image), transition run > control : moyenne 309.82 · médiane 246.35 · p95 779.75 · max 1884.17 (n=3831)
+  à-coup articulaire (°/s par image), transition run > Goalkeeper Catch : moyenne 517.35 · médiane 209.00 · p95 2015.53 · max 2099.40 (n=36)
+  à-coup articulaire (°/s par image), transition run > Goalkeeper Diving Save : moyenne 895.62 · médiane 703.35 · p95 2263.79 · max 3624.20 (n=48)
+  à-coup articulaire (°/s par image), transition run > Header : moyenne 340.76 · médiane 276.39 · p95 773.73 · max 2365.09 (n=139)
+  à-coup articulaire (°/s par image), transition run > Header Soccerball (1) : moyenne 381.16 · médiane 260.61 · p95 1132.65 · max 2001.04 (n=63)
+  à-coup articulaire (°/s par image), transition run > idle : moyenne 91.06 · médiane 66.39 · p95 240.10 · max 2097.96 (n=44700)
+  à-coup articulaire (°/s par image), transition run > Kneeing Soccerball : moyenne 448.39 · médiane 233.99 · p95 1689.71 · max 3099.06 (n=99)
+  à-coup articulaire (°/s par image), transition run > Kneeing Soccerball (1) : moyenne 353.30 · médiane 183.96 · p95 1196.15 · max 1982.45 (n=126)
+  à-coup articulaire (°/s par image), transition run > miscontrol : moyenne 138.57 · médiane 106.74 · p95 313.31 · max 719.35 (n=243)
+  à-coup articulaire (°/s par image), transition run > Pass Jog : moyenne 290.16 · médiane 244.14 · p95 672.12 · max 1454.19 (n=765)
+  à-coup articulaire (°/s par image), transition run > prepare-kick : moyenne 221.00 · médiane 165.69 · p95 565.86 · max 2714.07 (n=3309)
+  à-coup articulaire (°/s par image), transition run > Receive Soccerball : moyenne 318.90 · médiane 279.88 · p95 738.26 · max 1409.41 (n=467)
+  à-coup articulaire (°/s par image), transition run > Run Turn 90 : moyenne 287.42 · médiane 209.45 · p95 761.20 · max 1404.50 (n=1814)
+  à-coup articulaire (°/s par image), transition run > Shot Instep A : moyenne 296.76 · médiane 177.16 · p95 832.37 · max 832.37 (n=9)
+  à-coup articulaire (°/s par image), transition run > Shot Instep C : moyenne 217.20 · médiane 168.91 · p95 395.43 · max 395.43 (n=9)
+  à-coup articulaire (°/s par image), transition run > Shot Instep E : moyenne 444.78 · médiane 408.00 · p95 817.09 · max 817.09 (n=9)
+  à-coup articulaire (°/s par image), transition run > Soccer Pass : moyenne 360.93 · médiane 308.65 · p95 801.82 · max 2339.84 (n=1773)
+  à-coup articulaire (°/s par image), transition run > Soccer Tackle : moyenne 302.05 · médiane 337.30 · p95 673.34 · max 906.88 (n=207)
+  à-coup articulaire (°/s par image), transition run > Soccer Trip : moyenne 462.56 · médiane 435.60 · p95 907.11 · max 907.11 (n=12)
+  à-coup articulaire (°/s par image), transition run > Strike Forward Jog : moyenne 638.30 · médiane 627.23 · p95 1022.33 · max 1111.88 (n=45)
+  à-coup articulaire (°/s par image), transition run > tackle : moyenne 533.18 · médiane 365.07 · p95 1665.54 · max 2605.93 (n=54)
+  à-coup articulaire (°/s par image), transition run > Throw In : moyenne 460.19 · médiane 283.31 · p95 1565.73 · max 1659.21 (n=378)
+  à-coup articulaire (°/s par image), transition run > Turn 180 : moyenne 229.76 · médiane 176.10 · p95 593.23 · max 1060.74 (n=387)
+  à-coup articulaire (°/s par image), transition run > Turn 90 : moyenne 284.08 · médiane 230.99 · p95 600.04 · max 2235.65 (n=2656)
+  à-coup articulaire (°/s par image), transition Run Turn 90 > block : moyenne 601.70 · médiane 167.17 · p95 2580.93 · max 2580.93 (n=18)
+  à-coup articulaire (°/s par image), transition Run Turn 90 > control : moyenne 629.34 · médiane 338.46 · p95 2061.23 · max 2476.44 (n=24)
+  à-coup articulaire (°/s par image), transition Run Turn 90 > idle : moyenne 512.34 · médiane 246.19 · p95 1120.14 · max 1120.14 (n=7)
+  à-coup articulaire (°/s par image), transition Run Turn 90 > run : moyenne 294.38 · médiane 204.46 · p95 701.11 · max 4900.53 (n=1499)
+  à-coup articulaire (°/s par image), transition Shot Instep A > idle : moyenne 158.96 · médiane 113.54 · p95 254.91 · max 254.91 (n=3)
+  à-coup articulaire (°/s par image), transition Shot Instep C > idle : moyenne 157.70 · médiane 146.79 · p95 197.68 · max 197.68 (n=3)
+  à-coup articulaire (°/s par image), transition Shot Instep E > idle : moyenne 408.10 · médiane 299.58 · p95 686.22 · max 686.22 (n=3)
+  à-coup articulaire (°/s par image), transition Soccer Pass > block : moyenne 253.00 · médiane 161.00 · p95 975.00 · max 1096.56 (n=30)
+  à-coup articulaire (°/s par image), transition Soccer Pass > idle : moyenne 122.51 · médiane 91.04 · p95 331.04 · max 918.08 (n=3906)
+  à-coup articulaire (°/s par image), transition Soccer Pass > Receive Soccerball : moyenne 289.31 · médiane 245.90 · p95 577.59 · max 752.96 (n=41)
+  à-coup articulaire (°/s par image), transition Soccer Pass > run : moyenne 146.20 · médiane 126.07 · p95 321.89 · max 600.70 (n=237)
+  à-coup articulaire (°/s par image), transition Soccer Pass > tackle : moyenne 1039.39 · médiane 1456.82 · p95 1601.79 · max 1601.79 (n=3)
+  à-coup articulaire (°/s par image), transition Soccer Pass > Turn 90 : moyenne 285.24 · médiane 254.84 · p95 547.87 · max 547.87 (n=9)
+  à-coup articulaire (°/s par image), transition Soccer Tackle > idle : moyenne 147.59 · médiane 101.59 · p95 340.55 · max 535.43 (n=45)
+  à-coup articulaire (°/s par image), transition Soccer Tackle > Turn 180 : moyenne 206.10 · médiane 113.10 · p95 921.24 · max 1297.44 (n=36)
+  à-coup articulaire (°/s par image), transition Soccer Tackle > Turn 90 : moyenne 286.12 · médiane 191.51 · p95 723.09 · max 1230.10 (n=63)
+  à-coup articulaire (°/s par image), transition Soccer Trip > Fallen Idle : moyenne 914.86 · médiane 183.68 · p95 3309.58 · max 3309.58 (n=9)
+  à-coup articulaire (°/s par image), transition Standing Up > idle : moyenne 237.58 · médiane 236.52 · p95 299.25 · max 299.25 (n=3)
+  à-coup articulaire (°/s par image), transition Strike Forward Jog > idle : moyenne 512.24 · médiane 569.37 · p95 787.80 · max 787.80 (n=3)
+  à-coup articulaire (°/s par image), transition Strike Forward Jog > run : moyenne 125.58 · médiane 128.73 · p95 267.67 · max 267.67 (n=12)
+  à-coup articulaire (°/s par image), transition tackle > control : moyenne 300.28 · médiane 232.76 · p95 737.31 · max 1508.54 (n=83)
+  à-coup articulaire (°/s par image), transition tackle > idle : moyenne 129.48 · médiane 142.65 · p95 168.62 · max 168.62 (n=3)
+  à-coup articulaire (°/s par image), transition tackle > Receive Soccerball : moyenne 336.71 · médiane 214.73 · p95 859.70 · max 1009.29 (n=24)
+  à-coup articulaire (°/s par image), transition Throw In > idle : moyenne 393.22 · médiane 289.03 · p95 923.32 · max 1082.93 (n=249)
+  à-coup articulaire (°/s par image), transition Turn 180 > idle : moyenne 90.64 · médiane 99.99 · p95 150.95 · max 150.95 (n=10)
+  à-coup articulaire (°/s par image), transition Turn 180 > run : moyenne 356.35 · médiane 229.32 · p95 835.10 · max 5335.85 (n=487)
+  à-coup articulaire (°/s par image), transition Turn 180 > Soccer Pass : moyenne 260.77 · médiane 206.86 · p95 583.81 · max 583.81 (n=9)
+  à-coup articulaire (°/s par image), transition Turn 90 > block : moyenne 387.49 · médiane 189.74 · p95 1226.70 · max 1226.70 (n=9)
+  à-coup articulaire (°/s par image), transition Turn 90 > control : moyenne 214.57 · médiane 214.57 · p95 214.57 · max 214.57 (n=1)
+  à-coup articulaire (°/s par image), transition Turn 90 > idle : moyenne 437.79 · médiane 104.05 · p95 4701.39 · max 5047.37 (n=30)
+  à-coup articulaire (°/s par image), transition Turn 90 > run : moyenne 201.14 · médiane 141.05 · p95 547.23 · max 4548.58 (n=2845)
+  arrêt : ballon au plus près du corps (m) : moyenne 0.10 · médiane 0.09 · p95 0.15 · max 0.15 (n=6)
+  ballon tenu : distance aux mains (m) : moyenne 0.14 · médiane 0.13 · p95 0.20 · max 0.35 (n=141)
+  contrôle en course, pied côté ballon, déplacement par image (m) : moyenne 0.16 · médiane 0.14 · p95 0.35 · max 0.57 (n=2778)
+  contrôle en course, pied opposé au ballon, glissement (m/s) : moyenne 1.32 · médiane 0.01 · p95 7.47 · max 14.01 (n=296)
+  contrôle lent, pied côté ballon, déplacement par image (m) : moyenne 0.12 · médiane 0.11 · p95 0.27 · max 0.55 (n=6375)
+  contrôle lent, pied opposé au ballon, glissement (m/s) : moyenne 0.22 · médiane 0.00 · p95 1.57 · max 8.27 (n=3116)
+  coup d'envoi : pivot restant du tireur quand il frappe (°) : moyenne 0.67 · médiane 0.08 · p95 2.10 · max 2.10 (n=7)
+  frappe : avance du ballon sur le point d'impact, première image après (m) : moyenne 0.43 · médiane 0.34 · p95 0.89 · max 1.62 (n=908)
+  frappe : avancée du pied vers le ballon, image 1 après le départ (m) : moyenne 0.10 · médiane 0.10 · p95 0.15 · max 0.41 (n=908)
+  frappe : avancée du pied vers le ballon, image 2 après le départ (m) : moyenne 0.23 · médiane 0.22 · p95 0.35 · max 0.97 (n=908)
+  frappe : avancée du pied vers le ballon, image 3 après le départ (m) : moyenne 0.34 · médiane 0.35 · p95 0.56 · max 1.17 (n=908)
+  frappe : pied au point d'impact, première image après l'impact (m) : moyenne 0.20 · médiane 0.11 · p95 0.58 · max 1.16 (n=908)
+  frappe : pied-ballon à la dernière image avant le départ (m) : moyenne 0.03 · médiane 0.02 · p95 0.10 · max 0.35 (n=908)
+  glissement, pied au sol (m/s) block : moyenne 1.63 · médiane 1.12 · p95 5.58 · max 13.58 (n=175)
+  glissement, pied au sol (m/s) claim : moyenne 0.29 · médiane 0.15 · p95 1.10 · max 1.10 (n=16)
+  glissement, pied au sol (m/s) control control-chest : moyenne 0.77 · médiane 0.49 · p95 1.97 · max 9.08 (n=233)
+  glissement, pied au sol (m/s) control control-foot : moyenne 1.00 · médiane 0.00 · p95 4.57 · max 14.01 (n=5444)
+  glissement, pied au sol (m/s) control control-thigh : moyenne 0.87 · médiane 0.69 · p95 2.34 · max 8.31 (n=366)
+  glissement, pied au sol (m/s) déplacement Celebration Arms Out Run : moyenne 0.05 · médiane 0.00 · p95 0.48 · max 1.16 (n=96)
+  glissement, pied au sol (m/s) déplacement Dejected Idle : moyenne 0.33 · médiane 0.00 · p95 2.08 · max 10.80 (n=1034)
+  glissement, pied au sol (m/s) déplacement pas chassés : moyenne 0.07 · médiane 0.00 · p95 0.37 · max 8.82 (n=212406)
+  glissement, pied au sol (m/s) déplacement Run Turn 90 : moyenne 0.26 · médiane 0.00 · p95 1.40 · max 5.10 (n=2230)
+  glissement, pied au sol (m/s) déplacement Turn 180 : moyenne 0.25 · médiane 0.00 · p95 1.73 · max 6.67 (n=1666)
+  glissement, pied au sol (m/s) déplacement Turn 90 : moyenne 0.38 · médiane 0.00 · p95 2.05 · max 7.84 (n=6116)
+  glissement, pied au sol (m/s) dive : moyenne 0.63 · médiane 0.10 · p95 3.15 · max 7.71 (n=397)
+  glissement, pied au sol (m/s) fall : moyenne 0.30 · médiane 0.00 · p95 2.93 · max 8.13 (n=417)
+  glissement, pied au sol (m/s) header : moyenne 0.14 · médiane 0.00 · p95 0.79 · max 4.95 (n=301)
+  glissement, pied au sol (m/s) idle : moyenne 0.05 · médiane 0.00 · p95 0.07 · max 9.83 (n=2632314)
+  glissement, pied au sol (m/s) keeper-hold : moyenne 0.08 · médiane 0.00 · p95 0.64 · max 3.51 (n=174)
+  glissement, pied au sol (m/s) keeper-rise : moyenne 0.00 · médiane 0.00 · p95 0.01 · max 0.02 (n=90)
+  glissement, pied au sol (m/s) keeper-throw : moyenne 0.42 · médiane 0.02 · p95 2.17 · max 2.17 (n=16)
+  glissement, pied au sol (m/s) kick : moyenne 0.19 · médiane 0.00 · p95 1.16 · max 19.59 (n=12528)
+  glissement, pied au sol (m/s) miscontrol : moyenne 0.11 · médiane 0.00 · p95 0.78 · max 3.86 (n=188)
+  glissement, pied au sol (m/s) place-ball : moyenne 0.01 · médiane 0.00 · p95 0.02 · max 1.16 (n=121)
+  glissement, pied au sol (m/s) prepare-kick : moyenne 0.31 · médiane 0.00 · p95 1.76 · max 14.93 (n=7270)
+  glissement, pied au sol (m/s) run : moyenne 0.10 · médiane 0.00 · p95 0.62 · max 17.64 (n=691011)
+  glissement, pied au sol (m/s) slide : moyenne 0.91 · médiane 0.46 · p95 3.55 · max 23.78 (n=1914)
+  glissement, pied au sol (m/s) tackle : moyenne 1.36 · médiane 0.65 · p95 4.86 · max 22.17 (n=2293)
+  glissement, pied au sol (m/s) throw : moyenne 0.83 · médiane 0.50 · p95 3.14 · max 5.19 (n=1076)
+  glissement, pied d'appui (m/s) block : moyenne 1.58 · médiane 1.12 · p95 4.66 · max 13.58 (n=117)
+  glissement, pied d'appui (m/s) claim : moyenne 0.37 · médiane 0.22 · p95 1.10 · max 1.10 (n=6)
+  glissement, pied d'appui (m/s) control control-chest : moyenne 0.64 · médiane 0.49 · p95 1.59 · max 2.14 (n=121)
+  glissement, pied d'appui (m/s) control control-foot : moyenne 0.73 · médiane 0.00 · p95 4.13 · max 11.85 (n=3286)
+  glissement, pied d'appui (m/s) control control-thigh : moyenne 0.66 · médiane 0.59 · p95 1.70 · max 2.63 (n=276)
+  glissement, pied d'appui (m/s) déplacement Celebration Arms Out Run : moyenne 0.03 · médiane 0.00 · p95 0.26 · max 0.81 (n=76)
+  glissement, pied d'appui (m/s) déplacement Dejected Idle : moyenne 0.08 · médiane 0.00 · p95 0.39 · max 6.11 (n=702)
+  glissement, pied d'appui (m/s) déplacement pas chassés : moyenne 0.04 · médiane 0.00 · p95 0.10 · max 6.90 (n=145936)
+  glissement, pied d'appui (m/s) déplacement Run Turn 90 : moyenne 0.20 · médiane 0.00 · p95 1.15 · max 5.10 (n=1943)
+  glissement, pied d'appui (m/s) déplacement Turn 180 : moyenne 0.03 · médiane 0.00 · p95 0.13 · max 2.17 (n=936)
+  glissement, pied d'appui (m/s) déplacement Turn 90 : moyenne 0.16 · médiane 0.00 · p95 1.32 · max 6.72 (n=4077)
+  glissement, pied d'appui (m/s) dive : moyenne 0.63 · médiane 0.12 · p95 2.92 · max 7.71 (n=265)
+  glissement, pied d'appui (m/s) fall : moyenne 0.35 · médiane 0.00 · p95 3.43 · max 8.13 (n=313)
+  glissement, pied d'appui (m/s) header : moyenne 0.05 · médiane 0.00 · p95 0.07 · max 4.95 (n=156)
+  glissement, pied d'appui (m/s) idle : moyenne 0.02 · médiane 0.00 · p95 0.02 · max 3.50 (n=1292133)
+  glissement, pied d'appui (m/s) keeper-hold : moyenne 0.01 · médiane 0.00 · p95 0.00 · max 0.89 (n=92)
+  glissement, pied d'appui (m/s) keeper-rise : moyenne 0.00 · médiane 0.00 · p95 0.01 · max 0.01 (n=45)
+  glissement, pied d'appui (m/s) keeper-throw : moyenne 0.31 · médiane 0.00 · p95 2.17 · max 2.17 (n=8)
+  glissement, pied d'appui (m/s) kick : moyenne 0.07 · médiane 0.00 · p95 0.15 · max 13.59 (n=9789)
+  glissement, pied d'appui (m/s) miscontrol : moyenne 0.06 · médiane 0.00 · p95 0.12 · max 2.55 (n=148)
+  glissement, pied d'appui (m/s) place-ball : moyenne 0.00 · médiane 0.00 · p95 0.01 · max 0.14 (n=62)
+  glissement, pied d'appui (m/s) prepare-kick : moyenne 0.25 · médiane 0.00 · p95 1.41 · max 12.44 (n=5535)
+  glissement, pied d'appui (m/s) run : moyenne 0.05 · médiane 0.00 · p95 0.10 · max 15.30 (n=499129)
+  glissement, pied d'appui (m/s) slide : moyenne 0.94 · médiane 0.66 · p95 2.50 · max 17.21 (n=979)
+  glissement, pied d'appui (m/s) tackle : moyenne 1.09 · médiane 0.40 · p95 4.12 · max 11.68 (n=1673)
+  glissement, pied d'appui (m/s) throw : moyenne 0.91 · médiane 0.50 · p95 3.30 · max 5.19 (n=718)
+  plongeon sans arrêt : ballon au plus près (m) : moyenne 0.31 · médiane 0.33 · p95 0.46 · max 0.46 (n=3)
+  rotation (°/s) block : moyenne 88.45 · médiane 75.00 · p95 237.23 · max 300.00 (n=264)
+  rotation (°/s) claim : moyenne 7.07 · médiane 0.00 · p95 56.45 · max 70.64 (n=48)
+  rotation (°/s) control : moyenne 72.81 · médiane 45.00 · p95 225.00 · max 300.00 (n=9768)
+  rotation (°/s) dive : moyenne 0.77 · médiane 0.00 · p95 0.00 · max 94.13 (n=516)
+  rotation (°/s) fall : moyenne 8.26 · médiane 0.00 · p95 74.07 · max 250.83 (n=528)
+  rotation (°/s) header : moyenne 51.34 · médiane 0.00 · p95 259.78 · max 325.35 (n=424)
+  rotation (°/s) idle : moyenne 2.47 · médiane 0.00 · p95 0.61 · max 360.00 (n=1484859)
+  rotation (°/s) keeper-hold : moyenne 67.25 · médiane 0.00 · p95 309.25 · max 350.14 (n=93)
+  rotation (°/s) keeper-rise : moyenne 0.00 · médiane 0.00 · p95 0.01 · max 0.01 (n=45)
+  rotation (°/s) keeper-throw : moyenne 2.28 · médiane 0.00 · p95 15.00 · max 39.42 (n=30)
+  rotation (°/s) kick : moyenne 36.50 · médiane 0.00 · p95 174.48 · max 360.00 (n=19008)
+  rotation (°/s) miscontrol : moyenne 109.19 · médiane 88.47 · p95 285.00 · max 300.00 (n=432)
+  rotation (°/s) place-ball : moyenne 0.00 · médiane 0.00 · p95 0.01 · max 0.01 (n=63)
+  rotation (°/s) prepare-kick : moyenne 129.89 · médiane 122.52 · p95 203.26 · max 360.00 (n=14367)
+  rotation (°/s) run : moyenne 44.07 · médiane 7.28 · p95 270.00 · max 5324.07 (n=2028507)
+  rotation (°/s) slide : moyenne 10.40 · médiane 0.00 · p95 83.64 · max 191.14 (n=1173)
+  rotation (°/s) tackle : moyenne 56.47 · médiane 45.00 · p95 120.00 · max 233.84 (n=2445)
+  rotation (°/s) throw : moyenne 1.52 · médiane 0.00 · p95 14.72 · max 63.03 (n=1386)
+
+Détail des à-coups articulaires de plus de 1500 °/s par image (lignes dans a-coups.txt)
+  en transition, image 1 après le changement de geste : 59
+  en transition, image 2 après le changement de geste : 64
+  en transition, image 3 après le changement de geste : 15
+  en transition, image 4 après le changement de geste : 16
+  en transition, image 5 après le changement de geste : 28
+  en transition, image 6 après le changement de geste : 17
+  en transition, image 7 après le changement de geste : 19
+  en transition, image 8 après le changement de geste : 19
+  en transition, image 9 après le changement de geste : 17
+  en transition, par geste : transition control > Pass Jog : 3
+  en transition, par geste : transition control > prepare-kick : 5
+  en transition, par geste : transition control > Receive Soccerball : 1
+  en transition, par geste : transition control > run : 16
+  en transition, par geste : transition control > Soccer Pass : 2
+  en transition, par geste : transition Goalkeeper Diving Save > idle : 4
+  en transition, par geste : transition idle > Kneeing Soccerball (1) : 1
+  en transition, par geste : transition idle > run : 13
+  en transition, par geste : transition Pass Jog > idle : 2
+  en transition, par geste : transition prepare-kick > Chip : 5
+  en transition, par geste : transition prepare-kick > Soccer Pass : 1
+  en transition, par geste : transition Receive Soccerball > Kick Soccerball : 2
+  en transition, par geste : transition Receive Soccerball > Kick Soccerball (1) : 2
+  en transition, par geste : transition Receive Soccerball > prepare-kick : 16
+  en transition, par geste : transition Receive Soccerball > Soccer Pass : 10
+  en transition, par geste : transition run > block : 10
+  en transition, par geste : transition run > Chip : 1
+  en transition, par geste : transition run > control : 8
+  en transition, par geste : transition run > Goalkeeper Catch : 4
+  en transition, par geste : transition run > Goalkeeper Diving Save : 7
+  en transition, par geste : transition run > Header : 4
+  en transition, par geste : transition run > Header Soccerball (1) : 2
+  en transition, par geste : transition run > idle : 19
+  en transition, par geste : transition run > Kneeing Soccerball : 8
+  en transition, par geste : transition run > Kneeing Soccerball (1) : 2
+  en transition, par geste : transition run > prepare-kick : 13
+  en transition, par geste : transition run > Soccer Pass : 5
+  en transition, par geste : transition run > tackle : 5
+  en transition, par geste : transition run > Throw In : 26
+  en transition, par geste : transition run > Turn 90 : 2
+  en transition, par geste : transition Run Turn 90 > block : 4
+  en transition, par geste : transition Run Turn 90 > control : 3
+  en transition, par geste : transition Run Turn 90 > run : 19
+  en transition, par geste : transition Soccer Pass > tackle : 1
+  en transition, par geste : transition Soccer Trip > Fallen Idle : 2
+  en transition, par geste : transition tackle > control : 1
+  en transition, par geste : transition Turn 180 > run : 12
+  en transition, par geste : transition Turn 90 > idle : 2
+  en transition, par geste : transition Turn 90 > run : 11
+  en transition, par os : spine02 : 14
+  en transition, par os : upperarm01.L : 22
+  en transition, par os : upperarm01.R : 10
+  en transition, par os : upperleg01.L : 100
+  en transition, par os : upperleg01.R : 108
+  en transition, par source : appuis et contacts du geste (MecanimRender) : 144
+  en transition, par source : couches suivantes (contexte, réception, conduite, mains, gardien) : 97
+  en transition, par source : mélange des clips (graphe) : 13
+  en transition, total : 254
+  hors transition, par geste : hors transition control : 1
+  hors transition, par geste : hors transition Goalkeeper Catch : 2
+  hors transition, par geste : hors transition Goalkeeper Diving Save : 7
+  hors transition, par geste : hors transition Goalkeeper Overhand Throw : 2
+  hors transition, par geste : hors transition idle : 13
+  hors transition, par geste : hors transition prepare-kick : 19
+  hors transition, par geste : hors transition run : 291
+  hors transition, par geste : hors transition Run Turn 90 : 48
+  hors transition, par geste : hors transition Soccer Pass : 4
+  hors transition, par geste : hors transition Soccer Tackle : 112
+  hors transition, par geste : hors transition Throw In : 7
+  hors transition, par geste : hors transition Turn 180 : 27
+  hors transition, par geste : hors transition Turn 90 : 3
+  hors transition, par os : spine02 : 21
+  hors transition, par os : upperarm01.L : 70
+  hors transition, par os : upperarm01.R : 90
+  hors transition, par os : upperleg01.L : 237
+  hors transition, par os : upperleg01.R : 118
+  hors transition, par source : appuis et contacts du geste (MecanimRender) : 184
+  hors transition, par source : couches suivantes (contexte, réception, conduite, mains, gardien) : 340
+  hors transition, par source : mélange des clips (graphe) : 12
+  hors transition, total : 536
