@@ -281,3 +281,22 @@ PR #417 a #422, empilees, a fusionner dans cet ordre (chacune contient les prece
 
 ## Recherche de remplacant (2026-12-28, Claude)
 - `feat/data-scout` : voir `docs/CENTRE_DONNEES.md`. Captures : film `ui-scout-N`. Constat non traite : `AnyPlayerStatHistory` additionne `playerStats` et l'archive IA pour les saisons passees du club dirige (matchs probablement comptes deux fois).
+
+## Groupe de clubs (2026-12-28, Claude)
+- `feat/finances-groupe` : Finances > Groupe. Règles `Core/FrontOffice/ClubGroup.cs`, écran `Runtime/ClubGroupUI.cs`, formules et équilibre mesuré dans `docs/FRONT_OFFICE.md` (Groupe de clubs). Branchements : `NewSeason` (bilan avant le fair-play, cession imposée après les montées), `ScheduleEurope`, `ReviewOutgoingLoanAppearances`, `FrontOfficeMonth`. Sans club détenu, aucun de ces branchements ne change un résultat.
+- Contrôle : `ClubGroupTests`, `tools/SeasonSim -- 5 <club> --manager --group`, film `ui-refonte-groupe-N` (`Editor/CiUiGroup.cs`).
+- Pièges : un libellé d'écriture positif commençant par « Rachat » est compté comme apport du propriétaire (`Account`) ; montants en arithmétique entière (un produit en `float` donnait 179 999 au lieu de 180 000 sous Unity). Non fait : rachats par les clubs de l'IA, groupe conservé quand le manager change de club.
+
+## Données de saison (2026-12-28, Claude)
+- `feat/data-saison` : Centre des données > Saison (Mérité, Projections, Blessures). Règles : `Core/DataCenter/SeasonOutlook.cs` ; écran : `Runtime/SeasonDataUI.cs` ; formules et limites : `docs/CENTRE_DONNEES.md` (Lot saison). Film `ui-saison-N` (`Editor/CiUiSeason.cs`).
+- Seuls ajouts hors lecture : `RecordDeservedSimulated` dans `SimulateFixture` (après le tirage, sans `Roll()`) et `RecordDeservedEngine` dans `RecordDataCenter`. `SeasonSim -- 1 176 --dump` identique avant et après.
+- Les constantes de récupération et d'usure (`Career.RestDayRecovery`, `EstimatedFitnessPerMinute`...) recopient `AdvanceDay` et `RecordMatch` ; le test `RecoveryConstantsMatchADayReallyAdvanced` casse si `AdvanceDay` change.
+
+## Données de match (2026-12-28, Claude)
+- `feat/data-match`, empilée sur `feat/data-recrutement` (#433). Après-match : vues Tirs, Passes, Chaleur, Momentum (`Runtime/MatchDataUI.cs`, `MatchChartElements.cs`) ; Équipe : réseau dessiné ; Adversaire : carte « Ce que disent les chiffres ». Règles : `Core/DataCenter/MatchInsights.cs`, `OpponentInsights.cs` ; formules et limites : `docs/CENTRE_DONNEES.md` (Lot match). Film `ui-datamatch-N` (`Editor/CiUiMatchData.cs`).
+- `MatchDataCapture.pressure` est le seul ajout à l'observateur (lecture seule) ; `tools/Calibration -- 100 1` identique avant et après.
+
+## Recrutement data (2026-12-28, Claude)
+- Centre des données > Marché : `Core/DataCenter/RecruitmentDesk.cs` (règles, lecture seule), `Runtime/MarketDataUI.cs`, formules dans `docs/CENTRE_DONNEES.md`. Joueurs similaires avec ressemblance et prix dans `ScoutUI.cs`. Film `ui-marche-N` (`Editor/CiUiMarket.cs`).
+- Limites : prix estimés par la règle de mise en liste (`TransferListRules.AskingPrice`), pas par une négociation ; la valeur marchande des joueurs du club dirigé ne bouge pas en cours de carrière, donc la vente conseillée ne projette que l'âge et le contrat ; besoins par ligne (quatre groupes), pas par poste précis.
+- `AnyPlayerStatHistory` : une ligne présente dans `playerStats` et dans l'archive n'est comptée qu'une fois (test `RecruitmentDeskTests`).

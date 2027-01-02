@@ -3,6 +3,11 @@
 Historique déplacé de `CHANGELOG.md` par `refactor/dette-4-archives` (aucune ligne supprimée). Ordre d'origine : lignes récentes d'abord, puis l'ancienne section « À venir », puis 0.41.
 
 ## Lignes déplacées depuis « Récent »
+- Rendu : soir, les rayons des projecteurs sont limités à un halo sous les lampes (plus de voiles ni de traits blancs devant la caméra) (#411).
+- Rendu : vignette 0,30 -> 0,16 (soir 0,20) et contraste +8 -> 0 (soir +2) : coins de l'image et bandes de tonte lisibles (#410).
+- Tribunes : luminance des sièges plafonnée, les spectateurs ressortent et un club blanc ne donne plus des dossiers presque blancs (#409).
+- Caméra : focale 40 -> 34 degrés en paysage, joueurs environ 19 % plus grands ; des joueurs en bord de champ peuvent sortir du cadre, le ballon y reste (#408).
+- Rendu : tache de contact réduite (0,7 -> 0,38 m) sous les joueurs dont l'ombre temps réel est dessinée, entière au-delà de la distance d'ombre (plus de halo sombre autour des pieds en plus de l'ombre).
 - Rendu : une dégradation de qualité qui n'accélère rien est annulée (résolution, MSAA, étalonnage et ombres rendus si les images restent lentes au cran 4 et que la pleine qualité ne coûte pas 20 % de plus) ; docs/PERFORMANCE.md, lot 5.
 - Match : un défenseur pressé ne dégage plus dos au jeu en un pas (il dégage de l'autre côté ou se retourne d'abord : dégagements à plus de 60 degrés du corps 10,3 -> 0,6 par match) ; tirs plafonnés à 40 m/s sur leur trajectoire réelle (ballon à plus de 45 m/s : 1,55 -> 0 par match).
 - Match : un joueur sans ballon freine ou contourne le corps qui est sur sa route au lieu de le percuter (chocs entre joueurs 843 -> 274 par match, sauts de vitesse 980 -> 402) ; docs/MATCH_TACTIQUE.md, lot 5.

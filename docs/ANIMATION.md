@@ -143,3 +143,40 @@ Demande : le moteur commence l'action `control` au contact, le geste du pied par
 
 Le pied bouge un peu plus tot, mais le geste de controle lui-meme ne change pas (memes chiffres a deux decimales) et deux anomalies augmentent. Retire. Piste pour un troisieme essai : les sauts de plus de 0,9 m en une image pendant le controle (max 1,06 m par rapport au corps) ne viennent pas du retard du geste ; il faut d'abord les tracer image par image (test EditMode filtre, `-f filter=…`) avant de changer le geste. Les deux commits restent dans l'historique de la branche.
 
+## A-coups articulaires et saut du pied au controle (feat/anim-fluide)
+Mesure : `audit.txt` compte les a-coups de plus de 1500 degres/s d'une image a la suivante (cuisses, bras, buste), en transition (0,3 s apres un changement de geste) et hors transition. L'audit detaille maintenant chaque a-coup (`a-coups.txt` : geste, os, image apres le changement, melangeur) et dit d'ou il vient grace a deux sondes de pose : sortie du graphe, fin de `MecanimRender`, pose finale. `clips.txt` lit quelques clips seuls sur le squelette du jeu ; `controle-sauts.txt` liste les images ou le pied cote ballon bouge de plus de 0,5 m pendant un controle.
+Temoin : un nom de film ou d'audit contenant `sans-fluide` coupe toutes les corrections (`PlayerView.FluidLayers`) ; `films/audit-af-fin-sans-fluide` redonne les chiffres d'avant a l'unite pres (578 / 2617 / 28).
+
+Causes trouvees (audit de base `films/audit-af-base`, 3195 a-coups par match dont 578 en transition) et correctifs :
+| Cause | A-coups par match | Correctif |
+|---|---:|---|
+| Bras du gardien qui trottine : `SolveArm` vers un point intermediaire replace le coude dans son plan par defaut des que le poids quitte zero | 579 + 59 au depart et a la fin d'un degagement | `SolveArmWeighted` : la cible entiere est resolue puis melangee a la pose (poids 1 : meme resultat) ; bras d'attente rendus et repris en 0,2 s |
+| « Sprint Turn » : importe en Humanoid, la cuisse gauche fait 300 degres en trois images au milieu du clip (3800 degres/s ; 870 dans le FBX, `tools/FbxCurves`) | 666 | le virage CMU « Run Turn 90 » sert a toute allure et des 40 degres |
+| Poids trot / course / sprint recalcules sur une vitesse qui saute (jusqu'a 2 m/s en une image) entre des boucles qui ne sont pas en phase | 543 | vitesse d'allure lissee (6 par seconde), la cadence de chaque boucle suit toujours la vitesse reelle |
+| Porteur lance : boucle de conduite (1,8 m/s) lue jusqu'a 2,6 fois plus vite, rattrapee par le verrou des pieds | 250 | au-dela de 2,4 a 3,6 m/s, foulee ordinaire ; le pied touche toujours le ballon |
+| Jambe de contact (passe longue, centre, controle, conduite, tacle debout) : `SolveLeg` sans plan de flexion donne ramene le genou « vers l'avant » a correction nulle | 127 (centres et longues balles), partie des controles | `SolveLegInPlane` : plan de flexion de la pose, meme cible pour le pied |
+| Touche : bras leves en 0,10 s, mains amenees vers un point intermediaire | 170 | entree du geste en 0,24 s, `SolveArmWeighted` |
+| Fondus de geste lineaires (vitesse qui change d'un coup aux deux bouts) | diffus | poids lisses (depart et arrivee a vitesse nulle) |
+
+Saut du pied au controle : les plus grands (0,6 a 0,95 m en une image par rapport au corps) venaient d'un tacle debout gagne : le controle commence pendant le retrait et la jambe tendue revenait d'un coup. Le pied repart maintenant de la ou il etait affiche et rejoint la pose en 0,2 s (`DuelHandback`).
+
+Resultats, meme match, meme graine, memes trajectoires (`films/audit-af-fin-sans-fluide` contre `films/audit-af-fin-sans-foulee`, score 0-5 dans les deux) :
+| Mesure (par match) | Avant | Apres |
+|---|---:|---:|
+| a-coups en transition, plus de 1500 degres/s | 578 | 306 |
+| a-coups hors transition, plus de 1500 degres/s | 2617 | 512 |
+| a-coup hors transition, moyenne / p95 (degres/s par image) | 181 / 491 | 155 / 411 |
+| a-coup toutes transitions, moyenne / p95 | 156 / 513 | 148 / 467 |
+| controle : pied cote ballon deplace de plus de 0,5 m en une image | 28 | 10 |
+| controle en course, pied cote ballon, p95 / max (m par image) | 0,37 / 0,81 | 0,35 / 0,57 |
+| controle a l'arret, pied cote ballon, p95 / max | 0,28 / 0,74 | 0,27 / 0,55 |
+| joueur lent, deux pieds en l'air | 113 | 83 |
+| glissement du pied au sol en course, p95 (m/s) ; pied d'appui | 0,64 ; 0,10 | 0,62 ; 0,10 |
+| frappe : pied-ballon a la derniere image avant le depart, p95 (m) | 0,10 | 0,09 |
+| controle en course, pied oppose au ballon, glissement moyenne / p95 (m/s, n=347 puis 295) | 0,86 / 4,85 | 1,32 / 7,47 |
+
+La derniere ligne se degrade : SUITE_CONDUITE
+
+Restent (818 par match) : glissade (« Soccer Tackle », 110, couche du contact au sol), appuis pendant « Run Turn 90 » (135 hors transition, 44 en sortie), verrou des pieds en course (93), pied du controle en course (les 10 sauts restants suivent la foulee : 0,25 a 0,45 m par rapport au corps, racine a 0,1 a 0,25 m par image), jambe au debut d'une touche (26). Non traites.
+Film scenarise : `film/proto-…fluide…` (scenarios conduite-rapide, acceleration, virage-sprint, touche, tacle-controle, gardien-trot dans `MecanimPrototypeFilm`), temoin `…sans-fluide…`. SUITE_FILM
+
