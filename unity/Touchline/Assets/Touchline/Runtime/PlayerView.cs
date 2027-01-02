@@ -344,6 +344,14 @@ namespace Touchline
             var solvedElbow=limb.lowerArm.rotation;
             limb.upperArm.rotation=Quaternion.Slerp(shoulder,limb.upperArm.rotation,weight);limb.lowerArm.rotation=Quaternion.Slerp(elbow,solvedElbow,weight);
         }
+        // Signal du bras (appel de balle, main levee) : le bras part du long du corps vers le haut. Melanger les rotations (SolveArmWeighted) prend le mauvais cote
+        // pres de 180 degres (main a 27 m/s, RequestBallAnimationTests) ; la main suit donc une droite et le plan du coude passe de la pose au plan demande avec le poids.
+        void SolveArmInPlane(string side,Vector3 target,float weight,Vector3 elbowPole)
+        {
+            if(!FluidLayers){SolveArm(side,target,elbowPole);return;}
+            var limb=Limb(side);var shoulder=limb.upperArm.position;var pose=Vector3.ProjectOnPlane(limb.lowerArm.position-shoulder,target-shoulder).normalized;
+            SolveArm(side,target,Vector3.Slerp(pose,Vector3.ProjectOnPlane(elbowPole,target-shoulder).normalized,Mathf.Clamp01(weight)));
+        }
         // Jambe amenee vers une cible en gardant le plan de flexion de la pose (genou ou il est deja) au lieu du plan « vers l'avant » par defaut :
         // a correction nulle la pose ne change pas, donc l'entree et la sortie d'un contact ne font plus sauter la cuisse. Le pied atteint la meme cible.
         // Le plan rejoint « vers l'avant » avec le poids du contact : tenu sur la pose jusqu'au bout, il suivait la foulee du sprint et la cuisse tournait pendant le controle.
