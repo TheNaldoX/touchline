@@ -50,6 +50,10 @@ namespace Touchline.Editor
                 // Transitions entre clips : variation de vitesse angulaire (°/s d'une image a la suivante) des cuisses, des bras et du buste, en orientation monde (ce que voit le spectateur ; le lacet du corps et celui du joueur se compensent pendant un virage).
                 // Une pose qui saute a un changement de geste donne un pic ; classe par transition (geste precedent > geste) pendant TransitionWindow, sinon « hors transition ».
                 var jointRotation=new Quaternion[22*JointBones.Length];var jointSpeed=new float[22*JointBones.Length];var jointKnown=new int[22];var transitionLeft=new int[22];var transitionKey=new string[22];var jointClip=new string[22];
+                // Detail des a-coups (observateur) : pose a la sortie du graphe (avant appuis et contacts) pour dire si le pic vient du melange des clips ou des couches suivantes.
+                var graphRotation=new Quaternion[22*JointBones.Length];var graphSpeed=new float[22*JointBones.Length];var joltLines=new List<string>();var joltBy=new SortedDictionary<string,int>();var controlLines=new List<string>();
+                void JoltCount(string joltKey){joltBy.TryGetValue(joltKey,out int joltN);joltBy[joltKey]=joltN+1;}
+                PlayerView.JointProbeBones=JointBones;
                 while(!m.finished&&watch.Elapsed.TotalMinutes<WallMinutes){
                     if(m.halfTime){sim.ResumeHalf();for(int k=0;k<22;k++)known[k]=false;ballKnown=false;}
                     arena.Paused=false;long cpuStart=System.Diagnostics.Stopwatch.GetTimestamp();arena.RenderFrame(Dt);frameCpuMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-cpuStart)*1000.0/System.Diagnostics.Stopwatch.Frequency;frames++;
@@ -68,7 +72,9 @@ namespace Touchline.Editor
                             // Contrôle du pied : l'appui est le pied le plus loin du ballon (l'autre accompagne le ballon).
                             if(gesture=="control control-foot"&&open){int plant=Vector3.Distance(left,ball)>Vector3.Distance(right,ball)?0:1;var now=plant==0?left:right;var old=lastFeet[k*2+plant];string pace=a.velocity.Length<1.5f?"lent":"en course";
                                 if(now.y<GroundedFoot&&old.y<GroundedFoot)Value("contrôle "+pace+", pied opposé au ballon, glissement (m/s)",Vector3.ProjectOnPlane(now-old,Vector3.up).magnitude/Dt);
-                                var toe=plant==0?right:left;var toeOld=lastFeet[k*2+1-plant];Value("contrôle "+pace+", pied côté ballon, déplacement par image (m)",Vector3.Distance(toe,toeOld));}
+                                var toe=plant==0?right:left;var toeOld=lastFeet[k*2+1-plant];Value("contrôle "+pace+", pied côté ballon, déplacement par image (m)",Vector3.Distance(toe,toeOld));
+                                if(Vector3.Distance(toe,toeOld)>ControlJumpAlert){Hit("contrôle du pied : pied côté ballon déplacé de plus de "+ControlJumpAlert.ToString(System.Globalization.CultureInfo.InvariantCulture)+" m en une image",At(k)+FormattableString.Invariant($" {Vector3.Distance(toe,toeOld):0.00} m"));
+                                    controlLines.Add(At(k)+FormattableString.Invariant($" {pace} saut {Vector3.Distance(toe,toeOld):0.00} m, par rapport au corps {Vector3.Distance(toe-p,toeOld-lastRoot[k]):0.00} m, racine {Vector3.Distance(p,lastRoot[k]):0.00} m, lacet {Mathf.DeltaAngle(lastYaw[k],yaw):0} °, geste depuis {.30f-a.actionTime:0.00} s, action précédente {lastAction[k]}, pied {(plant==0?"D":"G")}, portée {v.FootReceptionReach:0.00}, ballon-pied {Vector3.Distance(toe,ball):0.00} m, ballon local {v.transform.InverseTransformPoint(ball).ToString("F2")}, {v.MecanimGestureTrace()}"));}}
                             for(int f=0;f<2;f++){var now=f==0?left:right;var old=lastFeet[k*2+f];if(now.y>=GroundedFoot||old.y>=GroundedFoot)continue;var d=now-old;float vertical=Mathf.Abs(d.y)/Dt;d.y=0;float slide=d.magnitude/Dt;
                                 Value("glissement, pied au sol (m/s) "+gesture,slide);if(f==low&&vertical<.3f)Value("glissement, pied d'appui (m/s) "+gesture,slide);
                                 // Deplacements : meme mesure par geste de deplacement (arret, virage) et pour les pas chasses (plus de 70 % de la vitesse de cote, au-dessus de 0,5 m/s).
@@ -99,10 +105,12 @@ namespace Touchline.Editor
                             string jt_clipNow=v.MecanimGestureClip??a.action;
                             if(jointKnown[k]>0&&jt_clipNow!=jointClip[k]){transitionKey[k]=Short(jointClip[k])+" > "+Short(jt_clipNow);transitionLeft[k]=TransitionWindow;}
                             if(!known[k])jointKnown[k]=0;
-                            float jt_jolt=0;string jt_worst="";
+                            float jt_jolt=0,jt_graphAtWorst=0;string jt_worst="";
                             for(int jt_j=0;jt_j<JointBones.Length;jt_j++){
                                 var jt_bone=v.Bone(JointBones[jt_j]);if(jt_bone==null)continue;var jt_rotation=jt_bone.rotation;int jt_index=k*JointBones.Length+jt_j;
-                                if(jointKnown[k]>=1){float jt_angular=Quaternion.Angle(jointRotation[jt_index],jt_rotation)/Dt;if(jointKnown[k]>=2){float jt_change=Mathf.Abs(jt_angular-jointSpeed[jt_index]);if(jt_change>jt_jolt){jt_jolt=jt_change;jt_worst=JointBones[jt_j];}}jointSpeed[jt_index]=jt_angular;}
+                                float jt_graphChange=0;
+                                if(v.JointProbe!=null){var jt_graph=v.JointProbe[jt_j];if(jointKnown[k]>=1){float jt_graphAngular=Quaternion.Angle(graphRotation[jt_index],jt_graph)/Dt;if(jointKnown[k]>=2)jt_graphChange=Mathf.Abs(jt_graphAngular-graphSpeed[jt_index]);graphSpeed[jt_index]=jt_graphAngular;}graphRotation[jt_index]=jt_graph;}
+                                if(jointKnown[k]>=1){float jt_angular=Quaternion.Angle(jointRotation[jt_index],jt_rotation)/Dt;if(jointKnown[k]>=2){float jt_change=Mathf.Abs(jt_angular-jointSpeed[jt_index]);if(jt_change>jt_jolt){jt_jolt=jt_change;jt_worst=JointBones[jt_j];jt_graphAtWorst=jt_graphChange;}}jointSpeed[jt_index]=jt_angular;}
                                 jointRotation[jt_index]=jt_rotation;
                             }
                             if(jointKnown[k]>=2&&open){
@@ -110,6 +118,13 @@ namespace Touchline.Editor
                                 Value("à-coup articulaire (°/s par image), "+(jt_inTransition?"transition "+transitionKey[k]:"hors transition "+Short(jt_clipNow)),jt_jolt);
                                 Value("à-coup articulaire (°/s par image), "+(jt_inTransition?"toutes transitions":"hors transition"),jt_jolt);
                                 if(jt_inTransition&&jt_jolt>JointJoltAlert)Hit("à-coup articulaire en transition (> "+JointJoltAlert+" °/s par image)",At(k)+FormattableString.Invariant($" {transitionKey[k]} {jt_worst} {jt_jolt:0} °/s"));
+                            }
+                            if(jointKnown[k]>=2&&open&&jt_jolt>JointJoltAlert){
+                                bool jt_in=transitionLeft[k]>0;string jt_where=jt_in?"en transition":"hors transition",jt_key=jt_in?"transition "+transitionKey[k]:"hors transition "+Short(jt_clipNow);
+                                string jt_source=jt_graphAtWorst>=.6f*jt_jolt?"mélange des clips (graphe)":"couches après le graphe";
+                                JoltCount(jt_where+", total");JoltCount(jt_where+", par geste : "+jt_key);JoltCount(jt_where+", par os : "+jt_worst);JoltCount(jt_where+", par source : "+jt_source);
+                                if(jt_in)JoltCount("en transition, image "+(TransitionWindow-transitionLeft[k]+1)+" après le changement de geste");
+                                if(joltLines.Count<6000)joltLines.Add(At(k)+FormattableString.Invariant($" | {jt_key} | image {(jt_in?TransitionWindow-transitionLeft[k]+1:0)} | {jt_worst} {jt_jolt:0} °/s, graphe {jt_graphAtWorst:0} | vitesse {a.velocity.Length:0.0} m/s | {v.MecanimGestureTrace()}"));
                             }
                             if(transitionLeft[k]>0)transitionLeft[k]--;
                             jointKnown[k]=Mathf.Min(2,jointKnown[k]+1);jointClip[k]=jt_clipNow;
@@ -136,12 +151,15 @@ namespace Touchline.Editor
                 foreach(var kv in counts.OrderByDescending(x=>x.Value))report.AppendLine($"  {kv.Key} : {kv.Value}\n    "+string.Join("\n    ",examples[kv.Key]));
                 report.AppendLine("\nMesures");
                 foreach(var kv in values.OrderBy(x=>x.Key)){var l=kv.Value;l.Sort();report.AppendLine(FormattableString.Invariant($"  {kv.Key} : moyenne {l.Average():0.00} · médiane {l[l.Count/2]:0.00} · p95 {l[(int)(l.Count*.95f)]:0.00} · max {l[l.Count-1]:0.00} (n={l.Count})"));}
+                report.AppendLine("\nDétail des à-coups articulaires de plus de "+JointJoltAlert+" °/s par image (lignes dans a-coups.txt)");foreach(var kv in joltBy)report.AppendLine($"  {kv.Key} : {kv.Value}");
+                PlayerView.JointProbeBones=null;File.WriteAllLines(Path.Combine(output,"a-coups.txt"),joltLines);File.WriteAllLines(Path.Combine(output,"controle-sauts.txt"),controlLines);
                 File.WriteAllText(Path.Combine(output,"audit.txt"),report.ToString());Debug.Log("TOUCHLINE_AUDIT_OK");EditorApplication.Exit(0);
             }catch(Exception e){Debug.LogException(e);EditorApplication.Exit(1);}
         }
         static readonly string[] JointBones={"upperleg01.L","upperleg01.R","upperarm01.L","upperarm01.R","spine02"};
         const int TransitionWindow=9;        // images (0,3 s) apres un changement de geste
         const float JointJoltAlert=1500;     // °/s d'une image a la suivante
+        const float ControlJumpAlert=.5f;    // m en une image (15 m/s) : pied cote ballon pendant un controle du pied
         static string Short(string clip)=>clip==null?"?":clip.Replace(" (miroir)","");
         static float HandDistance(PlayerView v,Vector3 ball){float d=99;foreach(var n in new[]{"wrist.L","wrist.R"}){var bone=v.Bone(n);if(bone!=null)d=Mathf.Min(d,Vector3.Distance(bone.position,ball));}return d;}
         static float BodyDistance(PlayerView v,Vector3 ball){float d=HandDistance(v,ball);foreach(var n in new[]{"head","spine01","spine02","foot.L","foot.R","lowerleg01.L","lowerleg01.R","lowerarm01.L","lowerarm01.R"}){var bone=v.Bone(n);if(bone!=null)d=Mathf.Min(d,Vector3.Distance(bone.position,ball));}return d;}

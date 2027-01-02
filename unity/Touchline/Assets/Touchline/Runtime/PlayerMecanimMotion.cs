@@ -431,6 +431,7 @@ namespace Touchline
             mecanimMixer.SetInputWeight(ActionInput,a0);mecanimMixer.SetInputWeight(ActionInput+1,a1);
             body.localPosition=Vector3.zero;body.localRotation=Quaternion.identity;
             long perfGraph=PerfSections.Begin();mecanimGraph.Evaluate(reset?0:Mathf.Max(0,dt));PerfSections.End(PerfSections.Graph,perfGraph);
+            if(JointProbeBones!=null){if(JointProbe==null||JointProbe.Length!=JointProbeBones.Length)JointProbe=new Quaternion[JointProbeBones.Length];for(int probe=0;probe<JointProbeBones.Length;probe++)JointProbe[probe]=bones.TryGetValue(JointProbeBones[probe],out var probed)?probed.rotation:Quaternion.identity;}
             // Recorded run-ups do not necessarily face the actor's forward axis at impact.
             // Rotate the capture, not the actor or the authoritative ball trajectory.
             for(int slot=0;slot<2;slot++)if(PersonalFacing(actionNames[slot])&&actionPlayables[slot].IsValid()){
@@ -619,6 +620,9 @@ namespace Touchline
             }
             return text.ToString();
         }
+        // Audit CI (observateur) : orientation monde de quelques os a la sortie du graphe, avant les couches d'appuis et de contacts. Null hors audit : aucun cout.
+        public static string[] JointProbeBones;public Quaternion[] JointProbe;
+        public float FootReceptionReach=>footReceptionReach;
         public string MecanimIdleVariant=>IdleVariant(motionIdentity); // pour les films de contrôle
 
         // Diagnostic des tests de continuité (sortie TestContext) : état des couches qui déplacent les appuis.
