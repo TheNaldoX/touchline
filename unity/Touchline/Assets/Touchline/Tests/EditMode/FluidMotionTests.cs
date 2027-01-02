@@ -34,6 +34,7 @@ namespace Touchline.Tests
             Assert.Greater(before,JoltLimit,"temoin : sans les corrections, l'a-coup existe");Assert.Less(after,JoltLimit);
         }
         [Test] public void SprintTurnHasNoJointJolt()=>Compare(2.4f,(a,t)=>{float heading=t<1f?0:50*Mathf.Deg2Rad;a.angle=heading;a.velocity=new Point(Mathf.Sin(heading),Mathf.Cos(heading))*5.2f;},false);
-        [Test] public void FastCarrierHasNoJointJolt()=>Compare(2.4f,(a,t)=>{a.velocity=new Point(0,4.6f);a.stride=4.6f*t;},true);
+        // Meme scenario que « acceleration » du film proto : trot, sprint, puis freinage (les boucles d'allure ne sont pas en phase).
+        [Test] public void ChangingGaitHasNoJointJolt()=>Compare(3f,(a,t)=>{a.velocity=new Point(0,t<1?3f:t<2?Mathf.Min(5.4f,3f+(t-1)*7f):Mathf.Max(2.6f,5.4f-(t-2)*7f));},false);
     }
 }

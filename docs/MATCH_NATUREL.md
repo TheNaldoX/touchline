@@ -189,3 +189,6 @@ Essayé et retiré (mesuré, aucun code conservé) :
 - Freinage du tacle à 12 m/s² : sauts 69 -> 2 mais un sprinteur ne s'arrête plus avant la fin du retrait (test existant) ; 15 m/s² seul : 62 sauts (la majoration du demi-tour le portait à 18,75).
 
 Restent : pressing, réception, ballon libre et suivi du coureur à pleine accélération (34 à 55 % de leurs pas à plus de 3 m/s²) ; destinations recalculées sans mémoire (23 500 sauts par match) ; décisions peu logiques inchangées ; receveur qui s'arrête pour contrôler puis passe à l'arrêt (geste de frappe joué sur place) ; glissade 31 sauts de vitesse par match.
+
+### Lot 5 : passe dans la foulée (essai non fusionné, branche `feat/anim-passe-foulee`)
+Un passeur lancé garde son cap à 3,4 m/s au plus pendant une passe au sol, au lieu de s'arrêter. 24 matchs, graine 1 : passeurs lancés arrêtés pendant le geste 78,6 % -> 0,2 %. Calibration 4 graines x 200 : victoire du favori 55,8 -> 50,8 %, sous la fourchette (52 à 62), le reste dedans ; prolongée après coup à 8 graines : 56,0 -> 53,5 %. Le critère fixé (4 graines) n'est pas tenu : non fusionné. `HighlightLeadTests.FasterViewingShowsMoreMatchTimeBeforeTheShot` échoue aussi avec cette règle. Le receveur qui attend le ballon à l'arrêt (84 % des passes partent sous 2 m/s) n'est pas traité.

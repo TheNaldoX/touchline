@@ -26,10 +26,10 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 - Restent : pressing, réception et ballon libre à pleine accélération (45 à 55 % de pas à plus de 3 m/s²), 23 500 sauts de destination par match (les destinations sont recalculées sans mémoire), décisions peu logiques inchangées (15 par match).
 
 ## Animation fluide (2027-01-02, Claude)
-- `feat/anim-fluide` : à-coups articulaires et saut du pied au contrôle, détail et mesures dans `docs/ANIMATION.md` (dernière section) ; passe dans la foulée (`MatchMovement.StrideDelivery`), `docs/MATCH_NATUREL.md` lot 5.
-- Mesure : `film/audit-<nom>` donne `a-coups.txt` (chaque à-coup : geste, os, source graphe / appuis / couches suivantes, mélangeur), `controle-sauts.txt`, `clips.txt`. Témoins par le nom : `sans-fluide` (tout coupé, redonne les chiffres d'avant), `sans-foulee` (moteur d'avant, même match que la base), `sans-conduite`. Film scénarisé : `film/proto-…fluide…`. Moteur : `tools/Calibration -- --stride 24 1`.
-- Pièges : un solveur à deux os appelé vers un point intermédiaire (`Lerp(poignet, cible, poids)`) replace le coude ou le genou dans son plan par défaut dès que le poids quitte zéro : utiliser `SolveArmWeighted` / `SolveLegInPlane`. « Sprint Turn » ne doit pas revenir (cuisse gauche qui vrille à l'import Humanoid). Relancer `compile.yml` sur une branche annule le run en cours sur cette branche.
-- Restent : glissade (110 à-coups par match), appuis du virage CMU (180), verrou des pieds en course (93), receveur qui attend le ballon à l'arrêt (84 % des passes partent sous 2 m/s).
+- `feat/anim-fluide` : à-coups articulaires et saut du pied au contrôle, affichage seul ; mesures, dégradations et essais retirés dans `docs/ANIMATION.md` (dernière section).
+- Mesure : `film/audit-<nom>` donne `a-coups.txt` (chaque à-coup : geste, os, source, mélangeur), `controle-sauts.txt`, `clips.txt`. Témoins par le nom : `sans-fluide`, `sans-conduite`. Film : `film/proto-…fluide…`.
+- Pièges : un solveur à deux os appelé vers un point intermédiaire replace le coude ou le genou dans son plan par défaut dès que le poids quitte zéro (`SolveArmWeighted`, `SolveArmInPlane`, `SolveLegInPlane`). Un compteur d'à-coups peut baisser pendant que l'image se dégrade (virage CMU en sprint) : regarder le film. Relancer `compile.yml` sur une branche annule le run en cours sur cette branche.
+- Passe dans la foulée (moteur) : branche `feat/anim-passe-foulee`, non fusionnée, calibration hors plage sur 4 graines (`docs/MATCH_NATUREL.md`, lot 5).
 
 ## Accueil, gestes rapides (2026-12-31, Claude)
 - `feat/ux-aujourdhui` : sous une tâche de « À faire aujourd’hui », une touche règle la décision (`Core/Management/TodayDesk.cs`, `TodayQuickRow` dans `Runtime/ManagementDashboard.cs`). Règles existantes appelées telles quelles ; argent engagé : confirmation avec le montant. Film `ui-refonte-aujourdhui-N` (`Editor/CiUiToday.cs`).
