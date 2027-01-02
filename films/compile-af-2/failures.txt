@@ -1,0 +1,31 @@
+# 9 tests en échec
+## Touchline.Tests.BodyReceptionAnticipationTests.PreparatoryThighLiftIsGradualAndPreservesAuthoritativeContact(30)
+  msg: Preparation must spread the former half-metre one-frame lift Expected: less than 0.163333327f But was: 0.164121553f
+  at: at Touchline.Tests.BodyReceptionAnticipationTests.PreparatoryThighLiftIsGradualAndPreservesAuthoritativeContact (System. @EditMode/BodyReceptionAnticipationTests.cs:70
+  out: 30fps maxStep=0.164122 contactDistance=0.005000 |
+## Touchline.Tests.CmuMovementTests.QuarterTurnAtSprintKeepsTheSprintTurn
+  msg: Above 4.5 m/s the captured jog turn is not used: Run Turn 90 (miroir) Expected: True But was: False
+  at: at Touchline.Tests.CmuMovementTests.QuarterTurnAtSprintKeepsTheSprintTurn () [0x00011] @EditMode/CmuMovementTests.cs:43
+## Touchline.Tests.GroundContactTests.ContactRecoveryHasGroundedFeetAndNoPoseTeleport(120,1,205)
+  msg: Expected: in range (-0.06,0.04) But was: -0.0631603003f
+  at: at Touchline.Tests.GroundContactTests.ContactRecoveryHasGroundedFeetAndNoPoseTeleport (System.Int32 fps, System.Int32 si @EditMode/GroundContactTests.cs:118
+  out: Pelvis 120Hz: minimum=-0.9311m, maximum step=0.0318m at 1.383s, recovery=-0.0632m |
+## Touchline.Tests.GroundContactTests.ContactRecoveryHasGroundedFeetAndNoPoseTeleport(30,-1,180)
+  msg: Expected: less than 0.100000001f But was: 0.11076878f
+  at: at Touchline.Tests.GroundContactTests.ContactRecoveryHasGroundedFeetAndNoPoseTeleport (System.Int32 fps, System.Int32 si @EditMode/GroundContactTests.cs:118
+  out: Pelvis 30Hz: minimum=-0.8093m, maximum step=0.1108m at 1.367s, recovery=-0.0386m |
+## Touchline.Tests.GroundContactTests.ContactRecoveryHasGroundedFeetAndNoPoseTeleport(30,1,205)
+  msg: Expected: less than 0.100000001f But was: 0.126153335f
+  at: at Touchline.Tests.GroundContactTests.ContactRecoveryHasGroundedFeetAndNoPoseTeleport (System.Int32 fps, System.Int32 si @EditMode/GroundContactTests.cs:118
+  out: Pelvis 30Hz: minimum=-0.9217m, maximum step=0.1262m at 1.367s, recovery=-0.0385m |
+## Touchline.Tests.HighlightLeadTests.FasterViewingShowsMoreMatchTimeBeforeTheShot
+  msg: à x3, au moins 9 s de match (3 s réelles) avant le tir Expected: greater than or equal to 8.5f But was: 7.90002441f
+  at: at Touchline.Tests.HighlightLeadTests.FasterViewingShowsMoreMatchTimeBeforeTheShot () [0x00037] @EditMode/HighlightLeadTests.cs:58
+## Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState(60,False)
+  msg: No hand snap when starting/releasing the signal. Expected: less than 8.0f But was: 11.7713823f
+  at: at Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState (System.In @EditMode/RequestBallAnimationTests.cs:37
+## Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState(120,False)
+  msg: No hand snap when starting/releasing the signal. Expected: less than 8.0f But was: 27.5506001f
+  at: at Touchline.Tests.RequestBallAnimationTests.CapturedSignalsBlendPauseAndReleaseWithoutMovingFeetOrMatchState (System.In @EditMode/RequestBallAnimationTests.cs:37
+## Touchline.Tests.TacticsOffMatchTests.ShootMoreInstructionProducesMoreShots
+  msg: Timeout value of 1800000 ms was exceeded. If this is intended, increase the timeout value using a TimeoutAttribute.
