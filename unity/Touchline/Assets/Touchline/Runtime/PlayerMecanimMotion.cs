@@ -94,6 +94,7 @@ namespace Touchline
         const float FallGroundFade=.30f,FallRecoveryFade=.35f; // s: matched outgoing/incoming fades; finish trip before the recovery slot is reused.
         const float LocomotionBlendRate=8f;                  // 1/s : lissage arrêt/course/conduite
         const float GaitSpeedRate=6f;                        // 1/s : lissage de la vitesse qui choisit l'allure
+        public static bool CarrierRunGait=true;              // audit temoin « sans-conduite » : boucle de conduite a toute allure, comme avant
         const float DribbleGaitFrom=2.4f,DribbleGaitTo=3.6f; // m/s : de la boucle de conduite a la foulee ordinaire
         float gaitSpeed;
 
@@ -426,7 +427,7 @@ namespace Touchline
             float toRunBack=Mathf.SmoothStep(0,1,Mathf.InverseLerp(JogBackNaturalSpeed,RunBackNaturalSpeed,gaitSpeed));
             // Porteur lance : la boucle de conduite (1,8 m/s) etait lue jusqu'a 2,6 fois plus vite (plus de cinq appuis par seconde a 4,5 m/s) et le
             // verrou des pieds rattrapait l'ecart par a-coups (250 par match). Au-dela de DribbleGaitFrom il court avec la foulee ordinaire ; le pied touche toujours le ballon (DribbleBallContact).
-            float dribbleShare=FluidLayers?dribbleBlend*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(DribbleGaitFrom,DribbleGaitTo,gaitSpeed))):dribbleBlend;
+            float dribbleShare=FluidLayers&&CarrierRunGait?dribbleBlend*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(DribbleGaitFrom,DribbleGaitTo,gaitSpeed))):dribbleBlend;
             float moving=locomotion*moveBlend,free=moving*(1-dribbleShare);
             float sideShare=Mathf.Clamp01(sideBlend),backShare=Mathf.Min(Mathf.Clamp01(backwardBlend),1-sideShare);
             float forward=free*(1-sideShare-backShare),back=free*backShare,lateral=free*sideShare;

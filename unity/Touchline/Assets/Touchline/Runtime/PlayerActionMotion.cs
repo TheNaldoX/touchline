@@ -136,7 +136,9 @@ namespace Touchline
             SolveCapturedSupport("L",lf,left.lowerLeg.position-left.upperLeg.position);left.foot.rotation=lr;
             SolveCapturedSupport("R",rf,right.lowerLeg.position-right.upperLeg.position);right.foot.rotation=rr;
             float handsOut=KeeperLoadHands*load;
-            keeperArmsLeft=new Vector3(.37f+handsOut+Mathf.Max(0,side)*KeeperLoadReach*load,.95f+Mathf.Max(0,side)*.08f*load,.27f);keeperArmsRight=new Vector3(-.37f-handsOut-Mathf.Max(0,-side)*KeeperLoadReach*load,.95f+Mathf.Max(0,-side)*.08f*load,.27f);keeperArmsHeld=Mathf.Max(readiness,load);
+            keeperArmsLeft=new Vector3(.37f+handsOut+Mathf.Max(0,side)*KeeperLoadReach*load,.95f+Mathf.Max(0,side)*.08f*load,.27f);keeperArmsRight=new Vector3(-.37f-handsOut-Mathf.Max(0,-side)*KeeperLoadReach*load,.95f+Mathf.Max(0,-side)*.08f*load,.27f);
+            // Retour a la garde (fin d'un degagement) : le poids des bras monte au plus en KeeperArmsRelease, comme il descend.
+            {float armsTarget=Mathf.Max(readiness,load);keeperArmsHeld=FluidLayers&&!reset?Mathf.MoveTowards(keeperArmsHeld,armsTarget,Mathf.Max(0,dt)/KeeperArmsRelease):armsTarget;}
             SolveArmWeighted("L",transform.TransformPoint(keeperArmsLeft),keeperArmsHeld);
             SolveArmWeighted("R",transform.TransformPoint(keeperArmsRight),keeperArmsHeld);
         }
@@ -148,8 +150,7 @@ namespace Touchline
         {
             if(reset||!FluidLayers||actor.slot!=0||keeperArmsHeld<=0){keeperArmsHeld=0;return;}
             keeperArmsHeld=Mathf.Max(0,keeperArmsHeld-Mathf.Max(0,dt)/KeeperArmsRelease);if(keeperArmsHeld<=0)return;
-            float weight=Mathf.SmoothStep(0,1,keeperArmsHeld);
-            SolveArmWeighted("L",transform.TransformPoint(keeperArmsLeft),weight);SolveArmWeighted("R",transform.TransformPoint(keeperArmsRight),weight);
+            SolveArmWeighted("L",transform.TransformPoint(keeperArmsLeft),keeperArmsHeld);SolveArmWeighted("R",transform.TransformPoint(keeperArmsRight),keeperArmsHeld);
         }
         void MecanimUprightContact(Actor actor,float dt,bool reset,PlayerMotionContext context)
         {
