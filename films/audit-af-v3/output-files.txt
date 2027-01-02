@@ -1,0 +1,7 @@
+total 312
+drwxr-xr-x 2 root root   4096 Jan  2 13:00 .
+drwxr-xr-x 3 root root   4096 Jan  2 12:46 ..
+-rw-r--r-- 1 root root 246126 Jan  2 13:00 a-coups.txt
+-rw-r--r-- 1 root root  43354 Jan  2 13:00 audit.txt
+-rw-r--r-- 1 root root  10299 Jan  2 12:46 clips.txt
+-rw-r--r-- 1 root root   2611 Jan  2 13:00 controle-sauts.txt
