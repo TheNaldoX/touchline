@@ -34,7 +34,7 @@ namespace Touchline.Editor
         {
             values.Clear();counts.Clear();examples.Clear();
             try{
-                string name=Arg("-touchlineFilm","audit");PlayerView.FluidLayers=!name.Contains("sans-fluide");PlayerView.CarrierRunGait=!name.Contains("sans-conduite");MatchSimulation.StrideDeliveryMaxSpeed=name.Contains("sans-fluide")||name.Contains("sans-foulee")?0:3.4f;PlayerView.WalkEnabled=!name.Contains("sans-marche");PlayerView.CmuTurnEnabled=!name.Contains("sans-dep")&&!name.Contains("sans-virage");uint seed=uint.Parse(Arg("-touchlineFilmSeed","731"));string home=Arg("-touchlineFilmHome","176"),away=Arg("-touchlineFilmAway","160");
+                string name=Arg("-touchlineFilm","audit");PlayerView.FluidLayers=!name.Contains("sans-fluide");PlayerView.CarrierRunGait=!name.Contains("sans-conduite");PlayerView.WalkEnabled=!name.Contains("sans-marche");PlayerView.CmuTurnEnabled=!name.Contains("sans-dep")&&!name.Contains("sans-virage");uint seed=uint.Parse(Arg("-touchlineFilmSeed","731"));string home=Arg("-touchlineFilmHome","176"),away=Arg("-touchlineFilmAway","160");
                 var output=Path.GetFullPath(Path.Combine("build","film",name));Directory.CreateDirectory(output);
                 EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
                 var db=JsonUtility.FromJson<Database>(Resources.Load<TextAsset>("Data/database").text);

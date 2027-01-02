@@ -346,10 +346,12 @@ namespace Touchline
         }
         // Jambe amenee vers une cible en gardant le plan de flexion de la pose (genou ou il est deja) au lieu du plan « vers l'avant » par defaut :
         // a correction nulle la pose ne change pas, donc l'entree et la sortie d'un contact ne font plus sauter la cuisse. Le pied atteint la meme cible.
-        void SolveLegInPlane(string side,Vector3 target)
+        // Le plan rejoint « vers l'avant » avec le poids du contact : tenu sur la pose jusqu'au bout, il suivait la foulee du sprint et la cuisse tournait pendant le controle.
+        void SolveLegInPlane(string side,Vector3 target,float weight)
         {
             if(!FluidLayers){SolveLeg(side,target);return;}
-            var leg=Limb(side);SolveLeg(side,target,StableKneePole(leg.lowerLeg.position-leg.upperLeg.position,leg.upperLeg.position,target));
+            var leg=Limb(side);var hip=leg.upperLeg.position;var pose=Vector3.ProjectOnPlane(StableKneePole(leg.lowerLeg.position-hip,hip,target),target-hip).normalized;var forward=Vector3.ProjectOnPlane(transform.forward,target-hip).normalized;
+            SolveLeg(side,target,Vector3.Slerp(pose,forward,Mathf.Clamp01(weight)));
         }
         void Rotate(string name,float x,float y,float z){if(bones.TryGetValue(name,out var b))b.localRotation=Quaternion.Euler(x,y,z);}
         public static Material Material(Color color){var m=new Material(Shader.Find("Universal Render Pipeline/Lit"));m.color=color;m.SetFloat("_Smoothness",.16f);return m;}

@@ -191,7 +191,7 @@ namespace Touchline
                 signalWeights[i]=Mathf.MoveTowards(signalWeights[i],desired,SignalBlendRate*Mathf.Max(0,dt));
                 float weight=signalWeights[i];if(weight<=0)continue;
                 var wrist=Limb(Sides[i]).wrist;
-                SolveArmWeighted(Sides[i],transform.TransformPoint(signalTargets[i]),weight,-transform.up);
+                SolveArm(Sides[i],Vector3.Lerp(wrist.position,transform.TransformPoint(signalTargets[i]),weight),-transform.up);
                 var upright=Quaternion.FromToRotation(wrist.TransformDirection(handAxes[i]),transform.up+transform.forward*.2f)*wrist.rotation;
                 if(signalClap[i])upright=Quaternion.LookRotation(transform.up,-sign*transform.right)*Quaternion.Inverse(Quaternion.LookRotation(handAxes[i],handPalmAxes[i]));
                 wrist.rotation=Quaternion.Slerp(wrist.rotation,upright,weight);
@@ -382,7 +382,7 @@ namespace Touchline
             touch*=BodyCarryHandoffWeight;
             if(touch<=.0001f)return;
             var carryFoot=Limb((left?"L":"R")).foot;var carryRotation=carryFoot.rotation;
-            SolveLegInPlane(left?"L":"R",Vector3.Lerp(carryFoot.position,BootTarget(ball),touch));
+            SolveLegInPlane(left?"L":"R",Vector3.Lerp(carryFoot.position,BootTarget(ball),touch),touch);
             carryFoot.rotation=Quaternion.Slerp(carryRotation,transform.rotation,touch);
         }
     }

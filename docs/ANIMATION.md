@@ -175,7 +175,7 @@ Resultats, meme match, meme graine, memes trajectoires (`films/audit-af-fin-sans
 | frappe : pied-ballon a la derniere image avant le depart, p95 (m) | 0,10 | 0,09 |
 | controle en course, pied oppose au ballon, glissement moyenne / p95 (m/s, n=347 puis 295) | 0,86 / 4,85 | 1,32 / 7,47 |
 
-La derniere ligne se degrade : SUITE_CONDUITE
+La derniere ligne se degrade. Elle vient de la foulee ordinaire du porteur (temoin `films/audit-af-fin-sans-conduite-sans-foulee` : 0,89 / 5,11 sans elle, mais 784 a-coups hors transition au lieu de 512 et 322 en transition au lieu de 306) : pendant un controle en course (environ 300 images par match) le pied oppose au ballon avance plus vite au ras du sol. Gardee pour le gain d'a-coups ; sur tout le controle du pied, le glissement du pied au sol bouge peu (p95 4,52 -> 4,57 m/s, pied d'appui 3,97 -> 4,13). Non verifie a l'image si c'est un glissement ou un pied qui passe au ras du sol (la mesure ne les distingue pas).
 
 Restent (818 par match) : glissade (« Soccer Tackle », 110, couche du contact au sol), appuis pendant « Run Turn 90 » (135 hors transition, 44 en sortie), verrou des pieds en course (93), pied du controle en course (les 10 sauts restants suivent la foulee : 0,25 a 0,45 m par rapport au corps, racine a 0,1 a 0,25 m par image), jambe au debut d'une touche (26). Non traites.
 Film scenarise : `film/proto-…fluide…` (scenarios conduite-rapide, acceleration, virage-sprint, touche, tacle-controle, gardien-trot dans `MecanimPrototypeFilm`), temoin `…sans-fluide…`. SUITE_FILM

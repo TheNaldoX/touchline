@@ -60,29 +60,5 @@ namespace Touchline.Tests
             Assert.Less(MatchSimulation.MotionCoverAccel,Jolt);Assert.Less(MatchSimulation.MotionCarryAccel,Jolt);
             Assert.Less(MatchSimulation.MotionStakeNear,MatchSimulation.MotionStakeFar);
         }
-            [Test] public void RunningPasserKeepsMovingThroughAGroundPass()
-        {
-            // Passe dans la foulée : un joueur de champ lancé (plus de 2 m/s) qui passe au sol ne s'arrête plus pendant le geste.
-            // Sur ce match : 80 % des passeurs lancés tombaient sous 1 m/s avant la règle (StrideDeliveryMaxSpeed=0), moins de 2 % après.
-            (int launched,int stopped) Measure(float strideSpeed)
-            {
-                float kept=MatchSimulation.StrideDeliveryMaxSpeed;MatchSimulation.StrideDeliveryMaxSpeed=strideSpeed;
-                try{
-                    var sim=NewMatch(9);var sequence=new int[22];var lowest=new float[22];var watching=new bool[22];int launched=0,stopped=0;
-                    for(int i=0;i<22;i++)sequence[i]=-1;
-                    for(int tick=0;tick<27000&&!sim.State.halfTime;tick++){sim.Advance(.1);var m=sim.State; // une mi-temps
-                        for(int i=0;i<22;i++){var a=m.actors[i];float v=a.velocity.Length;
-                            bool pass=a.action=="kick"&&a.actionTime>0&&(a.actionKind=="pass"||a.actionKind=="through"||a.actionKind=="cutback")&&a.actionHeight<.3f;
-                            if(watching[i]){if(pass&&a.actionSequence==sequence[i])lowest[i]=Math.Min(lowest[i],v);else{watching[i]=false;launched++;if(lowest[i]<1)stopped++;}}
-                            if(pass&&a.actionSequence!=sequence[i]){sequence[i]=a.actionSequence;if(m.phase=="play"&&m.restart<=0&&a.slot>0&&v>2.2f){watching[i]=true;lowest[i]=v;}}
-                        }}
-                    return (launched,stopped);
-                }finally{MatchSimulation.StrideDeliveryMaxSpeed=kept;}
-            }
-            var before=Measure(0);var after=Measure(3.4f);
-            Assert.Greater(before.launched,40);Assert.Greater(after.launched,40);
-            Assert.Greater(before.stopped/(double)before.launched,.5,$"sans la règle, le passeur lancé s'arrête ({before.stopped}/{before.launched})");
-            Assert.Less(after.stopped/(double)after.launched,.05,$"avec la règle, le passeur lancé garde son allure ({after.stopped}/{after.launched})");
-        }
-}
+    }
 }

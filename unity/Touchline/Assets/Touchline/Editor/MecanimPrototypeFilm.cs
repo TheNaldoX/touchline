@@ -81,7 +81,7 @@ namespace Touchline.Editor
                     // Pose neutre d'abord (contrôle de l'avatar), puis une sélection jouée à la suite.
                     {var handler=new HumanPoseHandler(avatar,view.RigRoot);var pose=new HumanPose();handler.GetHumanPose(ref pose);pose.muscles=new float[HumanTrait.MuscleCount];pose.bodyPosition=new Vector3(0,1,0);pose.bodyRotation=Quaternion.identity;handler.SetHumanPose(ref pose);for(int k=0;k<10;k++)Shoot();info.AppendLine("pose neutre frames 0-9");}
                     string[] wanted=Arg("-touchlineClips","Header Soccerball (1);Kneeing Soccerball;Kneeing Soccerball (1);Soccer Pass;Soccer Pass (miroir);Sprint Turn;Sprint Turn (miroir)").Split(';');
-                    string onlyScenario=name.Contains("fluide")?"conduite-rapide;acceleration;virage-sprint;touche;tacle-controle;gardien-trot":name.Contains("fete")?"fete-marche":name.Contains("dep")?"arret-course;virage-trot-gauche;virage-trot-droite;pas-chasses":name.Contains("main")?"passe-droite-contact;passe-trot;demi-tour;demi-tour-arret":null;if(onlyScenario!=null)wanted=new string[0];
+                    string onlyScenario=name.Contains("fluide")?"conduite-rapide;acceleration;virage-sprint;touche;tacle-controle;gardien-trot;controle-course":name.Contains("fete")?"fete-marche":name.Contains("dep")?"arret-course;virage-trot-gauche;virage-trot-droite;pas-chasses":name.Contains("main")?"passe-droite-contact;passe-trot;demi-tour;demi-tour-arret":null;if(onlyScenario!=null)wanted=new string[0];
                     // film/proto-…dep… : deplacements captures CMU (virage a 90 degres en course ; les scenarios arret-course et pas-chasses restent comme temoins des essais non gardes) ; « sans-dep » : temoin
                     PlayerView.CmuTurnEnabled=!name.Contains("sans-dep")&&!name.Contains("sans-virage");
                     PlayerView.FluidLayers=!name.Contains("sans-fluide"); // film/proto-…fluide… : corrections d'a-coups de feat/anim-fluide ; « sans-fluide » : temoin, memes scenarios
@@ -212,6 +212,11 @@ namespace Touchline.Editor
                         else if(t<cut-.001f){Begin(a,"tackle",MatchSimulation.StandingDuel,duration,MatchSimulation.TacklePreparation,a.position+Dir(0)*.7f+Dir(90)*.15f,.11f);a.actionTime=duration-(t-.5f);a.velocity=a.velocity*.5f;}
                         else if(t<cut+.3f-.001f){Begin(a,"control","control-foot",.3f,0,a.position+Dir(0)*.5f,.11f);a.actionTime=.3f-(t-cut);a.velocity=Dir(0)*.4f;}
                         else{a.action="run";a.actionKind=null;a.actionTime=0;a.velocity=Dir(0)*1.5f;}});
+                    Scenario("controle-course",2.4f,(a,t)=>{
+                        // Controle du pied en pleine course, toutes les 0,7 s (le geste tombe a des phases differentes de la foulee).
+                        float u=Mathf.Repeat(t,.7f);a.angle=0;a.velocity=Dir(0)*4.5f;
+                        if(t>.5f&&u>=.2f&&u<.5f-.001f){Begin(a,"control","control-foot",.3f,0,a.position+Dir(0)*.6f,.11f);a.actionTime=.5f-u;}
+                        else{a.action="run";a.actionKind=null;a.actionTime=0;}});
                     Scenario("gardien-trot",3f,(a,t)=>{a.slot=0;a.action="run";a.angle=0;a.velocity=Dir(0)*(1.8f+.6f*Mathf.Sin(t*2.5f));},t=>new PlayerMotionContext{keeperReadiness=new KeeperReadinessSample{active=true,weight=1}});
                     Scenario("tacle-debout",2f,(a,t)=>{
                         float duration=MatchSimulation.TacklePreparation+MatchSimulation.TackleRecovery;

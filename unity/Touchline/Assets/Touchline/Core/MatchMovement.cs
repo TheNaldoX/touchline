@@ -91,7 +91,6 @@ namespace Touchline.Core
                 if(p.action=="tackle"&&p.actionKind==StandingDuel&&p.actionTime>0){q=p.position;p.intent="duel";}
                 if(PreparingFootDelivery(p)){q=p.position;p.intent="prepare-delivery";}
                 if(p.actionTime>0&&(p.action=="kick"||p.action=="header"||p.action=="dive"||p.action=="claim"||p.action=="throw"||p.action=="keeper-hold"||p.action=="place-ball"||p.action=="keeper-rise"||HandDistribution(p.action)))q=p.position;
-                bool stride=StrideDelivery(p);if(stride)q=p.position+p.velocity.Normalized*StrideDeliveryLead;
                 if(ContactMobility(p)>0)foreach(var other in m.actors){if(other==p||other.sentOff)continue;var delta=p.position-other.position;float d=delta.Length;if(d<1.35f&&d>.02f)q+=delta/d*((1.35f-d)*1.5f);}
                 // Formation margins must not stop a player reaching a ball
                 // that is still in play beside the touchline or goal line.
@@ -102,7 +101,7 @@ namespace Touchline.Core
                 // interior margin. A planted kick/tackle must not slide back
                 // inside solely because its stationary waypoint is clamped.
                 if(p.intent=="shape"){float understanding=Understanding(p.side);if(understanding<0)q=Point.Lerp(q,p.position,-understanding*ShapeLagShare);}
-                targets[i]=ContactMobility(p)==0&&!stride?p.position:new Point(Mathx.Clamp(q.x,-limit,limit),Mathx.Clamp(q.z,-lateralLimit,lateralLimit));
+                targets[i]=ContactMobility(p)==0?p.position:new Point(Mathx.Clamp(q.x,-limit,limit),Mathx.Clamp(q.z,-lateralLimit,lateralLimit));
             }
             HoldBackLine(m.actors,possession);
             for(int i=0;i<22;i++){
@@ -111,7 +110,6 @@ namespace Touchline.Core
                 if(p.intent=="counter"&&p!=owner)maxSpeed*=TransitionRunSpeed;
                 if(possession>=0&&p.side!=possession&&CounterOn(possession)&&State.clock-State.turnoverAt<TransitionRecoveryWindow)maxSpeed*=TransitionRecoveryFactor(p,owner);
                 if(p.intent=="press")maxSpeed*=(.83f+Tactic(p.side).pressing*.17f)*(1+Drive(p)*DrivePressSpeed);
-                if(StrideDelivery(p))maxSpeed=Math.Min(maxSpeed,Math.Min(p.velocity.Length,StrideDeliveryMaxSpeed));
                 var goal=ArrivalGoal(i,p,targets[i]);if(arrivalOn[i]){maxSpeed*=CruiseFactor(p.id);maxSpeed=Math.Min(maxSpeed,JogCeiling(Point.Distance(goal,p.position)));}
                 MoveActor(p,goal,maxSpeed); // targets[i] reste la destination tactique brute (affichage, tests) ; le joueur suit la destination lissée
                 p.fitness=Mathx.Clamp(p.fitness-(Step*State.LegacyTimeScale)*(.012f+p.velocity.Length*p.velocity.Length*.0006f)*(1.2f-Skill(p,"stamina")*.004f)*FatigueFactor(p)*(State.weather?.FatigueFactor??1f),15,100);
@@ -209,13 +207,6 @@ namespace Touchline.Core
             if(!InOwnArea(keeper,point))return false;
             target=point;return true;
         }
-        // Passe dans la foulée : un joueur de champ lancé qui fait une passe au sol garde son cap pendant le geste, à son allure ramenée au
-        // trot (StrideDeliveryMaxSpeed), au lieu de freiner jusqu'à l'arrêt puis de repartir. Sans accélération : l'allure ne monte pas pendant le geste.
-        public static float StrideDeliveryMinSpeed=2f,StrideDeliveryMaxSpeed=3.4f; // m/s : en dessous de la première, passe à l'arrêt (comme avant) ; 0 pour la seconde coupe la règle
-        const float StrideDeliveryLead=3f;      // m : destination tenue devant lui pendant le geste
-        const float StrideDeliveryHeight=.3f;   // m : ballon au sol seulement (le geste affiché dans la foulée n'existe que pour lui)
-        bool StrideDelivery(Actor p)=>StrideDeliveryMaxSpeed>0&&p.slot>0&&State.restart<=0&&p.actionTime>0&&p.action=="kick"&&p.actionHeight<StrideDeliveryHeight
-            &&(p.actionKind=="pass"||p.actionKind=="through"||p.actionKind=="cutback")&&p.velocity.Length>StrideDeliveryMinSpeed;
         static bool MovingFootControl(Actor p)
         {
             const float RunningTouchSpeed=1.5f; // m/s: a planted reception must not start a new sprint

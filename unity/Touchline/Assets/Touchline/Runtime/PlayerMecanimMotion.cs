@@ -65,9 +65,14 @@ namespace Touchline
         const string RunTurnClip="Run Turn 90";
         public static bool CmuTurnEnabled=true;
         const float RunTurnMaxSpeed=4.5f;                   // m/s : au-dela, le virage de sprint
-        // Temoin seulement (FluidLayers faux) : avant, « Sprint Turn » servait sous 60 degres et au-dela de 4,5 m/s. Importe en Humanoid, sa cuisse gauche fait
-        // 300 degres en trois images au milieu du clip (3800 degres/s, mesure clips.txt de l'audit ; 870 dans le FBX) : 660 a-coups par match. Le virage CMU sert a toute allure et des SharpTurnMinAngle.
+        // « Sprint Turn » servait sous 60 degres et au-dela de 4,5 m/s. Importe en Humanoid, sa cuisse gauche fait 300 degres en trois images au milieu du clip
+        // (3800 degres/s, clips.txt de l'audit ; 870 dans le FBX) : 660 a-coups par match. Le joueur garde maintenant sa foulee et pivote (temoin : FluidLayers faux).
+        // Virage CMU a toute allure essaye puis retire : a 5 m/s il donne de petits pas sur place.
         const float RunTurnMinAngle=60f;
+
+        // Chutes, relevers et controles du corps gardent un fondu lineaire : ils deplacent le bassin ou la jambe d'un demi-metre, et un fondu lisse va 1,5 fois
+        // plus vite en son milieu (bassin 0,13 m par image a 30 i/s, GroundContactTests).
+        static bool EasedFade(string clip)=>clip!="Soccer Trip"&&clip!=FallenClip&&clip!=StandUpClip&&clip!=ChestControlClip&&clip!=RightThighClip&&clip!=LeftThighClip;
 
         // Vitesse (m/s) à laquelle le clip de course/conduite est joué à vitesse 1.
         // Vitesses naturelles des boucles (m/s), mesurées sur le modèle Touchline par
@@ -192,9 +197,7 @@ namespace Touchline
         const float PassJogFollowStart=.42f,PassJogFollowEnd=.72f; // s apres le debut du geste : le clip rend la main a la locomotion, qui suit l'allure reelle du joueur
         string PassJog(Actor actor)
         {
-            // Le moteur garde le passeur lance au trot pendant le geste (MatchSimulation.StrideDelivery) : la passe dans la foulee sert alors a toute allure.
-            bool strideRule=FluidLayers&&MatchSimulation.StrideDeliveryMaxSpeed>0;
-            if(!HandmadeClipsEnabled||actor.slot==0||!ShortPass(actor)||actor.actionHeight>=CmuShotMaxHeight||mecanimPoseSpeed<PassJogMinSpeed||!strideRule&&mecanimPoseSpeed>PassJogMaxSpeed)return null;
+            if(!HandmadeClipsEnabled||actor.slot==0||!ShortPass(actor)||actor.actionHeight>=CmuShotMaxHeight||mecanimPoseSpeed<PassJogMinSpeed||mecanimPoseSpeed>PassJogMaxSpeed)return null;
             string clip=leftFootedNow?PassJogClip+" (miroir)":PassJogClip;
             return MecanimClips.ContainsKey(clip)?clip:null;
         }
@@ -413,7 +416,7 @@ namespace Touchline
             }
             // Poids lisses (depart et arrivee a vitesse nulle) : un fondu lineaire change la vitesse des articulations d'un coup a ses deux bouts.
             float a0=actionPlayables[0].IsValid()?actionWeights[0]:0,a1=actionPlayables[1].IsValid()?actionWeights[1]:0;
-            if(FluidLayers){a0=Mathf.SmoothStep(0,1,a0);a1=Mathf.SmoothStep(0,1,a1);}
+            if(FluidLayers){if(EasedFade(actionNames[0]))a0=Mathf.SmoothStep(0,1,a0);if(EasedFade(actionNames[1]))a1=Mathf.SmoothStep(0,1,a1);}
             // Deux gestes en fondu enchaîné : leur somme ne dépasse pas 1.
             if(a0+a1>1){float scale=1/(a0+a1);a0*=scale;a1*=scale;}
             float turnWeight=turnSlot==0?a0:turnSlot==1?a1:0;
@@ -702,7 +705,7 @@ namespace Touchline
             float angle=Mathf.Abs(delta);
             if(poseSpeed>=SharpTurnMinSpeed){
                 if(!running||angle<SharpTurnMinAngle||angle>SharpTurnMaxAngle)return null;
-                return CmuTurnEnabled&&(FluidLayers||poseSpeed<=RunTurnMaxSpeed&&angle>=RunTurnMinAngle)&&MecanimClips.ContainsKey(RunTurnClip)&&MecanimClips.ContainsKey(RunTurnClip+" (miroir)")?RunTurnClip:SprintTurnClip;
+                return CmuTurnEnabled&&poseSpeed<=RunTurnMaxSpeed&&angle>=RunTurnMinAngle&&MecanimClips.ContainsKey(RunTurnClip)&&MecanimClips.ContainsKey(RunTurnClip+" (miroir)")?RunTurnClip:FluidLayers?null:SprintTurnClip;
             }
             string clip=angle>=ReverseTurnMinAngle?Turn180Clip:angle>=SpotTurnMinAngle?Turn90Clip:null;
             return clip!=null&&MecanimClips.ContainsKey(clip)?clip:null;

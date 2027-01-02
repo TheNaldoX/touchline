@@ -46,7 +46,7 @@ namespace Touchline
             float held=1-Mathf.SmoothStep(0,1,1-duelHandbackRemaining/DuelHandbackDuration);
             duelHandbackRemaining=Mathf.Max(0,duelHandbackRemaining-Mathf.Max(0,dt));
             var foot=Limb(Sides[duelHeldFoot]).foot;var rotation=Quaternion.Slerp(foot.rotation,transform.rotation*duelHandbackRotation,held);
-            SolveLegInPlane(Sides[duelHeldFoot],Vector3.Lerp(foot.position,transform.TransformPoint(duelHandbackFrom),held));foot.rotation=rotation;
+            SolveLegInPlane(Sides[duelHeldFoot],Vector3.Lerp(foot.position,transform.TransformPoint(duelHandbackFrom),held),held);foot.rotation=rotation;
         }
         void FinalDuelContact(Actor actor,float remaining,bool capturedStanding=false)
         {
@@ -72,7 +72,7 @@ namespace Touchline
                 body.position+=Vector3.ClampMagnitude(shift,.38f)*weight;
             }
             var supportRotation=supportFoot.rotation;var contactRotation=leg.foot.rotation;
-            SolveLegInPlane(support,supportTarget);supportFoot.rotation=Quaternion.Slerp(supportRotation,transform.rotation,weight);
+            SolveLegInPlane(support,supportTarget,weight);supportFoot.rotation=Quaternion.Slerp(supportRotation,transform.rotation,weight);
             var startingFoot=leg.foot.position;
             if(capturedStanding){
                 // A captured poke already swings the foot. Retarget from the
@@ -84,7 +84,7 @@ namespace Touchline
                 startingFoot=Vector3.Lerp(transform.TransformPoint(standingDuelEntryFoot),startingFoot,release);
                 contactRotation=Quaternion.Slerp(transform.rotation*standingDuelEntryRotation,contactRotation,release);
             }
-            SolveLegInPlane(side,Vector3.Lerp(startingFoot,ankle,weight));leg.foot.rotation=Quaternion.Slerp(contactRotation,rotation,weight);
+            SolveLegInPlane(side,Vector3.Lerp(startingFoot,ankle,weight),weight);leg.foot.rotation=Quaternion.Slerp(contactRotation,rotation,weight);
             duelHeldWeight=weight;duelHeldFoot=contactLeft?0:1;
         }
     }
