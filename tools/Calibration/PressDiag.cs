@@ -27,14 +27,17 @@ static partial class P{
 }
 static partial class P{
  // Meme mesure que JockeyTests.CarrierIsNotShadowedAtArmsLengthAwayFromGoal, pour regler son seuil.
- static void JockeyMatch(){
+ static void JockeyMatch(string[] a){
+  // --jockey-match [n] : n matchs 176-160 a partir de la graine 731 (1 par defaut, celui de JockeyTests).
+  int n=a.Length>0?int.Parse(a[0]):1;
   var db=JsonSerializer.Deserialize<Database>(File.ReadAllText(FindDatabase()),new JsonSerializerOptions{IncludeFields=true});db.Find(db.players[0].id);
-  var career=new Career{club="176"};career.lineup=Career.Select(db,career.club,career.tactic);var s=MatchSimulation.Create(db,career,"160",731);var m=s.State;int steps=0,close=0;
+  var career=new Career{club="176"};career.lineup=Career.Select(db,career.club,career.tactic);int steps=0,close=0;
+  for(uint seed=731;seed<731+n;seed++){var s=MatchSimulation.Create(db,career,"160",seed);var m=s.State;
   while(!m.finished){if(m.halfTime){s.ResumeHalf();continue;}s.Advance(.1);if(m.phase!="play"||m.ball.owner==null)continue;
-   Actor o=null;foreach(var a in m.actors)if(a.id==m.ball.owner)o=a;if(o==null||o.slot==0)continue;
+   Actor o=null;foreach(var x in m.actors)if(x.id==m.ball.owner)o=x;if(o==null||o.slot==0)continue;
    float goalX=-s.Direction(1-o.side)*52.5f;if(Point.Distance(o.position,new Point(goalX,0))<MatchSimulation.JockeyDangerFar)continue;
-   float nearest=1e9f;foreach(var a in m.actors){if(a.sentOff||a.side==o.side||a.slot==0)continue;nearest=Math.Min(nearest,Point.Distance(a.position,o.position));}
-   steps++;if(nearest<2)close++;}
-  Console.WriteLine($"match 176-160 graine 731 : porteur avec un adversaire a moins de 2 m, hors zone de but : {close} / {steps} = {close*100.0/steps:0.0} %");
+   float nearest=1e9f;foreach(var x in m.actors){if(x.sentOff||x.side==o.side||x.slot==0)continue;nearest=Math.Min(nearest,Point.Distance(x.position,o.position));}
+   steps++;if(nearest<2)close++;}}
+  Console.WriteLine($"{n} match(s) 176-160 a partir de la graine 731 : porteur avec un adversaire a moins de 2 m, hors zone de but : {close} / {steps} = {close*100.0/steps:0.0} %");
  }
 }

@@ -35,13 +35,13 @@ namespace Touchline.Core {
         public static float RunnerLeadSeconds=.45f;    // s : anticipation de la course
         public static float RunnerInterceptPull=.8f;   // part (0-1) du chemin vers le point d'interception
         public static float RunnerGoalSide=1.5f;       // m : le défenseur se place entre le coureur et le but
-        public static Point RunnerInterception(Actor defender,Actor threat,Point q,int dir,bool boxMarked)
+        public static Point RunnerInterception(Actor defender,Actor threat,Point q,int dir,bool boxMarked,bool held=false)
         {
-            if(boxMarked||threat==null||!IsRunner(threat,dir)||Point.Distance(defender.position,threat.position)>RunnerInterceptRange)return q;
+            if(boxMarked||threat==null||!held&&!IsRunner(threat,dir)||Point.Distance(defender.position,threat.position)>RunnerInterceptRange)return q;
             var spot=threat.position+threat.velocity*RunnerLeadSeconds-new Point(dir*RunnerGoalSide,0);
             defender.intent="track-runner";
             return Point.Lerp(q,spot,RunnerInterceptPull);
         }
-        float RunnerPull(Actor defender,Actor threat,int dir)=>threat!=null&&IsRunner(threat,dir)?RunnerPullExtra*(.5f+Skill(defender,"defensiveAwareness")*.01f):0;
+        float RunnerPull(Actor defender,Actor threat,int dir,bool held=false)=>threat!=null&&(held||IsRunner(threat,dir))?RunnerPullExtra*(.5f+Skill(defender,"defensiveAwareness")*.01f):0;
     }
 }

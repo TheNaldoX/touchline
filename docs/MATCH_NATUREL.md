@@ -125,3 +125,67 @@ Anticipation de la vitesse du coureur suivi (`desired += vitesse du coureur x k`
 | 0,4 | 8,06 | 74,7 | 2,76 | 20,14 | 63,1 | favori hors fourchette (bruit de 3 points sur ce sous-ensemble) |
 
 Gain de composite de 0,5 à 1,3 point (bruit), baisse des fautes dès que le gain existe : retiré.
+
+### Lot 4 : loi de déplacement par enjeu, rôles tenus (feat/moteur-fluide, 2027-01-01)
+Demande : « le game engine est robotique », livrer une correction de la loi de commande (diagnostic : `docs/MATCH_REEL.md`, lot 4).
+
+Gardé :
+- `Core/MatchMotion.cs` : l'accélération d'un joueur libre dépend de l'enjeu. Sans enjeu (ballon et point de chute de la passe à plus de 14 m) : 2,4 m/s² et arrivée à l'allure qui permet de freiner à 2,5 m/s². Enjeu entier (moins de 6 m, ou sa zone de but quand le ballon y est) : plafond de 2,9 m/s² pour le marquage, la forme, le soutien, le repli, les appels, le couvreur et le porteur. Presseur, temporisateur, receveur, ballon libre, centre à couper, suivi d'un coureur, gardien, retour de hors-jeu, évitement d'un corps et défenseurs à moins de 15 m du ballon dans leurs 30 derniers mètres gardent l'accélération entière.
+- Porteur : il ne freine plus à l'approche de son point de conduite (allure tenue, au moins 3 m/s) : part des pas du porteur lancé qui freinent à plus de 3 m/s² 28 % -> 0,2 % (match du test `MatchMotionTests`).
+- `Core/MatchCommitment.cs` : le presseur, le couvreur, l'adversaire marqué et le coureur suivi sont gardés tant qu'un autre candidat n'est pas nettement mieux placé (2 m, 1 m, 2,5 m, 1,2 s).
+- Freinage du tacle debout 20 -> 15 m/s², sans la majoration de 25 % du demi-tour (le test « un sprinteur s'arrête avant la fin du retrait » impose au moins 14,6).
+- Recalibrage : écart latéral minimal d'un tir cadré 1,4 -> 1,2 m (`ShotSpreadBase`), part des duels de pression sifflés 0,27 -> 0,31 et cartons sur ces fautes 0,10 -> 0,15, prime des centres 2,5 -> 3,2.
+
+Mesures avant -> après (24 matchs, graine 1, mêmes affiches ; `--pace-by`, `--natural`, `--trajectory`) :
+
+| Mesure | Avant | Après | Réel ou cible |
+|---|---:|---:|---|
+| pas à plus de 3 m/s² (joueurs de champ) | 15,2 % | 7,3 % | 1,6 % (réel) |
+| dont marquage (part de ses pas) | 41,1 % | 6,5 % | |
+| dont couverture | 47,8 % | 16,0 % | |
+| dont porteur | 57,9 % | 12,2 % | |
+| pompage de vitesse par joueur et match | 37,2 | 14,1 | <= 60 |
+| changements d'avis par match (retour à l'intention quittée depuis moins de 1,5 s) | 3 289 | 2 300 | |
+| sauts de destination de plus de 3 m en un pas, par match | 25 885 | 23 510 | |
+| sauts de vitesse au tacle (plus de 16 m/s²) par match | 75,9 | 1,9 | |
+| sauts de vitesse au contrôle par match | 25,5 | 15,2 | |
+| décisions peu logiques par match | 15,3 | 15,1 | <= 4 |
+| distance par joueur de champ | 8,09 km | 7,73 km | 9 à 12 |
+| score naturel composite | 74,6 | 76,1 | |
+
+Audit d'affichage d'un match entier, même affiche et même graine (`films/audit-m6-base` contre `films/audit-fluide-apres`, ce dernier avant le freinage du tacle) : variations de vitesse affichées par joueur 49 -> 17, à-coups articulaires en transition 641 -> 589, joueur lent deux pieds en l'air 152 -> 129, joueur téléporté à l'écran 15 -> 8.
+
+Calibration 4 graines x 200 matchs (mêmes affiches) :
+
+| Stat | Avant | Après | Fourchette |
+|---|---:|---:|---|
+| Buts | 2,75 | 2,69 | 2,5 à 3,0 |
+| xG | 2,68 | 2,95 | |
+| Tirs | 23,32 | 24,81 | 22 à 28 |
+| Tirs cadrés | 7,81 | 8,54 | 7 à 10 |
+| Corners | 8,65 | 8,95 | 8 à 11 |
+| Fautes | 22,52 | 21,43 | 20 à 26 |
+| Jaunes | 3,55 | 3,63 | 3 à 5 |
+| Penaltys | 0,26 | 0,27 | 0,20 à 0,35 |
+| Hors-jeu | 3,67 | 3,19 | 3 à 5 |
+| Touches | 41,52 | 43,84 | 35 à 50 |
+| Passes | 975,1 | 954,6 | < 1 000 |
+| Réussite passes % | 79,94 | 80,26 | 75 à 87 |
+| Victoire du favori % (398 matchs) | 55,0 | 55,8 | 52 à 62 |
+| Possession du favori % | 54,1 | 54,0 | 52 à 62 |
+
+Les occasions sont un peu meilleures (xG 2,68 -> 2,95, défenseurs moins vifs) ; les buts sont tenus par le placement des tirs, pas par la défense : buts / xG 1,03 -> 0,91. Une moyenne sur 200 matchs bouge de 0,2 but entre deux builds presque identiques (les matchs divergent) : juger sur 4 graines.
+
+Essayé et retiré (mesuré, aucun code conservé) :
+- Freinage progressif sur tous les déplacements (allure d'arrivée sqrt(2 x 3 x distance)) : 15,0 -> 14,1 % seulement, buts 1,87, tirs 18,6, passes 1 062. Gardé seulement sans enjeu.
+- Réponse du premier ordre (0,45 s) sur les petites corrections : touches 29, passes 1 128, réussite 83 %.
+- Urgence selon l'écart de vitesse à combler : 9,2 à 7,4 % mais buts 3,25 à 3,59, passes 1 150, touches 27.
+- Anticipation (vitesse de la destination ajoutée à celle du joueur, marquage, suivi, couverture) : aucun effet sur les accélérations, hors-jeu 2,4 à 2,6 (les défenseurs suivent les coureurs au lieu de les laisser hors-jeu).
+- Cible tenue (destination rejointe à 12 ou 8 m/s au lieu de sauter) : 8,6 -> 8,3 %, hors-jeu 4,7 à 5,8.
+- Inertie de virage (accélération latérale plafonnée à 4,5 m/s² au-dessus de 3 m/s) : aucun effet mesuré (virages instantanés déjà à 0,01 %).
+- Plafond à 2,9 m/s² pour le presseur : 3,9 % mais buts 3,98, tirs 31, fautes 16,9. Le presseur reste vif.
+- Suivi du coureur plafonné : « défenseur statique » 5,2 -> 7,6 par match. Il reste vif (34 % de ses pas à plus de 3 m/s²).
+- Hystérésis du démarquage (« show-for-pass »), portée du troisième presseur 8 -> 11 m, avance du marquage 2,5 -> 4 m : changements d'avis et décisions peu logiques inchangés (bruit).
+- Freinage du tacle à 12 m/s² : sauts 69 -> 2 mais un sprinteur ne s'arrête plus avant la fin du retrait (test existant) ; 15 m/s² seul : 62 sauts (la majoration du demi-tour le portait à 18,75).
+
+Restent : pressing, réception, ballon libre et suivi du coureur à pleine accélération (34 à 55 % de leurs pas à plus de 3 m/s²) ; destinations recalculées sans mémoire (23 500 sauts par match) ; décisions peu logiques inchangées ; receveur qui s'arrête pour contrôler puis passe à l'arrêt (geste de frappe joué sur place) ; glissade 31 sauts de vitesse par match.

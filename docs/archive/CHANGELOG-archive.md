@@ -3,6 +3,10 @@
 Historique déplacé de `CHANGELOG.md` par `refactor/dette-4-archives` (aucune ligne supprimée). Ordre d'origine : lignes récentes d'abord, puis l'ancienne section « À venir », puis 0.41.
 
 ## Lignes déplacées depuis « Récent »
+- Rendu : une dégradation de qualité qui n'accélère rien est annulée (résolution, MSAA, étalonnage et ombres rendus si les images restent lentes au cran 4 et que la pleine qualité ne coûte pas 20 % de plus) ; docs/PERFORMANCE.md, lot 5.
+- Match : un défenseur pressé ne dégage plus dos au jeu en un pas (il dégage de l'autre côté ou se retourne d'abord : dégagements à plus de 60 degrés du corps 10,3 -> 0,6 par match) ; tirs plafonnés à 40 m/s sur leur trajectoire réelle (ballon à plus de 45 m/s : 1,55 -> 0 par match).
+- Match : un joueur sans ballon freine ou contourne le corps qui est sur sa route au lieu de le percuter (chocs entre joueurs 843 -> 274 par match, sauts de vitesse 980 -> 402) ; docs/MATCH_TACTIQUE.md, lot 5.
+- Match : une reprise ne reste plus bloquée jusqu'à la mi-temps (place du tireur ou bout du mur hors du terrain sur un coup franc près de la ligne de but : 1 match sur 240 sur main, 0 après) ; garde-fou, une reprise est jouée au plus 20 s après sa durée prévue.
 - Match : tirs plafonnés à 40 m/s sur leur trajectoire réelle (ballon à plus de 45 m/s : 1,55 -> 0 par match, maximum relevé 57,7 m/s).
 - Outil `--trajectory` : chocs entre joueurs comptés (saut de vitesse au contact, loin ou près du ballon, détail par intentions avec `TRAJ_SHOCKS=1`), pivots à la frappe détaillés par type de frappe, reprise bloquée signalée pendant l'arrêt, jeu figé. Moteur inchangé.
 - Match : au contrôle le pied d'appui reste posé (glissement 1,32 -> environ 0,5 m/s), à la passe le pied accompagne le ballon, le tireur se tourne vers sa cible avant la reprise (pivot du coup d'envoi 99 -> 2 degrés), coupe de caméra après un but ; audits de match entier `--trajectory` et `film/audit-*`. Simulation inchangée.

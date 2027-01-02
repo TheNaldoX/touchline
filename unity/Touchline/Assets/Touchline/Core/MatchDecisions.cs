@@ -267,7 +267,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  var b=State.ball;b.offsidePlayersMask=b.restartExemption?OffsideSnapshotKnown:OffsideSnapshotPending;b.offside=!b.restartExemption&&to!=null&&to.position.x*Direction(from.side)>OffsideLine(from.side)+.1f;b.restartExemption=false;b.penalty=false;b.goalAttempt=false;b.freeKickShot=false;b.saveCredited=false;b.onTargetCounted=false;b.kind=kind;b.from=from.id;b.to=to?.id;b.side=from.side;b.lastTouch=from.side;b.lastTouchId=from.id;b.directThrow=kind=="throw";b.passEligible=kind!="shot"&&kind!="clearance";b.owner=null;b.setupStart=b.position;b.setupHeight=b.height;b.start=from.position+(end-from.position).Normalized*.42f;b.startHeight=b.height;b.end=end;b.endHeight=endHeight;b.duration=duration;b.releaseDelay=kind=="throw"?.5f:.18f;b.elapsed=-b.releaseDelay;b.loft=loft;  
  from.action=kind=="throw"?"throw":"kick";from.actionTime=kind=="throw"?1.1f:.64f;if(kind=="throw"){var height=Data(from).heightCm;b.startHeight=height>=145&&height<=215?height*.01f:1.8f;}from.angle=(float)Math.Atan2(end.x-from.position.x,end.z-from.position.z);from.actionTarget=b.start;from.actionHeight=b.startHeight;from.actionContactTime=b.releaseDelay;from.actionKind=kind;from.actionSequence++;State.carryTime=0;  
  }  
- public const float ShotSpreadExponent=1.6f;
+ public const float ShotSpreadExponent=1.6f;public static float ShotSpreadBase=1.2f; // m : ecart lateral minimal d'un tir cadre par rapport au gardien (1,4 avant la loi de deplacement MatchMotion : 3,0 buts par match)
  // Distance (m) of the nearest opponent under which a defender without a
  // safe pass clears instead of carrying out of his own third.
  public const float ClearancePressure=3f;
@@ -286,7 +286,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  // Vitesse d'une passe au sol (m/s) : base + tempo (0-1) × pente. Un rythme élevé accélère le jeu mais rend la réception plus difficile.
  public const float PassSpeedBase=17.75f,PassSpeedPerTempo=3.5f;public const float ShotLineMargin=.3f; // m : en deca de cette distance a la ligne de but, la cible du tir n'est plus prolongee derriere la ligne
  public static float PassSpeedScale=.85f; // part de la vitesse historique des passes au sol (mesure reelle : 11,7 m/s de moyenne sur la passe, moteur 16,4)
- public static float CrossScoreBonus=2.5f; // prime de score d'un centre (1,5 avant) : avec des joueurs moins vifs les centres baissaient de 10 %, et les corners avec
+ public static float CrossScoreBonus=3.2f; // prime de score d'un centre (1,5 puis 2,5 avant ; loi de deplacement MatchMotion : corners 7,8 a 2,5) : avec des joueurs moins vifs les centres baissaient de 10 %, et les corners avec
  public const float ThrowSpeed=11f; // m/s : une rentrée de touche à deux mains, bien moins rapide qu'une passe du pied
  // Metres before skill/random scaling; preserves execution noise at default tempo.
  public const float BasePassExecutionUncertainty=1f;
@@ -330,7 +330,7 @@ Actor best=null;float bestScore=-100;string kind="pass";
  float placement=freeKick?FreeKickPlacement(finishing,Skill(keeper,"gkReflexes")):ShotPlacement(p,execution);  
  // Even accurate shots rarely find the very corner: bias the spread
  // towards the keeper (exponent > 1), so goals track expected goals.
- float z=onTarget?side*(.2f+(float)Math.Pow(Random(),ShotSpreadExponentFor(execution))*(1.4f+1.5f*placement)):(Random()<.5f?-1:1)*(3.8f+Random()*4);float y=onTarget?.2f+Random()*1.9f:.8f+Random()*3;  
+ float z=onTarget?side*(.2f+(float)Math.Pow(Random(),ShotSpreadExponentFor(execution))*(ShotSpreadBase+1.5f*placement)):(Random()<.5f?-1:1)*(3.8f+Random()*4);float y=onTarget?.2f+Random()*1.9f:.8f+Random()*3;  
  // The goal has width. An accurate, set-foot shot can use the  
  // other post instead of repeatedly hitting a defender on its axis.  
  // Keep the original accuracy roll, keeper preference and finishing  

@@ -20,6 +20,11 @@ Sections archivées : Demande / état ; Dernier lot validé ; Moteur retenu / r�
 - Pièges : toute commande git sur le dépôt local peut lancer un rangement automatique (1 Go de fichier temporaire, disque plein) : passer `-c gc.auto=0 -c maintenance.auto=0`. `MatchBroadcastTests` reste hors `tools/CoreTests` (dépend de `TouchlineApp`).
 - Limite : un match en temps forts dure 17 min au lieu de 10 à x1 ; la fin des fenêtres n'a pas changé.
 
+## Moteur fluide (2027-01-01, Claude)
+- `feat/moteur-fluide` : loi de déplacement par enjeu (`Core/MatchMotion.cs`), rôles défensifs tenus (`Core/MatchCommitment.cs`), détail, mesures et essais retirés dans `docs/MATCH_NATUREL.md` (lot 4). Mesure : `tools/Calibration -- --pace-by 24 1` (pas à plus de 3 m/s², sauts de destination, changements d'avis).
+- Leviers du recalibrage : `MotionCarryAccel` et `MotionBoxNear` (tirs), `ShotSpreadBase` (buts par tir), `CarrierPressureFoulShare` (fautes), `CrossScoreBonus` (corners). Une moyenne sur 200 matchs bouge de 0,2 but d'un build à l'autre : juger sur 4 graines x 200.
+- Restent : pressing, réception et ballon libre à pleine accélération (45 à 55 % de pas à plus de 3 m/s²), 23 500 sauts de destination par match (les destinations sont recalculées sans mémoire), décisions peu logiques inchangées (15 par match).
+
 ## Accueil, gestes rapides (2026-12-31, Claude)
 - `feat/ux-aujourdhui` : sous une tâche de « À faire aujourd’hui », une touche règle la décision (`Core/Management/TodayDesk.cs`, `TodayQuickRow` dans `Runtime/ManagementDashboard.cs`). Règles existantes appelées telles quelles ; argent engagé : confirmation avec le montant. Film `ui-refonte-aujourdhui-N` (`Editor/CiUiToday.cs`).
 - Lignes « Promesse à tenir » (`TodayOpenPromises`, parole du manager, ouvre Vestiaire > Humeur) et « Mouvement sur le marché » (`TodayMarketMoves`, ouvre Recrutement > Listes > Mouvements par `OpenMarketLists`).
