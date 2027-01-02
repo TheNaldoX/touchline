@@ -1,0 +1,6 @@
+# 1 tests en échec
+## Touchline.Tests.FluidMotionTests.FastCarrierHasNoJointJolt
+  msg: Expected: less than 1500.0f But was: 1927.86401f
+  at: at Touchline.Tests.FluidMotionTests.Compare (System.Single seconds, System.Action`2[T1,T2] script, System.Boolean carryi @EditMode/FluidMotionTests.cs:34
+  at: at Touchline.Tests.FluidMotionTests.FastCarrierHasNoJointJolt () [0x00000] @EditMode/FluidMotionTests.cs:37
+  out: a-coup maximal 2337 -> 1928 degres/s |
