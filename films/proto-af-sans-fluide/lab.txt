@@ -1,0 +1,7 @@
+scénario;images;geste(s);glissement médiane (m/s);p95;max;n
+conduite-rapide;10-81;aucun;0.09;0.90;1.02;21
+acceleration;82-171;aucun;0.00;0.20;0.35;27
+virage-sprint;172-243;Sprint Turn;0.00;1.85;1.85;8
+touche;244-303;Throw In;0.08;2.82;3.41;45
+tacle-controle;304-363;Soccer Pass + Receive Soccerball;0.00;0.94;2.72;40
+gardien-trot;364-453;aucun;0.00;0.33;0.78;38
