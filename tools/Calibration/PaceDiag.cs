@@ -39,4 +39,31 @@ static partial class P{
   Console.WriteLine("intention | part du temps % | vitesse moyenne | pas a |a|>3 (% de l'intention) | part du total des |a|>3 % | part du total >5,5 m/s %");
   foreach(var kv in all.OrderByDescending(x=>x.Value[2]))Console.WriteLine(string.Format(CultureInfo.InvariantCulture,"{0,-18} {1,5:0.0} {2,5:0.00} {3,5:0.0} {4,5:0.0} {5,5:0.0}",kv.Key,100*kv.Value[0]/total,kv.Value[1]/kv.Value[0],100*kv.Value[2]/kv.Value[0],100*kv.Value[2]/hard,100*kv.Value[3]/fast));
  }
+ // --stride n graine : passes au sol des joueurs de champ lances (plus de 2 m/s au debut du geste, jeu en cours) : part de celles ou le passeur
+ // tombe sous 1 m/s pendant le geste (passe a l'arret), allure au debut, a la fin du geste (0,6 s) et 1 s apres le debut. Idem pour le controle du pied.
+ static void PassStride(string[] a){
+  int n=a.Length>0?int.Parse(a[0]):8;uint seed0=a.Length>1?uint.Parse(a[1]):1;
+  var db=JsonSerializer.Deserialize<Database>(File.ReadAllText(FindDatabase()),new JsonSerializerOptions{IncludeFields=true});db.Find(db.players[0].id);
+  var leagues=db.leagues.Where(l=>!l.scoutingOnly&&l.tier==1).Select(l=>l.id).ToHashSet();var clubs=db.clubs.Where(c=>c.playable&&!c.reserve&&leagues.Contains(c.league)).ToArray();
+  var rng=new Random((int)seed0);var pairs=new List<(string,string,uint)>();
+  while(pairs.Count<n){var h=clubs[rng.Next(clubs.Length)];var cands=clubs.Where(c=>c.league==h.league&&c.id!=h.id).ToArray();if(cands.Length==0)continue;var w=cands[rng.Next(cands.Length)];pairs.Add((h.id,w.id,(uint)rng.Next()));}
+  var sum=new double[2,7];object gate=new object(); // [passe|controle, passes lancees, arrets, v debut, v fin, v a 1 s, tous gestes, duree]
+  Parallel.For(0,n,i=>{
+   var loc=new double[2,7];var seq=new int[22];var kind=new int[22];var t0=new float[22];var v0=new float[22];var vmin=new float[22];var vend=new float[22];var open=new bool[22];var ended=new bool[22];
+   for(int k=0;k<22;k++){seq[k]=-1;kind[k]=-1;}
+   Play(db,pairs[i].Item1,pairs[i].Item2,pairs[i].Item3,sample:m=>{
+    for(int k=0;k<22;k++){var p=m.actors[k];float v=p.velocity.Length;
+     if(open[k]){float age=m.clock-t0[k];
+      if(!ended[k]){vmin[k]=Math.Min(vmin[k],v);if(age>=.6f||p.actionSequence!=seq[k]&&age>.25f){ended[k]=true;vend[k]=v;}}
+      if(age>=1f||m.phase!="play"){if(age>=1f&&ended[k]){int c=kind[k];loc[c,0]++;if(vmin[k]<1)loc[c,1]++;loc[c,2]+=v0[k];loc[c,3]+=vend[k];loc[c,4]+=v;}open[k]=false;}}
+     bool pass=p.action=="kick"&&(p.actionKind=="pass"||p.actionKind=="through"||p.actionKind=="cutback")&&p.actionHeight<.3f,control=p.action=="control"&&p.actionKind=="control-foot";
+     if((pass||control)&&p.actionSequence!=seq[k]&&m.phase=="play"&&p.slot>0&&!open[k]){seq[k]=p.actionSequence;int c=pass?0:1;loc[c,5]++;
+      if(v>2){open[k]=true;ended[k]=false;kind[k]=c;t0[k]=m.clock;v0[k]=v;vmin[k]=v;}}
+     else if(!(pass||control))seq[k]=seq[k];}
+   });
+   lock(gate){for(int c=0;c<2;c++)for(int q=0;q<7;q++)sum[c,q]+=loc[c,q];}});
+  for(int c=0;c<2;c++){double launched=Math.Max(1,sum[c,0]);
+   Console.WriteLine(string.Format(CultureInfo.InvariantCulture,"{0} : {1:0.0} par match, dont lances (plus de 2 m/s) {2:0.0} ; parmi eux, arret pendant le geste (moins de 1 m/s) {3:0.0} % ; allure au debut {4:0.00} m/s, a la fin du geste {5:0.00}, 1 s apres le debut {6:0.00}",
+    c==0?"Passes au sol":"Controles du pied",sum[c,5]/n,sum[c,0]/n,100*sum[c,1]/launched,sum[c,2]/launched,sum[c,3]/launched,sum[c,4]/launched));}
+ }
 }

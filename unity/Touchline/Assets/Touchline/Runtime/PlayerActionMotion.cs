@@ -111,14 +111,14 @@ namespace Touchline
                     SolveCapturedSupport(Sides[i],foot+Vector3.up*(lift*transform.localScale.y),limb.lowerLeg.position-limb.upperLeg.position);limb.foot.rotation=rotation;
                 }
             }
-            if(actor.action!="idle"&&actor.action!="run"||context.reaction!=0||context.keeperClaim.active)return;
+            if(actor.action!="idle"&&actor.action!="run"||context.reaction!=0||context.keeperClaim.active){KeeperReadyArmsRelease(actor,dt,reset);return;}
             // Preserve the captured lower body: acceleration tips the torso,
             // not the physical root or the planted feet.
             turnLean=turnLeanPresentation.Sample(actor.angle,speed,dt,context.hasSimulationClock,context.simulationClock,reset);
             float varietyWeight=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.5f,3.5f,speed)); // la silhouette individuelle n'apparaît qu'en course établie : aucun saut au démarrage ni après une chute
             // Gîte vers l'intérieur du virage (roulis du buste, bassin et appuis inchangés).
             bones["spine02"].localRotation*=Quaternion.Euler(accelerationLean*.65f+PlayerVariety.PostureDegrees(motionIdentity)*varietyWeight,0,-turnLean+PlayerVariety.SideDegrees(motionIdentity)*varietyWeight);
-            if(actor.slot!=0||!mecanimHasReadinessContext||speed>=2.5f)return;
+            if(actor.slot!=0||!mecanimHasReadinessContext||speed>=2.5f){KeeperReadyArmsRelease(actor,dt,reset);return;}
             readiness*=1-Mathf.InverseLerp(1,2.5f,speed);
             var left=Limb("L");var right=Limb("R");
             var lf=left.foot.position;var rf=right.foot.position;var lr=left.foot.rotation;var rr=right.foot.rotation;
@@ -136,8 +136,20 @@ namespace Touchline
             SolveCapturedSupport("L",lf,left.lowerLeg.position-left.upperLeg.position);left.foot.rotation=lr;
             SolveCapturedSupport("R",rf,right.lowerLeg.position-right.upperLeg.position);right.foot.rotation=rr;
             float handsOut=KeeperLoadHands*load;
-            SolveArmWeighted("L",transform.TransformPoint(new Vector3(.37f+handsOut+Mathf.Max(0,side)*KeeperLoadReach*load,.95f+Mathf.Max(0,side)*.08f*load,.27f)),Mathf.Max(readiness,load));
-            SolveArmWeighted("R",transform.TransformPoint(new Vector3(-.37f-handsOut-Mathf.Max(0,-side)*KeeperLoadReach*load,.95f+Mathf.Max(0,-side)*.08f*load,.27f)),Mathf.Max(readiness,load));
+            keeperArmsLeft=new Vector3(.37f+handsOut+Mathf.Max(0,side)*KeeperLoadReach*load,.95f+Mathf.Max(0,side)*.08f*load,.27f);keeperArmsRight=new Vector3(-.37f-handsOut-Mathf.Max(0,-side)*KeeperLoadReach*load,.95f+Mathf.Max(0,-side)*.08f*load,.27f);keeperArmsHeld=Mathf.Max(readiness,load);
+            SolveArmWeighted("L",transform.TransformPoint(keeperArmsLeft),keeperArmsHeld);
+            SolveArmWeighted("R",transform.TransformPoint(keeperArmsRight),keeperArmsHeld);
+        }
+        // Bras d'attente du gardien : quand un geste commence (degagement, relance) ou que la garde cesse, ils quittaient leur place en une image
+        // (2500 degres/s au depart d'un six metres). Ils sont rendus a la pose du geste en KeeperArmsRelease ; les gestes de mains qui suivent dans la chaine gardent la priorite.
+        const float KeeperArmsRelease=.20f; // s
+        float keeperArmsHeld;Vector3 keeperArmsLeft,keeperArmsRight;
+        void KeeperReadyArmsRelease(Actor actor,float dt,bool reset)
+        {
+            if(reset||!FluidLayers||actor.slot!=0||keeperArmsHeld<=0){keeperArmsHeld=0;return;}
+            keeperArmsHeld=Mathf.Max(0,keeperArmsHeld-Mathf.Max(0,dt)/KeeperArmsRelease);if(keeperArmsHeld<=0)return;
+            float weight=Mathf.SmoothStep(0,1,keeperArmsHeld);
+            SolveArmWeighted("L",transform.TransformPoint(keeperArmsLeft),weight);SolveArmWeighted("R",transform.TransformPoint(keeperArmsRight),weight);
         }
         void MecanimUprightContact(Actor actor,float dt,bool reset,PlayerMotionContext context)
         {
@@ -327,7 +339,7 @@ namespace Touchline
                 bool left=personalThrow&&HumanSidesSwapped?side=="R":side=="L";
                 float halfWidth=personalThrow?.135f:gripHalfWidth; // metres: 11cm ball radius plus palm thickness; do not bury the hands in the ball.
                 var target=aim+transform.right*(left?-halfWidth:halfWidth)-(personalThrow?gripOffset+transform.forward*.06f:Vector3.zero);
-                SolveArm(side,Vector3.Lerp(hand.position,target,weight),-body.up);hand.rotation=rotation;
+                SolveArmWeighted(side,target,weight,-body.up);hand.rotation=rotation;
                 if(personalThrow){OrientKeeperHand(i,aim);hand.rotation=Quaternion.Slerp(rotation,hand.rotation,weight);}
             }}
             Reach();

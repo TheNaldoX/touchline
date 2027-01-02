@@ -36,7 +36,7 @@ namespace Touchline
         void DuelHandback(Actor actor,float dt,bool reset,bool releasedByStopSteps)
         {
             bool duel=actor.action=="tackle"||actor.action=="block";
-            if(reset||duel){duelHandbackRemaining=0;if(reset)duelHeldWeight=0;return;}
+            if(reset||duel||!FluidLayers){duelHandbackRemaining=0;if(reset||!FluidLayers)duelHeldWeight=0;return;}
             if(duelHeldWeight>.05f&&!releasedByStopSteps){
                 duelHandbackRemaining=DuelHandbackDuration;
                 duelHandbackFrom=transform.InverseTransformPoint(previousFeet[duelHeldFoot]);duelHandbackRotation=Quaternion.Inverse(transform.rotation)*previousFootRotations[duelHeldFoot];

@@ -65,7 +65,9 @@ namespace Touchline
         const string RunTurnClip="Run Turn 90";
         public static bool CmuTurnEnabled=true;
         const float RunTurnMaxSpeed=4.5f;                   // m/s : au-dela, le virage de sprint
-        const float RunTurnMinAngle=40f;                    // deg (= SharpTurnMinAngle ; 60 avant) : « Sprint Turn » saute d'une image au milieu du clip (a-coup de 3300 degres/s, 660 par match), il ne reste que pour les virages a plus de RunTurnMaxSpeed
+        // Temoin seulement (FluidLayers faux) : avant, « Sprint Turn » servait sous 60 degres et au-dela de 4,5 m/s. Importe en Humanoid, sa cuisse gauche fait
+        // 300 degres en trois images au milieu du clip (3800 degres/s, mesure clips.txt de l'audit ; 870 dans le FBX) : 660 a-coups par match. Le virage CMU sert a toute allure et des SharpTurnMinAngle.
+        const float RunTurnMinAngle=60f;
 
         // Vitesse (m/s) à laquelle le clip de course/conduite est joué à vitesse 1.
         // Vitesses naturelles des boucles (m/s), mesurées sur le modèle Touchline par
@@ -91,6 +93,9 @@ namespace Touchline
         const float FallFadeIn=.55f; // s: a full-body drop needs longer than a foot delivery, including tall players at 30Hz.
         const float FallGroundFade=.30f,FallRecoveryFade=.35f; // s: matched outgoing/incoming fades; finish trip before the recovery slot is reused.
         const float LocomotionBlendRate=8f;                  // 1/s : lissage arrêt/course/conduite
+        const float GaitSpeedRate=6f;                        // 1/s : lissage de la vitesse qui choisit l'allure
+        const float DribbleGaitFrom=2.4f,DribbleGaitTo=3.6f; // m/s : de la boucle de conduite a la foulee ordinaire
+        float gaitSpeed;
 
         // Instant (s dans le clip) où le pied, la tête ou les mains touchent le ballon.
         // Mesuré sur les clips (vitesse maximale du membre, voir MecanimPrototypeFilm).
@@ -186,7 +191,9 @@ namespace Touchline
         const float PassJogFollowStart=.42f,PassJogFollowEnd=.72f; // s apres le debut du geste : le clip rend la main a la locomotion, qui suit l'allure reelle du joueur
         string PassJog(Actor actor)
         {
-            if(!HandmadeClipsEnabled||actor.slot==0||!ShortPass(actor)||actor.actionHeight>=CmuShotMaxHeight||mecanimPoseSpeed<PassJogMinSpeed||mecanimPoseSpeed>PassJogMaxSpeed)return null;
+            // Le moteur garde le passeur lance au trot pendant le geste (MatchSimulation.StrideDelivery) : la passe dans la foulee sert alors a toute allure.
+            bool strideRule=FluidLayers&&MatchSimulation.StrideDeliveryMaxSpeed>0;
+            if(!HandmadeClipsEnabled||actor.slot==0||!ShortPass(actor)||actor.actionHeight>=CmuShotMaxHeight||mecanimPoseSpeed<PassJogMinSpeed||!strideRule&&mecanimPoseSpeed>PassJogMaxSpeed)return null;
             string clip=leftFootedNow?PassJogClip+" (miroir)":PassJogClip;
             return MecanimClips.ContainsKey(clip)?clip:null;
         }
@@ -373,7 +380,7 @@ namespace Touchline
                 string actionClip=actionNames[i];
                 // Grounded and standing-up phases crossfade at the same rate,
                 // avoiding an abrupt pelvis lift when the new phase takes over.
-                float fadeIn=actionClip=="Throw In"||actionClip==CapturedThrow?ThrowFadeIn:actionClip=="Soccer Trip"?FallFadeIn:actionClip==FallenClip?FallGroundFade:actionClip==StandUpClip?FallRecoveryFade:ActionFadeIn;
+                float fadeIn=FluidLayers&&(actionClip=="Throw In"||actionClip==CapturedThrow)?ThrowFadeIn:actionClip=="Soccer Trip"?FallFadeIn:actionClip==FallenClip?FallGroundFade:actionClip==StandUpClip?FallRecoveryFade:ActionFadeIn;
                 float fadeOut=actionClip=="Soccer Trip"?FallGroundFade:actionClip==FallenClip||actionClip==StandUpClip?FallRecoveryFade:PersonalStrike(actionClip)?StrikeFadeOut:ActionFadeOut;
                 float target=actionLive[i]?1:0;float rate=actionLive[i]?1/fadeIn:1/fadeOut;
                 actionWeights[i]=Mathf.MoveTowards(actionWeights[i],target,rate*dt);
@@ -404,20 +411,28 @@ namespace Touchline
                 if(!actionLive[i]&&actionWeights[i]<=0){mecanimGraph.Disconnect(mecanimMixer,ActionInput+i);actionPlayables[i].Destroy();if(activeAction==i)activeAction=-1;if(turnSlot==i)turnSlot=-1;}
             }
             // Poids lisses (depart et arrivee a vitesse nulle) : un fondu lineaire change la vitesse des articulations d'un coup a ses deux bouts.
-            float a0=actionPlayables[0].IsValid()?Mathf.SmoothStep(0,1,actionWeights[0]):0,a1=actionPlayables[1].IsValid()?Mathf.SmoothStep(0,1,actionWeights[1]):0;
+            float a0=actionPlayables[0].IsValid()?actionWeights[0]:0,a1=actionPlayables[1].IsValid()?actionWeights[1]:0;
+            if(FluidLayers){a0=Mathf.SmoothStep(0,1,a0);a1=Mathf.SmoothStep(0,1,a1);}
             // Deux gestes en fondu enchaîné : leur somme ne dépasse pas 1.
             if(a0+a1>1){float scale=1/(a0+a1);a0*=scale;a1*=scale;}
             float turnWeight=turnSlot==0?a0:turnSlot==1?a1:0;
             float locomotion=1-(a0+a1);
             // Allure avant : trot → course → sprint selon la vitesse, entre leurs vitesses naturelles.
-            float toRun=Mathf.SmoothStep(0,1,Mathf.InverseLerp(JogNaturalSpeed,RunNaturalSpeed,poseSpeed)),toSprint=Mathf.SmoothStep(0,1,Mathf.InverseLerp(RunNaturalSpeed,SprintNaturalSpeed,poseSpeed));
-            float toRunBack=Mathf.SmoothStep(0,1,Mathf.InverseLerp(JogBackNaturalSpeed,RunBackNaturalSpeed,poseSpeed));
-            float moving=locomotion*moveBlend,free=moving*(1-dribbleBlend);
+            // Vitesse qui choisit l'allure (trot, course, sprint et leurs cadences) : la vitesse affichee change par paliers (jusqu'a 2 m/s d'une image a
+            // la suivante quand le pas du moteur change) et les poids suivaient ce saut en une image, entre des boucles qui ne sont pas en phase
+            // (540 a-coups de plus de 1500 degres/s par match en course). La cadence de chaque boucle suit toujours la vitesse reelle.
+            gaitSpeed=reset||!FluidLayers?poseSpeed:Mathf.Lerp(gaitSpeed,poseSpeed,1-Mathf.Exp(-Mathf.Max(0,dt)*GaitSpeedRate));
+            float toRun=Mathf.SmoothStep(0,1,Mathf.InverseLerp(JogNaturalSpeed,RunNaturalSpeed,gaitSpeed)),toSprint=Mathf.SmoothStep(0,1,Mathf.InverseLerp(RunNaturalSpeed,SprintNaturalSpeed,gaitSpeed));
+            float toRunBack=Mathf.SmoothStep(0,1,Mathf.InverseLerp(JogBackNaturalSpeed,RunBackNaturalSpeed,gaitSpeed));
+            // Porteur lance : la boucle de conduite (1,8 m/s) etait lue jusqu'a 2,6 fois plus vite (plus de cinq appuis par seconde a 4,5 m/s) et le
+            // verrou des pieds rattrapait l'ecart par a-coups (250 par match). Au-dela de DribbleGaitFrom il court avec la foulee ordinaire ; le pied touche toujours le ballon (DribbleBallContact).
+            float dribbleShare=FluidLayers?dribbleBlend*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(DribbleGaitFrom,DribbleGaitTo,gaitSpeed))):dribbleBlend;
+            float moving=locomotion*moveBlend,free=moving*(1-dribbleShare);
             float sideShare=Mathf.Clamp01(sideBlend),backShare=Mathf.Min(Mathf.Clamp01(backwardBlend),1-sideShare);
             float forward=free*(1-sideShare-backShare),back=free*backShare,lateral=free*sideShare;
             mecanimMixer.SetInputWeight(IdleInput,locomotion*(1-moveBlend));
-            SpeedVariantWeights(poseSpeed,JogNaturalSpeed*JogSlowFactor,JogNaturalSpeed,JogNaturalSpeed*JogFastFactor,out float jogSlow,out float jogNormal,out float jogFast);
-            SpeedVariantWeights(poseSpeed,RunNaturalSpeed*RunSlowFactor,RunNaturalSpeed,RunNaturalSpeed*RunFastFactor,out float runSlow,out float runNormal,out float runFast);
+            SpeedVariantWeights(gaitSpeed,JogNaturalSpeed*JogSlowFactor,JogNaturalSpeed,JogNaturalSpeed*JogFastFactor,out float jogSlow,out float jogNormal,out float jogFast);
+            SpeedVariantWeights(gaitSpeed,RunNaturalSpeed*RunSlowFactor,RunNaturalSpeed,RunNaturalSpeed*RunFastFactor,out float runSlow,out float runNormal,out float runFast);
             // Pendant un geste (frappe, controle, tacle), l'allure de fond ne change pas : l'appui pose avant l'impact ne doit pas bouger.
             {bool walks=WalkEnabled&&WalkReady;float walkTarget=walks?WalkTarget(walkBlend,poseSpeed):0;
              if(reset)walkBlend=walkTarget;else if(!acting||!walks)walkBlend=Mathf.MoveTowards(walkBlend,walkTarget,Mathf.Max(0,dt)*WalkBlendRate);}
@@ -429,7 +444,7 @@ namespace Touchline
             mecanimMixer.SetInputWeight(JogBackInput,back*(1-toRunBack));
             mecanimMixer.SetInputWeight(RunBackInput,back*toRunBack);
             mecanimMixer.SetInputWeight(StrafeLeftInput,lateral*(1-strafeRightBlend));mecanimMixer.SetInputWeight(StrafeRightInput,lateral*strafeRightBlend);
-            mecanimMixer.SetInputWeight(DribbleInput,moving*dribbleBlend);
+            mecanimMixer.SetInputWeight(DribbleInput,moving*dribbleShare);
             mecanimMixer.SetInputWeight(ActionInput,a0);mecanimMixer.SetInputWeight(ActionInput+1,a1);
             body.localPosition=Vector3.zero;body.localRotation=Quaternion.identity;
             long perfGraph=PerfSections.Begin();mecanimGraph.Evaluate(reset?0:Mathf.Max(0,dt));PerfSections.End(PerfSections.Graph,perfGraph);
@@ -686,7 +701,7 @@ namespace Touchline
             float angle=Mathf.Abs(delta);
             if(poseSpeed>=SharpTurnMinSpeed){
                 if(!running||angle<SharpTurnMinAngle||angle>SharpTurnMaxAngle)return null;
-                return CmuTurnEnabled&&poseSpeed<=RunTurnMaxSpeed&&angle>=RunTurnMinAngle&&MecanimClips.ContainsKey(RunTurnClip)&&MecanimClips.ContainsKey(RunTurnClip+" (miroir)")?RunTurnClip:SprintTurnClip;
+                return CmuTurnEnabled&&(FluidLayers||poseSpeed<=RunTurnMaxSpeed&&angle>=RunTurnMinAngle)&&MecanimClips.ContainsKey(RunTurnClip)&&MecanimClips.ContainsKey(RunTurnClip+" (miroir)")?RunTurnClip:SprintTurnClip;
             }
             string clip=angle>=ReverseTurnMinAngle?Turn180Clip:angle>=SpotTurnMinAngle?Turn90Clip:null;
             return clip!=null&&MecanimClips.ContainsKey(clip)?clip:null;

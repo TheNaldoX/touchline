@@ -329,12 +329,16 @@ namespace Touchline
         {
             var shoulder=Limb(side).upperArm;var elbow=Limb(side).lowerArm;var hand=Limb(side).wrist;float upper=Vector3.Distance(shoulder.position,elbow.position),lower=Vector3.Distance(elbow.position,hand.position);var delta=target-shoulder.position;float distance=Mathf.Clamp(delta.magnitude,.05f,upper+lower-.005f);var direction=delta.normalized;var bend=Vector3.ProjectOnPlane(elbowPole.sqrMagnitude>.001f?elbowPole:body.forward,direction).normalized;float along=(upper*upper+distance*distance-lower*lower)/(2*distance);var desired=shoulder.position+direction*along+bend*Mathf.Sqrt(Mathf.Max(0,upper*upper-along*along));shoulder.rotation=Quaternion.FromToRotation(elbow.position-shoulder.position,desired-shoulder.position)*shoulder.rotation;elbow.rotation=Quaternion.FromToRotation(hand.position-elbow.position,target-elbow.position)*elbow.rotation;
         }
+        // Film et audit temoins (nom contenant « sans-fluide ») : memes images sans les corrections d'a-coups de feat/anim-fluide.
+        public static bool FluidLayers=true;
         // Bras amene vers une cible avec un poids. Le solveur replace le coude dans son plan par defaut meme quand la cible est le poignet
         // actuel : viser un point intermediaire faisait sauter le bras des que le poids quittait zero (gardien en course : 579 a-coups de
         // plus de 1500 degres/s par match). Ici la cible entiere est resolue, puis les rotations sont melangees a celles de la pose ; a poids 1, meme resultat.
         void SolveArmWeighted(string side,Vector3 target,float weight,Vector3 elbowPole=default)
         {
-            var limb=Limb(side);var shoulder=limb.upperArm.rotation;var elbow=limb.lowerArm.rotation;
+            var limb=Limb(side);
+            if(!FluidLayers){SolveArm(side,Vector3.Lerp(limb.wrist.position,target,weight),elbowPole);return;}
+            var shoulder=limb.upperArm.rotation;var elbow=limb.lowerArm.rotation;
             SolveArm(side,target,elbowPole);
             if(weight>=1)return;
             var solvedElbow=limb.lowerArm.rotation;
@@ -344,6 +348,7 @@ namespace Touchline
         // a correction nulle la pose ne change pas, donc l'entree et la sortie d'un contact ne font plus sauter la cuisse. Le pied atteint la meme cible.
         void SolveLegInPlane(string side,Vector3 target)
         {
+            if(!FluidLayers){SolveLeg(side,target);return;}
             var leg=Limb(side);SolveLeg(side,target,StableKneePole(leg.lowerLeg.position-leg.upperLeg.position,leg.upperLeg.position,target));
         }
         void Rotate(string name,float x,float y,float z){if(bones.TryGetValue(name,out var b))b.localRotation=Quaternion.Euler(x,y,z);}

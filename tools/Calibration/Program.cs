@@ -17,6 +17,7 @@ static partial class P{
   if(a.Length>0&&a[0]=="--trajectory"){AuditTrajectory(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--pace"){PaceDiag(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--pace-by"){PaceBy(a.Skip(1).ToArray());return;}
+  if(a.Length>0&&a[0]=="--stride"){PassStride(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--nan"){NanDiag(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--track"){DumpTracking(a.Skip(1).ToArray());return;}
   if(a.Length>0&&a[0]=="--jockey-match"){JockeyMatch(a.Skip(1).ToArray());return;}
