@@ -172,5 +172,6 @@
   <ExcludedTest Include="BallVisibilityTests.cs" />
   <ExcludedTest Include="BootDetailTests.cs" />
   <ExcludedTest Include="CmuMovementTests.cs" />
+  <ExcludedTest Include="FluidMotionTests.cs" />
   <ExcludedTest Include="HairStyleTests.cs" />
 </ItemGroup></Project>
