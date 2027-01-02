@@ -65,7 +65,7 @@ namespace Touchline
         const string RunTurnClip="Run Turn 90";
         public static bool CmuTurnEnabled=true;
         const float RunTurnMaxSpeed=4.5f;                   // m/s : au-dela, le virage de sprint
-        const float RunTurnMinAngle=60f;                    // deg : en dessous, le virage de sprint (60 degres) suffit
+        const float RunTurnMinAngle=40f;                    // deg (= SharpTurnMinAngle ; 60 avant) : « Sprint Turn » saute d'une image au milieu du clip (a-coup de 3300 degres/s, 660 par match), il ne reste que pour les virages a plus de RunTurnMaxSpeed
 
         // Vitesse (m/s) à laquelle le clip de course/conduite est joué à vitesse 1.
         // Vitesses naturelles des boucles (m/s), mesurées sur le modèle Touchline par
@@ -87,6 +87,7 @@ namespace Touchline
         // environ 0,3 s (accompagnement du clip, coupe par la fin de l'action). Avance du clip et retour a la course plus tot.
         const float PassFollowStart=.26f,PassFollowEnd=.56f;    // s apres le debut du geste
         static bool ShortPassClip(string clip)=>clip=="Soccer Pass"||clip=="Soccer Pass (miroir)";
+        const float ThrowFadeIn=.24f; // s : bras leves au-dessus de la tete depuis la pose de course ; en 0,10 s le bras tournait a plus de 1500 degres/s (le lacher est a 0,5 s)
         const float FallFadeIn=.55f; // s: a full-body drop needs longer than a foot delivery, including tall players at 30Hz.
         const float FallGroundFade=.30f,FallRecoveryFade=.35f; // s: matched outgoing/incoming fades; finish trip before the recovery slot is reused.
         const float LocomotionBlendRate=8f;                  // 1/s : lissage arrêt/course/conduite
@@ -372,7 +373,7 @@ namespace Touchline
                 string actionClip=actionNames[i];
                 // Grounded and standing-up phases crossfade at the same rate,
                 // avoiding an abrupt pelvis lift when the new phase takes over.
-                float fadeIn=actionClip=="Soccer Trip"?FallFadeIn:actionClip==FallenClip?FallGroundFade:actionClip==StandUpClip?FallRecoveryFade:ActionFadeIn;
+                float fadeIn=actionClip=="Throw In"||actionClip==CapturedThrow?ThrowFadeIn:actionClip=="Soccer Trip"?FallFadeIn:actionClip==FallenClip?FallGroundFade:actionClip==StandUpClip?FallRecoveryFade:ActionFadeIn;
                 float fadeOut=actionClip=="Soccer Trip"?FallGroundFade:actionClip==FallenClip||actionClip==StandUpClip?FallRecoveryFade:PersonalStrike(actionClip)?StrikeFadeOut:ActionFadeOut;
                 float target=actionLive[i]?1:0;float rate=actionLive[i]?1/fadeIn:1/fadeOut;
                 actionWeights[i]=Mathf.MoveTowards(actionWeights[i],target,rate*dt);
@@ -402,7 +403,8 @@ namespace Touchline
                 if(!actionLive[i]){actionPlayables[i].SetSpeed(1);} // le geste finit naturellement pendant le fondu de sortie
                 if(!actionLive[i]&&actionWeights[i]<=0){mecanimGraph.Disconnect(mecanimMixer,ActionInput+i);actionPlayables[i].Destroy();if(activeAction==i)activeAction=-1;if(turnSlot==i)turnSlot=-1;}
             }
-            float a0=actionPlayables[0].IsValid()?actionWeights[0]:0,a1=actionPlayables[1].IsValid()?actionWeights[1]:0;
+            // Poids lisses (depart et arrivee a vitesse nulle) : un fondu lineaire change la vitesse des articulations d'un coup a ses deux bouts.
+            float a0=actionPlayables[0].IsValid()?Mathf.SmoothStep(0,1,actionWeights[0]):0,a1=actionPlayables[1].IsValid()?Mathf.SmoothStep(0,1,actionWeights[1]):0;
             // Deux gestes en fondu enchaîné : leur somme ne dépasse pas 1.
             if(a0+a1>1){float scale=1/(a0+a1);a0*=scale;a1*=scale;}
             float turnWeight=turnSlot==0?a0:turnSlot==1?a1:0;
@@ -473,9 +475,12 @@ namespace Touchline
                 // DuelReach supplies the physical preparation/recovery envelope.
                 FinalDuelContact(actor,remaining,actor.action=="tackle"&&actor.actionKind==MatchSimulation.StandingDuel);
             }
+            {bool locomotionNow=actor.action=="run"||actor.action=="idle";
+             DuelHandback(actor,dt,reset,stopReleaseRemaining>0&&locomotionNow);}
             // Retargeted clips can lower a rotated boot below the pitch during
             // action recovery. Preserve the captured knee plane and foot rotation.
             KeepBootSurfacesAbovePitch(Vector3.forward,true,actor.action=="idle"||actor.action=="run");
+            if(JointProbeBones!=null){if(JointProbeFeet==null||JointProbeFeet.Length!=JointProbeBones.Length)JointProbeFeet=new Quaternion[JointProbeBones.Length];for(int probe=0;probe<JointProbeBones.Length;probe++)JointProbeFeet[probe]=bones.TryGetValue(JointProbeBones[probe],out var probed)?probed.rotation:Quaternion.identity;}
             return true;
         }
 
@@ -541,7 +546,7 @@ namespace Touchline
             const float personalReach=.60f; // metres: wider recorded swing; leg IK still enforces anatomical reach.
             var correction=Vector3.ClampMagnitude(ball-(strike||general?BootContactPosition(rigLeft):InsideFootContactPosition(rigLeft)),personal||general?personalReach:maxCorrection);
             var rotation=foot.rotation;
-            SolveLeg(rigLeft?"L":"R",foot.position+correction*weight);
+            SolveLegInPlane(rigLeft?"L":"R",foot.position+correction*weight);
             foot.rotation=rotation;
         }
         static bool PersonalStrike(string clip)=>clip==CapturedPowerKick||clip==CapturedPlacedKick||clip==CapturedDrivenKick;
@@ -621,7 +626,29 @@ namespace Touchline
             return text.ToString();
         }
         // Audit CI (observateur) : orientation monde de quelques os a la sortie du graphe, avant les couches d'appuis et de contacts. Null hors audit : aucun cout.
-        public static string[] JointProbeBones;public Quaternion[] JointProbe;
+        public static string[] JointProbeBones;public Quaternion[] JointProbe,JointProbeFeet; // sortie du graphe ; apres les appuis et contacts de MecanimRender
+        // Audit : entrees actives du melangeur (poids, temps lu, cadence), pour expliquer un a-coup ne dans le graphe.
+        static readonly string[] MixerInputNames={"idle","jog","dribble","run","sprint","jogBack","runBack","strafeL","strafeR","action0","action1","jogSlow","jogFast","runSlow","runFast","walk"};
+        public string MecanimMixerTrace()
+        {
+            if(!mecanimGraph.IsValid())return "";var text=new System.Text.StringBuilder();
+            for(int i=0;i<MixerInputs;i++){float w=mecanimMixer.GetInputWeight(i);if(w<.005f)continue;var input=mecanimMixer.GetInput(i);text.Append(System.FormattableString.Invariant($"{MixerInputNames[i]} {w:F2}@{input.GetTime():F2}x{input.GetSpeed():F2} "));}
+            return text.Append(System.FormattableString.Invariant($"mv={moveBlend:F2} back={backwardBlend:F2} side={sideBlend:F2} v={mecanimPoseSpeed:F2}")).ToString();
+        }
+        // Audit : vitesse angulaire monde (degres/s, par image a 30 i/s) des os donnes quand un clip est lu seul sur ce joueur, avec ou sans les appuis Humanoid.
+        public string ClipJointTrace(string name,string[] boneNames,bool footIk)
+        {
+            if(mecanimAnimator==null||!MecanimClips.TryGetValue(name,out var clip))return name+" : absent";
+            var graph=PlayableGraph.Create("Touchline trace "+name);graph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+            var output=AnimationPlayableOutput.Create(graph,"Trace",mecanimAnimator);var playable=AnimationClipPlayable.Create(graph,clip);playable.SetApplyFootIK(footIk);output.SetSourcePlayable(playable);
+            var text=new System.Text.StringBuilder(name+(footIk?" (appuis Humanoid)":" (sans appuis Humanoid)")+" : ");int count=Mathf.CeilToInt(clip.length*30)+1;var last=new Quaternion[boneNames.Length];
+            for(int k=0;k<count;k++){
+                playable.SetTime(Mathf.Min(k/30f,clip.length-.001f));graph.Evaluate(0);
+                text.Append(System.FormattableString.Invariant($"\n  {k/30f:F3}"));
+                for(int b=0;b<boneNames.Length;b++){var rotation=bones.TryGetValue(boneNames[b],out var bone)?bone.rotation:Quaternion.identity;text.Append(System.FormattableString.Invariant($" {(k==0?0:Quaternion.Angle(last[b],rotation)*30):F0}"));last[b]=rotation;}
+            }
+            graph.Destroy();return text.ToString();
+        }
         public float FootReceptionReach=>footReceptionReach;
         public string MecanimIdleVariant=>IdleVariant(motionIdentity); // pour les films de contrôle
 

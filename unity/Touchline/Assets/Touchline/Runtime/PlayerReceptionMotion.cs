@@ -48,7 +48,7 @@ namespace Touchline
             // Le pied se lève pour rejoindre le ballon au lieu de traîner sur la pelouse ; nul tant qu'il le touche.
             // La levee suit le poids reellement applique (et non l'horloge du geste) : le pied fait un pas vers le ballon meme quand il part en retard.
             float lift=((release<=0?Mathf.Sin(Mathf.Clamp01(weight)*Mathf.PI):0)+Mathf.Sin(release*Mathf.PI))*Mathf.Min(.12f,correction.magnitude*.3f);
-            SolveLeg(receivingLeft?"L":"R",foot.position+correction*weight+Vector3.up*lift);
+            SolveLegInPlane(receivingLeft?"L":"R",foot.position+correction*weight+Vector3.up*lift);
             foot.rotation=rotation;
             // En course, l'autre jambe garde sa foulée et son verrou au sol.
             if(mecanimActionKey==ReceiveClip)HoldReceptionSupport(receivingLeft?1:0,Mathf.SmoothStep(0,1,approach),weight);

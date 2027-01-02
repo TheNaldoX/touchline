@@ -51,13 +51,16 @@ namespace Touchline.Editor
                 // Une pose qui saute a un changement de geste donne un pic ; classe par transition (geste precedent > geste) pendant TransitionWindow, sinon « hors transition ».
                 var jointRotation=new Quaternion[22*JointBones.Length];var jointSpeed=new float[22*JointBones.Length];var jointKnown=new int[22];var transitionLeft=new int[22];var transitionKey=new string[22];var jointClip=new string[22];
                 // Detail des a-coups (observateur) : pose a la sortie du graphe (avant appuis et contacts) pour dire si le pic vient du melange des clips ou des couches suivantes.
-                var graphRotation=new Quaternion[22*JointBones.Length];var graphSpeed=new float[22*JointBones.Length];var joltLines=new List<string>();var joltBy=new SortedDictionary<string,int>();var controlLines=new List<string>();
+                var graphRotation=new Quaternion[22*JointBones.Length];var graphSpeed=new float[22*JointBones.Length];var feetRotation=new Quaternion[22*JointBones.Length];var feetSpeed=new float[22*JointBones.Length];var lastMixer=new string[22];bool clipsTraced=false;var joltLines=new List<string>();var joltBy=new SortedDictionary<string,int>();var controlLines=new List<string>();
                 void JoltCount(string joltKey){joltBy.TryGetValue(joltKey,out int joltN);joltBy[joltKey]=joltN+1;}
                 PlayerView.JointProbeBones=JointBones;
                 while(!m.finished&&watch.Elapsed.TotalMinutes<WallMinutes){
                     if(m.halfTime){sim.ResumeHalf();for(int k=0;k<22;k++)known[k]=false;ballKnown=false;}
                     arena.Paused=false;long cpuStart=System.Diagnostics.Stopwatch.GetTimestamp();arena.RenderFrame(Dt);frameCpuMs+=(System.Diagnostics.Stopwatch.GetTimestamp()-cpuStart)*1000.0/System.Diagnostics.Stopwatch.Frequency;frames++;
                     if(frames%9000==0)Debug.Log(FormattableString.Invariant($"TOUCHLINE_AUDIT clock={m.clock:0} minutes={watch.Elapsed.TotalMinutes:0.0}"));
+                    if(!clipsTraced&&arena.PlayerVisual(5)!=null&&frames>30){clipsTraced=true;var traced=arena.PlayerVisual(5);var trace=new List<string>{"Vitesse angulaire monde par image (°/s) : "+string.Join(" ",JointBones)};
+                        foreach(var clipName in new[]{"Sprint Turn","Run Turn 90","Soccer Tackle","Chip","Throw In","Turn 180","Soccer Pass"}){trace.Add(traced.ClipJointTrace(clipName,JointBones,true));if(clipName=="Sprint Turn")trace.Add(traced.ClipJointTrace(clipName,JointBones,false));}
+                        File.WriteAllLines(Path.Combine(output,"clips.txt"),trace);}
                     bool ceremony=arena.CeremonyActive;if(ceremony||wasCeremony){wasCeremony=ceremony;for(int k=0;k<22;k++){known[k]=false;strikes[k]=null;}ballKnown=false;continue;} // plans coupés : chorégraphie, pas le match
                     var ball=arena.BallDisplayPosition;bool open=m.restart<=0;string At(int k)=>FormattableString.Invariant($"t={m.clock:0.0} joueur {k} {m.actors[k].action}/{m.actors[k].actionKind}/{m.actors[k].intent}");
                     for(int k=0;k<22;k++){
@@ -105,12 +108,13 @@ namespace Touchline.Editor
                             string jt_clipNow=v.MecanimGestureClip??a.action;
                             if(jointKnown[k]>0&&jt_clipNow!=jointClip[k]){transitionKey[k]=Short(jointClip[k])+" > "+Short(jt_clipNow);transitionLeft[k]=TransitionWindow;}
                             if(!known[k])jointKnown[k]=0;
-                            float jt_jolt=0,jt_graphAtWorst=0;string jt_worst="";
+                            float jt_jolt=0,jt_graphAtWorst=0,jt_feetAtWorst=0;string jt_worst="";
                             for(int jt_j=0;jt_j<JointBones.Length;jt_j++){
                                 var jt_bone=v.Bone(JointBones[jt_j]);if(jt_bone==null)continue;var jt_rotation=jt_bone.rotation;int jt_index=k*JointBones.Length+jt_j;
-                                float jt_graphChange=0;
+                                float jt_graphChange=0,jt_feetChange=0;
+                                if(v.JointProbeFeet!=null){var jt_feet=v.JointProbeFeet[jt_j];if(jointKnown[k]>=1){float jt_feetAngular=Quaternion.Angle(feetRotation[jt_index],jt_feet)/Dt;if(jointKnown[k]>=2)jt_feetChange=Mathf.Abs(jt_feetAngular-feetSpeed[jt_index]);feetSpeed[jt_index]=jt_feetAngular;}feetRotation[jt_index]=jt_feet;}
                                 if(v.JointProbe!=null){var jt_graph=v.JointProbe[jt_j];if(jointKnown[k]>=1){float jt_graphAngular=Quaternion.Angle(graphRotation[jt_index],jt_graph)/Dt;if(jointKnown[k]>=2)jt_graphChange=Mathf.Abs(jt_graphAngular-graphSpeed[jt_index]);graphSpeed[jt_index]=jt_graphAngular;}graphRotation[jt_index]=jt_graph;}
-                                if(jointKnown[k]>=1){float jt_angular=Quaternion.Angle(jointRotation[jt_index],jt_rotation)/Dt;if(jointKnown[k]>=2){float jt_change=Mathf.Abs(jt_angular-jointSpeed[jt_index]);if(jt_change>jt_jolt){jt_jolt=jt_change;jt_worst=JointBones[jt_j];jt_graphAtWorst=jt_graphChange;}}jointSpeed[jt_index]=jt_angular;}
+                                if(jointKnown[k]>=1){float jt_angular=Quaternion.Angle(jointRotation[jt_index],jt_rotation)/Dt;if(jointKnown[k]>=2){float jt_change=Mathf.Abs(jt_angular-jointSpeed[jt_index]);if(jt_change>jt_jolt){jt_jolt=jt_change;jt_worst=JointBones[jt_j];jt_graphAtWorst=jt_graphChange;jt_feetAtWorst=jt_feetChange;}}jointSpeed[jt_index]=jt_angular;}
                                 jointRotation[jt_index]=jt_rotation;
                             }
                             if(jointKnown[k]>=2&&open){
@@ -121,11 +125,13 @@ namespace Touchline.Editor
                             }
                             if(jointKnown[k]>=2&&open&&jt_jolt>JointJoltAlert){
                                 bool jt_in=transitionLeft[k]>0;string jt_where=jt_in?"en transition":"hors transition",jt_key=jt_in?"transition "+transitionKey[k]:"hors transition "+Short(jt_clipNow);
-                                string jt_source=jt_graphAtWorst>=.6f*jt_jolt?"mélange des clips (graphe)":"couches après le graphe";
+                                string jt_source=jt_graphAtWorst>=.6f*jt_jolt?"mélange des clips (graphe)":jt_feetAtWorst>=.6f*jt_jolt?"appuis et contacts du geste (MecanimRender)":"couches suivantes (contexte, réception, conduite, mains, gardien)";
+                                string jt_mixer=v.MecanimMixerTrace();
                                 JoltCount(jt_where+", total");JoltCount(jt_where+", par geste : "+jt_key);JoltCount(jt_where+", par os : "+jt_worst);JoltCount(jt_where+", par source : "+jt_source);
                                 if(jt_in)JoltCount("en transition, image "+(TransitionWindow-transitionLeft[k]+1)+" après le changement de geste");
-                                if(joltLines.Count<6000)joltLines.Add(At(k)+FormattableString.Invariant($" | {jt_key} | image {(jt_in?TransitionWindow-transitionLeft[k]+1:0)} | {jt_worst} {jt_jolt:0} °/s, graphe {jt_graphAtWorst:0} | vitesse {a.velocity.Length:0.0} m/s | {v.MecanimGestureTrace()}"));
+                                if(joltLines.Count<6000)joltLines.Add(At(k)+FormattableString.Invariant($" | {jt_key} | image {(jt_in?TransitionWindow-transitionLeft[k]+1:0)} | {jt_worst} {jt_jolt:0} °/s, graphe {jt_graphAtWorst:0}, appuis {jt_feetAtWorst:0} | vitesse {a.velocity.Length:0.0} m/s | {v.MecanimGestureTrace()} | {jt_mixer} | avant : {lastMixer[k]}"));
                             }
+                            lastMixer[k]=v.MecanimMixerTrace();
                             if(transitionLeft[k]>0)transitionLeft[k]--;
                             jointKnown[k]=Mathf.Min(2,jointKnown[k]+1);jointClip[k]=jt_clipNow;
                         }
